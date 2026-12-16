@@ -1,0 +1,135 @@
+{
+ "fr": {
+  "file": "ph-served-fr.json",
+  "items": 240,
+  "fields": 340,
+  "fatal": null,
+  "byWhere": {
+   "header": {
+    "reads": 240,
+    "pass": 240,
+    "fail": 0,
+    "na": 0,
+    "other": 0,
+    "minCdp": 7.89,
+    "minInk": 7.89,
+    "minFont": 17
+   },
+   "page": {
+    "reads": 20,
+    "pass": 20,
+    "fail": 0,
+    "na": 0,
+    "other": 0,
+    "minCdp": 43,
+    "minInk": 44,
+    "minFont": 12
+   },
+   "filter": {
+    "reads": 80,
+    "pass": 80,
+    "fail": 0,
+    "na": 0,
+    "other": 0,
+    "minCdp": 89.41,
+    "minInk": 89.6,
+    "minFont": 14
+   }
+  },
+  "pixelFail": 0,
+  "rowsFail": 0,
+  "fontBelow12": 0,
+  "cdpBelow4": 0,
+  "nonPass": [],
+  "aflwHome": [
+   {
+    "w": 360,
+    "s": "light",
+    "where": "header",
+    "font": 17,
+    "minMargin": 7.89,
+    "inkClear": 7.89,
+    "pixel": "PASS"
+   },
+   {
+    "w": 360,
+    "s": "light",
+    "where": "page",
+    "font": 12,
+    "minMargin": 43,
+    "inkClear": 44,
+    "pixel": "PASS"
+   },
+   {
+    "w": 360,
+    "s": "dark",
+    "where": "header",
+    "font": 17,
+    "minMargin": 7.89,
+    "inkClear": 8.89,
+    "pixel": "PASS"
+   },
+   {
+    "w": 360,
+    "s": "dark",
+    "where": "page",
+    "font": 12,
+    "minMargin": 43,
+    "inkClear": 44,
+    "pixel": "PASS"
+   },
+   {
+    "w": 390,
+    "s": "light",
+    "where": "header",
+    "font": 17,
+    "minMargin": 37.89,
+    "inkClear": 37.89,
+    "pixel": "PASS"
+   },
+   {
+    "w": 390,
+    "s": "light",
+    "where": "page",
+    "font": 12,
+    "minMargin": 73,
+    "inkClear": 74,
+    "pixel": "PASS"
+   },
+   {
+    "w": 390,
+    "s": "dark",
+    "where": "header",
+    "font": 17,
+    "minMargin": 37.89,
+    "inkClear": 38.89,
+    "pixel": "PASS"
+   },
+   {
+    "w": 390,
+    "s": "dark",
+    "where": "page",
+    "font": 12,
+    "minMargin": 73,
+    "inkClear": 74,
+    "pixel": "PASS"
+   }
+  ],
+  "telemetry": {
+   "cls": "loopback",
+   "port": "3893",
+   "build": "fr",
+   "tool": "ph-probe",
+   "passId": "s6ar4-ph-fr",
+   "planned": 0,
+   "refused": [],
+   "aborts": [],
+   "blocked": [],
+   "beacons": 0,
+   "logging": 0,
+   "autocomplete": 6,
+   "rscPrefetch": 0
+  },
+  "detailsOpened": 80
+ }
+}

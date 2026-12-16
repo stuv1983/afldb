@@ -1,0 +1,219 @@
+{
+ "url": "http://127.0.0.1:3893",
+ "startedAt": "2026-12-16T04:51:56.915Z",
+ "records": [
+  {
+   "width": 360,
+   "rows": [
+    {
+     "td": {
+      "tag": "td",
+      "overflowWrap": "normal",
+      "wordBreak": "normal",
+      "hyphens": "manual",
+      "whiteSpace": "normal",
+      "display": "table-cell",
+      "width": 120,
+      "minWidth": "120px",
+      "maxWidth": "144px",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "fontFamily": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-"
+     },
+     "code": {
+      "tag": "code",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "hyphens": "manual",
+      "whiteSpace": "normal",
+      "display": "inline",
+      "width": 53.5,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "fontWeight": "600",
+      "fontSize": "12.6px",
+      "fontFamily": "ui-monospace, \"SF Mono\", SFMono-Regular, \"Cascadia Mono\", Co"
+     },
+     "naturalOneLineWidth": 45.53,
+     "cellPaddingX": 24,
+     "text": "nl_sid",
+     "table": {
+      "width": 648,
+      "tableLayout": "auto",
+      "minWidth": "0px"
+     }
+    },
+    {
+     "td": {
+      "tag": "td",
+      "overflowWrap": "normal",
+      "wordBreak": "normal",
+      "hyphens": "manual",
+      "whiteSpace": "normal",
+      "display": "table-cell",
+      "width": 120,
+      "minWidth": "120px",
+      "maxWidth": "144px",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "fontFamily": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-"
+     },
+     "code": {
+      "tag": "code",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "hyphens": "manual",
+      "whiteSpace": "normal",
+      "display": "inline",
+      "width": 95,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "fontWeight": "600",
+      "fontSize": "12.6px",
+      "fontFamily": "ui-monospace, \"SF Mono\", SFMono-Regular, \"Cascadia Mono\", Co"
+     },
+     "naturalOneLineWidth": 111.52,
+     "cellPaddingX": 24,
+     "text": "afldb_consent",
+     "table": {
+      "width": 648,
+      "tableLayout": "auto",
+      "minWidth": "0px"
+     }
+    },
+    {
+     "td": {
+      "tag": "td",
+      "overflowWrap": "normal",
+      "wordBreak": "normal",
+      "hyphens": "manual",
+      "whiteSpace": "normal",
+      "display": "table-cell",
+      "width": 120,
+      "minWidth": "120px",
+      "maxWidth": "144px",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "fontFamily": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-"
+     },
+     "code": null,
+     "naturalOneLineWidth": 220.59,
+     "cellPaddingX": 24,
+     "text": "Session and access cookies",
+     "table": {
+      "width": 648,
+      "tableLayout": "auto",
+      "minWidth": "0px"
+     }
+    }
+   ]
+  },
+  {
+   "width": 1440,
+   "rows": [
+    {
+     "td": {
+      "tag": "td",
+      "overflowWrap": "normal",
+      "wordBreak": "normal",
+      "hyphens": "manual",
+      "whiteSpace": "normal",
+      "display": "table-cell",
+      "width": 128.97,
+      "minWidth": "120px",
+      "maxWidth": "144px",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "fontFamily": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-"
+     },
+     "code": {
+      "tag": "code",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "hyphens": "manual",
+      "whiteSpace": "normal",
+      "display": "inline",
+      "width": 53.5,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "fontWeight": "600",
+      "fontSize": "12.6px",
+      "fontFamily": "ui-monospace, \"SF Mono\", SFMono-Regular, \"Cascadia Mono\", Co"
+     },
+     "naturalOneLineWidth": 45.53,
+     "cellPaddingX": 24,
+     "text": "nl_sid",
+     "table": {
+      "width": 1116,
+      "tableLayout": "auto",
+      "minWidth": "0px"
+     }
+    },
+    {
+     "td": {
+      "tag": "td",
+      "overflowWrap": "normal",
+      "wordBreak": "normal",
+      "hyphens": "manual",
+      "whiteSpace": "normal",
+      "display": "table-cell",
+      "width": 128.97,
+      "minWidth": "120px",
+      "maxWidth": "144px",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "fontFamily": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-"
+     },
+     "code": {
+      "tag": "code",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "hyphens": "manual",
+      "whiteSpace": "normal",
+      "display": "inline",
+      "width": 95,
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "fontWeight": "600",
+      "fontSize": "12.6px",
+      "fontFamily": "ui-monospace, \"SF Mono\", SFMono-Regular, \"Cascadia Mono\", Co"
+     },
+     "naturalOneLineWidth": 111.52,
+     "cellPaddingX": 24,
+     "text": "afldb_consent",
+     "table": {
+      "width": 1116,
+      "tableLayout": "auto",
+      "minWidth": "0px"
+     }
+    },
+    {
+     "td": {
+      "tag": "td",
+      "overflowWrap": "normal",
+      "wordBreak": "normal",
+      "hyphens": "manual",
+      "whiteSpace": "normal",
+      "display": "table-cell",
+      "width": 128.97,
+      "minWidth": "120px",
+      "maxWidth": "144px",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "fontFamily": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-"
+     },
+     "code": null,
+     "naturalOneLineWidth": 220.59,
+     "cellPaddingX": 24,
+     "text": "Session and access cookies",
+     "table": {
+      "width": 1116,
+      "tableLayout": "auto",
+      "minWidth": "0px"
+     }
+    }
+   ]
+  }
+ ],
+ "finishedAt": "2026-12-16T04:51:59.302Z"
+}

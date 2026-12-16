@@ -1,0 +1,6 @@
+START 2026-12-16T02:59:45Z flush2-3 planned=0 pass=s6ar4-e1-flush2-3 phase=html all-nolog
+WARNING: AFLDB_P5_PLANNED_LOADS is unset or 0: this pass is unbudgeted (paced and ledgered, but no +10% refusal)
+coach-josh-carr-zero-games                 EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:13/13 chunks cand/base:5/5 layout:true state:n/a status:200/200
+html-compare: 1 routes, 0 different; stylesheet links cand/base seen: 5/5; logging loads 0; blocked 0
+EXIT=0
+2026-12-16T02:59:45Z

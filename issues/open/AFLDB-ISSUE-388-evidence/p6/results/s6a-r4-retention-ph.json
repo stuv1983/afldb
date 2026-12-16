@@ -1,0 +1,126 @@
+{
+ "oldDir": "/mnt/ssd/afldb-i388-p6-cand-20261215T2200Z/p6/out/ph-fr/shots",
+ "newDir": "/mnt/ssd/afldb-i388-p6-cand-20261216T0210Z/p6/out/ph-fr/shots",
+ "newCount": 168,
+ "oldCount": 164,
+ "equal": 156,
+ "different": [
+  {
+   "rel": "before__footy-record___aflw__1440__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 11832,
+   "bbox": [
+    162,
+    658,
+    688,
+    1462
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__1440__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 11683,
+   "bbox": [
+    162,
+    658,
+    688,
+    1462
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__360__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "360x3203",
+   "diffPixels": 11799,
+   "bbox": [
+    16,
+    649,
+    344,
+    1646
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__360__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "360x3203",
+   "diffPixels": 11696,
+   "bbox": [
+    16,
+    649,
+    344,
+    1646
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__390__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x3069",
+   "diffPixels": 11799,
+   "bbox": [
+    16,
+    608,
+    374,
+    1606
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__390__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x3069",
+   "diffPixels": 11696,
+   "bbox": [
+    16,
+    608,
+    374,
+    1606
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__834__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x2477",
+   "diffPixels": 11848,
+   "bbox": [
+    25,
+    616,
+    809,
+    1387
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__834__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x2477",
+   "diffPixels": 11699,
+   "bbox": [
+    25,
+    616,
+    809,
+    1387
+   ]
+  }
+ ],
+ "missingInOld": [
+  "ph__footy-record__completed___aflw__360__dark__page1__served.png",
+  "ph__footy-record__completed___aflw__360__light__page1__served.png",
+  "ph__footy-record__completed___aflw__390__dark__page1__served.png",
+  "ph__footy-record__completed___aflw__390__light__page1__served.png"
+ ],
+ "missingInNew": [],
+ "differentByFamily": {
+  "other": 8
+ },
+ "differentByPage": {
+  "before": 8
+ }
+}
