@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { AboutDesign } from '@/components/site-design/pages/AboutDesign';
 import { pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About AFLDB',
@@ -9,7 +11,15 @@ export const metadata: Metadata = pageMetadata({
   path: '/about',
 });
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AboutDesign
+      design={design}
+      breadcrumbs={[{ label: 'About' }]}
+    />
+  );
+
   return (
     <>
       <Breadcrumbs items={[{ label: 'About' }]} />

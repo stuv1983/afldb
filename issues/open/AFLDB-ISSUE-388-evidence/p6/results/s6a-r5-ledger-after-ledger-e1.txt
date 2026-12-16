@@ -1,0 +1,4 @@
+START 2026-12-16T05:58:09Z after-ledger-e1 planned=0 pass=- phase=ledger
+{"ports":{"3891":{"logging":45,"loggingAnswered":45,"loggingUnanswered":0,"autocomplete":50,"rscPrefetch":14,"rscPrefetchAnswered":4,"rscPrefetchUnanswered":10,"byBuild":{"cand":1,"afldb-i388-p6-cand-20261216T0525Z":44},"byTool":{"html-compare":1,"classic-font-check":44}},"3892":{"logging":45,"loggingAnswered":45,"loggingUnanswered":0,"autocomplete":50,"rscPrefetch":14,"rscPrefetchAnswered":4,"rscPrefetchUnanswered":10,"byBuild":{"base":1,"afldb-i388-p6-base-20261214T1959Z":44},"byTool":{"html-compare":1,"classic-font-check":44}}},"total":{"logging":90,"loggingAnswered":90,"loggingUnanswered":0,"autocomplete":100,"rscPrefetch":28,"rscPrefetchAnswered":8,"rscPrefetchUnanswered":20}}
+EXIT=0
+2026-12-16T05:58:09Z

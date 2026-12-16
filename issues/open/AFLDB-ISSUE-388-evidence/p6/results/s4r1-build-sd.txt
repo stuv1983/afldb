@@ -1,0 +1,14 @@
+=== /mnt/ssd/afldb-i388-p6-sd-20261215T1835Z start 2026-12-15T18:26:14Z AFLDB_BUILD_WORKERS=4
+HEAD 15662e591b91a886f0496fb5a8a22caa31a35c99
+npm ci start 2026-12-15T18:26:57Z
+build start 2026-12-15T18:27:11Z design=stats-desk AFLDB_BUILD_WORKERS=4
+build end 2026-12-15T18:32:47Z BUILD_ID HXXcM85-BIPcO8woLoaRR
+build-record: {"label":"sd","stamp":"20261215T1835Z","sha":"15662e591b91a886f0496fb5a8a22caa31a35c99","buildWorkers":4,"buildId":"HXXcM85-BIPcO8woLoaRR","design":"stats-desk","node":"v22.23.2","at":"2026-12-15T18:32:47.768Z"}
+site-design.build.json: {
+  "design": "stats-desk",
+  "source": "env-unready",
+  "readAt": "2026-12-15T18:27:11.775Z"
+}
+route-table lines: 171
+size: 5.3G
+DONE 2026-12-15T18:32:48Z

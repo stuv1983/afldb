@@ -1,0 +1,97 @@
+START 2026-12-15T19:01:05Z counted-sd planned=6 pass=s4r1-p6-sd-counted phase=pw-live-p6 sd
+  2 failed
+  10 skipped
+  12 passed (35.9m)
+--- test list
+  ✓   1 [capture-1440] [p6:stats-desk] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (2.5m)
+  ✓   2 [capture-1440] [p6:stats-desk] routes, stored dark: E3 frames and checks, E9 tables and placeholders (2.2m)
+  ✓   3 [capture-1440] [p6:stats-desk] system schemes, theme toggle, tab order and AFLW SearchBox suggestions (14.7s)
+  ✓   4 [capture-1440] [p6:stats-desk] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (23.5s)
+  ✓   5 [capture-1440] [p6:stats-desk] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (7.9s)
+  ✓   6 [capture-1440] [p6:stats-desk] E10 staff pages: /beta and /admin/login anonymous hold no .site-design (6.3s)
+  -   7 [capture-1440] [p6:stats-desk] consent unanswered: banner placement on /aflw
+  -   8 [capture-1440] [p6:stats-desk] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+  ✓   9 [capture-834] [p6:stats-desk] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (8.3m)
+  ✓  10 [capture-834] [p6:stats-desk] routes, stored dark: E3 frames and checks, E9 tables and placeholders (8.1m)
+  -  11 [capture-834] [p6:stats-desk] system schemes, theme toggle, tab order and AFLW SearchBox suggestions
+  ✓  12 [capture-834] [p6:stats-desk] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (23.3s)
+  -  13 [capture-834] [p6:stats-desk] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile
+  -  14 [capture-834] [p6:stats-desk] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  -  15 [capture-834] [p6:stats-desk] consent unanswered: banner placement on /aflw
+  -  16 [capture-834] [p6:stats-desk] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+  ✘  17 [capture-390] [p6:stats-desk] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (6.1m)
+  ✘  18 [capture-390] [p6:stats-desk] routes, stored dark: E3 frames and checks, E9 tables and placeholders (6.1m)
+  ✓  19 [capture-390] [p6:stats-desk] system schemes, theme toggle, tab order and AFLW SearchBox suggestions (14.8s)
+  ✓  20 [capture-390] [p6:stats-desk] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (45.8s)
+  ✓  21 [capture-390] [p6:stats-desk] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (14.9s)
+  -  22 [capture-390] [p6:stats-desk] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  -  23 [capture-390] [p6:stats-desk] consent unanswered: banner placement on /aflw
+  -  24 [capture-390] [p6:stats-desk] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+--- failure message count: 128 (all expect.soft in tablesPass, E9; check kinds below)
+--- by check kind
+     32 scrolled mid: the row identity stays visible {..}
+     32 scrolled max: the row identity stays visible {..}
+     32 mid: the identity cell is pinned (position sticky) in an overflowing region
+     32 max: the identity cell is pinned (position sticky) in an overflowing region
+--- failing routes x widths x schemes (count of messages)
+      8 aflw-match-2017-gf 360 dark
+      8 aflw-match-2017-gf 360 light
+      8 aflw-match-2017-gf 390 dark
+      8 aflw-match-2017-gf 390 light
+      8 aflw-match-negative-post-2021 360 dark
+      8 aflw-match-negative-post-2021 360 light
+      8 aflw-match-negative-post-2021 390 dark
+      8 aflw-match-negative-post-2021 390 light
+      8 aflw-match-negative-scorers 360 dark
+      8 aflw-match-negative-scorers 360 light
+      8 aflw-match-negative-scorers 390 dark
+      8 aflw-match-negative-scorers 390 light
+      8 aflw-match-post-2021 360 dark
+      8 aflw-match-post-2021 360 light
+      8 aflw-match-post-2021 390 dark
+      8 aflw-match-post-2021 390 light
+--- failing messages that are NOT on a team-sheet-* table: 0
+--- every distinct failing message, first 40 of 128
+aflw-match-2017-gf 390 light team-sheet-brl scrolled mid: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-87,"edgeRight":-87,"top":422.0625,"left":-123,"regionLeft":17,"regionRight":373,"text":"1"}
+aflw-match-2017-gf 390 light team-sheet-brl mid: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-2017-gf 390 light team-sheet-brl scrolled max: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-226,"edgeRight":-226,"top":422.0625,"left":-262,"regionLeft":17,"regionRight":373,"text":"1"}
+aflw-match-2017-gf 390 light team-sheet-brl max: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-2017-gf 390 light team-sheet-ade scrolled mid: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-91,"edgeRight":-91,"top":422.0625,"left":-127,"regionLeft":17,"regionRight":373,"text":"13"}
+aflw-match-2017-gf 390 light team-sheet-ade mid: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-2017-gf 390 light team-sheet-ade scrolled max: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-234,"edgeRight":-234,"top":422.0625,"left":-270,"regionLeft":17,"regionRight":373,"text":"13"}
+aflw-match-2017-gf 390 light team-sheet-ade max: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-post-2021 390 light team-sheet-kan scrolled mid: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-98,"edgeRight":-98,"top":422.25,"left":-134,"regionLeft":17,"regionRight":373,"text":"7"}
+aflw-match-post-2021 390 light team-sheet-kan mid: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-post-2021 390 light team-sheet-kan scrolled max: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-248,"edgeRight":-248,"top":422.25,"left":-284,"regionLeft":17,"regionRight":373,"text":"7"}
+aflw-match-post-2021 390 light team-sheet-kan max: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-post-2021 390 light team-sheet-brl scrolled mid: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-94,"edgeRight":-94,"top":422.25,"left":-130,"regionLeft":17,"regionRight":373,"text":"17"}
+aflw-match-post-2021 390 light team-sheet-brl mid: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-post-2021 390 light team-sheet-brl scrolled max: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-240,"edgeRight":-240,"top":422.25,"left":-276,"regionLeft":17,"regionRight":373,"text":"17"}
+aflw-match-post-2021 390 light team-sheet-brl max: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-negative-post-2021 390 light team-sheet-gee scrolled mid: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-94,"edgeRight":-94,"top":422.0625,"left":-130,"regionLeft":17,"regionRight":373,"text":"3"}
+aflw-match-negative-post-2021 390 light team-sheet-gee mid: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-negative-post-2021 390 light team-sheet-gee scrolled max: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-240,"edgeRight":-240,"top":422.0625,"left":-276,"regionLeft":17,"regionRight":373,"text":"3"}
+aflw-match-negative-post-2021 390 light team-sheet-gee max: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-negative-post-2021 390 light team-sheet-ric scrolled mid: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-94,"edgeRight":-94,"top":422.0625,"left":-130,"regionLeft":17,"regionRight":373,"text":"4"}
+aflw-match-negative-post-2021 390 light team-sheet-ric mid: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-negative-post-2021 390 light team-sheet-ric scrolled max: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-240,"edgeRight":-240,"top":422.0625,"left":-276,"regionLeft":17,"regionRight":373,"text":"4"}
+aflw-match-negative-post-2021 390 light team-sheet-ric max: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-negative-scorers 390 light team-sheet-col scrolled mid: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-87,"edgeRight":-87,"top":422.0625,"left":-123,"regionLeft":17,"regionRight":373,"text":"8"}
+aflw-match-negative-scorers 390 light team-sheet-col mid: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-negative-scorers 390 light team-sheet-col scrolled max: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-226,"edgeRight":-226,"top":422.0625,"left":-262,"regionLeft":17,"regionRight":373,"text":"8"}
+aflw-match-negative-scorers 390 light team-sheet-col max: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-negative-scorers 390 light team-sheet-gws scrolled mid: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-87,"edgeRight":-87,"top":422.0625,"left":-123,"regionLeft":17,"regionRight":373,"text":"20"}
+aflw-match-negative-scorers 390 light team-sheet-gws mid: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-negative-scorers 390 light team-sheet-gws scrolled max: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-226,"edgeRight":-226,"top":422.0625,"left":-262,"regionLeft":17,"regionRight":373,"text":"20"}
+aflw-match-negative-scorers 390 light team-sheet-gws max: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-2017-gf 360 light team-sheet-brl scrolled mid: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-102,"edgeRight":-102,"top":390.0625,"left":-138,"regionLeft":17,"regionRight":343,"text":"1"}
+aflw-match-2017-gf 360 light team-sheet-brl mid: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-2017-gf 360 light team-sheet-brl scrolled max: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-256,"edgeRight":-256,"top":390.0625,"left":-292,"regionLeft":17,"regionRight":343,"text":"1"}
+aflw-match-2017-gf 360 light team-sheet-brl max: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-2017-gf 360 light team-sheet-ade scrolled mid: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-106,"edgeRight":-106,"top":390.0625,"left":-142,"regionLeft":17,"regionRight":343,"text":"13"}
+aflw-match-2017-gf 360 light team-sheet-ade mid: the identity cell is pinned (position sticky) in an overflowing region
+aflw-match-2017-gf 360 light team-sheet-ade scrolled max: the row identity stays visible {"found":true,"wholly":false,"hitInside":false,"sticky":false,"pinRight":-264,"edgeRight":-264,"top":390.0625,"left":-300,"regionLeft":17,"regionRight":343,"text":"13"}
+aflw-match-2017-gf 360 light team-sheet-ade max: the identity cell is pinned (position sticky) in an overflowing region
+  12 passed (35.9m)
+EXIT=1
+2026-12-15T19:37:04Z

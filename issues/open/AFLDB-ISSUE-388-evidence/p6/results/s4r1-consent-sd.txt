@@ -1,0 +1,7 @@
+START 2026-12-15T19:37:04Z consent-sd planned=0 pass=s4r1-p6-sd-consent phase=pw-live-p6 sd --consent-unanswered
+  22 skipped
+  2 passed (10.1s)
+  ✓   7 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:734:9 › site design capture P6 (ISSUE-388) › [p6:stats-desk] consent unanswered: banner placement on /aflw (2.8s)
+  ✓  23 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:734:9 › site design capture P6 (ISSUE-388) › [p6:stats-desk] consent unanswered: banner placement on /aflw (2.9s)
+EXIT=0
+2026-12-15T19:37:15Z

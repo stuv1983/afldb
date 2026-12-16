@@ -1,0 +1,8 @@
+START 2026-12-15T10:28:03Z css1 planned=0 pass=s4b2-e1f-css1 phase=css-bytes
+WARNING: AFLDB_P5_PLANNED_LOADS is unset or 0: this pass is unbudgeted (paced and ledgered, but no +10% refusal)
+css: cand 5 sheet(s) 36635/325551; base 5 sheet(s) 34343/296721; added 2292 transferred, 28830 decoded
+link counts: 193 routes measured, 0 with a different cand/base link count; distinct cand/base counts: 5/5, 0/0
+scripts and chunks: 13 routes with a different script-element or chunk count cand vs base: /seasons/1964 scripts 21/22 chunks 10/10; /seasons/1999 scripts 28/29 chunks 10/10; /coaches/dan-minogue-20 scripts 11/16 chunks 5/5; /coaches/josh-carr-243 scripts 15/11 chunks 5/5; /players/jack-dyer-6244 scripts 21/22 chunks 10/10; /records/after-the-siren scripts 17/19 chunks 9/9; /brownlow/2003 scripts 18/21 chunks 9/9; /brownlow/2026 scripts 18/20 chunks 9/9; /brownlow/1942 scripts 10/9 chunks 5/5; /players/scott-pendlebury-11724 scripts 22/21 chunks 10/10; /players/patrick-voss-10252 scripts 22/21 chunks 10/10; /matches/16726 scripts 20/21 chunks 9/9
+telemetry: logging loads cand 0 base 0; refused 0
+EXIT=0
+2026-12-15T10:28:42Z

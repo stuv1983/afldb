@@ -1,0 +1,1 @@
+COMPARE sd vs base: 18 frames, 630 measures equal (INFO), 0 design-only difference(s) (FINDING), 0 frame(s) without a base frame

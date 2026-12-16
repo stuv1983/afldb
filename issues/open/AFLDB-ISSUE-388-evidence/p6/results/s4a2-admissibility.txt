@@ -1,0 +1,14 @@
+ISSUE-388 P6 S4a final head fd205ce9: admissibility of the carried-forward Classic read (brief 24 task 4; plan section 8 rule 3).
+Fact 1. pw-classic ran once, at part A (cand 3081a45c, host cand-20261214T2148Z, second run 15 Dec ~01:05Z host-local 12:05). It wrote the Classic NR file p6/out/classic-nr.json (top-level `p6` key present).
+        It was NOT re-run (its Classic runs post untagged app_health_events rows: F-S4a-09; census s4a-health-census.txt).
+Fact 2. Copied unchanged to the new cand workspace at the same relative path: /mnt/ssd/afldb-i388-p6-cand-20261215T1000Z/p6/out/classic-nr.json (cp -p, mode 600).
+        sha256 part A  89f7d7dd4a1edd9040f056400ae6058897a2e655301e5361d3d9062e20e011b1
+        sha256 new     89f7d7dd4a1edd9040f056400ae6058897a2e655301e5361d3d9062e20e011b1   EQUAL (9175373 bytes). It is the only file pw-classic wrote that the counted passes read (E5/E6 Classic parity); the other pw-classic outputs
+        (pw-classic-{cand,base} captures and computed-style files) stay in the part A workspace and were read from there by the `styles` comparison.
+Fact 3. Classic did not change between 3081a45c (when the Classic read was taken) and fd205ce9: `git diff --stat 3081a45c..HEAD -- src tests tools` lists 15 files: nine footy-record AFLW page modules (rowKey / data-ds-row encoding only),
+        src/styles/designs/stats-desk.css and club-archive.css (P6-id / ds-p6- scoped pins), three test files under tests/ (capture hook, parity fixtures, site-design.test.ts). No root layout, SiteFrame, shell, nav.ts,
+        frame.css, page.tsx, not-found.tsx or error.tsx file is in the list, so no file a Classic render reads outside the declared CSS bytes (3.6 (1)).
+Fact 4. Measured, at fd205ce9, same window, cand vs base: normalised Classic HTML 57/57 EXACT equal (e1-final-html-compare.txt), route tables identical, layout/error chunks masked-equal, /_not-found chunks masked-equal (v2),
+        classic-font-check clean. The Classic CSS bytes differ by the declared 3.6 (1) only (+2292/+28830; part A +2197/+25894 at 3081a45c; the delta is the SD and CA pins added since).
+Conclusion. The Classic reads in classic-nr.json (taken at 3081a45c) describe Classic at fd205ce9 because Classic output is byte-equal to base at both heads and the only CSS that ships to Classic is inert design CSS (3.6 (1)).
+        The computed-styles measure (`styles`, 1044/1044 equal) is the part A capture at 3081a45c; it is admissible on the same basis but is not a new capture: stated, not claimed as one.

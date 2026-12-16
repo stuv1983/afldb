@@ -1,0 +1,52 @@
+ISSUE-388 P6 E1-early analysis (orchestrator, 15 Dec 2026 AEDT; host times UTC 14 Dec). Plan PLAN-issue388-p6-execution.md rev 39,
+stage E1-early, P6-I-3 (b), E1, E6 (pilot only; E6 frames are taken at S4a).
+
+Builds (DEV host, AFLDB_BUILD_WORKERS=4, one at a time; build.sh):
+  base  1d819a91  /mnt/ssd/afldb-i388-p6-base-20261214T1959Z  BUILD_ID KgjisKL5lSVk5LnQotjCH  design classic (db)
+  cand  0f22d085  /mnt/ssd/afldb-i388-p6-cand-20261214T2012Z  BUILD_ID K_1hoOfwgMNiUVlACDM_V  design classic (db); typecheck rc 0; direct next build refused
+  sd    0f22d085  /mnt/ssd/afldb-i388-p6-sd-20261214T2020Z    BUILD_ID JenM6IjfRVgZxusc8CBg0  stats-desk (env-unready loopback build, S1a stubs)
+  bundle p6-0f22d085.bundle sha256 fee930bb2cfb9d62b0ada76feafe32c202dd110b780619503cda92b74fcb47fd
+
+Classic equality (E1 subset) - PASS
+  route tables: cand vs base IDENTICAL (171 lines); sd vs base IDENTICAL (/about, /privacy stay static after F-S1a-01)   e1-early-route-tables.txt
+  normalised HTML, group p6e1 (11 anonymous baseline routes + 50 P6 instances = 57 paths): self (base vs base) 57/57 equal;
+    cand vs base 57/57 EQUAL, exact, layout:true on every route; redirects equal (3 past-the-end 307s, /beta 307 -> /)   e1-early-html-compare*.txt
+  masked layout/error chunk gate over the build directories (app/**/layout-*.js, app/**/error-*.js): EQUAL (3/3)       e1-early-chunk-gate-cand.json
+    (the Stats Desk stub build against base: also EQUAL; INFO for a design build)
+  CSS: 5 sheets, 34343/296721 bytes both sides; 0 added; link counts equal on 52 routes                                  e1-early-css-bytes.txt
+  INFO: css-bytes counts /clubs/fitzroy script elements 30/29 on two separate fetches while html-compare finds the documents equal:
+    streaming flush segmentation, seen in both directions on the same route throughout P5 (plan section 3 INFO class).
+  Telemetry (window from 2026-12-14T20:27:15Z): ledger 10 logging loads (the baseline /search?q=zzqxv) = DB tagged 10; untagged 0;
+    health events 0; totals nl_search_log 2304, app_health_events 62; grid audience public (unchanged)                    e1-early-close.txt
+
+Error-boundary pilot (P6-I-3 (b)) - boundary renders in every frame; one plan measure not attainable (F-E1e-01, owner item OD-2)
+  Method: single-process servers of base (:3896) and the sd stub build (:3897) started with DATABASE_URL, AFLDB_AUTH_DATABASE_URL and
+  AFLDB_IMPORT_DATABASE_URL overridden in the process environment to a closed loopback port (count 3 of 3 read from /proc/<pid>/environ);
+  /aflw/clubs, /aflw/seasons, /aflw/venues at 1440, 390, 360, light and stored dark; beacon intercepted in the browser (204, nothing sent);
+  tools/fault-pilot.cjs. 18 frames per build.                                                       e1-early-fault-pilot-{base,sd}.{txt,json}
+  Next 16.3.1 behaviour established: HTTP 500; the root error boundary renders inside the root layout (Classic: main#main > div.container > .empty;
+  Stats Desk: main#main > .empty, the direct child, inside .site-design: the plan's boundary form holds); h1 "Something went wrong", both actions,
+  "Reference: <digest>" line; beacon {eventType PAGE_CRASH, route <path>, detail "digest: <digest>"} (no error.message); "Try again" reached by Tab
+  with :focus-visible; no page-level horizontal scroll.
+  SD equals base on every behavioural measure in 18 of 18 frames (status, boundary, h1, actions, digest line, keyboard, click outcome, beacons,
+  theme, console inventory, overflow). Differences are styling only (body background).
+  F-E1e-01 (MED, owner item OD-2): after "Try again" the ONLY request is a second PAGE_CRASH beacon; the page is not re-requested and the boundary
+    is shown again, in base and SD alike. src/app/error.tsx calls reset(), which in Next 16.3 re-renders without re-fetching
+    (node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/error.md:155-157; retry() re-fetches, stable since 16.3.0, :117-121, :331).
+    E6's measure "'Try again' focusable and re-requesting" therefore cannot be met by any design while error.tsx stays byte-identical (CSS-only rule).
+  F-E1e-02 (INFO, equal to base): a stored dark theme is not applied on the error boundary (data-theme absent; light) in base and SD; the same on
+    route-level and unmatched 404s; the static /afldb-design-check-404 keeps dark in both (R10-388-02 class).
+  F-E1e-03 (INFO, equal to base): under the fault the shell nav on /aflw/clubs shows the AFL nav with Clubs current in base and SD (no AFLW nav swap
+    on error frames); console: the 500 resource line, Minified React error #441, "[render] page failed <digest>" (x2 after the click), in both.
+
+Not-found check (plan section 1, R22-388-26) - PASS
+  Normal servers sd (:3893) and base (:3892); /aflw/clubs|seasons|matches|players/<absent>, /aflw/zz-not-a-page, /afldb-design-check-404 at 1440 and
+  390, light and stored dark: 24 frames each; status 404 everywhere; Stats Desk main#main > .empty inside .site-design in 24/24; sd equals base on
+  status, placement, h1, theme, console (only the 404 resource line; no hydration error observed this run on /aflw/zz-not-a-page), overflow.
+                                                                                                  e1-early-notfound-{base,sd}.json, e1-early-notfound-check.txt
+Frames (gitignored): reports/ui-evidence/2026-12-15-issue388-p6-e1early/ (120 PNG); viewed directly: sd and base 360 dark error frames, sd 390 dark 404.
+
+Kit fixes made during E1-early (evidence tooling, not app code): lib-telemetry.cjs reads <workspace>/p6/build-record.json (was p5); css-bytes.cjs
+comment; routes.cjs /beta expects 307 -> / under the kit's beta cookie (src/app/beta/page.tsx:23) and its self-test finds instances.json in the flat
+host layout; fault-pilot.cjs selects the boundary anywhere under main#main and records the direct-child form separately.
+Verdict: E1-early PASS (no Classic difference); pilot boundary rendering PASS in base and the stub design; F-E1e-01 to the owner before S2 (OD-2).

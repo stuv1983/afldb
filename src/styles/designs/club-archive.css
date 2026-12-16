@@ -2810,3 +2810,382 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     letter-spacing: -0.02em;
   }
 }
+
+/* ==========================================================================
+   P6 pages (AFLDB-ISSUE-388): the ten AFLW pages, about and privacy, and the two boundary pages.
+   Every rule below is page-scoped to a P6 `data-ds-page` id, uses a `ds-p6-` class, or is the boundary form
+   `.ds-main > .empty` (the not-found and error pages are restyled by CSS only: their files stay byte-identical).
+   ========================================================================== */
+
+/* The AFLW series tab: every AFLW page opens with its kicker set as an inked catalogue tab, so the women's competition
+   reads as a separate series filed beside the AFL record, not as a section of it. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="aflw-home"], [data-ds-page="aflw-clubs"], [data-ds-page="aflw-club"], [data-ds-page="aflw-match-search"], [data-ds-page="aflw-match"], [data-ds-page="aflw-players"], [data-ds-page="aflw-player"], [data-ds-page="aflw-seasons"], [data-ds-page="aflw-season"], [data-ds-page="aflw-venues"]) .ds-ca-head .ds-ca-kicker {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.2rem 0.65rem;
+  color: var(--bg);
+  background: var(--ds-ca-rule);
+}
+
+/* Above the phone breakpoint the long text columns wrap, so a wide text table fits its region (as the P5 pages). */
+@media (min-width: 761px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="aflw-clubs"], [data-ds-page="aflw-club"], [data-ds-page="aflw-match-search"], [data-ds-page="aflw-match"], [data-ds-page="aflw-players"], [data-ds-page="aflw-player"], [data-ds-page="aflw-seasons"], [data-ds-page="aflw-season"], [data-ds-page="aflw-venues"]) .ds-table td:is([data-ds-col="player"], [data-ds-col="clubs"], [data-ds-col="club"], [data-ds-col="opponent"], [data-ds-col="home"], [data-ds-col="away"], [data-ds-col="venue"], [data-ds-col="premier"]) {
+    white-space: normal;
+  }
+}
+
+/* A figure that is a score, a percentage or a record stays on one line where it fits (V-CA-03), and a ladder's premiership
+   points read heavier than its other counts, as Classic's `strong` does. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="aflw-season"] .ds-table td[data-ds-col="pts"] {
+  font-weight: 700;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] [data-ds-page="aflw-season"] .ds-table td[data-ds-col="club"] strong {
+  margin-left: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* A player's result in a match log: the outcome word in small capitals, the scoreline quiet beside it. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-outcome {
+  font-weight: 700;
+  font-variant: all-small-caps;
+  letter-spacing: 0.06em;
+}
+
+/* The match page's result strip: the two scores set large in the serif, the margin beside them, each under its label. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-scoreboard {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 1rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-scoreboard .ds-ca-figure dd {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem);
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-scoreboard {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* "Sort by": the player register's row of links, the current one inked. Each link is a 44px target. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-sort {
+  margin: 0 0 1rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-sort-label {
+  margin-right: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-sort-link {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font-size: 15px;
+  color: var(--text);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] a.ds-p6-sort-link:hover {
+  background: var(--bg-hover);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-sort-link[aria-current="true"] {
+  color: var(--bg);
+  background: var(--ds-ca-rule);
+  border-color: var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-sort-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* "Record of the week": each leader a name and a figure over a ruled scale, the fill drawn to the leader's share of the top
+   value. The scale is marked at the quarters. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-meters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-meter {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.4rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-meter-head a {
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-meter-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-meter-track {
+  display: block;
+  box-sizing: border-box;
+  height: 10px;
+  border: 1px solid var(--ds-ca-rule);
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), var(--border) calc(25% - 1px), var(--border) 25%);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--ds-ca-rule);
+}
+
+/* About and privacy: a reading measure for the prose, and links that break rather than widen a phone. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-prose {
+  max-width: 42rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-prose p,
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-prose li {
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-prose p {
+  margin: 0 0 0.9rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* The privacy cookie table scrolls inside its own region (never the page); its prose cells wrap at a readable width. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies {
+  min-width: 36rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies td {
+  vertical-align: top;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies td.ds-p6-wrap {
+  min-width: 12rem;
+  white-space: normal;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies td:first-child {
+  white-space: nowrap;
+}
+
+/* F-S4a-03 (counted re-run, 15 Dec 2026; orchestrator ruling F-S4a): the cookie table pinned nothing, so at 360 and 390 the
+   cookie's name scrolled out of the region while its description was read. Its first cell (a `td`, so the `th[scope="row"]`
+   pin below does not reach it) and the head corner are pinned at every width with the proven FIX-3b treatment: `--bg-raised`
+   (the region's own opaque surface, light and dark; the table has no row striping or hover), the edge drawn inside the cell as
+   `box-shadow: inset -1px 0 0 var(--text-faint)` (a border does not paint under `border-collapse: collapse`), `left: 0` and
+   `z-index: 1` over the scrolling cells. The region keeps its `position: relative` and `overflow-x: auto`. The table is
+   36rem (576px) wide, so the region can only overflow below roughly 610px of viewport; there (760px and narrower) the pinned
+   cell takes 9rem (144px) and wraps, so its text never widens the pin: window at 360 = 326 - 144 = 182px, never under 120px.
+   Wider than that the cell keeps its own width. The prose cells keep wrapping (`ds-p6-wrap`). VISUAL: UNVERIFIED. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies tbody tr > :first-child,
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies thead tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-raised);
+  box-shadow: inset -1px 0 0 var(--text-faint);
+}
+
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies tbody tr > :first-child,
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-p6-cookies thead tr > :first-child {
+    box-sizing: border-box;
+    width: 9rem;
+    min-width: 9rem;
+    max-width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The AFLW front page's field: Chromium keeps the hidden clear button in layout while a search field is empty, so the
+   placeholder had 16px less room than the content box (F-M7-01, as /search). Out of layout only while the placeholder
+   shows; a rule of its own, as an unknown pseudo-element would drop a whole selector list. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="aflw-home"] .ds-ca-enquiry form input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* V-CA-05 (b), as on the P3 to P5 pages: below 900px a P6 table keeps its row-header column in view while the scroll region
+   moves, so a scrolled frame always names its player, club, date or measure. The pinned edge is drawn INSIDE the cell (FIX-3b).
+   The pinned cell wraps at 9rem (144px), so at 360px the scrolling window beside it is 326 - 144 = 182px, never under 120px. */
+@media (max-width: 899.98px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="aflw-clubs"], [data-ds-page="aflw-club"], [data-ds-page="aflw-match-search"], [data-ds-page="aflw-match"], [data-ds-page="aflw-players"], [data-ds-page="aflw-player"], [data-ds-page="aflw-seasons"], [data-ds-page="aflw-season"], [data-ds-page="aflw-venues"]) .ds-table-scroll {
+    isolation: isolate;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="aflw-clubs"], [data-ds-page="aflw-club"], [data-ds-page="aflw-match-search"], [data-ds-page="aflw-match"], [data-ds-page="aflw-players"], [data-ds-page="aflw-player"], [data-ds-page="aflw-seasons"], [data-ds-page="aflw-season"], [data-ds-page="aflw-venues"]) .ds-table tbody th[scope="row"],
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] :is([data-ds-page="aflw-clubs"], [data-ds-page="aflw-club"], [data-ds-page="aflw-match-search"], [data-ds-page="aflw-match"], [data-ds-page="aflw-players"], [data-ds-page="aflw-player"], [data-ds-page="aflw-seasons"], [data-ds-page="aflw-season"], [data-ds-page="aflw-venues"]) .ds-table:has(tbody th[scope="row"]:nth-child(1)) thead th:nth-child(1) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 9rem;
+    min-width: 9rem;
+    max-width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    background: var(--bg-raised);
+    box-shadow: inset -1px 0 0 var(--text-faint);
+  }
+}
+
+/* The AFLW front page's search on a phone (F-M7-01, as /search): up to 680px the button drops to its own row and the field
+   takes the whole row; at 549px and narrower the card sits flush with the viewport and the placeholder is 12px with
+   `letter-spacing: -0.02em` on the placeholder only (the longest configured example, 'Try "Daisy Pearce", "Erin Phillips",
+   "Monique Conti"...', is about 317px at that setting against 329px of content at 360px). The field's own 17px type,
+   its 48px height, the colours and every rotating example are untouched. */
+@media (max-width: 680px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="aflw-home"] .ds-ca-enquiry {
+    padding: 0.75rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="aflw-home"] .ds-ca-enquiry form {
+    flex-wrap: wrap;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="aflw-home"] .ds-ca-enquiry form input[type="search"] {
+    flex: 1 1 100%;
+    padding: 0 0.5rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="aflw-home"] .ds-ca-enquiry form button[type="submit"] {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 549px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="aflw-home"] .ds-ca-enquiry {
+    padding-inline: 6px;
+    margin-inline: -16px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="aflw-home"] .ds-ca-enquiry form input[type="search"] {
+    padding-inline: 6px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="aflw-home"] .ds-p6-search form input[type="search"]::placeholder {
+    font-size: 12px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* The boundary pages (not-found and error), restyled by CSS only: a catalogue plate, a raised card under an ink rule, the
+   heading in the serif, the one primary action inked and the second quiet, the error digest in mono. The primary button's
+   `display`, `pointer-events`, `visibility` and `order` are left to the browser, and every action keeps a visible focus ring. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main > .empty {
+  box-sizing: border-box;
+  max-width: 34rem;
+  margin: 2.5rem auto;
+  padding: 1.75rem 1.5rem 1.5rem;
+  text-align: left;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--ds-ca-rule);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main > .empty h1 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main > .empty p {
+  margin: 0 0 1rem;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main > .empty .empty-actions {
+  margin: 1.25rem 0 0;
+  line-height: 2.6;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main > .empty .empty-actions .btn {
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0 0.5rem 0 0;
+  padding: 0.65rem 1.1rem;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--bg);
+  text-decoration: none;
+  background: var(--ds-ca-rule);
+  border: 1px solid var(--ds-ca-rule);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main > .empty .empty-actions .btn-secondary {
+  color: var(--text);
+  background: transparent;
+  border-color: var(--border-strong);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main > .empty .empty-actions .btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main > .empty .empty-actions .btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-main > .empty .empty-reference.mono {
+  margin: 1.25rem 0 0;
+  padding-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  border-top: 1px dashed var(--border-strong);
+}

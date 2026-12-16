@@ -1,0 +1,17 @@
+sd-360-light-_aflw_venues: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+sd-360-dark-_aflw_venues: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+sd-390-light-_aflw_venues: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+sd-390-dark-_aflw_venues: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 1 focus true/true console 3 pageErrors 0
+  click: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  enter: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+  space: requests 1 [POST /api/health-event] documentRerequested false navigations 0 beaconsAdded 1 boundaryAgain true focus body "(self.__next_f=self.__next_f||" boundary false tryAgain false visible false body true
+FAULT-PILOT sd: 4 frames, 0 check failure(s)

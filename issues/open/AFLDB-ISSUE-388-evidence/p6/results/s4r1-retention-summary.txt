@@ -1,0 +1,72 @@
+S4v R1 retention proof (brief 76 step 4): decoded-pixel compare of every new Stats Desk counted PNG (15662e59, host cand-20261215T1830Z) against the same name in the final-head counted run (fd205ce9, host cand-20261215T1000Z).
+new frames 1452; final-head frames 1488; EQUAL 1172; DIFFERENT 280; in final-head only (no new frame) 36; in new only 0
+control/* frames: ALL EQUAL (no control frame differs)
+classes: {"NOISE":24,"RANDOM-BLOCK":22,"IN-REACH":234}
+--- differing frames grouped by route (count; class; kinds)
+aflw-club-mel                        1  NOISE  {"pixels":1}
+aflw-clubs-empty                     1  NOISE  {"pixels":1}
+aflw-clubs-filtered                  1  NOISE  {"pixels":1}
+aflw-home                           22  RANDOM-BLOCK  {"pixels":22}
+aflw-match-2017-gf                  34  IN-REACH  {"pixels":20,"size":14}
+aflw-match-negative-post-2021       32  IN-REACH  {"pixels":10,"size":22}
+aflw-match-negative-scorers         30  IN-REACH  {"pixels":16,"size":14}
+aflw-match-post-2021                32  IN-REACH  {"pixels":32}
+aflw-player-404                      1  NOISE  {"pixels":1}
+aflw-player-encoded-slug             2  NOISE  {"pixels":2}
+aflw-player-long-career              1  NOISE  {"pixels":1}
+aflw-player-matches-page-2           1  NOISE  {"pixels":1}
+aflw-player-shared-name              2  NOISE  {"pixels":2}
+aflw-players                        30  IN-REACH  {"pixels":30}
+aflw-players-error                  30  IN-REACH  {"pixels":30}
+aflw-players-filtered               38  IN-REACH  {"size":38}
+aflw-season-2017                     4  NOISE  {"pixels":4}
+aflw-season-2020                     1  NOISE  {"pixels":1}
+aflw-season-2025-filtered            1  NOISE  {"pixels":1}
+aflw-season-2026                     2  NOISE  {"pixels":2}
+aflw-seasons                         1  NOISE  {"pixels":1}
+aflw-seasons-error                   2  NOISE  {"pixels":2}
+aflw-venues                          8  IN-REACH  {"size":8}
+aflw-venues-empty                    2  NOISE  {"pixels":2}
+privacy                              1  NOISE  {"pixels":1}
+--- final-head frames with NO new frame (36): 32 aflw-match team-sheet -mid/-max frames at 760 (team sheets no longer overflow at 760) and 4 aflw-venues 390 venues-mid/-max frames (the venues table no longer overflows at 390): both are the intended effect of the two fixes
+  aflw-match-2017-gf__760x1112__dark__team-sheet-ade-max.png
+  aflw-match-2017-gf__760x1112__dark__team-sheet-ade-mid.png
+  aflw-match-2017-gf__760x1112__dark__team-sheet-brl-max.png
+  aflw-match-2017-gf__760x1112__dark__team-sheet-brl-mid.png
+  aflw-match-2017-gf__760x1112__light__team-sheet-ade-max.png
+  aflw-match-2017-gf__760x1112__light__team-sheet-ade-mid.png
+  aflw-match-2017-gf__760x1112__light__team-sheet-brl-max.png
+  aflw-match-2017-gf__760x1112__light__team-sheet-brl-mid.png
+  aflw-match-negative-post-2021__760x1112__dark__team-sheet-gee-max.png
+  aflw-match-negative-post-2021__760x1112__dark__team-sheet-gee-mid.png
+  aflw-match-negative-post-2021__760x1112__dark__team-sheet-ric-max.png
+  aflw-match-negative-post-2021__760x1112__dark__team-sheet-ric-mid.png
+  aflw-match-negative-post-2021__760x1112__light__team-sheet-gee-max.png
+  aflw-match-negative-post-2021__760x1112__light__team-sheet-gee-mid.png
+  aflw-match-negative-post-2021__760x1112__light__team-sheet-ric-max.png
+  aflw-match-negative-post-2021__760x1112__light__team-sheet-ric-mid.png
+  aflw-match-negative-scorers__760x1112__dark__team-sheet-col-max.png
+  aflw-match-negative-scorers__760x1112__dark__team-sheet-col-mid.png
+  aflw-match-negative-scorers__760x1112__dark__team-sheet-gws-max.png
+  aflw-match-negative-scorers__760x1112__dark__team-sheet-gws-mid.png
+  aflw-match-negative-scorers__760x1112__light__team-sheet-col-max.png
+  aflw-match-negative-scorers__760x1112__light__team-sheet-col-mid.png
+  aflw-match-negative-scorers__760x1112__light__team-sheet-gws-max.png
+  aflw-match-negative-scorers__760x1112__light__team-sheet-gws-mid.png
+  aflw-match-post-2021__760x1112__dark__team-sheet-brl-max.png
+  aflw-match-post-2021__760x1112__dark__team-sheet-brl-mid.png
+  aflw-match-post-2021__760x1112__dark__team-sheet-kan-max.png
+  aflw-match-post-2021__760x1112__dark__team-sheet-kan-mid.png
+  aflw-match-post-2021__760x1112__light__team-sheet-brl-max.png
+  aflw-match-post-2021__760x1112__light__team-sheet-brl-mid.png
+  aflw-match-post-2021__760x1112__light__team-sheet-kan-max.png
+  aflw-match-post-2021__760x1112__light__team-sheet-kan-mid.png
+  aflw-venues__390x844__dark__venues-max.png
+  aflw-venues__390x844__dark__venues-mid.png
+  aflw-venues__390x844__light__venues-max.png
+  aflw-venues__390x844__light__venues-mid.png
+--- classification of the 280 differing frames
+IN-REACH (234): aflw-match* 128, aflw-players* 98, aflw-venues* 8 (the three page ids the R1 selectors name; sizes/pixels differ as the fixes intend: 9rem player pin on team sheets, wrapped Seasons/Span cells, taller venues rows at 360/390).
+RANDOM-BLOCK (22): every aflw-home frame that differs. The differing box is the "meeting drawn at random from the N seasons" block (src/app/aflw/page.tsx:133): bbox y 571..1193 only, content different every capture (Hawthorn v Narrm 23-17 vs 11-70). The same block differs between the part A run (3081a45c) and the final-head run (fd205ce9), so it is not caused by this change. aflw-home is not a selector target.
+NOISE (24): frames outside the reach whose differing pixels number 4 to 14, every one with a maximum channel delta of 1 (10 frames) or 2 (14 frames), at the rounded corners of the element screenshot (region frames: aflw-club-mel, aflw-clubs-filtered, aflw-player*, aflw-season*, aflw-seasons*, privacy) or at one 2-row glyph strip of the header at 834/761 (aflw-clubs-empty 834 dark, aflw-player-404 834 light, aflw-venues-empty 761 light and 834 dark: 11 px, delta 1). None of these page ids is in the changed selectors. This is sub-perceptual anti-aliasing noise; it is NOT proven by a same-source re-capture (none was taken), only by selector scope and the size of the delta. Recorded as F-S4v-r1-03 (LOW).
+Control frames: 9 of 9 equal. Equal frames overall: 1172 of 1452.

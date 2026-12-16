@@ -1,0 +1,10 @@
+START 2026-12-15T17:21:45Z ctl-pw-ca planned=4 pass=ctl-pw-ca phase=pw-live-p6 ca
+
+Running 2 tests using 1 worker
+
+  ✓  1 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:721:9 › site design capture P6 (ISSUE-388) › [p6:club-archive] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (9.8s)
+  ✓  2 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:721:9 › site design capture P6 (ISSUE-388) › [p6:club-archive] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (16.5s)
+
+  2 passed (29.3s)
+EXIT=0
+2026-12-15T17:22:16Z

@@ -21,22 +21,23 @@ import type { SiteDesign } from '@/lib/site-design-names';
  * in all three designs (the two compare pages as the shared view in a design wrapper, P3 review 3.5); readiness is
  * unchanged (no design is ready). P5 (AFLDB-ISSUE-388, P5-I-2, R11-388-14): `/advanced-search` is listed for all three
  * designs as a redirect-only route (it only `permanentRedirect`s to `/players`, has no body and no page branch); the
- * eight rendered P5 routes join the manifest as each design lands.
+ * eight rendered P5 routes join the manifest as each design lands. P6 (AFLDB-ISSUE-388): `/aflw` and its nine children,
+ * `/about` and `/privacy` in all three designs (not-found and error are CSS-only boundaries, not routes here).
  */
 export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]>> = {
   '/': ['footy-record', 'stats-desk', 'club-archive'],
-  '/about': [],
+  '/about': ['footy-record', 'stats-desk', 'club-archive'],
   '/advanced-search': ['footy-record', 'stats-desk', 'club-archive'],
-  '/aflw': [],
-  '/aflw/clubs': [],
-  '/aflw/clubs/[code]': [],
-  '/aflw/match-search': [],
-  '/aflw/matches/[key]': [],
-  '/aflw/players': [],
-  '/aflw/players/[slug]': [],
-  '/aflw/seasons': [],
-  '/aflw/seasons/[key]': [],
-  '/aflw/venues': [],
+  '/aflw': ['footy-record', 'stats-desk', 'club-archive'],
+  '/aflw/clubs': ['footy-record', 'stats-desk', 'club-archive'],
+  '/aflw/clubs/[code]': ['footy-record', 'stats-desk', 'club-archive'],
+  '/aflw/match-search': ['footy-record', 'stats-desk', 'club-archive'],
+  '/aflw/matches/[key]': ['footy-record', 'stats-desk', 'club-archive'],
+  '/aflw/players': ['footy-record', 'stats-desk', 'club-archive'],
+  '/aflw/players/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
+  '/aflw/seasons': ['footy-record', 'stats-desk', 'club-archive'],
+  '/aflw/seasons/[key]': ['footy-record', 'stats-desk', 'club-archive'],
+  '/aflw/venues': ['footy-record', 'stats-desk', 'club-archive'],
   '/awards': ['footy-record', 'stats-desk', 'club-archive'],
   '/awards/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
   '/awards/[slug]/[season]': ['footy-record', 'stats-desk', 'club-archive'],
@@ -59,7 +60,7 @@ export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]
   '/players/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
   '/players/[slug]/matches': ['footy-record', 'stats-desk', 'club-archive'],
   '/players/compare': ['footy-record', 'stats-desk', 'club-archive'],
-  '/privacy': [],
+  '/privacy': ['footy-record', 'stats-desk', 'club-archive'],
   '/records': ['footy-record', 'stats-desk', 'club-archive'],
   '/records/[category]': ['footy-record', 'stats-desk', 'club-archive'],
   '/records/after-the-siren': ['footy-record', 'stats-desk', 'club-archive'],

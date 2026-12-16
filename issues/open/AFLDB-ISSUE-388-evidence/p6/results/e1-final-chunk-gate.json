@@ -1,0 +1,77 @@
+{
+  "gate": "masked module bodies (E1-early F-001)",
+  "equal": true,
+  "problems": [],
+  "layoutBytesInfo": {
+    "cand": [
+      {
+        "name": "/admin/layout.js",
+        "file": "layout-fe3eefa97730cce7.js",
+        "bytes": 3356,
+        "sha256": "7bfbffde0059a81e2ed63702618b1b92bfc36d220312ca6fa1abab23cf588138"
+      },
+      {
+        "name": "/error.js",
+        "file": "error-6a19a0a68b75260b.js",
+        "bytes": 1320,
+        "sha256": "ef4c8b9b50c7a8a47687ba299974d5f50090a9f00e26cfd70f835b9c9a0c57dd"
+      },
+      {
+        "name": "/layout.js",
+        "file": "layout-e05d55ef4f5b0af0.js",
+        "bytes": 34689,
+        "sha256": "bd86bb19a9da8f53277c2538b744e9cc3393f4258d7f5d24698a6e35183382a5"
+      }
+    ],
+    "base": [
+      {
+        "name": "/admin/layout.js",
+        "file": "layout-30d4b498042f3c1f.js",
+        "bytes": 3356,
+        "sha256": "466fbb0a6b884dd3fb3caf25c4a7d93cd0b182735238199f16e0b77fa75d1932"
+      },
+      {
+        "name": "/error.js",
+        "file": "error-9b131df37264b128.js",
+        "bytes": 1320,
+        "sha256": "eb288508e10deec9f35bf39a82b3d5716b85c71236e17450301de4d8416aabdf"
+      },
+      {
+        "name": "/layout.js",
+        "file": "layout-1a467edda3120741.js",
+        "bytes": 34687,
+        "sha256": "82c4a76d1291be5ae4834b95789bc6d6a2f6e517ed380292f85e504eea1c463c"
+      }
+    ]
+  },
+  "minifierNaming": [],
+  "chunks": [
+    {
+      "name": "/admin/layout.js",
+      "modulesCand": 6,
+      "modulesBase": 6,
+      "maskedSha256Cand": "b3d8bc740f902de5cd785b2e43ff0af9cb6a2492dfe6cc247875edaea9e37d9a",
+      "maskedSha256Base": "b3d8bc740f902de5cd785b2e43ff0af9cb6a2492dfe6cc247875edaea9e37d9a",
+      "minifierNaming": false,
+      "namingModules": []
+    },
+    {
+      "name": "/error.js",
+      "modulesCand": 4,
+      "modulesBase": 4,
+      "maskedSha256Cand": "aece6e22f1ddf2511f56a521bd21af9238421991399901d60969a77f1755808b",
+      "maskedSha256Base": "aece6e22f1ddf2511f56a521bd21af9238421991399901d60969a77f1755808b",
+      "minifierNaming": false,
+      "namingModules": []
+    },
+    {
+      "name": "/layout.js",
+      "modulesCand": 53,
+      "modulesBase": 53,
+      "maskedSha256Cand": "ac859d988457def582ada1a34dab238c0cb48e390e32f859625ef5bae5938ac0",
+      "maskedSha256Base": "ac859d988457def582ada1a34dab238c0cb48e390e32f859625ef5bae5938ac0",
+      "minifierNaming": false,
+      "namingModules": []
+    }
+  ]
+}

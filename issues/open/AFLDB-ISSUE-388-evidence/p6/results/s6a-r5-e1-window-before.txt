@@ -1,0 +1,11 @@
+START 2026-12-16T05:31:00Z before-count planned=0 pass=- phase=search-count
+{"at":"2026-12-16T05:31:00.745Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":1774,"totalLog":4068,"totalHealth":68,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+EXIT=0
+2026-12-16T05:31:00Z
+START 2026-12-16T05:31:00Z before-ledger planned=0 pass=- phase=ledger
+{"ports":{},"total":{"logging":0,"loggingAnswered":0,"loggingUnanswered":0,"autocomplete":0,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0}}
+EXIT=0
+2026-12-16T05:31:00Z
+candVsBase: 1044/1044 equal
+bannerVsNoBanner: 0/0 equal
+counts: {"baseline":78,"cand":1044,"base":1044,"candBanner":0}

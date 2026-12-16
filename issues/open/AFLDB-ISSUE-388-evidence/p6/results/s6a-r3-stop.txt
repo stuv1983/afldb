@@ -1,0 +1,8 @@
+START 2026-12-16T00:27:42Z stop3 planned=0 pass=- phase=stop
+stopped group 3234904 (/mnt/ssd/afldb-i388-p6-cand-20261215T2200Z/repo/.next/standalone)
+listener after: 
+stopped group 3235004 (/mnt/ssd/afldb-i388-p6-base-20261214T1959Z/repo/.next/standalone)
+listener after: 
+listener after: 
+EXIT=0
+2026-12-16T00:27:54Z

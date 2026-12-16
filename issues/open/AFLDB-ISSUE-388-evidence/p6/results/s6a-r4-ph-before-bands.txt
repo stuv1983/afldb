@@ -1,0 +1,4 @@
+before__footy-record___aflw__1440__light.png y658-668 x369-407 n224 | y1143-1462 x162-688 n11459
+before__footy-record___aflw__360__dark.png y649-656 x150-199 n238 | y1327-1646 x16-344 n11561
+before__footy-record___aflw__834__light.png y616-626 x232-270 n224 | y1068-1387 x25-809 n11475
+before__footy-record___aflw__390__light.png y608-615 x150-199 n237 | y1287-1606 x16-374 n11459

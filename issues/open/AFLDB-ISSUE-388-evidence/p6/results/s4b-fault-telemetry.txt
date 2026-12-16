@@ -1,0 +1,30 @@
+== before-count
+START 2026-12-15T16:22:40Z before-count planned=0 pass=- phase=search-count
+{"at":"2026-12-15T16:22:40.224Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":1069,"totalLog":3363,"totalHealth":68,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+EXIT=0
+2026-12-15T16:22:40Z
+== before-ledger
+START 2026-12-15T16:22:40Z before-ledger planned=0 pass=- phase=ledger
+{"ports":{"3891":{"logging":45,"loggingAnswered":45,"loggingUnanswered":0,"autocomplete":50,"rscPrefetch":13,"rscPrefetchAnswered":3,"rscPrefetchUnanswered":10,"byBuild":{"cand":1,"afldb-i388-p6-cand-20261215T1000Z":44},"byTool":{"html-compare":1,"classic-font-check":44}},"3892":{"logging":45,"loggingAnswered":45,"loggingUnanswered":0,"autocomplete":50,"rscPrefetch":14,"rscPrefetchAnswered":3,"rscPrefetchUnanswered":11,"byBuild":{"base":1,"afldb-i388-p6-base-20261214T1959Z":44},"byTool":{"html-compare":1,"classic-font-check":44}},"3893":{"logging":141,"loggingAnswered":141,"loggingUnanswered":0,"autocomplete":177,"rscPrefetch":28,"rscPrefetchAnswered":13,"rscPrefetchUnanswered":15,"byBuild":{"footy-record":141},"byTool":{"capture-p6":3,"capture-p5":138}},"3894":{"logging":141,"loggingAnswered":141,"loggingUnanswered":0,"autocomplete":177,"rscPrefetch":28,"rscPrefetchAnswered":13,"rscPrefetchUnanswered":15,"byBuild":{"stats-desk":141},"byTool":{"capture-p6":3,"capture-p5":138}},"3895":{"logging":141,"loggingAnswered":141,"loggingUnanswered":0,"autocomplete":177,"rscPrefetch":28,"rscPrefetchAnswered":15,"rscPrefetchUnanswered":13,"byBuild":{"club-archive":141},"byTool":{"capture-p6":3,"capture-p5":138}}},"total":{"logging":513,"loggingAnswered":513,"loggingUnanswered":0,"autocomplete":631,"rscPrefetch":111,"rscPrefetchAnswered":47,"rscPrefetchUnanswered":64}}
+EXIT=0
+2026-12-15T16:22:40Z
+== precheck-count
+START 2026-12-15T16:37:05Z precheck-count planned=0 pass=- phase=search-count
+{"at":"2026-12-15T16:37:05.642Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":1069,"totalLog":3363,"totalHealth":68,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+EXIT=0
+2026-12-15T16:37:05Z
+== after-count
+START 2026-12-15T17:22:55Z after-count planned=0 pass=- phase=search-count
+{"at":"2026-12-15T17:22:55.420Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":1078,"totalLog":3372,"totalHealth":68,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+EXIT=0
+2026-12-15T17:22:55Z
+== after-count-since
+START 2026-12-15T17:22:55Z after-count-since planned=0 pass=- phase=search-count --since 2026-12-15T16:22:40Z
+{"at":"2026-12-15T17:22:55.571Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":1078,"totalLog":3372,"totalHealth":68,"since":"2026-12-15T16:22:40Z","taggedSince":9,"untaggedSince":{"total":0,"nullTag":0,"otherTag":0},"healthSince":0,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true},"reconcile":{"ledgerLogging":9,"ledgerAnswered":9,"ledgerUnanswered":0,"ledgerAutocomplete":9,"rscPrefetch":0,"rscPrefetchAnswered":0,"rscPrefetchUnanswered":0,"db":9,"verdict":"equal","stop":false}}
+EXIT=0
+2026-12-15T17:22:55Z
+== after-ledger
+START 2026-12-15T17:22:55Z after-ledger planned=0 pass=- phase=ledger
+{"ports":{"3891":{"logging":45,"loggingAnswered":45,"loggingUnanswered":0,"autocomplete":50,"rscPrefetch":13,"rscPrefetchAnswered":3,"rscPrefetchUnanswered":10,"byBuild":{"cand":1,"afldb-i388-p6-cand-20261215T1000Z":44},"byTool":{"html-compare":1,"classic-font-check":44}},"3892":{"logging":45,"loggingAnswered":45,"loggingUnanswered":0,"autocomplete":50,"rscPrefetch":14,"rscPrefetchAnswered":3,"rscPrefetchUnanswered":11,"byBuild":{"base":1,"afldb-i388-p6-base-20261214T1959Z":44},"byTool":{"html-compare":1,"classic-font-check":44}},"3893":{"logging":144,"loggingAnswered":144,"loggingUnanswered":0,"autocomplete":180,"rscPrefetch":28,"rscPrefetchAnswered":13,"rscPrefetchUnanswered":15,"byBuild":{"footy-record":144},"byTool":{"capture-p6":6,"capture-p5":138}},"3894":{"logging":144,"loggingAnswered":144,"loggingUnanswered":0,"autocomplete":180,"rscPrefetch":28,"rscPrefetchAnswered":13,"rscPrefetchUnanswered":15,"byBuild":{"stats-desk":144},"byTool":{"capture-p6":6,"capture-p5":138}},"3895":{"logging":144,"loggingAnswered":144,"loggingUnanswered":0,"autocomplete":180,"rscPrefetch":28,"rscPrefetchAnswered":15,"rscPrefetchUnanswered":13,"byBuild":{"club-archive":144},"byTool":{"capture-p6":6,"capture-p5":138}}},"total":{"logging":522,"loggingAnswered":522,"loggingUnanswered":0,"autocomplete":640,"rscPrefetch":111,"rscPrefetchAnswered":47,"rscPrefetchUnanswered":64}}
+EXIT=0
+2026-12-15T17:22:55Z

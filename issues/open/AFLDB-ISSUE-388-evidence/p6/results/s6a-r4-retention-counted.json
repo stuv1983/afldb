@@ -1,0 +1,316 @@
+{
+ "oldDir": "/mnt/ssd/afldb-i388-p6-cand-20261215T2200Z/p6/out/pw-live-p6-fr/images",
+ "newDir": "/mnt/ssd/afldb-i388-p6-cand-20261216T0210Z/p6/out/pw-live-p6-fr/images",
+ "newCount": 1611,
+ "oldCount": 1611,
+ "equal": 1588,
+ "different": [
+  {
+   "rel": "p6/footy-record/aflw-home__1440x900__dark.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 11622,
+   "bbox": [
+    162,
+    1073,
+    688,
+    1459
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__1440x900__light.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 11532,
+   "bbox": [
+    162,
+    1073,
+    688,
+    1459
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__1440x900__light__listbox-open-keyboard.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 11532,
+   "bbox": [
+    162,
+    1073,
+    688,
+    1459
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__1440x900__system-dark.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 11646,
+   "bbox": [
+    162,
+    667,
+    688,
+    1459
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__1440x900__system-light.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 11556,
+   "bbox": [
+    162,
+    667,
+    688,
+    1459
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__1440x900__toggled-dark.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 11622,
+   "bbox": [
+    162,
+    1073,
+    688,
+    1459
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__360x780__dark.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "360x3826",
+   "diffPixels": 9989,
+   "bbox": [
+    16,
+    1951,
+    344,
+    2270
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__360x780__light.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "360x3826",
+   "diffPixels": 9903,
+   "bbox": [
+    16,
+    1951,
+    344,
+    2270
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__360x780__light__nav-open-menu.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "360x3826",
+   "diffPixels": 9989,
+   "bbox": [
+    16,
+    1951,
+    344,
+    2270
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__390x844__dark.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "390x3693",
+   "diffPixels": 9989,
+   "bbox": [
+    16,
+    1910,
+    374,
+    2229
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__390x844__light.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "390x3693",
+   "diffPixels": 9903,
+   "bbox": [
+    16,
+    1910,
+    374,
+    2229
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__390x844__light__listbox-open-keyboard.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "390x3069",
+   "diffPixels": 11459,
+   "bbox": [
+    16,
+    1287,
+    374,
+    1606
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__390x844__light__nav-open-menu.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "390x3693",
+   "diffPixels": 9989,
+   "bbox": [
+    16,
+    1910,
+    374,
+    2229
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__390x844__system-dark.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "390x3069",
+   "diffPixels": 11611,
+   "bbox": [
+    16,
+    610,
+    374,
+    1606
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__390x844__system-light.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "390x3069",
+   "diffPixels": 11493,
+   "bbox": [
+    16,
+    610,
+    374,
+    1606
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__390x844__toggled-dark.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "390x3069",
+   "diffPixels": 11561,
+   "bbox": [
+    16,
+    1287,
+    374,
+    1606
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__760x1112__dark.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "760x3285",
+   "diffPixels": 10001,
+   "bbox": [
+    23,
+    1633,
+    737,
+    1952
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__760x1112__light.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "760x3285",
+   "diffPixels": 11544,
+   "bbox": [
+    23,
+    1564,
+    737,
+    1949
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__760x1112__light__nav-open-menu.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "760x3285",
+   "diffPixels": 10001,
+   "bbox": [
+    23,
+    1633,
+    737,
+    1952
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__761x1112__dark.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "761x2479",
+   "diffPixels": 11634,
+   "bbox": [
+    23,
+    981,
+    738,
+    1367
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__761x1112__light.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "761x2479",
+   "diffPixels": 11544,
+   "bbox": [
+    23,
+    981,
+    738,
+    1367
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__834x1112__dark.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "834x2477",
+   "diffPixels": 11634,
+   "bbox": [
+    25,
+    998,
+    809,
+    1384
+   ]
+  },
+  {
+   "rel": "p6/footy-record/aflw-home__834x1112__light.png",
+   "family": "aflw-home",
+   "kind": "pixels",
+   "dim": "834x2477",
+   "diffPixels": 11544,
+   "bbox": [
+    25,
+    998,
+    809,
+    1384
+   ]
+  }
+ ],
+ "missingInOld": [],
+ "missingInNew": [],
+ "differentByFamily": {
+  "aflw-home": 23
+ },
+ "differentByPage": {
+  "aflw-home": 23
+ }
+}

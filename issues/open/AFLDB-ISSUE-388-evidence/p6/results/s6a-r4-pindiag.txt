@@ -1,0 +1,6 @@
+360 nl_sid: td ow=normal wb=normal w=120 min=120px max=144px; code ow=anywhere wb=normal display=inline w=53.5; natural 45.53px padX 24; table 648 auto min 0px
+360 afldb_consent: td ow=normal wb=normal w=120 min=120px max=144px; code ow=anywhere wb=normal display=inline w=95; natural 111.52px padX 24; table 648 auto min 0px
+360 Session and access cookies: td ow=normal wb=normal w=120 min=120px max=144px; code ow=null wb=null display=null w=null; natural 220.59px padX 24; table 648 auto min 0px
+1440 nl_sid: td ow=normal wb=normal w=128.97 min=120px max=144px; code ow=anywhere wb=normal display=inline w=53.5; natural 45.53px padX 24; table 1116 auto min 0px
+1440 afldb_consent: td ow=normal wb=normal w=128.97 min=120px max=144px; code ow=anywhere wb=normal display=inline w=95; natural 111.52px padX 24; table 1116 auto min 0px
+1440 Session and access cookies: td ow=normal wb=normal w=128.97 min=120px max=144px; code ow=null wb=null display=null w=null; natural 220.59px padX 24; table 1116 auto min 0px

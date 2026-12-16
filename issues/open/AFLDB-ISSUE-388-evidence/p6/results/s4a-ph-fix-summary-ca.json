@@ -1,0 +1,126 @@
+{
+ "file": "ph-served-ca.json",
+ "design": "club-archive",
+ "build": "ca",
+ "items": 192,
+ "images": 116,
+ "fatal": null,
+ "notes": 0,
+ "detailsOpened": 64,
+ "kinds": {
+  "header": {
+   "reads": 192,
+   "pass": 48,
+   "fail": 0,
+   "na": 144,
+   "error": 0,
+   "minCdpClearance": 156,
+   "minInkClear": 156.98,
+   "minFont": 16
+  },
+  "page": {
+   "reads": 16,
+   "pass": 16,
+   "fail": 0,
+   "na": 0,
+   "error": 0,
+   "minCdpClearance": 35.76,
+   "minInkClear": 36,
+   "minFont": 12
+  },
+  "filter": {
+   "reads": 64,
+   "pass": 64,
+   "fail": 0,
+   "na": 0,
+   "error": 0,
+   "minCdpClearance": 65.86,
+   "minInkClear": 67.31,
+   "minFont": 16
+  }
+ },
+ "nonPass": [],
+ "telemetry": {
+  "logging": 0,
+  "autocomplete": 6,
+  "beacons": 0,
+  "blocked": 0,
+  "refused": 0
+ },
+ "fontBelow12": 0,
+ "cdpClearanceBelow4": 0,
+ "stateErrors": 0,
+ "unstableReads": 0,
+ "notShown": 0,
+ "nonPassCount": 0,
+ "aflwHome": [
+  {
+   "w": 360,
+   "s": "light",
+   "where": "header",
+   "font": 17,
+   "minMargin": null,
+   "pixel": "NA-transparent"
+  },
+  {
+   "w": 360,
+   "s": "light",
+   "where": "page",
+   "font": 12,
+   "minMargin": 35.76,
+   "inkClear": 36,
+   "pixel": "PASS"
+  },
+  {
+   "w": 360,
+   "s": "dark",
+   "where": "header",
+   "font": 17,
+   "minMargin": null,
+   "pixel": "NA-transparent"
+  },
+  {
+   "w": 360,
+   "s": "dark",
+   "where": "page",
+   "font": 12,
+   "minMargin": 35.76,
+   "inkClear": 36,
+   "pixel": "PASS"
+  },
+  {
+   "w": 390,
+   "s": "light",
+   "where": "header",
+   "font": 17,
+   "minMargin": null,
+   "pixel": "NA-transparent"
+  },
+  {
+   "w": 390,
+   "s": "light",
+   "where": "page",
+   "font": 12,
+   "minMargin": 65.76,
+   "inkClear": 66,
+   "pixel": "PASS"
+  },
+  {
+   "w": 390,
+   "s": "dark",
+   "where": "header",
+   "font": 17,
+   "minMargin": null,
+   "pixel": "NA-transparent"
+  },
+  {
+   "w": 390,
+   "s": "dark",
+   "where": "page",
+   "font": 12,
+   "minMargin": 65.76,
+   "inkClear": 66,
+   "pixel": "PASS"
+  }
+ ]
+}

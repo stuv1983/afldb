@@ -1,0 +1,6 @@
+// S6a R4 ad hoc (host scratch, brief 108): y-bands (gaps > 40 px split a band) and x-extent of the differing pixels between two PNGs. Usage: node s6ar4-adhoc-bands.cjs <repo-with-sharp> <oldDir> <newDir> <rel>...
+const path=require('path'); const {createRequire}=require('module'); const [repo,oldDir,newDir,...rels]=process.argv.slice(2); const sharp=createRequire(path.join(repo,'package.json'))('sharp');
+(async()=>{ for(const rel of rels){ const a=await sharp(path.join(newDir,rel)).raw().toBuffer({resolveWithObject:true}); const b=await sharp(path.join(oldDir,rel)).raw().toBuffer({resolveWithObject:true}); const w=a.info.width,ch=a.info.channels; const ys=new Map();
+ for(let i=0;i<a.data.length;i+=ch){ let d=false; for(let k=0;k<ch;k++) if(a.data[i+k]!==b.data[i+k]){d=true;break;} if(d){ const p=i/ch; const x=p%w,y=(p-x)/w; const e=ys.get(y)||[1e9,-1,0]; e[0]=Math.min(e[0],x); e[1]=Math.max(e[1],x); e[2]++; ys.set(y,e);} }
+ const rows=[...ys.keys()].sort((p,q)=>p-q); const bands=[]; for(const y of rows){ const l=bands[bands.length-1]; const e=ys.get(y); if(l&&y-l.y1<=40){ l.y1=y; l.x0=Math.min(l.x0,e[0]); l.x1=Math.max(l.x1,e[1]); l.n+=e[2]; } else bands.push({y0:y,y1:y,x0:e[0],x1:e[1],n:e[2]}); }
+ console.log(rel, bands.map(b=>`y${b.y0}-${b.y1} x${b.x0}-${b.x1} n${b.n}`).join(' | ')); } })();

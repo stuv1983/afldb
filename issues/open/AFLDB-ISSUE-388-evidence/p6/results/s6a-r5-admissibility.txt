@@ -1,0 +1,12 @@
+S6a R5 admissibility (worker, brief 114; plan rule 8.3 at 53a7bc7d). What each result may and may not be used for.
+ADMISSIBLE at 53a7bc7d (taken on this head, one window each):
+  - Step 0 pre-check (on the 709b5ea8 fr build with the rule injected) and the final fix measurement on the new fr build: s6a-r5-fix-measurements.txt (F-S6a-r4-01 closed).
+  - Builds and route tables, all four (cand, fr, sd, ca): s6a-r5-builds.txt. sd and ca are readiness-tree builds for S7: route tables vs base and the SC-1 static symbol only; no counted, ph, E9 or E11 evidence exists for them from this run (a later brief runs the sweep).
+  - Classic E1 (cand vs base): HTML p6e1 57/57, masked layout/error chunks, /_not-found chunks, CSS bytes and links, fonts, flush INFO re-check: s6a-r5-e1-summary.txt.
+  - Footy Record counted pw-live-p6 (14/0), consent-unanswered (2/0), ph with the corrected probe (240 items, EXPECT-FILTER 80/80, completed-string 20/20), E9 per-width json (1320 reads, 0 failing; equal to 709b5ea8 except the privacy region sw/pinRight), E11 P5 pw-live (37/0).
+  - Retention against 709b5ea8 (s6a-r5-retention-summary.txt).
+CARRIED, not re-run (stated, not claimed as new): the Classic computed-style comparison (inputs are the part A pw-classic captures; F-S4a-09) carried on the Classic-HTML-equal basis of results/s4a2-admissibility.txt; classic-nr.json carried from cand-20261215T1000Z (sha256 equal, s6a-r5-classic-nr-carry.txt).
+NOT RUN: vitest parity suites (tests/site-design-parity*), pw-classic, counted/ph/E9/E11 on sd and ca, the sweep phase (a later brief), typecheck beyond build.sh's typecheck-before-build on cand.
+Not like-for-like note: none for ph this time (both the 709b5ea8 and 53a7bc7d ph sets use the corrected probe).
+Telemetry: tagged before 1774 (read), after 2005 (+231); ledger = DB (231); 0 untagged; health 68 before and after, rows 63-68 present; the pre-check probe (pass s6ar5-precheck), the two fix probes and the single-route flush re-fetches are GET-only and not logging loads.
+Housekeeping: s6ar5/done.txt was truncated once by the worker (`: >`) before the build chain; the pre-check's own lines (serve-pre, precheck-probe, stop-pre, PRECHECK-DONE) are preserved in s6ar5/precheck-probe.log and precheck-chain.out and in s6a-r5-adhoc-precheck-chain.sh.

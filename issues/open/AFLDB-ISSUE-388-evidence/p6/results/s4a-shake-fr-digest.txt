@@ -1,0 +1,348 @@
+START 2026-12-15T01:06:55Z shake-fr planned=6 pass=s4a-p6-fr-shake phase=pw-live-p6 fr
+  11 failed
+  10 skipped
+  3 passed (39.3m)
+--- test list
+  ✘   1 [capture-1440] [p6:footy-record] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (2.4m)
+  ✘   2 [capture-1440] [p6:footy-record] routes, stored dark: E3 frames and checks, E9 tables and placeholders (2.1m)
+  ✘   3 [capture-1440] [p6:footy-record] system schemes, theme toggle, tab order and AFLW SearchBox suggestions (13.6s)
+  ✘   4 [capture-1440] [p6:footy-record] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (26.0s)
+  ✓   5 [capture-1440] [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (11.9s)
+  ✓   6 [capture-1440] [p6:footy-record] E10 staff pages: /beta and /admin/login anonymous hold no .site-design (6.4s)
+  -   7 [capture-1440] [p6:footy-record] consent unanswered: banner placement on /aflw
+  -   8 [capture-1440] [p6:footy-record] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+  ✘   9 [capture-834] [p6:footy-record] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (8.6m)
+  ✘  10 [capture-834] [p6:footy-record] routes, stored dark: E3 frames and checks, E9 tables and placeholders (8.6m)
+  -  11 [capture-834] [p6:footy-record] system schemes, theme toggle, tab order and AFLW SearchBox suggestions
+  ✘  12 [capture-834] [p6:footy-record] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (25.8s)
+  -  13 [capture-834] [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile
+  -  14 [capture-834] [p6:footy-record] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  -  15 [capture-834] [p6:footy-record] consent unanswered: banner placement on /aflw
+  -  16 [capture-834] [p6:footy-record] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+  ✘  17 [capture-390] [p6:footy-record] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity (7.3m)
+  ✘  18 [capture-390] [p6:footy-record] routes, stored dark: E3 frames and checks, E9 tables and placeholders (7.3m)
+  ✘  19 [capture-390] [p6:footy-record] system schemes, theme toggle, tab order and AFLW SearchBox suggestions (12.7s)
+  ✘  20 [capture-390] [p6:footy-record] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s (46.3s)
+  ✓  21 [capture-390] [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (20.5s)
+  -  22 [capture-390] [p6:footy-record] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  -  23 [capture-390] [p6:footy-record] consent unanswered: banner placement on /aflw
+  -  24 [capture-390] [p6:footy-record] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+--- failure groups (count, normalised message)
+      1 /privacy: normalised text equals Classic's first difference...
+      1 /aflw/zz-not-a-page 834 light: page errors
+      1 /aflw/zz-not-a-page 834 light: Classic text first difference...
+      1 /aflw/zz-not-a-page 834 dark: page errors
+      1 /aflw/zz-not-a-page 834 dark: Classic text first difference...
+      1 /aflw/zz-not-a-page 390 light: page errors
+      1 /aflw/zz-not-a-page 390 light: Classic text first difference...
+      1 /aflw/zz-not-a-page 390 dark: page errors
+      1 /aflw/zz-not-a-page 390 dark: Classic text first difference...
+      1 /aflw/zz-not-a-page 360 light: page errors
+      1 /aflw/zz-not-a-page 360 light: Classic text first difference...
+      1 /aflw/zz-not-a-page 360 dark: page errors
+      1 /aflw/zz-not-a-page 360 dark: Classic text first difference...
+      1 /aflw/zz-not-a-page 1440 light: page errors
+      1 /aflw/zz-not-a-page 1440 light: Classic text first difference...
+      1 /aflw/zz-not-a-page 1440 dark: page errors
+      1 /aflw/zz-not-a-page 1440 dark: Classic text first difference...
+      1 /aflw/seasons/zz-no-such-season 834 light: Classic text first difference...
+      1 /aflw/seasons/zz-no-such-season 834 dark: Classic text first difference...
+      1 /aflw/seasons/zz-no-such-season 390 light: Classic text first difference...
+      1 /aflw/seasons/zz-no-such-season 390 dark: Classic text first difference...
+      1 /aflw/seasons/zz-no-such-season 360 light: Classic text first difference...
+      1 /aflw/seasons/zz-no-such-season 360 dark: Classic text first difference...
+      1 /aflw/seasons/zz-no-such-season 1440 light: Classic text first difference...
+      1 /aflw/seasons/zz-no-such-season 1440 dark: Classic text first difference...
+      1 /aflw/seasons/2026 E5 texts
+      1 /aflw/seasons/2026 E5 order
+      1 /aflw/seasons/2026 E5 links
+      1 /aflw/seasons/2026 E5 cells
+      1 aflw-season-7-season-seven 390 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-7-season-seven 390 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-7-season-seven 390 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-7-season-seven 390 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-7-season-seven 360 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-7-season-seven 360 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-7-season-seven 360 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-7-season-seven 360 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2026 390 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2026 390 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2026 390 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2026 390 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2026 360 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2026 360 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2026 360 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2026 360 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-filtered 390 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-filtered 390 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-filtered 390 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-filtered 390 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-filtered 360 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-filtered 360 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-filtered 360 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-filtered 360 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-empty 390 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-empty 390 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-empty 390 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-empty 390 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-empty 360 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-empty 360 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+      1 aflw-season-2025-empty 360 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+--- every distinct failing (route, width, scheme, check) head, first 400
+/about: normalised text equals Classic's first difference at 13 of 1256/1256: design "AFLDB/About ABOUT AFLDB Australian Football statistics, 1897 to present. " Classic "
+/afldb-design-check-404 1440 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page n
+/afldb-design-check-404 1440 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page 
+/afldb-design-check-404 360 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page no
+/afldb-design-check-404 360 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page n
+/afldb-design-check-404 390 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page no
+/afldb-design-check-404 390 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page n
+/afldb-design-check-404 834 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page no
+/afldb-design-check-404 834 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page n
+/aflw 1440 tab order: 9 stops for 25 controls in main
+/aflw 1440 tab order: reaches the skip link
+/aflw 390 tab order: 4 stops for 25 controls in main
+/aflw 390 tab order: reaches the nav
+/aflw 390 tab order: reaches the skip link
+/aflw/clubs/mel E5 cells
+/aflw/clubs/mel E5 links
+/aflw/clubs/mel E5 order
+/aflw/clubs/mel E5 texts
+/aflw/clubs/zz-no-such-club 1440 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Pa
+/aflw/clubs/zz-no-such-club 1440 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "P
+/aflw/clubs/zz-no-such-club 360 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Pag
+/aflw/clubs/zz-no-such-club 360 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Pa
+/aflw/clubs/zz-no-such-club 390 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Pag
+/aflw/clubs/zz-no-such-club 390 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Pa
+/aflw/clubs/zz-no-such-club 834 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Pag
+/aflw/clubs/zz-no-such-club 834 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Pa
+/aflw E5 links
+/aflw E5 order
+/aflw E5 texts
+aflw-match-2017-gf 360 dark team-sheet-ade max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 360 dark team-sheet-ade mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 360 dark team-sheet-brl max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 360 dark team-sheet-brl mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 360 light team-sheet-ade max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 360 light team-sheet-ade mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 360 light team-sheet-brl max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 360 light team-sheet-brl mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 390 dark team-sheet-ade max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 390 dark team-sheet-ade mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 390 dark team-sheet-brl max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 390 dark team-sheet-brl mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 390 light team-sheet-ade max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 390 light team-sheet-ade mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 390 light team-sheet-brl max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 390 light team-sheet-brl mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 761 dark team-sheet-ade max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 761 dark team-sheet-ade mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 761 light team-sheet-ade max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-2017-gf 761 light team-sheet-ade mid: pinned edge contrast {..} < 3:1 (painted)
+/aflw/matches/2017-6-col-gws E5 cells
+/aflw/matches/2017-6-col-gws E5 links
+/aflw/matches/2017-6-col-gws E5 order
+/aflw/matches/2017-6-col-gws E5 texts
+/aflw/matches/2017-6-col-gws E5 zero
+/aflw/matches/2025-GF-kan-brl E5 cells
+/aflw/matches/2025-GF-kan-brl E5 links
+/aflw/matches/2025-GF-kan-brl E5 order
+/aflw/matches/2025-GF-kan-brl E5 texts
+/aflw/matches/2025-GF-kan-brl E5 zero
+/aflw/matches/7-1-gee-ric E5 cells
+/aflw/matches/7-1-gee-ric E5 links
+/aflw/matches/7-1-gee-ric E5 order
+/aflw/matches/7-1-gee-ric E5 signed
+/aflw/matches/7-1-gee-ric E5 texts
+/aflw/matches/7-1-gee-ric E5 zero
+/aflw/matches/zz-no-such-match 1440 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic 
+/aflw/matches/zz-no-such-match 1440 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic
+/aflw/matches/zz-no-such-match 360 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "
+/aflw/matches/zz-no-such-match 360 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic 
+/aflw/matches/zz-no-such-match 390 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "
+/aflw/matches/zz-no-such-match 390 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic 
+/aflw/matches/zz-no-such-match 834 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "
+/aflw/matches/zz-no-such-match 834 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic 
+aflw-match-negative-post-2021 360 dark team-sheet-gee max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 360 dark team-sheet-gee mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 360 dark team-sheet-ric max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 360 dark team-sheet-ric mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 360 light team-sheet-gee max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 360 light team-sheet-gee mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 360 light team-sheet-ric max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 360 light team-sheet-ric mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 390 dark team-sheet-gee max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 390 dark team-sheet-gee mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 390 dark team-sheet-ric max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 390 dark team-sheet-ric mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 390 light team-sheet-gee max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 390 light team-sheet-gee mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 390 light team-sheet-ric max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 390 light team-sheet-ric mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 760 dark team-sheet-ric max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 760 dark team-sheet-ric mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 760 light team-sheet-ric max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 760 light team-sheet-ric mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 761 dark team-sheet-gee max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 761 dark team-sheet-gee mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 761 dark team-sheet-ric max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 761 dark team-sheet-ric mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 761 light team-sheet-gee max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 761 light team-sheet-gee mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 761 light team-sheet-ric max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-post-2021 761 light team-sheet-ric mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 360 dark team-sheet-col max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 360 dark team-sheet-col mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 360 dark team-sheet-gws max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 360 dark team-sheet-gws mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 360 light team-sheet-col max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 360 light team-sheet-col mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 360 light team-sheet-gws max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 360 light team-sheet-gws mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 390 dark team-sheet-col max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 390 dark team-sheet-col mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 390 dark team-sheet-gws max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 390 dark team-sheet-gws mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 390 light team-sheet-col max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 390 light team-sheet-col mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 390 light team-sheet-gws max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-negative-scorers 390 light team-sheet-gws mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 360 dark team-sheet-brl max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 360 dark team-sheet-brl mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 360 dark team-sheet-kan max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 360 dark team-sheet-kan mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 360 light team-sheet-brl max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 360 light team-sheet-brl mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 360 light team-sheet-kan max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 360 light team-sheet-kan mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 390 dark team-sheet-brl max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 390 dark team-sheet-brl mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 390 dark team-sheet-kan max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 390 dark team-sheet-kan mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 390 light team-sheet-brl max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 390 light team-sheet-brl mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 390 light team-sheet-kan max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 390 light team-sheet-kan mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 760 dark team-sheet-kan max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 760 dark team-sheet-kan mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 760 light team-sheet-kan max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 760 light team-sheet-kan mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 761 dark team-sheet-kan max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 761 dark team-sheet-kan mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 761 light team-sheet-kan max: pinned edge contrast {..} < 3:1 (painted)
+aflw-match-post-2021 761 light team-sheet-kan mid: pinned edge contrast {..} < 3:1 (painted)
+/aflw/players?club=mel&games_min=50 E5 absent
+/aflw/players?club=mel&games_min=50 E5 cells
+/aflw/players?club=mel&games_min=50 E5 links
+/aflw/players?club=mel&games_min=50 E5 order
+/aflw/players?club=mel&games_min=50 E5 texts
+/aflw/players E5 absent
+/aflw/players E5 cells
+/aflw/players E5 links
+/aflw/players E5 order
+/aflw/players E5 texts
+/aflw/players?games_min=100&games_max=10 E5 absent
+/aflw/players?games_min=100&games_max=10 E5 cells
+/aflw/players?games_min=100&games_max=10 E5 links
+/aflw/players?games_min=100&games_max=10 E5 order
+/aflw/players?games_min=100&games_max=10 E5 texts
+/aflw/players/Zz_No_Such_Player 1440 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic
+/aflw/players/Zz_No_Such_Player 1440 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classi
+/aflw/players/Zz_No_Such_Player 360 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic 
+/aflw/players/Zz_No_Such_Player 360 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic
+/aflw/players/Zz_No_Such_Player 390 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic 
+/aflw/players/Zz_No_Such_Player 390 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic
+/aflw/players/Zz_No_Such_Player 834 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic 
+/aflw/players/Zz_No_Such_Player 834 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic
+aflw-season-2017 360 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2017 360 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2017 360 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2017 360 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2017 390 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2017 390 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2017 390 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2017 390 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 360 dark ladder-A max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 360 dark ladder-A mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 360 dark ladder-B max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 360 dark ladder-B mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 360 light ladder-A max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 360 light ladder-A mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 360 light ladder-B max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 360 light ladder-B mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 390 dark ladder-A max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 390 dark ladder-A mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 390 dark ladder-B max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 390 dark ladder-B mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 390 light ladder-A max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 390 light ladder-A mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 390 light ladder-B max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2020 390 light ladder-B mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2022-season-six 360 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2022-season-six 360 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2022-season-six 360 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2022-season-six 360 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2022-season-six 390 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2022-season-six 390 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2022-season-six 390 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2022-season-six 390 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-empty 360 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-empty 360 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-empty 360 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-empty 360 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-empty 390 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-empty 390 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-empty 390 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-empty 390 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-filtered 360 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-filtered 360 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-filtered 360 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-filtered 360 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-filtered 390 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-filtered 390 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-filtered 390 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2025-filtered 390 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2026 360 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2026 360 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2026 360 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2026 360 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2026 390 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2026 390 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2026 390 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-2026 390 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-7-season-seven 360 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-7-season-seven 360 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-7-season-seven 360 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-7-season-seven 360 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-7-season-seven 390 dark ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-7-season-seven 390 dark ladder mid: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-7-season-seven 390 light ladder max: pinned edge contrast {..} < 3:1 (painted)
+aflw-season-7-season-seven 390 light ladder mid: pinned edge contrast {..} < 3:1 (painted)
+/aflw/seasons/2026 E5 cells
+/aflw/seasons/2026 E5 links
+/aflw/seasons/2026 E5 order
+/aflw/seasons/2026 E5 texts
+/aflw/seasons/zz-no-such-season 1440 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic
+/aflw/seasons/zz-no-such-season 1440 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classi
+/aflw/seasons/zz-no-such-season 360 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic 
+/aflw/seasons/zz-no-such-season 360 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic
+/aflw/seasons/zz-no-such-season 390 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic 
+/aflw/seasons/zz-no-such-season 390 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic
+/aflw/seasons/zz-no-such-season 834 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic 
+/aflw/seasons/zz-no-such-season 834 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic
+/aflw/zz-not-a-page 1440 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page not f
+/aflw/zz-not-a-page 1440 dark: page errors
+/aflw/zz-not-a-page 1440 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page not 
+/aflw/zz-not-a-page 1440 light: page errors
+/aflw/zz-not-a-page 360 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page not fo
+/aflw/zz-not-a-page 360 dark: page errors
+/aflw/zz-not-a-page 360 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page not f
+/aflw/zz-not-a-page 360 light: page errors
+/aflw/zz-not-a-page 390 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page not fo
+/aflw/zz-not-a-page 390 dark: page errors
+/aflw/zz-not-a-page 390 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page not f
+/aflw/zz-not-a-page 390 light: page errors
+/aflw/zz-not-a-page 834 dark: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page not fo
+/aflw/zz-not-a-page 834 dark: page errors
+/aflw/zz-not-a-page 834 light: Classic text first difference at 1 of 123/123: design "PAGE NOT FOUND That player, club, season or match isn’t in AF" Classic "Page not f
+/aflw/zz-not-a-page 834 light: page errors
+/privacy: normalised text equals Classic's first difference at 1 of 2005/2005: design "PRIVACY What AFLDB stores, and what it does not. WHAT AFLDB D" Classic "Privacy Wha

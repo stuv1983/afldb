@@ -1,0 +1,53 @@
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3893 0.0.0.0:* users:(("next-server (v1",pid=797063,fd=21))
+sd404-1440-light-_aflw_clubs_zz_no_such_club: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-1440-light-_aflw_seasons_zz_no_such_season: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-1440-light-_aflw_matches_zz_no_such_match: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-1440-light-_aflw_players_Zz_No_Such_Player: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-1440-light-_aflw_zz_not_a_page: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 1 focus false/false retryReq - console 1 pageErrors 1
+sd404-1440-light-_afldb_design_check_404: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-1440-dark-_aflw_clubs_zz_no_such_club: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-1440-dark-_aflw_seasons_zz_no_such_season: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-1440-dark-_aflw_matches_zz_no_such_match: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-1440-dark-_aflw_players_Zz_No_Such_Player: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-1440-dark-_aflw_zz_not_a_page: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 1 focus false/false retryReq - console 1 pageErrors 1
+sd404-1440-dark-_afldb_design_check_404: status 404 empty true/direct true inWrapper true h1 "Page not found" theme dark beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-390-light-_aflw_clubs_zz_no_such_club: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-390-light-_aflw_seasons_zz_no_such_season: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-390-light-_aflw_matches_zz_no_such_match: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-390-light-_aflw_players_Zz_No_Such_Player: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-390-light-_aflw_zz_not_a_page: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 1 focus false/false retryReq - console 1 pageErrors 1
+sd404-390-light-_afldb_design_check_404: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-390-dark-_aflw_clubs_zz_no_such_club: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-390-dark-_aflw_seasons_zz_no_such_season: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-390-dark-_aflw_matches_zz_no_such_match: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-390-dark-_aflw_players_Zz_No_Such_Player: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+sd404-390-dark-_aflw_zz_not_a_page: status 404 empty true/direct true inWrapper true h1 "Page not found" theme null beacons 1 focus false/false retryReq - console 1 pageErrors 1
+sd404-390-dark-_afldb_design_check_404: status 404 empty true/direct true inWrapper true h1 "Page not found" theme dark beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-1440-light-_aflw_clubs_zz_no_such_club: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-1440-light-_aflw_seasons_zz_no_such_season: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-1440-light-_aflw_matches_zz_no_such_match: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-1440-light-_aflw_players_Zz_No_Such_Player: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-1440-light-_aflw_zz_not_a_page: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 1 focus false/false retryReq - console 1 pageErrors 1
+base404-1440-light-_afldb_design_check_404: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-1440-dark-_aflw_clubs_zz_no_such_club: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-1440-dark-_aflw_seasons_zz_no_such_season: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-1440-dark-_aflw_matches_zz_no_such_match: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-1440-dark-_aflw_players_Zz_No_Such_Player: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-1440-dark-_aflw_zz_not_a_page: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 1 focus false/false retryReq - console 1 pageErrors 1
+base404-1440-dark-_afldb_design_check_404: status 404 empty true/direct true inWrapper false h1 "Page not found" theme dark beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-390-light-_aflw_clubs_zz_no_such_club: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-390-light-_aflw_seasons_zz_no_such_season: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-390-light-_aflw_matches_zz_no_such_match: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-390-light-_aflw_players_Zz_No_Such_Player: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-390-light-_aflw_zz_not_a_page: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 1 focus false/false retryReq - console 1 pageErrors 1
+base404-390-light-_afldb_design_check_404: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-390-dark-_aflw_clubs_zz_no_such_club: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-390-dark-_aflw_seasons_zz_no_such_season: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-390-dark-_aflw_matches_zz_no_such_match: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-390-dark-_aflw_players_Zz_No_Such_Player: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 0 focus false/false retryReq - console 1 pageErrors 0
+base404-390-dark-_aflw_zz_not_a_page: status 404 empty true/direct true inWrapper false h1 "Page not found" theme null beacons 1 focus false/false retryReq - console 1 pageErrors 1
+base404-390-dark-_afldb_design_check_404: status 404 empty true/direct true inWrapper false h1 "Page not found" theme dark beacons 0 focus false/false retryReq - console 1 pageErrors 0
+rc=0

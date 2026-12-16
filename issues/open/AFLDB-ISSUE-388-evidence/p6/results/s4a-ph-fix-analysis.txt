@@ -1,0 +1,35 @@
+ISSUE-388 P6 S4a brief 23 task 2: F-S4a-05 (ph pixel step FAIL on every TableFilters text field), root cause, fix and proof (worker, 15 Dec 2026).
+Served builds: the 3081a45c builds, design stamp 20261214T2200Z (fr voC_VLo_dMNUT8IuYMVXo, sd Hj_jcb_eEdERQykaNri_D, ca zI_agflIAxckkGGCPpZmT). NON-COUNTED validation; the counted ph runs happen later at the new head.
+
+ROOT CAUSE: a probe defect, not a product defect. The TableFilters panel is `<details className="filter-details" open={open}>` (src/components/TableFilters.tsx:72) and it starts CLOSED unless a filter is applied
+(open = defaultOpen ?? values.active > 0, line 65). The `filter` field (main#main form input[type=search]) is inside that closed disclosure. Chromium still returns a box for a field in a closed <details>
+(getClientRects non-empty, CDP DOM.getBoxModel non-zero), so the probe tagged it as visible, read a CDP text area from the layout box (hence the plausible CDP clearance 80-196 px) and cropped the page at that box.
+Nothing is painted there: the pixels are the next visible content (the "Club names are the current ones ..." paragraph), so the ink extent was the paragraph's and the reference-extent check read -5 to -15 px clearance.
+Evidence: the pre-fix full-page frame before__footy-record___aflw_clubs__390__light.png (host, ph-fr-s4a-partA/shots) shows "ADVANCED SEARCH ALL ROWS" collapsed and the paragraph at the y the probe cropped (document y 538.58);
+the same frame after the fix shows the panel open with the NAME field ("Search by name") at that y. The crop (ph__footy-record__served___aflw_clubs__390__light__filter1__served.png) before: paragraph text; after: the field with its placeholder.
+Not a clipping, stale clip, device-pixel-scale, or wrong-element problem: the clip rectangle was exactly the field's box (328x47 CSS px at 1 DPR); the field simply was not rendered.
+A reader opens the panel before typing in a filter field, so measuring the opened field is the representative case. The closed state is not a defect: nothing is visible to measure.
+
+FIX (issues/open/AFLDB-ISSUE-388-evidence/p6/tools/ph-probe.cjs only; diff s4a-ph-fix-ph-probe.cjs.diff; P5 F-M7-01 CDP text area, widest-string pin, reference-extent pixel check, thresholds (>= 4 px, <= 1 px extent, >= 12 px) all UNCHANGED):
+  1. V.openDetails (in-page): sets open=true on every closed <details> ancestor of an input[type=search][placeholder] in main#main (instant, as a reader's click); called once per load in open() before tagging; J.detailsOpened counts them.
+  2. FAIL CLOSED guard V.shown + runLoad: before any measure a field must have no closed <details> ancestor and checkVisibility({contentVisibilityAuto, visibilityProperty}) true; otherwise pixel verdict FAIL with the reason and the CDP/pixel steps are skipped (never a silent drop, never a pass).
+  3. FAIL CLOSED stability guard: inkOf re-reads the field rect after the screenshot; a field that moved more than 0.5 px makes the pixel verdict FAIL (a crop at the wrong place can no longer be mistaken for a measurement).
+  4. Narrowing plumbing for re-runs and controls (no effect on a normal `ph <d>` run): env AFLDB_PH_<NAME> (e.g. AFLDB_PH_ROUTES, AFLDB_PH_WIDTHS, AFLDB_PH_BUILD, AFLDB_PH_SHOTS) and `--name=value` single-token flags (run.sh passes one optional extra argument); `--no-open-details` (negative control only).
+  Unchanged: SearchBox header/page/home measurement, the SearchBox states, popload and cause modes, the candidate rule.
+
+PROOF
+ (a) positive: after the fix the crop shows the field with its placeholder (frame ph__footy-record__served___aflw_clubs__390__light__filter1__served.png, 328x47: "Search by name"), served ink 9.61..105.61 (extent 96 = reference extent 96, difference 0) inside the 292.22 px text area, ink clearance 196.61 px, CDP margin 196.22 px, field 14 px, stable true, verdict PASS on the pixels; the full-page frame shows the opened panel.
+     Narrow run (FR /aflw/clubs 390, light+dark): s4a-ph-fix-fr-clubs390-narrow.txt (header 37.89/PASS, filter 196.22/PASS).
+ (b) negative controls, same field, FR /aflw/clubs 390, light and dark:
+     A. `--no-open-details` (the F-S4a-05 defect reproduced): filter shown=false, pixel FAIL "field not painted ... fail closed", header unchanged PASS 37.89 (s4a-ph-fix-negctl-a-closed-panels.txt: filter:ERR/FAIL, header 37.89/PASS).
+     B. `--inject=<css>` `main#main form input[type="search"]::placeholder { font-size: 40px; letter-spacing: 2px; }` on the filter field only (css file on host p6/out/ph-negctl-b.css): text area 292.22 px, widest string 301 px, min margin -8.78 (CDP), ink 9.61..317.61 so inkClear -15.39 (pixels), pixel FAIL, rowsFail 1;
+        the crop (host ph-fr/shots-negctl-b) shows the placeholder running into the field's right edge. The verdict follows the measured pixels. s4a-ph-fix-negctl-b-inject-40px.txt: filter:-8.78/FAIL, header 37.89/PASS.
+ (c) full validation, all routes and widths of `routes.cjs ph-routes p6`, light and dark, non-counted (per-design digests s4a-ph-fix-summary-<d>.json; run logs s4a-ph-fix-<d>.txt):
+     FR 240 items: header 240/240 PASS, page 20/20 PASS, filter 80/80 PASS (before: 24 PASS 56 FAIL); closed panels opened 80; min CDP clearance 7.89 (header), 43 (page), 89.41 (filter); min ink clearance 7.89 / 44 / 89.6; min font 17 / 12 / 14.
+     SD 192 items: header 192/192, page 16/16, filter 64/64 PASS (before 32 FAIL); opened 64; min clearance 19 / 48 / 76.44; min ink 20 / 49 / 76.22; min font 15 / 12 / 14.
+     CA 192 items: header 48 PASS 144 NA-transparent (as part A: CA header placeholder is transparent), page 16/16, filter 64/64 PASS (before 36 FAIL); opened 64; min clearance 156 (header) / 35.76 / 65.86; min ink 156.98 / 36 / 67.31; min font 16 / 12 / 16.
+     0 font under 12 px, 0 CDP clearance under 4 px, 0 unstable reads, 0 not-shown fields, 0 state errors, 0 notes, no fatal; 0 logging loads; ledger autocomplete +6 per design (the SearchBox page-field state read, ledgered, same as part A).
+     /aflw 360 and 390 (SearchBox header and page; the F-FR-02 and F-S2-SD-02 cancel-button rules): identical to part A, all PASS. FR header 7.89 / 37.89 px (ink 7.89 / 37.89), page 43 / 73; SD header 19 / 49, page 48 / 78; CA header NA-transparent, page 35.76 / 65.76.
+ Observation (INFO, not changed): the min/max NUMBER inputs of TableFilters (placeholders "min" and "max") are input[type=number] and are outside the `filter` kind (type=search) by the S3 definition; they are not measured by this step.
+
+Part A raw outputs kept on the host: <cand workspace>/p6/out/ph-{fr,sd,ca}-s4a-partA/ (json and shots) and ph-<d>-s4a-partA.txt. Post-fix raw: p6/out/ph-<d>/ (ph-served-<d>.json, shots/), narrow and control outputs ph-served-fr-fixed-clubs390.json, ph-served-fr-negctl-a.json, ph-served-fr-negctl-b.json, ph-fr/shots-negctl-a/, shots-negctl-b/.

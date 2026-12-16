@@ -1,0 +1,32 @@
+label base  frames 18  checkFailures 0  at 2026-12-15T16:36:47.097Z
+widths 1440,390,360  schemes light,dark  routes /aflw/clubs,/aflw/seasons,/aflw/venues
+status: 18x 500
+boundary h1: 18x Something went wrong
+boundary placement main#main > .empty direct child: 18x false
+inside .site-design wrapper: 18x false
+designWrapper class: 18x null
+boundary parents chain: 18x div.container < main#main
+digest line: 18x Reference: <digest>
+secondary link: 18x {"text":"Search AFLDB","href":"/"}
+data-theme: 9x light:null; 9x dark:null
+page-level overflow none: 18x true
+beacon count on load: 18x 1
+beacon payload (key set, eventType, route==path, detail): 18x detail,eventType,route | PAGE_CRASH | routeEqualsPath=true | digest: <digest>
+keyboard Tab reached "Try again": 18x true; :focus-visible on arrival: 18x true; tabs to reach: 6x 10; 12x 4
+console count per frame: 18x 3; pageErrors total 0
+console messages (masked): 18x error: Failed to load resource: the server responded with a status of 500 (Internal Server Error); 18x error: Error: Minified React error #441; visit <url> for the full message or use the non-minified dev environment for full errors and additional; 18x error: [render] page failed <digest>
+[click] available 18x true; fresh-load tab (non-click) reached 18x -
+[click] requests after activation: 18x POST /api/health-event ping
+[click] document/RSC re-requested 18x false; navigations 18x 0; beaconsAdded 18x 1; beacon payloads 18x PAGE_CRASH digest: <digest>
+[click] boundary shown again 18x true; pageErrors 0
+[click] focus after: 18x body(body) insideBoundary=false isTryAgain=false focusVisible=false
+[enter] available 18x true; fresh-load tab (non-click) reached 18x true/true
+[enter] requests after activation: 18x POST /api/health-event ping
+[enter] document/RSC re-requested 18x false; navigations 18x 0; beaconsAdded 18x 1; beacon payloads 18x PAGE_CRASH digest: <digest>
+[enter] boundary shown again 18x true; pageErrors 0
+[enter] focus after: 18x body(body) insideBoundary=false isTryAgain=false focusVisible=false
+[space] available 18x true; fresh-load tab (non-click) reached 18x true/true
+[space] requests after activation: 18x POST /api/health-event ping
+[space] document/RSC re-requested 18x false; navigations 18x 0; beaconsAdded 18x 1; beacon payloads 18x PAGE_CRASH digest: <digest>
+[space] boundary shown again 18x true; pageErrors 0
+[space] focus after: 18x body(body) insideBoundary=false isTryAgain=false focusVisible=false

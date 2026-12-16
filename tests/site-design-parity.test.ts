@@ -1,4 +1,4 @@
-// tests | Classic versus design presentation parity for the P2, P3 and P4 routes
+// tests | Classic versus design presentation parity for the P2 to P6 routes
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 /**
  * AFLDB-ISSUE-388 P2, plan 12.1: presentation parity. Each page's default export is invoked with its query modules,
@@ -10,6 +10,11 @@
  * The Classic self-test proves the Classic side reproduces each fixture's known null and zero cells. Per-design cases
  * are `it.todo` while a route is still a stub (`tests/site-design-parity/<design>.ts`); the stub contract (one `h1`,
  * the Classic JSON-LD in the same order, the page root id) holds from S1 and stays required.
+ *
+ * P6 (plan P6 sections 4 and 11): twelve more routes (the AFLW front page, clubs, club, match search, match, players,
+ * player, seasons, season, venues, and the static `/about` and `/privacy`). Their Classic side is read by `p6-spec.ts` /
+ * `p6-classic.ts`; AFLW values are classified `not-recorded`, `absent`, `aflw-zero`, `signed` or `omitted` (binding table:
+ * documentation/plans/PLAN-issue388-p6-parity.md). The Classic self-tests are green; design cases stay `it.todo` until S2.
  *
  * P5 (plan P5 sections 4 and 11): eight more routes (`/search`, qualifying matches, match search, the players index and
  * compare, a match, a venue's match history, the Grid Solver). Their Classic side is read by `p5-spec.ts` through the P4
@@ -26,7 +31,7 @@ import { cases as footyRecord } from './site-design-parity/footy-record';
 import {
   FIXTURES, expectedHeadings, extractClassic, extractDesign, refs, renderRoute,
 } from './site-design-parity/harness';
-import { ROUTE_IDS, isP3Route, isP4Route, isP5Route, type DesignCases } from './site-design-parity/model';
+import { ROUTE_IDS, isP3Route, isP4Route, isP5Route, isP6Route, type DesignCases } from './site-design-parity/model';
 import { p3Extras, p3TodoTitles, registerP3HelperSelfTests } from './site-design-parity/p3-cases';
 import { expectShellTrail } from './site-design-parity/p3-assert';
 import { P4_TODO_TITLE, p4Run, registerP4ClassicSelfTests, registerP4HelperSelfTests } from './site-design-parity/p4-cases';
@@ -35,6 +40,8 @@ import { extractDesignP4 } from './site-design-parity/p4-design';
 import { P5_TODO_TITLE, p5Run, registerP5ClassicSelfTests, registerP5HelperSelfTests } from './site-design-parity/p5-cases';
 import { expectP5ShellTrail } from './site-design-parity/p5-assert';
 import { clientRefCount, nlSection, normaliseNl } from './site-design-parity/p5-classic';
+import { P6_TODO_TITLE, p6Run, registerP6ClassicSelfTests, registerP6HelperSelfTests } from './site-design-parity/p6-cases';
+import { expectP6ShellTrail, extractDesignP6 } from './site-design-parity/p6-assert';
 import { cases as statsDesk } from './site-design-parity/stats-desk';
 
 vi.mock('@/lib/site-design', async () => {
@@ -310,6 +317,35 @@ vi.mock('@/db/queries/advanced-search', async () => {
   };
 });
 
+// P6: the AFLW query module, answered from the fixture (the real module keeps its filter constants and row types).
+vi.mock('@/db/queries/aflw', async (importActual) => {
+  const { state } = await import('./site-design-parity/state');
+  return {
+    ...(await importActual<typeof import('@/db/queries/aflw')>()),
+    getAflwOverview: async () => state.aflwOverview,
+    listAflwSeasons: async () => state.aflwSeasons,
+    getAflwSeason: async () => state.aflwSeason,
+    getAflwSeasonOptions: async () => state.aflwSeasonOptions,
+    getAflwLadder: async () => state.aflwLadder,
+    getAflwSeasonMatches: async () => state.aflwSeasonMatches,
+    listAflwClubs: async () => state.aflwClubs,
+    getAflwClub: async () => state.aflwClub,
+    getAflwClubOptions: async () => state.aflwClubOptions,
+    getAflwClubSeasons: async () => state.aflwClubSeasons,
+    listAflwPlayers: async () => state.aflwPlayers,
+    getAflwPlayer: async () => state.aflwPlayer,
+    getAflwPlayerSeasons: async () => state.aflwPlayerSeasons,
+    getAflwPlayerMatches: async () => state.aflwPlayerMatches,
+    getAflwMatch: async () => state.aflwMatch,
+    getAflwMatchPlayers: async () => state.aflwMatchPlayers,
+    getAflwMatchScoring: async () => state.aflwScoring,
+    runAflwMatchSearch: async () => state.aflwMatchSearch,
+    listAflwVenues: async () => state.aflwVenues,
+    getAflwVaultMeetings: async () => state.aflwVault,
+    getAflwLeaders: async () => state.aflwLeaders,
+  };
+});
+
 // P5: every query export a P5 page calls is answered from the fixture; no real `src/search/` planner runs against a database.
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: () => undefined }), headers: async () => new Headers() }));
 vi.mock('@/lib/auth/session', async (importActual) => ({
@@ -423,6 +459,8 @@ registerP4HelperSelfTests();
 registerP4ClassicSelfTests();
 registerP5HelperSelfTests();
 registerP5ClassicSelfTests();
+registerP6HelperSelfTests();
+registerP6ClassicSelfTests();
 
 describe('P5 clientRef reader (F-S4a-06): only real input elements count', () => {
   const script = '<script>var f = document.querySelector(\'input[name="clientRef"]\');</script>';
@@ -463,6 +501,7 @@ describe('design stub contract: one h1, the Classic JSON-LD in order, the page r
         if (isP3Route(fixture.route)) expectShellTrail(rendered, fixture.route, design);
         if (isP4Route(fixture.route)) expectP4ShellTrail(rendered, fixture.route, design);
         if (isP5Route(fixture.route)) expectP5ShellTrail(rendered, fixture.route, design);
+        if (isP6Route(fixture.route)) expectP6ShellTrail(rendered, fixture.route, design);
       });
     }
   }
@@ -480,6 +519,10 @@ for (const { design, routes } of DESIGNS) {
         it.todo(`${route}: ${P5_TODO_TITLE}`);
         continue;
       }
+      if (declared === 'todo' && isP6Route(route)) {
+        it.todo(`${route}: ${P6_TODO_TITLE}`);
+        continue;
+      }
       if (declared === 'todo') {
         it.todo(`${route}: statistic cells, Brownlow text, section headings equal Classic`);
         if (isP3Route(route)) for (const title of p3TodoTitles(route)) it.todo(`${route}: ${title}`);
@@ -490,6 +533,7 @@ for (const { design, routes } of DESIGNS) {
           const classicHtml = await renderRoute(fixture, 'classic');
           const classic = extractClassic(classicHtml, fixture);
           const html = await renderRoute(fixture, design);
+          if (isP6Route(route)) return p6Run(design, fixture, classic, extractDesignP6(html), classicHtml, html, declared);
           if (isP5Route(route)) return p5Run(design, fixture, classic, extractDesignP4(html), classicHtml, html, declared);
           if (isP4Route(route)) return p4Run(design, fixture, classic, extractDesignP4(html), html, declared);
           const rendered = extractDesign(html);

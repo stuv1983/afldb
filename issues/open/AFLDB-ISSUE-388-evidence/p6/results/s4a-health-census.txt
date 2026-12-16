@@ -1,0 +1,29 @@
+ISSUE-388 P6 S4a F-S4a-09: read-only census of app_health_events on afldb_dev (worker, brief 23, 15 Dec 2026).
+Method: one owner-role connection from the cand workspace .env (never printed), session `SET default_transaction_read_only = on`, current_database() asserted afldb_dev, SELECT only, nothing deleted or updated.
+Columns first (information_schema.columns, public.app_health_events):
+  id:bigint, at:timestamptz, event_type:text, route:text, build_version:text, session_id:uuid, navigation_id:uuid, react_error_code:text, recovered:boolean,
+  related_search_id:bigint, worker_id:text, request_id:text, time_since_navigation_ms:integer, detail:text
+Selected (non-sensitive allowlist): id, at, event_type, route, build_version, recovered, react_error_code, worker_id, time_since_navigation_ms, related_search_id, and char_length(detail) only.
+NOT selected: session_id, navigation_id, request_id, detail (message body). No IP or user-agent column exists in the table.
+Statement: SELECT id, at (UTC), event_type, route, build_version, recovered, react_error_code, worker_id, time_since_navigation_ms, related_search_id, char_length(detail) FROM app_health_events WHERE at >= '2026-12-14T21:00:00Z' ORDER BY at, id LIMIT 60.
+
+Table totals now: 68 rows, max id 68 (62 before the S4a window; last row before the window id 62 at 2026-12-12T19:42:56Z).
+Rows after 2026-12-15T01:06Z: 0.
+
+Rows in the window (6; all event_type RECOVERABLE_HYDRATION_ERROR, react_error_code 418, recovered true, route /aflw/zz-not-a-page, build_version jcnHgVdu6V_N98zmuyYLQ, worker_id NULL, related_search_id NULL, detail length 191):
+  id  at (UTC)                    time_since_navigation_ms
+  63  2026-12-14T23:01:07.930Z    186
+  64  2026-12-14T23:08:14.388Z    175
+  65  2026-12-14T23:15:00.171Z    179
+  66  2026-12-14T23:21:47.450Z    193
+  67  2026-12-14T23:28:04.977Z    183
+  68  2026-12-14T23:34:22.834Z    175
+
+Attribution (all six: attributable to the P6 loopback Classic candidate server, none plausibly DEV-cluster traffic):
+  1. build_version jcnHgVdu6V_N98zmuyYLQ is the BUILD_ID of the P6 Classic candidate workspace afldb-i388-p6-cand-20261214T2148Z (3081a45c; return 19), served only on loopback :3891 by the kit. It is not a release build and was never deployed to the DEV cluster.
+  2. route /aflw/zz-not-a-page is the unmatched /aflw segment the kit's P6 not-found passes visit; the part A summary (s4a-summary.txt item 1) records that the FIRST pw-classic run failed on exactly that route (global not-found shell has no data-theme) and that routes.cjs was fixed before the second run.
+  3. timing against the pass log: the first pw-classic run (s4a-pw-classic.txt) started 2026-12-14T22:53:57Z and ended 23:34:25Z; its six capture tests took about 7.1 min each, and the six rows arrive 6.3 to 7.1 min apart (23:01:07 ... 23:34:22), the last 2.2 s before the run ended. Row 68 is inside the first run, not after it.
+     Correction to the part A note (return 20, F-S4a-09: "5 rows to 23:34Z and 1 between 23:34Z and 01:06Z"): all six rows belong to the FIRST pw-classic run. The second pw-classic run (23:35:39Z - 01:05:53Z, after the routes.cjs fix) wrote none, and no row was written after 23:34:22.834Z (0 rows after 01:06Z; none from any design pass, e11, ph or this brief).
+  4. one event per ~7 minute test is the pattern of a single Playwright test visiting the page once and its client-side beacon posting the declared hydration mismatch (418); the event is the same declared #418 the design specs already declare as expected on unmatched not-found pages. A DEV-cluster reader would carry the DEV release build id and ordinary routes, not this route plus this build id.
+  5. Not provable from the table alone (no IP, user agent or session selected, worker_id NULL): that the beacon came from the kit's Chromium rather than another client of :3891. The build id and route make another client very unlikely; the loopback listener is not reachable off-host.
+Health delta during this brief (from the 68 read before work): see s4a-fix-telemetry.txt (0 expected).

@@ -1,0 +1,56 @@
+build cand rc=0
+build fr rc=0
+routes rc=0
+BUILD-CHAIN-DONE
+before-count EXIT=0
+before-ledger EXIT=0
+serve EXIT=0
+html EXIT=0
+chunk-gate rc=0
+notfound-chunks rc=0
+css1 EXIT=0
+css2 EXIT=0
+font EXIT=0
+styles rc=0
+stop EXIT=0
+after-count-e1 EXIT=0
+after-ledger-e1 EXIT=0
+E1-CHAIN-DONE
+serve-fr EXIT=0
+counted-fr EXIT=0
+consent-fr EXIT=0
+CHAIN-DONE
+ph-fr EXIT=0
+e11-fr EXIT=0
+CHAIN2-DONE
+stop2 EXIT=0
+after-count EXIT=0
+after-ledger EXIT=0
+ALL-DONE
+serve-fr-probe EXIT=0
+serve-fr-old EXIT=0
+probe-new rc=0
+probe-old rc=0
+after-count-probe EXIT=0
+after-ledger-probe EXIT=0
+PROBE-DONE
+serve-fr-probe2 EXIT=0
+serve-fr-old2 EXIT=0
+probe2-new rc=0
+probe2-old rc=0
+after-count-probe2 EXIT=0
+after-ledger-probe2 EXIT=0
+PROBE2-DONE
+serve-fr-probe3 EXIT=0
+serve-fr-old2 EXIT=0
+probe3-new rc=0
+probe3-old rc=0
+after-count-probe3 EXIT=0
+after-ledger-probe3 EXIT=0
+PROBE3-DONE
+serve2 EXIT=0
+flush EXIT=0
+stop3 EXIT=0
+after-count-flush EXIT=0
+after-ledger-flush EXIT=0
+FLUSH-DONE

@@ -1,0 +1,178 @@
+{
+ "routes": 8,
+ "images": 8,
+ "skipped": [
+  {
+   "name": "aflw-players-past-end",
+   "path": "/aflw/players?page=21",
+   "expect": 307,
+   "why": "redirect instance (noCapture)"
+  },
+  {
+   "name": "aflw-player-past-end",
+   "path": "/aflw/players/Alexandra_Anderson?page=6",
+   "expect": 307,
+   "why": "redirect instance (noCapture)"
+  },
+  {
+   "name": "aflw-ms-past-end",
+   "path": "/aflw/match-search?match_type=grand_final&page=2",
+   "expect": 307,
+   "why": "redirect instance (noCapture)"
+  }
+ ],
+ "regionsTotal": 6,
+ "overflowing": [],
+ "fitting": 6,
+ "errors": [],
+ "reach": {
+  "kbEnd": 0,
+  "kbArrow": 0,
+  "wheel": 0,
+  "shift": 0,
+  "kbEndNo": [],
+  "kbArrowNo": [],
+  "wheelNo": [],
+  "shiftNo": []
+ },
+ "lastCol": {
+  "ok": 0,
+  "bad": []
+ },
+ "identity": {
+  "checks": 0,
+  "bad": []
+ },
+ "focusable": {
+  "ok": 0,
+  "bad": []
+ },
+ "tray": {
+  "p5": {
+   "pages": 8,
+   "trayPresent": 8,
+   "overlapMax": 0,
+   "hitTrayMax": 0,
+   "trayStatic": 8
+  }
+ },
+ "themeBad": [],
+ "statusBad": [],
+ "overflowCount": 0,
+ "trayOpenSummary": {
+  "n": 8,
+  "leavesAll": true,
+  "shiftTabOutAll": true,
+  "escapeKeepsFocusAll": true,
+  "escapeUnchangedAll": true,
+  "titleClickChangedAny": false,
+  "overlapMax": 0,
+  "hitTrayMax": 0,
+  "rows": [
+   {
+    "name": "p5-players",
+    "scheme": "light",
+    "count": "2",
+    "leavesTrayForward": true,
+    "shiftTabFromFirstInTray": false,
+    "escapeAfterInTray": true,
+    "escapeRectUnchanged": true,
+    "titleClickChanged": false,
+    "overlapMax": 0,
+    "hitTrayMax": 0,
+    "frame": "sd1440__p5-players__light__tray-open.png"
+   },
+   {
+    "name": "p5-players",
+    "scheme": "dark",
+    "count": "2",
+    "leavesTrayForward": true,
+    "shiftTabFromFirstInTray": false,
+    "escapeAfterInTray": true,
+    "escapeRectUnchanged": true,
+    "titleClickChanged": false,
+    "overlapMax": 0,
+    "hitTrayMax": 0,
+    "frame": "sd1440__p5-players__dark__tray-open.png"
+   },
+   {
+    "name": "p5-match-search",
+    "scheme": "light",
+    "count": "2",
+    "leavesTrayForward": true,
+    "shiftTabFromFirstInTray": false,
+    "escapeAfterInTray": true,
+    "escapeRectUnchanged": true,
+    "titleClickChanged": false,
+    "overlapMax": 0,
+    "hitTrayMax": 0,
+    "frame": "sd1440__p5-match-search__light__tray-open.png"
+   },
+   {
+    "name": "p5-match-search",
+    "scheme": "dark",
+    "count": "2",
+    "leavesTrayForward": true,
+    "shiftTabFromFirstInTray": false,
+    "escapeAfterInTray": true,
+    "escapeRectUnchanged": true,
+    "titleClickChanged": false,
+    "overlapMax": 0,
+    "hitTrayMax": 0,
+    "frame": "sd1440__p5-match-search__dark__tray-open.png"
+   },
+   {
+    "name": "p5-players-smith",
+    "scheme": "light",
+    "count": "2",
+    "leavesTrayForward": true,
+    "shiftTabFromFirstInTray": false,
+    "escapeAfterInTray": true,
+    "escapeRectUnchanged": true,
+    "titleClickChanged": false,
+    "overlapMax": 0,
+    "hitTrayMax": 0,
+    "frame": "sd1440__p5-players-smith__light__tray-open.png"
+   },
+   {
+    "name": "p5-players-smith",
+    "scheme": "dark",
+    "count": "2",
+    "leavesTrayForward": true,
+    "shiftTabFromFirstInTray": false,
+    "escapeAfterInTray": true,
+    "escapeRectUnchanged": true,
+    "titleClickChanged": false,
+    "overlapMax": 0,
+    "hitTrayMax": 0,
+    "frame": "sd1440__p5-players-smith__dark__tray-open.png"
+   },
+   {
+    "name": "p5-ms-results",
+    "scheme": "light",
+    "count": "2",
+    "leavesTrayForward": true,
+    "shiftTabFromFirstInTray": false,
+    "escapeAfterInTray": true,
+    "escapeRectUnchanged": true,
+    "titleClickChanged": false,
+    "overlapMax": 0,
+    "hitTrayMax": 0,
+    "frame": "sd1440__p5-ms-results__light__tray-open.png"
+   },
+   {
+    "name": "p5-ms-results",
+    "scheme": "dark",
+    "count": "2",
+    "leavesTrayForward": true,
+    "shiftTabFromFirstInTray": false,
+    "escapeAfterInTray": true,
+    "escapeRectUnchanged": true,
+    "titleClickChanged": false,
+    "overlapMax": 0,
+    "hitTrayMax": 0,
+    "frame": "sd1440__p5-ms-results__dark__tray-open.png"
+   }
+  ]
+ }
+}

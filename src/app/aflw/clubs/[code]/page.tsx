@@ -7,6 +7,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { ReorderableSections } from '@/components/ReorderableSections';
 import { TableFilters } from '@/components/TableFilters';
+import { AflwClubDesign } from '@/components/site-design/pages/AflwClubDesign';
 import {
   getAflwClub,
   getAflwClubSeasons,
@@ -22,6 +23,7 @@ import {
 } from '@/lib/format';
 import { aflwKeyFromMetadataParam, aflwKeyFromPageParam } from '@/lib/params';
 import { isFilteredView, notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { type FilterField, parseFilterValues } from '@/search/table-filters';
 
 export const dynamic = 'force-dynamic';
@@ -92,6 +94,25 @@ export default async function AflwClubPage({
     seasonKey: values.select.season,
     ranges: values,
   });
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AflwClubDesign
+      design={design}
+      club={club}
+      seasons={seasons}
+      players={players}
+      playerLimit={PLAYER_LIMIT}
+      playerFields={playerFields}
+      values={values}
+      code={code}
+      breadcrumbs={[
+        { label: 'AFLW', href: '/aflw' },
+        { label: 'Clubs', href: '/aflw/clubs' },
+        { label: club.name },
+      ]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

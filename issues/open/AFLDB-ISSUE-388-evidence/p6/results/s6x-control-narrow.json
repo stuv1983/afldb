@@ -1,0 +1,1507 @@
+{
+ "mode": "served",
+ "design": "footy-record",
+ "build": "fr-ctl-narrow",
+ "startedAt": "2026-12-16T01:24:58.624Z",
+ "dsf": 1,
+ "inkThreshold": 40,
+ "items": [
+  {
+   "route": "/aflw",
+   "width": 390,
+   "scheme": "light",
+   "rule": "served",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a player or ask a question",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "shown": true,
+     "geom": {
+      "w": 96,
+      "h": 50,
+      "padL": 8,
+      "padR": 8,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 92,
+      "contentWidth": 76,
+      "fontSize": 17,
+      "textOverflow": "clip"
+     },
+     "transparent": false,
+     "ph": {
+      "fontSize": 17,
+      "family": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-",
+      "letterSpacing": "normal",
+      "color": "rgb(90, 84, 74)"
+     },
+     "widest": {
+      "text": "Find a player or ask a question",
+      "textWidth": 220
+     },
+     "pinSurvives": true,
+     "cdp": {
+      "contentW": 76,
+      "viewW": 76,
+      "innerW": 76,
+      "phW": 76,
+      "textArea": 76,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 10,
+      "contentR": 86,
+      "innerL": 10,
+      "innerR": 86,
+      "phL": 10,
+      "phR": 86
+     },
+     "strings": [
+      [
+       "Find a player or ask a question",
+       220,
+       -144,
+       -144,
+       0,
+       1
+      ]
+     ],
+     "minMargin": -144,
+     "minContentMargin": -144,
+     "rowsFail": 1,
+     "pixel": {
+      "served": {
+       "stable": true,
+       "shot": "ph__footy-record__served___aflw__390__light__header0__served.png",
+       "imgW": 96,
+       "imgH": 51,
+       "bg": [
+        255,
+        253,
+        248
+       ],
+       "inkPixels": 396,
+       "inkLeft": 11,
+       "inkRight": 86,
+       "inkExtent": 75
+      },
+      "ref": {
+       "stable": true,
+       "inkLeft": 11,
+       "inkRight": 86,
+       "inkExtent": 75,
+       "textArea": 76,
+       "cancelInLayout": false
+      },
+      "inkClear": 0,
+      "refClear": 0,
+      "extentDiff": 0,
+      "verdict": "FAIL"
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and clubs…",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']",
+     "selectorMatches": true,
+     "shown": true,
+     "completed": {
+      "configured": 5,
+      "tries": 1,
+      "verdict": "FAIL",
+      "reasons": [
+       "clearance<4px"
+      ],
+      "text": "Search AFLW players and clubs…",
+      "textWidth": 182,
+      "textArea": 80,
+      "margin": -102,
+      "fontPx": 12,
+      "pixel": {
+       "served": {
+        "stable": true,
+        "shot": "ph__footy-record__completed___aflw__390__light__page1__served.png",
+        "imgW": 96,
+        "imgH": 51,
+        "bg": [
+         255,
+         253,
+         248
+        ],
+        "inkPixels": 258,
+        "inkLeft": 8,
+        "inkRight": 80,
+        "inkExtent": 72
+       },
+       "ref": {
+        "stable": true,
+        "inkLeft": 8,
+        "inkRight": 80,
+        "inkExtent": 72,
+        "textArea": 80,
+        "cancelInLayout": false
+       },
+       "inkClear": 8,
+       "refClear": 8,
+       "extentDiff": 0,
+       "verdict": "PASS"
+      },
+      "interrupted": false,
+      "viewportShot": null,
+      "waitedMs": 303
+     },
+     "geom": {
+      "w": 96,
+      "h": 50,
+      "padL": 6,
+      "padR": 6,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 92,
+      "contentWidth": 80,
+      "fontSize": 17,
+      "textOverflow": "ellipsis"
+     },
+     "transparent": false,
+     "ph": {
+      "fontSize": 12,
+      "family": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-",
+      "letterSpacing": "normal",
+      "color": "rgb(90, 84, 74)"
+     },
+     "widest": {
+      "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "textWidth": 281
+     },
+     "pinSurvives": true,
+     "cdp": {
+      "contentW": 80,
+      "viewW": 80,
+      "innerW": 80,
+      "phW": 80,
+      "textArea": 80,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 8,
+      "contentR": 88,
+      "innerL": 8,
+      "innerR": 88,
+      "phL": 8,
+      "phR": 88
+     },
+     "strings": [
+      [
+       "Search AFLW players and clubs…",
+       182,
+       -102,
+       -102,
+       0,
+       1
+      ],
+      [
+       "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       269,
+       -189,
+       -189,
+       0,
+       0
+      ],
+      [
+       "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       281,
+       -201,
+       -201,
+       0,
+       0
+      ],
+      [
+       "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       261,
+       -181,
+       -181,
+       0,
+       0
+      ],
+      [
+       "Try “Most disposals in AFLW”…",
+       163,
+       -83,
+       -83,
+       0,
+       0
+      ]
+     ],
+     "minMargin": -201,
+     "minContentMargin": -201,
+     "rowsFail": 5,
+     "pixel": {
+      "served": {
+       "stable": true,
+       "shot": "ph__footy-record__served___aflw__390__light__page1__served.png",
+       "imgW": 96,
+       "imgH": 51,
+       "bg": [
+        255,
+        253,
+        248
+       ],
+       "inkPixels": 333,
+       "inkLeft": 8,
+       "inkRight": 88,
+       "inkExtent": 80
+      },
+      "ref": {
+       "stable": true,
+       "inkLeft": 8,
+       "inkRight": 88,
+       "inkExtent": 80,
+       "textArea": 80,
+       "cancelInLayout": false
+      },
+      "inkClear": 0,
+      "refClear": 0,
+      "extentDiff": 0,
+      "verdict": "FAIL"
+     },
+     "quoteBeforeEllipsis": {
+      "endsWithQuote": false,
+      "fitsTextArea": false,
+      "note": "crop saved at 360 and 390 (served pixel shot); the closing quote is drawn when the string fits the text area"
+     }
+    }
+   ],
+   "frame": "before__footy-record___aflw__390__light.png",
+   "frameWait": {
+    "animated": [
+     {
+      "i": 1,
+      "strings": 5
+     }
+    ],
+    "tries": 1,
+    "ok": true,
+    "reason": null,
+    "waitedMs": 607
+   },
+   "borderBoxes": [
+    {
+     "i": 0,
+     "where": "header",
+     "box": {
+      "l": 16,
+      "t": 158.97,
+      "w": 96,
+      "h": 50
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "box": {
+      "l": 10,
+      "t": 584.19,
+      "w": 96,
+      "h": 50
+     }
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 390,
+    "iw": 390,
+    "over": false
+   },
+   "minMargin": -201
+  },
+  {
+   "route": "/aflw",
+   "width": 390,
+   "scheme": "dark",
+   "rule": "served",
+   "status": 200,
+   "theme": "dark",
+   "themeOk": true,
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a player or ask a question",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "shown": true,
+     "geom": {
+      "w": 96,
+      "h": 50,
+      "padL": 8,
+      "padR": 8,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 92,
+      "contentWidth": 76,
+      "fontSize": 17,
+      "textOverflow": "clip"
+     },
+     "transparent": false,
+     "ph": {
+      "fontSize": 17,
+      "family": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-",
+      "letterSpacing": "normal",
+      "color": "rgb(163, 154, 136)"
+     },
+     "widest": {
+      "text": "Find a player or ask a question",
+      "textWidth": 220
+     },
+     "pinSurvives": true,
+     "cdp": {
+      "contentW": 76,
+      "viewW": 76,
+      "innerW": 76,
+      "phW": 76,
+      "textArea": 76,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 10,
+      "contentR": 86,
+      "innerL": 10,
+      "innerR": 86,
+      "phL": 10,
+      "phR": 86
+     },
+     "strings": [
+      [
+       "Find a player or ask a question",
+       220,
+       -144,
+       -144,
+       0,
+       1
+      ]
+     ],
+     "minMargin": -144,
+     "minContentMargin": -144,
+     "rowsFail": 1,
+     "pixel": {
+      "served": {
+       "stable": true,
+       "shot": "ph__footy-record__served___aflw__390__dark__header0__served.png",
+       "imgW": 96,
+       "imgH": 51,
+       "bg": [
+        33,
+        30,
+        25
+       ],
+       "inkPixels": 360,
+       "inkLeft": 11,
+       "inkRight": 86,
+       "inkExtent": 75
+      },
+      "ref": {
+       "stable": true,
+       "inkLeft": 11,
+       "inkRight": 86,
+       "inkExtent": 75,
+       "textArea": 76,
+       "cancelInLayout": false
+      },
+      "inkClear": 0,
+      "refClear": 0,
+      "extentDiff": 0,
+      "verdict": "FAIL"
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and clubs…",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']",
+     "selectorMatches": true,
+     "shown": true,
+     "completed": {
+      "configured": 5,
+      "tries": 1,
+      "verdict": "FAIL",
+      "reasons": [
+       "clearance<4px"
+      ],
+      "text": "Search AFLW players and clubs…",
+      "textWidth": 182,
+      "textArea": 80,
+      "margin": -102,
+      "fontPx": 12,
+      "pixel": {
+       "served": {
+        "stable": true,
+        "shot": "ph__footy-record__completed___aflw__390__dark__page1__served.png",
+        "imgW": 96,
+        "imgH": 51,
+        "bg": [
+         33,
+         30,
+         25
+        ],
+        "inkPixels": 228,
+        "inkLeft": 8,
+        "inkRight": 80,
+        "inkExtent": 72
+       },
+       "ref": {
+        "stable": true,
+        "inkLeft": 8,
+        "inkRight": 80,
+        "inkExtent": 72,
+        "textArea": 80,
+        "cancelInLayout": false
+       },
+       "inkClear": 8,
+       "refClear": 8,
+       "extentDiff": 0,
+       "verdict": "PASS"
+      },
+      "interrupted": false,
+      "viewportShot": null,
+      "waitedMs": 303
+     },
+     "geom": {
+      "w": 96,
+      "h": 50,
+      "padL": 6,
+      "padR": 6,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 92,
+      "contentWidth": 80,
+      "fontSize": 17,
+      "textOverflow": "ellipsis"
+     },
+     "transparent": false,
+     "ph": {
+      "fontSize": 12,
+      "family": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-",
+      "letterSpacing": "normal",
+      "color": "rgb(163, 154, 136)"
+     },
+     "widest": {
+      "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "textWidth": 281
+     },
+     "pinSurvives": true,
+     "cdp": {
+      "contentW": 80,
+      "viewW": 80,
+      "innerW": 80,
+      "phW": 80,
+      "textArea": 80,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 8,
+      "contentR": 88,
+      "innerL": 8,
+      "innerR": 88,
+      "phL": 8,
+      "phR": 88
+     },
+     "strings": [
+      [
+       "Search AFLW players and clubs…",
+       182,
+       -102,
+       -102,
+       0,
+       1
+      ],
+      [
+       "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       269,
+       -189,
+       -189,
+       0,
+       0
+      ],
+      [
+       "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       281,
+       -201,
+       -201,
+       0,
+       0
+      ],
+      [
+       "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       261,
+       -181,
+       -181,
+       0,
+       0
+      ],
+      [
+       "Try “Most disposals in AFLW”…",
+       163,
+       -83,
+       -83,
+       0,
+       0
+      ]
+     ],
+     "minMargin": -201,
+     "minContentMargin": -201,
+     "rowsFail": 5,
+     "pixel": {
+      "served": {
+       "stable": true,
+       "shot": "ph__footy-record__served___aflw__390__dark__page1__served.png",
+       "imgW": 96,
+       "imgH": 51,
+       "bg": [
+        33,
+        30,
+        25
+       ],
+       "inkPixels": 299,
+       "inkLeft": 8,
+       "inkRight": 88,
+       "inkExtent": 80
+      },
+      "ref": {
+       "stable": true,
+       "inkLeft": 8,
+       "inkRight": 88,
+       "inkExtent": 80,
+       "textArea": 80,
+       "cancelInLayout": false
+      },
+      "inkClear": 0,
+      "refClear": 0,
+      "extentDiff": 0,
+      "verdict": "FAIL"
+     },
+     "quoteBeforeEllipsis": {
+      "endsWithQuote": false,
+      "fitsTextArea": false,
+      "note": "crop saved at 360 and 390 (served pixel shot); the closing quote is drawn when the string fits the text area"
+     }
+    }
+   ],
+   "frame": "before__footy-record___aflw__390__dark.png",
+   "frameWait": {
+    "animated": [
+     {
+      "i": 1,
+      "strings": 5
+     }
+    ],
+    "tries": 1,
+    "ok": true,
+    "reason": null,
+    "waitedMs": 568
+   },
+   "borderBoxes": [
+    {
+     "i": 0,
+     "where": "header",
+     "box": {
+      "l": 16,
+      "t": 158.97,
+      "w": 96,
+      "h": 50
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "box": {
+      "l": 10,
+      "t": 584.19,
+      "w": 96,
+      "h": 50
+     }
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 390,
+    "iw": 390,
+    "over": false
+   },
+   "minMargin": -201
+  },
+  {
+   "route": "/aflw",
+   "width": 834,
+   "scheme": "light",
+   "rule": "served",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "viewport": {
+    "width": 834,
+    "height": 900
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a player or ask a question",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "shown": true,
+     "geom": {
+      "w": 96,
+      "h": 52,
+      "padL": 8,
+      "padR": 8,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 92,
+      "contentWidth": 76,
+      "fontSize": 18,
+      "textOverflow": "clip"
+     },
+     "transparent": false,
+     "ph": {
+      "fontSize": 18,
+      "family": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-",
+      "letterSpacing": "normal",
+      "color": "rgb(90, 84, 74)"
+     },
+     "widest": {
+      "text": "Find a player or ask a question",
+      "textWidth": 232
+     },
+     "pinSurvives": true,
+     "cdp": {
+      "contentW": 76,
+      "viewW": 76,
+      "innerW": 76,
+      "phW": 76,
+      "textArea": 76,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 10,
+      "contentR": 86,
+      "innerL": 10,
+      "innerR": 86,
+      "phL": 10,
+      "phR": 86
+     },
+     "strings": [
+      [
+       "Find a player or ask a question",
+       232,
+       -156,
+       -156,
+       0,
+       1
+      ]
+     ],
+     "minMargin": -156,
+     "minContentMargin": -156,
+     "rowsFail": 1,
+     "pixel": {
+      "served": {
+       "stable": true,
+       "shot": null,
+       "imgW": 97,
+       "imgH": 53,
+       "bg": [
+        255,
+        253,
+        248
+       ],
+       "inkPixels": 397,
+       "inkLeft": 10.64,
+       "inkRight": 85.64,
+       "inkExtent": 75
+      },
+      "ref": {
+       "stable": true,
+       "inkLeft": 10.64,
+       "inkRight": 85.64,
+       "inkExtent": 75,
+       "textArea": 76,
+       "cancelInLayout": false
+      },
+      "inkClear": 0.36,
+      "refClear": 0.36,
+      "extentDiff": 0,
+      "verdict": "FAIL"
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and clubs…",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']",
+     "selectorMatches": true,
+     "shown": true,
+     "completed": {
+      "configured": 5,
+      "tries": 1,
+      "verdict": "FAIL",
+      "reasons": [
+       "clearance<4px"
+      ],
+      "text": "Search AFLW players and clubs…",
+      "textWidth": 216,
+      "textArea": 68,
+      "margin": -148,
+      "fontPx": 15,
+      "pixel": {
+       "served": {
+        "stable": true,
+        "shot": null,
+        "imgW": 97,
+        "imgH": 51,
+        "bg": [
+         255,
+         253,
+         248
+        ],
+        "inkPixels": 252,
+        "inkLeft": 13.98,
+        "inkRight": 73.98,
+        "inkExtent": 60
+       },
+       "ref": {
+        "stable": true,
+        "inkLeft": 13.98,
+        "inkRight": 73.98,
+        "inkExtent": 60,
+        "textArea": 68,
+        "cancelInLayout": false
+       },
+       "inkClear": 8.02,
+       "refClear": 8.02,
+       "extentDiff": 0,
+       "verdict": "PASS"
+      },
+      "interrupted": false,
+      "viewportShot": null,
+      "waitedMs": 302
+     },
+     "geom": {
+      "w": 96,
+      "h": 50,
+      "padL": 12,
+      "padR": 12,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 92,
+      "contentWidth": 68,
+      "fontSize": 17,
+      "textOverflow": "ellipsis"
+     },
+     "transparent": false,
+     "ph": {
+      "fontSize": 15,
+      "family": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-",
+      "letterSpacing": "normal",
+      "color": "rgb(90, 84, 74)"
+     },
+     "widest": {
+      "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "textWidth": 342
+     },
+     "pinSurvives": true,
+     "cdp": {
+      "contentW": 68,
+      "viewW": 68,
+      "innerW": 68,
+      "phW": 68,
+      "textArea": 68,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 14,
+      "contentR": 82,
+      "innerL": 14,
+      "innerR": 82,
+      "phL": 14,
+      "phR": 82
+     },
+     "strings": [
+      [
+       "Search AFLW players and clubs…",
+       216,
+       -148,
+       -148,
+       0,
+       1
+      ],
+      [
+       "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       327,
+       -259,
+       -259,
+       0,
+       0
+      ],
+      [
+       "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       342,
+       -274,
+       -274,
+       0,
+       0
+      ],
+      [
+       "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       316,
+       -248,
+       -248,
+       0,
+       0
+      ],
+      [
+       "Try “Most disposals in AFLW”…",
+       200,
+       -132,
+       -132,
+       0,
+       0
+      ]
+     ],
+     "minMargin": -274,
+     "minContentMargin": -274,
+     "rowsFail": 5,
+     "pixel": {
+      "served": {
+       "stable": true,
+       "shot": null,
+       "imgW": 97,
+       "imgH": 51,
+       "bg": [
+        255,
+        253,
+        248
+       ],
+       "inkPixels": 339,
+       "inkLeft": 13.98,
+       "inkRight": 81.98,
+       "inkExtent": 68
+      },
+      "ref": {
+       "stable": true,
+       "inkLeft": 13.98,
+       "inkRight": 81.98,
+       "inkExtent": 68,
+       "textArea": 68,
+       "cancelInLayout": false
+      },
+      "inkClear": 0.02,
+      "refClear": 0.02,
+      "extentDiff": 0,
+      "verdict": "FAIL"
+     },
+     "quoteBeforeEllipsis": {
+      "endsWithQuote": false,
+      "fitsTextArea": false,
+      "note": "crop saved at 360 and 390 (served pixel shot); the closing quote is drawn when the string fits the text area"
+     }
+    }
+   ],
+   "frame": "before__footy-record___aflw__834__light.png",
+   "frameWait": {
+    "animated": [
+     {
+      "i": 1,
+      "strings": 5
+     }
+    ],
+    "tries": 1,
+    "ok": true,
+    "reason": null,
+    "waitedMs": 587
+   },
+   "borderBoxes": [
+    {
+     "i": 0,
+     "where": "header",
+     "box": {
+      "l": 425.36,
+      "t": 128.97,
+      "w": 96,
+      "h": 52
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "box": {
+      "l": 41.02,
+      "t": 594.89,
+      "w": 96,
+      "h": 50
+     }
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 834,
+    "iw": 834,
+    "over": false
+   },
+   "minMargin": -274
+  },
+  {
+   "route": "/aflw",
+   "width": 834,
+   "scheme": "dark",
+   "rule": "served",
+   "status": 200,
+   "theme": "dark",
+   "themeOk": true,
+   "viewport": {
+    "width": 834,
+    "height": 900
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a player or ask a question",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-fr-search-row input",
+     "selectorMatches": true,
+     "shown": true,
+     "geom": {
+      "w": 96,
+      "h": 52,
+      "padL": 8,
+      "padR": 8,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 92,
+      "contentWidth": 76,
+      "fontSize": 18,
+      "textOverflow": "clip"
+     },
+     "transparent": false,
+     "ph": {
+      "fontSize": 18,
+      "family": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-",
+      "letterSpacing": "normal",
+      "color": "rgb(163, 154, 136)"
+     },
+     "widest": {
+      "text": "Find a player or ask a question",
+      "textWidth": 232
+     },
+     "pinSurvives": true,
+     "cdp": {
+      "contentW": 76,
+      "viewW": 76,
+      "innerW": 76,
+      "phW": 76,
+      "textArea": 76,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 10,
+      "contentR": 86,
+      "innerL": 10,
+      "innerR": 86,
+      "phL": 10,
+      "phR": 86
+     },
+     "strings": [
+      [
+       "Find a player or ask a question",
+       232,
+       -156,
+       -156,
+       0,
+       1
+      ]
+     ],
+     "minMargin": -156,
+     "minContentMargin": -156,
+     "rowsFail": 1,
+     "pixel": {
+      "served": {
+       "stable": true,
+       "shot": null,
+       "imgW": 97,
+       "imgH": 53,
+       "bg": [
+        33,
+        30,
+        25
+       ],
+       "inkPixels": 358,
+       "inkLeft": 10.64,
+       "inkRight": 85.64,
+       "inkExtent": 75
+      },
+      "ref": {
+       "stable": true,
+       "inkLeft": 10.64,
+       "inkRight": 85.64,
+       "inkExtent": 75,
+       "textArea": 76,
+       "cancelInLayout": false
+      },
+      "inkClear": 0.36,
+      "refClear": 0.36,
+      "extentDiff": 0,
+      "verdict": "FAIL"
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and clubs…",
+     "selector": ".site-design.ds-root.ds-footy-record[data-site-design=\"footy-record\"] .ds-page.ds-fr-p5-page .ds-fr-p5-enquiry input[type='search']",
+     "selectorMatches": true,
+     "shown": true,
+     "completed": {
+      "configured": 5,
+      "tries": 1,
+      "verdict": "FAIL",
+      "reasons": [
+       "clearance<4px"
+      ],
+      "text": "Search AFLW players and clubs…",
+      "textWidth": 216,
+      "textArea": 68,
+      "margin": -148,
+      "fontPx": 15,
+      "pixel": {
+       "served": {
+        "stable": true,
+        "shot": null,
+        "imgW": 97,
+        "imgH": 51,
+        "bg": [
+         33,
+         30,
+         25
+        ],
+        "inkPixels": 226,
+        "inkLeft": 13.98,
+        "inkRight": 73.98,
+        "inkExtent": 60
+       },
+       "ref": {
+        "stable": true,
+        "inkLeft": 13.98,
+        "inkRight": 73.98,
+        "inkExtent": 60,
+        "textArea": 68,
+        "cancelInLayout": false
+       },
+       "inkClear": 8.02,
+       "refClear": 8.02,
+       "extentDiff": 0,
+       "verdict": "PASS"
+      },
+      "interrupted": false,
+      "viewportShot": null,
+      "waitedMs": 302
+     },
+     "geom": {
+      "w": 96,
+      "h": 50,
+      "padL": 12,
+      "padR": 12,
+      "bL": 2,
+      "bR": 2,
+      "clientWidth": 92,
+      "contentWidth": 68,
+      "fontSize": 17,
+      "textOverflow": "ellipsis"
+     },
+     "transparent": false,
+     "ph": {
+      "fontSize": 15,
+      "family": "Barlow, \"Barlow Fallback\", ui-sans-serif, system-ui, -apple-",
+      "letterSpacing": "normal",
+      "color": "rgb(163, 154, 136)"
+     },
+     "widest": {
+      "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "textWidth": 342
+     },
+     "pinSurvives": true,
+     "cdp": {
+      "contentW": 68,
+      "viewW": 68,
+      "innerW": 68,
+      "phW": 68,
+      "textArea": 68,
+      "phInnerDiff": 0,
+      "phInnerDiffFlag": false,
+      "gapInnerToContentRight": 0,
+      "cancelInLayout": false,
+      "cancel": {
+       "boxW": null,
+       "computed": {
+        "display": "none",
+        "margin-left": "1px",
+        "margin-right": "3px",
+        "opacity": "0",
+        "pointer-events": "none",
+        "visibility": "visible",
+        "width": "12px"
+       },
+       "none": "cdpSession.send: Protocol error (DOM.getBoxModel): Could not"
+      },
+      "contentL": 14,
+      "contentR": 82,
+      "innerL": 14,
+      "innerR": 82,
+      "phL": 14,
+      "phR": 82
+     },
+     "strings": [
+      [
+       "Search AFLW players and clubs…",
+       216,
+       -148,
+       -148,
+       0,
+       1
+      ],
+      [
+       "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       327,
+       -259,
+       -259,
+       0,
+       0
+      ],
+      [
+       "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       342,
+       -274,
+       -274,
+       0,
+       0
+      ],
+      [
+       "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       316,
+       -248,
+       -248,
+       0,
+       0
+      ],
+      [
+       "Try “Most disposals in AFLW”…",
+       200,
+       -132,
+       -132,
+       0,
+       0
+      ]
+     ],
+     "minMargin": -274,
+     "minContentMargin": -274,
+     "rowsFail": 5,
+     "pixel": {
+      "served": {
+       "stable": true,
+       "shot": null,
+       "imgW": 97,
+       "imgH": 51,
+       "bg": [
+        33,
+        30,
+        25
+       ],
+       "inkPixels": 317,
+       "inkLeft": 13.98,
+       "inkRight": 81.98,
+       "inkExtent": 68
+      },
+      "ref": {
+       "stable": true,
+       "inkLeft": 13.98,
+       "inkRight": 81.98,
+       "inkExtent": 68,
+       "textArea": 68,
+       "cancelInLayout": false
+      },
+      "inkClear": 0.02,
+      "refClear": 0.02,
+      "extentDiff": 0,
+      "verdict": "FAIL"
+     },
+     "quoteBeforeEllipsis": {
+      "endsWithQuote": false,
+      "fitsTextArea": false,
+      "note": "crop saved at 360 and 390 (served pixel shot); the closing quote is drawn when the string fits the text area"
+     }
+    }
+   ],
+   "frame": "before__footy-record___aflw__834__dark.png",
+   "frameWait": {
+    "animated": [
+     {
+      "i": 1,
+      "strings": 5
+     }
+    ],
+    "tries": 1,
+    "ok": true,
+    "reason": null,
+    "waitedMs": 624
+   },
+   "borderBoxes": [
+    {
+     "i": 0,
+     "where": "header",
+     "box": {
+      "l": 425.36,
+      "t": 128.97,
+      "w": 96,
+      "h": 52
+     }
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "box": {
+      "l": 41.02,
+      "t": 594.89,
+      "w": 96,
+      "h": 50
+     }
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 834,
+    "iw": 834,
+    "over": false
+   },
+   "minMargin": -274
+  }
+ ],
+ "notes": [],
+ "uaNodes": [
+  {
+   "name": "#document-fragment",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": null
+  },
+  {
+   "name": "div",
+   "id": "placeholder",
+   "pseudo": "-webkit-input-placeholder",
+   "attrs": [
+    "pseudo",
+    "id",
+    "style"
+   ],
+   "parentId": "#document-fragment"
+  },
+  {
+   "name": "#text",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": "placeholder"
+  },
+  {
+   "name": "div",
+   "id": "text-field-container",
+   "pseudo": "-webkit-textfield-decoration-container",
+   "attrs": [
+    "id",
+    "pseudo",
+    "style"
+   ],
+   "parentId": "#document-fragment"
+  },
+  {
+   "name": "div",
+   "id": "editing-view-port",
+   "pseudo": null,
+   "attrs": [
+    "id"
+   ],
+   "parentId": "text-field-container"
+  },
+  {
+   "name": "div",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": "editing-view-port"
+  },
+  {
+   "name": "div",
+   "id": "search-clear",
+   "pseudo": "-webkit-search-cancel-button",
+   "attrs": [
+    "pseudo",
+    "id",
+    "style"
+   ],
+   "parentId": "text-field-container"
+  }
+ ],
+ "completedFail": 4,
+ "expectFilter": null,
+ "finishedAt": "2026-12-16T01:25:22.077Z",
+ "telemetry": {
+  "cls": "loopback",
+  "port": "3893",
+  "build": "fr-ctl-narrow",
+  "tool": "ph-probe",
+  "passId": "s6x-ctl",
+  "planned": 0,
+  "refused": [],
+  "aborts": [],
+  "blocked": [],
+  "beacons": 0,
+  "logging": 0,
+  "autocomplete": 0,
+  "rscPrefetch": 0
+ },
+ "images": [
+  "before__footy-record___aflw__390__light.png",
+  "ph__footy-record__served___aflw__390__light__header0__served.png",
+  "ph__footy-record__completed___aflw__390__light__page1__served.png",
+  "ph__footy-record__served___aflw__390__light__page1__served.png",
+  "before__footy-record___aflw__390__dark.png",
+  "ph__footy-record__served___aflw__390__dark__header0__served.png",
+  "ph__footy-record__completed___aflw__390__dark__page1__served.png",
+  "ph__footy-record__served___aflw__390__dark__page1__served.png",
+  "before__footy-record___aflw__834__light.png",
+  "before__footy-record___aflw__834__dark.png"
+ ],
+ "fatal": null
+}

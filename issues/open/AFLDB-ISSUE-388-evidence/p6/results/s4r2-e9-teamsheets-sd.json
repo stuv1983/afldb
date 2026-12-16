@@ -1,0 +1,155 @@
+{
+ "totalReads": 96,
+ "byWidth": {
+  "360": {
+   "reads": 48,
+   "tables": 16,
+   "overflowingTables": 16,
+   "fitsTables": 0,
+   "failing": 0,
+   "nonOverflowIdentityOk": 0,
+   "nonOverflowReads": 0,
+   "scrollWidthRange": [
+    635,
+    657
+   ],
+   "clientWidthRange": [
+    326,
+    326
+   ],
+   "stops": {
+    "start": {
+     "reads": 16,
+     "nameText": 16,
+     "found": 16,
+     "wholly": 16,
+     "hitInside": 16,
+     "sticky": 16,
+     "leftEqualsRegionLeft": 0,
+     "minLeftOffset": 36,
+     "maxLeftOffset": 36,
+     "minWindow": 146,
+     "minContrast": null,
+     "contrastReads": 0
+    },
+    "mid": {
+     "reads": 16,
+     "nameText": 16,
+     "found": 16,
+     "wholly": 16,
+     "hitInside": 16,
+     "sticky": 16,
+     "leftEqualsRegionLeft": 16,
+     "minLeftOffset": 0,
+     "maxLeftOffset": 0,
+     "minWindow": 182,
+     "minContrast": 5.9,
+     "contrastReads": 16
+    },
+    "max": {
+     "reads": 16,
+     "nameText": 16,
+     "found": 16,
+     "wholly": 16,
+     "hitInside": 16,
+     "sticky": 16,
+     "leftEqualsRegionLeft": 16,
+     "minLeftOffset": 0,
+     "maxLeftOffset": 0,
+     "minWindow": 182,
+     "minContrast": 5.9,
+     "contrastReads": 16
+    }
+   },
+   "sampleNames": [
+    "Emily Bates",
+    "Erin Phillips",
+    "Ashleigh Riddell",
+    "Isabel Dawes",
+    "Amy McDonald",
+    "Monique Conti"
+   ]
+  },
+  "390": {
+   "reads": 48,
+   "tables": 16,
+   "overflowingTables": 16,
+   "fitsTables": 0,
+   "failing": 0,
+   "nonOverflowIdentityOk": 0,
+   "nonOverflowReads": 0,
+   "scrollWidthRange": [
+    635,
+    657
+   ],
+   "clientWidthRange": [
+    356,
+    356
+   ],
+   "stops": {
+    "start": {
+     "reads": 16,
+     "nameText": 16,
+     "found": 16,
+     "wholly": 16,
+     "hitInside": 16,
+     "sticky": 16,
+     "leftEqualsRegionLeft": 0,
+     "minLeftOffset": 36,
+     "maxLeftOffset": 36,
+     "minWindow": 176,
+     "minContrast": null,
+     "contrastReads": 0
+    },
+    "mid": {
+     "reads": 16,
+     "nameText": 16,
+     "found": 16,
+     "wholly": 16,
+     "hitInside": 16,
+     "sticky": 16,
+     "leftEqualsRegionLeft": 16,
+     "minLeftOffset": 0,
+     "maxLeftOffset": 0,
+     "minWindow": 212,
+     "minContrast": 5.9,
+     "contrastReads": 16
+    },
+    "max": {
+     "reads": 16,
+     "nameText": 16,
+     "found": 16,
+     "wholly": 16,
+     "hitInside": 16,
+     "sticky": 16,
+     "leftEqualsRegionLeft": 16,
+     "minLeftOffset": 0,
+     "maxLeftOffset": 0,
+     "minWindow": 212,
+     "minContrast": 5.9,
+     "contrastReads": 16
+    }
+   },
+   "sampleNames": [
+    "Emily Bates",
+    "Erin Phillips",
+    "Ashleigh Riddell",
+    "Isabel Dawes",
+    "Amy McDonald",
+    "Monique Conti"
+   ]
+  },
+  "760": {
+   "reads": 0
+  },
+  "761": {
+   "reads": 0
+  },
+  "834": {
+   "reads": 0
+  },
+  "1440": {
+   "reads": 0
+  }
+ }
+}

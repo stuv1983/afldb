@@ -1,0 +1,9 @@
+cand /admin/layout.js               3356 B sha256 e37bc06d29b6 (layout-7fe309b136ad8a8c.js)
+cand /error.js                      1320 B sha256 13abfff1b269 (error-b505249ea6fb9451.js)
+cand /layout.js                    34689 B sha256 2a11b90b2c39 (layout-1b515fbd3362c5c8.js)
+base /admin/layout.js               3356 B sha256 466fbb0a6b88 (layout-30d4b498042f3c1f.js)
+base /error.js                      1320 B sha256 eb288508e10d (error-9b131df37264b128.js)
+base /layout.js                    34687 B sha256 82c4a76d1291 (layout-1a467edda3120741.js)
+  INFO minifier naming /admin/layout.js: 1 module(s) differ only by identifier names: module:#:(e,a,n)=>{"use strict";n.d(a,{AdminNav:()=>h});var 
+html-compare --chunk-files: 3 cand chunks, 3 base chunks, masked module gate EQUAL (INFO minifier naming on 1 chunk(s))
+rc=0

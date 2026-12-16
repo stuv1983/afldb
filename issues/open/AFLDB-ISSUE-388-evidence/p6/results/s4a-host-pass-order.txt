@@ -1,0 +1,27 @@
+before-count EXIT=0
+before-ledger EXIT=0
+serve1 EXIT=0
+pw-classic EXIT=1
+pw-classic2 EXIT=0
+stop1 EXIT=0
+serve2 EXIT=0
+shake-fr EXIT=1
+shake-sd EXIT=1
+shake-ca EXIT=1
+counted-fr EXIT=1
+consent-fr EXIT=0
+counted-sd EXIT=1
+consent-sd EXIT=0
+counted-ca EXIT=1
+consent-ca EXIT=0
+CHAIN-DONE
+ph-fr EXIT=0
+ph-sd EXIT=0
+ph-ca EXIT=0
+e11-sd EXIT=0
+e11-fr EXIT=0
+e11-ca EXIT=1
+CHAIN2-DONE
+stop2 EXIT=0
+after-count EXIT=0
+after-ledger EXIT=0

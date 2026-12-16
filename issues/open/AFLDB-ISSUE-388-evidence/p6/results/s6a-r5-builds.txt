@@ -1,0 +1,14 @@
+ISSUE-388 P6 S6a R5 builds at 53a7bc7d (worker, brief 114; host UTC 16 Dec 2026, 05:02 to 05:31). Head 53a7bc7da8aba821ed3204f9b0e30a247991175c (branch claude/issue-388-p6; records head e5dd2449 is later and carries no src/ change).
+git diff --name-only 709b5ea8 53a7bc7d (workstation, read-only) lists records files plus src/styles/designs/footy-record.css and tests/site-design.test.ts, and kit files under issues/open/.../p6/tools (run.sh, ph-probe.cjs, sweep-p6.cjs; records, not build inputs). Build inputs changed: footy-record.css (one new rule, FR /privacy cookie table) and tests/site-design.test.ts. Nothing else under src/, tools/, package.json, package-lock.json or next.config.ts.
+Kit: host run.sh 46bb3dee8fbd, ph-probe.cjs 7a306c8b2cbc, sweep-p6.cjs 894af6d76c6c, each sha256-equal to the repo copy at e5dd2449 (no sync needed; s6a-r5-kit-sync-after.txt).
+Bundle: incremental `git bundle create ^1d819a91 claude/issue-388-p6` (workstation), sha256 5c7ac980af4ef2dbf1cc4658480bffca00ed1618bd9d60766306af208de0c11f, host p6-53a7bc7d-inc.bundle (sha256 equal). Each build checked out the detached SHA 53a7bc7d and asserted HEAD equals it (build-record sha).
+Builds ONE AT A TIME under the build lock, AFLDB_BUILD_WORKERS=4. Free disk /mnt/ssd before cand 346 GB, fr 342, sd 337, ca 331 (threshold 15); after the whole run 325 GB.
+label  workspace                                      BUILD_ID                design         start..end (UTC)
+cand   /mnt/ssd/afldb-i388-p6-cand-20261216T0525Z      F_-Vw8S6hx7MKh8j5BKTz   db (classic)   05:02:25..05:10:30
+fr     /mnt/ssd/afldb-i388-p6-fr-20261216T0530Z        Q5vhLR6m6JF_hobvkI-NL   footy-record   ..05:17:11
+sd     /mnt/ssd/afldb-i388-p6-sd-20261216T0530Z        ZbF5Z_Bqj_677NOYjeYIF   stats-desk     ..05:23:50   readiness-tree build for S7
+ca     /mnt/ssd/afldb-i388-p6-ca-20261216T0530Z        Dcv6Je3Huu8nq395RFe1Y   club-archive   ..05:30:49   readiness-tree build for S7
+(Stamps are workspace labels chosen by the worker; the host clock at start was 05:02Z, so the stamps 0525Z/0530Z are labels only, not build times. The three design workspaces share one stamp because run.sh maps fr, sd and ca to ONE design stamp.)
+Route tables (s6a-r5-route-tables.txt): cand, fr, sd and ca each vs base 1d819a91 (KgjisKL5lSVk5LnQotjCH): IDENTICAL.
+SC-1 symbol (by name, from each route-table.txt): `○ /about` and `○ /privacy` (static) on cand, fr, sd and ca (base: same, as at R4).
+Base kept: /mnt/ssd/afldb-i388-p6-base-20261214T1959Z. All four new workspaces are left in place for S7. The 709b5ea8 workspaces (cand-20261216T0210Z, fr/sd/ca-20261216T0215Z) are kept untouched.

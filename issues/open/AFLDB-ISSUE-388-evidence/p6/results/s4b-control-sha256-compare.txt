@@ -1,0 +1,33 @@
+R22-388-01 control frames: control builds 1d819a91 (out-control) vs final-head cand counted frames fd205ce9 (out); byte-level sha256 of every PNG; equal bytes = pixel-equal
+EQUAL 92622807cb577a67 ./pw-live-p6-ca/images/p6/club-archive/control/clubs-compare-empty__1440x900__light.png
+EQUAL e9f46896eb6c59c9 ./pw-live-p6-ca/images/p6/club-archive/control/clubs-compare-empty__360x780__light.png
+EQUAL a157f42d33664c34 ./pw-live-p6-ca/images/p6/club-archive/control/clubs-compare-empty__390x844__light.png
+EQUAL f4f999072eb752db ./pw-live-p6-ca/images/p6/club-archive/control/coaches-compare-empty__1440x900__light.png
+EQUAL 46886c30bacfe50b ./pw-live-p6-ca/images/p6/club-archive/control/coaches-compare-empty__360x780__light.png
+EQUAL d678ab20fcff5de8 ./pw-live-p6-ca/images/p6/club-archive/control/coaches-compare-empty__390x844__light.png
+EQUAL a992edca3c3e7bc2 ./pw-live-p6-ca/images/p6/club-archive/control/search-no-results__1440x900__light.png
+EQUAL 54076509772101a5 ./pw-live-p6-ca/images/p6/club-archive/control/search-no-results__360x780__light.png
+EQUAL 74445fb9597e23de ./pw-live-p6-ca/images/p6/club-archive/control/search-no-results__390x844__light.png
+EQUAL d197857835fa2538 ./pw-live-p6-fr/images/p6/footy-record/control/clubs-compare-empty__1440x900__light.png
+EQUAL fe7305909dc63031 ./pw-live-p6-fr/images/p6/footy-record/control/clubs-compare-empty__360x780__light.png
+EQUAL 50a79c36848a366e ./pw-live-p6-fr/images/p6/footy-record/control/clubs-compare-empty__390x844__light.png
+EQUAL 54d7f10dbe46e948 ./pw-live-p6-fr/images/p6/footy-record/control/coaches-compare-empty__1440x900__light.png
+EQUAL 2b3fae4d1fa0713e ./pw-live-p6-fr/images/p6/footy-record/control/coaches-compare-empty__360x780__light.png
+EQUAL 1cf0bb7bfcd9d94d ./pw-live-p6-fr/images/p6/footy-record/control/coaches-compare-empty__390x844__light.png
+EQUAL d4fa1fa36aeaa6fc ./pw-live-p6-fr/images/p6/footy-record/control/player-profile-jack-dyer__1440x900__light.png
+EQUAL 5ec86cec89972242 ./pw-live-p6-fr/images/p6/footy-record/control/player-profile-jack-dyer__360x780__light.png
+EQUAL 8a34651d41d82536 ./pw-live-p6-fr/images/p6/footy-record/control/player-profile-jack-dyer__390x844__light.png
+EQUAL 6dde125797e7caf8 ./pw-live-p6-fr/images/p6/footy-record/control/search-no-results__1440x900__light.png
+EQUAL 2b87700b9b678bcb ./pw-live-p6-fr/images/p6/footy-record/control/search-no-results__360x780__light.png
+EQUAL fffe744fa2ece7a6 ./pw-live-p6-fr/images/p6/footy-record/control/search-no-results__390x844__light.png
+EQUAL 30030ba718d20c00 ./pw-live-p6-sd/images/p6/stats-desk/control/clubs-compare-empty__1440x900__light.png
+EQUAL 32dc24e66ce99d28 ./pw-live-p6-sd/images/p6/stats-desk/control/clubs-compare-empty__360x780__light.png
+EQUAL 2a87b48a6d79e19b ./pw-live-p6-sd/images/p6/stats-desk/control/clubs-compare-empty__390x844__light.png
+EQUAL cec68a9c306c5688 ./pw-live-p6-sd/images/p6/stats-desk/control/coaches-compare-empty__1440x900__light.png
+EQUAL bfc777449ff51d36 ./pw-live-p6-sd/images/p6/stats-desk/control/coaches-compare-empty__360x780__light.png
+EQUAL 0e651c5d3ac13777 ./pw-live-p6-sd/images/p6/stats-desk/control/coaches-compare-empty__390x844__light.png
+EQUAL 9940e96ad5a1314c ./pw-live-p6-sd/images/p6/stats-desk/control/search-no-results__1440x900__light.png
+EQUAL 0e65e95f97ad85d4 ./pw-live-p6-sd/images/p6/stats-desk/control/search-no-results__360x780__light.png
+EQUAL f128c30589d714e4 ./pw-live-p6-sd/images/p6/stats-desk/control/search-no-results__390x844__light.png
+
+files: 30; DIFF count: 0

@@ -1,0 +1,237 @@
+{
+ "total": 1152,
+ "byWidth": {
+  "360": {
+   "reads": 378,
+   "regions": 63,
+   "overflowingRegions": 63,
+   "overflowReadsPinnedStickyAndHit": 378,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 146,
+    "page": "aflw-match-2017-gf",
+    "table": "team-sheet-brl",
+    "text": "Emily Bates",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 5.9
+  },
+  "390": {
+   "reads": 372,
+   "regions": 62,
+   "overflowingRegions": 62,
+   "overflowReadsPinnedStickyAndHit": 372,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 176,
+    "page": "aflw-match-2017-gf",
+    "table": "team-sheet-brl",
+    "text": "Emily Bates",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 5.9
+  },
+  "760": {
+   "reads": 150,
+   "regions": 25,
+   "overflowingRegions": 25,
+   "overflowReadsPinnedStickyAndHit": 150,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 582,
+    "page": "aflw-season-2017",
+    "table": "results",
+    "text": "3 Feb 2017",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 5.9
+  },
+  "761": {
+   "reads": 126,
+   "regions": 21,
+   "overflowingRegions": 21,
+   "overflowReadsPinnedStickyAndHit": 126,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 552,
+    "page": "aflw-players",
+    "table": "players",
+    "text": "Ally Anderson",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 5.9
+  },
+  "834": {
+   "reads": 90,
+   "regions": 15,
+   "overflowingRegions": 15,
+   "overflowReadsPinnedStickyAndHit": 90,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 625,
+    "page": "aflw-players",
+    "table": "players",
+    "text": "Ally Anderson",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 5.9
+  },
+  "1440": {
+   "reads": 36,
+   "regions": 6,
+   "overflowingRegions": 6,
+   "overflowReadsPinnedStickyAndHit": 36,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 707,
+    "page": "aflw-players",
+    "table": "players",
+    "text": "Ally Anderson",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 5.9
+  }
+ },
+ "overflowRegionsNotPinned": [],
+ "windowMin": {},
+ "privacy": [
+  {
+   "w": 390,
+   "scheme": "light",
+   "stop": "start",
+   "table": "cookies",
+   "fits": false,
+   "sw": 667,
+   "cw": 356,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 161,
+   "regionLeft": 17,
+   "regionRight": 373,
+   "text": "nl_sid"
+  },
+  {
+   "w": 390,
+   "scheme": "light",
+   "stop": "max",
+   "table": "cookies",
+   "fits": false,
+   "sw": 667,
+   "cw": 356,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 161,
+   "regionLeft": 17,
+   "regionRight": 373,
+   "text": "nl_sid",
+   "contrast": 5.9
+  },
+  {
+   "w": 360,
+   "scheme": "light",
+   "stop": "start",
+   "table": "cookies",
+   "fits": false,
+   "sw": 667,
+   "cw": 326,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 161,
+   "regionLeft": 17,
+   "regionRight": 343,
+   "text": "nl_sid"
+  },
+  {
+   "w": 360,
+   "scheme": "light",
+   "stop": "max",
+   "table": "cookies",
+   "fits": false,
+   "sw": 667,
+   "cw": 326,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 161,
+   "regionLeft": 17,
+   "regionRight": 343,
+   "text": "nl_sid",
+   "contrast": 5.9
+  },
+  {
+   "w": 390,
+   "scheme": "dark",
+   "stop": "start",
+   "table": "cookies",
+   "fits": false,
+   "sw": 667,
+   "cw": 356,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 161,
+   "regionLeft": 17,
+   "regionRight": 373,
+   "text": "nl_sid"
+  },
+  {
+   "w": 390,
+   "scheme": "dark",
+   "stop": "max",
+   "table": "cookies",
+   "fits": false,
+   "sw": 667,
+   "cw": 356,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 161,
+   "regionLeft": 17,
+   "regionRight": 373,
+   "text": "nl_sid",
+   "contrast": 6.99
+  },
+  {
+   "w": 360,
+   "scheme": "dark",
+   "stop": "start",
+   "table": "cookies",
+   "fits": false,
+   "sw": 667,
+   "cw": 326,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 161,
+   "regionLeft": 17,
+   "regionRight": 343,
+   "text": "nl_sid"
+  },
+  {
+   "w": 360,
+   "scheme": "dark",
+   "stop": "max",
+   "table": "cookies",
+   "fits": false,
+   "sw": 667,
+   "cw": 326,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 161,
+   "regionLeft": 17,
+   "regionRight": 343,
+   "text": "nl_sid",
+   "contrast": 6.99
+  }
+ ]
+}

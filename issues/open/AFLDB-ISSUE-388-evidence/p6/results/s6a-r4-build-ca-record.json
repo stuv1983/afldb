@@ -1,0 +1,10 @@
+{
+  "label": "ca",
+  "stamp": "20261216T0215Z",
+  "sha": "709b5ea87051bb75b004fc842cf7122c040731b0",
+  "buildWorkers": 4,
+  "buildId": "peAzdl4rW3o6OSFeZhWLH",
+  "design": "club-archive",
+  "node": "v22.23.2",
+  "at": "2026-12-16T02:30:31.264Z"
+}

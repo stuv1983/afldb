@@ -1,0 +1,16 @@
+=== /mnt/ssd/afldb-i388-p6-cand-20261214T2148Z start 2026-12-14T21:47:33Z AFLDB_BUILD_WORKERS=4
+HEAD 3081a45c53e40f51708e30bfaece32a9baec3306
+npm ci start 2026-12-14T21:48:25Z
+typecheck-before-build rc=0
+direct next build (no record) rc=1 (expected non-zero); refusal: Error: site-design.build.json is missing. The production build takes its site design only from that record, which tools/build/resolve-site-design.ts writes: run `npm run build`, not `next build` direc
+build start 2026-12-14T21:51:02Z design=db AFLDB_BUILD_WORKERS=4
+build end 2026-12-14T21:55:51Z BUILD_ID jcnHgVdu6V_N98zmuyYLQ
+build-record: {"label":"cand","stamp":"20261214T2148Z","sha":"3081a45c53e40f51708e30bfaece32a9baec3306","buildWorkers":4,"buildId":"jcnHgVdu6V_N98zmuyYLQ","design":"db","node":"v22.23.2","at":"2026-12-14T21:55:51.107Z"}
+site-design.build.json: {
+  "design": "classic",
+  "source": "db",
+  "readAt": "2026-12-14T21:51:03.173Z"
+}
+route-table lines: 171
+size: 3.6G
+DONE 2026-12-14T21:55:51Z

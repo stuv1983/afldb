@@ -1,0 +1,10 @@
+START 2026-12-15T17:20:38Z ctl-pw-fr planned=4 pass=ctl-pw-fr phase=pw-live-p6 fr
+
+Running 2 tests using 1 worker
+
+  ✓  1 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:721:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (12.1s)
+  ✓  2 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:721:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile (20.2s)
+
+  2 passed (35.3s)
+EXIT=0
+2026-12-15T17:21:16Z

@@ -1,0 +1,34 @@
+START 2026-12-15T23:15:46Z consent-fr planned=0 pass=s6ar3-p6-fr-consent phase=pw-live-p6 fr --consent-unanswered
+WARNING: AFLDB_P5_PLANNED_LOADS is unset or 0: this pass is unbudgeted (paced and ledgered, but no +10% refusal)
+
+Running 24 tests using 1 worker
+
+  -   1 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:704:11 › site design capture P6 (ISSUE-388) › [p6:footy-record] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity
+  -   2 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:704:11 › site design capture P6 (ISSUE-388) › [p6:footy-record] routes, stored dark: E3 frames and checks, E9 tables and placeholders
+  -   3 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:710:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] system schemes, theme toggle, tab order and AFLW SearchBox suggestions
+  -   4 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:716:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s
+  -   5 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:721:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:728:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  ✓   7 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:734:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] consent unanswered: banner placement on /aflw (2.9s)
+  -   8 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:740:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+  -   9 [capture-834] › tests/admin-nav/site-design-capture-p6.ts:704:11 › site design capture P6 (ISSUE-388) › [p6:footy-record] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity
+  -  10 [capture-834] › tests/admin-nav/site-design-capture-p6.ts:704:11 › site design capture P6 (ISSUE-388) › [p6:footy-record] routes, stored dark: E3 frames and checks, E9 tables and placeholders
+  -  11 [capture-834] › tests/admin-nav/site-design-capture-p6.ts:710:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] system schemes, theme toggle, tab order and AFLW SearchBox suggestions
+  -  12 [capture-834] › tests/admin-nav/site-design-capture-p6.ts:716:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s
+  -  13 [capture-834] › tests/admin-nav/site-design-capture-p6.ts:721:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile
+  -  14 [capture-834] › tests/admin-nav/site-design-capture-p6.ts:728:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  -  15 [capture-834] › tests/admin-nav/site-design-capture-p6.ts:734:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] consent unanswered: banner placement on /aflw
+  -  16 [capture-834] › tests/admin-nav/site-design-capture-p6.ts:740:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+  -  17 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:704:11 › site design capture P6 (ISSUE-388) › [p6:footy-record] routes, stored light: E3 frames and checks, E9 tables and placeholders, E5 live parity
+  -  18 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:704:11 › site design capture P6 (ISSUE-388) › [p6:footy-record] routes, stored dark: E3 frames and checks, E9 tables and placeholders
+  -  19 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:710:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] system schemes, theme toggle, tab order and AFLW SearchBox suggestions
+  -  20 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:716:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] E6 not found: /afldb-design-check-404, route-level AFLW 404s and the staff catch-all 404s
+  -  21 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:721:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] control frames (R22-388-01): compare empty states, NL no-answer, FR player profile
+  -  22 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:728:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] E10 staff pages: /beta and /admin/login anonymous hold no .site-design
+  ✓  23 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:734:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] consent unanswered: banner placement on /aflw (2.7s)
+  -  24 [capture-390] › tests/admin-nav/site-design-capture-p6.ts:740:9 › site design capture P6 (ISSUE-388) › [p6:footy-record] classic reads of the P6 instances, not-found pages and staff pages for the design comparison
+
+  22 skipped
+  2 passed (9.9s)
+EXIT=0
+2026-12-15T23:15:58Z

@@ -58,5 +58,19 @@ export const cases: DesignCases = {
     'match': {},
     'venue-matches': {},
     'grid-solver': {},
+    // P6 (S1b): the parity contract is in place; S2 flips each route to {} when its presentation replaces the stub.
+    // The binding table is documentation/plans/PLAN-issue388-p6-parity.md.
+    'aflw-home': {},
+    'aflw-clubs': {},
+    'aflw-club': {},
+    'aflw-match-search': {},
+    'aflw-match': {},
+    'aflw-players': {},
+    'aflw-player': {},
+    'aflw-seasons': {},
+    'aflw-season': {},
+    'aflw-venues': {},
+    'about': {},
+    'privacy': {},
   },
 };

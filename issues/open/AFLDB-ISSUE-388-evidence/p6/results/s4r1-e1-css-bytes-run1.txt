@@ -1,0 +1,4 @@
+css: cand 5 sheet(s) 36785/329081; base 5 sheet(s) 34343/296721; added 2442 transferred, 32360 decoded
+link counts: 193 routes measured, 0 with a different cand/base link count; distinct cand/base counts: 5/5, 0/0
+scripts and chunks: 14 routes with a different script-element or chunk count cand vs base: /seasons/1964 scripts 21/22 chunks 10/10; /seasons/1911 scripts 22/21 chunks 10/10; /clubs/fitzroy scripts 30/29 chunks 9/9; /clubs/footscray scripts 29/28 chunks 9/9; /clubs/university scripts 21/20 chunks 9/9; /coaches/dan-minogue-20 scripts 11/16 chunks 5/5; /players/jack-dyer-6244 scripts 21/22 chunks 10/10; /records/after-the-siren scripts 17/19 chunks 9/9; /awards scripts 17/16 chunks 9/9; /brownlow/2003 scripts 19/20 chunks 9/9; /brownlow/2026 scripts 18/19 chunks 9/9; /brownlow/1924 scripts 21/19 chunks 9/9
+telemetry: logging loads cand 0 base 0; refused 0

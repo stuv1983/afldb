@@ -1,0 +1,15 @@
+ISSUE-388 P6 S6a R4 builds at 709b5ea8 (worker, brief 108; host UTC 16 Dec 2026, 02:00 to 02:31). Head 709b5ea87051bb75b004fc842cf7122c040731b0 (branch claude/issue-388-p6; records head 5004f40d is later and carries no src/ change).
+git diff --name-only 2f38db26 709b5ea8 (workstation, read-only): CHANGELOG.md, issues/open/AFLDB-ISSUE-388.md, issues/open/AFLDB-ISSUE-388-evidence/p6/results/s6a-r3-* (build, classic-nr-carry, e1-*, route-tables records), src/styles/designs/footy-record.css, tests/site-design.test.ts. The only build inputs changed: footy-record.css (td[data-ds-pin] gains overflow-wrap: normal) and tests/site-design.test.ts. Nothing else under src/ or tools/.
+git diff --name-only 709b5ea8 5004f40d -- src tests tools package.json package-lock.json next.config.ts: empty.
+Bundle: incremental `git bundle create ^1d819a91 claude/issue-388-p6` (workstation, read-only), sha256 da7018a7031761a7c60aa76c82b4a8d1a0beec3eba7540d835a912403b86e794 = host p6-709b5ea8-inc.bundle (sha256 equal). Each build checked out the detached SHA 709b5ea8 and asserted HEAD equals it.
+Kit sync: run.sh (host 6ac3e5fd -> repo 46bb3dee; original kept as run.sh.orig-s6ar4) and sweep-p6.cjs (absent on host -> 894af6d7) copied; ph-probe.cjs already equal (7a306c8b); all other kit files equal. bash -n and node --check OK on host. s6a-r4-kit-sync-{before,after}.txt.
+Builds ONE AT A TIME under the build lock, AFLDB_BUILD_WORKERS=4 (recorded in each build-record.json). Free disk /mnt/ssd before cand 367 GB, fr 363, sd 358, ca 353 (threshold 15); after the whole run 346 GB.
+label  workspace                                      BUILD_ID                design         start..end (UTC)
+cand   /mnt/ssd/afldb-i388-p6-cand-20261216T0210Z      48K1nULpGXS9ZRKggMFqf   db (classic)   02:00:45..02:09:20   typecheck-before-build rc 0; direct next build refused (rc 1, site-design.build.json missing); npm run build ok; 3.7G
+fr     /mnt/ssd/afldb-i388-p6-fr-20261216T0215Z        JQOiI0OtSrvVyzp1gNGP4   footy-record   02:09:20..02:16:31   env-unready (loopback proof build); 5.5G
+sd     /mnt/ssd/afldb-i388-p6-sd-20261216T0215Z        VCfjM3sdWIejCXkjj73-8   stats-desk     02:16:31..02:23:27   readiness-tree build for S7; 5.3G
+ca     /mnt/ssd/afldb-i388-p6-ca-20261216T0215Z        peAzdl4rW3o6OSFeZhWLH   club-archive   02:23:27..02:30:31   readiness-tree build for S7; 5.8G
+(The three design workspaces share the stamp 20261216T0215Z because run.sh maps fr, sd and ca to ONE design stamp; the cand stamp is 20261216T0210Z.)
+Route tables (s6a-r4-route-tables.txt): cand, fr, sd and ca each vs base 1d819a91 (KgjisKL5lSVk5LnQotjCH): IDENTICAL (171 lines each).
+SC-1 symbol (by name, from each route-table.txt): `○ /about` and `○ /privacy` (static) on base, cand, fr, sd and ca.
+Base kept: /mnt/ssd/afldb-i388-p6-base-20261214T1959Z. All four new workspaces are left in place for S7.

@@ -1,0 +1,37 @@
+S4v R1 fix measurements (brief 76 step 5), Stats Desk build 15662e59 (sd HXXcM85-BIPcO8woLoaRR), loopback :3894, light and dark, GET-only ad hoc probes through the kit lib-telemetry context (s4r1-adhoc-fix-probe.cjs, s4r1-adhoc-span-scan.cjs; NOT the counted hook, see F-S4v-r1-01).
+
+== 1. aflw-match AFLW team sheets (F-S4v-sd-360-v03-1): 4 match instances x 2 team sheets x light/dark = 16 regions per width
+width | overflowing | stop | player th sticky | th left minus region left (px) | wholly inside region | hit-test inside th | name ink inside region | all rows sticky | head cell 2 sticky | jumper cell position | th width | window beside pin min (px) | edge contrast min
+360 | 16/16 | start | 16/16 | 36 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | static | 144 | 146 | 5.9
+360 | 16/16 | mid | 16/16 | 0 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | static | 144 | 182 | 5.9
+360 | 16/16 | max | 16/16 | 0 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | static | 144 | 182 | 5.9
+390 | 16/16 | start | 16/16 | 36 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | static | 144 | 176 | 5.9
+390 | 16/16 | mid | 16/16 | 0 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | static | 144 | 212 | 5.9
+390 | 16/16 | max | 16/16 | 0 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | static | 144 | 212 | 5.9
+760 | 0/16 | start | 16/16 | 40.8..42.7 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | static | 144 | n/a (fits) | n/a
+761 | 0/16 | start | 16/16 | 38.9..40.6 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | static | 150..172 | n/a (fits) | n/a
+834 | 0/16 | start | 16/16 | 42.9..44.7 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | static | 165..190 | n/a (fits) | n/a
+1440 | 0/16 | start | 16/16 | 47.4..49.4 | 16/16 | 16/16 | 16/16 | 16/16 | 16/16 | static | 182..209 | n/a (fits) | n/a
+Reading: at 360 and 390 every team sheet overflows; the player th is the pinned cell at start, mid and max (sticky, 9rem, 144 px), wholly inside the region, the name visible, the head cell 2 sticky, the jumper number cell position static. At scroll 0 the th sits 36 px (the number cell) right of the region left; at mid and max its left equals the region left exactly (0 px). Window beside the pin at 360: 146 px at start (36 px number cell still left of the pin), 182 px at mid/max; 390: 176 / 212 px; the 120 px floor holds. Edge contrast min 5.9:1 (>= 3:1). At 760, 761, 834, 1440 the team sheets no longer overflow (regions fit), the th is sticky but unscrolled (no scroll state exists).
+
+== 2. aflw-venues Seasons and aflw-players Span cells (F-S4v-sd-360-v04-1): fine scan, scrollLeft step 4 px over every overflowing region, light and dark (identical)
+route | width | region overflows (scrollWidth/clientWidth) | rows | window beside pin px | widest cell px | offsets scanned | offsets where EVERY row cell is wholly in the window | ink outside own cell box (sum over offsets, rows) | offsets with any ink under the pin
+/aflw/venues | 360 | yes 350/326 | 62 | 182 | 128 | 7 | 1 (0..0) | 0 | 1
+/aflw/players | 360 | yes 971/326 | 50 | 182 | 128 | 163 | 14 (240..292) | 0 | 54
+/aflw/players?club=mel&games_min=50 | 360 | yes 985/326 | 36 | 182 | 128 | 166 | 13 (256..304) | 0 | 60
+/aflw/venues | 390 | no 356/356 | 62 | 212 | 133.6 | 1 | 1 (0..0) | 0 | 0
+/aflw/players | 390 | yes 971/356 | 50 | 212 | 128 | 155 | 21 (212..292) | 0 | 54
+/aflw/players?club=mel&games_min=50 | 390 | yes 985/356 | 36 | 212 | 128 | 159 | 21 (224..304) | 0 | 60
+/aflw/venues | 760 | no 726/726 | 62 | 582 | 405.5 | 1 | 1 (0..0) | 0 | 0
+/aflw/players | 760 | yes 971/726 | 50 | 582 | 128 | 63 | 63 (0..245) | 0 | 0
+/aflw/players?club=mel&games_min=50 | 760 | yes 985/726 | 36 | 582 | 128 | 66 | 66 (0..259) | 0 | 0
+/aflw/venues | 761 | no 711/711 | 62 | 403.4 | 281 | 1 | 1 (0..0) | 0 | 0
+/aflw/players | 761 | yes 986/711 | 50 | 552 | 128 | 70 | 70 (0..275) | 0 | 0
+/aflw/players?club=mel&games_min=50 | 761 | yes 985/711 | 36 | 567 | 128 | 70 | 70 (0..274) | 0 | 0
+/aflw/venues | 834 | no 784/784 | 62 | 444.8 | 309.9 | 1 | 1 (0..0) | 0 | 0
+/aflw/players | 834 | yes 986/784 | 50 | 625 | 128 | 52 | 52 (0..202) | 0 | 0
+/aflw/players?club=mel&games_min=50 | 834 | yes 985/784 | 36 | 640 | 128 | 52 | 52 (0..201) | 0 | 0
+/aflw/venues | 1440 | no 866/866 | 62 | 491.4 | 342.3 | 1 | 1 (0..0) | 0 | 0
+/aflw/players | 1440 | yes 986/866 | 50 | 707 | 128 | 31 | 31 (0..120) | 0 | 0
+/aflw/players?club=mel&games_min=50 | 1440 | yes 985/866 | 36 | 722 | 128 | 31 | 31 (0..119) | 0 | 0
+Reading: ink never leaves its own cell box at any offset (0 of every scan); at every width every overflowing region reaches offsets where every row cell is whole beside the pin (venues 360: offset 0; players 360: 14 and 13 offsets; 390: 21 and 21; 760-1440: from offset 0); widest cell 128 px (8 rem floor) against a 182 px window at 360. aflw-venues now FITS at 390 and wider (no scroll). Ink under the pin occurs only at 360 and 390 at the offsets where the cell is part-way under the pin, which is what scrolling does to any cell; it is 0 at 760 and wider. The v04 defect (cell about 188 px, wider than the 182 px window, never whole) no longer exists.

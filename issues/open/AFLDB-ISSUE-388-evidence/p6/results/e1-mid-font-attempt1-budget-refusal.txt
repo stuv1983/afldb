@@ -1,0 +1,6 @@
+FAILED page.goto: net::ERR_FAILED at http://127.0.0.1:3891/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals
+Call log:
+  - navigating to "http://127.0.0.1:3891/search?q=players%20with%20more%20than%20300%20games%20and%20500%20goals", waiting until "load"
+
+    at gotoSettled (/mnt/ssd/afldb-i388-p6-kit/lib-telemetry.cjs:192:27)
+    at /mnt/ssd/afldb-i388-p6-kit/classic-font-check.cjs:48:26

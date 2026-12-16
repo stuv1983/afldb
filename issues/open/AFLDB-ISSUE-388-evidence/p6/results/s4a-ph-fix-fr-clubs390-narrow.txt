@@ -1,0 +1,3 @@
+served footy-record /aflw/clubs 390 light fields=2 min=header:37.89/PASS filter:196.22/PASS over=false
+served footy-record /aflw/clubs 390 dark fields=2 min=header:37.89/PASS filter:196.22/PASS over=false
+ph-probe served fr done: 2 items, 6 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0

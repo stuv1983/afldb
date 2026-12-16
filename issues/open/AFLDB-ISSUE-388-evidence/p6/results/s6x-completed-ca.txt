@@ -1,0 +1,82 @@
+2026-12-16T01:39:28Z START completed ca
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("next-server (v1",pid=3332808,fd=21))
+completed club-archive /aflw 360 light page1 s0/5 "Search AFLW players and clubs…" width=183.8 area=329 margin=145.2 font=12 pixel=PASS => PASS
+completed club-archive /aflw 360 light page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=279.28 area=329 margin=49.72 font=12 pixel=PASS => PASS
+completed club-archive /aflw 360 light page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=293.24 area=329 margin=35.76 font=12 pixel=PASS => PASS
+completed club-archive /aflw 360 light page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=274.96 area=329 margin=54.04 font=12 pixel=PASS => PASS
+completed club-archive /aflw 360 light page1 s4/5 "Try “Most disposals in AFLW”…" width=167.04 area=329 margin=161.96 font=12 pixel=PASS => PASS
+completed club-archive /aflw 360 light fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 360 dark page1 s0/5 "Search AFLW players and clubs…" width=183.8 area=329 margin=145.2 font=12 pixel=PASS => PASS
+completed club-archive /aflw 360 dark page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=279.28 area=329 margin=49.72 font=12 pixel=PASS => PASS
+completed club-archive /aflw 360 dark page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=293.24 area=329 margin=35.76 font=12 pixel=PASS => PASS
+completed club-archive /aflw 360 dark page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=274.96 area=329 margin=54.04 font=12 pixel=PASS => PASS
+completed club-archive /aflw 360 dark page1 s4/5 "Try “Most disposals in AFLW”…" width=167.04 area=329 margin=161.96 font=12 pixel=PASS => PASS
+completed club-archive /aflw 360 dark fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 390 light page1 s0/5 "Search AFLW players and clubs…" width=183.8 area=359 margin=175.2 font=12 pixel=PASS => PASS
+completed club-archive /aflw 390 light page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=279.28 area=359 margin=79.72 font=12 pixel=PASS => PASS
+completed club-archive /aflw 390 light page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=293.24 area=359 margin=65.76 font=12 pixel=PASS => PASS
+completed club-archive /aflw 390 light page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=274.96 area=359 margin=84.04 font=12 pixel=PASS => PASS
+completed club-archive /aflw 390 light page1 s4/5 "Try “Most disposals in AFLW”…" width=167.04 area=359 margin=191.96 font=12 pixel=PASS => PASS
+completed club-archive /aflw 390 light fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 390 dark page1 s0/5 "Search AFLW players and clubs…" width=183.8 area=359 margin=175.2 font=12 pixel=PASS => PASS
+completed club-archive /aflw 390 dark page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=279.28 area=359 margin=79.72 font=12 pixel=PASS => PASS
+completed club-archive /aflw 390 dark page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=293.24 area=359 margin=65.76 font=12 pixel=PASS => PASS
+completed club-archive /aflw 390 dark page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=274.96 area=359 margin=84.04 font=12 pixel=PASS => PASS
+completed club-archive /aflw 390 dark page1 s4/5 "Try “Most disposals in AFLW”…" width=167.04 area=359 margin=191.96 font=12 pixel=PASS => PASS
+completed club-archive /aflw 390 dark fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 760 light page1 s0/5 "Search AFLW players and clubs…" width=265 area=545.38 margin=280.38 font=17 pixel=PASS => PASS
+completed club-archive /aflw 760 light page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=408 area=545.38 margin=137.38 font=17 pixel=PASS => PASS
+completed club-archive /aflw 760 light page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=422 area=545.38 margin=123.38 font=17 pixel=PASS => PASS
+completed club-archive /aflw 760 light page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=395 area=545.38 margin=150.38 font=17 pixel=PASS => PASS
+completed club-archive /aflw 760 light page1 s4/5 "Try “Most disposals in AFLW”…" width=249 area=545.38 margin=296.38 font=17 pixel=PASS => PASS
+completed club-archive /aflw 760 light fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 760 dark page1 s0/5 "Search AFLW players and clubs…" width=265 area=545.38 margin=280.38 font=17 pixel=PASS => PASS
+completed club-archive /aflw 760 dark page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=408 area=545.38 margin=137.38 font=17 pixel=PASS => PASS
+completed club-archive /aflw 760 dark page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=422 area=545.38 margin=123.38 font=17 pixel=PASS => PASS
+completed club-archive /aflw 760 dark page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=395 area=545.38 margin=150.38 font=17 pixel=PASS => PASS
+completed club-archive /aflw 760 dark page1 s4/5 "Try “Most disposals in AFLW”…" width=249 area=545.38 margin=296.38 font=17 pixel=PASS => PASS
+completed club-archive /aflw 760 dark fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 761 light page1 s0/5 "Search AFLW players and clubs…" width=265 area=546.31 margin=281.31 font=17 pixel=PASS => PASS
+completed club-archive /aflw 761 light page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=408 area=546.31 margin=138.31 font=17 pixel=PASS => PASS
+completed club-archive /aflw 761 light page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=422 area=546.31 margin=124.31 font=17 pixel=PASS => PASS
+completed club-archive /aflw 761 light page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=395 area=546.31 margin=151.31 font=17 pixel=PASS => PASS
+completed club-archive /aflw 761 light page1 s4/5 "Try “Most disposals in AFLW”…" width=249 area=546.31 margin=297.31 font=17 pixel=PASS => PASS
+completed club-archive /aflw 761 light fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 761 dark page1 s0/5 "Search AFLW players and clubs…" width=265 area=546.31 margin=281.31 font=17 pixel=PASS => PASS
+completed club-archive /aflw 761 dark page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=408 area=546.31 margin=138.31 font=17 pixel=PASS => PASS
+completed club-archive /aflw 761 dark page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=422 area=546.31 margin=124.31 font=17 pixel=PASS => PASS
+completed club-archive /aflw 761 dark page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=395 area=546.31 margin=151.31 font=17 pixel=PASS => PASS
+completed club-archive /aflw 761 dark page1 s4/5 "Try “Most disposals in AFLW”…" width=249 area=546.31 margin=297.31 font=17 pixel=PASS => PASS
+completed club-archive /aflw 761 dark fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 834 light page1 s0/5 "Search AFLW players and clubs…" width=265 area=566.97 margin=301.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 834 light page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=408 area=566.97 margin=158.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 834 light page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=422 area=566.97 margin=144.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 834 light page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=395 area=566.97 margin=171.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 834 light page1 s4/5 "Try “Most disposals in AFLW”…" width=249 area=566.97 margin=317.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 834 light fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 834 dark page1 s0/5 "Search AFLW players and clubs…" width=265 area=566.97 margin=301.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 834 dark page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=408 area=566.97 margin=158.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 834 dark page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=422 area=566.97 margin=144.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 834 dark page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=395 area=566.97 margin=171.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 834 dark page1 s4/5 "Try “Most disposals in AFLW”…" width=249 area=566.97 margin=317.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 834 dark fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 1440 light page1 s0/5 "Search AFLW players and clubs…" width=265 area=566.97 margin=301.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 1440 light page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=408 area=566.97 margin=158.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 1440 light page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=422 area=566.97 margin=144.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 1440 light page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=395 area=566.97 margin=171.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 1440 light page1 s4/5 "Try “Most disposals in AFLW”…" width=249 area=566.97 margin=317.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 1440 light fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+completed club-archive /aflw 1440 dark page1 s0/5 "Search AFLW players and clubs…" width=265 area=566.97 margin=301.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 1440 dark page1 s1/5 "Try “Daisy Pearce”, “Erin Phillips”, “Mo" width=408 area=566.97 margin=158.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 1440 dark page1 s2/5 "Try “Adelaide Crows AFLW”, “Brisbane Lio" width=422 area=566.97 margin=144.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 1440 dark page1 s3/5 "Try “Leading goalkickers”, “2024 AFLW Se" width=395 area=566.97 margin=171.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 1440 dark page1 s4/5 "Try “Most disposals in AFLW”…" width=249 area=566.97 margin=317.97 font=17 pixel=PASS => PASS
+completed club-archive /aflw 1440 dark fields=2 header0:NA-not-animated page1:PASS(5/5) over=false
+ph-probe completed ca-completed done: 12 items, 120 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0 completedFail=0
+COMPLETED-EXIT=0
+stopped group 3332808 (/mnt/ssd/afldb-i388-p6-ca-20261215T1005Z/repo/.next/standalone)
+listener after: 
+2026-12-16T01:46:30Z END completed ca rc=0

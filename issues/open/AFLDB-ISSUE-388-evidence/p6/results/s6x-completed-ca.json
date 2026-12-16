@@ -1,0 +1,3409 @@
+{
+ "mode": "completed",
+ "design": "club-archive",
+ "build": "ca-completed",
+ "startedAt": "2026-12-16T01:39:30.976Z",
+ "dsf": 1,
+ "inkThreshold": 40,
+ "items": [
+  {
+   "route": "/aflw",
+   "width": 360,
+   "scheme": "light",
+   "rule": "completed",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "viewport": {
+    "width": 360,
+    "height": 780
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and c",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 183.8,
+       "textArea": 329,
+       "margin": 145.2,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__360__light__page1__s0__served.png",
+         "imgW": 343,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 897,
+         "inkLeft": 7,
+         "inkRight": 191,
+         "inkExtent": 184
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 191,
+         "inkExtent": 184,
+         "textArea": 329,
+         "cancelInLayout": false
+        },
+        "inkClear": 145,
+        "refClear": 145,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__360__light__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 279.28,
+       "textArea": 329,
+       "margin": 49.72,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__360__light__page1__s1__served.png",
+         "imgW": 343,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1350,
+         "inkLeft": 7,
+         "inkRight": 287,
+         "inkExtent": 280
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 287,
+         "inkExtent": 280,
+         "textArea": 329,
+         "cancelInLayout": false
+        },
+        "inkClear": 49,
+        "refClear": 49,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__360__light__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 293.24,
+       "textArea": 329,
+       "margin": 35.76,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__360__light__page1__s2__served.png",
+         "imgW": 343,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1375,
+         "inkLeft": 7,
+         "inkRight": 300,
+         "inkExtent": 293
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 300,
+         "inkExtent": 293,
+         "textArea": 329,
+         "cancelInLayout": false
+        },
+        "inkClear": 36,
+        "refClear": 36,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__360__light__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 274.96,
+       "textArea": 329,
+       "margin": 54.04,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__360__light__page1__s3__served.png",
+         "imgW": 343,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1299,
+         "inkLeft": 7,
+         "inkRight": 282,
+         "inkExtent": 275
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 282,
+         "inkExtent": 275,
+         "textArea": 329,
+         "cancelInLayout": false
+        },
+        "inkClear": 54,
+        "refClear": 54,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__360__light__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 167.04,
+       "textArea": 329,
+       "margin": 161.96,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__360__light__page1__s4__served.png",
+         "imgW": 343,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 790,
+         "inkLeft": 7,
+         "inkRight": 174,
+         "inkExtent": 167
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 174,
+         "inkExtent": 167,
+         "textArea": 329,
+         "cancelInLayout": false
+        },
+        "inkClear": 162,
+        "refClear": 162,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__360__light__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 29347,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 360,
+    "iw": 360,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 360,
+   "scheme": "dark",
+   "rule": "completed",
+   "status": 200,
+   "theme": "dark",
+   "themeOk": true,
+   "viewport": {
+    "width": 360,
+    "height": 780
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and ",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 183.8,
+       "textArea": 329,
+       "margin": 145.2,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__360__dark__page1__s0__served.png",
+         "imgW": 343,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 842,
+         "inkLeft": 7,
+         "inkRight": 191,
+         "inkExtent": 184
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 191,
+         "inkExtent": 184,
+         "textArea": 329,
+         "cancelInLayout": false
+        },
+        "inkClear": 145,
+        "refClear": 145,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__360__dark__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 279.28,
+       "textArea": 329,
+       "margin": 49.72,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__360__dark__page1__s1__served.png",
+         "imgW": 343,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1268,
+         "inkLeft": 7,
+         "inkRight": 287,
+         "inkExtent": 280
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 287,
+         "inkExtent": 280,
+         "textArea": 329,
+         "cancelInLayout": false
+        },
+        "inkClear": 49,
+        "refClear": 49,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__360__dark__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 293.24,
+       "textArea": 329,
+       "margin": 35.76,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__360__dark__page1__s2__served.png",
+         "imgW": 343,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1313,
+         "inkLeft": 7,
+         "inkRight": 300,
+         "inkExtent": 293
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 300,
+         "inkExtent": 293,
+         "textArea": 329,
+         "cancelInLayout": false
+        },
+        "inkClear": 36,
+        "refClear": 36,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__360__dark__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 274.96,
+       "textArea": 329,
+       "margin": 54.04,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__360__dark__page1__s3__served.png",
+         "imgW": 343,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1223,
+         "inkLeft": 7,
+         "inkRight": 282,
+         "inkExtent": 275
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 282,
+         "inkExtent": 275,
+         "textArea": 329,
+         "cancelInLayout": false
+        },
+        "inkClear": 54,
+        "refClear": 54,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__360__dark__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 167.04,
+       "textArea": 329,
+       "margin": 161.96,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__360__dark__page1__s4__served.png",
+         "imgW": 343,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 758,
+         "inkLeft": 7,
+         "inkRight": 174,
+         "inkExtent": 167
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 174,
+         "inkExtent": 167,
+         "textArea": 329,
+         "cancelInLayout": false
+        },
+        "inkClear": 162,
+        "refClear": 162,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__360__dark__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 29467,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 360,
+    "iw": 360,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 390,
+   "scheme": "light",
+   "rule": "completed",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players an",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 183.8,
+       "textArea": 359,
+       "margin": 175.2,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__390__light__page1__s0__served.png",
+         "imgW": 373,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 897,
+         "inkLeft": 7,
+         "inkRight": 191,
+         "inkExtent": 184
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 191,
+         "inkExtent": 184,
+         "textArea": 359,
+         "cancelInLayout": false
+        },
+        "inkClear": 175,
+        "refClear": 175,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__390__light__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 279.28,
+       "textArea": 359,
+       "margin": 79.72,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__390__light__page1__s1__served.png",
+         "imgW": 373,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1350,
+         "inkLeft": 7,
+         "inkRight": 287,
+         "inkExtent": 280
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 287,
+         "inkExtent": 280,
+         "textArea": 359,
+         "cancelInLayout": false
+        },
+        "inkClear": 79,
+        "refClear": 79,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__390__light__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 293.24,
+       "textArea": 359,
+       "margin": 65.76,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__390__light__page1__s2__served.png",
+         "imgW": 373,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1375,
+         "inkLeft": 7,
+         "inkRight": 300,
+         "inkExtent": 293
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 300,
+         "inkExtent": 293,
+         "textArea": 359,
+         "cancelInLayout": false
+        },
+        "inkClear": 66,
+        "refClear": 66,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__390__light__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 274.96,
+       "textArea": 359,
+       "margin": 84.04,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__390__light__page1__s3__served.png",
+         "imgW": 373,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1299,
+         "inkLeft": 7,
+         "inkRight": 282,
+         "inkExtent": 275
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 282,
+         "inkExtent": 275,
+         "textArea": 359,
+         "cancelInLayout": false
+        },
+        "inkClear": 84,
+        "refClear": 84,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__390__light__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 167.04,
+       "textArea": 359,
+       "margin": 191.96,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__390__light__page1__s4__served.png",
+         "imgW": 373,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 790,
+         "inkLeft": 7,
+         "inkRight": 174,
+         "inkExtent": 167
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 174,
+         "inkExtent": 167,
+         "textArea": 359,
+         "cancelInLayout": false
+        },
+        "inkClear": 192,
+        "refClear": 192,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__390__light__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 29172,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 390,
+    "iw": 390,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 390,
+   "scheme": "dark",
+   "rule": "completed",
+   "status": 200,
+   "theme": "dark",
+   "themeOk": true,
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 183.8,
+       "textArea": 359,
+       "margin": 175.2,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__390__dark__page1__s0__served.png",
+         "imgW": 373,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 842,
+         "inkLeft": 7,
+         "inkRight": 191,
+         "inkExtent": 184
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 191,
+         "inkExtent": 184,
+         "textArea": 359,
+         "cancelInLayout": false
+        },
+        "inkClear": 175,
+        "refClear": 175,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__390__dark__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 279.28,
+       "textArea": 359,
+       "margin": 79.72,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__390__dark__page1__s1__served.png",
+         "imgW": 373,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1268,
+         "inkLeft": 7,
+         "inkRight": 287,
+         "inkExtent": 280
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 287,
+         "inkExtent": 280,
+         "textArea": 359,
+         "cancelInLayout": false
+        },
+        "inkClear": 79,
+        "refClear": 79,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__390__dark__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 293.24,
+       "textArea": 359,
+       "margin": 65.76,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__390__dark__page1__s2__served.png",
+         "imgW": 373,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1313,
+         "inkLeft": 7,
+         "inkRight": 300,
+         "inkExtent": 293
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 300,
+         "inkExtent": 293,
+         "textArea": 359,
+         "cancelInLayout": false
+        },
+        "inkClear": 66,
+        "refClear": 66,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__390__dark__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 274.96,
+       "textArea": 359,
+       "margin": 84.04,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__390__dark__page1__s3__served.png",
+         "imgW": 373,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1223,
+         "inkLeft": 7,
+         "inkRight": 282,
+         "inkExtent": 275
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 282,
+         "inkExtent": 275,
+         "textArea": 359,
+         "cancelInLayout": false
+        },
+        "inkClear": 84,
+        "refClear": 84,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__390__dark__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 167.04,
+       "textArea": 359,
+       "margin": 191.96,
+       "fontPx": 12,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__390__dark__page1__s4__served.png",
+         "imgW": 373,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 758,
+         "inkLeft": 7,
+         "inkRight": 174,
+         "inkExtent": 167
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 7,
+         "inkRight": 174,
+         "inkExtent": 167,
+         "textArea": 359,
+         "cancelInLayout": false
+        },
+        "inkClear": 192,
+        "refClear": 192,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__390__dark__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 28942,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 390,
+    "iw": 390,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 760,
+   "scheme": "light",
+   "rule": "completed",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "viewport": {
+    "width": 760,
+    "height": 900
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and c",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 265,
+       "textArea": 545.38,
+       "margin": 280.38,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__760__light__page1__s0__served.png",
+         "imgW": 572,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1279,
+         "inkLeft": 13.61,
+         "inkRight": 276.61,
+         "inkExtent": 263
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.61,
+         "inkRight": 276.61,
+         "inkExtent": 263,
+         "textArea": 545.38,
+         "cancelInLayout": false
+        },
+        "inkClear": 281.77,
+        "refClear": 281.77,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__760__light__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 408,
+       "textArea": 545.38,
+       "margin": 137.38,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__760__light__page1__s1__served.png",
+         "imgW": 572,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1933,
+         "inkLeft": 12.61,
+         "inkRight": 419.61,
+         "inkExtent": 407
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.61,
+         "inkRight": 419.61,
+         "inkExtent": 407,
+         "textArea": 545.38,
+         "cancelInLayout": false
+        },
+        "inkClear": 138.77,
+        "refClear": 138.77,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__760__light__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 422,
+       "textArea": 545.38,
+       "margin": 123.38,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__760__light__page1__s2__served.png",
+         "imgW": 572,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 2068,
+         "inkLeft": 12.61,
+         "inkRight": 433.61,
+         "inkExtent": 421
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.61,
+         "inkRight": 433.61,
+         "inkExtent": 421,
+         "textArea": 545.38,
+         "cancelInLayout": false
+        },
+        "inkClear": 124.77,
+        "refClear": 124.77,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__760__light__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 395,
+       "textArea": 545.38,
+       "margin": 150.38,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__760__light__page1__s3__served.png",
+         "imgW": 572,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1944,
+         "inkLeft": 12.61,
+         "inkRight": 406.61,
+         "inkExtent": 394
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.61,
+         "inkRight": 406.61,
+         "inkExtent": 394,
+         "textArea": 545.38,
+         "cancelInLayout": false
+        },
+        "inkClear": 151.77,
+        "refClear": 151.77,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__760__light__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 249,
+       "textArea": 545.38,
+       "margin": 296.38,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__760__light__page1__s4__served.png",
+         "imgW": 572,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1195,
+         "inkLeft": 12.61,
+         "inkRight": 260.61,
+         "inkExtent": 248
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.61,
+         "inkRight": 260.61,
+         "inkExtent": 248,
+         "textArea": 545.38,
+         "cancelInLayout": false
+        },
+        "inkClear": 297.77,
+        "refClear": 297.77,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__760__light__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 28757,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 760,
+    "iw": 760,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 760,
+   "scheme": "dark",
+   "rule": "completed",
+   "status": 200,
+   "theme": "dark",
+   "themeOk": true,
+   "viewport": {
+    "width": 760,
+    "height": 900
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and c",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 265,
+       "textArea": 545.38,
+       "margin": 280.38,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__760__dark__page1__s0__served.png",
+         "imgW": 572,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1213,
+         "inkLeft": 13.61,
+         "inkRight": 276.61,
+         "inkExtent": 263
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.61,
+         "inkRight": 276.61,
+         "inkExtent": 263,
+         "textArea": 545.38,
+         "cancelInLayout": false
+        },
+        "inkClear": 281.77,
+        "refClear": 281.77,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__760__dark__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 408,
+       "textArea": 545.38,
+       "margin": 137.38,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__760__dark__page1__s1__served.png",
+         "imgW": 572,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1802,
+         "inkLeft": 12.61,
+         "inkRight": 419.61,
+         "inkExtent": 407
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.61,
+         "inkRight": 419.61,
+         "inkExtent": 407,
+         "textArea": 545.38,
+         "cancelInLayout": false
+        },
+        "inkClear": 138.77,
+        "refClear": 138.77,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__760__dark__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 422,
+       "textArea": 545.38,
+       "margin": 123.38,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__760__dark__page1__s2__served.png",
+         "imgW": 572,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1920,
+         "inkLeft": 12.61,
+         "inkRight": 433.61,
+         "inkExtent": 421
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.61,
+         "inkRight": 433.61,
+         "inkExtent": 421,
+         "textArea": 545.38,
+         "cancelInLayout": false
+        },
+        "inkClear": 124.77,
+        "refClear": 124.77,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__760__dark__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 395,
+       "textArea": 545.38,
+       "margin": 150.38,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__760__dark__page1__s3__served.png",
+         "imgW": 572,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1815,
+         "inkLeft": 12.61,
+         "inkRight": 406.61,
+         "inkExtent": 394
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.61,
+         "inkRight": 406.61,
+         "inkExtent": 394,
+         "textArea": 545.38,
+         "cancelInLayout": false
+        },
+        "inkClear": 151.77,
+        "refClear": 151.77,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__760__dark__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 249,
+       "textArea": 545.38,
+       "margin": 296.38,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__760__dark__page1__s4__served.png",
+         "imgW": 572,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1099,
+         "inkLeft": 12.61,
+         "inkRight": 260.61,
+         "inkExtent": 248
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.61,
+         "inkRight": 260.61,
+         "inkExtent": 248,
+         "textArea": 545.38,
+         "cancelInLayout": false
+        },
+        "inkClear": 297.77,
+        "refClear": 297.77,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__760__dark__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 28878,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 760,
+    "iw": 760,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 761,
+   "scheme": "light",
+   "rule": "completed",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "viewport": {
+    "width": 761,
+    "height": 900
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and cl",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 265,
+       "textArea": 546.31,
+       "margin": 281.31,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__761__light__page1__s0__served.png",
+         "imgW": 573,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1279,
+         "inkLeft": 13.58,
+         "inkRight": 276.58,
+         "inkExtent": 263
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.58,
+         "inkRight": 276.58,
+         "inkExtent": 263,
+         "textArea": 546.31,
+         "cancelInLayout": false
+        },
+        "inkClear": 282.73,
+        "refClear": 282.73,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__761__light__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 408,
+       "textArea": 546.31,
+       "margin": 138.31,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__761__light__page1__s1__served.png",
+         "imgW": 573,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1933,
+         "inkLeft": 12.58,
+         "inkRight": 419.58,
+         "inkExtent": 407
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.58,
+         "inkRight": 419.58,
+         "inkExtent": 407,
+         "textArea": 546.31,
+         "cancelInLayout": false
+        },
+        "inkClear": 139.73,
+        "refClear": 139.73,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__761__light__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 422,
+       "textArea": 546.31,
+       "margin": 124.31,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__761__light__page1__s2__served.png",
+         "imgW": 573,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 2068,
+         "inkLeft": 12.58,
+         "inkRight": 433.58,
+         "inkExtent": 421
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.58,
+         "inkRight": 433.58,
+         "inkExtent": 421,
+         "textArea": 546.31,
+         "cancelInLayout": false
+        },
+        "inkClear": 125.73,
+        "refClear": 125.73,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__761__light__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 395,
+       "textArea": 546.31,
+       "margin": 151.31,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__761__light__page1__s3__served.png",
+         "imgW": 573,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1944,
+         "inkLeft": 12.58,
+         "inkRight": 406.58,
+         "inkExtent": 394
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.58,
+         "inkRight": 406.58,
+         "inkExtent": 394,
+         "textArea": 546.31,
+         "cancelInLayout": false
+        },
+        "inkClear": 152.73,
+        "refClear": 152.73,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__761__light__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 249,
+       "textArea": 546.31,
+       "margin": 297.31,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__761__light__page1__s4__served.png",
+         "imgW": 573,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1195,
+         "inkLeft": 12.58,
+         "inkRight": 260.58,
+         "inkExtent": 248
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.58,
+         "inkRight": 260.58,
+         "inkExtent": 248,
+         "textArea": 546.31,
+         "cancelInLayout": false
+        },
+        "inkClear": 298.73,
+        "refClear": 298.73,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__761__light__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 28815,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 761,
+    "iw": 761,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 761,
+   "scheme": "dark",
+   "rule": "completed",
+   "status": 200,
+   "theme": "dark",
+   "themeOk": true,
+   "viewport": {
+    "width": 761,
+    "height": 900
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and c",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 265,
+       "textArea": 546.31,
+       "margin": 281.31,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__761__dark__page1__s0__served.png",
+         "imgW": 573,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1213,
+         "inkLeft": 13.58,
+         "inkRight": 276.58,
+         "inkExtent": 263
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.58,
+         "inkRight": 276.58,
+         "inkExtent": 263,
+         "textArea": 546.31,
+         "cancelInLayout": false
+        },
+        "inkClear": 282.73,
+        "refClear": 282.73,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__761__dark__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 408,
+       "textArea": 546.31,
+       "margin": 138.31,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__761__dark__page1__s1__served.png",
+         "imgW": 573,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1802,
+         "inkLeft": 12.58,
+         "inkRight": 419.58,
+         "inkExtent": 407
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.58,
+         "inkRight": 419.58,
+         "inkExtent": 407,
+         "textArea": 546.31,
+         "cancelInLayout": false
+        },
+        "inkClear": 139.73,
+        "refClear": 139.73,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__761__dark__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 422,
+       "textArea": 546.31,
+       "margin": 124.31,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__761__dark__page1__s2__served.png",
+         "imgW": 573,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1920,
+         "inkLeft": 12.58,
+         "inkRight": 433.58,
+         "inkExtent": 421
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.58,
+         "inkRight": 433.58,
+         "inkExtent": 421,
+         "textArea": 546.31,
+         "cancelInLayout": false
+        },
+        "inkClear": 125.73,
+        "refClear": 125.73,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__761__dark__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 395,
+       "textArea": 546.31,
+       "margin": 151.31,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__761__dark__page1__s3__served.png",
+         "imgW": 573,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1815,
+         "inkLeft": 12.58,
+         "inkRight": 406.58,
+         "inkExtent": 394
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.58,
+         "inkRight": 406.58,
+         "inkExtent": 394,
+         "textArea": 546.31,
+         "cancelInLayout": false
+        },
+        "inkClear": 152.73,
+        "refClear": 152.73,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__761__dark__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 249,
+       "textArea": 546.31,
+       "margin": 297.31,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__761__dark__page1__s4__served.png",
+         "imgW": 573,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1099,
+         "inkLeft": 12.58,
+         "inkRight": 260.58,
+         "inkExtent": 248
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 12.58,
+         "inkRight": 260.58,
+         "inkExtent": 248,
+         "textArea": 546.31,
+         "cancelInLayout": false
+        },
+        "inkClear": 298.73,
+        "refClear": 298.73,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__761__dark__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 28683,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 761,
+    "iw": 761,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 834,
+   "scheme": "light",
+   "rule": "completed",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "viewport": {
+    "width": 834,
+    "height": 900
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and ",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 265,
+       "textArea": 566.97,
+       "margin": 301.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__834__light__page1__s0__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1279,
+         "inkLeft": 14.39,
+         "inkRight": 277.39,
+         "inkExtent": 263
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 14.39,
+         "inkRight": 277.39,
+         "inkExtent": 263,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 302.58,
+        "refClear": 302.58,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__834__light__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 408,
+       "textArea": 566.97,
+       "margin": 158.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__834__light__page1__s1__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1933,
+         "inkLeft": 13.39,
+         "inkRight": 420.39,
+         "inkExtent": 407
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.39,
+         "inkRight": 420.39,
+         "inkExtent": 407,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 159.58,
+        "refClear": 159.58,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__834__light__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 422,
+       "textArea": 566.97,
+       "margin": 144.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__834__light__page1__s2__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 2068,
+         "inkLeft": 13.39,
+         "inkRight": 434.39,
+         "inkExtent": 421
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.39,
+         "inkRight": 434.39,
+         "inkExtent": 421,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 145.58,
+        "refClear": 145.58,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__834__light__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 395,
+       "textArea": 566.97,
+       "margin": 171.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__834__light__page1__s3__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1944,
+         "inkLeft": 13.39,
+         "inkRight": 407.39,
+         "inkExtent": 394
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.39,
+         "inkRight": 407.39,
+         "inkExtent": 394,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 172.58,
+        "refClear": 172.58,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__834__light__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 249,
+       "textArea": 566.97,
+       "margin": 317.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__834__light__page1__s4__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1195,
+         "inkLeft": 13.39,
+         "inkRight": 261.39,
+         "inkExtent": 248
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.39,
+         "inkRight": 261.39,
+         "inkExtent": 248,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 318.58,
+        "refClear": 318.58,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__834__light__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 28878,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 834,
+    "iw": 834,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 834,
+   "scheme": "dark",
+   "rule": "completed",
+   "status": 200,
+   "theme": "dark",
+   "themeOk": true,
+   "viewport": {
+    "width": 834,
+    "height": 900
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and c",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 265,
+       "textArea": 566.97,
+       "margin": 301.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__834__dark__page1__s0__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1213,
+         "inkLeft": 14.39,
+         "inkRight": 277.39,
+         "inkExtent": 263
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 14.39,
+         "inkRight": 277.39,
+         "inkExtent": 263,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 302.58,
+        "refClear": 302.58,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__834__dark__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 408,
+       "textArea": 566.97,
+       "margin": 158.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__834__dark__page1__s1__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1802,
+         "inkLeft": 13.39,
+         "inkRight": 420.39,
+         "inkExtent": 407
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.39,
+         "inkRight": 420.39,
+         "inkExtent": 407,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 159.58,
+        "refClear": 159.58,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__834__dark__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 422,
+       "textArea": 566.97,
+       "margin": 144.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__834__dark__page1__s2__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1920,
+         "inkLeft": 13.39,
+         "inkRight": 434.39,
+         "inkExtent": 421
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.39,
+         "inkRight": 434.39,
+         "inkExtent": 421,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 145.58,
+        "refClear": 145.58,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__834__dark__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 395,
+       "textArea": 566.97,
+       "margin": 171.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__834__dark__page1__s3__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1815,
+         "inkLeft": 13.39,
+         "inkRight": 407.39,
+         "inkExtent": 394
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.39,
+         "inkRight": 407.39,
+         "inkExtent": 394,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 172.58,
+        "refClear": 172.58,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__834__dark__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 249,
+       "textArea": 566.97,
+       "margin": 317.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__834__dark__page1__s4__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1099,
+         "inkLeft": 13.39,
+         "inkRight": 261.39,
+         "inkExtent": 248
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.39,
+         "inkRight": 261.39,
+         "inkExtent": 248,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 318.58,
+        "refClear": 318.58,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__834__dark__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 28972,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 834,
+    "iw": 834,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 1440,
+   "scheme": "light",
+   "rule": "completed",
+   "status": 200,
+   "theme": "light",
+   "themeOk": true,
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and cl",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 265,
+       "textArea": 566.97,
+       "margin": 301.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__1440__light__page1__s0__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1279,
+         "inkLeft": 14.41,
+         "inkRight": 277.41,
+         "inkExtent": 263
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 14.41,
+         "inkRight": 277.41,
+         "inkExtent": 263,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 302.56,
+        "refClear": 302.56,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__1440__light__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 408,
+       "textArea": 566.97,
+       "margin": 158.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__1440__light__page1__s1__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1933,
+         "inkLeft": 13.41,
+         "inkRight": 420.41,
+         "inkExtent": 407
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.41,
+         "inkRight": 420.41,
+         "inkExtent": 407,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 159.56,
+        "refClear": 159.56,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__1440__light__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 422,
+       "textArea": 566.97,
+       "margin": 144.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__1440__light__page1__s2__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 2068,
+         "inkLeft": 13.41,
+         "inkRight": 434.41,
+         "inkExtent": 421
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.41,
+         "inkRight": 434.41,
+         "inkExtent": 421,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 145.56,
+        "refClear": 145.56,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__1440__light__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 395,
+       "textArea": 566.97,
+       "margin": 171.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__1440__light__page1__s3__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1944,
+         "inkLeft": 13.41,
+         "inkRight": 407.41,
+         "inkExtent": 394
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.41,
+         "inkRight": 407.41,
+         "inkExtent": 394,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 172.56,
+        "refClear": 172.56,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__1440__light__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 249,
+       "textArea": 566.97,
+       "margin": 317.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__1440__light__page1__s4__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          251,
+          248,
+          241
+         ],
+         "inkPixels": 1195,
+         "inkLeft": 13.41,
+         "inkRight": 261.41,
+         "inkExtent": 248
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.41,
+         "inkRight": 261.41,
+         "inkExtent": 248,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 318.56,
+        "refClear": 318.56,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__1440__light__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 28707,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 1440,
+    "iw": 1440,
+    "over": false
+   }
+  },
+  {
+   "route": "/aflw",
+   "width": 1440,
+   "scheme": "dark",
+   "rule": "completed",
+   "status": 200,
+   "theme": "dark",
+   "themeOk": true,
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "dsf": 1,
+   "fields": [
+    {
+     "i": 0,
+     "where": "header",
+     "name": "q",
+     "ownPlaceholder": "Find a club, person or season",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-ca-search-input",
+     "selectorMatches": true,
+     "strings": [],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Find a club, person or season"
+     ],
+     "verdict": "NA-not-animated"
+    },
+    {
+     "i": 1,
+     "where": "page",
+     "name": "q",
+     "ownPlaceholder": "Search AFLW players and cl",
+     "selector": ".site-design.ds-root.ds-club-archive[data-site-design=\"club-archive\"] .ds-page[data-ds-page=\"search\"] .ds-ca-enquiry form input[type=\"search\"]",
+     "selectorMatches": false,
+     "strings": [
+      {
+       "k": 0,
+       "text": "Search AFLW players and clubs…",
+       "textWidth": 265,
+       "textArea": 566.97,
+       "margin": 301.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__1440__dark__page1__s0__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1213,
+         "inkLeft": 14.41,
+         "inkRight": 277.41,
+         "inkExtent": 263
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 14.41,
+         "inkRight": 277.41,
+         "inkExtent": 263,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 302.56,
+        "refClear": 302.56,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__1440__dark__page1__s0.png"
+      },
+      {
+       "k": 1,
+       "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+       "textWidth": 408,
+       "textArea": 566.97,
+       "margin": 158.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__1440__dark__page1__s1__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1802,
+         "inkLeft": 13.41,
+         "inkRight": 420.41,
+         "inkExtent": 407
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.41,
+         "inkRight": 420.41,
+         "inkExtent": 407,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 159.56,
+        "refClear": 159.56,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__1440__dark__page1__s1.png"
+      },
+      {
+       "k": 2,
+       "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+       "textWidth": 422,
+       "textArea": 566.97,
+       "margin": 144.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__1440__dark__page1__s2__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1920,
+         "inkLeft": 13.41,
+         "inkRight": 434.41,
+         "inkExtent": 421
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.41,
+         "inkRight": 434.41,
+         "inkExtent": 421,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 145.56,
+        "refClear": 145.56,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__1440__dark__page1__s2.png"
+      },
+      {
+       "k": 3,
+       "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+       "textWidth": 395,
+       "textArea": 566.97,
+       "margin": 171.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__1440__dark__page1__s3__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1815,
+         "inkLeft": 13.41,
+         "inkRight": 407.41,
+         "inkExtent": 394
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.41,
+         "inkRight": 407.41,
+         "inkExtent": 394,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 172.56,
+        "refClear": 172.56,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__1440__dark__page1__s3.png"
+      },
+      {
+       "k": 4,
+       "text": "Try “Most disposals in AFLW”…",
+       "textWidth": 249,
+       "textArea": 566.97,
+       "margin": 317.97,
+       "fontPx": 17,
+       "pixel": {
+        "served": {
+         "stable": true,
+         "shot": "cmp__club-archive___aflw__1440__dark__page1__s4__served.png",
+         "imgW": 594,
+         "imgH": 49,
+         "bg": [
+          31,
+          27,
+          20
+         ],
+         "inkPixels": 1099,
+         "inkLeft": 13.41,
+         "inkRight": 261.41,
+         "inkExtent": 248
+        },
+        "ref": {
+         "stable": true,
+         "inkLeft": 13.41,
+         "inkRight": 261.41,
+         "inkExtent": 248,
+         "textArea": 566.97,
+         "cancelInLayout": false
+        },
+        "inkClear": 318.56,
+        "refClear": 318.56,
+        "extentDiff": 0,
+        "verdict": "PASS"
+       },
+       "verdict": "PASS",
+       "reasons": [],
+       "interrupted": false,
+       "viewportShot": "cmp__club-archive___aflw__1440__dark__page1__s4.png"
+      }
+     ],
+     "interrupted": 0,
+     "reasons": [],
+     "shown": true,
+     "list": [
+      "Search AFLW players and clubs…",
+      "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+      "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+      "Try “Leading goalkickers”, “2024 AFLW Season”…",
+      "Try “Most disposals in AFLW”…"
+     ],
+     "waitedMs": 28566,
+     "unmeasured": [],
+     "verdict": "PASS"
+    }
+   ],
+   "configured": 5,
+   "doc": {
+    "sw": 1440,
+    "iw": 1440,
+    "over": false
+   }
+  }
+ ],
+ "notes": [],
+ "uaNodes": [
+  {
+   "name": "#document-fragment",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": null
+  },
+  {
+   "name": "div",
+   "id": "placeholder",
+   "pseudo": "-webkit-input-placeholder",
+   "attrs": [
+    "pseudo",
+    "id",
+    "style"
+   ],
+   "parentId": "#document-fragment"
+  },
+  {
+   "name": "#text",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": "placeholder"
+  },
+  {
+   "name": "div",
+   "id": "text-field-container",
+   "pseudo": "-webkit-textfield-decoration-container",
+   "attrs": [
+    "id",
+    "pseudo",
+    "style"
+   ],
+   "parentId": "#document-fragment"
+  },
+  {
+   "name": "div",
+   "id": "editing-view-port",
+   "pseudo": null,
+   "attrs": [
+    "id"
+   ],
+   "parentId": "text-field-container"
+  },
+  {
+   "name": "div",
+   "id": null,
+   "pseudo": null,
+   "attrs": [],
+   "parentId": "editing-view-port"
+  },
+  {
+   "name": "div",
+   "id": "search-clear",
+   "pseudo": "-webkit-search-cancel-button",
+   "attrs": [
+    "pseudo",
+    "id",
+    "style"
+   ],
+   "parentId": "text-field-container"
+  }
+ ],
+ "completedFail": 0,
+ "expectFilter": null,
+ "finishedAt": "2026-12-16T01:46:26.249Z",
+ "telemetry": {
+  "cls": "loopback",
+  "port": "3895",
+  "build": "ca-completed",
+  "tool": "ph-probe",
+  "passId": "s6x-completed-ca",
+  "planned": 0,
+  "refused": [],
+  "aborts": [],
+  "blocked": [],
+  "beacons": 0,
+  "logging": 0,
+  "autocomplete": 0,
+  "rscPrefetch": 0
+ },
+ "images": [
+  "cmp__club-archive___aflw__360__light__page1__s0.png",
+  "cmp__club-archive___aflw__360__light__page1__s0__served.png",
+  "cmp__club-archive___aflw__360__light__page1__s1.png",
+  "cmp__club-archive___aflw__360__light__page1__s1__served.png",
+  "cmp__club-archive___aflw__360__light__page1__s2.png",
+  "cmp__club-archive___aflw__360__light__page1__s2__served.png",
+  "cmp__club-archive___aflw__360__light__page1__s3.png",
+  "cmp__club-archive___aflw__360__light__page1__s3__served.png",
+  "cmp__club-archive___aflw__360__light__page1__s4.png",
+  "cmp__club-archive___aflw__360__light__page1__s4__served.png",
+  "cmp__club-archive___aflw__360__dark__page1__s0.png",
+  "cmp__club-archive___aflw__360__dark__page1__s0__served.png",
+  "cmp__club-archive___aflw__360__dark__page1__s1.png",
+  "cmp__club-archive___aflw__360__dark__page1__s1__served.png",
+  "cmp__club-archive___aflw__360__dark__page1__s2.png",
+  "cmp__club-archive___aflw__360__dark__page1__s2__served.png",
+  "cmp__club-archive___aflw__360__dark__page1__s3.png",
+  "cmp__club-archive___aflw__360__dark__page1__s3__served.png",
+  "cmp__club-archive___aflw__360__dark__page1__s4.png",
+  "cmp__club-archive___aflw__360__dark__page1__s4__served.png",
+  "cmp__club-archive___aflw__390__light__page1__s0.png",
+  "cmp__club-archive___aflw__390__light__page1__s0__served.png",
+  "cmp__club-archive___aflw__390__light__page1__s1.png",
+  "cmp__club-archive___aflw__390__light__page1__s1__served.png",
+  "cmp__club-archive___aflw__390__light__page1__s2.png",
+  "cmp__club-archive___aflw__390__light__page1__s2__served.png",
+  "cmp__club-archive___aflw__390__light__page1__s3.png",
+  "cmp__club-archive___aflw__390__light__page1__s3__served.png",
+  "cmp__club-archive___aflw__390__light__page1__s4.png",
+  "cmp__club-archive___aflw__390__light__page1__s4__served.png",
+  "cmp__club-archive___aflw__390__dark__page1__s0.png",
+  "cmp__club-archive___aflw__390__dark__page1__s0__served.png",
+  "cmp__club-archive___aflw__390__dark__page1__s1.png",
+  "cmp__club-archive___aflw__390__dark__page1__s1__served.png",
+  "cmp__club-archive___aflw__390__dark__page1__s2.png",
+  "cmp__club-archive___aflw__390__dark__page1__s2__served.png",
+  "cmp__club-archive___aflw__390__dark__page1__s3.png",
+  "cmp__club-archive___aflw__390__dark__page1__s3__served.png",
+  "cmp__club-archive___aflw__390__dark__page1__s4.png",
+  "cmp__club-archive___aflw__390__dark__page1__s4__served.png",
+  "cmp__club-archive___aflw__760__light__page1__s0.png",
+  "cmp__club-archive___aflw__760__light__page1__s0__served.png",
+  "cmp__club-archive___aflw__760__light__page1__s1.png",
+  "cmp__club-archive___aflw__760__light__page1__s1__served.png",
+  "cmp__club-archive___aflw__760__light__page1__s2.png",
+  "cmp__club-archive___aflw__760__light__page1__s2__served.png",
+  "cmp__club-archive___aflw__760__light__page1__s3.png",
+  "cmp__club-archive___aflw__760__light__page1__s3__served.png",
+  "cmp__club-archive___aflw__760__light__page1__s4.png",
+  "cmp__club-archive___aflw__760__light__page1__s4__served.png",
+  "cmp__club-archive___aflw__760__dark__page1__s0.png",
+  "cmp__club-archive___aflw__760__dark__page1__s0__served.png",
+  "cmp__club-archive___aflw__760__dark__page1__s1.png",
+  "cmp__club-archive___aflw__760__dark__page1__s1__served.png",
+  "cmp__club-archive___aflw__760__dark__page1__s2.png",
+  "cmp__club-archive___aflw__760__dark__page1__s2__served.png",
+  "cmp__club-archive___aflw__760__dark__page1__s3.png",
+  "cmp__club-archive___aflw__760__dark__page1__s3__served.png",
+  "cmp__club-archive___aflw__760__dark__page1__s4.png",
+  "cmp__club-archive___aflw__760__dark__page1__s4__served.png",
+  "cmp__club-archive___aflw__761__light__page1__s0.png",
+  "cmp__club-archive___aflw__761__light__page1__s0__served.png",
+  "cmp__club-archive___aflw__761__light__page1__s1.png",
+  "cmp__club-archive___aflw__761__light__page1__s1__served.png",
+  "cmp__club-archive___aflw__761__light__page1__s2.png",
+  "cmp__club-archive___aflw__761__light__page1__s2__served.png",
+  "cmp__club-archive___aflw__761__light__page1__s3.png",
+  "cmp__club-archive___aflw__761__light__page1__s3__served.png",
+  "cmp__club-archive___aflw__761__light__page1__s4.png",
+  "cmp__club-archive___aflw__761__light__page1__s4__served.png",
+  "cmp__club-archive___aflw__761__dark__page1__s0.png",
+  "cmp__club-archive___aflw__761__dark__page1__s0__served.png",
+  "cmp__club-archive___aflw__761__dark__page1__s1.png",
+  "cmp__club-archive___aflw__761__dark__page1__s1__served.png",
+  "cmp__club-archive___aflw__761__dark__page1__s2.png",
+  "cmp__club-archive___aflw__761__dark__page1__s2__served.png",
+  "cmp__club-archive___aflw__761__dark__page1__s3.png",
+  "cmp__club-archive___aflw__761__dark__page1__s3__served.png",
+  "cmp__club-archive___aflw__761__dark__page1__s4.png",
+  "cmp__club-archive___aflw__761__dark__page1__s4__served.png",
+  "cmp__club-archive___aflw__834__light__page1__s0.png",
+  "cmp__club-archive___aflw__834__light__page1__s0__served.png",
+  "cmp__club-archive___aflw__834__light__page1__s1.png",
+  "cmp__club-archive___aflw__834__light__page1__s1__served.png",
+  "cmp__club-archive___aflw__834__light__page1__s2.png",
+  "cmp__club-archive___aflw__834__light__page1__s2__served.png",
+  "cmp__club-archive___aflw__834__light__page1__s3.png",
+  "cmp__club-archive___aflw__834__light__page1__s3__served.png",
+  "cmp__club-archive___aflw__834__light__page1__s4.png",
+  "cmp__club-archive___aflw__834__light__page1__s4__served.png",
+  "cmp__club-archive___aflw__834__dark__page1__s0.png",
+  "cmp__club-archive___aflw__834__dark__page1__s0__served.png",
+  "cmp__club-archive___aflw__834__dark__page1__s1.png",
+  "cmp__club-archive___aflw__834__dark__page1__s1__served.png",
+  "cmp__club-archive___aflw__834__dark__page1__s2.png",
+  "cmp__club-archive___aflw__834__dark__page1__s2__served.png",
+  "cmp__club-archive___aflw__834__dark__page1__s3.png",
+  "cmp__club-archive___aflw__834__dark__page1__s3__served.png",
+  "cmp__club-archive___aflw__834__dark__page1__s4.png",
+  "cmp__club-archive___aflw__834__dark__page1__s4__served.png",
+  "cmp__club-archive___aflw__1440__light__page1__s0.png",
+  "cmp__club-archive___aflw__1440__light__page1__s0__served.png",
+  "cmp__club-archive___aflw__1440__light__page1__s1.png",
+  "cmp__club-archive___aflw__1440__light__page1__s1__served.png",
+  "cmp__club-archive___aflw__1440__light__page1__s2.png",
+  "cmp__club-archive___aflw__1440__light__page1__s2__served.png",
+  "cmp__club-archive___aflw__1440__light__page1__s3.png",
+  "cmp__club-archive___aflw__1440__light__page1__s3__served.png",
+  "cmp__club-archive___aflw__1440__light__page1__s4.png",
+  "cmp__club-archive___aflw__1440__light__page1__s4__served.png",
+  "cmp__club-archive___aflw__1440__dark__page1__s0.png",
+  "cmp__club-archive___aflw__1440__dark__page1__s0__served.png",
+  "cmp__club-archive___aflw__1440__dark__page1__s1.png",
+  "cmp__club-archive___aflw__1440__dark__page1__s1__served.png",
+  "cmp__club-archive___aflw__1440__dark__page1__s2.png",
+  "cmp__club-archive___aflw__1440__dark__page1__s2__served.png",
+  "cmp__club-archive___aflw__1440__dark__page1__s3.png",
+  "cmp__club-archive___aflw__1440__dark__page1__s3__served.png",
+  "cmp__club-archive___aflw__1440__dark__page1__s4.png",
+  "cmp__club-archive___aflw__1440__dark__page1__s4__served.png"
+ ],
+ "fatal": null
+}

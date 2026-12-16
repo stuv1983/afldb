@@ -1,0 +1,64 @@
+build cand rc=0
+build fr rc=0
+build sd rc=0
+build ca rc=0
+routes rc=0
+BUILD-CHAIN-DONE
+before-count EXIT=0
+before-ledger EXIT=0
+serve EXIT=0
+html EXIT=0
+chunk-gate rc=0
+notfound-chunks rc=1
+css1 EXIT=0
+css2 EXIT=0
+font EXIT=0
+styles rc=0
+stop EXIT=0
+after-count-e1 EXIT=0
+after-ledger-e1 EXIT=0
+E1-CHAIN-DONE
+serve2 EXIT=0
+flush EXIT=1
+stop3 EXIT=0
+FLUSH-DONE
+serve3 EXIT=0
+flush-rerun1 EXIT=0
+flush-rerun2 EXIT=1
+flush-rerun3 EXIT=0
+stop4 EXIT=0
+FLUSH2-DONE
+serve4 EXIT=0
+flush3-01 EXIT=1
+flush3-02 EXIT=0
+flush3-03 EXIT=1
+flush3-04 EXIT=0
+flush3-05 EXIT=1
+flush3-06 EXIT=0
+flush3-07 EXIT=1
+flush3-08 EXIT=0
+flush3-09 EXIT=0
+flush3-10 EXIT=0
+flush3-11 EXIT=0
+flush3-12 EXIT=1
+stop5 EXIT=0
+FLUSH3-DONE
+serve-designs EXIT=0
+counted-fr EXIT=0
+consent-fr EXIT=0
+counted-sd EXIT=0
+consent-sd EXIT=0
+counted-ca EXIT=0
+consent-ca EXIT=0
+CHAIN-DONE
+ph-fr EXIT=0
+ph-sd EXIT=0
+ph-ca EXIT=0
+e11-sd EXIT=0
+e11-fr EXIT=0
+e11-ca EXIT=1
+CHAIN2-DONE
+stop2 EXIT=0
+after-count EXIT=0
+after-ledger EXIT=0
+ALL-DONE

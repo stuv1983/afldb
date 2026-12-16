@@ -1,0 +1,7 @@
+cand /admin/layout.js               3356 B sha256 002f9af46103 (layout-367077424567a631.js)
+cand /error.js                      1320 B sha256 5460818ea4b6 (error-66ae221664f26485.js)
+cand /layout.js                    34689 B sha256 7811ff293a33 (layout-eefbd980aa49002f.js)
+base /admin/layout.js               3356 B sha256 466fbb0a6b88 (layout-30d4b498042f3c1f.js)
+base /error.js                      1320 B sha256 eb288508e10d (error-9b131df37264b128.js)
+base /layout.js                    34687 B sha256 82c4a76d1291 (layout-1a467edda3120741.js)
+html-compare --chunk-files: 3 cand chunks, 3 base chunks, masked module gate EQUAL

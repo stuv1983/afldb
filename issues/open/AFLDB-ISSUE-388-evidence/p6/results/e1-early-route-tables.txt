@@ -1,0 +1,5 @@
+/mnt/ssd/afldb-i388-p6-sd-20261214T2020Z
+== afldb-i388-p6-cand-20261214T2012Z vs base
+IDENTICAL
+== afldb-i388-p6-sd-20261214T2020Z vs base
+IDENTICAL

@@ -1,0 +1,40 @@
+S6a R3 retention proof (brief 96 step 4): decoded-pixel compare of every new Footy Record counted PNG (2f38db26, host cand-20261215T2200Z/p6/out/pw-live-p6-fr) against the same name in the final-head FR counted run (fd205ce9, host cand-20261215T1000Z/p6/out/pw-live-p6-fr).
+new frames 1611; final-head frames 1623; EQUAL 1570; DIFFERENT 41; in final-head only (no new frame) 12; in new only 0
+control/* frames: ALL EQUAL (12 of 12; none differs)
+classes: privacy* 18 (all page-height changes, kind=size), aflw-home random block 23, noise 0, out-of-class 0
+--- differing frames grouped by route (count; class; kinds)
+aflw-home       23  RANDOM-BLOCK  {"pixels":23} diffPixels 6737-10201, all inside one block bbox per width (AflwHome.tsx:68 "one earlier meeting drawn at random")
+privacy         18  IN-REACH  {"size":18}
+--- privacy* differing frames (page height old -> new, px)
+privacy__360x780__dark.png  360x2317 -> 360x2599
+privacy__360x780__dark__cookies-max.png  328x183 -> 328x465
+privacy__360x780__dark__cookies-mid.png  328x183 -> 328x465
+privacy__360x780__light.png  360x2317 -> 360x2599
+privacy__360x780__light__cookies-max.png  328x183 -> 328x465
+privacy__360x780__light__cookies-mid.png  328x183 -> 328x465
+privacy__390x844__dark.png  390x2217 -> 390x2499
+privacy__390x844__dark__cookies-max.png  358x183 -> 358x465
+privacy__390x844__dark__cookies-mid.png  358x183 -> 358x465
+privacy__390x844__light.png  390x2217 -> 390x2499
+privacy__390x844__light__cookies-max.png  358x183 -> 358x465
+privacy__390x844__light__cookies-mid.png  358x183 -> 358x465
+privacy__760x1112__dark.png  760x1723 -> 760x1918
+privacy__760x1112__light.png  760x1723 -> 760x1918
+privacy__761x1112__dark.png  761x1756 -> 761x1951
+privacy__761x1112__light.png  761x1756 -> 761x1951
+privacy__834x1112__dark.png  834x1775 -> 834x1905
+privacy__834x1112__light.png  834x1775 -> 834x1905
+--- final-head frames with no new frame (12): the cookie table now fits its region at 760, 761 and 834 (scrollWidth = clientWidth, probe), so the capture takes no cookies-mid / cookies-max stop there (intended consequence of the fix)
+privacy__760x1112__dark__cookies-max.png
+privacy__760x1112__dark__cookies-mid.png
+privacy__760x1112__light__cookies-max.png
+privacy__760x1112__light__cookies-mid.png
+privacy__761x1112__dark__cookies-max.png
+privacy__761x1112__dark__cookies-mid.png
+privacy__761x1112__light__cookies-max.png
+privacy__761x1112__light__cookies-mid.png
+privacy__834x1112__dark__cookies-max.png
+privacy__834x1112__dark__cookies-mid.png
+privacy__834x1112__light__cookies-max.png
+privacy__834x1112__light__cookies-mid.png
+--- ph shots (ph fr): new 164 old 164 equal 150 different 14: aflw 8 (random block, diffPixels 6621-6783), privacy 6 (size, same page-height change); anything else 0

@@ -1,0 +1,8 @@
+before__footy-record___privacy__1440__dark.png new 1440x1876 old 1440x1898 equalTopRows 788 equalBottomRows 62 differingBand new y788-1813 (1026 rows) old y788-1835 (1048 rows)
+before__footy-record___privacy__1440__light.png new 1440x1876 old 1440x1898 equalTopRows 788 equalBottomRows 62 differingBand new y788-1813 (1026 rows) old y788-1835 (1048 rows)
+before__footy-record___privacy__834__dark.png new 834x1927 old 834x1905 equalTopRows 744 equalBottomRows 62 differingBand new y744-1864 (1121 rows) old y744-1842 (1099 rows)
+before__footy-record___privacy__834__light.png new 834x1927 old 834x1905 equalTopRows 744 equalBottomRows 62 differingBand new y744-1864 (1121 rows) old y744-1842 (1099 rows)
+privacy__1440x900__light.png new 1440x1876 old 1440x1898 equalTopRows 788 equalBottomRows 62 differingBand new y788-1813 (1026 rows) old y788-1835 (1048 rows)
+privacy__1440x900__dark.png new 1440x1876 old 1440x1898 equalTopRows 788 equalBottomRows 62 differingBand new y788-1813 (1026 rows) old y788-1835 (1048 rows)
+privacy__834x1112__light.png new 834x1927 old 834x1905 equalTopRows 744 equalBottomRows 62 differingBand new y744-1864 (1121 rows) old y744-1842 (1099 rows)
+privacy__834x1112__dark.png new 834x1927 old 834x1905 equalTopRows 744 equalBottomRows 62 differingBand new y744-1864 (1121 rows) old y744-1842 (1099 rows)

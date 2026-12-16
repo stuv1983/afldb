@@ -1,0 +1,4 @@
+css: cand 5 sheet(s) 34343/296721; base 5 sheet(s) 34343/296721; added 0 transferred, 0 decoded
+link counts: 52 routes measured, 0 with a different cand/base link count; distinct cand/base counts: 5/5, 0/0
+scripts and chunks: 1 routes with a different script-element or chunk count cand vs base: /clubs/fitzroy scripts 30/29 chunks 9/9
+telemetry: logging loads cand 1 base 1; refused 0

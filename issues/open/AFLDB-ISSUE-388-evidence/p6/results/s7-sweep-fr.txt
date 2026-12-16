@@ -1,0 +1,771 @@
+sweep-p6 footy-record (fr) 2026-12-16T07:59:24.186Z -> 2026-12-16T08:55:56.511Z
+routes 49/50 manifest keys; widths 360,390,760,761,834,1440; schemes light,dark; loads 588/588; frames 294/294
+NOT SWEPT /advanced-search: redirect-only: it permanentRedirects to /players (no body, no page branch; P5-I-2), so its target is swept as /players
+EXCLUDED /search?q=<2+ characters> (every NL state: no-results, unanswerable, nl-answer, legacy-*, intent): logging render, excluded from the sweep
+FAIL footy-record home 360 light st=200 loa=P ove=P fra=P foc=P pla=F pin=- hyd=P stops=38 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__home__360__light.png
+FAIL footy-record home 360 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=- hyd=P stops=38 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__home__360__dark.png
+PASS footy-record home 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=38 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__home__390__light.png
+PASS footy-record home 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=38 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__home__390__dark.png
+PASS footy-record home 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=38 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record home 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=38 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record home 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=46 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record home 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=46 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record home 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=46 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record home 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=46 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record home 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=46 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__home__1440__light.png
+PASS footy-record home 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=46 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__home__1440__dark.png
+PASS footy-record about 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=13 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__about__360__light.png
+PASS footy-record about 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=13 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__about__360__dark.png
+PASS footy-record about 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=13 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__about__390__light.png
+PASS footy-record about 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=13 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__about__390__dark.png
+PASS footy-record about 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=13 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record about 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=13 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record about 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record about 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record about 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record about 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record about 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__about__1440__light.png
+PASS footy-record about 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__about__1440__dark.png
+PASS footy-record aflw-home 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=33 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__aflw-home__360__light.png
+PASS footy-record aflw-home 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=33 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__aflw-home__360__dark.png
+PASS footy-record aflw-home 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=33 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__aflw-home__390__light.png
+PASS footy-record aflw-home 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=33 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__aflw-home__390__dark.png
+PASS footy-record aflw-home 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=33 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record aflw-home 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=33 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record aflw-home 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=41 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record aflw-home 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=41 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record aflw-home 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=41 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record aflw-home 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=41 fields=2 regions=0(0 fit) beacons=0
+PASS footy-record aflw-home 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=41 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__aflw-home__1440__light.png
+PASS footy-record aflw-home 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=41 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__aflw-home__1440__dark.png
+PASS footy-record aflw-clubs 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=29 fields=12 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-clubs__360__light.png
+PASS footy-record aflw-clubs 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=29 fields=12 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-clubs__360__dark.png
+PASS footy-record aflw-clubs 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=29 fields=12 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-clubs__390__light.png
+PASS footy-record aflw-clubs 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=29 fields=12 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-clubs__390__dark.png
+PASS footy-record aflw-clubs 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=29 fields=12 regions=1(0 fit) beacons=0
+PASS footy-record aflw-clubs 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=29 fields=12 regions=1(0 fit) beacons=0
+PASS footy-record aflw-clubs 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=37 fields=12 regions=1(0 fit) beacons=0
+PASS footy-record aflw-clubs 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=37 fields=12 regions=1(0 fit) beacons=0
+PASS footy-record aflw-clubs 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=37 fields=12 regions=1(0 fit) beacons=0
+PASS footy-record aflw-clubs 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=37 fields=12 regions=1(0 fit) beacons=0
+PASS footy-record aflw-clubs 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=37 fields=12 regions=1(1 fit) beacons=0 frame=sweep__footy-record__aflw-clubs__1440__light.png
+PASS footy-record aflw-clubs 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=37 fields=12 regions=1(1 fit) beacons=0 frame=sweep__footy-record__aflw-clubs__1440__dark.png
+PASS footy-record aflw-club-mel 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(0 fit) beacons=0 frame=sweep__footy-record__aflw-club-mel__360__light.png
+PASS footy-record aflw-club-mel 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(0 fit) beacons=0 frame=sweep__footy-record__aflw-club-mel__360__dark.png
+PASS footy-record aflw-club-mel 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(0 fit) beacons=0 frame=sweep__footy-record__aflw-club-mel__390__light.png
+PASS footy-record aflw-club-mel 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(0 fit) beacons=0 frame=sweep__footy-record__aflw-club-mel__390__dark.png
+PASS footy-record aflw-club-mel 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(1 fit) beacons=0
+PASS footy-record aflw-club-mel 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(1 fit) beacons=0
+PASS footy-record aflw-club-mel 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(1 fit) beacons=0
+PASS footy-record aflw-club-mel 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(1 fit) beacons=0
+PASS footy-record aflw-club-mel 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(1 fit) beacons=0
+PASS footy-record aflw-club-mel 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(1 fit) beacons=0
+PASS footy-record aflw-club-mel 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(2 fit) beacons=0 frame=sweep__footy-record__aflw-club-mel__1440__light.png
+PASS footy-record aflw-club-mel 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=6 regions=2(2 fit) beacons=0 frame=sweep__footy-record__aflw-club-mel__1440__dark.png
+FAIL footy-record aflw-ms-results 360 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-ms-results__360__light.png
+FAIL footy-record aflw-ms-results 360 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-ms-results__360__dark.png
+FAIL footy-record aflw-ms-results 390 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-ms-results__390__light.png
+FAIL footy-record aflw-ms-results 390 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-ms-results__390__dark.png
+FAIL footy-record aflw-ms-results 760 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-ms-results 760 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-ms-results 761 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-ms-results 761 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-ms-results 834 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-ms-results 834 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-ms-results 1440 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(1 fit) beacons=0 frame=sweep__footy-record__aflw-ms-results__1440__light.png
+FAIL footy-record aflw-ms-results 1440 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(1 fit) beacons=0 frame=sweep__footy-record__aflw-ms-results__1440__dark.png
+PASS footy-record aflw-match-2017-gf 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__aflw-match-2017-gf__360__light.png
+PASS footy-record aflw-match-2017-gf 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__aflw-match-2017-gf__360__dark.png
+PASS footy-record aflw-match-2017-gf 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__aflw-match-2017-gf__390__light.png
+PASS footy-record aflw-match-2017-gf 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__aflw-match-2017-gf__390__dark.png
+PASS footy-record aflw-match-2017-gf 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+PASS footy-record aflw-match-2017-gf 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+PASS footy-record aflw-match-2017-gf 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0
+PASS footy-record aflw-match-2017-gf 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0
+PASS footy-record aflw-match-2017-gf 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0
+PASS footy-record aflw-match-2017-gf 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0
+PASS footy-record aflw-match-2017-gf 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0 frame=sweep__footy-record__aflw-match-2017-gf__1440__light.png
+PASS footy-record aflw-match-2017-gf 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0 frame=sweep__footy-record__aflw-match-2017-gf__1440__dark.png
+PASS footy-record aflw-players 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-players__360__light.png
+PASS footy-record aflw-players 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-players__360__dark.png
+PASS footy-record aflw-players 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-players__390__light.png
+PASS footy-record aflw-players 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-players__390__dark.png
+PASS footy-record aflw-players 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(0 fit) beacons=0
+PASS footy-record aflw-players 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(0 fit) beacons=0
+PASS footy-record aflw-players 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(0 fit) beacons=0
+PASS footy-record aflw-players 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(0 fit) beacons=0
+PASS footy-record aflw-players 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(0 fit) beacons=0
+PASS footy-record aflw-players 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(0 fit) beacons=0
+PASS footy-record aflw-players 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(1 fit) beacons=0 frame=sweep__footy-record__aflw-players__1440__light.png
+PASS footy-record aflw-players 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=38 regions=1(1 fit) beacons=0 frame=sweep__footy-record__aflw-players__1440__dark.png
+PASS footy-record aflw-player-long-career 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(2 fit) beacons=0 frame=sweep__footy-record__aflw-player-long-career__360__light.png
+PASS footy-record aflw-player-long-career 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(2 fit) beacons=0 frame=sweep__footy-record__aflw-player-long-career__360__dark.png
+PASS footy-record aflw-player-long-career 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(2 fit) beacons=0 frame=sweep__footy-record__aflw-player-long-career__390__light.png
+PASS footy-record aflw-player-long-career 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(2 fit) beacons=0 frame=sweep__footy-record__aflw-player-long-career__390__dark.png
+PASS footy-record aflw-player-long-career 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(2 fit) beacons=0
+PASS footy-record aflw-player-long-career 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(2 fit) beacons=0
+PASS footy-record aflw-player-long-career 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(2 fit) beacons=0
+PASS footy-record aflw-player-long-career 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(2 fit) beacons=0
+PASS footy-record aflw-player-long-career 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(2 fit) beacons=0
+PASS footy-record aflw-player-long-career 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(2 fit) beacons=0
+PASS footy-record aflw-player-long-career 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(4 fit) beacons=0 frame=sweep__footy-record__aflw-player-long-career__1440__light.png
+PASS footy-record aflw-player-long-career 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=4(4 fit) beacons=0 frame=sweep__footy-record__aflw-player-long-career__1440__dark.png
+FAIL footy-record aflw-seasons 360 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=31 fields=11 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-seasons__360__light.png
+FAIL footy-record aflw-seasons 360 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=31 fields=11 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-seasons__360__dark.png
+FAIL footy-record aflw-seasons 390 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=31 fields=11 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-seasons__390__light.png
+FAIL footy-record aflw-seasons 390 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=31 fields=11 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-seasons__390__dark.png
+FAIL footy-record aflw-seasons 760 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=31 fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-seasons 760 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=31 fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-seasons 761 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=39 fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-seasons 761 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=39 fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-seasons 834 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=39 fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-seasons 834 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=39 fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record aflw-seasons 1440 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=39 fields=11 regions=1(1 fit) beacons=0 frame=sweep__footy-record__aflw-seasons__1440__light.png
+FAIL footy-record aflw-seasons 1440 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=39 fields=11 regions=1(1 fit) beacons=0 frame=sweep__footy-record__aflw-seasons__1440__dark.png
+FAIL footy-record aflw-season-2017 360 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(0 fit) beacons=0 frame=sweep__footy-record__aflw-season-2017__360__light.png
+FAIL footy-record aflw-season-2017 360 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(0 fit) beacons=0 frame=sweep__footy-record__aflw-season-2017__360__dark.png
+FAIL footy-record aflw-season-2017 390 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(0 fit) beacons=0 frame=sweep__footy-record__aflw-season-2017__390__light.png
+FAIL footy-record aflw-season-2017 390 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(0 fit) beacons=0 frame=sweep__footy-record__aflw-season-2017__390__dark.png
+FAIL footy-record aflw-season-2017 760 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(2 fit) beacons=0
+FAIL footy-record aflw-season-2017 760 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(2 fit) beacons=0
+FAIL footy-record aflw-season-2017 761 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(2 fit) beacons=0
+FAIL footy-record aflw-season-2017 761 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(2 fit) beacons=0
+FAIL footy-record aflw-season-2017 834 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(3 fit) beacons=0
+FAIL footy-record aflw-season-2017 834 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(3 fit) beacons=0
+FAIL footy-record aflw-season-2017 1440 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(3 fit) beacons=0 frame=sweep__footy-record__aflw-season-2017__1440__light.png
+FAIL footy-record aflw-season-2017 1440 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=5 regions=3(3 fit) beacons=0 frame=sweep__footy-record__aflw-season-2017__1440__dark.png
+PASS footy-record aflw-venues 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-venues__360__light.png
+PASS footy-record aflw-venues 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-venues__360__dark.png
+PASS footy-record aflw-venues 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-venues__390__light.png
+PASS footy-record aflw-venues 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(0 fit) beacons=0 frame=sweep__footy-record__aflw-venues__390__dark.png
+PASS footy-record aflw-venues 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(1 fit) beacons=0
+PASS footy-record aflw-venues 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(1 fit) beacons=0
+PASS footy-record aflw-venues 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(1 fit) beacons=0
+PASS footy-record aflw-venues 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(1 fit) beacons=0
+PASS footy-record aflw-venues 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(1 fit) beacons=0
+PASS footy-record aflw-venues 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(1 fit) beacons=0
+PASS footy-record aflw-venues 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(1 fit) beacons=0 frame=sweep__footy-record__aflw-venues__1440__light.png
+PASS footy-record aflw-venues 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=1(1 fit) beacons=0 frame=sweep__footy-record__aflw-venues__1440__dark.png
+PASS footy-record awards-index 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__awards-index__360__light.png
+PASS footy-record awards-index 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__awards-index__360__dark.png
+PASS footy-record awards-index 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__awards-index__390__light.png
+PASS footy-record awards-index 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__awards-index__390__dark.png
+PASS footy-record awards-index 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0
+PASS footy-record awards-index 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0
+PASS footy-record awards-index 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0
+PASS footy-record awards-index 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0
+PASS footy-record awards-index 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0
+PASS footy-record awards-index 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0
+PASS footy-record awards-index 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__awards-index__1440__light.png
+PASS footy-record awards-index 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=60+ fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__awards-index__1440__dark.png
+FAIL footy-record award-rising-star 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0 frame=sweep__footy-record__award-rising-star__360__light.png
+FAIL footy-record award-rising-star 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0 frame=sweep__footy-record__award-rising-star__360__dark.png
+PASS footy-record award-rising-star 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=3(1 fit) beacons=0 frame=sweep__footy-record__award-rising-star__390__light.png
+PASS footy-record award-rising-star 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=3(1 fit) beacons=0 frame=sweep__footy-record__award-rising-star__390__dark.png
+PASS footy-record award-rising-star 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=3(3 fit) beacons=0
+PASS footy-record award-rising-star 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=3(3 fit) beacons=0
+PASS footy-record award-rising-star 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=3(3 fit) beacons=0
+PASS footy-record award-rising-star 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=3(3 fit) beacons=0
+PASS footy-record award-rising-star 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=3(3 fit) beacons=0
+PASS footy-record award-rising-star 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=3(3 fit) beacons=0
+PASS footy-record award-rising-star 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=3(3 fit) beacons=0 frame=sweep__footy-record__award-rising-star__1440__light.png
+PASS footy-record award-rising-star 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=3(3 fit) beacons=0 frame=sweep__footy-record__award-rising-star__1440__dark.png
+PASS footy-record award-season-rising-star-2013 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(1 fit) beacons=0 frame=sweep__footy-record__award-season-rising-star-2013__360__light.png
+PASS footy-record award-season-rising-star-2013 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(1 fit) beacons=0 frame=sweep__footy-record__award-season-rising-star-2013__360__dark.png
+PASS footy-record award-season-rising-star-2013 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(1 fit) beacons=0 frame=sweep__footy-record__award-season-rising-star-2013__390__light.png
+PASS footy-record award-season-rising-star-2013 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(1 fit) beacons=0 frame=sweep__footy-record__award-season-rising-star-2013__390__dark.png
+PASS footy-record award-season-rising-star-2013 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(1 fit) beacons=0
+PASS footy-record award-season-rising-star-2013 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(1 fit) beacons=0
+PASS footy-record award-season-rising-star-2013 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(1 fit) beacons=0
+PASS footy-record award-season-rising-star-2013 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(1 fit) beacons=0
+PASS footy-record award-season-rising-star-2013 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(1 fit) beacons=0
+PASS footy-record award-season-rising-star-2013 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(1 fit) beacons=0
+PASS footy-record award-season-rising-star-2013 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0 frame=sweep__footy-record__award-season-rising-star-2013__1440__light.png
+PASS footy-record award-season-rising-star-2013 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0 frame=sweep__footy-record__award-season-rising-star-2013__1440__dark.png
+PASS footy-record brownlow-index 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(0 fit) beacons=0 frame=sweep__footy-record__brownlow-index__360__light.png
+PASS footy-record brownlow-index 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(0 fit) beacons=0 frame=sweep__footy-record__brownlow-index__360__dark.png
+PASS footy-record brownlow-index 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(1 fit) beacons=0 frame=sweep__footy-record__brownlow-index__390__light.png
+PASS footy-record brownlow-index 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(1 fit) beacons=0 frame=sweep__footy-record__brownlow-index__390__dark.png
+PASS footy-record brownlow-index 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(3 fit) beacons=0
+PASS footy-record brownlow-index 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(3 fit) beacons=0
+PASS footy-record brownlow-index 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(3 fit) beacons=0
+PASS footy-record brownlow-index 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(3 fit) beacons=0
+PASS footy-record brownlow-index 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(3 fit) beacons=0
+PASS footy-record brownlow-index 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(3 fit) beacons=0
+PASS footy-record brownlow-index 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(3 fit) beacons=0 frame=sweep__footy-record__brownlow-index__1440__light.png
+PASS footy-record brownlow-index 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=13 regions=3(3 fit) beacons=0 frame=sweep__footy-record__brownlow-index__1440__dark.png
+PASS footy-record brownlow-2003 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__brownlow-2003__360__light.png
+PASS footy-record brownlow-2003 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__brownlow-2003__360__dark.png
+PASS footy-record brownlow-2003 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__brownlow-2003__390__light.png
+PASS footy-record brownlow-2003 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__brownlow-2003__390__dark.png
+PASS footy-record brownlow-2003 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record brownlow-2003 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record brownlow-2003 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record brownlow-2003 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record brownlow-2003 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record brownlow-2003 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record brownlow-2003 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__brownlow-2003__1440__light.png
+PASS footy-record brownlow-2003 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__brownlow-2003__1440__dark.png
+PASS footy-record clubs-index 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=33 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__clubs-index__360__light.png
+PASS footy-record clubs-index 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=33 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__clubs-index__360__dark.png
+PASS footy-record clubs-index 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=33 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__clubs-index__390__light.png
+PASS footy-record clubs-index 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=33 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__clubs-index__390__dark.png
+PASS footy-record clubs-index 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=33 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record clubs-index 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=33 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record clubs-index 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=41 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record clubs-index 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=41 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record clubs-index 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=41 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record clubs-index 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=41 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record clubs-index 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=41 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__clubs-index__1440__light.png
+PASS footy-record clubs-index 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=41 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__clubs-index__1440__dark.png
+FAIL footy-record club-fitzroy 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=14(2 fit) beacons=0 frame=sweep__footy-record__club-fitzroy__360__light.png
+FAIL footy-record club-fitzroy 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=14(2 fit) beacons=0 frame=sweep__footy-record__club-fitzroy__360__dark.png
+FAIL footy-record club-fitzroy 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=14(3 fit) beacons=0 frame=sweep__footy-record__club-fitzroy__390__light.png
+FAIL footy-record club-fitzroy 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=14(3 fit) beacons=0 frame=sweep__footy-record__club-fitzroy__390__dark.png
+FAIL footy-record club-fitzroy 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=14(11 fit) beacons=0
+FAIL footy-record club-fitzroy 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=14(11 fit) beacons=0
+FAIL footy-record club-fitzroy 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=14(11 fit) beacons=0
+FAIL footy-record club-fitzroy 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=14(11 fit) beacons=0
+FAIL footy-record club-fitzroy 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=14(13 fit) beacons=0
+FAIL footy-record club-fitzroy 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=14(13 fit) beacons=0
+PASS footy-record club-fitzroy 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=14(14 fit) beacons=0 frame=sweep__footy-record__club-fitzroy__1440__light.png
+PASS footy-record club-fitzroy 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=14(14 fit) beacons=0 frame=sweep__footy-record__club-fitzroy__1440__dark.png
+FAIL footy-record club-compare-compared 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=56 fields=1 regions=36(3 fit) beacons=0 frame=sweep__footy-record__club-compare-compared__360__light.png
+FAIL footy-record club-compare-compared 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=56 fields=1 regions=36(3 fit) beacons=0 frame=sweep__footy-record__club-compare-compared__360__dark.png
+FAIL footy-record club-compare-compared 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=56 fields=1 regions=36(3 fit) beacons=0 frame=sweep__footy-record__club-compare-compared__390__light.png
+FAIL footy-record club-compare-compared 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=56 fields=1 regions=36(3 fit) beacons=0 frame=sweep__footy-record__club-compare-compared__390__dark.png
+FAIL footy-record club-compare-compared 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=56 fields=1 regions=36(27 fit) beacons=0
+FAIL footy-record club-compare-compared 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=56 fields=1 regions=36(27 fit) beacons=0
+FAIL footy-record club-compare-compared 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=36(27 fit) beacons=0
+FAIL footy-record club-compare-compared 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=36(27 fit) beacons=0
+FAIL footy-record club-compare-compared 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=36(29 fit) beacons=0
+FAIL footy-record club-compare-compared 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=36(29 fit) beacons=0
+FAIL footy-record club-compare-compared 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=36(33 fit) beacons=0 frame=sweep__footy-record__club-compare-compared__1440__light.png
+FAIL footy-record club-compare-compared 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=36(33 fit) beacons=0 frame=sweep__footy-record__club-compare-compared__1440__dark.png
+PASS footy-record coaches-index 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__coaches-index__360__light.png
+PASS footy-record coaches-index 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__coaches-index__360__dark.png
+PASS footy-record coaches-index 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__coaches-index__390__light.png
+PASS footy-record coaches-index 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__coaches-index__390__dark.png
+PASS footy-record coaches-index 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record coaches-index 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record coaches-index 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record coaches-index 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record coaches-index 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record coaches-index 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record coaches-index 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__coaches-index__1440__light.png
+PASS footy-record coaches-index 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__coaches-index__1440__dark.png
+FAIL footy-record coach-dan-minogue 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=52 fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__coach-dan-minogue__360__light.png
+FAIL footy-record coach-dan-minogue 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=52 fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__coach-dan-minogue__360__dark.png
+FAIL footy-record coach-dan-minogue 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=52 fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__coach-dan-minogue__390__light.png
+FAIL footy-record coach-dan-minogue 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=52 fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__coach-dan-minogue__390__dark.png
+FAIL footy-record coach-dan-minogue 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=52 fields=1 regions=3(1 fit) beacons=0
+FAIL footy-record coach-dan-minogue 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=52 fields=1 regions=3(1 fit) beacons=0
+FAIL footy-record coach-dan-minogue 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0
+FAIL footy-record coach-dan-minogue 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0
+FAIL footy-record coach-dan-minogue 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+FAIL footy-record coach-dan-minogue 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+PASS footy-record coach-dan-minogue 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0 frame=sweep__footy-record__coach-dan-minogue__1440__light.png
+PASS footy-record coach-dan-minogue 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0 frame=sweep__footy-record__coach-dan-minogue__1440__dark.png
+FAIL footy-record coach-compare-compared 360 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(0 fit) beacons=0 frame=sweep__footy-record__coach-compare-compared__360__light.png
+FAIL footy-record coach-compare-compared 360 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(0 fit) beacons=0 frame=sweep__footy-record__coach-compare-compared__360__dark.png
+FAIL footy-record coach-compare-compared 390 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(0 fit) beacons=0 frame=sweep__footy-record__coach-compare-compared__390__light.png
+FAIL footy-record coach-compare-compared 390 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(0 fit) beacons=0 frame=sweep__footy-record__coach-compare-compared__390__dark.png
+FAIL footy-record coach-compare-compared 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(2 fit) beacons=0
+FAIL footy-record coach-compare-compared 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(2 fit) beacons=0
+FAIL footy-record coach-compare-compared 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(2 fit) beacons=0
+FAIL footy-record coach-compare-compared 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(2 fit) beacons=0
+FAIL footy-record coach-compare-compared 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(3 fit) beacons=0
+FAIL footy-record coach-compare-compared 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(3 fit) beacons=0
+FAIL footy-record coach-compare-compared 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(6 fit) beacons=0 frame=sweep__footy-record__coach-compare-compared__1440__light.png
+FAIL footy-record coach-compare-compared 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=10(6 fit) beacons=0 frame=sweep__footy-record__coach-compare-compared__1440__dark.png
+PASS footy-record draft 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=50 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__draft__360__light.png
+PASS footy-record draft 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=50 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__draft__360__dark.png
+PASS footy-record draft 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=50 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__draft__390__light.png
+PASS footy-record draft 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=50 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__draft__390__dark.png
+PASS footy-record draft 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=50 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record draft 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=50 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record draft 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=58 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record draft 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=58 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record draft 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=58 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record draft 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=58 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record draft 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=58 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__draft__1440__light.png
+PASS footy-record draft 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=58 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__draft__1440__dark.png
+FAIL footy-record draft-1986 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__footy-record__draft-1986__360__light.png
+FAIL footy-record draft-1986 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__footy-record__draft-1986__360__dark.png
+FAIL footy-record draft-1986 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__footy-record__draft-1986__390__light.png
+FAIL footy-record draft-1986 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__footy-record__draft-1986__390__dark.png
+FAIL footy-record draft-1986 760 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record draft-1986 760 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record draft-1986 761 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record draft-1986 761 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record draft-1986 834 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record draft-1986 834 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL footy-record draft-1986 1440 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(1 fit) beacons=0 frame=sweep__footy-record__draft-1986__1440__light.png
+FAIL footy-record draft-1986 1440 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=9 regions=1(1 fit) beacons=0 frame=sweep__footy-record__draft-1986__1440__dark.png
+PASS footy-record grid-solved 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__grid-solved__360__light.png
+PASS footy-record grid-solved 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__grid-solved__360__dark.png
+PASS footy-record grid-solved 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__grid-solved__390__light.png
+PASS footy-record grid-solved 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__grid-solved__390__dark.png
+PASS footy-record grid-solved 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record grid-solved 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record grid-solved 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record grid-solved 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record grid-solved 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record grid-solved 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record grid-solved 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0 frame=sweep__footy-record__grid-solved__1440__light.png
+PASS footy-record grid-solved 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0 frame=sweep__footy-record__grid-solved__1440__dark.png
+PASS footy-record hall-of-fame 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(0 fit) beacons=0 frame=sweep__footy-record__hall-of-fame__360__light.png
+PASS footy-record hall-of-fame 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(0 fit) beacons=0 frame=sweep__footy-record__hall-of-fame__360__dark.png
+PASS footy-record hall-of-fame 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(0 fit) beacons=0 frame=sweep__footy-record__hall-of-fame__390__light.png
+PASS footy-record hall-of-fame 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(0 fit) beacons=0 frame=sweep__footy-record__hall-of-fame__390__dark.png
+PASS footy-record hall-of-fame 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(0 fit) beacons=0
+PASS footy-record hall-of-fame 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(0 fit) beacons=0
+PASS footy-record hall-of-fame 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(0 fit) beacons=0
+PASS footy-record hall-of-fame 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(0 fit) beacons=0
+PASS footy-record hall-of-fame 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(0 fit) beacons=0
+PASS footy-record hall-of-fame 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(0 fit) beacons=0
+PASS footy-record hall-of-fame 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(2 fit) beacons=0 frame=sweep__footy-record__hall-of-fame__1440__light.png
+PASS footy-record hall-of-fame 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=4 regions=2(2 fit) beacons=0 frame=sweep__footy-record__hall-of-fame__1440__dark.png
+FAIL footy-record honour-team-afl-vfl-century 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=33 fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__honour-team-afl-vfl-century__360__light.png
+FAIL footy-record honour-team-afl-vfl-century 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=33 fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__honour-team-afl-vfl-century__360__dark.png
+FAIL footy-record honour-team-afl-vfl-century 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=33 fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__honour-team-afl-vfl-century__390__light.png
+FAIL footy-record honour-team-afl-vfl-century 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=33 fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__honour-team-afl-vfl-century__390__dark.png
+PASS footy-record honour-team-afl-vfl-century 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=33 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record honour-team-afl-vfl-century 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=33 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record honour-team-afl-vfl-century 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=41 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record honour-team-afl-vfl-century 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=41 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record honour-team-afl-vfl-century 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=41 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record honour-team-afl-vfl-century 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=41 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record honour-team-afl-vfl-century 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=41 fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__honour-team-afl-vfl-century__1440__light.png
+PASS footy-record honour-team-afl-vfl-century 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=41 fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__honour-team-afl-vfl-century__1440__dark.png
+FAIL footy-record ms-filtered 360 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(0 fit) beacons=0 frame=sweep__footy-record__ms-filtered__360__light.png
+FAIL footy-record ms-filtered 360 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(0 fit) beacons=0 frame=sweep__footy-record__ms-filtered__360__dark.png
+FAIL footy-record ms-filtered 390 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(0 fit) beacons=0 frame=sweep__footy-record__ms-filtered__390__light.png
+FAIL footy-record ms-filtered 390 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(0 fit) beacons=0 frame=sweep__footy-record__ms-filtered__390__dark.png
+FAIL footy-record ms-filtered 760 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record ms-filtered 760 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record ms-filtered 761 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record ms-filtered 761 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record ms-filtered 834 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record ms-filtered 834 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(0 fit) beacons=0
+FAIL footy-record ms-filtered 1440 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(1 fit) beacons=0 frame=sweep__footy-record__ms-filtered__1440__light.png
+FAIL footy-record ms-filtered 1440 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=11 regions=1(1 fit) beacons=0 frame=sweep__footy-record__ms-filtered__1440__dark.png
+PASS footy-record match-16726-bv-full 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__match-16726-bv-full__360__light.png
+PASS footy-record match-16726-bv-full 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__match-16726-bv-full__360__dark.png
+PASS footy-record match-16726-bv-full 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__match-16726-bv-full__390__light.png
+PASS footy-record match-16726-bv-full 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__match-16726-bv-full__390__dark.png
+PASS footy-record match-16726-bv-full 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0
+PASS footy-record match-16726-bv-full 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0
+PASS footy-record match-16726-bv-full 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0
+PASS footy-record match-16726-bv-full 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0
+PASS footy-record match-16726-bv-full 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0
+PASS footy-record match-16726-bv-full 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0
+PASS footy-record match-16726-bv-full 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0 frame=sweep__footy-record__match-16726-bv-full__1440__light.png
+PASS footy-record match-16726-bv-full 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0 frame=sweep__footy-record__match-16726-bv-full__1440__dark.png
+PASS footy-record players-default 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(0 fit) beacons=0 frame=sweep__footy-record__players-default__360__light.png
+PASS footy-record players-default 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(0 fit) beacons=0 frame=sweep__footy-record__players-default__360__dark.png
+PASS footy-record players-default 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(0 fit) beacons=0 frame=sweep__footy-record__players-default__390__light.png
+PASS footy-record players-default 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(0 fit) beacons=0 frame=sweep__footy-record__players-default__390__dark.png
+PASS footy-record players-default 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(0 fit) beacons=0
+PASS footy-record players-default 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(0 fit) beacons=0
+PASS footy-record players-default 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(0 fit) beacons=0
+PASS footy-record players-default 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(0 fit) beacons=0
+PASS footy-record players-default 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(0 fit) beacons=0
+PASS footy-record players-default 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(0 fit) beacons=0
+PASS footy-record players-default 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(1 fit) beacons=0 frame=sweep__footy-record__players-default__1440__light.png
+PASS footy-record players-default 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=24 regions=1(1 fit) beacons=0 frame=sweep__footy-record__players-default__1440__dark.png
+FAIL footy-record player-jack-dyer 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=7(1 fit) beacons=0 frame=sweep__footy-record__player-jack-dyer__360__light.png
+FAIL footy-record player-jack-dyer 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=7(1 fit) beacons=0 frame=sweep__footy-record__player-jack-dyer__360__dark.png
+FAIL footy-record player-jack-dyer 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=7(1 fit) beacons=0 frame=sweep__footy-record__player-jack-dyer__390__light.png
+FAIL footy-record player-jack-dyer 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=7(1 fit) beacons=0 frame=sweep__footy-record__player-jack-dyer__390__dark.png
+FAIL footy-record player-jack-dyer 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=7(5 fit) beacons=0
+FAIL footy-record player-jack-dyer 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=7(5 fit) beacons=0
+FAIL footy-record player-jack-dyer 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=7(5 fit) beacons=0
+FAIL footy-record player-jack-dyer 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=7(5 fit) beacons=0
+FAIL footy-record player-jack-dyer 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=7(6 fit) beacons=0
+FAIL footy-record player-jack-dyer 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=7(6 fit) beacons=0
+PASS footy-record player-jack-dyer 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=7(7 fit) beacons=0 frame=sweep__footy-record__player-jack-dyer__1440__light.png
+PASS footy-record player-jack-dyer 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=7(7 fit) beacons=0 frame=sweep__footy-record__player-jack-dyer__1440__dark.png
+PASS footy-record matches-jack-dyer 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__matches-jack-dyer__360__light.png
+PASS footy-record matches-jack-dyer 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__matches-jack-dyer__360__dark.png
+PASS footy-record matches-jack-dyer 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__matches-jack-dyer__390__light.png
+PASS footy-record matches-jack-dyer 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__matches-jack-dyer__390__dark.png
+PASS footy-record matches-jack-dyer 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record matches-jack-dyer 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record matches-jack-dyer 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record matches-jack-dyer 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record matches-jack-dyer 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record matches-jack-dyer 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record matches-jack-dyer 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__matches-jack-dyer__1440__light.png
+PASS footy-record matches-jack-dyer 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__matches-jack-dyer__1440__dark.png
+PASS footy-record compare-modern 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__compare-modern__360__light.png
+PASS footy-record compare-modern 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__compare-modern__360__dark.png
+PASS footy-record compare-modern 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__compare-modern__390__light.png
+PASS footy-record compare-modern 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(0 fit) beacons=0 frame=sweep__footy-record__compare-modern__390__dark.png
+PASS footy-record compare-modern 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+PASS footy-record compare-modern 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+PASS footy-record compare-modern 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+PASS footy-record compare-modern 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+PASS footy-record compare-modern 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+PASS footy-record compare-modern 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+PASS footy-record compare-modern 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0 frame=sweep__footy-record__compare-modern__1440__light.png
+PASS footy-record compare-modern 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=3(3 fit) beacons=0 frame=sweep__footy-record__compare-modern__1440__dark.png
+PASS footy-record privacy 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=10 fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__privacy__360__light.png
+PASS footy-record privacy 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=10 fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__privacy__360__dark.png
+PASS footy-record privacy 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=10 fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__privacy__390__light.png
+PASS footy-record privacy 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=10 fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__privacy__390__dark.png
+PASS footy-record privacy 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=10 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record privacy 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=10 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record privacy 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=18 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record privacy 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=18 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record privacy 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=18 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record privacy 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=18 fields=1 regions=1(1 fit) beacons=0
+PASS footy-record privacy 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=18 fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__privacy__1440__light.png
+PASS footy-record privacy 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=18 fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__privacy__1440__dark.png
+PASS footy-record records-index 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__records-index__360__light.png
+PASS footy-record records-index 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__records-index__360__dark.png
+PASS footy-record records-index 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__records-index__390__light.png
+PASS footy-record records-index 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__records-index__390__dark.png
+PASS footy-record records-index 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record records-index 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=21 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record records-index 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=29 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record records-index 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=29 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record records-index 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=29 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record records-index 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=29 fields=1 regions=0(0 fit) beacons=0
+PASS footy-record records-index 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=29 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__records-index__1440__light.png
+PASS footy-record records-index 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=29 fields=1 regions=0(0 fit) beacons=0 frame=sweep__footy-record__records-index__1440__dark.png
+PASS footy-record record-most-goals 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0 frame=sweep__footy-record__record-most-goals__360__light.png
+PASS footy-record record-most-goals 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0 frame=sweep__footy-record__record-most-goals__360__dark.png
+PASS footy-record record-most-goals 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0 frame=sweep__footy-record__record-most-goals__390__light.png
+PASS footy-record record-most-goals 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0 frame=sweep__footy-record__record-most-goals__390__dark.png
+PASS footy-record record-most-goals 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0
+PASS footy-record record-most-goals 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0
+PASS footy-record record-most-goals 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0
+PASS footy-record record-most-goals 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0
+PASS footy-record record-most-goals 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(1 fit) beacons=0
+PASS footy-record record-most-goals 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(1 fit) beacons=0
+PASS footy-record record-most-goals 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(1 fit) beacons=0 frame=sweep__footy-record__record-most-goals__1440__light.png
+PASS footy-record record-most-goals 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=10 regions=1(1 fit) beacons=0 frame=sweep__footy-record__record-most-goals__1440__dark.png
+PASS footy-record records-after-siren 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__records-after-siren__360__light.png
+PASS footy-record records-after-siren 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__records-after-siren__360__dark.png
+PASS footy-record records-after-siren 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__records-after-siren__390__light.png
+PASS footy-record records-after-siren 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__records-after-siren__390__dark.png
+PASS footy-record records-after-siren 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0
+PASS footy-record records-after-siren 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0
+PASS footy-record records-after-siren 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0
+PASS footy-record records-after-siren 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0
+PASS footy-record records-after-siren 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0
+PASS footy-record records-after-siren 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0
+PASS footy-record records-after-siren 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0 frame=sweep__footy-record__records-after-siren__1440__light.png
+PASS footy-record records-after-siren 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0 frame=sweep__footy-record__records-after-siren__1440__dark.png
+PASS footy-record records-coaches 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__records-coaches__360__light.png
+PASS footy-record records-coaches 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__records-coaches__360__dark.png
+PASS footy-record records-coaches 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__records-coaches__390__light.png
+PASS footy-record records-coaches 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(0 fit) beacons=0 frame=sweep__footy-record__records-coaches__390__dark.png
+PASS footy-record records-coaches 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record records-coaches 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record records-coaches 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record records-coaches 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record records-coaches 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record records-coaches 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0
+PASS footy-record records-coaches 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0 frame=sweep__footy-record__records-coaches__1440__light.png
+PASS footy-record records-coaches 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=2(2 fit) beacons=0 frame=sweep__footy-record__records-coaches__1440__dark.png
+PASS footy-record records-family 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__records-family__360__light.png
+PASS footy-record records-family 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__records-family__360__dark.png
+PASS footy-record records-family 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__records-family__390__light.png
+PASS footy-record records-family 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__records-family__390__dark.png
+PASS footy-record records-family 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record records-family 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record records-family 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record records-family 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record records-family 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record records-family 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0
+PASS footy-record records-family 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__records-family__1440__light.png
+PASS footy-record records-family 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__records-family__1440__dark.png
+PASS footy-record records-father-son 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__records-father-son__360__light.png
+PASS footy-record records-father-son 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__records-father-son__360__dark.png
+PASS footy-record records-father-son 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__records-father-son__390__light.png
+PASS footy-record records-father-son 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__records-father-son__390__dark.png
+PASS footy-record records-father-son 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record records-father-son 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record records-father-son 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record records-father-son 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record records-father-son 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record records-father-son 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record records-father-son 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__records-father-son__1440__light.png
+PASS footy-record records-father-son 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__records-father-son__1440__dark.png
+PASS footy-record records-first-kick-goal 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(1 fit) beacons=0 frame=sweep__footy-record__records-first-kick-goal__360__light.png
+PASS footy-record records-first-kick-goal 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(1 fit) beacons=0 frame=sweep__footy-record__records-first-kick-goal__360__dark.png
+PASS footy-record records-first-kick-goal 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(1 fit) beacons=0 frame=sweep__footy-record__records-first-kick-goal__390__light.png
+PASS footy-record records-first-kick-goal 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(1 fit) beacons=0 frame=sweep__footy-record__records-first-kick-goal__390__dark.png
+PASS footy-record records-first-kick-goal 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(2 fit) beacons=0
+PASS footy-record records-first-kick-goal 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(2 fit) beacons=0
+PASS footy-record records-first-kick-goal 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(2 fit) beacons=0
+PASS footy-record records-first-kick-goal 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(2 fit) beacons=0
+PASS footy-record records-first-kick-goal 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(2 fit) beacons=0
+PASS footy-record records-first-kick-goal 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(2 fit) beacons=0
+PASS footy-record records-first-kick-goal 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(3 fit) beacons=0 frame=sweep__footy-record__records-first-kick-goal__1440__light.png
+PASS footy-record records-first-kick-goal 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=2 regions=3(3 fit) beacons=0 frame=sweep__footy-record__records-first-kick-goal__1440__dark.png
+FAIL footy-record search-none 360 light st=200 loa=P ove=P fra=P foc=F pla=P pin=- hyd=P stops=10 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__search-none__360__light.png
+FAIL footy-record search-none 360 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=- hyd=P stops=10 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__search-none__360__dark.png
+FAIL footy-record search-none 390 light st=200 loa=P ove=P fra=P foc=F pla=P pin=- hyd=P stops=10 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__search-none__390__light.png
+FAIL footy-record search-none 390 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=- hyd=P stops=10 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__search-none__390__dark.png
+FAIL footy-record search-none 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=10 fields=2 regions=0(0 fit) beacons=0
+FAIL footy-record search-none 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=10 fields=2 regions=0(0 fit) beacons=0
+FAIL footy-record search-none 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=18 fields=2 regions=0(0 fit) beacons=0
+FAIL footy-record search-none 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=18 fields=2 regions=0(0 fit) beacons=0
+FAIL footy-record search-none 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=18 fields=2 regions=0(0 fit) beacons=0
+FAIL footy-record search-none 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=18 fields=2 regions=0(0 fit) beacons=0
+FAIL footy-record search-none 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=- hyd=P stops=18 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__search-none__1440__light.png
+FAIL footy-record search-none 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=- hyd=P stops=18 fields=2 regions=0(0 fit) beacons=0 frame=sweep__footy-record__search-none__1440__dark.png
+PASS footy-record qm-rows-geelong 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__qm-rows-geelong__360__light.png
+PASS footy-record qm-rows-geelong 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__qm-rows-geelong__360__dark.png
+PASS footy-record qm-rows-geelong 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__qm-rows-geelong__390__light.png
+PASS footy-record qm-rows-geelong 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__qm-rows-geelong__390__dark.png
+PASS footy-record qm-rows-geelong 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record qm-rows-geelong 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record qm-rows-geelong 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record qm-rows-geelong 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record qm-rows-geelong 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record qm-rows-geelong 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record qm-rows-geelong 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__qm-rows-geelong__1440__light.png
+PASS footy-record qm-rows-geelong 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__qm-rows-geelong__1440__dark.png
+FAIL footy-record seasons-index 360 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(0 fit) beacons=0 frame=sweep__footy-record__seasons-index__360__light.png
+FAIL footy-record seasons-index 360 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(0 fit) beacons=0 frame=sweep__footy-record__seasons-index__360__dark.png
+FAIL footy-record seasons-index 390 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(0 fit) beacons=0 frame=sweep__footy-record__seasons-index__390__light.png
+FAIL footy-record seasons-index 390 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(0 fit) beacons=0 frame=sweep__footy-record__seasons-index__390__dark.png
+FAIL footy-record seasons-index 760 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL footy-record seasons-index 760 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL footy-record seasons-index 761 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL footy-record seasons-index 761 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL footy-record seasons-index 834 light st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL footy-record seasons-index 834 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL footy-record seasons-index 1440 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0 frame=sweep__footy-record__seasons-index__1440__light.png
+FAIL footy-record seasons-index 1440 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0 frame=sweep__footy-record__seasons-index__1440__dark.png
+PASS footy-record season-1964 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(1 fit) beacons=0 frame=sweep__footy-record__season-1964__360__light.png
+PASS footy-record season-1964 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(1 fit) beacons=0 frame=sweep__footy-record__season-1964__360__dark.png
+PASS footy-record season-1964 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(2 fit) beacons=0 frame=sweep__footy-record__season-1964__390__light.png
+PASS footy-record season-1964 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(2 fit) beacons=0 frame=sweep__footy-record__season-1964__390__dark.png
+PASS footy-record season-1964 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(42 fit) beacons=0
+PASS footy-record season-1964 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(42 fit) beacons=0
+PASS footy-record season-1964 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(42 fit) beacons=0
+PASS footy-record season-1964 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(42 fit) beacons=0
+PASS footy-record season-1964 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(42 fit) beacons=0
+PASS footy-record season-1964 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(42 fit) beacons=0
+PASS footy-record season-1964 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(42 fit) beacons=0 frame=sweep__footy-record__season-1964__1440__light.png
+PASS footy-record season-1964 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=42(42 fit) beacons=0 frame=sweep__footy-record__season-1964__1440__dark.png
+PASS footy-record venues-index 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__footy-record__venues-index__360__light.png
+PASS footy-record venues-index 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__footy-record__venues-index__360__dark.png
+PASS footy-record venues-index 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__footy-record__venues-index__390__light.png
+PASS footy-record venues-index 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__footy-record__venues-index__390__dark.png
+PASS footy-record venues-index 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0
+PASS footy-record venues-index 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0
+PASS footy-record venues-index 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0
+PASS footy-record venues-index 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0
+PASS footy-record venues-index 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0
+PASS footy-record venues-index 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0
+PASS footy-record venues-index 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0 frame=sweep__footy-record__venues-index__1440__light.png
+PASS footy-record venues-index 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0 frame=sweep__footy-record__venues-index__1440__dark.png
+FAIL footy-record venue-mcg 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(1 fit) beacons=0 frame=sweep__footy-record__venue-mcg__360__light.png
+FAIL footy-record venue-mcg 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(1 fit) beacons=0 frame=sweep__footy-record__venue-mcg__360__dark.png
+FAIL footy-record venue-mcg 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(1 fit) beacons=0 frame=sweep__footy-record__venue-mcg__390__light.png
+FAIL footy-record venue-mcg 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(1 fit) beacons=0 frame=sweep__footy-record__venue-mcg__390__dark.png
+FAIL footy-record venue-mcg 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(4 fit) beacons=0
+FAIL footy-record venue-mcg 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(4 fit) beacons=0
+FAIL footy-record venue-mcg 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(5 fit) beacons=0
+FAIL footy-record venue-mcg 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(5 fit) beacons=0
+FAIL footy-record venue-mcg 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(6 fit) beacons=0
+FAIL footy-record venue-mcg 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(6 fit) beacons=0
+FAIL footy-record venue-mcg 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(5 fit) beacons=0 frame=sweep__footy-record__venue-mcg__1440__light.png
+FAIL footy-record venue-mcg 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=1 regions=9(5 fit) beacons=0 frame=sweep__footy-record__venue-mcg__1440__dark.png
+PASS footy-record venue-mcg-p1 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__venue-mcg-p1__360__light.png
+PASS footy-record venue-mcg-p1 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__venue-mcg-p1__360__dark.png
+PASS footy-record venue-mcg-p1 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__venue-mcg-p1__390__light.png
+PASS footy-record venue-mcg-p1 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(0 fit) beacons=0 frame=sweep__footy-record__venue-mcg-p1__390__dark.png
+PASS footy-record venue-mcg-p1 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record venue-mcg-p1 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record venue-mcg-p1 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record venue-mcg-p1 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record venue-mcg-p1 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record venue-mcg-p1 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0
+PASS footy-record venue-mcg-p1 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__venue-mcg-p1__1440__light.png
+PASS footy-record venue-mcg-p1 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=1 regions=1(1 fit) beacons=0 frame=sweep__footy-record__venue-mcg-p1__1440__dark.png
+TOTALS load P588/F0/NA0  overflow P588/F0/NA0  frame P294/F0/NA294  focus P564/F24/NA0  placeholder P518/F70/NA0  pinned P410/F82/NA96  hydration P588/F0/NA0
+TELEMETRY logging=0 autocomplete=0 rscPrefetch=24 beacons=0 blocked=0 refused=0 aborts=0
+FAILS 176
+FAIL footy-record home 360 light placeholder: home1: clearance -8.11px < 4
+FAIL footy-record home 360 dark placeholder: home1: clearance -8.11px < 4
+FAIL footy-record aflw-ms-results 360 light placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 360 dark placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 390 light placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 390 dark placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 760 light placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 760 dark placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 761 light placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 761 dark placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 834 light placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 834 dark placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 1440 light placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-ms-results 1440 dark placeholder: other2: text-area-unreadable
+FAIL footy-record aflw-seasons 360 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 360 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 390 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 390 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 760 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 760 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 761 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 761 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 834 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 834 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 1440 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-seasons 1440 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record aflw-season-2017 360 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 360 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 390 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 390 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 760 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 760 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 761 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 761 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 834 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 834 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 1440 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record aflw-season-2017 1440 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false)
+FAIL footy-record award-rising-star 360 light pinned: region 0 nominations-by-season: mid: identity "2026" not whole (cell 13..90.2 in region 16..344); max: identity "2026" not whole (cell 11..88.2 in region 16..344)
+FAIL footy-record award-rising-star 360 dark pinned: region 0 nominations-by-season: mid: identity "2026" not whole (cell 13..90.2 in region 16..344); max: identity "2026" not whole (cell 11..88.2 in region 16..344)
+FAIL footy-record club-fitzroy 360 light pinned: region 9 : mid: identity "1994" not whole (cell 13..70.81 in region 16..344); max: identity "1994" not whole (cell 11..68.81 in region 16..344) | region 12 : mid: identity "Highest home-and-away crowd" not whole (cell -288..-66.81 in region 16..344) not hit-testable; max: identity "Highest home-and-away crowd" not whole (cell -591..-369.81 in region 16..344) not hit-testable | region 13 : mid: ide
+FAIL footy-record club-fitzroy 360 dark pinned: region 9 : mid: identity "1994" not whole (cell 13..70.81 in region 16..344); max: identity "1994" not whole (cell 11..68.81 in region 16..344) | region 12 : mid: identity "Highest home-and-away crowd" not whole (cell -288..-66.81 in region 16..344) not hit-testable; max: identity "Highest home-and-away crowd" not whole (cell -591..-369.81 in region 16..344) not hit-testable | region 13 : mid: ide
+FAIL footy-record club-fitzroy 390 light pinned: region 12 : mid: identity "Highest home-and-away crowd" not whole (cell -273..-51.81 in region 16..374) not hit-testable; max: identity "Highest home-and-away crowd" not whole (cell -561..-339.81 in region 16..374) not hit-testable | region 13 : mid: identity "1" not whole (cell -178..-148.77 in region 16..374) not hit-testable; max: identity "1" not whole (cell -372..-342.77 in region 16..374) no
+FAIL footy-record club-fitzroy 390 dark pinned: region 12 : mid: identity "Highest home-and-away crowd" not whole (cell -273..-51.81 in region 16..374) not hit-testable; max: identity "Highest home-and-away crowd" not whole (cell -561..-339.81 in region 16..374) not hit-testable | region 13 : mid: identity "1" not whole (cell -178..-148.77 in region 16..374) not hit-testable; max: identity "1" not whole (cell -372..-342.77 in region 16..374) no
+FAIL footy-record club-fitzroy 760 light pinned: region 12 : mid: identity "Highest home-and-away crowd" not whole (cell -104.2..121.8 in region 22.8..736.8); max: identity "Highest home-and-away crowd" not whole (cell -231.2..-5.2 in region 22.8..736.8) not hit-testable | region 13 : mid: identity "1" not whole (cell -10.2..23.85 in region 22.8..736.8) not hit-testable; max: identity "1" not whole (cell -43.2..-9.15 in region 22.8..736.8) not h
+FAIL footy-record club-fitzroy 760 dark pinned: region 12 : mid: identity "Highest home-and-away crowd" not whole (cell -104.2..121.8 in region 22.8..736.8); max: identity "Highest home-and-away crowd" not whole (cell -231.2..-5.2 in region 22.8..736.8) not hit-testable | region 13 : mid: identity "1" not whole (cell -10.2..23.85 in region 22.8..736.8) not hit-testable; max: identity "1" not whole (cell -43.2..-9.15 in region 22.8..736.8) not h
+FAIL footy-record club-fitzroy 761 light pinned: region 12 : mid: identity "Highest home-and-away crowd" not whole (cell -104.17..121.83 in region 22.83..737.83); max: identity "Highest home-and-away crowd" not whole (cell -230.17..-4.17 in region 22.83..737.83) not hit-testable | region 13 : mid: identity "1" not whole (cell -10.17..23.88 in region 22.83..737.83) not hit-testable; max: identity "1" not whole (cell -42.17..-8.12 in region 22.83.
+FAIL footy-record club-fitzroy 761 dark pinned: region 12 : mid: identity "Highest home-and-away crowd" not whole (cell -104.17..121.83 in region 22.83..737.83); max: identity "Highest home-and-away crowd" not whole (cell -230.17..-4.17 in region 22.83..737.83) not hit-testable | region 13 : mid: identity "1" not whole (cell -10.17..23.88 in region 22.83..737.83) not hit-testable; max: identity "1" not whole (cell -42.17..-8.12 in region 22.83.
+FAIL footy-record club-fitzroy 834 light pinned: region 12 : mid: identity "Highest home-and-away crowd" not whole (cell -66.98..159.02 in region 25.02..809.02); max: identity "Highest home-and-away crowd" not whole (cell -158.98..67.02 in region 25.02..809.02)
+FAIL footy-record club-fitzroy 834 dark pinned: region 12 : mid: identity "Highest home-and-away crowd" not whole (cell -66.98..159.02 in region 25.02..809.02); max: identity "Highest home-and-away crowd" not whole (cell -158.98..67.02 in region 25.02..809.02)
+FAIL footy-record club-compare-compared 360 light pinned: region 1 : mid: identity "Biggest win — Carlton" not whole (cell -223..39.06 in region 16..344); max: identity "Biggest win — Carlton" not whole (cell -461..-198.94 in region 16..344) not hit-testable | region 2 : mid: identity "Longest winning streak — Carlt" not whole (cell -130..133.19 in region 16..344); max: identity "Longest winning streak — Carlt" not whole (cell -275..-11.81 in region 16..
+FAIL footy-record club-compare-compared 360 dark pinned: region 1 : mid: identity "Biggest win — Carlton" not whole (cell -223..39.06 in region 16..344); max: identity "Biggest win — Carlton" not whole (cell -461..-198.94 in region 16..344) not hit-testable | region 2 : mid: identity "Longest winning streak — Carlt" not whole (cell -130..133.19 in region 16..344); max: identity "Longest winning streak — Carlt" not whole (cell -275..-11.81 in region 16..
+FAIL footy-record club-compare-compared 390 light pinned: region 1 : mid: identity "Biggest win — Carlton" not whole (cell -208..54.06 in region 16..374); max: identity "Biggest win — Carlton" not whole (cell -431..-168.94 in region 16..374) not hit-testable | region 2 : mid: identity "Longest winning streak — Carlt" not whole (cell -115..148.19 in region 16..374); max: identity "Longest winning streak — Carlt" not whole (cell -245..18.19 in region 16..3
+FAIL footy-record club-compare-compared 390 dark pinned: region 1 : mid: identity "Biggest win — Carlton" not whole (cell -208..54.06 in region 16..374); max: identity "Biggest win — Carlton" not whole (cell -431..-168.94 in region 16..374) not hit-testable | region 2 : mid: identity "Longest winning streak — Carlt" not whole (cell -115..148.19 in region 16..374); max: identity "Longest winning streak — Carlt" not whole (cell -245..18.19 in region 16..3
+FAIL footy-record club-compare-compared 760 light pinned: region 1 : mid: identity "Biggest win — Carlton" not whole (cell -35.2..231.68 in region 22.8..736.8); max: identity "Biggest win — Carlton" not whole (cell -92.2..174.68 in region 22.8..736.8) | region 3 : mid: identity "1890s" not whole (cell -224.2..-154.95 in region 22.8..736.8) not hit-testable; max: identity "1890s" not whole (cell -471.2..-401.95 in region 22.8..736.8) not hit-testable | re
+FAIL footy-record club-compare-compared 760 dark pinned: region 1 : mid: identity "Biggest win — Carlton" not whole (cell -35.2..231.68 in region 22.8..736.8); max: identity "Biggest win — Carlton" not whole (cell -92.2..174.68 in region 22.8..736.8) | region 3 : mid: identity "1890s" not whole (cell -224.2..-154.95 in region 22.8..736.8) not hit-testable; max: identity "1890s" not whole (cell -471.2..-401.95 in region 22.8..736.8) not hit-testable | re
+FAIL footy-record club-compare-compared 761 light pinned: region 1 : mid: identity "Biggest win — Carlton" not whole (cell -34.17..232.71 in region 22.83..737.83); max: identity "Biggest win — Carlton" not whole (cell -91.17..175.71 in region 22.83..737.83) | region 3 : mid: identity "1890s" not whole (cell -224.17..-154.92 in region 22.83..737.83) not hit-testable; max: identity "1890s" not whole (cell -470.17..-400.92 in region 22.83..737.83) not hit-t
+FAIL footy-record club-compare-compared 761 dark pinned: region 1 : mid: identity "Biggest win — Carlton" not whole (cell -34.17..232.71 in region 22.83..737.83); max: identity "Biggest win — Carlton" not whole (cell -91.17..175.71 in region 22.83..737.83) | region 3 : mid: identity "1890s" not whole (cell -224.17..-154.92 in region 22.83..737.83) not hit-testable; max: identity "1890s" not whole (cell -470.17..-400.92 in region 22.83..737.83) not hit-t
+FAIL footy-record club-compare-compared 834 light pinned: region 1 : mid: identity "Biggest win — Carlton" not whole (cell 2.02..268.9 in region 25.02..809.02); max: identity "Biggest win — Carlton" not whole (cell -19.98..246.9 in region 25.02..809.02) | region 3 : mid: identity "1890s" not whole (cell -186.98..-117.73 in region 25.02..809.02) not hit-testable; max: identity "1890s" not whole (cell -398.98..-329.73 in region 25.02..809.02) not hit-testa
+FAIL footy-record club-compare-compared 834 dark pinned: region 1 : mid: identity "Biggest win — Carlton" not whole (cell 2.02..268.9 in region 25.02..809.02); max: identity "Biggest win — Carlton" not whole (cell -19.98..246.9 in region 25.02..809.02) | region 3 : mid: identity "1890s" not whole (cell -186.98..-117.73 in region 25.02..809.02) not hit-testable; max: identity "1890s" not whole (cell -398.98..-329.73 in region 25.02..809.02) not hit-testa
+FAIL footy-record club-compare-compared 1440 light pinned: region 3 : mid: identity "1890s" not whole (cell 116..185.25 in region 162..1278); max: identity "1890s" not whole (cell 70..139.25 in region 162..1278) not hit-testable | region 4 : mid: identity "Biggest quarter-time lead — Ca" not whole (cell -31..616 in region 162..1278); max: identity "Biggest quarter-time lead — Ca" not whole (cell -223..424 in region 162..1278) | region 11 : mid: identity "
+FAIL footy-record club-compare-compared 1440 dark pinned: region 3 : mid: identity "1890s" not whole (cell 116..185.25 in region 162..1278); max: identity "1890s" not whole (cell 70..139.25 in region 162..1278) not hit-testable | region 4 : mid: identity "Biggest quarter-time lead — Ca" not whole (cell -31..616 in region 162..1278); max: identity "Biggest quarter-time lead — Ca" not whole (cell -223..424 in region 162..1278) | region 11 : mid: identity "
+FAIL footy-record coach-dan-minogue 360 light pinned: region 2 : mid: identity "Biggest win" not whole (cell -207..-109.81 in region 16..344) not hit-testable; max: identity "Biggest win" not whole (cell -429..-331.81 in region 16..344) not hit-testable
+FAIL footy-record coach-dan-minogue 360 dark pinned: region 2 : mid: identity "Biggest win" not whole (cell -207..-109.81 in region 16..344) not hit-testable; max: identity "Biggest win" not whole (cell -429..-331.81 in region 16..344) not hit-testable
+FAIL footy-record coach-dan-minogue 390 light pinned: region 2 : mid: identity "Biggest win" not whole (cell -192..-94.81 in region 16..374) not hit-testable; max: identity "Biggest win" not whole (cell -399..-301.81 in region 16..374) not hit-testable
+FAIL footy-record coach-dan-minogue 390 dark pinned: region 2 : mid: identity "Biggest win" not whole (cell -192..-94.81 in region 16..374) not hit-testable; max: identity "Biggest win" not whole (cell -399..-301.81 in region 16..374) not hit-testable
+FAIL footy-record coach-dan-minogue 760 light pinned: region 2 : mid: identity "Biggest win" not whole (cell -21.2..80.8 in region 22.8..736.8); max: identity "Biggest win" not whole (cell -65.2..36.8 in region 22.8..736.8)
+FAIL footy-record coach-dan-minogue 760 dark pinned: region 2 : mid: identity "Biggest win" not whole (cell -21.2..80.8 in region 22.8..736.8); max: identity "Biggest win" not whole (cell -65.2..36.8 in region 22.8..736.8)
+FAIL footy-record coach-dan-minogue 761 light pinned: region 2 : mid: identity "Biggest win" not whole (cell -21.17..80.83 in region 22.83..737.83); max: identity "Biggest win" not whole (cell -64.17..37.83 in region 22.83..737.83)
+FAIL footy-record coach-dan-minogue 761 dark pinned: region 2 : mid: identity "Biggest win" not whole (cell -21.17..80.83 in region 22.83..737.83); max: identity "Biggest win" not whole (cell -64.17..37.83 in region 22.83..737.83)
+FAIL footy-record coach-dan-minogue 834 light pinned: region 2 : mid: identity "Biggest win" not whole (cell 16.02..118.02 in region 25.02..809.02); max: identity "Biggest win" not whole (cell 7.02..109.02 in region 25.02..809.02)
+FAIL footy-record coach-dan-minogue 834 dark pinned: region 2 : mid: identity "Biggest win" not whole (cell 16.02..118.02 in region 25.02..809.02); max: identity "Biggest win" not whole (cell 7.02..109.02 in region 25.02..809.02)
+FAIL footy-record coach-compare-compared 360 light focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 360 light pinned: region 0 : mid: identity "Games" not whole (cell -23..75.19 in region 16..344); max: identity "Games" not whole (cell -62..36.19 in region 16..344) | region 1 : mid: identity "Games" not whole (cell -23..75.19 in region 16..344); max: identity "Games" not whole (cell -62..36.19 in region 16..344) | region 2 : mid: identity "Biggest win" not whole (cell -172..-74.81 in region 16..344) not hit-testa
+FAIL footy-record coach-compare-compared 360 dark focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 360 dark pinned: region 0 : mid: identity "Games" not whole (cell -23..75.19 in region 16..344); max: identity "Games" not whole (cell -62..36.19 in region 16..344) | region 1 : mid: identity "Games" not whole (cell -23..75.19 in region 16..344); max: identity "Games" not whole (cell -62..36.19 in region 16..344) | region 2 : mid: identity "Biggest win" not whole (cell -172..-74.81 in region 16..344) not hit-testa
+FAIL footy-record coach-compare-compared 390 light focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 390 light pinned: region 0 : mid: identity "Games" not whole (cell -8..90.19 in region 16..374); max: identity "Games" not whole (cell -32..66.19 in region 16..374) | region 1 : mid: identity "Games" not whole (cell -8..90.19 in region 16..374); max: identity "Games" not whole (cell -32..66.19 in region 16..374) | region 2 : mid: identity "Biggest win" not whole (cell -157..-59.81 in region 16..374) not hit-testabl
+FAIL footy-record coach-compare-compared 390 dark focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 390 dark pinned: region 0 : mid: identity "Games" not whole (cell -8..90.19 in region 16..374); max: identity "Games" not whole (cell -32..66.19 in region 16..374) | region 1 : mid: identity "Games" not whole (cell -8..90.19 in region 16..374); max: identity "Games" not whole (cell -32..66.19 in region 16..374) | region 2 : mid: identity "Biggest win" not whole (cell -157..-59.81 in region 16..374) not hit-testabl
+FAIL footy-record coach-compare-compared 760 light focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 760 light pinned: region 0 : mid: identity "Games" not whole (cell -15.2..87.8 in region 22.8..372.8); max: identity "Games" not whole (cell -53.2..49.8 in region 22.8..372.8) | region 1 : mid: identity "Games" not whole (cell 349..452 in region 387..737); max: identity "Games" not whole (cell 311..414 in region 387..737) | region 2 : mid: identity "Biggest win" not whole (cell -168.2..-66.2 in region 22.8..372.8) 
+FAIL footy-record coach-compare-compared 760 dark focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 760 dark pinned: region 0 : mid: identity "Games" not whole (cell -15.2..87.8 in region 22.8..372.8); max: identity "Games" not whole (cell -53.2..49.8 in region 22.8..372.8) | region 1 : mid: identity "Games" not whole (cell 349..452 in region 387..737); max: identity "Games" not whole (cell 311..414 in region 387..737) | region 2 : mid: identity "Biggest win" not whole (cell -168.2..-66.2 in region 22.8..372.8) 
+FAIL footy-record coach-compare-compared 761 light focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 761 light pinned: region 0 : mid: identity "Games" not whole (cell -15.17..87.83 in region 22.83..373.83); max: identity "Games" not whole (cell -52.17..50.83 in region 22.83..373.83) | region 1 : mid: identity "Games" not whole (cell 349.5..452.5 in region 387.5..738.5); max: identity "Games" not whole (cell 312.5..415.5 in region 387.5..738.5) | region 2 : mid: identity "Biggest win" not whole (cell -168.17..-66.
+FAIL footy-record coach-compare-compared 761 dark focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 761 dark pinned: region 0 : mid: identity "Games" not whole (cell -15.17..87.83 in region 22.83..373.83); max: identity "Games" not whole (cell -52.17..50.83 in region 22.83..373.83) | region 1 : mid: identity "Games" not whole (cell 349.5..452.5 in region 387.5..738.5); max: identity "Games" not whole (cell 312.5..415.5 in region 387.5..738.5) | region 2 : mid: identity "Biggest win" not whole (cell -168.17..-66.
+FAIL footy-record coach-compare-compared 834 light focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 834 light pinned: region 0 : mid: identity "Games" not whole (cell 4.02..107.02 in region 25.02..410.02); max: identity "Games" not whole (cell -15.98..87.02 in region 25.02..410.02) | region 1 : mid: identity "Games" not whole (cell 403..506 in region 424..809); max: identity "Games" not whole (cell 383..486 in region 424..809) | region 2 : mid: identity "Biggest win" not whole (cell -148.98..-46.98 in region 25.0
+FAIL footy-record coach-compare-compared 834 dark focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 834 dark pinned: region 0 : mid: identity "Games" not whole (cell 4.02..107.02 in region 25.02..410.02); max: identity "Games" not whole (cell -15.98..87.02 in region 25.02..410.02) | region 1 : mid: identity "Games" not whole (cell 403..506 in region 424..809); max: identity "Games" not whole (cell 383..486 in region 424..809) | region 2 : mid: identity "Biggest win" not whole (cell -148.98..-46.98 in region 25.0
+FAIL footy-record coach-compare-compared 1440 light focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 1440 light pinned: region 2 : mid: identity "Biggest win" not whole (cell 71..173 in region 162..713); max: identity "Biggest win" not whole (cell -19..83 in region 162..713) not hit-testable | region 3 : mid: identity "Biggest win" not whole (cell 613..715 in region 727..1278) not hit-testable; max: identity "Biggest win" not whole (cell 500..602 in region 727..1278) not hit-testable | region 4 : mid: identity "Mel
+FAIL footy-record coach-compare-compared 1440 dark focus: 8 of 60 stops with no outline or box-shadow: button"Venue↕", button"Games↓", button"W–L–D↕", button"Win %↕"
+FAIL footy-record coach-compare-compared 1440 dark pinned: region 2 : mid: identity "Biggest win" not whole (cell 71..173 in region 162..713); max: identity "Biggest win" not whole (cell -19..83 in region 162..713) not hit-testable | region 3 : mid: identity "Biggest win" not whole (cell 613..715 in region 727..1278) not hit-testable; max: identity "Biggest win" not whole (cell 500..602 in region 727..1278) not hit-testable | region 4 : mid: identity "Mel
+FAIL footy-record draft-1986 360 light pinned: region 0 picks: start: identity "National Draft65" not whole (cell 16..1239.06 in region 16..344, over-wide); mid: identity "National Draft65" not whole (cell -432..791.06 in region 16..344, over-wide); max: identity "National Draft65" not whole (cell -879..344.06 in region 16..344, over-wide)
+FAIL footy-record draft-1986 360 dark pinned: region 0 picks: start: identity "National Draft65" not whole (cell 16..1239.06 in region 16..344, over-wide); mid: identity "National Draft65" not whole (cell -432..791.06 in region 16..344, over-wide); max: identity "National Draft65" not whole (cell -879..344.06 in region 16..344, over-wide)
+FAIL footy-record draft-1986 390 light pinned: region 0 picks: start: identity "National Draft65" not whole (cell 16..1239.06 in region 16..374, over-wide); mid: identity "National Draft65" not whole (cell -417..806.06 in region 16..374, over-wide); max: identity "National Draft65" not whole (cell -849..374.06 in region 16..374, over-wide)
+FAIL footy-record draft-1986 390 dark pinned: region 0 picks: start: identity "National Draft65" not whole (cell 16..1239.06 in region 16..374, over-wide); mid: identity "National Draft65" not whole (cell -417..806.06 in region 16..374, over-wide); max: identity "National Draft65" not whole (cell -849..374.06 in region 16..374, over-wide)
+FAIL footy-record draft-1986 760 light placeholder: filter2: clearance -40.42px < 4
+FAIL footy-record draft-1986 760 light pinned: region 0 picks: start: identity "National Draft65" not whole (cell 22.8..1245.86 in region 22.8..736.8, over-wide); mid: identity "National Draft65" not whole (cell -232.2..990.86 in region 22.8..736.8, over-wide); max: identity "National Draft65" not whole (cell -486.2..736.86 in region 22.8..736.8, over-wide)
+FAIL footy-record draft-1986 760 dark placeholder: filter2: clearance -40.42px < 4
+FAIL footy-record draft-1986 760 dark pinned: region 0 picks: start: identity "National Draft65" not whole (cell 22.8..1245.86 in region 22.8..736.8, over-wide); mid: identity "National Draft65" not whole (cell -232.2..990.86 in region 22.8..736.8, over-wide); max: identity "National Draft65" not whole (cell -486.2..736.86 in region 22.8..736.8, over-wide)
+FAIL footy-record draft-1986 761 light placeholder: filter2: clearance -40.11px < 4
+FAIL footy-record draft-1986 761 light pinned: region 0 picks: start: identity "National Draft65" not whole (cell 22.83..1245.89 in region 22.83..737.83, over-wide); mid: identity "National Draft65" not whole (cell -231.17..991.89 in region 22.83..737.83, over-wide); max: identity "National Draft65" not whole (cell -485.17..737.89 in region 22.83..737.83, over-wide)
+FAIL footy-record draft-1986 761 dark placeholder: filter2: clearance -40.11px < 4
+FAIL footy-record draft-1986 761 dark pinned: region 0 picks: start: identity "National Draft65" not whole (cell 22.83..1245.89 in region 22.83..737.83, over-wide); mid: identity "National Draft65" not whole (cell -231.17..991.89 in region 22.83..737.83, over-wide); max: identity "National Draft65" not whole (cell -485.17..737.89 in region 22.83..737.83, over-wide)
+FAIL footy-record draft-1986 834 light placeholder: filter2: clearance -17.23px < 4
+FAIL footy-record draft-1986 834 light pinned: region 0 picks: start: identity "National Draft65" not whole (cell 25.02..1248.08 in region 25.02..809.02, over-wide); mid: identity "National Draft65" not whole (cell -194.98..1028.08 in region 25.02..809.02, over-wide); max: identity "National Draft65" not whole (cell -413.98..809.08 in region 25.02..809.02, over-wide)
+FAIL footy-record draft-1986 834 dark placeholder: filter2: clearance -17.23px < 4
+FAIL footy-record draft-1986 834 dark pinned: region 0 picks: start: identity "National Draft65" not whole (cell 25.02..1248.08 in region 25.02..809.02, over-wide); mid: identity "National Draft65" not whole (cell -194.98..1028.08 in region 25.02..809.02, over-wide); max: identity "National Draft65" not whole (cell -413.98..809.08 in region 25.02..809.02, over-wide)
+FAIL footy-record draft-1986 1440 light placeholder: filter2: clearance 1.94px < 4
+FAIL footy-record draft-1986 1440 dark placeholder: filter2: clearance 1.94px < 4
+FAIL footy-record honour-team-afl-vfl-century 360 light pinned: region 0 selections: mid: identity "Back" not whole (cell -107..-7 in region 16..344) not hit-testable; max: identity "Back" not whole (cell -230..-130 in region 16..344) not hit-testable
+FAIL footy-record honour-team-afl-vfl-century 360 dark pinned: region 0 selections: mid: identity "Back" not whole (cell -107..-7 in region 16..344) not hit-testable; max: identity "Back" not whole (cell -230..-130 in region 16..344) not hit-testable
+FAIL footy-record honour-team-afl-vfl-century 390 light pinned: region 0 selections: mid: identity "Back" not whole (cell -92..8 in region 16..374) not hit-testable; max: identity "Back" not whole (cell -200..-100 in region 16..374) not hit-testable
+FAIL footy-record honour-team-afl-vfl-century 390 dark pinned: region 0 selections: mid: identity "Back" not whole (cell -92..8 in region 16..374) not hit-testable; max: identity "Back" not whole (cell -200..-100 in region 16..374) not hit-testable
+FAIL footy-record ms-filtered 360 light placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 360 dark placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 390 light placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 390 dark placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 760 light placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 760 dark placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 761 light placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 761 dark placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 834 light placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 834 dark placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 1440 light placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record ms-filtered 1440 dark placeholder: other2: text-area-unreadable | other9: text-area-unreadable | other10: text-area-unreadable
+FAIL footy-record player-jack-dyer 360 light pinned: region 3 : mid: identity "Games" not whole (cell -19..79.19 in region 16..344); max: identity "Games" not whole (cell -54..44.19 in region 16..344) | region 4 : mid: identity "Richmond" not whole (cell -119..-40.81 in region 16..344) not hit-testable; max: identity "Richmond" not whole (cell -254..-175.81 in region 16..344) not hit-testable | region 5 : mid: identity "Biggest win" not whole (cell 
+FAIL footy-record player-jack-dyer 360 dark pinned: region 3 : mid: identity "Games" not whole (cell -19..79.19 in region 16..344); max: identity "Games" not whole (cell -54..44.19 in region 16..344) | region 4 : mid: identity "Richmond" not whole (cell -119..-40.81 in region 16..344) not hit-testable; max: identity "Richmond" not whole (cell -254..-175.81 in region 16..344) not hit-testable | region 5 : mid: identity "Biggest win" not whole (cell 
+FAIL footy-record player-jack-dyer 390 light pinned: region 3 : mid: identity "Games" not whole (cell -4..94.19 in region 16..374); max: identity "Games" not whole (cell -24..74.19 in region 16..374) | region 4 : mid: identity "Richmond" not whole (cell -104..-25.81 in region 16..374) not hit-testable; max: identity "Richmond" not whole (cell -224..-145.81 in region 16..374) not hit-testable | region 5 : mid: identity "Biggest win" not whole (cell -
+FAIL footy-record player-jack-dyer 390 dark pinned: region 3 : mid: identity "Games" not whole (cell -4..94.19 in region 16..374); max: identity "Games" not whole (cell -24..74.19 in region 16..374) | region 4 : mid: identity "Richmond" not whole (cell -104..-25.81 in region 16..374) not hit-testable; max: identity "Richmond" not whole (cell -224..-145.81 in region 16..374) not hit-testable | region 5 : mid: identity "Biggest win" not whole (cell -
+FAIL footy-record player-jack-dyer 760 light pinned: region 6 : mid: identity "Punt Rd" not whole (cell -22.2..156.8 in region 22.8..736.8); max: identity "Punt Rd" not whole (cell -66.2..112.8 in region 22.8..736.8)
+FAIL footy-record player-jack-dyer 760 dark pinned: region 6 : mid: identity "Punt Rd" not whole (cell -22.2..156.8 in region 22.8..736.8); max: identity "Punt Rd" not whole (cell -66.2..112.8 in region 22.8..736.8)
+FAIL footy-record player-jack-dyer 761 light pinned: region 6 : mid: identity "Punt Rd" not whole (cell -21.17..157.83 in region 22.83..737.83); max: identity "Punt Rd" not whole (cell -65.17..113.83 in region 22.83..737.83)
+FAIL footy-record player-jack-dyer 761 dark pinned: region 6 : mid: identity "Punt Rd" not whole (cell -21.17..157.83 in region 22.83..737.83); max: identity "Punt Rd" not whole (cell -65.17..113.83 in region 22.83..737.83)
+FAIL footy-record player-jack-dyer 834 light pinned: region 6 : mid: identity "Punt Rd" not whole (cell 15.02..194.02 in region 25.02..809.02); max: identity "Punt Rd" not whole (cell 6.02..185.02 in region 25.02..809.02)
+FAIL footy-record player-jack-dyer 834 dark pinned: region 6 : mid: identity "Punt Rd" not whole (cell 15.02..194.02 in region 25.02..809.02); max: identity "Punt Rd" not whole (cell 6.02..185.02 in region 25.02..809.02)
+FAIL footy-record search-none 360 light focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 360 dark focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 390 light focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 390 dark focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 760 light focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 760 dark focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 761 light focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 761 dark focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 834 light focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 834 dark focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 1440 light focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record search-none 1440 dark focus: first stop is not the skip link (button "Search" ) | focus dropped to <body> after stop 3 and came back to a new element
+FAIL footy-record seasons-index 360 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 360 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 390 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 390 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 760 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 760 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 761 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 761 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 834 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 834 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 1440 light placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record seasons-index 1440 dark placeholder: other1: field-not-painted (closed <details> ancestor or checkVisibility false) | other2: field-not-painted (closed <details> ancestor or checkVisibility false) | other3: field-not-painted (closed <details> ancestor or checkVisibility false) | other4: field-not-painted (closed <details> ancestor or checkVisibility false) | other5: field-not-painted (closed <details> ancestor or checkVisibility fals
+FAIL footy-record venue-mcg 360 light pinned: region 5 : mid: identity "1" not whole (cell -4..25.23 in region 16..344); max: identity "1" not whole (cell -24..5.23 in region 16..344) not hit-testable | region 6 : mid: identity "1" not whole (cell -6..23.23 in region 16..344); max: identity "1" not whole (cell -28..1.23 in region 16..344) not hit-testable | region 7 : mid: identity "1" not whole (cell -6..23.23 in region 16..344); max: identi
+FAIL footy-record venue-mcg 360 dark pinned: region 5 : mid: identity "1" not whole (cell -4..25.23 in region 16..344); max: identity "1" not whole (cell -24..5.23 in region 16..344) not hit-testable | region 6 : mid: identity "1" not whole (cell -6..23.23 in region 16..344); max: identity "1" not whole (cell -28..1.23 in region 16..344) not hit-testable | region 7 : mid: identity "1" not whole (cell -6..23.23 in region 16..344); max: identi
+FAIL footy-record venue-mcg 390 light pinned: region 5 : mid: identity "1" not whole (cell 11..40.23 in region 16..374); max: identity "1" not whole (cell 6..35.23 in region 16..374) | region 6 : mid: identity "1" not whole (cell 9..38.23 in region 16..374); max: identity "1" not whole (cell 2..31.23 in region 16..374) | region 7 : mid: identity "1" not whole (cell 9..38.23 in region 16..374); max: identity "1" not whole (cell 2..31.23 in reg
+FAIL footy-record venue-mcg 390 dark pinned: region 5 : mid: identity "1" not whole (cell 11..40.23 in region 16..374); max: identity "1" not whole (cell 6..35.23 in region 16..374) | region 6 : mid: identity "1" not whole (cell 9..38.23 in region 16..374); max: identity "1" not whole (cell 2..31.23 in region 16..374) | region 7 : mid: identity "1" not whole (cell 9..38.23 in region 16..374); max: identity "1" not whole (cell 2..31.23 in reg
+FAIL footy-record venue-mcg 760 light pinned: region 5 : mid: identity "1" not whole (cell 370..404.05 in region 387..737); max: identity "1" not whole (cell 354..388.05 in region 387..737) not hit-testable | region 6 : mid: identity "1" not whole (cell 3.8..37.85 in region 22.8..372.8); max: identity "1" not whole (cell -14.2..19.85 in region 22.8..372.8) not hit-testable | region 7 : mid: identity "1" not whole (cell 368..402.05 in region 3
+FAIL footy-record venue-mcg 760 dark pinned: region 5 : mid: identity "1" not whole (cell 370..404.05 in region 387..737); max: identity "1" not whole (cell 354..388.05 in region 387..737) not hit-testable | region 6 : mid: identity "1" not whole (cell 3.8..37.85 in region 22.8..372.8); max: identity "1" not whole (cell -14.2..19.85 in region 22.8..372.8) not hit-testable | region 7 : mid: identity "1" not whole (cell 368..402.05 in region 3
+FAIL footy-record venue-mcg 761 light pinned: region 5 : mid: identity "1" not whole (cell 371.5..405.55 in region 387.5..738.5); max: identity "1" not whole (cell 355.5..389.55 in region 387.5..738.5) | region 6 : mid: identity "1" not whole (cell 4.83..38.88 in region 22.83..373.83); max: identity "1" not whole (cell -13.17..20.88 in region 22.83..373.83) not hit-testable | region 7 : mid: identity "1" not whole (cell 369.5..403.55 in regio
+FAIL footy-record venue-mcg 761 dark pinned: region 5 : mid: identity "1" not whole (cell 371.5..405.55 in region 387.5..738.5); max: identity "1" not whole (cell 355.5..389.55 in region 387.5..738.5) | region 6 : mid: identity "1" not whole (cell 4.83..38.88 in region 22.83..373.83); max: identity "1" not whole (cell -13.17..20.88 in region 22.83..373.83) not hit-testable | region 7 : mid: identity "1" not whole (cell 369.5..403.55 in regio
+FAIL footy-record venue-mcg 834 light pinned: region 6 : mid: identity "1" not whole (cell 24.02..58.07 in region 25.02..410.02); max: identity "1" not whole (cell 23.02..57.07 in region 25.02..410.02) | region 7 : mid: identity "1" not whole (cell 423..457.05 in region 424..809); max: identity "1" not whole (cell 422..456.05 in region 424..809) | region 8 : mid: identity "1" not whole (cell 11.02..45.07 in region 25.02..410.02); max: identit
+FAIL footy-record venue-mcg 834 dark pinned: region 6 : mid: identity "1" not whole (cell 24.02..58.07 in region 25.02..410.02); max: identity "1" not whole (cell 23.02..57.07 in region 25.02..410.02) | region 7 : mid: identity "1" not whole (cell 423..457.05 in region 424..809); max: identity "1" not whole (cell 422..456.05 in region 424..809) | region 8 : mid: identity "1" not whole (cell 11.02..45.07 in region 25.02..410.02); max: identit
+FAIL footy-record venue-mcg 1440 light pinned: region 5 : mid: identity "1" not whole (cell 528.66..562.71 in region 538.66..901.66); max: identity "1" not whole (cell 518.66..552.71 in region 538.66..901.66) | region 6 : mid: identity "1" not whole (cell 903.33..937.38 in region 915.33..1278.33); max: identity "1" not whole (cell 891.33..925.38 in region 915.33..1278.33) | region 7 : mid: identity "1" not whole (cell 150..184.05 in region 162
+FAIL footy-record venue-mcg 1440 dark pinned: region 5 : mid: identity "1" not whole (cell 528.66..562.71 in region 538.66..901.66); max: identity "1" not whole (cell 518.66..552.71 in region 538.66..901.66) | region 6 : mid: identity "1" not whole (cell 903.33..937.38 in region 915.33..1278.33); max: identity "1" not whole (cell 891.33..925.38 in region 915.33..1278.33) | region 7 : mid: identity "1" not whole (cell 150..184.05 in region 162

@@ -1,0 +1,62 @@
+{
+ "360": {
+  "tables": 16,
+  "fits": 0,
+  "overflow": 16,
+  "swMin": 635,
+  "swMax": 657,
+  "cwMin": 326,
+  "cwMax": 326,
+  "fitsEqual": 0
+ },
+ "390": {
+  "tables": 16,
+  "fits": 0,
+  "overflow": 16,
+  "swMin": 635,
+  "swMax": 657,
+  "cwMin": 356,
+  "cwMax": 356,
+  "fitsEqual": 0
+ },
+ "760": {
+  "tables": 16,
+  "fits": 16,
+  "overflow": 0,
+  "swMin": 726,
+  "swMax": 726,
+  "cwMin": 726,
+  "cwMax": 726,
+  "fitsEqual": 16
+ },
+ "761": {
+  "tables": 16,
+  "fits": 16,
+  "overflow": 0,
+  "swMin": 711,
+  "swMax": 711,
+  "cwMin": 711,
+  "cwMax": 711,
+  "fitsEqual": 16
+ },
+ "834": {
+  "tables": 16,
+  "fits": 16,
+  "overflow": 0,
+  "swMin": 784,
+  "swMax": 784,
+  "cwMin": 784,
+  "cwMax": 784,
+  "fitsEqual": 16
+ },
+ "1440": {
+  "tables": 16,
+  "fits": 16,
+  "overflow": 0,
+  "swMin": 866,
+  "swMax": 866,
+  "cwMin": 866,
+  "cwMax": 866,
+  "fitsEqual": 16
+ }
+}

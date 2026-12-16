@@ -1,0 +1,766 @@
+{
+ "oldDir": "/mnt/ssd/afldb-i388-p6-cand-20261215T1830Z/p6/out/pw-live-p6-sd-r1/images",
+ "newDir": "/mnt/ssd/afldb-i388-p6-cand-20261215T1830Z/p6/out/pw-live-p6-sd/images",
+ "newCount": 1452,
+ "oldCount": 1452,
+ "equal": 1396,
+ "different": [
+  {
+   "rel": "p6/stats-desk/aflw-clubs-empty__761x1112__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "761x1112",
+   "diffPixels": 11,
+   "bbox": [
+    145,
+    12,
+    236,
+    13
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-clubs-empty__834x1112__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x1112",
+   "diffPixels": 11,
+   "bbox": [
+    145,
+    12,
+    236,
+    13
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-clubs-filtered__390x844__light__clubs-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "358x315",
+   "diffPixels": 7,
+   "bbox": [
+    353,
+    1,
+    356,
+    4
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__1440x900__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x1497",
+   "diffPixels": 6586,
+   "bbox": [
+    272,
+    651,
+    694,
+    946
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__1440x900__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x1497",
+   "diffPixels": 7991,
+   "bbox": [
+    272,
+    651,
+    694,
+    945
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__1440x900__light__listbox-open-keyboard.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x1497",
+   "diffPixels": 6547,
+   "bbox": [
+    272,
+    651,
+    694,
+    946
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__1440x900__system-dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x1497",
+   "diffPixels": 6586,
+   "bbox": [
+    272,
+    651,
+    694,
+    946
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__1440x900__system-light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x1497",
+   "diffPixels": 6547,
+   "bbox": [
+    272,
+    651,
+    694,
+    946
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__1440x900__toggled-dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x1497",
+   "diffPixels": 6586,
+   "bbox": [
+    272,
+    651,
+    694,
+    946
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__360x780__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "360x2680",
+   "diffPixels": 6586,
+   "bbox": [
+    16,
+    899,
+    344,
+    1194
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__360x780__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "360x2680",
+   "diffPixels": 6547,
+   "bbox": [
+    16,
+    899,
+    344,
+    1194
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__390x844__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x2641",
+   "diffPixels": 6586,
+   "bbox": [
+    16,
+    899,
+    374,
+    1194
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__390x844__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x2641",
+   "diffPixels": 6547,
+   "bbox": [
+    16,
+    899,
+    374,
+    1194
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__390x844__light__listbox-open-keyboard.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x2641",
+   "diffPixels": 8304,
+   "bbox": [
+    16,
+    899,
+    374,
+    1194
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__390x844__system-dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x2641",
+   "diffPixels": 8355,
+   "bbox": [
+    16,
+    899,
+    374,
+    1194
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__390x844__system-light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x2641",
+   "diffPixels": 8304,
+   "bbox": [
+    16,
+    899,
+    374,
+    1194
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__390x844__toggled-dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x2641",
+   "diffPixels": 8355,
+   "bbox": [
+    16,
+    899,
+    374,
+    1194
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__760x1112__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "760x1975",
+   "diffPixels": 6586,
+   "bbox": [
+    16,
+    636,
+    744,
+    931
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__760x1112__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "760x1975",
+   "diffPixels": 6547,
+   "bbox": [
+    16,
+    636,
+    744,
+    931
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__761x1112__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "761x2086",
+   "diffPixels": 6586,
+   "bbox": [
+    24,
+    795,
+    737,
+    1090
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__761x1112__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "761x2086",
+   "diffPixels": 6547,
+   "bbox": [
+    24,
+    795,
+    737,
+    1090
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__761x1112__light__nav-open-rail.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "761x2086",
+   "diffPixels": 6586,
+   "bbox": [
+    24,
+    795,
+    737,
+    1090
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__834x1112__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x2023",
+   "diffPixels": 6586,
+   "bbox": [
+    24,
+    732,
+    810,
+    1027
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__834x1112__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x2023",
+   "diffPixels": 6547,
+   "bbox": [
+    24,
+    732,
+    810,
+    1027
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-home__834x1112__light__nav-open-rail.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x2023",
+   "diffPixels": 6586,
+   "bbox": [
+    24,
+    732,
+    810,
+    1027
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-match-negative-post-2021__390x844__dark__scoring-progression-mid.png",
+   "family": "aflw-match*",
+   "kind": "pixels",
+   "dim": "358x431",
+   "diffPixels": 3,
+   "bbox": [
+    1,
+    2,
+    356,
+    4
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-match-negative-post-2021__390x844__dark__team-sheet-gee-max.png",
+   "family": "aflw-match*",
+   "kind": "pixels",
+   "dim": "358x812",
+   "diffPixels": 13,
+   "bbox": [
+    1,
+    1,
+    356,
+    5
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-match-negative-post-2021__390x844__light__scoring-progression-mid.png",
+   "family": "aflw-match*",
+   "kind": "pixels",
+   "dim": "358x431",
+   "diffPixels": 5,
+   "bbox": [
+    1,
+    2,
+    356,
+    4
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-match-negative-scorers__390x844__dark__team-sheet-col-max.png",
+   "family": "aflw-match*",
+   "kind": "pixels",
+   "dim": "358x827",
+   "diffPixels": 7,
+   "bbox": [
+    352,
+    1,
+    356,
+    5
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-match-negative-scorers__390x844__light__team-sheet-col-max.png",
+   "family": "aflw-match*",
+   "kind": "pixels",
+   "dim": "358x827",
+   "diffPixels": 12,
+   "bbox": [
+    1,
+    1,
+    356,
+    4
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-match-post-2021__390x844__dark__scoring-progression-mid.png",
+   "family": "aflw-match*",
+   "kind": "pixels",
+   "dim": "358x647",
+   "diffPixels": 3,
+   "bbox": [
+    1,
+    2,
+    356,
+    4
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-match-post-2021__390x844__dark__team-sheet-kan-max.png",
+   "family": "aflw-match*",
+   "kind": "pixels",
+   "dim": "358x791",
+   "diffPixels": 7,
+   "bbox": [
+    352,
+    1,
+    356,
+    5
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-match-post-2021__390x844__light__scoring-progression-mid.png",
+   "family": "aflw-match*",
+   "kind": "pixels",
+   "dim": "358x647",
+   "diffPixels": 5,
+   "bbox": [
+    1,
+    2,
+    356,
+    4
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-match-post-2021__390x844__light__team-sheet-kan-max.png",
+   "family": "aflw-match*",
+   "kind": "pixels",
+   "dim": "358x791",
+   "diffPixels": 7,
+   "bbox": [
+    353,
+    1,
+    356,
+    4
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-ms-grand-finals__390x844__dark__results-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "358x359",
+   "diffPixels": 4,
+   "bbox": [
+    352,
+    1,
+    356,
+    4
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-ms-grand-finals__390x844__light__results-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "358x359",
+   "diffPixels": 5,
+   "bbox": [
+    354,
+    1,
+    356,
+    3
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-player-encoded-slug__760x1112__dark__season-by-season-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "728x215",
+   "diffPixels": 8,
+   "bbox": [
+    722,
+    208,
+    726,
+    213
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-player-long-career__390x844__dark__season-by-season-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "358x395",
+   "diffPixels": 6,
+   "bbox": [
+    352,
+    389,
+    356,
+    393
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-player-matches-page-2__834x1112__dark__match-log-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "786x935",
+   "diffPixels": 9,
+   "bbox": [
+    1,
+    928,
+    784,
+    932
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-player-shared-name__760x1112__light__season-by-season-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "728x107",
+   "diffPixels": 9,
+   "bbox": [
+    722,
+    100,
+    726,
+    105
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-season-2017__760x1112__dark__results-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "728x1079",
+   "diffPixels": 13,
+   "bbox": [
+    1,
+    1,
+    726,
+    5
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-season-2017__760x1112__light__results-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "728x1079",
+   "diffPixels": 12,
+   "bbox": [
+    1,
+    1,
+    726,
+    5
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-season-2017__761x1112__dark__results-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "713x1079",
+   "diffPixels": 4,
+   "bbox": [
+    707,
+    1,
+    711,
+    4
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-season-2017__834x1112__light__results-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "786x1079",
+   "diffPixels": 5,
+   "bbox": [
+    1,
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-season-2020__360x780__dark__ladder-B-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "328x287",
+   "diffPixels": 9,
+   "bbox": [
+    1,
+    1,
+    326,
+    285
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-season-2025-filtered__390x844__dark__results-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "358x143",
+   "diffPixels": 8,
+   "bbox": [
+    1,
+    1,
+    5,
+    141
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-season-2025-filtered__390x844__light__results-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "358x143",
+   "diffPixels": 10,
+   "bbox": [
+    1,
+    1,
+    4,
+    141
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-season-2026__760x1112__dark__results-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "728x107",
+   "diffPixels": 3,
+   "bbox": [
+    0,
+    3,
+    1,
+    6
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-seasons-empty__834x1112__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x1112",
+   "diffPixels": 11,
+   "bbox": [
+    145,
+    12,
+    236,
+    13
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-seasons-error__834x1112__dark__seasons-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "786x432",
+   "diffPixels": 5,
+   "bbox": [
+    1,
+    428,
+    5,
+    430
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-seasons-error__834x1112__light__seasons-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "786x432",
+   "diffPixels": 6,
+   "bbox": [
+    1,
+    429,
+    5,
+    430
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-seasons__360x780__dark__seasons-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "328x432",
+   "diffPixels": 7,
+   "bbox": [
+    1,
+    1,
+    326,
+    4
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-seasons__834x1112__dark__seasons-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "786x432",
+   "diffPixels": 16,
+   "bbox": [
+    1,
+    1,
+    784,
+    430
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-venues-empty__761x1112__light.png",
+   "family": "aflw-venues*",
+   "kind": "pixels",
+   "dim": "761x1112",
+   "diffPixels": 11,
+   "bbox": [
+    145,
+    12,
+    236,
+    13
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/aflw-venues-empty__834x1112__dark.png",
+   "family": "aflw-venues*",
+   "kind": "pixels",
+   "dim": "834x1112",
+   "diffPixels": 11,
+   "bbox": [
+    145,
+    12,
+    236,
+    13
+   ]
+  },
+  {
+   "rel": "p6/stats-desk/privacy__390x844__dark__cookies-max.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "358x332",
+   "diffPixels": 8,
+   "bbox": [
+    352,
+    325,
+    356,
+    330
+   ]
+  }
+ ],
+ "missingInOld": [],
+ "missingInNew": [],
+ "differentByFamily": {
+  "other": 45,
+  "aflw-match*": 9,
+  "aflw-venues*": 2
+ },
+ "differentByPage": {
+  "aflw-clubs-empty": 2,
+  "aflw-clubs-filtered": 1,
+  "aflw-home": 22,
+  "aflw-match-negative-post-2021": 3,
+  "aflw-match-negative-scorers": 2,
+  "aflw-match-post-2021": 4,
+  "aflw-ms-grand-finals": 2,
+  "aflw-player-encoded-slug": 1,
+  "aflw-player-long-career": 1,
+  "aflw-player-matches-page-2": 1,
+  "aflw-player-shared-name": 1,
+  "aflw-season-2017": 4,
+  "aflw-season-2020": 1,
+  "aflw-season-2025-filtered": 2,
+  "aflw-season-2026": 1,
+  "aflw-seasons-empty": 1,
+  "aflw-seasons-error": 2,
+  "aflw-seasons": 2,
+  "aflw-venues-empty": 2,
+  "privacy": 1
+ }
+}

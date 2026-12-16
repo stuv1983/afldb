@@ -3,9 +3,12 @@
 
 - fixes/ : subfolder (see fixes/_index.md)
 - implementation/ : subfolder (see implementation/_index.md)
+- REVIEW-issue388-p6-S6x-downgrades.md : Supplementary review S6x for AFLDB-ISSUE-388 phase P6: independent CONFIRM or REVERSE on three severity downgrades, against original frames and fresh measurements
+- REVIEW-issue388-p6-S6a-end-gate.md : End-gate review S6a for AFLDB-ISSUE-388 phase P6: code diff and S4v frames, one pass, verdict and fix plan
 - PLAN-issue388-site-designs-REVIEW.md : Launch plan review of AFLDB-ISSUE-388 admin-selectable site designs
 - PLAN-issue388-site-designs-REVIEW-r3.md : Independent re-review (r3) of the amended AFLDB-ISSUE-388 site designs plan, rev 3
 - PLAN-issue388-site-designs-REVIEW-r2.md : Independent re-review (r2) of the amended AFLDB-ISSUE-388 site designs plan, rev 2
+- PLAN-issue388-site-designs-REVIEW-p6.md : Independent launch review of the AFLDB-ISSUE-388 P6 execution plan
 - PLAN-issue388-site-designs-REVIEW-p5.md : Plan review at launch of AFLDB-ISSUE-388 phase P5 execution plan: interpretations P5-I-1 to P5-I-18, owner decisions and P5 readiness
 - PLAN-issue388-site-designs-REVIEW-p5-visual.md : ISSUE-388 P5 targeted independent visual review of seven findings
 - PLAN-issue388-site-designs-REVIEW-p5-o1.md : Independent reviewer verdict on the P5 O-1, O-6, Item N, Item P and F-V5b-02 after-evidence at Y prime
@@ -17,6 +20,9 @@
 - PLAN-issue388-site-designs-REVIEW-p2.md : Plan review at launch of AFLDB-ISSUE-388 phase P2 execution plan: interpretations I-1 to I-16 and P2 readiness
 - PLAN-issue388-site-designs-REVIEW-p1b.md : Plan review at launch of AFLDB-ISSUE-388 phase P1b: execution plan interpretations I-1 to I-10 and P1b readiness
 - PLAN-issue388-site-designs-REVIEW-p1a.md : Plan review at launch of AFLDB-ISSUE-388 phase P1a: plan rev 3 to rev 6 delta and P1a readiness
+- PLAN-issue388-p6-parity.md : Binding per-route parity table for the P6 AFLW about and privacy site design pages
+- PLAN-issue388-p6-launch-brief.md : Launch brief for the AFLDB-ISSUE-388 phase P6 launch review and execution
+- PLAN-issue388-p6-execution.md : Execution plan for AFLDB-ISSUE-388 phase P6 AFLW, about, privacy, not-found, error and design switches
 - PLAN-issue388-p5-parity.md : Binding per-route parity table for the P5 site design pages
 - PLAN-issue388-p5-launch-brief.md : Launch brief for the AFLDB-ISSUE-388 phase P5 orchestrator run and its review
 - PLAN-issue388-p5-execution.md : Execution plan draft for AFLDB-ISSUE-388 phase P5 search, players, match and grid solver pages

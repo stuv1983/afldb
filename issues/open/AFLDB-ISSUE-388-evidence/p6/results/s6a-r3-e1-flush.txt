@@ -1,0 +1,27 @@
+START 2026-12-16T00:27:39Z flush planned=0 pass=s6ar3-e1-flush phase=html all-nolog
+WARNING: AFLDB_P5_PLANNED_LOADS is unset or 0: this pass is unbudgeted (paced and ledgered, but no +10% refusal)
+season-1964                                EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:10/10 layout:true state:n/a status:200/200
+season-1911                                EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:10/10 layout:true state:n/a status:200/200
+club-fitzroy                               EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+club-footscray                             EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+club-brisbane-lions                        EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+club-western-bulldogs                      EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+venue-mcg                                  EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:12/12 chunks cand/base:9/9 layout:true state:n/a status:200/200
+coach-josh-carr-zero-games                 EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:0/0 scripts cand/base:9/9 chunks cand/base:5/5 layout:true state:n/a status:200/200
+player-martin-leslie                       EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:14/14 chunks cand/base:10/10 layout:true state:n/a status:200/200
+player-jack-dyer                           EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:14/14 chunks cand/base:10/10 layout:true state:n/a status:200/200
+records-father-son                         EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:12/12 chunks cand/base:9/9 layout:true state:n/a status:200/200
+awards-index                               EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:11/11 chunks cand/base:9/9 layout:true state:n/a status:200/200
+brownlow-2003                              EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+brownlow-2026                              EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+brownlow-1924                              EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+brownlow-1942-no-medal                     EQUAL cand=base(declared links removed):true exact:true links cand/base:0/0 fontPreload cand/base:0/0 scripts cand/base:5/5 chunks cand/base:5/5 layout:true state:n/a status:404/404
+honour-team-unknown                        EQUAL cand=base(declared links removed):true exact:true links cand/base:0/0 fontPreload cand/base:0/0 scripts cand/base:5/5 chunks cand/base:5/5 layout:true state:n/a status:404/404
+match-4866-pre1965                         EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+match-2762-bv-null-stats                   EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+match-9524-draw                            EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+match-15973-null-attendance                EQUAL cand=base(declared links removed):true exact:true links cand/base:5/5 fontPreload cand/base:4/4 scripts cand/base:13/13 chunks cand/base:9/9 layout:true state:n/a status:200/200
+match-unknown-404                          EQUAL cand=base(declared links removed):true exact:true links cand/base:0/0 fontPreload cand/base:0/0 scripts cand/base:5/5 chunks cand/base:5/5 layout:true state:n/a status:404/404
+html-compare: 22 routes, 0 different; stylesheet links cand/base seen: 0/0, 5/5; logging loads 0; blocked 0
+EXIT=0
+2026-12-16T00:27:42Z

@@ -1,0 +1,1379 @@
+{
+ "label": "base404",
+ "url": "http://127.0.0.1:3892",
+ "at": "2026-12-14T20:32:51.308Z",
+ "results": [
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "light",
+   "route": "/aflw/clubs/zz-no-such-club",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW club not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-1440-light-_aflw_clubs_zz_no_such_club.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "light",
+   "route": "/aflw/seasons/zz-no-such-season",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW season not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-1440-light-_aflw_seasons_zz_no_such_season.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "light",
+   "route": "/aflw/matches/zz-no-such-match",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW match not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-1440-light-_aflw_matches_zz_no_such_match.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "light",
+   "route": "/aflw/players/Zz_No_Such_Player",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW player not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-1440-light-_aflw_players_Zz_No_Such_Player.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "light",
+   "route": "/aflw/zz-not-a-page",
+   "status": 404,
+   "xNextjsCache": "HIT",
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [
+    {
+     "eventType": "RECOVERABLE_HYDRATION_ERROR",
+     "route": "/aflw/zz-not-a-page",
+     "navigationId": "7e3b54ac-faa5-437b-8d81-ce2db852f18d",
+     "timeSinceNavigationMs": 169,
+     "relatedSearchClientRef": null,
+     "reactErrorCode": "418",
+     "recovered": true,
+     "detail": "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    }
+   ],
+   "beaconCount": 1,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors a"
+   ],
+   "frame": "base404-1440-light-_aflw_zz_not_a_page.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "light",
+   "route": "/afldb-design-check-404",
+   "status": 404,
+   "xNextjsCache": "HIT",
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-1440-light-_afldb_design_check_404.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "dark",
+   "route": "/aflw/clubs/zz-no-such-club",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW club not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-1440-dark-_aflw_clubs_zz_no_such_club.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "dark",
+   "route": "/aflw/seasons/zz-no-such-season",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW season not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-1440-dark-_aflw_seasons_zz_no_such_season.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "dark",
+   "route": "/aflw/matches/zz-no-such-match",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW match not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-1440-dark-_aflw_matches_zz_no_such_match.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "dark",
+   "route": "/aflw/players/Zz_No_Such_Player",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW player not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-1440-dark-_aflw_players_Zz_No_Such_Player.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "dark",
+   "route": "/aflw/zz-not-a-page",
+   "status": 404,
+   "xNextjsCache": "HIT",
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [
+    {
+     "eventType": "RECOVERABLE_HYDRATION_ERROR",
+     "route": "/aflw/zz-not-a-page",
+     "navigationId": "319acf96-431f-483c-96a1-5adf23e77030",
+     "timeSinceNavigationMs": 164,
+     "relatedSearchClientRef": null,
+     "reactErrorCode": "418",
+     "recovered": true,
+     "detail": "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    }
+   ],
+   "beaconCount": 1,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors a"
+   ],
+   "frame": "base404-1440-dark-_aflw_zz_not_a_page.png"
+  },
+  {
+   "label": "base404",
+   "width": 1440,
+   "scheme": "dark",
+   "route": "/afldb-design-check-404",
+   "status": 404,
+   "xNextjsCache": "HIT",
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": "dark",
+    "bodyBg": "rgb(0, 0, 0)",
+    "emptyColor": "rgb(136, 136, 136)",
+    "scroll": {
+     "html": [
+      1440,
+      1440
+     ],
+     "body": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-1440-dark-_afldb_design_check_404.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "light",
+   "route": "/aflw/clubs/zz-no-such-club",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW club not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-390-light-_aflw_clubs_zz_no_such_club.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "light",
+   "route": "/aflw/seasons/zz-no-such-season",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW season not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-390-light-_aflw_seasons_zz_no_such_season.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "light",
+   "route": "/aflw/matches/zz-no-such-match",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW match not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-390-light-_aflw_matches_zz_no_such_match.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "light",
+   "route": "/aflw/players/Zz_No_Such_Player",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW player not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-390-light-_aflw_players_Zz_No_Such_Player.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "light",
+   "route": "/aflw/zz-not-a-page",
+   "status": 404,
+   "xNextjsCache": "HIT",
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [
+    {
+     "eventType": "RECOVERABLE_HYDRATION_ERROR",
+     "route": "/aflw/zz-not-a-page",
+     "navigationId": "48ace6a0-64a3-41f8-b1a1-e95779bf0cef",
+     "timeSinceNavigationMs": 160,
+     "relatedSearchClientRef": null,
+     "reactErrorCode": "418",
+     "recovered": true,
+     "detail": "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    }
+   ],
+   "beaconCount": 1,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors a"
+   ],
+   "frame": "base404-390-light-_aflw_zz_not_a_page.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "light",
+   "route": "/afldb-design-check-404",
+   "status": 404,
+   "xNextjsCache": "HIT",
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-390-light-_afldb_design_check_404.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "dark",
+   "route": "/aflw/clubs/zz-no-such-club",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW club not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-390-dark-_aflw_clubs_zz_no_such_club.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "dark",
+   "route": "/aflw/seasons/zz-no-such-season",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW season not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-390-dark-_aflw_seasons_zz_no_such_season.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "dark",
+   "route": "/aflw/matches/zz-no-such-match",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW match not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-390-dark-_aflw_matches_zz_no_such_match.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "dark",
+   "route": "/aflw/players/Zz_No_Such_Player",
+   "status": 404,
+   "xNextjsCache": null,
+   "dom": {
+    "title": "AFLW player not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-390-dark-_aflw_players_Zz_No_Such_Player.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "dark",
+   "route": "/aflw/zz-not-a-page",
+   "status": 404,
+   "xNextjsCache": "HIT",
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": null,
+    "bodyBg": "rgb(255, 255, 255)",
+    "emptyColor": "rgb(102, 102, 102)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [
+    {
+     "eventType": "RECOVERABLE_HYDRATION_ERROR",
+     "route": "/aflw/zz-not-a-page",
+     "navigationId": "381f7b10-490e-41c5-8c06-0a93873ba8f6",
+     "timeSinceNavigationMs": 170,
+     "relatedSearchClientRef": null,
+     "reactErrorCode": "418",
+     "recovered": true,
+     "detail": "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    }
+   ],
+   "beaconCount": 1,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors a"
+   ],
+   "frame": "base404-390-dark-_aflw_zz_not_a_page.png"
+  },
+  {
+   "label": "base404",
+   "width": 390,
+   "scheme": "dark",
+   "route": "/afldb-design-check-404",
+   "status": 404,
+   "xNextjsCache": "HIT",
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "mainPresent": true,
+    "mainClass": "layout-main",
+    "emptyPresent": true,
+    "emptyDirectChild": true,
+    "emptyParents": [
+     "main#main.layout-main"
+    ],
+    "mainOutline": [
+     "div.empty"
+    ],
+    "insideDesignWrapper": false,
+    "designWrapper": null,
+    "dsPage": null,
+    "h1": "Page not found",
+    "digestLine": null,
+    "tryAgain": false,
+    "secondaryLink": null,
+    "dataTheme": "dark",
+    "bodyBg": "rgb(0, 0, 0)",
+    "emptyColor": "rgb(136, 136, 136)",
+    "scroll": {
+     "html": [
+      390,
+      390
+     ],
+     "body": [
+      390,
+      390
+     ]
+    }
+   },
+   "keyboard": {
+    "reached": false,
+    "focusVisible": false,
+    "tabs": 0
+   },
+   "beacons": [],
+   "beaconCount": 0,
+   "retry": null,
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "consoleCount": 1,
+   "pageErrors": [],
+   "frame": "base404-390-dark-_afldb_design_check_404.png"
+  }
+ ]
+}

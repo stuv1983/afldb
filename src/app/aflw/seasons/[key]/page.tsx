@@ -7,6 +7,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { ReorderableSections } from '@/components/ReorderableSections';
 import { TableFilters } from '@/components/TableFilters';
+import { AflwSeasonDesign } from '@/components/site-design/pages/AflwSeasonDesign';
 import {
   getAflwClubOptions,
   getAflwLadder,
@@ -27,6 +28,7 @@ import {
 } from '@/lib/format';
 import { aflwKeyFromMetadataParam, aflwKeyFromPageParam } from '@/lib/params';
 import { isFilteredView, notFoundMetadata, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { AFLW_MATCH_TYPES } from '@/search/aflw-filters';
 import { type FilterField, parseFilterValues } from '@/search/table-filters';
 
@@ -122,6 +124,28 @@ export default async function AflwSeasonPage({
   });
 
   const conferences = [...new Set(ladder.map((row) => row.conference))];
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AflwSeasonDesign
+      design={design}
+      season={season}
+      ladder={ladder}
+      conferences={conferences}
+      matches={matches}
+      allMatches={allMatches}
+      leaders={leaders}
+      leaderLimit={LEADER_LIMIT}
+      matchFields={matchFields}
+      matchValues={matchValues}
+      seasonKey={seasonKey}
+      breadcrumbs={[
+        { label: 'AFLW', href: '/aflw' },
+        { label: 'Seasons', href: '/aflw/seasons' },
+        { label: season.displayLabel },
+      ]}
+    />
+  );
 
   const sections: { id: string; label: string; node: React.ReactNode }[] = [];
 

@@ -5,6 +5,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { Pagination } from '@/components/Pagination';
 import { TableFilters } from '@/components/TableFilters';
+import { AflwMatchSearchDesign } from '@/components/site-design/pages/AflwMatchSearchDesign';
 import {
   getAflwClubOptions,
   getAflwSeasonOptions,
@@ -23,6 +24,7 @@ import {
 import { redirectPastEnd } from '@/lib/pagination';
 import { firstValue, parsePage } from '@/lib/params';
 import { isFilteredView, pageMetadata } from '@/lib/seo';
+import { getEffectiveSiteDesign } from '@/lib/site-design';
 import {
   AFLW_MATCH_GROUPS,
   AFLW_MATCH_SORT_OPTIONS,
@@ -117,6 +119,24 @@ export default async function AflwMatchSearchPage({
       }}
       submitLabel="Search matches"
       defaultOpen
+    />
+  );
+
+  const design = await getEffectiveSiteDesign();
+  if (design !== 'classic') return (
+    <AflwMatchSearchDesign
+      design={design}
+      rows={rows}
+      total={total}
+      page={page}
+      pageSize={DEFAULT_PAGE_SIZE}
+      sort={sort}
+      sortOptions={AFLW_MATCH_SORT_OPTIONS}
+      fields={fields}
+      values={values}
+      groups={AFLW_MATCH_GROUPS}
+      described={described}
+      linkParams={linkParams}
     />
   );
 

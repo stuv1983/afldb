@@ -1,0 +1,27 @@
+slot budget: running servers 2 cost 12, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 18 of 30
+live connections: {"max":100,"reserved":3,"used":12,"free":85}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3897 0.0.0.0:* users:(("next-server (v1",pid=789225,fd=21))
+fault env count (3 expected): 3
+sd-1440-light-_aflw_clubs: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-1440-light-_aflw_seasons: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-1440-light-_aflw_venues: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-1440-dark-_aflw_clubs: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-1440-dark-_aflw_seasons: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-1440-dark-_aflw_venues: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-390-light-_aflw_clubs: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-390-light-_aflw_seasons: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-390-light-_aflw_venues: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-390-dark-_aflw_clubs: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-390-dark-_aflw_seasons: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-390-dark-_aflw_venues: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-360-light-_aflw_clubs: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-360-light-_aflw_seasons: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-360-light-_aflw_venues: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-360-dark-_aflw_clubs: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-360-dark-_aflw_seasons: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+sd-360-dark-_aflw_venues: status 500 empty true/direct true inWrapper true h1 "Something went wrong" theme null beacons 2 focus true/true retryReq 1 console 5 pageErrors 0
+rc=0
+server log: 185 lines, ECONNREFUSED 54
+stopped group 789225 (/mnt/ssd/afldb-i388-p6-sd-20261214T2020Z/repo/.next/standalone)
+listener after: 

@@ -1,0 +1,11 @@
+== afldb-i388-p6-cand-20261214T2148Z vs base
+IDENTICAL
+  171 /mnt/ssd/afldb-i388-p6-base-20261214T1959Z/p6/route-table.txt
+  171 /mnt/ssd/afldb-i388-p6-cand-20261214T2148Z/p6/route-table.txt
+  342 total
+4:├ ○ /about
+145:├ ○ /privacy
+4:├ ○ /about
+145:├ ○ /privacy
+{"label":"base","stamp":"20261214T1959Z","sha":"1d819a91d33dac269017924226993070758d2086","buildWorkers":4,"buildId":"KgjisKL5lSVk5LnQotjCH","design":"db","node":"v22.23.2","at":"2026-12-14T20:04:54.090Z"}
+{"label":"cand","stamp":"20261214T2148Z","sha":"3081a45c53e40f51708e30bfaece32a9baec3306","buildWorkers":4,"buildId":"jcnHgVdu6V_N98zmuyYLQ","design":"db","node":"v22.23.2","at":"2026-12-14T21:55:51.107Z"}

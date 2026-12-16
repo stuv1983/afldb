@@ -24,6 +24,7 @@ import { SITE_LAYOUTS, SITE_THEMES } from '../../src/lib/site-settings';
 import { registerP3 } from './site-design-capture-p3';
 import { registerP4 } from './site-design-capture-p4';
 import { registerP5 } from './site-design-capture-p5';
+import { registerP6 } from './site-design-capture-p6';
 
 /**
  * AFLDB-ISSUE-388 plan 5.3 / 5.6: the visual evidence capture, one project per
@@ -2354,4 +2355,31 @@ registerP5({
   aborted,
   idleTimeouts: () => idleTimeouts,
   headerSearchInput,
+});
+
+// ---------------------------------------------------------------------------
+// P6 passes (AFLDB-ISSUE-388 P6; plan P6 5 (E3, E5, E6, E9, E10), 6, 10)
+// ---------------------------------------------------------------------------
+//
+// Opt-in, driven by AFLDB_E2E_P6=1 (the kit also exports AFLDB_E2E_P2=1 to _P5=1; the P6 tests are titled `[p6:`, so
+// `--grep "\[p6:"` selects only these). The passes live in site-design-capture-p6.ts (and -p6-tables.ts), which cannot import
+// this file back, so the P3 helper set is handed over here. Registered after P5 on purpose: the Classic `[p6:classic]` test merges
+// a `p6` section into the file the P2 Classic test writes and the earlier Classic tests extend, so it must run last. Every P6
+// browser context is made by the host kit's telemetry layer (AFLDB_KIT_DIR), never by `newCtx`.
+registerP6({
+  mode: MODE,
+  newCtx,
+  installHealthSink,
+  settle,
+  watch,
+  hydrationVerdict,
+  waitForConsentBanner,
+  expectConsentBannerPlacement,
+  viewport,
+  evidenceDir,
+  mergeJson,
+  countStray: COUNT_STRAY,
+  readRoutes,
+  aborted,
+  idleTimeouts: () => idleTimeouts,
 });

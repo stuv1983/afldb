@@ -1,0 +1,61 @@
+disk free before cand: 367 GB
+build cand rc=0
+disk free before fr: 363 GB
+build fr rc=0
+disk free before sd: 358 GB
+build sd rc=0
+disk free before ca: 353 GB
+build ca rc=0
+routes rc=0
+BUILD-CHAIN-DONE
+before-count EXIT=0
+before-ledger EXIT=0
+serve EXIT=0
+html EXIT=0
+chunk-gate rc=0
+notfound-chunks rc=0
+css1 EXIT=0
+css2 EXIT=0
+font EXIT=0
+styles rc=0
+stop EXIT=0
+after-count-e1 EXIT=0
+after-ledger-e1 EXIT=0
+E1-CHAIN-DONE
+serve2 EXIT=0
+flush EXIT=1
+stop3 EXIT=0
+after-count-flush EXIT=0
+after-ledger-flush EXIT=0
+FLUSH-DONE
+serve3 EXIT=0
+flush2-1 EXIT=0
+flush2-2 EXIT=1
+flush2-3 EXIT=0
+stop4 EXIT=0
+after-count-flush2 EXIT=0
+after-ledger-flush2 EXIT=0
+FLUSH2-DONE
+serve-fr EXIT=0
+counted-fr EXIT=0
+consent-fr EXIT=0
+CHAIN-DONE
+ph-fr EXIT=0
+e11-fr EXIT=0
+CHAIN2-DONE
+stop2 EXIT=0
+after-count EXIT=0
+after-ledger EXIT=0
+ALL-DONE
+serve-fr-probe EXIT=0
+serve-fr-old EXIT=0
+probe-new rc=0
+probe-old rc=0
+after-count-probe EXIT=0
+after-ledger-probe EXIT=0
+PROBE-DONE
+serve-fr-diag EXIT=0
+pindiag rc=0
+after-count-diag EXIT=0
+after-ledger-diag EXIT=0
+DIAG-DONE

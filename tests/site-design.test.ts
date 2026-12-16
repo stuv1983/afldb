@@ -497,11 +497,14 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     // P5 (plan section 7, Manifest row): each design's eight rendered routes join the manifest when that design lands.
     const P5_RENDERED = P5_PAGES.map((p) => p.replace(/^src\/app/, '').replace(/\/page\.tsx$/, ''));
     const P5_LANDED = ['footy-record', 'stats-desk', 'club-archive'];
+    // P6 (plan section 7, E1-mid and manifest row): the twelve P6 routes join the manifest per design as it lands.
+    const P6_RENDERED = P6_PAGES.map((p) => p.replace(/^src\/app/, '').replace(/\/page\.tsx$/, ''));
+    const P6_LANDED = ['footy-record', 'stats-desk', 'club-archive'];
     for (const [route, designs] of Object.entries(SITE_DESIGN_COVERAGE)) {
       // P5: the eight rendered routes list the designs landed so far; `/advanced-search` is redirect-only.
       const expected = converted.includes(route) ? ['club-archive', 'footy-record', 'stats-desk']
         : P4.includes(route) || (REDIRECT_ONLY_ROUTES as readonly string[]).includes(route) ? P4_LANDED
-          : P5_RENDERED.includes(route) ? P5_LANDED : [];
+          : P5_RENDERED.includes(route) ? P5_LANDED : P6_RENDERED.includes(route) ? P6_LANDED : [];
       expect([...designs].sort(), route).toEqual([...expected].sort());
     }
     const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
@@ -908,6 +911,11 @@ const SD_CLASSIC_CLASS_ALLOWLIST: Record<string, string> = {
   'table-wrap': 'the reused Classic NL answer tables scroll in it; the P5 O-1 pin is scoped under .ds-p5-nl (plan 15.13a R15-388-01)',
   wide: 'the identity cell of a reused Classic NL answer table is the row\'s one `td.wide` (first in 12 of the 13 tables, third in the after-siren event table); the P5 O-1 pin names it by that class at any index with its index-matched head (K = 1 and 3), and the one wrap rule hooks td.wide:nth-child(3) (plan 15.13c Item N, 15.13f; R16-388-06, -08)',
   empty: 'not-found markup is restyled by CSS only (plan 3.4)',
+  // P6 (R22-388-01): `error.tsx` and `not-found.tsx` stay byte-identical; a design restyles them by CSS only, as `.ds-main > .empty ...`.
+  'empty-actions': 'the boundary action row of not-found.tsx and error.tsx, beneath .ds-main > .empty only (P6 plan section 1)',
+  'empty-reference': 'the error boundary\'s digest line, beneath .ds-main > .empty only (P6 plan section 1)',
+  mono: 'the error boundary\'s digest line is `.empty-reference.mono`, beneath .ds-main > .empty only (P6 plan section 1)',
+  'btn-secondary': 'the error boundary\'s "Search AFLDB" link (also P3 compare, P5 NL and FR profile empty states), beneath .ds-main > .empty only',
 };
 
 /**
@@ -917,6 +925,12 @@ const SD_CLASSIC_CLASS_ALLOWLIST: Record<string, string> = {
 const SD_CLASSIC_CLASS_REQUIRES: Record<string, string> = {
   'table-wrap': '.ds-p5-nl .table-wrap',
   wide: '.ds-p5-nl .table-wrap ',
+  // P6 (R22-388-01): the boundary form. The boundary `div.empty` is the direct child of `main#main.ds-main`.
+  empty: '.ds-main > .empty',
+  'empty-actions': '.ds-main > .empty',
+  'empty-reference': '.ds-main > .empty',
+  mono: '.ds-main > .empty',
+  'btn-secondary': '.ds-main > .empty',
 };
 
 function sdCheckSelector(raw: string, file: SdFile, inPrefersMedia: boolean): string[] {
@@ -1239,36 +1253,54 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   const SD_O1_NL_WRAP = `${SD_O1_NL_ROOT} tbody > tr > td.wide:nth-child(3) ~ td:nth-child(6)`;
   // A pinned-cell rule: the table family ends `:first-child` inside a scroll region; the NL family ends `td.wide` (body) or
   // `th:nth-child(1|3)` (the head over the identity column). The wrap rule ends `td:nth-child(6)` and is not a pin.
+  // ISSUE-388 P6 F-S4v-sd-360-v03-1: an AFLW team sheet's identity is its second cell (`th scope="row"` after the jumper number), so the
+  // P6 team-sheet pin also ends `th[scope="row"]` (body) or `thead tr > :nth-child(2)` (head), inside a scroll region.
   const sdO1Pin = (s: string): boolean => s.startsWith(SD_O1_ROOT) && (
     (/:first-child$/.test(s) && s.includes('[data-ds-scroll]'))
+    || (/(?:th\[scope="row"\]|thead tr > :nth-child\(2\))$/.test(s) && s.includes('[data-ds-scroll]') && s.includes('[data-ds-table^="team-sheet-"]'))
     || (s.includes('.ds-p5-nl .table-wrap') && /(?:td\.wide|th:nth-child\((?:1|3)\))$/.test(s))
   );
   const sdO1Px = (value: string | undefined): number => {
     const m = /^(\d*\.?\d+)(rem|px)$/.exec(value ?? '');
     return m ? Number(m[1]) * (m[2] === 'rem' ? 16 : 1) : Number.NaN;
   };
+  /** ISSUE-388 P6 F-S4a-02 (orchestrator 4 ruling F-S4r-01, 15 Dec 2026): the P6 pin family (P6 page ids only, F-S2-SD-01) may also pin
+   *  from 761px up, because the AFLW tables and the cookie table overflow their regions at 761 to 1440 and E9 requires the identity cell
+   *  visible wherever a region overflows. That rung keeps the cell's natural width (no width, min-width or wrap; (f) covers the 760px rung). */
+  const SD_O1_P6_WIDE_MEDIA = '(min-width: 761px)';
+  const sdO1P6Only = (selector: string): boolean => {
+    const ids = Array.from(selector.matchAll(/\[data-ds-page="([^"]+)"\]/g), (m) => m[1]);
+    return ids.length > 0 && ids.every((id) => P6_PAGE_IDS.includes(id));
+  };
+  const sdO1P6Wide = (h: SdRuleHit): boolean => h.media === SD_O1_P6_WIDE_MEDIA && sdO1P6Only(h.selector);
   /** The last declaration of `prop` among the hits for exactly `selector` (source order). */
   const sdO1Last = (hits: SdRuleHit[], selector: string, prop: string): string | undefined => (
     [...hits].reverse().find((h) => h.selector === selector && h.decls[prop] !== undefined)?.decls[prop]
   );
 
-  it('O-1 (a): every sticky rule and every pinned-cell rule sits inside @media (max-width: 760px) and nowhere else', () => {
+  it('O-1 (a): every sticky rule and every pinned-cell rule sits inside @media (max-width: 760px) and nowhere else (P6-only rules may also sit in the 761px-and-wider rung)', () => {
     const hits = sdRuleHits('stats-desk', () => true);
     const sticky = hits.filter((h) => h.decls.position === 'sticky');
     expect(sticky.length, 'rules declaring position: sticky').toBeGreaterThanOrEqual(2);
-    for (const h of sticky) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
+    for (const h of sticky) expect(h.media === SD_O1_MEDIA || sdO1P6Wide(h), h.selector).toBe(true);
     const pins = hits.filter((h) => sdO1Pin(h.selector));
     expect(pins.length, 'pinned first-cell rules').toBeGreaterThanOrEqual(8);
-    for (const h of pins) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
+    for (const h of pins) expect(h.media === SD_O1_MEDIA || sdO1P6Wide(h), h.selector).toBe(true);
+    // every P5-id pin stays in the 760px rung only (the P5 contract is unchanged)
+    for (const h of pins.filter((x) => !sdO1P6Only(x.selector))) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
+    expect(sticky.filter(sdO1P6Wide).length, 'the P6 wide rung pins (F-S4a-02)').toBeGreaterThanOrEqual(1);
   });
 
-  it('O-1 (b): every O-1 selector starts at the Stats Desk root and names only P5 data-ds-page ids', () => {
+  it('O-1 (b): every O-1 selector starts at the Stats Desk root and names only P5 data-ds-page ids, or only P6 ids', () => {
     const hits = sdRuleHits('stats-desk', () => true).filter((h) => h.decls.position === 'sticky' || sdO1Pin(h.selector));
     expect(hits.length).toBeGreaterThanOrEqual(8);
     for (const h of hits) {
       expect(h.selector.startsWith(SD_O1_ROOT), `${h.selector} starts at <SD> .ds-page`).toBe(true);
       const ids = Array.from(h.selector.matchAll(/\[data-ds-page="([^"]+)"\]/g), (m) => m[1]);
       expect(ids.length, `${h.selector} names a data-ds-page id`).toBeGreaterThan(0);
+      // ISSUE-388 P6 (F-S2-SD-01, orchestrator ruling 15 Dec 2026): a separate P6 pin family naming only P6 page ids (never
+      // mixed with a P5 id). It obeys O-1 (a) and (c)-(f) like the P5 family; the P6 scoping test keeps it after the banner.
+      if (ids.every((id) => P6_PAGE_IDS.includes(id))) continue;
       for (const id of ids) expect(SD_P5_PAGES as readonly string[], h.selector).toContain(id);
       // the table rules take all eight P5 ids (as the 761px wrap rule does); only the NL pin is /search-only
       if (!h.selector.includes('.ds-p5-nl')) expect([...ids].sort(), h.selector).toEqual([...SD_P5_PAGES].sort());
@@ -1340,8 +1372,18 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     const pins = hits.filter((h) => sdO1Pin(h.selector));
     expect(pins.length).toBeGreaterThanOrEqual(8);
     for (const h of pins) expect(h.decls['max-width'], `${h.selector} sets no max-width`).toBeUndefined();
-    const sticky = hits.filter((h) => h.decls.position === 'sticky');
+    const sticky = hits.filter((h) => h.decls.position === 'sticky' && !sdO1P6Wide(h));
     expect(sticky.length).toBeGreaterThanOrEqual(2);
+    // the P6 761px-and-wider rung (F-S4r-01 ruling): natural width, so it declares no width, min-width or wrap override, and paints
+    // its edge with the FIX-3b inset shadow on an opaque background
+    const wide = hits.filter((h) => h.decls.position === 'sticky' && sdO1P6Wide(h));
+    expect(wide.length).toBeGreaterThanOrEqual(1);
+    for (const h of wide) {
+      for (const p of ['width', 'min-width', 'max-width', 'white-space', 'overflow-wrap']) expect(h.decls[p], `${h.selector} ${p}`).toBeUndefined();
+      expect(h.decls['box-shadow'], `${h.selector} painted edge`).toBe('inset -1px 0 0 var(--text-faint)');
+      const body = hits.find((x) => x.media === SD_O1_P6_WIDE_MEDIA && x.selector === h.selector && x.decls.background !== undefined);
+      expect(body?.decls.background, `${h.selector} opaque background`).toMatch(/^var\(--bg(-subtle)?\)$/);
+    }
     for (const h of sticky) {
       expect(h.decls['white-space'], `${h.selector} white-space`).toBe('normal');
       expect(h.decls['overflow-wrap'], `${h.selector} overflow-wrap`).toBe('anywhere');
@@ -1362,6 +1404,92 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
       expect(SD_O1_REGION_360 - sdO1Px(h.decls.width), `${h.selector} board window at 360`)
         .toBeGreaterThanOrEqual(Math.max(120, squareWidth));
     }
+  });
+
+  it('O-1 (i) (F-S4v-sd-360-v03-1): an AFLW team sheet pins the player cell and its head (never the leading jumper number), in both rungs, and releases the jumper cell', () => {
+    const hits = sdRuleHits('stats-desk', () => true);
+    const sheet = `${SD_O1_ROOT}[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"]`;
+    const body = `${sheet} [data-ds-scroll] .ds-table tbody tr > th[scope="row"]`;
+    const hover = `${sheet} [data-ds-scroll] .ds-table tbody tr:hover > th[scope="row"]`;
+    const head = `${sheet} [data-ds-scroll] .ds-table thead tr > :nth-child(2)`;
+    for (const media of [SD_O1_MEDIA, SD_O1_P6_WIDE_MEDIA]) {
+      const at = (selector: string): SdRuleHit[] => hits.filter((h) => h.media === media && h.selector === selector);
+      for (const selector of [body, head]) {
+        const pin = at(selector).find((h) => h.decls.position === 'sticky');
+        expect(pin, `${media}: ${selector} is pinned`).toBeTruthy();
+        expect(pin?.decls.left).toBe('0');
+        expect(pin?.decls['z-index']).toBe('1');
+        expect(pin?.decls['box-shadow']).toBe('inset -1px 0 0 var(--text-faint)');
+      }
+      expect(at(body).find((h) => h.decls.background !== undefined)?.decls.background).toBe('var(--bg)');
+      expect(at(hover).find((h) => h.decls.background !== undefined)?.decls.background).toBe('var(--bg-hover)');
+      expect(at(head).find((h) => h.decls.background !== undefined)?.decls.background).toBe('var(--bg-subtle)');
+      // the jumper cell (and the head over it) is released back to a static, unshadowed cell, at a specificity above the pin family's
+      for (const part of ['tbody', 'thead']) {
+        const released = at(`${sheet} .ds-table ${part} tr > :first-child`).find((h) => h.decls.position === 'static');
+        expect(released, `${media}: the team-sheet ${part} first cell is released`).toBeTruthy();
+        expect(released?.decls['z-index']).toBe('auto');
+        expect(released?.decls['box-shadow']).toBe('none');
+      }
+    }
+    // the narrow rung keeps the pin family's width arithmetic (equal width and min-width, a 182px window at 360) and also resets the jumper cell's
+    const narrow = hits.find((h) => h.media === SD_O1_MEDIA && h.selector === body && h.decls.position === 'sticky');
+    expect(narrow?.decls['min-width']).toBe('9rem');
+    expect(narrow?.decls.width).toBe('9rem');
+    expect(narrow?.decls['white-space']).toBe('normal');
+    expect(narrow?.decls['overflow-wrap']).toBe('anywhere');
+    expect(SD_O1_REGION_360 - sdO1Px(narrow?.decls.width)).toBeGreaterThanOrEqual(120);
+    const released = hits.find((h) => h.media === SD_O1_MEDIA && h.selector === `${sheet} .ds-table tbody tr > :first-child`);
+    expect(released?.decls.width).toBe('auto');
+    expect(released?.decls['min-width']).toBe('0');
+    expect(released?.decls['white-space']).toBe('nowrap');
+    // only the team-sheet block names these selectors; every other P6 table keeps `:first-child` as its pinned identity cell
+    const rowPins = hits.filter((h) => sdO1Pin(h.selector) && /th\[scope="row"\]$/.test(h.selector));
+    for (const h of rowPins) expect(h.selector.startsWith(`${sheet} `), h.selector).toBe(true);
+  });
+
+  it('F-S4v-sd-360-v04-1: the season-span cells of /aflw/venues (Seasons) and /aflw/players (Span) wrap inside their cell instead of running under the pinned cell', () => {
+    const hits = sdRuleHits('stats-desk', (s) => s.startsWith(SD_O1_ROOT) && /\[data-ds-page="aflw-[a-z]+"\] \.ds-table td\[data-ds-col="(?:seasons|span)"\]$/.test(s));
+    expect(hits.map((h) => h.selector).sort()).toEqual([
+      `${SD_O1_ROOT}[data-ds-page="aflw-players"] .ds-table td[data-ds-col="span"]`,
+      `${SD_O1_ROOT}[data-ds-page="aflw-venues"] .ds-table td[data-ds-col="seasons"]`,
+    ]);
+    for (const h of hits) {
+      expect(h.media, `${h.selector} applies at every width`).toBeNull();
+      expect(h.decls['white-space']).toBe('normal');
+      expect(h.decls['overflow-wrap']).toBe('break-word');
+      expect(h.decls['min-width']).toBe('8rem');
+      // the floor leaves the cell inside the 182px window beside the 144px pinned cell at 360
+      expect(sdO1Px(h.decls['min-width'])).toBeLessThanOrEqual(SD_O1_REGION_360 - 144);
+      for (const p of ['max-width', 'width', 'position', 'text-align', 'overflow']) expect(h.decls[p], `${h.selector} sets no ${p}`).toBeUndefined();
+    }
+  });
+
+  it('S6A-01: the Footy Record /privacy cookie table may shrink below max-content so its prose cells wrap', () => {
+    const cookies = '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-cookies .ds-table';
+    const table = sdRuleHits('footy-record', (s) => s === cookies);
+    expect(table).toHaveLength(1);
+    expect(table[0].media).toBeNull();
+    expect(table[0].decls['min-width']).toBe('0');
+    const cells = sdRuleHits('footy-record', (s) => s === `${cookies} td`);
+    expect(cells).toHaveLength(1);
+    expect(cells[0].decls['white-space']).toBe('normal');
+    // F-S6a-r3-01: prose cells may break anywhere, the pinned cookie name only between words
+    expect(cells[0].decls['overflow-wrap']).toBe('anywhere');
+    const pin = sdRuleHits('footy-record', (s) => s === `${cookies} td[data-ds-pin]`);
+    expect(pin).toHaveLength(1);
+    expect(pin[0].media).toBeNull();
+    expect(pin[0].decls['overflow-wrap']).toBe('normal');
+    // F-S6a-r4-01: the cookie name is a <code>; the prose code rule breaks anywhere, so the pinned code is reset too
+    const prose = sdRuleHits('footy-record', (s) => s === '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page.ds-p6-page .ds-p6-prose code');
+    expect(prose.map((h) => h.decls['overflow-wrap'])).toContain('anywhere');
+    const pinCode = sdRuleHits('footy-record', (s) => s === `${cookies} td[data-ds-pin] code`);
+    expect(pinCode).toHaveLength(1);
+    expect(pinCode[0].media).toBeNull();
+    expect(pinCode[0].decls['overflow-wrap']).toBe('normal');
+    // the shared rule this overrides is still max-content for every other Footy Record table
+    const shared = sdRuleHits('footy-record', (s) => s === '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-table');
+    expect(shared.map((h) => h.decls['min-width'])).toContain('max-content');
   });
 
   it('O-1 (g): the board column heads wrap with the square floor as their min-width, so a square column is W_s whatever the question', () => {
@@ -1685,8 +1813,17 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
         }
         prev = selectors;
       });
-      expect(rules.length, `${design}: rules naming the cancel button`).toBe(1);
-      const [r] = rules;
+      // ISSUE-388 P6 (F-FR-02, orchestrator ruling 15 Dec 2026): the `/aflw` SearchBox may get its own hide rule, scoped to
+      // `[data-ds-page="aflw-home"]`, rooted at the design wrapper, outside media, `display: none` and nothing else.
+      const p6Rules = rules.filter((x) => x.selectors.every((s) => s.includes('[data-ds-page="aflw-home"]')));
+      for (const x of p6Rules) {
+        for (const s of x.selectors) expect(s.startsWith(sdPrefix(design)) && s.endsWith(CANCEL), `${design}: P6 ${s}`).toBe(true);
+        expect(x.media, `${design}: P6 cancel rule has no media query`).toBeNull();
+        expect(x.decls, `${design}: P6 cancel rule is display none only`).toEqual({ display: 'none' });
+      }
+      const p5Rules = rules.filter((x) => !p6Rules.includes(x));
+      expect(p5Rules.length, `${design}: rules naming the cancel button`).toBe(1);
+      const [r] = p5Rules;
       expect(r.selectors, `${design}: one selector, the affected field, empty state only`).toEqual([`${spec.field}${CANCEL}`]);
       expect(r.selectors[0].startsWith(sdPrefix(design)), `${design}: rooted at the design wrapper`).toBe(true);
       expect(r.media, `${design}: no media query (the strip is reserved at every width)`).toBeNull();
@@ -1815,12 +1952,31 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     ['html inside the scoped part', 'stats-desk', `${dp} html { color: red; }`, /html, body or :root inside the scoped part/],
     ['a prefix glued to an identifier', 'stats-desk', `${dp}x .ds-a { color: red; }`, /not a scoped continuation/],
     ['another at-rule (@layer)', 'stats-desk', `@layer base { ${dp} { color: red; } }`, /@layer is not allowed/],
+    // P6 (R22-388-01): the boundary classes are reachable only through `.ds-main > .empty`.
+    ['.empty outside the boundary form', 'stats-desk', `${dp} .empty { color: red; }`, /class \.empty is allowlisted only beneath \.ds-main > \.empty/],
+    ['.empty-actions outside the boundary form', 'stats-desk', `${dp} .empty-actions { color: red; }`, /class \.empty-actions is allowlisted only beneath/],
+    ['.empty-reference outside the boundary form', 'stats-desk', `${dp} .empty-reference { color: red; }`, /class \.empty-reference is allowlisted only beneath/],
+    ['.mono outside the boundary form', 'stats-desk', `${dp} .mono { color: red; }`, /class \.mono is allowlisted only beneath/],
+    ['.btn-secondary outside the boundary form', 'stats-desk', `${dp} .ds-page .btn-secondary { color: red; }`, /class \.btn-secondary is allowlisted only beneath/],
   ];
 
   it.each(negatives)('refuses %s', (_name, file, css, expected) => {
     const found = sdCheckCss(css, file);
     expect(found.length).toBeGreaterThan(0);
     expect(found.join('\n')).toMatch(expected);
+  });
+
+  it('accepts the boundary form for every design and the five boundary classes (R22-388-01)', () => {
+    for (const design of SD_DESIGNS) {
+      const p = sdPrefix(design);
+      const css = [
+        `${p} .ds-main > .empty { color: red; }`,
+        `${p} .ds-main > .empty h1 { color: red; }`,
+        `${p} .ds-main > .empty .empty-actions .btn-secondary { color: red; }`,
+        `${p} .ds-main > .empty .empty-reference.mono { color: red; }`,
+      ].join('\n');
+      expect(sdCheckCss(css, design), design).toEqual([]);
+    }
   });
 
   it('each shell imports its own design css and the registry imports frame.css', () => {
@@ -2419,7 +2575,22 @@ const P5_PAGES = [
   'src/app/venues/[slug]/matches/page.tsx',
   'src/app/grid-solver/page.tsx',
 ] as const;
-const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES, ...P4_PAGES, ...P5_PAGES];
+// P6 (AFLDB-ISSUE-388, plan section 4 / launch review): `/aflw` and its nine children, `/about` and `/privacy`.
+const P6_PAGES = [
+  'src/app/aflw/page.tsx',
+  'src/app/aflw/clubs/page.tsx',
+  'src/app/aflw/clubs/[code]/page.tsx',
+  'src/app/aflw/match-search/page.tsx',
+  'src/app/aflw/matches/[key]/page.tsx',
+  'src/app/aflw/players/page.tsx',
+  'src/app/aflw/players/[slug]/page.tsx',
+  'src/app/aflw/seasons/page.tsx',
+  'src/app/aflw/seasons/[key]/page.tsx',
+  'src/app/aflw/venues/page.tsx',
+  'src/app/about/page.tsx',
+  'src/app/privacy/page.tsx',
+] as const;
+const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES, ...P4_PAGES, ...P5_PAGES, ...P6_PAGES];
 // `/players/compare` is the one page with three branches (P5-I-4 option b, plan 15.4).
 const COMPARE_PAGE = 'src/app/players/compare/page.tsx';
 // The eight P5 routes by design name: each has `pages/<Name>Design.tsx`, a presentation per design, a page id and its page.
@@ -2437,6 +2608,65 @@ const P5_ROUTE_META: Readonly<Record<(typeof P5_DESIGN_ROUTES)[number], { id: st
   GridSolver: { id: 'grid-solver', page: 'src/app/grid-solver/page.tsx' },
 };
 const P5_DESIGNS = ['footy-record', 'stats-desk', 'club-archive'] as const;
+// The twelve P6 routes by design name: each has `pages/<Name>Design.tsx`, a presentation per design, a page id and its page.
+// AFLW names carry an `Aflw` prefix so no module collides with an AFL one (P6-I-4).
+const P6_DESIGN_ROUTES = [
+  'AflwHome', 'AflwClubs', 'AflwClub', 'AflwMatchSearch', 'AflwMatch', 'AflwPlayers', 'AflwPlayer', 'AflwSeasons', 'AflwSeason',
+  'AflwVenues', 'About', 'Privacy',
+] as const;
+const P6_ROUTE_META: Readonly<Record<(typeof P6_DESIGN_ROUTES)[number], { id: string; page: string }>> = {
+  AflwHome: { id: 'aflw-home', page: 'src/app/aflw/page.tsx' },
+  AflwClubs: { id: 'aflw-clubs', page: 'src/app/aflw/clubs/page.tsx' },
+  AflwClub: { id: 'aflw-club', page: 'src/app/aflw/clubs/[code]/page.tsx' },
+  AflwMatchSearch: { id: 'aflw-match-search', page: 'src/app/aflw/match-search/page.tsx' },
+  AflwMatch: { id: 'aflw-match', page: 'src/app/aflw/matches/[key]/page.tsx' },
+  AflwPlayers: { id: 'aflw-players', page: 'src/app/aflw/players/page.tsx' },
+  AflwPlayer: { id: 'aflw-player', page: 'src/app/aflw/players/[slug]/page.tsx' },
+  AflwSeasons: { id: 'aflw-seasons', page: 'src/app/aflw/seasons/page.tsx' },
+  AflwSeason: { id: 'aflw-season', page: 'src/app/aflw/seasons/[key]/page.tsx' },
+  AflwVenues: { id: 'aflw-venues', page: 'src/app/aflw/venues/page.tsx' },
+  About: { id: 'about', page: 'src/app/about/page.tsx' },
+  Privacy: { id: 'privacy', page: 'src/app/privacy/page.tsx' },
+};
+// Per P6 page: its dispatcher, the tokens the branch must FOLLOW (the last data call and guard) and PRECEDE (the Classic
+// render's first statement or element). Asserted by position (the P5 pattern).
+const P6_ORDER: Readonly<Record<string, { dispatcher: string; follows: string[]; precedes: string[] }>> = {
+  'src/app/aflw/page.tsx': { dispatcher: 'AflwHomeDesign', follows: ['getAflwLeaders(', 'const top'], precedes: ['const sections'] },
+  'src/app/aflw/clubs/page.tsx': {
+    dispatcher: 'AflwClubsDesign', follows: ['listAflwClubs(', 'describeFilters('], precedes: ['className="page-header"'],
+  },
+  'src/app/aflw/clubs/[code]/page.tsx': {
+    dispatcher: 'AflwClubDesign', follows: ['notFound(', 'listAflwPlayers('], precedes: ['const sections'],
+  },
+  'src/app/aflw/match-search/page.tsx': {
+    dispatcher: 'AflwMatchSearchDesign', follows: ['runAflwMatchSearch(', 'redirectPastEnd('], precedes: ['className="page-header"'],
+  },
+  'src/app/aflw/matches/[key]/page.tsx': {
+    dispatcher: 'AflwMatchDesign', follows: ['notFound(', 'getAflwMatchScoring('], precedes: ['const sections'],
+  },
+  'src/app/aflw/players/page.tsx': {
+    dispatcher: 'AflwPlayersDesign', follows: ['listAflwPlayers(', 'redirectPastEnd(', 'const sortHref'], precedes: ['const filters'],
+  },
+  'src/app/aflw/players/[slug]/page.tsx': {
+    dispatcher: 'AflwPlayerDesign', follows: ['notFound(', 'getAflwPlayerMatches(', 'redirectPastEnd('], precedes: ['const sections'],
+  },
+  'src/app/aflw/seasons/page.tsx': {
+    dispatcher: 'AflwSeasonsDesign', follows: ['listAflwSeasons(', 'describeFilters('], precedes: ['className="page-header"'],
+  },
+  'src/app/aflw/seasons/[key]/page.tsx': {
+    dispatcher: 'AflwSeasonDesign', follows: ['notFound(', 'getAflwSeasonMatches(', 'const conferences'], precedes: ['const sections'],
+  },
+  'src/app/aflw/venues/page.tsx': {
+    dispatcher: 'AflwVenuesDesign', follows: ['listAflwVenues(', 'describeFilters('], precedes: ['className="page-header"'],
+  },
+  'src/app/about/page.tsx': { dispatcher: 'AboutDesign', follows: [], precedes: ['className="page-header"'] },
+  'src/app/privacy/page.tsx': { dispatcher: 'PrivacyDesign', follows: [], precedes: ['className="page-header"'] },
+};
+// The two boundary files stay byte-identical to `1d819a91` (P6-I-1, CSS-only boundary): SHA-256 of the LF-normalised bytes.
+const P6_BOUNDARY_SHA256: Readonly<Record<string, string>> = {
+  'src/app/not-found.tsx': '0fdd9f9ec5097904573d2d017fb25cb4a588e787d8e0ad3c96e011a7baa02af9',
+  'src/app/error.tsx': '336747bedb882c645a221a0c5bcb32a6c249d4a35399009d489f436c86866802',
+};
 // SHA-256 of `src/app/advanced-search/page.tsx` at 0c75e90b (LF bytes): the redirect-only page is never edited by P5.
 const ADVANCED_SEARCH_SHA256 = 'f0842cd9f24225a4b7db789410dc72825559875f736841d3f0b083e251af0ec8';
 // P5 pages whose Classic source already reads a request value: each token's count is pinned from 0c75e90b, never absence.
@@ -2488,6 +2718,13 @@ const NO_GUARD_PAGES: readonly string[] = [
   // P5: no `notFound`/redirect before the branch (the Grid Solver's gate is `requireAudience`, matched separately)
   'src/app/search/page.tsx',
   'src/app/players/compare/page.tsx',
+  // P6: no `notFound`/redirect before the branch (list pages with no pagination, the ISR front page, the two static pages)
+  'src/app/aflw/page.tsx',
+  'src/app/aflw/clubs/page.tsx',
+  'src/app/aflw/seasons/page.tsx',
+  'src/app/aflw/venues/page.tsx',
+  'src/app/about/page.tsx',
+  'src/app/privacy/page.tsx',
 ];
 // Routes that are static or ISR, or have no query state, and so must never gain a search parameter read.
 const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
@@ -2510,6 +2747,11 @@ const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
   'src/app/honour-teams/[slug]/page.tsx',
   // P5: the match page is ISR and has no query state
   'src/app/matches/[id]/page.tsx',
+  // P6: the ISR front page, the AFLW match page (params only) and the two static pages
+  'src/app/aflw/page.tsx',
+  'src/app/aflw/matches/[key]/page.tsx',
+  'src/app/about/page.tsx',
+  'src/app/privacy/page.tsx',
 ];
 
 const p2Strip = (text: string): string => text
@@ -2539,13 +2781,16 @@ function branchRanges(src: string): { start: number; end: number }[] {
 }
 
 describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5, P5 plan 15.4)', () => {
-  it('covers the five P2, the ten P3, the fourteen P4 and the eight P5 pages', () => {
-    expect(BRANCH_PAGES).toHaveLength(37);
+  it('covers the five P2, the ten P3, the fourteen P4, the eight P5 and the twelve P6 pages', () => {
+    expect(BRANCH_PAGES).toHaveLength(49);
     expect(P4_PAGES).toHaveLength(14);
     expect(P5_PAGES).toHaveLength(8);
-    expect(new Set(BRANCH_PAGES).size).toBe(37);
+    expect(P6_PAGES).toHaveLength(12);
+    expect(new Set(BRANCH_PAGES).size).toBe(49);
     for (const rel of [...NO_GUARD_PAGES, ...NO_SEARCH_PARAMS_PAGES]) expect(BRANCH_PAGES).toContain(rel);
     expect(Object.keys(P5_ORDER).sort()).toEqual([...P5_PAGES].sort());
+    expect(Object.keys(P6_ORDER).sort()).toEqual([...P6_PAGES].sort());
+    expect(Object.values(P6_ROUTE_META).map((meta) => meta.page).sort()).toEqual([...P6_PAGES].sort());
   });
 
   for (const rel of BRANCH_PAGES) {
@@ -2705,9 +2950,11 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
       'RecordsIndex', 'RecordCategory', 'AfterSiren', 'CoachRecords', 'FamilyRecords', 'FatherSon', 'FirstKickGoal',
       'AwardsIndex', 'Award', 'AwardSeason', 'BrownlowIndex', 'BrownlowYear', 'HallOfFame', 'HonourTeam',
       ...P5_DESIGN_ROUTES,
+      ...P6_DESIGN_ROUTES,
     ];
-    expect(dispatched).toHaveLength(32);
+    expect(dispatched).toHaveLength(44);
     expect(files).toContain('src/components/site-design/pages/types-p5.ts');
+    expect(files).toContain('src/components/site-design/pages/types-p6.ts');
     for (const route of dispatched) {
       expect(files, route).toContain(`src/components/site-design/pages/${route}Design.tsx`);
       for (const design of ['footy-record', 'stats-desk', 'club-archive']) {
@@ -2773,8 +3020,209 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
       }
     }
   });
+
+  // ---- P6 (plan section 4, launch review R22-388-01..13): twelve routes, two byte-identical boundary files ----
+  for (const rel of P6_PAGES) {
+    it(`${rel}: imports its dispatcher and the branch follows its last data call and guard, before the Classic render`, () => {
+      const src = p2Strip(sdRead(rel));
+      const ranges = branchRanges(src);
+      const order = P6_ORDER[rel];
+      expect(src, 'dispatcher import').toContain(`from '@/components/site-design/pages/${order.dispatcher}';`);
+      for (const token of order.follows) {
+        expect(src.indexOf(token), `${token} present`).toBeGreaterThan(-1);
+        expect(src.lastIndexOf(token), `${token} before the branch`).toBeLessThan(ranges[0].start);
+      }
+      for (const token of order.precedes) {
+        expect(src.indexOf(token), `${token} present`).toBeGreaterThan(-1);
+        expect(src.indexOf(token), `${token} after the branch`).toBeGreaterThan(ranges.at(-1)!.end);
+      }
+    });
+
+    it(`${rel}: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)`, () => {
+      const src = p2Strip(sdRead(rel));
+      const { dispatcher } = P6_ORDER[rel];
+      expect(src.split('getEffectiveSiteDesign').length - 1, 'getEffectiveSiteDesign').toBe(2);
+      expect(src.split(`from '@/lib/site-design';`).length - 1, 'resolver import').toBe(1);
+      expect(src.split('design={design}').length - 1, 'design={design}').toBe(1);
+      expect(src.split(`<${dispatcher}`).length - 1, `<${dispatcher}`).toBe(1);
+      // The import name, the module path and the element.
+      expect(src.match(new RegExp(`\\b${dispatcher}\\b`, 'g')) ?? [], dispatcher).toHaveLength(3);
+    });
+  }
+
+  it('the twelve P6 routes are in the coverage manifest (they list their designs as each lands, not before)', () => {
+    for (const rel of P6_PAGES) {
+      const route = rel.replace(/^src\/app/, '').replace(/\/page\.tsx$/, '');
+      expect(Object.keys(SITE_DESIGN_COVERAGE), route).toContain(route);
+    }
+  });
+
+  it('the boundary files not-found.tsx and error.tsx are byte-identical to 1d819a91: SHA-256 pinned, no branch, resolver or design import (P6-I-1)', () => {
+    expect(Object.keys(P6_BOUNDARY_SHA256).sort()).toEqual(['src/app/error.tsx', 'src/app/not-found.tsx']);
+    for (const [rel, sha] of Object.entries(P6_BOUNDARY_SHA256)) {
+      const raw = sdRead(rel);
+      const src = p2Strip(raw);
+      expect(src, rel).not.toContain('getEffectiveSiteDesign');
+      expect(src, rel).not.toContain('@/components/site-design');
+      expect(src, rel).not.toContain('@/lib/site-design');
+      expect(src, rel).not.toContain('draftMode(');
+      // LF-normalised so a Windows autocrlf checkout hashes like the Linux one. Pinned from the file at 1d819a91.
+      expect(createHash('sha256').update(raw.replace(/\r\n/g, '\n')).digest('hex'), rel).toBe(sha);
+    }
+  });
+
+  /** The twelve P6 routes' modules: types-p6, the dispatchers, the presentations and any helper named `*p6*`. */
+  function p6Modules(): string[] {
+    const explicit = [
+      'src/components/site-design/pages/types-p6.ts',
+      ...P6_DESIGN_ROUTES.map((name) => `src/components/site-design/pages/${name}Design.tsx`),
+      ...P6_DESIGN_ROUTES.flatMap((name) => P5_DESIGNS.map((design) => `src/components/site-design/${design}/pages/${name}.tsx`)),
+    ];
+    const helpers = p2WalkSources('src/components/site-design')
+      .filter((rel) => /(?:^|-)p6(?:-|\.)/.test(rel.split('/').at(-1) ?? ''));
+    return [...new Set([...explicit, ...helpers])];
+  }
+
+  /** The AFLW subset: the ten `Aflw*` dispatchers and presentations plus any helper whose name carries `aflw` or `p6`. */
+  function p6AflwModules(): string[] {
+    const aflw = P6_DESIGN_ROUTES.filter((name) => name.startsWith('Aflw'));
+    const explicit = [
+      ...aflw.map((name) => `src/components/site-design/pages/${name}Design.tsx`),
+      ...aflw.flatMap((name) => P5_DESIGNS.map((design) => `src/components/site-design/${design}/pages/${name}.tsx`)),
+    ];
+    const helpers = p2WalkSources('src/components/site-design')
+      .filter((rel) => /(?:^|-)(?:p6|aflw)(?:-|\.)/i.test(rel.split('/').at(-1) ?? ''))
+      .filter((rel) => !rel.endsWith('/types-p6.ts'));
+    return [...new Set([...explicit, ...helpers])];
+  }
+
+  it('every P6 module exists: types-p6, 12 dispatchers and 36 presentations (plus any `p6` helper)', () => {
+    const modules = p6Modules();
+    expect(modules).toHaveLength(1 + 12 + 36 + modules.filter((rel) => /(?:^|-)p6-/.test(rel.split('/').at(-1) ?? '')).length);
+    for (const rel of modules) expect(sfs.existsSync(spath.join(SD_ROOT, rel)), rel).toBe(true);
+    expect([...P6_PAGE_IDS].sort()).toEqual(P6_DESIGN_ROUTES.map((name) => P6_ROUTE_META[name].id).sort());
+  });
+
+  it('no P6 AFLW module imports an AFL identity, path, colour or Brownlow helper, or anything from @/db/ (P6-I-4, R22-388-02)', () => {
+    const modules = p6AflwModules();
+    expect(modules.length).toBeGreaterThanOrEqual(10 + 30);
+    const bannedNames = /\b(?:ClubIdentity|formatClubIdentity|RoundLabel|formatBrownlow|playerPath|clubPath|seasonPath|matchPath|venuePath|coachPath)\b/;
+    const bannedColour = /club.?colou?r|colou?r.?map/i;
+    for (const rel of modules) {
+      expect(sfs.existsSync(spath.join(SD_ROOT, rel)), rel).toBe(true);
+      const src = p2Strip(sdRead(rel));
+      for (const { spec } of moduleSpecifiers(src)) {
+        expect(spec.startsWith('@/db/'), `${rel} imports ${spec}`).toBe(false);
+        expect(spec, `${rel} imports ${spec}`).not.toMatch(/^@\/lib\/club-lineage|primitives\/(?:ClubIdentity|RoundLabel)\b|brownlow/i);
+        expect(spec, `${rel} imports ${spec}`).not.toMatch(bannedColour);
+      }
+      expect(src, `${rel} names an AFL identity or path helper`).not.toMatch(bannedNames);
+      expect(src, `${rel} names a Brownlow helper`).not.toMatch(/brownlow/i);
+      expect(src, `${rel} names an AFL club colour map`).not.toMatch(bannedColour);
+    }
+  });
+
+  it('the P6 prop contract names the AFLW query module for TYPES only and no AFL query module', () => {
+    const src = p2Strip(sdRead('src/components/site-design/pages/types-p6.ts'));
+    const db = moduleSpecifiers(src).filter(({ spec }) => spec.startsWith('@/db/'));
+    expect(db.length).toBeGreaterThan(0);
+    for (const { spec, typeOnly } of db) {
+      expect(spec).toBe('@/db/queries/aflw');
+      expect(typeOnly, `${spec} imported as a value`).toBe(true);
+    }
+  });
+
+  it('every P6 presentation keeps its root: the ds-page, its page id (never `.empty`), and a Club Archive shell trail only where Classic has no Breadcrumbs (R7-388-11, R22-388-13)', () => {
+    for (const name of P6_DESIGN_ROUTES) {
+      const { id, page } = P6_ROUTE_META[name];
+      const classicHasTrail = p2Strip(sdRead(page)).includes('<Breadcrumbs');
+      for (const design of P5_DESIGNS) {
+        const src = p2Strip(sdRead(`src/components/site-design/${design}/pages/${name}.tsx`));
+        expect(src, `${design} ${name}`).toMatch(/className="ds-page(?: [^"]*)?"/);
+        expect(src, `${design} ${name}`).toContain(`data-ds-page="${id}"`);
+        // R7-388-11: at most one visible trail. A Club Archive root without a trail of its own keeps the shell's.
+        // `/privacy` follows the rule although the shell renders no trail there (declared exception, P6-I-6).
+        expect(src.includes('data-ds-shell-trail'), `${design} ${name} shell trail`).toBe(design === 'club-archive' && !classicHasTrail);
+        // A design stub carries Classic's `Breadcrumbs` exactly where Classic does, so the JSON-LD is identical.
+        expect(src.includes('<Breadcrumbs'), `${design} ${name} Breadcrumbs`).toBe(classicHasTrail);
+      }
+    }
+  });
+
+  it('no design page root is itself `.empty` (R22-388-01): the boundary `div.empty` is the direct child of main#main', () => {
+    let roots = 0;
+    for (const rel of p2WalkSources('src/components/site-design')) {
+      for (const tag of p2Strip(sdRead(rel)).matchAll(/<[A-Za-z][\w.]*\s[^>]*\bdata-ds-page=[^>]*>/g)) {
+        roots += 1;
+        const classes = /className="([^"]*)"/.exec(tag[0])?.[1].split(/\s+/) ?? [];
+        expect(classes, `${rel}: ${tag[0]}`).not.toContain('empty');
+      }
+    }
+    expect(roots).toBeGreaterThanOrEqual(36);
+  });
+
+  it('the `ds-p6-` class prefix appears in no pre-P6 module (R22-388-12)', () => {
+    const p6 = new Set(p6Modules());
+    const pre = p2WalkSources('src/components/site-design').filter((rel) => !p6.has(rel));
+    expect(pre.length).toBeGreaterThan(100);
+    for (const rel of pre) expect(sdRead(rel), rel).not.toContain('ds-p6-');
+  });
 });
 // ---- END page branch invariants ----
+
+// ---- P6 boundary files render (P6-I-3 (a)): no DOM environment, so renderToStaticMarkup on the real components ----
+import { createElement } from 'react';
+import { renderToStaticMarkup as sdRenderToStaticMarkup } from 'react-dom/server';
+
+import SdErrorBoundary from '@/app/error';
+import SdNotFound from '@/app/not-found';
+
+describe('P6 boundary files render (P6-I-3 (a), R22-388-06)', () => {
+  const SECRET_MESSAGE = 'relation "aflw.secret_table" does not exist at 10.0.0.7';
+  const withDigest = Object.assign(new Error(SECRET_MESSAGE), { digest: 'dg-4821' });
+  const noDigest = new Error(SECRET_MESSAGE);
+  const render = (error: Error & { digest?: string }) => sdRenderToStaticMarkup(
+    createElement(SdErrorBoundary, { error, reset: () => undefined }),
+  );
+
+  it('error.tsx renders its h1, both actions and the boundary wrapper', () => {
+    const html = render(withDigest);
+    expect(html).toContain('<div class="empty">');
+    expect(html).toContain('<h1>Something went wrong</h1>');
+    expect(html).toContain('This page could not be loaded. The problem has been logged.');
+    expect(html).toContain('<p class="empty-actions">');
+    expect(html).toContain('<button class="btn" type="button">Try again</button>');
+    expect(html).toMatch(/<a [^>]*class="btn btn-secondary"[^>]*>Search AFLDB<\/a>/);
+    expect(html).toMatch(/<a [^>]*href="\/"[^>]*>Search AFLDB<\/a>/);
+  });
+
+  it('error.tsx prints the digest line when error.digest is set, and not otherwise', () => {
+    expect(render(withDigest)).toContain('<p class="empty-reference mono">Reference: dg-4821</p>');
+    const absent = render(noDigest);
+    expect(absent).not.toContain('empty-reference');
+    expect(absent).not.toContain('Reference:');
+    expect(absent).toContain('<h1>Something went wrong</h1>');
+  });
+
+  it('error.tsx never puts error.message (or the stack) in the markup', () => {
+    for (const error of [withDigest, noDigest]) {
+      const html = render(error);
+      expect(html).not.toContain(SECRET_MESSAGE);
+      expect(html).not.toContain('secret_table');
+      expect(html).not.toContain('10.0.0.7');
+    }
+  });
+
+  it('not-found.tsx renders its h1, its text and the .empty-actions link', () => {
+    const html = sdRenderToStaticMarkup(createElement(SdNotFound));
+    expect(html).toContain('<div class="empty">');
+    expect(html).toContain('<h1>Page not found</h1>');
+    expect(html).toContain('That player, club, season or match isn’t in AFLDB');
+    expect(html).toContain('<p class="empty-actions">');
+    expect(html).toMatch(/<a [^>]*class="btn"[^>]*>Search AFLDB<\/a>/);
+    expect(html).not.toContain('btn-secondary');
+  });
+});
 
 // ---- Club Archive section trail (ISSUE-388 P4, R7-388-11) ----
 describe('Club Archive section trail', () => {
@@ -2879,4 +3327,95 @@ describe('P5 stylesheet scoping', () => {
       expect(p4UnscopedSelectors(css, banner)).toEqual([]);
     });
   }
+});
+
+// ---- P6 stylesheet scoping (ISSUE-388 P6, R22-388-12) ----
+// A P6 rule is page-scoped (`[data-ds-page="<p6 id>"]`), uses a `ds-p6-` class, or is the boundary form `.ds-main > .empty`.
+// No pre-P6 rule names a P6 page id or the prefix, and no P6 page id sits inside `:has()` (it would restyle the shell).
+// The banner is added with the first P6 rule (S2); until then the stylesheets carry no P6 rule at all.
+const P6_BANNERS: Record<string, RegExp> = {
+  'club-archive': /P6 pages \(AFLDB-ISSUE-388\)/,
+  'stats-desk': /P6 page presentations \(AFLDB-ISSUE-388/,
+  'footy-record': /P6 page presentations \(AFLDB-ISSUE-388/,
+};
+const P6_PAGE_IDS: readonly string[] = [
+  'aflw-home', 'aflw-clubs', 'aflw-club', 'aflw-match-search', 'aflw-match', 'aflw-players', 'aflw-player', 'aflw-seasons',
+  'aflw-season', 'aflw-venues', 'about', 'privacy',
+];
+const P6_ID_ATTRIBUTE = new RegExp(`\\[\\s*data-ds-page\\s*[~|^$*]?=\\s*["']?(?:${P6_PAGE_IDS.join('|')})["']?\\s*\\]`);
+
+/** The rule selectors of a stylesheet before and after the first comment matching `banner`, in document order. */
+function p6SplitRules(css: string, banner: RegExp): { seen: boolean; before: string[]; after: string[] } {
+  let seen = false;
+  const before: string[] = [];
+  const after: string[] = [];
+  parseCss(css).walk((node) => {
+    if (node.type === 'comment' && banner.test(node.text)) seen = true;
+    if (node.type === 'rule') for (const selector of node.selectors) (seen ? after : before).push(sdNorm(selector));
+  });
+  return { seen, before, after };
+}
+
+/** The text inside every `:has( ... )` of a stylesheet (balanced parentheses). */
+function hasArguments(css: string): string[] {
+  const out: string[] = [];
+  let at = css.indexOf(':has(');
+  while (at >= 0) {
+    let depth = 1;
+    let i = at + ':has('.length;
+    while (i < css.length && depth > 0) {
+      if (css[i] === '(') depth += 1;
+      if (css[i] === ')') depth -= 1;
+      i += 1;
+    }
+    out.push(css.slice(at + ':has('.length, i - 1));
+    at = css.indexOf(':has(', at + 1);
+  }
+  return out;
+}
+
+describe('P6 stylesheet scoping (R22-388-12)', () => {
+  for (const [design, banner] of Object.entries(P6_BANNERS)) {
+    it(`${design}: P6 rules are page-scoped, ds-p6- or the boundary form; no pre-P6 rule names a P6 page id or the prefix`, () => {
+      const css = sdCss(design as SdFile);
+      const { seen, before, after } = p6SplitRules(css, banner);
+      for (const selector of before) {
+        expect(selector, `pre-P6 rule names a P6 page id: ${selector}`).not.toMatch(P6_ID_ATTRIBUTE);
+        expect(selector, `pre-P6 rule uses the ds-p6- prefix: ${selector}`).not.toContain('ds-p6-');
+      }
+      if (!seen) {
+        expect(css, 'no P6 banner, so no P6 prefix anywhere').not.toContain('ds-p6-');
+        expect(after).toEqual([]);
+        return;
+      }
+      for (const selector of after) {
+        const ok = P6_ID_ATTRIBUTE.test(selector) || selector.includes('ds-p6-') || selector.includes('.ds-main > .empty');
+        expect(ok, `P6 rule is not page-scoped, ds-p6- or the boundary form: ${selector}`).toBe(true);
+        // A page-scoped selector may name only P6 ids.
+        for (const m of selector.matchAll(/\[\s*data-ds-page\s*[~|^$*]?=\s*["']?([\w-]+)["']?\s*\]/g)) {
+          expect(P6_PAGE_IDS, `${selector} names a non-P6 page id`).toContain(m[1]);
+        }
+      }
+    });
+  }
+
+  it('no P6 page id appears inside :has() in any design stylesheet or frame.css (it would restyle the shell)', () => {
+    for (const file of ['frame', ...SD_DESIGNS] as SdFile[]) {
+      for (const argument of hasArguments(sdCss(file))) {
+        expect(argument, `${file}: :has(${argument})`).not.toMatch(P6_ID_ATTRIBUTE);
+        expect(argument, `${file}: :has(${argument})`).not.toContain('ds-p6-');
+      }
+    }
+    // The checker itself: a P6 id inside :has() is found, the body form is not.
+    expect(hasArguments('.a:has(> [data-ds-page="aflw-home"]) { }').join('|')).toMatch(P6_ID_ATTRIBUTE);
+    expect(hasArguments(`body:has(> ${sdPrefix('stats-desk')}) { }`).join('|')).not.toMatch(P6_ID_ATTRIBUTE);
+  });
+
+  it('the checker refuses a pre-P6 rule that names a P6 page id', () => {
+    const css = '.x [data-ds-page="privacy"] { color: red; }\n/* P6 page presentations (AFLDB-ISSUE-388) */\n.y [data-ds-page="privacy"] { }';
+    const split = p6SplitRules(css, P6_BANNERS['stats-desk']);
+    expect(split.seen).toBe(true);
+    expect(split.before.some((selector) => P6_ID_ATTRIBUTE.test(selector))).toBe(true);
+    expect(split.after).toHaveLength(1);
+  });
 });

@@ -1,0 +1,4 @@
+const path=require('path'); const {createRequire}=require('module'); const [repo,oldDir,newDir,...rels]=process.argv.slice(2); const sharp=createRequire(path.join(repo,'package.json'))('sharp');
+(async()=>{ for(const rel of rels){ const a=await sharp(path.join(newDir,rel)).raw().toBuffer({resolveWithObject:true}); const b=await sharp(path.join(oldDir,rel)).raw().toBuffer({resolveWithObject:true}); const w=a.info.width,ch=a.info.channels; const out=[]; let maxd=0;
+ for(let i=0;i<a.data.length;i+=ch){ let d=0; for(let k=0;k<3;k++) d=Math.max(d,Math.abs(a.data[i+k]-b.data[i+k])); if(d){ const p=i/ch; const x=p%w, y=(p-x)/w; maxd=Math.max(maxd,d); if(out.length<8) out.push(`(${x},${y}) new ${a.data[i]},${a.data[i+1]},${a.data[i+2]} old ${b.data[i]},${b.data[i+1]},${b.data[i+2]}`);} }
+ console.log(rel, 'maxChannelDelta', maxd); for(const o of out) console.log('  ',o); } })();

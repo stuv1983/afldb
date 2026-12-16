@@ -1,0 +1,108 @@
+2026-12-16T01:46:30Z START sd1440
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=3341657,fd=21))
+sd1440 aflw-home light status=200 theme=light regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-home dark status=200 theme=dark regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-season-2017 light status=200 theme=light regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-season-2017 dark status=200 theme=dark regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-season-2022-season-six light status=200 theme=light regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-season-2022-season-six dark status=200 theme=dark regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-season-7-season-seven light status=200 theme=light regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-season-7-season-seven dark status=200 theme=dark regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-season-2020 light status=200 theme=light regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-season-2020 dark status=200 theme=dark regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-season-2026 light status=200 theme=light regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-season-2026 dark status=200 theme=dark regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-season-2025-filtered light status=200 theme=light regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-season-2025-filtered dark status=200 theme=dark regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-season-2025-empty light status=200 theme=light regions=2 overflow=[] fit=[0:866/866 1:866/866] tray=true
+sd1440 aflw-season-2025-empty dark status=200 theme=dark regions=2 overflow=[] fit=[0:866/866 1:866/866] tray=true
+sd1440 aflw-seasons light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-seasons dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-seasons-2022-both light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-seasons-2022-both dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-seasons-empty light status=200 theme=light regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-seasons-empty dark status=200 theme=dark regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-seasons-error light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-seasons-error dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-clubs light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-clubs dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-clubs-filtered light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-clubs-filtered dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-clubs-empty light status=200 theme=light regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-clubs-empty dark status=200 theme=dark regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-clubs-error light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-clubs-error dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-club-mel light status=200 theme=light regions=2 overflow=[] fit=[0:866/866 1:866/866] tray=true
+sd1440 aflw-club-mel dark status=200 theme=dark regions=2 overflow=[] fit=[0:866/866 1:866/866] tray=true
+sd1440 aflw-club-mel-empty light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-club-mel-empty dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-club-haw light status=200 theme=light regions=2 overflow=[] fit=[0:866/866 1:866/866] tray=true
+sd1440 aflw-club-haw dark status=200 theme=dark regions=2 overflow=[] fit=[0:866/866 1:866/866] tray=true
+sd1440 aflw-match-2017-gf light status=200 theme=light regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-match-2017-gf dark status=200 theme=dark regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-match-post-2021 light status=200 theme=light regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-match-post-2021 dark status=200 theme=dark regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-match-negative-post-2021 light status=200 theme=light regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-match-negative-post-2021 dark status=200 theme=dark regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-match-negative-scorers light status=200 theme=light regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-match-negative-scorers dark status=200 theme=dark regions=3 overflow=[] fit=[0:866/866 1:866/866 2:866/866] tray=true
+sd1440 aflw-players light status=200 theme=light regions=1 overflow=[0:986/866] fit=[] tray=true
+sd1440 aflw-players dark status=200 theme=dark regions=1 overflow=[0:986/866] fit=[] tray=true
+sd1440 aflw-players-filtered light status=200 theme=light regions=1 overflow=[0:985/866] fit=[] tray=true
+sd1440 aflw-players-filtered dark status=200 theme=dark regions=1 overflow=[0:985/866] fit=[] tray=true
+sd1440 aflw-players-empty light status=200 theme=light regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-players-empty dark status=200 theme=dark regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-players-error light status=200 theme=light regions=1 overflow=[0:986/866] fit=[] tray=true
+sd1440 aflw-players-error dark status=200 theme=dark regions=1 overflow=[0:986/866] fit=[] tray=true
+sd1440 aflw-player-longest-name light status=200 theme=light regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-player-longest-name dark status=200 theme=dark regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-player-long-career light status=200 theme=light regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-player-long-career dark status=200 theme=dark regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-player-matches-page-2 light status=200 theme=light regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-player-matches-page-2 dark status=200 theme=dark regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-player-shared-name light status=200 theme=light regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-player-shared-name dark status=200 theme=dark regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-player-encoded-slug light status=200 theme=light regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-player-encoded-slug dark status=200 theme=dark regions=4 overflow=[] fit=[0:866/866 1:866/866 2:866/866 3:866/866] tray=true
+sd1440 aflw-ms-default light status=200 theme=light regions=1 overflow=[0:933/866] fit=[] tray=true
+sd1440 aflw-ms-default dark status=200 theme=dark regions=1 overflow=[0:933/866] fit=[] tray=true
+sd1440 aflw-ms-results light status=200 theme=light regions=1 overflow=[0:981/866] fit=[] tray=true
+sd1440 aflw-ms-results dark status=200 theme=dark regions=1 overflow=[0:981/866] fit=[] tray=true
+sd1440 aflw-ms-grand-finals light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-ms-grand-finals dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-ms-empty light status=200 theme=light regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-ms-empty dark status=200 theme=dark regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-ms-error light status=200 theme=light regions=1 overflow=[0:933/866] fit=[] tray=true
+sd1440 aflw-ms-error dark status=200 theme=dark regions=1 overflow=[0:933/866] fit=[] tray=true
+sd1440 aflw-venues light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-venues dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 aflw-venues-empty light status=200 theme=light regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-venues-empty dark status=200 theme=dark regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-club-404 light status=404 theme=null regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-club-404 dark status=404 theme=null regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-season-404 light status=404 theme=null regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-season-404 dark status=404 theme=null regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-match-404 light status=404 theme=null regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-match-404 dark status=404 theme=null regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-player-404 light status=404 theme=null regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-player-404 dark status=404 theme=null regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-unmatched-segment light status=404 theme=null regions=0 overflow=[] fit=[] tray=true
+sd1440 aflw-unmatched-segment dark status=404 theme=null regions=0 overflow=[] fit=[] tray=true
+sd1440 design-check-404 light status=404 theme=light regions=0 overflow=[] fit=[] tray=true
+sd1440 design-check-404 dark status=404 theme=dark regions=0 overflow=[] fit=[] tray=true
+sd1440 about light status=200 theme=light regions=0 overflow=[] fit=[] tray=true
+sd1440 about dark status=200 theme=dark regions=0 overflow=[] fit=[] tray=true
+sd1440 privacy light status=200 theme=light regions=1 overflow=[] fit=[0:734/734] tray=true
+sd1440 privacy dark status=200 theme=dark regions=1 overflow=[] fit=[0:734/734] tray=true
+sd1440 p5-players light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 p5-players dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 p5-match-search light status=200 theme=light regions=0 overflow=[] fit=[] tray=true
+sd1440 p5-match-search dark status=200 theme=dark regions=0 overflow=[] fit=[] tray=true
+s6x-sd1440 sd done: 98 route-scheme items, 48 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=2 blocked=0 refused=0
+SD1440-EXIT=0
+stopped group 3341657 (/mnt/ssd/afldb-i388-p6-sd-20261215T1835Z/repo/.next/standalone)
+listener after: 
+2026-12-16T01:52:13Z END sd1440 rc=0
