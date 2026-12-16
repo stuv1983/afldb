@@ -1,0 +1,17 @@
+ISSUE-388 P6 S6a R5 host re-validation at 53a7bc7d (worker, brief 114; host UTC 16 Dec 2026 05:00 to 07:50). Head 53a7bc7da8aba821ed3204f9b0e30a247991175c (branch claude/issue-388-p6). All servers stopped (no 389x listener, no build running; pid 272379 and the 3100 DEV cluster untouched). Workspaces kept.
+Pre-check PASS (709b5ea8 fr build, rule injected): afldb_consent and nl_sid one line, Session and access cookies wraps at spaces only, page overflow 0, Purpose wraps, 12/12.   s6a-r5-fix-measurements.txt
+Builds    cand F_-Vw8S6hx7MKh8j5BKTz, fr Q5vhLR6m6JF_hobvkI-NL, sd ZbF5Z_Bqj_677NOYjeYIF, ca Dcv6Je3Huu8nq395RFe1Y; route tables = base on all four; SC-1 symbols static (about, privacy).   s6a-r5-builds.txt
+Kit sync  host run.sh, ph-probe.cjs, sweep-p6.cjs sha256-equal to the repo; nothing synced.   s6a-r5-kit-sync-after.txt
+E1        PASS (3.6 (1) CSS +2459/+32661 transferred/decoded, 3.6 (8) /seasons fold; HTML p6e1 57/57; masked layout/error equal; /_not-found equal; fonts clean; styles 1044/1044 carried; INFO flush: 22/23 equal on the re-fetch, coach-josh-carr-zero-games DIFFERENT with the direction flipping across four fetches, the same streaming class).   s6a-r5-e1-summary.txt
+SC-1      PASS cand, fr, sd, ca (static symbol; Classic /about and /privacy HTML exact-equal to base). Vitest parity not run.
+FR counted 14 passed 0 failed (38.9 min); consent-unanswered 2 passed 0 failed.   s6a-r5-counted-fr.txt, s6a-r5-consent-fr.txt
+ph FR     240 items, 340 fields, EXPECT-FILTER PASS 80/80, completed-string 20/20, 168 shots, logging 0; the summary json equals 709b5ea8 except the pass id.   s6a-r5-ph-fr.txt, s6a-r5-ph-summary-fr.json
+E9        1320 reads, 0 failing, equals 709b5ea8 in every field except the privacy cookie region: sw 648 to 659 and pinRight 136 to 146.58 (the fix); min window 132 px at 360, edge contrast min 6.66.   s6a-r5-e9-summary-fr.json
+E11 FR    37 passed 0 failed (50.8 min).   s6a-r5-e11-fr.txt
+Retention 1568 of 1611 counted equal; 43 differ: 23 aflw-home random block, 20 privacy* (the fix); control 12/12 equal; out-of-class 0. ph 152 of 168 equal; 16 differ: 8 aflw before__ random block, 8 privacy before__ (the fix).   s6a-r5-retention-summary.txt
+Fix       CLOSED: afldb_consent and nl_sid on one line in every record (identifier-break 0 of 20 stops; 709b5ea8: 20 of 20); Session and access cookies wraps at spaces; Purpose wraps; pin cell 130.58 to 135.52 px; region fits 760+ and scrolls 659/328, 659/358; pin sticky/whole/visible/hit 60/60; page overflow 0 (12/12).   s6a-r5-fix-measurements.txt
+Telemetry before (05:31:00Z) tagged 1774 (as expected), nl_search_log 4068, app_health_events 68. After (07:50Z) tagged 2005 (+231), nl_search_log 4299 (+231), health 68 (delta 0). Windowed: untagged 0, health 0, ledger logging 231 = DB 231 (equal). Health rows 63-68 present before and after. No 53300, no refused start.   s6a-r5-search-count-*, s6a-r5-census-{before,after}.txt, s6a-r5-ledger-*
+Pulled    120 PNG to reports/ui-evidence/2026-12-16-issue388-p6-s4v/raw-r5/ (20 counted privacy*, 96 before__ ph frames, 4 privacy ph header crops), SHA256SUMS.txt verifies; host sha256 equal to local for all 120.
+Not run   pw-classic (Classic read carried), vitest parity, counted/ph/E9/E11 on sd and ca, the sweep phase.
+Extras    ad hoc GET-only probes (pre-check, fix probe new and old), single-route flush re-fetches (three), sizediff: not logging loads (ledger equals DB).
+Secret scan  clean over s6a-r5-* results (no DSN, password, secret, token or cookie value).

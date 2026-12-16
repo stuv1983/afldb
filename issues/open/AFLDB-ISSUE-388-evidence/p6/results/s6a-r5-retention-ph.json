@@ -1,0 +1,201 @@
+{
+ "oldDir": "/mnt/ssd/afldb-i388-p6-cand-20261216T0210Z/p6/out/ph-fr/shots",
+ "newDir": "/mnt/ssd/afldb-i388-p6-cand-20261216T0525Z/p6/out/ph-fr/shots",
+ "newCount": 168,
+ "oldCount": 168,
+ "equal": 152,
+ "different": [
+  {
+   "rel": "before__footy-record___aflw__1440__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 10548,
+   "bbox": [
+    162,
+    1073,
+    688,
+    1462
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__1440__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "1440x2120",
+   "diffPixels": 10486,
+   "bbox": [
+    162,
+    1073,
+    688,
+    1462
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__360__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "360x3203",
+   "diffPixels": 10548,
+   "bbox": [
+    16,
+    1258,
+    344,
+    1646
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__360__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "360x3203",
+   "diffPixels": 10486,
+   "bbox": [
+    16,
+    1258,
+    344,
+    1646
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__390__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x3069",
+   "diffPixels": 10548,
+   "bbox": [
+    16,
+    1217,
+    374,
+    1606
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__390__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x3069",
+   "diffPixels": 10486,
+   "bbox": [
+    16,
+    1217,
+    374,
+    1606
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__834__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x2477",
+   "diffPixels": 10560,
+   "bbox": [
+    25,
+    998,
+    809,
+    1387
+   ]
+  },
+  {
+   "rel": "before__footy-record___aflw__834__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "834x2477",
+   "diffPixels": 10498,
+   "bbox": [
+    25,
+    998,
+    809,
+    1387
+   ]
+  },
+  {
+   "rel": "before__footy-record___privacy__1440__dark.png",
+   "family": "other",
+   "kind": "size",
+   "newDim": "1440x1876",
+   "oldDim": "1440x1898"
+  },
+  {
+   "rel": "before__footy-record___privacy__1440__light.png",
+   "family": "other",
+   "kind": "size",
+   "newDim": "1440x1876",
+   "oldDim": "1440x1898"
+  },
+  {
+   "rel": "before__footy-record___privacy__360__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "360x2599",
+   "diffPixels": 20855,
+   "bbox": [
+    28,
+    837,
+    343,
+    1300
+   ]
+  },
+  {
+   "rel": "before__footy-record___privacy__360__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "360x2599",
+   "diffPixels": 20561,
+   "bbox": [
+    28,
+    837,
+    343,
+    1300
+   ]
+  },
+  {
+   "rel": "before__footy-record___privacy__390__dark.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x2499",
+   "diffPixels": 21771,
+   "bbox": [
+    28,
+    837,
+    373,
+    1300
+   ]
+  },
+  {
+   "rel": "before__footy-record___privacy__390__light.png",
+   "family": "other",
+   "kind": "pixels",
+   "dim": "390x2499",
+   "diffPixels": 21464,
+   "bbox": [
+    28,
+    837,
+    373,
+    1300
+   ]
+  },
+  {
+   "rel": "before__footy-record___privacy__834__dark.png",
+   "family": "other",
+   "kind": "size",
+   "newDim": "834x1927",
+   "oldDim": "834x1905"
+  },
+  {
+   "rel": "before__footy-record___privacy__834__light.png",
+   "family": "other",
+   "kind": "size",
+   "newDim": "834x1927",
+   "oldDim": "834x1905"
+  }
+ ],
+ "missingInOld": [],
+ "missingInNew": [],
+ "differentByFamily": {
+  "other": 16
+ },
+ "differentByPage": {
+  "before": 16
+ }
+}

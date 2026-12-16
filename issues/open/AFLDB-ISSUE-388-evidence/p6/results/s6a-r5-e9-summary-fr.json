@@ -1,0 +1,221 @@
+{
+ "total": 1320,
+ "byWidth": {
+  "360": {
+   "reads": 378,
+   "regions": 63,
+   "overflowingRegions": 63,
+   "overflowReadsPinnedStickyAndHit": 378,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 132,
+    "page": "aflw-match-2017-gf",
+    "table": "team-sheet-brl",
+    "text": "Emily Bates",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 6.66
+  },
+  "390": {
+   "reads": 378,
+   "regions": 63,
+   "overflowingRegions": 63,
+   "overflowReadsPinnedStickyAndHit": 378,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 162,
+    "page": "aflw-match-2017-gf",
+    "table": "team-sheet-brl",
+    "text": "Emily Bates",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 6.66
+  },
+  "760": {
+   "reads": 198,
+   "regions": 33,
+   "overflowingRegions": 33,
+   "overflowReadsPinnedStickyAndHit": 198,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 518,
+    "page": "aflw-match-negative-post-2021",
+    "table": "team-sheet-ric",
+    "text": "Monique Conti",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 6.66
+  },
+  "761": {
+   "reads": 210,
+   "regions": 35,
+   "overflowingRegions": 35,
+   "overflowReadsPinnedStickyAndHit": 210,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 497,
+    "page": "aflw-match-2017-gf",
+    "table": "team-sheet-ade",
+    "text": "Erin Phillips",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 6.66
+  },
+  "834": {
+   "reads": 156,
+   "regions": 26,
+   "overflowingRegions": 26,
+   "overflowReadsPinnedStickyAndHit": 156,
+   "overflowReadsFailing": 0,
+   "minWindow": {
+    "win": 618,
+    "page": "aflw-players",
+    "table": "players",
+    "text": "Ally Anderson",
+    "scheme": "light",
+    "stop": "start"
+   },
+   "minEdgeContrast": 6.66
+  }
+ },
+ "overflowRegionsNotPinned": [],
+ "windowMin": {},
+ "privacy": [
+  {
+   "w": 390,
+   "scheme": "light",
+   "stop": "start",
+   "table": "cookies",
+   "fits": false,
+   "sw": 659,
+   "cw": 358,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 146.578125,
+   "regionLeft": 16,
+   "regionRight": 374,
+   "text": "nl_sid"
+  },
+  {
+   "w": 390,
+   "scheme": "light",
+   "stop": "max",
+   "table": "cookies",
+   "fits": false,
+   "sw": 659,
+   "cw": 358,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 146.578125,
+   "regionLeft": 16,
+   "regionRight": 374,
+   "text": "nl_sid",
+   "contrast": 6.66
+  },
+  {
+   "w": 360,
+   "scheme": "light",
+   "stop": "start",
+   "table": "cookies",
+   "fits": false,
+   "sw": 659,
+   "cw": 328,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 146.578125,
+   "regionLeft": 16,
+   "regionRight": 344,
+   "text": "nl_sid"
+  },
+  {
+   "w": 360,
+   "scheme": "light",
+   "stop": "max",
+   "table": "cookies",
+   "fits": false,
+   "sw": 659,
+   "cw": 328,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 146.578125,
+   "regionLeft": 16,
+   "regionRight": 344,
+   "text": "nl_sid",
+   "contrast": 6.66
+  },
+  {
+   "w": 390,
+   "scheme": "dark",
+   "stop": "start",
+   "table": "cookies",
+   "fits": false,
+   "sw": 659,
+   "cw": 358,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 146.578125,
+   "regionLeft": 16,
+   "regionRight": 374,
+   "text": "nl_sid"
+  },
+  {
+   "w": 390,
+   "scheme": "dark",
+   "stop": "max",
+   "table": "cookies",
+   "fits": false,
+   "sw": 659,
+   "cw": 358,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 146.578125,
+   "regionLeft": 16,
+   "regionRight": 374,
+   "text": "nl_sid",
+   "contrast": 6.71
+  },
+  {
+   "w": 360,
+   "scheme": "dark",
+   "stop": "start",
+   "table": "cookies",
+   "fits": false,
+   "sw": 659,
+   "cw": 328,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 146.578125,
+   "regionLeft": 16,
+   "regionRight": 344,
+   "text": "nl_sid"
+  },
+  {
+   "w": 360,
+   "scheme": "dark",
+   "stop": "max",
+   "table": "cookies",
+   "fits": false,
+   "sw": 659,
+   "cw": 328,
+   "sticky": true,
+   "wholly": true,
+   "hit": true,
+   "pinRight": 146.578125,
+   "regionLeft": 16,
+   "regionRight": 344,
+   "text": "nl_sid",
+   "contrast": 6.71
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+START 2026-12-16T06:55:58Z e11-fr planned=150 pass=s6ar5-e11-fr phase=pw-live fr
+
+Running 81 tests using 1 worker
+
+  -   1 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] routes, stored light: frames and E3 checks
+  -   2 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] routes, stored dark: frames and E3 checks
+  ✓   3 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:568:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E3 anchors: artefact 3.2 ids present, /brownlow#brownlow-winners in view (21.3s)
+  ✓   4 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:574:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] R9-388-04 filters land on their fragment, /brownlow carries the other form (24.9s)
+  ✓   5 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:580:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] states: empty filters, Brownlow 2003 and 2026, nominations n/r, first-kick-goal asides (30.5s)
+  -   6 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:586:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E5 wide tables after a horizontal scroll (390)
+  ✓   7 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:593:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E4-E6 cells, Brownlow and text, row order, links and notices equal Classic (284ms)
+  ✓   8 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:600:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E4 round asides equal Classic per row (15.4s)
+  ✓   9 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E4 cross-route aside: first-kick-goal row equals the profile honour (4.7s)
+  ✓  10 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E9 layout fit: scroll regions, figcaptions, placeholders (124ms)
+  -  11 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  12 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  13 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  14 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] consent unanswered: banner placement on /brownlow/2003
+  -  15 [capture-1440] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] classic tables of the P4 instances read for the design comparison
+  ✓  16 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1123:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] routes, stored light: frames and E3 checks, E5/E6 parity, E9 layout, placeholders and shell (7.0m)
+  ✓  17 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1123:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] routes, stored dark: frames and E3 checks (6.5m)
+  -  18 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1133:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] 360 step, stored light: 360x780 frames, page overflow, pin checks and scrolled regions, placeholders
+  -  19 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1133:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] 360 step, stored dark: 360x780 frames, page overflow, pin checks and scrolled regions, placeholders
+  ✓  20 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1142:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] declared states: compare pick, same and comparison, match n/r and BV, venue NULL crowds, filter errors, notices, empties (28.6s)
+  ✓  21 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1149:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] open-list frames (SearchBox typed, PlayerPicker), stored light (5.2s)
+  ✓  22 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1149:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] open-list frames (SearchBox typed, PlayerPicker), stored dark (5.3s)
+  -  23 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1157:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] stats-desk compare tray carries two players into /players/compare
+  ✓  24 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1164:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] declared header-search journey: / to /search (tagged, paced, ledgered) (11.2s)
+  ✓  25 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1172:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] /grid-solver anonymous: design body, nav entry, status equals Classic (E5) (3.0s)
+  -  26 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1179:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] consent unanswered: banner placement on /search
+  -  27 [capture-1440] › tests/admin-nav/site-design-capture-p5.ts:1186:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] classic tables, NL answer sections and the Grid Solver gate of the P5 instances read for the design comparison
+  -  28 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] routes, stored light: frames and E3 checks
+  -  29 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] routes, stored dark: frames and E3 checks
+  ✓  30 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:568:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E3 anchors: artefact 3.2 ids present, /brownlow#brownlow-winners in view (21.6s)
+  ✓  31 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:574:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] R9-388-04 filters land on their fragment, /brownlow carries the other form (21.8s)
+  ✓  32 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:580:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] states: empty filters, Brownlow 2003 and 2026, nominations n/r, first-kick-goal asides (30.1s)
+  -  33 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:586:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E5 wide tables after a horizontal scroll (390)
+  -  34 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:593:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E4-E6 cells, Brownlow and text, row order, links and notices equal Classic
+  -  35 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:600:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E4 round asides equal Classic per row
+  -  36 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E4 cross-route aside: first-kick-goal row equals the profile honour
+  ✓  37 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E9 layout fit: scroll regions, figcaptions, placeholders (119ms)
+  -  38 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  39 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  40 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  41 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] consent unanswered: banner placement on /brownlow/2003
+  -  42 [capture-834] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] classic tables of the P4 instances read for the design comparison
+  ✓  43 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1123:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] routes, stored light: frames and E3 checks, E5/E6 parity, E9 layout, placeholders and shell (47.5s)
+  ✓  44 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1123:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] routes, stored dark: frames and E3 checks (40.8s)
+  -  45 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1133:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] 360 step, stored light: 360x780 frames, page overflow, pin checks and scrolled regions, placeholders
+  -  46 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1133:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] 360 step, stored dark: 360x780 frames, page overflow, pin checks and scrolled regions, placeholders
+  ✓  47 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1142:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] declared states: compare pick, same and comparison, match n/r and BV, venue NULL crowds, filter errors, notices, empties (5.3s)
+  -  48 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1149:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] open-list frames (SearchBox typed, PlayerPicker), stored light
+  -  49 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1149:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] open-list frames (SearchBox typed, PlayerPicker), stored dark
+  -  50 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1157:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] stats-desk compare tray carries two players into /players/compare
+  -  51 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1164:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] declared header-search journey: / to /search (tagged, paced, ledgered)
+  -  52 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1172:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] /grid-solver anonymous: design body, nav entry, status equals Classic (E5)
+  -  53 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1179:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] consent unanswered: banner placement on /search
+  -  54 [capture-834] › tests/admin-nav/site-design-capture-p5.ts:1186:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] classic tables, NL answer sections and the Grid Solver gate of the P5 instances read for the design comparison
+  -  55 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] routes, stored light: frames and E3 checks
+  -  56 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:560:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] routes, stored dark: frames and E3 checks
+  ✓  57 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:568:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E3 anchors: artefact 3.2 ids present, /brownlow#brownlow-winners in view (18.3s)
+  ✓  58 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:574:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] R9-388-04 filters land on their fragment, /brownlow carries the other form (19.1s)
+  ✓  59 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:580:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] states: empty filters, Brownlow 2003 and 2026, nominations n/r, first-kick-goal asides (27.5s)
+  ✓  60 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:586:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E5 wide tables after a horizontal scroll (390) (124ms)
+  ✓  61 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:593:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E4-E6 cells, Brownlow and text, row order, links and notices equal Classic (290ms)
+  ✓  62 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:600:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E4 round asides equal Classic per row (14.0s)
+  -  63 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:607:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E4 cross-route aside: first-kick-goal row equals the profile honour
+  ✓  64 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:614:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] E9 layout fit: scroll regions, figcaptions, placeholders (119ms)
+  -  65 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored light: P4-I-1 (d) states, control, recaptures
+  -  66 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:621:11 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile frames, stored dark: P4-I-1 (d) states, control, recaptures
+  -  67 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:629:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] profile Brownlow cells equal Classic (P4-I-1 (d))
+  -  68 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:637:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] consent unanswered: banner placement on /brownlow/2003
+  -  69 [capture-390] › tests/admin-nav/site-design-capture-p4.ts:644:9 › site design capture P4 (ISSUE-388) › [p4:footy-record] classic tables of the P4 instances read for the design comparison
+  ✓  70 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1123:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] routes, stored light: frames and E3 checks, E5/E6 parity, E9 layout, placeholders and shell (7.6m)
+  ✓  71 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1123:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] routes, stored dark: frames and E3 checks (7.3m)
+  ✓  72 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1133:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] 360 step, stored light: 360x780 frames, page overflow, pin checks and scrolled regions, placeholders (7.3m)
+  ✓  73 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1133:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] 360 step, stored dark: 360x780 frames, page overflow, pin checks and scrolled regions, placeholders (7.3m)
+  ✓  74 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1142:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] declared states: compare pick, same and comparison, match n/r and BV, venue NULL crowds, filter errors, notices, empties (28.2s)
+  ✓  75 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1149:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] open-list frames (SearchBox typed, PlayerPicker), stored light (5.1s)
+  ✓  76 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1149:11 › site design capture P5 (ISSUE-388) › [p5:footy-record] open-list frames (SearchBox typed, PlayerPicker), stored dark (5.2s)
+  -  77 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1157:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] stats-desk compare tray carries two players into /players/compare
+  ✓  78 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1164:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] declared header-search journey: / to /search (tagged, paced, ledgered) (11.2s)
+  ✓  79 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1172:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] /grid-solver anonymous: design body, nav entry, status equals Classic (E5) (13.8s)
+  -  80 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1179:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] consent unanswered: banner placement on /search
+  -  81 [capture-390] › tests/admin-nav/site-design-capture-p5.ts:1186:9 › site design capture P5 (ISSUE-388) › [p5:footy-record] classic tables, NL answer sections and the Grid Solver gate of the P5 instances read for the design comparison
+
+  Slow test file: [capture-390] › tests/admin-nav/site-design-capture-p5.ts (30.6m)
+  Slow test file: [capture-1440] › tests/admin-nav/site-design-capture-p5.ts (14.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  44 skipped
+  37 passed (50.8m)
+EXIT=0
+2026-12-16T07:46:50Z
