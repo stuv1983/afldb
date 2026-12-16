@@ -1,0 +1,1874 @@
+{
+ "build": "sd-p5",
+ "startedAt": "2026-12-16T01:53:15.680Z",
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "routes": [
+  {
+   "name": "p5-players",
+   "path": "/players",
+   "group": "p5",
+   "expect": 200,
+   "scheme": "light",
+   "status": 200,
+   "statusOk": true,
+   "theme": "light",
+   "themeOk": true,
+   "doc": {
+    "sw": 1440,
+    "iw": 1440,
+    "over": false
+   },
+   "regionCount": 1,
+   "regions": [
+    {
+     "i": 0,
+     "label": "Players, career totals",
+     "role": "region",
+     "tabindex": "0",
+     "table": "players",
+     "sw": 866,
+     "cw": 866,
+     "over": false,
+     "range": 0,
+     "overflowX": "auto",
+     "rect": {
+      "l": 272,
+      "t": 389.72,
+      "r": 1140,
+      "b": 2454.72,
+      "w": 868,
+      "h": 2065
+     },
+     "cols": 8,
+     "heads": [
+      "Player↕",
+      "Clubs",
+      "Span↕",
+      "Games↓",
+      "Goals↕",
+      "Finals↕",
+      "Prem↕",
+      "Brownlow↕"
+     ],
+     "rows": 50
+    }
+   ],
+   "tray": {
+    "present": true,
+    "count": "0",
+    "rect": {
+     "l": 1180,
+     "t": 64,
+     "r": 1440,
+     "b": 2584.22,
+     "w": 260,
+     "h": 2520.22
+    },
+    "page": {
+     "x": 1180,
+     "y": 64
+    },
+    "position": "static",
+    "display": "flex",
+    "gridArea": "tray",
+    "text": "Compare trayAdd up to two players to compareNothing added yet",
+    "focusables": [
+     {
+      "tag": "h2",
+      "tabindex": "-1",
+      "text": "Compare tray"
+     }
+    ]
+   },
+   "overflowing": [],
+   "passes": [],
+   "trayOpen": {
+    "status": 200,
+    "tray": {
+     "present": true,
+     "count": "2",
+     "rect": {
+      "l": 1180,
+      "t": 64,
+      "r": 1440,
+      "b": 2584.22,
+      "w": 260,
+      "h": 2520.22
+     },
+     "page": {
+      "x": 1180,
+      "y": 64
+     },
+     "position": "static",
+     "display": "flex",
+     "gridArea": "tray",
+     "text": "Compare trayAdd up to two players to comparePlayer #2604Player #10244Compare these players",
+     "focusables": [
+      {
+       "tag": "h2",
+       "tabindex": "-1",
+       "text": "Compare tray"
+      },
+      {
+       "tag": "a",
+       "tabindex": null,
+       "text": "Compare these players"
+      },
+      {
+       "tag": "button",
+       "tabindex": null,
+       "text": "Clear"
+      }
+     ]
+    },
+    "regions": [
+     {
+      "i": 0,
+      "vs": {
+       "tray": true,
+       "trayRect": {
+        "l": 1180,
+        "t": -226,
+        "r": 1440,
+        "b": 2294.22,
+        "w": 260,
+        "h": 2520.22
+       },
+       "regionRect": {
+        "l": 272,
+        "t": 99.72,
+        "r": 1140,
+        "b": 2164.72,
+        "w": 868,
+        "h": 2065
+       },
+       "overlapW": 0,
+       "overlapH": 2065,
+       "overlapArea": 0,
+       "gapToRegion": 40,
+       "hitGrid": {
+        "points": 25,
+        "tray": 0,
+        "region": 25,
+        "other": 0,
+        "others": {}
+       }
+      }
+     }
+    ],
+    "tab": {
+     "sequence": [
+      {
+       "desc": "a.ds-sd-tray-link",
+       "text": "Compare these players",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "button.ds-sd-tray-clear",
+       "text": "Clear",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "About this data →",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "admin@afldb.com",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "body",
+       "text": "Skip to contentAFLDBBrowseSear",
+       "inTray": false,
+       "isBody": true
+      },
+      {
+       "desc": "a.skip-link",
+       "text": "Skip to content",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-brand",
+       "text": "AFLDB",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-tool",
+       "text": "Search",
+       "inTray": false,
+       "isBody": false
+      }
+     ],
+     "leavesTrayForward": true
+    },
+    "frame": "sd1440__p5-players__light__tray-open.png",
+    "titleClick": {
+     "pageRectBefore": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 2520.22
+     },
+     "pageRectAfter": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 2520.22
+     },
+     "changed": false
+    },
+    "shiftTabFromFirst": {
+     "desc": "a.btn",
+     "text": "Next →",
+     "inTray": false,
+     "isBody": false
+    },
+    "escape": {
+     "before": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "after": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "trayRectUnchanged": true
+    }
+   }
+  },
+  {
+   "name": "p5-players",
+   "path": "/players",
+   "group": "p5",
+   "expect": 200,
+   "scheme": "dark",
+   "status": 200,
+   "statusOk": true,
+   "theme": "dark",
+   "themeOk": true,
+   "doc": {
+    "sw": 1440,
+    "iw": 1440,
+    "over": false
+   },
+   "regionCount": 1,
+   "regions": [
+    {
+     "i": 0,
+     "label": "Players, career totals",
+     "role": "region",
+     "tabindex": "0",
+     "table": "players",
+     "sw": 866,
+     "cw": 866,
+     "over": false,
+     "range": 0,
+     "overflowX": "auto",
+     "rect": {
+      "l": 272,
+      "t": 389.72,
+      "r": 1140,
+      "b": 2454.72,
+      "w": 868,
+      "h": 2065
+     },
+     "cols": 8,
+     "heads": [
+      "Player↕",
+      "Clubs",
+      "Span↕",
+      "Games↓",
+      "Goals↕",
+      "Finals↕",
+      "Prem↕",
+      "Brownlow↕"
+     ],
+     "rows": 50
+    }
+   ],
+   "tray": {
+    "present": true,
+    "count": "0",
+    "rect": {
+     "l": 1180,
+     "t": 64,
+     "r": 1440,
+     "b": 2584.22,
+     "w": 260,
+     "h": 2520.22
+    },
+    "page": {
+     "x": 1180,
+     "y": 64
+    },
+    "position": "static",
+    "display": "flex",
+    "gridArea": "tray",
+    "text": "Compare trayAdd up to two players to compareNothing added yet",
+    "focusables": [
+     {
+      "tag": "h2",
+      "tabindex": "-1",
+      "text": "Compare tray"
+     }
+    ]
+   },
+   "overflowing": [],
+   "passes": [],
+   "trayOpen": {
+    "status": 200,
+    "tray": {
+     "present": true,
+     "count": "2",
+     "rect": {
+      "l": 1180,
+      "t": 64,
+      "r": 1440,
+      "b": 2584.22,
+      "w": 260,
+      "h": 2520.22
+     },
+     "page": {
+      "x": 1180,
+      "y": 64
+     },
+     "position": "static",
+     "display": "flex",
+     "gridArea": "tray",
+     "text": "Compare trayAdd up to two players to comparePlayer #2604Player #10244Compare these players",
+     "focusables": [
+      {
+       "tag": "h2",
+       "tabindex": "-1",
+       "text": "Compare tray"
+      },
+      {
+       "tag": "a",
+       "tabindex": null,
+       "text": "Compare these players"
+      },
+      {
+       "tag": "button",
+       "tabindex": null,
+       "text": "Clear"
+      }
+     ]
+    },
+    "regions": [
+     {
+      "i": 0,
+      "vs": {
+       "tray": true,
+       "trayRect": {
+        "l": 1180,
+        "t": -226,
+        "r": 1440,
+        "b": 2294.22,
+        "w": 260,
+        "h": 2520.22
+       },
+       "regionRect": {
+        "l": 272,
+        "t": 99.72,
+        "r": 1140,
+        "b": 2164.72,
+        "w": 868,
+        "h": 2065
+       },
+       "overlapW": 0,
+       "overlapH": 2065,
+       "overlapArea": 0,
+       "gapToRegion": 40,
+       "hitGrid": {
+        "points": 25,
+        "tray": 0,
+        "region": 25,
+        "other": 0,
+        "others": {}
+       }
+      }
+     }
+    ],
+    "tab": {
+     "sequence": [
+      {
+       "desc": "a.ds-sd-tray-link",
+       "text": "Compare these players",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "button.ds-sd-tray-clear",
+       "text": "Clear",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "About this data →",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "admin@afldb.com",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "body",
+       "text": "Skip to contentAFLDBBrowseSear",
+       "inTray": false,
+       "isBody": true
+      },
+      {
+       "desc": "a.skip-link",
+       "text": "Skip to content",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-brand",
+       "text": "AFLDB",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-tool",
+       "text": "Search",
+       "inTray": false,
+       "isBody": false
+      }
+     ],
+     "leavesTrayForward": true
+    },
+    "frame": "sd1440__p5-players__dark__tray-open.png",
+    "titleClick": {
+     "pageRectBefore": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 2520.22
+     },
+     "pageRectAfter": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 2520.22
+     },
+     "changed": false
+    },
+    "shiftTabFromFirst": {
+     "desc": "a.btn",
+     "text": "Next →",
+     "inTray": false,
+     "isBody": false
+    },
+    "escape": {
+     "before": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "after": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "trayRectUnchanged": true
+    }
+   }
+  },
+  {
+   "name": "p5-match-search",
+   "path": "/match-search",
+   "group": "p5",
+   "expect": 200,
+   "scheme": "light",
+   "status": 200,
+   "statusOk": true,
+   "theme": "light",
+   "themeOk": true,
+   "doc": {
+    "sw": 1440,
+    "iw": 1440,
+    "over": false
+   },
+   "regionCount": 0,
+   "regions": [],
+   "tray": {
+    "present": true,
+    "count": "0",
+    "rect": {
+     "l": 1180,
+     "t": 64,
+     "r": 1440,
+     "b": 1245.75,
+     "w": 260,
+     "h": 1181.75
+    },
+    "page": {
+     "x": 1180,
+     "y": 64
+    },
+    "position": "static",
+    "display": "flex",
+    "gridArea": "tray",
+    "text": "Compare trayAdd up to two players to compareNothing added yet",
+    "focusables": [
+     {
+      "tag": "h2",
+      "tabindex": "-1",
+      "text": "Compare tray"
+     }
+    ]
+   },
+   "overflowing": [],
+   "passes": [],
+   "trayOpen": {
+    "status": 200,
+    "tray": {
+     "present": true,
+     "count": "2",
+     "rect": {
+      "l": 1180,
+      "t": 64,
+      "r": 1440,
+      "b": 1245.75,
+      "w": 260,
+      "h": 1181.75
+     },
+     "page": {
+      "x": 1180,
+      "y": 64
+     },
+     "position": "static",
+     "display": "flex",
+     "gridArea": "tray",
+     "text": "Compare trayAdd up to two players to comparePlayer #2604Player #10244Compare these players",
+     "focusables": [
+      {
+       "tag": "h2",
+       "tabindex": "-1",
+       "text": "Compare tray"
+      },
+      {
+       "tag": "a",
+       "tabindex": null,
+       "text": "Compare these players"
+      },
+      {
+       "tag": "button",
+       "tabindex": null,
+       "text": "Clear"
+      }
+     ]
+    },
+    "regions": [],
+    "tab": {
+     "sequence": [
+      {
+       "desc": "a.ds-sd-tray-link",
+       "text": "Compare these players",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "button.ds-sd-tray-clear",
+       "text": "Clear",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "About this data →",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "admin@afldb.com",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "body",
+       "text": "Skip to contentAFLDBBrowseSear",
+       "inTray": false,
+       "isBody": true
+      },
+      {
+       "desc": "a.skip-link",
+       "text": "Skip to content",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-brand",
+       "text": "AFLDB",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-tool",
+       "text": "Search",
+       "inTray": false,
+       "isBody": false
+      }
+     ],
+     "leavesTrayForward": true
+    },
+    "frame": "sd1440__p5-match-search__light__tray-open.png",
+    "titleClick": {
+     "pageRectBefore": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 1181.75
+     },
+     "pageRectAfter": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 1181.75
+     },
+     "changed": false
+    },
+    "shiftTabFromFirst": {
+     "desc": "a",
+     "text": "Games where a team scored 180+",
+     "inTray": false,
+     "isBody": false
+    },
+    "escape": {
+     "before": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "after": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "trayRectUnchanged": true
+    }
+   }
+  },
+  {
+   "name": "p5-match-search",
+   "path": "/match-search",
+   "group": "p5",
+   "expect": 200,
+   "scheme": "dark",
+   "status": 200,
+   "statusOk": true,
+   "theme": "dark",
+   "themeOk": true,
+   "doc": {
+    "sw": 1440,
+    "iw": 1440,
+    "over": false
+   },
+   "regionCount": 0,
+   "regions": [],
+   "tray": {
+    "present": true,
+    "count": "0",
+    "rect": {
+     "l": 1180,
+     "t": 64,
+     "r": 1440,
+     "b": 1245.75,
+     "w": 260,
+     "h": 1181.75
+    },
+    "page": {
+     "x": 1180,
+     "y": 64
+    },
+    "position": "static",
+    "display": "flex",
+    "gridArea": "tray",
+    "text": "Compare trayAdd up to two players to compareNothing added yet",
+    "focusables": [
+     {
+      "tag": "h2",
+      "tabindex": "-1",
+      "text": "Compare tray"
+     }
+    ]
+   },
+   "overflowing": [],
+   "passes": [],
+   "trayOpen": {
+    "status": 200,
+    "tray": {
+     "present": true,
+     "count": "2",
+     "rect": {
+      "l": 1180,
+      "t": 64,
+      "r": 1440,
+      "b": 1245.75,
+      "w": 260,
+      "h": 1181.75
+     },
+     "page": {
+      "x": 1180,
+      "y": 64
+     },
+     "position": "static",
+     "display": "flex",
+     "gridArea": "tray",
+     "text": "Compare trayAdd up to two players to comparePlayer #2604Player #10244Compare these players",
+     "focusables": [
+      {
+       "tag": "h2",
+       "tabindex": "-1",
+       "text": "Compare tray"
+      },
+      {
+       "tag": "a",
+       "tabindex": null,
+       "text": "Compare these players"
+      },
+      {
+       "tag": "button",
+       "tabindex": null,
+       "text": "Clear"
+      }
+     ]
+    },
+    "regions": [],
+    "tab": {
+     "sequence": [
+      {
+       "desc": "a.ds-sd-tray-link",
+       "text": "Compare these players",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "button.ds-sd-tray-clear",
+       "text": "Clear",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "About this data →",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "admin@afldb.com",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "body",
+       "text": "Skip to contentAFLDBBrowseSear",
+       "inTray": false,
+       "isBody": true
+      },
+      {
+       "desc": "a.skip-link",
+       "text": "Skip to content",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-brand",
+       "text": "AFLDB",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-tool",
+       "text": "Search",
+       "inTray": false,
+       "isBody": false
+      }
+     ],
+     "leavesTrayForward": true
+    },
+    "frame": "sd1440__p5-match-search__dark__tray-open.png",
+    "titleClick": {
+     "pageRectBefore": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 1181.75
+     },
+     "pageRectAfter": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 1181.75
+     },
+     "changed": false
+    },
+    "shiftTabFromFirst": {
+     "desc": "a",
+     "text": "Games where a team scored 180+",
+     "inTray": false,
+     "isBody": false
+    },
+    "escape": {
+     "before": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "after": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "trayRectUnchanged": true
+    }
+   }
+  },
+  {
+   "name": "p5-players-smith",
+   "path": "/players?name=smith",
+   "group": "p5",
+   "expect": 200,
+   "scheme": "light",
+   "status": 200,
+   "statusOk": true,
+   "theme": "light",
+   "themeOk": true,
+   "doc": {
+    "sw": 1440,
+    "iw": 1440,
+    "over": false
+   },
+   "regionCount": 1,
+   "regions": [
+    {
+     "i": 0,
+     "label": "Players, career totals",
+     "role": "region",
+     "tabindex": "0",
+     "table": "players",
+     "sw": 866,
+     "cw": 866,
+     "over": false,
+     "range": 0,
+     "overflowX": "auto",
+     "rect": {
+      "l": 272,
+      "t": 1082.81,
+      "r": 1140,
+      "b": 2979.81,
+      "w": 868,
+      "h": 1897
+     },
+     "cols": 8,
+     "heads": [
+      "Player↕",
+      "Clubs",
+      "Span↕",
+      "Games↓",
+      "Goals↕",
+      "Finals↕",
+      "Prem↕",
+      "Brownlow↕"
+     ],
+     "rows": 50
+    }
+   ],
+   "tray": {
+    "present": true,
+    "count": "0",
+    "rect": {
+     "l": 1180,
+     "t": 64,
+     "r": 1440,
+     "b": 3109.31,
+     "w": 260,
+     "h": 3045.31
+    },
+    "page": {
+     "x": 1180,
+     "y": 64
+    },
+    "position": "static",
+    "display": "flex",
+    "gridArea": "tray",
+    "text": "Compare trayAdd up to two players to compareNothing added yet",
+    "focusables": [
+     {
+      "tag": "h2",
+      "tabindex": "-1",
+      "text": "Compare tray"
+     }
+    ]
+   },
+   "overflowing": [],
+   "passes": [],
+   "trayOpen": {
+    "status": 200,
+    "tray": {
+     "present": true,
+     "count": "2",
+     "rect": {
+      "l": 1180,
+      "t": 64,
+      "r": 1440,
+      "b": 3109.31,
+      "w": 260,
+      "h": 3045.31
+     },
+     "page": {
+      "x": 1180,
+      "y": 64
+     },
+     "position": "static",
+     "display": "flex",
+     "gridArea": "tray",
+     "text": "Compare trayAdd up to two players to comparePlayer #2604Player #10244Compare these players",
+     "focusables": [
+      {
+       "tag": "h2",
+       "tabindex": "-1",
+       "text": "Compare tray"
+      },
+      {
+       "tag": "a",
+       "tabindex": null,
+       "text": "Compare these players"
+      },
+      {
+       "tag": "button",
+       "tabindex": null,
+       "text": "Clear"
+      }
+     ]
+    },
+    "regions": [
+     {
+      "i": 0,
+      "vs": {
+       "tray": true,
+       "trayRect": {
+        "l": 1180,
+        "t": -919,
+        "r": 1440,
+        "b": 2126.31,
+        "w": 260,
+        "h": 3045.31
+       },
+       "regionRect": {
+        "l": 272,
+        "t": 99.81,
+        "r": 1140,
+        "b": 1996.81,
+        "w": 868,
+        "h": 1897
+       },
+       "overlapW": 0,
+       "overlapH": 1897,
+       "overlapArea": 0,
+       "gapToRegion": 40,
+       "hitGrid": {
+        "points": 25,
+        "tray": 0,
+        "region": 25,
+        "other": 0,
+        "others": {}
+       }
+      }
+     }
+    ],
+    "tab": {
+     "sequence": [
+      {
+       "desc": "a.ds-sd-tray-link",
+       "text": "Compare these players",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "button.ds-sd-tray-clear",
+       "text": "Clear",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "About this data →",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "admin@afldb.com",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "body",
+       "text": "Skip to contentAFLDBBrowseSear",
+       "inTray": false,
+       "isBody": true
+      },
+      {
+       "desc": "a.skip-link",
+       "text": "Skip to content",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-brand",
+       "text": "AFLDB",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-tool",
+       "text": "Search",
+       "inTray": false,
+       "isBody": false
+      }
+     ],
+     "leavesTrayForward": true
+    },
+    "frame": "sd1440__p5-players-smith__light__tray-open.png",
+    "titleClick": {
+     "pageRectBefore": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 3045.31
+     },
+     "pageRectAfter": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 3045.31
+     },
+     "changed": false
+    },
+    "shiftTabFromFirst": {
+     "desc": "a.btn",
+     "text": "Next →",
+     "inTray": false,
+     "isBody": false
+    },
+    "escape": {
+     "before": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "after": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "trayRectUnchanged": true
+    }
+   }
+  },
+  {
+   "name": "p5-players-smith",
+   "path": "/players?name=smith",
+   "group": "p5",
+   "expect": 200,
+   "scheme": "dark",
+   "status": 200,
+   "statusOk": true,
+   "theme": "dark",
+   "themeOk": true,
+   "doc": {
+    "sw": 1440,
+    "iw": 1440,
+    "over": false
+   },
+   "regionCount": 1,
+   "regions": [
+    {
+     "i": 0,
+     "label": "Players, career totals",
+     "role": "region",
+     "tabindex": "0",
+     "table": "players",
+     "sw": 866,
+     "cw": 866,
+     "over": false,
+     "range": 0,
+     "overflowX": "auto",
+     "rect": {
+      "l": 272,
+      "t": 1082.81,
+      "r": 1140,
+      "b": 2979.81,
+      "w": 868,
+      "h": 1897
+     },
+     "cols": 8,
+     "heads": [
+      "Player↕",
+      "Clubs",
+      "Span↕",
+      "Games↓",
+      "Goals↕",
+      "Finals↕",
+      "Prem↕",
+      "Brownlow↕"
+     ],
+     "rows": 50
+    }
+   ],
+   "tray": {
+    "present": true,
+    "count": "0",
+    "rect": {
+     "l": 1180,
+     "t": 64,
+     "r": 1440,
+     "b": 3109.31,
+     "w": 260,
+     "h": 3045.31
+    },
+    "page": {
+     "x": 1180,
+     "y": 64
+    },
+    "position": "static",
+    "display": "flex",
+    "gridArea": "tray",
+    "text": "Compare trayAdd up to two players to compareNothing added yet",
+    "focusables": [
+     {
+      "tag": "h2",
+      "tabindex": "-1",
+      "text": "Compare tray"
+     }
+    ]
+   },
+   "overflowing": [],
+   "passes": [],
+   "trayOpen": {
+    "status": 200,
+    "tray": {
+     "present": true,
+     "count": "2",
+     "rect": {
+      "l": 1180,
+      "t": 64,
+      "r": 1440,
+      "b": 3109.31,
+      "w": 260,
+      "h": 3045.31
+     },
+     "page": {
+      "x": 1180,
+      "y": 64
+     },
+     "position": "static",
+     "display": "flex",
+     "gridArea": "tray",
+     "text": "Compare trayAdd up to two players to comparePlayer #2604Player #10244Compare these players",
+     "focusables": [
+      {
+       "tag": "h2",
+       "tabindex": "-1",
+       "text": "Compare tray"
+      },
+      {
+       "tag": "a",
+       "tabindex": null,
+       "text": "Compare these players"
+      },
+      {
+       "tag": "button",
+       "tabindex": null,
+       "text": "Clear"
+      }
+     ]
+    },
+    "regions": [
+     {
+      "i": 0,
+      "vs": {
+       "tray": true,
+       "trayRect": {
+        "l": 1180,
+        "t": -919,
+        "r": 1440,
+        "b": 2126.31,
+        "w": 260,
+        "h": 3045.31
+       },
+       "regionRect": {
+        "l": 272,
+        "t": 99.81,
+        "r": 1140,
+        "b": 1996.81,
+        "w": 868,
+        "h": 1897
+       },
+       "overlapW": 0,
+       "overlapH": 1897,
+       "overlapArea": 0,
+       "gapToRegion": 40,
+       "hitGrid": {
+        "points": 25,
+        "tray": 0,
+        "region": 25,
+        "other": 0,
+        "others": {}
+       }
+      }
+     }
+    ],
+    "tab": {
+     "sequence": [
+      {
+       "desc": "a.ds-sd-tray-link",
+       "text": "Compare these players",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "button.ds-sd-tray-clear",
+       "text": "Clear",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "About this data →",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "admin@afldb.com",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "body",
+       "text": "Skip to contentAFLDBBrowseSear",
+       "inTray": false,
+       "isBody": true
+      },
+      {
+       "desc": "a.skip-link",
+       "text": "Skip to content",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-brand",
+       "text": "AFLDB",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-tool",
+       "text": "Search",
+       "inTray": false,
+       "isBody": false
+      }
+     ],
+     "leavesTrayForward": true
+    },
+    "frame": "sd1440__p5-players-smith__dark__tray-open.png",
+    "titleClick": {
+     "pageRectBefore": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 3045.31
+     },
+     "pageRectAfter": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 3045.31
+     },
+     "changed": false
+    },
+    "shiftTabFromFirst": {
+     "desc": "a.btn",
+     "text": "Next →",
+     "inTray": false,
+     "isBody": false
+    },
+    "escape": {
+     "before": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "after": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "trayRectUnchanged": true
+    }
+   }
+  },
+  {
+   "name": "p5-ms-results",
+   "path": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+   "group": "p5",
+   "expect": 200,
+   "scheme": "light",
+   "status": 200,
+   "statusOk": true,
+   "theme": "light",
+   "themeOk": true,
+   "doc": {
+    "sw": 1440,
+    "iw": 1440,
+    "over": false
+   },
+   "regionCount": 1,
+   "regions": [
+    {
+     "i": 0,
+     "label": "Match search results",
+     "role": "region",
+     "tabindex": "0",
+     "table": "results",
+     "sw": 866,
+     "cw": 866,
+     "over": false,
+     "range": 0,
+     "overflowX": "auto",
+     "rect": {
+      "l": 272,
+      "t": 1089.75,
+      "r": 1140,
+      "b": 3973.75,
+      "w": 868,
+      "h": 2884
+     },
+     "cols": 8,
+     "heads": [
+      "Date",
+      "Season",
+      "Round",
+      "Home",
+      "Score",
+      "Away",
+      "Margin",
+      "Venue"
+     ],
+     "rows": 50
+    }
+   ],
+   "tray": {
+    "present": true,
+    "count": "0",
+    "rect": {
+     "l": 1180,
+     "t": 64,
+     "r": 1440,
+     "b": 4075.75,
+     "w": 260,
+     "h": 4011.75
+    },
+    "page": {
+     "x": 1180,
+     "y": 64
+    },
+    "position": "static",
+    "display": "flex",
+    "gridArea": "tray",
+    "text": "Compare trayAdd up to two players to compareNothing added yet",
+    "focusables": [
+     {
+      "tag": "h2",
+      "tabindex": "-1",
+      "text": "Compare tray"
+     }
+    ]
+   },
+   "overflowing": [],
+   "passes": [],
+   "trayOpen": {
+    "status": 200,
+    "tray": {
+     "present": true,
+     "count": "2",
+     "rect": {
+      "l": 1180,
+      "t": 64,
+      "r": 1440,
+      "b": 4075.75,
+      "w": 260,
+      "h": 4011.75
+     },
+     "page": {
+      "x": 1180,
+      "y": 64
+     },
+     "position": "static",
+     "display": "flex",
+     "gridArea": "tray",
+     "text": "Compare trayAdd up to two players to comparePlayer #2604Player #10244Compare these players",
+     "focusables": [
+      {
+       "tag": "h2",
+       "tabindex": "-1",
+       "text": "Compare tray"
+      },
+      {
+       "tag": "a",
+       "tabindex": null,
+       "text": "Compare these players"
+      },
+      {
+       "tag": "button",
+       "tabindex": null,
+       "text": "Clear"
+      }
+     ]
+    },
+    "regions": [
+     {
+      "i": 0,
+      "vs": {
+       "tray": true,
+       "trayRect": {
+        "l": 1180,
+        "t": -926,
+        "r": 1440,
+        "b": 3085.75,
+        "w": 260,
+        "h": 4011.75
+       },
+       "regionRect": {
+        "l": 272,
+        "t": 99.75,
+        "r": 1140,
+        "b": 2983.75,
+        "w": 868,
+        "h": 2884
+       },
+       "overlapW": 0,
+       "overlapH": 2884,
+       "overlapArea": 0,
+       "gapToRegion": 40,
+       "hitGrid": {
+        "points": 25,
+        "tray": 0,
+        "region": 25,
+        "other": 0,
+        "others": {}
+       }
+      }
+     }
+    ],
+    "tab": {
+     "sequence": [
+      {
+       "desc": "a.ds-sd-tray-link",
+       "text": "Compare these players",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "button.ds-sd-tray-clear",
+       "text": "Clear",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "About this data →",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "admin@afldb.com",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "body",
+       "text": "Skip to contentAFLDBBrowseSear",
+       "inTray": false,
+       "isBody": true
+      },
+      {
+       "desc": "a.skip-link",
+       "text": "Skip to content",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-brand",
+       "text": "AFLDB",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-tool",
+       "text": "Search",
+       "inTray": false,
+       "isBody": false
+      }
+     ],
+     "leavesTrayForward": true
+    },
+    "frame": "sd1440__p5-ms-results__light__tray-open.png",
+    "titleClick": {
+     "pageRectBefore": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 4011.75
+     },
+     "pageRectAfter": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 4011.75
+     },
+     "changed": false
+    },
+    "shiftTabFromFirst": {
+     "desc": "a.btn",
+     "text": "Next →",
+     "inTray": false,
+     "isBody": false
+    },
+    "escape": {
+     "before": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "after": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "trayRectUnchanged": true
+    }
+   }
+  },
+  {
+   "name": "p5-ms-results",
+   "path": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+   "group": "p5",
+   "expect": 200,
+   "scheme": "dark",
+   "status": 200,
+   "statusOk": true,
+   "theme": "dark",
+   "themeOk": true,
+   "doc": {
+    "sw": 1440,
+    "iw": 1440,
+    "over": false
+   },
+   "regionCount": 1,
+   "regions": [
+    {
+     "i": 0,
+     "label": "Match search results",
+     "role": "region",
+     "tabindex": "0",
+     "table": "results",
+     "sw": 866,
+     "cw": 866,
+     "over": false,
+     "range": 0,
+     "overflowX": "auto",
+     "rect": {
+      "l": 272,
+      "t": 1089.75,
+      "r": 1140,
+      "b": 3973.75,
+      "w": 868,
+      "h": 2884
+     },
+     "cols": 8,
+     "heads": [
+      "Date",
+      "Season",
+      "Round",
+      "Home",
+      "Score",
+      "Away",
+      "Margin",
+      "Venue"
+     ],
+     "rows": 50
+    }
+   ],
+   "tray": {
+    "present": true,
+    "count": "0",
+    "rect": {
+     "l": 1180,
+     "t": 64,
+     "r": 1440,
+     "b": 4075.75,
+     "w": 260,
+     "h": 4011.75
+    },
+    "page": {
+     "x": 1180,
+     "y": 64
+    },
+    "position": "static",
+    "display": "flex",
+    "gridArea": "tray",
+    "text": "Compare trayAdd up to two players to compareNothing added yet",
+    "focusables": [
+     {
+      "tag": "h2",
+      "tabindex": "-1",
+      "text": "Compare tray"
+     }
+    ]
+   },
+   "overflowing": [],
+   "passes": [],
+   "trayOpen": {
+    "status": 200,
+    "tray": {
+     "present": true,
+     "count": "2",
+     "rect": {
+      "l": 1180,
+      "t": 64,
+      "r": 1440,
+      "b": 4075.75,
+      "w": 260,
+      "h": 4011.75
+     },
+     "page": {
+      "x": 1180,
+      "y": 64
+     },
+     "position": "static",
+     "display": "flex",
+     "gridArea": "tray",
+     "text": "Compare trayAdd up to two players to comparePlayer #2604Player #10244Compare these players",
+     "focusables": [
+      {
+       "tag": "h2",
+       "tabindex": "-1",
+       "text": "Compare tray"
+      },
+      {
+       "tag": "a",
+       "tabindex": null,
+       "text": "Compare these players"
+      },
+      {
+       "tag": "button",
+       "tabindex": null,
+       "text": "Clear"
+      }
+     ]
+    },
+    "regions": [
+     {
+      "i": 0,
+      "vs": {
+       "tray": true,
+       "trayRect": {
+        "l": 1180,
+        "t": -926,
+        "r": 1440,
+        "b": 3085.75,
+        "w": 260,
+        "h": 4011.75
+       },
+       "regionRect": {
+        "l": 272,
+        "t": 99.75,
+        "r": 1140,
+        "b": 2983.75,
+        "w": 868,
+        "h": 2884
+       },
+       "overlapW": 0,
+       "overlapH": 2884,
+       "overlapArea": 0,
+       "gapToRegion": 40,
+       "hitGrid": {
+        "points": 25,
+        "tray": 0,
+        "region": 25,
+        "other": 0,
+        "others": {}
+       }
+      }
+     }
+    ],
+    "tab": {
+     "sequence": [
+      {
+       "desc": "a.ds-sd-tray-link",
+       "text": "Compare these players",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "button.ds-sd-tray-clear",
+       "text": "Clear",
+       "inTray": true,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "About this data →",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a",
+       "text": "admin@afldb.com",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "body",
+       "text": "Skip to contentAFLDBBrowseSear",
+       "inTray": false,
+       "isBody": true
+      },
+      {
+       "desc": "a.skip-link",
+       "text": "Skip to content",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-brand",
+       "text": "AFLDB",
+       "inTray": false,
+       "isBody": false
+      },
+      {
+       "desc": "a.ds-sd-tool",
+       "text": "Search",
+       "inTray": false,
+       "isBody": false
+      }
+     ],
+     "leavesTrayForward": true
+    },
+    "frame": "sd1440__p5-ms-results__dark__tray-open.png",
+    "titleClick": {
+     "pageRectBefore": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 4011.75
+     },
+     "pageRectAfter": {
+      "x": 1180,
+      "y": 64,
+      "w": 260,
+      "h": 4011.75
+     },
+     "changed": false
+    },
+    "shiftTabFromFirst": {
+     "desc": "a.btn",
+     "text": "Next →",
+     "inTray": false,
+     "isBody": false
+    },
+    "escape": {
+     "before": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "after": {
+      "desc": "a.ds-sd-tray-link",
+      "text": "Compare these players",
+      "inTray": true,
+      "isBody": false
+     },
+     "trayRectUnchanged": true
+    }
+   }
+  }
+ ],
+ "skipped": [
+  {
+   "name": "aflw-players-past-end",
+   "path": "/aflw/players?page=21",
+   "expect": 307,
+   "why": "redirect instance (noCapture)"
+  },
+  {
+   "name": "aflw-player-past-end",
+   "path": "/aflw/players/Alexandra_Anderson?page=6",
+   "expect": 307,
+   "why": "redirect instance (noCapture)"
+  },
+  {
+   "name": "aflw-ms-past-end",
+   "path": "/aflw/match-search?match_type=grand_final&page=2",
+   "expect": 307,
+   "why": "redirect instance (noCapture)"
+  }
+ ],
+ "notes": [],
+ "finishedAt": "2026-12-16T01:54:02.212Z",
+ "telemetry": {
+  "cls": "loopback",
+  "port": "3894",
+  "build": "sd-p5",
+  "tool": "s6x-sd1440",
+  "passId": "s6x-sd1440p5",
+  "planned": 0,
+  "refused": [],
+  "aborts": [],
+  "blocked": [],
+  "beacons": 0,
+  "logging": 0,
+  "autocomplete": 0,
+  "rscPrefetch": 0
+ },
+ "images": 8
+}

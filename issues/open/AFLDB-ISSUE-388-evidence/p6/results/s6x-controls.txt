@@ -1,0 +1,39 @@
+2026-12-16T01:23:42Z START ctl
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3893 0.0.0.0:* users:(("next-server (v1",pid=3312399,fd=21))
+source sha256 7a306c8b2cbc29bd3b5b42badcc6788a536d428224db2804a364830fc2666112
+control sha256 3c4aa15943947193dd73fc77de373c36d21ed2a93a536759d1509426f5d8a61f
+inserted line: if (process.env.S6X_CHURN === '1') await ctx.addInitScript(() => { const ZW = String.fromCharCode(0x200b); let flip = 0; setInterval(() => { flip ^= 1; document.querySelectorAll('input[placeholder]').forEach((e) => { const cur = (e.getAttribute('placeholder') || '').split(ZW).join(''); e.setAttribute('placeholder', cur + (flip ? ZW : ZW + ZW)); }); }, 15); }); // S6X CONTROL ONLY
+written /mnt/ssd/afldb-i388-p6-kit/s6x/ph-probe-ctl.cjs
+== baseline (unmodified ph-probe, same narrowed matrix, no control)
+served footy-record /aflw 390 light fields=2 min=header:37.89/PASS page:73/PASS/completed:PASS(172) over=false
+served footy-record /aflw 390 dark fields=2 min=header:37.89/PASS page:73/PASS/completed:PASS(172) over=false
+served footy-record /aflw 834 light fields=2 min=header:51.52/PASS page:229.48/PASS/completed:PASS(355.48) over=false
+served footy-record /aflw 834 dark fields=2 min=header:51.52/PASS page:229.48/PASS/completed:PASS(355.48) over=false
+ph-probe served fr-ctl-baseline done: 4 items, 10 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0 completedFail=0
+CTL-BASELINE-EXIT=0
+== control (i): attribute churn (never-completing placeholder), --tw-timeout 4000
+served footy-record /aflw 390 light fields=2 min=header:37.89/PASS page:73/PASS/completed:FAIL(undefined) over=false FRAME-FAIL=typewriter-not-complete
+served footy-record /aflw 390 dark fields=2 min=header:37.89/PASS page:73/PASS/completed:FAIL(undefined) over=false FRAME-FAIL=typewriter-not-complete
+served footy-record /aflw 834 light fields=2 min=header:51.52/PASS page:229.48/PASS/completed:FAIL(undefined) over=false FRAME-FAIL=typewriter-not-complete
+served footy-record /aflw 834 dark fields=2 min=header:51.52/PASS page:229.48/PASS/completed:FAIL(undefined) over=false FRAME-FAIL=typewriter-not-complete
+ph-probe served fr-ctl-timeout done: 4 items, 4 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=4 completedFail=8
+NOTE frame before__footy-record___aflw__390__light: no frame (typewriter-not-complete)
+NOTE frame before__footy-record___aflw__390__dark: no frame (typewriter-not-complete)
+NOTE frame before__footy-record___aflw__834__light: no frame (typewriter-not-complete)
+NOTE frame before__footy-record___aflw__834__dark: no frame (typewriter-not-complete)
+COMPLETED-STRING FAIL 8
+CTL-TIMEOUT-EXIT=4
+== control (ii): injected narrow field (96 px)
+served footy-record /aflw 390 light fields=2 min=header:-144/FAIL page:-201/FAIL/completed:FAIL(-102) over=false
+served footy-record /aflw 390 dark fields=2 min=header:-144/FAIL page:-201/FAIL/completed:FAIL(-102) over=false
+served footy-record /aflw 834 light fields=2 min=header:-156/FAIL page:-274/FAIL/completed:FAIL(-148) over=false
+served footy-record /aflw 834 dark fields=2 min=header:-156/FAIL page:-274/FAIL/completed:FAIL(-148) over=false
+ph-probe served fr-ctl-narrow done: 4 items, 10 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0 completedFail=4
+COMPLETED-STRING FAIL 4
+CTL-NARROW-EXIT=4
+stopped group 3312399 (/mnt/ssd/afldb-i388-p6-fr-20261215T2205Z/repo/.next/standalone)
+listener after: 
+2026-12-16T01:25:26Z END ctl

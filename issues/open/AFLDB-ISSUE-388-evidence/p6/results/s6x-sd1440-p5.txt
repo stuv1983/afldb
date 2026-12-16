@@ -1,0 +1,18 @@
+2026-12-16T01:53:12Z START sd1440p5
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3894 0.0.0.0:* users:(("next-server (v1",pid=3351922,fd=21))
+sd1440 p5-players light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 p5-players dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 p5-match-search light status=200 theme=light regions=0 overflow=[] fit=[] tray=true
+sd1440 p5-match-search dark status=200 theme=dark regions=0 overflow=[] fit=[] tray=true
+sd1440 p5-players-smith light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 p5-players-smith dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 p5-ms-results light status=200 theme=light regions=1 overflow=[] fit=[0:866/866] tray=true
+sd1440 p5-ms-results dark status=200 theme=dark regions=1 overflow=[] fit=[0:866/866] tray=true
+s6x-sd1440 sd-p5 done: 8 route-scheme items, 8 images, logging=0 autocomplete=0 rscPrefetch=0 beacons=0 blocked=0 refused=0
+SD1440P5-EXIT=0
+stopped group 3351922 (/mnt/ssd/afldb-i388-p6-sd-20261215T1835Z/repo/.next/standalone)
+listener after: 
+2026-12-16T01:54:06Z END sd1440p5 rc=0
