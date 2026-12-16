@@ -1821,7 +1821,20 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
         expect(x.media, `${design}: P6 cancel rule has no media query`).toBeNull();
         expect(x.decls, `${design}: P6 cancel rule is display none only`).toEqual({ display: 'none' });
       }
-      const p5Rules = rules.filter((x) => !p6Rules.includes(x));
+      // ISSUE-388 P6 remediation (owner, 17 Dec 2026: F-S7-01, F-S7-02): exactly these fields, on these pages, same one declaration.
+      const remedyFields: Record<string, string[]> = {
+        'footy-record': ['[data-ds-page="draft-year"] input#origin', '[data-ds-page="home"] .ds-fr-home-search-row input[type="search"]'],
+        'stats-desk': ['[data-ds-page="draft-year"] input#origin', '[data-ds-page="home"] .ds-home-search input[type="search"]'],
+        'club-archive': ['[data-ds-page="draft-year"] input#origin'],
+      };
+      const remedyRules = rules.filter((x) => x.selectors.some((s) => /\[data-ds-page="(?:draft-year|home)"\]/.test(s)));
+      expect(remedyRules.flatMap((x) => x.selectors), `${design}: the remediation cancel rules`)
+        .toEqual(remedyFields[design].map((field) => `${sdPrefix(design)} .ds-page${field}${CANCEL}`));
+      for (const x of remedyRules) {
+        expect(x.media, `${design}: remediation cancel rule has no media query`).toBeNull();
+        expect(x.decls, `${design}: remediation cancel rule is display none only`).toEqual({ display: 'none' });
+      }
+      const p5Rules = rules.filter((x) => !p6Rules.includes(x) && !remedyRules.includes(x));
       expect(p5Rules.length, `${design}: rules naming the cancel button`).toBe(1);
       const [r] = p5Rules;
       expect(r.selectors, `${design}: one selector, the affected field, empty state only`).toEqual([`${spec.field}${CANCEL}`]);
@@ -2754,6 +2767,9 @@ const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
   'src/app/privacy/page.tsx',
 ];
 
+/** The only design module that may call `useSearchParams` (AFLDB-ISSUE-398). */
+const HEADER_SCOPE_FILE = 'src/components/site-design/header-search-scope.tsx';
+
 const p2Strip = (text: string): string => text
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1');
@@ -2961,9 +2977,12 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
         expect(files, `${design} ${route}`).toContain(`src/components/site-design/${design}/pages/${route}.tsx`);
       }
     }
+    // One exemption (AFLDB-ISSUE-398, R23-388-01): the header search reads the query string on `/search` only; its own tests bound it.
+    expect(files).toContain(HEADER_SCOPE_FILE);
     for (const rel of files) {
       const src = p2Strip(sdRead(rel));
       for (const token of ['cookies(', 'headers(', 'draftMode(', 'useSearchParams(', 'searchParams']) {
+        if (rel === HEADER_SCOPE_FILE && token === 'useSearchParams(') continue;
         expect(src.includes(token), `${rel} contains ${token}`).toBe(false);
       }
     }
@@ -3417,5 +3436,118 @@ describe('P6 stylesheet scoping (R22-388-12)', () => {
     expect(split.seen).toBe(true);
     expect(split.before.some((selector) => P6_ID_ATTRIBUTE.test(selector))).toBe(true);
     expect(split.after).toHaveLength(1);
+  });
+});
+
+// ---- Header search scope (AFLDB-ISSUE-398; execution plan 16.2, R23-388-01 to -03) ----
+import { PathnameContext, SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime';
+
+import { ClubArchiveHeader } from '@/components/site-design/club-archive/Header';
+import { FootyRecordHeader } from '@/components/site-design/footy-record/FootyRecordHeader';
+import { TopChrome } from '@/components/site-design/stats-desk/TopChrome';
+
+describe('design header search scope (AFLDB-ISSUE-398)', () => {
+  const HEADERS = {
+    'footy-record': () => createElement(FootyRecordHeader, {
+      primary: [{ href: '/clubs', label: 'Clubs' }], barCount: 1, aflw: [{ href: '/aflw/clubs', label: 'Clubs' }], tools: [], puzzleHrefs: [],
+    }),
+    'stats-desk': () => createElement(TopChrome, { tools: [] }),
+    'club-archive': () => createElement(ClubArchiveHeader, { tools: [] }),
+  } as const;
+  type HeaderDesign = keyof typeof HEADERS;
+  const DESIGNS = Object.keys(HEADERS) as HeaderDesign[];
+
+  /** The form markup of commit 220a5859 (before ISSUE-398), rendered by this renderer; generated ids replaced by ID. */
+  const AFL_FORM: Record<HeaderDesign, string> = {
+    'footy-record': '<form class="ds-fr-search" role="search" data-ds-search="true" action="/search" method="get"><label class="ds-fr-search-label" for="ID"><span class="ds-fr-label-long">Search players, clubs, seasons or ask a question</span><span class="ds-fr-label-short">Find a player or ask a question</span></label><div class="ds-fr-search-row"><input id="ID" type="search" autoComplete="off" placeholder="Find a player or ask a question" name="q"/><button type="submit" class="ds-fr-search-go">Search</button></div></form>',
+    'stats-desk': '<form class="ds-sd-search" role="search" data-ds-search="true" action="/search" method="get"><label for="ds-sd-q" class="visually-hidden">Search players, clubs, seasons or ask a question</label><input id="ds-sd-q" type="search" autoComplete="off" placeholder="Search or ask a question" name="q"/><button type="submit" class="ds-sd-search-submit">Search</button></form>',
+    'club-archive': '<form class="ds-ca-search" role="search" aria-label="Site search" data-ds-search="true" action="/search" method="get"><label class="ds-ca-search-label" for="ds-ca-q">Find a club, person or season</label><div class="ds-ca-search-field"><input id="ds-ca-q" class="ds-ca-search-input" type="search" autoComplete="off" placeholder="Find a club, person or season" name="q"/><button type="submit" class="ds-ca-search-submit">Search</button></div></form>',
+  };
+  const AFL_WORDING = /Search players, clubs, seasons or ask a question|Find a player or ask a question|Search or ask a question|Find a club, person or season/;
+  const HIDDEN = '<input type="hidden" name="scope" value="aflw"/>';
+
+  const html = (design: HeaderDesign, pathname: string, query = '') => sdRenderToStaticMarkup(createElement(
+    PathnameContext.Provider, { value: pathname },
+    createElement(SearchParamsContext.Provider, { value: new URLSearchParams(query) as never }, HEADERS[design]()),
+  ));
+  const form = (design: HeaderDesign, pathname: string, query = '') => {
+    const found = html(design, pathname, query).match(/<form[\s\S]*?<\/form>/g) ?? [];
+    expect(found, `${design} ${pathname}: one header search form`).toHaveLength(1);
+    return (found[0] ?? '').replace(/(id|for)="_R_[^"]*"/g, '$1="ID"');
+  };
+  /** Field and wording move together: both, or neither (never AFLW wording over an AFL search). */
+  const scoped = (markup: string): boolean => {
+    const field = markup.includes(HIDDEN);
+    expect(markup.includes('AFLW'), 'AFLW wording and the scope field together').toBe(field);
+    expect(AFL_WORDING.test(markup), 'AFL wording only without the scope field').toBe(!field);
+    expect(markup.split('name="scope"').length - 1).toBe(field ? 1 : 0);
+    return field;
+  };
+
+  it.each(DESIGNS)('%s: the form outside AFLW routes is the one of before ISSUE-398, byte for byte', (design) => {
+    for (const path of ['/', '/players/x', '/clubs', '/aflwomen', '/search']) expect(form(design, path), path).toBe(AFL_FORM[design]);
+    // A scope on any other page is not a search scope.
+    expect(form(design, '/players/x', 'scope=aflw')).toBe(AFL_FORM[design]);
+  });
+
+  it.each(DESIGNS)('%s: every AFLW route submits scope=aflw, and the AFLW nav is there with it', (design) => {
+    for (const path of ['/aflw', '/aflw/players', '/aflw/players/x', '/aflw/matches/1', '/aflw/seasons/2024']) {
+      expect(scoped(form(design, path)), path).toBe(true);
+      expect(html(design, path), path).toContain('href="/aflw/clubs"');
+    }
+    const markup = form(design, '/aflw');
+    expect(markup).toContain('action="/search" method="get"');
+    expect(markup).toContain('name="q"');
+  });
+
+  it.each(DESIGNS)('%s: on /search the scope of the results is kept, by the rule of the page', (design) => {
+    expect(scoped(form(design, '/search', 'q=smith&scope=aflw'))).toBe(true);
+    expect(form(design, '/search', 'q=smith&scope=aflw')).toBe(form(design, '/aflw'));
+    for (const query of ['q=smith', 'q=smith&scope=', 'q=smith&scope=afl', 'q=smith&scope=AFLW']) {
+      expect(form(design, '/search', query), query).toBe(AFL_FORM[design]);
+    }
+  });
+
+  it('the scope module reads the query string once, inside Suspense, and reaches nothing else', () => {
+    const src = p2Strip(sdRead(HEADER_SCOPE_FILE));
+    expect(src.match(/useSearchParams\(/g)).toHaveLength(1);
+    expect(src).toMatch(/<Suspense fallback=\{form\(false\)\}>/);
+    expect([...src.matchAll(/from '([^']+)'/g)].map((m) => m[1]).sort()).toEqual(['next/navigation', 'react']);
+    expect(src).not.toMatch(/fetch\(|@\/db\/|@\/search\//);
+  });
+
+  it('each header mounts it only when the pathname is /search', () => {
+    for (const rel of ['footy-record/FootyRecordHeader.tsx', 'stats-desk/TopChrome.tsx', 'club-archive/Header.tsx']) {
+      const src = p2Strip(sdRead(`src/components/site-design/${rel}`));
+      expect(src.match(/<SearchPageHeaderSearch/g), rel).toHaveLength(1);
+      expect(src, rel).toContain("{pathname === '/search' ? <SearchPageHeaderSearch form={searchForm} /> : searchForm(");
+    }
+  });
+});
+
+describe('P6 remediation of P1-P5 pages (execution plan 16.1, R23-388-04 (3))', () => {
+  const START = /P6 remediation of P1-P5 pages \(AFLDB-ISSUE-388/;
+  const APPROVED: Record<(typeof SD_DESIGNS)[number], string[]> = {
+    'footy-record': ['draft-year', 'home', 'coaches-index', 'coach-compare'],
+    'stats-desk': ['draft-year', 'home'],
+    'club-archive': ['draft-year', 'venue', 'venues-index', 'hall-of-fame'],
+  };
+
+  it.each([...SD_DESIGNS])('%s: the remediation rules name exactly the approved page ids and stand before the P6 pages', (design) => {
+    const css = sdCss(design);
+    const rest = p6SplitRules(css, START);
+    expect(rest.seen).toBe(true);
+    const pages = p6SplitRules(css, P6_BANNERS[design]);
+    const block = rest.after.slice(0, rest.after.length - pages.after.length);
+    expect(block.length).toBeGreaterThan(0);
+    expect(rest.before.length + block.length).toBe(pages.before.length);
+    const ids = new Set<string>();
+    for (const selector of block) {
+      const named = [...selector.matchAll(/\[data-ds-page="([\w-]+)"\]/g)].map((m) => m[1]);
+      expect(named, selector).toHaveLength(1);
+      expect(selector, selector).toContain(`${sdPrefix(design)} .ds-page[data-ds-page="`);
+      ids.add(named[0]);
+    }
+    expect([...ids].sort()).toEqual([...APPROVED[design]].sort());
   });
 });

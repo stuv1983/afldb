@@ -7,8 +7,9 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
 import { archiveNav, type ArchiveNavItem } from '@/components/site-design/club-archive/nav';
+import { SearchPageHeaderSearch } from '@/components/site-design/header-search-scope';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { isCurrentSection, type NavItem } from '@/lib/site-nav-model';
+import { inAflw, isCurrentSection, type NavItem } from '@/lib/site-nav-model';
 
 const PANEL_ID = 'ds-ca-panel-tools';
 const SEARCH_ID = 'ds-ca-q';
@@ -58,6 +59,35 @@ export function ClubArchiveHeader({ tools }: { tools: NavItem[] }) {
     if ((event.target as HTMLElement).closest('a')) setOpenAt(null);
   }
 
+  // Under /aflw the search is the AFLW one (the same `scope=aflw` as Classic's /aflw box), field and wording together (AFLDB-ISSUE-398).
+  const searchForm = (aflw: boolean) => (
+    <form
+      className="ds-ca-search"
+      role="search"
+      aria-label="Site search"
+      action="/search"
+      method="get"
+      data-ds-search
+    >
+      <label className="ds-ca-search-label" htmlFor={SEARCH_ID}>
+        {aflw ? 'Find an AFLW club or player' : 'Find a club, person or season'}
+      </label>
+      <div className="ds-ca-search-field">
+        <input
+          id={SEARCH_ID}
+          className="ds-ca-search-input"
+          type="search"
+          name="q"
+          autoComplete="off"
+          placeholder={aflw ? 'Find an AFLW club or player' : 'Find a club, person or season'}
+        />
+        {/* Visible on narrow screens only (CSS): a native submit, so it works without JavaScript; Enter submits at every width. */}
+        <button type="submit" className="ds-ca-search-submit">Search</button>
+      </div>
+      {aflw && <input type="hidden" name="scope" value="aflw" />}
+    </form>
+  );
+
   return (
     <header className="ds-ca-header" data-ds-header>
       <div className="ds-ca-inner">
@@ -67,28 +97,7 @@ export function ClubArchiveHeader({ tools }: { tools: NavItem[] }) {
             <span className="ds-ca-tagline">The Football Archive</span>
           </Link>
           <div className="ds-ca-actions">
-            <form
-              className="ds-ca-search"
-              role="search"
-              aria-label="Site search"
-              action="/search"
-              method="get"
-              data-ds-search
-            >
-              <label className="ds-ca-search-label" htmlFor={SEARCH_ID}>Find a club, person or season</label>
-              <div className="ds-ca-search-field">
-                <input
-                  id={SEARCH_ID}
-                  className="ds-ca-search-input"
-                  type="search"
-                  name="q"
-                  autoComplete="off"
-                  placeholder="Find a club, person or season"
-                />
-                {/* Visible on narrow screens only (CSS): a native submit, so it works without JavaScript; Enter submits at every width. */}
-                <button type="submit" className="ds-ca-search-submit">Search</button>
-              </div>
-            </form>
+            {pathname === '/search' ? <SearchPageHeaderSearch form={searchForm} /> : searchForm(inAflw(pathname))}
             <ThemeToggle />
             <button
               ref={toggleRef}
