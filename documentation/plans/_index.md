@@ -3,6 +3,8 @@
 
 - fixes/ : subfolder (see fixes/_index.md)
 - implementation/ : subfolder (see implementation/_index.md)
+- REVIEW-issue388-p6-S6x-downgrades.md : Supplementary review S6x for AFLDB-ISSUE-388 phase P6: independent CONFIRM or REVERSE on three severity downgrades, against original frames and fresh measurements
+- REVIEW-issue388-p6-S6a-end-gate.md : End-gate review S6a for AFLDB-ISSUE-388 phase P6: code diff and S4v frames, one pass, verdict and fix plan
 - PLAN-issue388-site-designs-REVIEW.md : Launch plan review of AFLDB-ISSUE-388 admin-selectable site designs
 - PLAN-issue388-site-designs-REVIEW-r3.md : Independent re-review (r3) of the amended AFLDB-ISSUE-388 site designs plan, rev 3
 - PLAN-issue388-site-designs-REVIEW-r2.md : Independent re-review (r2) of the amended AFLDB-ISSUE-388 site designs plan, rev 2
