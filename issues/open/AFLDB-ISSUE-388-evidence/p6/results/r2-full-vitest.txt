@@ -5,3 +5,7 @@ Failing set = the P3/P4 environmental baseline (p4/results/e2-full-vitest.txt): 
 Focused list (plan section 4, 6 files): 2148/2148. Typecheck clean. Lint gate 338/43 (baseline).
 Failing tests by file: after-siren-normalisation 30, b1a-successor-lib 2, brownlow-season-artefact 15, draftguru-acquisition 2, father-son-reconciliation 11, fitzroy-core-import 4, height-reconciliation 10,
 prune-not-found 4, reference-data 2, sibling-reconciliation 12 (coach-reconciliation fails at load).
+
+# Third run, at the final code head 1c01a541 (17 Dec 2026 09:10 AEDT, after the F-R2-01 fix)
+Test files: 113 failed | 207 passed | 2 skipped (322). Tests: 92 failed | 14037 passed | 233 skipped. Errors: 1. Same counts and the same failing files as above.
+Also at 1c01a541: tests/site-design.test.ts 441/441; typecheck clean; lint gate 338 errors in 43 files (the ratchet baseline, PASSED).
