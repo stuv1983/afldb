@@ -535,3 +535,17 @@ Every new frame that is kept as evidence is viewed; then `coverage-manifest.cjs`
 | R5 | Push, PR, one guarded merge, verified backup, Classic DEV deploy, E7, smoke, health, tagged-row deletion, workspace archive and cleanup, rollback readiness (previous release `verify` PASS, no rollback run) | Section 10 gates |
 | R6 | S6c (E8) prepared on the new DEV release without any sign-in | Census read-only: admin 21 disabled |
 | R7 | `p6/OWNER-CHECKPOINT-S7b-<date>.md` with three regenerated packets, every exception on its own row; then stop | Owner |
+
+## 17. Consolidated remediation (17 Dec 2026, owner answers to the S7b checkpoint)
+
+**Authority:** owner prompt of 17 Dec 2026. Approved: all 43 MED findings and the related LOW ones in the named categories (scroll cues, pinned edges, row identity, unreachable columns, link recognition, clipped text,
+overlap, responsive faults), P1 to P6, in the three designs only; DECL-01; the carry-forward of unchanged evidence; ISSUE-402 in its own pull request; one verified Classic DEV deploy. Withheld: readiness of all three
+designs, any live switch, production. One orchestrator (the main session), one independent final review, one final build per design.
+
+| Step | Result |
+|---|---|
+| Root causes | Six groups (G1 scroll cue, G2 links, G3 identity and edge, G4 coaching totals, G5 venue record board, G6 cut text); one block per stylesheet, before the P6 banner. Register: `p6/DISPOSITIONS-20261217.md` |
+| Tool | `p6/tools/region-audit.cjs` measures every scrolling region of a build: cue by scroll position, naming cell in view, readable window, gap between stuck cells, shared pin text, cut text, plain links, page overflow, status |
+| Tests | `tests/site-design.test.ts`: contracts R-1 to R-6 for the block; the P5 contract O-1 still covers the P5 rules |
+| Final review | `afldb-reviewer`, read-only, at `681b015e`: PASS-WITH-MED (no CRIT or HIGH). F-001 (13px type in the totals card) fixed by tighter cells at full size; F-002 (AFLW nickname above the AFL club) fixed on the ISSUE-402 branch; F-003 (gaps in the audit tool) fixed and the audit run again. LOW: hover on pinned cells and `em` sizes fixed; a pin gap between 760 and 761 px at fractional zoom, and forced-colors mode, accepted |
+| Test reconciliation | The 92 failures and 1 error are environmental (80 no psycopg, 6 no `data/sources`, 6 Windows-only, 1 Windows source map), the same at `b5974982`. With an isolated database the same files fail at both heads for lack of seed data; the files that differed between the two long runs give equal results on fresh databases (15 failures at each, none new) |

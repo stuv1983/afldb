@@ -3662,9 +3662,9 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
       expect(value(hit, 'box-shadow'), hit.selectors[0]).toBe(collapsed ? 'inset -1px 0 0 var(--text-faint)' : '1px 0 0 var(--text-faint)');
     }
     // the second pinned column (the home team of a match table, the clock of a scoring table) starts where the first one ends
-    const first = hits.filter((h) => value(h, 'max-width') !== undefined);
+    const first = hits.filter((h) => value(h, 'max-width') !== undefined && !h.selectors[0].endsWith(' caption'));
     const second = sticky.filter((h) => value(h, 'left') !== '0');
-    expect(first.map((h) => h.media)).toEqual([design === 'stats-desk' ? '(max-width: 1199.98px)' : '(max-width: 899.98px)', '(max-width: 899.98px)']);
+    expect(first.map((h) => h.media)).toEqual([design === 'stats-desk' ? '(max-width: 1599.98px)' : '(max-width: 999.98px)', design === 'stats-desk' ? '(max-width: 1599.98px)' : '(max-width: 899.98px)']);
     expect(second.map((h) => h.media)).toEqual(first.map((h) => h.media));
     first.forEach((h, i) => {
       const left = value(second[i], 'left');

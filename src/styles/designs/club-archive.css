@@ -2949,12 +2949,32 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 }
 
 /* The shared tables (`.table-wrap`) on the club, coach and player pages: the record name, or the place in the list, stays in view. */
-.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tr > :first-child {
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tr > :first-child {
   position: sticky;
   left: 0;
   z-index: 1;
   background: var(--bg) padding-box;
   box-shadow: inset -1px 0 0 var(--text-faint);
+}
+
+/* Club comparison: a list that opens with a place or a season is named by the player beside it, and a long record name wraps. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-compare"] .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])):has(tbody tr > td:first-child + td > a) tr > :first-child {
+  position: static;
+  box-shadow: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-compare"] .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])):has(tbody tr > td:first-child + td > a) tr > :nth-child(2) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg) padding-box;
+  box-shadow: inset -1px 0 0 var(--text-faint);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-compare"] .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tbody th[scope="row"] {
+  width: 14rem;
+  min-width: 10rem;
+  white-space: normal;
 }
 
 /* The player leaders of a venue fit their card: the name may wrap, so the count and the caption are never cut. */
@@ -3002,7 +3022,12 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     padding-inline: 0.4rem;
   }
 
-  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tbody th[scope="row"] {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap caption {
+    max-width: calc(100vw - 3.5rem);
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tbody th[scope="row"] {
     min-width: 7rem;
     white-space: normal;
   }
@@ -3011,7 +3036,7 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 
 /* A row of a match list is named by its date and its home team: both stay, narrow, and the rest scrolls under them, at every
    width at which these tables outgrow their column. */
-@media (max-width: 899.98px) {
+@media (max-width: 999.98px) {
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]) tr > * {
     padding-inline: 0.4rem;
   }
@@ -3045,6 +3070,30 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     white-space: normal;
     box-shadow: inset -1px 0 0 var(--text-faint);
     background: var(--bg-raised) padding-box;
+  }
+}
+
+/* Short text tables whose first column repeats or whose rows are only a few cells long: the games behind a count, national honours,
+   captains, a season's chosen team, AFLW players found. On a phone their columns wrap, so every cell is in view and nothing scrolls. */
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search-qualifying-matches"] [data-ds-scroll] .ds-table,
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="season-year"]) .ds-table-scroll .ds-table:not([data-ds-table] .ds-table):has(tbody tr > :nth-child(3):last-child),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] [data-ds-table="aflw-players"] .ds-table {
+    min-width: 100%;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search-qualifying-matches"] [data-ds-scroll] .ds-table :is(thead, tbody) tr > :is(*, :first-child),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="season-year"]) .ds-table-scroll .ds-table:not([data-ds-table] .ds-table):has(tbody tr > :nth-child(3):last-child) :is(thead, tbody) tr > :is(*, :first-child),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] [data-ds-table="aflw-players"] .ds-table :is(thead, tbody) tr > :is(*, :first-child) {
+    width: auto;
+    min-width: 0;
+    padding-inline: 0.4rem;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search-qualifying-matches"] [data-ds-scroll] .ds-table tbody tr > [data-ds-col="score"] {
+    white-space: nowrap;
   }
 }
 
@@ -3119,7 +3168,12 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 
 @media (max-width: 760px) {
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table:has(tbody tr:first-child > :nth-child(2)) tbody tr > :nth-child(2) {
+    width: 9rem;
     min-width: 7rem;
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table:has(tbody tr:first-child > :nth-child(2)) tbody tr > :nth-child(2) .ds-ca-era {
     white-space: normal;
   }
 }

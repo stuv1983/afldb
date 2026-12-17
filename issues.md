@@ -102,6 +102,8 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-400 | AFLW match page prints the literal "null" in labels when a club name is missing | Low | Public pages / AFLW | Open 15 Dec (ISSUE-388 F-S1b-02; latent, no DEV row) | Owner decides the missing-name wording |
 | AFLDB-ISSUE-401 | Saved dark theme not applied on error and route-level/unmatched not-found pages; AFLW navigation lost on error frames | Low | Frontend / layout | Open 15 Dec (ISSUE-388 F-E1e-02/-03) | Investigate the mechanism; owner approval for a fix |
 | AFLDB-ISSUE-402 | AFLW club search finds only the stored club name, so "Adelaide" or "Melbourne" miss their AFLW club | Medium | Public search / AFLW | Fixed on branch `claude/issue-402-aflw-club-aliases` (17 Dec 2026); awaiting merge and DEV check | Merge, then check `/search?scope=aflw` and the AFLW suggestions on DEV |
+| AFLDB-ISSUE-403 | Small reading faults in parts that Classic and the three designs share | Low | Frontend / shared pages | Open 17 Dec (ISSUE-388 P6; five items) | Owner decides which to change; each changes Classic too |
+| AFLDB-ISSUE-404 | Stored Hall of Fame and coach data that reads wrongly on the page | Low | Data questions | Open 17 Dec (ISSUE-388 P6) | Check each against its source; correction needs owner approval |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
 
@@ -57198,6 +57200,7 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
 
 **Open · Low · Frontend / layout (Classic and every design) · opened 15 December 2026 (ISSUE-388 P6 findings F-E1e-02, F-E1e-03; earlier ISSUE-388 P4 V-FR-01 / R10-388-02, accepted there as framework behaviour and not tracked).**
 - **Reproduced (ISSUE-388 P6 E1-early, loopback base `1d819a91` and a Stats Desk stub build, 14 Dec 2026):** with a stored dark theme, (1) the root error boundary renders light (`data-theme` absent on the document); (2) the same on route-level `notFound()` pages and unmatched URLs; the static `/afldb-design-check-404` keeps dark. (3) Under the injected fault, `/aflw/clubs` shows the AFL navigation with "Clubs" current instead of the AFLW navigation. Console on error frames: React error #441 and `[render] page failed <digest>`. Classic and Stats Desk equal on every point. Evidence: `issues/open/AFLDB-ISSUE-388-evidence/p6/results/e1-early-analysis.txt:37-45`, `e1-early-notfound-{base,sd}.json`, `e1-early-fault-pilot-{base,sd}.json`; P4 frames `p4/` (V-FR-01, V-CA-01).
+- **Also (17 Dec 2026, ISSUE-388 P6):** an unmatched AFLW address (`/aflw/zz-not-a-page`) logs React hydration error #418 in Classic and in every design; the page reads correctly.
 - **Mechanism:** not investigated (the error and route-level 404 render paths do not carry the theme and the AFLW navigation context the normal page path does).
 - **Not in ISSUE-388 P6:** the boundary files and the shared layout are out of its scope; no Classic remediation there (owner, 15 Dec 2026).
 - **Next:** investigate on a loopback build; owner approval for a fix.
@@ -57213,3 +57216,20 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
 - **Validation (17 Dec 2026):** `tests/like.test.ts` 21 of 21 (10 new: all 18 codes by every name, both stored-name cases, the required names, variants, ranking, ambiguous, unknown and empty terms, English-name subtitle, nickname source check, no search text in SQL); `npm run typecheck` clean; `npm run lint:gate` passed (ratchet 338, unchanged). The new function logic, run read-only against `afldb_dev` for 64 names (all 18 stored, English and alias names, and partials), found each club first and once, lost no result the old query returned, and gave: "Adelaide" Kuwarna then Yartapuulti; "Melbourne" Narrm then North Melbourne; "Port Adelaide", "Fremantle", "St Kilda", "West Coast" one club each. Not run: the page in a browser, a database integration test (no existing integration test covers the `aflw` schema).
 - **Limits left:** player display-name aliases are not covered ("Ally Anderson" does not find "Alexandra Anderson"; `searchAflwPlayers` is unchanged). The "Name contains" filter on `/aflw/clubs` (`listAflwClubs`) still matches the stored name only. A new AFLW club needs an entry in the alias table (until then it is found by its stored name). "Sydney" now also lists GWS Giants as a partial match ("Greater Western Sydney"), after Sydney. An unscoped search or suggestion can now show an AFLW club for "Adelaide", as it already did for "Carlton".
 - **Next:** merge, check `/search?scope=aflw` for "Adelaide", "Melbourne", "St Kilda" and the AFLW suggestions on DEV, then resolve.
+
+## AFLDB-ISSUE-403 — Small reading faults in parts that Classic and the three designs share
+
+**Open · Low · Frontend / shared pages (Classic included) · opened 17 December 2026 (ISSUE-388 P6 final remediation; owner rule: shared Classic changes stay tracked).**
+- **No message for an empty filter:** `/hall-of-fame` with a filter that finds nobody shows two tables with headings only (F-R3v-x-04).
+- **Grid Solver labels:** two field labels touch their number inputs (F-S7V-S07-3, F-S7V-S13-1).
+- **Compare tray on AFLW pages:** the men's tray shows there, although nothing on those pages can be added to it (F-S4v-gap01-sd-01).
+- **Season in progress:** `/aflw/seasons` reads "No premiership awarded" for a season that is not finished (F-S4v-ca-390-v09-1).
+- **Reduced motion:** the typing animation of the search prompt ignores `prefers-reduced-motion` (S6X-02).
+- **Next:** owner decides which of these to change; each one changes Classic as well.
+
+## AFLDB-ISSUE-404 — Stored Hall of Fame and coach data that reads wrongly on the page
+
+**Open · Low · Data questions (no design fault) · opened 17 December 2026 (ISSUE-388 P6; owner rule: data questions stay tracked, historical data is not changed by design work).**
+- **Hall of Fame:** some careers list their year ranges out of order (Peter Hudson); two inductees show their clubs without a separator (Debbie Lee, Erin Phillips); two careers carry short source notes; Haydn Bunton Sr., John Kennedy Sr. and Graham Farmer are each listed twice, once as an inductee and once as a Legend without a year (F-R3v-x-05, F-R3v-w-03, F-R3v-w-05, F-R3v-z-04).
+- **Coaches:** Jim Adamson, Josh Carr and Josh Fraser show 0 games in a list described as people who have coached a match; four surnames have no apostrophe (OBrien, ODonohue, ONeil, ODonnell) (F-R3v-y-04, F-R3v-y-07).
+- **Next:** check each against its source, then a data correction with owner approval.
