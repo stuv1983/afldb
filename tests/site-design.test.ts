@@ -922,6 +922,19 @@ const SD_CLASSIC_CLASS_ALLOWLIST: Record<string, string> = {
  * Allowlisted Classic classes a selector may name only beneath a given ancestor (F-M1A-01, plan 15.13a R15-388-01): the NL
  * answer table classes are reachable only through the Stats Desk P5 `.ds-p5-nl` wrapper, never from any other rule or design.
  */
+/**
+ * ISSUE-388 P6 consolidated remediation (owner, 17 Dec 2026, second approval): the shared tables, breadcrumb and filter message that a
+ * design page reuses may also be named beneath a design page root, `.ds-page` carrying `data-ds-page`, and nowhere else. `.wide` is
+ * named for the venue leaders only.
+ */
+const SD_PAGE_ROOT_SOURCE = String.raw`\.ds-page(?:\[data-ds-page(?:="[\w-]+")?\]|:is\((?:\[data-ds-page="[\w-]+"\](?:, )?)+\))`;
+const SD_CLASSIC_CLASS_ON_PAGE: Record<string, RegExp> = {
+  'table-wrap': new RegExp(`${SD_PAGE_ROOT_SOURCE} \\.table-wrap(?= |$)`),
+  wide: /\.ds-page\[data-ds-page="venue"\] \.table-wrap td\.wide$/,
+  breadcrumbs: new RegExp(`${SD_PAGE_ROOT_SOURCE} \\.breadcrumbs$`),
+  'filter-errors': new RegExp(`${SD_PAGE_ROOT_SOURCE} \\.filter-errors$`),
+};
+
 const SD_CLASSIC_CLASS_REQUIRES: Record<string, string> = {
   'table-wrap': '.ds-p5-nl .table-wrap',
   wide: '.ds-p5-nl .table-wrap ',
@@ -959,6 +972,7 @@ function sdCheckSelector(raw: string, file: SdFile, inPrefersMedia: boolean): st
   if (/(^|[^\w-])(?:html|body|:root)(?![\w-])/.test(after)) out.push(`html, body or :root inside the scoped part: ${raw}`);
   for (const match of rest.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) {
     const cls = match[1];
+    if (SD_CLASSIC_CLASS_ON_PAGE[cls]?.test(rest)) continue;
     const needs = SD_CLASSIC_CLASS_REQUIRES[cls];
     if (needs !== undefined && !rest.includes(needs)) {
       out.push(`class .${cls} is allowlisted only beneath ${needs.trim()}: ${raw}`);
@@ -997,6 +1011,18 @@ function sdWalkScope(container: Container, file: SdFile, inPrefersMedia: boolean
       }
     }
   });
+}
+
+/** The consolidated remediation block of a design stylesheet (owner, 17 Dec 2026), and the text before and after it. */
+const SD_REMEDIATION_BANNER = 'P6 consolidated remediation, P1 to P6 pages (AFLDB-ISSUE-388';
+function sdRemediationSplit(design: (typeof SD_DESIGNS)[number]): { before: string; block: string; after: string } {
+  const css = sdCss(design);
+  const at = css.indexOf(SD_REMEDIATION_BANNER);
+  if (at < 0 || css.indexOf(SD_REMEDIATION_BANNER, at + 1) >= 0) throw new Error(`${design}: expected one remediation banner`);
+  const start = css.lastIndexOf('/* ====', at);
+  const end = css.indexOf('/* ====', at);
+  if (start < 0 || end < 0) throw new Error(`${design}: the remediation block is not delimited`);
+  return { before: css.slice(0, start), block: css.slice(start, end), after: css.slice(end) };
 }
 
 /** The one checker used for the real files AND the negative fixtures. */
@@ -1096,9 +1122,9 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   // ISSUE-388 P5 visual review fixes FIX-1 to FIX-5 (13 Dec 2026; documentation/plans/PLAN-issue388-site-designs-REVIEW-p5-visual.md section 9,
   // "Regression coverage. Static" items 1 to 5). Same `parseCss` helpers as the two cases above; each case names the finding it guards.
   type SdRuleHit = { selector: string; media: string | null; decls: Record<string, string> };
-  const sdRuleHits = (file: SdFile, keep: (selector: string) => boolean): SdRuleHit[] => {
+  const sdRuleHits = (file: SdFile, keep: (selector: string) => boolean, css: string = sdCss(file)): SdRuleHit[] => {
     const hits: SdRuleHit[] = [];
-    parseCss(sdCss(file)).walkRules((rule) => {
+    parseCss(css).walkRules((rule) => {
       const parent = rule.parent as { type?: string; name?: string; params?: string } | undefined;
       const media = parent?.type === 'atrule' && parent.name === 'media' ? (parent.params ?? null) : null;
       const decls: Record<string, string> = {};
@@ -1255,6 +1281,11 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   // `th:nth-child(1|3)` (the head over the identity column). The wrap rule ends `td:nth-child(6)` and is not a pin.
   // ISSUE-388 P6 F-S4v-sd-360-v03-1: an AFLW team sheet's identity is its second cell (`th scope="row"` after the jumper number), so the
   // P6 team-sheet pin also ends `th[scope="row"]` (body) or `thead tr > :nth-child(2)` (head), inside a scroll region.
+  /** The O-1 rules: the stylesheet without the consolidated remediation block, whose pins have their own contract (below, "R-1" to "R-7"). */
+  const sdO1Hits = (): SdRuleHit[] => {
+    const { before, after } = sdRemediationSplit('stats-desk');
+    return sdRuleHits('stats-desk', () => true, `${before}\n${after}`);
+  };
   const sdO1Pin = (s: string): boolean => s.startsWith(SD_O1_ROOT) && (
     (/:first-child$/.test(s) && s.includes('[data-ds-scroll]'))
     || (/(?:th\[scope="row"\]|thead tr > :nth-child\(2\))$/.test(s) && s.includes('[data-ds-scroll]') && s.includes('[data-ds-table^="team-sheet-"]'))
@@ -1279,7 +1310,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   );
 
   it('O-1 (a): every sticky rule and every pinned-cell rule sits inside @media (max-width: 760px) and nowhere else (P6-only rules may also sit in the 761px-and-wider rung)', () => {
-    const hits = sdRuleHits('stats-desk', () => true);
+    const hits = sdO1Hits();
     const sticky = hits.filter((h) => h.decls.position === 'sticky');
     expect(sticky.length, 'rules declaring position: sticky').toBeGreaterThanOrEqual(2);
     for (const h of sticky) expect(h.media === SD_O1_MEDIA || sdO1P6Wide(h), h.selector).toBe(true);
@@ -1292,7 +1323,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   });
 
   it('O-1 (b): every O-1 selector starts at the Stats Desk root and names only P5 data-ds-page ids, or only P6 ids', () => {
-    const hits = sdRuleHits('stats-desk', () => true).filter((h) => h.decls.position === 'sticky' || sdO1Pin(h.selector));
+    const hits = sdO1Hits().filter((h) => h.decls.position === 'sticky' || sdO1Pin(h.selector));
     expect(hits.length).toBeGreaterThanOrEqual(8);
     for (const h of hits) {
       expect(h.selector.startsWith(SD_O1_ROOT), `${h.selector} starts at <SD> .ds-page`).toBe(true);
@@ -1308,7 +1339,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   });
 
   it('O-1 (c): a pinned cell is position: sticky, left: 0 and carries a z-index', () => {
-    const sticky = sdRuleHits('stats-desk', () => true).filter((h) => h.decls.position === 'sticky');
+    const sticky = sdO1Hits().filter((h) => h.decls.position === 'sticky');
     expect(sticky.length).toBeGreaterThanOrEqual(2);
     for (const h of sticky) {
       expect(h.decls.left, `${h.selector} left`).toBe('0');
@@ -1317,7 +1348,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   });
 
   it('O-1 (d): body cells, the hovered row and the head corner pin on an opaque token background, for the table family and the NL family', () => {
-    const hits = sdRuleHits('stats-desk', () => true);
+    const hits = sdO1Hits();
     const selectors = Array.from(new Set(hits.filter((h) => sdO1Pin(h.selector) && h.decls.background !== undefined).map((h) => h.selector)));
     const opaque = /^var\(--bg(?:-subtle|-raised|-hover)?\)$/;
     for (const [family, inFamily] of [
@@ -1368,7 +1399,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   });
 
   it('O-1 (f): a pinned cell wraps, with an explicit min-width equal to its width, never a max-width, and leaves the window the plan names at 360', () => {
-    const hits = sdRuleHits('stats-desk', () => true);
+    const hits = sdO1Hits();
     const pins = hits.filter((h) => sdO1Pin(h.selector));
     expect(pins.length).toBeGreaterThanOrEqual(8);
     for (const h of pins) expect(h.decls['max-width'], `${h.selector} sets no max-width`).toBeUndefined();
@@ -1407,7 +1438,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   });
 
   it('O-1 (i) (F-S4v-sd-360-v03-1): an AFLW team sheet pins the player cell and its head (never the leading jumper number), in both rungs, and releases the jumper cell', () => {
-    const hits = sdRuleHits('stats-desk', () => true);
+    const hits = sdO1Hits();
     const sheet = `${SD_O1_ROOT}[data-ds-page="aflw-match"] .ds-table-block[data-ds-table^="team-sheet-"]`;
     const body = `${sheet} [data-ds-scroll] .ds-table tbody tr > th[scope="row"]`;
     const hover = `${sheet} [data-ds-scroll] .ds-table tbody tr:hover > th[scope="row"]`;
@@ -1493,7 +1524,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   });
 
   it('O-1 (g): the board column heads wrap with the square floor as their min-width, so a square column is W_s whatever the question', () => {
-    const hits = sdRuleHits('stats-desk', () => true);
+    const hits = sdO1Hits();
     const square = hits.find((h) => h.selector === `${sdPrefix('stats-desk')} td.ds-p5-sq`);
     const heads = hits.filter((h) => h.selector.startsWith(SD_O1_ROOT) && h.selector.includes('[data-ds-table="board"]') && h.selector.endsWith('thead th:not(:first-child)'));
     expect(heads.length, 'one board column-head rule').toBe(1);
@@ -1504,7 +1535,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   });
 
   it('O-1 (g2) (F-M45-002, plan 15.13h): the board squares wrap at 760 px and narrower, so no square note widens a square column past W_s', () => {
-    const hits = sdRuleHits('stats-desk', () => true);
+    const hits = sdO1Hits();
     // `.ds-page .ds-table td { white-space: nowrap }` outranks the base `td.ds-p5-sq` rule, so the wrap must come from an O-1 rule
     // rooted at `.ds-page` that ends `.ds-table td.ds-p5-sq` (a higher specificity), inside the O-1 media query
     const nowrap = hits.find((h) => h.selector === `${sdPrefix('stats-desk')} .ds-page .ds-table td` && h.decls['white-space'] === 'nowrap');
@@ -1517,7 +1548,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
   });
 
   it('O-1 (h) rewritten (Item N, plan 15.13c and 15.13f, R16-388-06 and -08): the NL answer tables pin their one td.wide at any index and the index-matched head (K = 1 and 3), no other :nth-child, no :first-child, overriding Classic\'s min-width: 12rem', () => {
-    const hits = sdRuleHits('stats-desk', () => true);
+    const hits = sdO1Hits();
     // the five NL selectors: sticky body, body background, hover background, head sticky (K = 1, 3), head background (K = 1, 3)
     // = 7 hits over 4 selectors (the sticky rule is one list of three; the body and head backgrounds are separate rules)
     const nl = hits.filter((h) => sdO1Pin(h.selector) && h.selector.includes('.ds-p5-nl .table-wrap'));
@@ -1966,6 +1997,11 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     ['a prefix glued to an identifier', 'stats-desk', `${dp}x .ds-a { color: red; }`, /not a scoped continuation/],
     ['another at-rule (@layer)', 'stats-desk', `@layer base { ${dp} { color: red; } }`, /@layer is not allowed/],
     // P6 (R22-388-01): the boundary classes are reachable only through `.ds-main > .empty`.
+    ['.table-wrap outside a design page', 'stats-desk', `${dp} .ds-main .table-wrap { color: red; }`, /class \.table-wrap is allowlisted only beneath/],
+    ['.table-wrap under a page class without its id attribute', 'stats-desk', `${dp} .ds-page .table-wrap { color: red; }`, /class \.table-wrap is allowlisted only beneath/],
+    ['.wide on a page other than venue', 'stats-desk', `${dp} .ds-page[data-ds-page="club-hub"] .table-wrap td.wide { color: red; }`, /class \.wide is allowlisted only beneath/],
+    ['.breadcrumbs outside a design page', 'stats-desk', `${dp} .breadcrumbs { color: red; }`, /class \.breadcrumbs is neither/],
+    ['.filter-errors outside a design page', 'stats-desk', `${dp} .filter-errors { color: red; }`, /class \.filter-errors is neither/],
     ['.empty outside the boundary form', 'stats-desk', `${dp} .empty { color: red; }`, /class \.empty is allowlisted only beneath \.ds-main > \.empty/],
     ['.empty-actions outside the boundary form', 'stats-desk', `${dp} .empty-actions { color: red; }`, /class \.empty-actions is allowlisted only beneath/],
     ['.empty-reference outside the boundary form', 'stats-desk', `${dp} .empty-reference { color: red; }`, /class \.empty-reference is allowlisted only beneath/],
@@ -3529,8 +3565,10 @@ describe('design header search scope (AFLDB-ISSUE-398)', () => {
 
 describe('P6 remediation of P1-P5 pages (execution plan 16.1, R23-388-04 (3))', () => {
   const START = /P6 remediation of P1-P5 pages \(AFLDB-ISSUE-388/;
+  const CONSOLIDATED = /P6 consolidated remediation, P1 to P6 pages \(AFLDB-ISSUE-388/;
   const APPROVED: Record<(typeof SD_DESIGNS)[number], string[]> = {
-    'footy-record': ['draft-year', 'home', 'coaches-index', 'coach-compare'],
+    // coaches-index left on 17 Dec 2026 (second approval): one rule for every row-header link replaces it (R-5)
+    'footy-record': ['draft-year', 'home', 'coach-compare'],
     'stats-desk': ['draft-year', 'home'],
     'club-archive': ['draft-year', 'venue', 'venues-index', 'hall-of-fame'],
   };
@@ -3539,10 +3577,11 @@ describe('P6 remediation of P1-P5 pages (execution plan 16.1, R23-388-04 (3))', 
     const css = sdCss(design);
     const rest = p6SplitRules(css, START);
     expect(rest.seen).toBe(true);
-    const pages = p6SplitRules(css, P6_BANNERS[design]);
+    const pages = p6SplitRules(css, CONSOLIDATED);
     const block = rest.after.slice(0, rest.after.length - pages.after.length);
     expect(block.length).toBeGreaterThan(0);
     expect(rest.before.length + block.length).toBe(pages.before.length);
+    expect(css.search(CONSOLIDATED), 'the consolidated block stands before the P6 pages').toBeLessThan(css.search(P6_BANNERS[design]));
     const ids = new Set<string>();
     for (const selector of block) {
       const named = [...selector.matchAll(/\[data-ds-page="([\w-]+)"\]/g)].map((m) => m[1]);
@@ -3551,5 +3590,102 @@ describe('P6 remediation of P1-P5 pages (execution plan 16.1, R23-388-04 (3))', 
       ids.add(named[0]);
     }
     expect([...ids].sort()).toEqual([...APPROVED[design]].sort());
+  });
+});
+
+describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, second approval)', () => {
+  type Hit = { selectors: string[]; media: string | null; decls: [string, string][] };
+  const rules = (design: (typeof SD_DESIGNS)[number]): Hit[] => {
+    const hits: Hit[] = [];
+    parseCss(sdRemediationSplit(design).block).walkRules((rule) => {
+      const parent = rule.parent as { type?: string; params?: string } | undefined;
+      const decls: [string, string][] = [];
+      rule.walkDecls((d) => { decls.push([d.prop, d.value.replace(/\s+/g, ' ').trim()]); });
+      hits.push({ selectors: rule.selectors.map(sdNorm), media: parent?.type === 'atrule' ? (parent.params ?? null) : null, decls });
+    });
+    return hits;
+  };
+  const value = (hit: Hit, prop: string): string | undefined => [...hit.decls].reverse().find(([p]) => p === prop)?.[1];
+
+  it.each([...SD_DESIGNS])('R-1 %s: every selector starts at a design page root, names no P6 id, and the block stands before the P6 pages', (design) => {
+    const root = new RegExp(`^${SD_PAGE_ROOT_SOURCE} `);
+    const hits = rules(design);
+    expect(hits.length).toBeGreaterThan(8);
+    for (const selector of hits.flatMap((h) => h.selectors)) {
+      expect(selector.startsWith(`${sdPrefix(design)} `), selector).toBe(true);
+      expect(selector.slice(sdPrefix(design).length + 1), selector).toMatch(root);
+      expect(P6_ID_ATTRIBUTE.test(selector), selector).toBe(false);
+    }
+    const { before, after } = sdRemediationSplit(design);
+    expect(P6_BANNERS[design].test(before)).toBe(false);
+    expect(P6_BANNERS[design].test(after)).toBe(true);
+  });
+
+  it.each([...SD_DESIGNS])('R-2 %s: nothing is hidden, cut or shrunk below 13px to pass', (design) => {
+    for (const hit of rules(design)) {
+      for (const [prop, v] of hit.decls) {
+        expect(['display', 'visibility', 'opacity', 'text-overflow', 'clip', 'clip-path', 'height', 'max-height', 'line-clamp'], `${hit.selectors[0]} ${prop}`).not.toContain(prop);
+        if (prop.startsWith('overflow')) expect(v, `${hit.selectors[0]} ${prop}`).not.toMatch(/hidden|clip/);
+        if (prop === 'font-size') expect(Number.parseFloat(v) * (/em$/.test(v) ? 16 : 1), hit.selectors[0]).toBeGreaterThanOrEqual(13);
+      }
+    }
+  });
+
+  it.each([...SD_DESIGNS])('R-3 %s: every scrolling region of a design page carries the cue: two covers that move, two shades that stay', (design) => {
+    const cue = rules(design).filter((h) => value(h, 'background')?.includes('linear-gradient') && !h.selectors[0].includes('data-not-recorded'));
+    const page = `${sdPrefix(design)} .ds-page[data-ds-page]`;
+    expect(cue.flatMap((h) => h.selectors).sort()).toEqual([`${page} .ds-table-scroll`, `${page} .table-wrap`].sort());
+    for (const hit of cue) {
+      expect(hit.media).toBeNull();
+      const bg = value(hit, 'background') as string;
+      expect(bg.match(/no-repeat local/g)).toHaveLength(2);
+      expect(bg.match(/no-repeat scroll/g)).toHaveLength(2);
+      expect(bg).toMatch(/var\(--bg(?:-raised)?\)$/);
+      const paper = /(var\(--bg(?:-raised)?\))$/.exec(bg)?.[1] as string;
+      expect(bg.split(`${paper} 40%`).length - 1, 'the covers take the paper colour').toBe(2);
+    }
+  });
+
+  it.each([...SD_DESIGNS])('R-4 %s: a pinned cell has an offset, a z-index, an opaque background and an edge that paints', (design) => {
+    const hits = rules(design);
+    const sticky = hits.filter((h) => value(h, 'position') === 'sticky');
+    expect(sticky.length).toBeGreaterThanOrEqual(3);
+    for (const hit of sticky) {
+      expect(value(hit, 'left'), hit.selectors[0]).toMatch(/^(?:0|5rem)$/);
+      expect(value(hit, 'z-index'), hit.selectors[0]).toMatch(/^[12]$/);
+      expect(value(hit, 'background'), hit.selectors[0]).toMatch(/^var\(--bg(?:-raised|-subtle)?\)$/);
+      // Footy Record tables are `border-collapse: separate`, so an outer line paints there; the other two collapse (ISSUE-394)
+      const collapsed = design !== 'footy-record' || hit.selectors.every((s) => s.includes('.table-wrap'));
+      expect(value(hit, 'box-shadow'), hit.selectors[0]).toBe(collapsed ? 'inset -1px 0 0 var(--text-faint)' : '1px 0 0 var(--text-faint)');
+    }
+    // the second pinned column of a match table starts where the date column ends
+    const date = hits.find((h) => value(h, 'max-width') !== undefined) as Hit;
+    const home = sticky.find((h) => value(h, 'left') !== '0') as Hit;
+    expect([value(date, 'width'), value(date, 'min-width'), value(date, 'max-width')]).toEqual([value(home, 'left'), value(home, 'left'), value(home, 'left')]);
+    expect([date.media, home.media]).toEqual(['(max-width: 760px)', '(max-width: 760px)']);
+  });
+
+  it('R-5: a link in a row header is underlined in Footy Record and Club Archive (Stats Desk underlines every table link already)', () => {
+    for (const design of ['footy-record', 'club-archive'] as const) {
+      const link = rules(design).filter((h) => value(h, 'text-decoration') !== undefined);
+      expect(link).toHaveLength(1);
+      expect(link[0].selectors).toEqual([`${sdPrefix(design)} .ds-page[data-ds-page] .ds-table tbody th a`]);
+      expect(value(link[0], 'text-decoration')).toBe('underline');
+      expect(link[0].media).toBeNull();
+    }
+  });
+
+  it('R-6 (ISSUE-394): no pinned cell of Club Archive is left with an outer line, which a collapsed table does not paint', () => {
+    const wide = rules('club-archive').filter((h) => h.media === '(max-width: 899.98px)');
+    expect(wide).toHaveLength(1);
+    const old = new Set<string>();
+    parseCss(sdRemediationSplit('club-archive').before).walkRules((rule) => {
+      rule.walkDecls('box-shadow', (d) => {
+        if (/^1px 0 0 /.test(d.value)) for (const m of rule.selector.matchAll(/\[data-ds-page="([\w-]+)"\]/g)) old.add(m[1]);
+      });
+    });
+    expect(old.size).toBeGreaterThan(5);
+    const now = new Set([...wide[0].selectors.join(' ').matchAll(/\[data-ds-page="([\w-]+)"\]/g)].map((m) => m[1]));
+    for (const id of old) expect(now.has(id), id).toBe(true);
   });
 });
