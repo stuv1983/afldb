@@ -69,6 +69,13 @@ reads Kuwarna rather than Adelaide. A URL built on a name would break at
 the next rename; `ade` does not. Season keys are the source's own and are
 the only stable handle, because calendar year is not unique.
 
+Club search follows the same rule. `src/lib/aflw-club-aliases.ts` keys the
+English name, the First Nations name and the common nicknames of each club by
+its code, so "Adelaide" and "Kuwarna" both find `ade` whichever name the
+source holds. The stored name is still the title; when it differs from the
+English name, the result's subtitle shows the English name too. Player names
+have no such alias, so "Ally Anderson" does not find "Alexandra Anderson".
+
 `player_slug` is name-derived and is the source's only handle on a person.
 Two players who share a name and were never disambiguated by the source
 would share a page, and a surname change would split one career in two.

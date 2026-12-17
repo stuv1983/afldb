@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-402: AFLW club search finds the English club names (17 December 2026)
+
+- An AFLW search for "Adelaide", "Fremantle", "Port Adelaide", "St Kilda", "West Coast" or "Melbourne" now finds the club. The AFLW data stores the First Nations name for six clubs (Kuwarna, Walyalup, Narrm, Yartapuulti, Euro-Yroke, Waalitj Marawar), so the English names found nothing, and "Melbourne" found North Melbourne only. Both names, and common nicknames such as "Crows" or "Saints", now match, in the AFLW search, the unscoped search and the suggestions. "Melbourne" lists Narrm first and still lists North Melbourne.
+- The result keeps the stored name as its title. Where it differs from the English name, the subtitle adds it ("AFLW club · Adelaide · 107 matches").
+- Not covered: AFLW player name aliases, and the "Name contains" filter on `/aflw/clubs`. The AFL search and the natural-language search are unchanged.
+
 ### ISSUE-388 P6 remediation and ISSUE-398: competition-aware header search and nine page fixes in the site designs (17 December 2026; PR #72 merged as `b5974982`, deployed to DEV)
 
 - In the Footy Record, Stats Desk and Club Archive designs, the header search on every AFLW page now searches AFLW players and clubs only, and its label says so. On the AFLW results page it stays in AFLW. On AFL pages the search is unchanged. It also works without JavaScript. It reuses the existing `scope=aflw` search; no search, parser or database code changed. (ISSUE-398)

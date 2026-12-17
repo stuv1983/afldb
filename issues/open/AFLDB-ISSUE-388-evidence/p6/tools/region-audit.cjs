@@ -1,7 +1,5 @@
 // tools-ops | Whole-site scroll cue, row identity and clipping audit for designs
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
-// deploy | ISSUE-388 whole-site audit of scroll cues, pinned rows, clipping and links
-// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 'use strict';
 // ISSUE-388 P6 consolidated remediation (17 Dec 2026): ONE loopback design build, every public route instance, read-only. Measures at start, mid and max scroll:
 //   cue     the right (left) edge shade is PAINTED where columns are hidden on that side and absent where none are: the region strip is photographed with and without its background
