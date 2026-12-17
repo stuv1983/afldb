@@ -3653,7 +3653,7 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
     for (const hit of sticky) {
       expect(value(hit, 'left'), hit.selectors[0]).toMatch(/^(?:0|5rem)$/);
       expect(value(hit, 'z-index'), hit.selectors[0]).toMatch(/^[12]$/);
-      expect(value(hit, 'background'), hit.selectors[0]).toMatch(/^var\(--bg(?:-raised|-subtle)?\)$/);
+      expect(value(hit, 'background'), hit.selectors[0]).toMatch(design === 'footy-record' ? /^var\(--bg\)$/ : /^var\(--bg(?:-raised|-subtle)?\) padding-box$/);
       // Footy Record tables are `border-collapse: separate`, so an outer line paints there; the other two collapse (ISSUE-394)
       const collapsed = design !== 'footy-record' || hit.selectors.every((s) => s.includes('.table-wrap'));
       expect(value(hit, 'box-shadow'), hit.selectors[0]).toBe(collapsed ? 'inset -1px 0 0 var(--text-faint)' : '1px 0 0 var(--text-faint)');

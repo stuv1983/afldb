@@ -2932,7 +2932,7 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--bg-raised);
+  background: var(--bg-raised) padding-box;
   box-shadow: inset -1px 0 0 var(--text-faint);
 }
 
@@ -2948,12 +2948,12 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   }
 }
 
-/* The shared tables (`.table-wrap`) on the club and coach pages: the record name, or the place in the list, stays in view. */
-.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tr > :first-child {
+/* The shared tables (`.table-wrap`) on the club, coach and player pages: the record name, or the place in the list, stays in view. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tr > :first-child {
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--bg);
+  background: var(--bg) padding-box;
   box-shadow: inset -1px 0 0 var(--text-faint);
 }
 
@@ -2982,7 +2982,7 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     position: sticky;
     left: 0;
     z-index: 1;
-    background: var(--bg-raised);
+    background: var(--bg-raised) padding-box;
     box-shadow: inset -1px 0 0 var(--text-faint);
   }
 }
@@ -2994,7 +2994,15 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     white-space: normal;
   }
 
-  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="coach"], [data-ds-page="coach-compare"]) .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tbody th[scope="row"] {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="home"], [data-ds-page="player-profile"], [data-ds-page="player-matches"], [data-ds-page="draft-index"], [data-ds-page="draft-year"], [data-ds-page="seasons-index"], [data-ds-page="season-year"], [data-ds-page="clubs-index"], [data-ds-page="club-hub"], [data-ds-page="club-compare"], [data-ds-page="venues-index"], [data-ds-page="venue"], [data-ds-page="coaches-index"], [data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="records-index"], [data-ds-page="record-category"], [data-ds-page="records-after-siren"], [data-ds-page="records-coaches"], [data-ds-page="records-family"], [data-ds-page="records-father-son"], [data-ds-page="records-first-kick-goal"], [data-ds-page="awards-index"], [data-ds-page="award"], [data-ds-page="award-season"], [data-ds-page="brownlow-index"], [data-ds-page="brownlow-year"], [data-ds-page="hall-of-fame"], [data-ds-page="honour-team"]) [data-ds-scroll] .ds-table:not(:has(tbody th[scope="row"])) tbody tr > :first-child {
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="match"] [data-ds-scroll] .ds-table tbody th[scope="row"] {
+    padding-inline: 0.4rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tbody th[scope="row"] {
     min-width: 7rem;
     white-space: normal;
   }
@@ -3008,6 +3016,7 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     width: 5rem;
     min-width: 5rem;
     max-width: 5rem;
+    background-clip: padding-box;
     white-space: normal;
   }
 
@@ -3031,7 +3040,7 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     min-width: 5.5rem;
     white-space: normal;
     box-shadow: inset -1px 0 0 var(--text-faint);
-    background: var(--bg-raised);
+    background: var(--bg-raised) padding-box;
   }
 }
 
@@ -3064,17 +3073,17 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   }
 }
 
-/* F-R3m-sd-01, F-S7V-S19-2: each coach's totals are two label and value pairs to a row; below 1000px the four cells fit their
-   panel by tighter padding and wrapping, as in Footy Record. */
+/* F-R3m-sd-01, F-S7V-S19-2, F-S7V-S03-1: a coach's totals are two label and value pairs to a row; below 1000px the four cells fit their
+   panel by tighter padding and wrapping, on every page that shows them. */
 @media (max-width: 999.98px) {
-  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="coach-compare"] table:has(tr > th[scope="row"] ~ th[scope="row"]) :is(th, td) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:has(tr > th[scope="row"] ~ th[scope="row"]) :is(th, td) {
     padding-inline: 0.4rem;
     white-space: normal;
   }
 }
 
 @media (max-width: 389.98px) {
-  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="coach-compare"] table:has(tr > th[scope="row"] ~ th[scope="row"]) :is(th, td) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:has(tr > th[scope="row"] ~ th[scope="row"]) :is(th, td) {
     padding-inline: 0.3rem;
     font-size: 13px;
   }
@@ -3085,6 +3094,28 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
+}
+
+/* A season or a position is shared by many rows of these tables, so the player beside it is the cell that stays. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table:has(tbody tr:first-child > :nth-child(2)) tr > :first-child {
+  position: static;
+  box-shadow: none;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table:has(tbody tr:first-child > :nth-child(2)) tbody tr > :nth-child(2),
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table:has(tbody tr:first-child > :nth-child(2)) thead tr:first-child > :nth-child(2) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-raised) padding-box;
+  box-shadow: inset -1px 0 0 var(--text-faint);
+}
+
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table:has(tbody tr:first-child > :nth-child(2)) tbody tr > :nth-child(2) {
+    min-width: 7rem;
+    white-space: normal;
+  }
 }
 
 /* ==========================================================================
