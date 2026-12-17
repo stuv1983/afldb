@@ -3661,7 +3661,7 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
     // the second pinned column (the home team of a match table, the clock of a scoring table) starts where the first one ends
     const first = hits.filter((h) => value(h, 'max-width') !== undefined);
     const second = sticky.filter((h) => value(h, 'left') !== '0');
-    expect(first.map((h) => h.media)).toEqual(['(max-width: 760px)', '(max-width: 899.98px)']);
+    expect(first.map((h) => h.media)).toEqual([design === 'stats-desk' ? '(max-width: 1199.98px)' : '(max-width: 899.98px)', '(max-width: 899.98px)']);
     expect(second.map((h) => h.media)).toEqual(first.map((h) => h.media));
     first.forEach((h, i) => {
       const left = value(second[i], 'left');
@@ -3680,7 +3680,7 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
   });
 
   it('R-6 (ISSUE-394): no pinned cell of Club Archive is left with an outer line, which a collapsed table does not paint', () => {
-    const wide = rules('club-archive').filter((h) => h.media === '(max-width: 899.98px)' && !h.selectors[0].includes('scoring-progression'));
+    const wide = rules('club-archive').filter((h) => h.media === '(max-width: 899.98px)' && !/scoring-progression|data-ds-col="date"/.test(h.selectors[0]));
     expect(wide).toHaveLength(1);
     const old = new Set<string>();
     parseCss(sdRemediationSplit('club-archive').before).walkRules((rule) => {

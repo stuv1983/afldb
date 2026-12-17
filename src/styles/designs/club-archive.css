@@ -3007,7 +3007,11 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     white-space: normal;
   }
 
-  /* A row of a match list is named by its date and its home team: both stay, narrow, and the rest scrolls under them. */
+}
+
+/* A row of a match list is named by its date and its home team: both stay, narrow, and the rest scrolls under them, at every
+   width at which these tables outgrow their column. */
+@media (max-width: 899.98px) {
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]) tr > * {
     padding-inline: 0.4rem;
   }
