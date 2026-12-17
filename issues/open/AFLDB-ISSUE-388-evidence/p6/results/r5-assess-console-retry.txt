@@ -1,0 +1,46 @@
+R5 retry (brief 149): sync-dev.ps1 -Phase assess, 17 Dec 2026 about 04:45Z. Text re-typed from the foreground terminal output (the header block, the working-tree file list and the [deploy] step echoes are shortened to the lines that matter; every [preflight] line is verbatim). Never redirected.
+window 2026-12-17T04:44:13Z 2026-12-17T06:55:13Z
+Phase:         assess (gate only; nothing changes)
+Pinned to:     b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 (fast-forward only; no git pull)
+[deploy] node: v22.23.2 ; npm: 10.9.8 ; before: b5974982 dev-v2-main
+[deploy] Remote working tree: tracked modifications: 0; known operational untracked: 12; unknown untracked: 0
+[preflight] INFO phase -- assess
+[preflight] INFO planned mutation steps -- none (assessment)
+[preflight] PASS expected host -- streamanator
+[preflight] PASS expected repository (primary checkout at the project directory) -- /home/arm/projects/afldb
+[preflight] PASS expected origin -- <git-remote>:stuv1983/afldb.git
+[preflight] PASS working tree holds only permitted operational files -- exact allowlist
+[preflight] PASS branch namespace and existence -- dev-v2-main (current: dev-v2-main)
+[preflight] PASS expected upstream -- origin/main at b5974982
+[preflight] PASS target revision -- b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 on dev-v2-main; 0 commit(s) behind the published tip of origin/main
+[preflight] INFO local main is preserved, not deployed -- main at 242fa276b7b0fcb2613918984e82791faa1143d6 (diverged from the target)
+[preflight] INFO preserved state digest -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=12/66ca75b1126eceaa env=a714ee77b44cff6e
+[preflight] PASS migration target is the assessed database -- db:migrate --target dev reads AFLDB_OWNER_DATABASE_URL from the same single .env line
+[preflight] PASS migration set is one db:migrate accepts -- 119 well-formed, unique-numbered name(s), the same set as origin/main
+[preflight] INFO checkout change outside src/db/migrations -- 0 file(s)
+[preflight] PASS required configuration present in .env (names only) -- 9 name(s)
+[preflight] PASS free disk space -- 67 GiB >= 10 GiB
+[preflight] PASS available memory -- 27214 MiB >= 3300 MiB
+[preflight] PASS runtime matches the service -- build and service both v22.23.2
+[preflight] PASS no running job or writer timer inside the deploy window -- 45 min; timers: afldb-settle-afl-api afldb-settle-afltables afldb-email-intake
+[preflight] PASS approval window -- open until 2026-12-17T06:55:13Z
+[preflight] PASS acceptance address reachable from the workstation -- HTTP 200; owner sign-in is still a manual step
+[preflight] PASS database identity -- afldb_dev afldb_owner via AFLDB_OWNER_DATABASE_URL (read-only session)
+[preflight] PASS applied migrations match the target revision -- 119 applied, names and checksums equal (ledger sha 18a27a8595d7b016)
+[preflight] PASS approved migration transition -- 119 -> 119
+[preflight] PASS verified database backup -- /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/backup-20261217T042928Z (ledger 119/119_draftguru_gate_app_read.sql, read 2026-12-17T04:29:40Z)
+[preflight] PASS release tool from the pinned commit -- b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 (never the working tree)
+[preflight] PASS release route state -- MainPID 4030308 runs current 220a585910d1-rUAFDM_qa3-SONpt-XGhN
+[preflight] PASS current release was verified -- 220a585910d1-rUAFDM_qa3-SONpt-XGhN: status-pass after its promote, rollback or adopt
+[preflight] PASS current release verifies -- release: VERIFY PASS 220a585910d1-rUAFDM_qa3-SONpt-XGhN (revision 220a585910d1bd3f5020dc9918eebdbe572dd5c6, BUILD_ID rUAFDM_qa3-SONpt-XGhN, 13053 files)
+[preflight] PASS release host gate -- release: HOST GATE PASS
+[preflight] PASS free space on the release root -- 67 GiB >= 10 GiB
+[preflight] PASS .env leaves the build to the gate and traces requests (names only) -- util.parseEnv
+[preflight] PASS release script at the pinned commit -- AFLDB_RR_API=1
+[preflight] PASS release-route files unmodified in the checkout -- release.mjs, env-in-standalone.mjs, sync-dev-release.sh
+[preflight] INFO retained releases -- 8 release(s), 6.7G; builds/ 176K (manual retention)
+[preflight] PASS route tripwire -- .afldb-release-route present, untracked and not ignored
+[preflight] INFO gate result -- READY: target b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 on dev-v2-main
+[deploy] assessment READY; nothing was changed
+[preflight] evidence: /mnt/ssd/afldb/records/deploy-preflight/20261217T044517Z-streamanator-b5974982589e-assess-1217444.txt (exit 0)
+EXIT 0

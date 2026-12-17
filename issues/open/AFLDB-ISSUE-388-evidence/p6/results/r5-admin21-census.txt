@@ -1,0 +1,16 @@
+R5 admin 21 census (kit admin21-census.cjs, READ ONLY; mode after-deactivation). Admin 21 is ENABLED (the owner reactivated it on 16 Dec 20:39:27Z, audit row 1536); the expected-state verdict pass=false is therefore the expected reading, not a stop (brief 149). Never reset, signed in, revoked, enabled or disabled by this run.
+
+##### px1
+{"at":"2026-12-17T04:44:59.001Z","database":"afldb_dev","user":{"id":21,"role":"super_admin","disabled":false,"disabledAt":null,"mustChangePassword":false},"authUsers":5,"sessions":{"total":99,"not_revoked":0,"active":0},"otherActiveSuperAdmins":3,"verdict":{"expect":"after-deactivation","pass":false}}
+
+##### post-deploy
+{"at":"2026-12-17T04:58:37.326Z","database":"afldb_dev","user":{"id":21,"role":"super_admin","disabled":false,"disabledAt":null,"mustChangePassword":false},"authUsers":5,"sessions":{"total":99,"not_revoked":0,"active":0},"otherActiveSuperAdmins":3,"verdict":{"expect":"after-deactivation","pass":false}}
+
+##### final
+{"at":"2026-12-17T05:12:25.724Z","database":"afldb_dev","user":{"id":21,"role":"super_admin","disabled":false,"disabledAt":null,"mustChangePassword":false},"authUsers":5,"sessions":{"total":99,"not_revoked":0,"active":0},"otherActiveSuperAdmins":3,"verdict":{"expect":"after-deactivation","pass":false}}
+
+##### earlier readings of this run (same values): 04:31:47Z and 04:42:26Z (attempt 1)
+{"at":"2026-12-17T04:31:47.133Z","disabled":false,"authUsers":5,"sessions":{"total":99,"not_revoked":0,"active":0},"pass":false}
+{"at":"2026-12-17T04:42:26.091Z","disabled":false,"authUsers":5,"sessions":{"total":99,"not_revoked":0,"active":0},"pass":false}
+
+Before (04:44:57Z), after the deploy restart (04:58:37Z) and at the end (05:12Z): disabled=false, total sessions 99, not_revoked 0, active 0, authUsers 5. No signed-in session was started by this run.

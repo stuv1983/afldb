@@ -19,6 +19,9 @@ instructions `OWNER-LAUNCH-20261215.md` (verbatim). Parity table `documentation/
 | R1 | `15662e59` (SD CSS) | Rule 8.3 re-validation (return 77): Classic E1 in full PASS, SC-1 PASS, ph SD 192/192, E11 SD 38/0, fixes measured; SD counted 12/2 = hook defect F-S4v-r1-01 | `results/s4r1-*` |
 | R1 hook fix | `5c526fa7` (test only) | SD counted **14/0** (consent 2/0) on the R1 builds (return 81); E9 team sheets: player row header pinned and whole at start/mid/max at 360/390 (0 failing of 1152 reads), fit at 760+; frames vs R1 1396/1452 equal, the rest `aflw-home` random block (22) and corner noise (34) | `results/s4r2-*` |
 | R1 frames viewed | `15662e59` | 397 PNGs on 66 sheets (`review/sd-r1/`, return 83), viewers v35-v38 (returns 85-88) 66/66 by script; R1 MEDs confirmed fixed; no MED+; LOW F-S4v-sd-r1-v37-1/-2, v38-1 (Seasons wrap splits the season label; first glyph touches the pin at max) | `results/s4v-r1-v3*.md` |
+| R0 to R4 | `1c01a541` (remediation, ISSUE-398) | **PASS**, every check explained | `results/r3-summary.md`, `results/r3-*`, `results/r2-*` |
+| R5 | merge `b5974982` | **PASS**: PR #72, verified backup, Classic deploy `b5974982589e-bHhy41Bshk_qeWvnxDhz3` (second execute; the first stopped itself, exit 43), E7, smoke, cleanup | `results/r5-*` |
+| R6, R7 | - | E8 prepared, not run; second owner checkpoint | `S6C-E8-PREPARED-20261217.md`, `OWNER-CHECKPOINT-S7b-20261217.md` |
 
 ## Builds
 

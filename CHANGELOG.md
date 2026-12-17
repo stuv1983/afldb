@@ -15,7 +15,7 @@ commit.
 
 ## [Unreleased]
 
-### ISSUE-388 P6 remediation and ISSUE-398: competition-aware header search and nine page fixes in the site designs (17 December 2026)
+### ISSUE-388 P6 remediation and ISSUE-398: competition-aware header search and nine page fixes in the site designs (17 December 2026; PR #72 merged as `b5974982`, deployed to DEV)
 
 - In the Footy Record, Stats Desk and Club Archive designs, the header search on every AFLW page now searches AFLW players and clubs only, and its label says so. On the AFLW results page it stays in AFLW. On AFL pages the search is unchanged. It also works without JavaScript. It reuses the existing `scope=aflw` search; no search, parser or database code changed. (ISSUE-398)
   - Two limits stay: an error page under `/aflw` shows the AFL header and AFL search, and an AFLW address that does not exist offers the AFL search until JavaScript runs. In both cases the label names the search that runs.

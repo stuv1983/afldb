@@ -1,0 +1,26 @@
+R5 (brief 146) DEV deploy attempt 1, 17 Dec 2026: execute stopped at exit 43, host state read afterwards (read only)
+
+execute record on the host: /mnt/ssd/afldb/records/deploy-preflight/20261217T043805Z-streamanator-220a585910d1-execute-1206040.txt
+  "FAIL pre-migration revalidation -- afldb-settle-afl-api-brownlow.service is running;"   RESULT exit=43 utc=2026-12-17T04:40:02Z head=b5974982589ebeef5e72e52f26d0fd4ddff2c1e7
+cause: the writer timer afldb-settle-afl-api-brownlow (OnCalendar=*:0/5, fires every 5 minutes at :00 :05 ...) started its service at 04:40:02Z, the very second the revalidation ran
+  (npm ci took about 2 min, so the check landed on the :40 firing). The timer is NOT in the gate's ConflictTimers list (afldb-settle-afl-api afldb-settle-afltables afldb-email-intake),
+  so the assess and the first gate pass ("no running job or writer timer inside the deploy window") could not see it; only the pre-migration revalidation checks every running afldb-* unit.
+  Service afldb-settle-afl-api-brownlow.service afterwards: Result=success, ExecMainStart 15:40:02 AEDT, ExecMainExit 15:40:02 AEDT (sub-second run), next 15:45:00 AEDT.
+
+what changed on the host before the stop (by sync-dev.ps1 only): live checkout /home/arm/projects/afldb fast-forwarded dev-v2-main 220a5859 -> b5974982589ebeef5e72e52f26d0fd4ddff2c1e7
+  (git status: 12 operational untracked entries = the known baseline, 0 tracked modifications); npm ci ran (node_modules refreshed). NO migration, NO build, NO promote, NO restart.
+
+state at 04:42:10Z (kit `state` phase):
+  checkout dev-v2-main b5974982589ebeef5e72e52f26d0fd4ddff2c1e7
+  current -> /home/arm/afldb-releases/releases/220a585910d1-rUAFDM_qa3-SONpt-XGhN, BUILD_ID rUAFDM_qa3-SONpt-XGhN, release.json names 220a585910d1bd3f5020dc9918eebdbe572dd5c6
+  MainPID 4030308 (unchanged, started 2026-12-16 21:22:41 AEDT), /api/health {"status":"ok","database":"ok"}, workers 1-4 all BUILD_ID rUAFDM_qa3-SONpt-XGhN (2 probes each)
+  DEV still serves Classic from the previous release; it is the rollback target and is untouched.
+
+census at 04:42:25Z (read only): tagged 681, totalLog 2975, untagged 2294, totalHealth 70, health ids 1-70, health 63-68 present  (identical to the start: 04:31:46Z and 04:37:54Z)
+admin 21 census (kit admin21-census.cjs, read only; the verdict line fails only because the `after-deactivation` expectation is not met): disabled=false, mustChangePassword=false, authUsers 5,
+  sessions total 99, not_revoked 0, active 0. Same reading at 04:31:47Z, before this run touched anything. Never reset, signed in, enabled or disabled by this run.
+listeners: no 389x, no 55492; 0 browser, 0 isolated-pg, 0 postgres -D processes of this run. Free disk: /mnt/ssd 325G, /home 68G.
+
+kept for the retry: workspace /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z (kit, co at b5974982, 0600 .env copy, backup-20261217T042928Z BACKUP-VERIFIED, out/pre/ step 0 body and seo JSON),
+  copy /home/arm/backups/afldb-i388-p6-dev-20261217T042928Z/ (11 files, sha256 equal), cold slug for execute barry-capuano-982 (still unused by any served request: the gate stopped before the
+  build), cold slug for E7 john-devine-7509. The backup stays inside the 12 h window until 2026-12-17T16:29Z.

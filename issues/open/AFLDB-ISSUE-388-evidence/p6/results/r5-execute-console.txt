@@ -1,0 +1,128 @@
+window 2026-12-17T04:37:00Z 2026-12-17T06:48:00Z
+Deploy target: arm@10.0.40.100
+Project dir:   /home/arm/projects/afldb
+Service:       afldb
+Health URL:    http://127.0.0.1:3100/api/health
+Readiness:     120 s timeout / 2 s interval
+ISSUE-107 gate: off
+Restart:       auto (sudo -n, else respawn)
+Release root:  /home/arm/afldb-releases (route: build)
+Remote ref:    dev-v2-main
+Pinned to:     b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 (fast-forward only; no git pull)
+
+Phase:         execute (gate, then mutation)
+Steps:         checkout install migrate build restart:auto health
+Acceptance:    ok:200
+Evidence:      /mnt/ssd/afldb/records/deploy-preflight
+Site design:   gate before the build; check after restart: fitzroy 1964 barry-capuano-982, 4 workers
+
+[deploy] >>> enter project directory
+[deploy] >>> show host
+[deploy] host: streamanator
+[deploy] >>> show directory
+[deploy] directory: /home/arm/projects/afldb
+[deploy] >>> select nvm-managed Node when present
+[deploy] node binary: /home/arm/.nvm/versions/node/v22.23.2/bin/node
+[deploy] >>> show node version
+[deploy] node: v22.23.2
+[deploy] >>> enforce Next.js Node floor
+[deploy] >>> show npm version
+[deploy] npm: 10.9.8
+[deploy] >>> show current revision
+[deploy] before: 220a5859 dev-v2-main
+[deploy] >>> fetch Git refs with prune
+[deploy] >>> deploy gate (readiness to mutate)
+[preflight] INFO phase -- execute
+[preflight] INFO planned mutation steps -- checkout install migrate build restart:auto health
+[preflight] PASS expected host -- streamanator
+[preflight] PASS expected repository (primary checkout at the project directory) -- /home/arm/projects/afldb
+[preflight] PASS expected origin -- <git-remote>:stuv1983/afldb.git
+[deploy] Remote working tree:
+[deploy] - tracked modifications: 0
+[deploy] - known operational untracked: 12
+[deploy] - unknown untracked: 0
+[deploy] known operational artifact path(s) (preserved):
+[deploy]   .afldb-release-route
+[deploy]   .env.bak-issue272-u1b-20261010-191158
+[deploy]   .env.bak-pre385-20261207T232429Z
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-15-2201.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-15-2203.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-22-0444.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-26-0941.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-01-1936.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2019.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2044.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2047.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-06-1334.json
+[preflight] PASS working tree holds only permitted operational files -- exact allowlist
+[preflight] PASS branch namespace and existence -- dev-v2-main (current: dev-v2-main)
+[preflight] PASS expected upstream -- origin/main at b5974982
+[preflight] PASS target revision -- b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 on dev-v2-main; 0 commit(s) behind the published tip of origin/main
+[preflight] INFO local main is preserved, not deployed -- main at 242fa276b7b0fcb2613918984e82791faa1143d6 (diverged from the target)
+[preflight] INFO preserved state digest -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=12/66ca75b1126eceaa env=a714ee77b44cff6e
+[preflight] PASS migration target is the assessed database -- db:migrate --target dev reads AFLDB_OWNER_DATABASE_URL from the same single .env line
+[preflight] PASS migration set is one db:migrate accepts -- 119 well-formed, unique-numbered name(s), the same set as origin/main
+[preflight] INFO checkout change outside src/db/migrations -- 187 file(s)
+[preflight] PASS required configuration present in .env (names only) -- 9 name(s)
+[preflight] PASS free disk space -- 67 GiB >= 10 GiB
+[preflight] PASS available memory -- 27283 MiB >= 3300 MiB
+[preflight] PASS runtime matches the service -- build and service both v22.23.2
+[preflight] PASS no running job or writer timer inside the deploy window -- 45 min; timers: afldb-settle-afl-api afldb-settle-afltables afldb-email-intake
+[preflight] PASS approval window -- open until 2026-12-17T06:48:00Z
+[preflight] PASS acceptance address reachable from the workstation -- HTTP 200; owner sign-in is still a manual step
+[preflight] PASS database identity -- afldb_dev afldb_owner via AFLDB_OWNER_DATABASE_URL (read-only session)
+[preflight] PASS applied migrations match the target revision -- 119 applied, names and checksums equal (ledger sha 18a27a8595d7b016)
+[preflight] PASS approved migration transition -- 119 -> 119
+[preflight] PASS verified database backup -- /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/backup-20261217T042928Z (ledger 119/119_draftguru_gate_app_read.sql, read 2026-12-17T04:29:40Z)
+[preflight] PASS release tool from the pinned commit -- b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 (never the working tree)
+[preflight] PASS release route state -- MainPID 4030308 runs current 220a585910d1-rUAFDM_qa3-SONpt-XGhN
+[preflight] PASS current release was verified -- 220a585910d1-rUAFDM_qa3-SONpt-XGhN: status-pass after its promote, rollback or adopt
+[preflight] PASS current release verifies -- release: VERIFY PASS 220a585910d1-rUAFDM_qa3-SONpt-XGhN (revision 220a585910d1bd3f5020dc9918eebdbe572dd5c6, BUILD_ID rUAFDM_qa3-SONpt-XGhN, 13053 files)
+[preflight] PASS release host gate -- release: HOST GATE PASS
+[preflight] PASS free space on the release root -- 67 GiB >= 10 GiB
+[preflight] PASS .env leaves the build to the gate and traces requests (names only) -- util.parseEnv
+[preflight] PASS release script at the pinned commit -- AFLDB_RR_API=1
+[preflight] PASS release-route files unmodified in the checkout -- release.mjs, env-in-standalone.mjs, sync-dev-release.sh
+[preflight] INFO retained releases -- 8 release(s), 6.7G; builds/ 176K (manual retention)
+[preflight] PASS route tripwire -- .afldb-release-route present, untracked and not ignored
+[preflight] INFO gate result -- READY: target b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 on dev-v2-main
+[deploy] >>> switch to the target branch if needed
+[deploy] >>> fast-forward to the assessed revision
+[deploy] pinned revision: dev-v2-main at b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 (upstream origin/main at b5974982)
+[deploy] >>> revalidate the checkout
+[preflight] PASS checkout revalidation -- dev-v2-main at b5974982589ebeef5e72e52f26d0fd4ddff2c1e7; main and stashes as expected
+[deploy] >>> load the release script from the pinned commit
+[deploy] release script loaded from b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 (AFLDB_RR_API=1)
+[deploy] >>> show deployed revision
+[deploy] after: b5974982 dev-v2-main
+[deploy] >>> install dependencies
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 427 packages, and audited 428 packages in 2m
+
+160 packages are looking for funding
+  run `npm fund` for details
+
+19 vulnerabilities (10 moderate, 6 high, 3 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+[deploy] >>> revalidate before migration
+[preflight] FAIL pre-migration revalidation -- afldb-settle-afl-api-brownlow.service is running;
+[deploy] FAILED line 1192: return 43
+[preflight] evidence: /mnt/ssd/afldb/records/deploy-preflight/20261217T043805Z-streamanator-220a585910d1-execute-1206040.txt (exit 43)
+D:\dev\afldb-issue-388\deploy\sync-dev.ps1 : Remote deployment exited 43 (pre-migration revalidation failed).
+At line:1 char:803
++ ... dow $s $e"; & .\deploy\sync-dev.ps1 -Phase execute -ExpectedRevision  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,sync-dev.ps1
+ 
+EXIT 43
+
+[exited with code 43]

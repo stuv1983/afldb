@@ -1,0 +1,16 @@
+R5 backup copy, 17 Dec 2026 (host-local cp -p, then sha256sum -c of the source list against the copy)
+source: /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/backup-20261217T042928Z   (BACKUP-VERIFIED: restore to a throwaway cluster, ledger 119/119_draftguru_gate_app_read.sql, migrate 0 pending)
+copy:   /home/arm/backups/afldb-i388-p6-dev-20261217T042928Z/   (mode 0700, 11 files)
+sha256sum -c: afldb_dev-20261217T042928Z.dump OK; dump.json OK; live-counts.json OK; migrated-counts.json OK; restored-counts.json OK; SHA256SUMS OK; toc.txt OK; verify-counts.txt OK; verify-migrate.txt OK; verify-privileges.txt OK; verify-restore.txt OK
+dump sha256 a1f1f77ff4e25bce84f357a5e822514c25730dd3db10bf34bca4eb7df48061d0
+a1f1f77ff4e25bce84f357a5e822514c25730dd3db10bf34bca4eb7df48061d0  afldb_dev-20261217T042928Z.dump
+def537dca824b4067e4aec296e5a90c662268c083da441c22d1653c1572025a5  dump.json
+8d4c76e708bcf6ab9773f348a9e57c2847e8c71380582491e3791f46285164f7  live-counts.json
+4e6e3274e7264293c398910f9dec03d448b08fd708cb40daee8f22e8dd07cfa8  migrated-counts.json
+dc06aa5b450b51cfced5bfc5bf6a303c595c4e449d43120fb5620598d9b76af6  restored-counts.json
+6925c537319eee765d6edbfc74dcd166d5ddf0825130b0d05f94105881d76bc8  SHA256SUMS
+2c4cabbad0fd9f5fdd8575dcb0dd5fcf097647ec6c324e40e0aca9ed859fe9be  toc.txt
+b218aebbc3610f4a42f548f1a89bfb3ffd69cd4d44812bc83335c40c5c4b8bf3  verify-counts.txt
+a2361d17037805585df6fad5b384b06f743fd7e21f4285fe6ee8fca4250d086f  verify-migrate.txt
+8f158dada0af19d018b08fa9a0dc875ee69ab9b3f2f70ccf77d7aebcefd379fb  verify-privileges.txt
+17892566f47edb2c7d7d3971ae364529e458aa2e85f3a6530ec507cc524a7514  verify-restore.txt
