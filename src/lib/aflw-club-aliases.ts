@@ -28,7 +28,7 @@ export type AflwClubAliases = {
   english: string;
   /** Other names of the club: First Nations name, official short forms. Ranked like the stored name. */
   aliases: readonly string[];
-  /** Colloquial names. An exact one ranks below a name, so a nickname never outranks an AFL club's own name. */
+  /** Colloquial names. Ranked under every name match, and under the AFL club that the same nickname finds (200 or more, `globalSearch`). */
   nicknames: readonly string[];
 };
 
@@ -79,7 +79,8 @@ export type AflwClubHit = {
 const EXACT = 1000;
 const PREFIX = 500;
 const CONTAINS = 250;
-const NICKNAME_EXACT = 400;
+const NICKNAME_EXACT = 190;
+const NICKNAME_CONTAINS = 150;
 
 function tier(term: string, candidate: string): number {
   const name = normaliseClubTerm(candidate);
@@ -89,11 +90,11 @@ function tier(term: string, candidate: string): number {
   return 0;
 }
 
-/** A nickname: an exact match scores 400, a prefix or partial match 250 (never above a name's tiers). */
+/** A nickname: an exact match scores 190, a prefix or partial match 150: the AFL club search scores an alias or partial match 200 to 300. */
 function nicknameTier(term: string, nickname: string): number {
   const name = normaliseClubTerm(nickname);
   if (name === term) return NICKNAME_EXACT;
-  return name.includes(term) ? CONTAINS : 0;
+  return name.includes(term) ? NICKNAME_CONTAINS : 0;
 }
 
 /**
@@ -112,7 +113,7 @@ export function aflwClubEnglishName(code: string, storedName: string): string | 
  *
  * A club scores the best of its stored name, its English name and its
  * aliases: exact 1000, starts-with 500, contains 250 (the tiers the stored
- * name alone used before), or of a nickname: exact 400, else contains 250. So "Adelaide" puts Adelaide (exact) ahead of Port
+ * name alone used before), or of a nickname: exact 190, else contains 150. So "Adelaide" puts Adelaide (exact) ahead of Port
  * Adelaide (contains), and "Melbourne" puts Melbourne ahead of North
  * Melbourne, which is still returned. Ties sort by stored name.
  */

@@ -180,7 +180,7 @@ describe('AFLW club search names (AFLDB-ISSUE-402)', () => {
     expect(rankAflwClubs('melb', STORED, 10).map((h) => [h.code, h.rank])).toEqual([['mel', 500], ['kan', 250]]);
     expect(codes('kilda')).toEqual(['stk']);
     // A nickname ranks below a name, so it never outranks an AFL club's own name in mixed autocomplete.
-    expect(rankAflwClubs('Crows', STORED, 3).map((h) => [h.code, h.rank])).toEqual([['ade', 400]]);
+    expect(rankAflwClubs('Crows', STORED, 3).map((h) => [h.code, h.rank])).toEqual([['ade', 190]]);
     expect(rankAflwClubs('Kuwarna', STORED, 3)[0].rank).toBe(1000);
     expect(rankAflwClubs('Sydney', STORED, 3).map((h) => h.code)).toEqual(['syd', 'gws']);
   });
