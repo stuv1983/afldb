@@ -24,6 +24,21 @@ Severity is the original one; none was lowered. Verification: PENDING
 
 G1 to G6 are in the block "P6 consolidated remediation, P1 to P6 pages" of each stylesheet. ISSUE-402 is a search fix in its own pull request (#73).
 
+## Further faults of the same kinds, found by the whole-site audit and fixed
+
+The owner approved new instances of the approved categories without a further round. None was in the 220 findings.
+
+| ID | Where | Fault | Correction |
+|---|---|---|---|
+| N-01 | Match lists in every design (seasons, match search, venue history, AFLW seasons) | Many rows share one date, so the pinned date did not name the row | Date and home team both stay: to 999px in Footy Record and Club Archive, to 1599px in Stats Desk, whose side panels leave less room |
+| N-02 | AFLW scoring progression | Every row of a quarter reads the same when scrolled | Quarter and clock both stay |
+| N-03 | Premiership players; Footy Record award winners, award seasons and honour teams | The shared season or position stayed and the player left | The player stays; in Club Archive the former club name wraps |
+| N-04 | "Every qualifying game" behind a search count, 760px and below | The club (the same in every row) stayed and the match left | The four short columns wrap, so the table fits and nothing scrolls |
+| N-05 | Club comparison | Ranked lists kept the rank, not the player; long record names and captions were cut | The player stays; record names and captions wrap |
+| N-06 | National honours, captains, season representative teams, AFLW players found, 760px and below | The shared year or position stayed, or nothing did | The two or three short columns wrap, so the table fits |
+| N-07 | The winners of an award and premiership players, 760px and below | The season left, so a repeat winner's rows read the same | The short columns wrap, so the table fits |
+| N-08 | Footy Record match lists at 360px (the 2026 season) | A long home team left 89px for the rest of the row | The home team wraps inside 7rem |
+
 ## Footy Record
 
 | Finding | Severity | Where | Outcome |

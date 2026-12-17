@@ -3074,22 +3074,30 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 }
 
 /* Short text tables whose first column repeats or whose rows are only a few cells long: the games behind a count, national honours,
-   captains, a season's chosen team, AFLW players found. On a phone their columns wrap, so every cell is in view and nothing scrolls. */
+   captains, a season's chosen team, premiership players, the winners of an award, AFLW players found. On a phone their columns wrap, so every cell is in view and nothing scrolls. */
 @media (max-width: 760px) {
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search-qualifying-matches"] [data-ds-scroll] .ds-table,
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="season-year"]) .ds-table-scroll .ds-table:not([data-ds-table] .ds-table):has(tbody tr > :nth-child(3):last-child),
-  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] [data-ds-table="aflw-players"] .ds-table {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] [data-ds-table="aflw-players"] .ds-table,
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="award"] [data-ds-table="winners"] .ds-table,
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table {
     min-width: 100%;
   }
 
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search-qualifying-matches"] [data-ds-scroll] .ds-table :is(thead, tbody) tr > :is(*, :first-child),
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="season-year"]) .ds-table-scroll .ds-table:not([data-ds-table] .ds-table):has(tbody tr > :nth-child(3):last-child) :is(thead, tbody) tr > :is(*, :first-child),
-  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] [data-ds-table="aflw-players"] .ds-table :is(thead, tbody) tr > :is(*, :first-child) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] [data-ds-table="aflw-players"] .ds-table :is(thead, tbody) tr > :is(*, :first-child),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="award"] [data-ds-table="winners"] .ds-table :is(thead, tbody) tr > :is(*, :first-child),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table :is(thead, tbody) tr > :is(*, :first-child) {
     width: auto;
     min-width: 0;
     padding-inline: 0.4rem;
     white-space: normal;
     overflow-wrap: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table :is(thead, tbody) tr > :is(*, :first-child) {
+    padding-inline: 4px;
   }
 
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search-qualifying-matches"] [data-ds-scroll] .ds-table tbody tr > [data-ds-col="score"] {
