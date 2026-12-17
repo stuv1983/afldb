@@ -42,6 +42,8 @@ Part-A workspaces (`3081a45c`) archived 16 Dec (`D:\tmp\afldb-i388-p6-parta-host
 
 ## Criteria
 
+**State on 18 December 2026:** `OWNER-CHECKPOINT-S7c-20261218.md` is current. The table below is the state of 16 December, with these changes: E7 and E9 PASS on the new release and the final builds, E11 is FR 37, SD 38, CA 37 with no failure, E12 is done except for the owner's answers, and E8 waits for the owner's window.
+
 | # | State | Evidence |
 |---|---|---|
 | E1 | **PASS** early, mid, final (`fd205ce9`) and in full again at R1 `15662e59`; SC-1 PASS at every build | `results/e1-*`, `results/s4r1-*` |

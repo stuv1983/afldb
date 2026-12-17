@@ -1,0 +1,40 @@
+{"at":"2026-12-17T16:28:15.915Z","mode":"delete","tag":"afldb-issue388-p6","before":{"tagged":2001,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0},"expected":2001,"countInTransaction":2001,"deleted":2001,"after":{"tagged":0,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0}}
+{"at":"2026-12-17T16:28:16.051Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":72,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+{
+  "at": "2026-12-17T16:28:16.181Z",
+  "database": "afldb_dev",
+  "throwaway": true,
+  "user": {
+    "id": 21,
+    "role": "super_admin",
+    "disabled": false,
+    "disabledAt": null,
+    "mustChangePassword": false
+  },
+  "authUsers": 5,
+  "sessions": {
+    "total": 99,
+    "not_revoked": 0,
+    "active": 0
+  },
+  "audit": [
+    {
+      "action": "admin.login",
+      "n": 99
+    },
+    {
+      "action": "admin.logout",
+      "n": 11
+    },
+    {
+      "action": "settings.design_preview_ended",
+      "n": 33
+    },
+    {
+      "action": "settings.design_preview_started",
+      "n": 179
+    }
+  ],
+  "otherActiveSuperAdmins": 3,
+  "verdict": null
+}

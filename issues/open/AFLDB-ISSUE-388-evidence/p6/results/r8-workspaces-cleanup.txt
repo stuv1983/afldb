@@ -1,0 +1,78 @@
+Workspace cleanup on the DEV host, 2026-12-17T16:42:03Z. Archives: D:\tmp\afldb-i388-p6-cleanup-host (SHA256SUMS.txt).
+/dev/sdf1       938G  579G  312G  65% /mnt/ssd
+deleted afldb-i388-p6-cand-20261216T2215Z
+deleted afldb-i388-p6-fr-20261216T2215Z
+deleted afldb-i388-p6-sd-20261216T2215Z
+deleted afldb-i388-p6-ca-20261216T2215Z
+deleted afldb-i388-p6-cand-20261217T0834Z
+deleted afldb-i388-p6-fr-20261217T0834Z
+deleted afldb-i388-p6-sd-20261217T0834Z
+deleted afldb-i388-p6-ca-20261217T0834Z
+deleted afldb-i388-p6-cand-20261217T0953Z
+deleted afldb-i388-p6-fr-20261217T0953Z
+deleted afldb-i388-p6-sd-20261217T0953Z
+deleted afldb-i388-p6-ca-20261217T0953Z
+deleted afldb-i388-p6-cand-20261217T1101Z
+deleted afldb-i388-p6-fr-20261217T1101Z
+deleted afldb-i388-p6-sd-20261217T1101Z
+deleted afldb-i388-p6-ca-20261217T1101Z
+deleted afldb-i388-p6-tests-20261217T0714Z
+deleted total 17
+kept:
+/mnt/ssd/afldb-i388-p6-base-20261216T2150Z
+/mnt/ssd/afldb-i388-p6-ca-20261217T1340Z
+/mnt/ssd/afldb-i388-p6-cand-20261217T1340Z
+/mnt/ssd/afldb-i388-p6-dev-20261217T1610Z
+/mnt/ssd/afldb-i388-p6-dev-20261217T1610Z.clean.log
+/mnt/ssd/afldb-i388-p6-dev-20261217T1610Z.log
+/mnt/ssd/afldb-i388-p6-dev-20261217T1610Z.post2.log
+/mnt/ssd/afldb-i388-p6-dev-20261217T1610Z.post.log
+/mnt/ssd/afldb-i388-p6-dev-20261217T1610Z.pre.log
+/mnt/ssd/afldb-i388-p6-fr-20261217T1340Z
+/mnt/ssd/afldb-i388-p6-kit
+/mnt/ssd/afldb-i388-p6-sd-20261217T1340Z
+/dev/sdf1       938G  467G  424G  53% /mnt/ssd
+backups:
+/home/arm/backups/afldb-i388-p5-dev-20261214T073613Z 12 files
+/home/arm/backups/afldb-i388-p6-dev-20261216T101025Z 11 files
+/home/arm/backups/afldb-i388-p6-dev-20261217T042928Z 11 files
+/home/arm/backups/afldb-i388-p6-dev-20261217T161136Z 11 files
+458f305d461f79ba185a1f800c2c88fcd961c9388893973e402bb7b0b396590e  /home/arm/backups/afldb-i388-p6-dev-20261217T161136Z/afldb_dev-20261217T161136Z.dump
+4f60f6c43996e3635caa3db49264a32f816bd3a9078ac65b738e0a8bf5142bd7  /home/arm/backups/afldb-i388-p6-dev-20261217T161136Z/dump.json
+listeners 389x or test clusters: 0
+release: releases/3208d9297130-xT7plZUB6SQmhSgDQYl_E
+check 2026-12-17T16:43:54Z
+MainPID 2710216 run-tag count 0
+worker pid 2710235 run-tag count 0
+worker pid 2710238 run-tag count 0
+worker pid 2710243 run-tag count 0
+worker pid 2710249 run-tag count 0
+workers 4, accepting 0, unreadable 0
+.env run-tag line count 0 (/home/arm/projects/afldb/.env)
+unit: EnvironmentFiles=/home/arm/projects/afldb/.env (ignore_errors=no)
+unit: DropInPaths=/etc/systemd/system/afldb.service.d/release-route.conf
+VERDICT: NOT ACCEPTED (workers 4, accepting 0, unreadable 0): the cluster sees non-logging /search instances only; NL instances are loopback-only
+rc 0
+{"at":"2026-12-17T16:43:54.475Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":72,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+{
+  "at": "2026-12-17T16:43:54.602Z",
+  "database": "afldb_dev",
+  "throwaway": true,
+  "user": {
+    "id": 21,
+    "role": "super_admin",
+    "disabled": false,
+    "disabledAt": null,
+    "mustChangePassword": false
+  },
+  "authUsers": 5,
+  "sessions": {
+    "total": 99,
+    "not_revoked": 0,
+    "active": 0
+  },
+  "audit": [
+    {
+      "action": "admin.login",
+      "n": 99
+    },

@@ -1,0 +1,184 @@
+{
+ "at": "2026-12-17T16:27:38.697Z",
+ "results": [
+  {
+   "q": "Adelaide",
+   "code": "ade",
+   "ok": true,
+   "page": [
+    "ade",
+    "pta"
+   ],
+   "suggestions": [
+    [
+     "ade",
+     "Kuwarna",
+     "AFLW club · Adelaide · 107 matches"
+    ],
+    [
+     "pta",
+     "Yartapuulti",
+     "AFLW club · Port Adelaide · 46 matches"
+    ]
+   ]
+  },
+  {
+   "q": "Melbourne",
+   "code": "mel",
+   "ok": true,
+   "page": [
+    "mel",
+    "kan"
+   ],
+   "suggestions": [
+    [
+     "mel",
+     "Narrm",
+     "AFLW club · Melbourne · 103 matches"
+    ],
+    [
+     "kan",
+     "North Melbourne",
+     "AFLW club · 90 matches"
+    ]
+   ]
+  },
+  {
+   "q": "St Kilda",
+   "code": "stk",
+   "ok": true,
+   "page": [
+    "stk"
+   ],
+   "suggestions": [
+    [
+     "stk",
+     "Euro-Yroke",
+     "AFLW club · St Kilda · 70 matches"
+    ]
+   ]
+  },
+  {
+   "q": "Fremantle",
+   "code": "fre",
+   "ok": true,
+   "page": [
+    "fre"
+   ],
+   "suggestions": [
+    [
+     "fre",
+     "Walyalup",
+     "AFLW club · Fremantle · 96 matches"
+    ]
+   ]
+  },
+  {
+   "q": "Port Adelaide",
+   "code": "pta",
+   "ok": true,
+   "page": [
+    "pta"
+   ],
+   "suggestions": [
+    [
+     "pta",
+     "Yartapuulti",
+     "AFLW club · Port Adelaide · 46 matches"
+    ]
+   ]
+  },
+  {
+   "q": "West Coast",
+   "code": "wce",
+   "ok": true,
+   "page": [
+    "wce"
+   ],
+   "suggestions": [
+    [
+     "wce",
+     "Waalitj Marawar",
+     "AFLW club · West Coast · 69 matches"
+    ]
+   ]
+  },
+  {
+   "q": "Kuwarna",
+   "code": "ade",
+   "ok": true,
+   "page": [
+    "ade"
+   ],
+   "suggestions": [
+    [
+     "ade",
+     "Kuwarna",
+     "AFLW club · Adelaide · 107 matches"
+    ]
+   ]
+  },
+  {
+   "q": "Narrm",
+   "code": "mel",
+   "ok": true,
+   "page": [
+    "mel"
+   ],
+   "suggestions": [
+    [
+     "mel",
+     "Narrm",
+     "AFLW club · Melbourne · 103 matches"
+    ]
+   ]
+  },
+  {
+   "q": "Crows",
+   "code": "ade",
+   "ok": true,
+   "page": [
+    "ade"
+   ],
+   "suggestions": [
+    [
+     "ade",
+     "Kuwarna",
+     "AFLW club · Adelaide · 107 matches"
+    ]
+   ]
+  },
+  {
+   "q": "Carlton",
+   "code": "car",
+   "ok": true,
+   "page": [
+    "car"
+   ],
+   "suggestions": [
+    [
+     "car",
+     "Carlton",
+     "AFLW club · 96 matches"
+    ]
+   ]
+  },
+  {
+   "q": "North Melbourne",
+   "code": "kan",
+   "ok": true,
+   "page": [
+    "kan"
+   ],
+   "suggestions": [
+    [
+     "kan",
+     "North Melbourne",
+     "AFLW club · 90 matches"
+    ]
+   ]
+  }
+ ],
+ "logging": 0,
+ "verdict": "PASS"
+}
