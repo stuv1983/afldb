@@ -925,12 +925,12 @@ const SD_CLASSIC_CLASS_ALLOWLIST: Record<string, string> = {
 /**
  * ISSUE-388 P6 consolidated remediation (owner, 17 Dec 2026, second approval): the shared tables, breadcrumb and filter message that a
  * design page reuses may also be named beneath a design page root, `.ds-page` carrying `data-ds-page`, and nowhere else. `.wide` is
- * named for the venue leaders only.
+ * named for the venue leaders and for the answer to a search question (`NlAnswerSection`) only.
  */
 const SD_PAGE_ROOT_SOURCE = String.raw`\.ds-page(?:\[data-ds-page(?:="[\w-]+")?\]|:is\((?:\[data-ds-page="[\w-]+"\](?:, )?)+\))`;
 const SD_CLASSIC_CLASS_ON_PAGE: Record<string, RegExp> = {
   'table-wrap': new RegExp(`${SD_PAGE_ROOT_SOURCE} \\.table-wrap(?= |$)`),
-  wide: /\.ds-page\[data-ds-page="venue"\] \.table-wrap td\.wide$/,
+  wide: /\.ds-page(?:\[data-ds-page="venue"\] \.table-wrap td\.wide$|\[data-ds-page="search"\] \.table-wrap (?:table|tbody)(?=[ :]))/,
   breadcrumbs: new RegExp(`${SD_PAGE_ROOT_SOURCE} \\.breadcrumbs$`),
   'filter-errors': new RegExp(`${SD_PAGE_ROOT_SOURCE} \\.filter-errors$`),
 };
@@ -1999,7 +1999,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     // P6 (R22-388-01): the boundary classes are reachable only through `.ds-main > .empty`.
     ['.table-wrap outside a design page', 'stats-desk', `${dp} .ds-main .table-wrap { color: red; }`, /class \.table-wrap is allowlisted only beneath/],
     ['.table-wrap under a page class without its id attribute', 'stats-desk', `${dp} .ds-page .table-wrap { color: red; }`, /class \.table-wrap is allowlisted only beneath/],
-    ['.wide on a page other than venue', 'stats-desk', `${dp} .ds-page[data-ds-page="club-hub"] .table-wrap td.wide { color: red; }`, /class \.wide is allowlisted only beneath/],
+    ['.wide on a page other than venue and search', 'stats-desk', `${dp} .ds-page[data-ds-page="club-hub"] .table-wrap td.wide { color: red; }`, /class \.wide is allowlisted only beneath/],
     ['.breadcrumbs outside a design page', 'stats-desk', `${dp} .breadcrumbs { color: red; }`, /class \.breadcrumbs is neither/],
     ['.filter-errors outside a design page', 'stats-desk', `${dp} .filter-errors { color: red; }`, /class \.filter-errors is neither/],
     ['.empty outside the boundary form', 'stats-desk', `${dp} .empty { color: red; }`, /class \.empty is allowlisted only beneath \.ds-main > \.empty/],
@@ -3676,7 +3676,8 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
     for (const design of ['footy-record', 'club-archive'] as const) {
       const link = rules(design).filter((h) => value(h, 'text-decoration') !== undefined);
       expect(link).toHaveLength(1);
-      expect(link[0].selectors).toEqual([`${sdPrefix(design)} .ds-page[data-ds-page] .ds-table tbody th a`]);
+      // Footy Record underlines the links of a search answer through the shared table rule; Club Archive needs it named
+      expect(link[0].selectors).toEqual([`${sdPrefix(design)} .ds-page[data-ds-page] .ds-table tbody th a`, ...(design === 'club-archive' ? [`${sdPrefix(design)} .ds-page[data-ds-page="search"] .table-wrap tbody td.wide a`] : [])]);
       expect(value(link[0], 'text-decoration')).toBe('underline');
       expect(link[0].media).toBeNull();
     }
@@ -3694,5 +3695,14 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
     expect(old.size).toBeGreaterThan(5);
     const now = new Set([...wide[0].selectors.join(' ').matchAll(/\[data-ds-page="([\w-]+)"\]/g)].map((m) => m[1]));
     for (const id of old) expect(now.has(id), id).toBe(true);
+  });
+
+  it.each([...SD_DESIGNS])('R-7 %s: the name in the answer to a search question stays at every width, with the head over it, as the first or the third cell', (design) => {
+    const wrap = `${sdPrefix(design)} .ds-page[data-ds-page="search"] .table-wrap`;
+    const head = (k: number) => `${wrap} table:has(> tbody > tr > td.wide:nth-child(${k})) > thead > tr > th:nth-child(${k})`;
+    const pin = rules(design).filter((h) => value(h, 'position') === 'sticky' && h.selectors.some((s) => s.startsWith(wrap)));
+    expect(pin).toHaveLength(1);
+    expect(pin[0].media).toBeNull();
+    expect(pin[0].selectors).toEqual([`${wrap} tbody td.wide`, head(1), head(3)]);
   });
 });

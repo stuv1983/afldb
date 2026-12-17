@@ -38,6 +38,7 @@ The owner approved new instances of the approved categories without a further ro
 | N-06 | National honours, captains, season representative teams, AFLW players found, 760px and below | The shared year or position stayed, or nothing did | The two or three short columns wrap, so the table fits |
 | N-07 | The winners of an award and premiership players, 760px and below | The season left, so a repeat winner's rows read the same | The short columns wrap, so the table fits |
 | N-08 | Footy Record match lists at 360px (the 2026 season) | A long home team left 89px for the rest of the row | The home team wraps inside 7rem |
+| N-09 | The answer to a search question in every design (Footy Record and Club Archive on a phone, and up to 1024px after the siren; Stats Desk above 760px) | The player, club or coach left while the figures scrolled. The site-wide audit had skipped these pages, because each load writes a search log row | The name stays at every width; on a phone it is in view before the table scrolls; Club Archive underlines it; "Players found" wraps. The audit now covers all 22 answers |
 
 ## Footy Record
 

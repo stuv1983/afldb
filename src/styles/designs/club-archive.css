@@ -3074,13 +3074,14 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 }
 
 /* Short text tables whose first column repeats or whose rows are only a few cells long: the games behind a count, national honours,
-   captains, a season's chosen team, premiership players, the winners of an award, AFLW players found. On a phone their columns wrap, so every cell is in view and nothing scrolls. */
+   captains, a season's chosen team, premiership players, the winners of an award, players found by a search. On a phone their columns wrap, so every cell is in view and nothing scrolls. */
 @media (max-width: 760px) {
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search-qualifying-matches"] [data-ds-scroll] .ds-table,
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="season-year"]) .ds-table-scroll .ds-table:not([data-ds-table] .ds-table):has(tbody tr > :nth-child(3):last-child),
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] [data-ds-table="aflw-players"] .ds-table,
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="award"] [data-ds-table="winners"] .ds-table,
-  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table,
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] [data-ds-table="players"] .ds-table {
     min-width: 100%;
   }
 
@@ -3088,7 +3089,8 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="season-year"]) .ds-table-scroll .ds-table:not([data-ds-table] .ds-table):has(tbody tr > :nth-child(3):last-child) :is(thead, tbody) tr > :is(*, :first-child),
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] [data-ds-table="aflw-players"] .ds-table :is(thead, tbody) tr > :is(*, :first-child),
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="award"] [data-ds-table="winners"] .ds-table :is(thead, tbody) tr > :is(*, :first-child),
-  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table :is(thead, tbody) tr > :is(*, :first-child) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] [data-ds-table="premiership-players"] .ds-table :is(thead, tbody) tr > :is(*, :first-child),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] [data-ds-table="players"] .ds-table :is(thead, tbody) tr > :is(*, :first-child) {
     width: auto;
     min-width: 0;
     padding-inline: 0.4rem;
@@ -3102,6 +3104,43 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search-qualifying-matches"] [data-ds-scroll] .ds-table tbody tr > [data-ds-col="score"] {
     white-space: nowrap;
+  }
+}
+
+/* The answer to a question on the search page: the player, club or coach that names the row stays, at every width. It is the first
+   cell, or the third where the answer lists kicks after the siren. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap tbody td.wide,
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap table:has(> tbody > tr > td.wide:nth-child(1)) > thead > tr > th:nth-child(1),
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap table:has(> tbody > tr > td.wide:nth-child(3)) > thead > tr > th:nth-child(3) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg) padding-box;
+  box-shadow: inset -1px 0 0 var(--text-faint);
+}
+
+/* On a phone the name wraps, and the season and the round before it are narrow, so the name is in view before the table scrolls. */
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap tbody td.wide,
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap table:has(> tbody > tr > td.wide:nth-child(1)) > thead > tr > th:nth-child(1),
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap table:has(> tbody > tr > td.wide:nth-child(3)) > thead > tr > th:nth-child(3) {
+    width: 8.5rem;
+    min-width: 8.5rem;
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap table:has(> tbody > tr > td.wide:nth-child(3)) tr > :nth-child(-n + 3) {
+    padding-inline: 0.4rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap table:has(> tbody > tr > td.wide:nth-child(3)) thead tr > :nth-child(2) {
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap table:has(> tbody > tr > td.wide:nth-child(3)) tbody tr > :nth-child(6) {
+    width: 10rem;
+    min-width: 10rem;
+    white-space: normal;
   }
 }
 
@@ -3153,7 +3192,8 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 }
 
 /* F-R3l-ca-01, F-R3v-z-03: a linked name is underlined, so it is told from a plain name by more than a shade of blue. */
-.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] .ds-table tbody th a {
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] .ds-table tbody th a,
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap tbody td.wide a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;

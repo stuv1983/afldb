@@ -510,9 +510,9 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
   }
 
   /**
-   * O-1 (amendments 15.13, R15-388-03 (1)), Stats Desk only, keyed on the page's real viewport width: at 760 or less every wide region (`[data-ds-scroll]` and `.ds-p5-nl .table-wrap`) has a
-   * pinned head corner and a pinned first cell in every body row (pinned count = body rows + 1); at 761 or more NO region holds a sticky-left cell. Reads only (no scroll, no frame); the
-   * records are new keys `o1-pin` (<= 760) and `o1-sticky` (>= 761), so the existing 390 and 1440 records are not touched.
+   * O-1 (amendments 15.13, R15-388-03 (1); widened on 17 Dec 2026), Stats Desk only: every region (`[data-ds-scroll]` and `.ds-p5-nl .table-wrap`) that scrolls has its identity pinned in the
+   * head and in every body row, at every width; one that fits has the whole pin or none (`pinRuleProblems`). Reads only (no scroll, no frame); the records are the keys `o1-pin` (<= 760) and
+   * `o1-sticky` (>= 761), so the existing 390 and 1440 records are not touched.
    */
   async function o1Rule(o: Open, route: P5Route, theme: Theme): Promise<void> {
     if (design !== 'stats-desk' || route.expect !== 200) return;
@@ -523,7 +523,7 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       const wide = await h.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
       if (vw <= 760 && !wide) continue;
       const census = await h.evaluate(readPinCensus);
-      const problems = pinRuleProblems(census, vw);
+      const problems = pinRuleProblems(census, wide);
       expect.soft(problems, `${route.name} ${theme} at ${vw}: ${census.kind} region ${i} (${census.table || 'no table hook'}) follows the Stats Desk O-1 pin rule`).toEqual([]);
       rows.push({ region: i, wide, ...census, problems });
     }
@@ -610,7 +610,7 @@ function createRun(d: P5Deps, design: string, consent: Consent) {
       const pin = await h.evaluate(readPinGeometry);
       const pinFound = pinProblems(pin, table === 'board');
       expect.soft(pinFound, `${route.name} ${theme} ${as.label}: ${table} at maximum scroll keeps a readable window${table === 'board' ? ' and every last-column square inside it' : ''}`).toEqual([]);
-      const o1 = design === 'stats-desk' ? pinRuleProblems(census, vw) : [];
+      const o1 = design === 'stats-desk' ? pinRuleProblems(census, true) : [];
       if (design === 'stats-desk') expect.soft(o1, `${route.name} ${theme} at ${vw}: ${census.kind} region ${i} (${table}) follows the Stats Desk O-1 pin rule`).toEqual([]);
       const file = join('images', 'p5', design, `${route.name}__${as.label}__${theme}__scrolled-${slug(table)}-${n}.png`);
       mkdirSync(join(d.evidenceDir(), dirname(file)), { recursive: true });
