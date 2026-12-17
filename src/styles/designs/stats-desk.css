@@ -2967,6 +2967,10 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   background: var(--bg-subtle) padding-box;
 }
 
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tbody tr:hover > :first-child {
+  background: var(--bg-hover) padding-box;
+}
+
 /* The player leaders of a venue fit their card: the name may wrap, so the count and the caption are never cut. */
 .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="venue"] .table-wrap td.wide {
   min-width: 0;
@@ -3057,6 +3061,10 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
     background: var(--bg) padding-box;
   }
 
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]) tbody tr:hover > [data-ds-col="home"] {
+    background: var(--bg-hover) padding-box;
+  }
+
   .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(2)) thead tr > :nth-child(2),
   .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3)) thead tr > :nth-child(3),
   .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(4)) thead tr > :nth-child(4) {
@@ -3099,8 +3107,7 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
 
 @media (max-width: 389.98px) {
   .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page:is([data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:has(tr > th[scope="row"] ~ th[scope="row"]) :is(th, td) {
-    padding-inline: 0.3rem;
-    font-size: 13px;
+    padding-inline: 0.2rem;
   }
 }
 

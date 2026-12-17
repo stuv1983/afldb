@@ -1317,7 +1317,7 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     const pins = hits.filter((h) => sdO1Pin(h.selector));
     expect(pins.length, 'pinned first-cell rules').toBeGreaterThanOrEqual(8);
     for (const h of pins) expect(h.media === SD_O1_MEDIA || sdO1P6Wide(h), h.selector).toBe(true);
-    // every P5-id pin stays in the 760px rung only (the P5 contract is unchanged)
+    // every P5-id pin stays in the 760px rung only (the P5 rules themselves are unchanged; the consolidated block also pins P5 pages above 760px, contract R-4)
     for (const h of pins.filter((x) => !sdO1P6Only(x.selector))) expect(h.media, h.selector).toBe(SD_O1_MEDIA);
     expect(sticky.filter(sdO1P6Wide).length, 'the P6 wide rung pins (F-S4a-02)').toBeGreaterThanOrEqual(1);
   });
@@ -3621,12 +3621,15 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
     expect(P6_BANNERS[design].test(after)).toBe(true);
   });
 
-  it.each([...SD_DESIGNS])('R-2 %s: nothing is hidden, cut or shrunk below 13px to pass', (design) => {
+  it.each([...SD_DESIGNS])('R-2 %s: nothing is hidden, cut or shrunk to pass: no type size under 14px, and none in em', (design) => {
     for (const hit of rules(design)) {
       for (const [prop, v] of hit.decls) {
         expect(['display', 'visibility', 'opacity', 'text-overflow', 'clip', 'clip-path', 'height', 'max-height', 'line-clamp'], `${hit.selectors[0]} ${prop}`).not.toContain(prop);
         if (prop.startsWith('overflow')) expect(v, `${hit.selectors[0]} ${prop}`).not.toMatch(/hidden|clip/);
-        if (prop === 'font-size') expect(Number.parseFloat(v) * (/em$/.test(v) ? 16 : 1), hit.selectors[0]).toBeGreaterThanOrEqual(13);
+        if (prop === 'font-size') {
+          expect(v, hit.selectors[0]).toMatch(/^[\d.]+(?:px|rem)$/);
+          expect(Number.parseFloat(v) * (v.endsWith('rem') ? 16 : 1), hit.selectors[0]).toBeGreaterThanOrEqual(14);
+        }
       }
     }
   });

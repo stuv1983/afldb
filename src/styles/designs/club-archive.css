@@ -3064,9 +3064,12 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 
 /* F-S7V-S18-1: "Premiers" stays inside its season card on a phone. */
 @media (max-width: 760px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] .ds-season-card :is(.ds-card-pair, .ds-season-card-title) {
+    padding-inline: 8px;
+  }
+
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="club-hub"] .ds-season-card .ds-card-value strong {
     letter-spacing: 0;
-    font-size: 0.94em;
   }
 }
 
@@ -3088,8 +3091,7 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 
 @media (max-width: 389.98px) {
   .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:has(tr > th[scope="row"] ~ th[scope="row"]) :is(th, td) {
-    padding-inline: 0.3rem;
-    font-size: 13px;
+    padding-inline: 0.2rem;
   }
 }
 

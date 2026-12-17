@@ -3092,6 +3092,10 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   box-shadow: inset -1px 0 0 var(--text-faint);
 }
 
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page:is([data-ds-page="club-hub"], [data-ds-page="coach"], [data-ds-page="coach-compare"], [data-ds-page="player-profile"]) .table-wrap table:not(:has(th[scope="row"] ~ th[scope="row"])) tbody tr:hover > :first-child {
+  background: var(--bg-subtle);
+}
+
 /* The player leaders of a venue fit their card: the name may wrap, so the count and the caption are never cut. */
 .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page="venue"] .table-wrap td.wide {
   min-width: 0;
@@ -3185,8 +3189,7 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
 
 @media (max-width: 389.98px) {
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page:is([data-ds-page="coach"], [data-ds-page="player-profile"]) .table-wrap table:has(tr > th[scope="row"] ~ th[scope="row"]) :is(th, td) {
-    padding-inline: 0.3rem;
-    font-size: 13px;
+    padding-inline: 0.2rem;
   }
 }
 
