@@ -1,0 +1,24 @@
+## fin fr REGION-AUDIT fr: 2132 loads (82 routes), 1004 overflowing regions, 812 photographed, 1648 loads clean; {"NOTAB":42,"STATUS":416,"PADONLY":14,"CONSOLE":26}; logging 0; 922 s
+  CONSOLE Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the @760l/390l/389l/360l/  <- /aflw/zz-not-a-page
+## fin sd REGION-AUDIT sd: 2132 loads (82 routes), 924 overflowing regions, 764 photographed, 1617 loads clean; {"NOTAB":60,"PADONLY":36,"STATUS":416,"CONSOLE":26,"CUE-R":3}; logging 0; 1017 s
+  CONSOLE Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the @760l/390l/389l/360l/  <- /aflw/zz-not-a-page
+  CUE-R start matches-preliminary-final "Preliminary Final matches" @1024l/1024d  <- /seasons/1964
+  CUE-R start match-history "Victoria Park match history" @1024d  <- /venues/Victoria-Park/matches
+## fin ca REGION-AUDIT ca: 2132 loads (82 routes), 946 overflowing regions, 754 photographed, 1644 loads clean; {"NOTAB":44,"PADONLY":18,"STATUS":416,"CONSOLE":26}; logging 0; 1102 s
+  CONSOLE Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the @760l/389l/360l/390l/  <- /aflw/zz-not-a-page
+## finx fr REGION-AUDIT fr: 888 loads (148 routes), 1004 overflowing regions, 652 photographed, 834 loads clean; {"PADONLY":16,"SHARED":8,"NOTAB":80}; logging 0; 512 s
+  SHARED match "Most Disposals in a Match: match performances" 27/50 "Tom Mitchell" @834l/360d/360l/834d  <- /records/most-disposals-in-a-game
+  SHARED match "Most Goals in a Match: match performances" 28/50 "Fred Fanning" @360d/360l  <- /records/most-goals-in-a-game
+  SHARED season "Most Goals in a Season: season leaders" 38/50 "Bob Pratt" @360d/360l  <- /records/most-goals-in-a-season
+## finx sd REGION-AUDIT sd: 888 loads (148 routes), 1346 overflowing regions, 844 photographed, 779 loads clean; {"PADONLY":60,"NOTAB":110,"SHARED":12,"CUE-R":6}; logging 0; 771 s
+  SHARED match "Most Disposals in a Match: match performances" 27/50 "Tom Mitchell" @360d/360l/1024l/1024d  <- /records/most-disposals-in-a-game
+  CUE-R start venue-recent "Most recent 10 matches at Adelaide Oval" @1024l/1024d  <- /venues/adelaide-oval
+  CUE-R start venue-recent "Most recent 10 matches at Football Park" @1024l/1024d  <- /venues/football-park
+  SHARED match "Most Goals in a Match: match performances" 28/50 "Fred Fanning" @1024l/360l/360d/1024d  <- /records/most-goals-in-a-game
+  SHARED season "Most Goals in a Season: season leaders" 38/50 "Bob Pratt" @1024l/360l/360d/1024d  <- /records/most-goals-in-a-season
+  CUE-R start matches-qualifying-final "Qualifying Final matches" @1024d  <- /seasons/1983
+  CUE-R start matches-preliminary-final "Preliminary Final matches" @1024d  <- /seasons/1983
+## finx ca REGION-AUDIT ca: 888 loads (148 routes), 976 overflowing regions, 622 photographed, 826 loads clean; {"PADONLY":13,"SHARED":10,"NOTAB":90}; logging 0; 643 s
+  SHARED match "Match performances" 27/50 "Tom Mitchell" @834l/360l/360d/834d  <- /records/most-disposals-in-a-game
+  SHARED match "Match performances" 28/50 "Fred Fanning" @834l/360l/360d/834d  <- /records/most-goals-in-a-game
+  SHARED season "Season leaders" 38/50 "Bob Pratt" @360l/360d  <- /records/most-goals-in-a-season

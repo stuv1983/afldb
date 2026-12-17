@@ -1,0 +1,25 @@
+/awards/rising-star :: PADONLY start nominations-by-season "Nominations by season" @360l/360d
+/brownlow :: PADONLY start multiple "Players with more than one Brownlow Medal" @360l/360d
+/aflw/players :: PADONLY start players "AFLW players" @834l/834d
+/records/most-disposals-in-a-game :: SHARED match "Match performances" 27/50 "Tom Mitchell" @834l/360l/360d/834d
+/venues/adelaide-oval :: PADONLY start venue-records "Venue records" @834l/834d
+/seasons/2026 :: PADONLY start top-disposals "Top 5 Disposals" @360l/360d
+/clubs/adelaide :: NOTAB table-wrap "Adelaide attendance records" @1024l/834l/360l/360d/1024d/834d
+/clubs/fremantle :: NOTAB table-wrap "Fremantle attendance records" @1024l/834l/360l/360d/1024d/834d
+/clubs/port-adelaide :: NOTAB table-wrap "Port Adelaide attendance records" @1024l/834l/360l/360d/1024d/834d
+/clubs/adelaide :: NOTAB table-wrap "Adelaide’s five largest crowds" @834l/360l/360d/834d
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs attendance records" @1024l/834l/360l/360d/1024d/834d
+/clubs/fremantle :: NOTAB table-wrap "Fremantle’s five largest crowds" @834l/360l/360d/834d
+/clubs/port-adelaide :: NOTAB table-wrap "Port Adelaide’s five largest crowds" @834l/360l/360d/834d
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs’s five largest crowds" @834l/360l/360d/834d
+/coaches/adam-kingsley-93 :: NOTAB table-wrap @360l/360d
+/coaches/don-pyke-97 :: NOTAB table-wrap @360l/360d
+/coaches/len-wigraft-290 :: NOTAB table-wrap @360l/360d
+/coaches/wels-eicke-167 :: NOTAB table-wrap @360l/360d
+/records/most-goals-in-a-game :: SHARED match "Match performances" 28/50 "Fred Fanning" @834l/360l/360d/834d
+/records/most-goals-in-a-game :: PADONLY start match "Match performances" @834l/834d
+/records/most-goals-in-a-season :: SHARED season "Season leaders" 38/50 "Bob Pratt" @360l/360d
+/coaches/compare?a=1&b=3 :: NOTAB table-wrap @1024l/834l/360l/360d/1024d/834d
+/players/jack-dyer-6244 :: NOTAB table-wrap @834l/360l/360d/834d
+/clubs/western-bulldogs :: PADONLY start club-records "Club records" @1024d
+REGION-AUDIT ca: 888 loads (148 routes), 976 overflowing regions, 622 photographed, 826 loads clean; {"PADONLY":13,"SHARED":10,"NOTAB":90}; logging 0; 643 s

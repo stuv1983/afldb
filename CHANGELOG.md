@@ -15,6 +15,18 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 P6 consolidated remediation: tables that scroll, links and cut text in the three site designs (17-18 December 2026)
+
+- Footy Record, Stats Desk and Club Archive only. Classic pages are equal to before.
+- A table with more columns than the screen shows is shaded at the edge where columns are hidden. The shade goes when that end is reached, and does not appear when the table fits.
+- The cell that names a row stays in view while the table scrolls, with a drawn edge, at every width. Match lists keep the date and the home team; AFLW scoring events keep the quarter and the clock; ranked lists keep the player, not only the rank.
+- Short tables (the winners of an award, captains, national honours, premiership players and the matches behind a search count) wrap to fit a phone instead of scrolling.
+- Footy Record and Club Archive underline the links in row headers. Stats Desk already did.
+- The answer to a search question keeps the player, club or coach in view at every width.
+- Values and labels that were cut or overlapped now show in full, for example the venue record board, the coaching totals and the long menu choices. No type was made smaller, and no data or calculation changed.
+- All 43 MED findings of the December checkpoint and 103 of the LOW ones are fixed; the rest are accepted or tracked (`issues/open/AFLDB-ISSUE-388-evidence/p6/DISPOSITIONS-20261217.md`). This also covers ISSUE-394 and ISSUE-397.
+- No design is ready or live.
+
 ### ISSUE-402: AFLW club search finds the English club names (17 December 2026)
 
 - An AFLW search for "Adelaide", "Fremantle", "Port Adelaide", "St Kilda", "West Coast" or "Melbourne" now finds the club. The AFLW data stores the First Nations name for six clubs (Kuwarna, Walyalup, Narrm, Yartapuulti, Euro-Yroke, Waalitj Marawar), so the English names found nothing, and "Melbourne" found North Melbourne only. Both names, and common nicknames such as "Crows" or "Saints", now match, in the AFLW search, the unscoped search and the suggestions. "Melbourne" lists Narrm first and still lists North Melbourne.

@@ -1,0 +1,6 @@
+fr done 588 / 588 now fine: {"pin":60} NEW FAIL: {}
+   still: pla aflw-ms-results,aflw-seasons,aflw-season-2017,ms-filtered,seasons-index | pin club-compare-compared,draft-1986,honour-team-afl-vfl-century | foc coach-compare-compared,search-none
+sd done 588 / 588 now fine: {"pin":136} NEW FAIL: {}
+   still: pla aflw-ms-results,aflw-seasons,aflw-season-2017,ms-filtered,seasons-index | pin club-compare-compared,coach-compare-compared,draft-1986 | foc coach-compare-compared,draft-1986,players-default,matches-jack-dyer,search-none
+ca done 588 / 588 now fine: {"pin":60} NEW FAIL: {}
+   still: pla aflw-ms-results,aflw-seasons,aflw-season-2017,ms-filtered,seasons-index | pin club-compare-compared,draft-1986 | foc coach-compare-compared,search-none

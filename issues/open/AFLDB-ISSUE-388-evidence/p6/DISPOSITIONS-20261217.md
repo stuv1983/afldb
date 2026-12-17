@@ -1,7 +1,7 @@
 # ISSUE-388 P6: disposition of the 220 findings of the S7b checkpoint (17 December 2026)
 
 Source: `OWNER-CHECKPOINT-S7b-20261217.md`, section 4. Each finding has one outcome: **FIXED** in the three designs, **ACCEPTED** (harmless; nothing further), or **TRACKED** (substantive, outside this remediation; the issue is named).
-Severity is the original one; none was lowered. Verification: PENDING
+Severity is the original one; none was lowered. Verification: Verified on the final builds of `11eabb7a` (loopback, 18 December 2026): browser tests Footy Record 37 of 37, Stats Desk 38 of 38, Club Archive 37 of 37, and the P6 set 14 of 14 in each design; placeholders 80, 64 and 64 of the same numbers; 22 search answers at 13 widths, light and dark, clean. The whole-site region audit (3,020 loads for each design) and the 588-cell sweep ran on `ecb77fa4`; the last commit changed search page rules only. Classic equals the base on 206 pages except for the declared stylesheet links. Frame by frame: `results/r8-coverage.md`.
 
 | Design | MED fixed | LOW fixed | LOW accepted | LOW tracked | INFO accepted | INFO tracked | Total |
 |---|---|---|---|---|---|---|---|

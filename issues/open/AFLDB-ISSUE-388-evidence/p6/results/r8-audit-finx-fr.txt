@@ -1,0 +1,27 @@
+/awards/rising-star :: PADONLY start nominations-by-season "Nominations by season" @360d/360l
+/awards/rising-star :: PADONLY start nominations-by-club "Nominations by club" @360d/360l
+/brownlow :: PADONLY start multiple "Players with more than one Brownlow Medal" @360d/360l
+/records/most-disposals-in-a-game :: SHARED match "Most Disposals in a Match: match performances" 27/50 "Tom Mitchell" @834l/360d/360l/834d
+/players/zak-jones-13266 :: PADONLY start matches "Match log" @834l/834d
+/clubs/adelaide :: NOTAB table-wrap "Adelaide attendance records" @1024l/834l/360d/360l/1024d/834d
+/clubs/adelaide :: NOTAB table-wrap "Adelaide’s five largest crowds" @834l/360d/360l/834d
+/clubs/adelaide :: PADONLY start table-wrap "Adelaide’s five largest crowds" @834l/834d
+/clubs/fremantle :: NOTAB table-wrap "Fremantle attendance records" @1024l/834l/360d/360l/1024d/834d
+/clubs/fremantle :: PADONLY start table-wrap "Fremantle attendance records" @1024l/1024d
+/clubs/fremantle :: NOTAB table-wrap "Fremantle’s five largest crowds" @834l/360d/360l/834d
+/clubs/fremantle :: PADONLY start table-wrap "Fremantle’s five largest crowds" @834l/834d
+/clubs/port-adelaide :: NOTAB table-wrap "Port Adelaide attendance records" @834l/360d/360l/834d
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs attendance records" @834l/360d/360l/834d
+/coaches/adam-kingsley-93 :: NOTAB table-wrap @360d/360l
+/coaches/don-pyke-97 :: NOTAB table-wrap @360d/360l
+/coaches/len-wigraft-290 :: NOTAB table-wrap @360d/360l
+/coaches/wels-eicke-167 :: NOTAB table-wrap @360d/360l
+/records/most-games :: PADONLY start career "Most Games: career leaders" @834l
+/clubs/port-adelaide :: NOTAB table-wrap "Port Adelaide’s five largest crowds" @360d/360l
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs’s five largest crowds" @360d/360l
+/aflw/players/Zoe_Prowse :: PADONLY start match-log "Match log" @834l
+/coaches/compare?a=1&b=3 :: NOTAB table-wrap @1024l/834l/360d/360l/1024d/834d
+/players/jack-dyer-6244 :: NOTAB table-wrap @834l/360d/360l/834d
+/records/most-goals-in-a-game :: SHARED match "Most Goals in a Match: match performances" 28/50 "Fred Fanning" @360d/360l
+/records/most-goals-in-a-season :: SHARED season "Most Goals in a Season: season leaders" 38/50 "Bob Pratt" @360d/360l
+REGION-AUDIT fr: 888 loads (148 routes), 1004 overflowing regions, 652 photographed, 834 loads clean; {"PADONLY":16,"SHARED":8,"NOTAB":80}; logging 0; 512 s

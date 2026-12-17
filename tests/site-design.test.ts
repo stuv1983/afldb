@@ -920,9 +920,8 @@ const SD_CLASSIC_CLASS_ALLOWLIST: Record<string, string> = {
 
 /**
  * Allowlisted Classic classes a selector may name only beneath a given ancestor (F-M1A-01, plan 15.13a R15-388-01): the NL
- * answer table classes are reachable only through the Stats Desk P5 `.ds-p5-nl` wrapper, never from any other rule or design.
- */
-/**
+ * answer table classes are reachable through the Stats Desk P5 `.ds-p5-nl` wrapper, and since P6 also as follows.
+ *
  * ISSUE-388 P6 consolidated remediation (owner, 17 Dec 2026, second approval): the shared tables, breadcrumb and filter message that a
  * design page reuses may also be named beneath a design page root, `.ds-page` carrying `data-ds-page`, and nowhere else. `.wide` is
  * named for the venue leaders and for the answer to a search question (`NlAnswerSection`) only.
@@ -3676,7 +3675,7 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
     for (const design of ['footy-record', 'club-archive'] as const) {
       const link = rules(design).filter((h) => value(h, 'text-decoration') !== undefined);
       expect(link).toHaveLength(1);
-      // Footy Record underlines the links of a search answer through the shared table rule; Club Archive needs it named
+      // Footy Record underlines the links of a search answer through its plain link rule (`.ds-main a:not([class])`); Club Archive needs it named
       expect(link[0].selectors).toEqual([`${sdPrefix(design)} .ds-page[data-ds-page] .ds-table tbody th a`, ...(design === 'club-archive' ? [`${sdPrefix(design)} .ds-page[data-ds-page="search"] .table-wrap tbody td.wide a`] : [])]);
       expect(value(link[0], 'text-decoration')).toBe('underline');
       expect(link[0].media).toBeNull();

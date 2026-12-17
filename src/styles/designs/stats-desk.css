@@ -2745,7 +2745,7 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
 
 /* O-1 (AFLDB-ISSUE-388 P5, plan 15.13 and 15.13a R15-388-01 and -02): at 760px and narrower the first cell of every row (the head
    corner included) of every P5 `.ds-table` in a scroll region is pinned, so a wide table never loses the row it is reading. Nothing
-   here applies at 761px and wider, so no sticky cell exists there. Every selector starts at the wrapper and at the eight P5 page
+   here applies at 761px and wider; the pins there are in the P6 consolidated block below. Every selector starts at the wrapper and at the eight P5 page
    ids (as the 761px wrap rule above), so no other page or design moves. The row identity is the first cell on every one of those
    tables (`th scope="row"`; the NL answer tables: the row's one `td.wide`, see the end of this comment); the tables sit on `--bg`
    (the body) and their head cells on
@@ -2775,7 +2775,8 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
    assumed: `table:has(> tbody > tr > td.wide:nth-child(K)) > thead > tr > th:nth-child(K)` for K = 1 and K = 3 (the same K in the
    hook and the head). The after-siren table is pinned: a third-column sticky cell keeps its place until the scroll reaches it, so
    Season and Round scroll away first and the player then stays at the left edge (the owner approved the pin as measured, 15.13f;
-   I1: at 360 and 390 the cell is partly outside the region before it pins for the first 57.02px and 27.02px of scroll). A static
+   I1: at 360 and 390 the cell was partly outside the region before it pins for the first 57.02px and 27.02px of scroll; since the
+   P6 consolidated block the cells before it are narrower, and the cell is in view from the start). A static
    case parses `NlAnswerSection.tsx` and fails on a `td.wide` at any other index, a second one per row, or a conditional or
    spanning cell before it. */
 @media (max-width: 760px) {

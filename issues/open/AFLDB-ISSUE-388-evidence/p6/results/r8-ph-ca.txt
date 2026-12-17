@@ -1,0 +1,194 @@
+served club-archive /aflw 360 light fields=2 min=header:null/NA-transparent page:35.76/PASS/completed:PASS(49.72) over=false
+served club-archive /aflw 360 dark fields=2 min=header:null/NA-transparent page:35.76/PASS/completed:PASS(49.72) over=false
+served club-archive /aflw 390 light fields=2 min=header:null/NA-transparent page:65.76/PASS/completed:PASS(79.72) over=false
+served club-archive /aflw 390 dark fields=2 min=header:null/NA-transparent page:65.76/PASS/completed:PASS(175.2) over=false
+served club-archive /aflw 549 light fields=2 min=header:null/NA-transparent page:223.82/PASS/completed:PASS(333.26) over=false
+served club-archive /aflw 549 dark fields=2 min=header:null/NA-transparent page:223.82/PASS/completed:PASS(333.26) over=false
+served club-archive /aflw 550 light fields=2 min=header:null/NA-transparent page:48/PASS/completed:PASS(205) over=false
+served club-archive /aflw 550 dark fields=2 min=header:null/NA-transparent page:48/PASS/completed:PASS(205) over=false
+served club-archive /aflw 680 light fields=2 min=header:null/NA-transparent page:170.22/PASS/completed:PASS(327.22) over=false
+served club-archive /aflw 680 dark fields=2 min=header:null/NA-transparent page:170.22/PASS/completed:PASS(327.22) over=false
+served club-archive /aflw 681 light fields=2 min=header:null/NA-transparent page:49.13/PASS/completed:PASS(206.13) over=false
+served club-archive /aflw 681 dark fields=2 min=header:null/NA-transparent page:49.13/PASS/completed:PASS(206.13) over=false
+served club-archive /aflw 834 light fields=2 min=header:163/PASS page:144.97/PASS/completed:PASS(301.97) over=false
+served club-archive /aflw 834 dark fields=2 min=header:163/PASS page:144.97/PASS/completed:PASS(301.97) over=false
+served club-archive /aflw 1440 light fields=2 min=header:163/PASS page:144.97/PASS/completed:PASS(301.97) over=false
+served club-archive /aflw 1440 dark fields=2 min=header:163/PASS page:144.97/PASS/completed:PASS(301.97) over=false
+served club-archive /aflw/seasons/2017 360 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 360 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 390 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 390 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 549 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 549 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 550 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 550 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 680 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 680 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 681 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 681 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons/2017 834 light fields=1 min=header:163/PASS over=false
+served club-archive /aflw/seasons/2017 834 dark fields=1 min=header:163/PASS over=false
+served club-archive /aflw/seasons/2017 1440 light fields=1 min=header:163/PASS over=false
+served club-archive /aflw/seasons/2017 1440 dark fields=1 min=header:163/PASS over=false
+served club-archive /aflw/seasons 360 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 360 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 390 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 390 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 549 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 549 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 550 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 550 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 680 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 680 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 681 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 681 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/seasons 834 light fields=1 min=header:163/PASS over=false
+served club-archive /aflw/seasons 834 dark fields=1 min=header:163/PASS over=false
+served club-archive /aflw/seasons 1440 light fields=1 min=header:163/PASS over=false
+served club-archive /aflw/seasons 1440 dark fields=1 min=header:163/PASS over=false
+served club-archive /aflw/clubs 360 light fields=2 min=header:null/NA-transparent filter:140.63/PASS over=false
+served club-archive /aflw/clubs 360 dark fields=2 min=header:null/NA-transparent filter:140.63/PASS over=false
+served club-archive /aflw/clubs 390 light fields=2 min=header:null/NA-transparent filter:170.63/PASS over=false
+served club-archive /aflw/clubs 390 dark fields=2 min=header:null/NA-transparent filter:170.63/PASS over=false
+served club-archive /aflw/clubs 549 light fields=2 min=header:null/NA-transparent filter:79.66/PASS over=false
+served club-archive /aflw/clubs 549 dark fields=2 min=header:null/NA-transparent filter:79.66/PASS over=false
+served club-archive /aflw/clubs 550 light fields=2 min=header:null/NA-transparent filter:80.13/PASS over=false
+served club-archive /aflw/clubs 550 dark fields=2 min=header:null/NA-transparent filter:80.13/PASS over=false
+served club-archive /aflw/clubs 680 light fields=2 min=header:null/NA-transparent filter:141.23/PASS over=false
+served club-archive /aflw/clubs 680 dark fields=2 min=header:null/NA-transparent filter:141.23/PASS over=false
+served club-archive /aflw/clubs 681 light fields=2 min=header:null/NA-transparent filter:141.7/PASS over=false
+served club-archive /aflw/clubs 681 dark fields=2 min=header:null/NA-transparent filter:141.7/PASS over=false
+served club-archive /aflw/clubs 834 light fields=2 min=header:163/PASS filter:85.94/PASS over=false
+served club-archive /aflw/clubs 834 dark fields=2 min=header:163/PASS filter:85.94/PASS over=false
+served club-archive /aflw/clubs 1440 light fields=2 min=header:163/PASS filter:105.13/PASS over=false
+served club-archive /aflw/clubs 1440 dark fields=2 min=header:163/PASS filter:105.13/PASS over=false
+served club-archive /aflw/clubs/mel 360 light fields=2 min=header:null/NA-transparent filter:140.63/PASS over=false
+served club-archive /aflw/clubs/mel 360 dark fields=2 min=header:null/NA-transparent filter:140.63/PASS over=false
+served club-archive /aflw/clubs/mel 390 light fields=2 min=header:null/NA-transparent filter:170.63/PASS over=false
+served club-archive /aflw/clubs/mel 390 dark fields=2 min=header:null/NA-transparent filter:170.63/PASS over=false
+served club-archive /aflw/clubs/mel 549 light fields=2 min=header:null/NA-transparent filter:79.66/PASS over=false
+served club-archive /aflw/clubs/mel 549 dark fields=2 min=header:null/NA-transparent filter:79.66/PASS over=false
+served club-archive /aflw/clubs/mel 550 light fields=2 min=header:null/NA-transparent filter:80.13/PASS over=false
+served club-archive /aflw/clubs/mel 550 dark fields=2 min=header:null/NA-transparent filter:80.13/PASS over=false
+served club-archive /aflw/clubs/mel 680 light fields=2 min=header:null/NA-transparent filter:141.23/PASS over=false
+served club-archive /aflw/clubs/mel 680 dark fields=2 min=header:null/NA-transparent filter:141.23/PASS over=false
+served club-archive /aflw/clubs/mel 681 light fields=2 min=header:null/NA-transparent filter:141.7/PASS over=false
+served club-archive /aflw/clubs/mel 681 dark fields=2 min=header:null/NA-transparent filter:141.7/PASS over=false
+served club-archive /aflw/clubs/mel 834 light fields=2 min=header:163/PASS filter:85.94/PASS over=false
+served club-archive /aflw/clubs/mel 834 dark fields=2 min=header:163/PASS filter:85.94/PASS over=false
+served club-archive /aflw/clubs/mel 1440 light fields=2 min=header:163/PASS filter:105.13/PASS over=false
+served club-archive /aflw/clubs/mel 1440 dark fields=2 min=header:163/PASS filter:105.13/PASS over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 360 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 360 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 390 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 390 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 549 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 549 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 550 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 550 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 680 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 680 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 681 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 681 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 834 light fields=1 min=header:163/PASS over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 834 dark fields=1 min=header:163/PASS over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 1440 light fields=1 min=header:163/PASS over=false
+served club-archive /aflw/matches/2017-gf-brl-ade 1440 dark fields=1 min=header:163/PASS over=false
+served club-archive /aflw/players 360 light fields=2 min=header:null/NA-transparent filter:113.03/PASS over=false
+served club-archive /aflw/players 360 dark fields=2 min=header:null/NA-transparent filter:113.03/PASS over=false
+served club-archive /aflw/players 390 light fields=2 min=header:null/NA-transparent filter:143.03/PASS over=false
+served club-archive /aflw/players 390 dark fields=2 min=header:null/NA-transparent filter:143.03/PASS over=false
+served club-archive /aflw/players 549 light fields=2 min=header:null/NA-transparent filter:65.86/PASS over=false
+served club-archive /aflw/players 549 dark fields=2 min=header:null/NA-transparent filter:65.86/PASS over=false
+served club-archive /aflw/players 550 light fields=2 min=header:null/NA-transparent filter:66.33/PASS over=false
+served club-archive /aflw/players 550 dark fields=2 min=header:null/NA-transparent filter:66.33/PASS over=false
+served club-archive /aflw/players 680 light fields=2 min=header:null/NA-transparent filter:127.44/PASS over=false
+served club-archive /aflw/players 680 dark fields=2 min=header:null/NA-transparent filter:127.44/PASS over=false
+served club-archive /aflw/players 681 light fields=2 min=header:null/NA-transparent filter:127.91/PASS over=false
+served club-archive /aflw/players 681 dark fields=2 min=header:null/NA-transparent filter:127.91/PASS over=false
+served club-archive /aflw/players 834 light fields=2 min=header:163/PASS filter:76.75/PASS over=false
+served club-archive /aflw/players 834 dark fields=2 min=header:163/PASS filter:76.75/PASS over=false
+served club-archive /aflw/players 1440 light fields=2 min=header:163/PASS filter:98.22/PASS over=false
+served club-archive /aflw/players 1440 dark fields=2 min=header:163/PASS filter:98.22/PASS over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 360 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 360 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 390 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 390 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 549 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 549 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 550 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 550 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 680 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 680 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 681 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 681 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 834 light fields=1 min=header:163/PASS over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 834 dark fields=1 min=header:163/PASS over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 1440 light fields=1 min=header:163/PASS over=false
+served club-archive /aflw/players/Gabrielle_Biedenweg-Webster 1440 dark fields=1 min=header:163/PASS over=false
+served club-archive /aflw/match-search 360 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 360 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 390 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 390 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 549 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 549 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 550 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 550 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 680 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 680 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 681 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 681 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /aflw/match-search 834 light fields=1 min=header:163/PASS over=false
+served club-archive /aflw/match-search 834 dark fields=1 min=header:163/PASS over=false
+served club-archive /aflw/match-search 1440 light fields=1 min=header:163/PASS over=false
+served club-archive /aflw/match-search 1440 dark fields=1 min=header:163/PASS over=false
+served club-archive /aflw/venues 360 light fields=2 min=header:null/NA-transparent filter:140.63/PASS over=false
+served club-archive /aflw/venues 360 dark fields=2 min=header:null/NA-transparent filter:140.63/PASS over=false
+served club-archive /aflw/venues 390 light fields=2 min=header:null/NA-transparent filter:170.63/PASS over=false
+served club-archive /aflw/venues 390 dark fields=2 min=header:null/NA-transparent filter:170.63/PASS over=false
+served club-archive /aflw/venues 549 light fields=2 min=header:null/NA-transparent filter:79.66/PASS over=false
+served club-archive /aflw/venues 549 dark fields=2 min=header:null/NA-transparent filter:79.66/PASS over=false
+served club-archive /aflw/venues 550 light fields=2 min=header:null/NA-transparent filter:80.13/PASS over=false
+served club-archive /aflw/venues 550 dark fields=2 min=header:null/NA-transparent filter:80.13/PASS over=false
+served club-archive /aflw/venues 680 light fields=2 min=header:null/NA-transparent filter:141.23/PASS over=false
+served club-archive /aflw/venues 680 dark fields=2 min=header:null/NA-transparent filter:141.23/PASS over=false
+served club-archive /aflw/venues 681 light fields=2 min=header:null/NA-transparent filter:141.7/PASS over=false
+served club-archive /aflw/venues 681 dark fields=2 min=header:null/NA-transparent filter:141.7/PASS over=false
+served club-archive /aflw/venues 834 light fields=2 min=header:163/PASS filter:85.94/PASS over=false
+served club-archive /aflw/venues 834 dark fields=2 min=header:163/PASS filter:85.94/PASS over=false
+served club-archive /aflw/venues 1440 light fields=2 min=header:163/PASS filter:105.13/PASS over=false
+served club-archive /aflw/venues 1440 dark fields=2 min=header:163/PASS filter:105.13/PASS over=false
+served club-archive /about 360 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 360 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 390 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 390 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 549 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 549 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 550 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 550 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 680 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 680 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 681 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 681 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /about 834 light fields=1 min=header:156/PASS over=false
+served club-archive /about 834 dark fields=1 min=header:156/PASS over=false
+served club-archive /about 1440 light fields=1 min=header:156/PASS over=false
+served club-archive /about 1440 dark fields=1 min=header:156/PASS over=false
+served club-archive /privacy 360 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 360 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 390 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 390 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 549 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 549 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 550 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 550 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 680 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 680 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 681 light fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 681 dark fields=1 min=header:null/NA-transparent over=false
+served club-archive /privacy 834 light fields=1 min=header:156/PASS over=false
+served club-archive /privacy 834 dark fields=1 min=header:156/PASS over=false
+served club-archive /privacy 1440 light fields=1 min=header:156/PASS over=false
+served club-archive /privacy 1440 dark fields=1 min=header:156/PASS over=false
+ph-probe served ca done: 192 items, 123 images, logging=0 autocomplete=6 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0 completedFail=0
+EXPECT-FILTER PASS 64/64
