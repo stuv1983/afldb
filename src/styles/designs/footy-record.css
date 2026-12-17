@@ -3242,6 +3242,34 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   }
 }
 
+/* A scoring event is named by its quarter and its clock together: both stay, in the width the quarter alone took before. */
+@media (max-width: 899.98px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page] [data-ds-table="scoring-progression"] .ds-table:has(tbody tr > [data-ds-col="clock"]:nth-child(2)) tr > :first-child {
+    width: 5rem;
+    min-width: 5rem;
+    max-width: 5rem;
+    padding-inline: 0.4rem;
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page] [data-ds-table="scoring-progression"] .ds-table:has(tbody tr > [data-ds-col="clock"]:nth-child(2)) tbody tr > [data-ds-col="clock"],
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page] [data-ds-table="scoring-progression"] .ds-table:has(tbody tr > [data-ds-col="clock"]:nth-child(2)) thead tr > :nth-child(2) {
+    position: sticky;
+    left: 5rem;
+    z-index: 2;
+    padding-inline: 0.4rem;
+    background: var(--bg);
+    box-shadow: 1px 0 0 var(--text-faint);
+  }
+}
+
+/* F-R3v-fr-03: a closed menu shows its whole choice: the long menus of these two forms take two filter tracks. */
+@media (min-width: 700px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page:is([data-ds-page="coach-compare"], [data-ds-page="match-search"]) form div:has(> select:is([name="a"], [name="b"], [name="club_match"])) {
+    grid-column: span 2;
+  }
+}
+
 /* ==========================================================================
    P6 page presentations (AFLDB-ISSUE-388 P6): the AFLW front page and its nine children, /about and /privacy, plus the
    not-found and error boundaries (CSS only). "The women's programme": the same paper, ink and brick-red as the AFL

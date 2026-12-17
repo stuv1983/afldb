@@ -3118,6 +3118,35 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   }
 }
 
+/* A scoring event is named by its quarter and its clock together: both stay, in the width the quarter alone took before. */
+@media (max-width: 899.98px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] [data-ds-table="scoring-progression"] .ds-table:has(tbody tr > [data-ds-col="clock"]:nth-child(2)) tr > :first-child {
+    width: 5rem;
+    min-width: 5rem;
+    max-width: 5rem;
+    padding-inline: 0.4rem;
+    white-space: normal;
+    background-clip: padding-box;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] [data-ds-table="scoring-progression"] .ds-table:has(tbody tr > [data-ds-col="clock"]:nth-child(2)) tbody tr > [data-ds-col="clock"],
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] [data-ds-table="scoring-progression"] .ds-table:has(tbody tr > [data-ds-col="clock"]:nth-child(2)) thead tr > :nth-child(2) {
+    position: sticky;
+    left: 5rem;
+    z-index: 1;
+    padding-inline: 0.4rem;
+    background: var(--bg-raised) padding-box;
+    box-shadow: inset -1px 0 0 var(--text-faint);
+  }
+}
+
+/* F-R3v-fr-03: a closed menu shows its whole choice: the long menus of these two forms take two filter tracks. */
+@media (min-width: 700px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page:is([data-ds-page="coach-compare"], [data-ds-page="match-search"]) form div:has(> select:is([name="a"], [name="b"], [name="club_match"])) {
+    grid-column: span 2;
+  }
+}
+
 /* ==========================================================================
    P6 pages (AFLDB-ISSUE-388): the ten AFLW pages, about and privacy, and the two boundary pages.
    Every rule below is page-scoped to a P6 `data-ds-page` id, uses a `ds-p6-` class, or is the boundary form

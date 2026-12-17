@@ -3658,11 +3658,15 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
       const collapsed = design !== 'footy-record' || hit.selectors.every((s) => s.includes('.table-wrap'));
       expect(value(hit, 'box-shadow'), hit.selectors[0]).toBe(collapsed ? 'inset -1px 0 0 var(--text-faint)' : '1px 0 0 var(--text-faint)');
     }
-    // the second pinned column of a match table starts where the date column ends
-    const date = hits.find((h) => value(h, 'max-width') !== undefined) as Hit;
-    const home = sticky.find((h) => value(h, 'left') !== '0') as Hit;
-    expect([value(date, 'width'), value(date, 'min-width'), value(date, 'max-width')]).toEqual([value(home, 'left'), value(home, 'left'), value(home, 'left')]);
-    expect([date.media, home.media]).toEqual(['(max-width: 760px)', '(max-width: 760px)']);
+    // the second pinned column (the home team of a match table, the clock of a scoring table) starts where the first one ends
+    const first = hits.filter((h) => value(h, 'max-width') !== undefined);
+    const second = sticky.filter((h) => value(h, 'left') !== '0');
+    expect(first.map((h) => h.media)).toEqual(['(max-width: 760px)', '(max-width: 899.98px)']);
+    expect(second.map((h) => h.media)).toEqual(first.map((h) => h.media));
+    first.forEach((h, i) => {
+      const left = value(second[i], 'left');
+      expect([value(h, 'width'), value(h, 'min-width'), value(h, 'max-width')], h.selectors[0]).toEqual([left, left, left]);
+    });
   });
 
   it('R-5: a link in a row header is underlined in Footy Record and Club Archive (Stats Desk underlines every table link already)', () => {
@@ -3676,7 +3680,7 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
   });
 
   it('R-6 (ISSUE-394): no pinned cell of Club Archive is left with an outer line, which a collapsed table does not paint', () => {
-    const wide = rules('club-archive').filter((h) => h.media === '(max-width: 899.98px)');
+    const wide = rules('club-archive').filter((h) => h.media === '(max-width: 899.98px)' && !h.selectors[0].includes('scoring-progression'));
     expect(wide).toHaveLength(1);
     const old = new Set<string>();
     parseCss(sdRemediationSplit('club-archive').before).walkRules((rule) => {
