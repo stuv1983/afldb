@@ -15,10 +15,10 @@ Severity is the original one; none was lowered. Verification: Verified on the fi
 
 | Group | Cause | Correction | Checked by | Findings |
 |---|---|---|---|---|
-| G1 | No sign that a table scrolls sideways | One background rule per design on every scrolling table region: a shade at the edge where columns are hidden, gone at that end | audit CUE-R/CUE-L, test R-1 | 96 |
-| G2 | Row-header links look like plain text | Underline on links in row headers (Footy Record, Club Archive) | audit LINK, test R-6 | 16 |
-| G3 | The name leaves the screen while a table scrolls, or its pinned edge is invisible | The naming cell (or date and home team) stays, with a drawn edge and an opaque background | audit IDENT, WINDOW, GAP, HEAD, COVER; tests R-3, R-4 | 16 |
-| G4 | Coaching totals wider than their panel | Tighter cells and wrapping below 1000px, type size kept | audit LASTCOL and region fit, test R-5 | 2 |
+| G1 | No sign that a table scrolls sideways | One background rule per design on every scrolling table region: a shade at the edge where columns are hidden, gone at that end | audit CUE-R/CUE-L, test R-3 | 96 |
+| G2 | Row-header links look like plain text | Underline on links in row headers (Footy Record, Club Archive) | audit LINK, test R-5 | 16 |
+| G3 | The name leaves the screen while a table scrolls, or its pinned edge is invisible | The naming cell (or date and home team) stays, with a drawn edge and an opaque background | audit IDENT, WINDOW, GAP, HEAD, COVER; tests R-4, R-6, R-7 | 16 |
+| G4 | Coaching totals wider than their panel | Tighter cells and wrapping below 1000px, type size kept | audit LASTCOL and region fit, test R-2 | 2 |
 | G5 | Venue record board cuts its figure | The label wraps so that the figure is whole | audit, frames | 1 |
 | G6 | A value, label or heading is cut or overlaps | The element gets the room it needs, by width or wrapping | audit CUT, SPILL; frames | 14 |
 

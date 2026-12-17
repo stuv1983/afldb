@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-17T16:25:13.119Z",
+  "results": [
+    {
+      "name": "aflw-name-search",
+      "ok": true,
+      "detail": "status 200; /aflw/players links 1; AFL /players links 0; data-ds-page false; bytes 25018"
+    },
+    {
+      "name": "aflw-empty-search",
+      "ok": true,
+      "detail": "status 200; player result links 0; bytes 23760"
+    },
+    {
+      "name": "aflw-autocomplete",
+      "ok": true,
+      "detail": "status 200; rows 7; rows with a type 7; types outside aflw_* 0"
+    },
+    {
+      "name": "aflw-home-classic",
+      "ok": true,
+      "detail": "status 200; data-ds-page false; site-design false; hidden scope input in the page HTML true; bytes 40229"
+    }
+  ],
+  "telemetry": {
+    "cls": "cluster",
+    "port": "3100",
+    "build": "dev-r5",
+    "tool": "r5-search",
+    "passId": null,
+    "planned": 0,
+    "refused": [],
+    "aborts": [],
+    "blocked": [],
+    "beacons": 0,
+    "logging": 0,
+    "autocomplete": 1,
+    "rscPrefetch": 0
+  },
+  "verdict": "PASS"
+}

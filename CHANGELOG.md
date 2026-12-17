@@ -15,7 +15,7 @@ commit.
 
 ## [Unreleased]
 
-### ISSUE-388 P6 consolidated remediation: tables that scroll, links and cut text in the three site designs (17-18 December 2026)
+### ISSUE-388 P6 consolidated remediation: tables that scroll, links and cut text in the three site designs (17-18 December 2026; PR #74 merged as `3208d929`, deployed to DEV)
 
 - Footy Record, Stats Desk and Club Archive only. Classic pages are equal to before.
 - A table with more columns than the screen shows is shaded at the edge where columns are hidden. The shade goes when that end is reached, and does not appear when the table fits.
@@ -27,7 +27,7 @@ commit.
 - All 43 MED findings of the December checkpoint and 103 of the LOW ones are fixed; the rest are accepted or tracked (`issues/open/AFLDB-ISSUE-388-evidence/p6/DISPOSITIONS-20261217.md`). This also covers ISSUE-394 and ISSUE-397.
 - No design is ready or live.
 
-### ISSUE-402: AFLW club search finds the English club names (17 December 2026)
+### ISSUE-402: AFLW club search finds the English club names (17 December 2026; PR #73 merged as `7bd3be4d`, deployed to DEV)
 
 - An AFLW search for "Adelaide", "Fremantle", "Port Adelaide", "St Kilda", "West Coast" or "Melbourne" now finds the club. The AFLW data stores the First Nations name for six clubs (Kuwarna, Walyalup, Narrm, Yartapuulti, Euro-Yroke, Waalitj Marawar), so the English names found nothing, and "Melbourne" found North Melbourne only. Both names, and common nicknames such as "Crows" or "Saints", now match, in the AFLW search, the unscoped search and the suggestions. "Melbourne" lists Narrm first and still lists North Melbourne.
 - The result keeps the stored name as its title. Where it differs from the English name, the subtitle adds it ("AFLW club · Adelaide · 107 matches").

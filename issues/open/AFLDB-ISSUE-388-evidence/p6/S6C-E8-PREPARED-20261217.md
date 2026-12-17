@@ -1,16 +1,20 @@
 <!-- DOC: ISSUE-388 P6 S6c prepared signed-in test window (E8) -->
-<!-- UPDATED: 2026-12-17 -->
+<!-- UPDATED: 2026-12-18 -->
 # S6c: the signed-in test window (E8), prepared. Nothing in it has run
 
 The owner chose A1: admin 21 is switched on for one window at a time. No sign-in, reset or change was made in this preparation.
 
-**State found on 17 December, 04:44Z (read-only): admin 21 is enabled.** The owner reactivated it on 16 December at 20:39:27Z (audit row 1536, actor: the owner). It has 0 active sessions and has not signed in since. Earlier records of this run that say "disabled" were wrong from that time on.
+**Last verified state (read-only census, 2026-12-17T16:43:54Z): admin 21 is ENABLED, `super_admin`, 0 active sessions.** Check it again before the window; do not assume it.
+
+**The run is prepared again for release `3208d9297130-xT7plZUB6SQmhSgDQYl_E` (Classic), deployed on 18 December 03:24 AEDT.** Workspace `/mnt/ssd/afldb-i388-p6-dev-20261217T1610Z` is at that release, its tool self-tests pass, and no run tag is set. Order 1 below is done; repeat `selftest` and `run-tag-check` at the start.
+
+History: found enabled on 17 December, 04:44Z. The owner reactivated it on 16 December at 20:39:27Z (audit row 1536, actor: the owner). It has 0 active sessions and has not signed in since. Earlier records of this run that say "disabled" were wrong from that time on.
 
 ## What the owner does
 
 | Step | Action |
 |---|---|
-| 1 | Open `/admin/admins` on DEV. **Reload the page first:** an old tab from before a deploy fails (health rows 69 and 70 came from that) |
+| 1 | Open `/admin/admins` on DEV. **Reload the page first:** an old tab from before a deploy fails (health rows 69 to 72 came from that; the last two are from 17 December, 07:05Z, so an action on this page did not go through then) |
 | 2 | Reactivate admin 21 (skip this if it is still enabled). Tell the main session |
 | 3 | Wait for the message "E8 done, sessions revoked". Expected: about 75 minutes. 65 of them are the wait for the one-hour page cache |
 | 4 | Deactivate admin 21. Tell the main session |
@@ -32,7 +36,7 @@ The owner chose A1: admin 21 is switched on for one window at a time. No sign-in
 ## Inputs
 
 - Cold player: `matthew-young-9329` (reserved for E8, never requested). Spare: `david-okeeffe-3553`.
-- Cold match: choose at the run; it must be absent from the release prerender manifest and from every earlier record. `14154` was used on 12 December and is not cold.
+- Cold match: `ISR_COLD_MATCHES='["10469"]'`; spare `10470`. Checked on 18 December: both are absent from the release prerender manifest, from its prebuilt pages and from every earlier record. The two players are absent from the manifest too.
 - AFLW dynamic pages: `/aflw/players?name=smith`, `/aflw/match-search?search=1`, `/aflw/clubs/mel` are in the tool's default list.
 - `/aflw` (an ISR page of 3,600 s) is in the witness lists of the `isr` and `after-window` phases. The tool change was made on 17 December and checked for syntax only; it has not run.
 - The `isr` phase now refuses to start until `ISR_COLD_MATCHES` is set.
