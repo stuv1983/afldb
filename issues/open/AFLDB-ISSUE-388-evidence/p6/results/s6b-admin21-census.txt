@@ -1,0 +1,88 @@
+##### admin 21 census before (kit after-deactivation, 16 Dec 10:11Z)
+{
+  "at": "2026-12-16T10:11:40.053Z",
+  "database": "afldb_dev",
+  "throwaway": true,
+  "user": {
+    "id": 21,
+    "role": "super_admin",
+    "disabled": true,
+    "disabledAt": "2026-12-12T19:43:45.859Z",
+    "mustChangePassword": false
+  },
+  "authUsers": 5,
+  "sessions": {
+    "total": 99,
+    "not_revoked": 0,
+    "active": 0
+  },
+  "audit": [
+    {
+      "action": "admin.login",
+      "n": 99
+    },
+    {
+      "action": "admin.logout",
+      "n": 11
+    },
+    {
+      "action": "settings.design_preview_ended",
+      "n": 33
+    },
+    {
+      "action": "settings.design_preview_started",
+      "n": 179
+    }
+  ],
+  "otherActiveSuperAdmins": 3,
+  "verdict": {
+    "expect": "after-deactivation",
+    "pass": true
+  }
+}
+RC=0
+
+##### admin 21 census after (kit after-deactivation, 16 Dec 10:30Z)
+{
+  "at": "2026-12-16T10:30:51.848Z",
+  "database": "afldb_dev",
+  "throwaway": true,
+  "user": {
+    "id": 21,
+    "role": "super_admin",
+    "disabled": true,
+    "disabledAt": "2026-12-12T19:43:45.859Z",
+    "mustChangePassword": false
+  },
+  "authUsers": 5,
+  "sessions": {
+    "total": 99,
+    "not_revoked": 0,
+    "active": 0
+  },
+  "audit": [
+    {
+      "action": "admin.login",
+      "n": 99
+    },
+    {
+      "action": "admin.logout",
+      "n": 11
+    },
+    {
+      "action": "settings.design_preview_ended",
+      "n": 33
+    },
+    {
+      "action": "settings.design_preview_started",
+      "n": 179
+    }
+  ],
+  "otherActiveSuperAdmins": 3,
+  "verdict": {
+    "expect": "after-deactivation",
+    "pass": true
+  }
+}
+RC=0
+

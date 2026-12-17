@@ -1,0 +1,7 @@
+PASS fr flow 1440 no JavaScript from /aflw /search?q=smith&scope=aflw links 14, AFL 0
+PASS fr flow 1440 no JavaScript from /aflw/players/Alexandra_Anderson /search?q=smith&scope=aflw links 14, AFL 0
+PASS fr flow 1440 no JavaScript from /search?scope=aflw /search?q=smith&scope=aflw links 14, AFL 0
+PASS fr flow 390 no JavaScript from /aflw /search?q=smith&scope=aflw links 14, AFL 0
+PASS fr flow 390 no JavaScript from /aflw/players/Alexandra_Anderson /search?q=smith&scope=aflw links 14, AFL 0
+PASS fr flow 390 no JavaScript from /search?scope=aflw /search?q=smith&scope=aflw links 14, AFL 0
+HEADER-SCOPE fr: 0 strips, 0 failing; 6 flows, 0 failing; 0 stalled loads retried; smallest placeholder clearance n/a over 0 visible fields

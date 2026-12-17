@@ -1,0 +1,97 @@
+PASS ca ph-draft 360 light over 0 page:q 140.63 (text 122 area 262.63 font 16) | page:origin 24.63 (text 253 area 277.63 font 16) grid tracks 1
+PASS ca ph-draft 360 dark over 0 page:q 140.63 (text 122 area 262.63 font 16) | page:origin 24.63 (text 253 area 277.63 font 16) grid tracks 1
+PASS ca ph-draft 390 light over 0 page:q 170.63 (text 122 area 292.63 font 16) | page:origin 54.63 (text 253 area 307.63 font 16) grid tracks 1
+PASS ca ph-draft 390 dark over 0 page:q 170.63 (text 122 area 292.63 font 16) | page:origin 54.63 (text 253 area 307.63 font 16) grid tracks 1
+PASS ca ph-draft 760 light over 0 page:q 62.75 (text 122 area 184.75 font 16) | page:origin 178.89 (text 253 area 431.89 font 16) grid tracks 3
+PASS ca ph-draft 760 dark over 0 page:q 62.75 (text 122 area 184.75 font 16) | page:origin 178.89 (text 253 area 431.89 font 16) grid tracks 3
+PASS ca ph-draft 761 light over 0 header:q 156 (text 219 area 375 font 16) | page:q 63.06 (text 122 area 185.06 font 16) | page:origin 179.52 (text 253 area 432.52 font 16) grid tracks 3
+PASS ca ph-draft 761 dark over 0 header:q 156 (text 219 area 375 font 16) | page:q 63.06 (text 122 area 185.06 font 16) | page:origin 179.52 (text 253 area 432.52 font 16) grid tracks 3
+PASS ca ph-draft 834 light over 0 header:q 156 (text 219 area 375 font 16) | page:q 85.94 (text 122 area 207.94 font 16) | page:origin 225.27 (text 253 area 478.27 font 16) grid tracks 3
+PASS ca ph-draft 834 dark over 0 header:q 156 (text 219 area 375 font 16) | page:q 85.94 (text 122 area 207.94 font 16) | page:origin 225.27 (text 253 area 478.27 font 16) grid tracks 3
+PASS ca ph-draft 1440 light over 0 header:q 156 (text 219 area 375 font 16) | page:q 105.13 (text 122 area 227.13 font 16) | page:origin 263.63 (text 253 area 516.63 font 16) grid tracks 4
+PASS ca ph-draft 1440 dark over 0 header:q 156 (text 219 area 375 font 16) | page:q 105.13 (text 122 area 227.13 font 16) | page:origin 263.63 (text 253 area 516.63 font 16) grid tracks 4
+PASS ca ph-draft-filtered 360 light over 0 page:q 140.63 (text 122 area 262.63 font 16) grid tracks 1
+PASS ca ph-draft-filtered 360 dark over 0 page:q 140.63 (text 122 area 262.63 font 16) grid tracks 1
+PASS ca ph-draft-filtered 390 light over 0 page:q 170.63 (text 122 area 292.63 font 16) grid tracks 1
+PASS ca ph-draft-filtered 390 dark over 0 page:q 170.63 (text 122 area 292.63 font 16) grid tracks 1
+PASS ca ph-draft-filtered 760 light over 0 page:q 62.75 (text 122 area 184.75 font 16) grid tracks 3
+PASS ca ph-draft-filtered 760 dark over 0 page:q 62.75 (text 122 area 184.75 font 16) grid tracks 3
+PASS ca ph-draft-filtered 761 light over 0 header:q 156 (text 219 area 375 font 16) | page:q 63.06 (text 122 area 185.06 font 16) grid tracks 3
+PASS ca ph-draft-filtered 761 dark over 0 header:q 156 (text 219 area 375 font 16) | page:q 63.06 (text 122 area 185.06 font 16) grid tracks 3
+PASS ca ph-draft-filtered 834 light over 0 header:q 156 (text 219 area 375 font 16) | page:q 85.94 (text 122 area 207.94 font 16) grid tracks 3
+PASS ca ph-draft-filtered 834 dark over 0 header:q 156 (text 219 area 375 font 16) | page:q 85.94 (text 122 area 207.94 font 16) grid tracks 3
+PASS ca ph-draft-filtered 1440 light over 0 header:q 156 (text 219 area 375 font 16) | page:q 105.13 (text 122 area 227.13 font 16) grid tracks 4
+PASS ca ph-draft-filtered 1440 dark over 0 header:q 156 (text 219 area 375 font 16) | page:q 105.13 (text 122 area 227.13 font 16) grid tracks 4
+PASS ca ph-home 360 light over 0 page:q 30.81 (text 153 area 183.81 font 17)
+PASS ca ph-home 360 dark over 0 page:q 30.81 (text 153 area 183.81 font 17)
+PASS ca ph-home 390 light over 0 page:q 60.81 (text 153 area 213.81 font 17)
+PASS ca ph-home 390 dark over 0 page:q 60.81 (text 153 area 213.81 font 17)
+PASS ca ph-home 760 light over 0 page:q 342.81 (text 153 area 495.81 font 17)
+PASS ca ph-home 760 dark over 0 page:q 342.81 (text 153 area 495.81 font 17)
+PASS ca ph-home 761 light over 0 header:q 156 (text 219 area 375 font 16) | page:q 342.81 (text 153 area 495.81 font 17)
+PASS ca ph-home 761 dark over 0 header:q 156 (text 219 area 375 font 16) | page:q 342.81 (text 153 area 495.81 font 17)
+PASS ca ph-home 834 light over 0 header:q 156 (text 219 area 375 font 16) | page:q 342.81 (text 153 area 495.81 font 17)
+PASS ca ph-home 834 dark over 0 header:q 156 (text 219 area 375 font 16) | page:q 342.81 (text 153 area 495.81 font 17)
+PASS ca ph-home 1440 light over 0 header:q 156 (text 219 area 375 font 16) | page:q 342.81 (text 153 area 495.81 font 17)
+PASS ca ph-home 1440 dark over 0 header:q 156 (text 219 area 375 font 16) | page:q 342.81 (text 153 area 495.81 font 17)
+FAIL ca coach-career 360 light over 0 [0 start 328/423 pin null cut 4/12 right -85.16 e.g. "57.0" -85.16] [0 mid 328/423 pin null cut 6/12 right -37.16] [0 max 328/423 pin null cut 3/12 right 9.84] [1 start 328/423 pin null cut 4/12 right -85.16 e.g. "57.8" -85.16] [1 mid 328/423 pin null cut 6/12 right -37.16] [1 max 328/423 pin null cut 3/12 right 9.84] 
+FAIL ca coach-career 360 dark over 0 [0 start 328/423 pin null cut 4/12 right -85.16 e.g. "57.0" -85.16] [0 mid 328/423 pin null cut 6/12 right -37.16] [0 max 328/423 pin null cut 3/12 right 9.84] [1 start 328/423 pin null cut 4/12 right -85.16 e.g. "57.8" -85.16] [1 mid 328/423 pin null cut 6/12 right -37.16] [1 max 328/423 pin null cut 3/12 right 9.84] 
+FAIL ca coach-career 390 light over 0 [0 start 358/423 pin null cut 4/12 right -55.16 e.g. "57.0" -55.16] [0 mid 358/423 pin null cut 6/12 right -22.16] [0 max 358/423 pin null cut 3/12 right 9.84] [1 start 358/423 pin null cut 4/12 right -55.16 e.g. "57.8" -55.16] [1 mid 358/423 pin null cut 6/12 right -22.16] [1 max 358/423 pin null cut 3/12 right 9.84] 
+FAIL ca coach-career 390 dark over 0 [0 start 358/423 pin null cut 4/12 right -55.16 e.g. "57.0" -55.16] [0 mid 358/423 pin null cut 6/12 right -22.16] [0 max 358/423 pin null cut 3/12 right 9.84] [1 start 358/423 pin null cut 4/12 right -55.16 e.g. "57.8" -55.16] [1 mid 358/423 pin null cut 6/12 right -22.16] [1 max 358/423 pin null cut 3/12 right 9.84] 
+FAIL ca coach-career 760 light over 0 [0 start 350/442 pin null cut 4/12 right -80 e.g. "57.0" -80] [0 mid 350/442 pin null cut 6/12 right -34] [0 max 350/442 pin null cut 3/12 right 12] [1 start 350/442 pin null cut 4/12 right -80 e.g. "57.8" -80] [1 mid 350/442 pin null cut 6/12 right -34] [1 max 350/442 pin null cut 3/12 right 12] 
+FAIL ca coach-career 760 dark over 0 [0 start 350/442 pin null cut 4/12 right -80 e.g. "57.0" -80] [0 mid 350/442 pin null cut 6/12 right -34] [0 max 350/442 pin null cut 3/12 right 12] [1 start 350/442 pin null cut 4/12 right -80 e.g. "57.8" -80] [1 mid 350/442 pin null cut 6/12 right -34] [1 max 350/442 pin null cut 3/12 right 12] 
+FAIL ca coach-career 761 light over 0 [0 start 351/442 pin null cut 4/12 right -79 e.g. "57.0" -79] [0 mid 351/442 pin null cut 6/12 right -33] [0 max 351/442 pin null cut 3/12 right 12] [1 start 351/442 pin null cut 4/12 right -79 e.g. "57.8" -79] [1 mid 351/442 pin null cut 6/12 right -33] [1 max 351/442 pin null cut 3/12 right 12] 
+FAIL ca coach-career 761 dark over 0 [0 start 351/442 pin null cut 4/12 right -79 e.g. "57.0" -79] [0 mid 351/442 pin null cut 6/12 right -33] [0 max 351/442 pin null cut 3/12 right 12] [1 start 351/442 pin null cut 4/12 right -79 e.g. "57.8" -79] [1 mid 351/442 pin null cut 6/12 right -33] [1 max 351/442 pin null cut 3/12 right 12] 
+FAIL ca coach-career 834 light over 0 [0 start 385/442 pin null cut 3/12 right -45 e.g. "57.0" -45] [0 mid 385/442 pin null cut 6/12 right -16] [0 max 385/442 pin null cut 3/12 right 12] [1 start 385/442 pin null cut 3/12 right -45 e.g. "57.8" -45] [1 mid 385/442 pin null cut 6/12 right -16] [1 max 385/442 pin null cut 3/12 right 12] 
+FAIL ca coach-career 834 dark over 0 [0 start 385/442 pin null cut 3/12 right -45 e.g. "57.0" -45] [0 mid 385/442 pin null cut 6/12 right -16] [0 max 385/442 pin null cut 3/12 right 12] [1 start 385/442 pin null cut 3/12 right -45 e.g. "57.8" -45] [1 mid 385/442 pin null cut 6/12 right -16] [1 max 385/442 pin null cut 3/12 right 12] 
+PASS ca coach-career 1440 light over 0 [0 start 551/551 pin null cut 0/12 right 12] [1 start 551/551 pin null cut 0/12 right 12] 
+PASS ca coach-career 1440 dark over 0 [0 start 551/551 pin null cut 0/12 right 12] [1 start 551/551 pin null cut 0/12 right 12] 
+FAIL ca coach-links 360 light over 0 links 386 underlined 0 colour rgb(31, 58, 95) min contrast 10.28
+FAIL ca coach-links 360 dark over 0 links 386 underlined 0 colour rgb(143, 176, 220) min contrast 7.16
+FAIL ca coach-links 390 light over 0 links 386 underlined 0 colour rgb(31, 58, 95) min contrast 10.28
+FAIL ca coach-links 390 dark over 0 links 386 underlined 0 colour rgb(143, 176, 220) min contrast 7.16
+FAIL ca coach-links 760 light over 0 links 386 underlined 0 colour rgb(31, 58, 95) min contrast 10.28
+FAIL ca coach-links 760 dark over 0 links 386 underlined 0 colour rgb(143, 176, 220) min contrast 7.16
+FAIL ca coach-links 761 light over 0 links 386 underlined 0 colour rgb(31, 58, 95) min contrast 10.28
+FAIL ca coach-links 761 dark over 0 links 386 underlined 0 colour rgb(143, 176, 220) min contrast 7.16
+FAIL ca coach-links 834 light over 0 links 386 underlined 0 colour rgb(31, 58, 95) min contrast 10.28
+FAIL ca coach-links 834 dark over 0 links 386 underlined 0 colour rgb(143, 176, 220) min contrast 7.16
+FAIL ca coach-links 1440 light over 0 links 386 underlined 0 colour rgb(31, 58, 95) min contrast 10.28
+FAIL ca coach-links 1440 dark over 0 links 386 underlined 0 colour rgb(143, 176, 220) min contrast 7.16
+PASS ca venue-records 360 light over 0 [0 start 326/725 pin 128 cut 0/10 right 69.2] [0 mid 326/725 pin 128 cut 5/10 right 211.2] [0 max 326/725 pin 128 cut 5/10 right 211.2] 
+PASS ca venue-records 360 dark over 0 [0 start 326/725 pin 128 cut 0/10 right 69.2] [0 mid 326/725 pin 128 cut 5/10 right 211.2] [0 max 326/725 pin 128 cut 5/10 right 211.2] 
+PASS ca venue-records 390 light over 0 [0 start 356/725 pin 128 cut 0/10 right 99.2] [0 mid 356/725 pin 128 cut 5/10 right 241.2] [0 max 356/725 pin 128 cut 5/10 right 241.2] 
+PASS ca venue-records 390 dark over 0 [0 start 356/725 pin 128 cut 0/10 right 99.2] [0 mid 356/725 pin 128 cut 5/10 right 241.2] [0 max 356/725 pin 128 cut 5/10 right 241.2] 
+PASS ca venue-records 760 light over 0 [0 start 712/725 pin 128 cut 0/10 right 455.2] [0 mid 712/725 pin 128 cut 0/10 right 462.2] [0 max 712/725 pin 128 cut 0/10 right 468.2] 
+PASS ca venue-records 760 dark over 0 [0 start 712/725 pin 128 cut 0/10 right 455.2] [0 mid 712/725 pin 128 cut 0/10 right 462.2] [0 max 712/725 pin 128 cut 0/10 right 468.2] 
+PASS ca venue-records 761 light over 0 [0 start 713/814 pin 226.59 cut 0/10 right 357.61] [0 mid 713/814 pin 226.59 cut 5/10 right 408.61] [0 max 713/814 pin 226.59 cut 5/10 right 458.61] 
+PASS ca venue-records 761 dark over 0 [0 start 713/814 pin 226.59 cut 0/10 right 357.61] [0 mid 713/814 pin 226.59 cut 5/10 right 408.61] [0 max 713/814 pin 226.59 cut 5/10 right 458.61] 
+PASS ca venue-records 834 light over 0 [0 start 782/814 pin 226.59 cut 0/10 right 426.61] [0 mid 782/814 pin 226.59 cut 5/10 right 442.61] [0 max 782/814 pin 226.59 cut 5/10 right 458.61] 
+PASS ca venue-records 834 dark over 0 [0 start 782/814 pin 226.59 cut 0/10 right 426.61] [0 mid 782/814 pin 226.59 cut 5/10 right 442.61] [0 max 782/814 pin 226.59 cut 5/10 right 458.61] 
+PASS ca venue-records 1440 light over 0 [0 start 1114/1114 pin null cut 0/10 right 674.94] 
+PASS ca venue-records 1440 dark over 0 [0 start 1114/1114 pin null cut 0/10 right 674.94] 
+PASS ca hof-inductees 360 light over 0 [0 start 326/672 pin 104.38 cut 0/725 right 9.31] [0 mid 326/672 pin 104.38 cut 381/725 right 182.31] [0 max 326/672 pin 104.38 cut 381/725 right 224.81] 
+PASS ca hof-inductees 360 dark over 0 [0 start 326/672 pin 104.38 cut 0/725 right 9.31] [0 mid 326/672 pin 104.38 cut 381/725 right 182.31] [0 max 326/672 pin 104.38 cut 381/725 right 224.81] 
+PASS ca hof-inductees 390 light over 0 [0 start 356/706 pin 117.59 cut 0/725 right 6.64] [0 mid 356/706 pin 117.59 cut 381/725 right 181.64] [0 max 356/706 pin 117.59 cut 381/725 right 243.2] 
+PASS ca hof-inductees 390 dark over 0 [0 start 356/706 pin 117.59 cut 0/725 right 6.64] [0 mid 356/706 pin 117.59 cut 381/725 right 181.64] [0 max 356/706 pin 117.59 cut 381/725 right 243.2] 
+PASS ca hof-inductees 760 light over 0 [0 start 712/712 pin 117.98 cut 0/725 right 362.25] 
+PASS ca hof-inductees 760 dark over 0 [0 start 712/712 pin 117.98 cut 0/725 right 362.25] 
+PASS ca hof-inductees 761 light over 0 [0 start 713/713 pin 187.59 cut 0/725 right 236.59] 
+PASS ca hof-inductees 761 dark over 0 [0 start 713/713 pin 187.59 cut 0/725 right 236.59] 
+PASS ca hof-inductees 834 light over 0 [0 start 782/782 pin 187.59 cut 0/725 right 305.59] 
+PASS ca hof-inductees 834 dark over 0 [0 start 782/782 pin 187.59 cut 0/725 right 305.59] 
+PASS ca hof-inductees 1440 light over 0 [0 start 1114/1114 pin null cut 0/725 right 637.59] 
+PASS ca hof-inductees 1440 dark over 0 [0 start 1114/1114 pin null cut 0/725 right 637.59] 
+PASS ca venues-index 360 light over 0 [0 start 326/326 pin 154.95 cut 0/159 right 8] 
+PASS ca venues-index 360 dark over 0 [0 start 326/326 pin 154.95 cut 0/159 right 8] 
+PASS ca venues-index 390 light over 0 [0 start 356/356 pin 184.95 cut 0/159 right 8] 
+PASS ca venues-index 390 dark over 0 [0 start 356/356 pin 184.95 cut 0/159 right 8] 
+PASS ca venues-index 760 light over 0 [0 start 712/712 pin 379.5 cut 0/159 right 7.59] 
+PASS ca venues-index 760 dark over 0 [0 start 712/712 pin 379.5 cut 0/159 right 7.59] 
+PASS ca venues-index 761 light over 0 [0 start 713/713 pin 369.64 cut 0/159 right 12.45] 
+PASS ca venues-index 761 dark over 0 [0 start 713/713 pin 369.64 cut 0/159 right 12.45] 
+PASS ca venues-index 834 light over 0 [0 start 782/782 pin 405.2 cut 0/159 right 12.83] 
+PASS ca venues-index 834 dark over 0 [0 start 782/782 pin 405.2 cut 0/159 right 12.83] 
+PASS ca venues-index 1440 light over 0 [0 start 1114/1114 pin null cut 0/159 right 12.8] 
+PASS ca venues-index 1440 dark over 0 [0 start 1114/1114 pin null cut 0/159 right 12.8] 
+REMED-PROBE ca: 96 loads, 22 failing; logging loads 0

@@ -1,0 +1,3 @@
+export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"; K=/mnt/ssd/afldb-i388-p6-kit; P=/mnt/ssd/afldb-i388-p6; C=$P-cand-20261216T2215Z; export AFLDB_P5_TELEMETRY_DIR=$C/p6/telemetry AFLDB_P5_PASS_ID=r3-cue AFLDB_P5_PLANNED_LOADS=0; cd $K
+for x in $1; do case $x in classic) W=$C;; *) W=$P-$x-20261216T2215Z;; esac
+ bash serve.sh start $W 3898 > r9/r3/serve-cue-$x.log 2>&1; node region-cue.cjs $W/repo http://127.0.0.1:3898 $x $C/p6/out/region-cue-$x.json > r9/r3/cue-$x.log 2>&1; echo "cue-$x rc=$? $(date -u +%T)" >> r9/r3/done.txt; bash serve.sh stop $W 3898 > /dev/null 2>&1; done; echo CUE-DONE >> r9/r3/done.txt

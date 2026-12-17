@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [capture-1440] › tests/admin-nav/site-design-capture-p6.ts:728:9 › site design capture P6 (ISSUE-388) › [p6:club-archive] E10 staff pages: /beta and /admin/login anonymous hold no .site-design (7.1s)
+
+  1 passed (8.5s)

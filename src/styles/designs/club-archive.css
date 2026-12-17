@@ -2812,6 +2812,104 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 }
 
 /* ==========================================================================
+   P6 remediation of P1-P5 pages (AFLDB-ISSUE-388, owner 17 Dec 2026; execution plan section 16.1). Only the named
+   items; every selector names one page id.
+   ========================================================================== */
+
+/* F-S7-01: the "Drafted from" prompt is longer than one filter track, so its field takes two tracks (a whole row where the
+   panel may hold only one or two), and the hidden clear button leaves layout while the prompt shows (as F-M7-01). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="draft-year"] div:has(> input#origin) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 560px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="draft-year"] div:has(> input#origin) {
+    grid-column: span 2;
+  }
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="draft-year"] input#origin:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* F-S7V-S17-1, F-S7V-S19-1, F-S7V-S20-1: on a phone the pinned name wraps between words and the side padding is smaller, so the
+   columns a reader came for stand whole beside it: the record figure, the status badge and the category, the match count. */
+@media (max-width: 760px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="venue"] [data-ds-table="venue-records"] .ds-table tbody th[scope="row"] {
+    min-width: 8rem;
+    max-width: 8rem;
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="venue"] [data-ds-table="venue-records"] .ds-table tbody td:nth-child(2) {
+    min-width: 9.5rem;
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="venues-index"] [data-ds-table="venues"] .ds-table :is(th, td) {
+    padding-inline: 0.5rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="venues-index"] [data-ds-table="venues"] .ds-table tbody th[scope="row"] {
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="hall-of-fame"] [data-ds-table="all-inductees"] .ds-table :is(th, td) {
+    padding-inline: 0.3rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="hall-of-fame"] [data-ds-table="all-inductees"] .ds-table thead th {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="hall-of-fame"] [data-ds-table="all-inductees"] .ds-table tbody :is(th, td) {
+    font-size: 14px;
+    white-space: normal;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="hall-of-fame"] [data-ds-table="all-inductees"] .ds-table td:is([data-ds-col="club"], [data-ds-col="career"]) {
+    min-width: 11rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="hall-of-fame"] [data-ds-table="all-inductees"] .ds-table .ds-ca-badge {
+    margin-left: 0;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 389.98px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="hall-of-fame"] [data-ds-table="all-inductees"] .ds-table :is(th, td) {
+    padding-inline: 0.2rem;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="hall-of-fame"] [data-ds-table="all-inductees"] .ds-table tbody :is(th, td) {
+    font-size: 13px;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="hall-of-fame"] [data-ds-table="all-inductees"] .ds-table .ds-ca-badge {
+    padding: 0 0.2em;
+  }
+}
+
+/* The two of these tables that still scroll say so: a shade on the far edge that scrolls out of sight at the end of the table,
+   and an edge inside the pinned cell that stays with it (as FIX-3b). */
+@media (max-width: 899.98px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="venue"] [data-ds-table="venue-records"] .ds-table-scroll,
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="hall-of-fame"] [data-ds-table="all-inductees"] .ds-table-scroll {
+    background:
+      linear-gradient(to left, var(--bg-raised) 45%, transparent) right / 2rem 100% no-repeat local,
+      linear-gradient(to left, var(--text-muted), transparent) right / 0.6rem 100% no-repeat scroll,
+      var(--bg-raised);
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="venue"] [data-ds-table="venue-records"] .ds-table tbody th[scope="row"],
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="hall-of-fame"] [data-ds-table="all-inductees"] .ds-table tbody th[scope="row"] {
+    box-shadow: inset -1px 0 0 var(--text-faint);
+  }
+}
+
+/* ==========================================================================
    P6 pages (AFLDB-ISSUE-388): the ten AFLW pages, about and privacy, and the two boundary pages.
    Every rule below is page-scoped to a P6 `data-ds-page` id, uses a `ds-p6-` class, or is the boundary form
    `.ds-main > .empty` (the not-found and error pages are restyled by CSS only: their files stay byte-identical).

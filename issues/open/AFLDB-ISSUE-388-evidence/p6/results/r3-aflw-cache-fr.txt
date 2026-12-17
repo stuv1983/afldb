@@ -1,0 +1,1 @@
+fr /aflw PASS: #1 200 HIT [s-maxage=3600, stale-while-revalidate=31532400] | #2 200 HIT [s-maxage=3600, stale-while-revalidate=31532400] | #3 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]

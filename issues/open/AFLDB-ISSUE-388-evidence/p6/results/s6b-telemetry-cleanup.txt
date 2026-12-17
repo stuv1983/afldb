@@ -1,0 +1,22 @@
+##### phase search-check
+{"at":"2026-12-16T10:27:45.088Z","mode":"check","tag":"afldb-issue388-p6","tagged":2115,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+RC=0
+
+##### phase search-delete
+{"at":"2026-12-16T10:27:50.818Z","mode":"delete","tag":"afldb-issue388-p6","before":{"tagged":2115,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0},"expected":2115,"countInTransaction":2115,"deleted":2115,"after":{"tagged":0,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0}}
+RC=0
+
+##### phase search-check-after
+{"at":"2026-12-16T10:27:52.371Z","mode":"check","tag":"afldb-issue388-p6","tagged":0,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+RC=0
+
+census before: {"at":"2026-12-16T10:11:39.514Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":2115,"totalLog":4409,"totalHealth":68,"healthMaxId":68,"health63to68":{"present":6,"ids":[63,64,65,66,67,68],"events":["RECOVERABLE_HYDRATION_ERROR /aflw/zz-not-a-page"]}}
+census isr-before: {"at":"2026-12-16T10:25:09.494Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":2115,"totalLog":4409,"totalHealth":68,"healthMaxId":68,"health63to68":{"present":6,"ids":[63,64,65,66,67,68],"events":["RECOVERABLE_HYDRATION_ERROR /aflw/zz-not-a-page"]}}
+census isr-after: {"at":"2026-12-16T10:25:10.716Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":2115,"totalLog":4409,"totalHealth":68,"healthMaxId":68,"health63to68":{"present":6,"ids":[63,64,65,66,67,68],"events":["RECOVERABLE_HYDRATION_ERROR /aflw/zz-not-a-page"]}}
+census aflw-before: {"at":"2026-12-16T10:25:39.408Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":2115,"totalLog":4409,"totalHealth":68,"healthMaxId":68,"health63to68":{"present":6,"ids":[63,64,65,66,67,68],"events":["RECOVERABLE_HYDRATION_ERROR /aflw/zz-not-a-page"]}}
+census aflw-after: {"at":"2026-12-16T10:26:12.557Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":2115,"totalLog":4409,"totalHealth":68,"healthMaxId":68,"health63to68":{"present":6,"ids":[63,64,65,66,67,68],"events":["RECOVERABLE_HYDRATION_ERROR /aflw/zz-not-a-page"]}}
+census smoke-before: {"at":"2026-12-16T10:26:51.440Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":2115,"totalLog":4409,"totalHealth":68,"healthMaxId":68,"health63to68":{"present":6,"ids":[63,64,65,66,67,68],"events":["RECOVERABLE_HYDRATION_ERROR /aflw/zz-not-a-page"]}}
+census smoke-after: {"at":"2026-12-16T10:27:41.474Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":2115,"totalLog":4409,"totalHealth":68,"healthMaxId":68,"health63to68":{"present":6,"ids":[63,64,65,66,67,68],"events":["RECOVERABLE_HYDRATION_ERROR /aflw/zz-not-a-page"]}}
+census pre-delete: {"at":"2026-12-16T10:27:45.590Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":2115,"totalLog":4409,"totalHealth":68,"healthMaxId":68,"health63to68":{"present":6,"ids":[63,64,65,66,67,68],"events":["RECOVERABLE_HYDRATION_ERROR /aflw/zz-not-a-page"]}}
+census post-delete: {"at":"2026-12-16T10:27:51.785Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":68,"healthMaxId":68,"health63to68":{"present":6,"ids":[63,64,65,66,67,68],"events":["RECOVERABLE_HYDRATION_ERROR /aflw/zz-not-a-page"]}}
+census final: {"at":"2026-12-16T10:30:52.347Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":68,"healthMaxId":68,"health63to68":{"present":6,"ids":[63,64,65,66,67,68],"events":["RECOVERABLE_HYDRATION_ERROR /aflw/zz-not-a-page"]}}

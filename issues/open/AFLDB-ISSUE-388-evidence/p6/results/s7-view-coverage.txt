@@ -1,0 +1,14 @@
+viewer files: 25 (S01 S02 S03 S03b S04 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24)
+ca-1440: 90/90
+ca-360: 97/97
+ca-390: 102/102
+fr-1440: 82/82
+fr-360: 79/79
+fr-390: 84/84
+recapture: 3/3
+sd-1440: 76/76
+sd-360: 75/75
+sd-390: 78/78
+sheets: 766; viewed: 766; missing: 0
+listed but not a sheet: 0
+viewed more than once: 0

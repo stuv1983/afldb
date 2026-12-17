@@ -2996,6 +2996,55 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
 }
 
 /* ==========================================================================
+   P6 remediation of P1-P5 pages (AFLDB-ISSUE-388, owner 17 Dec 2026; execution plan section 16.1). Only the named
+   items; every selector names one page id.
+   ========================================================================== */
+
+/* F-S7-01: the "Drafted from" prompt is longer than one filter track, so its field takes two tracks (a whole row where the
+   panel may hold only one or two), and the hidden clear button leaves layout while the prompt shows (as F-M7-01). */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page="draft-year"] div:has(> input#origin) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 560px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page="draft-year"] div:has(> input#origin) {
+    grid-column: span 2;
+  }
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page="draft-year"] input#origin:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* F-S7-02: the home field loses the same 16px to the hidden clear button as the masthead field did (F-M7-01). */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page="home"] .ds-fr-home-search-row input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* F-S7V-S07-1: a coach's name in the row header is a link and reads as one, like the plain links of the design. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page="coaches-index"] .ds-table tbody th a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* F-S7V-S03-1: each coach's totals are two label and value pairs to a row; below 1000px the four cells fit their panel
+   by tighter padding and wrapping, so no value sits past the edge. Only the totals table has two row headers in a row. */
+@media (max-width: 999.98px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page="coach-compare"] table:has(tr > th[scope="row"] ~ th[scope="row"]) :is(th, td) {
+    padding-inline: 0.4rem;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 389.98px) {
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page="coach-compare"] table:has(tr > th[scope="row"] ~ th[scope="row"]) :is(th, td) {
+    padding-inline: 0.3rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* ==========================================================================
    P6 page presentations (AFLDB-ISSUE-388 P6): the AFLW front page and its nine children, /about and /privacy, plus the
    not-found and error boundaries (CSS only). "The women's programme": the same paper, ink and brick-red as the AFL
    pages. Every P6 root also carries `ds-fr-p5-page` and `ds-p6-page`, so the masthead, section, fold, notice, filter

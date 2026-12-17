@@ -1,0 +1,2 @@
+export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"; K=/mnt/ssd/afldb-i388-p6-kit; S=20261216T2215Z; P=/mnt/ssd/afldb-i388-p6; W=$P-fr-$S; C=$P-cand-$S; export AFLDB_P5_TELEMETRY_DIR=$C/p6/telemetry AFLDB_P5_PASS_ID=r3-nojs-fr AFLDB_P5_PLANNED_LOADS=0
+cd $K; bash serve.sh start $W 3897 > r9/r3/serve-3897.log 2>&1; node header-scope.cjs $W/repo http://127.0.0.1:3897 $C/p6/out/scope-fr --design fr --part nojs > r9/r3/nojs-fr.log 2>&1; echo "nojs-fr rc=$? $(date -u +%T)" >> r9/r3/done.txt; bash serve.sh stop $W 3897 > r9/r3/stop-3897.log 2>&1; cat r9/r3/nojs-fr.log

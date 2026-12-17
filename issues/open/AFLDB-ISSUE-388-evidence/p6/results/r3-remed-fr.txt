@@ -1,0 +1,61 @@
+PASS fr ph-draft 360 light over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q 153.44 (text 104 area 257.44 font 16) | page:origin 52.44 (text 220 area 272.44 font 16) grid tracks 1
+PASS fr ph-draft 360 dark over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q 153.44 (text 104 area 257.44 font 16) | page:origin 52.44 (text 220 area 272.44 font 16) grid tracks 1
+PASS fr ph-draft 390 light over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 183.44 (text 104 area 287.44 font 16) | page:origin 82.44 (text 220 area 302.44 font 16) grid tracks 1
+PASS fr ph-draft 390 dark over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 183.44 (text 104 area 287.44 font 16) | page:origin 82.44 (text 220 area 302.44 font 16) grid tracks 1
+PASS fr ph-draft 760 light over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 75.56 (text 104 area 179.56 font 16) | page:origin 206.7 (text 220 area 426.7 font 16) grid tracks 3
+PASS fr ph-draft 760 dark over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 75.56 (text 104 area 179.56 font 16) | page:origin 206.7 (text 220 area 426.7 font 16) grid tracks 3
+PASS fr ph-draft 761 light over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 75.88 (text 104 area 179.88 font 16) | page:origin 207.33 (text 220 area 427.33 font 16) grid tracks 3
+PASS fr ph-draft 761 dark over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 75.88 (text 104 area 179.88 font 16) | page:origin 207.33 (text 220 area 427.33 font 16) grid tracks 3
+PASS fr ph-draft 834 light over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 98.75 (text 104 area 202.75 font 16) | page:origin 253.08 (text 220 area 473.08 font 16) grid tracks 3
+PASS fr ph-draft 834 dark over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 98.75 (text 104 area 202.75 font 16) | page:origin 253.08 (text 220 area 473.08 font 16) grid tracks 3
+PASS fr ph-draft 1440 light over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 117.94 (text 104 area 221.94 font 16) | page:origin 291.44 (text 220 area 511.44 font 16) grid tracks 4
+PASS fr ph-draft 1440 dark over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 117.94 (text 104 area 221.94 font 16) | page:origin 291.44 (text 220 area 511.44 font 16) grid tracks 4
+PASS fr ph-draft-filtered 360 light over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q 153.44 (text 104 area 257.44 font 16) grid tracks 1
+PASS fr ph-draft-filtered 360 dark over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q 153.44 (text 104 area 257.44 font 16) grid tracks 1
+PASS fr ph-draft-filtered 390 light over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 183.44 (text 104 area 287.44 font 16) grid tracks 1
+PASS fr ph-draft-filtered 390 dark over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 183.44 (text 104 area 287.44 font 16) grid tracks 1
+PASS fr ph-draft-filtered 760 light over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 75.56 (text 104 area 179.56 font 16) grid tracks 3
+PASS fr ph-draft-filtered 760 dark over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 75.56 (text 104 area 179.56 font 16) grid tracks 3
+PASS fr ph-draft-filtered 761 light over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 75.88 (text 104 area 179.88 font 16) grid tracks 3
+PASS fr ph-draft-filtered 761 dark over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 75.88 (text 104 area 179.88 font 16) grid tracks 3
+PASS fr ph-draft-filtered 834 light over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 98.75 (text 104 area 202.75 font 16) grid tracks 3
+PASS fr ph-draft-filtered 834 dark over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 98.75 (text 104 area 202.75 font 16) grid tracks 3
+PASS fr ph-draft-filtered 1440 light over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 117.94 (text 104 area 221.94 font 16) grid tracks 4
+PASS fr ph-draft-filtered 1440 dark over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 117.94 (text 104 area 221.94 font 16) grid tracks 4
+PASS fr ph-home 360 light over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q 7.89 (text 220 area 227.89 font 17)
+PASS fr ph-home 360 dark over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q 7.89 (text 220 area 227.89 font 17)
+PASS fr ph-home 390 light over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 37.89 (text 220 area 257.89 font 17)
+PASS fr ph-home 390 dark over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 37.89 (text 220 area 257.89 font 17)
+PASS fr ph-home 760 light over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 319.89 (text 220 area 539.89 font 17)
+PASS fr ph-home 760 dark over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 319.89 (text 220 area 539.89 font 17)
+PASS fr ph-home 761 light over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 307.89 (text 232 area 539.89 font 18)
+PASS fr ph-home 761 dark over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 307.89 (text 232 area 539.89 font 18)
+PASS fr ph-home 834 light over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 307.89 (text 232 area 539.89 font 18)
+PASS fr ph-home 834 dark over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 307.89 (text 232 area 539.89 font 18)
+PASS fr ph-home 1440 light over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 307.89 (text 232 area 539.89 font 18)
+PASS fr ph-home 1440 dark over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 307.89 (text 232 area 539.89 font 18)
+PASS fr coach-career 360 light over 0 [0 start 328/328 pin null cut 0/12 right 4.8] [1 start 328/328 pin null cut 0/12 right 4.8] 
+PASS fr coach-career 360 dark over 0 [0 start 328/328 pin null cut 0/12 right 4.8] [1 start 328/328 pin null cut 0/12 right 4.8] 
+PASS fr coach-career 390 light over 0 [0 start 358/358 pin null cut 0/12 right 6.39] [1 start 358/358 pin null cut 0/12 right 6.39] 
+PASS fr coach-career 390 dark over 0 [0 start 358/358 pin null cut 0/12 right 6.39] [1 start 358/358 pin null cut 0/12 right 6.39] 
+PASS fr coach-career 760 light over 0 [0 start 350/350 pin null cut 0/12 right 6.19] [1 start 350/350 pin null cut 0/12 right 6.19] 
+PASS fr coach-career 760 dark over 0 [0 start 350/350 pin null cut 0/12 right 6.19] [1 start 350/350 pin null cut 0/12 right 6.19] 
+PASS fr coach-career 761 light over 0 [0 start 351/351 pin null cut 0/12 right 6.72] [1 start 351/351 pin null cut 0/12 right 6.72] 
+PASS fr coach-career 761 dark over 0 [0 start 351/351 pin null cut 0/12 right 6.72] [1 start 351/351 pin null cut 0/12 right 6.72] 
+PASS fr coach-career 834 light over 0 [0 start 385/385 pin null cut 0/12 right 6.41] [1 start 385/385 pin null cut 0/12 right 6.41] 
+PASS fr coach-career 834 dark over 0 [0 start 385/385 pin null cut 0/12 right 6.41] [1 start 385/385 pin null cut 0/12 right 6.41] 
+PASS fr coach-career 1440 light over 0 [0 start 551/551 pin null cut 0/12 right 12] [1 start 551/551 pin null cut 0/12 right 12] 
+PASS fr coach-career 1440 dark over 0 [0 start 551/551 pin null cut 0/12 right 12] [1 start 551/551 pin null cut 0/12 right 12] 
+PASS fr coach-links 360 light over 0 links 386 underlined 386 colour rgb(27, 26, 23) min contrast 15.46
+PASS fr coach-links 360 dark over 0 links 386 underlined 386 colour rgb(239, 233, 219) min contrast 15.45
+PASS fr coach-links 390 light over 0 links 386 underlined 386 colour rgb(27, 26, 23) min contrast 15.46
+PASS fr coach-links 390 dark over 0 links 386 underlined 386 colour rgb(239, 233, 219) min contrast 15.45
+PASS fr coach-links 760 light over 0 links 386 underlined 386 colour rgb(27, 26, 23) min contrast 15.46
+PASS fr coach-links 760 dark over 0 links 386 underlined 386 colour rgb(239, 233, 219) min contrast 15.45
+PASS fr coach-links 761 light over 0 links 386 underlined 386 colour rgb(27, 26, 23) min contrast 15.46
+PASS fr coach-links 761 dark over 0 links 386 underlined 386 colour rgb(239, 233, 219) min contrast 15.45
+PASS fr coach-links 834 light over 0 links 386 underlined 386 colour rgb(27, 26, 23) min contrast 15.46
+PASS fr coach-links 834 dark over 0 links 386 underlined 386 colour rgb(239, 233, 219) min contrast 15.45
+PASS fr coach-links 1440 light over 0 links 386 underlined 386 colour rgb(27, 26, 23) min contrast 15.46
+PASS fr coach-links 1440 dark over 0 links 386 underlined 386 colour rgb(239, 233, 219) min contrast 15.45
+REMED-PROBE fr: 60 loads, 0 failing; logging loads 0

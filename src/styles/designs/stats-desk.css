@@ -2871,6 +2871,43 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
 }
 
 /* ==========================================================================
+   P6 remediation of P1-P5 pages (AFLDB-ISSUE-388, owner 17 Dec 2026; execution plan section 16.1). Only the named
+   items; every selector names one page id.
+   ========================================================================== */
+
+/* F-S7-01: the "Drafted from" prompt is longer than one filter track, so its field takes two tracks (a whole row where the
+   panel may hold only one or two), and the hidden clear button leaves layout while the prompt shows (as F-M7-01). */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="draft-year"] div:has(> input#origin) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 560px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="draft-year"] div:has(> input#origin) {
+    grid-column: span 2;
+  }
+}
+
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="draft-year"] input#origin:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* F-S7-02: at 360px the home prompt fits whole beside the button. The hidden clear button leaves layout while the prompt
+   shows; under 390px the field and the button also give up side padding. The text size is unchanged. */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="home"] .ds-home-search input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
+@media (max-width: 389.98px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="home"] .ds-home-search input {
+    padding: 0 8px;
+  }
+
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page="home"] .ds-home-search .ds-primary-button {
+    padding: 0 10px;
+  }
+}
+
+/* ==========================================================================
    P6 page presentations (AFLDB-ISSUE-388, S2): the AFLW front, clubs, club, match search, match, players, player, seasons,
    season and venues pages, About and Privacy, and the boundary form (`.ds-main > .empty`). Tokens only, so the light,
    stored-dark and system-dark paths all follow the declarations above. Phone = 760px and narrower. Every selector has a

@@ -1,0 +1,36 @@
+S6b step 8 workspace cleanup, 16 Dec 2026 (brief 122 amended step 8)
+
+## Part-A archive re-verification (D:\tmp\afldb-i388-p6-parta-host, sha256sum -c SHA256SUMS.txt, 10:3xZ)
+cand-20261214T2148Z-p6.tgz: OK
+fr-20261214T2200Z-p6.tgz: OK
+sd-20261214T2200Z-p6.tgz: OK
+ca-20261214T2200Z-p6.tgz: OK
+
+## New archives D:\tmp\afldb-i388-p6-cleanup-host (p6/ folder of each; local sha256 equals the host-side sha256 of the same stream for all six)
+f3a75ccbbb770c3bb2fe3bf7a5aca5f762d467fff8b6fbd047712409fc79523e *cand-20261215T2200Z-p6.tgz
+31569460c38ce194968a4a27dce6ce1bace3b8d5a50250a60e97cdd02dc77b62 *fr-20261215T2205Z-p6.tgz
+d6664c2102ef9e104a61b8035df60d2e7cd2e51a1e29d3b9a2907fc6ddba6659 *cand-20261216T0210Z-p6.tgz
+34c9cb62f2c2cf86b118d87a0ec17e0578eea08b071aa5cbc7c9539a683be40d *fr-20261216T0215Z-p6.tgz
+db0a387c52e5d99c6d0e96c6a9aabbcd547c67a710e05195f0b71866157362f8 *sd-20261216T0215Z-p6.tgz
+b461407c285eb26cb8f873cf11c583194472becc3d77b25a5fa0bac2feec2380 *ca-20261216T0215Z-p6.tgz
+
+## Deleted on the host after: (i) archive verified, (ii) no process using it (checked by /proc cwd/exe/cmdline scan), no 389x listener
+/mnt/ssd/afldb-i388-p6-cand-20261214T2148Z
+/mnt/ssd/afldb-i388-p6-fr-20261214T2200Z
+/mnt/ssd/afldb-i388-p6-sd-20261214T2200Z
+/mnt/ssd/afldb-i388-p6-ca-20261214T2200Z
+/mnt/ssd/afldb-i388-p6-cand-20261215T2200Z
+/mnt/ssd/afldb-i388-p6-fr-20261215T2205Z
+/mnt/ssd/afldb-i388-p6-cand-20261216T0210Z
+/mnt/ssd/afldb-i388-p6-fr-20261216T0215Z
+/mnt/ssd/afldb-i388-p6-sd-20261216T0215Z
+/mnt/ssd/afldb-i388-p6-ca-20261216T0215Z
+/mnt/ssd/afldb-i388-p6-dev-20261216T1009Z (my backup workspace: kit, co with 0600 .env copy, pg, backup-20261216T101025Z, out) after the /home/arm/backups copy re-verified equal (11 files)
+
+## Kept (host)
+afldb-i388-p6-kit, -base-20261214T1959Z, -cand-20261215T1000Z, -{fr,sd,ca}-20261215T1005Z, -cand-20261215T1830Z, -sd-20261215T1835Z, controls -{fr,sd,ca}-20261215T0935Z, readiness -cand-20261216T0525Z, -{fr,sd,ca}-20261216T0530Z
+/home/arm/backups: afldb (existing), afldb-i388-p5-dev-20261214T073613Z (retained P5 backup, untouched), afldb-i388-p6-dev-20261216T101025Z (new)
+
+## After
+/mnt/ssd 938G size, 513G used, 378G free (58%); / (home) 232G, 153G used, 69G free (69%). Before step 8: /mnt/ssd 322G free, / 70G free.
+listeners: 127.0.0.1:3100 (node 4030308) and *:8090 (Caddy) only; port 55492 and 389x: 0; browsers: 0

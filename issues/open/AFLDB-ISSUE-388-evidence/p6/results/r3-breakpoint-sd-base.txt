@@ -1,0 +1,13 @@
+FAIL sd ph-draft 559 light over 0 header:q 218 (text 178 area 396 font 16) | page:q 105.94 (text 99 area 204.94 font 14) | page:origin -6.06 FAIL (text 211 area 204.94 font 14) grid tracks 2
+FAIL sd ph-draft 559 dark over 0 header:q 218 (text 178 area 396 font 16) | page:q 105.94 (text 99 area 204.94 font 14) | page:origin -6.06 FAIL (text 211 area 204.94 font 14) grid tracks 2
+FAIL sd ph-draft 560 light over 0 header:q 219 (text 178 area 397 font 16) | page:q 106.44 (text 99 area 205.44 font 14) | page:origin -5.56 FAIL (text 211 area 205.44 font 14) grid tracks 2
+FAIL sd ph-draft 560 dark over 0 header:q 219 (text 178 area 397 font 16) | page:q 106.44 (text 99 area 205.44 font 14) | page:origin -5.56 FAIL (text 211 area 205.44 font 14) grid tracks 2
+FAIL sd ph-draft 561 light over 0 header:q 220 (text 178 area 398 font 16) | page:q 106.94 (text 99 area 205.94 font 14) | page:origin -5.06 FAIL (text 211 area 205.94 font 14) grid tracks 2
+FAIL sd ph-draft 561 dark over 0 header:q 220 (text 178 area 398 font 16) | page:q 106.94 (text 99 area 205.94 font 14) | page:origin -5.06 FAIL (text 211 area 205.94 font 14) grid tracks 2
+PASS sd ph-draft-filtered 559 light over 0 header:q 218 (text 178 area 396 font 16) | page:q 105.94 (text 99 area 204.94 font 14) grid tracks 2
+PASS sd ph-draft-filtered 559 dark over 0 header:q 218 (text 178 area 396 font 16) | page:q 105.94 (text 99 area 204.94 font 14) grid tracks 2
+PASS sd ph-draft-filtered 560 light over 0 header:q 219 (text 178 area 397 font 16) | page:q 106.44 (text 99 area 205.44 font 14) grid tracks 2
+PASS sd ph-draft-filtered 560 dark over 0 header:q 219 (text 178 area 397 font 16) | page:q 106.44 (text 99 area 205.44 font 14) grid tracks 2
+PASS sd ph-draft-filtered 561 light over 0 header:q 220 (text 178 area 398 font 16) | page:q 106.94 (text 99 area 205.94 font 14) grid tracks 2
+PASS sd ph-draft-filtered 561 dark over 0 header:q 220 (text 178 area 398 font 16) | page:q 106.94 (text 99 area 205.94 font 14) grid tracks 2
+REMED-PROBE sd: 12 loads, 6 failing; logging loads 0

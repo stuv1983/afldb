@@ -1,0 +1,6 @@
+# ISSUE-388 P6 R2: /coaches/josh-carr-243 (zero games) read 40 times from each build, 17 Dec 2026. cand 1c01a541 (:3891), base 220a5859 (:3892).
+# The route streams its metadata early or late, so one read per build can differ by timing (also seen in P4, e1-early and final runs).
+# Both builds give the same two normalised documents (sha256, first 16):
+variant 73c690e936fa49f0 (late metadata, 15 or 16 script tags): cand 28, base 27
+variant b9d4426c5256a58d (early metadata, 11 script tags):      cand 12, base 13
+no other variant in either build: the HTML is equal.

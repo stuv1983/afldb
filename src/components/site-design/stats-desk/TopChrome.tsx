@@ -7,8 +7,9 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useRef, useState } from 'react';
 
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { SearchPageHeaderSearch } from '@/components/site-design/header-search-scope';
 import { sdCurrent, sdNavGroups, useEscapeToClose } from '@/components/site-design/stats-desk/sd-nav';
-import { isCurrentSection, type NavItem } from '@/lib/site-nav-model';
+import { inAflw, isCurrentSection, type NavItem } from '@/lib/site-nav-model';
 
 const RAIL_ID = 'ds-sd-rail';
 
@@ -45,6 +46,24 @@ export function TopChrome({ tools }: { tools: NavItem[] }) {
   useEscapeToClose(open, close);
 
   const { browse, competition } = sdNavGroups(pathname);
+
+  // Under /aflw the search is the AFLW one (the same `scope=aflw` as Classic's /aflw box), field and wording together (AFLDB-ISSUE-398).
+  const searchForm = (aflw: boolean) => (
+    <form className="ds-sd-search" role="search" action="/search" method="get" data-ds-search>
+      <label htmlFor="ds-sd-q" className="visually-hidden">
+        {aflw ? 'Search AFLW players and clubs' : 'Search players, clubs, seasons or ask a question'}
+      </label>
+      <input
+        id="ds-sd-q"
+        name="q"
+        type="search"
+        autoComplete="off"
+        placeholder={aflw ? 'AFLW players and clubs' : 'Search or ask a question'}
+      />
+      <button type="submit" className="ds-sd-search-submit">Search</button>
+      {aflw && <input type="hidden" name="scope" value="aflw" />}
+    </form>
+  );
 
   return (
     <>
@@ -84,19 +103,7 @@ export function TopChrome({ tools }: { tools: NavItem[] }) {
           ))}
         </nav>
 
-        <form className="ds-sd-search" role="search" action="/search" method="get" data-ds-search>
-          <label htmlFor="ds-sd-q" className="visually-hidden">
-            Search players, clubs, seasons or ask a question
-          </label>
-          <input
-            id="ds-sd-q"
-            name="q"
-            type="search"
-            autoComplete="off"
-            placeholder="Search or ask a question"
-          />
-          <button type="submit" className="ds-sd-search-submit">Search</button>
-        </form>
+        {pathname === '/search' ? <SearchPageHeaderSearch form={searchForm} /> : searchForm(inAflw(pathname))}
 
         {/* "How the data works" is the About page (declared R5-388-08); it is not a
             model item, so it carries no data-ds-nav-item. */}

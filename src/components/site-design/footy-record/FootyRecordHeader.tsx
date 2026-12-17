@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { SearchPageHeaderSearch } from '@/components/site-design/header-search-scope';
 import { inAflw, isCurrentSection } from '@/lib/site-nav-model';
 
 export type HeaderLink = { href: string; label: string };
@@ -88,6 +89,27 @@ export function FootyRecordHeader({ primary, barCount, aflw, tools, puzzleHrefs 
 
   const moreHasCurrent = moreItems.some((item) => isCurrentSection(pathname, item.href));
 
+  // Under /aflw the search is the AFLW one (the same `scope=aflw` as Classic's /aflw box), field and wording together (AFLDB-ISSUE-398).
+  const searchForm = (aflwSearch: boolean) => (
+    <form className="ds-fr-search" role="search" action="/search" method="get" data-ds-search>
+      <label className="ds-fr-search-label" htmlFor={searchId}>
+        <span className="ds-fr-label-long">{aflwSearch ? 'Search AFLW players and clubs' : 'Search players, clubs, seasons or ask a question'}</span>
+        <span className="ds-fr-label-short">{aflwSearch ? 'Find an AFLW player or club' : 'Find a player or ask a question'}</span>
+      </label>
+      <div className="ds-fr-search-row">
+        <input
+          id={searchId}
+          name="q"
+          type="search"
+          autoComplete="off"
+          placeholder={aflwSearch ? 'Find an AFLW player or club' : 'Find a player or ask a question'}
+        />
+        <button type="submit" className="ds-fr-search-go">Search</button>
+      </div>
+      {aflwSearch && <input type="hidden" name="scope" value="aflw" />}
+    </form>
+  );
+
   return (
     <header className="ds-fr-header" data-ds-header>
       <div className="ds-fr-strip">
@@ -164,22 +186,7 @@ export function FootyRecordHeader({ primary, barCount, aflw, tools, puzzleHrefs 
           )}
         </div>
 
-        <form className="ds-fr-search" role="search" action="/search" method="get" data-ds-search>
-          <label className="ds-fr-search-label" htmlFor={searchId}>
-            <span className="ds-fr-label-long">Search players, clubs, seasons or ask a question</span>
-            <span className="ds-fr-label-short">Find a player or ask a question</span>
-          </label>
-          <div className="ds-fr-search-row">
-            <input
-              id={searchId}
-              name="q"
-              type="search"
-              autoComplete="off"
-              placeholder="Find a player or ask a question"
-            />
-            <button type="submit" className="ds-fr-search-go">Search</button>
-          </div>
-        </form>
+        {pathname === '/search' ? <SearchPageHeaderSearch form={searchForm} /> : searchForm(aflwMode)}
       </div>
 
       <nav className="ds-fr-bar" aria-label="Primary" data-ds-nav="primary">

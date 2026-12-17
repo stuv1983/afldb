@@ -6,310 +6,328 @@ Re-run after `raw-r5` arrives (or any later pull): `node issues/open/AFLDB-ISSUE
 
 ## Totals
 
-Frames: **8302**. current 4159; superseded 1161; retained 2954; PENDING-r5 0; GAP 28.
+Frames: **9506**. current 4187; superseded 1189; retained 2954; PENDING-r5 0; GAP 0; current-S7-SWEEP 1176 (separate class: S7 whole-site sweep, one instance per route, no states, not phase acceptance, never counted in the matrix).
 
-SHA-256: every frame rehashed from disk; vs SHA256SUMS: ok 7258, mismatch 0, no sum entry 1044 (the Classic folder `raw/classic` ships no SHA256SUMS; its hashes are computed here). Sums listed but PNG not on disk: 0.
+SHA-256: every frame rehashed from disk; vs SHA256SUMS: ok 8462, mismatch 0, no sum entry 1044 (the Classic folder `raw/classic` ships no SHA256SUMS; its hashes are computed here). Sums listed but PNG not on disk: 0.
 
 ### Per design
 
-| design | current | superseded | retained | PENDING-r5 | GAP | total |
-|---|---:|---:|---:|---:|---:|---:|
-| ca | 2038 | 116 | 0 | 0 | 0 | 2154 |
-| classic | 1116 | 0 | 0 | 0 | 0 | 1116 |
-| fr | 332 | 448 | 1725 | 0 | 0 | 2505 |
-| sd | 673 | 597 | 1229 | 0 | 28 | 2527 |
+| design | current | superseded | retained | PENDING-r5 | GAP | current-S7-SWEEP | total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ca | 2038 | 116 | 0 | 0 | 0 | 294 | 2448 |
+| classic | 1116 | 0 | 0 | 0 | 0 | 294 | 1410 |
+| fr | 332 | 448 | 1725 | 0 | 0 | 294 | 2799 |
+| sd | 701 | 625 | 1229 | 0 | 0 | 294 | 2849 |
 
 ### Per set
 
-| set | current | superseded | retained | PENDING-r5 | GAP | total |
-|---|---:|---:|---:|---:|---:|---:|
-| s4v/first-paint | 60 | 0 | 108 | 0 | 12 | 180 |
-| s4v/raw | 1810 | 841 | 2846 | 0 | 16 | 5513 |
-| s4v/raw-r1 | 329 | 68 | 0 | 0 | 0 | 397 |
-| s4v/raw-r3 | 0 | 32 | 0 | 0 | 0 | 32 |
-| s4v/raw-r4 | 0 | 120 | 0 | 0 | 0 | 120 |
-| s4v/raw-r5 | 120 | 0 | 0 | 0 | 0 | 120 |
-| s4v/raw/classic | 1044 | 0 | 0 | 0 | 0 | 1044 |
-| s6x/completed | 360 | 0 | 0 | 0 | 0 | 360 |
-| s6x/ph-r4 | 380 | 100 | 0 | 0 | 0 | 480 |
-| s6x/sd1440 | 56 | 0 | 0 | 0 | 0 | 56 |
+| set | current | superseded | retained | PENDING-r5 | GAP | current-S7-SWEEP | total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| s4v/first-paint | 60 | 12 | 108 | 0 | 0 | 0 | 180 |
+| s4v/raw | 1810 | 857 | 2846 | 0 | 0 | 0 | 5513 |
+| s4v/raw-r1 | 329 | 68 | 0 | 0 | 0 | 0 | 397 |
+| s4v/raw-r3 | 0 | 32 | 0 | 0 | 0 | 0 | 32 |
+| s4v/raw-r4 | 0 | 120 | 0 | 0 | 0 | 0 | 120 |
+| s4v/raw-r5 | 120 | 0 | 0 | 0 | 0 | 0 | 120 |
+| s4v/raw/classic | 1044 | 0 | 0 | 0 | 0 | 0 | 1044 |
+| s6x/completed | 360 | 0 | 0 | 0 | 0 | 0 | 360 |
+| s6x/ph-r4 | 380 | 100 | 0 | 0 | 0 | 0 | 480 |
+| s6x/sd1440 | 56 | 0 | 0 | 0 | 0 | 0 | 56 |
+| s7/recapture/fault | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| s7/recapture/first-paint | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
+| s7/sweep/ca | 0 | 0 | 0 | 0 | 0 | 294 | 294 |
+| s7/sweep/cand | 0 | 0 | 0 | 0 | 0 | 294 | 294 |
+| s7/sweep/fr | 0 | 0 | 0 | 0 | 0 | 294 | 294 |
+| s7/sweep/sd | 0 | 0 | 0 | 0 | 0 | 294 | 294 |
 
 ### Per viewport (width)
 
-| width | current | superseded | retained | PENDING-r5 | GAP | total |
-|---|---:|---:|---:|---:|---:|---:|
-| 1440 | 740 | 174 | 263 | 0 | 0 | 1177 |
-| 360 | 783 | 336 | 749 | 0 | 12 | 1880 |
-| 390 | 1152 | 336 | 759 | 0 | 12 | 2259 |
-| 760 | 405 | 74 | 433 | 0 | 4 | 916 |
-| 761 | 344 | 52 | 379 | 0 | 0 | 775 |
-| 834 | 735 | 189 | 371 | 0 | 0 | 1295 |
+| width | current | superseded | retained | PENDING-r5 | GAP | current-S7-SWEEP | total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1440 | 740 | 174 | 263 | 0 | 0 | 392 | 1569 |
+| 360 | 795 | 348 | 749 | 0 | 0 | 392 | 2284 |
+| 390 | 1164 | 348 | 759 | 0 | 0 | 392 | 2663 |
+| 760 | 409 | 78 | 433 | 0 | 0 | 0 | 920 |
+| 761 | 344 | 52 | 379 | 0 | 0 | 0 | 775 |
+| 834 | 735 | 189 | 371 | 0 | 0 | 0 | 1295 |
 
 ### Per theme
 
-| scheme | current | superseded | retained | PENDING-r5 | GAP | total |
-|---|---:|---:|---:|---:|---:|---:|
-| dark | 1996 | 570 | 1362 | 0 | 14 | 3942 |
-| light | 2157 | 591 | 1580 | 0 | 14 | 4342 |
-| system-dark | 2 | 0 | 4 | 0 | 0 | 6 |
-| system-light | 2 | 0 | 4 | 0 | 0 | 6 |
-| toggled-dark | 2 | 0 | 4 | 0 | 0 | 6 |
+| scheme | current | superseded | retained | PENDING-r5 | GAP | current-S7-SWEEP | total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| dark | 2010 | 584 | 1362 | 0 | 0 | 588 | 4544 |
+| light | 2171 | 605 | 1580 | 0 | 0 | 588 | 4944 |
+| system-dark | 2 | 0 | 4 | 0 | 0 | 0 | 6 |
+| system-light | 2 | 0 | 4 | 0 | 0 | 0 | 6 |
+| toggled-dark | 2 | 0 | 4 | 0 | 0 | 0 | 6 |
 
 ### Per route (all designs; route is the instance name for counted, unanswered, first-paint and Classic frames; `ph:`, `fault:`, `completed:`, `sd1440:` prefixes mark the other capture kinds)
 
-| route | current | superseded | retained | PENDING-r5 | GAP | total |
-|---|---:|---:|---:|---:|---:|---:|
-| about | 14 | 0 | 16 | 0 | 0 | 30 |
-| aflw-club-404 | 18 | 0 | 35 | 0 | 0 | 53 |
-| aflw-club-haw | 41 | 0 | 81 | 0 | 0 | 122 |
-| aflw-club-mel | 47 | 0 | 97 | 0 | 0 | 144 |
-| aflw-club-mel-empty | 29 | 0 | 45 | 0 | 0 | 74 |
-| aflw-clubs | 47 | 0 | 69 | 0 | 0 | 116 |
-| aflw-clubs-empty | 21 | 0 | 29 | 0 | 0 | 50 |
-| aflw-clubs-error | 41 | 0 | 57 | 0 | 0 | 98 |
-| aflw-clubs-filtered | 41 | 0 | 57 | 0 | 0 | 98 |
-| aflw-home | 37 | 0 | 61 | 0 | 0 | 98 |
-| aflw-match-2017-gf | 113 | 46 | 57 | 0 | 6 | 222 |
-| aflw-match-404 | 35 | 17 | 18 | 0 | 0 | 70 |
-| aflw-match-negative-post-2021 | 99 | 46 | 51 | 0 | 0 | 196 |
-| aflw-match-negative-scorers | 111 | 46 | 47 | 0 | 0 | 204 |
-| aflw-match-post-2021 | 99 | 46 | 47 | 0 | 0 | 192 |
-| aflw-ms-default | 47 | 0 | 85 | 0 | 0 | 132 |
-| aflw-ms-empty | 21 | 0 | 29 | 0 | 0 | 50 |
-| aflw-ms-error | 41 | 0 | 73 | 0 | 0 | 114 |
-| aflw-ms-grand-finals | 41 | 0 | 69 | 0 | 0 | 110 |
-| aflw-ms-results | 41 | 0 | 73 | 0 | 0 | 114 |
-| aflw-player-404 | 18 | 0 | 35 | 0 | 0 | 53 |
-| aflw-player-encoded-slug | 57 | 0 | 93 | 0 | 0 | 150 |
-| aflw-player-long-career | 63 | 0 | 105 | 0 | 0 | 168 |
-| aflw-player-longest-name | 57 | 0 | 93 | 0 | 0 | 150 |
-| aflw-player-matches-page-2 | 57 | 0 | 97 | 0 | 0 | 154 |
-| aflw-player-shared-name | 57 | 0 | 97 | 0 | 0 | 154 |
-| aflw-players | 85 | 38 | 45 | 0 | 2 | 170 |
-| aflw-players-empty | 35 | 14 | 15 | 0 | 0 | 64 |
-| aflw-players-error | 79 | 38 | 35 | 0 | 0 | 152 |
-| aflw-players-filtered | 79 | 38 | 35 | 0 | 0 | 152 |
-| aflw-results-clubs | 6 | 0 | 0 | 0 | 0 | 6 |
-| aflw-results-players | 6 | 0 | 0 | 0 | 0 | 6 |
-| aflw-season-2017 | 67 | 0 | 109 | 0 | 0 | 176 |
-| aflw-season-2020 | 65 | 0 | 113 | 0 | 0 | 178 |
-| aflw-season-2022-season-six | 57 | 0 | 101 | 0 | 0 | 158 |
-| aflw-season-2025-empty | 37 | 0 | 61 | 0 | 0 | 98 |
-| aflw-season-2025-filtered | 53 | 0 | 81 | 0 | 0 | 134 |
-| aflw-season-2026 | 57 | 0 | 81 | 0 | 0 | 138 |
-| aflw-season-404 | 18 | 0 | 35 | 0 | 0 | 53 |
-| aflw-season-7-season-seven | 57 | 0 | 101 | 0 | 0 | 158 |
-| aflw-seasons | 47 | 0 | 81 | 0 | 0 | 128 |
-| aflw-seasons-2022-both | 41 | 0 | 65 | 0 | 0 | 106 |
-| aflw-seasons-empty | 21 | 0 | 29 | 0 | 0 | 50 |
-| aflw-seasons-error | 41 | 0 | 69 | 0 | 0 | 110 |
-| aflw-unmatched-segment | 18 | 0 | 35 | 0 | 0 | 53 |
-| aflw-venues | 53 | 22 | 31 | 0 | 4 | 110 |
-| aflw-venues-empty | 35 | 14 | 15 | 0 | 0 | 64 |
-| award-22-under-22 | 6 | 0 | 0 | 0 | 0 | 6 |
-| award-coleman | 6 | 0 | 0 | 0 | 0 | 6 |
-| award-rising-star | 6 | 0 | 0 | 0 | 0 | 6 |
-| award-rising-star-empty | 6 | 0 | 0 | 0 | 0 | 6 |
-| award-season-22-under-22-2026 | 6 | 0 | 0 | 0 | 0 | 6 |
-| award-season-aflca-best-young-player-2025 | 6 | 0 | 0 | 0 | 0 | 6 |
-| award-season-rising-star-2013 | 6 | 0 | 0 | 0 | 0 | 6 |
-| award-season-rising-star-2026 | 6 | 0 | 0 | 0 | 0 | 6 |
-| awards-index | 6 | 0 | 0 | 0 | 0 | 6 |
-| brownlow-1924 | 6 | 0 | 0 | 0 | 0 | 6 |
-| brownlow-2003 | 6 | 0 | 0 | 0 | 0 | 6 |
-| brownlow-2026 | 6 | 0 | 0 | 0 | 0 | 6 |
-| brownlow-index | 6 | 0 | 0 | 0 | 0 | 6 |
-| brownlow-index-club | 6 | 0 | 0 | 0 | 0 | 6 |
-| brownlow-index-leaders-empty | 6 | 0 | 0 | 0 | 0 | 6 |
-| brownlow-index-winners-empty | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-brisbane-lions | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-compare-compared | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-compare-invalid | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-compare-landing | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-compare-same | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-compare-unselected | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-fitzroy | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-footscray | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-kangaroos | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-sydney | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-university | 6 | 0 | 0 | 0 | 0 | 6 |
-| club-western-bulldogs | 6 | 0 | 0 | 0 | 0 | 6 |
-| clubs-compare-empty | 3 | 0 | 6 | 0 | 0 | 9 |
-| clubs-index | 6 | 0 | 0 | 0 | 0 | 6 |
-| coach-compare-compared | 6 | 0 | 0 | 0 | 0 | 6 |
-| coach-compare-invalid | 6 | 0 | 0 | 0 | 0 | 6 |
-| coach-compare-landing | 6 | 0 | 0 | 0 | 0 | 6 |
-| coach-compare-same | 6 | 0 | 0 | 0 | 0 | 6 |
-| coach-compare-unselected | 6 | 0 | 0 | 0 | 0 | 6 |
-| coach-dan-minogue | 6 | 0 | 0 | 0 | 0 | 6 |
-| coach-dan-minogue-geelong | 6 | 0 | 0 | 0 | 0 | 6 |
-| coach-dan-minogue-unknown-opponent | 6 | 0 | 0 | 0 | 0 | 6 |
-| coach-josh-carr-zero-games | 6 | 0 | 0 | 0 | 0 | 6 |
-| coaches-compare-empty | 3 | 0 | 6 | 0 | 0 | 9 |
-| coaches-index | 6 | 0 | 0 | 0 | 0 | 6 |
-| compare-cross-era | 6 | 0 | 0 | 0 | 0 | 6 |
-| compare-modern | 6 | 0 | 0 | 0 | 0 | 6 |
-| compare-modern-best | 6 | 0 | 0 | 0 | 0 | 6 |
-| compare-modern-opponents | 6 | 0 | 0 | 0 | 0 | 6 |
-| compare-modern-per-game | 6 | 0 | 0 | 0 | 0 | 6 |
-| compare-modern-teammates | 6 | 0 | 0 | 0 | 0 | 6 |
-| compare-no-honours | 6 | 0 | 0 | 0 | 0 | 6 |
-| compare-pick | 6 | 0 | 0 | 0 | 0 | 6 |
-| compare-pre1965 | 6 | 0 | 0 | 0 | 0 | 6 |
-| compare-same | 6 | 0 | 0 | 0 | 0 | 6 |
-| completed:aflw | 360 | 0 | 0 | 0 | 0 | 360 |
-| design-check-404 | 16 | 0 | 32 | 0 | 0 | 48 |
-| draft | 6 | 0 | 0 | 0 | 0 | 6 |
-| draft-1986 | 6 | 0 | 0 | 0 | 0 | 6 |
-| draft-1996 | 6 | 0 | 0 | 0 | 0 | 6 |
-| fault:_aflw_clubs | 48 | 0 | 48 | 0 | 0 | 96 |
-| fault:_aflw_seasons | 48 | 0 | 48 | 0 | 0 | 96 |
-| fault:_aflw_venues | 48 | 0 | 32 | 0 | 16 | 96 |
-| grid-default | 6 | 0 | 0 | 0 | 0 | 6 |
-| grid-drilldown-p2 | 6 | 0 | 0 | 0 | 0 | 6 |
-| grid-empty-axis | 6 | 0 | 0 | 0 | 0 | 6 |
-| grid-solved | 6 | 0 | 0 | 0 | 0 | 6 |
-| hall-of-fame | 6 | 0 | 0 | 0 | 0 | 6 |
-| hall-of-fame-empty | 6 | 0 | 0 | 0 | 0 | 6 |
-| home | 6 | 0 | 0 | 0 | 0 | 6 |
-| honour-team-afl-vfl-century | 6 | 0 | 0 | 0 | 0 | 6 |
-| honour-team-queensland-20th | 6 | 0 | 0 | 0 | 0 | 6 |
-| match-15973-null-attendance | 6 | 0 | 0 | 0 | 0 | 6 |
-| match-16726-bv-full | 6 | 0 | 0 | 0 | 0 | 6 |
-| match-16838-grand-final | 6 | 0 | 0 | 0 | 0 | 6 |
-| match-2762-bv-null-stats | 6 | 0 | 0 | 0 | 0 | 6 |
-| match-4866-pre1965 | 6 | 0 | 0 | 0 | 0 | 6 |
-| match-9524-draw | 6 | 0 | 0 | 0 | 0 | 6 |
-| matches-jack-dyer | 6 | 0 | 0 | 0 | 0 | 6 |
-| matches-martin-leslie | 6 | 0 | 0 | 0 | 0 | 6 |
-| ms-error | 6 | 0 | 0 | 0 | 0 | 6 |
-| ms-example-1 | 6 | 0 | 0 | 0 | 0 | 6 |
-| ms-example-2 | 6 | 0 | 0 | 0 | 0 | 6 |
-| ms-example-3 | 6 | 0 | 0 | 0 | 0 | 6 |
-| ms-example-4 | 6 | 0 | 0 | 0 | 0 | 6 |
-| ms-examples | 6 | 0 | 0 | 0 | 0 | 6 |
-| ms-filtered | 6 | 0 | 0 | 0 | 0 | 6 |
-| ms-no-result | 6 | 0 | 0 | 0 | 0 | 6 |
-| ms-notice | 6 | 0 | 0 | 0 | 0 | 6 |
-| ms-two-clubs | 6 | 0 | 0 | 0 | 0 | 6 |
-| ph:about | 32 | 48 | 0 | 0 | 0 | 80 |
-| ph:aflw | 80 | 60 | 0 | 0 | 0 | 140 |
-| ph:aflw_clubs | 44 | 60 | 0 | 0 | 0 | 104 |
-| ph:aflw_clubs_mel | 44 | 60 | 0 | 0 | 0 | 104 |
-| ph:aflw_match_search | 32 | 60 | 0 | 0 | 0 | 92 |
-| ph:aflw_matches_2017_gf_brl_ade | 32 | 60 | 0 | 0 | 0 | 92 |
-| ph:aflw_players | 44 | 76 | 0 | 0 | 0 | 120 |
-| ph:aflw_players_Gabrielle_Biedenweg_Webster | 32 | 60 | 0 | 0 | 0 | 92 |
-| ph:aflw_seasons | 32 | 48 | 0 | 0 | 0 | 80 |
-| ph:aflw_seasons_2017 | 32 | 48 | 0 | 0 | 0 | 80 |
-| ph:aflw_venues | 44 | 76 | 0 | 0 | 0 | 120 |
-| ph:privacy | 32 | 68 | 0 | 0 | 0 | 100 |
-| player-jack-dyer | 6 | 0 | 0 | 0 | 0 | 6 |
-| player-martin-leslie | 6 | 0 | 0 | 0 | 0 | 6 |
-| player-profile-jack-dyer | 0 | 0 | 3 | 0 | 0 | 3 |
-| players-club-season | 6 | 0 | 0 | 0 | 0 | 6 |
-| players-default | 6 | 0 | 0 | 0 | 0 | 6 |
-| players-filter-error | 6 | 0 | 0 | 0 | 0 | 6 |
-| players-games-min-300 | 6 | 0 | 0 | 0 | 0 | 6 |
-| players-name-smith | 6 | 0 | 0 | 0 | 0 | 6 |
-| players-none-games | 6 | 0 | 0 | 0 | 0 | 6 |
-| players-none-name | 6 | 0 | 0 | 0 | 0 | 6 |
-| players-page-2 | 6 | 0 | 0 | 0 | 0 | 6 |
-| players-page-268-null-clubs | 6 | 0 | 0 | 0 | 0 | 6 |
-| players-sort-brownlow-asc | 6 | 0 | 0 | 0 | 0 | 6 |
-| privacy | 58 | 72 | 20 | 0 | 0 | 150 |
-| profile-dick-reynolds-no-medal | 6 | 0 | 0 | 0 | 0 | 6 |
-| profile-patrick-voss-first-kick-aside | 6 | 0 | 0 | 0 | 0 | 6 |
-| profile-scott-pendlebury-polled-0 | 6 | 0 | 0 | 0 | 0 | 6 |
-| qm-empty-brisbane-lions | 6 | 0 | 0 | 0 | 0 | 6 |
-| qm-rows-geelong | 6 | 0 | 0 | 0 | 0 | 6 |
-| record-most-brownlow-votes | 6 | 0 | 0 | 0 | 0 | 6 |
-| record-most-disposals-in-a-game | 6 | 0 | 0 | 0 | 0 | 6 |
-| record-most-goals | 6 | 0 | 0 | 0 | 0 | 6 |
-| record-most-goals-club | 6 | 0 | 0 | 0 | 0 | 6 |
-| record-most-goals-empty | 6 | 0 | 0 | 0 | 0 | 6 |
-| record-most-goals-in-a-game | 6 | 0 | 0 | 0 | 0 | 6 |
-| record-most-goals-in-a-season | 6 | 0 | 0 | 0 | 0 | 6 |
-| records-after-siren | 6 | 0 | 0 | 0 | 0 | 6 |
-| records-coaches | 6 | 0 | 0 | 0 | 0 | 6 |
-| records-family | 6 | 0 | 0 | 0 | 0 | 6 |
-| records-father-son | 6 | 0 | 0 | 0 | 0 | 6 |
-| records-first-kick-goal | 6 | 0 | 0 | 0 | 0 | 6 |
-| records-first-kick-goal-empty | 6 | 0 | 0 | 0 | 0 | 6 |
-| records-first-kick-goal-geelong | 6 | 0 | 0 | 0 | 0 | 6 |
-| records-index | 6 | 0 | 0 | 0 | 0 | 6 |
-| sd1440:aflw-ms-default | 8 | 0 | 0 | 0 | 0 | 8 |
-| sd1440:aflw-ms-error | 8 | 0 | 0 | 0 | 0 | 8 |
-| sd1440:aflw-ms-results | 8 | 0 | 0 | 0 | 0 | 8 |
-| sd1440:aflw-players | 8 | 0 | 0 | 0 | 0 | 8 |
-| sd1440:aflw-players-error | 8 | 0 | 0 | 0 | 0 | 8 |
-| sd1440:aflw-players-filtered | 8 | 0 | 0 | 0 | 0 | 8 |
-| sd1440:p5-match-search | 2 | 0 | 0 | 0 | 0 | 2 |
-| sd1440:p5-ms-results | 2 | 0 | 0 | 0 | 0 | 2 |
-| sd1440:p5-players | 2 | 0 | 0 | 0 | 0 | 2 |
-| sd1440:p5-players-smith | 2 | 0 | 0 | 0 | 0 | 2 |
-| search-aflw-empty | 6 | 0 | 0 | 0 | 0 | 6 |
-| search-below-min | 6 | 0 | 0 | 0 | 0 | 6 |
-| search-no-results | 3 | 0 | 6 | 0 | 0 | 9 |
-| search-none | 6 | 0 | 0 | 0 | 0 | 6 |
-| season-1911 | 6 | 0 | 0 | 0 | 0 | 6 |
-| season-1964 | 6 | 0 | 0 | 0 | 0 | 6 |
-| season-1999 | 6 | 0 | 0 | 0 | 0 | 6 |
-| seasons-empty | 6 | 0 | 0 | 0 | 0 | 6 |
-| seasons-index | 6 | 0 | 0 | 0 | 0 | 6 |
-| seasons-year-min | 6 | 0 | 0 | 0 | 0 | 6 |
-| unmatched | 6 | 0 | 0 | 0 | 0 | 6 |
-| venue-corio-oval | 6 | 0 | 0 | 0 | 0 | 6 |
-| venue-mcg | 6 | 0 | 0 | 0 | 0 | 6 |
-| venue-mcg-last | 6 | 0 | 0 | 0 | 0 | 6 |
-| venue-mcg-p1 | 6 | 0 | 0 | 0 | 0 | 6 |
-| venue-mcg-p2 | 6 | 0 | 0 | 0 | 0 | 6 |
-| venue-toorak-park | 6 | 0 | 0 | 0 | 0 | 6 |
-| venue-victoria-park-p7 | 6 | 0 | 0 | 0 | 0 | 6 |
-| venue-victoria-park-p8-all-null-crowd | 6 | 0 | 0 | 0 | 0 | 6 |
-| venues-empty | 6 | 0 | 0 | 0 | 0 | 6 |
-| venues-index | 6 | 0 | 0 | 0 | 0 | 6 |
+| route | current | superseded | retained | PENDING-r5 | GAP | current-S7-SWEEP | total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| about | 14 | 0 | 16 | 0 | 0 | 0 | 30 |
+| aflw-club-404 | 18 | 0 | 35 | 0 | 0 | 0 | 53 |
+| aflw-club-haw | 41 | 0 | 81 | 0 | 0 | 0 | 122 |
+| aflw-club-mel | 47 | 0 | 97 | 0 | 0 | 0 | 144 |
+| aflw-club-mel-empty | 29 | 0 | 45 | 0 | 0 | 0 | 74 |
+| aflw-clubs | 47 | 0 | 69 | 0 | 0 | 0 | 116 |
+| aflw-clubs-empty | 21 | 0 | 29 | 0 | 0 | 0 | 50 |
+| aflw-clubs-error | 41 | 0 | 57 | 0 | 0 | 0 | 98 |
+| aflw-clubs-filtered | 41 | 0 | 57 | 0 | 0 | 0 | 98 |
+| aflw-home | 37 | 0 | 61 | 0 | 0 | 0 | 98 |
+| aflw-match-2017-gf | 119 | 52 | 57 | 0 | 0 | 0 | 228 |
+| aflw-match-404 | 35 | 17 | 18 | 0 | 0 | 0 | 70 |
+| aflw-match-negative-post-2021 | 99 | 46 | 51 | 0 | 0 | 0 | 196 |
+| aflw-match-negative-scorers | 111 | 46 | 47 | 0 | 0 | 0 | 204 |
+| aflw-match-post-2021 | 99 | 46 | 47 | 0 | 0 | 0 | 192 |
+| aflw-ms-default | 47 | 0 | 85 | 0 | 0 | 0 | 132 |
+| aflw-ms-empty | 21 | 0 | 29 | 0 | 0 | 0 | 50 |
+| aflw-ms-error | 41 | 0 | 73 | 0 | 0 | 0 | 114 |
+| aflw-ms-grand-finals | 41 | 0 | 69 | 0 | 0 | 0 | 110 |
+| aflw-ms-results | 41 | 0 | 73 | 0 | 0 | 0 | 114 |
+| aflw-player-404 | 18 | 0 | 35 | 0 | 0 | 0 | 53 |
+| aflw-player-encoded-slug | 57 | 0 | 93 | 0 | 0 | 0 | 150 |
+| aflw-player-long-career | 63 | 0 | 105 | 0 | 0 | 0 | 168 |
+| aflw-player-longest-name | 57 | 0 | 93 | 0 | 0 | 0 | 150 |
+| aflw-player-matches-page-2 | 57 | 0 | 97 | 0 | 0 | 0 | 154 |
+| aflw-player-shared-name | 57 | 0 | 97 | 0 | 0 | 0 | 154 |
+| aflw-players | 87 | 40 | 45 | 0 | 0 | 0 | 172 |
+| aflw-players-empty | 35 | 14 | 15 | 0 | 0 | 0 | 64 |
+| aflw-players-error | 79 | 38 | 35 | 0 | 0 | 0 | 152 |
+| aflw-players-filtered | 79 | 38 | 35 | 0 | 0 | 0 | 152 |
+| aflw-results-clubs | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| aflw-results-players | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| aflw-season-2017 | 67 | 0 | 109 | 0 | 0 | 0 | 176 |
+| aflw-season-2020 | 65 | 0 | 113 | 0 | 0 | 0 | 178 |
+| aflw-season-2022-season-six | 57 | 0 | 101 | 0 | 0 | 0 | 158 |
+| aflw-season-2025-empty | 37 | 0 | 61 | 0 | 0 | 0 | 98 |
+| aflw-season-2025-filtered | 53 | 0 | 81 | 0 | 0 | 0 | 134 |
+| aflw-season-2026 | 57 | 0 | 81 | 0 | 0 | 0 | 138 |
+| aflw-season-404 | 18 | 0 | 35 | 0 | 0 | 0 | 53 |
+| aflw-season-7-season-seven | 57 | 0 | 101 | 0 | 0 | 0 | 158 |
+| aflw-seasons | 47 | 0 | 81 | 0 | 0 | 0 | 128 |
+| aflw-seasons-2022-both | 41 | 0 | 65 | 0 | 0 | 0 | 106 |
+| aflw-seasons-empty | 21 | 0 | 29 | 0 | 0 | 0 | 50 |
+| aflw-seasons-error | 41 | 0 | 69 | 0 | 0 | 0 | 110 |
+| aflw-unmatched-segment | 18 | 0 | 35 | 0 | 0 | 0 | 53 |
+| aflw-venues | 57 | 26 | 31 | 0 | 0 | 0 | 114 |
+| aflw-venues-empty | 35 | 14 | 15 | 0 | 0 | 0 | 64 |
+| award-22-under-22 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| award-coleman | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| award-rising-star | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| award-rising-star-empty | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| award-season-22-under-22-2026 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| award-season-aflca-best-young-player-2025 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| award-season-rising-star-2013 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| award-season-rising-star-2026 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| awards-index | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| brownlow-1924 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| brownlow-2003 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| brownlow-2026 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| brownlow-index | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| brownlow-index-club | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| brownlow-index-leaders-empty | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| brownlow-index-winners-empty | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-brisbane-lions | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-compare-compared | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-compare-invalid | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-compare-landing | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-compare-same | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-compare-unselected | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-fitzroy | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-footscray | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-kangaroos | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-sydney | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-university | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| club-western-bulldogs | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| clubs-compare-empty | 3 | 0 | 6 | 0 | 0 | 0 | 9 |
+| clubs-index | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| coach-compare-compared | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| coach-compare-invalid | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| coach-compare-landing | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| coach-compare-same | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| coach-compare-unselected | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| coach-dan-minogue | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| coach-dan-minogue-geelong | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| coach-dan-minogue-unknown-opponent | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| coach-josh-carr-zero-games | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| coaches-compare-empty | 3 | 0 | 6 | 0 | 0 | 0 | 9 |
+| coaches-index | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| compare-cross-era | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| compare-modern | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| compare-modern-best | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| compare-modern-opponents | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| compare-modern-per-game | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| compare-modern-teammates | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| compare-no-honours | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| compare-pick | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| compare-pre1965 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| compare-same | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| completed:aflw | 360 | 0 | 0 | 0 | 0 | 0 | 360 |
+| design-check-404 | 16 | 0 | 32 | 0 | 0 | 0 | 48 |
+| draft | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| draft-1986 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| draft-1996 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| fault:_aflw_clubs | 48 | 0 | 48 | 0 | 0 | 0 | 96 |
+| fault:_aflw_seasons | 48 | 0 | 48 | 0 | 0 | 0 | 96 |
+| fault:_aflw_venues | 64 | 16 | 32 | 0 | 0 | 0 | 112 |
+| grid-default | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| grid-drilldown-p2 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| grid-empty-axis | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| grid-solved | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| hall-of-fame | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| hall-of-fame-empty | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| home | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| honour-team-afl-vfl-century | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| honour-team-queensland-20th | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| match-15973-null-attendance | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| match-16726-bv-full | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| match-16838-grand-final | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| match-2762-bv-null-stats | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| match-4866-pre1965 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| match-9524-draw | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| matches-jack-dyer | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| matches-martin-leslie | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ms-error | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ms-example-1 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ms-example-2 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ms-example-3 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ms-example-4 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ms-examples | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ms-filtered | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ms-no-result | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ms-notice | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ms-two-clubs | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| ph:about | 32 | 48 | 0 | 0 | 0 | 0 | 80 |
+| ph:aflw | 80 | 60 | 0 | 0 | 0 | 0 | 140 |
+| ph:aflw_clubs | 44 | 60 | 0 | 0 | 0 | 0 | 104 |
+| ph:aflw_clubs_mel | 44 | 60 | 0 | 0 | 0 | 0 | 104 |
+| ph:aflw_match_search | 32 | 60 | 0 | 0 | 0 | 0 | 92 |
+| ph:aflw_matches_2017_gf_brl_ade | 32 | 60 | 0 | 0 | 0 | 0 | 92 |
+| ph:aflw_players | 44 | 76 | 0 | 0 | 0 | 0 | 120 |
+| ph:aflw_players_Gabrielle_Biedenweg_Webster | 32 | 60 | 0 | 0 | 0 | 0 | 92 |
+| ph:aflw_seasons | 32 | 48 | 0 | 0 | 0 | 0 | 80 |
+| ph:aflw_seasons_2017 | 32 | 48 | 0 | 0 | 0 | 0 | 80 |
+| ph:aflw_venues | 44 | 76 | 0 | 0 | 0 | 0 | 120 |
+| ph:privacy | 32 | 68 | 0 | 0 | 0 | 0 | 100 |
+| player-jack-dyer | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| player-martin-leslie | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| player-profile-jack-dyer | 0 | 0 | 3 | 0 | 0 | 0 | 3 |
+| players-club-season | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| players-default | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| players-filter-error | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| players-games-min-300 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| players-name-smith | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| players-none-games | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| players-none-name | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| players-page-2 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| players-page-268-null-clubs | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| players-sort-brownlow-asc | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| privacy | 58 | 72 | 20 | 0 | 0 | 0 | 150 |
+| profile-dick-reynolds-no-medal | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| profile-patrick-voss-first-kick-aside | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| profile-scott-pendlebury-polled-0 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| qm-empty-brisbane-lions | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| qm-rows-geelong | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| record-most-brownlow-votes | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| record-most-disposals-in-a-game | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| record-most-goals | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| record-most-goals-club | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| record-most-goals-empty | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| record-most-goals-in-a-game | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| record-most-goals-in-a-season | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| records-after-siren | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| records-coaches | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| records-family | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| records-father-son | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| records-first-kick-goal | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| records-first-kick-goal-empty | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| records-first-kick-goal-geelong | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| records-index | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| sd1440:aflw-ms-default | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| sd1440:aflw-ms-error | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| sd1440:aflw-ms-results | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| sd1440:aflw-players | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| sd1440:aflw-players-error | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| sd1440:aflw-players-filtered | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| sd1440:p5-match-search | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| sd1440:p5-ms-results | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| sd1440:p5-players | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| sd1440:p5-players-smith | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| search-aflw-empty | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| search-below-min | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| search-no-results | 3 | 0 | 6 | 0 | 0 | 0 | 9 |
+| search-none | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| season-1911 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| season-1964 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| season-1999 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| seasons-empty | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| seasons-index | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| seasons-year-min | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| sweep:about | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:aflw-club-mel | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:aflw-clubs | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:aflw-home | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:aflw-match-2017-gf | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:aflw-ms-results | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:aflw-player-long-career | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:aflw-players | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:aflw-season-2017 | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:aflw-seasons | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:aflw-venues | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:award-rising-star | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:award-season-rising-star-2013 | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:awards-index | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:brownlow-2003 | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:brownlow-index | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:club-compare-compared | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:club-fitzroy | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:clubs-index | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:coach-compare-compared | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:coach-dan-minogue | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:coaches-index | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:compare-modern | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:draft | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:draft-1986 | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:grid-solved | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:hall-of-fame | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:home | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:honour-team-afl-vfl-century | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:match-16726-bv-full | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:matches-jack-dyer | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:ms-filtered | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:player-jack-dyer | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:players-default | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:privacy | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:qm-rows-geelong | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:record-most-goals | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:records-after-siren | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:records-coaches | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:records-family | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:records-father-son | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:records-first-kick-goal | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:records-index | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:search-none | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:season-1964 | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:seasons-index | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:venue-mcg | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:venue-mcg-p1 | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| sweep:venues-index | 0 | 0 | 0 | 0 | 0 | 24 | 24 |
+| unmatched | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| venue-corio-oval | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| venue-mcg | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| venue-mcg-last | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| venue-mcg-p1 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| venue-mcg-p2 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| venue-toorak-park | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| venue-victoria-park-p7 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| venue-victoria-park-p8-all-null-crowd | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| venues-empty | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| venues-index | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
 
-## GAP list (target 0): 28
+## GAP list (target 0): 0
 
-Each GAP frame has no newer same-name capture and no retention rule covers it (reason in the TSV basis column). Grouped by design, kind, route and width; scheme and action variants are listed under each group.
-
-- sd fault fault:_aflw_venues 360: 8 frames; fault frame, route proxy IN-REACH difference in s4r1-retention-counted.json and no newer same-name capture pulled
-  - `raw/out/fault/frames/sd-360-dark-_aflw_venues-after-click.png`
-  - `raw/out/fault/frames/sd-360-dark-_aflw_venues-after-enter.png`
-  - `raw/out/fault/frames/sd-360-dark-_aflw_venues-after-space.png`
-  - `raw/out/fault/frames/sd-360-dark-_aflw_venues.png`
-  - `raw/out/fault/frames/sd-360-light-_aflw_venues-after-click.png`
-  - `raw/out/fault/frames/sd-360-light-_aflw_venues-after-enter.png`
-  - `raw/out/fault/frames/sd-360-light-_aflw_venues-after-space.png`
-  - `raw/out/fault/frames/sd-360-light-_aflw_venues.png`
-- sd fault fault:_aflw_venues 390: 8 frames; fault frame, route proxy IN-REACH difference in s4r1-retention-counted.json and no newer same-name capture pulled
-  - `raw/out/fault/frames/sd-390-dark-_aflw_venues-after-click.png`
-  - `raw/out/fault/frames/sd-390-dark-_aflw_venues-after-enter.png`
-  - `raw/out/fault/frames/sd-390-dark-_aflw_venues-after-space.png`
-  - `raw/out/fault/frames/sd-390-dark-_aflw_venues.png`
-  - `raw/out/fault/frames/sd-390-light-_aflw_venues-after-click.png`
-  - `raw/out/fault/frames/sd-390-light-_aflw_venues-after-enter.png`
-  - `raw/out/fault/frames/sd-390-light-_aflw_venues-after-space.png`
-  - `raw/out/fault/frames/sd-390-light-_aflw_venues.png`
-- sd firstpaint aflw-match-2017-gf 360: 2 frames; firstpaint frame, route proxy IN-REACH difference in s4r1-retention-counted.json and no newer same-name capture pulled
-  - `first-paint/sd-aflw-match-2017-gf__360x780__dark__first-paint.png`
-  - `first-paint/sd-aflw-match-2017-gf__360x780__light__first-paint.png`
-- sd firstpaint aflw-match-2017-gf 390: 2 frames; firstpaint frame, route proxy IN-REACH difference in s4r1-retention-counted.json and no newer same-name capture pulled
-  - `first-paint/sd-aflw-match-2017-gf__390x844__dark__first-paint.png`
-  - `first-paint/sd-aflw-match-2017-gf__390x844__light__first-paint.png`
-- sd firstpaint aflw-match-2017-gf 760: 2 frames; firstpaint frame, route proxy IN-REACH difference in s4r1-retention-counted.json and no newer same-name capture pulled
-  - `first-paint/sd-aflw-match-2017-gf__760x1112__dark__first-paint.png`
-  - `first-paint/sd-aflw-match-2017-gf__760x1112__light__first-paint.png`
-- sd firstpaint aflw-players 760: 2 frames; firstpaint frame, route proxy IN-REACH difference in s4r1-retention-counted.json and no newer same-name capture pulled
-  - `first-paint/sd-aflw-players__760x1112__dark__first-paint.png`
-  - `first-paint/sd-aflw-players__760x1112__light__first-paint.png`
-- sd firstpaint aflw-venues 360: 2 frames; firstpaint frame, route proxy IN-REACH difference in s4r1-retention-counted.json and no newer same-name capture pulled
-  - `first-paint/sd-aflw-venues__360x780__dark__first-paint.png`
-  - `first-paint/sd-aflw-venues__360x780__light__first-paint.png`
-- sd firstpaint aflw-venues 390: 2 frames; firstpaint frame, route proxy IN-REACH difference in s4r1-retention-counted.json and no newer same-name capture pulled
-  - `first-paint/sd-aflw-venues__390x844__dark__first-paint.png`
-  - `first-paint/sd-aflw-venues__390x844__light__first-paint.png`
+None. Every frame matched exactly one rule.
 
 Retained frames per proof file (a frame can cite several): `s4r1-retention-counted.json` 1229; `s4r2-compare-vs-r1.json` 45; `s6a-r3-retention-counted.json` 1725; `s6a-r4-admissibility.txt` 1725; `s6a-r4-retention-counted.json` 1725; `s6a-r5-retention-counted.json` 1725.
 
@@ -340,6 +358,8 @@ PENDING-r5 cells: 0.
 4. **retained** when the newest capture is older than the head and a recorded proof still covers it: a pixel-equal pair or an explained class (aflw-home random block, anti-alias noise <= 16 px / delta <= 2, ph-completed-wait) in `s4r1-retention-counted.json` (SD, R1 vs fd205ce9), `s6a-r3-retention-counted.json` and `s6a-r4-retention-counted.json` (FR chain, plus `s6a-r5-retention-counted.json` when present); FR ph before__ frames via `s6a-r4-retention-ph.json`; FR additionally by scope (head 53a7bc7d differs from 709b5ea8 only by one privacy-scoped FR rule (brief 114 reach: FR /privacy only; rule 8.3: s6a-r4-admissibility.txt)). Frames that are not counted run frames (consent-unanswered, fault, first-paint) are retained by a ROUTE PROXY (JUDGEMENT): the counted full-page base frame of the same route, viewport and scheme is pixel-equal or only in an explained class across the same chain, so the change cannot have altered that render; a base frame with an IN-REACH or UNEXPLAINED difference leaves the frame a GAP.
 5. Anything else is **GAP**.
 
+S7 additions (brief 124): `s7/recapture/{first-paint,fault}` (SD at head 53a7bc7d) use the same identity keys as the `s4v` first-paint and `raw` fault frames, so rule 2 supersedes the fd205ce9 captures and the new frames are **current**; `s7/sweep/{cand,fr,sd,ca}` frames are the separate class **current-S7-SWEEP** (kind `sweep`, route prefixed `sweep:`), never matched to phase-matrix cells.
+
 Not frames, listed separately as derived (contact sheets, review crops and sheets, first-paint sheets):
 
 | derived folder | PNG | other files |
@@ -361,14 +381,24 @@ Not frames, listed separately as derived (contact sheets, review crops and sheet
 | s4v/review/sd-76x | 61 | 5 |
 | s4v/review/sd-r1 | 66 | 5 |
 | s4v/review/sd-wide | 90 | 7 |
+| s7/review/ca-1440 | 90 | 1 |
+| s7/review/ca-360 | 97 | 1 |
+| s7/review/ca-390 | 102 | 1 |
+| s7/review/fr-1440 | 82 | 1 |
+| s7/review/fr-360 | 79 | 1 |
+| s7/review/fr-390 | 84 | 1 |
+| s7/review/recapture | 3 | 1 |
+| s7/review/sd-1440 | 76 | 1 |
+| s7/review/sd-360 | 75 | 1 |
+| s7/review/sd-390 | 78 | 1 |
 
-Non-PNG files inside the frame sets (json, txt, log; not frames, not listed): s4v/first-paint 8; s4v/raw 24; s4v/raw-r1 1; s4v/raw-r3 1; s4v/raw-r4 1; s4v/raw-r5 1; s6x 1.
+Non-PNG files inside the frame sets (json, txt, log; not frames, not listed): s4v/first-paint 8; s4v/raw 24; s4v/raw-r1 1; s4v/raw-r3 1; s4v/raw-r4 1; s4v/raw-r5 1; s6x 1; s7/recapture 2; s7/sweep 4.
 
 ## Integrity
 
 - SHA256SUMS: mismatches 0; frames without a sum entry 1044; sums for PNGs not on disk 0.
 - `INDEX.txt` per-folder PNG counts vs disk (expected from INDEX / found): pw-live-p6-fr/images 1623/1623; pw-live-p6-sd/images 1488/1488; pw-live-p6-ca/images 1664/1664; pw-live-p6-fr-unanswered/images 2/2; pw-live-p6-sd-unanswered/images 2/2; pw-live-p6-ca-unanswered/images 2/2; ph-fr/shots 164/164; ph-sd/shots 164/164; ph-ca/shots 116/116; fault/frames 288/288.
-- Frame counts per set: s4v/first-paint 180; s4v/raw 5513; s4v/raw-r1 397; s4v/raw-r3 32; s4v/raw-r4 120; s4v/raw-r5 120; s4v/raw/classic 1044; s6x/completed 360; s6x/ph-r4 480; s6x/sd1440 56.
+- Frame counts per set: s4v/first-paint 180; s4v/raw 5513; s4v/raw-r1 397; s4v/raw-r3 32; s4v/raw-r4 120; s4v/raw-r5 120; s4v/raw/classic 1044; s6x/completed 360; s6x/ph-r4 480; s6x/sd1440 56; s7/recapture/fault 16; s7/recapture/first-paint 12; s7/sweep/ca 294; s7/sweep/cand 294; s7/sweep/fr 294; s7/sweep/sd 294.
 
 ## Judgements the orchestrator may overrule
 

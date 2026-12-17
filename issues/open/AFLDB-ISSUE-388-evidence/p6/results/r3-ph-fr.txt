@@ -1,0 +1,245 @@
+START 2026-12-17T00:22:59Z ph-fr planned=0 pass=r3-ph-fr phase=ph fr
+served footy-record /aflw 360 light fields=2 min=header:24.89/PASS page:43/PASS/completed:PASS(55) over=false
+served footy-record /aflw 360 dark fields=2 min=header:24.89/PASS page:43/PASS/completed:PASS(55) over=false
+served footy-record /aflw 390 light fields=2 min=header:54.89/PASS page:73/PASS/completed:PASS(85) over=false
+served footy-record /aflw 390 dark fields=2 min=header:54.89/PASS page:73/PASS/completed:PASS(172) over=false
+served footy-record /aflw 480 light fields=2 min=header:144.89/PASS page:163/PASS/completed:PASS(262) over=false
+served footy-record /aflw 480 dark fields=2 min=header:144.89/PASS page:163/PASS/completed:PASS(262) over=false
+served footy-record /aflw 481 light fields=2 min=header:145.89/PASS page:47/PASS/completed:PASS(173) over=false
+served footy-record /aflw 481 dark fields=2 min=header:145.89/PASS page:47/PASS/completed:PASS(173) over=false
+served footy-record /aflw 600 light fields=2 min=header:260.89/PASS page:162/PASS/completed:PASS(288) over=false
+served footy-record /aflw 600 dark fields=2 min=header:260.89/PASS page:162/PASS/completed:PASS(288) over=false
+served footy-record /aflw 601 light fields=2 min=header:261.86/PASS page:60.06/PASS/completed:PASS(186.06) over=false
+served footy-record /aflw 601 dark fields=2 min=header:261.86/PASS page:60.06/PASS/completed:PASS(186.06) over=false
+served footy-record /aflw 760 light fields=2 min=header:411.3/PASS page:207.89/PASS/completed:PASS(333.89) over=false
+served footy-record /aflw 760 dark fields=2 min=header:411.3/PASS page:207.89/PASS/completed:PASS(333.89) over=false
+served footy-record /aflw 761 light fields=2 min=header:34.94/PASS page:208.83/PASS/completed:PASS(334.83) over=false
+served footy-record /aflw 761 dark fields=2 min=header:34.94/PASS page:208.83/PASS/completed:PASS(334.83) over=false
+served footy-record /aflw 834 light fields=2 min=header:68.52/PASS page:229.48/PASS/completed:PASS(355.48) over=false
+served footy-record /aflw 834 dark fields=2 min=header:68.52/PASS page:229.48/PASS/completed:PASS(355.48) over=false
+served footy-record /aflw 1440 light fields=2 min=header:204.89/PASS page:229.48/PASS/completed:PASS(355.48) over=false
+served footy-record /aflw 1440 dark fields=2 min=header:204.89/PASS page:229.48/PASS/completed:PASS(355.48) over=false
+served footy-record /aflw/seasons/2017 360 light fields=1 min=header:24.89/PASS over=false
+served footy-record /aflw/seasons/2017 360 dark fields=1 min=header:24.89/PASS over=false
+served footy-record /aflw/seasons/2017 390 light fields=1 min=header:54.89/PASS over=false
+served footy-record /aflw/seasons/2017 390 dark fields=1 min=header:54.89/PASS over=false
+served footy-record /aflw/seasons/2017 480 light fields=1 min=header:144.89/PASS over=false
+served footy-record /aflw/seasons/2017 480 dark fields=1 min=header:144.89/PASS over=false
+served footy-record /aflw/seasons/2017 481 light fields=1 min=header:145.89/PASS over=false
+served footy-record /aflw/seasons/2017 481 dark fields=1 min=header:145.89/PASS over=false
+served footy-record /aflw/seasons/2017 600 light fields=1 min=header:260.89/PASS over=false
+served footy-record /aflw/seasons/2017 600 dark fields=1 min=header:260.89/PASS over=false
+served footy-record /aflw/seasons/2017 601 light fields=1 min=header:261.86/PASS over=false
+served footy-record /aflw/seasons/2017 601 dark fields=1 min=header:261.86/PASS over=false
+served footy-record /aflw/seasons/2017 760 light fields=1 min=header:411.3/PASS over=false
+served footy-record /aflw/seasons/2017 760 dark fields=1 min=header:411.3/PASS over=false
+served footy-record /aflw/seasons/2017 761 light fields=1 min=header:34.94/PASS over=false
+served footy-record /aflw/seasons/2017 761 dark fields=1 min=header:34.94/PASS over=false
+served footy-record /aflw/seasons/2017 834 light fields=1 min=header:68.52/PASS over=false
+served footy-record /aflw/seasons/2017 834 dark fields=1 min=header:68.52/PASS over=false
+served footy-record /aflw/seasons/2017 1440 light fields=1 min=header:204.89/PASS over=false
+served footy-record /aflw/seasons/2017 1440 dark fields=1 min=header:204.89/PASS over=false
+served footy-record /aflw/seasons 360 light fields=1 min=header:24.89/PASS over=false
+served footy-record /aflw/seasons 360 dark fields=1 min=header:24.89/PASS over=false
+served footy-record /aflw/seasons 390 light fields=1 min=header:54.89/PASS over=false
+served footy-record /aflw/seasons 390 dark fields=1 min=header:54.89/PASS over=false
+served footy-record /aflw/seasons 480 light fields=1 min=header:144.89/PASS over=false
+served footy-record /aflw/seasons 480 dark fields=1 min=header:144.89/PASS over=false
+served footy-record /aflw/seasons 481 light fields=1 min=header:145.89/PASS over=false
+served footy-record /aflw/seasons 481 dark fields=1 min=header:145.89/PASS over=false
+served footy-record /aflw/seasons 600 light fields=1 min=header:260.89/PASS over=false
+served footy-record /aflw/seasons 600 dark fields=1 min=header:260.89/PASS over=false
+served footy-record /aflw/seasons 601 light fields=1 min=header:261.86/PASS over=false
+served footy-record /aflw/seasons 601 dark fields=1 min=header:261.86/PASS over=false
+served footy-record /aflw/seasons 760 light fields=1 min=header:411.3/PASS over=false
+served footy-record /aflw/seasons 760 dark fields=1 min=header:411.3/PASS over=false
+served footy-record /aflw/seasons 761 light fields=1 min=header:34.94/PASS over=false
+served footy-record /aflw/seasons 761 dark fields=1 min=header:34.94/PASS over=false
+served footy-record /aflw/seasons 834 light fields=1 min=header:68.52/PASS over=false
+served footy-record /aflw/seasons 834 dark fields=1 min=header:68.52/PASS over=false
+served footy-record /aflw/seasons 1440 light fields=1 min=header:204.89/PASS over=false
+served footy-record /aflw/seasons 1440 dark fields=1 min=header:204.89/PASS over=false
+served footy-record /aflw/clubs 360 light fields=2 min=header:24.89/PASS filter:166.22/PASS over=false
+served footy-record /aflw/clubs 360 dark fields=2 min=header:24.89/PASS filter:166.22/PASS over=false
+served footy-record /aflw/clubs 390 light fields=2 min=header:54.89/PASS filter:196.22/PASS over=false
+served footy-record /aflw/clubs 390 dark fields=2 min=header:54.89/PASS filter:196.22/PASS over=false
+served footy-record /aflw/clubs 480 light fields=2 min=header:144.89/PASS filter:286.22/PASS over=false
+served footy-record /aflw/clubs 480 dark fields=2 min=header:144.89/PASS filter:286.22/PASS over=false
+served footy-record /aflw/clubs 481 light fields=2 min=header:145.89/PASS filter:287.22/PASS over=false
+served footy-record /aflw/clubs 481 dark fields=2 min=header:145.89/PASS filter:287.22/PASS over=false
+served footy-record /aflw/clubs 600 light fields=2 min=header:260.89/PASS filter:130.02/PASS over=false
+served footy-record /aflw/clubs 600 dark fields=2 min=header:260.89/PASS filter:130.02/PASS over=false
+served footy-record /aflw/clubs 601 light fields=2 min=header:261.86/PASS filter:130.5/PASS over=false
+served footy-record /aflw/clubs 601 dark fields=2 min=header:261.86/PASS filter:130.5/PASS over=false
+served footy-record /aflw/clubs 760 light fields=2 min=header:411.3/PASS filter:89.41/PASS over=false
+served footy-record /aflw/clubs 760 dark fields=2 min=header:411.3/PASS filter:89.41/PASS over=false
+served footy-record /aflw/clubs 761 light fields=2 min=header:34.94/PASS filter:89.72/PASS over=false
+served footy-record /aflw/clubs 761 dark fields=2 min=header:34.94/PASS filter:89.72/PASS over=false
+served footy-record /aflw/clubs 834 light fields=2 min=header:68.52/PASS filter:112.59/PASS over=false
+served footy-record /aflw/clubs 834 dark fields=2 min=header:68.52/PASS filter:112.59/PASS over=false
+served footy-record /aflw/clubs 1440 light fields=2 min=header:204.89/PASS filter:131.91/PASS over=false
+served footy-record /aflw/clubs 1440 dark fields=2 min=header:204.89/PASS filter:131.91/PASS over=false
+served footy-record /aflw/clubs/mel 360 light fields=2 min=header:24.89/PASS filter:166.22/PASS over=false
+served footy-record /aflw/clubs/mel 360 dark fields=2 min=header:24.89/PASS filter:166.22/PASS over=false
+served footy-record /aflw/clubs/mel 390 light fields=2 min=header:54.89/PASS filter:196.22/PASS over=false
+served footy-record /aflw/clubs/mel 390 dark fields=2 min=header:54.89/PASS filter:196.22/PASS over=false
+served footy-record /aflw/clubs/mel 480 light fields=2 min=header:144.89/PASS filter:286.22/PASS over=false
+served footy-record /aflw/clubs/mel 480 dark fields=2 min=header:144.89/PASS filter:286.22/PASS over=false
+served footy-record /aflw/clubs/mel 481 light fields=2 min=header:145.89/PASS filter:287.22/PASS over=false
+served footy-record /aflw/clubs/mel 481 dark fields=2 min=header:145.89/PASS filter:287.22/PASS over=false
+served footy-record /aflw/clubs/mel 600 light fields=2 min=header:260.89/PASS filter:130.02/PASS over=false
+served footy-record /aflw/clubs/mel 600 dark fields=2 min=header:260.89/PASS filter:130.02/PASS over=false
+served footy-record /aflw/clubs/mel 601 light fields=2 min=header:261.86/PASS filter:130.5/PASS over=false
+served footy-record /aflw/clubs/mel 601 dark fields=2 min=header:261.86/PASS filter:130.5/PASS over=false
+served footy-record /aflw/clubs/mel 760 light fields=2 min=header:411.3/PASS filter:89.41/PASS over=false
+served footy-record /aflw/clubs/mel 760 dark fields=2 min=header:411.3/PASS filter:89.41/PASS over=false
+served footy-record /aflw/clubs/mel 761 light fields=2 min=header:34.94/PASS filter:89.72/PASS over=false
+served footy-record /aflw/clubs/mel 761 dark fields=2 min=header:34.94/PASS filter:89.72/PASS over=false
+served footy-record /aflw/clubs/mel 834 light fields=2 min=header:68.52/PASS filter:112.59/PASS over=false
+served footy-record /aflw/clubs/mel 834 dark fields=2 min=header:68.52/PASS filter:112.59/PASS over=false
+served footy-record /aflw/clubs/mel 1440 light fields=2 min=header:204.89/PASS filter:131.91/PASS over=false
+served footy-record /aflw/clubs/mel 1440 dark fields=2 min=header:204.89/PASS filter:131.91/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 360 light fields=1 min=header:24.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 360 dark fields=1 min=header:24.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 390 light fields=1 min=header:54.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 390 dark fields=1 min=header:54.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 480 light fields=1 min=header:144.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 480 dark fields=1 min=header:144.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 481 light fields=1 min=header:145.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 481 dark fields=1 min=header:145.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 600 light fields=1 min=header:260.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 600 dark fields=1 min=header:260.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 601 light fields=1 min=header:261.86/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 601 dark fields=1 min=header:261.86/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 760 light fields=1 min=header:411.3/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 760 dark fields=1 min=header:411.3/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 761 light fields=1 min=header:34.94/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 761 dark fields=1 min=header:34.94/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 834 light fields=1 min=header:68.52/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 834 dark fields=1 min=header:68.52/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 1440 light fields=1 min=header:204.89/PASS over=false
+served footy-record /aflw/matches/2017-gf-brl-ade 1440 dark fields=1 min=header:204.89/PASS over=false
+served footy-record /aflw/players 360 light fields=2 min=header:24.89/PASS filter:132.22/PASS over=false
+served footy-record /aflw/players 360 dark fields=2 min=header:24.89/PASS filter:132.22/PASS over=false
+served footy-record /aflw/players 390 light fields=2 min=header:54.89/PASS filter:162.22/PASS over=false
+served footy-record /aflw/players 390 dark fields=2 min=header:54.89/PASS filter:162.22/PASS over=false
+served footy-record /aflw/players 480 light fields=2 min=header:144.89/PASS filter:252.22/PASS over=false
+served footy-record /aflw/players 480 dark fields=2 min=header:144.89/PASS filter:252.22/PASS over=false
+served footy-record /aflw/players 481 light fields=2 min=header:145.89/PASS filter:253.22/PASS over=false
+served footy-record /aflw/players 481 dark fields=2 min=header:145.89/PASS filter:253.22/PASS over=false
+served footy-record /aflw/players 600 light fields=2 min=header:260.89/PASS filter:113.02/PASS over=false
+served footy-record /aflw/players 600 dark fields=2 min=header:260.89/PASS filter:113.02/PASS over=false
+served footy-record /aflw/players 601 light fields=2 min=header:261.86/PASS filter:113.5/PASS over=false
+served footy-record /aflw/players 601 dark fields=2 min=header:261.86/PASS filter:113.5/PASS over=false
+served footy-record /aflw/players 760 light fields=2 min=header:411.3/PASS filter:188.22/PASS over=false
+served footy-record /aflw/players 760 dark fields=2 min=header:411.3/PASS filter:188.22/PASS over=false
+served footy-record /aflw/players 761 light fields=2 min=header:34.94/PASS filter:188.69/PASS over=false
+served footy-record /aflw/players 761 dark fields=2 min=header:34.94/PASS filter:188.69/PASS over=false
+served footy-record /aflw/players 834 light fields=2 min=header:68.52/PASS filter:101.27/PASS over=false
+served footy-record /aflw/players 834 dark fields=2 min=header:68.52/PASS filter:101.27/PASS over=false
+served footy-record /aflw/players 1440 light fields=2 min=header:204.89/PASS filter:123.41/PASS over=false
+served footy-record /aflw/players 1440 dark fields=2 min=header:204.89/PASS filter:123.41/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 360 light fields=1 min=header:24.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 360 dark fields=1 min=header:24.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 390 light fields=1 min=header:54.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 390 dark fields=1 min=header:54.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 480 light fields=1 min=header:144.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 480 dark fields=1 min=header:144.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 481 light fields=1 min=header:145.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 481 dark fields=1 min=header:145.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 600 light fields=1 min=header:260.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 600 dark fields=1 min=header:260.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 601 light fields=1 min=header:261.86/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 601 dark fields=1 min=header:261.86/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 760 light fields=1 min=header:411.3/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 760 dark fields=1 min=header:411.3/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 761 light fields=1 min=header:34.94/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 761 dark fields=1 min=header:34.94/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 834 light fields=1 min=header:68.52/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 834 dark fields=1 min=header:68.52/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 1440 light fields=1 min=header:204.89/PASS over=false
+served footy-record /aflw/players/Gabrielle_Biedenweg-Webster 1440 dark fields=1 min=header:204.89/PASS over=false
+served footy-record /aflw/match-search 360 light fields=1 min=header:24.89/PASS over=false
+served footy-record /aflw/match-search 360 dark fields=1 min=header:24.89/PASS over=false
+served footy-record /aflw/match-search 390 light fields=1 min=header:54.89/PASS over=false
+served footy-record /aflw/match-search 390 dark fields=1 min=header:54.89/PASS over=false
+served footy-record /aflw/match-search 480 light fields=1 min=header:144.89/PASS over=false
+served footy-record /aflw/match-search 480 dark fields=1 min=header:144.89/PASS over=false
+served footy-record /aflw/match-search 481 light fields=1 min=header:145.89/PASS over=false
+served footy-record /aflw/match-search 481 dark fields=1 min=header:145.89/PASS over=false
+served footy-record /aflw/match-search 600 light fields=1 min=header:260.89/PASS over=false
+served footy-record /aflw/match-search 600 dark fields=1 min=header:260.89/PASS over=false
+served footy-record /aflw/match-search 601 light fields=1 min=header:261.86/PASS over=false
+served footy-record /aflw/match-search 601 dark fields=1 min=header:261.86/PASS over=false
+served footy-record /aflw/match-search 760 light fields=1 min=header:411.3/PASS over=false
+served footy-record /aflw/match-search 760 dark fields=1 min=header:411.3/PASS over=false
+served footy-record /aflw/match-search 761 light fields=1 min=header:34.94/PASS over=false
+served footy-record /aflw/match-search 761 dark fields=1 min=header:34.94/PASS over=false
+served footy-record /aflw/match-search 834 light fields=1 min=header:68.52/PASS over=false
+served footy-record /aflw/match-search 834 dark fields=1 min=header:68.52/PASS over=false
+served footy-record /aflw/match-search 1440 light fields=1 min=header:204.89/PASS over=false
+served footy-record /aflw/match-search 1440 dark fields=1 min=header:204.89/PASS over=false
+served footy-record /aflw/venues 360 light fields=2 min=header:24.89/PASS filter:166.22/PASS over=false
+served footy-record /aflw/venues 360 dark fields=2 min=header:24.89/PASS filter:166.22/PASS over=false
+served footy-record /aflw/venues 390 light fields=2 min=header:54.89/PASS filter:196.22/PASS over=false
+served footy-record /aflw/venues 390 dark fields=2 min=header:54.89/PASS filter:196.22/PASS over=false
+served footy-record /aflw/venues 480 light fields=2 min=header:144.89/PASS filter:286.22/PASS over=false
+served footy-record /aflw/venues 480 dark fields=2 min=header:144.89/PASS filter:286.22/PASS over=false
+served footy-record /aflw/venues 481 light fields=2 min=header:145.89/PASS filter:287.22/PASS over=false
+served footy-record /aflw/venues 481 dark fields=2 min=header:145.89/PASS filter:287.22/PASS over=false
+served footy-record /aflw/venues 600 light fields=2 min=header:260.89/PASS filter:130.02/PASS over=false
+served footy-record /aflw/venues 600 dark fields=2 min=header:260.89/PASS filter:130.02/PASS over=false
+served footy-record /aflw/venues 601 light fields=2 min=header:261.86/PASS filter:130.5/PASS over=false
+served footy-record /aflw/venues 601 dark fields=2 min=header:261.86/PASS filter:130.5/PASS over=false
+served footy-record /aflw/venues 760 light fields=2 min=header:411.3/PASS filter:89.41/PASS over=false
+served footy-record /aflw/venues 760 dark fields=2 min=header:411.3/PASS filter:89.41/PASS over=false
+served footy-record /aflw/venues 761 light fields=2 min=header:34.94/PASS filter:89.72/PASS over=false
+served footy-record /aflw/venues 761 dark fields=2 min=header:34.94/PASS filter:89.72/PASS over=false
+served footy-record /aflw/venues 834 light fields=2 min=header:68.52/PASS filter:112.59/PASS over=false
+served footy-record /aflw/venues 834 dark fields=2 min=header:68.52/PASS filter:112.59/PASS over=false
+served footy-record /aflw/venues 1440 light fields=2 min=header:204.89/PASS filter:131.91/PASS over=false
+served footy-record /aflw/venues 1440 dark fields=2 min=header:204.89/PASS filter:131.91/PASS over=false
+served footy-record /about 360 light fields=1 min=header:7.89/PASS over=false
+served footy-record /about 360 dark fields=1 min=header:7.89/PASS over=false
+served footy-record /about 390 light fields=1 min=header:37.89/PASS over=false
+served footy-record /about 390 dark fields=1 min=header:37.89/PASS over=false
+served footy-record /about 480 light fields=1 min=header:127.89/PASS over=false
+served footy-record /about 480 dark fields=1 min=header:127.89/PASS over=false
+served footy-record /about 481 light fields=1 min=header:128.89/PASS over=false
+served footy-record /about 481 dark fields=1 min=header:128.89/PASS over=false
+served footy-record /about 600 light fields=1 min=header:243.89/PASS over=false
+served footy-record /about 600 dark fields=1 min=header:243.89/PASS over=false
+served footy-record /about 601 light fields=1 min=header:244.86/PASS over=false
+served footy-record /about 601 dark fields=1 min=header:244.86/PASS over=false
+served footy-record /about 760 light fields=1 min=header:394.3/PASS over=false
+served footy-record /about 760 dark fields=1 min=header:394.3/PASS over=false
+served footy-record /about 761 light fields=1 min=header:17.94/PASS over=false
+served footy-record /about 761 dark fields=1 min=header:17.94/PASS over=false
+served footy-record /about 834 light fields=1 min=header:51.52/PASS over=false
+served footy-record /about 834 dark fields=1 min=header:51.52/PASS over=false
+served footy-record /about 1440 light fields=1 min=header:187.89/PASS over=false
+served footy-record /about 1440 dark fields=1 min=header:187.89/PASS over=false
+served footy-record /privacy 360 light fields=1 min=header:7.89/PASS over=false
+served footy-record /privacy 360 dark fields=1 min=header:7.89/PASS over=false
+served footy-record /privacy 390 light fields=1 min=header:37.89/PASS over=false
+served footy-record /privacy 390 dark fields=1 min=header:37.89/PASS over=false
+served footy-record /privacy 480 light fields=1 min=header:127.89/PASS over=false
+served footy-record /privacy 480 dark fields=1 min=header:127.89/PASS over=false
+served footy-record /privacy 481 light fields=1 min=header:128.89/PASS over=false
+served footy-record /privacy 481 dark fields=1 min=header:128.89/PASS over=false
+served footy-record /privacy 600 light fields=1 min=header:243.89/PASS over=false
+served footy-record /privacy 600 dark fields=1 min=header:243.89/PASS over=false
+served footy-record /privacy 601 light fields=1 min=header:244.86/PASS over=false
+served footy-record /privacy 601 dark fields=1 min=header:244.86/PASS over=false
+served footy-record /privacy 760 light fields=1 min=header:394.3/PASS over=false
+served footy-record /privacy 760 dark fields=1 min=header:394.3/PASS over=false
+served footy-record /privacy 761 light fields=1 min=header:17.94/PASS over=false
+served footy-record /privacy 761 dark fields=1 min=header:17.94/PASS over=false
+served footy-record /privacy 834 light fields=1 min=header:51.52/PASS over=false
+served footy-record /privacy 834 dark fields=1 min=header:51.52/PASS over=false
+served footy-record /privacy 1440 light fields=1 min=header:187.89/PASS over=false
+served footy-record /privacy 1440 dark fields=1 min=header:187.89/PASS over=false
+ph-probe served fr done: 240 items, 168 images, logging=0 autocomplete=6 rscPrefetch=0 beacons=0 blocked=0 refused=0 notes=0 completedFail=0
+EXPECT-FILTER PASS 80/80
+EXIT=0
+2026-12-17T00:39:52Z

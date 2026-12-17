@@ -1,0 +1,18 @@
+/aflw cluster PASS: workers [1,2,3,4]; 16 reads; 12 repeats, all HIT/STALE without private/no-store: true
+#1 w3 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#2 w2 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#3 w1 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#4 w4 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#5 w2 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#6 w1 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#7 w4 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#8 w3 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#9 w2 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#10 w1 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#11 w4 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#12 w3 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#13 w1 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#14 w4 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#15 w3 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#16 w2 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+EXIT=0
