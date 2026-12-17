@@ -90,6 +90,12 @@ function tier(term: string, candidate: string): number {
   return 0;
 }
 
+/** An alias: exact and prefix as a name; a partial match ("Lions" in "Brisbane Lions") ranks with the nicknames, under the AFL club. */
+function aliasTier(term: string, alias: string): number {
+  const rank = tier(term, alias);
+  return rank === CONTAINS ? NICKNAME_EXACT : rank;
+}
+
 /** A nickname: an exact match scores 190, a prefix or partial match 150: the AFL club search scores an alias or partial match 200 to 300. */
 function nicknameTier(term: string, nickname: string): number {
   const name = normaliseClubTerm(nickname);
@@ -113,8 +119,9 @@ export function aflwClubEnglishName(code: string, storedName: string): string | 
  *
  * A club scores the best of its stored name, its English name and its
  * aliases: exact 1000, starts-with 500, contains 250 (the tiers the stored
- * name alone used before), or of a nickname: exact 190, else contains 150. So "Adelaide" puts Adelaide (exact) ahead of Port
- * Adelaide (contains), and "Melbourne" puts Melbourne ahead of North
+ * name alone used before; an alias that only contains the term scores 190),
+ * or of a nickname: exact 190, else contains 150. So "Adelaide" puts
+ * Adelaide (exact) ahead of Port Adelaide (contains), and "Melbourne" puts Melbourne ahead of North
  * Melbourne, which is still returned. Ties sort by stored name.
  */
 export function rankAflwClubs(
@@ -128,9 +135,10 @@ export function rankAflwClubs(
   const hits: AflwClubHit[] = [];
   for (const club of clubs) {
     const known = AFLW_CLUB_ALIASES[club.code];
-    const names = known ? [club.name, known.english, ...known.aliases] : [club.name];
+    const names = known ? [club.name, known.english] : [club.name];
     const rank = Math.max(
       ...names.map((name) => tier(term, name)),
+      ...(known?.aliases ?? []).map((alias) => aliasTier(term, alias)),
       ...(known?.nicknames ?? []).map((nick) => nicknameTier(term, nick)),
     );
     if (rank === 0) continue;
