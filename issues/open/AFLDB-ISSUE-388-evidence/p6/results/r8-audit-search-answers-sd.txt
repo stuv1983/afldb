@@ -1,0 +1,8 @@
+/search?q=most%20goals%20in%20a%20Grand%20Final :: NOTAB table-wrap @360l/389l/390l/1024l/360d/389d/390d/1024d
+/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head :: NOTAB table-wrap @360l/389l/390l/360d/389d/390d
+/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season :: NOTAB table-wrap @360l/389l/390l/1024l/360d/389d/390d/1024d
+/search?q=who%20coached%20Richmond :: NOTAB table-wrap @360l/389l/390l/1024l/360d/389d/390d/1024d
+/search?q=goals%20after%20the%20siren%20to%20win :: NOTAB table-wrap @360l/389l/390l/760l/761l/834l/899l/900l/999l/1024l/1279l/1280l/1440l/360d/389d/390d/760d/761d/834d/899d/900d/999d/1024d/1279d/1280d/1440d
+/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren :: NOTAB table-wrap @360l/389l/390l/1024l/360d/389d/390d/1024d
+/search?q=drawn%20twice%20or%20more%20in%20one%20season :: PADONLY start player-question "Players with 2+ draws in one season" @389l/390l/389d/390d
+REGION-AUDIT sd: 572 loads (22 routes), 82 overflowing regions, 82 photographed, 504 loads clean; {"NOTAB":64,"PADONLY":4}; logging 44; 243 s

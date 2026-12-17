@@ -1,0 +1,27 @@
+/search?q=most%20goals%20in%20a%20Grand%20Final :: NOTAB table-wrap @360/390/1024
+/search?q=most%20goals%20in%20a%20Grand%20Final :: IDENT mid table-wrap  (idx -1 pin -1 PLAYER "Gordon Coventry" 192) hidden 161 @1024
+/search?q=most%20goals%20in%20a%20Grand%20Final :: IDENT max table-wrap  (idx -1 pin -1 PLAYER "Gordon Coventry" 192) hidden 161 @1024
+/search?q=Which%20of%20Richmond%20and%20Carlton%20has%20more%20wins%20head%20to%20head :: NOTAB table-wrap @360/390
+/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season :: NOTAB table-wrap @360/390/1024
+/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season :: IDENT mid table-wrap  (idx -1 pin -1 CLUB "Geelong" 192) hidden 80 @1024
+/search?q=which%20club%20has%20the%20most%20wins%20in%20a%20season :: IDENT max table-wrap  (idx -1 pin -1 CLUB "Geelong" 192) hidden 80 @1024
+/search?q=who%20coached%20Richmond :: NOTAB table-wrap @360/390/1024
+/search?q=who%20coached%20Richmond :: IDENT mid table-wrap  (idx -1 pin -1 COACH "Adem Yze" 192) hidden 146 @1024
+/search?q=who%20coached%20Richmond :: IDENT max table-wrap  (idx -1 pin -1 COACH "Adem Yze" 192) hidden 146 @1024
+/search?q=goals%20after%20the%20siren%20to%20win :: NOTAB table-wrap @360/390/760/834/1024/1280/1440
+/search?q=goals%20after%20the%20siren%20to%20win :: IDENT start table-wrap  (idx -1 pin 2 PLAYER "Cameron Zurhaar" 144) hidden 593 @360
+/search?q=goals%20after%20the%20siren%20to%20win :: CUE-R start table-wrap @360/390
+/search?q=goals%20after%20the%20siren%20to%20win :: IDENT start table-wrap  (idx -1 pin 2 PLAYER "Cameron Zurhaar" 144) hidden 563 @390
+/search?q=goals%20after%20the%20siren%20to%20win :: IDENT mid table-wrap  (idx -1 pin -1 SEASON "2026" 73.9) hidden 292 @834
+/search?q=goals%20after%20the%20siren%20to%20win :: IDENT max table-wrap  (idx -1 pin -1 SEASON "2026" 73.9) hidden 292 @834
+/search?q=goals%20after%20the%20siren%20to%20win :: IDENT mid table-wrap  (idx -1 pin -1 SEASON "2026" 73.9) hidden 626 @1024
+/search?q=goals%20after%20the%20siren%20to%20win :: IDENT max table-wrap  (idx -1 pin -1 SEASON "2026" 73.9) hidden 626 @1024
+/search?q=goals%20after%20the%20siren%20to%20win :: IDENT mid table-wrap  (idx -1 pin -1 SEASON "2026" 73.9) hidden 370 @1280
+/search?q=goals%20after%20the%20siren%20to%20win :: IDENT max table-wrap  (idx -1 pin -1 SEASON "2026" 73.9) hidden 370 @1280
+/search?q=goals%20after%20the%20siren%20to%20win :: IDENT mid table-wrap  (idx -1 pin -1 SEASON "2026" 73.9) hidden 210 @1440
+/search?q=goals%20after%20the%20siren%20to%20win :: IDENT max table-wrap  (idx -1 pin -1 SEASON "2026" 73.9) hidden 210 @1440
+/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren :: NOTAB table-wrap @360/390/1024
+/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren :: IDENT mid table-wrap  (idx -1 pin -1 PLAYER "Barry Hall" 192) hidden 147 @1024
+/search?q=who%20has%20kicked%20the%20most%20goals%20after%20the%20siren :: IDENT max table-wrap  (idx -1 pin -1 PLAYER "Barry Hall" 192) hidden 147 @1024
+/search?q=drawn%20twice%20or%20more%20in%20one%20season :: PADONLY start player-question "Players with 2+ draws in one season" @390
+REGION-AUDIT sd: 154 loads (22 routes), 29 overflowing regions, 29 photographed, 132 loads clean; {"NOTAB":21,"IDENT":18,"CUE-R":2,"PADONLY":1}; logging 22; 108 s

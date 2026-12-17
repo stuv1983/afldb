@@ -597,6 +597,8 @@ export type PinCensus = {
   kind: 'ds' | 'nl'; table: string; bodyRows: number; hasHead: boolean; headPinned: boolean; bodyPinned: number; pinned: number; expected: number;
   /** I2-B (R16-388-06): the distinct 0-based cell indexes of the identity cells (a `[data-ds-scroll]` region: 0; an NL region: where its body rows hold `td.wide`; none when no row has one). */
   identityIndexes: number[];
+  /** 17 Dec 2026: the column that names a row together with its first cell (the home team beside a date, the clock beside a quarter), or null; pinned in how many body rows, and in the head. */
+  second: string | null; secondPinned: number; secondHeadPinned: boolean;
 };
 
 /**
@@ -606,6 +608,9 @@ export type PinCensus = {
  * I2-B (R16-388-06): the owner exception for the Season-first NL table is gone (the `exception` flag is removed). The identity cell of a body row is the
  * row's first cell in a `[data-ds-scroll]` region and the row's `td.wide` in an NL region (any index: the after-siren table has it third); the head cell
  * over it is the head row's cell at the same index, so a head `th` is judged at the index the body rows hold their identity, never at an assumed one.
+ *
+ * ISSUE-388 P6 remediation (owner, 17 Dec 2026): a date is shared by the matches of a round and a quarter by its scores, so such a row is named by two
+ * cells, and `expected` counts both in every row and in the head.
  * Self-contained: Playwright serialises it.
  */
 export const readPinCensus = (el: Element): PinCensus => {
@@ -625,25 +630,35 @@ export const readPinCensus = (el: Element): PinCensus => {
   const identityIndexes = Array.from(new Set(identity.filter((c): c is HTMLTableCellElement => c !== null).map((c) => c.cellIndex))).sort((a, b) => a - b);
   const headIndexes = identityIndexes.length > 0 ? identityIndexes : [0];
   const pinned = Array.from(el.querySelectorAll('th,td')).filter(stickyLeft).length;
+  const pairs: Record<string, string> = { date: 'home', quarter: 'clock' };
+  const firstCol = body[0]?.cells[0]?.getAttribute('data-ds-col') ?? '';
+  const second = kind === 'ds' && pairs[firstCol] && body[0].querySelector(`:scope > [data-ds-col="${pairs[firstCol]}"]`) ? pairs[firstCol] : null;
+  // by index: a head cell carries no column hook
+  const secondIndex = second ? (body[0].querySelector(`:scope > [data-ds-col="${second}"]`) as HTMLTableCellElement).cellIndex : -1;
+  const secondIn = (r: HTMLTableRowElement | null): boolean => second !== null && r !== null && r.cells[secondIndex] !== undefined && stickyLeft(r.cells[secondIndex]);
   return {
     kind, table, bodyRows: body.length, hasHead: head !== null,
     headPinned: head !== null && headIndexes.every((i) => head.cells[i] !== undefined && stickyLeft(head.cells[i])),
-    bodyPinned: identity.filter((c) => c !== null && stickyLeft(c)).length, pinned, expected: body.length + (head ? 1 : 0), identityIndexes,
+    bodyPinned: identity.filter((c) => c !== null && stickyLeft(c)).length, pinned, expected: (body.length + (head ? 1 : 0)) * (second ? 2 : 1), identityIndexes,
+    second, secondPinned: body.filter(secondIn).length, secondHeadPinned: secondIn(head),
   };
 };
 
 /**
- * Stats Desk's hard expectation, keyed on the page's real viewport width (R15-388-03 (1), R16-388-06): at 760 or less a wide region has a pinned head cell over its
- * identity column and a pinned identity cell in every body row (pinned count = body rows + 1, never 0), and an NL table with no `td.wide` in any body row FAILS (the
- * former Season-first exception no longer applies); at 761 or more it holds no sticky-left cell. An empty list passes.
+ * Stats Desk's hard expectation (R15-388-03 (1), R16-388-06). A region that scrolls has, at EVERY width, a pinned head cell over its identity column, a pinned
+ * identity cell in every body row, and nothing else pinned; an NL table with no `td.wide` in any body row FAILS. Until 17 Dec 2026 the rule held at 760 or less
+ * (owner O-1, 13 Dec) and our plan asked for no pinned cell above it. The owner's remediation brief of 17 Dec approves fixing lost row identity in the three
+ * designs and accepts them at 360 to 1440, so 761 and wider now carry the same rule. A region that fits has either the whole pin or none. An empty list passes.
  */
-export function pinRuleProblems(c: PinCensus, viewportWidth: number): string[] {
-  if (viewportWidth > 760) return c.pinned > 0 ? [`${c.pinned} sticky-left cell(s) at ${viewportWidth}, where the O-1 rule does not apply (expected 0)`] : [];
+export function pinRuleProblems(c: PinCensus, wide: boolean): string[] {
+  if (!wide && c.pinned === 0) return [];
   const problems: string[] = [];
   if (c.kind === 'nl' && c.bodyRows > 0 && c.identityIndexes.length === 0) problems.push('no body row holds a td.wide identity cell, so nothing can be pinned (R16-388-06: no pinned td.wide is a failure)');
   if (c.identityIndexes.length > 1) problems.push(`the identity cells sit at more than one index (${c.identityIndexes.join(', ')}); the head cell cannot be matched to one`);
   if (c.hasHead && !c.headPinned) problems.push('the head cell over the identity column is not pinned');
   if (c.bodyPinned !== c.bodyRows) problems.push(`${c.bodyPinned} of ${c.bodyRows} body rows have a pinned identity cell (the first cell, or the td.wide of an NL table)`);
-  if (c.pinned !== c.expected) problems.push(`${c.pinned} pinned cells, expected ${c.expected} (body rows + the head corner)`);
+  if (c.second !== null && c.secondPinned !== c.bodyRows) problems.push(`${c.secondPinned} of ${c.bodyRows} body rows have a pinned ${c.second} cell, which names the row with its first cell`);
+  if (c.second !== null && c.hasHead && !c.secondHeadPinned) problems.push(`the head cell over the ${c.second} column is not pinned`);
+  if (c.pinned !== c.expected) problems.push(`${c.pinned} pinned cells, expected ${c.expected} (${c.second !== null ? 'two' : 'one'} for each body row and for the head)`);
   return problems;
 }

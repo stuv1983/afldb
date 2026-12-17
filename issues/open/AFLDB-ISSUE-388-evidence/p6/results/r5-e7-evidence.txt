@@ -1,0 +1,145 @@
+R5 (brief 149 retry of brief 146) post-deploy E7 and checks on the DEV cluster, 17 Dec 2026 (UTC). Text captured from the kit phases and read-only host reads; CRs stripped.
+
+##### run-tag check after the restart (kit run-tag-check)
+check 2026-12-17T04:58:36Z
+MainPID 1239598 run-tag count 0
+worker pid 1239605 run-tag count 0
+worker pid 1239606 run-tag count 0
+worker pid 1239608 run-tag count 0
+worker pid 1239611 run-tag count 0
+workers 4, accepting 0, unreadable 0
+.env run-tag line count 0 (/home/arm/projects/afldb/.env)
+unit: EnvironmentFiles=/home/arm/projects/afldb/.env (ignore_errors=no)
+unit: DropInPaths=/etc/systemd/system/afldb.service.d/release-route.conf
+VERDICT: NOT ACCEPTED (workers 4, accepting 0, unreadable 0): the cluster sees non-logging /search instances only; NL instances are loopback-only
+
+##### state after deploy (kit state, 04:58:37Z) with the release.json line shortened
+2026-12-17T04:58:37Z
+checkout dev-v2-main b5974982589ebeef5e72e52f26d0fd4ddff2c1e7
+current -> /home/arm/afldb-releases/releases/b5974982589e-bHhy41Bshk_qeWvnxDhz3; BUILD_ID bHhy41Bshk_qeWvnxDhz3; release.json {"schema":"afldb-release/1","id":"b5974982589e-bHhy41Bshk_qeWvnxDhz3","revision":"b5974982589ebeef5e72e52f26d0fd4ddff2c1e7","buildId":
+expected revision b5974982589ebeef5e72e52f26d0fd4ddff2c1e7: live checkout HEAD equals it: yes; release.json names it: yes
+MainPID=1239598 ExecMainStartTimestamp=Thu 2026-12-17 15:58:17 AEDT ActiveState=active SubState=running 
+health: {"status":"ok","database":"ok","latencyMs":1}
+      2 x-afldb-worker: 1 x-afldb-build: bHhy41Bshk_qeWvnxDhz3 
+      2 x-afldb-worker: 2 x-afldb-build: bHhy41Bshk_qeWvnxDhz3 
+      2 x-afldb-worker: 3 x-afldb-build: bHhy41Bshk_qeWvnxDhz3 
+      2 x-afldb-worker: 4 x-afldb-build: bHhy41Bshk_qeWvnxDhz3 
+RC=0
+
+##### release status, verify of the new and the previous release, per-worker health (release.mjs, read only)
+## status
+release: current  b5974982589e-bHhy41Bshk_qeWvnxDhz3 revision b5974982589ebeef5e72e52f26d0fd4ddff2c1e7 BUILD_ID bHhy41Bshk_qeWvnxDhz3 development
+release: previous 220a585910d1-rUAFDM_qa3-SONpt-XGhN revision 220a585910d1bd3f5020dc9918eebdbe572dd5c6 BUILD_ID rUAFDM_qa3-SONpt-XGhN
+release: design   classic (source env)
+release: memory   afldb MemoryCurrent 330 MB
+release: process  1239598 runs in /home/arm/afldb-releases/releases/b5974982589e-bHhy41Bshk_qeWvnxDhz3
+release: health   200 status=ok database=ok
+release: build    /_next/static/bHhy41Bshk_qeWvnxDhz3/_buildManifest.js 200
+release: build    /_next/static/rUAFDM_qa3-SONpt-XGhN/_buildManifest.js 404 (previous; expect 404)
+release: activation service InvocationID 6476fb20054f486dafe97b9d1c6e37ec NRestarts 3 ActiveEnter 2026-12-17T04:58:17.000Z
+release: activation restarted since promote (InvocationID 60331ea4e954402b9535189d8a466b50 -> 6476fb20054f486dafe97b9d1c6e37ec)
+release: STATUS PASS b5974982589e-bHhy41Bshk_qeWvnxDhz3
+status rc=0
+## verify new
+release: b5974982589e-bHhy41Bshk_qeWvnxDhz3: 7 server-output file(s) differ (ISR; allowed)
+release: VERIFY PASS b5974982589e-bHhy41Bshk_qeWvnxDhz3 (revision b5974982589ebeef5e72e52f26d0fd4ddff2c1e7, BUILD_ID bHhy41Bshk_qeWvnxDhz3, 13053 files)
+verify new rc=0
+## verify previous
+release: 220a585910d1-rUAFDM_qa3-SONpt-XGhN: 167 server-output file(s) differ (ISR; allowed)
+release: VERIFY PASS 220a585910d1-rUAFDM_qa3-SONpt-XGhN (revision 220a585910d1bd3f5020dc9918eebdbe572dd5c6, BUILD_ID rUAFDM_qa3-SONpt-XGhN, 13053 files)
+verify previous rc=0
+## health per worker (24 probes)
+      6 x-afldb-worker: 1 x-afldb-build: bHhy41Bshk_qeWvnxDhz3 
+      6 x-afldb-worker: 2 x-afldb-build: bHhy41Bshk_qeWvnxDhz3 
+      6 x-afldb-worker: 3 x-afldb-build: bHhy41Bshk_qeWvnxDhz3 
+      6 x-afldb-worker: 4 x-afldb-build: bHhy41Bshk_qeWvnxDhz3 
+
+##### route table: release build.log vs cand -cand-20261216T2215Z
+171 /tmp/r5-rel-rt.txt
+4677c4c66ef84c433e0d8ab8e5e25d605a5a3f925c1f52d65ba5f188a31c5cbb  /tmp/r5-rel-rt.txt
+4677c4c66ef84c433e0d8ab8e5e25d605a5a3f925c1f52d65ba5f188a31c5cbb  /mnt/ssd/afldb-i388-p6-cand-20261216T2215Z/p6/route-table.txt
+ROUTE-TABLE IDENTICAL to cand-20261216T2215Z
+
+##### E7 site-design-check on the cluster (cold slug john-devine-7509), wrapped in around
+before: {"at":"2026-12-17T04:59:26.251Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+release: site design check: expect classic, workers: 4, 7 paths
+release: PASS / status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/john-devine-7509 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=classic cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS classic
+after:  {"at":"2026-12-17T04:59:27.848Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA e7-sd: nl_search_log +0 (any tag), app_health_events +0
+RC=0
+
+##### E7 body witness (around e7-body), summary lines
+about                                      classic       PASS status:200 ds-page:[] design:[] want:none
+privacy                                    classic       PASS status:200 ds-page:[] design:[] want:none
+body-witness: 186 routes x 1 builds, 0 failing, 0 answered from the shared fetch cache
+after:  {"at":"2026-12-17T04:59:56.487Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA e7-body: nl_search_log +0 (any tag), app_health_events +0
+RC=0
+body route lines vs step 0 (out/pre): 186 routes each; text of every route line IDENTICAL (diff clean); body-witness.txt byte-equal (cmp); body-witness.json equal after masking BUILD_IDs apart from the 'at' timestamp (4 diff lines)
+
+##### E7 seo compare (around e7-seo), summary lines
+before: {"at":"2026-12-17T04:59:57.553Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+seo-compare: 206 comparisons, 0 different, 0 answers from the shared fetch cache
+after:  {"at":"2026-12-17T05:00:18.808Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA e7-seo: nl_search_log +0 (any tag), app_health_events +0
+RC=0
+seo-compare.json step 0 vs after: equal after masking BUILD_IDs apart from the 'at' timestamp (4 diff lines); both per-route JSON files are kept (r5-seo-compare-pre/after.json.gz) (F-S6b-01 fixed)
+
+##### E7 /aflw ISR (r5-adhoc-aflw-cache.cjs, run 1)
+## aflw cache
+/aflw cluster PASS: workers [1,2,3,4]; 16 reads; 12 repeats, all HIT/STALE without private/no-store: true
+#1 w3 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#2 w2 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#3 w1 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#4 w4 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#5 w3 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#6 w2 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#7 w1 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#8 w4 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#9 w2 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#10 w1 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#11 w4 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#12 w3 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#13 w2 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#14 w1 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#15 w4 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#16 w3 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+rc=0
+
+##### ISSUE-398 Classic scoped-search probe, run 1 (FAILED on my own probe input: the name Alexandra Anderson is the slug of the AFLW player displayed as Ally Anderson; the autocomplete rows carry type and slug, not href)
+## search
+FAIL aflw-name-search: status 200; /aflw/players links 0; AFL /players links 0; data-ds-page false; bytes 23883
+PASS aflw-empty-search: status 200; player result links 0; bytes 23760
+PASS aflw-autocomplete: status 200; rows 7; rows with an href 0; hrefs outside /aflw 0
+PASS aflw-home-classic: status 200; data-ds-page false; site-design false; hidden scope input in the page HTML true; bytes 40249
+r5-search FAIL: 3/4; logging 0, autocomplete 1, refused 0
+rc=1
+
+##### ISSUE-398 Classic scoped-search probe, run 2 after correcting the probe (query Ally Anderson; autocomplete checked by row type aflw_*)
+census before:
+{"at":"2026-12-17T05:04:06.102Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"untagged":2294,"totalHealth":70,"healthIds":"1-70","health63to68":"present"}
+## search
+PASS aflw-name-search: status 200; /aflw/players links 1; AFL /players links 0; data-ds-page false; bytes 25018
+PASS aflw-empty-search: status 200; player result links 0; bytes 23760
+PASS aflw-autocomplete: status 200; rows 7; rows with a type 7; types outside aflw_* 0
+PASS aflw-home-classic: status 200; data-ds-page false; site-design false; hidden scope input in the page HTML true; bytes 40249
+r5-search PASS: 4/4; logging 0, autocomplete 1, refused 0
+rc=0
+census after:
+{"at":"2026-12-17T05:04:06.996Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"untagged":2294,"totalHealth":70,"healthIds":"1-70","health63to68":"present"}
+
+##### diagnostic reads (Classic scope=aflw, anonymous beta cookie, non-logging; diag script in scratch)
+autocomplete scope=aflw: Anderson -> Ally Anderson, J'Noemi Anderson, Heather Anderson, Jessica Anderson; Alexandra, Alexandra Anderson, Anderson Alexandra, Adelaide, Crows -> no rows; Brisbane -> aflw_club Brisbane + aflw_player Georgie Brisbane. /search?q=Anderson&scope=aflw lists /aflw/players links; /search?q=Alexandra Anderson&scope=aflw -> 'No AFLW results'. Pre-existing Classic behaviour of aflw.players.display_name ILIKE %q% (src/db/queries/aflw.ts searchAflwPlayers/searchAflwClubs); unchanged by this deploy.
+
+##### census around the passes: nl_search_log and app_health_events deltas
+e7-sd: before {"at":"2026-12-17T04:59:26.251Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"pu | after {"at":"2026-12-17T04:59:27.848Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"pu
+e7-body: before {"at":"2026-12-17T04:59:32.421Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"pu | after {"at":"2026-12-17T04:59:56.487Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"pu
+e7-seo: before {"at":"2026-12-17T04:59:57.553Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"pu | after {"at":"2026-12-17T05:00:18.808Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":681,"totalLog":2975,"totalHealth":70,"gridAudience":{"stored":"pu
+adhoc probes (aflw-cache, search x2, smoke): census before and after identical: tagged 681, totalLog 2975, health 70, ids 1-70 (see the passes above and r5-smoke-console.txt)

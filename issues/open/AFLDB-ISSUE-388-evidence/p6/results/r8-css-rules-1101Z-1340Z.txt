@@ -1,0 +1,8 @@
+cand rules 1833 1851 added 25 removed 7 not naming the search page: 1
+   .site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page] .ds-table tbody th a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+fr rules 1833 1851 added 25 removed 7 not naming the search page: 1
+   .site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page] .ds-table tbody th a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+sd rules 1833 1851 added 25 removed 7 not naming the search page: 1
+   .site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page] .ds-table tbody th a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+ca rules 1833 1851 added 25 removed 7 not naming the search page: 1
+   .site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page] .ds-table tbody th a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}

@@ -47,9 +47,9 @@ export AFLDB_P5_TELEMETRY_DIR="$O/telemetry"; export AFLDB_KIT_DIR="$K"
 # (p5/instances.json cold_assignment: loopback site-design-check FR bruce-reid-2407, SD beau-mccreery-1060, CA esava-ratugolea-4255, Classic candidate
 # bailey-banfield-938; E8 loopback jack-bennett-6136; E8 DEV ben-mckay-1114; spares fred-bamford-4519 and lachlan-keeffe-8368. Cold matches: E8 loopback
 # 12906, E8 DEV 14154: reserved, never loaded before E8). lachlan-keeffe-8368 stays free for the DEV `sdcheck` argument.
-DEFAULT_ISR_COLD='["ben-mckay-1114","fred-bamford-4519"]'
-DEFAULT_ISR_COLD_MATCHES='["14154"]'
-DEFAULT_ISR_DYNAMIC='["/match-search?search=1&season_min=2000&season_max=2005&margin_max=10","/players?name=smith","/players/compare?a=2604&b=10244","/venues/melbourne-cricket-ground/matches","/grid-solver"]'
+DEFAULT_ISR_COLD='["matthew-young-9329","david-okeeffe-3553"]'   # P6 (S6c): reserved in p6/instances.json, never requested
+DEFAULT_ISR_COLD_MATCHES=''   # P6 (S6c): no default; 14154 was used on 12 Dec. The isr and after-window phases refuse without ISR_COLD_MATCHES
+DEFAULT_ISR_DYNAMIC='["/match-search?search=1&season_min=2000&season_max=2005&margin_max=10","/players?name=smith","/players/compare?a=2604&b=10244","/venues/melbourne-cricket-ground/matches","/grid-solver","/aflw/players?name=smith","/aflw/match-search?search=1","/aflw/clubs/mel"]'
 MATCH_WITNESS=/matches/16726   # a past prebuilt match with full statistics and a BV column (p5/instances.json); the grand final 16838 has no BV
 AT='@'; DOM=example.invalid
 EMAIL="afldb-i388-p1a-20261208t1029z${AT}${DOM}"   # the existing temporary admin, auth_users.id 21 (never created here)
@@ -196,13 +196,14 @@ case "$PHASE" in
     node "$K/admin21-census.cjs" "$CO" --expect after-reset --baseline "$S/census-before.json" || { rm -f "$S/admin.secret" "$S/admin.totp"; echo "FAILED: role, enabled state or auth_users count changed; run abort"; exit 1; } ;;
   isr|after-window) # 5.4 items 2-4 (isr) or item 3 again after the 3600 s window, Stats Desk, against the DEV cluster
     R_="$(relpath)/.next/standalone"; test -d "$R_/.next/server/app" || { echo "REFUSE: no ISR directory under $R_"; exit 4; }
+    [ -n "${ISR_COLD_MATCHES:-}" ] || { echo "REFUSE: set ISR_COLD_MATCHES (JSON array) to a match id absent from the release prerender manifest"; exit 4; }
     CO_="$CO" O_="$O" S_="$S" TAG_="$TAG" B_="$BASE" ISR_="$R_/.next/server/app" COLD_="${ISR_COLD:-$DEFAULT_ISR_COLD}" COLDM_="${ISR_COLD_MATCHES:-$DEFAULT_ISR_COLD_MATCHES}" \
       DYN_="${ISR_DYNAMIC:-$DEFAULT_ISR_DYNAMIC}" MW_="$MATCH_WITNESS" node -e '
       const e = process.env;
       process.stdout.write(JSON.stringify({
         repo: e.CO_, base: e.B_, isrDir: e.ISR_, out: `${e.O_}/isr`, cls: "cluster", telemetryDir: `${e.O_}/telemetry`,
-        isrRoute: "/seasons/1964", clubPath: "/clubs/fitzroy", witnessRoutes: ["/seasons/1964", "/clubs/fitzroy", "/brownlow/2003", e.MW_],
-        afterWindowRoutes: ["/seasons/1964", "/brownlow/2003", e.MW_], coldSlugs: JSON.parse(e.COLD_), coldMatchIds: JSON.parse(e.COLDM_), dynamicRoutes: JSON.parse(e.DYN_),
+        isrRoute: "/seasons/1964", clubPath: "/clubs/fitzroy", witnessRoutes: ["/seasons/1964", "/clubs/fitzroy", "/brownlow/2003", e.MW_, "/aflw"],
+        afterWindowRoutes: ["/seasons/1964", "/brownlow/2003", e.MW_, "/aflw"], coldSlugs: JSON.parse(e.COLD_), coldMatchIds: JSON.parse(e.COLDM_), dynamicRoutes: JSON.parse(e.DYN_),
         runTag: e.TAG_, design: "stats-desk",
         admin: { emailFile: `${e.S_}/admin.email`, passwordFile: `${e.S_}/admin.secret`, totpFile: `${e.S_}/admin.totp` },
       }));' > "$W/isr.json"

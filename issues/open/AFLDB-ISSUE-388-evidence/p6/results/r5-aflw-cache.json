@@ -1,0 +1,199 @@
+{
+  "base": "http://localhost:3100",
+  "path": "/aflw",
+  "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "reads": [
+    {
+      "n": 1,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "3"
+    },
+    {
+      "n": 2,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "2"
+    },
+    {
+      "n": 3,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "1"
+    },
+    {
+      "n": 4,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "4"
+    },
+    {
+      "n": 5,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "3"
+    },
+    {
+      "n": 6,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "2"
+    },
+    {
+      "n": 7,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "1"
+    },
+    {
+      "n": 8,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "4"
+    },
+    {
+      "n": 9,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "2"
+    },
+    {
+      "n": 10,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "1"
+    },
+    {
+      "n": 11,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "4"
+    },
+    {
+      "n": 12,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "3"
+    },
+    {
+      "n": 13,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "2"
+    },
+    {
+      "n": 14,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "1"
+    },
+    {
+      "n": 15,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "4"
+    },
+    {
+      "n": 16,
+      "status": 200,
+      "cache": "HIT",
+      "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+      "worker": "3"
+    }
+  ],
+  "repeats": [
+    {
+      "n": 5,
+      "worker": "3",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 6,
+      "worker": "2",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 7,
+      "worker": "1",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 8,
+      "worker": "4",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 9,
+      "worker": "2",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 10,
+      "worker": "1",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 11,
+      "worker": "4",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 12,
+      "worker": "3",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 13,
+      "worker": "2",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 14,
+      "worker": "1",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 15,
+      "worker": "4",
+      "ok": true,
+      "reason": "HIT"
+    },
+    {
+      "n": 16,
+      "worker": "3",
+      "ok": true,
+      "reason": "HIT"
+    }
+  ],
+  "verdict": "PASS"
+}

@@ -1,0 +1,50 @@
+R5 step 8 workspace cleanup (brief 146 as amended by 149), 17 Dec 2026
+
+## Archives of the p6/ folder of each deleted workspace: D:\tmp\afldb-i388-p6-cleanup-host\<name>-p6.tgz; host sha256 of the stream equals the local sha256 of the file for all 18 (appended to SHA256SUMS.txt there, now 24 lines; sha256sum -c: 24 OK)
+cand-20261216T0525Z rc=0 bytes=719042414 sha=d05ed29de43269ff64bfe05fe1d31033f7e88d7c794ce899235e78fd2379af56
+fr-20261216T0530Z rc=0 bytes=3084 sha=5cce3b62acb25d247a7c951f488c1aa3e4728917b32a7c091914b6788e5f838a
+sd-20261216T0530Z rc=0 bytes=3085 sha=d4ce7d9f30596b02a099f288e2e6904ac64626d5fc546dff5be5df2ca80b720d
+ca-20261216T0530Z rc=0 bytes=3064 sha=f80f315b61e06f5883ea71bd13381383ee14e0b235c8e61dedc294fbe1f6e6ef
+cand-20261216T2150Z rc=0 bytes=33597293 sha=42e483643e6a715f9dfe4461ae135e3d509178cbf4b110f94214a075288b3a92
+fr-20261216T2150Z rc=0 bytes=3025 sha=a12ab809a11b69a061e5406735fcc295c4fb92297760d1da05adaf10bed0c3d6
+sd-20261216T2150Z rc=0 bytes=2881 sha=88e7c653dc64ea0513e85974c55e78544887de8867f50aa388061814df52ee04
+ca-20261216T2150Z rc=0 bytes=2890 sha=b5ec01eea099ab06e9c6fdc47e64db2ce8ee3c20b26e0531fc093be67d11bde2
+base-20261214T1959Z rc=0 bytes=1588292 sha=4717c8a1d3a7fa8068ecc869638976b5bde94a5af6db7ca6716daf9775f77f47
+cand-20261215T1000Z rc=0 bytes=1066208833 sha=764ff3f36a34691d09b64212d53aebf0233fa99814cbbb93139faa1e4b374806
+fr-20261215T1005Z rc=0 bytes=3071 sha=d01705766d8dca575900ac75d5404ebc745efc0b2f4ed5db70eb50258cb9a43a
+sd-20261215T1005Z rc=0 bytes=3453 sha=9c57559b36dac70d4e34f8acbe35e676dff4ee7fa7f1a4ecf5465c97100a5458
+ca-20261215T1005Z rc=0 bytes=3452 sha=4229f549e24da548d142b594bb7e8bc5f1d2f8bc6f172f75325b098b4c7fa24d
+cand-20261215T1830Z rc=0 bytes=504892931 sha=9b934bb22a55c4538a86a8aac95989b3cf06f70a831b873f4727de30b8439d1b
+sd-20261215T1835Z rc=0 bytes=3036 sha=510a24c09d1c11e651dc8a53ab72b5405306e33a11b3744be67b96701e40db4e
+fr-20261215T0935Z rc=0 bytes=3030 sha=01d8c0b4889fc4239b9c5919739dce542698986b94a18799e548a359e79c599a
+sd-20261215T0935Z rc=0 bytes=3036 sha=8826264377903313e6d2253efe55a5fb8d2577345803f6db4586e954ae489c93
+ca-20261215T0935Z rc=0 bytes=3030 sha=d740277557a6bc93534b62c6959bf3acb7b019e866412df2d52a58a1a3f7e8ac
+
+## Deleted on the host (exact absolute paths, rm -rf, each verified gone; no delete was refused by the permission classifier). Before: /proc cwd/exe/cmdline scan found no process using any /mnt/ssd/afldb-i388-p6-* path; no 389x or 55492 listener
+/mnt/ssd/afldb-i388-p6-cand-20261216T0525Z
+/mnt/ssd/afldb-i388-p6-fr-20261216T0530Z
+/mnt/ssd/afldb-i388-p6-sd-20261216T0530Z
+/mnt/ssd/afldb-i388-p6-ca-20261216T0530Z
+/mnt/ssd/afldb-i388-p6-cand-20261216T2150Z
+/mnt/ssd/afldb-i388-p6-fr-20261216T2150Z
+/mnt/ssd/afldb-i388-p6-sd-20261216T2150Z
+/mnt/ssd/afldb-i388-p6-ca-20261216T2150Z
+/mnt/ssd/afldb-i388-p6-base-20261214T1959Z
+/mnt/ssd/afldb-i388-p6-cand-20261215T1000Z
+/mnt/ssd/afldb-i388-p6-fr-20261215T1005Z
+/mnt/ssd/afldb-i388-p6-sd-20261215T1005Z
+/mnt/ssd/afldb-i388-p6-ca-20261215T1005Z
+/mnt/ssd/afldb-i388-p6-cand-20261215T1830Z
+/mnt/ssd/afldb-i388-p6-sd-20261215T1835Z
+/mnt/ssd/afldb-i388-p6-fr-20261215T0935Z
+/mnt/ssd/afldb-i388-p6-sd-20261215T0935Z
+/mnt/ssd/afldb-i388-p6-ca-20261215T0935Z
+/mnt/ssd/afldb-i388-p6-dev-20261217T0440Z (my own backup workspace: kit copy, co with the 0600 .env copy, pg, backup-20261217T042928Z, out/), deleted last, only after the /home/arm/backups copy re-verified equal (11 files) and the evidence was copied out
+
+## Kept on the host
+/mnt/ssd/afldb-i388-p6-kit; /mnt/ssd/afldb-i388-p6-base-20261216T2150Z; current builds /mnt/ssd/afldb-i388-p6-{cand,fr,sd,ca}-20261216T2215Z
+/home/arm/backups: afldb (existing), afldb-i388-p5-dev-20261214T073613Z (retained P5 backup, 12 entries, untouched), afldb-i388-p6-dev-20261216T101025Z (retained, 11 files, untouched), afldb-i388-p6-dev-20261217T042928Z (new, 11 files, hashes equal to the source, dump sha256 a1f1f77ff4e25bce84f357a5e822514c25730dd3db10bf34bca4eb7df48061d0)
+
+## After
+free disk: /mnt/ssd 425G free of 938G (53% used; 325G free before step 8); / (home) 68G free of 232G (70% used)
+listeners: 127.0.0.1:3100 (node 1239598) and Caddy *:8090; 389x and 55492: 0; browser, isolated-pg and kit processes of this run: 0; pid 2285284 (orphan P5 loop, not mine) left alone

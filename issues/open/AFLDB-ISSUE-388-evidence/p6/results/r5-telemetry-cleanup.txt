@@ -1,0 +1,20 @@
+R5 telemetry cleanup (brief 146 as amended by 149), 17 Dec 2026
+baseline before the execute: tagged 681 = after-count2 tagged (48 before the 22:38Z window plus 633 in it); totalLog 2975; untagged 2294; health 70, ids 1-70, rows 63-68 present (04:31Z, 04:37Z, 04:42Z, 04:44Z)
+after the deploy restart (04:58:36Z): tagged 681, totalLog 2975, health 70 ids 1-70 (identical); every E7 and smoke pass delta +0/+0
+
+##### search-check at 05:05:17Z (read only)
+{"at":"2026-12-17T05:05:17.598Z","mode":"check","tag":"afldb-issue388-p6","tagged":681,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+
+##### search-delete 681 (ONE verified transaction on afldb_dev: asserted database, expected 681, counted 681, 0 references)
+{"at":"2026-12-17T05:05:22.232Z","mode":"delete","tag":"afldb-issue388-p6","before":{"tagged":681,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0},"expected":681,"countInTransaction":681,"deleted":681,"after":{"tagged":0,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0}}
+
+##### recount at 05:05:22Z
+{"at":"2026-12-17T05:05:22.768Z","mode":"check","tag":"afldb-issue388-p6","tagged":0,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+
+##### census after the delete (05:05:23Z)
+{"at":"2026-12-17T05:05:23.284Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"untagged":2294,"totalHealth":70,"healthIds":"1-70","health63to68":"present"}
+
+##### census at the end (05:12:25Z)
+{"at":"2026-12-17T05:12:25.029Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"untagged":2294,"totalHealth":70,"healthIds":"1-70","health63to68":"present"}
+
+Result: 681 deleted, recount 0; untagged 2294 unchanged; app_health_events 70 rows, ids 1-70, rows 63-70 present and untouched (63-68 owner-kept; 69-70 from the old admin tab on 16 Dec).

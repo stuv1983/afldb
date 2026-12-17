@@ -1,0 +1,28 @@
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy attendance records" @760l/389l/360l/390l/761l/834l/899l/900l/999l/1024l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy’s five largest crowds" @760l/389l/360l/390l/761l/834l/360d/389d/390d/760d/761d/834d
+/coaches/dan-minogue-20 :: NOTAB table-wrap @760l/389l/360l/390l/761l/834l/360d/389d/390d/760d/761d/834d
+/clubs/fitzroy :: PADONLY start players "Players" @389l/390l/389d/390d
+/afldb-design-check-404 :: STATUS 404 @760l/360l/389l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/records/not-a-record-zz :: STATUS 404 @760l/360l/389l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/awards/not-an-award-zz :: STATUS 404 @760l/360l/389l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/awards/rising-star/1900 :: STATUS 404 @760l/360l/389l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/brownlow/1942 :: STATUS 404 @760l/360l/389l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/honour-teams/not-a-team-zz :: STATUS 404 @760l/360l/389l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/search/qualifying-matches :: STATUS 404 @760l/360l/389l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/awards/rising-star :: PADONLY start nominations-by-season "Nominations by season" @360l/360d
+/search/qualifying-matches?plan=not-a-token&club=collingwood :: STATUS 404 @760l/389l/360l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/records/first-kick-goal :: PADONLY start by-club "First-kick goals by club" @389l/390l/389d/390d
+/awards/brownlow-medal :: PADONLY start multiple "Players with more than one Brownlow Medal" @360l/360d
+/brownlow :: PADONLY start multiple "Players with more than one Brownlow Medal" @360l/360d
+/matches/04866 :: STATUS 404 @760l/389l/360l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/matches/0 :: STATUS 404 @760l/360l/389l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/matches/4866abc :: STATUS 404 @760l/389l/360l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/matches/2147483648 :: STATUS 404 @760l/389l/360l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/matches/18275 :: STATUS 404 @760l/389l/360l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/venues/not-a-venue-zz/matches :: STATUS 404 @760l/360l/390l/389l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWRpY2F0ZXMiOltdLCJjbHViU2Vhc29uQ29uZGl0aW9ucyI6W10sInRpZVBvbGljeSI6ImFsbCIsImxpbWl0IjoxMDB9&club=geelong :: STATUS 404 @760l/360l/389l/390l/761l/900l/899l/834l/999l/1279l/1024l/1280l/1440l/360d/389d/390d/760d/761d/899d/834d/900d/999d/1024d/1279d/1280d/1440d
+/aflw/players/Zz_No_Such_Player :: STATUS 404 @760l/389l/360l/390l/761l/900l/899l/834l/999l/1279l/1280l/1024l/1440l/360d/389d/390d/760d/899d/761d/834d/900d/999d/1024d/1279d/1280d/1440d
+/aflw/zz-not-a-page :: CONSOLE Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the @760l/389l/360l/390l/761l/900l/899l/834l/999l/1279l/1280l/1024l/1440l/360d/389d/390d/760d/899d/761d/834d/900d/999d/1024d/1279d/1280d/1440d
+/records/coaches :: PADONLY start most-games "Most games coached" @761l/761d
+/aflw/players :: PADONLY start players "AFLW players" @834l/834d
+REGION-AUDIT ca: 2132 loads (82 routes), 946 overflowing regions, 754 photographed, 1644 loads clean; {"NOTAB":44,"PADONLY":18,"STATUS":416,"CONSOLE":26}; logging 0; 1102 s

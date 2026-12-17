@@ -1,0 +1,185 @@
+##### phase ws
+co HEAD b5974982589ebeef5e72e52f26d0fd4ddff2c1e7
+npm ci rc=0
+playwright 1.62.1
+co/.env present: no
+59bcb7103c7f01929d0930decddbdff5506e29942c8ec9d5edad2a1524f87926  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/admin21-census.cjs
+504507a8ae45c31c57c5b6b8e6cd7784dccf8cdd3ad82eb5d06e3498448e7177  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/admin21-reset.sh
+1287977ef7ab586586fde2ddf4f93249a1712fde6b0c84cf64ced35b20a4a5ab  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/admin-sessions.cjs
+617f913c986c6e9f3e712b3df52475bfdd338938ccc2ed4fa144a0b815d84e79  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/body-witness.cjs
+cf1f984e098d2975cdd56813157379b6618075382fe815d8aefa40b044ef6890  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/build.sh
+5d854fccf4923c81a47ec7968d8829ee331b361a1b895f1c86fa79904d239e02  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/classic-font-check.cjs
+084e3215a2709deccb0ea0a17a23f0ccfd2928c079a99d5c5d5440483bf599ce  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/compare-styles.cjs
+1b7e29e2e798a78fe04c04dff16c7cb18f30d9deb8f61de8812884a158852c8f  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/counts.mjs
+7320746d66cb74290a9b90c262d0591d95bc91bdb7c78d996b115d2f83e882c1  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/css-bytes.cjs
+b76aee6e1542c3521e742d8e58b045afe323eaeb92b7c7e833f5c7a5fbed42c7  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/dev-backup-verify.sh
+ca305a9f2549e5e5637ddcacc73563e521967aa653cc6462cbdff7e96739f5e7  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/dev-deploy-host.sh
+fedf18bac865aeb7c72cb6fbe0ca4f52be9bfed909573d702388acad3bf582f5  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/dev-instances.cjs
+bcdcd28340f5c0c80fb5dc754e6e6cce3e9978c2088f6d57fc1688e59a51041f  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/dev-run-tag-check.sh
+c3804f61fb53b477c6ea09cd417b8a65eeabcc5285f16aeac63af518446ede3e  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/dump-dev.cjs
+58f5ac7d2a5871600229089e13da16014bf8019f8cd476f9b77b5fa3eb965257  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/fault-pilot.cjs
+c568af157c914389b5b1e4c388c77a379b518f141a3524dd0dfe406bdd1eb25d  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/first-paint-p6.cjs
+de9c199cc25da7dad84e152ac60d9dde586b334f548721db54d11e209a0c1253  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/fr-fit.cjs
+6861d57c1637e2b6048d3a5f649c1b4f14c3adeb25a5b465158f69d50efdffaf  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/header-scope.cjs
+9c21d6e2956a38a0ae225eae6e38f29c7f1019a62267955c418a547fb73604bc  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/html-compare.cjs
+3214503af92be47fdc94888e15c04260ae6f6744135b9c015039f60c77c53e98  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/i1-probe.cjs
+4073482dcb49c8d1825acee9c74185aa42a3aaf5298bc24373ad4b0a38eb5cf1  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/instances.json
+56ca22227d052a517bad398786d88ab47d64b08c5882fdcfa0f69e6558c0318e  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/isr-proof.cjs
+c9440b3fe5832fa5b78e968ca3a9ad8c75b7921dbaf476a392c0216fac3fc4e6  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/kit-selfcheck.sh
+6d2b2abfaaf1b9e7a248479a92e5a07b61a16f1620028eafcc311f8e0b98ede0  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/lib-fetch.cjs
+4157b7ec32dffc5264a81670a46d27d67bf6b9601bd506b96f074ffc5eeb8bcd  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/lib-telemetry.cjs
+f1f4c254d91285c53b7f38481516aa3c2bdad7f923832016ecc25326ff64515e  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/masked-compare.cjs
+6b2c0ad35271996f7a2e58830f55a76c617c95ceda0cd61abedc4e593772fccc  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/p5-nl.json
+a076873de30296dc5d8ef923bc473741a7c15980d08a3e442300948d45b9464d  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/pair-probe.cjs
+7a306c8b2cbc29bd3b5b42badcc6788a536d428224db2804a364830fc2666112  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/ph-probe.cjs
+0b90919a5db336bd2e36aa0f80bf993314cda59229b21e26072b9044acf9fef0  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/probe-overflow.cjs
+66cffbaf82390c3e7f2500d0871fbf4107baa4965c6c884da73701ccc6c4b1d2  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/region-cue.cjs
+7a67492fe6df591c65812d9f65fb4836e11c28cd7f2cbeef1cef93e9cabd81cd  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/remed-probe.cjs
+b1b7fe41353670a6c6f199a4827d5d3c5586bf67b018b7e0377007b8d22ef66c  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/restore.mjs
+fe3e55decf14607879c7a33b0aec47fab2ccbe1464e68e648e3a3befbfd4b25a  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/routes.cjs
+97d34ea0f8d3f2bc4e119b1bf8c34f5feace601f2c16345ab78f49f2e1743173  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/row-links.cjs
+46bb3dee8fbdf35cb5b87936d3ffea8013ad3de9c30b597e8e3c2e4b369f98ff  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/run.sh
+704ebb088e246d86b560e978ae8e5c84177ca1ddc51efc7bf52ca3efdf88e94a  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/search-log-cleanup.cjs
+0eb263c07475a08086fa2ecd1360ef15b4ee5f81de38f9df087eba8af74853d1  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/search-log-count.cjs
+280c0918eddc72afad3d732747bb7ad10abb8675923fc828156f25dd0c59d419  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/search-states.cjs
+41ada032bf175a6c885967aa1162677452511cc49c16becc5394d3476a80316b  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/seo-compare.cjs
+a395119e7fa3886bb889628fa06afd5495d14d4cbe6ad637d2360672fd76e122  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/serve.sh
+894af6d76c6c2a30af198679f0a7a0be085e9ccfeca332eaf2495f9a33e3a002  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/sweep-p6.cjs
+fb2a41699d47fe6c813163859ea66d40b1e7f95d3b6fd1a6d09b8e7c18c9422e  /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/kit/vr-probe.cjs
+RC=0
+
+##### phase dump
+{"role":"afldb_backup","database":"afldb_dev","host":"loopback","exit":0,"seconds":12,"stderr":[]}
+; Archive created at 2026-12-17 15:29:28 AEDT
+ledger 119 119_draftguru_gate_app_read.sql
+a1f1f77ff4e25bce84f357a5e822514c25730dd3db10bf34bca4eb7df48061d0  afldb_dev-20261217T042928Z.dump
+8d4c76e708bcf6ab9773f348a9e57c2847e8c71380582491e3791f46285164f7  live-counts.json
+def537dca824b4067e4aec296e5a90c662268c083da441c22d1653c1572025a5  dump.json
+BACKUP-DUMPED
+RC=0
+
+##### phase pgup
+The files belonging to this database system will be owned by user "arm".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/pg/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Australia/Melbourne
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+init: cluster initialised
+waiting for server to start.... done
+server started
+roles rc=0
+pg_ctl: server is running (PID: 1192610)
+/usr/lib/postgresql/16/bin/postgres "-D" "/mnt/ssd/afldb-i388-p6-dev-20261217T0440Z/pg/data"
+RC=0
+
+##### phase verify
+create-db: afldb_v2_devbk20261217042928_test created and marked
+pg_restore exit=0 seconds=8 stderrLines=0
+same players live=13365 restored=13365
+same matches live=17056 restored=17056
+same player_match_stats live=695499 restored=695499
+same match_period_scores live=136448 restored=136448
+same draft_picks live=6810 restored=6810
+same draft_persons live=5057 restored=5057
+same data_overrides live=122 restored=122
+same data_edits live=8 restored=8
+same import_batches live=125 restored=125
+same site_settings live=18 restored=18
+same auth_users live=5 restored=5
+same venues live=52 restored=52
+same venue_name_spans live=null restored=null
+same fixtures live=3 restored=3
+same brownlow_round_votes live=330383 restored=330383
+same award_winners live=3715 restored=3715
+same staging.afl_api_match live=0 restored=0
+same staging.afl_api_brownlow_vote live=0 restored=0
+same ledger live=119/119_draftguru_gate_app_read.sql restored=119/119_draftguru_gate_app_read.sql
+-- schema step rehearsed on the backup copy
+  applied  112_derived_award_results.sql
+  applied  113_brownlow_eligibility_decisions.sql
+  applied  114_award_projections_and_curated_revisions.sql
+  applied  115_adjudication_supersession_fk_index.sql
+  applied  116_brownlow_correction_receipts.sql
+  applied  117_brownlow_provider_eligibility_unknown.sql
+  applied  118_fixtures_unconfirmed_participants.sql
+  applied  119_draftguru_gate_app_read.sql
+
+0 pending.
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55492/afldb_v2_devbk20261217042928_test)
+  119 migration file(s), 119 already applied
+
+Nothing to apply — schema is up to date.
+privileges rc=0
+Nothing to apply — schema is up to date.
+after migrate: ledger 119 119_draftguru_gate_app_read.sql
+verify database: afldb_v2_devbk20261217042928_test (left for inspection)
+BACKUP-VERIFIED
+BACKUP-VERIFIED read in out/backup-verify.txt
+RC=0
+
+##### phase pgdown
+waiting for server to shut down.... done
+server stopped
+listeners on 55492: 0
+RC=0
+
+##### phase envcopy
+co/.env mode 600; equal to live: yes
+RC=0
+
+##### phase timers
+2026-12-17T04:30:10Z
+afldb-settle-afl-api: Thu 2026-12-17 05:04:45 AEDT inactive  next: Fri 2026-12-18 05:08:40 AEDT
+afldb-settle-afltables:  inactive  next: 
+afldb-email-intake:  inactive  next: 
+afldb-settle-afl-api-brownlow: Thu 2026-12-17 15:30:00 AEDT inactive  next: Thu 2026-12-17 15:35:00 AEDT
+RC=0
+
+##### phase state0
+2026-12-17T04:30:11Z
+checkout dev-v2-main 220a585910d1bd3f5020dc9918eebdbe572dd5c6
+current -> /home/arm/afldb-releases/releases/220a585910d1-rUAFDM_qa3-SONpt-XGhN; BUILD_ID rUAFDM_qa3-SONpt-XGhN; release.json {"schema":"afldb-release/1","id":"220a585910d1-rUAFDM_qa3-SONpt-XGhN","revision":"220a585910d1bd3f5020dc9918eebdbe572dd5c6","buildId":"rUAFDM_qa3-SONpt-XGhN","afldbEnv":"development","createdBy":"build","migrationHead":"119_draftguru_gate_app_read.sql","siteDesign":{"design":"classic","source":"env"},"createdAt":"2026-12-16T10:22:18.973Z","host":"streamanator","node":"v22.23.2","build":{"heapMb":3072,"workers":1,"typecheck":"in-build","typecheckEvidence":null,"minAvailableMb":24091,"peakBuildRssMb":2323,"phases":{"npmci":{"seconds":14,"minAvailableMb":26161,"peakRssMb":886},"build":{"seconds":365,"minAvailableMb":24091,"peakRssMb":2323}},"memTotalMb":32018,"memAvailableAtStartMb":27290,"swapTotalMb":8191,"buildLogSha256":"401232128a479265f9c8367427028e4909277f34cf0cc343c07966e1d6ca7888"},"smoke":{"authenticated":true,"health":"ok","buildManifest":200,"css":"/_next/static/css/7dafbef0ac562e85.css","pages":{"/":"200HIT"},"serverOutputWritten":[]},"manifest":{"sha256":"61c58e1d3d417a64cf402437e9fcc2b494264872919c9e46ff2c708e5532cab1","files":13053}}
+MainPID=4030308 ExecMainStartTimestamp=Wed 2026-12-16 21:22:41 AEDT ActiveState=active SubState=running 
+health: {"status":"ok","database":"ok","latencyMs":17}
+      2 x-afldb-worker: 1 x-afldb-build: rUAFDM_qa3-SONpt-XGhN 
+      2 x-afldb-worker: 2 x-afldb-build: rUAFDM_qa3-SONpt-XGhN 
+      2 x-afldb-worker: 3 x-afldb-build: rUAFDM_qa3-SONpt-XGhN 
+      2 x-afldb-worker: 4 x-afldb-build: rUAFDM_qa3-SONpt-XGhN 
+RC=0
+
+##### phase selftest
+earlier-phase tag literal count: 0
+p5 tag literal outside lib-telemetry.cjs: 
+header literal outside lib-telemetry.cjs and its self-test: 
+syntax: 8 shell and 31 node files checked
+PASS isLoggingSearch 15 cases (conservative on a repeated scope: scope=aflw&scope=afl counts as logging)
+PASS cluster target refuses isLoggingSearch URLs before sending; class, port, host and run-tag guards
+PASS cluster browser context aborts logging /search (navigation, prefetch), records each abort, sinks the beacon (204), blocks foreign origins
+PASS pacer default rules: 60 loads, gaps >= 2500 ms, at most 24 in any trailing 60 s
+PASS pacer window cap alone (no minimum gap): 25 at once, the 26th waits 60 s after the first
+PASS pacer: 10 concurrent callers serialise on the lock file, spacing kept, lock released
+PASS ledger: reservation and done lines, +10% budget refusal, run tag fixed on every HTTP request, autocomplete recorded apart from logging
+PASS F-002 _rsc prefetch: its own ledger kind (URL or RSC / Next-Router-Prefetch header), paced, not logging, not budgeted; cluster still refuses and aborts it; old ledgers reclassified by URL
+PASS F-003 settle rule: /search (any query) = load + document.fonts.ready + a fixed settle of at most 1 s; every other route keeps networkidle
+lib-telemetry self-test: 9 groups passed
+search-states self-test: 12 states pass (strict and non-strict), and the wrong-state cases fail as required
+routes self-test: p5 61, p5-nl 27, p6 50, p6e1 57, all 228 instances; page ids search,match-search,players-index,players-compare,match,venue-matches,grid-solver,search-qualifying-matches,aflw-home,aflw-season,aflw-seasons,aflw-clubs,aflw-club,aflw-match,aflw-players,aflw-player,aflw-match-search,aflw-venues,about,privacy
+html-compare self-test: clientRef pre-step equalises two loads (2 occurrences replaced), layout and error chunk matcher finds 2 of 3 chunks, masked module gate: ids and action ids ignored, order ignored, an added module, a changed string or number, a removed empty module, a status, name or order change all differ; F-009 canonical renaming: parameter/local renames equal (INFO minifierNaming), a changed string, number, regex, template, key, property name, 3+ character global, structure or added module survives
+search-log-count self-test: reconcile equals the non-prefetch logging lines exactly (prefetch lines reported apart), db-below and db-above stop, db-above reports possible prefetch writes as context, an old ledger kind is reclassified
+KIT-SELFCHECK PASS
+RC=0
+
+##### backup copy (host-local) to /home/arm/backups/afldb-i388-p6-dev-20261217T042928Z: sha256sum -c of the source SHA256 list: all 11 files OK (see r5-backup-copy.txt)

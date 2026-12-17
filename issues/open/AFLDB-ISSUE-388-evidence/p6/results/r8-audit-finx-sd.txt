@@ -1,0 +1,53 @@
+/seasons :: PADONLY start seasons "Seasons" @1024l/1024d
+/records/family :: PADONLY start families "Family leaderboard" @1024l/1024d
+/clubs/adelaide :: NOTAB table-wrap "Adelaide attendance records" @834l/360d/1024l/360l/834d/1024d
+/clubs/adelaide :: NOTAB table-wrap "Adelaide’s five largest crowds" @834l/360d/1024l/360l/834d/1024d
+/clubs/adelaide :: PADONLY start table-wrap "Adelaide’s five largest crowds" @834l/834d
+/clubs/fremantle :: NOTAB table-wrap "Fremantle attendance records" @834l/1024l/360d/360l/834d/1024d
+/clubs/fremantle :: NOTAB table-wrap "Fremantle’s five largest crowds" @834l/1024l/360d/360l/834d/1024d
+/clubs/fremantle :: PADONLY start table-wrap "Fremantle’s five largest crowds" @834l/834d
+/clubs/port-adelaide :: NOTAB table-wrap "Port Adelaide attendance records" @834l/1024l/360d/360l/834d/1024d
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs attendance records" @834l/1024l/360d/360l/834d/1024d
+/seasons/2026 :: PADONLY start votes-round-2 "Round 2 Brownlow votes" @360d/360l
+/records/most-disposals-in-a-game :: SHARED match "Most Disposals in a Match: match performances" 27/50 "Tom Mitchell" @360d/360l/1024l/1024d
+/seasons/2026 :: PADONLY start matches-qualifying-final "Qualifying Final matches" @1024l/1024d
+/seasons/2026 :: PADONLY start matches-semi-final "Semi Final matches" @1024l/1024d
+/matches/16491 :: PADONLY start periods "Cumulative score at each break" @1024l/1024d
+/venues/adelaide-oval :: PADONLY start venue-clubs "Club records at Adelaide Oval" @360d
+/venues/adelaide-oval :: CUE-R start venue-recent "Most recent 10 matches at Adelaide Oval" @1024l/1024d
+/venues/football-park :: CUE-R start venue-recent "Most recent 10 matches at Football Park" @1024l/1024d
+/venues/york-park :: PADONLY start venue-clubs "Club records at York Park" @360d
+/coaches/adam-kingsley-93 :: NOTAB table-wrap @360d/360l/1024l/1024d
+/coaches/don-pyke-97 :: NOTAB table-wrap @360d/360l/1024l/1024d
+/coaches/len-wigraft-290 :: NOTAB table-wrap @360d/360l/1024l/1024d
+/coaches/wels-eicke-167 :: NOTAB table-wrap @360d/360l/1024l/1024d
+/clubs/adelaide :: PADONLY start players "Adelaide players" @360d/360l
+/clubs/fremantle :: PADONLY start players "Fremantle players" @360d/360l
+/clubs/port-adelaide :: NOTAB table-wrap "Port Adelaide’s five largest crowds" @1024l/360d/360l/1024d
+/clubs/port-adelaide :: PADONLY start brownlow-medallists "Port Adelaide Brownlow Medallists" @360d/360l
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs’s five largest crowds" @1024l/360d/360l/1024d
+/clubs/western-bulldogs :: PADONLY start players "Western Bulldogs players" @360d/360l
+/clubs/western-bulldogs :: PADONLY start season-history "Western Bulldogs season history" @360d/360l
+/awards/coleman :: PADONLY start multiple-winners "Multiple winners" @360l/360d
+/awards/geoff-christian-medal :: PADONLY start multiple-winners "Multiple winners" @360d/360l
+/awards/glendinning-allan-medal :: PADONLY start multiple-winners "Multiple winners" @360d/360l
+/awards/goal-of-the-year :: PADONLY start multiple-winners "Multiple winners" @360l/360d
+/aflw/players/Abbie_Ballard :: PADONLY start match-log "AFLW match log" @834l/834d
+/awards/marcus-ashcroft-medal :: PADONLY start multiple-winners "Multiple winners" @360l/360d
+/awards/mark-of-the-year :: PADONLY start multiple-winners "Multiple winners" @360l/360d
+/awards/bf-sydney :: PADONLY start multiple-winners "Multiple winners" @360l/360d
+/awards/bf-geelong :: PADONLY start multiple-winners "Multiple winners" @360d/360l
+/awards/bf-gold-coast :: PADONLY start multiple-winners "Multiple winners" @360l/360d
+/awards/bf-richmond :: PADONLY start multiple-winners "Multiple winners" @360d/360l
+/awards/bf-port-adelaide :: PADONLY start multiple-winners "Multiple winners" @360d/360l
+/awards/bf-west-coast :: PADONLY start multiple-winners "Multiple winners" @360l/360d
+/awards/bf-melbourne :: PADONLY start multiple-winners "Multiple winners" @360d/360l
+/coaches/compare?a=1&b=3 :: NOTAB table-wrap @834l/1024l/360l/360d/834d/1024d
+/records/most-goals-in-a-game :: SHARED match "Most Goals in a Match: match performances" 28/50 "Fred Fanning" @1024l/360l/360d/1024d
+/records/most-goals-in-a-season :: SHARED season "Most Goals in a Season: season leaders" 38/50 "Bob Pratt" @1024l/360l/360d/1024d
+/records/most-goals-in-a-season :: PADONLY start season "Most Goals in a Season: season leaders" @1024l/1024d
+/brownlow/2026 :: PADONLY start vote-count "Full vote count" @1024l/1024d
+/players/jack-dyer-6244 :: NOTAB table-wrap @1024l/360d/360l/1024d
+/seasons/1983 :: CUE-R start matches-qualifying-final "Qualifying Final matches" @1024d
+/seasons/1983 :: CUE-R start matches-preliminary-final "Preliminary Final matches" @1024d
+REGION-AUDIT sd: 888 loads (148 routes), 1346 overflowing regions, 844 photographed, 779 loads clean; {"PADONLY":60,"NOTAB":110,"SHARED":12,"CUE-R":6}; logging 0; 771 s

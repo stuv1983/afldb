@@ -1,0 +1,10 @@
+// node fdiff.cjs <oldOut> <newOut> <json> : pixel comparison of every frame present in both runs
+const fs=require('fs'),path=require('path'),crypto=require('crypto');const [O,N,out]=process.argv.slice(2);
+const sharp=require('/mnt/ssd/afldb-i388-p6-fr-20261217T0834Z/repo/node_modules/sharp');sharp.concurrency(1);
+const walk=(d,b='')=>fs.existsSync(d)?fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name),b+e.name+'/'):e.name.endsWith('.png')?[b+e.name]:[]):[];
+const sets=['pw-live-p6-fr','pw-live-p6-sd','pw-live-p6-ca','pw-live-fr','pw-live-sd','pw-live-ca','sweep-fr','sweep-sd','sweep-ca','ph-fr','ph-sd','ph-ca','pw-classic-cand'];
+(async()=>{const jobs=[];for(const s of sets){const a=new Set(walk(path.join(O,s))),b=walk(path.join(N,s));for(const f of b)jobs.push({s,f,old:a.has(f)});for(const f of a)if(!b.includes(f))jobs.push({s,f,gone:true});}
+const res=[];let i=0;const H=f=>crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex');
+await Promise.all(Array.from({length:8},async()=>{while(i<jobs.length){const j=jobs[i++];const r={s:j.s,f:j.f};res.push(r);if(j.gone){r.k='GONE';continue}if(!j.old){r.k='NEW';continue}const p=path.join(O,j.s,j.f),q=path.join(N,j.s,j.f);if(H(p)===H(q)){r.k='SAME';continue}
+const [x,y]=await Promise.all([p,q].map(f=>sharp(f).removeAlpha().raw().toBuffer({resolveWithObject:true})));const w=Math.min(x.info.width,y.info.width),h=Math.min(x.info.height,y.info.height);r.dh=y.info.height-x.info.height;r.w=w;r.h=y.info.height;let n=0,x0=w,x1=-1,y0=-1,y1=-1,big=0;for(let Y=0;Y<h;Y++){let row=0;for(let X=0;X<w;X++){const a=(Y*x.info.width+X)*3,b=(Y*y.info.width+X)*3;const d=Math.max(Math.abs(x.data[a]-y.data[b]),Math.abs(x.data[a+1]-y.data[b+1]),Math.abs(x.data[a+2]-y.data[b+2]));if(d>12){row++;if(d>90)big++;if(X<x0)x0=X;if(X>x1)x1=X;}}if(row){n+=row;if(y0<0)y0=Y;y1=Y;}}r.n=n;r.big=big;r.box=[x0,y0,x1,y1];r.k=n===0&&r.dh===0?'SAME':'DIFF';}}));
+fs.writeFileSync(out,JSON.stringify(res));const c={};for(const r of res){c[r.s]??={};c[r.s][r.k]=(c[r.s][r.k]||0)+1;}console.log(JSON.stringify(c,null,1));})();
