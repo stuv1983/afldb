@@ -4,6 +4,7 @@ import { cache } from 'react';
 
 import { sql } from '@/db/client';
 import { allOf, containsPattern, prefixPattern, rangeConditions } from '@/db/queries/filters';
+import { rankAflwClubs } from '@/lib/aflw-club-aliases';
 import { aflwLeaderCategory, type AflwLeaderCategory } from '@/lib/site-settings';
 import {
   AFLW_MATCH_OUTCOME_FILTERS,
@@ -909,18 +910,41 @@ export async function searchAflwPlayers(query: string, limit = 6): Promise<AflwS
   `;
 }
 
+/**
+ * AFLW clubs for the site-wide search (AFLDB-ISSUE-402).
+ *
+ * The stored name is the source's current club name applied to every season,
+ * so six clubs carry a First Nations name. There are 18 clubs, so every name
+ * is read and matched in `rankAflwClubs` against the stored name, the English
+ * name and the nicknames of the club code (`src/lib/aflw-club-aliases.ts`).
+ * The title stays the stored name; a different English name follows it in the
+ * subtitle so a reader can see why "Adelaide" found "Kuwarna". Match counts
+ * are read only for the clubs found, since `club_totals` recomputes every
+ * club's ledger (about 6 ms) and most queries find no club. No search text
+ * reaches SQL.
+ */
 export async function searchAflwClubs(query: string, limit = 3): Promise<AflwSearchRow[]> {
-  return sql<AflwSearchRow[]>`
-    SELECT c.code AS slug,
-           c.name AS title,
-           'AFLW club · ' || t.matches || ' matches' AS subtitle,
-           (CASE WHEN lower(c.name) = lower(${query}) THEN 1000
-                 WHEN lower(c.name) LIKE lower(${prefixPattern(query)}) THEN 500
-                 ELSE 250 END)::float AS rank
-      FROM aflw.clubs c
-      JOIN aflw.club_totals t ON t.code = c.code
-     WHERE c.name ILIKE ${containsPattern(query)}
-     ORDER BY rank DESC, c.name
-     LIMIT ${limit}
+  const clubs = await sql<{ code: string; name: string }[]>`
+    SELECT code, name FROM aflw.clubs
   `;
+  const hits = rankAflwClubs(query, clubs, limit);
+  if (hits.length === 0) return [];
+  const totals = await sql<{ code: string; matches: number }[]>`
+    SELECT code, matches::int AS matches
+      FROM aflw.club_totals
+     WHERE code = ANY(${hits.map((hit) => hit.code)})
+  `;
+  const matches = new Map(totals.map((row) => [row.code, row.matches]));
+  return hits.flatMap((hit) => {
+    const played = matches.get(hit.code);
+    if (played === undefined) return [];
+    return [{
+      slug: hit.code,
+      title: hit.name,
+      subtitle: ['AFLW club', hit.englishName, `${played} matches`]
+        .filter((part) => part !== null)
+        .join(' · '),
+      rank: hit.rank,
+    }];
+  });
 }
