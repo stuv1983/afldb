@@ -1,0 +1,13 @@
+PASS fr ph-draft 559 light over 0 header:q 205.36 (text 220 area 425.36 font 17) | page:q 97.17 (text 104 area 201.17 font 16) | page:origin 249.91 (text 220 area 469.91 font 16) grid tracks 2
+PASS fr ph-draft 559 dark over 0 header:q 205.36 (text 220 area 425.36 font 17) | page:q 97.17 (text 104 area 201.17 font 16) | page:origin 249.91 (text 220 area 469.91 font 16) grid tracks 2
+PASS fr ph-draft 560 light over 0 header:q 206.3 (text 220 area 426.3 font 17) | page:q 97.64 (text 104 area 201.64 font 16) | page:origin 250.84 (text 220 area 470.84 font 16) grid tracks 2
+PASS fr ph-draft 560 dark over 0 header:q 206.3 (text 220 area 426.3 font 17) | page:q 97.64 (text 104 area 201.64 font 16) | page:origin 250.84 (text 220 area 470.84 font 16) grid tracks 2
+PASS fr ph-draft 561 light over 0 header:q 207.23 (text 220 area 427.23 font 17) | page:q 98.11 (text 104 area 202.11 font 16) | page:origin 251.78 (text 220 area 471.78 font 16) grid tracks 2
+PASS fr ph-draft 561 dark over 0 header:q 207.23 (text 220 area 427.23 font 17) | page:q 98.11 (text 104 area 202.11 font 16) | page:origin 251.78 (text 220 area 471.78 font 16) grid tracks 2
+PASS fr ph-draft-filtered 559 light over 0 header:q 205.36 (text 220 area 425.36 font 17) | page:q 97.17 (text 104 area 201.17 font 16) grid tracks 2
+PASS fr ph-draft-filtered 559 dark over 0 header:q 205.36 (text 220 area 425.36 font 17) | page:q 97.17 (text 104 area 201.17 font 16) grid tracks 2
+PASS fr ph-draft-filtered 560 light over 0 header:q 206.3 (text 220 area 426.3 font 17) | page:q 97.64 (text 104 area 201.64 font 16) grid tracks 2
+PASS fr ph-draft-filtered 560 dark over 0 header:q 206.3 (text 220 area 426.3 font 17) | page:q 97.64 (text 104 area 201.64 font 16) grid tracks 2
+PASS fr ph-draft-filtered 561 light over 0 header:q 207.23 (text 220 area 427.23 font 17) | page:q 98.11 (text 104 area 202.11 font 16) grid tracks 2
+PASS fr ph-draft-filtered 561 dark over 0 header:q 207.23 (text 220 area 427.23 font 17) | page:q 98.11 (text 104 area 202.11 font 16) grid tracks 2
+REMED-PROBE fr: 12 loads, 0 failing; logging loads 0

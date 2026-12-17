@@ -1,0 +1,14 @@
+cand /admin/layout.js               3356 B sha256 db5d005319d5 (layout-aee18c4469073b05.js)
+cand /error.js                      1320 B sha256 8438234096c4 (error-f27e10a83723ae79.js)
+cand /layout.js                    35445 B sha256 c4c8b2fd1c1b (layout-53ff56fc6a9ac589.js)
+base /admin/layout.js               3350 B sha256 08abd0435c9a (layout-b04121152dac9aa4.js)
+base /error.js                      1320 B sha256 5842cea424c9 (error-ce4408fb96005082.js)
+base /layout.js                    34685 B sha256 c647a9728527 (layout-a1c768a088ed94e9.js)
+  ONLY CAND /layout.js: module:#:e=>{e.exports={style:{fontFamily:"'IBM Plex Sans', 'IBM Plex Sans Fallback'"},className:"__className_283fea",variable:"__variable_283fea"}},17e3:(e,a,s)=>{"use strict";s.d(a,{FootyRecordHeader:()=>h});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),d=s(#),o=s(#);function h({primary:e,barCou
+  ONLY CAND /layout.js: module:#:(e,a,s)=>{"use strict";s.d(a,{T:()=>l});var r=s(#);function l({form:e}){return e("aflw"===(0,r.useSearchParams)().get("scope"))}}
+  ONLY CAND /layout.js: module:#:(e,a,s)=>{"use strict";s.d(a,{TopChrome:()=>u});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),d=s(#),o=s(#),h=s(#);let m="ds-sd-rail";function u({tools:e}){let a=(0,n.usePathname)()??"/",[s,l]=(0,i.useState)(!1),[f,b]=(0,i.useState)(a),x=(0,i.useRef)(null);f!==a&&(b(a),l(!1));let p=(0,i.u
+  ONLY CAND /layout.js: module:#:(e,a,s)=>{"use strict";s.d(a,{ClubArchiveHeader:()=>f});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),d=s(#),o=s(#),h=s(#);let m="ds-ca-panel-tools",u="ds-ca-q";function f({tools:e}){let a=(0,n.usePathname)()??"/",[s,l]=(0,i.useState)(null),[x,p]=(0,i.useState)(a);x!==a&&(p(a),l(null));le
+  ONLY BASE /layout.js: module:#:e=>{e.exports={style:{fontFamily:"'IBM Plex Sans', 'IBM Plex Sans Fallback'"},className:"__className_283fea",variable:"__variable_283fea"}},17e3:(e,a,s)=>{"use strict";s.d(a,{FootyRecordHeader:()=>o});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),d=s(#);function o({primary:e,barCount:a,af
+  ONLY BASE /layout.js: module:#:(e,a,s)=>{"use strict";s.d(a,{TopChrome:()=>m});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),d=s(#),o=s(#);let h="ds-sd-rail";function m({tools:e}){let a=(0,n.usePathname)()??"/",[s,l]=(0,i.useState)(!1),[u,f]=(0,i.useState)(a),b=(0,i.useRef)(null);u!==a&&(f(a),l(!1));let x=(0,i.useCallb
+  ONLY BASE /layout.js: module:#:(e,a,s)=>{"use strict";s.d(a,{ClubArchiveHeader:()=>u});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),d=s(#),o=s(#);let h="ds-ca-panel-tools",m="ds-ca-q";function u({tools:e}){let a=(0,n.usePathname)()??"/",[s,l]=(0,i.useState)(null),[b,x]=(0,i.useState)(a);b!==a&&(x(a),l(null));let p=s==
+html-compare --chunk-files: 3 cand chunks, 3 base chunks, masked module gate DIFFERENT: /layout.js: masked modules differ and survive canonical renaming (only cand 4, only base 3)

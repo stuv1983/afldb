@@ -1,0 +1,61 @@
+PASS sd ph-draft 360 light over 0 header:q 19 (text 178 area 197 font 16) | page:q 161.44 (text 99 area 260.44 font 14) | page:origin 63.44 (text 211 area 274.44 font 14) grid tracks 1
+PASS sd ph-draft 360 dark over 0 header:q 19 (text 178 area 197 font 16) | page:q 161.44 (text 99 area 260.44 font 14) | page:origin 63.44 (text 211 area 274.44 font 14) grid tracks 1
+PASS sd ph-draft 390 light over 0 header:q 49 (text 178 area 227 font 16) | page:q 191.44 (text 99 area 290.44 font 14) | page:origin 93.44 (text 211 area 304.44 font 14) grid tracks 1
+PASS sd ph-draft 390 dark over 0 header:q 49 (text 178 area 227 font 16) | page:q 191.44 (text 99 area 290.44 font 14) | page:origin 93.44 (text 211 area 304.44 font 14) grid tracks 1
+PASS sd ph-draft 760 light over 0 header:q 331 (text 178 area 509 font 16) | page:q 88.09 (text 99 area 187.09 font 14) | page:origin 226.77 (text 211 area 437.77 font 14) grid tracks 3
+PASS sd ph-draft 760 dark over 0 header:q 331 (text 178 area 509 font 16) | page:q 88.09 (text 99 area 187.09 font 14) | page:origin 226.77 (text 211 area 437.77 font 14) grid tracks 3
+PASS sd ph-draft 761 light over 0 header:q 65 (text 168 area 233 font 15) | page:q 83.09 (text 99 area 182.09 font 14) | page:origin 216.77 (text 211 area 427.77 font 14) grid tracks 3
+PASS sd ph-draft 761 dark over 0 header:q 65 (text 168 area 233 font 15) | page:q 83.09 (text 99 area 182.09 font 14) | page:origin 216.77 (text 211 area 427.77 font 14) grid tracks 3
+PASS sd ph-draft 834 light over 0 header:q 138 (text 168 area 306 font 15) | page:q 107.44 (text 99 area 206.44 font 14) | page:origin 265.44 (text 211 area 476.44 font 14) grid tracks 3
+PASS sd ph-draft 834 dark over 0 header:q 138 (text 168 area 306 font 15) | page:q 107.44 (text 99 area 206.44 font 14) | page:origin 265.44 (text 211 area 476.44 font 14) grid tracks 3
+PASS sd ph-draft 1440 light over 0 header:q 342 (text 168 area 510 font 15) | page:q 134.77 (text 99 area 233.77 font 14) | page:origin 320.09 (text 211 area 531.09 font 14) grid tracks 3
+PASS sd ph-draft 1440 dark over 0 header:q 342 (text 168 area 510 font 15) | page:q 134.77 (text 99 area 233.77 font 14) | page:origin 320.09 (text 211 area 531.09 font 14) grid tracks 3
+PASS sd ph-draft-filtered 360 light over 0 header:q 19 (text 178 area 197 font 16) | page:q 161.44 (text 99 area 260.44 font 14) grid tracks 1
+PASS sd ph-draft-filtered 360 dark over 0 header:q 19 (text 178 area 197 font 16) | page:q 161.44 (text 99 area 260.44 font 14) grid tracks 1
+PASS sd ph-draft-filtered 390 light over 0 header:q 49 (text 178 area 227 font 16) | page:q 191.44 (text 99 area 290.44 font 14) grid tracks 1
+PASS sd ph-draft-filtered 390 dark over 0 header:q 49 (text 178 area 227 font 16) | page:q 191.44 (text 99 area 290.44 font 14) grid tracks 1
+PASS sd ph-draft-filtered 760 light over 0 header:q 331 (text 178 area 509 font 16) | page:q 88.09 (text 99 area 187.09 font 14) grid tracks 3
+PASS sd ph-draft-filtered 760 dark over 0 header:q 331 (text 178 area 509 font 16) | page:q 88.09 (text 99 area 187.09 font 14) grid tracks 3
+PASS sd ph-draft-filtered 761 light over 0 header:q 65 (text 168 area 233 font 15) | page:q 83.09 (text 99 area 182.09 font 14) grid tracks 3
+PASS sd ph-draft-filtered 761 dark over 0 header:q 65 (text 168 area 233 font 15) | page:q 83.09 (text 99 area 182.09 font 14) grid tracks 3
+PASS sd ph-draft-filtered 834 light over 0 header:q 138 (text 168 area 306 font 15) | page:q 107.44 (text 99 area 206.44 font 14) grid tracks 3
+PASS sd ph-draft-filtered 834 dark over 0 header:q 138 (text 168 area 306 font 15) | page:q 107.44 (text 99 area 206.44 font 14) grid tracks 3
+PASS sd ph-draft-filtered 1440 light over 0 header:q 342 (text 168 area 510 font 15) | page:q 134.77 (text 99 area 233.77 font 14) grid tracks 3
+PASS sd ph-draft-filtered 1440 dark over 0 header:q 342 (text 168 area 510 font 15) | page:q 134.77 (text 99 area 233.77 font 14) grid tracks 3
+PASS sd ph-home 360 light over 0 header:q 19 (text 178 area 197 font 16) | page:q 22 (text 178 area 200 font 16)
+PASS sd ph-home 360 dark over 0 header:q 19 (text 178 area 197 font 16) | page:q 22 (text 178 area 200 font 16)
+PASS sd ph-home 390 light over 0 header:q 49 (text 178 area 227 font 16) | page:q 24 (text 178 area 202 font 16)
+PASS sd ph-home 390 dark over 0 header:q 49 (text 178 area 227 font 16) | page:q 24 (text 178 area 202 font 16)
+PASS sd ph-home 760 light over 0 header:q 331 (text 178 area 509 font 16) | page:q 394 (text 178 area 572 font 16)
+PASS sd ph-home 760 dark over 0 header:q 331 (text 178 area 509 font 16) | page:q 394 (text 178 area 572 font 16)
+PASS sd ph-home 761 light over 0 header:q 65 (text 168 area 233 font 15) | page:q 363 (text 178 area 541 font 16)
+PASS sd ph-home 761 dark over 0 header:q 65 (text 168 area 233 font 15) | page:q 363 (text 178 area 541 font 16)
+PASS sd ph-home 834 light over 0 header:q 138 (text 168 area 306 font 15) | page:q 436 (text 178 area 614 font 16)
+PASS sd ph-home 834 dark over 0 header:q 138 (text 168 area 306 font 15) | page:q 436 (text 178 area 614 font 16)
+PASS sd ph-home 1440 light over 0 header:q 342 (text 168 area 510 font 15) | page:q 468 (text 178 area 646 font 16)
+PASS sd ph-home 1440 dark over 0 header:q 342 (text 168 area 510 font 15) | page:q 468 (text 178 area 646 font 16)
+FAIL sd coach-career 360 light over 0 [0 start 328/428 pin null cut 4/12 right -88 e.g. "57.0" -88] [0 mid 328/428 pin null cut 6/12 right -38] [0 max 328/428 pin null cut 3/12 right 12] [1 start 328/428 pin null cut 4/12 right -88 e.g. "57.8" -88] [1 mid 328/428 pin null cut 6/12 right -38] [1 max 328/428 pin null cut 3/12 right 12] 
+FAIL sd coach-career 360 dark over 0 [0 start 328/428 pin null cut 4/12 right -88 e.g. "57.0" -88] [0 mid 328/428 pin null cut 6/12 right -38] [0 max 328/428 pin null cut 3/12 right 12] [1 start 328/428 pin null cut 4/12 right -88 e.g. "57.8" -88] [1 mid 328/428 pin null cut 6/12 right -38] [1 max 328/428 pin null cut 3/12 right 12] 
+FAIL sd coach-career 390 light over 0 [0 start 358/428 pin null cut 4/12 right -58 e.g. "57.0" -58] [0 mid 358/428 pin null cut 6/12 right -23] [0 max 358/428 pin null cut 3/12 right 12] [1 start 358/428 pin null cut 4/12 right -58 e.g. "57.8" -58] [1 mid 358/428 pin null cut 6/12 right -23] [1 max 358/428 pin null cut 3/12 right 12] 
+FAIL sd coach-career 390 dark over 0 [0 start 358/428 pin null cut 4/12 right -58 e.g. "57.0" -58] [0 mid 358/428 pin null cut 6/12 right -23] [0 max 358/428 pin null cut 3/12 right 12] [1 start 358/428 pin null cut 4/12 right -58 e.g. "57.8" -58] [1 mid 358/428 pin null cut 6/12 right -23] [1 max 358/428 pin null cut 3/12 right 12] 
+FAIL sd coach-career 760 light over 0 [0 start 357/428 pin null cut 4/12 right -59 e.g. "57.0" -59] [0 mid 357/428 pin null cut 6/12 right -23] [0 max 357/428 pin null cut 3/12 right 12] [1 start 357/428 pin null cut 4/12 right -59 e.g. "57.8" -59] [1 mid 357/428 pin null cut 6/12 right -23] [1 max 357/428 pin null cut 3/12 right 12] 
+FAIL sd coach-career 760 dark over 0 [0 start 357/428 pin null cut 4/12 right -59 e.g. "57.0" -59] [0 mid 357/428 pin null cut 6/12 right -23] [0 max 357/428 pin null cut 3/12 right 12] [1 start 357/428 pin null cut 4/12 right -59 e.g. "57.8" -59] [1 mid 357/428 pin null cut 6/12 right -23] [1 max 357/428 pin null cut 3/12 right 12] 
+FAIL sd coach-career 761 light over 0 [0 start 350/428 pin null cut 4/12 right -66 e.g. "57.0" -66] [0 mid 350/428 pin null cut 6/12 right -27] [0 max 350/428 pin null cut 3/12 right 12] [1 start 350/428 pin null cut 4/12 right -66 e.g. "57.8" -66] [1 mid 350/428 pin null cut 6/12 right -27] [1 max 350/428 pin null cut 3/12 right 12] 
+FAIL sd coach-career 761 dark over 0 [0 start 350/428 pin null cut 4/12 right -66 e.g. "57.0" -66] [0 mid 350/428 pin null cut 6/12 right -27] [0 max 350/428 pin null cut 3/12 right 12] [1 start 350/428 pin null cut 4/12 right -66 e.g. "57.8" -66] [1 mid 350/428 pin null cut 6/12 right -27] [1 max 350/428 pin null cut 3/12 right 12] 
+FAIL sd coach-career 834 light over 0 [0 start 386/428 pin null cut 3/12 right -30 e.g. "57.0" -30] [0 mid 386/428 pin null cut 6/12 right -9] [0 max 386/428 pin null cut 3/12 right 12] [1 start 386/428 pin null cut 3/12 right -30 e.g. "57.8" -30] [1 mid 386/428 pin null cut 6/12 right -9] [1 max 386/428 pin null cut 3/12 right 12] 
+FAIL sd coach-career 834 dark over 0 [0 start 386/428 pin null cut 3/12 right -30 e.g. "57.0" -30] [0 mid 386/428 pin null cut 6/12 right -9] [0 max 386/428 pin null cut 3/12 right 12] [1 start 386/428 pin null cut 3/12 right -30 e.g. "57.8" -30] [1 mid 386/428 pin null cut 6/12 right -9] [1 max 386/428 pin null cut 3/12 right 12] 
+PASS sd coach-career 1440 light over 0 [0 start 427/428 pin null cut 0/12 right 11] [0 mid 427/428 pin null cut 0/12 right 12] [0 max 427/428 pin null cut 0/12 right 12] [1 start 427/428 pin null cut 0/12 right 11] [1 mid 427/428 pin null cut 0/12 right 12] [1 max 427/428 pin null cut 0/12 right 12] 
+PASS sd coach-career 1440 dark over 0 [0 start 427/428 pin null cut 0/12 right 11] [0 mid 427/428 pin null cut 0/12 right 12] [0 max 427/428 pin null cut 0/12 right 12] [1 start 427/428 pin null cut 0/12 right 11] [1 mid 427/428 pin null cut 0/12 right 12] [1 max 427/428 pin null cut 0/12 right 12] 
+PASS sd coach-links 360 light over 0 links 386 underlined 386 colour rgb(13, 90, 60) min contrast 8.25
+PASS sd coach-links 360 dark over 0 links 386 underlined 386 colour rgb(79, 191, 139) min contrast 8.07
+PASS sd coach-links 390 light over 0 links 386 underlined 386 colour rgb(13, 90, 60) min contrast 8.25
+PASS sd coach-links 390 dark over 0 links 386 underlined 386 colour rgb(79, 191, 139) min contrast 8.07
+PASS sd coach-links 760 light over 0 links 386 underlined 386 colour rgb(13, 90, 60) min contrast 8.25
+PASS sd coach-links 760 dark over 0 links 386 underlined 386 colour rgb(79, 191, 139) min contrast 8.07
+PASS sd coach-links 761 light over 0 links 386 underlined 386 colour rgb(13, 90, 60) min contrast 8.25
+PASS sd coach-links 761 dark over 0 links 386 underlined 386 colour rgb(79, 191, 139) min contrast 8.07
+PASS sd coach-links 834 light over 0 links 386 underlined 386 colour rgb(13, 90, 60) min contrast 8.25
+PASS sd coach-links 834 dark over 0 links 386 underlined 386 colour rgb(79, 191, 139) min contrast 8.07
+PASS sd coach-links 1440 light over 0 links 386 underlined 386 colour rgb(13, 90, 60) min contrast 8.25
+PASS sd coach-links 1440 dark over 0 links 386 underlined 386 colour rgb(79, 191, 139) min contrast 8.07
+REMED-PROBE sd: 60 loads, 10 failing; logging loads 0

@@ -1,0 +1,595 @@
+START 2026-12-16T23:28:20Z sweep-cand planned=588 pass=r3-sweep-cand phase=sweep cand
+sweep-p6 classic: 49 routes x 6 widths x 2 schemes = 588 loads, 294 frames
+FAIL classic home 360 light st=200 loa=P ove=P fra=P foc=F pla=F pin=- hyd=P stops=38 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__home__360__light.png
+FAIL classic home 360 dark st=200 loa=P ove=P fra=P foc=F pla=F pin=- hyd=P stops=38 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__home__360__dark.png
+FAIL classic home 390 light st=200 loa=P ove=P fra=P foc=F pla=F pin=- hyd=P stops=38 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__home__390__light.png
+FAIL classic home 390 dark st=200 loa=P ove=P fra=P foc=F pla=F pin=- hyd=P stops=38 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__home__390__dark.png
+FAIL classic home 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=42 fields=1 regions=0(0 fit) beacons=0
+FAIL classic home 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=42 fields=1 regions=0(0 fit) beacons=0
+FAIL classic home 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=42 fields=1 regions=0(0 fit) beacons=0
+FAIL classic home 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=42 fields=1 regions=0(0 fit) beacons=0
+FAIL classic home 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=42 fields=1 regions=0(0 fit) beacons=0
+FAIL classic home 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=42 fields=1 regions=0(0 fit) beacons=0
+FAIL classic home 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=- hyd=P stops=42 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__home__1440__light.png
+FAIL classic home 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=- hyd=P stops=42 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__home__1440__dark.png
+PASS classic about 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=15 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__about__360__light.png
+PASS classic about 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=15 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__about__360__dark.png
+PASS classic about 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=15 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__about__390__light.png
+PASS classic about 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=15 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__about__390__dark.png
+PASS classic about 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=19 fields=0 regions=0(0 fit) beacons=0
+PASS classic about 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=19 fields=0 regions=0(0 fit) beacons=0
+PASS classic about 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=19 fields=0 regions=0(0 fit) beacons=0
+PASS classic about 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=19 fields=0 regions=0(0 fit) beacons=0
+PASS classic about 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=19 fields=0 regions=0(0 fit) beacons=0
+PASS classic about 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=19 fields=0 regions=0(0 fit) beacons=0
+PASS classic about 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=19 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__about__1440__light.png
+PASS classic about 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=19 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__about__1440__dark.png
+PASS classic aflw-home 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=35 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__aflw-home__360__light.png
+PASS classic aflw-home 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=35 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__aflw-home__360__dark.png
+FAIL classic aflw-home 390 light st=200 loa=P ove=P fra=P foc=P pla=F pin=- hyd=P stops=35 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__aflw-home__390__light.png
+FAIL classic aflw-home 390 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=- hyd=P stops=35 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__aflw-home__390__dark.png
+PASS classic aflw-home 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=36 fields=1 regions=0(0 fit) beacons=0
+PASS classic aflw-home 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=36 fields=1 regions=0(0 fit) beacons=0
+PASS classic aflw-home 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=36 fields=1 regions=0(0 fit) beacons=0
+PASS classic aflw-home 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=36 fields=1 regions=0(0 fit) beacons=0
+PASS classic aflw-home 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=36 fields=1 regions=0(0 fit) beacons=0
+PASS classic aflw-home 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=- hyd=P stops=36 fields=1 regions=0(0 fit) beacons=0
+PASS classic aflw-home 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=36 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__aflw-home__1440__light.png
+PASS classic aflw-home 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=- hyd=P stops=36 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__aflw-home__1440__dark.png
+FAIL classic aflw-clubs 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=31 fields=11 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-clubs__360__light.png
+FAIL classic aflw-clubs 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=31 fields=11 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-clubs__360__dark.png
+FAIL classic aflw-clubs 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=31 fields=11 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-clubs__390__light.png
+FAIL classic aflw-clubs 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=31 fields=11 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-clubs__390__dark.png
+FAIL classic aflw-clubs 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=32 fields=11 regions=1(0 fit) beacons=0
+FAIL classic aflw-clubs 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=32 fields=11 regions=1(0 fit) beacons=0
+FAIL classic aflw-clubs 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=32 fields=11 regions=1(0 fit) beacons=0
+FAIL classic aflw-clubs 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=32 fields=11 regions=1(0 fit) beacons=0
+FAIL classic aflw-clubs 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=32 fields=11 regions=1(0 fit) beacons=0
+FAIL classic aflw-clubs 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=32 fields=11 regions=1(0 fit) beacons=0
+PASS classic aflw-clubs 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=32 fields=11 regions=1(1 fit) beacons=0 frame=sweep__classic__aflw-clubs__1440__light.png
+PASS classic aflw-clubs 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=32 fields=11 regions=1(1 fit) beacons=0 frame=sweep__classic__aflw-clubs__1440__dark.png
+FAIL classic aflw-club-mel 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=5 regions=2(0 fit) beacons=0 frame=sweep__classic__aflw-club-mel__360__light.png
+FAIL classic aflw-club-mel 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=5 regions=2(0 fit) beacons=0 frame=sweep__classic__aflw-club-mel__360__dark.png
+FAIL classic aflw-club-mel 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=5 regions=2(0 fit) beacons=0 frame=sweep__classic__aflw-club-mel__390__light.png
+FAIL classic aflw-club-mel 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=5 regions=2(0 fit) beacons=0 frame=sweep__classic__aflw-club-mel__390__dark.png
+FAIL classic aflw-club-mel 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=5 regions=2(0 fit) beacons=0
+FAIL classic aflw-club-mel 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=5 regions=2(0 fit) beacons=0
+FAIL classic aflw-club-mel 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=5 regions=2(0 fit) beacons=0
+FAIL classic aflw-club-mel 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=5 regions=2(0 fit) beacons=0
+FAIL classic aflw-club-mel 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=5 regions=2(0 fit) beacons=0
+FAIL classic aflw-club-mel 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=5 regions=2(0 fit) beacons=0
+PASS classic aflw-club-mel 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=5 regions=2(2 fit) beacons=0 frame=sweep__classic__aflw-club-mel__1440__light.png
+PASS classic aflw-club-mel 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=5 regions=2(2 fit) beacons=0 frame=sweep__classic__aflw-club-mel__1440__dark.png
+FAIL classic aflw-ms-results 360 light st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-ms-results__360__light.png
+FAIL classic aflw-ms-results 360 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-ms-results__360__dark.png
+FAIL classic aflw-ms-results 390 light st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-ms-results__390__light.png
+FAIL classic aflw-ms-results 390 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-ms-results__390__dark.png
+FAIL classic aflw-ms-results 760 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic aflw-ms-results 760 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic aflw-ms-results 761 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic aflw-ms-results 761 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic aflw-ms-results 834 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic aflw-ms-results 834 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic aflw-ms-results 1440 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0 frame=sweep__classic__aflw-ms-results__1440__light.png
+FAIL classic aflw-ms-results 1440 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0 frame=sweep__classic__aflw-ms-results__1440__dark.png
+FAIL classic aflw-match-2017-gf 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__aflw-match-2017-gf__360__light.png
+FAIL classic aflw-match-2017-gf 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__aflw-match-2017-gf__360__dark.png
+FAIL classic aflw-match-2017-gf 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__aflw-match-2017-gf__390__light.png
+FAIL classic aflw-match-2017-gf 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__aflw-match-2017-gf__390__dark.png
+FAIL classic aflw-match-2017-gf 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic aflw-match-2017-gf 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic aflw-match-2017-gf 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic aflw-match-2017-gf 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic aflw-match-2017-gf 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic aflw-match-2017-gf 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+PASS classic aflw-match-2017-gf 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=3(3 fit) beacons=0 frame=sweep__classic__aflw-match-2017-gf__1440__light.png
+PASS classic aflw-match-2017-gf 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=3(3 fit) beacons=0 frame=sweep__classic__aflw-match-2017-gf__1440__dark.png
+FAIL classic aflw-players 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=37 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-players__360__light.png
+FAIL classic aflw-players 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=37 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-players__360__dark.png
+FAIL classic aflw-players 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=37 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-players__390__light.png
+FAIL classic aflw-players 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=37 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-players__390__dark.png
+FAIL classic aflw-players 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=37 regions=1(0 fit) beacons=0
+FAIL classic aflw-players 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=37 regions=1(0 fit) beacons=0
+FAIL classic aflw-players 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=37 regions=1(0 fit) beacons=0
+FAIL classic aflw-players 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=37 regions=1(0 fit) beacons=0
+FAIL classic aflw-players 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=37 regions=1(0 fit) beacons=0
+FAIL classic aflw-players 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=F hyd=P stops=60+ fields=37 regions=1(0 fit) beacons=0
+PASS classic aflw-players 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=37 regions=1(1 fit) beacons=0 frame=sweep__classic__aflw-players__1440__light.png
+PASS classic aflw-players 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=37 regions=1(1 fit) beacons=0 frame=sweep__classic__aflw-players__1440__dark.png
+FAIL classic aflw-player-long-career 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=4(1 fit) beacons=0 frame=sweep__classic__aflw-player-long-career__360__light.png
+FAIL classic aflw-player-long-career 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=4(1 fit) beacons=0 frame=sweep__classic__aflw-player-long-career__360__dark.png
+FAIL classic aflw-player-long-career 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=4(2 fit) beacons=0 frame=sweep__classic__aflw-player-long-career__390__light.png
+FAIL classic aflw-player-long-career 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=4(2 fit) beacons=0 frame=sweep__classic__aflw-player-long-career__390__dark.png
+FAIL classic aflw-player-long-career 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=4(2 fit) beacons=0
+FAIL classic aflw-player-long-career 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=4(2 fit) beacons=0
+FAIL classic aflw-player-long-career 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=4(2 fit) beacons=0
+FAIL classic aflw-player-long-career 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=4(2 fit) beacons=0
+FAIL classic aflw-player-long-career 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=4(2 fit) beacons=0
+FAIL classic aflw-player-long-career 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=4(2 fit) beacons=0
+PASS classic aflw-player-long-career 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=4(4 fit) beacons=0 frame=sweep__classic__aflw-player-long-career__1440__light.png
+PASS classic aflw-player-long-career 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=4(4 fit) beacons=0 frame=sweep__classic__aflw-player-long-career__1440__dark.png
+FAIL classic aflw-seasons 360 light st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=33 fields=10 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-seasons__360__light.png
+FAIL classic aflw-seasons 360 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=33 fields=10 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-seasons__360__dark.png
+FAIL classic aflw-seasons 390 light st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=33 fields=10 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-seasons__390__light.png
+FAIL classic aflw-seasons 390 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=33 fields=10 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-seasons__390__dark.png
+FAIL classic aflw-seasons 760 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=34 fields=10 regions=1(0 fit) beacons=0
+FAIL classic aflw-seasons 760 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=34 fields=10 regions=1(0 fit) beacons=0
+FAIL classic aflw-seasons 761 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=34 fields=10 regions=1(0 fit) beacons=0
+FAIL classic aflw-seasons 761 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=34 fields=10 regions=1(0 fit) beacons=0
+FAIL classic aflw-seasons 834 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=34 fields=10 regions=1(0 fit) beacons=0
+FAIL classic aflw-seasons 834 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=34 fields=10 regions=1(0 fit) beacons=0
+FAIL classic aflw-seasons 1440 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=34 fields=10 regions=1(1 fit) beacons=0 frame=sweep__classic__aflw-seasons__1440__light.png
+FAIL classic aflw-seasons 1440 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=34 fields=10 regions=1(1 fit) beacons=0 frame=sweep__classic__aflw-seasons__1440__dark.png
+FAIL classic aflw-season-2017 360 light st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0 frame=sweep__classic__aflw-season-2017__360__light.png
+FAIL classic aflw-season-2017 360 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0 frame=sweep__classic__aflw-season-2017__360__dark.png
+FAIL classic aflw-season-2017 390 light st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0 frame=sweep__classic__aflw-season-2017__390__light.png
+FAIL classic aflw-season-2017 390 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0 frame=sweep__classic__aflw-season-2017__390__dark.png
+FAIL classic aflw-season-2017 760 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0
+FAIL classic aflw-season-2017 760 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0
+FAIL classic aflw-season-2017 761 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0
+FAIL classic aflw-season-2017 761 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0
+FAIL classic aflw-season-2017 834 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0
+FAIL classic aflw-season-2017 834 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=4 regions=3(0 fit) beacons=0
+FAIL classic aflw-season-2017 1440 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=4 regions=3(3 fit) beacons=0 frame=sweep__classic__aflw-season-2017__1440__light.png
+FAIL classic aflw-season-2017 1440 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=4 regions=3(3 fit) beacons=0 frame=sweep__classic__aflw-season-2017__1440__dark.png
+FAIL classic aflw-venues 360 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=3 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-venues__360__light.png
+FAIL classic aflw-venues 360 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=3 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-venues__360__dark.png
+FAIL classic aflw-venues 390 light st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=3 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-venues__390__light.png
+FAIL classic aflw-venues 390 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=F hyd=P stops=60+ fields=3 regions=1(0 fit) beacons=0 frame=sweep__classic__aflw-venues__390__dark.png
+PASS classic aflw-venues 760 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=3 regions=1(1 fit) beacons=0
+PASS classic aflw-venues 760 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=3 regions=1(1 fit) beacons=0
+PASS classic aflw-venues 761 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=3 regions=1(1 fit) beacons=0
+PASS classic aflw-venues 761 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=3 regions=1(1 fit) beacons=0
+PASS classic aflw-venues 834 light st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=3 regions=1(1 fit) beacons=0
+PASS classic aflw-venues 834 dark st=200 loa=P ove=P fra=- foc=P pla=P pin=P hyd=P stops=60+ fields=3 regions=1(1 fit) beacons=0
+PASS classic aflw-venues 1440 light st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=3 regions=1(1 fit) beacons=0 frame=sweep__classic__aflw-venues__1440__light.png
+PASS classic aflw-venues 1440 dark st=200 loa=P ove=P fra=P foc=P pla=P pin=P hyd=P stops=60+ fields=3 regions=1(1 fit) beacons=0 frame=sweep__classic__aflw-venues__1440__dark.png
+PASS classic awards-index 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__awards-index__360__light.png
+PASS classic awards-index 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__awards-index__360__dark.png
+PASS classic awards-index 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__awards-index__390__light.png
+PASS classic awards-index 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__awards-index__390__dark.png
+PASS classic awards-index 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0
+PASS classic awards-index 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0
+PASS classic awards-index 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0
+PASS classic awards-index 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0
+PASS classic awards-index 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0
+PASS classic awards-index 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0
+PASS classic awards-index 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__awards-index__1440__light.png
+PASS classic awards-index 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=60+ fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__awards-index__1440__dark.png
+FAIL classic award-rising-star 360 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=3(0 fit) beacons=0 frame=sweep__classic__award-rising-star__360__light.png
+FAIL classic award-rising-star 360 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=3(0 fit) beacons=0 frame=sweep__classic__award-rising-star__360__dark.png
+FAIL classic award-rising-star 390 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=3(0 fit) beacons=0 frame=sweep__classic__award-rising-star__390__light.png
+FAIL classic award-rising-star 390 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=3(0 fit) beacons=0 frame=sweep__classic__award-rising-star__390__dark.png
+FAIL classic award-rising-star 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=3(2 fit) beacons=0
+FAIL classic award-rising-star 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=3(2 fit) beacons=0
+FAIL classic award-rising-star 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=3(2 fit) beacons=0
+FAIL classic award-rising-star 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=3(2 fit) beacons=0
+FAIL classic award-rising-star 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=P hyd=P stops=60+ fields=3 regions=3(3 fit) beacons=0
+FAIL classic award-rising-star 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=P hyd=P stops=60+ fields=3 regions=3(3 fit) beacons=0
+FAIL classic award-rising-star 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=P hyd=P stops=60+ fields=3 regions=3(3 fit) beacons=0 frame=sweep__classic__award-rising-star__1440__light.png
+FAIL classic award-rising-star 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=P hyd=P stops=60+ fields=3 regions=3(3 fit) beacons=0 frame=sweep__classic__award-rising-star__1440__dark.png
+FAIL classic award-season-rising-star-2013 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0 frame=sweep__classic__award-season-rising-star-2013__360__light.png
+FAIL classic award-season-rising-star-2013 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0 frame=sweep__classic__award-season-rising-star-2013__360__dark.png
+FAIL classic award-season-rising-star-2013 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0 frame=sweep__classic__award-season-rising-star-2013__390__light.png
+FAIL classic award-season-rising-star-2013 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0 frame=sweep__classic__award-season-rising-star-2013__390__dark.png
+FAIL classic award-season-rising-star-2013 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic award-season-rising-star-2013 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic award-season-rising-star-2013 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic award-season-rising-star-2013 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic award-season-rising-star-2013 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic award-season-rising-star-2013 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic award-season-rising-star-2013 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=2(2 fit) beacons=0 frame=sweep__classic__award-season-rising-star-2013__1440__light.png
+FAIL classic award-season-rising-star-2013 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=2(2 fit) beacons=0 frame=sweep__classic__award-season-rising-star-2013__1440__dark.png
+FAIL classic brownlow-index 360 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=12 regions=3(0 fit) beacons=0 frame=sweep__classic__brownlow-index__360__light.png
+FAIL classic brownlow-index 360 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=12 regions=3(0 fit) beacons=0 frame=sweep__classic__brownlow-index__360__dark.png
+FAIL classic brownlow-index 390 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=12 regions=3(0 fit) beacons=0 frame=sweep__classic__brownlow-index__390__light.png
+FAIL classic brownlow-index 390 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=12 regions=3(0 fit) beacons=0 frame=sweep__classic__brownlow-index__390__dark.png
+FAIL classic brownlow-index 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=12 regions=3(1 fit) beacons=0
+FAIL classic brownlow-index 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=12 regions=3(1 fit) beacons=0
+FAIL classic brownlow-index 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=12 regions=3(1 fit) beacons=0
+FAIL classic brownlow-index 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=12 regions=3(1 fit) beacons=0
+FAIL classic brownlow-index 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=P hyd=P stops=60+ fields=12 regions=3(3 fit) beacons=0
+FAIL classic brownlow-index 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=P hyd=P stops=60+ fields=12 regions=3(3 fit) beacons=0
+FAIL classic brownlow-index 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=P hyd=P stops=60+ fields=12 regions=3(3 fit) beacons=0 frame=sweep__classic__brownlow-index__1440__light.png
+FAIL classic brownlow-index 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=P hyd=P stops=60+ fields=12 regions=3(3 fit) beacons=0 frame=sweep__classic__brownlow-index__1440__dark.png
+FAIL classic brownlow-2003 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__brownlow-2003__360__light.png
+FAIL classic brownlow-2003 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__brownlow-2003__360__dark.png
+FAIL classic brownlow-2003 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__brownlow-2003__390__light.png
+FAIL classic brownlow-2003 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__brownlow-2003__390__dark.png
+FAIL classic brownlow-2003 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic brownlow-2003 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic brownlow-2003 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic brownlow-2003 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic brownlow-2003 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0
+FAIL classic brownlow-2003 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0
+FAIL classic brownlow-2003 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__brownlow-2003__1440__light.png
+FAIL classic brownlow-2003 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__brownlow-2003__1440__dark.png
+PASS classic clubs-index 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=35 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__clubs-index__360__light.png
+PASS classic clubs-index 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=35 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__clubs-index__360__dark.png
+PASS classic clubs-index 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=35 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__clubs-index__390__light.png
+PASS classic clubs-index 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=35 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__clubs-index__390__dark.png
+PASS classic clubs-index 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=39 fields=0 regions=0(0 fit) beacons=0
+PASS classic clubs-index 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=39 fields=0 regions=0(0 fit) beacons=0
+PASS classic clubs-index 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=39 fields=0 regions=0(0 fit) beacons=0
+PASS classic clubs-index 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=39 fields=0 regions=0(0 fit) beacons=0
+PASS classic clubs-index 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=39 fields=0 regions=0(0 fit) beacons=0
+PASS classic clubs-index 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=39 fields=0 regions=0(0 fit) beacons=0
+PASS classic clubs-index 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=39 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__clubs-index__1440__light.png
+PASS classic clubs-index 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=39 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__clubs-index__1440__dark.png
+FAIL classic club-fitzroy 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=14(2 fit) beacons=0 frame=sweep__classic__club-fitzroy__360__light.png
+FAIL classic club-fitzroy 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=14(2 fit) beacons=0 frame=sweep__classic__club-fitzroy__360__dark.png
+FAIL classic club-fitzroy 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=14(2 fit) beacons=0 frame=sweep__classic__club-fitzroy__390__light.png
+FAIL classic club-fitzroy 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=14(2 fit) beacons=0 frame=sweep__classic__club-fitzroy__390__dark.png
+FAIL classic club-fitzroy 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=14(4 fit) beacons=0
+FAIL classic club-fitzroy 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=14(4 fit) beacons=0
+FAIL classic club-fitzroy 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=14(4 fit) beacons=0
+FAIL classic club-fitzroy 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=14(4 fit) beacons=0
+FAIL classic club-fitzroy 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=14(8 fit) beacons=0
+FAIL classic club-fitzroy 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=14(8 fit) beacons=0
+FAIL classic club-fitzroy 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=14(14 fit) beacons=0 frame=sweep__classic__club-fitzroy__1440__light.png
+FAIL classic club-fitzroy 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=14(14 fit) beacons=0 frame=sweep__classic__club-fitzroy__1440__dark.png
+FAIL classic club-compare-compared 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=58 fields=0 regions=36(3 fit) beacons=0 frame=sweep__classic__club-compare-compared__360__light.png
+FAIL classic club-compare-compared 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=58 fields=0 regions=36(3 fit) beacons=0 frame=sweep__classic__club-compare-compared__360__dark.png
+FAIL classic club-compare-compared 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=58 fields=0 regions=36(5 fit) beacons=0 frame=sweep__classic__club-compare-compared__390__light.png
+FAIL classic club-compare-compared 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=58 fields=0 regions=36(5 fit) beacons=0 frame=sweep__classic__club-compare-compared__390__dark.png
+FAIL classic club-compare-compared 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=36(24 fit) beacons=0
+FAIL classic club-compare-compared 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=36(24 fit) beacons=0
+FAIL classic club-compare-compared 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=36(24 fit) beacons=0
+FAIL classic club-compare-compared 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=36(24 fit) beacons=0
+FAIL classic club-compare-compared 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=36(25 fit) beacons=0
+FAIL classic club-compare-compared 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=36(25 fit) beacons=0
+FAIL classic club-compare-compared 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=36(33 fit) beacons=0 frame=sweep__classic__club-compare-compared__1440__light.png
+FAIL classic club-compare-compared 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=36(33 fit) beacons=0 frame=sweep__classic__club-compare-compared__1440__dark.png
+FAIL classic coaches-index 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__coaches-index__360__light.png
+FAIL classic coaches-index 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__coaches-index__360__dark.png
+FAIL classic coaches-index 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__coaches-index__390__light.png
+FAIL classic coaches-index 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__coaches-index__390__dark.png
+FAIL classic coaches-index 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0
+FAIL classic coaches-index 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0
+FAIL classic coaches-index 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0
+FAIL classic coaches-index 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0
+FAIL classic coaches-index 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0
+FAIL classic coaches-index 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0
+FAIL classic coaches-index 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__coaches-index__1440__light.png
+FAIL classic coaches-index 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__coaches-index__1440__dark.png
+FAIL classic coach-dan-minogue 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__coach-dan-minogue__360__light.png
+FAIL classic coach-dan-minogue 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__coach-dan-minogue__360__dark.png
+FAIL classic coach-dan-minogue 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__coach-dan-minogue__390__light.png
+FAIL classic coach-dan-minogue 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__coach-dan-minogue__390__dark.png
+FAIL classic coach-dan-minogue 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic coach-dan-minogue 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic coach-dan-minogue 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic coach-dan-minogue 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic coach-dan-minogue 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic coach-dan-minogue 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic coach-dan-minogue 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=3(3 fit) beacons=0 frame=sweep__classic__coach-dan-minogue__1440__light.png
+FAIL classic coach-dan-minogue 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=3(3 fit) beacons=0 frame=sweep__classic__coach-dan-minogue__1440__dark.png
+FAIL classic coach-compare-compared 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(0 fit) beacons=0 frame=sweep__classic__coach-compare-compared__360__light.png
+FAIL classic coach-compare-compared 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(0 fit) beacons=0 frame=sweep__classic__coach-compare-compared__360__dark.png
+FAIL classic coach-compare-compared 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(0 fit) beacons=0 frame=sweep__classic__coach-compare-compared__390__light.png
+FAIL classic coach-compare-compared 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(0 fit) beacons=0 frame=sweep__classic__coach-compare-compared__390__dark.png
+FAIL classic coach-compare-compared 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(3 fit) beacons=0
+FAIL classic coach-compare-compared 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(3 fit) beacons=0
+FAIL classic coach-compare-compared 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(3 fit) beacons=0
+FAIL classic coach-compare-compared 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(3 fit) beacons=0
+FAIL classic coach-compare-compared 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(3 fit) beacons=0
+FAIL classic coach-compare-compared 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(3 fit) beacons=0
+FAIL classic coach-compare-compared 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(6 fit) beacons=0 frame=sweep__classic__coach-compare-compared__1440__light.png
+FAIL classic coach-compare-compared 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=10(6 fit) beacons=0 frame=sweep__classic__coach-compare-compared__1440__dark.png
+PASS classic draft 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=52 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__draft__360__light.png
+PASS classic draft 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=52 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__draft__360__dark.png
+PASS classic draft 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=52 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__draft__390__light.png
+PASS classic draft 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=52 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__draft__390__dark.png
+PASS classic draft 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=56 fields=0 regions=0(0 fit) beacons=0
+PASS classic draft 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=56 fields=0 regions=0(0 fit) beacons=0
+PASS classic draft 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=56 fields=0 regions=0(0 fit) beacons=0
+PASS classic draft 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=56 fields=0 regions=0(0 fit) beacons=0
+PASS classic draft 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=56 fields=0 regions=0(0 fit) beacons=0
+PASS classic draft 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=56 fields=0 regions=0(0 fit) beacons=0
+PASS classic draft 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=56 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__draft__1440__light.png
+PASS classic draft 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=56 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__draft__1440__dark.png
+FAIL classic draft-1986 360 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__classic__draft-1986__360__light.png
+FAIL classic draft-1986 360 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__classic__draft-1986__360__dark.png
+FAIL classic draft-1986 390 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__classic__draft-1986__390__light.png
+FAIL classic draft-1986 390 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0 frame=sweep__classic__draft-1986__390__dark.png
+FAIL classic draft-1986 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic draft-1986 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic draft-1986 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic draft-1986 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic draft-1986 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic draft-1986 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=8 regions=1(0 fit) beacons=0
+FAIL classic draft-1986 1440 light st=200 loa=P ove=P fra=P foc=F pla=F pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0 frame=sweep__classic__draft-1986__1440__light.png
+FAIL classic draft-1986 1440 dark st=200 loa=P ove=P fra=P foc=F pla=F pin=P hyd=P stops=60+ fields=8 regions=1(1 fit) beacons=0 frame=sweep__classic__draft-1986__1440__dark.png
+FAIL classic grid-solved 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__grid-solved__360__light.png
+FAIL classic grid-solved 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__grid-solved__360__dark.png
+FAIL classic grid-solved 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__grid-solved__390__light.png
+FAIL classic grid-solved 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__grid-solved__390__dark.png
+FAIL classic grid-solved 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic grid-solved 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic grid-solved 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic grid-solved 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic grid-solved 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic grid-solved 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+PASS classic grid-solved 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=2(2 fit) beacons=0 frame=sweep__classic__grid-solved__1440__light.png
+PASS classic grid-solved 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=2(2 fit) beacons=0 frame=sweep__classic__grid-solved__1440__dark.png
+FAIL classic hall-of-fame 360 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0 frame=sweep__classic__hall-of-fame__360__light.png
+FAIL classic hall-of-fame 360 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0 frame=sweep__classic__hall-of-fame__360__dark.png
+FAIL classic hall-of-fame 390 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0 frame=sweep__classic__hall-of-fame__390__light.png
+FAIL classic hall-of-fame 390 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0 frame=sweep__classic__hall-of-fame__390__dark.png
+FAIL classic hall-of-fame 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0
+FAIL classic hall-of-fame 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0
+FAIL classic hall-of-fame 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0
+FAIL classic hall-of-fame 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0
+FAIL classic hall-of-fame 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0
+FAIL classic hall-of-fame 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0
+FAIL classic hall-of-fame 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0 frame=sweep__classic__hall-of-fame__1440__light.png
+FAIL classic hall-of-fame 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=3 regions=2(0 fit) beacons=0 frame=sweep__classic__hall-of-fame__1440__dark.png
+FAIL classic honour-team-afl-vfl-century 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=34 fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__honour-team-afl-vfl-century__360__light.png
+FAIL classic honour-team-afl-vfl-century 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=34 fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__honour-team-afl-vfl-century__360__dark.png
+FAIL classic honour-team-afl-vfl-century 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=34 fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__honour-team-afl-vfl-century__390__light.png
+FAIL classic honour-team-afl-vfl-century 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=34 fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__honour-team-afl-vfl-century__390__dark.png
+FAIL classic honour-team-afl-vfl-century 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=38 fields=0 regions=1(0 fit) beacons=0
+FAIL classic honour-team-afl-vfl-century 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=38 fields=0 regions=1(0 fit) beacons=0
+FAIL classic honour-team-afl-vfl-century 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=38 fields=0 regions=1(0 fit) beacons=0
+FAIL classic honour-team-afl-vfl-century 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=38 fields=0 regions=1(0 fit) beacons=0
+FAIL classic honour-team-afl-vfl-century 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=38 fields=0 regions=1(0 fit) beacons=0
+FAIL classic honour-team-afl-vfl-century 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=38 fields=0 regions=1(0 fit) beacons=0
+PASS classic honour-team-afl-vfl-century 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=38 fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__honour-team-afl-vfl-century__1440__light.png
+PASS classic honour-team-afl-vfl-century 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=38 fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__honour-team-afl-vfl-century__1440__dark.png
+FAIL classic ms-filtered 360 light st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0 frame=sweep__classic__ms-filtered__360__light.png
+FAIL classic ms-filtered 360 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0 frame=sweep__classic__ms-filtered__360__dark.png
+FAIL classic ms-filtered 390 light st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0 frame=sweep__classic__ms-filtered__390__light.png
+FAIL classic ms-filtered 390 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=F hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0 frame=sweep__classic__ms-filtered__390__dark.png
+FAIL classic ms-filtered 760 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0
+FAIL classic ms-filtered 760 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0
+FAIL classic ms-filtered 761 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0
+FAIL classic ms-filtered 761 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0
+FAIL classic ms-filtered 834 light st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0
+FAIL classic ms-filtered 834 dark st=200 loa=P ove=P fra=- foc=P pla=F pin=F hyd=P stops=60+ fields=10 regions=1(0 fit) beacons=0
+FAIL classic ms-filtered 1440 light st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=10 regions=1(1 fit) beacons=0 frame=sweep__classic__ms-filtered__1440__light.png
+FAIL classic ms-filtered 1440 dark st=200 loa=P ove=P fra=P foc=P pla=F pin=P hyd=P stops=60+ fields=10 regions=1(1 fit) beacons=0 frame=sweep__classic__ms-filtered__1440__dark.png
+FAIL classic match-16726-bv-full 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__match-16726-bv-full__360__light.png
+FAIL classic match-16726-bv-full 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__match-16726-bv-full__360__dark.png
+FAIL classic match-16726-bv-full 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__match-16726-bv-full__390__light.png
+FAIL classic match-16726-bv-full 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__match-16726-bv-full__390__dark.png
+FAIL classic match-16726-bv-full 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic match-16726-bv-full 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic match-16726-bv-full 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic match-16726-bv-full 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic match-16726-bv-full 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic match-16726-bv-full 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic match-16726-bv-full 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=3(3 fit) beacons=0 frame=sweep__classic__match-16726-bv-full__1440__light.png
+FAIL classic match-16726-bv-full 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=3(3 fit) beacons=0 frame=sweep__classic__match-16726-bv-full__1440__dark.png
+FAIL classic players-default 360 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=23 regions=1(0 fit) beacons=0 frame=sweep__classic__players-default__360__light.png
+FAIL classic players-default 360 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=23 regions=1(0 fit) beacons=0 frame=sweep__classic__players-default__360__dark.png
+FAIL classic players-default 390 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=23 regions=1(0 fit) beacons=0 frame=sweep__classic__players-default__390__light.png
+FAIL classic players-default 390 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=23 regions=1(0 fit) beacons=0 frame=sweep__classic__players-default__390__dark.png
+FAIL classic players-default 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=23 regions=1(0 fit) beacons=0
+FAIL classic players-default 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=23 regions=1(0 fit) beacons=0
+FAIL classic players-default 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=23 regions=1(0 fit) beacons=0
+FAIL classic players-default 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=23 regions=1(0 fit) beacons=0
+FAIL classic players-default 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=23 regions=1(0 fit) beacons=0
+FAIL classic players-default 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=23 regions=1(0 fit) beacons=0
+FAIL classic players-default 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=P hyd=P stops=60+ fields=23 regions=1(1 fit) beacons=0 frame=sweep__classic__players-default__1440__light.png
+FAIL classic players-default 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=P hyd=P stops=60+ fields=23 regions=1(1 fit) beacons=0 frame=sweep__classic__players-default__1440__dark.png
+FAIL classic player-jack-dyer 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=8(1 fit) beacons=0 frame=sweep__classic__player-jack-dyer__360__light.png
+FAIL classic player-jack-dyer 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=8(1 fit) beacons=0 frame=sweep__classic__player-jack-dyer__360__dark.png
+FAIL classic player-jack-dyer 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=8(1 fit) beacons=0 frame=sweep__classic__player-jack-dyer__390__light.png
+FAIL classic player-jack-dyer 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=8(1 fit) beacons=0 frame=sweep__classic__player-jack-dyer__390__dark.png
+FAIL classic player-jack-dyer 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=8(2 fit) beacons=0
+FAIL classic player-jack-dyer 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=8(2 fit) beacons=0
+FAIL classic player-jack-dyer 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=8(2 fit) beacons=0
+FAIL classic player-jack-dyer 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=8(2 fit) beacons=0
+FAIL classic player-jack-dyer 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=8(2 fit) beacons=0
+FAIL classic player-jack-dyer 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=8(2 fit) beacons=0
+FAIL classic player-jack-dyer 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=8(8 fit) beacons=0 frame=sweep__classic__player-jack-dyer__1440__light.png
+FAIL classic player-jack-dyer 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=8(8 fit) beacons=0 frame=sweep__classic__player-jack-dyer__1440__dark.png
+FAIL classic matches-jack-dyer 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__matches-jack-dyer__360__light.png
+FAIL classic matches-jack-dyer 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__matches-jack-dyer__360__dark.png
+FAIL classic matches-jack-dyer 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__matches-jack-dyer__390__light.png
+FAIL classic matches-jack-dyer 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__matches-jack-dyer__390__dark.png
+FAIL classic matches-jack-dyer 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic matches-jack-dyer 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic matches-jack-dyer 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic matches-jack-dyer 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic matches-jack-dyer 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic matches-jack-dyer 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic matches-jack-dyer 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__matches-jack-dyer__1440__light.png
+FAIL classic matches-jack-dyer 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__matches-jack-dyer__1440__dark.png
+FAIL classic compare-modern 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__compare-modern__360__light.png
+FAIL classic compare-modern 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__compare-modern__360__dark.png
+FAIL classic compare-modern 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__compare-modern__390__light.png
+FAIL classic compare-modern 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0 frame=sweep__classic__compare-modern__390__dark.png
+FAIL classic compare-modern 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic compare-modern 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic compare-modern 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic compare-modern 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(0 fit) beacons=0
+FAIL classic compare-modern 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(1 fit) beacons=0
+FAIL classic compare-modern 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=3(1 fit) beacons=0
+PASS classic compare-modern 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=3(3 fit) beacons=0 frame=sweep__classic__compare-modern__1440__light.png
+PASS classic compare-modern 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=3(3 fit) beacons=0 frame=sweep__classic__compare-modern__1440__dark.png
+FAIL classic privacy 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=12 fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__privacy__360__light.png
+FAIL classic privacy 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=12 fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__privacy__360__dark.png
+FAIL classic privacy 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=12 fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__privacy__390__light.png
+FAIL classic privacy 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=12 fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__privacy__390__dark.png
+FAIL classic privacy 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=16 fields=0 regions=1(0 fit) beacons=0
+FAIL classic privacy 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=16 fields=0 regions=1(0 fit) beacons=0
+FAIL classic privacy 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=16 fields=0 regions=1(0 fit) beacons=0
+FAIL classic privacy 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=16 fields=0 regions=1(0 fit) beacons=0
+FAIL classic privacy 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=16 fields=0 regions=1(0 fit) beacons=0
+FAIL classic privacy 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=16 fields=0 regions=1(0 fit) beacons=0
+PASS classic privacy 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=15 fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__privacy__1440__light.png
+PASS classic privacy 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=15 fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__privacy__1440__dark.png
+PASS classic records-index 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=23 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__records-index__360__light.png
+PASS classic records-index 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=23 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__records-index__360__dark.png
+PASS classic records-index 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=23 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__records-index__390__light.png
+PASS classic records-index 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=23 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__records-index__390__dark.png
+PASS classic records-index 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=27 fields=0 regions=0(0 fit) beacons=0
+PASS classic records-index 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=27 fields=0 regions=0(0 fit) beacons=0
+PASS classic records-index 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=27 fields=0 regions=0(0 fit) beacons=0
+PASS classic records-index 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=27 fields=0 regions=0(0 fit) beacons=0
+PASS classic records-index 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=27 fields=0 regions=0(0 fit) beacons=0
+PASS classic records-index 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=- hyd=P stops=27 fields=0 regions=0(0 fit) beacons=0
+PASS classic records-index 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=27 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__records-index__1440__light.png
+PASS classic records-index 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=- hyd=P stops=27 fields=0 regions=0(0 fit) beacons=0 frame=sweep__classic__records-index__1440__dark.png
+FAIL classic record-most-goals 360 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__classic__record-most-goals__360__light.png
+FAIL classic record-most-goals 360 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__classic__record-most-goals__360__dark.png
+FAIL classic record-most-goals 390 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__classic__record-most-goals__390__light.png
+FAIL classic record-most-goals 390 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0 frame=sweep__classic__record-most-goals__390__dark.png
+FAIL classic record-most-goals 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL classic record-most-goals 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL classic record-most-goals 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL classic record-most-goals 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL classic record-most-goals 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL classic record-most-goals 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=9 regions=1(0 fit) beacons=0
+FAIL classic record-most-goals 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=P hyd=P stops=60+ fields=9 regions=1(1 fit) beacons=0 frame=sweep__classic__record-most-goals__1440__light.png
+FAIL classic record-most-goals 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=P hyd=P stops=60+ fields=9 regions=1(1 fit) beacons=0 frame=sweep__classic__record-most-goals__1440__dark.png
+FAIL classic records-after-siren 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__records-after-siren__360__light.png
+FAIL classic records-after-siren 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__records-after-siren__360__dark.png
+FAIL classic records-after-siren 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__records-after-siren__390__light.png
+FAIL classic records-after-siren 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__records-after-siren__390__dark.png
+FAIL classic records-after-siren 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic records-after-siren 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic records-after-siren 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic records-after-siren 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(1 fit) beacons=0
+FAIL classic records-after-siren 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=2(2 fit) beacons=0
+FAIL classic records-after-siren 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=2(2 fit) beacons=0
+FAIL classic records-after-siren 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=2(2 fit) beacons=0 frame=sweep__classic__records-after-siren__1440__light.png
+FAIL classic records-after-siren 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=2(2 fit) beacons=0 frame=sweep__classic__records-after-siren__1440__dark.png
+FAIL classic records-coaches 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__records-coaches__360__light.png
+FAIL classic records-coaches 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__records-coaches__360__dark.png
+FAIL classic records-coaches 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__records-coaches__390__light.png
+FAIL classic records-coaches 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0 frame=sweep__classic__records-coaches__390__dark.png
+FAIL classic records-coaches 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0
+FAIL classic records-coaches 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0
+FAIL classic records-coaches 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0
+FAIL classic records-coaches 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0
+FAIL classic records-coaches 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0
+FAIL classic records-coaches 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=2(0 fit) beacons=0
+FAIL classic records-coaches 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=2(2 fit) beacons=0 frame=sweep__classic__records-coaches__1440__light.png
+FAIL classic records-coaches 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=2(2 fit) beacons=0 frame=sweep__classic__records-coaches__1440__dark.png
+FAIL classic records-family 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__records-family__360__light.png
+FAIL classic records-family 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__records-family__360__dark.png
+FAIL classic records-family 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__records-family__390__light.png
+FAIL classic records-family 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__records-family__390__dark.png
+FAIL classic records-family 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic records-family 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic records-family 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic records-family 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic records-family 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0
+FAIL classic records-family 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0
+FAIL classic records-family 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__records-family__1440__light.png
+FAIL classic records-family 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__records-family__1440__dark.png
+FAIL classic records-father-son 360 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__records-father-son__360__light.png
+FAIL classic records-father-son 360 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__records-father-son__360__dark.png
+FAIL classic records-father-son 390 light st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__records-father-son__390__light.png
+FAIL classic records-father-son 390 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__records-father-son__390__dark.png
+FAIL classic records-father-son 760 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic records-father-son 760 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic records-father-son 761 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic records-father-son 761 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic records-father-son 834 light st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic records-father-son 834 dark st=200 loa=P ove=P fra=- foc=F pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic records-father-son 1440 light st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__records-father-son__1440__light.png
+FAIL classic records-father-son 1440 dark st=200 loa=P ove=P fra=P foc=F pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__records-father-son__1440__dark.png
+FAIL classic records-first-kick-goal 360 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0 frame=sweep__classic__records-first-kick-goal__360__light.png
+FAIL classic records-first-kick-goal 360 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0 frame=sweep__classic__records-first-kick-goal__360__dark.png
+FAIL classic records-first-kick-goal 390 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0 frame=sweep__classic__records-first-kick-goal__390__light.png
+FAIL classic records-first-kick-goal 390 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0 frame=sweep__classic__records-first-kick-goal__390__dark.png
+FAIL classic records-first-kick-goal 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0
+FAIL classic records-first-kick-goal 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0
+FAIL classic records-first-kick-goal 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0
+FAIL classic records-first-kick-goal 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(1 fit) beacons=0
+FAIL classic records-first-kick-goal 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+FAIL classic records-first-kick-goal 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0
+FAIL classic records-first-kick-goal 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0 frame=sweep__classic__records-first-kick-goal__1440__light.png
+FAIL classic records-first-kick-goal 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=1 regions=3(2 fit) beacons=0 frame=sweep__classic__records-first-kick-goal__1440__dark.png
+FAIL classic search-none 360 light st=200 loa=P ove=P fra=P foc=F pla=F pin=- hyd=P stops=12 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__search-none__360__light.png
+FAIL classic search-none 360 dark st=200 loa=P ove=P fra=P foc=F pla=F pin=- hyd=P stops=12 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__search-none__360__dark.png
+FAIL classic search-none 390 light st=200 loa=P ove=P fra=P foc=F pla=F pin=- hyd=P stops=12 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__search-none__390__light.png
+FAIL classic search-none 390 dark st=200 loa=P ove=P fra=P foc=F pla=F pin=- hyd=P stops=12 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__search-none__390__dark.png
+FAIL classic search-none 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=16 fields=1 regions=0(0 fit) beacons=0
+FAIL classic search-none 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=16 fields=1 regions=0(0 fit) beacons=0
+FAIL classic search-none 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=16 fields=1 regions=0(0 fit) beacons=0
+FAIL classic search-none 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=16 fields=1 regions=0(0 fit) beacons=0
+FAIL classic search-none 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=16 fields=1 regions=0(0 fit) beacons=0
+FAIL classic search-none 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=- hyd=P stops=16 fields=1 regions=0(0 fit) beacons=0
+FAIL classic search-none 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=- hyd=P stops=16 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__search-none__1440__light.png
+FAIL classic search-none 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=- hyd=P stops=16 fields=1 regions=0(0 fit) beacons=0 frame=sweep__classic__search-none__1440__dark.png
+FAIL classic qm-rows-geelong 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__qm-rows-geelong__360__light.png
+FAIL classic qm-rows-geelong 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__qm-rows-geelong__360__dark.png
+FAIL classic qm-rows-geelong 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__qm-rows-geelong__390__light.png
+FAIL classic qm-rows-geelong 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__qm-rows-geelong__390__dark.png
+FAIL classic qm-rows-geelong 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic qm-rows-geelong 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic qm-rows-geelong 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic qm-rows-geelong 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic qm-rows-geelong 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic qm-rows-geelong 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+PASS classic qm-rows-geelong 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__qm-rows-geelong__1440__light.png
+PASS classic qm-rows-geelong 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__qm-rows-geelong__1440__dark.png
+FAIL classic seasons-index 360 light st=200 loa=P ove=P fra=P foc=F pla=F pin=F hyd=P stops=60+ fields=6 regions=1(0 fit) beacons=0 frame=sweep__classic__seasons-index__360__light.png
+FAIL classic seasons-index 360 dark st=200 loa=P ove=P fra=P foc=F pla=F pin=F hyd=P stops=60+ fields=6 regions=1(0 fit) beacons=0 frame=sweep__classic__seasons-index__360__dark.png
+FAIL classic seasons-index 390 light st=200 loa=P ove=P fra=P foc=F pla=F pin=F hyd=P stops=60+ fields=6 regions=1(0 fit) beacons=0 frame=sweep__classic__seasons-index__390__light.png
+FAIL classic seasons-index 390 dark st=200 loa=P ove=P fra=P foc=F pla=F pin=F hyd=P stops=60+ fields=6 regions=1(0 fit) beacons=0 frame=sweep__classic__seasons-index__390__dark.png
+FAIL classic seasons-index 760 light st=200 loa=P ove=P fra=- foc=F pla=F pin=F hyd=P stops=60+ fields=6 regions=1(0 fit) beacons=0
+FAIL classic seasons-index 760 dark st=200 loa=P ove=P fra=- foc=F pla=F pin=F hyd=P stops=60+ fields=6 regions=1(0 fit) beacons=0
+FAIL classic seasons-index 761 light st=200 loa=P ove=P fra=- foc=F pla=F pin=F hyd=P stops=60+ fields=6 regions=1(0 fit) beacons=0
+FAIL classic seasons-index 761 dark st=200 loa=P ove=P fra=- foc=F pla=F pin=F hyd=P stops=60+ fields=6 regions=1(0 fit) beacons=0
+FAIL classic seasons-index 834 light st=200 loa=P ove=P fra=- foc=F pla=F pin=F hyd=P stops=60+ fields=6 regions=1(0 fit) beacons=0
+FAIL classic seasons-index 834 dark st=200 loa=P ove=P fra=- foc=F pla=F pin=F hyd=P stops=60+ fields=6 regions=1(0 fit) beacons=0
+FAIL classic seasons-index 1440 light st=200 loa=P ove=P fra=P foc=F pla=F pin=P hyd=P stops=60+ fields=6 regions=1(1 fit) beacons=0 frame=sweep__classic__seasons-index__1440__light.png
+FAIL classic seasons-index 1440 dark st=200 loa=P ove=P fra=P foc=F pla=F pin=P hyd=P stops=60+ fields=6 regions=1(1 fit) beacons=0 frame=sweep__classic__seasons-index__1440__dark.png
+FAIL classic season-1964 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=42(2 fit) beacons=0 frame=sweep__classic__season-1964__360__light.png
+FAIL classic season-1964 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=42(2 fit) beacons=0 frame=sweep__classic__season-1964__360__dark.png
+FAIL classic season-1964 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=42(2 fit) beacons=0 frame=sweep__classic__season-1964__390__light.png
+FAIL classic season-1964 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=42(2 fit) beacons=0 frame=sweep__classic__season-1964__390__dark.png
+FAIL classic season-1964 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=42(2 fit) beacons=0
+FAIL classic season-1964 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=42(2 fit) beacons=0
+FAIL classic season-1964 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=42(2 fit) beacons=0
+FAIL classic season-1964 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=42(2 fit) beacons=0
+FAIL classic season-1964 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=42(2 fit) beacons=0
+FAIL classic season-1964 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=42(2 fit) beacons=0
+PASS classic season-1964 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=42(42 fit) beacons=0 frame=sweep__classic__season-1964__1440__light.png
+PASS classic season-1964 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=42(42 fit) beacons=0 frame=sweep__classic__season-1964__1440__dark.png
+FAIL classic venues-index 360 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=7 regions=1(0 fit) beacons=0 frame=sweep__classic__venues-index__360__light.png
+FAIL classic venues-index 360 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=7 regions=1(0 fit) beacons=0 frame=sweep__classic__venues-index__360__dark.png
+FAIL classic venues-index 390 light st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=7 regions=1(0 fit) beacons=0 frame=sweep__classic__venues-index__390__light.png
+FAIL classic venues-index 390 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=F hyd=P stops=60+ fields=7 regions=1(0 fit) beacons=0 frame=sweep__classic__venues-index__390__dark.png
+FAIL classic venues-index 760 light st=200 loa=P ove=P fra=- foc=F pla=P pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL classic venues-index 760 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL classic venues-index 761 light st=200 loa=P ove=P fra=- foc=F pla=P pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL classic venues-index 761 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL classic venues-index 834 light st=200 loa=P ove=P fra=- foc=F pla=P pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL classic venues-index 834 dark st=200 loa=P ove=P fra=- foc=F pla=P pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0
+FAIL classic venues-index 1440 light st=200 loa=P ove=P fra=P foc=F pla=P pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0 frame=sweep__classic__venues-index__1440__light.png
+FAIL classic venues-index 1440 dark st=200 loa=P ove=P fra=P foc=F pla=P pin=P hyd=P stops=60+ fields=7 regions=1(1 fit) beacons=0 frame=sweep__classic__venues-index__1440__dark.png
+FAIL classic venue-mcg 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(1 fit) beacons=0 frame=sweep__classic__venue-mcg__360__light.png
+FAIL classic venue-mcg 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(1 fit) beacons=0 frame=sweep__classic__venue-mcg__360__dark.png
+FAIL classic venue-mcg 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(1 fit) beacons=0 frame=sweep__classic__venue-mcg__390__light.png
+FAIL classic venue-mcg 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(1 fit) beacons=0 frame=sweep__classic__venue-mcg__390__dark.png
+FAIL classic venue-mcg 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(6 fit) beacons=0
+FAIL classic venue-mcg 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(6 fit) beacons=0
+FAIL classic venue-mcg 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(6 fit) beacons=0
+FAIL classic venue-mcg 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(6 fit) beacons=0
+FAIL classic venue-mcg 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(6 fit) beacons=0
+FAIL classic venue-mcg 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(6 fit) beacons=0
+FAIL classic venue-mcg 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(5 fit) beacons=0 frame=sweep__classic__venue-mcg__1440__light.png
+FAIL classic venue-mcg 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=9(5 fit) beacons=0 frame=sweep__classic__venue-mcg__1440__dark.png
+FAIL classic venue-mcg-p1 360 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__venue-mcg-p1__360__light.png
+FAIL classic venue-mcg-p1 360 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__venue-mcg-p1__360__dark.png
+FAIL classic venue-mcg-p1 390 light st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__venue-mcg-p1__390__light.png
+FAIL classic venue-mcg-p1 390 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0 frame=sweep__classic__venue-mcg-p1__390__dark.png
+FAIL classic venue-mcg-p1 760 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic venue-mcg-p1 760 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic venue-mcg-p1 761 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic venue-mcg-p1 761 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic venue-mcg-p1 834 light st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+FAIL classic venue-mcg-p1 834 dark st=200 loa=P ove=P fra=- foc=P pla=- pin=F hyd=P stops=60+ fields=0 regions=1(0 fit) beacons=0
+PASS classic venue-mcg-p1 1440 light st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__venue-mcg-p1__1440__light.png
+PASS classic venue-mcg-p1 1440 dark st=200 loa=P ove=P fra=P foc=P pla=- pin=P hyd=P stops=60+ fields=0 regions=1(1 fit) beacons=0 frame=sweep__classic__venue-mcg-p1__1440__dark.png
+TOTALS load P588/F0/NA0  overflow P588/F0/NA0  frame P294/F0/NA294  focus P300/F288/NA0  placeholder P168/F72/NA348  pinned P102/F390/NA96  hydration P588/F0/NA0
+TELEMETRY logging=0 autocomplete=0 rscPrefetch=24 beacons=0 blocked=0 refused=0 aborts=0
+FAILS 750
+EXIT=0
+2026-12-17T00:24:42Z

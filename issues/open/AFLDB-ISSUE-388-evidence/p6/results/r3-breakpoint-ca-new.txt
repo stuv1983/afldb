@@ -1,0 +1,13 @@
+PASS ca ph-draft 559 light over 0 page:q 84.36 (text 122 area 206.36 font 16) | page:origin 222.09 (text 253 area 475.09 font 16) grid tracks 2
+PASS ca ph-draft 559 dark over 0 page:q 84.36 (text 122 area 206.36 font 16) | page:origin 222.09 (text 253 area 475.09 font 16) grid tracks 2
+PASS ca ph-draft 560 light over 0 page:q 84.83 (text 122 area 206.83 font 16) | page:origin 223.03 (text 253 area 476.03 font 16) grid tracks 2
+PASS ca ph-draft 560 dark over 0 page:q 84.83 (text 122 area 206.83 font 16) | page:origin 223.03 (text 253 area 476.03 font 16) grid tracks 2
+PASS ca ph-draft 561 light over 0 page:q 85.3 (text 122 area 207.3 font 16) | page:origin 223.97 (text 253 area 476.97 font 16) grid tracks 2
+PASS ca ph-draft 561 dark over 0 page:q 85.3 (text 122 area 207.3 font 16) | page:origin 223.97 (text 253 area 476.97 font 16) grid tracks 2
+PASS ca ph-draft-filtered 559 light over 0 page:q 84.36 (text 122 area 206.36 font 16) grid tracks 2
+PASS ca ph-draft-filtered 559 dark over 0 page:q 84.36 (text 122 area 206.36 font 16) grid tracks 2
+PASS ca ph-draft-filtered 560 light over 0 page:q 84.83 (text 122 area 206.83 font 16) grid tracks 2
+PASS ca ph-draft-filtered 560 dark over 0 page:q 84.83 (text 122 area 206.83 font 16) grid tracks 2
+PASS ca ph-draft-filtered 561 light over 0 page:q 85.3 (text 122 area 207.3 font 16) grid tracks 2
+PASS ca ph-draft-filtered 561 dark over 0 page:q 85.3 (text 122 area 207.3 font 16) grid tracks 2
+REMED-PROBE ca: 12 loads, 0 failing; logging loads 0

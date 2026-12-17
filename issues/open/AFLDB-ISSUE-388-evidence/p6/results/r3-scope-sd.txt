@@ -1,0 +1,53 @@
+PASS sd flow 1440 submit from aflw-home /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-clubs /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-club /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-seasons /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-season /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-match /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-ms /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-ms-results /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-players /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-players-empty /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-players-error /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-player /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-venues /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-player-404 /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-club-404 /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 submit from aflw-unmatched /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 second search from a scoped result (club in both competitions) /search?q=melbourne&scope=aflw links 1 AFLW, 0 AFL
+PASS sd flow 1440 scoped no result ?q=zzqxv&scope=aflw links 0 text "Search AFLW Search AFLW Search Search all AFL history instead → No AFLW results for “zzqxv” Check the spelling, or try a surname on its own."
+PASS sd flow 1440 submit from /search?scope=aflw /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 1440 AFL page stays the AFL search ?q=jack+dyer AFL player links 25
+PASS sd flow 1440 soft navigation / -> /aflw -> /aflw/clubs -> / [["/aflw",true,true,"ok"],["/aflw/clubs",true,true,"ok"],["/",true,true,"ok"]]
+PASS sd flow 1440 suggestions on /aflw 8 options [[null,"Katherine SmithGWS Giants, Narrm · 78 games AFLW PLAYER"],[null,"Taylor SmithBrisbane, Gold Coast · 77 games AFLW PLAYER"],[null,"Belinda SmithWaalitj Marawar, Walyalup, Western Bulldogs · 75 games AFLW PLAYER"],[null,"Amy SmithNorth Melbourne · 60 games AFLW PLAYER"]]
+PASS sd flow 1440 suggestions on /search?scope=aflw 8 options [[null,"Katherine SmithGWS Giants, Narrm · 78 games AFLW PLAYER"],[null,"Taylor SmithBrisbane, Gold Coast · 77 games AFLW PLAYER"],[null,"Belinda SmithWaalitj Marawar, Walyalup, Western Bulldogs · 75 games AFLW PLAYER"],[null,"Amy SmithNorth Melbourne · 60 games AFLW PLAYER"]]
+PASS sd flow 390 submit from aflw-home /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-clubs /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-club /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-seasons /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-season /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-match /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-ms /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-ms-results /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-players /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-players-empty /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-players-error /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-player /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-venues /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-player-404 /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-club-404 /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 submit from aflw-unmatched /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 second search from a scoped result (club in both competitions) /search?q=melbourne&scope=aflw links 1 AFLW, 0 AFL
+PASS sd flow 390 scoped no result ?q=zzqxv&scope=aflw links 0 text "Search AFLW Search AFLW Search Search all AFL history instead → No AFLW results for “zzqxv” Check the spelling, or try a surname on its own."
+PASS sd flow 390 submit from /search?scope=aflw /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS sd flow 390 AFL page stays the AFL search ?q=jack+dyer AFL player links 25
+PASS sd flow 390 soft navigation / -> /aflw -> /aflw/clubs -> / [["/aflw",true,true,"ok"],["/aflw/clubs",true,true,"ok"],["/",true,true,"ok"]]
+PASS sd flow 390 suggestions on /aflw 8 options [[null,"Katherine SmithGWS Giants, Narrm · 78 games AFLW PLAYER"],[null,"Taylor SmithBrisbane, Gold Coast · 77 games AFLW PLAYER"],[null,"Belinda SmithWaalitj Marawar, Walyalup, Western Bulldogs · 75 games AFLW PLAYER"],[null,"Amy SmithNorth Melbourne · 60 games AFLW PLAYER"]]
+PASS sd flow 390 suggestions on /search?scope=aflw 8 options [[null,"Katherine SmithGWS Giants, Narrm · 78 games AFLW PLAYER"],[null,"Taylor SmithBrisbane, Gold Coast · 77 games AFLW PLAYER"],[null,"Belinda SmithWaalitj Marawar, Walyalup, Western Bulldogs · 75 games AFLW PLAYER"],[null,"Amy SmithNorth Melbourne · 60 games AFLW PLAYER"]]
+PASS sd flow 1440 no JavaScript from /aflw /search?q=smith&scope=aflw links 14, AFL 0
+PASS sd flow 1440 no JavaScript from /aflw/players/Alexandra_Anderson /search?q=smith&scope=aflw links 14, AFL 0
+PASS sd flow 1440 no JavaScript from /search?scope=aflw /search?q=smith&scope=aflw links 14, AFL 0
+PASS sd flow 390 no JavaScript from /aflw /search?q=smith&scope=aflw links 14, AFL 0
+PASS sd flow 390 no JavaScript from /aflw/players/Alexandra_Anderson /search?q=smith&scope=aflw links 14, AFL 0
+PASS sd flow 390 no JavaScript from /search?scope=aflw /search?q=smith&scope=aflw links 14, AFL 0
+HEADER-SCOPE sd: 288 strips, 0 failing; 52 flows, 0 failing; 0 stalled loads retried; smallest placeholder clearance 19 over 288 visible fields

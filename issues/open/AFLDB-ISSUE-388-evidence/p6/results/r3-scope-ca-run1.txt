@@ -1,0 +1,149 @@
+FAIL ca aflw-home 360 light placeholder clearance -36
+FAIL ca aflw-clubs 360 light placeholder clearance -36
+FAIL ca aflw-club 360 light placeholder clearance -36
+FAIL ca aflw-seasons 360 light placeholder clearance -36
+FAIL ca aflw-season 360 light placeholder clearance -36
+FAIL ca aflw-match 360 light placeholder clearance -36
+FAIL ca aflw-ms 360 light placeholder clearance -36
+FAIL ca aflw-ms-results 360 light placeholder clearance -36
+FAIL ca aflw-players 360 light placeholder clearance -36
+FAIL ca aflw-players-empty 360 light placeholder clearance -36
+FAIL ca aflw-players-error 360 light placeholder clearance -36
+FAIL ca aflw-player 360 light placeholder clearance -36
+FAIL ca aflw-venues 360 light placeholder clearance -36
+FAIL ca aflw-player-404 360 light placeholder clearance -36
+FAIL ca aflw-club-404 360 light placeholder clearance -36
+FAIL ca aflw-unmatched 360 light placeholder clearance -36
+FAIL ca search-aflw-empty 360 light placeholder clearance -36
+FAIL ca search-aflw-results 360 light placeholder clearance -36
+FAIL ca search-aflw-none 360 light placeholder clearance -36
+FAIL ca search-plain 360 light placeholder clearance -44
+FAIL ca home 360 light placeholder clearance -44
+FAIL ca players 360 light placeholder clearance -44
+FAIL ca clubs 360 light placeholder clearance -44
+FAIL ca not-found 360 light placeholder clearance -44
+FAIL ca aflw-home 390 light placeholder clearance -6
+FAIL ca aflw-clubs 390 light placeholder clearance -6
+FAIL ca aflw-club 390 light placeholder clearance -6
+FAIL ca aflw-seasons 390 light placeholder clearance -6
+FAIL ca aflw-season 390 light placeholder clearance -6
+FAIL ca aflw-match 390 light placeholder clearance -6
+FAIL ca aflw-ms 390 light placeholder clearance -6
+FAIL ca aflw-ms-results 390 light placeholder clearance -6
+FAIL ca aflw-players 390 light placeholder clearance -6
+FAIL ca aflw-players-empty 390 light placeholder clearance -6
+FAIL ca aflw-players-error 390 light placeholder clearance -6
+FAIL ca aflw-player 390 light placeholder clearance -6
+FAIL ca aflw-venues 390 light placeholder clearance -6
+FAIL ca aflw-player-404 390 light placeholder clearance -6
+FAIL ca aflw-club-404 390 light placeholder clearance -6
+FAIL ca aflw-unmatched 390 light placeholder clearance -6
+FAIL ca search-aflw-empty 390 light placeholder clearance -6
+FAIL ca search-aflw-results 390 light placeholder clearance -6
+FAIL ca search-aflw-none 390 light placeholder clearance -6
+FAIL ca search-plain 390 light placeholder clearance -14
+FAIL ca home 390 light placeholder clearance -14
+FAIL ca players 390 light placeholder clearance -14
+FAIL ca clubs 390 light placeholder clearance -14
+FAIL ca not-found 390 light placeholder clearance -14
+FAIL ca aflw-home 360 dark placeholder clearance -36
+FAIL ca aflw-clubs 360 dark placeholder clearance -36
+FAIL ca aflw-club 360 dark placeholder clearance -36
+FAIL ca aflw-seasons 360 dark placeholder clearance -36
+FAIL ca aflw-season 360 dark placeholder clearance -36
+FAIL ca aflw-match 360 dark placeholder clearance -36
+FAIL ca aflw-ms 360 dark placeholder clearance -36
+FAIL ca aflw-ms-results 360 dark placeholder clearance -36
+FAIL ca aflw-players 360 dark placeholder clearance -36
+FAIL ca aflw-players-empty 360 dark placeholder clearance -36
+FAIL ca aflw-players-error 360 dark placeholder clearance -36
+FAIL ca aflw-player 360 dark placeholder clearance -36
+FAIL ca aflw-venues 360 dark placeholder clearance -36
+FAIL ca aflw-player-404 360 dark placeholder clearance -36
+FAIL ca aflw-club-404 360 dark placeholder clearance -36
+FAIL ca aflw-unmatched 360 dark placeholder clearance -36
+FAIL ca search-aflw-empty 360 dark placeholder clearance -36
+FAIL ca search-aflw-results 360 dark placeholder clearance -36
+FAIL ca search-aflw-none 360 dark placeholder clearance -36
+FAIL ca search-plain 360 dark placeholder clearance -44
+FAIL ca home 360 dark placeholder clearance -44
+FAIL ca players 360 dark placeholder clearance -44
+FAIL ca clubs 360 dark placeholder clearance -44
+FAIL ca not-found 360 dark placeholder clearance -44
+FAIL ca aflw-home 390 dark placeholder clearance -6
+FAIL ca aflw-clubs 390 dark placeholder clearance -6
+FAIL ca aflw-club 390 dark placeholder clearance -6
+FAIL ca aflw-seasons 390 dark placeholder clearance -6
+FAIL ca aflw-season 390 dark placeholder clearance -6
+FAIL ca aflw-match 390 dark placeholder clearance -6
+FAIL ca aflw-ms 390 dark placeholder clearance -6
+FAIL ca aflw-ms-results 390 dark placeholder clearance -6
+FAIL ca aflw-players 390 dark placeholder clearance -6
+FAIL ca aflw-players-empty 390 dark placeholder clearance -6
+FAIL ca aflw-players-error 390 dark placeholder clearance -6
+FAIL ca aflw-player 390 dark placeholder clearance -6
+FAIL ca aflw-venues 390 dark placeholder clearance -6
+FAIL ca aflw-player-404 390 dark placeholder clearance -6
+FAIL ca aflw-club-404 390 dark placeholder clearance -6
+FAIL ca aflw-unmatched 390 dark placeholder clearance -6
+FAIL ca search-aflw-empty 390 dark placeholder clearance -6
+FAIL ca search-aflw-results 390 dark placeholder clearance -6
+FAIL ca search-aflw-none 390 dark placeholder clearance -6
+FAIL ca search-plain 390 dark placeholder clearance -14
+FAIL ca home 390 dark placeholder clearance -14
+FAIL ca players 390 dark placeholder clearance -14
+FAIL ca clubs 390 dark placeholder clearance -14
+FAIL ca not-found 390 dark placeholder clearance -14
+PASS ca flow 1440 submit from aflw-home /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-clubs /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-club /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-seasons /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-season /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-match /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-ms /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-ms-results /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-players /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-players-empty /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-players-error /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-player /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-venues /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-player-404 /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-club-404 /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 submit from aflw-unmatched /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 second search from a scoped result (club in both competitions) /search?q=melbourne&scope=aflw links 1 AFLW, 0 AFL
+PASS ca flow 1440 scoped no result ?q=zzqxv&scope=aflw links 0 text "ENQUIRY · AFLW ONLY Search AFLW Search AFLW Search Search all AFL history instead → No AFLW results for “zzqxv” Check the spelling, or try a surname on its own."
+PASS ca flow 1440 submit from /search?scope=aflw /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 1440 AFL page stays the AFL search ?q=jack+dyer AFL player links 25
+PASS ca flow 1440 soft navigation / -> /aflw -> /aflw/clubs -> / [["/aflw",true,true,"ok"],["/aflw/clubs",true,true,"ok"],["/",true,true,"ok"]]
+PASS ca flow 1440 suggestions on /aflw 8 options [[null,"Katherine SmithGWS Giants, Narrm · 78 games AFLW PLAYER"],[null,"Taylor SmithBrisbane, Gold Coast · 77 games AFLW PLAYER"],[null,"Belinda SmithWaalitj Marawar, Walyalup, Western Bulldogs · 75 games AFLW PLAYER"],[null,"Amy SmithNorth Melbourne · 60 games AFLW PLAYER"]]
+PASS ca flow 1440 suggestions on /search?scope=aflw 8 options [[null,"Katherine SmithGWS Giants, Narrm · 78 games AFLW PLAYER"],[null,"Taylor SmithBrisbane, Gold Coast · 77 games AFLW PLAYER"],[null,"Belinda SmithWaalitj Marawar, Walyalup, Western Bulldogs · 75 games AFLW PLAYER"],[null,"Amy SmithNorth Melbourne · 60 games AFLW PLAYER"]]
+PASS ca flow 390 submit from aflw-home /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-clubs /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-club /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-seasons /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-season /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-match /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-ms /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-ms-results /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-players /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-players-empty /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-players-error /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-player /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-venues /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-player-404 /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-club-404 /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 submit from aflw-unmatched /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 second search from a scoped result (club in both competitions) /search?q=melbourne&scope=aflw links 1 AFLW, 0 AFL
+PASS ca flow 390 scoped no result ?q=zzqxv&scope=aflw links 0 text "ENQUIRY · AFLW ONLY Search AFLW Search AFLW Search Search all AFL history instead → No AFLW results for “zzqxv” Check the spelling, or try a surname on its own."
+PASS ca flow 390 submit from /search?scope=aflw /search?q=smith&scope=aflw links 14 AFLW, 0 AFL
+PASS ca flow 390 AFL page stays the AFL search ?q=jack+dyer AFL player links 25
+PASS ca flow 390 soft navigation / -> /aflw -> /aflw/clubs -> / [["/aflw",true,true,"ok"],["/aflw/clubs",true,true,"ok"],["/",true,true,"ok"]]
+PASS ca flow 390 suggestions on /aflw 8 options [[null,"Katherine SmithGWS Giants, Narrm · 78 games AFLW PLAYER"],[null,"Taylor SmithBrisbane, Gold Coast · 77 games AFLW PLAYER"],[null,"Belinda SmithWaalitj Marawar, Walyalup, Western Bulldogs · 75 games AFLW PLAYER"],[null,"Amy SmithNorth Melbourne · 60 games AFLW PLAYER"]]
+PASS ca flow 390 suggestions on /search?scope=aflw 8 options [[null,"Katherine SmithGWS Giants, Narrm · 78 games AFLW PLAYER"],[null,"Taylor SmithBrisbane, Gold Coast · 77 games AFLW PLAYER"],[null,"Belinda SmithWaalitj Marawar, Walyalup, Western Bulldogs · 75 games AFLW PLAYER"],[null,"Amy SmithNorth Melbourne · 60 games AFLW PLAYER"]]
+PASS ca flow 1440 no JavaScript from /aflw /search?q=smith&scope=aflw links 14, AFL 0
+PASS ca flow 1440 no JavaScript from /aflw/players/Alexandra_Anderson /search?q=smith&scope=aflw links 14, AFL 0
+PASS ca flow 1440 no JavaScript from /search?scope=aflw /search?q=smith&scope=aflw links 14, AFL 0
+PASS ca flow 390 no JavaScript from /aflw /search?q=smith&scope=aflw links 14, AFL 0
+PASS ca flow 390 no JavaScript from /aflw/players/Alexandra_Anderson /search?q=smith&scope=aflw links 14, AFL 0
+PASS ca flow 390 no JavaScript from /search?scope=aflw /search?q=smith&scope=aflw links 14, AFL 0
+HEADER-SCOPE ca: 288 strips, 96 failing; 52 flows, 0 failing; 0 stalled loads retried; smallest placeholder clearance -44 over 288 visible fields

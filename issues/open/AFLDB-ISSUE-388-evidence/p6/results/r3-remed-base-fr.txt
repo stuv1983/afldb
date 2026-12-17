@@ -1,0 +1,61 @@
+PASS fr ph-draft 360 light over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q 153.44 (text 104 area 257.44 font 16) | page:origin 37.44 (text 220 area 257.44 font 16) grid tracks 1
+PASS fr ph-draft 360 dark over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q 153.44 (text 104 area 257.44 font 16) | page:origin 37.44 (text 220 area 257.44 font 16) grid tracks 1
+PASS fr ph-draft 390 light over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 183.44 (text 104 area 287.44 font 16) | page:origin 67.44 (text 220 area 287.44 font 16) grid tracks 1
+PASS fr ph-draft 390 dark over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 183.44 (text 104 area 287.44 font 16) | page:origin 67.44 (text 220 area 287.44 font 16) grid tracks 1
+FAIL fr ph-draft 760 light over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 75.56 (text 104 area 179.56 font 16) | page:origin -40.42 FAIL (text 220 area 179.58 font 16) grid tracks 3
+FAIL fr ph-draft 760 dark over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 75.56 (text 104 area 179.56 font 16) | page:origin -40.42 FAIL (text 220 area 179.58 font 16) grid tracks 3
+FAIL fr ph-draft 761 light over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 75.88 (text 104 area 179.88 font 16) | page:origin -40.11 FAIL (text 220 area 179.89 font 16) grid tracks 3
+FAIL fr ph-draft 761 dark over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 75.88 (text 104 area 179.88 font 16) | page:origin -40.11 FAIL (text 220 area 179.89 font 16) grid tracks 3
+FAIL fr ph-draft 834 light over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 98.75 (text 104 area 202.75 font 16) | page:origin -17.23 FAIL (text 220 area 202.77 font 16) grid tracks 3
+FAIL fr ph-draft 834 dark over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 98.75 (text 104 area 202.75 font 16) | page:origin -17.23 FAIL (text 220 area 202.77 font 16) grid tracks 3
+FAIL fr ph-draft 1440 light over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 117.94 (text 104 area 221.94 font 16) | page:origin 1.94 FAIL (text 220 area 221.94 font 16) grid tracks 4
+FAIL fr ph-draft 1440 dark over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 117.94 (text 104 area 221.94 font 16) | page:origin 1.94 FAIL (text 220 area 221.94 font 16) grid tracks 4
+PASS fr ph-draft-filtered 360 light over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q 153.44 (text 104 area 257.44 font 16) grid tracks 1
+PASS fr ph-draft-filtered 360 dark over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q 153.44 (text 104 area 257.44 font 16) grid tracks 1
+PASS fr ph-draft-filtered 390 light over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 183.44 (text 104 area 287.44 font 16) grid tracks 1
+PASS fr ph-draft-filtered 390 dark over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 183.44 (text 104 area 287.44 font 16) grid tracks 1
+PASS fr ph-draft-filtered 760 light over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 75.56 (text 104 area 179.56 font 16) grid tracks 3
+PASS fr ph-draft-filtered 760 dark over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 75.56 (text 104 area 179.56 font 16) grid tracks 3
+PASS fr ph-draft-filtered 761 light over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 75.88 (text 104 area 179.88 font 16) grid tracks 3
+PASS fr ph-draft-filtered 761 dark over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 75.88 (text 104 area 179.88 font 16) grid tracks 3
+PASS fr ph-draft-filtered 834 light over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 98.75 (text 104 area 202.75 font 16) grid tracks 3
+PASS fr ph-draft-filtered 834 dark over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 98.75 (text 104 area 202.75 font 16) grid tracks 3
+PASS fr ph-draft-filtered 1440 light over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 117.94 (text 104 area 221.94 font 16) grid tracks 4
+PASS fr ph-draft-filtered 1440 dark over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 117.94 (text 104 area 221.94 font 16) grid tracks 4
+FAIL fr ph-home 360 light over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q -8.11 FAIL (text 220 area 211.89 font 17)
+FAIL fr ph-home 360 dark over 0 header:q 7.89 (text 220 area 227.89 font 17) | page:q -8.11 FAIL (text 220 area 211.89 font 17)
+PASS fr ph-home 390 light over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 21.89 (text 220 area 241.89 font 17)
+PASS fr ph-home 390 dark over 0 header:q 37.89 (text 220 area 257.89 font 17) | page:q 21.89 (text 220 area 241.89 font 17)
+PASS fr ph-home 760 light over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 303.89 (text 220 area 523.89 font 17)
+PASS fr ph-home 760 dark over 0 header:q 394.3 (text 220 area 614.3 font 17) | page:q 303.89 (text 220 area 523.89 font 17)
+PASS fr ph-home 761 light over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 291.89 (text 232 area 523.89 font 18)
+PASS fr ph-home 761 dark over 0 header:q 17.94 (text 232 area 249.94 font 18) | page:q 291.89 (text 232 area 523.89 font 18)
+PASS fr ph-home 834 light over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 291.89 (text 232 area 523.89 font 18)
+PASS fr ph-home 834 dark over 0 header:q 51.52 (text 232 area 283.52 font 18) | page:q 291.89 (text 232 area 523.89 font 18)
+PASS fr ph-home 1440 light over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 291.89 (text 232 area 523.89 font 18)
+PASS fr ph-home 1440 dark over 0 header:q 187.89 (text 232 area 419.89 font 18) | page:q 291.89 (text 232 area 523.89 font 18)
+FAIL fr coach-career 360 light over 0 [0 start 328/406 pin null cut 4/12 right -68.78 e.g. "57.0" -68.78] [0 mid 328/406 pin null cut 6/12 right -29.78] [0 max 328/406 pin null cut 3/12 right 9.22] [1 start 328/406 pin null cut 4/12 right -68.78 e.g. "57.8" -68.78] [1 mid 328/406 pin null cut 6/12 right -29.78] [1 max 328/406 pin null cut 3/12 right 9.22] 
+FAIL fr coach-career 360 dark over 0 [0 start 328/406 pin null cut 4/12 right -68.78 e.g. "57.0" -68.78] [0 mid 328/406 pin null cut 6/12 right -29.78] [0 max 328/406 pin null cut 3/12 right 9.22] [1 start 328/406 pin null cut 4/12 right -68.78 e.g. "57.8" -68.78] [1 mid 328/406 pin null cut 6/12 right -29.78] [1 max 328/406 pin null cut 3/12 right 9.22] 
+FAIL fr coach-career 390 light over 0 [0 start 358/406 pin null cut 3/12 right -38.78 e.g. "57.0" -38.78] [0 mid 358/406 pin null cut 6/12 right -14.78] [0 max 358/406 pin null cut 3/12 right 9.22] [1 start 358/406 pin null cut 3/12 right -38.78 e.g. "57.8" -38.78] [1 mid 358/406 pin null cut 6/12 right -14.78] [1 max 358/406 pin null cut 3/12 right 9.22] 
+FAIL fr coach-career 390 dark over 0 [0 start 358/406 pin null cut 3/12 right -38.78 e.g. "57.0" -38.78] [0 mid 358/406 pin null cut 6/12 right -14.78] [0 max 358/406 pin null cut 3/12 right 9.22] [1 start 358/406 pin null cut 3/12 right -38.78 e.g. "57.8" -38.78] [1 mid 358/406 pin null cut 6/12 right -14.78] [1 max 358/406 pin null cut 3/12 right 9.22] 
+FAIL fr coach-career 760 light over 0 [0 start 350/426 pin null cut 4/12 right -63.62 e.g. "57.0" -63.62] [0 mid 350/426 pin null cut 6/12 right -25.62] [0 max 350/426 pin null cut 3/12 right 12.38] [1 start 350/426 pin null cut 4/12 right -63.62 e.g. "57.8" -63.62] [1 mid 350/426 pin null cut 6/12 right -25.62] [1 max 350/426 pin null cut 3/12 right 12.38] 
+FAIL fr coach-career 760 dark over 0 [0 start 350/426 pin null cut 4/12 right -63.62 e.g. "57.0" -63.62] [0 mid 350/426 pin null cut 6/12 right -25.62] [0 max 350/426 pin null cut 3/12 right 12.38] [1 start 350/426 pin null cut 4/12 right -63.62 e.g. "57.8" -63.62] [1 mid 350/426 pin null cut 6/12 right -25.62] [1 max 350/426 pin null cut 3/12 right 12.38] 
+FAIL fr coach-career 761 light over 0 [0 start 351/426 pin null cut 4/12 right -62.62 e.g. "57.0" -62.62] [0 mid 351/426 pin null cut 6/12 right -24.62] [0 max 351/426 pin null cut 3/12 right 12.38] [1 start 351/426 pin null cut 4/12 right -62.62 e.g. "57.8" -62.62] [1 mid 351/426 pin null cut 6/12 right -24.62] [1 max 351/426 pin null cut 3/12 right 12.38] 
+FAIL fr coach-career 761 dark over 0 [0 start 351/426 pin null cut 4/12 right -62.62 e.g. "57.0" -62.62] [0 mid 351/426 pin null cut 6/12 right -24.62] [0 max 351/426 pin null cut 3/12 right 12.38] [1 start 351/426 pin null cut 4/12 right -62.62 e.g. "57.8" -62.62] [1 mid 351/426 pin null cut 6/12 right -24.62] [1 max 351/426 pin null cut 3/12 right 12.38] 
+FAIL fr coach-career 834 light over 0 [0 start 385/426 pin null cut 3/12 right -28.62 e.g. "57.0" -28.62] [0 mid 385/426 pin null cut 6/12 right -7.62] [0 max 385/426 pin null cut 3/12 right 12.38] [1 start 385/426 pin null cut 3/12 right -28.62 e.g. "57.8" -28.62] [1 mid 385/426 pin null cut 6/12 right -7.62] [1 max 385/426 pin null cut 3/12 right 12.38] 
+FAIL fr coach-career 834 dark over 0 [0 start 385/426 pin null cut 3/12 right -28.62 e.g. "57.0" -28.62] [0 mid 385/426 pin null cut 6/12 right -7.62] [0 max 385/426 pin null cut 3/12 right 12.38] [1 start 385/426 pin null cut 3/12 right -28.62 e.g. "57.8" -28.62] [1 mid 385/426 pin null cut 6/12 right -7.62] [1 max 385/426 pin null cut 3/12 right 12.38] 
+PASS fr coach-career 1440 light over 0 [0 start 551/551 pin null cut 0/12 right 12] [1 start 551/551 pin null cut 0/12 right 12] 
+PASS fr coach-career 1440 dark over 0 [0 start 551/551 pin null cut 0/12 right 12] [1 start 551/551 pin null cut 0/12 right 12] 
+FAIL fr coach-links 360 light over 0 links 386 underlined 0 colour rgb(27, 26, 23) min contrast 15.46
+FAIL fr coach-links 360 dark over 0 links 386 underlined 0 colour rgb(239, 233, 219) min contrast 15.45
+FAIL fr coach-links 390 light over 0 links 386 underlined 0 colour rgb(27, 26, 23) min contrast 15.46
+FAIL fr coach-links 390 dark over 0 links 386 underlined 0 colour rgb(239, 233, 219) min contrast 15.45
+FAIL fr coach-links 760 light over 0 links 386 underlined 0 colour rgb(27, 26, 23) min contrast 15.46
+FAIL fr coach-links 760 dark over 0 links 386 underlined 0 colour rgb(239, 233, 219) min contrast 15.45
+FAIL fr coach-links 761 light over 0 links 386 underlined 0 colour rgb(27, 26, 23) min contrast 15.46
+FAIL fr coach-links 761 dark over 0 links 386 underlined 0 colour rgb(239, 233, 219) min contrast 15.45
+FAIL fr coach-links 834 light over 0 links 386 underlined 0 colour rgb(27, 26, 23) min contrast 15.46
+FAIL fr coach-links 834 dark over 0 links 386 underlined 0 colour rgb(239, 233, 219) min contrast 15.45
+FAIL fr coach-links 1440 light over 0 links 386 underlined 0 colour rgb(27, 26, 23) min contrast 15.46
+FAIL fr coach-links 1440 dark over 0 links 386 underlined 0 colour rgb(239, 233, 219) min contrast 15.45
+REMED-PROBE fr: 60 loads, 32 failing; logging loads 0

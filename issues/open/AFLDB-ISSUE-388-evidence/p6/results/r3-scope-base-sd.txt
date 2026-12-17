@@ -1,0 +1,229 @@
+FAIL sd aflw-home 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 360 light scope false, expected true; hidden 
+FAIL sd aflw-club-404 360 light scope false, expected true; hidden 
+FAIL sd aflw-unmatched 360 light scope false, expected true; hidden 
+FAIL sd search-aflw-empty 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 360 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 390 light scope false, expected true; hidden 
+FAIL sd aflw-club-404 390 light scope false, expected true; hidden 
+FAIL sd aflw-unmatched 390 light scope false, expected true; hidden 
+FAIL sd search-aflw-empty 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 390 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 760 light scope false, expected true; hidden 
+FAIL sd aflw-club-404 760 light scope false, expected true; hidden 
+FAIL sd aflw-unmatched 760 light scope false, expected true; hidden 
+FAIL sd search-aflw-empty 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 760 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 761 light scope false, expected true; hidden 
+FAIL sd aflw-club-404 761 light scope false, expected true; hidden 
+FAIL sd aflw-unmatched 761 light scope false, expected true; hidden 
+FAIL sd search-aflw-empty 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 761 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 834 light scope false, expected true; hidden 
+FAIL sd aflw-club-404 834 light scope false, expected true; hidden 
+FAIL sd aflw-unmatched 834 light scope false, expected true; hidden 
+FAIL sd search-aflw-empty 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 834 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 1440 light scope false, expected true; hidden 
+FAIL sd aflw-club-404 1440 light scope false, expected true; hidden 
+FAIL sd aflw-unmatched 1440 light scope false, expected true; hidden 
+FAIL sd search-aflw-empty 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 1440 light scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 360 dark scope false, expected true; hidden 
+FAIL sd aflw-club-404 360 dark scope false, expected true; hidden 
+FAIL sd aflw-unmatched 360 dark scope false, expected true; hidden 
+FAIL sd search-aflw-empty 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 360 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 390 dark scope false, expected true; hidden 
+FAIL sd aflw-club-404 390 dark scope false, expected true; hidden 
+FAIL sd aflw-unmatched 390 dark scope false, expected true; hidden 
+FAIL sd search-aflw-empty 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 390 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 760 dark scope false, expected true; hidden 
+FAIL sd aflw-club-404 760 dark scope false, expected true; hidden 
+FAIL sd aflw-unmatched 760 dark scope false, expected true; hidden 
+FAIL sd search-aflw-empty 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 760 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 761 dark scope false, expected true; hidden 
+FAIL sd aflw-club-404 761 dark scope false, expected true; hidden 
+FAIL sd aflw-unmatched 761 dark scope false, expected true; hidden 
+FAIL sd search-aflw-empty 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 761 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 834 dark scope false, expected true; hidden 
+FAIL sd aflw-club-404 834 dark scope false, expected true; hidden 
+FAIL sd aflw-unmatched 834 dark scope false, expected true; hidden 
+FAIL sd search-aflw-empty 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 834 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-home 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-clubs 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-club 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-seasons 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-season 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-match 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-ms-results 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-empty 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-players-error 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-venues 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd aflw-player-404 1440 dark scope false, expected true; hidden 
+FAIL sd aflw-club-404 1440 dark scope false, expected true; hidden 
+FAIL sd aflw-unmatched 1440 dark scope false, expected true; hidden 
+FAIL sd search-aflw-empty 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-results 1440 dark scope false, expected true; hidden ; server HTML scope false
+FAIL sd search-aflw-none 1440 dark scope false, expected true; hidden ; server HTML scope false
+HEADER-SCOPE sd: 288 strips, 228 failing; 0 flows, 0 failing; 0 stalled loads retried; 0 strips with a transparent placeholder (label shown instead); smallest placeholder clearance 19 over 288 visible fields

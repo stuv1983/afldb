@@ -1,0 +1,162 @@
+disk free before cand: 354 GB
+build cand rc=0 22:18:20
+disk free before fr: 350 GB
+build fr rc=0 22:24:59
+disk free before sd: 345 GB
+build sd rc=0 22:31:36
+disk free before ca: 339 GB
+build ca rc=0 22:38:22
+== cand vs base
+IDENTICAL
+== fr vs base
+IDENTICAL
+== sd vs base
+IDENTICAL
+== ca vs base
+IDENTICAL
+BUILD-CHAIN-DONE
+before-count EXIT=0 22:38:31
+before-ledger EXIT=0 22:38:31
+serve 3891 EXIT=0
+serve 3892 EXIT=0
+serve 3893 EXIT=0
+e1-html EXIT=1 22:38:54
+e1-html-all EXIT=1 22:39:40
+e1-html-all2 EXIT=1 22:40:15
+chunk-gate rc=1 22:40:15
+notfound-chunks rc=1 22:40:16
+css1 EXIT=0 22:40:44
+css2 EXIT=0 22:41:13
+scope-fr rc=3 22:48:05
+remed-fr rc=0 22:51:01
+scope-fr2 rc=1 23:01:14
+nojs-fr rc=0 23:01:56
+font EXIT=0 23:06:31
+styles rc=1 23:28:16
+stop 3892 EXIT=0
+E1-DONE
+serve 3894 EXIT=0
+scope-sd rc=0 23:39:52
+remed-sd rc=1 23:42:35
+sweep-fr EXIT=0 23:46:03
+styles2 rc=1 23:50:25
+cue-classic rc=0 23:56:35
+cue-fr rc=0 00:02:51
+cue-sd rc=0 00:09:40
+cue-ca rc=0 00:16:10
+CUE-DONE
+counted-fr EXIT=0 00:22:47
+consent-fr EXIT=0 00:22:59
+sweep-cand EXIT=0 00:24:42
+stop 3891 EXIT=0
+serve 3895 EXIT=0
+scope-ca rc=1 00:36:34
+sweep-sd EXIT=0 00:37:56
+ph-fr EXIT=0 00:39:52
+remed-ca rc=1 00:41:21
+counted-sd EXIT=0 01:12:45
+consent-sd EXIT=0 01:12:57
+ph-sd EXIT=0 01:27:05
+e11-fr EXIT=0 01:28:56
+DESIGN-DONE fr 01:28:56
+stop 3893 EXIT=0
+sweep-ca EXIT=0 01:38:53
+e11-sd EXIT=0 02:16:36
+DESIGN-DONE sd 02:16:36
+stop 3894 EXIT=0
+counted-ca EXIT=0 02:18:16
+consent-ca EXIT=0 02:18:28
+ph-ca EXIT=0 02:31:45
+e11-ca EXIT=1 03:23:17
+DESIGN-DONE ca 03:23:17
+stop 3895 EXIT=0
+after-count EXIT=0 03:23:22
+after-ledger EXIT=0 03:23:22
+MAIN-DONE
+serve 3893 EXIT=0
+serve 3896 EXIT=0
+pair-html-fr rc=1 03:24:33
+pair-header-fr rc=3 03:24:34
+serve 3893 EXIT=0
+serve 3896 EXIT=0
+mask-counted-fr rc=0 03:28:11
+mask-counted-sd rc=0 03:28:34
+mask-counted-ca rc=0 03:29:04
+mask-ph-fr rc=0 03:29:08
+mask-ph-sd rc=0 03:29:12
+mask-ph-ca rc=0 03:29:16
+pair-header-fr rc=0 03:29:16
+mask-sweep-fr rc=0 03:29:26
+mask-sweep-sd rc=0 03:29:33
+mask-sweep-ca rc=0 03:29:45
+mask-sweep-cand rc=0 03:29:51
+mask-p5-fr rc=0 03:30:01
+mask-p5-sd rc=0 03:30:10
+mask-p5-ca rc=0 03:30:21
+mask-consent-fr rc=0 03:30:21
+mask-consent-sd rc=0 03:30:21
+mask-consent-ca rc=0 03:30:21
+MASK-DONE
+remed-base-fr rc=1 03:32:00
+strips-ca2 rc=0 03:32:28
+scope-base-fr rc=1 03:39:42
+row-links-fr rc=0 03:40:46
+stop 3893 EXIT=0
+stop 3896 EXIT=0
+serve 3894 EXIT=0
+serve 3896 EXIT=0
+pair-html-sd rc=1 03:41:51
+pair-header-sd rc=0 03:45:54
+remed-base-sd rc=1 03:48:46
+scope-base-sd rc=1 03:56:36
+row-links-sd rc=0 03:57:42
+stop 3894 EXIT=0
+stop 3896 EXIT=0
+serve 3895 EXIT=0
+serve 3896 EXIT=0
+pair-html-ca rc=1 03:58:50
+pair-header-ca rc=0 04:02:48
+remed-base-ca rc=1 04:07:43
+scope-base-ca rc=1 04:15:32
+row-links-ca rc=0 04:16:39
+stop 3895 EXIT=0
+stop 3896 EXIT=0
+PAIR-DONE
+four-cand EXIT=0 04:16:49
+sdcheck-cand EXIT=0 04:16:52
+stop 3891 EXIT=0
+four-fr EXIT=0 04:16:58
+sdcheck-fr EXIT=0 04:17:02
+stop 3893 EXIT=0
+four-sd EXIT=0 04:17:08
+sdcheck-sd EXIT=0 04:17:11
+stop 3894 EXIT=0
+four-ca EXIT=0 04:17:17
+sdcheck-ca EXIT=0 04:17:21
+stop 3895 EXIT=0
+serve 3891 EXIT=0
+serve 3892 EXIT=0
+aflw-cache-cand rc=0 04:17:32
+serve 3893 EXIT=0
+body-fr EXIT=1 04:18:44
+seo-fr EXIT=1 04:19:44
+aflw-cache-fr rc=0 04:19:48
+e10-fr EXIT=0
+stop 3893 EXIT=0
+serve 3894 EXIT=0
+body-sd EXIT=1 04:21:08
+seo-sd EXIT=1 04:21:08
+aflw-cache-sd rc=0 04:21:11
+e10-sd EXIT=0
+stop 3894 EXIT=0
+serve 3895 EXIT=0
+body-ca EXIT=1 04:22:29
+seo-ca EXIT=1 04:22:29
+aflw-cache-ca rc=0 04:22:33
+e10-ca EXIT=0
+stop 3895 EXIT=0
+stop 3892 EXIT=0
+stop 3891 EXIT=0
+after-count2 EXIT=0 04:22:55
+after-ledger2 EXIT=0 04:22:55
+ALL-DONE

@@ -1,0 +1,9 @@
+DIFF styles home 390 light status 200/200 items 208/208 differing 30 hydration 0/0 first: DIV.ledger-row|--accent:#0055cc;--accent-hover:#57400b;--acc :: grid-template-columns:230px 112px <> grid-template-columns:223px 119px
+DIFF styles aflw-home 390 light status 200/200 items 190/190 differing 21 hydration 0/0 first: DIV.ledger-row|--accent:#0055cc;--accent-hover:#57400b;--acc :: grid-template-columns:237px 105px <> grid-template-columns:244px 98px
+DIFF styles home 1440 light status 200/200 items 208/208 differing 30 hydration 0/0 first: DIV.ledger-row|--accent:#0055cc;--accent-hover:#57400b;--acc :: grid-template-columns:506.266px 112px <> grid-template-columns:499.266px 119px
+DIFF styles aflw-home 1440 light status 200/200 items 190/190 differing 21 hydration 0/0 first: DIV.ledger-row|--accent:#0055cc;--accent-hover:#57400b;--acc :: grid-template-columns:513.266px 105px <> grid-template-columns:520.266px 98px
+DIFF styles home 390 dark status 200/200 items 208/208 differing 30 hydration 0/0 first: DIV.ledger-row|--accent:#4499ff;--accent-hover:#e4c46e;--acc :: grid-template-columns:230px 112px <> grid-template-columns:223px 119px
+DIFF styles aflw-home 390 dark status 200/200 items 190/190 differing 21 hydration 0/0 first: DIV.ledger-row|--accent:#4499ff;--accent-hover:#e4c46e;--acc :: grid-template-columns:237px 105px <> grid-template-columns:244px 98px
+DIFF styles home 1440 dark status 200/200 items 208/208 differing 13 hydration 0/0 first: SPAN.score|--accent:#4499ff;--accent-hover:#e4c46e;--accent- :: inline-size:48px <> inline-size:56px
+DIFF styles aflw-home 1440 dark status 200/200 items 190/190 differing 17 hydration 0/0 first: DIV.ledger-row|--accent:#4499ff;--accent-hover:#e4c46e;--acc :: grid-template-columns:506.266px 112px <> grid-template-columns:513.266px 105px
+PAIR-PROBE styles: 52 routes, 208 comparisons, 8 different

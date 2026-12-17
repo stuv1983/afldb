@@ -1,0 +1,1 @@
+HEADER-SCOPE ca: 288 strips, 0 failing; 0 flows, 0 failing; 0 stalled loads retried; 144 strips with a transparent placeholder (label shown instead); smallest placeholder clearance 156 over 144 visible fields
