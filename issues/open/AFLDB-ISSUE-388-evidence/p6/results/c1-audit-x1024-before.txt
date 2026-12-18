@@ -1,0 +1,73 @@
+/seasons :: PADONLY start seasons "Seasons" @1024d/1024l
+/seasons?year_min=1990 :: PADONLY start seasons "Seasons" @1024l/1024d
+/seasons?from=1990 :: PADONLY start seasons "Seasons" @1024l/1024d
+/seasons/1964 :: TEXTCUT start matches-round-14 "Round 14 matches" text 5.4px past the window, cue @1024l/1024d
+/seasons/1964 :: TEXTCUT start matches-preliminary-final "Preliminary Final matches" text 3.4px past the window, cue @1024l/1024d
+/seasons/1999 :: PADONLY start matches-grand-final "Grand Final matches" @1024d/1024l
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy attendance records" @1024d/1024l
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy’s five largest crowds" @1024d/1024l
+/clubs/footscray :: NOTAB table-wrap "Western Bulldogs attendance records" @1024d/1024l
+/clubs/footscray :: NOTAB table-wrap "Western Bulldogs’s five largest crowds" @1024d/1024l
+/clubs/kangaroos :: NOTAB table-wrap "North Melbourne attendance records" @1024d/1024l
+/clubs/kangaroos :: NOTAB table-wrap "North Melbourne’s five largest crowds" @1024d/1024l
+/clubs/kangaroos :: SHARED ds-table-scroll "North Melbourne national honours" 34/49 "2024" @1024d/1024l
+/clubs/kangaroos :: TEXTCUT start ds-table-scroll "North Melbourne national honours" text 0.9px past the window, cue @1024d/1024l
+/clubs/kangaroos :: PADONLY start coach-records "North Melbourne coaches" @1024d/1024l
+/clubs/brisbane-lions :: NOTAB table-wrap "Brisbane Lions attendance records" @1024d/1024l
+/clubs/brisbane-lions :: NOTAB table-wrap "Brisbane Lions’s five largest crowds" @1024d/1024l
+/clubs/sydney :: NOTAB table-wrap "Sydney attendance records" @1024d/1024l
+/clubs/sydney :: NOTAB table-wrap "Sydney’s five largest crowds" @1024d/1024l
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs attendance records" @1024d/1024l
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs’s five largest crowds" @1024d/1024l
+/clubs/university :: NOTAB table-wrap "University attendance records" @1024d/1024l
+/clubs/university :: NOTAB table-wrap "University’s five largest crowds" @1024d/1024l
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Rivalry records — Carlton and Collingwood" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Streaks" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Carlton versus Collingwood, decade by decade" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Period-score rivalry records — Carlton and Collingwood" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Meetings by venue — Carlton and Collingwood" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Most matches in this rivalry" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Most goals in this rivalry" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Most goals in one match — 11, shared by 3 players" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: SHARED table-wrap "Most goals in one match — 11, shared by 3 players" 2/3 "Harry Vallence" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Most disposals in one match — 45" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Players who represented both Carlton and Collingwood" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Brownlow votes polled in matches between these clubs — 534 v" @1024l/1024d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Carlton versus Collingwood — All matches, page 1 of 11" @1024l/1024d
+/coaches/dan-minogue-20 :: NOTAB table-wrap @1024d/1024l
+/coaches/dan-minogue-20?opponent=geelong :: NOTAB table-wrap @1024d/1024l
+/coaches/dan-minogue-20?opponent=not-a-club-zz :: NOTAB table-wrap @1024l/1024d
+/coaches/compare?a=1&b=3 :: NOTAB table-wrap @1024d/1024l
+/players/jack-dyer-6244 :: NOTAB table-wrap @1024d/1024l
+/afldb-design-check-404 :: STATUS 404 @1024d/1024l
+/records/most-goals-in-a-game :: SHARED match "Most Goals in a Match: match performances" 28/50 "Fred Fanning" @1024d/1024l
+/records/most-disposals-in-a-game :: SHARED match "Most Disposals in a Match: match performances" 27/50 "Tom Mitchell" @1024d/1024l
+/records/most-goals-in-a-season :: SHARED season "Most Goals in a Season: season leaders" 38/50 "Bob Pratt" @1024d/1024l
+/records/most-goals-in-a-season :: PADONLY start season "Most Goals in a Season: season leaders" @1024d/1024l
+/records/not-a-record-zz :: STATUS 404 @1024d/1024l
+/records/family :: PADONLY start families "Family leaderboard" @1024d/1024l
+/awards/not-an-award-zz :: STATUS 404 @1024d/1024l
+/awards/rising-star/1900 :: STATUS 404 @1024d/1024l
+/brownlow/2026 :: PADONLY start vote-count "Full vote count" @1024d/1024l
+/brownlow/1942 :: STATUS 404 @1024d/1024l
+/honour-teams/not-a-team-zz :: STATUS 404 @1024d/1024l
+/players/dick-reynolds-3786 :: NOTAB table-wrap @1024d/1024l
+/search/qualifying-matches :: STATUS 404 @1024d/1024l
+/search/qualifying-matches?plan=not-a-token&club=collingwood :: STATUS 404 @1024d/1024l
+/matches/4866 :: PADONLY start periods "Cumulative score at each break" @1024d/1024l
+/matches/2762 :: PADONLY start periods "Cumulative score at each break" @1024d/1024l
+/matches/2762 :: PADONLY start squad-carlton "Carlton players" @1024d/1024l
+/matches/04866 :: STATUS 404 @1024d/1024l
+/matches/0 :: STATUS 404 @1024d/1024l
+/matches/4866abc :: STATUS 404 @1024d/1024l
+/matches/2147483648 :: STATUS 404 @1024d/1024l
+/matches/18275 :: STATUS 404 @1024d/1024l
+/venues/Victoria-Park/matches :: TEXTCUT start match-history "Victoria Park match history" text 6px past the window, cue @1024d
+/venues/not-a-venue-zz/matches :: STATUS 404 @1024d/1024l
+/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWRpY2F0ZXMiOltdLCJjbHViU2Vhc29uQ29uZGl0aW9ucyI6W10sInRpZVBvbGljeSI6ImFsbCIsImxpbWl0IjoxMDB9&club=geelong :: STATUS 404 @1024d/1024l
+/aflw/seasons/2026 :: TEXTCUT start ladder "AFLW ladder" text 1.2px past the window, cue @1024d/1024l
+/aflw/matches/7-1-gee-ric :: PADONLY start scoring-progression "AFLW scoring progression" @1024d/1024l
+/aflw/players/Zz_No_Such_Player :: STATUS 404 @1024d/1024l
+/aflw/zz-not-a-page :: CONSOLE Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the @1024d/1024l
+REGION-AUDIT sd: 408 loads (204 routes), 718 overflowing regions, 718 photographed, 692 cut text at start (683 of them cued), 317 loads clean; {"PADONLY":24,"TEXTCUT":9,"NOTAB":88,"SHARED":10,"STATUS":32,"CONSOLE":2}; logging 0; 506 s
+RC=0

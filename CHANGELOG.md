@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 P6 C1: the Stats Desk edge shade shows when only a few pixels of a table are hidden (18 December 2026; branch `claude/issue-388-p6`, commit `a557e41b`; not merged or deployed)
+
+- Stats Desk only; Classic, Footy Record and Club Archive are unchanged (Classic HTML and computed styles equal to before).
+- The edge shade of a scrolling table now shows when a table hides only a few pixels. Before, it stayed hidden until about 27 px were hidden, so a table such as the 2026 Semi Final at 1024 px cut 2 px of text with no sign. A table that fits still shows no shade.
+- The site-design tests assert the narrow solid covers, and the evidence kit's region audit now reports text that a weak shade leaves cut, whatever the cell padding.
+
 ### ISSUE-388 P6 consolidated remediation: tables that scroll, links and cut text in the three site designs (17-18 December 2026; PR #74 merged as `3208d929`, deployed to DEV)
 
 - Footy Record, Stats Desk and Club Archive only. Classic pages are equal to before.
