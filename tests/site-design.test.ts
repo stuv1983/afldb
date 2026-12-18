@@ -3644,7 +3644,26 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
       expect(bg.match(/no-repeat scroll/g)).toHaveLength(2);
       expect(bg).toMatch(/var\(--bg(?:-raised)?\)$/);
       const paper = /(var\(--bg(?:-raised)?\))$/.exec(bg)?.[1] as string;
-      expect(bg.split(`${paper} 40%`).length - 1, 'the covers take the paper colour').toBe(2);
+      if (design === 'stats-desk') {
+        // C1 (owner 18 Dec 2026): a cover wider than its shade, or one that fades, hides the shade while a few pixels are hidden
+        const layers: string[] = [];
+        let depth = 0;
+        let start = 0;
+        for (let i = 0; i < bg.length; i += 1) {
+          if (bg[i] === '(') depth += 1;
+          else if (bg[i] === ')') depth -= 1;
+          else if (bg[i] === ',' && depth === 0) { layers.push(bg.slice(start, i).trim()); start = i + 1; }
+        }
+        layers.push(bg.slice(start).trim());
+        const covers = layers.filter((l) => l.endsWith('no-repeat local'));
+        const shades = layers.filter((l) => l.endsWith('no-repeat scroll'));
+        expect(covers).toEqual(['left', 'right'].map((side) => `linear-gradient(${paper}, ${paper}) ${side} / calc(0.5rem + 2px) 100% no-repeat local`));
+        for (const cover of covers) expect(cover, 'a cover is solid: no transparent stop').not.toMatch(/transparent|rgba\(/);
+        expect(shades.map((s) => /\/ (\S+) 100% no-repeat scroll$/.exec(s)?.[1])).toEqual(['0.5rem', '0.5rem']);
+        expect(shades.map((s) => / (left|right) 1px top 0 \//.exec(s)?.[1])).toEqual(['left', 'right']);
+      } else {
+        expect(bg.split(`${paper} 40%`).length - 1, 'the covers take the paper colour').toBe(2);
+      }
     }
   });
 

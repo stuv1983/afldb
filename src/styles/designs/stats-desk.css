@@ -2916,12 +2916,14 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
 
 /* Scroll cue (F-R3c family, F-R3v-x-01): a shade on each side that still has columns. Two covers in the paper colour move with
    the content and two shades stay with the window, so a side shows its shade only while columns are hidden there, and a table
-   that fits shows none. */
+   that fits shows none. The covers are solid and only 2px wider than a shade (C1, owner 18 Dec 2026): a wider fading cover hid
+   the shade until about 27px of the table were hidden, so a table that hid a few pixels, or cut a few pixels of text, showed no
+   sign of it. */
 .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] .ds-table-scroll,
 .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] .table-wrap {
   background:
-    linear-gradient(to right, var(--bg) 40%, transparent) left / 1.75rem 100% no-repeat local,
-    linear-gradient(to left, var(--bg) 40%, transparent) right / 1.75rem 100% no-repeat local,
+    linear-gradient(var(--bg), var(--bg)) left / calc(0.5rem + 2px) 100% no-repeat local,
+    linear-gradient(var(--bg), var(--bg)) right / calc(0.5rem + 2px) 100% no-repeat local,
     linear-gradient(to right, color-mix(in srgb, var(--text-muted) 75%, transparent), transparent) left 1px top 0 / 0.5rem 100% no-repeat scroll,
     linear-gradient(to left, color-mix(in srgb, var(--text-muted) 75%, transparent), transparent) right 1px top 0 / 0.5rem 100% no-repeat scroll,
     var(--bg);
