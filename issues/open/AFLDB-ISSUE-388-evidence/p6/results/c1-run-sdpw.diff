@@ -1,0 +1,8 @@
+77c77
+< TELE="$C/p6/telemetry"
+---
+> TELE="${C1_TELE:-$C/p6/telemetry}"
+92c92
+<   ( cd "$C/repo"
+---
+>   ( cd "${PW_REPO:-$C/repo}"

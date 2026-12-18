@@ -22,6 +22,7 @@ instructions `OWNER-LAUNCH-20261215.md` (verbatim). Parity table `documentation/
 | R0 to R4 | `1c01a541` (remediation, ISSUE-398) | **PASS**, every check explained | `results/r3-summary.md`, `results/r3-*`, `results/r2-*` |
 | R5 | merge `b5974982` | **PASS**: PR #72, verified backup, Classic deploy `b5974982589e-bHhy41Bshk_qeWvnxDhz3` (second execute; the first stopped itself, exit 43), E7, smoke, cleanup | `results/r5-*` |
 | R6, R7 | - | E8 prepared, not run; second owner checkpoint | `S6C-E8-PREPARED-20261217.md`, `OWNER-CHECKPOINT-S7b-20261217.md` |
+| C1 (18 Dec) | `a557e41b` (Stats Desk cue CSS, R-3, region audit) | **PASS**: text cut under a weak shade 16 → 0; audits TEXTCUT 5 → 0 and 9 → 0, nothing new; SD browser 14/14, 38/38; Classic vs `11eabb7a`: HTML 206/206, styles 1044/1044, fonts 0; 229 tagged rows deleted. Not pushed or deployed | `results/c1-*`, `SD-TARGETED-INVESTIGATION-20261218.md` |
 
 ## Builds
 
@@ -37,6 +38,7 @@ instructions `OWNER-LAUNCH-20261215.md` (verbatim). Parity table `documentation/
 | S4a final | cand `fd205ce9` | `afldb-i388-p6-cand-20261215T1000Z` | `alUzE_fh2Pun29RorAKzw` |
 | S4a final | fr / sd / ca `fd205ce9` | `afldb-i388-p6-{fr,sd,ca}-20261215T1005Z` | `4zY9dU5LZANzILzLSzwmh` / `Ls_XhB4a-J-87ClK_-c4C` (superseded by R1) / `4jnc9HSlmZ9uX4rNgsRBX` |
 | R1 | cand / sd `15662e59` | `afldb-i388-p6-cand-20261215T1830Z` (tests at `5c526fa7`), `-sd-20261215T1835Z` | `yvvQ_0UvT9Lxs94fwSkna` / `HXXcM85-BIPcO8woLoaRR` |
+| C1 | cand / sd `a557e41b` | `afldb-i388-p6-cand-20261218T0829Z`, `-sd-20261218T0829Z` | `lqbRshtO-SeVkL99UBhY6` / `LbRpzeI9kMwsVcwcBuhlt` |
 
 Part-A workspaces (`3081a45c`) archived 16 Dec (`D:\tmp\afldb-i388-p6-parta-host\`, host = local SHA-256), deletable. Controls `-{fr,sd,ca}-20261215T0935Z`.
 

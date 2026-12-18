@@ -1,0 +1,38 @@
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy attendance records" @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1024d/1440d
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy’s five largest crowds" @760l/390l/360l/761l/1024l/360d/760d/390d/761d/1024d
+/coaches/dan-minogue-20 :: NOTAB table-wrap @760l/390l/360l/761l/834l/1024l/360d/760d/390d/761d/834d/1024d
+/clubs/fitzroy :: PADONLY start games-leaders "Games leaders" @390l/390d
+/clubs/fitzroy :: PADONLY start goalkicking-leaders "Goalkicking leaders" @390l/390d
+/clubs/fitzroy :: PADONLY start players "Fitzroy players" @360l/360d
+/venues/melbourne-cricket-ground :: PADONLY start venue-clubs "Club records at Melbourne Cricket Ground" @390l/390d
+/afldb-design-check-404 :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1024d/1440d
+/records/most-goals :: PADONLY start career "Most Goals: career leaders" @760l/760d
+/records/not-a-record-zz :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1024d/1440d
+/awards/not-an-award-zz :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1024d/1440d
+/awards/rising-star/1900 :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1024d/1440d
+/brownlow/1942 :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1024d/1440d
+/honour-teams/not-a-team-zz :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1024d/1440d
+/search/qualifying-matches :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1024d/1440d
+/search/qualifying-matches?plan=not-a-token&club=collingwood :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1024d/1440d
+/awards/rising-star :: PADONLY start nominations-by-season "Nominations by season" @390l/390d
+/matches/04866 :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1440d/1024d
+/matches/0 :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1440d/1024d
+/matches/4866abc :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1440d/1024d
+/matches/2147483648 :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1440d/1024d
+/matches/18275 :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1440d/1024d
+/venues/not-a-venue-zz/matches :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1440d/1024d
+/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWRpY2F0ZXMiOltdLCJjbHViU2Vhc29uQ29uZGl0aW9ucyI6W10sInRpZVBvbGljeSI6ImFsbCIsImxpbWl0IjoxMDB9&club=geelong :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1440d/1024d
+/aflw/players/Zz_No_Such_Player :: STATUS 404 @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1440d/1024d
+/aflw/zz-not-a-page :: CONSOLE Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the @760l/390l/360l/761l/834l/1024l/1440l/360d/760d/390d/761d/834d/1440d/1024d
+/grid-solver :: PADONLY start drill-down "Eligible players for the open square" @390l/390d
+/seasons :: PADONLY start seasons "Seasons" @1024l/1024d
+/seasons?from=1990 :: PADONLY start seasons "Seasons" @1024l/1024d
+/seasons/1964 :: TEXTCUT start matches-round-14 "Round 14 matches" text 5.4px past the window, cue @1024l/1024d
+/seasons/1964 :: TEXTCUT start matches-preliminary-final "Preliminary Final matches" text 3.4px past the window, cue @1024l/1024d
+/records/family :: PADONLY start families "Family leaderboard" @1024l/1024d
+/aflw/players?page=21 :: PADONLY start players "AFLW players, career totals" @834l/834d
+/matches/4866 :: PADONLY start periods "Cumulative score at each break" @1024l/1024d
+/aflw/players/Alexandra_Anderson?page=6 :: PADONLY start match-log "AFLW match log" @761d
+/venues/Victoria-Park/matches :: TEXTCUT start match-history "Victoria Park match history" text 6px past the window, cue @1024d
+REGION-AUDIT sd: 1148 loads (82 routes), 668 overflowing regions, 668 photographed, 638 cut text at start (633 of them cued), 862 loads clean; {"NOTAB":36,"PADONLY":25,"STATUS":224,"CONSOLE":14,"TEXTCUT":5}; logging 0; 652 s
+RC=0
