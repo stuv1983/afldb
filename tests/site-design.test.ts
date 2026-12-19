@@ -480,7 +480,7 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     expect(Object.keys(SITE_DESIGN_COVERAGE).sort()).toEqual(publicRoutes());
   });
 
-  it('P2, P3, P4 and the P5 redirect-only route (ISSUE-388): converted routes list their landed designs, no other route lists any, and no design is ready', async () => {
+  it('P2, P3, P4 and the P5 redirect-only route (ISSUE-388): converted routes list their landed designs, no other route lists any, and the readiness map is the reviewed one', async () => {
     const P2 = ['/', '/draft', '/draft/[year]', '/players/[slug]', '/players/[slug]/matches'];
     const P3 = [
       '/seasons', '/seasons/[year]', '/clubs', '/clubs/[slug]', '/clubs/compare',
@@ -507,8 +507,9 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
           : P5_RENDERED.includes(route) ? P5_LANDED : P6_RENDERED.includes(route) ? P6_LANDED : [];
       expect([...designs].sort(), route).toEqual([...expected].sort());
     }
+    // One entry per design; an entry changes only in that design's own reviewed P6 readiness commit (plan 3.3, P6-I-10).
     const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
-    for (const design of NON_CLASSIC) expect(SITE_DESIGN_READINESS[design], design).toBe(false);
+    expect(SITE_DESIGN_READINESS).toEqual({ classic: true, 'footy-record': false, 'stats-desk': false, 'club-archive': false });
   });
 
   it('every value holds only known, non-Classic designs', () => {
@@ -550,6 +551,9 @@ import {
 } from '../tools/build/resolve-site-design';
 
 const ALL_READY = { classic: true, 'footy-record': true, 'stats-desk': true, 'club-archive': true };
+// The refusal cases pass this map rather than read the live constant (RA-02, 19 Dec 2026): once the P6 readiness commits
+// mark the designs ready, no real design is unready, and the refusals must stay tested.
+const ONLY_CLASSIC_READY = { classic: true, 'footy-record': false, 'stats-desk': false, 'club-archive': false };
 const stored = (value: unknown) => async () => value;
 const neverRead = async () => {
   throw new Error('the database must not be read');
@@ -593,14 +597,17 @@ describe('site design build resolver: resolveSiteDesign (plan 3.2.1)', () => {
   it('an unready design needs the unready switch, then resolves env-unready', async () => {
     await expect(resolveSiteDesign({
       env: { AFLDB_SITE_DESIGN: 'club-archive', AFLDB_SITE_DESIGN_ALLOW_UNREADY: '1' }, readStored: neverRead,
+      readiness: ONLY_CLASSIC_READY,
     })).resolves.toEqual({ design: 'club-archive', source: 'env-unready' });
   });
 
   it('an unready env design without the switch is refused (anything but "1" is not the switch)', async () => {
-    await expect(resolveSiteDesign({ env: { AFLDB_SITE_DESIGN: 'club-archive' }, readStored: neverRead }))
-      .rejects.toThrow(/not ready to publish/);
+    await expect(resolveSiteDesign({
+      env: { AFLDB_SITE_DESIGN: 'club-archive' }, readStored: neverRead, readiness: ONLY_CLASSIC_READY,
+    })).rejects.toThrow(/not ready to publish/);
     await expect(resolveSiteDesign({
       env: { AFLDB_SITE_DESIGN: 'club-archive', AFLDB_SITE_DESIGN_ALLOW_UNREADY: 'true' }, readStored: neverRead,
+      readiness: ONLY_CLASSIC_READY,
     })).rejects.toThrow(/not ready to publish/);
   });
 
@@ -608,13 +615,21 @@ describe('site design build resolver: resolveSiteDesign (plan 3.2.1)', () => {
     await expect(resolveSiteDesign({
       env: { AFLDB_SITE_DESIGN: 'classic', AFLDB_SITE_DESIGN_ALLOW_UNREADY: '1' }, readStored: neverRead,
     })).resolves.toEqual({ design: 'classic', source: 'env' });
+    // A non-Classic design once marked ready resolves as an ordinary env design, switch or not (RA-02).
+    for (const allow of ['1', undefined]) {
+      await expect(resolveSiteDesign({
+        env: { AFLDB_SITE_DESIGN: 'stats-desk', AFLDB_SITE_DESIGN_ALLOW_UNREADY: allow }, readStored: neverRead,
+        readiness: ALL_READY,
+      })).resolves.toEqual({ design: 'stats-desk', source: 'env' });
+    }
   });
 
   it('an unready STORED selection is refused, with or without the switch', async () => {
-    await expect(resolveSiteDesign({ env: {}, readStored: stored('stats-desk') }))
+    await expect(resolveSiteDesign({ env: {}, readStored: stored('stats-desk'), readiness: ONLY_CLASSIC_READY }))
       .rejects.toThrow(/not ready to publish/);
     await expect(resolveSiteDesign({
       env: { AFLDB_SITE_DESIGN_ALLOW_UNREADY: '1' }, readStored: stored('stats-desk'),
+      readiness: ONLY_CLASSIC_READY,
     })).rejects.toThrow(/not ready to publish/);
   });
 
@@ -665,8 +680,9 @@ describe('site design build resolver: resolveSiteDesign (plan 3.2.1)', () => {
   });
 
   it('a double-encoded unready stored design is still refused as not ready (ISSUE-393)', async () => {
-    await expect(resolveSiteDesign({ env: {}, readStored: fromText(JSON.stringify(JSON.stringify('stats-desk'))) }))
-      .rejects.toThrow(/not ready to publish/);
+    await expect(resolveSiteDesign({
+      env: {}, readStored: fromText(JSON.stringify(JSON.stringify('stats-desk'))), readiness: ONLY_CLASSIC_READY,
+    })).rejects.toThrow(/not ready to publish/);
   });
 
   it('an unknown stored design fails single- or double-encoded, and triple encoding is not unwrapped (ISSUE-393)', async () => {
@@ -724,7 +740,7 @@ describe('site design build resolver: runResolver modes', () => {
       const out: string[] = [];
       const code = await runResolver({
         argv: ['--check'], env: { AFLDB_SITE_DESIGN: 'footy-record', AFLDB_SITE_DESIGN_ALLOW_UNREADY: '1' },
-        cwd: dir, readStored: neverRead, stdout: (l) => out.push(l),
+        cwd: dir, readStored: neverRead, readiness: ONLY_CLASSIC_READY, stdout: (l) => out.push(l),
       });
       expect(code).toBe(0);
       expect(out).toEqual(['{"design":"footy-record","source":"env-unready"}']);
