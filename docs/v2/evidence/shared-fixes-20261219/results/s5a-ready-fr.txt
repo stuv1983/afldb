@@ -1,0 +1,19 @@
+== fr readiness (design footy-record)
+src/lib/site-design-names.ts vs base: DIFFERENT
+export const SITE_DESIGN_READINESS: Record<SiteDesign, boolean> = {
+  classic: true,
+  'footy-record': true,
+  'stats-desk': true,
+  'club-archive': true,
+};
+readiness block identical to base: yes
+built server chunks carrying the readiness object (all four true):
+  .next/server/app/admin/settings/page.js
+  .next/server/chunks/6287.js
+  count of server files with the all-true object: 2; with any false entry: 0
+site-design.build.json: {
+  "design": "footy-record",
+  "source": "env",
+  "readAt": "2026-12-19T11:40:13.350Z"
+}
+BUILD_ID: Qcu5Mvt2VsQ-o1FofbGfY  standalone: Qcu5Mvt2VsQ-o1FofbGfY

@@ -1892,7 +1892,10 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     }
   });
 
-  it('F-M7-01: no other stylesheet under src/ names the cancel button (Classic and shared CSS untouched)', () => {
+  // RECORDED SUPERSESSION (AFLDB-ISSUE-396, shared-fixes 19 Dec 2026, review V-01): Classic's own SearchBox field now takes the
+  // clear-button reserve out of layout while the placeholder shows, in ONE rule of globals.css, scoped to Classic
+  // (`:not(.ds-root .search-form)`), so no design stylesheet rule changes. Any other stylesheet naming the button still fails.
+  it('F-M7-01: no other stylesheet under src/ names the cancel button (design CSS plus the one scoped ISSUE-396 Classic rule)', () => {
     const found: string[] = [];
     const walk = (dir: string): void => {
       for (const e of sfs.readdirSync(dir, { withFileTypes: true })) {
@@ -1902,7 +1905,13 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
       }
     };
     walk(spath.join(SD_ROOT, 'src'));
-    expect(found.sort()).toEqual(SD_DESIGNS.map((d) => `src/styles/designs/${d}.css`).sort());
+    expect(found.sort()).toEqual([...SD_DESIGNS.map((d) => `src/styles/designs/${d}.css`), 'src/styles/globals.css'].sort());
+    // The globals.css mention is exactly the one Classic-scoped, placeholder-shown rule (display: none and nothing else).
+    const classicRules = sfs.readFileSync(spath.join(SD_ROOT, 'src/styles/globals.css'), 'utf8').replace(/\r\n/g, '\n')
+      .split('\n').filter((line) => line.includes('-webkit-search-cancel-button'));
+    expect(classicRules).toEqual([
+      '.search-form.search-box-form:not(.ds-root .search-form) input[type="search"]:placeholder-shown::-webkit-search-cancel-button {',
+    ]);
   });
 
   it('F-M7-01 false pass: margin and fit are taken against the rendered text area, never the content box, and an unknown text area fails closed', () => {

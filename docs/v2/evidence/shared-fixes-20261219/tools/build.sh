@@ -14,7 +14,16 @@ export PATH="$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"
 export NEXT_TELEMETRY_DISABLED=1
 export AFLDB_BUILD_WORKERS=4
 LABEL="${1:?label}"; STAMP="${2:?stamp}"; SHA="${3:?sha}"
-case "$LABEL" in base|cand) ;; *) echo "REFUSE label $LABEL"; exit 4 ;; esac
+# S5a (H2): fr|sd|ca are loopback design builds. SITE_DESIGN_READINESS is all true on 40a24823 and on the candidate, so AFLDB_SITE_DESIGN=<design>
+# resolves with source `env` and needs NO AFLDB_SITE_DESIGN_ALLOW_UNREADY (tools/build/resolve-site-design.ts: the switch only matters for an unready design).
+# cand additionally records `npm run typecheck` (rc) BEFORE the build, then removes .next so the build is clean. The stored selection is never touched.
+case "$LABEL" in
+  base|cand) DESIGN="" ;;
+  fr) DESIGN=footy-record ;;
+  sd) DESIGN=stats-desk ;;
+  ca) DESIGN=club-archive ;;
+  *) echo "REFUSE label $LABEL"; exit 4 ;;
+esac
 W="/mnt/ssd/afldb-shared-fixes-$LABEL-$STAMP"
 LOCK=/mnt/ssd/afldb-shared-fixes-build.lock
 if [ -e "$W" ]; then echo "REFUSE: $W exists"; exit 4; fi
@@ -35,16 +44,28 @@ install -m 600 /home/arm/projects/afldb/.env .env
 echo "npm ci start $(date -u +%FT%TZ)"
 flock /mnt/ssd/afldb-claude-heavy.lock npm ci --include=dev --no-audit --no-fund > "$W/sf/npm-ci.txt" 2>&1
 echo "npm ci end $(date -u +%FT%TZ)"
+TC_RC=na
+if [ "$LABEL" = cand ]; then
+  set +e
+  flock /mnt/ssd/afldb-claude-heavy.lock npm run typecheck > "$W/sf/typecheck.txt" 2>&1; TC_RC=$?
+  set -e
+  echo "typecheck rc=$TC_RC"
+  rm -rf .next
+fi
 T0=$(date +%s)
-echo "build start $(date -u +%FT%TZ) design=db AFLDB_BUILD_WORKERS=$AFLDB_BUILD_WORKERS"
-flock /mnt/ssd/afldb-claude-heavy.lock npm run build > "$W/sf/build-output.txt" 2>&1
+echo "build start $(date -u +%FT%TZ) design=${DESIGN:-db} AFLDB_BUILD_WORKERS=$AFLDB_BUILD_WORKERS"
+if [ -n "$DESIGN" ]; then
+  AFLDB_SITE_DESIGN="$DESIGN" flock /mnt/ssd/afldb-claude-heavy.lock npm run build > "$W/sf/build-output.txt" 2>&1
+else
+  flock /mnt/ssd/afldb-claude-heavy.lock npm run build > "$W/sf/build-output.txt" 2>&1
+fi
 T1=$(date +%s)
 BUILD_ID="$(cat .next/standalone/.next/BUILD_ID)"
 echo "build end $(date -u +%FT%TZ) BUILD_ID $BUILD_ID duration $((T1 - T0))s"
-LABEL_="$LABEL" STAMP_="$STAMP" SHA_="$SHA" BW_="$AFLDB_BUILD_WORKERS" BID_="$BUILD_ID" DUR_="$((T1 - T0))" OUT_="$W/sf/build-record.json" node -e '
+LABEL_="$LABEL" STAMP_="$STAMP" SHA_="$SHA" BW_="$AFLDB_BUILD_WORKERS" BID_="$BUILD_ID" DUR_="$((T1 - T0))" DES_="${DESIGN:-db}" TC_="$TC_RC" OUT_="$W/sf/build-record.json" node -e '
   const e = process.env;
   require("fs").writeFileSync(e.OUT_, JSON.stringify({ label: e.LABEL_, stamp: e.STAMP_, sha: e.SHA_, buildWorkers: Number(e.BW_), buildId: e.BID_,
-    buildSeconds: Number(e.DUR_), node: process.version, at: new Date().toISOString() }, null, 2), { mode: 0o600 });'
+    design: e.DES_, typecheckRc: e.TC_ === "na" ? null : Number(e.TC_), buildSeconds: Number(e.DUR_), node: process.version, at: new Date().toISOString() }, null, 2), { mode: 0o600 });'
 echo "build-record: $(tr -d '\n ' < "$W/sf/build-record.json")"
 if [ -f site-design.build.json ]; then echo "site-design.build.json: $(cat site-design.build.json)"; fi
 awk '/^Route \(app\)/,/^$/' "$W/sf/build-output.txt" > "$W/sf/route-table.txt"

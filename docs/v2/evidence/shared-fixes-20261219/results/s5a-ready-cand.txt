@@ -1,0 +1,19 @@
+== cand readiness (design classic)
+src/lib/site-design-names.ts vs base: DIFFERENT
+export const SITE_DESIGN_READINESS: Record<SiteDesign, boolean> = {
+  classic: true,
+  'footy-record': true,
+  'stats-desk': true,
+  'club-archive': true,
+};
+readiness block identical to base: yes
+built server chunks carrying the readiness object (all four true):
+  .next/server/app/admin/settings/page.js
+  .next/server/chunks/247.js
+  count of server files with the all-true object: 2; with any false entry: 0
+site-design.build.json: {
+  "design": "classic",
+  "source": "db",
+  "readAt": "2026-12-19T11:23:50.259Z"
+}
+BUILD_ID: KHatnsarqKSvrRSxT-x7V  standalone: KHatnsarqKSvrRSxT-x7V

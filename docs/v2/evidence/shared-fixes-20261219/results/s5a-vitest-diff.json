@@ -1,0 +1,804 @@
+{
+  "cand": {
+    "files": 322,
+    "filesFailed": 111,
+    "tests": 14454,
+    "failed": 87,
+    "passed": 14315,
+    "skipped": 52,
+    "suites": 2356
+  },
+  "base": {
+    "files": 322,
+    "filesFailed": 110,
+    "tests": 14408,
+    "failed": 86,
+    "passed": 14270,
+    "skipped": 52,
+    "suites": 2349
+  },
+  "failingFilesOnlyInCandidate": [
+    {
+      "file": "tests/site-design.test.ts",
+      "cause": "AssertionError: expected [ …(4) ] to deeply equal [ …(3) ]",
+      "failedTests": [
+        "P1b design CSS scope grammar (R5-388-01, R5-388-02) F-M7-01: no other stylesheet under src/ names the cancel button (Classic and shared CSS untouched)"
+      ]
+    }
+  ],
+  "failingFilesOnlyInBase": [],
+  "failingInBoth": [
+    {
+      "file": "tests/after-siren-normalisation.test.ts",
+      "cause": "Error: python exited 1: Traceback (most recent call last):",
+      "sameFailedTests": true,
+      "candFailedCount": 30,
+      "baseFailedCount": 30
+    },
+    {
+      "file": "tests/brownlow-season-artefact.test.ts",
+      "cause": "AssertionError: expected 'Traceback (most recent call last):\\n …' to be '' // Object.is equality",
+      "sameFailedTests": true,
+      "candFailedCount": 15,
+      "baseFailedCount": 15
+    },
+    {
+      "file": "tests/coach-reconciliation.test.ts",
+      "cause": "python exited 1: Traceback (most recent call last):",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/draftguru-acquisition.test.ts",
+      "cause": "AssertionError: Required frozen sample is missing: /mnt/ssd/afldb-shared-fixes-cand-20261219T112037Z/repo/data/sources/draftguru/person-html",
+      "sameFailedTests": true,
+      "candFailedCount": 2,
+      "baseFailedCount": 2
+    },
+    {
+      "file": "tests/father-son-reconciliation.test.ts",
+      "cause": "Error: python exited 1: Traceback (most recent call last):",
+      "sameFailedTests": true,
+      "candFailedCount": 11,
+      "baseFailedCount": 11
+    },
+    {
+      "file": "tests/fitzroy-core-import.test.ts",
+      "cause": "Error: ENOENT: no such file or directory, open '/mnt/ssd/afldb-shared-fixes-cand-20261219T112037Z/repo/data/sources/afltables/fitzroy_core/f",
+      "sameFailedTests": true,
+      "candFailedCount": 4,
+      "baseFailedCount": 4
+    },
+    {
+      "file": "tests/height-reconciliation.test.ts",
+      "cause": "Error: Traceback (most recent call last):",
+      "sameFailedTests": true,
+      "candFailedCount": 10,
+      "baseFailedCount": 10
+    },
+    {
+      "file": "tests/integration/access-codes.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-audit.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-awards.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-brownlow.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-club-leadership.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-coaches.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-draft.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-fixtures.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-lifecycle.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-season-lists.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-special-records.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/admin-upload-route.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/afl-api-c7-observation.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/afl-api-lineup-store.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/afl-api-ownership-census.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/after-siren.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/auth-audit-jsonb.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/awards-reload-links.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/b1a-successor.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/brownlow-pending-coverage.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/brownlow-pending-populated.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/brownlow-pending-projection.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/brownlow-season-attachment.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/club-coach-records.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/club-comparison-route.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/club-comparison-view.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/club-comparison.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/club-crowd-records.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/club-honours.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/club-match-records.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/club-players.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/club-premiership-players.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/club-premierships.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/coach-comparison-route.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/coach-head-to-head.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/data-editor.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/database.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/datasets.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/db-health.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/db-promotion-receipts.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/derived-rebuild-parity.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/dob-enrichment-issues.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/draft-linkage.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/draftguru-import.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/email-intake.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/first-kick-goal-reload-links.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/fk-indexes.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/grid-solver-investigation.test.ts",
+      "cause": "DATABASE_URL is not set",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/grid-solver.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/gridley-aa-oracle.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/gridley-corpus.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/gridley-height-oracle.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/home-records.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/import-role-match-lock.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/import-role-parity.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/isolated-populated-lifecycle.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/join-request-approval.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/match-admin-create.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/match-admin-delete.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/match-results-promotion.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-answer-boundary.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-answers-after-siren.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-answers-coaching.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-answers-cross-domain.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-answers-first-kick-goal.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-answers-game-season.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-answers-relationships.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-answers-team-club.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-answers.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-search-telemetry-clear.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-semantic-mapping.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/nl-vocab.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/observation-spine.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/player-compare.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/player-family-and-coaching.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/player-honours.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/player-link-concurrency.test.ts",
+      "cause": "DATABASE_URL is not set",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/player-matching.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/privileges.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/query-builder.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/release-gates.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/sealed-editor-guard.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/settle-afl-api-brownlow-backtest.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/settle-afl-api-brownlow-reschedule.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/settle-afl-api-brownlow.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/settle-afl-api-fixtures.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/settle-afl-api-issue276.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/settle-afl-api-state-b.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/settle-afl-api.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/settle-afltables.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/special-records-lifecycle.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/special-records-public-suppression.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/submission-promotion.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/v2-afl-api-settle-findings.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/v2-brownlow-eligibility.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/v2-brownlow-production-correction.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/v2-coleman-publication.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/v2-curated-awards.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/v2-fixture-writer.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/integration/venue-records.test.ts",
+      "cause": "AFLDB_TEST_DATABASE_URL must be set to run integration tests. Unit tests run without it; these do not.",
+      "sameFailedTests": true,
+      "candFailedCount": 0,
+      "baseFailedCount": 0
+    },
+    {
+      "file": "tests/reference-data.test.ts",
+      "cause": "AssertionError:",
+      "sameFailedTests": true,
+      "candFailedCount": 2,
+      "baseFailedCount": 2
+    },
+    {
+      "file": "tests/sibling-reconciliation.test.ts",
+      "cause": "Error: python exited 1: Traceback (most recent call last):",
+      "sameFailedTests": true,
+      "candFailedCount": 12,
+      "baseFailedCount": 12
+    }
+  ],
+  "filesPresentOnlyInBase": [],
+  "filesPresentOnlyInCandidate": []
+}

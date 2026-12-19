@@ -1,0 +1,3 @@
+readiness block identical to base: yes
+site-design.build.json: {
+BUILD_ID: sK-ffgRthi1u2fZbnxEqM  standalone: sK-ffgRthi1u2fZbnxEqM

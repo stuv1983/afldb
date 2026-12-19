@@ -26,6 +26,19 @@ const listener = () => { try { return execFileSync('ss', ['-ltnpH', `sport = :${
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const get = (p) => new Promise((resolve) => { const r = http.get({ host: '127.0.0.1', port, path: p, timeout: 3000 }, (res) => { res.resume(); resolve(res.statusCode); }); r.on('error', () => resolve(0)); r.on('timeout', () => { r.destroy(); resolve(0); }); });
 
+// Read-only: max_connections - superuser_reserved_connections - pg_stat_activity count, as the owner role from the workspace .env (never printed). Asserts afldb_dev.
+async function liveFree(env) {
+  const postgres = require('node:module').createRequire(path.join(ws, 'repo', 'package.json'))('postgres');
+  const sql = postgres(env.AFLDB_OWNER_DATABASE_URL, { max: 1, onnotice: () => {} });
+  try {
+    await sql`SET default_transaction_read_only = on`;
+    const [{ db }] = await sql`SELECT current_database() AS db`;
+    if (db !== 'afldb_dev') throw new Error(`database ${db}`);
+    const [r] = await sql.unsafe("SELECT current_setting('max_connections')::int AS max, current_setting('superuser_reserved_connections')::int AS reserved, (SELECT count(*) FROM pg_stat_activity)::int AS used");
+    return r.max - r.reserved - r.used;
+  } finally { await sql.end({ timeout: 5 }); }
+}
+
 async function start() {
   if (listener()) { console.error(`REFUSE: port ${port} in use`); process.exit(4); }
   const standalone = path.join(ws, 'repo', '.next', 'standalone');
@@ -42,10 +55,20 @@ async function start() {
       for (const k of g.keys) { const u = new URL(env[k]); u.hostname = '127.0.0.1'; u.port = String(proxyPort - i); env[k] = u.toString(); rewritten += 1; }
     });
   }
-  const childEnv = { PATH: process.env.PATH, HOME: process.env.HOME, ...env, NODE_ENV: 'production', HOSTNAME: '127.0.0.1', PORT: String(port), AFLDB_WORKERS: '1', AFLDB_POOL_MAX: '3', NEXT_TELEMETRY_DISABLED: '1' };
+  // S5a (H2): --four-workers starts deploy/server-cluster.mjs with AFLDB_WORKERS=4 and AFLDB_TRACE_REQUESTS=on (responses carry x-afldb-worker), as the DEV unit does, for
+  // `release.mjs site-design-check --workers 4` ONLY, and ALONE (run no other server). Slot cost = workers x (pool 3 + 3) = 24; a live read-only pg_stat_activity check
+  // refuses the start unless at least 20 connection slots stay free (the P6 serve.sh rule), for the single process too.
+  const four = rest.includes('--four-workers');
+  const free = await liveFree(env);
+  console.log(`live connection slots free before start: ${free}`);
+  if (free < 20) { console.error(`REFUSE: ${free} free connection slots, need at least 20`); process.exit(4); }
+  const childEnv = { PATH: process.env.PATH, HOME: process.env.HOME, ...env, NODE_ENV: 'production', HOSTNAME: '127.0.0.1', PORT: String(port), AFLDB_WORKERS: four ? '4' : '1', AFLDB_POOL_MAX: '3', NEXT_TELEMETRY_DISABLED: '1',
+    ...(four ? { AFLDB_TRACE_REQUESTS: 'on' } : {}) };
   fs.mkdirSync(sfDir, { recursive: true });
   const out = fs.openSync(path.join(sfDir, `server-${port}.txt`), 'a', 0o600);
-  const child = spawn(process.execPath, ['server.js'], { cwd: standalone, env: childEnv, detached: true, stdio: ['ignore', out, out] });
+  const child = four
+    ? spawn(process.execPath, [path.join(ws, 'repo', 'deploy', 'server-cluster.mjs')], { cwd: standalone, env: childEnv, detached: true, stdio: ['ignore', out, out] })
+    : spawn(process.execPath, ['server.js'], { cwd: standalone, env: childEnv, detached: true, stdio: ['ignore', out, out] });
   child.unref();
   fs.writeFileSync(pidFile, `${child.pid}\n`);
   let code = 0;

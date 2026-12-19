@@ -242,4 +242,7 @@ attributable to this run is recorded exactly and left for the owner (never delet
 
 ## 7. Resume point
 
-(updated at checkpoints)
+Checkpoint 1 (19 Dec 2026, ~22:30 AEDT): S0-S4 done. Branch pushed at `0f004571` (commits d4d7b0c9 399/401, 4615d1a0
+395/396/400/403, 174588d5 405-F comments, 0f004571 docs). Local: typecheck 0, lint gate 338/43 (ratchet unchanged), focused suites
+green. Host: base workspace `/mnt/ssd/afldb-shared-fixes-base-20261219T103938Z` (BUILD_ID `sK-ffgRthi1u2fZbnxEqM`) and kit dir
+`/mnt/ssd/afldb-shared-fixes-kit-20261219T103938Z` kept; no server running. Next: reviewer diff review (return 08), then S5.

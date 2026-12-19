@@ -1,0 +1,755 @@
+vitest start 2026-12-19T11:57:55Z .env aside
+
+ RUN  v4.1.10 /mnt/ssd/afldb-shared-fixes-cand-20261219T112037Z/repo
+
+ ❯ tests/site-design.test.ts (485 tests | 1 failed) 4087ms
+     ✓ Draft Mode off returns the built design and reads no cookie and no session 11ms
+     ✓ builtSiteDesign is classic when the build constant is undefined or not a design 1ms
+     ✓ Draft Mode on with a valid claim returns the preview design 4ms
+     ✓ a preview claim minted at the named epoch verifies without a minimum epoch 2ms
+     ✓ Draft Mode on falls back to the live design for every unauthorised or invalid claim 9ms
+     ✓ a session read that throws returns the live design, with Draft Mode still reported on 2ms
+     ✓ Next's control-flow errors are rethrown, never swallowed 3ms
+     ✓ round-trips "<adminId>:<design>" and parses strictly 2ms
+     ✓ kind isolation: a preview token never verifies as beta or admin, and vice versa 4ms
+     ✓ is secure over https or on a loopback host, and not on a plain-HTTP LAN or other host 32ms
+     ✓ previewBlockedReason is the message on an insecure origin, null on a secure one, and null under next dev 1ms
+     ✓ is true for /admin, /beta and anything beneath them on a segment boundary 1ms
+     ✓ is false for public paths, including look-alike prefixes 1ms
+     ✓ TOOL_NAV is Search, Compare, Grid Solver in that order, with only Grid Solver audience-gated 1ms
+     ✓ toolNavFor('public') includes Grid Solver; toolNavFor('omit') excludes it and keeps the rest in order 1ms
+     ✓ toolNavFor returns plain nav items (no audienceGated flag leaks to a shell) 0ms
+     ✓ maps the Club Archive and Stats Desk labels and leaves Footy Record unchanged 1ms
+     ✓ falls back to the item label for an unmapped href and always for Classic 0ms
+     ✓ every relabelled href is a destination in the nav model (PRIMARY_NAV, or the root in the AFLW list / quick tabs) 1ms
+     ✓ keys the tray on afldb-compare 0ms
+     ✓ builds a/b hrefs from two numeric ids, as numbers or canonical strings 1ms
+     ✓ a lone id gives a lone a (the compare page pre-fills the first picker); none gives null 0ms
+     ✓ dedupes and keeps at most the first two valid ids 0ms
+     ✓ refuses anything that is not a canonical positive int4 id 2ms
+     ✓ parseCompareTray reads a JSON array of canonical ids, at most two, and treats garbage as empty 1ms
+     ✓ is 'public' only when the stored grid audience is exactly public 1ms
+     ✓ is 'omit' for every other audience, an unknown value, and an absent row 2ms
+     ✓ is 'omit' when the settings read throws, including a permission error and a dead pool 1ms
+     ✓ does not read the session or cookies 0ms
+     ✓ lists exactly the public page.tsx routes found on disk 8ms
+     ✓ P2, P3, P4 and the P5 redirect-only route (ISSUE-388): converted routes list their landed designs, no other route lists any, and the readiness map is the reviewed one 4ms
+     ✓ every value holds only known, non-Classic designs 15ms
+     ✓ uncoveredRoutes returns a route that lacks the design, and none once it is covered 1ms
+     ✓ every non-Classic design marked ready has no uncovered routes 0ms
+     ✓ a ready stored value resolves from the database 1ms
+     ✓ an absent row resolves classic from the database 0ms
+     ✓ an explicit AFLDB_SITE_DESIGN wins and the database is not read 1ms
+     ✓ an empty AFLDB_SITE_DESIGN counts as unset 0ms
+     ✓ an unready design needs the unready switch, then resolves env-unready 1ms
+     ✓ an unready env design without the switch is refused (anything but "1" is not the switch) 1ms
+     ✓ the unready switch does not make a ready design env-unready 1ms
+     ✓ an unready STORED selection is refused, with or without the switch 1ms
+     ✓ a stored value that is not a known design fails, never falls back 3ms
+     ✓ an AFLDB_SITE_DESIGN that is not a known design is refused before any database read 2ms
+     ✓ a database read error fails as a refusal, never falls back to classic 1ms
+     ✓ decodes a single-encoded and a double-encoded stored value alike (ISSUE-393) 1ms
+     ✓ every design survives single and double encoding unchanged (ISSUE-393) 1ms
+     ✓ a double-encoded unready stored design is still refused as not ready (ISSUE-393) 1ms
+     ✓ an unknown stored design fails single- or double-encoded, and triple encoding is not unwrapped (ISSUE-393) 2ms
+     ✓ malformed stored text fails as a refusal, never falls back (ISSUE-393) 2ms
+     ✓ an absent row still resolves classic (ISSUE-393) 0ms
+     ✓ redactSecret removes every occurrence of the DSN and tolerates no secret 0ms
+     ✓ default mode writes the record and prints one summary line 4ms
+     ✓ --check writes nothing and prints exactly one line of JSON 1ms
+     ✓ a refusal exits non-zero, explains on stderr and writes nothing (both modes) 1ms
+     ✓ a write failure is a refusal, not a silent success 1ms
+     ✓ next.config.ts imports only node:, next and the dependency-free design-names leaf 2ms
+     ✓ the typegen process is recognised by its command token and the next binary only 1ms
+     ✓ a typecheck before the first build works: typegen takes the non-build path with no record 1ms
+     ✓ a direct next build with no record refuses, in the parent and in a worker 1ms
+     ✓ a build with the resolver record bakes that design and ignores AFLDB_SITE_DESIGN 1ms
+     ✓ a build refuses an unreadable record: bad JSON, no design, or an unknown design 2ms
+     ✓ reads the record from the project directory it is given 1ms
+     ✓ other phases (dev, server) use AFLDB_SITE_DESIGN if known, else classic, and never need a record 1ms
+     ✓ the default export is a phase function that keeps every existing option and adds env 1ms
+     ✓ frame.css obeys the scope grammar 3ms
+     ✓ footy-record.css obeys the scope grammar 53ms
+     ✓ stats-desk.css obeys the scope grammar 48ms
+     ✓ club-archive.css obeys the scope grammar 25ms
+     ✓ frame.css never compounds a ds-* page class onto the wrapper attribute selector (P2-F5) 1ms
+     ✓ footy-record.css never compounds a ds-* page class onto the wrapper attribute selector (P2-F5) 16ms
+     ✓ stats-desk.css never compounds a ds-* page class onto the wrapper attribute selector (P2-F5) 13ms
+     ✓ club-archive.css never compounds a ds-* page class onto the wrapper attribute selector (P2-F5) 16ms
+     ✓ the compounded-page-class check flags the P2-F5 pattern and spares wrapper-level classes 1ms
+     ✓ Footy Record releases the draft picks table from max-content and wraps "Drafted from" only at 1000 px and wider (P2-F11) 13ms
+     ✓ Footy Record releases every P3 `.ds-fr-fit` table only at 1000 px and wider (P3-I-9, P2-F11) 16ms
+     ✓ FIX-1 (C-012, V-FR-07 b): Footy Record releases the grid board from max-content below 1000 px, page-scoped and outside .ds-fr-fit 25ms
+     ✓ FIX-2 (C-012): Club Archive lets the grid board row question wrap below 900 px, page-scoped 24ms
+     ✓ FIX-3 (V-CA-02, V-VR-03): the footy-record P5 pinned-edge colour is at least 3:1 on every background, light and dark 67ms
+     ✓ FIX-3 (V-CA-02, V-VR-03): the club-archive P5 pinned-edge colour is at least 3:1 on every background, light and dark 62ms
+     ✓ FIX-5 (V-SD-06, V-VR-02): the Stats Desk P5 search placeholder sets var(--text-muted) at full opacity, outside any media query 24ms
+     ✓ FIX-4 (V-CA-04): the three compare sources carry the one Leader sentence on both tables, and it never says "dash" 2ms
+     ✓ O-1 (a): every sticky rule and every pinned-cell rule sits inside @media (max-width: 760px) and nowhere else (P6-only rules may also sit in the 761px-and-wider rung) 31ms
+     ✓ O-1 (b): every O-1 selector starts at the Stats Desk root and names only P5 data-ds-page ids, or only P6 ids 35ms
+     ✓ O-1 (c): a pinned cell is position: sticky, left: 0 and carries a z-index 19ms
+     ✓ O-1 (d): body cells, the hovered row and the head corner pin on an opaque token background, for the table family and the NL family 19ms
+     ✓ O-1 (e): the pinned edge is an inset negative-x token shadow, at least 3:1 on every background, light and dark 95ms
+     ✓ O-1 (f): a pinned cell wraps, with an explicit min-width equal to its width, never a max-width, and leaves the window the plan names at 360 21ms
+     ✓ O-1 (i) (F-S4v-sd-360-v03-1): an AFLW team sheet pins the player cell and its head (never the leading jumper number), in both rungs, and releases the jumper cell 21ms
+     ✓ F-S4v-sd-360-v04-1: the season-span cells of /aflw/venues (Seasons) and /aflw/players (Span) wrap inside their cell instead of running under the pinned cell 22ms
+     ✓ S6A-01: the Footy Record /privacy cookie table may shrink below max-content so its prose cells wrap 111ms
+     ✓ O-1 (g): the board column heads wrap with the square floor as their min-width, so a square column is W_s whatever the question 17ms
+     ✓ O-1 (g2) (F-M45-002, plan 15.13h): the board squares wrap at 760 px and narrower, so no square note widens a square column past W_s 17ms
+     ✓ O-1 (h) rewritten (Item N, plan 15.13c and 15.13f, R16-388-06 and -08): the NL answer tables pin their one td.wide at any index and the index-matched head (K = 1 and 3), no other :nth-child, no :first-child, overriding Classic's min-width: 12rem 20ms
+     ✓ N3 (R16-388-08): every NL answer table renders one td.wide per body row at index 1 or 3, its head sits at the same index, and no conditional, colSpan or rowSpan cell precedes either 7ms
+     ✓ N3 negative: the parser flags a conditional, a colSpan or a second td.wide before or beside the identity 1ms
+     ✓ Wrap hook (plan 15.13f): the one table with td.wide third is AfterSirenEventTable, its sixth head is "What happened" and its sixth body cell is the plain label cell 3ms
+     ✓ Wrap (plan 15.13f, F-I1-03): one rule wraps the after-siren "What happened" cell at 10rem, 760px and narrower, /search and .ds-p5-nl .table-wrap scoped, nothing else 21ms
+     ✓ P-floor (owner 12 px floor): every P5 /search ::placeholder rule that sets font-size gives at least 12 px, in every media query, in all three designs 59ms
+     ✓ P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design's bound query; the box chain at 360 leaves at least 4 px  376ms
+     ✓ CA letter-spacing (owner 13 Dec, Option 1): exactly one letter-spacing among the Club Archive P5 /search rules, -0.02em on ::placeholder only, inside (max-width: 549px); none in Stats Desk or Footy Record 58ms
+     ✓ F-M7-01: each design hides the clear button of its affected search field only while the placeholder shows, in one standalone rule beside the placeholder colour rule, under no media query 55ms
+     × F-M7-01: no other stylesheet under src/ names the cancel button (Classic and shared CSS untouched) 44ms
+     ✓ F-M7-01 false pass: margin and fit are taken against the rendered text area, never the content box, and an unknown text area fails closed 2ms
+     ✓ footy-record.css gives every scroll region and card container position: relative (P2-F6) 24ms
+     ✓ stats-desk.css gives every scroll region and card container position: relative (P2-F6) 25ms
+     ✓ club-archive.css gives every scroll region and card container position: relative (P2-F6) 20ms
+     ✓ the scroll-region position check flags a region and a card without position: relative, and passes with it 1ms
+     ✓ accepts a well-formed fixture (so the negatives below fail for their own reason) 1ms
+     ✓ refuses a leaky selector list 0ms
+     ✓ refuses an unscoped selector 0ms
+     ✓ refuses a bare :root 0ms
+     ✓ refuses an html selector 0ms
+     ✓ refuses an @import 0ms
+     ✓ refuses an @font-face 0ms
+     ✓ refuses a non-ds keyframes name 0ms
+     ✓ refuses a non-allowlisted class 0ms
+     ✓ refuses a custom property in frame.css 0ms
+     ✓ refuses a theme anchor in frame.css 0ms
+     ✓ refuses the wrong design prefix in a design file 0ms
+     ✓ refuses a prefers-only anchor outside a prefers-color-scheme media rule 0ms
+     ✓ refuses nesting 0ms
+     ✓ refuses a sibling combinator after the prefix 0ms
+     ✓ refuses html inside the scoped part 0ms
+     ✓ refuses a prefix glued to an identifier 0ms
+     ✓ refuses another at-rule (@layer) 0ms
+     ✓ refuses .table-wrap outside a design page 0ms
+     ✓ refuses .table-wrap under a page class without its id attribute 0ms
+     ✓ refuses .wide on a page other than venue and search 0ms
+     ✓ refuses .breadcrumbs outside a design page 0ms
+     ✓ refuses .filter-errors outside a design page 0ms
+     ✓ refuses .empty outside the boundary form 0ms
+     ✓ refuses .empty-actions outside the boundary form 0ms
+     ✓ refuses .empty-reference outside the boundary form 0ms
+     ✓ refuses .mono outside the boundary form 0ms
+     ✓ refuses .btn-secondary outside the boundary form 0ms
+     ✓ accepts the boundary form for every design and the five boundary classes (R22-388-01) 1ms
+     ✓ each shell imports its own design css and the registry imports frame.css 1ms
+     ✓ design markup never uses a class a theme or layout preset restyles 42ms
+     ✓ the specificity calculator is right on the forms that matter 2ms
+     ✓ frame.css is at least 0,3,0 everywhere and body rules at least 0,3,1 2ms
+     ✓ footy-record.css is at least 0,4,0 everywhere and beats frame.css at the same anchor 65ms
+     ✓ stats-desk.css is at least 0,4,0 everywhere and beats frame.css at the same anchor 53ms
+     ✓ club-archive.css is at least 0,4,0 everywhere and beats frame.css at the same anchor 42ms
+     ✓ every frame rule that can reach a preset-styled element out-specifies the preset rule 3ms
+     ✓ finds the Classic token set (a floor, so a broken scan cannot pass vacuously) 1ms
+     ✓ footy-record declares every Classic token in its light rules (wrapper, body, consent banner) 49ms
+     ✓ stats-desk declares every Classic token in its light rules (wrapper, body, consent banner) 48ms
+     ✓ club-archive declares every Classic token in its light rules (wrapper, body, consent banner) 67ms
+     ✓ footy-record declares every Classic dark token on BOTH dark paths 85ms
+     ✓ stats-desk declares every Classic dark token on BOTH dark paths 89ms
+     ✓ club-archive declares every Classic dark token on BOTH dark paths 82ms
+     ✓ footy-record declares every --ds-* token that frame.css reads 33ms
+     ✓ stats-desk declares every --ds-* token that frame.css reads 31ms
+     ✓ club-archive declares every --ds-* token that frame.css reads 30ms
+     ✓ the completeness check can fail (a design missing --win is reported) 1ms
+     ✓ footy-record (no bottom bar) resets it to 0 outside any media query 12ms
+     ✓ club-archive (no bottom bar) resets it to 0 outside any media query 14ms
+     ✓ stats-desk puts it on its bottom tabs where they show 12ms
+     ✓ is imported by src/app/layout.tsx and by nothing under src/components (or anywhere else) 125ms
+     ✓ every font call is next/font/local, swap and preload: false, under its published family and --font-ds-* variable 5ms
+     ✓ imports only next/font/local (Classic is self-hosted too since ISSUE-391) 1ms
+     ✓ no design @font-face uses a Classic family name, so Classic text can never match a design face (F-001) 3ms
+     ✓ a family that shares a name with another call reuses that fallback face instead of emitting its own 1ms
+     ✓ every referenced font file exists and every file in the font folder matches the README SHA-256 list 16ms
+     ✓ is imported only by src/app/layout.tsx, which uses its class string and no Google font loader 143ms
+     ✓ declares one next/font/local call per family and Google subset, with Google's faces, preloads and fallback 8ms
+     ✓ builds the <html> class from EVERY call (none tree-shaken, review F-103) but keeps only the latin variables 1ms
+     ✓ ships the three fallback faces with next/font/google's metrics for these families 1ms
+     ✓ every referenced font file exists and every file in the folder matches the README SHA-256 list 8ms
+     ✓ covers the five P2, the ten P3, the fourteen P4, the eight P5 and the twelve P6 pages 4ms
+       ✓ resolves the design exactly once and branches the expected number of times 1ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 1ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 1ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 1ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 1ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 1ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 1ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 1ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 1ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 1ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 1ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 2ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+       ✓ resolves the design exactly once and branches the expected number of times 0ms
+       ✓ branches after the last notFound/redirect/requireAudience and before the Classic return 0ms
+       ✓ uses site-design components only inside the conditional return 0ms
+       ✓ reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none 0ms
+     ✓ src/app/search/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render 1ms
+     ✓ src/app/search/qualifying-matches/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render 0ms
+     ✓ src/app/match-search/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render 0ms
+     ✓ src/app/players/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render 0ms
+     ✓ src/app/players/compare/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render 0ms
+     ✓ src/app/matches/[id]/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render 1ms
+     ✓ src/app/venues/[slug]/matches/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render 0ms
+     ✓ src/app/grid-solver/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render 1ms
+     ✓ /players/compare (option b): one resolver call, exactly three branches, each before its own Classic return 1ms
+     ✓ /search is pinned to one cookies( and one headers( read, and its search runs before the branch (E4, plan 15.4) 1ms
+     ✓ /advanced-search is redirect-only: no branch, no resolver, no design import, no JSX, byte-identical to 0c75e90b (P5-I-2) 1ms
+     ✓ every redirect-only route is listed in the manifest for every non-Classic design 0ms
+     ✓ /clubs/compare branches before the busy return, so the design handles both states (review 3.5) 0ms
+     ✓ refuses request-scoped reads in every design presentation module and the lineage helper 80ms
+     ✓ no P5 design module imports the data layer, the NL rate limiter, next/headers or the session (a type-only import of a row type is allowed) 39ms
+     ✓ every P5 presentation keeps its root: the ds-page, its page id, and a Club Archive shell trail only where Classic has no Breadcrumbs 5ms
+     ✓ src/app/aflw/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 1ms
+     ✓ src/app/aflw/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 1ms
+     ✓ src/app/aflw/clubs/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 0ms
+     ✓ src/app/aflw/clubs/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 0ms
+     ✓ src/app/aflw/clubs/[code]/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 1ms
+     ✓ src/app/aflw/clubs/[code]/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 0ms
+     ✓ src/app/aflw/match-search/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 0ms
+     ✓ src/app/aflw/match-search/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 0ms
+     ✓ src/app/aflw/matches/[key]/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 1ms
+     ✓ src/app/aflw/matches/[key]/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 1ms
+     ✓ src/app/aflw/players/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 1ms
+     ✓ src/app/aflw/players/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 0ms
+     ✓ src/app/aflw/players/[slug]/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 1ms
+     ✓ src/app/aflw/players/[slug]/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 1ms
+     ✓ src/app/aflw/seasons/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 0ms
+     ✓ src/app/aflw/seasons/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 0ms
+     ✓ src/app/aflw/seasons/[key]/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 1ms
+     ✓ src/app/aflw/seasons/[key]/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 1ms
+     ✓ src/app/aflw/venues/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 0ms
+     ✓ src/app/aflw/venues/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 0ms
+     ✓ src/app/about/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 0ms
+     ✓ src/app/about/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 0ms
+     ✓ src/app/privacy/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render 0ms
+     ✓ src/app/privacy/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop) 0ms
+     ✓ the twelve P6 routes are in the coverage manifest (they list their designs as each lands, not before) 1ms
+     ✓ the boundary files not-found.tsx and error.tsx (re-pinned by ISSUE-399/401, superseding P6-I-1): SHA-256 pinned, no branch, resolver or design import 1ms
+     ✓ every P6 module exists: types-p6, 12 dispatchers and 36 presentations (plus any `p6` helper) 5ms
+     ✓ no P6 AFLW module imports an AFL identity, path, colour or Brownlow helper, or anything from @/db/ (P6-I-4, R22-388-02) 48ms
+     ✓ the P6 prop contract names the AFLW query module for TYPES only and no AFL query module 1ms
+     ✓ every P6 presentation keeps its root: the ds-page, its page id (never `.empty`), and a Club Archive shell trail only where Classic has no Breadcrumbs (R7-388-11, R22-388-13) 8ms
+     ✓ no design page root is itself `.empty` (R22-388-01): the boundary `div.empty` is the direct child of main#main 37ms
+     ✓ the `ds-p6-` class prefix appears in no pre-P6 module (R22-388-12) 23ms
+     ✓ error.tsx renders its h1, both actions and the boundary wrapper 17ms
+     ✓ error.tsx prints the digest line when error.digest is set, and not otherwise 4ms
+     ✓ error.tsx never puts error.message (or the stack) in the markup 2ms
+     ✓ not-found.tsx renders its h1, its text and the .empty-actions link 2ms
+     ✓ error.tsx: "Try again" calls retry (re-fetch), never reset 5ms
+     ✓ error.tsx: one PAGE_CRASH beacon per render of an error, digest only for a server error 2ms
+     ✓ error.tsx: focus moves to the heading after a failed retry only when focus was lost, and never on a first render 3ms
+     ✓ global-error.tsx: "Try again" calls retry (re-fetch), never reset 2ms
+     ✓ global-error.tsx: one PAGE_CRASH beacon per render of an error, digest only for a server error 2ms
+     ✓ global-error.tsx: focus moves to the heading after a failed retry only when focus was lost, and never on a first render 3ms
+     ✓ error.tsx keeps its markup after the retry change: no tabindex, no new class 3ms
+     ✓ global-error.tsx renders its own html and body, the h1, both actions and the digest only 7ms
+     ✓ global-error.tsx re-applies the stored theme in its layout effect and imports no site module 2ms
+       ✓ ThemeToggle registers one layout effect that re-applies a stored dark theme 2ms
+       ✓ a stored light theme replaces a stale dark attribute; nothing stored leaves the attribute absent 1ms
+       ✓ a throwing localStorage (SecurityError) never throws and changes nothing 2ms
+       ✓ ThemeToggle markup is unchanged: both faces, no extra node 2ms
+     ✓ files /brownlow under Awards and leaves nav-claimed and unclaimed paths as before 2ms
+     ✓ P5 (F-S4a-02): files /match-search under Search and gives every P5 shell-trail root exactly one section 1ms
+     ✓ club-archive: every P4 selector is page-scoped or uses a P4-only class 16ms
+     ✓ stats-desk: every P4 selector is page-scoped or uses a P4-only class 9ms
+     ✓ footy-record: every P4 selector is page-scoped or uses a P4-only class 8ms
+     ✓ club-archive: every P5 selector is page-scoped or uses a P5-only class 7ms
+     ✓ stats-desk: every P5 selector is page-scoped or uses a P5-only class 8ms
+     ✓ footy-record: every P5 selector is page-scoped or uses a P5-only class 7ms
+     ✓ club-archive: P6 rules are page-scoped, ds-p6- or the boundary form; no pre-P6 rule names a P6 page id or the prefix 53ms
+     ✓ stats-desk: P6 rules are page-scoped, ds-p6- or the boundary form; no pre-P6 rule names a P6 page id or the prefix 61ms
+     ✓ footy-record: P6 rules are page-scoped, ds-p6- or the boundary form; no pre-P6 rule names a P6 page id or the prefix 52ms
+     ✓ no P6 page id appears inside :has() in any design stylesheet or frame.css (it would restyle the shell) 19ms
+     ✓ the checker refuses a pre-P6 rule that names a P6 page id 1ms
+     ✓ footy-record: the form outside AFLW routes is the one of before ISSUE-398, byte for byte 29ms
+     ✓ stats-desk: the form outside AFLW routes is the one of before ISSUE-398, byte for byte 37ms
+     ✓ club-archive: the form outside AFLW routes is the one of before ISSUE-398, byte for byte 53ms
+     ✓ footy-record: every AFLW route submits scope=aflw, and the AFLW nav is there with it 41ms
+     ✓ stats-desk: every AFLW route submits scope=aflw, and the AFLW nav is there with it 56ms
+     ✓ club-archive: every AFLW route submits scope=aflw, and the AFLW nav is there with it 69ms
+     ✓ footy-record: on /search the scope of the results is kept, by the rule of the page 20ms
+     ✓ stats-desk: on /search the scope of the results is kept, by the rule of the page 33ms
+     ✓ club-archive: on /search the scope of the results is kept, by the rule of the page 45ms
+     ✓ the scope module reads the query string once, without a Suspense boundary, and reaches nothing else 1ms
+     ✓ each header mounts it only when the pathname is /search 1ms
+     ✓ footy-record: the remediation rules name exactly the approved page ids and stand before the P6 pages 41ms
+     ✓ stats-desk: the remediation rules name exactly the approved page ids and stand before the P6 pages 37ms
+     ✓ club-archive: the remediation rules name exactly the approved page ids and stand before the P6 pages 37ms
+     ✓ R-1 footy-record: every selector starts at a design page root, names no P6 id, and the block stands before the P6 pages 13ms
+     ✓ R-1 stats-desk: every selector starts at a design page root, names no P6 id, and the block stands before the P6 pages 11ms
+     ✓ R-1 club-archive: every selector starts at a design page root, names no P6 id, and the block stands before the P6 pages 11ms
+     ✓ R-2 footy-record: nothing is hidden, cut or shrunk to pass: no type size under 14px, and none in em 13ms
+     ✓ R-2 stats-desk: nothing is hidden, cut or shrunk to pass: no type size under 14px, and none in em 15ms
+     ✓ R-2 club-archive: nothing is hidden, cut or shrunk to pass: no type size under 14px, and none in em 13ms
+     ✓ R-3 footy-record: every scrolling region of a design page carries the cue: two covers that move, two shades that stay 6ms
+     ✓ R-3 stats-desk: every scrolling region of a design page carries the cue: two covers that move, two shades that stay 5ms
+     ✓ R-3 club-archive: every scrolling region of a design page carries the cue: two covers that move, two shades that stay 5ms
+     ✓ R-4 footy-record: a pinned cell has an offset, a z-index, an opaque background and an edge that paints 6ms
+     ✓ R-4 stats-desk: a pinned cell has an offset, a z-index, an opaque background and an edge that paints 7ms
+     ✓ R-4 club-archive: a pinned cell has an offset, a z-index, an opaque background and an edge that paints 6ms
+     ✓ R-5: a link in a row header is underlined in Footy Record and Club Archive (Stats Desk underlines every table link already) 9ms
+     ✓ R-6 (ISSUE-394): no pinned cell of Club Archive is left with an outer line, which a collapsed table does not paint 15ms
+     ✓ R-7 footy-record: the name in the answer to a search question stays at every width, with the head over it, as the first or the third cell 6ms
+     ✓ R-7 stats-desk: the name in the answer to a search question stays at every width, with the head over it, as the first or the third cell 5ms
+     ✓ R-7 club-archive: the name in the answer to a search question stays at every width, with the head over it, as the first or the third cell 4ms
+     ✓ pinnedFocusDelta scrolls back from under a pinned cell, forward past the right edge, and not at all when clear 1ms
+     ✓ pinnedBandEnd: adjacent pinned cells form one band from the region start; a gap or a later cell ends it 1ms
+     ✓ fixedBarDelta clears a bottom bar (Stats Desk tab bar) or a top bar, and leaves a clear control alone 0ms
+     ✓ isKeyboardFocus: never within the pointer window; otherwise :focus-visible decides; an engine without it falls back to true 1ms
+     ✓ revealPastFixedBars scrolls past a covering fixed bar only: not when the hit is inside the target or the bar holds it 1ms
+     ✓ a box wider than the room keeps its start in view, and is never scrolled backwards for the right edge 0ms
+     ✓ revealPinnedFocus scrolls the region so a link under the pinned name cell clears it 1ms
+     ✓ revealPinnedFocus leaves a table that fits, a pinned cell and a clear link alone 1ms
+     ✓ renders nothing, and is mounted once, inside the design root only (never on Classic or staff pages) 1ms
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+release: PROMOTED 1eebf46905d9-bOMtQN4ZIZ3UVhib; previous 27c6a7a66b08-67fP5z4Q-C2G28vh. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+release: then: node deploy/release.mjs status --expect 1eebf46905d9-bOMtQN4ZIZ3UVhib --root /tmp/afldb-329-route-JrujOo/afldb-releases
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+release: PROMOTED 1eebf46905d9-bOMtQN4ZIZ3UVhib; previous 27c6a7a66b08-67fP5z4Q-C2G28vh. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT]: the restart is protected work of access hold 0123456789abcdef: afldb-phase4.sh use --hold-id 0123456789abcdef -- systemctl restart afldb (OWNER-PROCEDURE §A adm-use-restart; never a bare restart)
+release: then: node deploy/release.mjs status --expect 1eebf46905d9-bOMtQN4ZIZ3UVhib --root /tmp/afldb-329-route-JrujOo/afldb-releases
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+
+ ✓ tests/deploy-release.test.ts (83 tests) 35235ms
+     ✓ request tracing logs a route class, never the raw URL: a synthetic path/query sentinel is absent from the trace  340ms
+     ✓ check-node-modules exits 1 on drift, 0 on a matching or unrecorded tree; the settle wrapper only warns  454ms
+     ✓ builds outside the checkout, validates, boots the candidate and promotes it  2927ms
+     ✓ a failing build leaves the serving release, its assets and the links untouched  1338ms
+     ✓ a type error fails the build; off-host type-checking needs recorded evidence; nothing changes  1437ms
+     ✓ a build interrupted by SIGTERM is stopped with its whole process group; nothing changes  1318ms
+     ✓ a build interrupted by SIGHUP is stopped with its whole process group; nothing changes  1323ms
+     ✓ a SIGKILLed tool leaves an orphan only in its workspace; the next build reaps it  2541ms
+     ✓ the memory guard kills a build that drives MemAvailable below the floor; nothing changes  2591ms
+     ✓ promotes a second release, then rolls back to the retained one without building, even mid-build  7220ms
+     ✓ ISSUE-351: promote and rollback are attended; the host gate and the ledger check refuse before any link moves  857ms
+     ✓ ISSUE-351: status --expect fails a restart that coincides with an apt run, and names the owner's way past it  1554ms
+     ✓ review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline  1314ms
+     ✓ R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check  301ms
+     ✓ verify fails a tampered release and tolerates the server's ISR output  377ms
+     ✓ ISSUE-388: build records the design and refuses env-unready; a design change needs a witnessed `/` in the smoke and --accept-site-design at promote  4935ms
+     ✓ fails a public asset whose bytes are not the release's, and one that is missing  416ms
+       ✓ forwards --confirm-restart-invocation, before or after the positionals, and says so  652ms
+       ✓ without it, status --expect gets no confirmation (legacy forms, with and without the previous BUILD_ID)  428ms
+stderr | tests/site-design-parity.test.ts > Classic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1) > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > Classic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1) > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > Classic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1) > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+ ✓ tests/site-design-parity.test.ts (1296 tests) 32421ms
+     ✓ home / full  367ms
+     ✓ player-profile / full  1223ms
+     ✓ season-year / 1964-full  363ms
+     ✓ club-hub / western-bulldogs-current  531ms
+     ✓ club-compare / compared  351ms
+     ✓ search / no-query  478ms
+     ✓ players: the branch sortHrefs equal Classic's sortHref for each of the seven keys and both directions (S1a F-002)  365ms
+ ✓ tests/format.test.ts (138 tests) 778ms
+ ✓ tests/admin-settings-actions.test.ts (17 tests) 78ms
+ ✓ tests/grid-solver-spec.test.ts (26 tests) 62ms
+ ✓ tests/site-settings.test.ts (50 tests) 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/site-design.test.ts > P1b design CSS scope grammar (R5-388-01, R5-388-02) > F-M7-01: no other stylesheet under src/ names the cancel button (Classic and shared CSS untouched)
+AssertionError: expected [ …(4) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "src/styles/designs/club-archive.css",
+    "src/styles/designs/footy-record.css",
+    "src/styles/designs/stats-desk.css",
++   "src/styles/globals.css",
+  ]
+
+ ❯ tests/site-design.test.ts:1905:26
+    1903|     };
+    1904|     walk(spath.join(SD_ROOT, 'src'));
+    1905|     expect(found.sort()).toEqual(SD_DESIGNS.map((d) => `src/styles/des…
+       |                          ^
+    1906|   });
+    1907|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 2094 passed (2095)
+   Start at  22:57:56
+   Duration  79.65s (transform 9.27s, setup 596ms, import 4.50s, tests 72.71s, environment 2ms)
+
+JSON report written to /mnt/ssd/afldb-shared-fixes-kit-20261219T103938Z/out/s5a/s5a-vitest-cand-focused.json
+vitest end 2026-12-19T11:59:16Z rc=1
