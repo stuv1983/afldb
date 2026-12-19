@@ -1,0 +1,261 @@
+equal 28 scriptOnly 156 residual 22
+script-only routes with add!=4 or del!=0: 116 [
+  '/seasons +2 -0',
+  '/seasons?year_min=1990 +2 -0',
+  '/seasons?league=AFL&year_max=1950 +2 -0',
+  '/clubs +2 -0',
+  '/clubs/compare +2 -0',
+  '/clubs/compare?club1=carlton +2 -0',
+  '/clubs/compare?club1=carlton&club2=collingwood +2 -0',
+  '/clubs/compare?club1=carlton&club2=carlton +2 -0',
+  '/clubs/compare?club1=carlton&club2=not-a-club-zz +2 -0',
+  '/venues +2 -0'
+]
+
+## / del 1 add 1 (script +5 -1 total)
+
+## /hall-of-fame?q=zzzzqx del 99 add 6 (script +8 -99 total)
+   - <p class="notice">The Hall of Fame honours the whole game, not only the national competition.<!-- --> <!-- -->0<!-- --> inductees are coaches, umpires, administrators, media figures or state-league players with no VFL/AFL playing record, so they have no AFLDB 
+   - <div class="reorderable-section">
+   - <div class="reorder-handle" role="button" tabindex="0" aria-label="Reorder Legends. Position 1 of 2. Press the up or down arrow key to move it." title="Drag, or press ↑ / ↓, to reorder" draggable="true">⠿⠿</div>
+   - <div class="reorderable-section-content">
+   - <section class="section">
+   - <p class="section-note">Elevated to Legend status, the Hall of Fame’s highest honour.</p>
+   - <details class="table-details" open="">
+   - <summary>
+   - <h2 class="table-details-title">Legends</h2>
+   - </summary>
+   - <div class="table-wrap">
+   - <table>
+   - <thead>
+   - <tr>
+   - <th scope="col" aria-sort="none">
+   - <button type="button" class="sort-control" style="all:unset;cursor:pointer;display:inline-flex">
+   - <span class="sort-content" style="display:flex;align-items:center;gap:0.25em">Name<span class="sort-indicator" aria-hidden="true" style="opacity:0.2">↕</span>
+   - </span>
+   - </button>
+   - </th>
+   - <th scope="col" class="num" aria-sort="ascending">
+   - <button type="button" class="sort-control" style="all:unset;cursor:pointer;display:inline-flex">
+   - <span class="sort-content" style="display:flex;align-items:center;gap:0.25em">Elevated<span class="sort-indicator" aria-hidden="true" style="opacity:1">↑</span>
+   - </span>
+   - </button>
+   - </th>
+   - <th scope="col" aria-sort="none">
+   - <button type="button" class="sort-control" style="all:unset;cursor:pointer;display:inline-flex">
+   - <span class="sort-content" style="display:flex;align-items:center;gap:0.25em">Club<span class="sort-indicator" aria-hidden="true" style="opacity:0.2">↕</span>
+   - </span>
+   - </button>
+   - </th>
+   - <th scope="col" aria-sort="none">
+   - <button type="button" class="sort-control" style="all:unset;cursor:pointer;display:inline-flex">
+   - <span class="sort-content" style="display:flex;align-items:center;gap:0.25em">Career<span class="sort-indicator" aria-hidden="true" style="opacity:0.2">↕</span>
+   - </span>
+   - </button>
+   - </th>
+   - </tr>
+   - </thead>
+   + <div class="empty">
+   + <h2>No inductees match these filters</h2>
+   + <p>Try a different name or category, or widen the induction years.</p>
+   + <p class="empty-actions">
+   + <a href="/hall-of-fame">Clear all filters</a>
+   + </p>
+
+## /search del 1 add 1 (script +3 -1 total)
+
+## /search?q=a del 1 add 1 (script +3 -1 total)
+
+## /search?q=zzqxv&scope=aflw del 1 add 1 (script +3 -1 total)
+
+## /players del 1 add 1 (script +3 -1 total)
+
+## /players?page=2 del 1 add 1 (script +3 -1 total)
+
+## /players?page=268 del 1 add 1 (script +3 -1 total)
+
+## /players?name=smith del 1 add 1 (script +3 -1 total)
+
+## /players?games_min=300 del 1 add 1 (script +3 -1 total)
+
+## /players?club=collingwood&season=2010 del 1 add 1 (script +3 -1 total)
+
+## /players?games_min=300&games_max=100 del 1 add 1 (script +3 -1 total)
+
+## /players?sort=brownlow_votes&dir=asc del 1 add 1 (script +3 -1 total)
+
+## /grid-solver del 19 add 19 (script +21 -19 total)
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="50"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="150"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="300"/>
+   - <label style="max-width:16rem">Rank answers by<select>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="50"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="150"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="300"/>
+   + <label class="grid-solver-field" style="max-width:16rem">Rank answers by<select>
+
+## /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6e del 19 add 19 (script +21 -19 total)
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="50"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="150"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="300"/>
+   - <label style="max-width:16rem">Rank answers by<select>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="50"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="150"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="300"/>
+   + <label class="grid-solver-field" style="max-width:16rem">Rank answers by<select>
+
+## /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiZGVidXRlZF9iZXR3ZWVuIiwicGFyYW1zIjp7I del 20 add 20 (script +22 -20 total)
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>From season<input type="number" step="1" style="width:7rem" value="1"/>
+   - <label>To season<input type="number" step="1" style="width:7rem" value="1"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="150"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="300"/>
+   - <label style="max-width:16rem">Rank answers by<select>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">From season<input type="number" step="1" style="width:7rem" value="1"/>
+   + <label class="grid-solver-field">To season<input type="number" step="1" style="width:7rem" value="1"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="150"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="300"/>
+   + <label class="grid-solver-field" style="max-width:16rem">Rank answers by<select>
+
+## /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6e del 19 add 19 (script +21 -19 total)
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="50"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="150"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="300"/>
+   - <label style="max-width:16rem">Rank answers by<select>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="50"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="150"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="300"/>
+   + <label class="grid-solver-field" style="max-width:16rem">Rank answers by<select>
+
+## /search?q=erin%20phillips&scope=aflw del 1 add 1 (script +3 -1 total)
+
+## /search?q=carlton&scope=aflw del 1 add 1 (script +3 -1 total)
+
+## /aflw del 1 add 1 (script +5 -1 total)
+
+## /aflw/seasons del 1 add 1 (script +3 -1 total)
+   - <span class="not-recorded">No premiership awarded</span>
+   + <span class="not-recorded">Not yet decided</span>
+
+## /aflw/seasons?ordinal_min=9&ordinal_max=3 del 1 add 1 (script +3 -1 total)
+   - <span class="not-recorded">No premiership awarded</span>
+   + <span class="not-recorded">Not yet decided</span>

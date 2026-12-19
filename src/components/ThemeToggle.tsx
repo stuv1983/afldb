@@ -1,6 +1,8 @@
 'use client';
 
-import { THEME_STORAGE_KEY, type Theme } from '@/lib/theme';
+import { useLayoutEffect } from 'react';
+
+import { THEME_STORAGE_KEY, applyStoredTheme, type Theme } from '@/lib/theme';
 
 /**
  * Light/dark switch.
@@ -16,8 +18,19 @@ import { THEME_STORAGE_KEY, type Theme } from '@/lib/theme';
  * faces are in the DOM and the inactive one is `display: none`, which
  * hides it from assistive technology as well as from view — so a screen
  * reader announces exactly one label.
+ *
+ * It is also the one component present in every page frame, so it re-applies
+ * the stored choice after a client render of the root: React 19 strips every
+ * attribute of `<html>` then (error and not-found paths), and the pre-paint
+ * script does not run on a client-rendered document (AFLDB-ISSUE-401). With
+ * nothing stored the attribute stays absent and the OS preference applies.
+ * This renders no markup of its own, so server HTML is unchanged.
  */
 export function ThemeToggle() {
+  useLayoutEffect(() => {
+    applyStoredTheme();
+  }, []);
+
   function toggle() {
     const root = document.documentElement;
 

@@ -221,10 +221,11 @@ export const HOF_FULL: Fixture = {
   },
 };
 export const HOF_EMPTY: Fixture = {
-  route: 'hall-of-fame', key: 'filtered-empty', note: 'a filter with no inductee: every count is zero and both tables are empty',
+  // ISSUE-403: a filter with no inductee says so (one message, a clear-filters link) in place of two heading-only tables.
+  route: 'hall-of-fame', key: 'filtered-empty', note: 'a filter with no inductee: every count is zero and an explicit "no inductees match" message replaces both tables',
   apply: () => setP4({ hofRows: [], hofCategories: ['player'] }), props: hofProps({ q: 'zzzz' }),
   expected: expectedFrom([{ table: 'hall-summary', rows: [{ id: 'summary', values: { inductees: 0, legends: 0, linked: 0 } }], cols: ['inductees', 'legends', 'linked'] }]), countsOnly: true,
-  brownlowText: {}, headings: ['Legends', 'All inductees'], p4: { jsonLd: 1, rowIds: { legends: [], 'all-inductees': [] } },
+  brownlowText: {}, headings: ['No inductees match these filters'], notices: ['Try a different name or category, or widen the induction years.'], p4: { jsonLd: 1, rowIds: { legends: [], 'all-inductees': [] } },
 };
 
 // --- /honour-teams/[slug] ---------------------------------------------------------------------------------------

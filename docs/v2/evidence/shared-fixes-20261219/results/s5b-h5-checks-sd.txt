@@ -1,0 +1,84 @@
+S5b H5 | checks 4 (console), 5 (tray), 6 (footer), 403 frames - Stats Desk (sd)
+S5b(b) worker H5, 19 Dec 2026, Chromium only (headless chromium-1234 from ~/.cache/ms-playwright; WebKit and Firefox are NOT installed on the host, so nothing here is WebKit evidence).
+Loopback single-process servers only (cand 3894, fr 3895, sd 3896, ca 3897; never :3100/8090); kit context (beta cookie in memory, /api/health-event answered 204 locally, /search?q= aborted). Nothing was typed into any box.
+
+--- pass 1 (console, footer, hof, grid, seasons, tray: ERRORED on a selector, superseded by pass 3) ---
+console sd / 390: status 200 messages 1 react418 0 react423 0 react425 0 resource 1 other 0 bad [] 
+console sd / 1440: status 200 messages 1 react418 0 react423 0 react425 0 resource 1 other 0 bad [] 
+console sd /search 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /search 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /aflw 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /aflw 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /players 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /players 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /hall-of-fame 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /hall-of-fame 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /aflw/players 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /aflw/players 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /aflw/seasons 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /aflw/seasons 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /aflw/clubs 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /aflw/clubs 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /aflw/venues 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console sd /aflw/venues 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+footer sd 390: lines 3 third-line index 2 third equals expected true; footer overflow false page overflow false; text: Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on the site design. A zero means the statistic was recorded and the result was zero.
+footer sd 1440: lines 3 third-line index 2 third equals expected true; footer overflow false page overflow false; text: Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on the site design. A zero means the statistic was recorded and the result was zero.
+hof sd nomatch 390: status 200 tables 0 withoutRows 0 rows 0 headings ["No inductees match these filters"] empty ["No inductees match these filters"] clear [{"text":"Clear all filters","href":"/hall-of-fame"}]
+hof sd nomatch 1440: status 200 tables 0 withoutRows 0 rows 0 headings ["No inductees match these filters"] empty ["No inductees match these filters"] clear [{"text":"Clear all filters","href":"/hall-of-fame"}]
+hof sd unfiltered 390: status 200 tables 2 withoutRows 0 rows 377 headings ["Legends","All inductees"] empty [] clear []
+hof sd unfiltered 1440: status 200 tables 2 withoutRows 0 rows 377 headings ["Legends","All inductees"] empty [] clear []
+grid sd 360: status 200 final /grid-solver h1 "Grid solver" labels 19; first 3 of 12 labels [{"name":"Category","control":"SELECT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":6.8,"ownAriaLabel":null,"labelsLinked":1},{"name":"Question","control":"SELECT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":6.8,"ownAriaLabel":null,"labelsLinked":1},{"name":"Decade start (e.g. 1990)","control":"INPUT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":6.8,"ownAriaLabel":null,"labelsLinked":1}]; gap px min 6.8 max 6.8
+grid sd 1440: status 200 final /grid-solver h1 "Grid solver" labels 19; first 3 of 12 labels [{"name":"Category","control":"SELECT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":6.8,"ownAriaLabel":null,"labelsLinked":1},{"name":"Question","control":"SELECT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":6.8,"ownAriaLabel":null,"labelsLinked":1},{"name":"Decade start (e.g. 1990)","control":"INPUT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":6.8,"ownAriaLabel":null,"labelsLinked":1}]; gap px min 6.8 max 6.8
+seasons sd light(data-theme null) 390: status 200 rows 11 'Not yet decided' 1 'No premiership awarded' 1; rows with those: [{"season":"2026","premier":"Not yet decided"},{"season":"2020","premier":"No premiership awarded"}]; distinct premier cell texts 7
+seasons sd light(data-theme null) 1440: status 200 rows 11 'Not yet decided' 1 'No premiership awarded' 1; rows with those: [{"season":"2026","premier":"Not yet decided"},{"season":"2020","premier":"No premiership awarded"}]; distinct premier cell texts 7
+seasons sd dark(data-theme dark) 390: status 200 rows 11 'Not yet decided' 1 'No premiership awarded' 1; rows with those: [{"season":"2026","premier":"Not yet decided"},{"season":"2020","premier":"No premiership awarded"}]; distinct premier cell texts 7
+seasons sd dark(data-theme dark) 1440: status 200 rows 11 'Not yet decided' 1 'No premiership awarded' 1; rows with those: [{"season":"2026","premier":"Not yet decided"},{"season":"2020","premier":"No premiership awarded"}]; distinct premier cell texts 7
+tray sd 1024 /aflw: columns 2 (232px 792px) areas ""banner banner" "header header" "rail main" "footer footer"" tray in DOM false main [232,792] tray null overflow false
+tray sd 1024 /aflw/players: columns 2 (232px 792px) areas ""banner banner" "header header" "rail main" "footer footer"" tray in DOM false main [232,792] tray null overflow false
+tray sd 1024 /aflw/seasons: columns 2 (232px 792px) areas ""banner banner" "header header" "rail main" "footer footer"" tray in DOM false main [232,792] tray null overflow false
+tray sd 1024 /players: columns 3 (232px 532px 260px) areas ""banner banner banner" "header header header" "rail main tray" "footer footer footer"" tray in DOM true main [232,532] tray [764,260] overflow false
+tray sd: ERROR locator.click: Timeout 30000ms exceeded. | Call log: |   - waiting for locator('main table tbody tr td a').first()
+aborted api search/suggest requests: 0
+
+--- pass 2 (console re-run with the kit-aborted request recorded, form stacking rule) ---
+console sd / 390: status 200 messages 1 react418 0 react423 0 react425 0 resource 1 other 0 bad [] kit-aborted-requests 1 ["http://127.0.0.1:3896/search?q=<redacted>&_rsc=5CB68i4pnAekjehf"] ["Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"] 
+console sd / 1440: status 200 messages 1 react418 0 react423 0 react425 0 resource 1 other 0 bad [] kit-aborted-requests 1 ["http://127.0.0.1:3896/search?q=<redacted>&_rsc=5CB68i4pnAekjehf"] ["Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"] 
+console sd /search 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /search 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /aflw 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /aflw 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /players 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /players 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /hall-of-fame 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /hall-of-fame 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /aflw/players 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /aflw/players 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /aflw/seasons 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /aflw/seasons 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /aflw/clubs 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /aflw/clubs 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /aflw/venues 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console sd /aflw/venues 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+stack sd / 360: [{"cls":"ds-sd-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,56,238,44],"button":[262,56,82,44],"buttonBelowInput":false},{"cls":"ds-home-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[33,310.9,220,48],"button":[261,310.9,66,48],"buttonBelowInput":false}]
+stack sd / 390: [{"cls":"ds-sd-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,56,268,44],"button":[292,56,82,44],"buttonBelowInput":false},{"cls":"ds-home-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[33,310.9,230,48],"button":[271,310.9,86,48],"buttonBelowInput":false}]
+stack sd / 430: [{"cls":"ds-sd-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,56,308,44],"button":[332,56,82,44],"buttonBelowInput":false},{"cls":"ds-home-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[33,310.9,270,48],"button":[311,310.9,86,48],"buttonBelowInput":false}]
+stack sd /search 360: [{"cls":"ds-sd-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,56,238,44],"button":[262,56,82,44],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"wrap","input":[10,188.2,340,46.8],"button":[10,241.4,340,42],"buttonBelowInput":true}]
+stack sd /search 390: [{"cls":"ds-sd-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,56,268,44],"button":[292,56,82,44],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"wrap","input":[10,188.2,370,46.8],"button":[10,241.4,370,42],"buttonBelowInput":true}]
+stack sd /search 430: [{"cls":"ds-sd-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,56,308,44],"button":[332,56,82,44],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"wrap","input":[10,188.2,410,46.8],"button":[10,241.4,410,42],"buttonBelowInput":true}]
+stack sd /aflw 360: [{"cls":"ds-sd-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,56,238,44],"button":[262,56,82,44],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"wrap","input":[6,319.1,348,46.8],"button":[6,372.3,348,42],"buttonBelowInput":true}]
+stack sd /aflw 390: [{"cls":"ds-sd-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,56,268,44],"button":[292,56,82,44],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"wrap","input":[6,319.1,378,46.8],"button":[6,372.3,378,42],"buttonBelowInput":true}]
+stack sd /aflw 430: [{"cls":"ds-sd-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,56,308,44],"button":[332,56,82,44],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"wrap","input":[6,295.9,418,46.8],"button":[6,349.1,418,42],"buttonBelowInput":true}]
+aborted api search/suggest requests: 0; kit-aborted /search?q= requests across contexts: 5
+
+--- pass 3 (Stats Desk tray, selectors fixed) ---
+tray sd 1024 /aflw: columns 2 (232px 792px) areas ""banner banner" "header header" "rail main" "footer footer"" tray in DOM false main [232,792] tray null overflow false
+tray sd 1024 /aflw/players: columns 2 (232px 792px) areas ""banner banner" "header header" "rail main" "footer footer"" tray in DOM false main [232,792] tray null overflow false
+tray sd 1024 /aflw/seasons: columns 2 (232px 792px) areas ""banner banner" "header header" "rail main" "footer footer"" tray in DOM false main [232,792] tray null overflow false
+tray sd 1024 /players: columns 3 (232px 532px 260px) areas ""banner banner banner" "header header header" "rail main tray" "footer footer footer"" tray in DOM true main [232,532] tray [764,260] overflow false
+tray sd 1024 selection: profile /players/scott-pendlebury-11724 sameDoc true; after add stored [11724] trayCount 1 text "Compare trayAdd up to two players to comparePlayer #11724Open Compare with this playerClear"; soft to /aflw sameDoc true stored [11724] tray in DOM false cols 2; soft back sameDoc true stored [11724] trayCount 1 text "Compare trayAdd up to two players to comparePlayer #11724Open Compare with this playerClear" cols 3
+tray sd 1440 /aflw: columns 2 (232px 1208px) areas ""banner banner" "header header" "rail main" "footer footer"" tray in DOM false main [232,1208] tray null overflow false
+tray sd 1440 /aflw/players: columns 2 (232px 1208px) areas ""banner banner" "header header" "rail main" "footer footer"" tray in DOM false main [232,1208] tray null overflow false
+tray sd 1440 /aflw/seasons: columns 2 (232px 1208px) areas ""banner banner" "header header" "rail main" "footer footer"" tray in DOM false main [232,1208] tray null overflow false
+tray sd 1440 /players: columns 3 (232px 948px 260px) areas ""banner banner banner" "header header header" "rail main tray" "footer footer footer"" tray in DOM true main [232,948] tray [1180,260] overflow false
+tray sd 1440 selection: profile /players/scott-pendlebury-11724 sameDoc true; after add stored [11724] trayCount 1 text "Compare trayAdd up to two players to comparePlayer #11724Open Compare with this playerClear"; soft to /aflw sameDoc true stored [11724] tray in DOM false cols 2; soft back sameDoc true stored [11724] trayCount 1 text "Compare trayAdd up to two players to comparePlayer #11724Open Compare with this playerClear" cols 3
+aborted api search/suggest requests: 0; kit-aborted /search?q= requests across contexts: 2

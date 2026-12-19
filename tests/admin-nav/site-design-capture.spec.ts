@@ -31,7 +31,7 @@ import { registerP6 } from './site-design-capture-p6';
  * viewport (capture-1440, capture-834, capture-390).
  *
  * `classic` mode (the default) mirrors
- * issues/open/AFLDB-ISSUE-388-evidence/baseline/tools/capture.cjs (same
+ * issues/closed/AFLDB-ISSUE-388-evidence/baseline/tools/capture.cjs (same
  * selectors, same 39 properties, same settle rules, same JSON shape) so a P1a
  * capture stays comparable to the P1.0 baseline. The two P1b modes add the
  * design shells (preview as a super admin, or live on an env-unready build).

@@ -5,7 +5,16 @@
  * every visitor lands on. Every case below is "what the front page does when
  * the stored value is not what this build expects".
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { readFileSync } from 'node:fs';
+
+import {
+  fittingPlaceholders,
+  placeholderMotion,
+  prefersReducedMotion,
+  subscribeReducedMotion,
+} from '@/components/SearchBox';
 
 import { DEFAULT_SITE_FOOTER } from '@/lib/site-content';
 import {
@@ -212,6 +221,17 @@ describe('parseSiteSettings', () => {
       aflApiCurrentSeasonEnabled: false,
       aflApiBrownlowEnabled: false,
     });
+  });
+
+  it('ISSUE-395: the default footer names every not-recorded glyph and separates NULL from a recorded zero', () => {
+    const lines = parseSiteSettings([]).footer.lines;
+    expect(lines).toHaveLength(3);
+    expect(lines[2]).toBe(
+      'Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on the '
+      + 'site design. A zero means the statistic was recorded and the result was zero.',
+    );
+    // The retired wording claimed "—" was the only glyph.
+    expect(lines.join(' ')).not.toContain('not collected in a given era');
   });
 
   it('reads a jsonb column handed back as raw text', () => {
@@ -490,5 +510,92 @@ describe('early access, the other settings', () => {
     expect(parseSearchAnimation('slide')).toBe('slide');
     expect(parseSearchAnimation('none')).toBe('none');
     expect(parseSearchAnimation('unknown')).toBe(DEFAULT_SEARCH_ANIMATION);
+  });
+});
+
+describe('SearchBox placeholder motion (ISSUE-403, reduced motion)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const base = { count: 5, animation: 'typewriter' as const, paused: false };
+
+  it('shows the first placeholder still under reduced motion, whatever the animation setting', () => {
+    for (const animation of ['typewriter', 'fade', 'slide', 'none'] as const) {
+      expect(placeholderMotion({ ...base, animation, reducedMotion: true }), animation).toBe('static-first');
+    }
+    // A focused or filled field also shows the first string (no timed swap to the next one).
+    expect(placeholderMotion({ ...base, reducedMotion: true, paused: true })).toBe('static-first');
+  });
+
+  it('keeps today\'s behaviour when motion is allowed: typewriter, the timed swap, and holding the current string while focused', () => {
+    expect(placeholderMotion({ ...base, reducedMotion: false })).toBe('typewriter');
+    for (const animation of ['fade', 'slide', 'none'] as const) {
+      expect(placeholderMotion({ ...base, animation, reducedMotion: false }), animation).toBe('swap');
+    }
+    expect(placeholderMotion({ ...base, reducedMotion: false, paused: true })).toBe('static-current');
+    expect(placeholderMotion({ ...base, count: 1, reducedMotion: false })).toBe('static-first');
+  });
+
+  it('reads the preference from matchMedia, is false where there is no browser, and follows a change', () => {
+    expect(prefersReducedMotion()).toBe(false);
+    expect(subscribeReducedMotion(() => undefined)()).toBeUndefined();
+
+    let matches = true;
+    const listeners = new Set<() => void>();
+    vi.stubGlobal('window', {
+      matchMedia: (query: string) => ({
+        matches: query === '(prefers-reduced-motion: reduce)' && matches,
+        addEventListener: (_type: string, fn: () => void) => void listeners.add(fn),
+        removeEventListener: (_type: string, fn: () => void) => void listeners.delete(fn),
+      }),
+    });
+    expect(prefersReducedMotion()).toBe(true);
+    const onChange = vi.fn();
+    const unsubscribe = subscribeReducedMotion(onChange);
+    matches = false;
+    listeners.forEach((fn) => fn());
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(prefersReducedMotion()).toBe(false);
+    unsubscribe();
+    expect(listeners.size).toBe(0);
+  });
+});
+
+describe('SearchBox placeholder fit (ISSUE-396)', () => {
+  const candidates = ['first', 'second', 'third', 'fourth'];
+
+  it('keeps every string when all fit, and preserves order', () => {
+    expect(fittingPlaceholders(candidates, [100, 120, 90, 300], 300)).toEqual(candidates);
+  });
+
+  it('drops only the strings wider than the field, keeping the order of the rest', () => {
+    expect(fittingPlaceholders(candidates, [100, 320, 90, 300.5], 300)).toEqual(['first', 'third']);
+  });
+
+  it('always keeps the first string, even when it does not fit, and even when nothing fits', () => {
+    expect(fittingPlaceholders(candidates, [400, 410, 420, 430], 300)).toEqual(['first']);
+    expect(fittingPlaceholders(candidates, [400, 100, 420, 430], 300)).toEqual(['first', 'second']);
+  });
+
+  it('copes with an empty list, a single string and a missing width', () => {
+    expect(fittingPlaceholders([], [], 300)).toEqual([]);
+    expect(fittingPlaceholders(['only'], [999], 10)).toEqual(['only']);
+    expect(fittingPlaceholders(candidates, [100], 300)).toEqual(['first']);
+  });
+
+  it('stacks only SearchBox\'s own form, only in Classic, up to 430px, and ellipsises the field', () => {
+    const css = readFileSync('src/styles/globals.css', 'utf8');
+    // The <=380 rule is unchanged.
+    expect(css).toMatch(/@media \(max-width: 380px\) \{[\s\S]*?\.search-form \{ flex-direction: column; \}/);
+    // The new range excludes every `.ds-root` frame, so the three site designs are not stacked at 381-430px.
+    const range = /@media \(max-width: 430px\) \{([^@]*?)\n\}/.exec(css);
+    expect(range).not.toBeNull();
+    const selectors = [...range![1].matchAll(/^\s*([^{}]+)\{/gm)].map((m) => m[1].trim());
+    expect(selectors.length).toBeGreaterThan(0);
+    for (const selector of selectors) expect(selector).toContain(':not(.ds-root .search-form)');
+    // V-03: the ellipsis is scoped to SearchBox's own field (admin and beta forms unchanged).
+    expect(css).toMatch(/\.search-box-form input \{ text-overflow: ellipsis; \}/);
+    expect(css).not.toMatch(/\.search-form input \{[^}]*text-overflow/);
+    // V-01: Classic-only, placeholder-shown-only removal of Chromium's hidden clear-button reserve, in a rule of its own.
+    expect(css).toMatch(/^\.search-form\.search-box-form:not\(\.ds-root \.search-form\) input\[type="search"\]:placeholder-shown::-webkit-search-cancel-button \{\s*display: none;\s*\}/m);
   });
 });

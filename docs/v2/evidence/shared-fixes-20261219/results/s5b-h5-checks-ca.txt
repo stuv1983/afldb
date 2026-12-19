@@ -1,0 +1,66 @@
+S5b H5 | checks 4 (console), 5 (tray), 6 (footer), 403 frames - Club Archive (ca)
+S5b(b) worker H5, 19 Dec 2026, Chromium only (headless chromium-1234 from ~/.cache/ms-playwright; WebKit and Firefox are NOT installed on the host, so nothing here is WebKit evidence).
+Loopback single-process servers only (cand 3894, fr 3895, sd 3896, ca 3897; never :3100/8090); kit context (beta cookie in memory, /api/health-event answered 204 locally, /search?q= aborted). Nothing was typed into any box.
+
+--- pass 1 (console, footer, hof, grid, seasons) ---
+console ca / 390: status 200 messages 1 react418 0 react423 0 react425 0 resource 1 other 0 bad [] 
+console ca / 1440: status 200 messages 1 react418 0 react423 0 react425 0 resource 1 other 0 bad [] 
+console ca /search 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /search 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /aflw 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /aflw 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /players 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /players 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /hall-of-fame 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /hall-of-fame 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /aflw/players 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /aflw/players 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /aflw/seasons 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /aflw/seasons 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /aflw/clubs 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /aflw/clubs 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /aflw/venues 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+console ca /aflw/venues 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] 
+footer ca 390: lines 3 third-line index 2 third equals expected true; footer overflow false page overflow false; text: Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on the site design. A zero means the statistic was recorded and the result was zero.
+footer ca 1440: lines 3 third-line index 2 third equals expected true; footer overflow false page overflow false; text: Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on the site design. A zero means the statistic was recorded and the result was zero.
+hof ca nomatch 390: status 200 tables 0 withoutRows 0 rows 0 headings ["No inductees match these filters"] empty ["No inductees match these filters"] clear [{"text":"Clear all filters","href":"/hall-of-fame"}]
+hof ca nomatch 1440: status 200 tables 0 withoutRows 0 rows 0 headings ["No inductees match these filters"] empty ["No inductees match these filters"] clear [{"text":"Clear all filters","href":"/hall-of-fame"}]
+hof ca unfiltered 390: status 200 tables 2 withoutRows 0 rows 377 headings ["Legends","All inductees"] empty [] clear []
+hof ca unfiltered 1440: status 200 tables 2 withoutRows 0 rows 377 headings ["Legends","All inductees"] empty [] clear []
+grid ca 360: status 200 final /grid-solver h1 "Grid solver" labels 19; first 3 of 12 labels [{"name":"Category","control":"SELECT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":7,"ownAriaLabel":null,"labelsLinked":1},{"name":"Question","control":"SELECT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":7,"ownAriaLabel":null,"labelsLinked":1},{"name":"Decade start (e.g. 1990)","control":"INPUT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":7,"ownAriaLabel":null,"labelsLinked":1}]; gap px min 7 max 7
+grid ca 1440: status 200 final /grid-solver h1 "Grid solver" labels 19; first 3 of 12 labels [{"name":"Category","control":"SELECT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":7,"ownAriaLabel":null,"labelsLinked":1},{"name":"Question","control":"SELECT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":7,"ownAriaLabel":null,"labelsLinked":1},{"name":"Decade start (e.g. 1990)","control":"INPUT","display":"flex","flexDirection":"column","gap":"4.8px","gapPx":7,"ownAriaLabel":null,"labelsLinked":1}]; gap px min 7 max 7
+seasons ca light(data-theme null) 390: status 200 rows 11 'Not yet decided' 1 'No premiership awarded' 1; rows with those: [{"season":"2026","premier":"Not yet decided"},{"season":"2020","premier":"No premiership awarded"}]; distinct premier cell texts 7
+seasons ca light(data-theme null) 1440: status 200 rows 11 'Not yet decided' 1 'No premiership awarded' 1; rows with those: [{"season":"2026","premier":"Not yet decided"},{"season":"2020","premier":"No premiership awarded"}]; distinct premier cell texts 7
+seasons ca dark(data-theme dark) 390: status 200 rows 11 'Not yet decided' 1 'No premiership awarded' 1; rows with those: [{"season":"2026","premier":"Not yet decided"},{"season":"2020","premier":"No premiership awarded"}]; distinct premier cell texts 7
+seasons ca dark(data-theme dark) 1440: status 200 rows 11 'Not yet decided' 1 'No premiership awarded' 1; rows with those: [{"season":"2026","premier":"Not yet decided"},{"season":"2020","premier":"No premiership awarded"}]; distinct premier cell texts 7
+aborted api search/suggest requests: 0
+
+--- pass 2 (console re-run with the kit-aborted request recorded, form stacking rule) ---
+console ca / 390: status 200 messages 1 react418 0 react423 0 react425 0 resource 1 other 0 bad [] kit-aborted-requests 1 ["http://127.0.0.1:3897/search?q=<redacted>&_rsc=5CB68i4pnAekjehf"] ["Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"] 
+console ca / 1440: status 200 messages 1 react418 0 react423 0 react425 0 resource 1 other 0 bad [] kit-aborted-requests 1 ["http://127.0.0.1:3897/search?q=<redacted>&_rsc=5CB68i4pnAekjehf"] ["Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"] 
+console ca /search 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /search 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /aflw 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /aflw 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /players 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /players 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /hall-of-fame 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /hall-of-fame 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /aflw/players 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /aflw/players 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /aflw/seasons 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /aflw/seasons 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /aflw/clubs 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /aflw/clubs 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /aflw/venues 390: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+console ca /aflw/venues 1440: status 200 messages 0 react418 0 react423 0 react425 0 resource 0 other 0 bad [] kit-aborted-requests 0   
+stack ca / 360: [{"cls":"ds-ca-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"nowrap","input":[16,155.6,229,48],"button":[253,155.6,91,48],"buttonBelowInput":false},{"cls":"ds-ca-home-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,543.6,225.8,48],"button":[249.8,543.6,94.2,48],"buttonBelowInput":false}]
+stack ca / 390: [{"cls":"ds-ca-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"nowrap","input":[16,99.6,259,48],"button":[283,99.6,91,48],"buttonBelowInput":false},{"cls":"ds-ca-home-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,424.9,255.8,48],"button":[279.8,424.9,94.2,48],"buttonBelowInput":false}]
+stack ca / 430: [{"cls":"ds-ca-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"nowrap","input":[16,99.6,299,48],"button":[323,99.6,91,48],"buttonBelowInput":false},{"cls":"ds-ca-home-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"nowrap","input":[16,429.5,295.8,48],"button":[319.8,429.5,94.2,48],"buttonBelowInput":false}]
+stack ca /search 360: [{"cls":"ds-ca-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"nowrap","input":[16,155.6,229,48],"button":[253,155.6,91,48],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"wrap","input":[10,378.6,343,48],"button":[10,434.6,343,48],"buttonBelowInput":true}]
+stack ca /search 390: [{"cls":"ds-ca-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"nowrap","input":[16,99.6,259,48],"button":[283,99.6,91,48],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"wrap","input":[10,323,373,48],"button":[10,379,373,48],"buttonBelowInput":true}]
+stack ca /search 430: [{"cls":"ds-ca-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"nowrap","input":[16,99.6,299,48],"button":[323,99.6,91,48],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"wrap","input":[10,324.8,413,48],"button":[10,380.8,413,48],"buttonBelowInput":true}]
+stack ca /aflw 360: [{"cls":"ds-ca-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"nowrap","input":[16,155.6,229,48],"button":[253,155.6,91,48],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"wrap","input":[10,607.7,343,48],"button":[10,663.7,343,48],"buttonBelowInput":true}]
+stack ca /aflw 390: [{"cls":"ds-ca-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"nowrap","input":[16,99.6,259,48],"button":[283,99.6,91,48],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"wrap","input":[10,516.2,373,48],"button":[10,572.2,373,48],"buttonBelowInput":true}]
+stack ca /aflw 430: [{"cls":"ds-ca-search","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"column","flexWrap":"nowrap","input":[16,99.6,299,48],"button":[323,99.6,91,48],"buttonBelowInput":false},{"cls":"search-form search-box-form","inDesign":true,"matchesClassicStackRule":false,"flexDirection":"row","flexWrap":"wrap","input":[10,494.1,413,48],"button":[10,550.1,413,48],"buttonBelowInput":true}]
+aborted api search/suggest requests: 0; kit-aborted /search?q= requests across contexts: 5

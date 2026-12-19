@@ -927,7 +927,8 @@ const SD_CLASSIC_CLASS_ALLOWLIST: Record<string, string> = {
   'table-wrap': 'the reused Classic NL answer tables scroll in it; the P5 O-1 pin is scoped under .ds-p5-nl (plan 15.13a R15-388-01)',
   wide: 'the identity cell of a reused Classic NL answer table is the row\'s one `td.wide` (first in 12 of the 13 tables, third in the after-siren event table); the P5 O-1 pin names it by that class at any index with its index-matched head (K = 1 and 3), and the one wrap rule hooks td.wide:nth-child(3) (plan 15.13c Item N, 15.13f; R16-388-06, -08)',
   empty: 'not-found markup is restyled by CSS only (plan 3.4)',
-  // P6 (R22-388-01): `error.tsx` and `not-found.tsx` stay byte-identical; a design restyles them by CSS only, as `.ds-main > .empty ...`.
+  // P6 (R22-388-01): `error.tsx` and `not-found.tsx` keep their markup and classes; a design restyles them by CSS only, as `.ds-main > .empty ...`.
+  // (error.tsx's source changed under ISSUE-399/401, which supersedes the byte-identity of P6-I-1; its markup did not.)
   'empty-actions': 'the boundary action row of not-found.tsx and error.tsx, beneath .ds-main > .empty only (P6 plan section 1)',
   'empty-reference': 'the error boundary\'s digest line, beneath .ds-main > .empty only (P6 plan section 1)',
   mono: 'the error boundary\'s digest line is `.empty-reference.mono`, beneath .ds-main > .empty only (P6 plan section 1)',
@@ -1891,7 +1892,10 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     }
   });
 
-  it('F-M7-01: no other stylesheet under src/ names the cancel button (Classic and shared CSS untouched)', () => {
+  // RECORDED SUPERSESSION (AFLDB-ISSUE-396, shared-fixes 19 Dec 2026, review V-01): Classic's own SearchBox field now takes the
+  // clear-button reserve out of layout while the placeholder shows, in ONE rule of globals.css, scoped to Classic
+  // (`:not(.ds-root .search-form)`), so no design stylesheet rule changes. Any other stylesheet naming the button still fails.
+  it('F-M7-01: no other stylesheet under src/ names the cancel button (design CSS plus the one scoped ISSUE-396 Classic rule)', () => {
     const found: string[] = [];
     const walk = (dir: string): void => {
       for (const e of sfs.readdirSync(dir, { withFileTypes: true })) {
@@ -1901,7 +1905,18 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
       }
     };
     walk(spath.join(SD_ROOT, 'src'));
-    expect(found.sort()).toEqual(SD_DESIGNS.map((d) => `src/styles/designs/${d}.css`).sort());
+    expect(found.sort()).toEqual([...SD_DESIGNS.map((d) => `src/styles/designs/${d}.css`), 'src/styles/globals.css'].sort());
+    // The globals.css mention is exactly the one Classic-scoped, placeholder-shown rule (display: none and nothing else).
+    const classicRules = sfs.readFileSync(spath.join(SD_ROOT, 'src/styles/globals.css'), 'utf8').replace(/\r\n/g, '\n')
+      .split('\n').filter((line) => line.includes('-webkit-search-cancel-button'));
+    expect(classicRules).toEqual([
+      '.search-form.search-box-form:not(.ds-root .search-form) input[type="search"]:placeholder-shown::-webkit-search-cancel-button {',
+    ]);
+    // Closure C-004 (19 Dec 2026): pin the declaration block too, so the rule cannot grow beyond `display: none`.
+    const globalsCss = sfs.readFileSync(spath.join(SD_ROOT, 'src/styles/globals.css'), 'utf8').replace(/\r\n/g, '\n');
+    const ruleAt = globalsCss.indexOf(classicRules[0]);
+    const body = globalsCss.slice(ruleAt + classicRules[0].length, globalsCss.indexOf('}', ruleAt)).trim();
+    expect(body).toBe('display: none;');
   });
 
   it('F-M7-01 false pass: margin and fit are taken against the rendered text area, never the content box, and an unknown text area fails closed', () => {
@@ -2726,10 +2741,16 @@ const P6_ORDER: Readonly<Record<string, { dispatcher: string; follows: string[];
   'src/app/about/page.tsx': { dispatcher: 'AboutDesign', follows: [], precedes: ['className="page-header"'] },
   'src/app/privacy/page.tsx': { dispatcher: 'PrivacyDesign', follows: [], precedes: ['className="page-header"'] },
 };
-// The two boundary files stay byte-identical to `1d819a91` (P6-I-1, CSS-only boundary): SHA-256 of the LF-normalised bytes.
+// The boundary files are pinned (P6-I-1, CSS-only boundary): SHA-256 of the LF-normalised bytes.
+// RECORDED SUPERSESSION: AFLDB-ISSUE-399/401 (shared-fixes 19 Dec 2026) supersedes ISSUE-388 P6-I-1 for both files.
+// `not-found.tsx` (ISSUE-401): adds the `NotFoundAflwLink` client island, which renders nothing on the server or in the first
+// client render and an "AFLW home" link under /aflw after hydration; its server markup is unchanged.
+// `error.tsx` (ISSUE-399):
+// "Try again" now calls `retry()` (re-fetch) and moves focus to the heading after a failed retry (ISSUE-399). The pin below
+// is the post-change file; the markup, class names and the no-design-import rule of P6-I-1 are unchanged and still asserted.
 const P6_BOUNDARY_SHA256: Readonly<Record<string, string>> = {
-  'src/app/not-found.tsx': '0fdd9f9ec5097904573d2d017fb25cb4a588e787d8e0ad3c96e011a7baa02af9',
-  'src/app/error.tsx': '336747bedb882c645a221a0c5bcb32a6c249d4a35399009d489f436c86866802',
+  'src/app/not-found.tsx': '6f1b0b63c975a54ba8cbecdc0444cdea48cd97ee80847e7e89f9831a8bdee0aa',
+  'src/app/error.tsx': '44d9de9967e8aac80bf186e924ef3225af502d9b3e5c55ef588ff3a039c4fb3b',
 };
 // SHA-256 of `src/app/advanced-search/page.tsx` at 0c75e90b (LF bytes): the redirect-only page is never edited by P5.
 const ADVANCED_SEARCH_SHA256 = 'f0842cd9f24225a4b7db789410dc72825559875f736841d3f0b083e251af0ec8';
@@ -3127,7 +3148,7 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
     }
   });
 
-  it('the boundary files not-found.tsx and error.tsx are byte-identical to 1d819a91: SHA-256 pinned, no branch, resolver or design import (P6-I-1)', () => {
+  it('the boundary files not-found.tsx and error.tsx (re-pinned by ISSUE-399/401, superseding P6-I-1): SHA-256 pinned, no branch, resolver or design import', () => {
     expect(Object.keys(P6_BOUNDARY_SHA256).sort()).toEqual(['src/app/error.tsx', 'src/app/not-found.tsx']);
     for (const [rel, sha] of Object.entries(P6_BOUNDARY_SHA256)) {
       const raw = sdRead(rel);
@@ -3136,7 +3157,7 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
       expect(src, rel).not.toContain('@/components/site-design');
       expect(src, rel).not.toContain('@/lib/site-design');
       expect(src, rel).not.toContain('draftMode(');
-      // LF-normalised so a Windows autocrlf checkout hashes like the Linux one. Pinned from the file at 1d819a91.
+      // LF-normalised so a Windows autocrlf checkout hashes like the Linux one. both files pinned from the ISSUE-399/401 versions (recorded supersession, see P6_BOUNDARY_SHA256).
       expect(createHash('sha256').update(raw.replace(/\r\n/g, '\n')).digest('hex'), rel).toBe(sha);
     }
   });
@@ -3245,14 +3266,19 @@ import { createElement } from 'react';
 import { renderToStaticMarkup as sdRenderToStaticMarkup } from 'react-dom/server';
 
 import SdErrorBoundary from '@/app/error';
+import SdGlobalError from '@/app/global-error';
 import SdNotFound from '@/app/not-found';
+import * as SdReact from 'react';
+import { ThemeToggle as SdThemeToggle } from '@/components/ThemeToggle';
+import { applyStoredTheme as sdApplyStoredTheme, readStoredTheme as sdReadStoredTheme, THEME_STORAGE_KEY as SD_THEME_KEY } from '@/lib/theme';
 
 describe('P6 boundary files render (P6-I-3 (a), R22-388-06)', () => {
   const SECRET_MESSAGE = 'relation "aflw.secret_table" does not exist at 10.0.0.7';
   const withDigest = Object.assign(new Error(SECRET_MESSAGE), { digest: 'dg-4821' });
   const noDigest = new Error(SECRET_MESSAGE);
+  // ISSUE-399: Next 16.3 supplies both; the boundary must use `retry` (re-fetch), never `reset` (re-render only).
   const render = (error: Error & { digest?: string }) => sdRenderToStaticMarkup(
-    createElement(SdErrorBoundary, { error, reset: () => undefined }),
+    createElement(SdErrorBoundary, { error, retry: () => undefined, reset: () => undefined }),
   );
 
   it('error.tsx renders its h1, both actions and the boundary wrapper', () => {
@@ -3291,6 +3317,245 @@ describe('P6 boundary files render (P6-I-3 (a), R22-388-06)', () => {
     expect(html).toContain('<p class="empty-actions">');
     expect(html).toMatch(/<a [^>]*class="btn"[^>]*>Search AFLDB<\/a>/);
     expect(html).not.toContain('btn-secondary');
+    // ISSUE-401: the AFLW island renders nothing on the server, so the server markup is unchanged (no hydration mismatch).
+    expect(html).not.toContain('AFLW home');
+  });
+});
+
+// ---- ISSUE-399 / ISSUE-401 (shared-fixes 19 Dec 2026): retry, focus, beacon, global-error, theme re-application ----
+// No DOM environment: the components are called once with a stub hook dispatcher that records effects and refs, then the
+// recorded effects run against stubbed globals. React 19's `H` slot is the only seam; this is test-local by design.
+type SdNode = { type?: unknown; props?: { children?: unknown; onClick?: () => void; ref?: unknown; className?: string } } | null | undefined;
+type SdHooked = { tree: SdNode; effects: Array<() => void | (() => void)>; refs: Array<{ current: unknown }> };
+function sdRenderHooked(component: (props: never) => unknown, props: Record<string, unknown>): SdHooked {
+  const react = ((SdReact as unknown as { default?: unknown }).default ?? SdReact) as Record<string, { H: unknown }>;
+  const internals = react.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+  const previous = internals.H;
+  const effects: SdHooked['effects'] = [];
+  const refs: SdHooked['refs'] = [];
+  internals.H = {
+    useRef: (initial: unknown) => { const ref = { current: initial }; refs.push(ref); return ref; },
+    useEffect: (fn: () => void) => { effects.push(fn); },
+    useLayoutEffect: (fn: () => void) => { effects.push(fn); },
+  };
+  try {
+    return { tree: (component as (p: unknown) => SdNode)(props), effects, refs };
+  } finally {
+    internals.H = previous;
+  }
+}
+function sdFind(node: unknown, match: (el: NonNullable<SdNode>) => boolean): NonNullable<SdNode>[] {
+  if (Array.isArray(node)) return node.flatMap((child) => sdFind(child, match));
+  if (!node || typeof node !== 'object') return [];
+  const el = node as NonNullable<SdNode>;
+  return [...(match(el) ? [el] : []), ...sdFind(el.props?.children, match)];
+}
+const sdIsType = (type: string) => (el: NonNullable<SdNode>) => el.type === type;
+
+describe('ISSUE-399 retry, focus and beacon contract; ISSUE-401 global-error and theme re-application', () => {
+  const SECRET = 'relation "aflw.secret_table" does not exist at 10.0.0.7';
+  const withDigest = Object.assign(new Error(SECRET), { digest: 'dg-4821' });
+  const noDigest = new Error(SECRET);
+  const SUITES = [
+    ['error.tsx', SdErrorBoundary as (props: never) => unknown],
+    ['global-error.tsx', SdGlobalError as (props: never) => unknown],
+  ] as const;
+  let sendBeacon: ReturnType<typeof vi.fn>;
+  let active: unknown;
+  let fakeBody: object;
+  let fakeHtml: object;
+
+  beforeEach(() => {
+    sendBeacon = vi.fn();
+    fakeBody = {};
+    fakeHtml = {};
+    active = fakeBody;
+    vi.stubGlobal('window', { location: { pathname: '/aflw/clubs' }, localStorage: { getItem: () => null } });
+    vi.stubGlobal('navigator', { sendBeacon });
+    vi.stubGlobal('document', {
+      get activeElement() { return active; },
+      body: fakeBody,
+      documentElement: fakeHtml,
+    });
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    // The focus mark is module-level state: spend any mark a previous test left behind, then forget the beacons.
+    for (const [, Component] of SUITES) {
+      sdRenderHooked(Component, { error: noDigest, retry: () => undefined }).effects.forEach((effect) => effect());
+    }
+    sendBeacon.mockClear();
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  for (const [name, Component] of SUITES) {
+    it(`${name}: "Try again" calls retry (re-fetch), never reset`, () => {
+      const retry = vi.fn();
+      const reset = vi.fn();
+      const { tree } = sdRenderHooked(Component, { error: withDigest, retry, reset });
+      const buttons = sdFind(tree, sdIsType('button'));
+      expect(buttons).toHaveLength(1);
+      buttons[0].props?.onClick?.();
+      expect(retry).toHaveBeenCalledTimes(1);
+      expect(reset).not.toHaveBeenCalled();
+    });
+
+    it(`${name}: one PAGE_CRASH beacon per render of an error, digest only for a server error`, () => {
+      const props = { retry: vi.fn(), reset: vi.fn() };
+      const a = sdRenderHooked(Component, { ...props, error: withDigest });
+      a.effects.forEach((effect) => effect());
+      expect(sendBeacon).toHaveBeenCalledTimes(1);
+      const [url, blob] = sendBeacon.mock.calls[0] as [string, Blob];
+      expect(url).toBe('/api/health-event');
+      return blob.text().then((text) => {
+        const body = JSON.parse(text) as { eventType: string; route: string; detail: string };
+        expect(body).toEqual({ eventType: 'PAGE_CRASH', route: '/aflw/clubs', detail: 'digest: dg-4821' });
+        expect(text).not.toContain('secret_table');
+      });
+    });
+
+    it(`${name}: focus moves to the heading after a failed retry only when focus was lost, and never on a first render`, () => {
+      const retry = vi.fn();
+      const mount = (error: Error) => {
+        const hooked = sdRenderHooked(Component, { error, retry, reset: vi.fn() });
+        const heading = { tabIndex: 0, focus: vi.fn() };
+        hooked.refs[0].current = heading;
+        return { hooked, heading };
+      };
+
+      // First render, no click: never steals focus.
+      const first = mount(withDigest);
+      first.hooked.effects.forEach((effect) => effect());
+      expect(first.heading.focus).not.toHaveBeenCalled();
+
+      // Click, then the boundary re-renders with focus on <body>: the heading takes focus, as a programmatic-only stop.
+      sdFind(first.hooked.tree, sdIsType('button'))[0].props?.onClick?.();
+      const failed = mount(new Error('again'));
+      failed.hooked.effects.forEach((effect) => effect());
+      expect(failed.heading.focus).toHaveBeenCalledTimes(1);
+      expect(failed.heading.tabIndex).toBe(-1);
+
+      // The mark is spent: a later unrelated error does not steal focus.
+      const later = mount(new Error('later'));
+      later.hooked.effects.forEach((effect) => effect());
+      expect(later.heading.focus).not.toHaveBeenCalled();
+
+      // Click, but focus survived on a real element (the same button): leave it.
+      sdFind(later.hooked.tree, sdIsType('button'))[0].props?.onClick?.();
+      active = { id: 'the-button' };
+      const kept = mount(new Error('kept'));
+      kept.hooked.effects.forEach((effect) => effect());
+      expect(kept.heading.focus).not.toHaveBeenCalled();
+    });
+  }
+
+  it('error.tsx keeps its markup after the retry change: no tabindex, no new class', () => {
+    const html = sdRenderToStaticMarkup(createElement(SdErrorBoundary, { error: withDigest, retry: () => undefined }));
+    expect(html).toBe(
+      '<div class="empty"><h1>Something went wrong</h1>'
+      + '<p>This page could not be loaded. The problem has been logged.</p>'
+      + '<p class="empty-actions"><button class="btn" type="button">Try again</button> '
+      + '<a class="btn btn-secondary" href="/">Search AFLDB</a></p>'
+      + '<p class="empty-reference mono">Reference: dg-4821</p></div>',
+    );
+  });
+
+  it('global-error.tsx renders its own html and body, the h1, both actions and the digest only', () => {
+    const render = (error: Error & { digest?: string }) => sdRenderToStaticMarkup(
+      createElement(SdGlobalError, { error, retry: () => undefined, reset: () => undefined }),
+    );
+    const html = render(withDigest);
+    expect(html).toContain('<html lang="en-AU">');
+    expect(html).toContain('<body>');
+    expect(html).toContain('<title>Something went wrong | AFLDB</title>');
+    expect(html).toContain('<h1>Something went wrong</h1>');
+    expect(html).toContain('>Try again</button>');
+    expect(html).toMatch(/<a [^>]*href="\/"[^>]*>Search AFLDB<\/a>/);
+    expect(html).toContain('Reference: dg-4821');
+    expect(html).toContain('[data-theme=\'dark\']');
+    expect(html).toContain('prefers-color-scheme:dark');
+    expect(html).toContain(':focus-visible');
+    expect(html).toContain('prefers-reduced-motion:reduce');
+    // No error.message, stack or fragment of it, with or without a digest.
+    for (const error of [withDigest, noDigest]) {
+      const out = render(error);
+      expect(out).not.toContain(SECRET);
+      expect(out).not.toContain('secret_table');
+      expect(out).not.toContain('10.0.0.7');
+    }
+    const absent = render(noDigest);
+    expect(absent).not.toContain('Reference:');
+    expect(absent).toContain('<h1>Something went wrong</h1>');
+  });
+
+  it('global-error.tsx re-applies the stored theme in its layout effect and imports no site module', () => {
+    const stored = { value: 'dark' as string | null };
+    vi.stubGlobal('window', { location: { pathname: '/' }, localStorage: { getItem: () => stored.value } });
+    const root: { dataset: Record<string, string> } = { dataset: {} };
+    vi.stubGlobal('document', { activeElement: fakeBody, body: fakeBody, documentElement: root });
+    const { effects } = sdRenderHooked(SdGlobalError as (props: never) => unknown, { error: withDigest, retry: vi.fn() });
+    effects.forEach((effect) => effect());
+    expect(root.dataset.theme).toBe('dark');
+    const src = sdRead('src/app/global-error.tsx');
+    expect(p2Strip(src)).not.toMatch(/from '@\/(components|lib\/site|db|app)/);
+    expect(p2Strip(src)).not.toContain('next/link');
+  });
+
+  describe('theme re-application (ISSUE-401): ThemeToggle layout effect and lib/theme helpers', () => {
+    const withStorage = (getItem: (key: string) => string | null) => {
+      const root: { dataset: Record<string, string> } = { dataset: {} };
+      vi.stubGlobal('window', { localStorage: { getItem } });
+      vi.stubGlobal('document', { documentElement: root });
+      return root;
+    };
+
+    it('ThemeToggle registers one layout effect that re-applies a stored dark theme', () => {
+      const keys: string[] = [];
+      const root = withStorage((key) => { keys.push(key); return 'dark'; });
+      const { effects } = sdRenderHooked(SdThemeToggle as (props: never) => unknown, {});
+      expect(effects).toHaveLength(1);
+      expect(root.dataset.theme).toBeUndefined();
+      effects[0]();
+      expect(root.dataset.theme).toBe('dark');
+      expect(keys).toEqual([SD_THEME_KEY]);
+    });
+
+    it('a stored light theme replaces a stale dark attribute; nothing stored leaves the attribute absent', () => {
+      const light = withStorage(() => 'light');
+      light.dataset.theme = 'dark';
+      sdApplyStoredTheme();
+      expect(light.dataset.theme).toBe('light');
+
+      const none = withStorage(() => null);
+      sdApplyStoredTheme();
+      expect(Object.prototype.hasOwnProperty.call(none.dataset, 'theme')).toBe(false);
+
+      const junk = withStorage(() => 'sepia');
+      sdApplyStoredTheme();
+      expect(junk.dataset.theme).toBeUndefined();
+      expect(sdReadStoredTheme()).toBeNull();
+    });
+
+    it('a throwing localStorage (SecurityError) never throws and changes nothing', () => {
+      const root = withStorage(() => { throw new DOMException('denied', 'SecurityError'); });
+      expect(sdReadStoredTheme()).toBeNull();
+      expect(() => sdApplyStoredTheme()).not.toThrow();
+      const { effects } = sdRenderHooked(SdThemeToggle as (props: never) => unknown, {});
+      expect(() => effects[0]()).not.toThrow();
+      expect(root.dataset.theme).toBeUndefined();
+      // `window.localStorage` itself can throw on access in some browsers.
+      vi.stubGlobal('window', { get localStorage(): never { throw new DOMException('denied', 'SecurityError'); } });
+      expect(() => sdApplyStoredTheme()).not.toThrow();
+    });
+
+    it('ThemeToggle markup is unchanged: both faces, no extra node', () => {
+      const html = sdRenderToStaticMarkup(createElement(SdThemeToggle));
+      expect(html.startsWith('<button type="button" class="theme-toggle"><span class="when-light">')).toBe(true);
+      expect(html).toContain('Switch to dark mode');
+      expect(html).toContain('Switch to light mode');
+      expect(html.match(/<span class="when-/g)).toHaveLength(2);
+    });
   });
 });
 
@@ -3742,8 +4007,10 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
 
 // ---- P6 F-002 (owner 19 Dec 2026): keyboard focus in a design table is kept clear of its pinned cells ----
 import {
+  DESIGN_FOCUS_SCOPE,
   PINNED_FOCUS_GAP,
   PINNED_FOCUS_REGION,
+  PLAYERS_PIN_FOCUS_SCOPE,
   POINTER_FOCUS_WINDOW_MS,
   PinnedFocusReveal,
   fixedBarDelta,
@@ -3753,6 +4020,7 @@ import {
   revealPastFixedBars,
   revealPinnedFocus,
 } from '@/components/site-design/primitives/PinnedFocusReveal';
+import { PlayersPinFocusReveal } from '@/components/PlayersPinFocusReveal';
 
 describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () => {
   const G = PINNED_FOCUS_GAP;
@@ -3903,7 +4171,92 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(source).toContain(":focus-visible");
     expect(source).toContain("addEventListener('pointerdown', onPointerDown, true)");
     expect(source).toContain('requestAnimationFrame');
-    expect(source).toMatch(/revealPinnedFocus\(target\);\s*revealPastFixedBars\(target\);/);
-    expect(source).toContain("closest('.ds-root')");
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-396, shared-fixes 19 Dec 2026, F-501/F-502): the listener is now one shared hook
+    // (`usePinnedFocusReveal(scope)`) used by the design component with DESIGN_FOCUS_SCOPE (same `.ds-root` guard, same
+    // region selector, same reveal-then-fixed-bars order) and by Classic's `/players` island. The two source pins that
+    // named the literal `closest('.ds-root')` and the unconditional call pair now pin the same behaviour through the scope.
+    expect(source).toMatch(/revealPinnedFocus\(target, region\);\s*if \(pastFixedBars\) revealPastFixedBars\(target\);/);
+    expect(source).toContain('target.closest(within)');
+    expect(source).toContain("within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true");
+    expect(source).toMatch(/export function PinnedFocusReveal\(\) \{\s*usePinnedFocusReveal\(DESIGN_FOCUS_SCOPE\);/);
+    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true });
+  });
+
+  // ---- ISSUE-396 F-501 (shared-fixes 19 Dec 2026): Classic /players pin, keyboard focus never under the pinned column ----
+  it('F-501: the same reveal serves a `.players-pin` region (Classic), and stays a no-op for the design selector and for pinned or clear links', () => {
+    withSticky(() => {
+      const region = fakeRegion({ left: 0, right: 400 }, { width: 900, client: 400 });
+      const row = { children: [] as unknown[] };
+      const pinned = fakeCell({ left: 0, right: 144 }, true, row);
+      const cell = fakeCell({ left: 100, right: 180 }, false, row);
+      row.children.push(pinned, cell);
+      const link = (box: Box, c: unknown) => ({
+        getBoundingClientRect: () => box,
+        // only the Classic wrapper selector resolves to a region: the design selector finds nothing on a Classic page
+        closest: (sel: string) => (sel === PLAYERS_PIN_FOCUS_SCOPE.region ? region : sel === 'td, th' ? c : null),
+      });
+      // Shift+Tab to "Span": the browser leaves it under the 144 px pin (box.left 110 < 144), so it is scrolled back out
+      revealPinnedFocus(link({ left: 110, right: 170 }, cell) as never);
+      expect(region.scrollLeft, 'default (design) selector: nothing found, no scroll').toBe(100);
+      revealPinnedFocus(link({ left: 110, right: 170 }, cell) as never, PLAYERS_PIN_FOCUS_SCOPE.region);
+      expect(region.scrollLeft).toBe(100 + (110 - 144 - G));
+      // a link already clear of the pin, and the pinned column's own link, do not move the table
+      revealPinnedFocus(link({ left: 200, right: 260 }, cell) as never, PLAYERS_PIN_FOCUS_SCOPE.region);
+      revealPinnedFocus(link({ left: 10, right: 70 }, pinned) as never, PLAYERS_PIN_FOCUS_SCOPE.region);
+      expect(region.scrollLeft).toBe(100 + (110 - 144 - G));
+    });
+  });
+
+  it('F-501: the Classic island is scoped to `.players-pin`, ignores fixed bars, renders nothing and is mounted only by the Classic /players branch', () => {
+    expect(PLAYERS_PIN_FOCUS_SCOPE).toEqual({ within: '.players-pin', region: '.players-pin', pastFixedBars: false });
+    expect(sdRenderToStaticMarkup(createElement(PlayersPinFocusReveal))).toBe('');
+    const page = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/players/page.tsx'), 'utf8');
+    expect(page.match(/<PlayersPinFocusReveal \/>/g)).toHaveLength(1);
+    // after the design branch's return, so a design never mounts it, and inside the Classic table markup's fragment
+    expect(page.indexOf('<PlayersPinFocusReveal />')).toBeGreaterThan(page.indexOf("if (design !== 'classic')"));
+    expect(page.indexOf('<PlayersPinFocusReveal />')).toBeLessThan(page.indexOf('<div className="table-wrap players-pin">'));
+    // never in the root frame (it would run on every route) nor in a design page
+    const frame = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteFrame.tsx'), 'utf8');
+    expect(frame).not.toContain('PlayersPinFocusReveal');
+    // the island lives outside `site-design/` (the page-branch invariant keeps design components inside the design branch)
+    const island = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/PlayersPinFocusReveal.tsx'), 'utf8');
+    expect(island).toContain("'use client'");
+    expect(island).toMatch(/export function PlayersPinFocusReveal\(\) \{\s*usePinnedFocusReveal\(PLAYERS_PIN_FOCUS_SCOPE\);/);
+    const source = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(source).not.toContain('PlayersPinFocusReveal');
+    // pointer focus never moves the table: the keyboard test precedes the scheduled reveal
+    expect(source.indexOf('isKeyboardFocus(target, performance.now() - lastPointer)')).toBeLessThan(source.indexOf('requestAnimationFrame(() =>'));
+  });
+
+  it('F-502: a sort control keeps a visible focus ring although its inline `all: unset` resets outline (only outline is !important)', () => {
+    const rules: { decls: Record<string, string>; important: string[] }[] = [];
+    parseCss(sdRead('src/styles/globals.css')).walkRules((rule) => {
+      if (!rule.selectors.map((s) => s.trim()).includes('.sort-control:focus-visible')) return;
+      const decls: Record<string, string> = {};
+      const important: string[] = [];
+      rule.each((child) => {
+        if (child.type !== 'decl') return;
+        decls[child.prop] = child.value;
+        if (child.important) important.push(child.prop);
+      });
+      rules.push({ decls, important });
+    });
+    expect(rules, 'exactly one Classic rule').toHaveLength(1);
+    // same values as the global `:focus-visible` ring (2px solid var(--focus), offset 2px), beating the inline reset
+    expect(rules[0].decls).toEqual({ outline: '2px solid var(--focus)', 'outline-offset': '2px' });
+    expect(rules[0].important.sort()).toEqual(['outline', 'outline-offset']);
+    const global = parseCss(sdRead('src/styles/globals.css'));
+    let ring: Record<string, string> | null = null;
+    global.walkRules((rule) => {
+      if (rule.parent?.type !== 'root' || rule.selector.trim() !== ':focus-visible') return;
+      ring = {};
+      rule.each((child) => { if (child.type === 'decl') ring![child.prop] = child.value; });
+    });
+    expect(ring).toMatchObject({ outline: rules[0].decls.outline, 'outline-offset': rules[0].decls['outline-offset'] });
+    // the inline reset that makes the rule necessary is still in the component (unfocused rendering is unchanged)
+    const header = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SortableHeader.tsx'), 'utf8');
+    expect(header.match(/style=\{\{ all: 'unset', cursor: 'pointer', display: 'inline-flex' \}\}/g)).toHaveLength(2);
   });
 });

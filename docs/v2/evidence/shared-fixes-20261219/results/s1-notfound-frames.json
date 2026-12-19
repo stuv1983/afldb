@@ -1,0 +1,2597 @@
+{
+ "stage": "notfound",
+ "base": "http://127.0.0.1:3891",
+ "at": "2026-12-19T10:52:23.045Z",
+ "results": [
+  {
+   "id": "notfound_players_zz_no_such_player_sf-390-dark",
+   "route": "/players/zz-no-such-player-sf",
+   "width": 390,
+   "theme": "dark",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 17255,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 32.7,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 35.1,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 35.1,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 217.4,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 217.6,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 289.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 289.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 289.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 289.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 289.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "Player not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/players [current]",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players [current]",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_players_zz_no_such_player_sf-390-none",
+   "route": "/players/zz-no-such-player-sf",
+   "width": 390,
+   "theme": "none",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 17255,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 2
+   },
+   "timeline": [
+    {
+     "t": 30.8,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 33.5,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 33.5,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 287.2,
+     "kind": "html-attr",
+     "rs": "interactive",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 287.3,
+     "kind": "html-attr",
+     "rs": "interactive",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 287.3,
+     "kind": "html-attr",
+     "rs": "interactive",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 287.3,
+     "kind": "html-attr",
+     "rs": "interactive",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 287.3,
+     "kind": "html-attr",
+     "rs": "interactive",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    },
+    {
+     "t": 319.8,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 319.9,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    }
+   ],
+   "dom": {
+    "title": "Player not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/players [current]",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players [current]",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_players_zz_no_such_player_sf-1440-dark",
+   "route": "/players/zz-no-such-player-sf",
+   "width": 1440,
+   "theme": "dark",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 17255,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 23.1,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 25.4,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 25.5,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 201.7,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 201.8,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 258.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 258.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 258.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 258.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 258.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "Player not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/players [current]",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players [current]",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_players_zz_no_such_player_sf-1440-none",
+   "route": "/players/zz-no-such-player-sf",
+   "width": 1440,
+   "theme": "none",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 17255,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 23.2,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 25.6,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 25.7,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 215.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 215.6,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 269.2,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 269.2,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 269.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 269.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 269.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "Player not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/players [current]",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players [current]",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_aflw_players_zz_no_such-390-dark",
+   "route": "/aflw/players/zz-no-such",
+   "width": 390,
+   "theme": "dark",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 17596,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 71.9,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 76.8,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 77,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 266.4,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 266.6,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 359.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 359.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 359.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 359.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 359.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "AFLW player not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players [current]",
+     "/aflw/clubs",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players [current]",
+     "/aflw/clubs",
+     "/aflw/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_aflw_players_zz_no_such-390-none",
+   "route": "/aflw/players/zz-no-such",
+   "width": 390,
+   "theme": "none",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 17596,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 75.5,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 80.7,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 80.8,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 281.2,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 281.4,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 370.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 370.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 370.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 370.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 370.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "AFLW player not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players [current]",
+     "/aflw/clubs",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players [current]",
+     "/aflw/clubs",
+     "/aflw/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_aflw_players_zz_no_such-1440-dark",
+   "route": "/aflw/players/zz-no-such",
+   "width": 1440,
+   "theme": "dark",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 17596,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 71.1,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 75.8,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 75.9,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 269.4,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 269.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 360.7,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 360.7,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 360.7,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 360.7,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 360.7,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "AFLW player not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players [current]",
+     "/aflw/clubs",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players [current]",
+     "/aflw/clubs",
+     "/aflw/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_aflw_players_zz_no_such-1440-none",
+   "route": "/aflw/players/zz-no-such",
+   "width": 1440,
+   "theme": "none",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 17596,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 70.9,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 75.2,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 75.2,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 296.3,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 296.4,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 391.5,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 391.5,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 391.5,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 391.6,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 391.6,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "AFLW player not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players [current]",
+     "/aflw/clubs",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players [current]",
+     "/aflw/clubs",
+     "/aflw/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_zz_not_a_page_sf-390-dark",
+   "route": "/zz-not-a-page-sf",
+   "width": 390,
+   "theme": "dark",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 23743,
+    "htmlTag": "<html lang=\"en-AU\" class=\"__variable_c4a81b __variable_283fea __variable_c46a1b\" data-site-theme=\"data-dense\" data-site-layout=\"sidebar\">",
+    "isNextError": false,
+    "dataThemeInServedTag": false,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasSiteHeader": true,
+    "hasEmpty": true,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 33.5,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "data-dense",
+      "data-site-layout": "sidebar"
+     }
+    },
+    {
+     "t": 96.3,
+     "kind": "html-attr",
+     "rs": "loading",
+     "attr": "data-theme",
+     "old": null,
+     "now": "dark"
+    },
+    {
+     "t": 142.9,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": "dark"
+    },
+    {
+     "t": 143.1,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": "dark"
+    },
+    {
+     "t": 237.9,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": "dark"
+    },
+    {
+     "t": 238,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": "dark"
+    }
+   ],
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar",
+     "data-theme": "dark"
+    },
+    "dataTheme": "dark",
+    "htmlId": null,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(0, 0, 0)",
+    "bodyColor": "rgb(238, 238, 238)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_zz_not_a_page_sf-390-none",
+   "route": "/zz-not-a-page-sf",
+   "width": 390,
+   "theme": "none",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 23743,
+    "htmlTag": "<html lang=\"en-AU\" class=\"__variable_c4a81b __variable_283fea __variable_c46a1b\" data-site-theme=\"data-dense\" data-site-layout=\"sidebar\">",
+    "isNextError": false,
+    "dataThemeInServedTag": false,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasSiteHeader": true,
+    "hasEmpty": true,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 24.3,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "data-dense",
+      "data-site-layout": "sidebar"
+     }
+    },
+    {
+     "t": 87.1,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 87.1,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 184,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 184.1,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    }
+   ],
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_zz_not_a_page_sf-1440-dark",
+   "route": "/zz-not-a-page-sf",
+   "width": 1440,
+   "theme": "dark",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 23743,
+    "htmlTag": "<html lang=\"en-AU\" class=\"__variable_c4a81b __variable_283fea __variable_c46a1b\" data-site-theme=\"data-dense\" data-site-layout=\"sidebar\">",
+    "isNextError": false,
+    "dataThemeInServedTag": false,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasSiteHeader": true,
+    "hasEmpty": true,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 32.2,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "data-dense",
+      "data-site-layout": "sidebar"
+     }
+    },
+    {
+     "t": 85.6,
+     "kind": "html-attr",
+     "rs": "loading",
+     "attr": "data-theme",
+     "old": null,
+     "now": "dark"
+    },
+    {
+     "t": 126,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": "dark"
+    },
+    {
+     "t": 126,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": "dark"
+    },
+    {
+     "t": 222.4,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": "dark"
+    },
+    {
+     "t": 222.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": "dark"
+    }
+   ],
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar",
+     "data-theme": "dark"
+    },
+    "dataTheme": "dark",
+    "htmlId": null,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(0, 0, 0)",
+    "bodyColor": "rgb(238, 238, 238)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_zz_not_a_page_sf-1440-none",
+   "route": "/zz-not-a-page-sf",
+   "width": 1440,
+   "theme": "none",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 23743,
+    "htmlTag": "<html lang=\"en-AU\" class=\"__variable_c4a81b __variable_283fea __variable_c46a1b\" data-site-theme=\"data-dense\" data-site-layout=\"sidebar\">",
+    "isNextError": false,
+    "dataThemeInServedTag": false,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasSiteHeader": true,
+    "hasEmpty": true,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 30.1,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "data-dense",
+      "data-site-layout": "sidebar"
+     }
+    },
+    {
+     "t": 112.4,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 112.5,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 206.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 206.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    }
+   ],
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [],
+   "beaconsSwallowed": [],
+   "aborted": []
+  },
+  {
+   "id": "notfound_aflw_zz_not_a_page-390-dark",
+   "route": "/aflw/zz-not-a-page",
+   "width": 390,
+   "theme": "dark",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 23743,
+    "htmlTag": "<html lang=\"en-AU\" class=\"__variable_c4a81b __variable_283fea __variable_c46a1b\" data-site-theme=\"data-dense\" data-site-layout=\"sidebar\">",
+    "isNextError": false,
+    "dataThemeInServedTag": false,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasSiteHeader": true,
+    "hasEmpty": true,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 23.9,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "data-dense",
+      "data-site-layout": "sidebar"
+     }
+    },
+    {
+     "t": 59.6,
+     "kind": "html-attr",
+     "rs": "loading",
+     "attr": "data-theme",
+     "old": null,
+     "now": "dark"
+    },
+    {
+     "t": 90.8,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": "dark"
+    },
+    {
+     "t": 90.8,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": "dark"
+    },
+    {
+     "t": 186.2,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": "dark"
+    },
+    {
+     "t": 186.4,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": "dark"
+    },
+    {
+     "t": 225.8,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": "en-AU",
+     "now": "en-AU"
+    },
+    {
+     "t": 225.8,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 225.8,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": "data-dense",
+     "now": "data-dense"
+    },
+    {
+     "t": 225.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": "sidebar",
+     "now": "sidebar"
+    },
+    {
+     "t": 225.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-theme",
+     "old": "dark",
+     "now": null
+    },
+    {
+     "t": 225.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 225.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 225.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 225.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players",
+     "/aflw/clubs",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players",
+     "/aflw/clubs",
+     "/aflw/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+   ],
+   "beaconsSwallowed": [
+    {
+     "eventType": "RECOVERABLE_HYDRATION_ERROR",
+     "route": "/aflw/zz-not-a-page",
+     "navigationId": "5bd9a796-31c4-412b-bc83-6534c22b9730",
+     "timeSinceNavigationMs": 163,
+     "relatedSearchClientRef": null,
+     "reactErrorCode": "418",
+     "recovered": true,
+     "detail": "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    }
+   ],
+   "aborted": []
+  },
+  {
+   "id": "notfound_aflw_zz_not_a_page-390-none",
+   "route": "/aflw/zz-not-a-page",
+   "width": 390,
+   "theme": "none",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 23743,
+    "htmlTag": "<html lang=\"en-AU\" class=\"__variable_c4a81b __variable_283fea __variable_c46a1b\" data-site-theme=\"data-dense\" data-site-layout=\"sidebar\">",
+    "isNextError": false,
+    "dataThemeInServedTag": false,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasSiteHeader": true,
+    "hasEmpty": true,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 32.1,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "data-dense",
+      "data-site-layout": "sidebar"
+     }
+    },
+    {
+     "t": 114,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 114.2,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 208.2,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 208.3,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 245,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": "en-AU",
+     "now": "en-AU"
+    },
+    {
+     "t": 245,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 245,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": "data-dense",
+     "now": "data-dense"
+    },
+    {
+     "t": 245,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": "sidebar",
+     "now": "sidebar"
+    },
+    {
+     "t": 245,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 245,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 245,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 245,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players",
+     "/aflw/clubs",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players",
+     "/aflw/clubs",
+     "/aflw/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+   ],
+   "beaconsSwallowed": [
+    {
+     "eventType": "RECOVERABLE_HYDRATION_ERROR",
+     "route": "/aflw/zz-not-a-page",
+     "navigationId": "82753477-c81c-48c2-b9d9-ad4a9c425665",
+     "timeSinceNavigationMs": 162,
+     "relatedSearchClientRef": null,
+     "reactErrorCode": "418",
+     "recovered": true,
+     "detail": "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    }
+   ],
+   "aborted": []
+  },
+  {
+   "id": "notfound_aflw_zz_not_a_page-1440-dark",
+   "route": "/aflw/zz-not-a-page",
+   "width": 1440,
+   "theme": "dark",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 23743,
+    "htmlTag": "<html lang=\"en-AU\" class=\"__variable_c4a81b __variable_283fea __variable_c46a1b\" data-site-theme=\"data-dense\" data-site-layout=\"sidebar\">",
+    "isNextError": false,
+    "dataThemeInServedTag": false,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasSiteHeader": true,
+    "hasEmpty": true,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 31.4,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "data-dense",
+      "data-site-layout": "sidebar"
+     }
+    },
+    {
+     "t": 69.6,
+     "kind": "html-attr",
+     "rs": "loading",
+     "attr": "data-theme",
+     "old": null,
+     "now": "dark"
+    },
+    {
+     "t": 99.8,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": "dark"
+    },
+    {
+     "t": 99.9,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": "dark"
+    },
+    {
+     "t": 195,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": "dark"
+    },
+    {
+     "t": 195.2,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": "dark"
+    },
+    {
+     "t": 234.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": "en-AU",
+     "now": "en-AU"
+    },
+    {
+     "t": 234.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 234.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": "data-dense",
+     "now": "data-dense"
+    },
+    {
+     "t": 234.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": "sidebar",
+     "now": "sidebar"
+    },
+    {
+     "t": 234.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-theme",
+     "old": "dark",
+     "now": null
+    },
+    {
+     "t": 234.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 234.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 234.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 234.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players",
+     "/aflw/clubs",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players",
+     "/aflw/clubs",
+     "/aflw/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+   ],
+   "beaconsSwallowed": [
+    {
+     "eventType": "RECOVERABLE_HYDRATION_ERROR",
+     "route": "/aflw/zz-not-a-page",
+     "navigationId": "61fa7388-9555-4432-9327-99f32f6ff761",
+     "timeSinceNavigationMs": 162,
+     "relatedSearchClientRef": null,
+     "reactErrorCode": "418",
+     "recovered": true,
+     "detail": "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    }
+   ],
+   "aborted": []
+  },
+  {
+   "id": "notfound_aflw_zz_not_a_page-1440-none",
+   "route": "/aflw/zz-not-a-page",
+   "width": 1440,
+   "theme": "none",
+   "stage": "notfound",
+   "served": {
+    "status": 404,
+    "bytes": 23743,
+    "htmlTag": "<html lang=\"en-AU\" class=\"__variable_c4a81b __variable_283fea __variable_c46a1b\" data-site-theme=\"data-dense\" data-site-layout=\"sidebar\">",
+    "isNextError": false,
+    "dataThemeInServedTag": false,
+    "nav": [
+     "/players",
+     "/clubs",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs",
+     "/seasons"
+    ],
+    "h1": "Page not found",
+    "hasSiteHeader": true,
+    "hasEmpty": true,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 404,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 33.4,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "data-dense",
+      "data-site-layout": "sidebar"
+     }
+    },
+    {
+     "t": 125.4,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 125.5,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 222.9,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 223,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 267.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": "en-AU",
+     "now": "en-AU"
+    },
+    {
+     "t": 267.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 267.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": "data-dense",
+     "now": "data-dense"
+    },
+    {
+     "t": 267.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": "sidebar",
+     "now": "sidebar"
+    },
+    {
+     "t": 267.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 267.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 267.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "data-dense"
+    },
+    {
+     "t": 267.4,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "sidebar"
+    }
+   ],
+   "dom": {
+    "title": "Page not found | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "data-dense",
+     "data-site-layout": "sidebar"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players",
+     "/aflw/clubs",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players",
+     "/aflw/clubs",
+     "/aflw/seasons"
+    ],
+    "h1": "Page not found",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": false,
+    "bodyBg": "rgb(255, 255, 255)",
+    "bodyColor": "rgb(17, 17, 17)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+   ],
+   "pageErrors": [
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+   ],
+   "beaconsSwallowed": [
+    {
+     "eventType": "RECOVERABLE_HYDRATION_ERROR",
+     "route": "/aflw/zz-not-a-page",
+     "navigationId": "bea1455e-8603-4791-ac22-17cd47722287",
+     "timeSinceNavigationMs": 176,
+     "relatedSearchClientRef": null,
+     "reactErrorCode": "418",
+     "recovered": true,
+     "detail": "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    }
+   ],
+   "aborted": []
+  }
+ ]
+}

@@ -1,0 +1,5121 @@
+{
+ "tool": "tools/s5b-fault.cjs",
+ "at": "2026-12-19T13:07:08.616Z",
+ "cand": {
+  "label": "cand",
+  "base": "http://127.0.0.1:3893",
+  "at": "2026-12-19T12:44:17.607Z",
+  "witness": {
+   "before": {
+    "tag": "before",
+    "status": 200,
+    "xNextjsCache": "HIT",
+    "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+    "etag": "\"xaxm8t8st49suk\"",
+    "age": null,
+    "bodySha256": "c828eba56adf5f5c",
+    "bytes": 457866,
+    "prerenderFiles": [
+     {
+      "f": "1964.html",
+      "mtimeMs": 1797683854082.131,
+      "size": 457866
+     },
+     {
+      "f": "1964.meta",
+      "mtimeMs": 1797683854081.131,
+      "size": 243
+     },
+     {
+      "f": "1964.rsc",
+      "mtimeMs": 1797683854081.131,
+      "size": 267933
+     },
+     {
+      "f": "1964.segments",
+      "mtimeMs": 1797679706617.3474,
+      "size": 4096
+     }
+    ],
+    "warmRounds": 1
+   },
+   "after": {
+    "tag": "after",
+    "status": 200,
+    "xNextjsCache": "HIT",
+    "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+    "etag": "\"xaxm8t8st49suk\"",
+    "age": null,
+    "bodySha256": "c828eba56adf5f5c",
+    "bytes": 457866,
+    "prerenderFiles": [
+     {
+      "f": "1964.html",
+      "mtimeMs": 1797683854082.131,
+      "size": 457866
+     },
+     {
+      "f": "1964.meta",
+      "mtimeMs": 1797683854081.131,
+      "size": 243
+     },
+     {
+      "f": "1964.rsc",
+      "mtimeMs": 1797683854081.131,
+      "size": 267933
+     },
+     {
+      "f": "1964.segments",
+      "mtimeMs": 1797679706617.3474,
+      "size": 4096
+     }
+    ]
+   },
+   "unchanged": true
+  },
+  "consoleClasses": {
+   "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)": 8,
+   "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ": 17,
+   "error: [render] page failed 4209067359": 5,
+   "error: [render] page failed 4004029379": 12
+  },
+  "proxyStats": {
+   "mode": "forward",
+   "accepted": 563358,
+   "refused": 563309,
+   "forwarded": 49,
+   "destroyedOpen": 35,
+   "lastChangeAt": "2026-12-19T12:44:09.671Z",
+   "open": 1,
+   "at": "2026-12-19T12:44:17.519Z"
+  },
+  "results": [
+   {
+    "id": "cand_aflw_clubs-390",
+    "label": "cand",
+    "route": "/aflw/clubs",
+    "width": 390,
+    "persistent": {
+     "clicks": [
+      {
+       "i": 1,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 4209067359"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 149,
+       "msToBeacon": 2480,
+       "msToFirstDomMutation": 2474,
+       "msToH1Replaced": 2474,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 4209067359"
+       ],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(33, 31, 27) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 2,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 78,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(243, 239, 230) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 3,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 61,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(243, 239, 230) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 4,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 37,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 5,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 20,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 6,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 29,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 7,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 21,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 8,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 1,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 2374,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 9,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 0,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": null,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      }
+     ],
+     "idle10s": {
+      "requests": [],
+      "beacons": 0,
+      "rscNonPrefetch": 0,
+      "prefetch": 0,
+      "documents": 0,
+      "healthBeacons": 0,
+      "pendingRetryRequestsAtIdleStart": 7
+     },
+     "leak": {
+      "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+      "leaked": null,
+      "hasReferenceOnly": true
+     },
+     "markerSurvived": true,
+     "navEntries": {
+      "before": {
+       "navEntries": 1,
+       "timeOrigin": 1797683960914.7,
+       "histLen": 2
+      },
+      "after": {
+       "navEntries": 1,
+       "timeOrigin": 1797683960914.7,
+       "histLen": 2
+      }
+     }
+    },
+    "load": {
+     "status": 500
+    },
+    "initial": {
+     "url": "/aflw/clubs",
+     "h1": "Something went wrong",
+     "tryAgain": true,
+     "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+     "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(33, 31, 27) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     },
+     "liveRegions": [],
+     "hrefOk": "complete"
+    },
+    "initialBeacons": 1,
+    "marker0": "m0.8736594692971295",
+    "clearProbe": {
+     "pendingRetryRequestsBeforeClear": 7,
+     "boundaryClearedWithoutClick": true,
+     "msAfterSwitch": 603,
+     "newRscNonPrefetchRequests": 0,
+     "newPrefetchRequests": 23,
+     "h1Now": "AFLW Clubs"
+    },
+    "pageErrors": [],
+    "consoleAll": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4209067359",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4209067359"
+    ],
+    "beaconsSwallowedTotal": 2,
+    "aborted": [],
+    "transient": {
+     "boundaryPresentBeforeClickAfterClear": true,
+     "urlBefore": "/aflw/clubs",
+     "urlAfter": "/aflw/clubs",
+     "urlUnchanged": true,
+     "rscRequestsNonPrefetch": 1,
+     "rscDetail": [
+      "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+     ],
+     "rscStates": [
+      "failed"
+     ],
+     "prefetchRsc": 24,
+     "prefetchDetail": [
+      "/?_rsc=trTh6yEvbRCKOA3u",
+      "/?_rsc=1JcQbdaFUZA0lgoa",
+      "/about?_rsc=MerdrJx1FIJsZO-i",
+      "/aflw?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/ade?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/brl?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/kan?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/mel?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw?_rsc=T1c_r7iNl61GdUKX",
+      "/aflw/clubs/ade?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/brl?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/kan?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/mel?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/wbd?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/fre?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/car?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/col?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/gee?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/stk?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/gws?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/ric?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/haw?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/ess?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/gcs?_rsc=r25Aj9NdYhz3iOEO"
+     ],
+     "otherRequests": [
+      "GET /_next/static/chunks/app/aflw/page-ae6107d77a171202.js script"
+     ],
+     "rscStatuses": [
+      200
+     ],
+     "documentRequests": 0,
+     "frameNavigations": 1,
+     "beacons": 0,
+     "markerSurvived": true,
+     "navBefore": {
+      "navEntries": 1,
+      "timeOrigin": 1797684025923.3,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/aflw/clubs"
+     },
+     "navAfter": {
+      "navEntries": 1,
+      "timeOrigin": 1797684025923.3,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/aflw/clubs"
+     },
+     "navEntriesUnchanged": true,
+     "boundaryGone": true,
+     "h1After": "AFLW Clubs",
+     "mainTextHead": "AFLW/Clubs\nAFLW Clubs\n\n18 clubs\n\nClub records\n18 matching\nAdvanced search\nAll rows\nClub names are the current ones. The source applies them to every season it p",
+     "msToH1Replaced": 242,
+     "consoleNew": [],
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(17, 17, 17) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     }
+    },
+    "transientConsole": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4209067359"
+    ],
+    "transientPageErrors": []
+   },
+   {
+    "id": "cand_aflw_clubs-1440",
+    "label": "cand",
+    "route": "/aflw/clubs",
+    "width": 1440,
+    "persistent": {
+     "clicks": [
+      {
+       "i": 1,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 111,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(243, 239, 230) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 2,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 71,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(243, 239, 230) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 3,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 63,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(243, 239, 230) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 4,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 22,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 5,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 22,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 6,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 29,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 7,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 1,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": null,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 8,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 0,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": null,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 9,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 0,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": null,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      }
+     ],
+     "idle10s": {
+      "requests": [],
+      "beacons": 0,
+      "rscNonPrefetch": 0,
+      "prefetch": 0,
+      "documents": 0,
+      "healthBeacons": 0,
+      "pendingRetryRequestsAtIdleStart": 7
+     },
+     "leak": {
+      "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+      "leaked": null,
+      "hasReferenceOnly": true
+     },
+     "markerSurvived": true,
+     "navEntries": {
+      "before": {
+       "navEntries": 1,
+       "timeOrigin": 1797684050664.1,
+       "histLen": 2
+      },
+      "after": {
+       "navEntries": 1,
+       "timeOrigin": 1797684050664.1,
+       "histLen": 2
+      }
+     }
+    },
+    "load": {
+     "status": 500
+    },
+    "initial": {
+     "url": "/aflw/clubs",
+     "h1": "Something went wrong",
+     "tryAgain": true,
+     "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+     "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4209067359",
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(33, 31, 27) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     },
+     "liveRegions": [],
+     "hrefOk": "complete"
+    },
+    "initialBeacons": 1,
+    "marker0": "m0.5929037001873741",
+    "clearProbe": {
+     "pendingRetryRequestsBeforeClear": 7,
+     "boundaryClearedWithoutClick": true,
+     "msAfterSwitch": 604,
+     "newRscNonPrefetchRequests": 0,
+     "newPrefetchRequests": 21,
+     "h1Now": "AFLW Clubs"
+    },
+    "pageErrors": [],
+    "consoleAll": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4209067359"
+    ],
+    "beaconsSwallowedTotal": 1,
+    "aborted": [],
+    "transient": {
+     "boundaryPresentBeforeClickAfterClear": true,
+     "urlBefore": "/aflw/clubs",
+     "urlAfter": "/aflw/clubs",
+     "urlUnchanged": true,
+     "rscRequestsNonPrefetch": 1,
+     "rscDetail": [
+      "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+     ],
+     "rscStates": [
+      "failed"
+     ],
+     "prefetchRsc": 22,
+     "prefetchDetail": [
+      "/?_rsc=trTh6yEvbRCKOA3u",
+      "/?_rsc=1JcQbdaFUZA0lgoa",
+      "/about?_rsc=MerdrJx1FIJsZO-i",
+      "/aflw?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/ade?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/brl?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/kan?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/mel?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw?_rsc=T1c_r7iNl61GdUKX",
+      "/aflw/clubs/brl?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/ade?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/kan?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/mel?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/wbd?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/fre?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/car?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/col?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/gee?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/stk?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/gws?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/ric?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/haw?_rsc=r25Aj9NdYhz3iOEO"
+     ],
+     "otherRequests": [
+      "GET /_next/static/chunks/app/aflw/page-ae6107d77a171202.js script"
+     ],
+     "rscStatuses": [
+      200
+     ],
+     "documentRequests": 0,
+     "frameNavigations": 1,
+     "beacons": 0,
+     "markerSurvived": true,
+     "navBefore": {
+      "navEntries": 1,
+      "timeOrigin": 1797684095446.3,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/aflw/clubs"
+     },
+     "navAfter": {
+      "navEntries": 1,
+      "timeOrigin": 1797684095446.3,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/aflw/clubs"
+     },
+     "navEntriesUnchanged": true,
+     "boundaryGone": true,
+     "h1After": "AFLW Clubs",
+     "mainTextHead": "AFLW/Clubs\nAFLW Clubs\n\n18 clubs\n\nClub records\n18 matching\nAdvanced search\nAll rows\nClub names are the current ones. The source applies them to every season it p",
+     "msToH1Replaced": 229,
+     "consoleNew": [],
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(17, 17, 17) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     }
+    },
+    "transientConsole": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4209067359"
+    ],
+    "transientPageErrors": []
+   },
+   {
+    "id": "cand_clubs-390",
+    "label": "cand",
+    "route": "/clubs",
+    "width": 390,
+    "persistent": {
+     "clicks": [
+      {
+       "i": 1,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 126,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(243, 239, 230) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 2,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 104,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(243, 239, 230) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 3,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 34,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(243, 239, 230) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 4,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 26,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 5,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 26,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 6,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 4004029379"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 23,
+       "msToBeacon": 1725,
+       "msToFirstDomMutation": 1714,
+       "msToH1Replaced": 1714,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 4004029379"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 7,
+       "how": "space",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 4004029379"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 37,
+       "msToBeacon": 115,
+       "msToFirstDomMutation": 107,
+       "msToH1Replaced": 107,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 4004029379"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 8,
+       "how": "space",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 4004029379"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 19,
+       "msToBeacon": 462,
+       "msToFirstDomMutation": 457,
+       "msToH1Replaced": 457,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 4004029379"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 9,
+       "how": "space",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 20,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      }
+     ],
+     "idle10s": {
+      "requests": [
+       "POST /api/health-event ping"
+      ],
+      "beacons": 1,
+      "rscNonPrefetch": 0,
+      "prefetch": 0,
+      "documents": 0,
+      "healthBeacons": 1,
+      "pendingRetryRequestsAtIdleStart": 0
+     },
+     "leak": {
+      "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+      "leaked": null,
+      "hasReferenceOnly": true
+     },
+     "markerSurvived": true,
+     "navEntries": {
+      "before": {
+       "navEntries": 1,
+       "timeOrigin": 1797684131938.8,
+       "histLen": 2
+      },
+      "after": {
+       "navEntries": 1,
+       "timeOrigin": 1797684131938.8,
+       "histLen": 2
+      }
+     }
+    },
+    "load": {
+     "status": 500
+    },
+    "initial": {
+     "url": "/clubs",
+     "h1": "Something went wrong",
+     "tryAgain": true,
+     "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+     "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(33, 31, 27) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     },
+     "liveRegions": [],
+     "hrefOk": "complete"
+    },
+    "initialBeacons": 1,
+    "marker0": "m0.5515093778240091",
+    "clearProbe": {
+     "pendingRetryRequestsBeforeClear": 0,
+     "boundaryClearedWithoutClick": false,
+     "msAfterSwitch": null,
+     "newRscNonPrefetchRequests": 0,
+     "newPrefetchRequests": 0,
+     "h1Now": "Something went wrong"
+    },
+    "pageErrors": [],
+    "consoleAll": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379"
+    ],
+    "beaconsSwallowedTotal": 5,
+    "aborted": [],
+    "transient": {
+     "boundaryPresentBeforeClickAfterClear": true,
+     "urlBefore": "/clubs",
+     "urlAfter": "/clubs",
+     "urlUnchanged": true,
+     "rscRequestsNonPrefetch": 1,
+     "rscDetail": [
+      "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+     ],
+     "rscStates": [
+      "failed"
+     ],
+     "prefetchRsc": 18,
+     "prefetchDetail": [
+      "/?_rsc=iA1lTNqUwDwYdh9u",
+      "/?_rsc=D0lZxdkbpR3mgJzZ",
+      "/about?_rsc=Y6F3sujNjSwNi6am",
+      "/clubs/compare?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/adelaide?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/brisbane-lions?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/carlton?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/collingwood?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/compare?_rsc=2GDoyiVwLRI5yqOZ",
+      "/clubs/adelaide?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/brisbane-lions?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/carlton?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/collingwood?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/essendon?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/fremantle?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/geelong?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/gold-coast?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/greater-western-sydney?_rsc=fCJUsqPwoUYm8QLb"
+     ],
+     "otherRequests": [
+      "GET /_next/static/chunks/app/clubs/%5Bslug%5D/page-39ea6bc6c3feec2f.js script"
+     ],
+     "rscStatuses": [
+      200
+     ],
+     "documentRequests": 0,
+     "frameNavigations": 1,
+     "beacons": 0,
+     "markerSurvived": true,
+     "navBefore": {
+      "navEntries": 1,
+      "timeOrigin": 1797684183196.8,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/clubs"
+     },
+     "navAfter": {
+      "navEntries": 1,
+      "timeOrigin": 1797684183196.8,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/clubs"
+     },
+     "navEntriesUnchanged": true,
+     "boundaryGone": true,
+     "h1After": "Clubs",
+     "mainTextHead": "Clubs\n\nHistorical identities are preserved rather than folded away, so a player’s record shows the club as it was at the time. A rename or relocation carries th",
+     "msToH1Replaced": 142,
+     "consoleNew": [],
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(17, 17, 17) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     }
+    },
+    "transientConsole": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379"
+    ],
+    "transientPageErrors": []
+   },
+   {
+    "id": "cand_clubs-1440",
+    "label": "cand",
+    "route": "/clubs",
+    "width": 1440,
+    "persistent": {
+     "clicks": [
+      {
+       "i": 1,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 78,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(243, 239, 230) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 2,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 97,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(243, 239, 230) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 3,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 4004029379"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 51,
+       "msToBeacon": 792,
+       "msToFirstDomMutation": 785,
+       "msToH1Replaced": 785,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 4004029379"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(33, 31, 27) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 4,
+       "how": "enter",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 4004029379"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 51,
+       "msToBeacon": 642,
+       "msToFirstDomMutation": 637,
+       "msToH1Replaced": 637,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 4004029379"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 5,
+       "how": "enter",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 4004029379"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 18,
+       "msToBeacon": 130,
+       "msToFirstDomMutation": 125,
+       "msToH1Replaced": 125,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 4004029379"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 6,
+       "how": "enter",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 34,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 7,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 45,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 8,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 50,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 9,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 29,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 2px rgb(118, 89, 19) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      }
+     ],
+     "idle10s": {
+      "requests": [
+       "POST /api/health-event ping"
+      ],
+      "beacons": 1,
+      "rscNonPrefetch": 0,
+      "prefetch": 0,
+      "documents": 0,
+      "healthBeacons": 1,
+      "pendingRetryRequestsAtIdleStart": 0
+     },
+     "leak": {
+      "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+      "leaked": null,
+      "hasReferenceOnly": true
+     },
+     "markerSurvived": true,
+     "navEntries": {
+      "before": {
+       "navEntries": 1,
+       "timeOrigin": 1797684194009,
+       "histLen": 2
+      },
+      "after": {
+       "navEntries": 1,
+       "timeOrigin": 1797684194009,
+       "histLen": 2
+      }
+     }
+    },
+    "load": {
+     "status": 500
+    },
+    "initial": {
+     "url": "/clubs",
+     "h1": "Something went wrong",
+     "tryAgain": true,
+     "boundaryText": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+     "mainTextHead": "Something went wrong\n\nThis page could not be loaded. The problem has been logged.\n\nTry again Search AFLDB\n\nReference: 4004029379",
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(33, 31, 27) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     },
+     "liveRegions": [],
+     "hrefOk": "complete"
+    },
+    "initialBeacons": 1,
+    "marker0": "m0.6094253386961319",
+    "clearProbe": {
+     "pendingRetryRequestsBeforeClear": 0,
+     "boundaryClearedWithoutClick": false,
+     "msAfterSwitch": null,
+     "newRscNonPrefetchRequests": 0,
+     "newPrefetchRequests": 0,
+     "h1Now": "Something went wrong"
+    },
+    "pageErrors": [],
+    "consoleAll": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379"
+    ],
+    "beaconsSwallowedTotal": 5,
+    "aborted": [],
+    "transient": {
+     "boundaryPresentBeforeClickAfterClear": true,
+     "urlBefore": "/clubs",
+     "urlAfter": "/clubs",
+     "urlUnchanged": true,
+     "rscRequestsNonPrefetch": 1,
+     "rscDetail": [
+      "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+     ],
+     "rscStates": [
+      "failed"
+     ],
+     "prefetchRsc": 33,
+     "prefetchDetail": [
+      "/?_rsc=iA1lTNqUwDwYdh9u",
+      "/?_rsc=D0lZxdkbpR3mgJzZ",
+      "/about?_rsc=Y6F3sujNjSwNi6am",
+      "/clubs/compare?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/adelaide?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/brisbane-lions?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/carlton?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/collingwood?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/compare?_rsc=2GDoyiVwLRI5yqOZ",
+      "/clubs/adelaide?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/brisbane-lions?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/carlton?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/collingwood?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/essendon?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/fremantle?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/geelong?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/gold-coast?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/greater-western-sydney?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/hawthorn?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/melbourne?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/north-melbourne?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/port-adelaide?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/richmond?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/st-kilda?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/sydney?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/west-coast?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/western-bulldogs?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/brisbane-bears?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/fitzroy?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/footscray?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/kangaroos?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/south-melbourne?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/university?_rsc=fCJUsqPwoUYm8QLb"
+     ],
+     "otherRequests": [
+      "GET /_next/static/chunks/app/clubs/%5Bslug%5D/page-39ea6bc6c3feec2f.js script"
+     ],
+     "rscStatuses": [
+      200
+     ],
+     "documentRequests": 0,
+     "frameNavigations": 1,
+     "beacons": 0,
+     "markerSurvived": true,
+     "navBefore": {
+      "navEntries": 1,
+      "timeOrigin": 1797684242063.9,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/clubs"
+     },
+     "navAfter": {
+      "navEntries": 1,
+      "timeOrigin": 1797684242063.9,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/clubs"
+     },
+     "navEntriesUnchanged": true,
+     "boundaryGone": true,
+     "h1After": "Clubs",
+     "mainTextHead": "Clubs\n\nHistorical identities are preserved rather than folded away, so a player’s record shows the club as it was at the time. A rename or relocation carries th",
+     "msToH1Replaced": 216,
+     "consoleNew": [],
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(17, 17, 17) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     }
+    },
+    "transientConsole": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 4004029379"
+    ],
+    "transientPageErrors": []
+   }
+  ]
+ },
+ "fr": {
+  "label": "fr",
+  "base": "http://127.0.0.1:3893",
+  "at": "2026-12-19T12:51:59.313Z",
+  "witness": {
+   "before": {
+    "tag": "before",
+    "status": 200,
+    "xNextjsCache": "HIT",
+    "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+    "etag": "\"12ax8nnhiy2tzvt\"",
+    "age": null,
+    "bodySha256": "d16a7bba43ed255a",
+    "bytes": 1400067,
+    "prerenderFiles": [
+     {
+      "f": "1964.html",
+      "mtimeMs": 1797680765363.051,
+      "size": 1400067
+     },
+     {
+      "f": "1964.meta",
+      "mtimeMs": 1797680765361.051,
+      "size": 664
+     },
+     {
+      "f": "1964.rsc",
+      "mtimeMs": 1797680765362.051,
+      "size": 861348
+     },
+     {
+      "f": "1964.segments",
+      "mtimeMs": 1797680766673.0676,
+      "size": 4096
+     }
+    ],
+    "warmRounds": 1
+   },
+   "after": {
+    "tag": "after",
+    "status": 200,
+    "xNextjsCache": "STALE",
+    "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+    "etag": "\"12ax8nnhiy2tzvt\"",
+    "age": null,
+    "bodySha256": "d16a7bba43ed255a",
+    "bytes": 1400067,
+    "prerenderFiles": [
+     {
+      "f": "1964.html",
+      "mtimeMs": 1797680765363.051,
+      "size": 1400067
+     },
+     {
+      "f": "1964.meta",
+      "mtimeMs": 1797680765361.051,
+      "size": 664
+     },
+     {
+      "f": "1964.rsc",
+      "mtimeMs": 1797680765362.051,
+      "size": 861348
+     },
+     {
+      "f": "1964.segments",
+      "mtimeMs": 1797680766673.0676,
+      "size": 4096
+     }
+    ]
+   },
+   "unchanged": true
+  },
+  "consoleClasses": {
+   "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)": 8,
+   "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ": 20,
+   "error: [render] page failed 2543039583": 3,
+   "error: [render] page failed 910012865": 1,
+   "error: [render] page failed 3309362243": 16
+  },
+  "proxyStats": {
+   "mode": "forward",
+   "accepted": 773301,
+   "refused": 773240,
+   "forwarded": 61,
+   "destroyedOpen": 46,
+   "lastChangeAt": "2026-12-19T12:51:51.257Z",
+   "open": 1,
+   "at": "2026-12-19T12:51:59.220Z"
+  },
+  "results": [
+   {
+    "id": "fr_aflw_clubs-390",
+    "label": "fr",
+    "route": "/aflw/clubs",
+    "width": 390,
+    "persistent": {
+     "clicks": [
+      {
+       "i": 1,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 168,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(255, 255, 255) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 2,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 72,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(255, 255, 255) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 3,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 42,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(255, 255, 255) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 4,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 62,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 5,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 35,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 6,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 57,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 7,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 46,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 8,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 46,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 9,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 1,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": null,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      }
+     ],
+     "idle10s": {
+      "requests": [],
+      "beacons": 0,
+      "rscNonPrefetch": 0,
+      "prefetch": 0,
+      "documents": 0,
+      "healthBeacons": 0,
+      "pendingRetryRequestsAtIdleStart": 6
+     },
+     "leak": {
+      "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+      "leaked": null,
+      "hasReferenceOnly": true
+     },
+     "markerSurvived": true,
+     "navEntries": {
+      "before": {
+       "navEntries": 1,
+       "timeOrigin": 1797684342629.4,
+       "histLen": 2
+      },
+      "after": {
+       "navEntries": 1,
+       "timeOrigin": 1797684342629.4,
+       "histLen": 2
+      }
+     }
+    },
+    "load": {
+     "status": 500
+    },
+    "initial": {
+     "url": "/aflw/clubs",
+     "h1": "Something went wrong",
+     "tryAgain": true,
+     "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+     "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(27, 26, 23) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     },
+     "liveRegions": [],
+     "hrefOk": "complete"
+    },
+    "initialBeacons": 1,
+    "marker0": "m0.44128819724923174",
+    "clearProbe": {
+     "pendingRetryRequestsBeforeClear": 6,
+     "boundaryClearedWithoutClick": true,
+     "msAfterSwitch": 607,
+     "newRscNonPrefetchRequests": 0,
+     "newPrefetchRequests": 10,
+     "h1Now": "AFLW Clubs"
+    },
+    "pageErrors": [],
+    "consoleAll": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 2543039583"
+    ],
+    "beaconsSwallowedTotal": 1,
+    "aborted": [],
+    "transient": {
+     "boundaryPresentBeforeClickAfterClear": true,
+     "urlBefore": "/aflw/clubs",
+     "urlAfter": "/aflw/clubs",
+     "urlUnchanged": true,
+     "rscRequestsNonPrefetch": 1,
+     "rscDetail": [
+      "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+     ],
+     "rscStates": [
+      "finished"
+     ],
+     "prefetchRsc": 21,
+     "prefetchDetail": [
+      "/?_rsc=trTh6yEvbRCKOA3u",
+      "/?_rsc=1JcQbdaFUZA0lgoa",
+      "/about?_rsc=MerdrJx1FIJsZO-i",
+      "/aflw?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/ade?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/brl?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/kan?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/gws?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/ric?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw?_rsc=T1c_r7iNl61GdUKX",
+      "/aflw/clubs/ade?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/gws?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/brl?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/kan?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/mel?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/wbd?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/fre?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/car?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/col?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/gee?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/stk?_rsc=r25Aj9NdYhz3iOEO"
+     ],
+     "otherRequests": [
+      "GET /_next/static/media/60c9b95e8d9e49be-s.woff2 font",
+      "GET /_next/static/chunks/app/aflw/page-9cd86ee7cdb6d18b.js script"
+     ],
+     "rscStatuses": [
+      200
+     ],
+     "documentRequests": 0,
+     "frameNavigations": 1,
+     "beacons": 0,
+     "markerSurvived": true,
+     "navBefore": {
+      "navEntries": 1,
+      "timeOrigin": 1797684397369.5,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/aflw/clubs"
+     },
+     "navAfter": {
+      "navEntries": 1,
+      "timeOrigin": 1797684397369.5,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/aflw/clubs"
+     },
+     "navEntriesUnchanged": true,
+     "boundaryGone": true,
+     "h1After": "AFLW Clubs",
+     "mainTextHead": "AFLW\n\nAFLW CLUBS\n\n18 clubs\n\nCLUB RECORDS\n18 matching\nADVANCED SEARCH\nALL ROWS\nClub names are the current ones. The source applies them to every season it publis",
+     "msToH1Replaced": 206,
+     "consoleNew": [],
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(27, 26, 23) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     }
+    },
+    "transientConsole": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 910012865"
+    ],
+    "transientPageErrors": []
+   },
+   {
+    "id": "fr_aflw_clubs-1440",
+    "label": "fr",
+    "route": "/aflw/clubs",
+    "width": 1440,
+    "persistent": {
+     "clicks": [
+      {
+       "i": 1,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 115,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(255, 255, 255) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 2,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 70,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(255, 255, 255) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 3,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 66,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(255, 255, 255) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 4,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 27,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 5,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 29,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 6,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 44,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 7,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 46,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 8,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 41,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 9,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+       ],
+       "prefetchRsc": 1,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": null,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/aflw/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      }
+     ],
+     "idle10s": {
+      "requests": [],
+      "beacons": 0,
+      "rscNonPrefetch": 0,
+      "prefetch": 0,
+      "documents": 0,
+      "healthBeacons": 0,
+      "pendingRetryRequestsAtIdleStart": 6
+     },
+     "leak": {
+      "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+      "leaked": null,
+      "hasReferenceOnly": true
+     },
+     "markerSurvived": true,
+     "navEntries": {
+      "before": {
+       "navEntries": 1,
+       "timeOrigin": 1797684413127.5,
+       "histLen": 2
+      },
+      "after": {
+       "navEntries": 1,
+       "timeOrigin": 1797684413127.5,
+       "histLen": 2
+      }
+     }
+    },
+    "load": {
+     "status": 500
+    },
+    "initial": {
+     "url": "/aflw/clubs",
+     "h1": "Something went wrong",
+     "tryAgain": true,
+     "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+     "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 2543039583",
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(27, 26, 23) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     },
+     "liveRegions": [],
+     "hrefOk": "complete"
+    },
+    "initialBeacons": 1,
+    "marker0": "m0.8592118055390712",
+    "clearProbe": {
+     "pendingRetryRequestsBeforeClear": 6,
+     "boundaryClearedWithoutClick": true,
+     "msAfterSwitch": 507,
+     "newRscNonPrefetchRequests": 0,
+     "newPrefetchRequests": 6,
+     "h1Now": "AFLW Clubs"
+    },
+    "pageErrors": [],
+    "consoleAll": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 2543039583"
+    ],
+    "beaconsSwallowedTotal": 1,
+    "aborted": [],
+    "transient": {
+     "boundaryPresentBeforeClickAfterClear": true,
+     "urlBefore": "/aflw/clubs",
+     "urlAfter": "/aflw/clubs",
+     "urlUnchanged": true,
+     "rscRequestsNonPrefetch": 1,
+     "rscDetail": [
+      "GET /aflw/clubs?_rsc=GfTbyb86zy0f13Pi"
+     ],
+     "rscStates": [
+      "finished"
+     ],
+     "prefetchRsc": 19,
+     "prefetchDetail": [
+      "/?_rsc=trTh6yEvbRCKOA3u",
+      "/?_rsc=1JcQbdaFUZA0lgoa",
+      "/about?_rsc=MerdrJx1FIJsZO-i",
+      "/aflw?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/ade?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/brl?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/kan?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw/clubs/mel?_rsc=BzCI9I9O_SV62AYe",
+      "/aflw?_rsc=T1c_r7iNl61GdUKX",
+      "/aflw/clubs/ade?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/brl?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/kan?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/mel?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/wbd?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/fre?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/car?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/col?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/gee?_rsc=r25Aj9NdYhz3iOEO",
+      "/aflw/clubs/stk?_rsc=r25Aj9NdYhz3iOEO"
+     ],
+     "otherRequests": [
+      "GET /_next/static/media/60c9b95e8d9e49be-s.woff2 font",
+      "GET /_next/static/chunks/app/aflw/page-9cd86ee7cdb6d18b.js script"
+     ],
+     "rscStatuses": [
+      200
+     ],
+     "documentRequests": 0,
+     "frameNavigations": 1,
+     "beacons": 0,
+     "markerSurvived": true,
+     "navBefore": {
+      "navEntries": 1,
+      "timeOrigin": 1797684484395.1,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/aflw/clubs"
+     },
+     "navAfter": {
+      "navEntries": 1,
+      "timeOrigin": 1797684484395.1,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/aflw/clubs"
+     },
+     "navEntriesUnchanged": true,
+     "boundaryGone": true,
+     "h1After": "AFLW Clubs",
+     "mainTextHead": "AFLW\n\nAFLW CLUBS\n\n18 clubs\n\nCLUB RECORDS\n18 matching\nADVANCED SEARCH\nALL ROWS\nClub names are the current ones. The source applies them to every season it publis",
+     "msToH1Replaced": 221,
+     "consoleNew": [],
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(27, 26, 23) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     }
+    },
+    "transientConsole": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 2543039583"
+    ],
+    "transientPageErrors": []
+   },
+   {
+    "id": "fr_clubs-390",
+    "label": "fr",
+    "route": "/clubs",
+    "width": 390,
+    "persistent": {
+     "clicks": [
+      {
+       "i": 1,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 122,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(255, 255, 255) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 2,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 75,
+       "msToBeacon": 1149,
+       "msToFirstDomMutation": 1143,
+       "msToH1Replaced": 1143,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(27, 26, 23) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 3,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 76,
+       "msToBeacon": 294,
+       "msToFirstDomMutation": 288,
+       "msToH1Replaced": 288,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(27, 26, 23) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 4,
+       "how": "enter",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 27,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 5,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 27,
+       "msToBeacon": 363,
+       "msToFirstDomMutation": 356,
+       "msToH1Replaced": 356,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 6,
+       "how": "enter",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 22,
+       "msToBeacon": 550,
+       "msToFirstDomMutation": 545,
+       "msToH1Replaced": 545,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 7,
+       "how": "space",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 46,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 8,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 23,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 9,
+       "how": "space",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 27,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      }
+     ],
+     "idle10s": {
+      "requests": [
+       "POST /api/health-event ping"
+      ],
+      "beacons": 1,
+      "rscNonPrefetch": 0,
+      "prefetch": 0,
+      "documents": 0,
+      "healthBeacons": 1,
+      "pendingRetryRequestsAtIdleStart": 0
+     },
+     "leak": {
+      "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+      "leaked": null,
+      "hasReferenceOnly": true
+     },
+     "markerSurvived": true,
+     "navEntries": {
+      "before": {
+       "navEntries": 1,
+       "timeOrigin": 1797684501915,
+       "histLen": 2
+      },
+      "after": {
+       "navEntries": 1,
+       "timeOrigin": 1797684501915,
+       "histLen": 2
+      }
+     }
+    },
+    "load": {
+     "status": 500
+    },
+    "initial": {
+     "url": "/clubs",
+     "h1": "Something went wrong",
+     "tryAgain": true,
+     "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+     "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(27, 26, 23) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     },
+     "liveRegions": [],
+     "hrefOk": "complete"
+    },
+    "initialBeacons": 1,
+    "marker0": "m0.8147758092496266",
+    "clearProbe": {
+     "pendingRetryRequestsBeforeClear": 0,
+     "boundaryClearedWithoutClick": false,
+     "msAfterSwitch": null,
+     "newRscNonPrefetchRequests": 0,
+     "newPrefetchRequests": 0,
+     "h1Now": "Something went wrong"
+    },
+    "pageErrors": [],
+    "consoleAll": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243"
+    ],
+    "beaconsSwallowedTotal": 6,
+    "aborted": [],
+    "transient": {
+     "boundaryPresentBeforeClickAfterClear": true,
+     "urlBefore": "/clubs",
+     "urlAfter": "/clubs",
+     "urlUnchanged": true,
+     "rscRequestsNonPrefetch": 1,
+     "rscDetail": [
+      "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+     ],
+     "rscStates": [
+      "failed"
+     ],
+     "prefetchRsc": 15,
+     "prefetchDetail": [
+      "/?_rsc=iA1lTNqUwDwYdh9u",
+      "/?_rsc=D0lZxdkbpR3mgJzZ",
+      "/about?_rsc=Y6F3sujNjSwNi6am",
+      "/clubs/compare?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/adelaide?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/brisbane-lions?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/carlton?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/collingwood?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/compare?_rsc=2GDoyiVwLRI5yqOZ",
+      "/clubs/adelaide?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/brisbane-lions?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/carlton?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/essendon?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/collingwood?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/fremantle?_rsc=fCJUsqPwoUYm8QLb"
+     ],
+     "otherRequests": [
+      "GET /_next/static/chunks/app/clubs/%5Bslug%5D/page-73c3b6000a561528.js script"
+     ],
+     "rscStatuses": [
+      200
+     ],
+     "documentRequests": 0,
+     "frameNavigations": 1,
+     "beacons": 0,
+     "markerSurvived": true,
+     "navBefore": {
+      "navEntries": 1,
+      "timeOrigin": 1797684573397.9,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/clubs"
+     },
+     "navAfter": {
+      "navEntries": 1,
+      "timeOrigin": 1797684573397.9,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/clubs"
+     },
+     "navEntriesUnchanged": true,
+     "boundaryGone": true,
+     "h1After": "Clubs",
+     "mainTextHead": "THE CLUBS\n\nCLUBS\n\nHistorical identities are preserved rather than folded away, so a player’s record shows the club as it was at the time. A rename or relocation",
+     "msToH1Replaced": 202,
+     "consoleNew": [],
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(27, 26, 23) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     }
+    },
+    "transientConsole": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243"
+    ],
+    "transientPageErrors": []
+   },
+   {
+    "id": "fr_clubs-1440",
+    "label": "fr",
+    "route": "/clubs",
+    "width": 1440,
+    "persistent": {
+     "clicks": [
+      {
+       "i": 1,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 85,
+       "msToBeacon": 255,
+       "msToFirstDomMutation": 249,
+       "msToH1Replaced": 249,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(27, 26, 23) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 2,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 75,
+       "msToBeacon": 2924,
+       "msToFirstDomMutation": 2919,
+       "msToH1Replaced": 2919,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(27, 26, 23) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 3,
+       "how": "pointer",
+       "tabPath": null,
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 95,
+       "msToBeacon": 821,
+       "msToFirstDomMutation": 817,
+       "msToH1Replaced": 817,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": false,
+         "outline": "none 3px rgb(27, 26, 23) offset 0px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 4,
+       "how": "enter",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 27,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 5,
+       "how": "enter",
+       "tabPath": [
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 43,
+       "msToBeacon": 2894,
+       "msToFirstDomMutation": 2889,
+       "msToH1Replaced": 2889,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 6,
+       "how": "enter",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 28,
+       "msToBeacon": 121,
+       "msToFirstDomMutation": 116,
+       "msToH1Replaced": 116,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 7,
+       "how": "space",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 53,
+       "msToBeacon": 1593,
+       "msToFirstDomMutation": 1588,
+       "msToH1Replaced": 1588,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 8,
+       "how": "space",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 1,
+       "beacons": 1,
+       "beaconBodies": [
+        "PAGE_CRASH digest: 3309362243"
+       ],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "failed"
+       ],
+       "msToRscResponse": 31,
+       "msToBeacon": 840,
+       "msToFirstDomMutation": 834,
+       "msToH1Replaced": 834,
+       "consoleNew": [
+        "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+        "error: [render] page failed 3309362243"
+       ],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "h1",
+         "id": null,
+         "cls": null,
+         "text": "Something went wrong",
+         "tabindex": "-1",
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      },
+      {
+       "i": 9,
+       "how": "space",
+       "tabPath": [
+        "h1:Something went wro",
+        "button:Try again"
+       ],
+       "rscRequests": 1,
+       "rscDetail": [
+        "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+       ],
+       "prefetchRsc": 3,
+       "otherRequests": [],
+       "documentRequests": 0,
+       "frameNavigations": 0,
+       "beacons": 0,
+       "beaconBodies": [],
+       "rscStatuses": [
+        200
+       ],
+       "rscStatesAt3s": [
+        "pending"
+       ],
+       "msToRscResponse": 32,
+       "msToBeacon": null,
+       "msToFirstDomMutation": null,
+       "msToH1Replaced": null,
+       "consoleNew": [],
+       "after": {
+        "url": "/clubs",
+        "h1": "Something went wrong",
+        "tryAgain": true,
+        "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+        "active": {
+         "tag": "button",
+         "id": null,
+         "cls": "btn",
+         "text": "Try again",
+         "tabindex": null,
+         "isBody": false,
+         "focusVisible": true,
+         "outline": "solid 3px rgb(31, 79, 214) offset 2px",
+         "boxShadow": "none",
+         "inViewport": true
+        },
+        "liveRegions": [],
+        "hrefOk": "complete"
+       }
+      }
+     ],
+     "idle10s": {
+      "requests": [],
+      "beacons": 0,
+      "rscNonPrefetch": 0,
+      "prefetch": 0,
+      "documents": 0,
+      "healthBeacons": 0,
+      "pendingRetryRequestsAtIdleStart": 1
+     },
+     "leak": {
+      "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+      "leaked": null,
+      "hasReferenceOnly": true
+     },
+     "markerSurvived": true,
+     "navEntries": {
+      "before": {
+       "navEntries": 1,
+       "timeOrigin": 1797684597173.2,
+       "histLen": 2
+      },
+      "after": {
+       "navEntries": 1,
+       "timeOrigin": 1797684597173.2,
+       "histLen": 2
+      }
+     }
+    },
+    "load": {
+     "status": 500
+    },
+    "initial": {
+     "url": "/clubs",
+     "h1": "Something went wrong",
+     "tryAgain": true,
+     "boundaryText": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+     "mainTextHead": "SOMETHING WENT WRONG\n\nThis page could not be loaded. The problem has been logged.\n\nTRY AGAIN\nSEARCH AFLDB\n\nReference: 3309362243",
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(27, 26, 23) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     },
+     "liveRegions": [],
+     "hrefOk": "complete"
+    },
+    "initialBeacons": 1,
+    "marker0": "m0.6802511701772707",
+    "clearProbe": {
+     "pendingRetryRequestsBeforeClear": 1,
+     "boundaryClearedWithoutClick": true,
+     "msAfterSwitch": 2019,
+     "newRscNonPrefetchRequests": 0,
+     "newPrefetchRequests": 4,
+     "h1Now": "Clubs"
+    },
+    "pageErrors": [],
+    "consoleAll": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243"
+    ],
+    "beaconsSwallowedTotal": 8,
+    "aborted": [],
+    "transient": {
+     "boundaryPresentBeforeClickAfterClear": true,
+     "urlBefore": "/clubs",
+     "urlAfter": "/clubs",
+     "urlUnchanged": true,
+     "rscRequestsNonPrefetch": 1,
+     "rscDetail": [
+      "GET /clubs?_rsc=Y-fBJBOJ1HXijgjX"
+     ],
+     "rscStates": [
+      "failed"
+     ],
+     "prefetchRsc": 32,
+     "prefetchDetail": [
+      "/?_rsc=iA1lTNqUwDwYdh9u",
+      "/?_rsc=D0lZxdkbpR3mgJzZ",
+      "/about?_rsc=Y6F3sujNjSwNi6am",
+      "/clubs/compare?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/adelaide?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/brisbane-lions?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/carlton?_rsc=9MZpIuEdleUZXhlg",
+      "/clubs/compare?_rsc=2GDoyiVwLRI5yqOZ",
+      "/clubs/adelaide?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/brisbane-lions?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/carlton?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/collingwood?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/essendon?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/fremantle?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/geelong?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/gold-coast?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/greater-western-sydney?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/hawthorn?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/melbourne?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/north-melbourne?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/port-adelaide?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/richmond?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/st-kilda?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/sydney?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/west-coast?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/western-bulldogs?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/brisbane-bears?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/fitzroy?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/footscray?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/kangaroos?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/south-melbourne?_rsc=fCJUsqPwoUYm8QLb",
+      "/clubs/university?_rsc=fCJUsqPwoUYm8QLb"
+     ],
+     "otherRequests": [
+      "GET /_next/static/chunks/app/clubs/%5Bslug%5D/page-73c3b6000a561528.js script"
+     ],
+     "rscStatuses": [
+      200
+     ],
+     "documentRequests": 0,
+     "frameNavigations": 1,
+     "beacons": 0,
+     "markerSurvived": true,
+     "navBefore": {
+      "navEntries": 1,
+      "timeOrigin": 1797684657947.8,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/clubs"
+     },
+     "navAfter": {
+      "navEntries": 1,
+      "timeOrigin": 1797684657947.8,
+      "histLen": 2,
+      "href": "http://127.0.0.1:3893/clubs"
+     },
+     "navEntriesUnchanged": true,
+     "boundaryGone": true,
+     "h1After": "Clubs",
+     "mainTextHead": "THE CLUBS\n\nCLUBS\n\nHistorical identities are preserved rather than folded away, so a player’s record shows the club as it was at the time. A rename or relocation",
+     "msToH1Replaced": 210,
+     "consoleNew": [],
+     "active": {
+      "tag": "body",
+      "id": null,
+      "cls": null,
+      "text": "(self.__next_f=self.__next_f||[]).push([",
+      "tabindex": null,
+      "isBody": true,
+      "focusVisible": false,
+      "outline": "none 3px rgb(27, 26, 23) offset 0px",
+      "boxShadow": "none",
+      "inViewport": false
+     }
+    },
+    "transientConsole": [
+     "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+     "error: Error: Minified React error #441; visit https://react.dev/errors/441 for the full message ",
+     "error: [render] page failed 3309362243"
+    ],
+    "transientPageErrors": []
+   }
+  ]
+ }
+}

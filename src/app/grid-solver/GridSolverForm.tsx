@@ -81,7 +81,7 @@ export function GridSolverForm({
         onChange={(i, next) => setAxis('rows', i, next)}
       />
 
-      <label style={{ maxWidth: '16rem' }}>
+      <label className="grid-solver-field" style={{ maxWidth: '16rem' }}>
         Rank answers by
         <select
           value={state.order}
@@ -174,13 +174,13 @@ function AxisEditor({
     }}>
       <legend style={{ fontWeight: 650, fontSize: '0.85rem', padding: '0 0.3rem' }}>{axisLabel}</legend>
       <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-        <label>
+        <label className="grid-solver-field">
           Category
           <select value={category} onChange={(e) => changeCategory(e.target.value)}>
             {GRID_GROUP_ORDER.map((g) => <option key={g} value={g}>{g}</option>)}
           </select>
         </label>
-        <label>
+        <label className="grid-solver-field">
           Question
           <select value={axis.builder} onChange={(e) => changeBuilder(e.target.value)}>
             {buildersInCategory.map((b) => <option key={b.key} value={b.key}>{b.label}</option>)}
@@ -221,7 +221,7 @@ function ParamInput({
   if (param.kind === 'club' || param.kind === 'venue') {
     const options = param.kind === 'club' ? clubs : venues;
     return (
-      <label>
+      <label className="grid-solver-field">
         {param.label}
         <select value={value} onChange={(e) => onChange(e.target.value)}>
           <option value="">Choose…</option>
@@ -233,7 +233,7 @@ function ParamInput({
 
   if (param.kind === 'stat') {
     return (
-      <label>
+      <label className="grid-solver-field">
         {param.label}
         <select value={value} onChange={(e) => onChange(e.target.value)}>
           <option value="">Choose…</option>
@@ -246,7 +246,7 @@ function ParamInput({
   if (param.kind === 'award') {
     const categories = [...new Set(awards.map((a) => a.category))];
     return (
-      <label>
+      <label className="grid-solver-field">
         {param.label}
         <select value={value} onChange={(e) => onChange(e.target.value)}>
           <option value="">Choose…</option>
@@ -267,7 +267,7 @@ function ParamInput({
     // share link is not in the list and shows as "Choose…" until re-picked,
     // but still compiles (resolveDraftKind in grid-solver.ts).
     return (
-      <label>
+      <label className="grid-solver-field">
         {param.label}
         <select value={value} onChange={(e) => onChange(e.target.value)}>
           <option value="">Choose…</option>
@@ -280,7 +280,7 @@ function ParamInput({
   if (param.kind === 'signingKind' || param.kind === 'matchEvent') {
     const options = param.kind === 'signingKind' ? GRID_SIGNING_KINDS : GRID_MATCH_EVENTS;
     return (
-      <label>
+      <label className="grid-solver-field">
         {param.label}
         <select value={value} onChange={(e) => onChange(e.target.value)}>
           <option value="">Choose…</option>
@@ -292,7 +292,7 @@ function ParamInput({
 
   if (param.kind === 'coach') {
     return (
-      <label>
+      <label className="grid-solver-field">
         {param.label}
         <select value={value} onChange={(e) => onChange(e.target.value)}>
           <option value="">Choose…</option>
@@ -304,7 +304,7 @@ function ParamInput({
 
   if (param.kind === 'aaPosition') {
     return (
-      <label>
+      <label className="grid-solver-field">
         {param.label}
         <select value={value} onChange={(e) => onChange(e.target.value)}>
           <option value="">Choose…</option>
@@ -335,7 +335,7 @@ function ParamInput({
 
   if (param.kind === 'text') {
     return (
-      <label>
+      <label className="grid-solver-field">
         {param.label}
         <input
           type="text"
@@ -350,7 +350,7 @@ function ParamInput({
 
   // integer / decimal / season
   return (
-    <label>
+    <label className="grid-solver-field">
       {param.label}
       <input
         type="number"

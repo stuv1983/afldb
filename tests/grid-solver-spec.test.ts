@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+
+import { GridSolverForm } from '@/app/grid-solver/GridSolverForm';
 
 import { DRAFT_CATEGORIES, DRAFTED_KINDS } from '@/lib/draft-categories';
 import { encodeUrlState } from '@/lib/urlState';
@@ -17,6 +21,8 @@ import {
   serializeBoardState,
   type GridBoardState,
 } from '@/search/grid-solver-spec';
+
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => undefined }) }));
 
 function tokenFor(payload: unknown): string {
   return encodeUrlState(payload, GRID_LIMITS.maxStateChars);
@@ -231,5 +237,33 @@ describe('"drafted" means a selection in an eligible draft (AFLDB-ISSUE-379 D-37
     expect(GRID_BUILDERS.draft_pick_between.label).toBe('Draft pick between (any draft)');
     expect(GRID_BUILDERS.national_draft_pick_between.label).toBe('National Draft pick between');
     expect(GRID_BUILDERS.drafted_by_club.label).toBe('Drafted by club');
+  });
+});
+
+describe('Grid Solver form labels (ISSUE-403: label text must not touch its control)', () => {
+  const html = renderToStaticMarkup(createElement(GridSolverForm, {
+    initialState: DEFAULT_BOARD_STATE, clubs: [], venues: [], awards: [], coaches: [], playerNames: {},
+  }));
+  const css = readFileSync(join(process.cwd(), 'src/styles/globals.css'), 'utf8');
+
+  it('every field label carries the stacking class, and wraps its control so the control has an accessible name', () => {
+    const labels = [...html.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/g)];
+    expect(labels.length).toBeGreaterThan(10);
+    for (const [open, inner] of labels) {
+      expect(open, 'label class').toContain('class="grid-solver-field"');
+      expect(inner, 'label wraps a control').toMatch(/<(select|input)\b/);
+      expect(inner.replace(/<[\s\S]*$/, '').trim().length, 'label text before the control').toBeGreaterThan(0);
+    }
+    // The number inputs that used to butt against their text ("Games50", "Decade start (e.g. 1990)").
+    expect(html).toMatch(/<label class="grid-solver-field">Games<input type="number"/);
+    expect(html).toMatch(/<label class="grid-solver-field">Decade start \(e\.g\. 1990\)<input type="number"/);
+  });
+
+  it('the stacking class puts the label text over the control with a gap (global CSS, inherited by every design)', () => {
+    const rule = /\.grid-solver-field\s*\{([^}]*)\}/.exec(css);
+    expect(rule, 'rule exists').not.toBeNull();
+    expect(rule![1]).toMatch(/display:\s*flex/);
+    expect(rule![1]).toMatch(/flex-direction:\s*column/);
+    expect(rule![1]).toMatch(/gap:\s*0\.\d+rem/);
   });
 });

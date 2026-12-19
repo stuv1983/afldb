@@ -1,0 +1,127 @@
+pin 360-light: theme null; wrap client 328 scroll 773 max 445; pinned true; page overflows false; Tabs to table 7
+   S1 fwd: Player↕(-134.4/sl0/2px) Span↕(4/sl231/2px) Games↓(61.8/sl231/2px) Goals↕(126.7/sl231/2px) Finals↕(3.6/sl419/2px) Prem↕(75.7/sl419/2px) Brownlow↕(112.5/sl440/2px)
+   S2 back at max: Prem↕(49.7/sl445/2px) Finals↕(3.6/sl419/2px) Goals↕(3.7/sl354/2px) Games↓(3.8/sl289/2px) Span↕(4/sl231/2px) Player↕(-134.4/sl231/2px)
+   S3 Games->Span at max: scrollLeft 445 -> 231; "Span↕" left-pinRight 4 ring-left-pinRight 0 underPin false focusVisible true outline solid 2px rgb(118, 89, 19) off 2px
+   S4 body+back: T:Scott Pendlebu(-134.4/sl445) T:Brent Harvey(-134.4/sl445) T:Michael Tuck(-134.4/sl445) T:Shaun Burgoyne(-134.4/sl445) S:Michael Tuck(-134.4/sl445) S:Brent Harvey(-134.4/sl445) S:Scott Pendlebu(-134.4/sl445) S:Brownlow↕(107.5/sl445) S:Prem↕(49.7/sl445) S:Finals↕(3.6/sl419)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight 4 underPin false scrollLeft 231
+   pointer: sort Brownlow at max scroll: 445->445/445/445 unchanged | sort Goals half clipped at the right edge: 197->197/197/197 unchanged | sort Span partly under the pin: 255->255/255/255 unchanged | body player link: 445->445/445/445 unchanged | sort Brownlow at max scroll (before keyboard): 445->445/445/445 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(49.7) Finals↕(3.6) Goals↕(3.7) Games↓(3.8) Span↕(4) Player↕(-134.4)
+   => PASS
+pin 360-dark: theme dark; wrap client 328 scroll 773 max 445; pinned true; page overflows false; Tabs to table 7
+   S1 fwd: Player↕(-134.4/sl0/2px) Span↕(4/sl231/2px) Games↓(61.8/sl231/2px) Goals↕(126.7/sl231/2px) Finals↕(3.6/sl419/2px) Prem↕(75.7/sl419/2px) Brownlow↕(112.5/sl440/2px)
+   S2 back at max: Prem↕(49.7/sl445/2px) Finals↕(3.6/sl419/2px) Goals↕(3.7/sl354/2px) Games↓(3.8/sl289/2px) Span↕(4/sl231/2px) Player↕(-134.4/sl231/2px)
+   S3 Games->Span at max: scrollLeft 289 -> 231; "Span↕" left-pinRight 4 ring-left-pinRight 0 underPin false focusVisible true outline solid 2px rgb(209, 173, 85) off 2px
+   S4 body+back: T:Scott Pendlebu(-134.4/sl445) T:Brent Harvey(-134.4/sl445) T:Michael Tuck(-134.4/sl445) T:Shaun Burgoyne(-134.4/sl445) S:Michael Tuck(-134.4/sl445) S:Brent Harvey(-134.4/sl445) S:Scott Pendlebu(-134.4/sl445) S:Brownlow↕(107.5/sl445) S:Prem↕(49.7/sl445) S:Finals↕(3.6/sl419)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight 4 underPin false scrollLeft 231
+   pointer: sort Brownlow at max scroll: 445->445/445/445 unchanged | sort Goals half clipped at the right edge: 197->197/197/197 unchanged | sort Span partly under the pin: 255->255/255/255 unchanged | body player link: 445->445/445/445 unchanged | sort Brownlow at max scroll (before keyboard): 445->445/445/445 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(49.7) Finals↕(3.6) Goals↕(3.7) Games↓(3.8) Span↕(4) Player↕(-134.4)
+   => PASS
+pin 390-light: theme null; wrap client 358 scroll 773 max 415; pinned true; page overflows false; Tabs to table 7
+   S1 fwd: Player↕(-134.4/sl0/2px) Span↕(16/sl219/2px) Games↓(73.8/sl219/2px) Goals↕(138.7/sl219/2px) Finals↕(156.6/sl266/2px) Prem↕(79.7/sl415/2px) Brownlow↕(137.5/sl415/2px)
+   S2 back at max: Prem↕(79.7/sl415/2px) Finals↕(7.6/sl415/2px) Goals↕(3.7/sl354/2px) Games↓(3.8/sl289/2px) Span↕(4/sl231/2px) Player↕(-134.4/sl231/2px)
+   S3 Games->Span at max: scrollLeft 415 -> 231; "Span↕" left-pinRight 4 ring-left-pinRight 0 underPin false focusVisible true outline solid 2px rgb(118, 89, 19) off 2px
+   S4 body+back: T:Scott Pendlebu(-134.4/sl415) T:Brent Harvey(-134.4/sl415) T:Michael Tuck(-134.4/sl415) T:Shaun Burgoyne(-134.4/sl415) S:Michael Tuck(-134.4/sl415) S:Brent Harvey(-134.4/sl415) S:Scott Pendlebu(-134.4/sl415) S:Brownlow↕(137.5/sl415) S:Prem↕(79.7/sl415) S:Finals↕(7.6/sl415)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight 4 underPin false scrollLeft 231
+   pointer: sort Brownlow at max scroll: 415->415/415/415 unchanged | sort Goals half clipped at the right edge: 167->167/167/167 unchanged | sort Span partly under the pin: 255->255/255/255 unchanged | body player link: 415->415/415/415 unchanged | sort Brownlow at max scroll (before keyboard): 415->415/415/415 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(79.7) Finals↕(7.6) Goals↕(3.7) Games↓(3.8) Span↕(4) Player↕(-134.4)
+   => PASS
+pin 390-dark: theme dark; wrap client 358 scroll 773 max 415; pinned true; page overflows false; Tabs to table 7
+   S1 fwd: Player↕(-134.4/sl0/2px) Span↕(16/sl219/2px) Games↓(73.8/sl219/2px) Goals↕(138.7/sl219/2px) Finals↕(156.6/sl266/2px) Prem↕(79.7/sl415/2px) Brownlow↕(137.5/sl415/2px)
+   S2 back at max: Prem↕(79.7/sl415/2px) Finals↕(7.6/sl415/2px) Goals↕(3.7/sl354/2px) Games↓(3.8/sl289/2px) Span↕(4/sl231/2px) Player↕(-134.4/sl231/2px)
+   S3 Games->Span at max: scrollLeft 289 -> 231; "Span↕" left-pinRight 4 ring-left-pinRight 0 underPin false focusVisible true outline solid 2px rgb(209, 173, 85) off 2px
+   S4 body+back: T:Scott Pendlebu(-134.4/sl415) T:Brent Harvey(-134.4/sl415) T:Michael Tuck(-134.4/sl415) T:Shaun Burgoyne(-134.4/sl415) S:Michael Tuck(-134.4/sl415) S:Brent Harvey(-134.4/sl415) S:Scott Pendlebu(-134.4/sl415) S:Brownlow↕(137.5/sl415) S:Prem↕(79.7/sl415) S:Finals↕(7.6/sl415)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight 4 underPin false scrollLeft 231
+   pointer: sort Brownlow at max scroll: 415->415/415/415 unchanged | sort Goals half clipped at the right edge: 167->167/167/167 unchanged | sort Span partly under the pin: 255->255/255/255 unchanged | body player link: 415->415/415/415 unchanged | sort Brownlow at max scroll (before keyboard): 415->415/415/415 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(79.7) Finals↕(7.6) Goals↕(3.7) Games↓(3.8) Span↕(4) Player↕(-134.4)
+   => PASS
+pin 430-light: theme null; wrap client 398 scroll 773 max 375; pinned true; page overflows false; Tabs to table 7
+   S1 fwd: Player↕(-134.4/sl0/2px) Span↕(211/sl24/2px) Games↓(31.8/sl261/2px) Goals↕(96.7/sl261/2px) Finals↕(161.6/sl261/2px) Prem↕(211.7/sl283/2px) Brownlow↕(177.5/sl375/2px)
+   S2 back at max: Prem↕(119.7/sl375/2px) Finals↕(47.6/sl375/2px) Goals↕(3.7/sl354/2px) Games↓(3.8/sl289/2px) Span↕(4/sl231/2px) Player↕(-134.4/sl231/2px)
+   S3 Games->Span at max: scrollLeft 375 -> 231; "Span↕" left-pinRight 4 ring-left-pinRight 0 underPin false focusVisible true outline solid 2px rgb(118, 89, 19) off 2px
+   S4 body+back: T:Scott Pendlebu(-134.4/sl375) T:Brent Harvey(-134.4/sl375) T:Michael Tuck(-134.4/sl375) T:Shaun Burgoyne(-134.4/sl375) S:Michael Tuck(-134.4/sl375) S:Brent Harvey(-134.4/sl375) S:Scott Pendlebu(-134.4/sl375) S:Brownlow↕(177.5/sl375) S:Prem↕(119.7/sl375) S:Finals↕(47.6/sl375)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight 4 underPin false scrollLeft 231
+   pointer: sort Brownlow at max scroll: 375->375/375/375 unchanged | sort Goals half clipped at the right edge: 127->127/127/127 unchanged | sort Span partly under the pin: 255->255/255/255 unchanged | body player link: 375->375/375/375 unchanged | sort Brownlow at max scroll (before keyboard): 375->375/375/375 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(119.7) Finals↕(47.6) Goals↕(3.7) Games↓(3.8) Span↕(4) Player↕(-134.4)
+   => PASS
+pin 430-dark: theme dark; wrap client 398 scroll 773 max 375; pinned true; page overflows false; Tabs to table 7
+   S1 fwd: Player↕(-134.4/sl0/2px) Span↕(211/sl24/2px) Games↓(31.8/sl261/2px) Goals↕(96.7/sl261/2px) Finals↕(161.6/sl261/2px) Prem↕(211.7/sl283/2px) Brownlow↕(177.5/sl375/2px)
+   S2 back at max: Prem↕(119.7/sl375/2px) Finals↕(47.6/sl375/2px) Goals↕(3.7/sl354/2px) Games↓(3.8/sl289/2px) Span↕(4/sl231/2px) Player↕(-134.4/sl231/2px)
+   S3 Games->Span at max: scrollLeft 375 -> 231; "Span↕" left-pinRight 4 ring-left-pinRight 0 underPin false focusVisible true outline solid 2px rgb(209, 173, 85) off 2px
+   S4 body+back: T:Scott Pendlebu(-134.4/sl375) T:Brent Harvey(-134.4/sl375) T:Michael Tuck(-134.4/sl375) T:Shaun Burgoyne(-134.4/sl375) S:Michael Tuck(-134.4/sl375) S:Brent Harvey(-134.4/sl375) S:Scott Pendlebu(-134.4/sl375) S:Brownlow↕(177.5/sl375) S:Prem↕(119.7/sl375) S:Finals↕(47.6/sl375)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight 4 underPin false scrollLeft 231
+   pointer: sort Brownlow at max scroll: 375->375/375/375 unchanged | sort Goals half clipped at the right edge: 127->127/127/127 unchanged | sort Span partly under the pin: 255->255/255/255 unchanged | body player link: 375->375/375/375 unchanged | sort Brownlow at max scroll (before keyboard): 375->375/375/375 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(119.7) Finals↕(47.6) Goals↕(3.7) Games↓(3.8) Span↕(4) Player↕(-134.4)
+   => PASS
+pin 834-light: theme null; wrap client 530 scroll 802 max 272; pinned true; page overflows false; Tabs to table 16
+   S1 fwd: Player↕(-132/sl0/2px) Span↕(237.5/sl0/2px) Games↓(300/sl0/2px) Goals↕(336.7/sl33/2px) Finals↕(167.4/sl272/2px) Prem↕(244.4/sl272/2px) Brownlow↕(306.9/sl272/2px)
+   S2 back at max: Prem↕(244.4/sl272/2px) Finals↕(167.4/sl272/2px) Goals↕(97.7/sl272/2px) Games↓(28/sl272/2px) Span↕(4.5/sl233/2px) Player↕(-132/sl233/2px)
+   S3 Games->Span at max: scrollLeft 272 -> 233; "Span↕" left-pinRight 4.5 ring-left-pinRight 0.5 underPin false focusVisible true outline solid 2px rgb(118, 89, 19) off 2px
+   S4 body+back: T:Scott Pendlebu(-132/sl272) T:Brent Harvey(-132/sl272) T:Michael Tuck(-132/sl272) T:Shaun Burgoyne(-132/sl272) S:Michael Tuck(-132/sl272) S:Brent Harvey(-132/sl272) S:Scott Pendlebu(-132/sl272) S:Brownlow↕(306.9/sl272) S:Prem↕(244.4/sl272) S:Finals↕(167.4/sl272)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight 4.5 underPin false scrollLeft 233
+   pointer: sort Brownlow at max scroll: 272->272/272/272 unchanged | sort Goals half clipped at the right edge: 7->7/7/7 unchanged | sort Span partly under the pin: 257->257/257/257 unchanged | body player link: 272->272/272/272 unchanged | sort Brownlow at max scroll (before keyboard): 272->272/272/272 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(244.4) Finals↕(167.4) Goals↕(97.7) Games↓(28) Span↕(4.5) Player↕(-132)
+   => PASS
+pin 834-dark: theme dark; wrap client 530 scroll 802 max 272; pinned true; page overflows false; Tabs to table 16
+   S1 fwd: Player↕(-132/sl0/2px) Span↕(237.5/sl0/2px) Games↓(300/sl0/2px) Goals↕(336.7/sl33/2px) Finals↕(167.4/sl272/2px) Prem↕(244.4/sl272/2px) Brownlow↕(306.9/sl272/2px)
+   S2 back at max: Prem↕(244.4/sl272/2px) Finals↕(167.4/sl272/2px) Goals↕(97.7/sl272/2px) Games↓(28/sl272/2px) Span↕(4.5/sl233/2px) Player↕(-132/sl233/2px)
+   S3 Games->Span at max: scrollLeft 272 -> 233; "Span↕" left-pinRight 4.5 ring-left-pinRight 0.5 underPin false focusVisible true outline solid 2px rgb(209, 173, 85) off 2px
+   S4 body+back: T:Scott Pendlebu(-132/sl272) T:Brent Harvey(-132/sl272) T:Michael Tuck(-132/sl272) T:Shaun Burgoyne(-132/sl272) S:Michael Tuck(-132/sl272) S:Brent Harvey(-132/sl272) S:Scott Pendlebu(-132/sl272) S:Brownlow↕(306.9/sl272) S:Prem↕(244.4/sl272) S:Finals↕(167.4/sl272)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight 4.5 underPin false scrollLeft 233
+   pointer: sort Brownlow at max scroll: 272->272/272/272 unchanged | sort Goals half clipped at the right edge: 7->7/7/7 unchanged | sort Span partly under the pin: 257->257/257/257 unchanged | body player link: 272->272/272/272 unchanged | sort Brownlow at max scroll (before keyboard): 272->272/272/272 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(244.4) Finals↕(167.4) Goals↕(97.7) Games↓(28) Span↕(4.5) Player↕(-132)
+   => PASS
+pin 1023-light: theme null; wrap client 719 scroll 802 max 83; pinned true; page overflows false; Tabs to table 16
+   S1 fwd: Player↕(-132/sl0/2px) Span↕(237.5/sl0/2px) Games↓(300/sl0/2px) Goals↕(369.7/sl0/2px) Finals↕(439.4/sl0/2px) Prem↕(516.4/sl0/2px) Brownlow↕(495.9/sl83/2px)
+   S2 back at max: Prem↕(433.4/sl83/2px) Finals↕(356.4/sl83/2px) Goals↕(286.7/sl83/2px) Games↓(217/sl83/2px) Span↕(154.5/sl83/2px) Player↕(-132/sl83/2px)
+   S3 Games->Span at max: scrollLeft 83 -> 83; "Span↕" left-pinRight 154.5 ring-left-pinRight 150.5 underPin false focusVisible true outline solid 2px rgb(118, 89, 19) off 2px
+   S4 body+back: T:Scott Pendlebu(-132/sl83) T:Brent Harvey(-132/sl83) T:Michael Tuck(-132/sl83) T:Shaun Burgoyne(-132/sl83) S:Michael Tuck(-132/sl83) S:Brent Harvey(-132/sl83) S:Scott Pendlebu(-132/sl83) S:Brownlow↕(495.9/sl83) S:Prem↕(433.4/sl83) S:Finals↕(356.4/sl83)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight 154.5 underPin false scrollLeft 83
+   pointer: sort Brownlow at max scroll: 83->83/83/83 unchanged | sort Goals half clipped at the right edge: 0->0/0/0 unchanged | sort Span partly under the pin: 83->83/83/83 unchanged | body player link: 83->83/83/83 unchanged | sort Brownlow at max scroll (before keyboard): 83->83/83/83 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(433.4) Finals↕(356.4) Goals↕(286.7) Games↓(217) Span↕(154.5) Player↕(-132)
+   => PASS
+pin 1023-dark: theme dark; wrap client 719 scroll 802 max 83; pinned true; page overflows false; Tabs to table 16
+   S1 fwd: Player↕(-132/sl0/2px) Span↕(237.5/sl0/2px) Games↓(300/sl0/2px) Goals↕(369.7/sl0/2px) Finals↕(439.4/sl0/2px) Prem↕(516.4/sl0/2px) Brownlow↕(495.9/sl83/2px)
+   S2 back at max: Prem↕(433.4/sl83/2px) Finals↕(356.4/sl83/2px) Goals↕(286.7/sl83/2px) Games↓(217/sl83/2px) Span↕(154.5/sl83/2px) Player↕(-132/sl83/2px)
+   S3 Games->Span at max: scrollLeft 83 -> 83; "Span↕" left-pinRight 154.5 ring-left-pinRight 150.5 underPin false focusVisible true outline solid 2px rgb(209, 173, 85) off 2px
+   S4 body+back: T:Scott Pendlebu(-132/sl83) T:Brent Harvey(-132/sl83) T:Michael Tuck(-132/sl83) T:Shaun Burgoyne(-132/sl83) S:Michael Tuck(-132/sl83) S:Brent Harvey(-132/sl83) S:Scott Pendlebu(-132/sl83) S:Brownlow↕(495.9/sl83) S:Prem↕(433.4/sl83) S:Finals↕(356.4/sl83)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight 154.5 underPin false scrollLeft 83
+   pointer: sort Brownlow at max scroll: 83->83/83/83 unchanged | sort Goals half clipped at the right edge: 0->0/0/0 unchanged | sort Span partly under the pin: 83->83/83/83 unchanged | body player link: 83->83/83/83 unchanged | sort Brownlow at max scroll (before keyboard): 83->83/83/83 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(433.4) Finals↕(356.4) Goals↕(286.7) Games↓(217) Span↕(154.5) Player↕(-132)
+   => PASS
+pin 1024-light: theme null; wrap client 720 scroll 850 max 130; pinned false; page overflows false; Tabs to table 16
+   S1 fwd: Player↕(null/sl0/2px) Span↕(null/sl0/2px) Games↓(null/sl0/2px) Goals↕(null/sl0/2px) Finals↕(null/sl0/2px) Prem↕(null/sl31/2px) Brownlow↕(null/sl130/2px)
+   S2 back at max: Prem↕(null/sl130/2px) Finals↕(null/sl130/2px) Goals↕(null/sl130/2px) Games↓(null/sl130/2px) Span↕(null/sl130/2px) Player↕(null/sl0/2px)
+   S3 Games->Span at max: scrollLeft 130 -> 130; "Span↕" left-pinRight null ring-left-pinRight null underPin false focusVisible true outline solid 2px rgb(118, 89, 19) off 2px
+   S4 body+back: T:Scott Pendlebu(null/sl0) T:Brent Harvey(null/sl0) T:Michael Tuck(null/sl0) T:Shaun Burgoyne(null/sl0) S:Michael Tuck(null/sl0) S:Brent Harvey(null/sl0) S:Scott Pendlebu(null/sl0) S:Brownlow↕(null/sl130) S:Prem↕(null/sl130) S:Finals↕(null/sl130)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight null underPin false scrollLeft 130
+   pointer: sort Brownlow at max scroll: 130->130/130/130 unchanged | sort Goals half clipped at the right edge: 0->0/0/0 unchanged | sort Span partly under the pin: 130->130/130/130 unchanged | body player link: SKIPPED(visible part not hit-testable as the link) | sort Brownlow at max scroll (before keyboard): 130->130/130/130 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(null) Finals↕(null) Goals↕(null) Games↓(null) Span↕(null) Player↕(null)
+   => PASS
+pin 1024-dark: theme dark; wrap client 720 scroll 850 max 130; pinned false; page overflows false; Tabs to table 16
+   S1 fwd: Player↕(null/sl0/2px) Span↕(null/sl0/2px) Games↓(null/sl0/2px) Goals↕(null/sl0/2px) Finals↕(null/sl0/2px) Prem↕(null/sl31/2px) Brownlow↕(null/sl130/2px)
+   S2 back at max: Prem↕(null/sl130/2px) Finals↕(null/sl130/2px) Goals↕(null/sl130/2px) Games↓(null/sl130/2px) Span↕(null/sl130/2px) Player↕(null/sl0/2px)
+   S3 Games->Span at max: scrollLeft 130 -> 130; "Span↕" left-pinRight null ring-left-pinRight null underPin false focusVisible true outline solid 2px rgb(209, 173, 85) off 2px
+   S4 body+back: T:Scott Pendlebu(null/sl0) T:Brent Harvey(null/sl0) T:Michael Tuck(null/sl0) T:Shaun Burgoyne(null/sl0) S:Michael Tuck(null/sl0) S:Brent Harvey(null/sl0) S:Scott Pendlebu(null/sl0) S:Brownlow↕(null/sl130) S:Prem↕(null/sl130) S:Finals↕(null/sl130)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight null underPin false scrollLeft 130
+   pointer: sort Brownlow at max scroll: 130->130/130/130 unchanged | sort Goals half clipped at the right edge: 0->0/0/0 unchanged | sort Span partly under the pin: 130->130/130/130 unchanged | body player link: SKIPPED(visible part not hit-testable as the link) | sort Brownlow at max scroll (before keyboard): 130->130/130/130 unchanged
+   keyboard after pointer (+1.3 s): Prem↕(null) Finals↕(null) Goals↕(null) Games↓(null) Span↕(null) Player↕(null)
+   => PASS
+pin 1440-light: theme null; wrap client 1136 scroll 1136 max 0; pinned false; page overflows false; Tabs to table 16
+   S1 fwd: Player↕(null/sl0/2px) Span↕(null/sl0/2px) Games↓(null/sl0/2px) Goals↕(null/sl0/2px) Finals↕(null/sl0/2px) Prem↕(null/sl0/2px) Brownlow↕(null/sl0/2px)
+   S2 back at max: Prem↕(null/sl0/2px) Finals↕(null/sl0/2px) Goals↕(null/sl0/2px) Games↓(null/sl0/2px) Span↕(null/sl0/2px) Player↕(null/sl0/2px)
+   S3 Games->Span at max: scrollLeft 0 -> 0; "Span↕" left-pinRight null ring-left-pinRight null underPin false focusVisible true outline solid 2px rgb(118, 89, 19) off 2px
+   S4 body+back: T:Scott Pendlebu(null/sl0) T:Brent Harvey(null/sl0) T:Michael Tuck(null/sl0) T:Shaun Burgoyne(null/sl0) S:Michael Tuck(null/sl0) S:Brent Harvey(null/sl0) S:Scott Pendlebu(null/sl0) S:Brownlow↕(null/sl0) S:Prem↕(null/sl0) S:Finals↕(null/sl0)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight null underPin false scrollLeft 0
+   pointer: body player link: 0->0/0/0 unchanged
+   keyboard after pointer (+1.3 s): 
+   => PASS
+pin 1440-dark: theme dark; wrap client 1136 scroll 1136 max 0; pinned false; page overflows false; Tabs to table 16
+   S1 fwd: Player↕(null/sl0/2px) Span↕(null/sl0/2px) Games↓(null/sl0/2px) Goals↕(null/sl0/2px) Finals↕(null/sl0/2px) Prem↕(null/sl0/2px) Brownlow↕(null/sl0/2px)
+   S2 back at max: Prem↕(null/sl0/2px) Finals↕(null/sl0/2px) Goals↕(null/sl0/2px) Games↓(null/sl0/2px) Span↕(null/sl0/2px) Player↕(null/sl0/2px)
+   S3 Games->Span at max: scrollLeft 0 -> 0; "Span↕" left-pinRight null ring-left-pinRight null underPin false focusVisible true outline solid 2px rgb(209, 173, 85) off 2px
+   S4 body+back: T:Scott Pendlebu(null/sl0) T:Brent Harvey(null/sl0) T:Michael Tuck(null/sl0) T:Shaun Burgoyne(null/sl0) S:Michael Tuck(null/sl0) S:Brent Harvey(null/sl0) S:Scott Pendlebu(null/sl0) S:Brownlow↕(null/sl0) S:Prem↕(null/sl0) S:Finals↕(null/sl0)
+   S5 expanded(1 opened, details [true,true]): "Span↕" left-pinRight null underPin false scrollLeft 0
+   pointer: body player link: 0->0/0/0 unchanged
+   keyboard after pointer (+1.3 s): 
+   => PASS
+VERDICT: 0 fails, 0 warnings; aborted api search/suggest requests 0

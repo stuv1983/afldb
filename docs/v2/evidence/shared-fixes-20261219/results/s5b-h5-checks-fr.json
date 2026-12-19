@@ -1,0 +1,1621 @@
+{
+ "pass1": {
+  "at": "2026-12-19T12:39:42.222Z",
+  "label": "fr",
+  "base": "http://127.0.0.1:3895",
+  "aborted": [],
+  "console": [
+   {
+    "route": "/",
+    "width": 390,
+    "status": 200,
+    "errors": 1,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 1,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/",
+    "width": 1440,
+    "status": 200,
+    "errors": 1,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 1,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/search",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/search",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/aflw",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/aflw",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/players",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/players",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/hall-of-fame",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/hall-of-fame",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/aflw/players",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/aflw/players",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/aflw/seasons",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/aflw/seasons",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/aflw/clubs",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/aflw/clubs",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/aflw/venues",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   },
+   {
+    "route": "/aflw/venues",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": []
+   }
+  ],
+  "footer": [
+   {
+    "width": 390,
+    "found": true,
+    "lineCount": 3,
+    "hitIndex": 2,
+    "third": "Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on the site design. A zero means the statistic was recorded and the result was zero.",
+    "hitText": "Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on the site design. A zero means the statistic was recorded and the result was zero.",
+    "footerClientWidth": 390,
+    "footerScrollWidth": 390,
+    "pageOverflows": false,
+    "footerRect": [
+     0,
+     390
+    ],
+    "equalsExpected": true,
+    "thirdEqualsExpected": true
+   },
+   {
+    "width": 1440,
+    "found": true,
+    "lineCount": 3,
+    "hitIndex": 2,
+    "third": "Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on the site design. A zero means the statistic was recorded and the result was zero.",
+    "hitText": "Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on the site design. A zero means the statistic was recorded and the result was zero.",
+    "footerClientWidth": 1440,
+    "footerScrollWidth": 1440,
+    "pageOverflows": false,
+    "footerRect": [
+     0,
+     1440
+    ],
+    "equalsExpected": true,
+    "thirdEqualsExpected": true
+   }
+  ],
+  "hof": [
+   {
+    "route": "/hall-of-fame?q=<no-match>",
+    "tag": "nomatch",
+    "width": 390,
+    "status": 200,
+    "h1": "Australian Football Hall of Fame",
+    "headings": [
+     "No inductees match these filters"
+    ],
+    "tables": 0,
+    "tablesWithoutRows": 0,
+    "rows": 0,
+    "emptyMessages": [
+     "No inductees match these filters"
+    ],
+    "clears": [
+     {
+      "text": "Clear all filters",
+      "href": "/hall-of-fame"
+     }
+    ]
+   },
+   {
+    "route": "/hall-of-fame?q=<no-match>",
+    "tag": "nomatch",
+    "width": 1440,
+    "status": 200,
+    "h1": "Australian Football Hall of Fame",
+    "headings": [
+     "No inductees match these filters"
+    ],
+    "tables": 0,
+    "tablesWithoutRows": 0,
+    "rows": 0,
+    "emptyMessages": [
+     "No inductees match these filters"
+    ],
+    "clears": [
+     {
+      "text": "Clear all filters",
+      "href": "/hall-of-fame"
+     }
+    ]
+   },
+   {
+    "route": "/hall-of-fame",
+    "tag": "unfiltered",
+    "width": 390,
+    "status": 200,
+    "h1": "Australian Football Hall of Fame",
+    "headings": [
+     "Legends",
+     "All inductees"
+    ],
+    "tables": 2,
+    "tablesWithoutRows": 0,
+    "rows": 377,
+    "emptyMessages": [],
+    "clears": []
+   },
+   {
+    "route": "/hall-of-fame",
+    "tag": "unfiltered",
+    "width": 1440,
+    "status": 200,
+    "h1": "Australian Football Hall of Fame",
+    "headings": [
+     "Legends",
+     "All inductees"
+    ],
+    "tables": 2,
+    "tablesWithoutRows": 0,
+    "rows": 377,
+    "emptyMessages": [],
+    "clears": []
+   }
+  ],
+  "grid": [
+   {
+    "width": 360,
+    "status": 200,
+    "finalPath": "/grid-solver",
+    "h1": "Grid solver",
+    "mainText": "Nine squaresGrid solverPick three row questions and three column questions from the catalogue — every square is solved a",
+    "labels": 19,
+    "rows": [
+     {
+      "name": "Category",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Question",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Decade start (e.g. 1990)",
+      "control": "INPUT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Category",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Question",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Decade start (e.g. 1990)",
+      "control": "INPUT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Category",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Question",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Decade start (e.g. 1990)",
+      "control": "INPUT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Category",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Question",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Games",
+      "control": "INPUT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     }
+    ]
+   },
+   {
+    "width": 1440,
+    "status": 200,
+    "finalPath": "/grid-solver",
+    "h1": "Grid solver",
+    "mainText": "Nine squaresGrid solverPick three row questions and three column questions from the catalogue — every square is solved a",
+    "labels": 19,
+    "rows": [
+     {
+      "name": "Category",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Question",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Decade start (e.g. 1990)",
+      "control": "INPUT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Category",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Question",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Decade start (e.g. 1990)",
+      "control": "INPUT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Category",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Question",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Decade start (e.g. 1990)",
+      "control": "INPUT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Category",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Question",
+      "control": "SELECT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     },
+     {
+      "name": "Games",
+      "control": "INPUT",
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "4.8px",
+      "gapPx": 6.9,
+      "ownAriaLabel": null,
+      "labelsLinked": 1
+     }
+    ]
+   }
+  ],
+  "seasons": [
+   {
+    "theme": "light",
+    "dataTheme": null,
+    "width": 390,
+    "status": 200,
+    "tables": [
+     [
+      "Season",
+      "#",
+      "Played",
+      "Premier",
+      "Matches",
+      "Clubs",
+      "Players",
+      "Status"
+     ]
+    ],
+    "counts": {
+     "notYet": 1,
+     "notAwarded": 1
+    },
+    "rows": [
+     {
+      "season": "2026",
+      "premier": "Not yet decided"
+     },
+     {
+      "season": "2025",
+      "premier": "North Melbourne"
+     },
+     {
+      "season": "2024",
+      "premier": "North Melbourne"
+     },
+     {
+      "season": "2023",
+      "premier": "Brisbane"
+     },
+     {
+      "season": "2022 (Season 7)",
+      "premier": "Narrm"
+     },
+     {
+      "season": "2022 (Season 6)",
+      "premier": "Kuwarna"
+     },
+     {
+      "season": "2021",
+      "premier": "Brisbane"
+     },
+     {
+      "season": "2020",
+      "premier": "No premiership awarded"
+     },
+     {
+      "season": "2019",
+      "premier": "Kuwarna"
+     },
+     {
+      "season": "2018",
+      "premier": "Western Bulldogs"
+     },
+     {
+      "season": "2017",
+      "premier": "Kuwarna"
+     }
+    ]
+   },
+   {
+    "theme": "light",
+    "dataTheme": null,
+    "width": 1440,
+    "status": 200,
+    "tables": [
+     [
+      "Season",
+      "#",
+      "Played",
+      "Premier",
+      "Matches",
+      "Clubs",
+      "Players",
+      "Status"
+     ]
+    ],
+    "counts": {
+     "notYet": 1,
+     "notAwarded": 1
+    },
+    "rows": [
+     {
+      "season": "2026",
+      "premier": "Not yet decided"
+     },
+     {
+      "season": "2025",
+      "premier": "North Melbourne"
+     },
+     {
+      "season": "2024",
+      "premier": "North Melbourne"
+     },
+     {
+      "season": "2023",
+      "premier": "Brisbane"
+     },
+     {
+      "season": "2022 (Season 7)",
+      "premier": "Narrm"
+     },
+     {
+      "season": "2022 (Season 6)",
+      "premier": "Kuwarna"
+     },
+     {
+      "season": "2021",
+      "premier": "Brisbane"
+     },
+     {
+      "season": "2020",
+      "premier": "No premiership awarded"
+     },
+     {
+      "season": "2019",
+      "premier": "Kuwarna"
+     },
+     {
+      "season": "2018",
+      "premier": "Western Bulldogs"
+     },
+     {
+      "season": "2017",
+      "premier": "Kuwarna"
+     }
+    ]
+   },
+   {
+    "theme": "dark",
+    "dataTheme": "dark",
+    "width": 390,
+    "status": 200,
+    "tables": [
+     [
+      "Season",
+      "#",
+      "Played",
+      "Premier",
+      "Matches",
+      "Clubs",
+      "Players",
+      "Status"
+     ]
+    ],
+    "counts": {
+     "notYet": 1,
+     "notAwarded": 1
+    },
+    "rows": [
+     {
+      "season": "2026",
+      "premier": "Not yet decided"
+     },
+     {
+      "season": "2025",
+      "premier": "North Melbourne"
+     },
+     {
+      "season": "2024",
+      "premier": "North Melbourne"
+     },
+     {
+      "season": "2023",
+      "premier": "Brisbane"
+     },
+     {
+      "season": "2022 (Season 7)",
+      "premier": "Narrm"
+     },
+     {
+      "season": "2022 (Season 6)",
+      "premier": "Kuwarna"
+     },
+     {
+      "season": "2021",
+      "premier": "Brisbane"
+     },
+     {
+      "season": "2020",
+      "premier": "No premiership awarded"
+     },
+     {
+      "season": "2019",
+      "premier": "Kuwarna"
+     },
+     {
+      "season": "2018",
+      "premier": "Western Bulldogs"
+     },
+     {
+      "season": "2017",
+      "premier": "Kuwarna"
+     }
+    ]
+   },
+   {
+    "theme": "dark",
+    "dataTheme": "dark",
+    "width": 1440,
+    "status": 200,
+    "tables": [
+     [
+      "Season",
+      "#",
+      "Played",
+      "Premier",
+      "Matches",
+      "Clubs",
+      "Players",
+      "Status"
+     ]
+    ],
+    "counts": {
+     "notYet": 1,
+     "notAwarded": 1
+    },
+    "rows": [
+     {
+      "season": "2026",
+      "premier": "Not yet decided"
+     },
+     {
+      "season": "2025",
+      "premier": "North Melbourne"
+     },
+     {
+      "season": "2024",
+      "premier": "North Melbourne"
+     },
+     {
+      "season": "2023",
+      "premier": "Brisbane"
+     },
+     {
+      "season": "2022 (Season 7)",
+      "premier": "Narrm"
+     },
+     {
+      "season": "2022 (Season 6)",
+      "premier": "Kuwarna"
+     },
+     {
+      "season": "2021",
+      "premier": "Brisbane"
+     },
+     {
+      "season": "2020",
+      "premier": "No premiership awarded"
+     },
+     {
+      "season": "2019",
+      "premier": "Kuwarna"
+     },
+     {
+      "season": "2018",
+      "premier": "Western Bulldogs"
+     },
+     {
+      "season": "2017",
+      "premier": "Kuwarna"
+     }
+    ]
+   }
+  ]
+ },
+ "pass2": {
+  "at": "2026-12-19T12:54:09.864Z",
+  "label": "fr",
+  "base": "http://127.0.0.1:3895",
+  "aborted": [],
+  "kitAbortedAll": [
+   "http://127.0.0.1:3895/search?q=<redacted>&_rsc=5CB68i4pnAekjehf",
+   "http://127.0.0.1:3895/search?q=<redacted>&_rsc=5CB68i4pnAekjehf",
+   "http://127.0.0.1:3895/search?q=<redacted>&_rsc=5CB68i4pnAekjehf",
+   "http://127.0.0.1:3895/search?q=<redacted>&_rsc=5CB68i4pnAekjehf",
+   "http://127.0.0.1:3895/search?q=<redacted>&_rsc=5CB68i4pnAekjehf"
+  ],
+  "console": [
+   {
+    "route": "/",
+    "width": 390,
+    "status": 200,
+    "errors": 1,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 1,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [
+     "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+    ],
+    "kitAborted": 1,
+    "kitAbortedUrls": [
+     "http://127.0.0.1:3895/search?q=<redacted>&_rsc=5CB68i4pnAekjehf"
+    ]
+   },
+   {
+    "route": "/",
+    "width": 1440,
+    "status": 200,
+    "errors": 1,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 1,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [
+     "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+    ],
+    "kitAborted": 1,
+    "kitAbortedUrls": [
+     "http://127.0.0.1:3895/search?q=<redacted>&_rsc=5CB68i4pnAekjehf"
+    ]
+   },
+   {
+    "route": "/search",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/search",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/aflw",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/aflw",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/players",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/players",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/hall-of-fame",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/hall-of-fame",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/aflw/players",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/aflw/players",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/aflw/seasons",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/aflw/seasons",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/aflw/clubs",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/aflw/clubs",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/aflw/venues",
+    "width": 390,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   },
+   {
+    "route": "/aflw/venues",
+    "width": 1440,
+    "status": 200,
+    "errors": 0,
+    "react418": 0,
+    "react423": 0,
+    "react425": 0,
+    "resource": 0,
+    "other": 0,
+    "bad": [],
+    "samples": [],
+    "resourceText": [],
+    "kitAborted": 0,
+    "kitAbortedUrls": []
+   }
+  ],
+  "stack": [
+   {
+    "route": "/",
+    "width": 360,
+    "forms": [
+     {
+      "cls": "ds-fr-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       159,
+       247.9,
+       50
+      ],
+      "button": [
+       261.9,
+       159,
+       82.1,
+       50
+      ],
+      "buttonBelowInput": false
+     },
+     {
+      "cls": "ds-fr-home-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       595.8,
+       247.9,
+       52
+      ],
+      "button": [
+       261.9,
+       595.8,
+       82.1,
+       52
+      ],
+      "buttonBelowInput": false
+     }
+    ]
+   },
+   {
+    "route": "/",
+    "width": 390,
+    "forms": [
+     {
+      "cls": "ds-fr-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       159,
+       277.9,
+       50
+      ],
+      "button": [
+       291.9,
+       159,
+       82.1,
+       50
+      ],
+      "buttonBelowInput": false
+     },
+     {
+      "cls": "ds-fr-home-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       555.3,
+       277.9,
+       52
+      ],
+      "button": [
+       291.9,
+       555.3,
+       82.1,
+       52
+      ],
+      "buttonBelowInput": false
+     }
+    ]
+   },
+   {
+    "route": "/",
+    "width": 430,
+    "forms": [
+     {
+      "cls": "ds-fr-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       159,
+       317.9,
+       50
+      ],
+      "button": [
+       331.9,
+       159,
+       82.1,
+       50
+      ],
+      "buttonBelowInput": false
+     },
+     {
+      "cls": "ds-fr-home-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       502,
+       317.9,
+       52
+      ],
+      "button": [
+       331.9,
+       502,
+       82.1,
+       52
+      ],
+      "buttonBelowInput": false
+     }
+    ]
+   },
+   {
+    "route": "/search",
+    "width": 360,
+    "forms": [
+     {
+      "cls": "ds-fr-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       159,
+       247.9,
+       50
+      ],
+      "button": [
+       261.9,
+       159,
+       82.1,
+       50
+      ],
+      "buttonBelowInput": false
+     },
+     {
+      "cls": "search-form search-box-form",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "row",
+      "flexWrap": "wrap",
+      "input": [
+       10,
+       454.5,
+       340,
+       50
+      ],
+      "button": [
+       10,
+       510.9,
+       340,
+       50
+      ],
+      "buttonBelowInput": true
+     }
+    ]
+   },
+   {
+    "route": "/search",
+    "width": 390,
+    "forms": [
+     {
+      "cls": "ds-fr-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       159,
+       277.9,
+       50
+      ],
+      "button": [
+       291.9,
+       159,
+       82.1,
+       50
+      ],
+      "buttonBelowInput": false
+     },
+     {
+      "cls": "search-form search-box-form",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "row",
+      "flexWrap": "wrap",
+      "input": [
+       10,
+       454.5,
+       370,
+       50
+      ],
+      "button": [
+       10,
+       510.9,
+       370,
+       50
+      ],
+      "buttonBelowInput": true
+     }
+    ]
+   },
+   {
+    "route": "/search",
+    "width": 430,
+    "forms": [
+     {
+      "cls": "ds-fr-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       159,
+       317.9,
+       50
+      ],
+      "button": [
+       331.9,
+       159,
+       82.1,
+       50
+      ],
+      "buttonBelowInput": false
+     },
+     {
+      "cls": "search-form search-box-form",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "row",
+      "flexWrap": "wrap",
+      "input": [
+       10,
+       454.5,
+       410,
+       50
+      ],
+      "button": [
+       10,
+       510.9,
+       410,
+       50
+      ],
+      "buttonBelowInput": true
+     }
+    ]
+   },
+   {
+    "route": "/aflw",
+    "width": 360,
+    "forms": [
+     {
+      "cls": "ds-fr-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       159,
+       247.9,
+       50
+      ],
+      "button": [
+       261.9,
+       159,
+       82.1,
+       50
+      ],
+      "buttonBelowInput": false
+     },
+     {
+      "cls": "search-form search-box-form",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "row",
+      "flexWrap": "wrap",
+      "input": [
+       10,
+       624.7,
+       340,
+       50
+      ],
+      "button": [
+       10,
+       681,
+       340,
+       50
+      ],
+      "buttonBelowInput": true
+     }
+    ]
+   },
+   {
+    "route": "/aflw",
+    "width": 390,
+    "forms": [
+     {
+      "cls": "ds-fr-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       159,
+       277.9,
+       50
+      ],
+      "button": [
+       291.9,
+       159,
+       82.1,
+       50
+      ],
+      "buttonBelowInput": false
+     },
+     {
+      "cls": "search-form search-box-form",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "row",
+      "flexWrap": "wrap",
+      "input": [
+       10,
+       584.2,
+       370,
+       50
+      ],
+      "button": [
+       10,
+       640.6,
+       370,
+       50
+      ],
+      "buttonBelowInput": true
+     }
+    ]
+   },
+   {
+    "route": "/aflw",
+    "width": 430,
+    "forms": [
+     {
+      "cls": "ds-fr-search",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "column",
+      "flexWrap": "nowrap",
+      "input": [
+       16,
+       159,
+       317.9,
+       50
+      ],
+      "button": [
+       331.9,
+       159,
+       82.1,
+       50
+      ],
+      "buttonBelowInput": false
+     },
+     {
+      "cls": "search-form search-box-form",
+      "inDesign": true,
+      "matchesClassicStackRule": false,
+      "flexDirection": "row",
+      "flexWrap": "wrap",
+      "input": [
+       10,
+       555.7,
+       410,
+       50
+      ],
+      "button": [
+       10,
+       612.1,
+       410,
+       50
+      ],
+      "buttonBelowInput": true
+     }
+    ]
+   }
+  ]
+ }
+}

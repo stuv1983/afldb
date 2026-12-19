@@ -18,6 +18,7 @@ import {
   playerPath,
   shouldShowUnmatched,
 } from '@/lib/format';
+import { hallOfFameEmptyCopy } from '@/lib/hall-of-fame-empty';
 
 import { FrBlank, FrFigures, FrFold, sortedBy } from './fr-p3-parts';
 import { FrHook, FrLedger, FrP4Masthead, type FrLedgerColumn } from './fr-p4-parts';
@@ -99,6 +100,8 @@ export function FootyRecordHallOfFame({
   errors,
   breadcrumbs,
 }: HallOfFameDesignProps) {
+  // ISSUE-403: a filter that matches nobody says so (Classic's wording), in place of two heading-only ledgers.
+  const empty = inductees.length === 0 ? hallOfFameEmptyCopy(described.length > 0) : null;
   const orderedLegends = sortedBy(
     sortedBy(legends, (i) => i.legendYear ?? 0, 'number', 'asc'),
     (i) => i.legendYear ?? i.inductedYear ?? 9999,
@@ -116,11 +119,13 @@ export function FootyRecordHallOfFame({
         </p>
       </FrP4Masthead>
 
-      <p className="ds-fr-notice">
-        The Hall of Fame honours the whole game, not only the national competition. {formatNumber(inductees.length - linked.length)}{' '}
-        inductees are coaches, umpires, administrators, media figures or state-league players with no VFL/AFL playing record,
-        so they have no AFLDB player page. They are listed here in full rather than filtered out.
-      </p>
+      {empty === null && (
+        <p className="ds-fr-notice">
+          The Hall of Fame honours the whole game, not only the national competition. {formatNumber(inductees.length - linked.length)}{' '}
+          inductees are coaches, umpires, administrators, media figures or state-league players with no VFL/AFL playing record,
+          so they have no AFLDB player page. They are listed here in full rather than filtered out.
+        </p>
+      )}
 
       <FilterErrors errors={errors} />
 
@@ -139,32 +144,44 @@ export function FootyRecordHallOfFame({
         ]}
       />
 
-      <section className="ds-fr-section">
-        <p className="ds-fr-section-note">Elevated to Legend status, the Hall of Fame’s highest honour.</p>
-        <FrFold title="Legends">
-          <FrLedger
-            id="legends"
-            columns={LEGEND_COLUMNS}
-            rows={orderedLegends}
-            rowKey={(i) => i.id}
-            ariaLabel="Legends of the Hall of Fame"
-            pin={1}
-          />
-        </FrFold>
-      </section>
+      {empty !== null ? (
+        <div className="ds-fr-empty">
+          <h2>{empty.title}</h2>
+          <p>
+            {empty.hint}
+            {empty.clear && <> <Link href={empty.clear.href}>{empty.clear.label}</Link></>}
+          </p>
+        </div>
+      ) : (
+        <>
+          <section className="ds-fr-section">
+            <p className="ds-fr-section-note">Elevated to Legend status, the Hall of Fame’s highest honour.</p>
+            <FrFold title="Legends">
+              <FrLedger
+                id="legends"
+                columns={LEGEND_COLUMNS}
+                rows={orderedLegends}
+                rowKey={(i) => i.id}
+                ariaLabel="Legends of the Hall of Fame"
+                pin={1}
+              />
+            </FrFold>
+          </section>
 
-      <section className="ds-fr-section">
-        <FrFold title="All inductees">
-          <FrLedger
-            id="all-inductees"
-            columns={inducteeColumns(categoryLabels)}
-            rows={sortedBy(byYear, (i) => i.inductedYear ?? 9999, 'number', 'asc')}
-            rowKey={(i) => i.id}
-            ariaLabel="Every Hall of Fame inductee"
-            pin={1}
-          />
-        </FrFold>
-      </section>
+          <section className="ds-fr-section">
+            <FrFold title="All inductees">
+              <FrLedger
+                id="all-inductees"
+                columns={inducteeColumns(categoryLabels)}
+                rows={sortedBy(byYear, (i) => i.inductedYear ?? 9999, 'number', 'asc')}
+                rowKey={(i) => i.id}
+                ariaLabel="Every Hall of Fame inductee"
+                pin={1}
+              />
+            </FrFold>
+          </section>
+        </>
+      )}
     </div>
   );
 }

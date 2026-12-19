@@ -9,6 +9,7 @@ import { SdEmpty, SdHead } from '@/components/site-design/stats-desk/pages/sd-p4
 import {
   P6Filters, P6Section, P6Table, p6n, p6Subline, type P6Column, type P6SeasonSummary,
 } from '@/components/site-design/stats-desk/pages/sd-p6-parts';
+import { aflwPremierPlaceholder } from '@/lib/aflw-season-premier';
 import { aflwClubPath, aflwSeasonPath, formatDate, formatNumber } from '@/lib/format';
 
 const CAPTION = 'Season Six and Season Seven were both played in 2022, so the calendar year does not identify a season. 2020 was abandoned at the semi-finals and awarded no premiership.';
@@ -27,7 +28,7 @@ const COLUMNS: P6Column<P6SeasonSummary>[] = [
     key: 'premier', label: 'Premier', kind: 'text',
     render: (s) => (s.premierCode
       ? <Link href={aflwClubPath(s.premierCode)}>{s.premierName}</Link>
-      : <span className="ds-muted">{s.hasGrandFinal ? '—' : 'No premiership awarded'}</span>),
+      : <span className="ds-muted">{aflwPremierPlaceholder(s)}</span>),
   },
   {
     key: 'matches', label: 'Matches', kind: 'text', end: true,

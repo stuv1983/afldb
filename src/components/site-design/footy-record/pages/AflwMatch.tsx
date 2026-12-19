@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import type { AflwMatchDesignProps } from '@/components/site-design/pages/types-p6';
 import { StatValue } from '@/components/site-design/primitives/StatValue';
+import { aflwClubLabel, aflwEventClubLabel } from '@/lib/aflw-club-label';
 import {
   aflwClubPath,
   aflwPlayerPath,
@@ -57,6 +58,9 @@ export function FootyRecordAflwMatch({
   periodLabels,
   breadcrumbs,
 }: AflwMatchDesignProps) {
+  // ISSUE-400: a null club name reads "Home team" / "Away team" (codes and links unchanged).
+  const homeLabel = aflwClubLabel(match.homeClubName, 'home');
+  const awayLabel = aflwClubLabel(match.awayClubName, 'away');
   const eventColumns: FrP6Column<Event>[] = [
     {
       key: 'quarter',
@@ -65,7 +69,16 @@ export function FootyRecordAflwMatch({
       render: (e) => periodLabels[e.period - 1] ?? `Period ${e.period}`,
     },
     { key: 'clock', label: 'Clock', kind: 'text', align: 'end', render: (e) => e.clock },
-    { key: 'club', label: 'Club', kind: 'text', render: (e) => <Link href={aflwClubPath(e.teamCode)}>{e.clubName}</Link> },
+    {
+      key: 'club',
+      label: 'Club',
+      kind: 'text',
+      render: (e) => (
+        <Link href={aflwClubPath(e.teamCode)}>
+          {aflwEventClubLabel(e.clubName, e.teamCode, match.homeTeamCode, match.awayTeamCode)}
+        </Link>
+      ),
+    },
     { key: 'event', label: 'Score', kind: 'text', render: (e) => e.eventType },
     ...(namesScorers
       ? [{
@@ -90,7 +103,7 @@ export function FootyRecordAflwMatch({
     <div className="ds-page ds-fr-p5-page ds-p6-page" data-ds-page="aflw-match">
       <Breadcrumbs items={breadcrumbs} />
 
-      <FrP6Masthead kicker="AFLW match" title={<>{match.homeClubName} v {match.awayClubName}</>}>
+      <FrP6Masthead kicker="AFLW match" title={<>{homeLabel} v {awayLabel}</>}>
         <p className="ds-fr-lede">
           {formatDateLong(match.matchDate)}
           {match.matchTime ? ` · ${match.matchTime}` : ''}
@@ -109,14 +122,14 @@ export function FootyRecordAflwMatch({
         className="ds-p6-scoreboard"
         items={[
           {
-            label: <Link href={aflwClubPath(match.homeTeamCode)}>{match.homeClubName}</Link>,
+            label: <Link href={aflwClubPath(match.homeTeamCode)}>{homeLabel}</Link>,
             labelCol: 'homeLabel',
             col: 'home',
             kind: 'text',
             node: formatScore(match.homeGoals, match.homeBehinds, match.homeScore),
           },
           {
-            label: <Link href={aflwClubPath(match.awayTeamCode)}>{match.awayClubName}</Link>,
+            label: <Link href={aflwClubPath(match.awayTeamCode)}>{awayLabel}</Link>,
             labelCol: 'awayLabel',
             col: 'away',
             kind: 'text',
@@ -136,13 +149,14 @@ export function FootyRecordAflwMatch({
         Attendance and umpires are not published by this source, so they are absent rather than recorded as zero.
       </p>
 
-      {teams.map((team) => {
+      {teams.map((team, index) => {
         const sheet = players.filter((player) => player.teamCode === team.code);
+        const teamName = aflwClubLabel(team.name, index === 0 ? 'home' : 'away');
         return (
           <FrFold
             key={team.code}
             id={`team-sheet-${team.code}`}
-            title={`${team.name} — team sheet`}
+            title={`${teamName} — team sheet`}
             count={`${sheet.length} players`}
           >
             <FrP6Table
@@ -150,7 +164,7 @@ export function FootyRecordAflwMatch({
               columns={SHEET_COLUMNS}
               rows={sheet}
               rowKey={(p) => encodeURIComponent(p.playerSlug)}
-              ariaLabel={`${team.name} — team sheet`}
+              ariaLabel={`${teamName} — team sheet`}
               pin={2}
             />
           </FrFold>

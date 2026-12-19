@@ -1,0 +1,4 @@
+== base css files: 5, bytes 411567
+V-03 selector '.search-form.search-box-form:not(.ds-root .search-form)' (fixed string): 0 file(s)
+V-03 loose (.search-box-form followed by :not(): 0 file(s)
+tray selector ':has(> .ds-sd-tray)' (fixed string): 0 file(s); loose ':has(>.ds-sd-tray)' / spacing variants: 0 file(s)

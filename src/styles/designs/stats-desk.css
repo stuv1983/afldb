@@ -2,7 +2,7 @@
    Stats Desk (AFLDB-ISSUE-388, P1b). "A research tool with a footy accent":
    white page, green as the only colour, compact tables, monospaced figures.
    Palette and type from
-   issues/open/AFLDB-ISSUE-388-evidence/reference/SPEC.md section 3.
+   issues/closed/AFLDB-ISSUE-388-evidence/reference/SPEC.md section 3.
 
    This file declares the complete token set, the body / consent-banner rules
    and (step S3) the Stats Desk chrome: the wrapper's CSS grid (header, rail,
@@ -323,6 +323,17 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
       "header header header"
       "rail   main   tray"
       "footer footer footer";
+  }
+
+  /* ISSUE-403: with no tray drawn (AFLW pages) the third column goes too, so the page uses the width
+     the tray would have taken rather than leaving an empty 260px gutter. */
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]:not(:has(> .ds-sd-tray)) {
+    grid-template-columns: 232px minmax(0, 1fr);
+    grid-template-areas:
+      "banner banner"
+      "header header"
+      "rail   main"
+      "footer footer";
   }
 }
 

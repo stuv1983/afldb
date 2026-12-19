@@ -188,7 +188,7 @@ const MATCH_SEARCH_EMPTY = fx('aflw-match-search', 'empty', 'a score filter noth
 // --- /aflw/matches/[key] ----------------------------------------------------------------------------------------------
 const GF_PLAYERS = [
   mrow({}),
-  mrow({ playerSlug: 'Bianca_Sample', playerName: 'Bianca Sample', jumperNumber: '3', position: 'DEF', goals: 0, behinds: 0, kicks: 3, handballs: 1, disposals: 4, contested: 1, marks: 0, tackles: 2, metresGained: -12, fantasyPoints: -3 }),
+  mrow({ playerSlug: 'Bianca_Sample', playerName: 'Bianca Sample', jumperNumber: '3', position: '', goals: 0, behinds: 0, kicks: 3, handballs: 1, disposals: 4, contested: 1, marks: 0, tackles: 2, metresGained: -12, fantasyPoints: -3 }),
   mrow({ playerSlug: 'Cara_Fixture', playerName: 'Cara Fixture', teamCode: 'ade', jumperNumber: '9', goals: 1, behinds: 0, kicks: 11, handballs: 8, disposals: 19, contested: 9, marks: 5, tackles: 3, hitouts: 0, metresGained: 0, fantasyPoints: 32 }),
   mrow({ playerSlug: APOS_SLUG, playerName: 'Orla O’Dwyer', jumperNumber: '11', position: 'MID' }),
 ];
@@ -217,7 +217,26 @@ const MATCH_GF = fx('aflw-match', '2017-gf', '2017 Grand Final: scorers named (o
   headings: ['Brisbane — team sheet', 'Kuwarna — team sheet', 'Scoring progression'], p4: { jsonLd: 1, rowIds: { 'scoring-progression': ['1', '2', '3', '4', '5'] } },
   notices: ['Attendance and umpires are not published by this source, so they are absent rather than recorded as zero.', 'Every score in order, as published.'],
   ...base({
-    notRecorded: ['scoring-progression|2|scorer'], absent: { 'scoring-progression|3|club': '' },
+    // ISSUE-400: a null scoring club name no longer prints an empty link; the side it belongs to (by team code) is named.
+    notRecorded: ['scoring-progression|2|scorer'], absent: { 'team-sheet-brl|Bianca_Sample|pos': '' },
+    signed: { 'team-sheet-brl|Bianca_Sample|metres': '-12', 'team-sheet-brl|Bianca_Sample|fantasy': '-3' }, seasonLabels: ['2017'],
+    designAnchors: ['team-sheet-brl', 'team-sheet-ade', 'scoring-progression'],
+  }),
+});
+// ISSUE-400: both club names null on the match page (the controlled fixture the owner asked for, since DEV holds no such row).
+// Codes and links are untouched; a missing name reads "Home team" / "Away team", never "null" or an empty heading.
+const NULL_NAMES_MATCH = match({ homeClubName: null, awayClubName: null });
+const NULL_NAMES_SCORING = GF_SCORING.map((e) => ({ ...e, clubName: null }));
+const MATCH_NULL_NAMES = fx('aflw-match', 'null-club-names', 'both club names null: the contextual fallback labels, no "null" or empty club text (ISSUE-400)', {
+  apply: () => matchApply(NULL_NAMES_MATCH, GF_PLAYERS, NULL_NAMES_SCORING), props: withParams({ key: '2017-gf-brl-ade' }),
+  expected: done([sheetZeros(GF_PLAYERS)], ['scoring-progression|2|scorer']),
+  headings: ['Home team — team sheet', 'Away team — team sheet', 'Scoring progression'], p4: {
+    jsonLd: 1, rowIds: { 'scoring-progression': ['1', '2', '3', '4', '5'] },
+    texts: { 'scoring-progression|1|club': 'Away team', 'scoring-progression|3|club': 'Home team' },
+  },
+  notices: ['Attendance and umpires are not published by this source, so they are absent rather than recorded as zero.', 'Every score in order, as published.'],
+  ...base({
+    notRecorded: ['scoring-progression|2|scorer'],
     signed: { 'team-sheet-brl|Bianca_Sample|metres': '-12', 'team-sheet-brl|Bianca_Sample|fantasy': '-3' }, seasonLabels: ['2017'],
     designAnchors: ['team-sheet-brl', 'team-sheet-ade', 'scoring-progression'],
   }),
@@ -306,7 +325,13 @@ const SEASONS_FULL = fx('aflw-seasons', 'full', 'every season shape: 2017, an un
   notices: ['Season Six and Season Seven were both played in 2022, so the calendar year does not identify a season. 2020 was abandoned at the semi-finals and awarded no premiership.'],
   ...base({
     form: true, seasonLabels: ['2027', '2026', 'Season Seven', 'Season Six', '2020', '2019', '2017'],
-    absent: { 'seasons|12|played': '— – —', 'seasons|4|premier': 'No premiership awarded', 'seasons|11|premier': 'No premiership awarded', 'seasons|3|premier': '—' },
+    // ISSUE-403 (unfinished seasons): an in-progress season with no premier reads "Not yet decided" (2026, and 2027 with no
+    // fixtures played), keyed on `status`, never the calendar; "No premiership awarded" is kept for the COMPLETE 2020 season
+    // that held no Grand Final. Before ISSUE-403 the in-progress 2026 row read "No premiership awarded".
+    absent: {
+      'seasons|12|played': '— – —', 'seasons|4|premier': 'No premiership awarded', 'seasons|11|premier': 'Not yet decided',
+      'seasons|12|premier': 'Not yet decided', 'seasons|3|premier': '—',
+    },
   }),
 });
 const SEASONS_EMPTY = fx('aflw-seasons', 'empty', 'a calendar-year range no season has: the empty state', {
@@ -377,6 +402,6 @@ const VENUES_EMPTY = fx('aflw-venues', 'empty', 'a name no ground has: the empty
 });
 
 export const AFLW_FIXTURES: Fixture[] = [
-  HOME_FULL, HOME_HIDDEN, CLUBS_FULL, CLUBS_EMPTY, CLUB_FULL, CLUB_ESS, MATCH_SEARCH_RESULTS, MATCH_SEARCH_EMPTY, MATCH_GF, MATCH_DRAW,
+  HOME_FULL, HOME_HIDDEN, CLUBS_FULL, CLUBS_EMPTY, CLUB_FULL, CLUB_ESS, MATCH_SEARCH_RESULTS, MATCH_SEARCH_EMPTY, MATCH_GF, MATCH_DRAW, MATCH_NULL_NAMES,
   PLAYERS_FULL, PLAYERS_EMPTY, PLAYER_FULL, PLAYER_SPARSE, SEASONS_FULL, SEASONS_EMPTY, SEASON_2020, SEASON_2017, SEASON_SIX, SEASON_2026, VENUES_FULL, VENUES_EMPTY,
 ];

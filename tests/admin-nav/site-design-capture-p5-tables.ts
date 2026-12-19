@@ -14,7 +14,7 @@ import type { ClassicP4, StatCell } from './site-design-capture-p4-tables';
  * ISSUE-388 P5 (plan P5 sections 6, 8 E3 and E5-E9, 10; amendments 15.2-15.8 and 15.11): the readers and helpers behind the
  * capture spec's P5 passes. Nothing here registers a test.
  *
- * Kit: the P5 host kit (`issues/open/AFLDB-ISSUE-388-evidence/p5/tools`, copied to the host and named by AFLDB_KIT_DIR) owns the
+ * Kit: the P5 host kit (`issues/closed/AFLDB-ISSUE-388-evidence/p5/tools`, copied to the host and named by AFLDB_KIT_DIR) owns the
  * telemetry layer (`lib-telemetry.cjs`: run-tag header, paced and ledgered logging loads, beacon sink, cluster abort list), the
  * `/search` state judge (`search-states.cjs`) and the in-page overflow probe (`probe-overflow.cjs`). They are CommonJS files outside
  * the repository tree, so they are loaded at run time (never at import, so `--list` needs no kit), through `createRequire`.

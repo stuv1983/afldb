@@ -103,7 +103,8 @@ export async function getSiteLayout(): Promise<SiteLayout> {
  *
  * `'public'` only when the stored audience is exactly public; any other
  * audience, and ANY failure (`getSiteSettings` rethrows all but a missing
- * table, and the root layout has no global-error boundary), is `'omit'`. Same
+ * table; a throw would reach only the bare global-error.tsx frame, which has no
+ * site chrome, AFLDB-ISSUE-399), is `'omit'`. Same
  * cached row as `getSiteTheme`. Never reads the session: `requireAudience` on
  * the page stays the only gate, so this is navigation chrome and nothing more.
  */

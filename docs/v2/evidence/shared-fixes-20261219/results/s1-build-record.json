@@ -1,0 +1,10 @@
+{
+  "label": "base",
+  "stamp": "20261219T103938Z",
+  "sha": "40a2482391bfee854868827499499094426e9b06",
+  "buildWorkers": 4,
+  "buildId": "sK-ffgRthi1u2fZbnxEqM",
+  "buildSeconds": 291,
+  "node": "v22.23.2",
+  "at": "2026-12-19T10:46:23.174Z"
+}

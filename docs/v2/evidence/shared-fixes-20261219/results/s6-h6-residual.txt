@@ -1,0 +1,372 @@
+routes 206: EQUAL 28, SCRIPT-ONLY 155 (script-line delta histogram {"-0/+2":115,"-0/+4":40}), BODY 23, missing 0
+
+## BODY /coaches/josh-carr-243 del 35 add 22 (script lines -0/+2)
+   - <!--$?-->
+   - <template id="B:0">
+   - </template>
+   - <!--$?-->
+   - <template id="B:1">
+   - </template>
+   - <script>requestAnimationFrame(function(){$RT=performance.now()});</script>
+   - <title>Josh Carr — VFL/AFL Coaching Record | AFLDB</title>
+   - <meta name="description" content="Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet."/>
+   - <meta name="robots" content="noindex, nofollow"/>
+   - <link rel="canonical" href="http://10.0.40.100:8090/coaches/josh-carr-243"/>
+   - <meta property="og:title" content="Josh Carr — VFL/AFL Coaching Record | AFLDB"/>
+   - <meta property="og:description" content="Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet."/>
+   - <meta property="og:url" content="http://10.0.40.100:8090/coaches/josh-carr-243"/>
+   - <meta property="og:site_name" content="AFLDB"/>
+   - <meta property="og:locale" content="en_AU"/>
+   - <meta property="og:type" content="profile"/>
+   - <meta name="twitter:card" content="summary"/>
+   - <meta name="twitter:title" content="Josh Carr — VFL/AFL Coaching Record | AFLDB"/>
+   - <meta name="twitter:description" content="Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet."/>
+   - <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+   - <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"/>
+   - <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+   - <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"/>
+   - <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"/>
+   - <link rel="icon" href="/icon-512.png" sizes="512x512" type="image/png"/>
+   - <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" type="image/png"/>
+   - <script>document.querySelectorAll('body link[rel="icon"], body link[rel="apple-touch-icon"]').forEach(el => document.head.appendChild(el))</script>
+   - <div hidden id="S:1">
+   - </div>
+   - <script>$RB=[];$RV=function(a){$RT=performance.now();for(var b=0;b<a.length;b+=2){var c=a[b],e=a[b+1];null!==e.parentNode&&e.parentNode.removeChild(e);var f=c.parentNode;if(f){var g=c.previousSibling,h=0;do{if(c&&8===c.nodeType){var d=c.data;if("/$"===d||"/&"=
+   - $RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))?(a.previousSibling.data="$~",$RB.push(a,b),2===$RB.length&&("number"!==typeof $RT?requestAnimationFrame($RV.bind(null,$RB)):(a=performance.now(),setTimeout($RV.bind(null,$RB),2300
+   - <div hidden id="S:0">
+   - </div>
+   - <script>$RC("B:0","S:0")</script>
+   + <title>Josh Carr — VFL/AFL Coaching Record | AFLDB</title>
+   + <meta name="description" content="Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet."/>
+   + <meta name="robots" content="noindex, nofollow"/>
+   + <link rel="canonical" href="http://10.0.40.100:8090/coaches/josh-carr-243"/>
+   + <meta property="og:title" content="Josh Carr — VFL/AFL Coaching Record | AFLDB"/>
+   + <meta property="og:description" content="Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet."/>
+   + <meta property="og:url" content="http://10.0.40.100:8090/coaches/josh-carr-243"/>
+   + <meta property="og:site_name" content="AFLDB"/>
+   + <meta property="og:locale" content="en_AU"/>
+   + <meta property="og:type" content="profile"/>
+   + <meta name="twitter:card" content="summary"/>
+   + <meta name="twitter:title" content="Josh Carr — VFL/AFL Coaching Record | AFLDB"/>
+   + <meta name="twitter:description" content="Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet."/>
+   + <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+   + <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"/>
+   + <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+   + <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"/>
+   + <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"/>
+   + <link rel="icon" href="/icon-512.png" sizes="512x512" type="image/png"/>
+   + <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" type="image/png"/>
+   + <!--$-->
+   + <!--$-->
+
+## BODY / del 1 add 1 (script lines -0/+4)
+
+## BODY /hall-of-fame?q=zzzzqx del 99 add 6 (script lines -0/+2)
+   - <p class="notice">The Hall of Fame honours the whole game, not only the national competition.<!-- --> <!-- -->0<!-- --> inductees are coaches, umpires, administrators, media figures or state-league players with no VFL/AFL playing record, so they have no AFLDB 
+   - <div class="reorderable-section">
+   - <div class="reorder-handle" role="button" tabindex="0" aria-label="Reorder Legends. Position 1 of 2. Press the up or down arrow key to move it." title="Drag, or press ↑ / ↓, to reorder" draggable="true">⠿⠿</div>
+   - <div class="reorderable-section-content">
+   - <section class="section">
+   - <p class="section-note">Elevated to Legend status, the Hall of Fame’s highest honour.</p>
+   - <details class="table-details" open="">
+   - <summary>
+   - <h2 class="table-details-title">Legends</h2>
+   - </summary>
+   - <div class="table-wrap">
+   - <table>
+   - <thead>
+   - <tr>
+   - <th scope="col" aria-sort="none">
+   - <button type="button" class="sort-control" style="all:unset;cursor:pointer;display:inline-flex">
+   - <span class="sort-content" style="display:flex;align-items:center;gap:0.25em">Name<span class="sort-indicator" aria-hidden="true" style="opacity:0.2">↕</span>
+   - </span>
+   - </button>
+   - </th>
+   - <th scope="col" class="num" aria-sort="ascending">
+   - <button type="button" class="sort-control" style="all:unset;cursor:pointer;display:inline-flex">
+   - <span class="sort-content" style="display:flex;align-items:center;gap:0.25em">Elevated<span class="sort-indicator" aria-hidden="true" style="opacity:1">↑</span>
+   - </span>
+   - </button>
+   - </th>
+   - <th scope="col" aria-sort="none">
+   - <button type="button" class="sort-control" style="all:unset;cursor:pointer;display:inline-flex">
+   - <span class="sort-content" style="display:flex;align-items:center;gap:0.25em">Club<span class="sort-indicator" aria-hidden="true" style="opacity:0.2">↕</span>
+   - </span>
+   - </button>
+   - </th>
+   - <th scope="col" aria-sort="none">
+   - <button type="button" class="sort-control" style="all:unset;cursor:pointer;display:inline-flex">
+   - <span class="sort-content" style="display:flex;align-items:center;gap:0.25em">Career<span class="sort-indicator" aria-hidden="true" style="opacity:0.2">↕</span>
+   - </span>
+   - </button>
+   - </th>
+   - </tr>
+   - </thead>
+   + <div class="empty">
+   + <h2>No inductees match these filters</h2>
+   + <p>Try a different name or category, or widen the induction years.</p>
+   + <p class="empty-actions">
+   + <a href="/hall-of-fame">Clear all filters</a>
+   + </p>
+
+## BODY /search del 1 add 1 (script lines -0/+2)
+
+## BODY /search?q=a del 1 add 1 (script lines -0/+2)
+
+## BODY /search?q=zzqxv&scope=aflw del 1 add 1 (script lines -0/+2)
+
+## BODY /players del 1 add 1 (script lines -0/+2)
+   - <div class="table-wrap">
+   + <div class="table-wrap players-pin">
+
+## BODY /players?page=2 del 1 add 1 (script lines -0/+2)
+   - <div class="table-wrap">
+   + <div class="table-wrap players-pin">
+
+## BODY /players?page=268 del 1 add 1 (script lines -0/+2)
+   - <div class="table-wrap">
+   + <div class="table-wrap players-pin">
+
+## BODY /players?name=smith del 1 add 1 (script lines -0/+2)
+   - <div class="table-wrap">
+   + <div class="table-wrap players-pin">
+
+## BODY /players?games_min=300 del 1 add 1 (script lines -0/+2)
+   - <div class="table-wrap">
+   + <div class="table-wrap players-pin">
+
+## BODY /players?club=collingwood&season=2010 del 1 add 1 (script lines -0/+2)
+   - <div class="table-wrap">
+   + <div class="table-wrap players-pin">
+
+## BODY /players?games_min=300&games_max=100 del 1 add 1 (script lines -0/+2)
+   - <div class="table-wrap">
+   + <div class="table-wrap players-pin">
+
+## BODY /players?sort=brownlow_votes&dir=asc del 1 add 1 (script lines -0/+2)
+   - <div class="table-wrap">
+   + <div class="table-wrap players-pin">
+
+## BODY /grid-solver del 19 add 19 (script lines -0/+2)
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="50"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="150"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="300"/>
+   - <label style="max-width:16rem">Rank answers by<select>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="50"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="150"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="300"/>
+   + <label class="grid-solver-field" style="max-width:16rem">Rank answers by<select>
+
+## BODY /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI del 19 add 19 (script lines -0/+2)
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="50"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="150"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="300"/>
+   - <label style="max-width:16rem">Rank answers by<select>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="50"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="150"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="300"/>
+   + <label class="grid-solver-field" style="max-width:16rem">Rank answers by<select>
+
+## BODY /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiZGVidXRlZF9iZXR3ZWVuIiwicGFyYW1zIjp7ImZyb20iOiI del 20 add 20 (script lines -0/+2)
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>From season<input type="number" step="1" style="width:7rem" value="1"/>
+   - <label>To season<input type="number" step="1" style="width:7rem" value="1"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="150"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="300"/>
+   - <label style="max-width:16rem">Rank answers by<select>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">From season<input type="number" step="1" style="width:7rem" value="1"/>
+   + <label class="grid-solver-field">To season<input type="number" step="1" style="width:7rem" value="1"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="150"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="300"/>
+   + <label class="grid-solver-field" style="max-width:16rem">Rank answers by<select>
+
+## BODY /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI del 19 add 19 (script lines -0/+2)
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="50"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="150"/>
+   - <label>Category<select>
+   - <label>Question<select>
+   - <label>Games<input type="number" step="1" style="width:7rem" value="300"/>
+   - <label style="max-width:16rem">Rank answers by<select>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="1990"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2000"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Decade start (e.g. 1990)<input type="number" step="1" style="width:7rem" value="2010"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="50"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="150"/>
+   + <label class="grid-solver-field">Category<select>
+   + <label class="grid-solver-field">Question<select>
+   + <label class="grid-solver-field">Games<input type="number" step="1" style="width:7rem" value="300"/>
+   + <label class="grid-solver-field" style="max-width:16rem">Rank answers by<select>
+
+## BODY /search?q=erin%20phillips&scope=aflw del 1 add 1 (script lines -0/+2)
+
+## BODY /search?q=carlton&scope=aflw del 1 add 1 (script lines -0/+2)
+
+## BODY /aflw del 1 add 1 (script lines -0/+4)
+
+## BODY /aflw/seasons del 1 add 1 (script lines -0/+2)
+   - <span class="not-recorded">No premiership awarded</span>
+   + <span class="not-recorded">Not yet decided</span>
+
+## BODY /aflw/seasons?ordinal_min=9&ordinal_max=3 del 1 add 1 (script lines -0/+2)
+   - <span class="not-recorded">No premiership awarded</span>
+   + <span class="not-recorded">Not yet decided</span>
+
+=== /players routes, FULL diff lines (scripts included) ===
+## /players
+   - <div class="table-wrap">
+   + <script src="/_next/static/[hashed]" async="">
+   + </script>
+   + <div class="table-wrap players-pin">
+## /players?page=2
+   - <div class="table-wrap">
+   + <script src="/_next/static/[hashed]" async="">
+   + </script>
+   + <div class="table-wrap players-pin">
+## /players?page=268
+   - <div class="table-wrap">
+   + <script src="/_next/static/[hashed]" async="">
+   + </script>
+   + <div class="table-wrap players-pin">
+## /players?name=smith
+   - <div class="table-wrap">
+   + <script src="/_next/static/[hashed]" async="">
+   + </script>
+   + <div class="table-wrap players-pin">
+## /players?games_min=300
+   - <div class="table-wrap">
+   + <script src="/_next/static/[hashed]" async="">
+   + </script>
+   + <div class="table-wrap players-pin">
+## /players?club=collingwood&season=2010
+   - <div class="table-wrap">
+   + <script src="/_next/static/[hashed]" async="">
+   + </script>
+   + <div class="table-wrap players-pin">
+## /players?name=zzzzqx
+   + <script src="/_next/static/[hashed]" async="">
+   + </script>
+## /players?games_min=500
+   + <script src="/_next/static/[hashed]" async="">
+   + </script>
+## /players?games_min=300&games_max=100
+   - <div class="table-wrap">
+   + <script src="/_next/static/[hashed]" async="">
+   + </script>
+   + <div class="table-wrap players-pin">
+## /players?sort=brownlow_votes&dir=asc
+   - <div class="table-wrap">
+   + <script src="/_next/static/[hashed]" async="">
+   + </script>
+   + <div class="table-wrap players-pin">

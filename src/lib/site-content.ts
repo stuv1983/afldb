@@ -737,7 +737,11 @@ export const DEFAULT_SITE_FOOTER: SiteFooter = {
     'AFLDB — Australian Football statistics, 1897 to present. Data derived from '
     + 'publicly available sources including AFL Tables and Wikipedia.',
     'AFLDB is an independent hobby project, and is not affiliated with the AFL.',
-    'Statistics not collected in a given era are shown as “—”, never as zero.',
+    // ISSUE-395: names every not-recorded glyph in use (Classic "—" = NOT_RECORDED in
+    // src/lib/format.ts; Footy Record and Stats Desk "n/r"; Club Archive "not rec.", all
+    // through StatValue) and keeps NULL (not recorded) distinct from a recorded zero.
+    'Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on '
+    + 'the site design. A zero means the statistic was recorded and the result was zero.',
   ],
   contactEmail: 'admin@afldb.com',
   aboutLinkText: 'About this data →',

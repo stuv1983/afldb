@@ -1,0 +1,2022 @@
+{
+ "at": "2026-12-19T10:54:38.973Z",
+ "base": "http://127.0.0.1:3892",
+ "results": [
+  {
+   "route": "/search",
+   "width": 360,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search players, clubs, venues, seasons…",
+     "livePlaceholderSpanW": 295,
+     "rect": [
+      328,
+      45.2
+     ],
+     "clientWidth": 326,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 300.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 328,
+     "inHeader": false,
+     "scope": null,
+     "sets": {
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": true,
+        "marginPx": 5.4
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -125.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -88.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -57.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": true,
+        "marginPx": 4.4
+       }
+      ],
+      "defaultAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": true,
+        "marginPx": 5.4
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -125.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -88.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -57.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": true,
+        "marginPx": 4.4
+       }
+      ],
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 58.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -77.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -81.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -60.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 75.4
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [],
+   "beacons": 0
+  },
+  {
+   "route": "/search",
+   "width": 390,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search players, clubs, venues, seasons…",
+     "livePlaceholderSpanW": 295,
+     "rect": [
+      276.3,
+      45.2
+     ],
+     "clientWidth": 274,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 248.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 358,
+     "inHeader": false,
+     "scope": null,
+     "sets": {
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -46.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -177.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -141.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -140.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -109.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -47.6
+       }
+      ],
+      "defaultAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -46.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -177.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -141.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -140.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -109.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -47.6
+       }
+      ],
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 6.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -129.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -133.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -112.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 23.4
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [],
+   "beacons": 0
+  },
+  {
+   "route": "/search",
+   "width": 430,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search players, clubs, venues, seasons…",
+     "livePlaceholderSpanW": 295,
+     "rect": [
+      316.3,
+      45.2
+     ],
+     "clientWidth": 314,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 288.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 398,
+     "inHeader": false,
+     "scope": null,
+     "sets": {
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -6.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -137.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -101.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -100.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -69.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -7.6
+       }
+      ],
+      "defaultAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -6.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -137.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -101.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -100.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -69.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -7.6
+       }
+      ],
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 46.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -93.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -72.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 63.4
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [],
+   "beacons": 0
+  },
+  {
+   "route": "/search?scope=aflw",
+   "width": 360,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search AFLW players and clubs…",
+     "livePlaceholderSpanW": 242,
+     "rect": [
+      328,
+      45.2
+     ],
+     "clientWidth": 326,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 300.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 328,
+     "inHeader": false,
+     "scope": "aflw",
+     "sets": {
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 58.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -77.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -81.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -60.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 75.4
+       }
+      ],
+      "defaultAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 58.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -77.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -81.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -60.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 75.4
+       }
+      ],
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": true,
+        "marginPx": 5.4
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -125.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -88.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -57.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": true,
+        "marginPx": 4.4
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [],
+   "beacons": 0
+  },
+  {
+   "route": "/search?scope=aflw",
+   "width": 390,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search AFLW players and clubs…",
+     "livePlaceholderSpanW": 242,
+     "rect": [
+      276.3,
+      45.2
+     ],
+     "clientWidth": 274,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 248.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 358,
+     "inHeader": false,
+     "scope": "aflw",
+     "sets": {
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 6.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -129.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -133.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -112.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 23.4
+       }
+      ],
+      "defaultAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 6.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -129.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -133.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -112.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 23.4
+       }
+      ],
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -46.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -177.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -141.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -140.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -109.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -47.6
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [],
+   "beacons": 0
+  },
+  {
+   "route": "/search?scope=aflw",
+   "width": 430,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search AFLW players and clubs…",
+     "livePlaceholderSpanW": 242,
+     "rect": [
+      316.3,
+      45.2
+     ],
+     "clientWidth": 314,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 288.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 398,
+     "inHeader": false,
+     "scope": "aflw",
+     "sets": {
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 46.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -93.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -72.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 63.4
+       }
+      ],
+      "defaultAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 46.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -93.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -72.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 63.4
+       }
+      ],
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -6.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -137.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -101.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -100.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -69.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -7.6
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [],
+   "beacons": 0
+  },
+  {
+   "route": "/",
+   "width": 360,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search players, clubs, venues, seasons…",
+     "livePlaceholderSpanW": 295,
+     "rect": [
+      328,
+      45.2
+     ],
+     "clientWidth": 326,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 300.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 328,
+     "inHeader": false,
+     "scope": null,
+     "sets": {
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": true,
+        "marginPx": 5.4
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -125.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -88.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -57.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": true,
+        "marginPx": 4.4
+       }
+      ],
+      "defaultAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": true,
+        "marginPx": 5.4
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -125.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -88.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -57.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": true,
+        "marginPx": 4.4
+       }
+      ],
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 58.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -77.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -81.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -60.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 75.4
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [
+    "http://127.0.0.1:3892/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf"
+   ],
+   "beacons": 0
+  },
+  {
+   "route": "/",
+   "width": 390,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search players, clubs, venues, seasons…",
+     "livePlaceholderSpanW": 295,
+     "rect": [
+      276.3,
+      45.2
+     ],
+     "clientWidth": 274,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 248.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 358,
+     "inHeader": false,
+     "scope": null,
+     "sets": {
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -46.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -177.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -141.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -140.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -109.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -47.6
+       }
+      ],
+      "defaultAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -46.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -177.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -141.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -140.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -109.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -47.6
+       }
+      ],
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 6.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -129.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -133.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -112.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 23.4
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [
+    "http://127.0.0.1:3892/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf"
+   ],
+   "beacons": 0
+  },
+  {
+   "route": "/",
+   "width": 430,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search players, clubs, venues, seasons…",
+     "livePlaceholderSpanW": 295,
+     "rect": [
+      316.3,
+      45.2
+     ],
+     "clientWidth": 314,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 288.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 398,
+     "inHeader": false,
+     "scope": null,
+     "sets": {
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -6.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -137.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -101.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -100.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -69.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -7.6
+       }
+      ],
+      "defaultAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -6.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -137.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -101.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -100.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -69.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -7.6
+       }
+      ],
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 46.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -93.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -72.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 63.4
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [
+    "http://127.0.0.1:3892/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf"
+   ],
+   "beacons": 0
+  },
+  {
+   "route": "/aflw",
+   "width": 360,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search AFLW players and clubs…",
+     "livePlaceholderSpanW": 242,
+     "rect": [
+      328,
+      45.2
+     ],
+     "clientWidth": 326,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 300.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 328,
+     "inHeader": false,
+     "scope": "aflw",
+     "sets": {
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 58.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -77.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -81.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -60.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 75.4
+       }
+      ],
+      "defaultAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 58.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -77.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -81.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -60.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 75.4
+       }
+      ],
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": true,
+        "marginPx": 5.4
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -125.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -88.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -57.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": true,
+        "marginPx": 4.4
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [],
+   "beacons": 0
+  },
+  {
+   "route": "/aflw",
+   "width": 390,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search AFLW players and clubs…",
+     "livePlaceholderSpanW": 242,
+     "rect": [
+      276.3,
+      45.2
+     ],
+     "clientWidth": 274,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 248.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 358,
+     "inHeader": false,
+     "scope": "aflw",
+     "sets": {
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 6.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -129.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -133.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -112.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 23.4
+       }
+      ],
+      "defaultAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 6.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -129.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -133.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -112.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 23.4
+       }
+      ],
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -46.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -177.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -141.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -140.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -109.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -47.6
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [],
+   "beacons": 0
+  },
+  {
+   "route": "/aflw",
+   "width": 430,
+   "inputs": [
+    {
+     "index": 0,
+     "name": "q",
+     "type": "search",
+     "role": "combobox",
+     "placeholderAttr": "Search AFLW players and clubs…",
+     "livePlaceholderSpanW": 242,
+     "rect": [
+      316.3,
+      45.2
+     ],
+     "clientWidth": 314,
+     "paddingL": 12.8,
+     "paddingR": 12.8,
+     "borderL": 1,
+     "borderR": 1,
+     "contentWidth": 288.4,
+     "boxSizing": "border-box",
+     "font": {
+      "style": "normal",
+      "weight": "400",
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "letterSpacing": "normal",
+      "textIndent": "0px",
+      "textTransform": "none"
+     },
+     "inputFont": {
+      "size": "16px",
+      "family": "\"IBM Plex Sans\", \"IBM Plex Sans Fallback\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+      "weight": "400"
+     },
+     "formWidth": 398,
+     "inHeader": false,
+     "scope": "aflw",
+     "sets": {
+      "storedAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 46.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -93.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -72.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 63.4
+       }
+      ],
+      "defaultAflw": [
+       {
+        "text": "Search AFLW players and clubs…",
+        "spanW": 242,
+        "canvasW": 242,
+        "fits": true,
+        "marginPx": 46.4
+       },
+       {
+        "text": "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "spanW": 378,
+        "canvasW": 378,
+        "fits": false,
+        "marginPx": -89.6
+       },
+       {
+        "text": "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "spanW": 382,
+        "canvasW": 382,
+        "fits": false,
+        "marginPx": -93.6
+       },
+       {
+        "text": "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "spanW": 361,
+        "canvasW": 361,
+        "fits": false,
+        "marginPx": -72.6
+       },
+       {
+        "text": "Try “Most disposals in AFLW”…",
+        "spanW": 225,
+        "canvasW": 225,
+        "fits": true,
+        "marginPx": 63.4
+       }
+      ],
+      "storedAfl": [
+       {
+        "text": "Search players, clubs, venues, seasons…",
+        "spanW": 295,
+        "canvasW": 295,
+        "fits": false,
+        "marginPx": -6.6
+       },
+       {
+        "text": "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "spanW": 426,
+        "canvasW": 426,
+        "fits": false,
+        "marginPx": -137.6
+       },
+       {
+        "text": "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "spanW": 390,
+        "canvasW": 390,
+        "fits": false,
+        "marginPx": -101.6
+       },
+       {
+        "text": "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "spanW": 389,
+        "canvasW": 389,
+        "fits": false,
+        "marginPx": -100.6
+       },
+       {
+        "text": "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "spanW": 358,
+        "canvasW": 358,
+        "fits": false,
+        "marginPx": -69.6
+       },
+       {
+        "text": "Ask “Who won the Brownlow in 2004?”…",
+        "spanW": 296,
+        "canvasW": 296,
+        "fits": false,
+        "marginPx": -7.6
+       }
+      ]
+     }
+    }
+   ],
+   "aborted": [],
+   "beacons": 0
+  }
+ ]
+}

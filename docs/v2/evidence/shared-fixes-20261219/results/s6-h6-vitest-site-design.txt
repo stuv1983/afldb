@@ -1,0 +1,14 @@
+vitest start 2026-12-19T14:13:14Z .env aside
+
+ RUN  v4.1.10 /mnt/ssd/afldb-shared-fixes-cand-20261219T133334Z/repo
+
+ ✓ tests/site-design.test.ts (488 tests) 4039ms
+     ✓ P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design's bound query; the box chain at 360 leaves at least 4 px  370ms
+
+ Test Files  1 passed (1)
+      Tests  488 passed (488)
+   Start at  01:13:15
+   Duration  6.46s (transform 1.22s, setup 267ms, import 1.48s, tests 4.04s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-shared-fixes-kit-20261219T103938Z/out/s5a/s5a-vitest-cand-focus.json
+vitest end 2026-12-19T14:13:22Z rc=0

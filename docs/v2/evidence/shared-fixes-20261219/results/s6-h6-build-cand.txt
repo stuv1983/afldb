@@ -1,0 +1,44 @@
+=== /mnt/ssd/afldb-shared-fixes-cand-20261219T133334Z start 2026-12-19T13:33:51Z AFLDB_BUILD_WORKERS=4
+HEAD ba5e4aec68f18c1d20c12f634fd1006475f36149
+npm ci start 2026-12-19T13:34:32Z
+npm ci end 2026-12-19T13:34:46Z
+typecheck rc=0
+build start 2026-12-19T13:37:04Z design=db AFLDB_BUILD_WORKERS=4
+build end 2026-12-19T13:41:57Z BUILD_ID aCRE4O0whNsMFvFxP2Sas duration 293s
+build-record: {"label":"cand","stamp":"20261219T133334Z","sha":"ba5e4aec68f18c1d20c12f634fd1006475f36149","buildWorkers":4,"buildId":"aCRE4O0whNsMFvFxP2Sas","design":"db","typecheckRc":0,"buildSeconds":293,"node":"v22.23.2","at":"2026-12-19T13:41:57.243Z"}
+site-design.build.json: {
+route-table lines: 171
+size: 3.7G
+DONE 2026-12-19T13:41:57Z
+
+{
+  "label": "cand",
+  "stamp": "20261219T133334Z",
+  "sha": "ba5e4aec68f18c1d20c12f634fd1006475f36149",
+  "buildWorkers": 4,
+  "buildId": "aCRE4O0whNsMFvFxP2Sas",
+  "design": "db",
+  "typecheckRc": 0,
+  "buildSeconds": 293,
+  "node": "v22.23.2",
+  "at": "2026-12-19T13:41:57.243Z"
+}
+== cand readiness (design classic)
+src/lib/site-design-names.ts vs base: DIFFERENT
+export const SITE_DESIGN_READINESS: Record<SiteDesign, boolean> = {
+  classic: true,
+  'footy-record': true,
+  'stats-desk': true,
+  'club-archive': true,
+};
+readiness block identical to base: yes
+built server chunks carrying the readiness object (all four true):
+  .next/server/app/admin/settings/page.js
+  .next/server/chunks/6479.js
+  count of server files with the all-true object: 2; with any false entry: 0
+site-design.build.json: {
+  "design": "classic",
+  "source": "db",
+  "readAt": "2026-12-19T13:37:05.032Z"
+}
+BUILD_ID: aCRE4O0whNsMFvFxP2Sas  standalone: aCRE4O0whNsMFvFxP2Sas

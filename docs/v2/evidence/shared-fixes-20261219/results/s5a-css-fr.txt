@@ -1,0 +1,7 @@
+== fr css files: 5, bytes 412717
+V-03 selector '.search-form.search-box-form:not(.ds-root .search-form)' (fixed string): 1 file(s)
+V-03 loose (.search-box-form followed by :not(): 1 file(s)
+tray selector ':has(> .ds-sd-tray)' (fixed string): 0 file(s); loose ':has(>.ds-sd-tray)' / spacing variants: 1 file(s)
+  css> .search-form.search-box-form:not(.ds-root .search-form){flex-direction:column}
+  css> .search-form.search-box-form:not(.ds-root .search-form) .btn{width:100%;text-align:center}
+  css> .site-design.ds-root.ds-stats-desk[data-site-design=stats-desk]:not(:has(>.ds-sd-tray)){grid-template-columns:232px minmax(0,1fr);grid-template-areas:"banner banner" "header header" "rail   main" "footer footer"}

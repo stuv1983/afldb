@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { NotFoundAflwLink } from '@/components/NotFoundAflwLink';
+
 /**
  * Rendered with a real HTTP 404, which is what every `notFound()` call on
  * the site produces. It is explicitly `noindex` as well: the status code is
@@ -24,6 +26,8 @@ export default function NotFound() {
       </p>
       <p className="empty-actions">
         <Link className="btn" href="/">Search AFLDB</Link>
+        {/* AFLDB-ISSUE-401: an AFLW home link under /aflw, added after hydration only. */}
+        <NotFoundAflwLink />
       </p>
     </div>
   );

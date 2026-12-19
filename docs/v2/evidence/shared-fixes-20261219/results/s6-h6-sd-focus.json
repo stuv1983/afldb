@@ -1,0 +1,3476 @@
+{
+ "at": "2026-12-19T14:05:20.886Z",
+ "base": "http://127.0.0.1:3890",
+ "aborted": [],
+ "fails": [],
+ "results": [
+  {
+   "width": 390,
+   "theme": "light",
+   "discovery": [
+    {
+     "route": "/players",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "players-index",
+       "scrollWidth": 981,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 51,
+       "links": 6,
+       "scrollLeft": 0
+      }
+     ],
+     "crawled": 74
+    },
+    {
+     "route": "/seasons/1964",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "season-year",
+       "scrollWidth": 588,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 3,
+       "page": "season-year",
+       "scrollWidth": 516,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 4,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 5,
+       "page": "season-year",
+       "scrollWidth": 593,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 6,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 7,
+       "page": "season-year",
+       "scrollWidth": 509,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 8,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 9,
+       "page": "season-year",
+       "scrollWidth": 479,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 10,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 11,
+       "page": "season-year",
+       "scrollWidth": 579,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 12,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 13,
+       "page": "season-year",
+       "scrollWidth": 588,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 14,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 15,
+       "page": "season-year",
+       "scrollWidth": 487,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 16,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 17,
+       "page": "season-year",
+       "scrollWidth": 579,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 18,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 19,
+       "page": "season-year",
+       "scrollWidth": 589,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 20,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 21,
+       "page": "season-year",
+       "scrollWidth": 518,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 22,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 23,
+       "page": "season-year",
+       "scrollWidth": 516,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 24,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 25,
+       "page": "season-year",
+       "scrollWidth": 588,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 26,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 27,
+       "page": "season-year",
+       "scrollWidth": 502,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 28,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 29,
+       "page": "season-year",
+       "scrollWidth": 578,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 30,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 31,
+       "page": "season-year",
+       "scrollWidth": 579,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 32,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 33,
+       "page": "season-year",
+       "scrollWidth": 472,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 34,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 35,
+       "page": "season-year",
+       "scrollWidth": 506,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 36,
+       "page": "season-year",
+       "scrollWidth": 557,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 6,
+       "links": 2,
+       "scrollLeft": 0
+      },
+      {
+       "i": 37,
+       "page": "season-year",
+       "scrollWidth": 527,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 4,
+       "links": 1,
+       "scrollLeft": 0
+      },
+      {
+       "i": 38,
+       "page": "season-year",
+       "scrollWidth": 558,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 4,
+       "links": 1,
+       "scrollLeft": 0
+      },
+      {
+       "i": 39,
+       "page": "season-year",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 40,
+       "page": "season-year",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 11,
+       "links": 10,
+       "scrollLeft": 0
+      },
+      {
+       "i": 41,
+       "page": "season-year",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 11,
+       "links": 0,
+       "scrollLeft": 0
+      }
+     ],
+     "crawled": 105
+    },
+    {
+     "route": "/clubs/fitzroy",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "club-hub",
+       "scrollWidth": 599,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 9,
+       "links": 16,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "club-hub",
+       "scrollWidth": 714,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 7,
+       "links": 18,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "club-hub",
+       "scrollWidth": 863,
+       "clientWidth": 358,
+       "overflow": true,
+       "sticky": 4,
+       "links": 9,
+       "scrollLeft": 0
+      },
+      {
+       "i": 3,
+       "page": "club-hub",
+       "scrollWidth": 783,
+       "clientWidth": 358,
+       "overflow": true,
+       "sticky": 6,
+       "links": 15,
+       "scrollLeft": 0
+      },
+      {
+       "i": 4,
+       "page": "club-hub",
+       "scrollWidth": 365,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 16,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 5,
+       "page": "club-hub",
+       "scrollWidth": 365,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 16,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 6,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 1158,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 7,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 149,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 8,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 18,
+       "links": 17,
+       "scrollLeft": 0
+      },
+      {
+       "i": 9,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 107,
+       "links": 106,
+       "scrollLeft": 0
+      },
+      {
+       "i": 10,
+       "page": "club-hub",
+       "scrollWidth": 371,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 9,
+       "links": 8,
+       "scrollLeft": 0
+      },
+      {
+       "i": 11,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 8,
+       "links": 7,
+       "scrollLeft": 0
+      },
+      {
+       "i": 12,
+       "page": "club-hub",
+       "scrollWidth": 438,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 41,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 13,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 101,
+       "links": 0,
+       "scrollLeft": 0
+      }
+     ],
+     "crawled": 554
+    },
+    {
+     "route": "/seasons",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "seasons-index",
+       "scrollWidth": 489,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 131,
+       "links": 128,
+       "scrollLeft": 0
+      }
+     ]
+    },
+    {
+     "route": "/records",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": []
+    },
+    {
+     "route": "/brownlow",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "brownlow-index",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 51,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "brownlow-index",
+       "scrollWidth": 384,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 114,
+       "links": 226,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "brownlow-index",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 18,
+       "links": 38,
+       "scrollLeft": 0
+      }
+     ]
+    }
+   ],
+   "caseA": {
+    "route": "/clubs/fitzroy",
+    "target": {
+     "t": "Mick Conlan",
+     "p": "Bernie Quinlan",
+     "pTag": "A",
+     "order": 402,
+     "scrollY": 14685
+    },
+    "pre": {
+     "active": "A:Bernie Quinlan:401",
+     "text": "Mick Conlan",
+     "focused": false,
+     "focusVisible": false,
+     "scrollY": 14685,
+     "top": 806.8,
+     "bottom": 824.8,
+     "barTop": 788,
+     "clearance": -36.8,
+     "underBar": true,
+     "hitOwn": false,
+     "outline": "none 3px"
+    },
+    "post": {
+     "active": "A:Mick Conlan:402",
+     "text": "Mick Conlan",
+     "focused": true,
+     "focusVisible": true,
+     "scrollY": 14726,
+     "top": 765.8,
+     "bottom": 783.8,
+     "barTop": 788,
+     "clearance": 4.2,
+     "underBar": false,
+     "hitOwn": true,
+     "outline": "solid 3px"
+    },
+    "later": {
+     "active": "A:Mick Conlan:402",
+     "text": "Mick Conlan",
+     "focused": true,
+     "focusVisible": true,
+     "scrollY": 14726,
+     "top": 765.8,
+     "bottom": 783.8,
+     "barTop": 788,
+     "clearance": 4.2,
+     "underBar": false,
+     "hitOwn": true,
+     "outline": "solid 3px"
+    },
+    "drift": false,
+    "pass": true
+   },
+   "caseB": [
+    {
+     "route": "/players",
+     "region": {
+      "i": 0,
+      "page": "players-index",
+      "scrollWidth": 981,
+      "clientWidth": 356,
+      "overflow": true,
+      "sticky": 51,
+      "links": 6,
+      "scrollLeft": 0
+     },
+     "pair": {
+      "a": "Span↕",
+      "aClass": "sort-control",
+      "inHead": true,
+      "s": "Games↓",
+      "sTag": "A",
+      "sInRegion": true,
+      "order": 11
+     },
+     "pre": {
+      "active": "A:Games↓:12",
+      "text": "Span↕",
+      "focused": false,
+      "focusVisible": false,
+      "scrollLeft": 625,
+      "max": 625,
+      "left": -96.4,
+      "right": -49,
+      "pinRight": 161,
+      "leftMinusPinRight": -257.4,
+      "underPin": true,
+      "innerRight": 373,
+      "hitOwn": false,
+      "outline": "none 3px rgb(75, 86, 80) off 0px",
+      "outlineStyle": "none",
+      "outlineWidth": 3,
+      "sortControl": true,
+      "inHead": true
+     },
+     "post": {
+      "active": "A:Span↕:11",
+      "text": "Span↕",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 357,
+      "max": 625,
+      "left": 171.6,
+      "right": 219,
+      "pinRight": 161,
+      "leftMinusPinRight": 10.6,
+      "underPin": false,
+      "innerRight": 373,
+      "hitOwn": true,
+      "outline": "solid 2px rgb(31, 79, 214) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 2,
+      "sortControl": true,
+      "inHead": true
+     },
+     "later": {
+      "active": "A:Span↕:11",
+      "text": "Span↕",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 357,
+      "max": 625,
+      "left": 171.6,
+      "right": 219,
+      "pinRight": 161,
+      "leftMinusPinRight": 10.6,
+      "underPin": false,
+      "innerRight": 373,
+      "hitOwn": true,
+      "outline": "solid 2px rgb(31, 79, 214) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 2,
+      "sortControl": true,
+      "inHead": true
+     },
+     "drift": false,
+     "revealed": true,
+     "ring": true
+    },
+    {
+     "route": "/clubs/fitzroy",
+     "region": {
+      "i": 0,
+      "page": "club-hub",
+      "scrollWidth": 599,
+      "clientWidth": 356,
+      "overflow": true,
+      "sticky": 9,
+      "links": 16,
+      "scrollLeft": 0
+     },
+     "pair": {
+      "a": "Richmond",
+      "aClass": null,
+      "inHead": false,
+      "s": "Junction Oval",
+      "sTag": "A",
+      "sInRegion": true,
+      "order": 12
+     },
+     "pre": {
+      "active": "A:Junction Oval:13",
+      "text": "Richmond",
+      "focused": false,
+      "focusVisible": false,
+      "scrollLeft": 243,
+      "max": 243,
+      "left": -163.1,
+      "right": -99.1,
+      "pinRight": 69.9,
+      "leftMinusPinRight": -233,
+      "underPin": true,
+      "innerRight": 373,
+      "hitOwn": false,
+      "outline": "none 3px rgb(13, 90, 60) off 0px",
+      "outlineStyle": "none",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "post": {
+      "active": "A:Richmond:12",
+      "text": "Richmond",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 0,
+      "max": 243,
+      "left": 79.9,
+      "right": 143.9,
+      "pinRight": 69.9,
+      "leftMinusPinRight": 10,
+      "underPin": false,
+      "innerRight": 373,
+      "hitOwn": true,
+      "outline": "solid 3px rgb(31, 79, 214) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "later": {
+      "active": "A:Richmond:12",
+      "text": "Richmond",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 0,
+      "max": 243,
+      "left": 79.9,
+      "right": 143.9,
+      "pinRight": 69.9,
+      "leftMinusPinRight": 10,
+      "underPin": false,
+      "innerRight": 373,
+      "hitOwn": true,
+      "outline": "solid 3px rgb(31, 79, 214) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "drift": false,
+     "revealed": true,
+     "ring": true
+    }
+   ],
+   "ringExtra": {
+    "text": "Player↕",
+    "sortControl": true,
+    "focusVisible": true,
+    "outline": "solid 2px rgb(31, 79, 214) off 2px",
+    "outlineStyle": "solid",
+    "outlineWidth": 2,
+    "tabs": 10
+   }
+  },
+  {
+   "width": 390,
+   "theme": "dark",
+   "discovery": [
+    {
+     "route": "/players",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "players-index",
+       "scrollWidth": 981,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 51,
+       "links": 6,
+       "scrollLeft": 0
+      }
+     ],
+     "crawled": 74
+    },
+    {
+     "route": "/seasons/1964",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "season-year",
+       "scrollWidth": 588,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 3,
+       "page": "season-year",
+       "scrollWidth": 516,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 4,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 5,
+       "page": "season-year",
+       "scrollWidth": 593,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 6,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 7,
+       "page": "season-year",
+       "scrollWidth": 509,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 8,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 9,
+       "page": "season-year",
+       "scrollWidth": 479,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 10,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 11,
+       "page": "season-year",
+       "scrollWidth": 579,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 12,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 13,
+       "page": "season-year",
+       "scrollWidth": 588,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 14,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 15,
+       "page": "season-year",
+       "scrollWidth": 487,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 16,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 17,
+       "page": "season-year",
+       "scrollWidth": 579,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 18,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 19,
+       "page": "season-year",
+       "scrollWidth": 589,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 20,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 21,
+       "page": "season-year",
+       "scrollWidth": 518,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 22,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 23,
+       "page": "season-year",
+       "scrollWidth": 516,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 24,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 25,
+       "page": "season-year",
+       "scrollWidth": 588,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 26,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 27,
+       "page": "season-year",
+       "scrollWidth": 502,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 28,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 29,
+       "page": "season-year",
+       "scrollWidth": 578,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 30,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 31,
+       "page": "season-year",
+       "scrollWidth": 579,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 32,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 33,
+       "page": "season-year",
+       "scrollWidth": 472,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 34,
+       "page": "season-year",
+       "scrollWidth": 326,
+       "clientWidth": 326,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 35,
+       "page": "season-year",
+       "scrollWidth": 506,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 36,
+       "page": "season-year",
+       "scrollWidth": 557,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 6,
+       "links": 2,
+       "scrollLeft": 0
+      },
+      {
+       "i": 37,
+       "page": "season-year",
+       "scrollWidth": 527,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 4,
+       "links": 1,
+       "scrollLeft": 0
+      },
+      {
+       "i": 38,
+       "page": "season-year",
+       "scrollWidth": 558,
+       "clientWidth": 326,
+       "overflow": true,
+       "sticky": 4,
+       "links": 1,
+       "scrollLeft": 0
+      },
+      {
+       "i": 39,
+       "page": "season-year",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 40,
+       "page": "season-year",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 11,
+       "links": 10,
+       "scrollLeft": 0
+      },
+      {
+       "i": 41,
+       "page": "season-year",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 11,
+       "links": 0,
+       "scrollLeft": 0
+      }
+     ],
+     "crawled": 105
+    },
+    {
+     "route": "/clubs/fitzroy",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "club-hub",
+       "scrollWidth": 599,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 9,
+       "links": 16,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "club-hub",
+       "scrollWidth": 714,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 7,
+       "links": 18,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "club-hub",
+       "scrollWidth": 863,
+       "clientWidth": 358,
+       "overflow": true,
+       "sticky": 4,
+       "links": 9,
+       "scrollLeft": 0
+      },
+      {
+       "i": 3,
+       "page": "club-hub",
+       "scrollWidth": 783,
+       "clientWidth": 358,
+       "overflow": true,
+       "sticky": 6,
+       "links": 15,
+       "scrollLeft": 0
+      },
+      {
+       "i": 4,
+       "page": "club-hub",
+       "scrollWidth": 365,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 16,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 5,
+       "page": "club-hub",
+       "scrollWidth": 365,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 16,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 6,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 1158,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 7,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 149,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 8,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 18,
+       "links": 17,
+       "scrollLeft": 0
+      },
+      {
+       "i": 9,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 107,
+       "links": 106,
+       "scrollLeft": 0
+      },
+      {
+       "i": 10,
+       "page": "club-hub",
+       "scrollWidth": 371,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 9,
+       "links": 8,
+       "scrollLeft": 0
+      },
+      {
+       "i": 11,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 8,
+       "links": 7,
+       "scrollLeft": 0
+      },
+      {
+       "i": 12,
+       "page": "club-hub",
+       "scrollWidth": 438,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 41,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 13,
+       "page": "club-hub",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 101,
+       "links": 0,
+       "scrollLeft": 0
+      }
+     ],
+     "crawled": 554
+    },
+    {
+     "route": "/seasons",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "seasons-index",
+       "scrollWidth": 489,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 131,
+       "links": 128,
+       "scrollLeft": 0
+      }
+     ]
+    },
+    {
+     "route": "/records",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": []
+    },
+    {
+     "route": "/brownlow",
+     "bar": {
+      "present": true,
+      "display": "flex",
+      "position": "fixed",
+      "top": 788,
+      "bottom": 844,
+      "height": 56,
+      "shown": true
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "brownlow-index",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 51,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "brownlow-index",
+       "scrollWidth": 384,
+       "clientWidth": 356,
+       "overflow": true,
+       "sticky": 114,
+       "links": 226,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "brownlow-index",
+       "scrollWidth": 356,
+       "clientWidth": 356,
+       "overflow": false,
+       "sticky": 18,
+       "links": 38,
+       "scrollLeft": 0
+      }
+     ]
+    }
+   ],
+   "caseA": {
+    "route": "/clubs/fitzroy",
+    "target": {
+     "t": "Mick Conlan",
+     "p": "Bernie Quinlan",
+     "pTag": "A",
+     "order": 402,
+     "scrollY": 14685
+    },
+    "pre": {
+     "active": "A:Bernie Quinlan:401",
+     "text": "Mick Conlan",
+     "focused": false,
+     "focusVisible": false,
+     "scrollY": 14685,
+     "top": 806.8,
+     "bottom": 824.8,
+     "barTop": 788,
+     "clearance": -36.8,
+     "underBar": true,
+     "hitOwn": false,
+     "outline": "none 3px"
+    },
+    "post": {
+     "active": "A:Mick Conlan:402",
+     "text": "Mick Conlan",
+     "focused": true,
+     "focusVisible": true,
+     "scrollY": 14726,
+     "top": 765.8,
+     "bottom": 783.8,
+     "barTop": 788,
+     "clearance": 4.2,
+     "underBar": false,
+     "hitOwn": true,
+     "outline": "solid 3px"
+    },
+    "later": {
+     "active": "A:Mick Conlan:402",
+     "text": "Mick Conlan",
+     "focused": true,
+     "focusVisible": true,
+     "scrollY": 14726,
+     "top": 765.8,
+     "bottom": 783.8,
+     "barTop": 788,
+     "clearance": 4.2,
+     "underBar": false,
+     "hitOwn": true,
+     "outline": "solid 3px"
+    },
+    "drift": false,
+    "pass": true
+   },
+   "caseB": [
+    {
+     "route": "/players",
+     "region": {
+      "i": 0,
+      "page": "players-index",
+      "scrollWidth": 981,
+      "clientWidth": 356,
+      "overflow": true,
+      "sticky": 51,
+      "links": 6,
+      "scrollLeft": 0
+     },
+     "pair": {
+      "a": "Span↕",
+      "aClass": "sort-control",
+      "inHead": true,
+      "s": "Games↓",
+      "sTag": "A",
+      "sInRegion": true,
+      "order": 11
+     },
+     "pre": {
+      "active": "A:Games↓:12",
+      "text": "Span↕",
+      "focused": false,
+      "focusVisible": false,
+      "scrollLeft": 625,
+      "max": 625,
+      "left": -96.4,
+      "right": -49,
+      "pinRight": 161,
+      "leftMinusPinRight": -257.4,
+      "underPin": true,
+      "innerRight": 373,
+      "hitOwn": false,
+      "outline": "none 3px rgb(180, 194, 186) off 0px",
+      "outlineStyle": "none",
+      "outlineWidth": 3,
+      "sortControl": true,
+      "inHead": true
+     },
+     "post": {
+      "active": "A:Span↕:11",
+      "text": "Span↕",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 357,
+      "max": 625,
+      "left": 171.6,
+      "right": 219,
+      "pinRight": 161,
+      "leftMinusPinRight": 10.6,
+      "underPin": false,
+      "innerRight": 373,
+      "hitOwn": true,
+      "outline": "solid 2px rgb(122, 162, 255) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 2,
+      "sortControl": true,
+      "inHead": true
+     },
+     "later": {
+      "active": "A:Span↕:11",
+      "text": "Span↕",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 357,
+      "max": 625,
+      "left": 171.6,
+      "right": 219,
+      "pinRight": 161,
+      "leftMinusPinRight": 10.6,
+      "underPin": false,
+      "innerRight": 373,
+      "hitOwn": true,
+      "outline": "solid 2px rgb(122, 162, 255) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 2,
+      "sortControl": true,
+      "inHead": true
+     },
+     "drift": false,
+     "revealed": true,
+     "ring": true
+    },
+    {
+     "route": "/clubs/fitzroy",
+     "region": {
+      "i": 0,
+      "page": "club-hub",
+      "scrollWidth": 599,
+      "clientWidth": 356,
+      "overflow": true,
+      "sticky": 9,
+      "links": 16,
+      "scrollLeft": 0
+     },
+     "pair": {
+      "a": "Richmond",
+      "aClass": null,
+      "inHead": false,
+      "s": "Junction Oval",
+      "sTag": "A",
+      "sInRegion": true,
+      "order": 12
+     },
+     "pre": {
+      "active": "A:Junction Oval:13",
+      "text": "Richmond",
+      "focused": false,
+      "focusVisible": false,
+      "scrollLeft": 243,
+      "max": 243,
+      "left": -163.1,
+      "right": -99.1,
+      "pinRight": 69.9,
+      "leftMinusPinRight": -233,
+      "underPin": true,
+      "innerRight": 373,
+      "hitOwn": false,
+      "outline": "none 3px rgb(79, 191, 139) off 0px",
+      "outlineStyle": "none",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "post": {
+      "active": "A:Richmond:12",
+      "text": "Richmond",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 0,
+      "max": 243,
+      "left": 79.9,
+      "right": 143.9,
+      "pinRight": 69.9,
+      "leftMinusPinRight": 10,
+      "underPin": false,
+      "innerRight": 373,
+      "hitOwn": true,
+      "outline": "solid 3px rgb(122, 162, 255) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "later": {
+      "active": "A:Richmond:12",
+      "text": "Richmond",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 0,
+      "max": 243,
+      "left": 79.9,
+      "right": 143.9,
+      "pinRight": 69.9,
+      "leftMinusPinRight": 10,
+      "underPin": false,
+      "innerRight": 373,
+      "hitOwn": true,
+      "outline": "solid 3px rgb(122, 162, 255) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "drift": false,
+     "revealed": true,
+     "ring": true
+    }
+   ],
+   "ringExtra": {
+    "text": "Player↕",
+    "sortControl": true,
+    "focusVisible": true,
+    "outline": "solid 2px rgb(122, 162, 255) off 2px",
+    "outlineStyle": "solid",
+    "outlineWidth": 2,
+    "tabs": 10
+   }
+  },
+  {
+   "width": 1440,
+   "theme": "light",
+   "discovery": [
+    {
+     "route": "/players",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "players-index",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 51,
+       "links": 6,
+       "scrollLeft": 0
+      }
+     ]
+    },
+    {
+     "route": "/seasons/1964",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 3,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 4,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 5,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 6,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 7,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 8,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 9,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 10,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 11,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 12,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 13,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 14,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 15,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 16,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 17,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 18,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 19,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 20,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 21,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 22,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 23,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 24,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 25,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 26,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 27,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 28,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 29,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 30,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 31,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 32,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 33,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 34,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 35,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 36,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 6,
+       "links": 2,
+       "scrollLeft": 0
+      },
+      {
+       "i": 37,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 4,
+       "links": 1,
+       "scrollLeft": 0
+      },
+      {
+       "i": 38,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 4,
+       "links": 1,
+       "scrollLeft": 0
+      },
+      {
+       "i": 39,
+       "page": "season-year",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 40,
+       "page": "season-year",
+       "scrollWidth": 422,
+       "clientWidth": 422,
+       "overflow": false,
+       "sticky": 11,
+       "links": 10,
+       "scrollLeft": 0
+      },
+      {
+       "i": 41,
+       "page": "season-year",
+       "scrollWidth": 422,
+       "clientWidth": 422,
+       "overflow": false,
+       "sticky": 11,
+       "links": 0,
+       "scrollLeft": 0
+      }
+     ]
+    },
+    {
+     "route": "/clubs/fitzroy",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 9,
+       "links": 16,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 7,
+       "links": 18,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "club-hub",
+       "scrollWidth": 982,
+       "clientWidth": 868,
+       "overflow": true,
+       "sticky": 4,
+       "links": 9,
+       "scrollLeft": 0
+      },
+      {
+       "i": 3,
+       "page": "club-hub",
+       "scrollWidth": 868,
+       "clientWidth": 868,
+       "overflow": false,
+       "sticky": 6,
+       "links": 15,
+       "scrollLeft": 0
+      },
+      {
+       "i": 4,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 16,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 5,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 16,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 6,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 1158,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 7,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 149,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 8,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 18,
+       "links": 17,
+       "scrollLeft": 0
+      },
+      {
+       "i": 9,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 107,
+       "links": 106,
+       "scrollLeft": 0
+      },
+      {
+       "i": 10,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 9,
+       "links": 8,
+       "scrollLeft": 0
+      },
+      {
+       "i": 11,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 8,
+       "links": 7,
+       "scrollLeft": 0
+      },
+      {
+       "i": 12,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 41,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 13,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 101,
+       "links": 0,
+       "scrollLeft": 0
+      }
+     ],
+     "crawled": 562
+    },
+    {
+     "route": "/seasons",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "seasons-index",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 131,
+       "links": 128,
+       "scrollLeft": 0
+      }
+     ]
+    },
+    {
+     "route": "/records",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": []
+    },
+    {
+     "route": "/brownlow",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "brownlow-index",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 51,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "brownlow-index",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 114,
+       "links": 226,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "brownlow-index",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 18,
+       "links": 38,
+       "scrollLeft": 0
+      }
+     ]
+    }
+   ],
+   "caseA": null,
+   "caseB": [
+    {
+     "route": "/clubs/fitzroy",
+     "region": {
+      "i": 2,
+      "page": "club-hub",
+      "scrollWidth": 982,
+      "clientWidth": 868,
+      "overflow": true,
+      "sticky": 4,
+      "links": 9,
+      "scrollLeft": 0
+     },
+     "pair": {
+      "a": "Carlton",
+      "aClass": null,
+      "inHead": false,
+      "s": "1979",
+      "sTag": "A",
+      "sInRegion": true,
+      "order": 63
+     },
+     "pre": {
+      "active": "A:1979:64",
+      "text": "Carlton",
+      "focused": false,
+      "focusVisible": false,
+      "scrollLeft": 114,
+      "max": 114,
+      "left": 473,
+      "right": 519,
+      "pinRight": 503,
+      "leftMinusPinRight": -30,
+      "underPin": true,
+      "innerRight": 1140,
+      "hitOwn": false,
+      "outline": "none 3px rgb(13, 90, 60) off 0px",
+      "outlineStyle": "none",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "post": {
+      "active": "A:Carlton:63",
+      "text": "Carlton",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 80,
+      "max": 114,
+      "left": 507,
+      "right": 553,
+      "pinRight": 503,
+      "leftMinusPinRight": 4,
+      "underPin": false,
+      "innerRight": 1140,
+      "hitOwn": true,
+      "outline": "solid 3px rgb(31, 79, 214) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "later": {
+      "active": "A:Carlton:63",
+      "text": "Carlton",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 80,
+      "max": 114,
+      "left": 507,
+      "right": 553,
+      "pinRight": 503,
+      "leftMinusPinRight": 4,
+      "underPin": false,
+      "innerRight": 1140,
+      "hitOwn": true,
+      "outline": "solid 3px rgb(31, 79, 214) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "drift": false,
+     "revealed": true,
+     "ring": true
+    }
+   ],
+   "ringExtra": {
+    "text": "Player↕",
+    "sortControl": true,
+    "focusVisible": true,
+    "outline": "solid 2px rgb(31, 79, 214) off 2px",
+    "outlineStyle": "solid",
+    "outlineWidth": 2,
+    "tabs": 24
+   }
+  },
+  {
+   "width": 1440,
+   "theme": "dark",
+   "discovery": [
+    {
+     "route": "/players",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "players-index",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 51,
+       "links": 6,
+       "scrollLeft": 0
+      }
+     ]
+    },
+    {
+     "route": "/seasons/1964",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 3,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 4,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 5,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 6,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 7,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 8,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 9,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 10,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 11,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 12,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 13,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 14,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 15,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 16,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 17,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 18,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 19,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 20,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 21,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 22,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 23,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 24,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 25,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 26,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 27,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 28,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 29,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 30,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 31,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 32,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 33,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 34,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 35,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 14,
+       "links": 6,
+       "scrollLeft": 0
+      },
+      {
+       "i": 36,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 6,
+       "links": 2,
+       "scrollLeft": 0
+      },
+      {
+       "i": 37,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 4,
+       "links": 1,
+       "scrollLeft": 0
+      },
+      {
+       "i": 38,
+       "page": "season-year",
+       "scrollWidth": 836,
+       "clientWidth": 836,
+       "overflow": false,
+       "sticky": 4,
+       "links": 1,
+       "scrollLeft": 0
+      },
+      {
+       "i": 39,
+       "page": "season-year",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 13,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 40,
+       "page": "season-year",
+       "scrollWidth": 422,
+       "clientWidth": 422,
+       "overflow": false,
+       "sticky": 11,
+       "links": 10,
+       "scrollLeft": 0
+      },
+      {
+       "i": 41,
+       "page": "season-year",
+       "scrollWidth": 422,
+       "clientWidth": 422,
+       "overflow": false,
+       "sticky": 11,
+       "links": 0,
+       "scrollLeft": 0
+      }
+     ]
+    },
+    {
+     "route": "/clubs/fitzroy",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 9,
+       "links": 16,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 7,
+       "links": 18,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "club-hub",
+       "scrollWidth": 982,
+       "clientWidth": 868,
+       "overflow": true,
+       "sticky": 4,
+       "links": 9,
+       "scrollLeft": 0
+      },
+      {
+       "i": 3,
+       "page": "club-hub",
+       "scrollWidth": 868,
+       "clientWidth": 868,
+       "overflow": false,
+       "sticky": 6,
+       "links": 15,
+       "scrollLeft": 0
+      },
+      {
+       "i": 4,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 16,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 5,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 16,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 6,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 1158,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 7,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 149,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 8,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 18,
+       "links": 17,
+       "scrollLeft": 0
+      },
+      {
+       "i": 9,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 107,
+       "links": 106,
+       "scrollLeft": 0
+      },
+      {
+       "i": 10,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 9,
+       "links": 8,
+       "scrollLeft": 0
+      },
+      {
+       "i": 11,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 8,
+       "links": 7,
+       "scrollLeft": 0
+      },
+      {
+       "i": 12,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 41,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 13,
+       "page": "club-hub",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 101,
+       "links": 0,
+       "scrollLeft": 0
+      }
+     ],
+     "crawled": 562
+    },
+    {
+     "route": "/seasons",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "seasons-index",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 131,
+       "links": 128,
+       "scrollLeft": 0
+      }
+     ]
+    },
+    {
+     "route": "/records",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": []
+    },
+    {
+     "route": "/brownlow",
+     "bar": {
+      "present": true,
+      "display": "none",
+      "position": "static",
+      "top": 0,
+      "bottom": 0,
+      "height": 0,
+      "shown": false
+     },
+     "regions": [
+      {
+       "i": 0,
+       "page": "brownlow-index",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 51,
+       "links": 0,
+       "scrollLeft": 0
+      },
+      {
+       "i": 1,
+       "page": "brownlow-index",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 114,
+       "links": 226,
+       "scrollLeft": 0
+      },
+      {
+       "i": 2,
+       "page": "brownlow-index",
+       "scrollWidth": 866,
+       "clientWidth": 866,
+       "overflow": false,
+       "sticky": 18,
+       "links": 38,
+       "scrollLeft": 0
+      }
+     ]
+    }
+   ],
+   "caseA": null,
+   "caseB": [
+    {
+     "route": "/clubs/fitzroy",
+     "region": {
+      "i": 2,
+      "page": "club-hub",
+      "scrollWidth": 982,
+      "clientWidth": 868,
+      "overflow": true,
+      "sticky": 4,
+      "links": 9,
+      "scrollLeft": 0
+     },
+     "pair": {
+      "a": "Carlton",
+      "aClass": null,
+      "inHead": false,
+      "s": "1979",
+      "sTag": "A",
+      "sInRegion": true,
+      "order": 63
+     },
+     "pre": {
+      "active": "A:1979:64",
+      "text": "Carlton",
+      "focused": false,
+      "focusVisible": false,
+      "scrollLeft": 114,
+      "max": 114,
+      "left": 473,
+      "right": 519,
+      "pinRight": 503,
+      "leftMinusPinRight": -30,
+      "underPin": true,
+      "innerRight": 1140,
+      "hitOwn": false,
+      "outline": "none 3px rgb(79, 191, 139) off 0px",
+      "outlineStyle": "none",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "post": {
+      "active": "A:Carlton:63",
+      "text": "Carlton",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 80,
+      "max": 114,
+      "left": 507,
+      "right": 553,
+      "pinRight": 503,
+      "leftMinusPinRight": 4,
+      "underPin": false,
+      "innerRight": 1140,
+      "hitOwn": true,
+      "outline": "solid 3px rgb(122, 162, 255) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "later": {
+      "active": "A:Carlton:63",
+      "text": "Carlton",
+      "focused": true,
+      "focusVisible": true,
+      "scrollLeft": 80,
+      "max": 114,
+      "left": 507,
+      "right": 553,
+      "pinRight": 503,
+      "leftMinusPinRight": 4,
+      "underPin": false,
+      "innerRight": 1140,
+      "hitOwn": true,
+      "outline": "solid 3px rgb(122, 162, 255) off 2px",
+      "outlineStyle": "solid",
+      "outlineWidth": 3,
+      "sortControl": false,
+      "inHead": false
+     },
+     "drift": false,
+     "revealed": true,
+     "ring": true
+    }
+   ],
+   "ringExtra": {
+    "text": "Player↕",
+    "sortControl": true,
+    "focusVisible": true,
+    "outline": "solid 2px rgb(122, 162, 255) off 2px",
+    "outlineStyle": "solid",
+    "outlineWidth": 2,
+    "tabs": 24
+   }
+  }
+ ]
+}

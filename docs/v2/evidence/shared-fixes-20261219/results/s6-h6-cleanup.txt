@@ -1,0 +1,16 @@
+H6 cleanup proof, host clock 2026-12-19 14:17-14:2x UTC, taken after the last server stop and the last probe/test run.
+Servers started by H6 (all stopped with s5a-run.sh stop, each reporting "listener after: (none)" except the two four-worker stops, where the listener line was still
+present for the first second of the straggler SIGTERM and gone 3-5 s later, checked below):
+  cand four-worker 3890 (pid 1929228), sd four-worker 3890 (pid 1940386), base 3891 (pid 1946378), cand 3892 (pid 1946451).
+Final checks (ssh, read-only):
+  ss -ltnH 'sport >= :3890 and sport <= :3899' | wc -l            -> 0
+  ss -tanH 'sport >= :3890 and sport <= :3899' | wc -l            -> 0   (no connection in any state)
+  ps -eo pid,etime,stat,cmd | grep -E 'afldb-shared-fixes|probe-h6|fault-server|s5a-run|build-chain|html-compare|s5a-styles|chrom|playwright|vitest|lint-gate'   -> no line
+  ps -u arm -o pid,etime,cmd | grep -E 'node|chrom'               -> one line only: pid 1442780 "node deploy/server-cluster.mjs", elapsed 05:03:44.
+      That is the shared DEV service (older than this session's first command; not started by H6; never touched).
+  /mnt/ssd/afldb-shared-fixes-build.lock                          -> absent
+  base .env                                                       -> present (-rw------- arm, 1472 bytes), restored after the vitest run (".env restored")
+Workspaces removed in pre-flight: cand-20261219T112037Z (BUILD_ID KHatnsarqKSvrRSxT-x7V) and sd-20261219T112037Z (BUILD_ID 8-v1uJ3Aw8ZbJyr5p0y4J), after confirming
+no process had either as its cwd and nothing listened on 3890-3899.
+Workspaces kept: base-20261219T103938Z (BUILD_ID sK-ffgRthi1u2fZbnxEqM), fr-20261219T112037Z and ca-20261219T112037Z (untouched), the new cand-20261219T133334Z
+(aCRE4O0whNsMFvFxP2Sas) and sd-20261219T133334Z (A-G2P2dDX3onQcets8iTb), and the kit dir.

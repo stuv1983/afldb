@@ -1,7 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+
+// AFLDB-ISSUE-399: "Try again" must re-fetch, not just re-render. `retry()`
+// (stable since Next 16.3.0, always supplied by the boundary) is
+// `startTransition(() => { router.refresh(); reset(); })`: one RSC request for
+// the current URL, no server-side revalidation, no timer and no automatic
+// repeat. Each failed attempt re-renders this boundary and fires one
+// PAGE_CRASH beacon.
+//
+// Focus: when a failed retry swaps the boundary's DOM, focus falls to <body>.
+// The click leaves a module-level mark (a timestamp, so a retry that
+// succeeded, which never re-mounts this component, cannot leak into a later,
+// unrelated error); the next effect run moves focus to the heading only when
+// focus was actually lost, and never on a first render.
+let retryClickedAt = 0;
+const FOCUS_MARK_MAX_AGE_MS = 30_000;
 
 /**
  * Public error boundary.
@@ -11,11 +26,15 @@ import { useEffect } from 'react';
  */
 export default function Error({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
+  /** Re-renders without re-fetching; deliberately unused, see `retry`. */
+  reset?: () => void;
 }) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
   useEffect(() => {
     // The digest correlates this page with the server log entry.
     console.error('[render] page failed', error.digest);
@@ -43,14 +62,36 @@ export default function Error({
     }
   }, [error]);
 
+  useEffect(() => {
+    const clickedAt = retryClickedAt;
+    retryClickedAt = 0;
+    if (clickedAt === 0 || Date.now() - clickedAt > FOCUS_MARK_MAX_AGE_MS) return;
+    const active = document.activeElement;
+    // Focus survived (the same button is still focused): leave it alone.
+    if (active && active !== document.body && active !== document.documentElement) return;
+    const heading = headingRef.current;
+    if (!heading) return;
+    heading.tabIndex = -1; // programmatic focus only; never a Tab stop
+    heading.focus();
+  }, [error]);
+
   return (
     <div className="empty">
       {/* An h1: this page's subject IS the message, the same way the 404's
           is. An empty table inside a larger page keeps its section's level. */}
-      <h1>Something went wrong</h1>
+      <h1 ref={headingRef}>Something went wrong</h1>
       <p>This page could not be loaded. The problem has been logged.</p>
       <p className="empty-actions">
-        <button className="btn" type="button" onClick={reset}>Try again</button>{' '}
+        <button
+          className="btn"
+          type="button"
+          onClick={() => {
+            retryClickedAt = Date.now();
+            retry();
+          }}
+        >
+          Try again
+        </button>{' '}
         <Link className="btn btn-secondary" href="/">Search AFLDB</Link>
       </p>
       {error.digest && (

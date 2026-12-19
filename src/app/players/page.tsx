@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { Pagination } from '@/components/Pagination';
+import { PlayersPinFocusReveal } from '@/components/PlayersPinFocusReveal';
 import { SortableHeader } from '@/components/SortableHeader';
 import { TableFilters } from '@/components/TableFilters';
 import { PlayersIndexDesign } from '@/components/site-design/pages/PlayersIndexDesign';
@@ -178,7 +179,9 @@ export default async function PlayersPage({
           </div>
         ) : (
           <>
-            <div className="table-wrap">
+            {/* Renders nothing: keyboard focus on a header link hidden under the pinned first column is scrolled clear (ISSUE-396 F-501). */}
+            <PlayersPinFocusReveal />
+            <div className="table-wrap players-pin">
               <table>
                 <caption>Career totals. Brownlow votes are season totals from 1924.</caption>
                 <thead>

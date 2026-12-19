@@ -221,9 +221,10 @@ export const P6_SPEC: Partial<Record<P6RouteId, P6Spec>> = {
     rows: [{ id: 'pager', find: (root) => findAll(root, (x) => x.tag === 'nav' && hasClass(x, 'pagination')), key: () => 'summary', cols: { text: { ...t('text'), read: wholeText } } }],
   },
   'aflw-seasons': {
+    // ISSUE-403: the Premier cell may read "Not yet decided" (in-progress season, no premier) as well as "No premiership awarded" (complete, none held).
     tables: [{
       id: 'seasons', match: panelIs('Seasons', 8), key: key('seasons', 0),
-      cols: (i) => [t('season', linkText), n('ordinal'), t('played'), t('premier', undefined, ['No premiership awarded']), t('matches'), n('clubs'), n('players'), t('status')][i],
+      cols: (i) => [t('season', linkText), n('ordinal'), t('played'), t('premier', undefined, ['No premiership awarded', 'Not yet decided']), t('matches'), n('clubs'), n('players'), t('status')][i],
     }],
   },
   'aflw-season': {

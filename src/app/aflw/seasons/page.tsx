@@ -6,6 +6,7 @@ import { FilterErrors } from '@/components/FilterErrors';
 import { TableFilters } from '@/components/TableFilters';
 import { AflwSeasonsDesign } from '@/components/site-design/pages/AflwSeasonsDesign';
 import { getAflwClubOptions, listAflwSeasons } from '@/db/queries/aflw';
+import { aflwPremierPlaceholder } from '@/lib/aflw-season-premier';
 import {
   aflwClubPath,
   aflwSeasonPath,
@@ -127,7 +128,7 @@ export default async function AflwSeasonsPage({
                         </Link>
                       ) : (
                         <span className="not-recorded">
-                          {season.hasGrandFinal ? '—' : 'No premiership awarded'}
+                          {aflwPremierPlaceholder(season)}
                         </span>
                       )}
                     </td>

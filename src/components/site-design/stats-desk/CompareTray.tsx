@@ -3,9 +3,10 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useMemo, useRef, useSyncExternalStore } from 'react';
 
-import { compareTrayHref, parseCompareTray } from '@/lib/site-nav-model';
+import { compareTrayHref, inAflw, parseCompareTray } from '@/lib/site-nav-model';
 
 import {
   clearCompare,
@@ -30,8 +31,15 @@ import {
  * "Player #<id>".
  *
  * Right-hand column on desktop; a compact strip below the page on tablet and phone.
+ *
+ * ISSUE-403: not drawn on `/aflw` and `/aflw/*`, where players cannot be added and the tray is irrelevant.
+ * Hiding is presentation only: the subscription, the stored selection and `compare-store` are untouched
+ * (nothing is cleared), so the same selection reappears on the next AFL page. The pathname is read with
+ * `usePathname`, which the server and the first client render both resolve from the request URL, so the
+ * two agree (as the headers' `inAflw` checks already rely on).
  */
 export function CompareTray() {
+  const pathname = usePathname() ?? '/';
   const raw = useSyncExternalStore(subscribeCompare, getCompareSnapshot, getCompareServerSnapshot);
   const ids = useMemo(() => parseCompareTray(raw), [raw]);
   const href = compareTrayHref(ids);
@@ -42,6 +50,8 @@ export function CompareTray() {
     // The button is about to unmount; keep keyboard focus inside the tray.
     titleRef.current?.focus();
   }
+
+  if (inAflw(pathname)) return null;
 
   return (
     <aside
