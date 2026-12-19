@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { FilterErrors } from '@/components/FilterErrors';
 import { TableFilters } from '@/components/TableFilters';
 import type { AflwSeasonsDesignProps } from '@/components/site-design/pages/types-p6';
+import { aflwPremierPlaceholder } from '@/lib/aflw-season-premier';
 import { aflwClubPath, aflwSeasonPath, formatDate, formatNumber } from '@/lib/format';
 
 import { FrP5Section } from './fr-p5-parts';
@@ -31,7 +32,7 @@ const COLUMNS: FrP6Column<Season>[] = [
     ),
   },
   {
-    // The premier is not a statistic: a missing one is Classic's own text (a dash, or "No premiership awarded"), absent and
+    // The premier is not a statistic: a missing one is Classic's own text (a dash, "Not yet decided" or "No premiership awarded"), absent and
     // never marked not recorded (F-S1b-01).
     key: 'premier',
     label: 'Premier',
@@ -39,7 +40,7 @@ const COLUMNS: FrP6Column<Season>[] = [
     render: (s) => (s.premierCode ? (
       <Link href={aflwClubPath(s.premierCode)}>{s.premierName}</Link>
     ) : (
-      <span className="ds-fr-muted">{s.hasGrandFinal ? '—' : 'No premiership awarded'}</span>
+      <span className="ds-fr-muted">{aflwPremierPlaceholder(s)}</span>
     )),
   },
   {

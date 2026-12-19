@@ -178,7 +178,7 @@ export default async function PlayersPage({
           </div>
         ) : (
           <>
-            <div className="table-wrap">
+            <div className="table-wrap players-pin">
               <table>
                 <caption>Career totals. Brownlow votes are season totals from 1924.</caption>
                 <thead>

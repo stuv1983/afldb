@@ -1,5 +1,8 @@
 // tests | P5 parity case runner Classic self tests and helper self tests
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { FIXTURES, expectedHeadings, extractClassic, pageElement, renderRoute } from './harness';
@@ -81,6 +84,29 @@ export function registerP5ClassicSelfTests(): void {
           }
         }
       }
+    });
+
+    it('ISSUE-396: only the Classic /players table wrapper carries the identity pin class, and its CSS is scoped to that class', async () => {
+      const html = await renderRoute(PLAYERS_ROWS, 'classic');
+      expect(html, 'wrapper carries both classes').toMatch(/<div class="table-wrap players-pin">\s*<table>/);
+      expect(html.match(/players-pin/g) ?? [], 'exactly one wrapper').toHaveLength(1);
+
+      const css = readFileSync(resolve(process.cwd(), 'src/styles/globals.css'), 'utf8');
+      const start = css.indexOf('/* ISSUE-396: the /players table keeps');
+      expect(start, 'the ISSUE-396 block exists').toBeGreaterThan(-1);
+      const block = css.slice(start, css.indexOf('\n}\n', css.indexOf('@media (max-width: 1023px)', start)) + 3);
+      // Every selector of the block is scoped by .players-pin, so no other Classic table changes.
+      const selectors = [...block.matchAll(/^\s{2}([^\n{}]+?)\s*\{/gm)].map((m) => m[1]).join(',').replace(/\([^)]*\)/g, (group) => group.replace(/,/g, '|')).split(',').map((x) => x.trim()).filter(Boolean);
+      expect(selectors.length).toBeGreaterThan(3);
+      for (const selector of selectors) expect(selector, selector).toMatch(/^\.players-pin\b/);
+      const pin = /\.players-pin td:first-child\s*\{([^}]*)\}/.exec(block)![1];
+      expect(pin).toMatch(/position:\s*sticky/);
+      expect(pin).toMatch(/left:\s*0/);
+      expect(pin).toMatch(/background:\s*var\(--bg\)/);
+      expect(pin, 'below the site header (z-index 20)').toMatch(/z-index:\s*[12]\b/);
+      expect(pin, 'width capped so it cannot dominate a 360px screen').toMatch(/max-width:\s*(9|10)(\.\d+)?rem/);
+      expect(block, 'hover colour kept opaque').toMatch(/tr:hover td:first-child\s*\{\s*background:\s*var\(--bg-hover\)/);
+      expect(block, 'focus is not hidden under the pin').toMatch(/scroll-margin-inline-start:\s*9\.5rem/);
     });
 
     it('the rate-limited panel is in the rate-limited fixture only', async () => {

@@ -10,6 +10,7 @@ import { scoringColumns, teamSheetColumns } from '@/components/site-design/stats
 import {
   P6Fig, P6Section, P6Strip, P6Table,
 } from '@/components/site-design/stats-desk/pages/sd-p6-parts';
+import { aflwClubLabel, aflwMatchTitle } from '@/lib/aflw-club-label';
 import { aflwClubPath, formatDateLong, formatRound, formatScore } from '@/lib/format';
 
 /**
@@ -34,7 +35,7 @@ export function StatsDeskAflwMatch({
       </div>
 
       <SdHead
-        title={`${match.homeClubName} v ${match.awayClubName}`}
+        title={aflwMatchTitle(match)}
         subline={[
           formatDateLong(match.matchDate) + (match.matchTime ? ` · ${match.matchTime}` : ''),
           formatRound(match.roundType, match.roundNumber, match.roundCode),
@@ -44,7 +45,7 @@ export function StatsDeskAflwMatch({
 
       <P6Strip table="scoreboard" row="summary">
         <P6Fig
-          label={<Link href={aflwClubPath(match.homeTeamCode)}>{match.homeClubName}</Link>}
+          label={<Link href={aflwClubPath(match.homeTeamCode)}>{aflwClubLabel(match.homeClubName, 'home')}</Link>}
           labelCol="homeLabel"
           col="home"
           kind="text"
@@ -52,7 +53,7 @@ export function StatsDeskAflwMatch({
           {formatScore(match.homeGoals, match.homeBehinds, match.homeScore)}
         </P6Fig>
         <P6Fig
-          label={<Link href={aflwClubPath(match.awayTeamCode)}>{match.awayClubName}</Link>}
+          label={<Link href={aflwClubPath(match.awayTeamCode)}>{aflwClubLabel(match.awayClubName, 'away')}</Link>}
           labelCol="awayLabel"
           col="away"
           kind="text"
@@ -74,14 +75,15 @@ export function StatsDeskAflwMatch({
       </SdNotice>
 
       <div className="ds-board">
-        {teams.map((team) => {
+        {teams.map((team, index) => {
           const sheet = players.filter((player) => player.teamCode === team.code);
           const id = `team-sheet-${encodeURIComponent(team.code)}`;
+          const teamName = aflwClubLabel(team.name, index === 0 ? 'home' : 'away');
           return (
-            <P6Section key={team.code} anchor={id} title={`${team.name} — team sheet`} note={`${sheet.length} players`}>
+            <P6Section key={team.code} anchor={id} title={`${teamName} — team sheet`} note={`${sheet.length} players`}>
               <P6Table
                 name={id}
-                ariaLabel={`${team.name} team sheet`}
+                ariaLabel={`${teamName} team sheet`}
                 columns={teamSheetColumns}
                 rows={sheet}
                 rowKey={(player) => encodeURIComponent(player.playerSlug)}
@@ -95,7 +97,7 @@ export function StatsDeskAflwMatch({
             name="scoring-progression"
             ariaLabel="AFLW scoring progression"
             caption={caption}
-            columns={scoringColumns(namesScorers, periodLabels)}
+            columns={scoringColumns(namesScorers, periodLabels, match)}
             rows={scoring}
             rowKey={(_event, index) => String(index + 1)}
             glyphKey={hasBlankScorer}

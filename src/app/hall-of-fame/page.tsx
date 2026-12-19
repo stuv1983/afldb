@@ -19,6 +19,7 @@ import {
   playerPath,
   shouldShowUnmatched,
 } from '@/lib/format';
+import { hallOfFameEmptyCopy } from '@/lib/hall-of-fame-empty';
 import { pageMetadata } from '@/lib/seo';
 import { getEffectiveSiteDesign } from '@/lib/site-design';
 import { hallOfFameFilterFields } from '@/search/list-filters';
@@ -63,6 +64,9 @@ export default async function HallOfFamePage({
     ranges: values,
   });
   const described = describeFilters(fields, values);
+
+  // ISSUE-403: a filter (or URL) that matches nobody says so, in place of two heading-only tables.
+  const empty = inductees.length === 0 ? hallOfFameEmptyCopy(described.length > 0) : null;
 
   const legends = inductees.filter((i) => i.isLegend);
   const linked = inductees.filter(
@@ -241,13 +245,15 @@ export default async function HallOfFamePage({
         </p>
       </div>
 
-      <p className="notice">
-        The Hall of Fame honours the whole game, not only the national competition.{' '}
-        {formatNumber(inductees.length - linked.length)} inductees are coaches,
-        umpires, administrators, media figures or state-league players with no VFL/AFL
-        playing record, so they have no AFLDB player page. They are listed here in full
-        rather than filtered out.
-      </p>
+      {empty === null && (
+        <p className="notice">
+          The Hall of Fame honours the whole game, not only the national competition.{' '}
+          {formatNumber(inductees.length - linked.length)} inductees are coaches,
+          umpires, administrators, media figures or state-league players with no VFL/AFL
+          playing record, so they have no AFLDB player page. They are listed here in full
+          rather than filtered out.
+        </p>
+      )}
 
       <FilterErrors errors={values.errors} />
 
@@ -270,7 +276,19 @@ export default async function HallOfFamePage({
         </div>
       </div>
 
-      <ReorderableSections storageKey="/hall-of-fame" sections={sections} />
+      {empty !== null ? (
+        <div className="empty">
+          <h2>{empty.title}</h2>
+          <p>{empty.hint}</p>
+          {empty.clear && (
+            <p className="empty-actions">
+              <Link href={empty.clear.href}>{empty.clear.label}</Link>
+            </p>
+          )}
+        </div>
+      ) : (
+        <ReorderableSections storageKey="/hall-of-fame" sections={sections} />
+      )}
     </>
   );
 }

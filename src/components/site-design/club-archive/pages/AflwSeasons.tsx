@@ -10,6 +10,7 @@ import { CaPageHead, EmptyState } from '@/components/site-design/club-archive/pa
 import { statCol, textCol } from '@/components/site-design/club-archive/pages/p5-parts';
 import type { AflwSeasonsDesignProps } from '@/components/site-design/pages/types-p6';
 import type { DsColumn } from '@/components/site-design/primitives/table-model';
+import { aflwPremierPlaceholder } from '@/lib/aflw-season-premier';
 import { aflwClubPath, aflwSeasonPath, formatDate, formatNumber } from '@/lib/format';
 
 type SeasonRow = AflwSeasonsDesignProps['seasons'][number];
@@ -26,7 +27,7 @@ const COLUMNS: DsColumn<SeasonRow>[] = [
     s.premierCode ? (
       <Link href={aflwClubPath(s.premierCode)}>{s.premierName}</Link>
     ) : (
-      <span className="ds-ca-absent">{s.hasGrandFinal ? '—' : 'No premiership awarded'}</span>
+      <span className="ds-ca-absent">{aflwPremierPlaceholder(s)}</span>
     )
   )),
   textCol('matches', 'Matches', (s) => (

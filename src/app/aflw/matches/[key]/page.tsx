@@ -21,6 +21,7 @@ import {
   formatRound,
   formatScore,
 } from '@/lib/format';
+import { aflwClubLabel, aflwEventClubLabel, aflwMatchTitle } from '@/lib/aflw-club-label';
 import { aflwKeyFromMetadataParam, aflwKeyFromPageParam } from '@/lib/params';
 import { notFoundMetadata, pageMetadata } from '@/lib/seo';
 import { getEffectiveSiteDesign } from '@/lib/site-design';
@@ -36,10 +37,11 @@ export async function generateMetadata({
   const match = await getAflwMatch(aflwKeyFromMetadataParam(key));
   if (!match) return notFoundMetadata('AFLW match');
   return pageMetadata({
-    title:
-      `${match.homeClubName} v ${match.awayClubName} — ${match.seasonLabel} AFLW Match`,
+    // ISSUE-400: a null club name falls back to "Home team" / "Away team", never "null".
+    title: `${aflwMatchTitle(match)} — ${match.seasonLabel} AFLW Match`,
     description:
-      `AFLW: ${match.homeClubName} ${match.homeScore} v ${match.awayClubName} `
+      `AFLW: ${aflwClubLabel(match.homeClubName, 'home')} ${match.homeScore} v `
+      + `${aflwClubLabel(match.awayClubName, 'away')} `
       + `${match.awayScore} at ${match.venueName}.`,
     path: aflwMatchPath(match.matchKey),
     ogType: 'article',
@@ -66,9 +68,13 @@ export default async function AflwMatchPage({
   ]);
   if (!match) notFound();
 
+  // ISSUE-400: the label (never the raw nullable name) feeds every string and text node below.
+  const homeLabel = aflwClubLabel(match.homeClubName, 'home');
+  const awayLabel = aflwClubLabel(match.awayClubName, 'away');
+  const matchTitle = `${homeLabel} v ${awayLabel}`;
   const teams = [
-    { code: match.homeTeamCode, name: match.homeClubName, score: match.homeScore },
-    { code: match.awayTeamCode, name: match.awayClubName, score: match.awayScore },
+    { code: match.homeTeamCode, name: homeLabel, score: match.homeScore },
+    { code: match.awayTeamCode, name: awayLabel, score: match.awayScore },
   ];
   const periods = [...new Set(scoring.map((event) => event.period))].sort();
   // The source names its scorers only up to 2021; from Season Six it
@@ -90,7 +96,7 @@ export default async function AflwMatchPage({
       breadcrumbs={[
         { label: 'AFLW', href: '/aflw' },
         { label: match.seasonLabel, href: aflwSeasonPath(match.seasonKey) },
-        { label: `${match.homeClubName} v ${match.awayClubName}` },
+        { label: matchTitle },
       ]}
     />
   );
@@ -198,7 +204,14 @@ export default async function AflwMatchPage({
                     </td>
                     <td className="num nowrap">{event.clock}</td>
                     <td className="wide">
-                      <Link href={aflwClubPath(event.teamCode)}>{event.clubName}</Link>
+                      <Link href={aflwClubPath(event.teamCode)}>
+                        {aflwEventClubLabel(
+                          event.clubName,
+                          event.teamCode,
+                          match.homeTeamCode,
+                          match.awayTeamCode,
+                        )}
+                      </Link>
                     </td>
                     <td className="nowrap">{event.eventType}</td>
                     {namesScorers && (
@@ -225,11 +238,11 @@ export default async function AflwMatchPage({
       <Breadcrumbs items={[
         { label: 'AFLW', href: '/aflw' },
         { label: match.seasonLabel, href: aflwSeasonPath(match.seasonKey) },
-        { label: `${match.homeClubName} v ${match.awayClubName}` },
+        { label: matchTitle },
       ]} />
 
       <div className="page-header">
-        <h1>{match.homeClubName} v {match.awayClubName}</h1>
+        <h1>{homeLabel} v {awayLabel}</h1>
         <p className="subtitle">
           {formatDateLong(match.matchDate)}
           {match.matchTime ? ` · ${match.matchTime}` : ''}
@@ -246,7 +259,7 @@ export default async function AflwMatchPage({
             {formatScore(match.homeGoals, match.homeBehinds, match.homeScore)}
           </div>
           <div className="label">
-            <Link href={aflwClubPath(match.homeTeamCode)}>{match.homeClubName}</Link>
+            <Link href={aflwClubPath(match.homeTeamCode)}>{homeLabel}</Link>
           </div>
         </div>
         <div className="stat">
@@ -254,7 +267,7 @@ export default async function AflwMatchPage({
             {formatScore(match.awayGoals, match.awayBehinds, match.awayScore)}
           </div>
           <div className="label">
-            <Link href={aflwClubPath(match.awayTeamCode)}>{match.awayClubName}</Link>
+            <Link href={aflwClubPath(match.awayTeamCode)}>{awayLabel}</Link>
           </div>
         </div>
         <div className="stat">

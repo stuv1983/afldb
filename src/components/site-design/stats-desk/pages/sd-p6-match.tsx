@@ -6,6 +6,7 @@ import { StatValue } from '@/components/site-design/primitives/StatValue';
 import {
   p6n, type P6Column, type P6MatchPlayerRow, type P6ScoringRow,
 } from '@/components/site-design/stats-desk/pages/sd-p6-parts';
+import { aflwEventClubLabel } from '@/lib/aflw-club-label';
 import { aflwClubPath, aflwPlayerPath, formatNumber } from '@/lib/format';
 
 /** Classic's team sheet columns, in its order. Metres gained and fantasy points are text figures (a minus must survive). */
@@ -36,13 +37,22 @@ export const teamSheetColumns: P6Column<P6MatchPlayerRow>[] = [
 export const scoringColumns = (
   namesScorers: boolean,
   periodLabels: readonly string[],
+  sides: { homeTeamCode: string; awayTeamCode: string } = { homeTeamCode: '', awayTeamCode: '' },
 ): P6Column<P6ScoringRow>[] => [
   {
     key: 'quarter', label: 'Qtr', title: 'Quarter', kind: 'text',
     render: (e) => periodLabels[e.period - 1] ?? `Period ${e.period}`,
   },
   { key: 'clock', label: 'Clock', kind: 'text', end: true, render: (e) => e.clock },
-  { key: 'club', label: 'Club', kind: 'text', render: (e) => <Link href={aflwClubPath(e.teamCode)}>{e.clubName}</Link> },
+  {
+    // ISSUE-400: a null club name reads as the side it belongs to (by team code), never an empty link.
+    key: 'club', label: 'Club', kind: 'text',
+    render: (e) => (
+      <Link href={aflwClubPath(e.teamCode)}>
+        {aflwEventClubLabel(e.clubName, e.teamCode, sides.homeTeamCode, sides.awayTeamCode)}
+      </Link>
+    ),
+  },
   { key: 'event', label: 'Score', kind: 'text', render: (e) => e.eventType },
   ...(namesScorers
     ? [{

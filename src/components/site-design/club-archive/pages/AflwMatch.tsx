@@ -4,6 +4,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Scoreboard, ScoringSection, TeamSheets } from '@/components/site-design/club-archive/pages/p6-match-parts';
 import { CaPageHead, Notice } from '@/components/site-design/club-archive/pages/p3-parts';
 import type { AflwMatchDesignProps } from '@/components/site-design/pages/types-p6';
+import { aflwMatchTitle } from '@/lib/aflw-club-label';
 import { formatDateLong, formatRound } from '@/lib/format';
 
 /**
@@ -38,7 +39,7 @@ export function ClubArchiveAflwMatch({
 
       <CaPageHead
         kicker="AFLW · Match record"
-        title={`${match.homeClubName ?? ''} v ${match.awayClubName ?? ''}`}
+        title={aflwMatchTitle(match)}
         lede={lede}
       />
 
@@ -51,7 +52,13 @@ export function ClubArchiveAflwMatch({
 
       <TeamSheets teams={teams} players={players} />
 
-      <ScoringSection scoring={scoring} namesScorers={namesScorers} periodLabels={periodLabels} />
+      <ScoringSection
+        scoring={scoring}
+        namesScorers={namesScorers}
+        periodLabels={periodLabels}
+        homeTeamCode={match.homeTeamCode}
+        awayTeamCode={match.awayTeamCode}
+      />
     </div>
   );
 }

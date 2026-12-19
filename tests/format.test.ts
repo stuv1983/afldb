@@ -27,6 +27,8 @@ import { SEASON_COLUMNS } from '@/components/site-design/stats-desk/pages/sd-col
 import { SdDataTable } from '@/components/site-design/stats-desk/pages/sd-parts';
 import type { ClubIdentityFields } from '@/db/queries/clubs';
 import type { PlayerSeasonRow } from '@/db/queries/players';
+import { aflwClubLabel, aflwEventClubLabel, aflwMatchTitle } from '@/lib/aflw-club-label';
+import { aflwPremierPlaceholder } from '@/lib/aflw-season-premier';
 import { buildClubLineage, hasClubLineage, type LineageClub } from '@/lib/club-lineage';
 import {
   aflDbRoundAside,
@@ -1198,10 +1200,79 @@ describe('compare store (plan I-9, 12.2)', () => {
     expect(listener).toHaveBeenCalledTimes(4);
   });
 
+  it('ISSUE-403: the tray is not drawn on /aflw and /aflw/*, is drawn on AFL pages, and drawing never clears the stored selection', async () => {
+    const store = stubBrowser('[3,4]');
+    async function trayAt(pathname: string): Promise<string> {
+      vi.resetModules();
+      vi.doMock('next/navigation', () => ({ usePathname: () => pathname }));
+      const { CompareTray } = await import('@/components/site-design/stats-desk/CompareTray');
+      const { renderToStaticMarkup: render } = await import('react-dom/server');
+      const { createElement: create } = await import('react');
+      return render(create(CompareTray));
+    }
+    try {
+      for (const aflwPath of ['/aflw', '/aflw/seasons', '/aflw/matches/2017-gf-brl-ade', '/aflw/players/x']) {
+        expect(await trayAt(aflwPath), aflwPath).toBe('');
+      }
+      for (const aflPath of ['/', '/players/12', '/aflwish', '/seasons', '/grid-solver']) {
+        expect(await trayAt(aflPath), aflPath).toContain('data-ds-compare-tray');
+      }
+      // The selection is untouched, so it is still there when the reader returns to an AFL page.
+      expect(store.get(COMPARE_TRAY_STORAGE_KEY)).toBe('[3,4]');
+    } finally {
+      vi.doUnmock('next/navigation');
+      vi.resetModules();
+    }
+  });
+
   it('a stored garbage value is replaced, not merged; the server snapshot never reads storage', () => {
     const store = stubBrowser('not json');
     expect(addToCompare(3)).toEqual([3]);
     expect(store.get(COMPARE_TRAY_STORAGE_KEY)).toBe('[3]');
     expect(getCompareServerSnapshot()).toBeNull();
+  });
+});
+
+describe('aflwClubLabel (ISSUE-400: a missing AFLW club name never prints "null" and never invents a club)', () => {
+  it('returns the trimmed name when there is one', () => {
+    expect(aflwClubLabel('Brisbane', 'home')).toBe('Brisbane');
+    expect(aflwClubLabel('  Kuwarna  ', 'away')).toBe('Kuwarna');
+  });
+
+  it('names only the side when the name is null, undefined, empty or blank', () => {
+    for (const missing of [null, undefined, '', '   ', '\t\n']) {
+      expect(aflwClubLabel(missing, 'home')).toBe('Home team');
+      expect(aflwClubLabel(missing, 'away')).toBe('Away team');
+    }
+  });
+
+  it('builds a match title from each side, and never emits the words null or undefined', () => {
+    expect(aflwMatchTitle({ homeClubName: null, awayClubName: 'Brisbane' })).toBe('Home team v Brisbane');
+    expect(aflwMatchTitle({ homeClubName: 'Essendon', awayClubName: undefined })).toBe('Essendon v Away team');
+    expect(aflwMatchTitle({ homeClubName: null, awayClubName: null })).toBe('Home team v Away team');
+    expect(aflwMatchTitle({ homeClubName: null, awayClubName: null })).not.toMatch(/null|undefined/);
+  });
+
+  it('labels a scoring event by its own name, else by the side its team CODE belongs to, else generically', () => {
+    expect(aflwEventClubLabel('Brisbane', 'brl', 'brl', 'ade')).toBe('Brisbane');
+    expect(aflwEventClubLabel(null, 'brl', 'brl', 'ade')).toBe('Home team');
+    expect(aflwEventClubLabel(' ', 'ade', 'brl', 'ade')).toBe('Away team');
+    expect(aflwEventClubLabel(null, 'zzz', 'brl', 'ade')).toBe('Club');
+  });
+});
+
+describe('aflwPremierPlaceholder (ISSUE-403: an unfinished season is not "No premiership awarded")', () => {
+  it('keys on the season status, never the calendar', () => {
+    expect(aflwPremierPlaceholder({ hasGrandFinal: false, status: 'in_progress' })).toBe('Not yet decided');
+    // A scheduled Grand Final that has no premier yet is also undecided, not an unresolved dash.
+    expect(aflwPremierPlaceholder({ hasGrandFinal: true, status: 'in_progress' })).toBe('Not yet decided');
+  });
+
+  it('keeps "No premiership awarded" for a complete season that held no Grand Final (e.g. 2020)', () => {
+    expect(aflwPremierPlaceholder({ hasGrandFinal: false, status: 'complete' })).toBe('No premiership awarded');
+  });
+
+  it('keeps the dash for a complete season whose Grand Final left no resolved premier', () => {
+    expect(aflwPremierPlaceholder({ hasGrandFinal: true, status: 'complete' })).toBe('—');
   });
 });

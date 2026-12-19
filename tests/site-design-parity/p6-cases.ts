@@ -108,6 +108,34 @@ export function registerP6ClassicSelfTests(): void {
       });
     }
 
+    it('ISSUE-400: null club names never print "null" or "undefined" and leave no empty club link, in Classic and all three designs', async () => {
+      const fixture = FIXTURES.find((f) => f.route === 'aflw-match' && f.key === 'null-club-names')!;
+      for (const design of ['classic', 'footy-record', 'stats-desk', 'club-archive'] as const) {
+        const html = await renderRoute(fixture, design);
+        const text = visibleText(parseHtml(html));
+        const body = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '');
+        expect(text, `${design} visible text`).not.toMatch(/\b(null|undefined)\b/i);
+        expect(body, `${design} aria-label/title/alt`).not.toMatch(/(?:aria-label|title|alt)="[^"]*\b(null|undefined)\b[^"]*"/i);
+        expect(body, `${design} has no empty club link`).not.toMatch(/<a [^>]*href="\/aflw\/clubs\/[^"]*"[^>]*>\s*<\/a>/);
+        expect(text, `${design} masthead`).toContain(squash('Home team v Away team'));
+        expect(text, `${design} home sheet`).toContain(squash('Home team — team sheet'));
+        expect(text, `${design} away sheet`).toContain(squash('Away team — team sheet'));
+      }
+    });
+
+    it('ISSUE-400: the Classic match metadata and breadcrumb fall back to the side labels, never "null"', async () => {
+      const fixture = FIXTURES.find((f) => f.route === 'aflw-match' && f.key === 'null-club-names')!;
+      fixture.apply();
+      const { generateMetadata } = await import('@/app/aflw/matches/[key]/page');
+      const metadata = await generateMetadata({ params: Promise.resolve({ key: '2017-gf-brl-ade' }) });
+      for (const field of [metadata.title, metadata.description]) {
+        expect(String(field)).not.toMatch(/\b(null|undefined)\b/i);
+      }
+      expect(String(metadata.title)).toContain('Home team v Away team');
+      expect(String(metadata.description)).toContain('AFLW: Home team');
+      expect(String(metadata.description)).toContain('v Away team');
+    });
+
     it('mutations of Classic\'s own extraction are caught by the same comparisons', async () => {
       const fixture = FIXTURES.find((f) => f.route === 'aflw-match' && f.key === '2017-gf')!;
       const html = await renderRoute(fixture, 'classic');

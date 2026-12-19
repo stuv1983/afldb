@@ -54,6 +54,28 @@ export function registerP4ClassicSelfTests(): void {
         if (p4.noAflDbRound) expectNoAflDbRound(html);
       });
     }
+
+    it('ISSUE-403: a Hall of Fame filter that matches nobody shows one explicit message and a clear-filters link, in Classic and all three designs, with truthful counts', async () => {
+      const fixture = FIXTURES.find((f) => f.route === 'hall-of-fame' && f.key === 'filtered-empty')!;
+      for (const design of ['classic', 'footy-record', 'stats-desk', 'club-archive'] as const) {
+        const html = await renderRoute(fixture, design);
+        expect(html, `${design} message`).toContain('No inductees match these filters');
+        expect(html, `${design} clear link`).toMatch(/<a [^>]*href="\/hall-of-fame"[^>]*>Clear all filters<\/a>/);
+        expect(html, `${design} no heading-only Legends table`).not.toContain('Elevated to Legend status');
+        expect(html, `${design} no All inductees table`).not.toMatch(/>All inductees</);
+        expect(html, `${design} truthful count line`).toMatch(/0\s*(<!-- -->)?\s*inductees, of whom/);
+        // The "N inductees are coaches" sentence is not printed against an empty register.
+        expect(html, `${design} no stale notice`).not.toContain('are coaches, umpires');
+      }
+    });
+
+    it('ISSUE-403: with no filter applied an empty register offers no clear-filters link', async () => {
+      const fixture = FIXTURES.find((f) => f.route === 'hall-of-fame' && f.key === 'filtered-empty')!;
+      const unfiltered: Fixture = { ...fixture, props: () => ({ searchParams: Promise.resolve({}) }) };
+      const html = await renderRoute(unfiltered, 'classic');
+      expect(html).toContain('No inductees are listed');
+      expect(html).not.toContain('Clear all filters');
+    });
   });
 }
 

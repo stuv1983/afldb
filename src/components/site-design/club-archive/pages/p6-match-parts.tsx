@@ -8,6 +8,7 @@ import { Disclosure } from '@/components/site-design/club-archive/pages/p3-parts
 import { formattedStatCol, statCol, textCol } from '@/components/site-design/club-archive/pages/p5-parts';
 import type { AflwMatchDesignProps, AflwMatchSearchDesignProps } from '@/components/site-design/pages/types-p6';
 import type { DsColumn } from '@/components/site-design/primitives/table-model';
+import { aflwClubLabel, aflwEventClubLabel } from '@/lib/aflw-club-label';
 import {
   aflwClubPath,
   aflwMatchPath,
@@ -58,14 +59,14 @@ export function Scoreboard({ match }: { match: AflwMatchDesignProps['match'] }) 
   return (
     <P6Strip id="scoreboard" label="Result" className="ds-p6-scoreboard">
       <P6Fact
-        label={<Link href={aflwClubPath(match.homeTeamCode)}>{match.homeClubName}</Link>}
+        label={<Link href={aflwClubPath(match.homeTeamCode)}>{aflwClubLabel(match.homeClubName, 'home')}</Link>}
         labelCol="homeLabel"
         col="home"
       >
         {formatScore(match.homeGoals, match.homeBehinds, match.homeScore)}
       </P6Fact>
       <P6Fact
-        label={<Link href={aflwClubPath(match.awayTeamCode)}>{match.awayClubName}</Link>}
+        label={<Link href={aflwClubPath(match.awayTeamCode)}>{aflwClubLabel(match.awayClubName, 'away')}</Link>}
         labelCol="awayLabel"
         col="away"
       >
@@ -104,14 +105,15 @@ const SHEET_COLUMNS: DsColumn<SheetRow>[] = [
 export function TeamSheets({ teams, players }: Pick<AflwMatchDesignProps, 'teams' | 'players'>) {
   return (
     <>
-      {teams.map((team) => {
+      {teams.map((team, index) => {
         const rows = players.filter((player) => player.teamCode === team.code);
         const id = `team-sheet-${team.code}`;
+        const teamName = aflwClubLabel(team.name, index === 0 ? 'home' : 'away');
         return (
-          <CaSection key={id} id={id} title={`${team.name} — team sheet`} note={`${rows.length} players`}>
+          <CaSection key={id} id={id} title={`${teamName} — team sheet`} note={`${rows.length} players`}>
             <P6Table
               id={id}
-              ariaLabel={`${team.name} team sheet`}
+              ariaLabel={`${teamName} team sheet`}
               columns={SHEET_COLUMNS}
               rows={rows}
               rowKey={(p) => routeKey(p.playerSlug)}
@@ -132,11 +134,18 @@ export function ScoringSection({
   scoring,
   namesScorers,
   periodLabels,
-}: Pick<AflwMatchDesignProps, 'scoring' | 'namesScorers' | 'periodLabels'>) {
+  homeTeamCode,
+  awayTeamCode,
+}: Pick<AflwMatchDesignProps, 'scoring' | 'namesScorers' | 'periodLabels'> & {
+  homeTeamCode: string;
+  awayTeamCode: string;
+}) {
   const columns: DsColumn<EventRow>[] = [
     textCol('quarter', 'Quarter', (e) => periodLabels[e.period - 1] ?? `Period ${e.period}`, { rowHeader: true }),
     textCol('clock', 'Clock', (e) => e.clock, { align: 'end' }),
-    textCol('club', 'Club', (e) => <Link href={aflwClubPath(e.teamCode)}>{e.clubName}</Link>),
+    textCol('club', 'Club', (e) => (
+      <Link href={aflwClubPath(e.teamCode)}>{aflwEventClubLabel(e.clubName, e.teamCode, homeTeamCode, awayTeamCode)}</Link>
+    )),
     textCol('event', 'Score', (e) => e.eventType),
     ...(namesScorers
       ? [formattedStatCol('scorer', 'Scorer', (e: EventRow) => (e.playerName === '' ? null : e.playerName), (value) => String(value), { align: 'start' })]

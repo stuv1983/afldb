@@ -515,6 +515,38 @@ td.num, th.num { text-align: right; font-family: var(--font-mono); }
 td.wide { white-space: normal; min-width: 12rem; }
 .not-recorded { color: var(--text-faint); }
 
+/* ISSUE-396: the /players table keeps the player's name in view while the other columns scroll sideways.
+   Scoped by `.players-pin` on that table's wrapper ONLY, so no other Classic table changes. The table is
+   wider than the screen below roughly 1000px (O-5 saw the name lost at 390 and 834), so the pin applies from
+   1023px down; above that the table fits and nothing sticks.
+   - First cell of every row and of the head: `position: sticky; left: 0`, opaque (the page colour, and the
+     hover colour on a hovered row), width capped at 9rem and wrapping so it never dominates a 360px screen.
+     z-index 1 keeps it far below the site header (20) and the expanded-table overlay (80).
+   - `border-collapse: separate` here: in the collapsed model a cell's borders are drawn by the table, so the
+     row rules would not travel with a pinned cell and the pin would show gaps in them.
+   - A hairline on the pin's right edge is the cue that columns scroll under it.
+   - Focus is never hidden under the pin: a link in any other column that is scrolled into view keeps
+     `scroll-margin-inline-start` equal to the pin plus a little air. (The container's `scroll-padding` is not
+     used: it would also treat the pinned column's own links as obscured and re-scroll on every Tab.) */
+@media (max-width: 1023px) {
+  .players-pin table { border-collapse: separate; border-spacing: 0; }
+  .players-pin th:first-child,
+  .players-pin td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 9rem;
+    min-width: 9rem;
+    max-width: 9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    background: var(--bg);
+    box-shadow: inset -1px 0 0 var(--border-strong);
+  }
+  .players-pin tbody tr:hover td:first-child { background: var(--bg-hover); }
+  .players-pin :is(th, td):not(:first-child) :is(a, button) { scroll-margin-inline-start: 9.5rem; }
+}
+
 /* Admin audit viewer (AFLDB-ISSUE-157). The ledgers hold emails, JSON
    payloads and before/after values with no natural break point; `normal`
    white space alone cannot wrap those, so a long value used to widen the
@@ -909,6 +941,15 @@ label {
   letter-spacing: 0.04em;
 }
 
+/* ISSUE-403 (Grid Solver): the label text sits above its control with a gap. A number input has an
+   explicit narrow width, so inside a plain `label` it flowed onto the text's own line and touched it
+   ("Games50"); every site design inherits this (Footy Record uppercases the label text on top of it). */
+.grid-solver-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
 .btn {
   display: inline-block;
   font: inherit;
@@ -1037,6 +1078,8 @@ label {
   min-width: 0;
   font-size: 1rem;
   padding: 0.65rem 0.8rem;
+  /* A placeholder that cannot fit even on its own (SearchBox always keeps its first string) ends in an ellipsis, not a clip. */
+  text-overflow: ellipsis;
 }
 
 /* Pagination --------------------------------------------------------- */
@@ -1875,6 +1918,15 @@ details.admin-section > summary h2 {
   .masthead .span { display: none; }
   .search-form { flex-direction: column; }
   .search-form .btn { width: 100%; text-align: center; }
+}
+
+/* ISSUE-396: Classic's SearchBox stacks (button under the field, as above at 380px) up to 430px, so the field takes the whole
+   row on a phone (content 300px at 390 against 248px beside the button). Only SearchBox's own form (`.search-box-form`; the
+   admin and beta `.search-form`s keep their layout) and never inside a site design: the designs size their own search forms
+   (their `.ds-root` wrapper encloses every public page) and must render exactly as before from 381 to 430px. */
+@media (max-width: 430px) {
+  .search-form.search-box-form:not(.ds-root .search-form) { flex-direction: column; }
+  .search-form.search-box-form:not(.ds-root .search-form) .btn { width: 100%; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

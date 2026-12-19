@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
 import type { SearchAnimationType } from '@/lib/site-settings';
 import {
@@ -18,6 +18,59 @@ type Suggestion = {
   title: string;
   subtitle: string | null;
 };
+
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+/** Whether the reader asks for reduced motion. Always false off the browser (server render, first hydration pass). */
+export function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+/** Subscribes to the preference changing while the page is open (the reader flips the OS setting). */
+export function subscribeReducedMotion(onChange: () => void): () => void {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return () => undefined;
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+export type PlaceholderMotion = 'static-first' | 'static-current' | 'typewriter' | 'swap';
+
+/**
+ * How the placeholder behaves (ISSUE-403, WCAG 2.2.2 / 2.3.3). Under reduced motion the FIRST placeholder is shown still:
+ * no typewriter and no timed swap of one string for the next. Otherwise a focused or filled field holds the string it
+ * is on, and the configured animation runs.
+ */
+export function placeholderMotion(input: {
+  reducedMotion: boolean;
+  count: number;
+  animation: SearchAnimationType;
+  paused: boolean;
+}): PlaceholderMotion {
+  if (input.reducedMotion || input.count <= 1) return 'static-first';
+  if (input.paused) return 'static-current';
+  return input.animation === 'typewriter' ? 'typewriter' : 'swap';
+}
+
+/**
+ * The placeholders worth cycling through for a field `contentWidth` px wide (ISSUE-396). `widths[i]` is the measured width of
+ * `candidates[i]`. The first candidate is always kept (it is the server-rendered string, and the one the reader sees under
+ * reduced motion); a later one is kept only if it fits. Order is preserved. Pure, so it is unit-testable without a browser.
+ */
+export function fittingPlaceholders(candidates: string[], widths: number[], contentWidth: number): string[] {
+  return candidates.filter((_, index) => index === 0 || widths[index] <= contentWidth);
+}
+
+/** A canvas font string from a computed style: the `font` shorthand where the browser resolves it, else its longhands. */
+function canvasFont(style: CSSStyleDeclaration): string {
+  return style.font || [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+}
+
+function sameStrings(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((value, index) => value === b[index]);
+}
 
 /**
  * Global search with keyboard-accessible autocomplete and dynamic animated placeholders (see changeLog.md).
@@ -53,29 +106,90 @@ export function SearchBox({
   const [isFocused, setIsFocused] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Dynamic placeholder animation
-  const candidateList = (placeholders && placeholders.length > 0)
-    ? placeholders
-    : [placeholder || (scope === 'aflw' ? 'Search AFLW players and clubs…' : 'Search players, clubs, venues, seasons…')];
+  const candidateList = useMemo(
+    () => (placeholders && placeholders.length > 0)
+      ? placeholders
+      : [placeholder || (scope === 'aflw' ? 'Search AFLW players and clubs…' : 'Search players, clubs, venues, seasons…')],
+    [placeholders, placeholder, scope],
+  );
+
+  // The candidates that fit the field, once measured in the browser (ISSUE-396). Until then (the server render and the
+  // first client render) the cycle is the whole candidate list and the first string is shown, exactly as before.
+  const [fit, setFit] = useState<{ source: string[]; list: string[] } | null>(null);
+  const cycleList = fit && fit.source === candidateList ? fit.list : candidateList;
 
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const [displayedPlaceholder, setDisplayedPlaceholder] = useState(candidateList[0] || '');
+  // The server snapshot is false, so the server HTML and the first client render are the same (the full first string);
+  // the real preference is read once hydration is done and followed if it changes.
+  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false);
+
+  // Drop the placeholders that do not fit the field, measured with the placeholder's own computed font (a design may size
+  // its `::placeholder` below the field's font-size) against the input's content width, after web fonts load and again
+  // whenever the field is resized. The first string always stays. Generic by design: where every string already fits (the
+  // common case in the three site designs, which size their placeholders to fit) the list is unchanged.
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input || candidateList.length <= 1 || typeof document === 'undefined') return;
+    let cancelled = false;
+
+    function measure() {
+      if (cancelled || !input) return;
+      const field = getComputedStyle(input);
+      const context = document.createElement('canvas').getContext('2d');
+      const contentWidth = input.clientWidth - parseFloat(field.paddingLeft) - parseFloat(field.paddingRight);
+      if (!context || !(contentWidth > 0)) return; // no canvas, or the field is not laid out (hidden): keep the current list
+      const placeholderStyle = getComputedStyle(input, '::placeholder');
+      context.font = canvasFont(placeholderStyle) || canvasFont(field);
+      const spacing = parseFloat(placeholderStyle.letterSpacing) || 0; // 'normal' parses to NaN
+      const widths = candidateList.map((text) => context.measureText(text).width + spacing * Array.from(text).length);
+      const list = fittingPlaceholders(candidateList, widths, contentWidth);
+      setFit((previous) => (
+        previous && previous.source === candidateList && sameStrings(previous.list, list)
+          ? previous
+          : { source: candidateList, list }
+      ));
+    }
+
+    let observer: ResizeObserver | null = null;
+    void (document.fonts?.ready ?? Promise.resolve()).then(() => {
+      if (cancelled) return;
+      measure();
+      if (typeof ResizeObserver === 'function') {
+        observer = new ResizeObserver(measure);
+        observer.observe(input);
+      }
+    });
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+    };
+  }, [candidateList]);
 
   useEffect(() => {
-    if (candidateList.length <= 1) {
-      setDisplayedPlaceholder(candidateList[0] || '');
+    const motion = placeholderMotion({
+      reducedMotion,
+      count: cycleList.length,
+      animation,
+      paused: isFocused || query.length > 0,
+    });
+
+    if (motion === 'static-first') {
+      setDisplayedPlaceholder(cycleList[0] || '');
       return;
     }
 
-    if (isFocused || query.length > 0) {
-      setDisplayedPlaceholder(candidateList[placeholderIndex % candidateList.length] || '');
+    if (motion === 'static-current') {
+      setDisplayedPlaceholder(cycleList[placeholderIndex % cycleList.length] || '');
       return;
     }
 
-    const currentTarget = candidateList[placeholderIndex % candidateList.length] || '';
+    const currentTarget = cycleList[placeholderIndex % cycleList.length] || '';
 
-    if (animation === 'typewriter') {
+    if (motion === 'typewriter') {
       let charIdx = 0;
       let isDeleting = false;
       let timeoutId: NodeJS.Timeout;
@@ -95,7 +209,7 @@ export function SearchBox({
           setDisplayedPlaceholder(currentTarget.slice(0, charIdx));
           if (charIdx <= 0) {
             isDeleting = false;
-            setPlaceholderIndex((prev) => (prev + 1) % candidateList.length);
+            setPlaceholderIndex((prev) => (prev + 1) % cycleList.length);
           } else {
             timeoutId = setTimeout(step, 25);
           }
@@ -107,11 +221,11 @@ export function SearchBox({
     } else {
       setDisplayedPlaceholder(currentTarget);
       const timer = setTimeout(() => {
-        setPlaceholderIndex((prev) => (prev + 1) % candidateList.length);
+        setPlaceholderIndex((prev) => (prev + 1) % cycleList.length);
       }, Math.max(1200, intervalSeconds * 1000));
       return () => clearTimeout(timer);
     }
-  }, [candidateList, placeholderIndex, intervalSeconds, animation, isFocused, query]);
+  }, [cycleList, placeholderIndex, intervalSeconds, animation, isFocused, query, reducedMotion]);
 
   useEffect(() => {
     const term = query.trim();
@@ -174,12 +288,13 @@ export function SearchBox({
 
   return (
     <div ref={boxRef} style={{ position: 'relative' }}>
-      <form className="search-form" action="/search" role="search">
+      <form className="search-form search-box-form" action="/search" role="search">
         <label htmlFor={`${listId}-input`} className="visually-hidden">
           {scope === 'aflw' ? 'Search AFLW' : 'Search AFL history'}
         </label>
         {scope && <input type="hidden" name="scope" value={scope} />}
         <input
+          ref={inputRef}
           id={`${listId}-input`}
           name="q"
           type="search"
