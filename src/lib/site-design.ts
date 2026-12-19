@@ -151,8 +151,9 @@ export const getSiteDesignState = cache(async (): Promise<SiteDesignState> => {
     return { built, effective: parsed.design, draftMode: true, preview: parsed.design };
   } catch (error) {
     // Next's control-flow errors (redirect, notFound, dynamic bailouts) must
-    // never be swallowed; anything else falls back to the live design because
-    // the root layout has no global-error.tsx to catch it.
+    // never be swallowed; anything else falls back to the live design so a
+    // settings failure does not take every page down to the bare
+    // global-error.tsx frame (AFLDB-ISSUE-399), which has no site chrome.
     unstable_rethrow(error);
     return live;
   }
