@@ -337,3 +337,24 @@ errors in 72 loads, 403-1/2/4 frames, footer text x4; closure (return 14): no ME
    source (convention); Hudson 1977 small genuine gap.
 5. Untracked evidence to commit with the next commit: results/s5a-*, results/s5b-h4-*, results/s5b-h5-*, tools/s5b-*.cjs,
    tools/probe-h5-*.cjs, APPROVED-DIFFS.md (modified), ISSUE-404-EXTERNAL-CHECKS.md.
+
+**Checkpoint 4 (20 Dec 2026, orchestrator 3).** Returns 16-20 in `.phaneslight/returns/shared-fixes-20261219/` (ledger `LEDGER.md`).
+Done: delta review of `d3220d80` PASS (16; D-001..D-003 LOW). FR/CA not rebuilt (design path behaviourally equivalent, unit-pinned;
+Stats Desk live stand-in). H6 (17) at `ba5e4aec`: Classic `aCRE4O0whNsMFvFxP2Sas` + Stats Desk `A-G2P2dDX3onQcets8iTb` built,
+site-design-check x2 PASS, /players pin probe 0 fail (422 keys, 60 clicks), SD hook probe 0 fail, Classic equality only approved rows
+(island adds a script pair only), styles 112/112, Linux site-design.test 488/488 (C-009 closed), lint 338/43, telemetry 2294/73 unchanged.
+Closure (19) at the final head: no MED+, api-diff 26/0/2 reconciled (C-07). Evidence commit `bca085cd`; **PR #81 merged head-guarded:
+origin/main `9393220a`**. Records DRAFT (18) uncommitted in the worktree with `{{PLACEHOLDERS}}` (issues.md, IssuesIndex.md,
+CHANGELOG.md, evidence README). New issue to add in records: ISSUE-406 (sticky header / fixed Classic mobile tab bar can cover keyboard
+focus; F-509 + H6-2; pre-existing).
+**Next:** H7 (row 20) = the ONE DEV deploy of `9393220a` (slugs john-yeates-7765 / simon-tregenza-11894). If H7 is not persisted, check
+DEV state read-only first (`current`, `previous`, BUILD_ID per worker) and NEVER start a second execute. Then: fill placeholders,
+add ISSUE-406, run README + SHA256SUMS, records commit -> records PR -> head-guarded merge; cleanup (host cand/sd/fr/ca/base/kit/dev
+workspaces after evidence copy and process check; archive PNGs with hashes or keep them); final report.
+
+**Checkpoint 5 = RUN COMPLETE (20 Dec 2026, orchestrator 3).** H7 (return 20): ONE sync-dev execute, exit 0: DEV `current`
+`9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv` (BUILD_ID `zOcOl6HUXK-JwUDVaeBuv`), `previous` `c0696402165f-6JMvTHwB5DFXw-6e6Zp4c`; verified
+backup copy `/home/arm/backups/afldb-shared-fixes-dev-20261219T1428Z`; all A-6 confirmations PASS; telemetry 2294/73 +0/+0; admin 21
+disabled, 0 active; stored selection "classic". Records completed (395/396/399/400/401/403 RESOLVED; 404 assessed, open; 405-F done;
+new ISSUE-406), run README + SHA256SUMS; cleanup done (`results/s8-cleanup.txt`; archive `D:\afldb-retained\shared-fixes-20261219\`).
+Records go in through a records PR merged head-guarded. Nothing is running. Worktree and branch kept for the main session and owner.
