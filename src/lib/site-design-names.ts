@@ -35,7 +35,7 @@ export const DEFAULT_SITE_DESIGN: SiteDesign = 'classic';
 export const SITE_DESIGN_READINESS: Record<SiteDesign, boolean> = {
   classic: true,
   'footy-record': false,
-  'stats-desk': false,
+  'stats-desk': true,
   'club-archive': false,
 };
 

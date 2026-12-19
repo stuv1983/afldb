@@ -321,7 +321,7 @@ describe('site design selection (AFLDB-ISSUE-388)', () => {
     expect(SITE_DESIGNS.map((d) => d.label)).toEqual(['Classic', 'Footy Record', 'Stats Desk', 'Club Archive']);
     expect(SITE_DESIGN_READINESS.classic).toBe(true);
     expect(SITE_DESIGN_READINESS['footy-record']).toBe(false);
-    expect(SITE_DESIGN_READINESS['stats-desk']).toBe(false);
+    expect(SITE_DESIGN_READINESS['stats-desk']).toBe(true);
     expect(SITE_DESIGN_READINESS['club-archive']).toBe(false);
   });
 
