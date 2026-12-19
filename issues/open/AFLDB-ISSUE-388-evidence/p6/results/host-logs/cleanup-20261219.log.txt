@@ -1,0 +1,65 @@
+/dev/sdf1      1006979411968 544658898944 411093331968  57% /mnt/ssd
+2026-12-19T06:01:44Z OK /mnt/ssd/afldb-i388-p6-dev-20261217T1610Z head=3208d92971303275e7910e4a6ae992344f92b43c owner=arm bytes=2568901105 links=[]
+2026-12-19T06:01:44Z shredded 1 .env files
+2026-12-19T06:01:45Z REMOVED /mnt/ssd/afldb-i388-p6-dev-20261217T1610Z bytes=2568901105
+2026-12-19T06:01:53Z OK /mnt/ssd/afldb-i388-p6-base-20261216T2150Z head=220a585910d1bd3f5020dc9918eebdbe572dd5c6 owner=arm bytes=3818741572 links=[]
+2026-12-19T06:01:54Z shredded 1 .env files
+2026-12-19T06:01:56Z REMOVED /mnt/ssd/afldb-i388-p6-base-20261216T2150Z bytes=3818741572
+2026-12-19T06:02:04Z OK /mnt/ssd/afldb-i388-p6-cand-20261217T1340Z head=11eabb7a9cb282ba9d465c4033b8634d149cfd78 owner=arm bytes=6199184921 links=[]
+2026-12-19T06:02:05Z shredded 1 .env files
+2026-12-19T06:02:07Z REMOVED /mnt/ssd/afldb-i388-p6-cand-20261217T1340Z bytes=6199184921
+2026-12-19T06:02:15Z OK /mnt/ssd/afldb-i388-p6-sd-20261217T1340Z head=11eabb7a9cb282ba9d465c4033b8634d149cfd78 owner=arm bytes=6833212038 links=[]
+2026-12-19T06:02:16Z shredded 1 .env files
+2026-12-19T06:02:19Z REMOVED /mnt/ssd/afldb-i388-p6-sd-20261217T1340Z bytes=6833212038
+2026-12-19T06:02:27Z OK /mnt/ssd/afldb-i388-p6-cand-20261218T0829Z head=a557e41b81e659995c55a6c6ca9ac2276c9546d3 owner=arm bytes=5221493941 links=[/mnt/ssd/afldb-i388-p6-base-c1final]
+2026-12-19T06:02:27Z shredded 1 .env files
+2026-12-19T06:02:30Z removed link /mnt/ssd/afldb-i388-p6-base-c1final
+2026-12-19T06:02:30Z REMOVED /mnt/ssd/afldb-i388-p6-cand-20261218T0829Z bytes=5221493941
+2026-12-19T06:02:38Z OK /mnt/ssd/afldb-i388-p6-sd-20261218T0829Z head=a557e41b81e659995c55a6c6ca9ac2276c9546d3 owner=arm bytes=7366771916 links=[]
+2026-12-19T06:02:38Z shredded 1 .env files
+2026-12-19T06:02:42Z REMOVED /mnt/ssd/afldb-i388-p6-sd-20261218T0829Z bytes=7366771916
+2026-12-19T06:02:42Z REMOVED log afldb-i388-p6-dev-20261217T1610Z.clean.log bytes=1167 (copied, sha256 verified, into p6/results/host-logs/)
+2026-12-19T06:02:42Z REMOVED log afldb-i388-p6-dev-20261217T1610Z.log bytes=22500 (copied, sha256 verified, into p6/results/host-logs/)
+2026-12-19T06:02:42Z REMOVED log afldb-i388-p6-dev-20261217T1610Z.post2.log bytes=20679 (copied, sha256 verified, into p6/results/host-logs/)
+2026-12-19T06:02:42Z REMOVED log afldb-i388-p6-dev-20261217T1610Z.post.log bytes=31312 (copied, sha256 verified, into p6/results/host-logs/)
+2026-12-19T06:02:42Z REMOVED log afldb-i388-p6-dev-20261217T1610Z.pre.log bytes=20675 (copied, sha256 verified, into p6/results/host-logs/)
+/dev/sdf1      1006979411968 511181881344 444570349568  54% /mnt/ssd
+2026-12-19T06:10:44Z REMOVED /mnt/ssd/afldb-i388-p6-vrpack-20261218T0623Z bytes=69188124 (archived D:/afldb-retained/issue388-p6-20261219/host-vrpack-20261218T0623Z.tar sha256 4a88e297...)
+2026-12-19T08:59:46Z REMOVED failed predeploy workspace /mnt/ssd/afldb-i388-p6-dev-20261219T0859Z (unverified dump only)
+/dev/sdf1      1006979411968 524205031424 431547199488  55% /mnt/ssd
+2026-12-19T09:22:02Z OK /mnt/ssd/afldb-i388-p6-dev-20261218T2005Z head=8cac2953a4a6f1b7acdc9803f43cfde3e8f8f09d owner=arm bytes=2571029757 links=[]
+2026-12-19T09:22:02Z shredded 1 .env files
+2026-12-19T09:22:03Z REMOVED /mnt/ssd/afldb-i388-p6-dev-20261218T2005Z bytes=2571029757
+2026-12-19T09:22:16Z OK /mnt/ssd/afldb-i388-p6-fr-20261217T1340Z head=11eabb7a9cb282ba9d465c4033b8634d149cfd78 owner=arm bytes=7744267562 links=[]
+2026-12-19T09:22:16Z shredded 1 .env files
+2026-12-19T09:22:20Z REMOVED /mnt/ssd/afldb-i388-p6-fr-20261217T1340Z bytes=7744267562
+2026-12-19T09:22:32Z OK /mnt/ssd/afldb-i388-p6-ca-20261217T1340Z head=11eabb7a9cb282ba9d465c4033b8634d149cfd78 owner=arm bytes=8424929796 links=[]
+2026-12-19T09:22:33Z shredded 1 .env files
+2026-12-19T09:22:36Z REMOVED /mnt/ssd/afldb-i388-p6-ca-20261217T1340Z bytes=8424929796
+2026-12-19T09:22:47Z OK /mnt/ssd/afldb-i388-p6-cand-20261219T0451Z head=ac35f4735939f5d7c1a002b06c11a63adfc98551 owner=arm bytes=5342984457 links=[]
+2026-12-19T09:22:48Z shredded 1 .env files
+2026-12-19T09:22:51Z REMOVED /mnt/ssd/afldb-i388-p6-cand-20261219T0451Z bytes=5342984457
+2026-12-19T09:23:02Z OK /mnt/ssd/afldb-i388-p6-fr-20261219T0451Z head=ac35f4735939f5d7c1a002b06c11a63adfc98551 owner=arm bytes=7759528080 links=[]
+2026-12-19T09:23:03Z shredded 1 .env files
+2026-12-19T09:23:07Z REMOVED /mnt/ssd/afldb-i388-p6-fr-20261219T0451Z bytes=7759528080
+2026-12-19T09:23:19Z OK /mnt/ssd/afldb-i388-p6-ca-20261219T0451Z head=ac35f4735939f5d7c1a002b06c11a63adfc98551 owner=arm bytes=8429200364 links=[]
+2026-12-19T09:23:19Z shredded 1 .env files
+2026-12-19T09:23:23Z REMOVED /mnt/ssd/afldb-i388-p6-ca-20261219T0451Z bytes=8429200364
+2026-12-19T09:23:34Z OK /mnt/ssd/afldb-i388-p6-sd-20261219T0451Z head=ac35f4735939f5d7c1a002b06c11a63adfc98551 owner=arm bytes=6940124090 links=[]
+2026-12-19T09:23:35Z shredded 1 .env files
+2026-12-19T09:23:38Z REMOVED /mnt/ssd/afldb-i388-p6-sd-20261219T0451Z bytes=6940124090
+2026-12-19T09:23:46Z OK /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z head=c0696402165fd257306ed8647bed646891fc4f5e owner=arm bytes=2567453257 links=[]
+2026-12-19T09:23:46Z shredded 1 .env files
+2026-12-19T09:23:48Z REMOVED /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z bytes=2567453257
+2026-12-19T09:24:01Z REMOVED /mnt/ssd/afldb-i388-p6-dev-20261218T2005Z.log bytes=70524 (copied, sha256 26eb7497... verified)
+2026-12-19T09:24:02Z REMOVED /mnt/ssd/afldb-i388-p6-kit bytes=2970703428 (archived without bundles, sha256 7d22dde7...; bundle heads all ancestors of origin/main)
+0
+/dev/sdf1      1006979411968 466985168896 488767062016  49% /mnt/ssd
+afldb
+afldb-i388-p5-dev-20261214T073613Z
+afldb-i388-p6-dev-20261216T101025Z
+afldb-i388-p6-dev-20261217T042928Z
+afldb-i388-p6-dev-20261217T161136Z
+afldb-i388-p6-dev-20261218T201327Z
+afldb-i388-p6-dev-20261219T090224Z
+2026-12-19T09:29:08Z REMOVED 53 workstation folders reports/ui-evidence/*388* bytes=13713714660 (archived: part1 tar sha256 dab7c209eaac, part2 tar sha256 26f300c079e0; originals matched the archived file hashes before removal)

@@ -23,6 +23,9 @@ instructions `OWNER-LAUNCH-20261215.md` (verbatim). Parity table `documentation/
 | R5 | merge `b5974982` | **PASS**: PR #72, verified backup, Classic deploy `b5974982589e-bHhy41Bshk_qeWvnxDhz3` (second execute; the first stopped itself, exit 43), E7, smoke, cleanup | `results/r5-*` |
 | R6, R7 | - | E8 prepared, not run; second owner checkpoint | `S6C-E8-PREPARED-20261217.md`, `OWNER-CHECKPOINT-S7b-20261217.md` |
 | C1 (18 Dec) | `a557e41b` (Stats Desk cue CSS, R-3, region audit) | **PASS**: text cut under a weak shade 16 → 0; audits TEXTCUT 5 → 0 and 9 → 0, nothing new; SD browser 14/14, 38/38; Classic vs `11eabb7a`: HTML 206/206, styles 1044/1044, fonts 0; 229 tagged rows deleted. Not pushed or deployed | `results/c1-*`, `SD-TARGETED-INVESTIGATION-20261218.md` |
+| Completion (19 Dec) | `ac35f473` (RA-02 tests, RA-01 FR/CA cue, F-002 focus reveal, readiness flags x3) | **PASS**: RA-01 text cut FR 5 → 0, CA 8 → 0 (F-003 header-only stays, accepted); F-002 focus failures FR 294 / CA 278 / SD 525 → 0; route tables, `site-design-check` x3 + Classic, isolation 35/35, body/SEO; pw-live FR 37 / CA 37 / SD 38, 0 failed; focused 613/613 | `READINESS-*-20261219.md`, `results/ra01-*`, `results/f002-*`, `results/final-*` |
+| Final merge and DEV (19 Dec) | PR #78 → `c0696402` | **PASS**: verified backup B0, release `c0696402165f-6JMvTHwB5DFXw-6e6Zp4c` (Classic, four workers), body 186/0 and SEO 206/0 on the re-runs, selection "classic", telemetry deltas 0 | `results/finaldev-20261219/` |
+| Closure (19 Dec) | `c0696402` | Independent verification **PASS-WITH-FLAGS** (0 MED+; 3 LOW, 4 INFO dispositioned); mutation check of the readiness gate PASS; owner final-closure decisions; **P6 COMPLETE** | `results/closure-20261219.md`, `results/ra02-mutation-check-20261219.txt`, `OWNER-DECISIONS-20261219-CLOSURE.md`, `LIVE-SWITCH-CRITERION-20261219.md` |
 
 ## Builds
 
@@ -43,6 +46,11 @@ instructions `OWNER-LAUNCH-20261215.md` (verbatim). Parity table `documentation/
 Part-A workspaces (`3081a45c`) archived 16 Dec (`D:\tmp\afldb-i388-p6-parta-host\`, host = local SHA-256), deletable. Controls `-{fr,sd,ca}-20261215T0935Z`.
 
 ## Criteria
+
+**Final state, 19 December 2026: P6 COMPLETE.** E1-E12, R1-R5 and LA1-LA6 (owner's Option A, replacing L1-L3) met:
+`READINESS-COMMON-20261219.md` section 7. Footy Record, Stats Desk and Club Archive READY; Classic the only LIVE design. Every P6
+DEV-host workspace and the kit removed (`results/host-logs/cleanup-20261219.log.txt`); workstation frames and agent returns archived to
+`D:\afldb-retained\issue388-p6-20261219\` (SHA-256 re-verified 19 Dec). The tables below are historical.
 
 **State on 18 December 2026:** `OWNER-CHECKPOINT-S7c-20261218.md` is current. The table below is the state of 16 December, with these changes: E7 and E9 PASS on the new release and the final builds, E11 is FR 37, SD 38, CA 37 with no failure, E12 is done except for the owner's answers, and E8 waits for the owner's window.
 

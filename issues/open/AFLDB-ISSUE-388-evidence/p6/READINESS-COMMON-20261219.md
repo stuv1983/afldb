@@ -1,5 +1,5 @@
 <!-- DOC: ISSUE-388 P6 final readiness packets, part shared by Footy Record, Stats Desk and Club Archive (19 Dec 2026) -->
-<!-- UPDATED: 2026-12-19 -->
+<!-- UPDATED: 2026-12-19 (P6 exit, section 7) -->
 # ISSUE-388 P6 final readiness: shared part (19 December 2026)
 
 Written by the main session (completion run, orchestrator 11) under the owner's authorisation of 19 Dec 2026
@@ -34,15 +34,15 @@ classic), Footy Record `EsgLzAnLYSLbL9aU2dc7x`, Club Archive `OOl0wBruvrmB5gekMK
 | R2 every capture verdict PASS; exceptions listed by name | **Met with exceptions**, listed in each packet section 4 ("NOT PASS WITHOUT EXCEPTIONS") | packets |
 | R3 live-path proof at the final head (RA-04, LA2) | **Met**: route tables identical; `site-design-check --expect <design>` PASS on four workers, `cache=HIT` on every path, fresh cold slug each; anonymous preview isolation 35/35 per build; body, SEO, unmatched URL PASS | `results/final-validation-summary-20261219.md` A-D |
 | R4 owner readiness approval verbatim | **Met**: `OWNER-DECISIONS-20261219-READINESS.md` (READY x3) and `OWNER-DECISIONS-20261219-COMPLETION.md` section 6 (flag change, conditional) | — |
-| R5 flip merged, deployed, DEV still Classic | **Records PR and DEV deploy of this run** (section 6 below is completed in the exit records) | — |
+| R5 flip merged, deployed, DEV still Classic | **Met, with one limitation**: PR #78 merged (`c0696402`), deployed (release `c0696402165f-6JMvTHwB5DFXw-6e6Zp4c`), Classic on four workers, selection "classic", prior release `8cac2953...` VERIFY PASS in the gate. `/admin/settings` itself **not seen** (needs a sign-in; admin 21 stays disabled by owner decision): the deployed bundle holds the readiness map with all four `true` | `results/finaldev-20261219/`, `OWNER-DECISIONS-20261219-CLOSURE.md` section 4 |
 | E1 Classic equals base | **Met**: Classic candidate vs the `a557e41b` candidate: HTML 205/206 equal (the 206th `coach-josh-carr-zero-games` is streaming variance, equal on 2 of 3 reruns, both builds vary), CSS differs only by the FR/CA cue rules, client chunks differ exactly by the attributed set (DECL-01 below) | `final-validation-summary` E |
 | E2 tests | **Met**: focused 613/613 on Linux; full unit suite on Linux has the identical failing set to `8cac2953` (91 tests, 100 suites, environmental) with 14 new tests all passing; typecheck and lint of the changed files clean | G, H |
 | E7 live path per design | as R3 | — |
 | E8 preview on the DEV cluster | **Carried forward** (not re-run: it needs admin 21, which the owner's authorisation forbids enabling). E8 PASS on `3208d929` (18 Dec) and the signed-in Stats Desk preview PASS on `8cac2953` (19 Dec). Still valid: no preview, draft-mode, cache or session file changed since `8cac2953` (`git diff 8cac2953 ac35f473` touches only `SiteFrame.tsx`, the new focus component, two design stylesheets, the readiness constant, a tool message and tests); anonymous isolation re-proved at the final head (35/35 per build) | `results/e8-dev-20261218/`, `results/c1dev-sd-preview-20261219/`, `final-validation-summary` C |
-| E9 fit, identity, keyboard | **Met, with F-002 fixed**: keyboard focus never lands under pinned cells or the Stats Desk tab bar (0 failures of 16,506 / 15,760 / 12,940 focus tests FR / CA / SD) | `results/final-measure-summary-20261219.md` |
+| E9 fit, identity, keyboard | **Met, with F-002 fixed**, one qualification: after hydration keyboard focus does not land under pinned cells or the Stats Desk tab bar (0 failures of 16,506 / 15,760 / 12,940 focus tests FR / CA / SD). A Tab pressed in the first ~1 s after load on the two largest Club Archive club pages, before the listener attaches, is not revealed (F-002-INFO; 1 and 5 failures at the probe's 150 ms settle, 0 of 8,128 at 2 s) | `results/final-measure-summary-20261219.md` |
 | E10 staff frames Classic | **Met** (unchanged): the focus component renders only in `SiteFrame`'s design branch; the staff branch has none (unit test) | tests |
 | E11 P5 lessons retained | **Met**: `pw-live` FR 37, CA 37, SD 38 passed, 0 failed (same as before) | `final-pw-*` |
-| E12 closure, review, merge, DEV, cleanup | Code review of `cfd27c9b..2fc16876` (no CRIT/HIGH/MED; four LOW fixed in `ac35f473`) and the acceptance review; merge, DEV deploy and cleanup in this run's exit records | `results/final-code-review-20261219.md`, `OWNER-ACCEPTANCE-REVIEW-20261219.md` |
+| E12 closure, review, merge, DEV, cleanup | **Met** (section 7): code review of `cfd27c9b..2fc16876` (no CRIT/HIGH/MED; four LOW fixed in `ac35f473`), the acceptance review, the independent closure verification PASS-WITH-FLAGS (no MED+), guarded merge PR #78, DEV deploy with a fresh verified backup, telemetry clean, workspaces removed, owner acceptances of 19 Dec | `results/final-code-review-20261219.md`, `OWNER-ACCEPTANCE-REVIEW-20261219.md` |
 | LA1-LA6 (owner-approved alternative to L1-L3, amended LA6) | see the exit records `LIVE-SWITCH-CRITERION-20261219.md` | — |
 
 ## 3. Shared findings and how each was closed
@@ -50,7 +50,7 @@ classic), Footy Record `EsgLzAnLYSLbL9aU2dc7x`, Club Archive `OOl0wBruvrmB5gekMK
 | ID | Grade | Finding | Disposition |
 |---|---|---|---|
 | RA-01 | MED (assessment) | FR/CA cue covers hid the shade until ~27 px were hidden | **Fixed** `8a13132d`: before FR 5 / CA 8 text-cutting regions under a weak shade, after 0 / 0 (plus CA F-003 below). `results/ra01-summary-20261219.md`, `final-measure-summary` |
-| RA-02 | MED | Flip would break refusal tests | **Fixed** `82694f32` (mutation-checked: removing the gate fails the refusal test) |
+| RA-02 | MED | Flip would break refusal tests | **Fixed** `82694f32`; mutation check run 19 Dec (closure flag C-04): removing the gate fails exactly the refusal test, restored 17/17 (`results/ra02-mutation-check-20261219.txt`) |
 | RA-03 | MED | No packets; exceptions not accepted by name | **Closed** by these packets and the owner's 19 Dec acceptances (section 5) |
 | RA-04 | LOW (MED by its own rule: `1c01a541..11eabb7a` changed `src/db/queries/aflw.ts` and `src/lib/aflw-club-aliases.ts`) | per-design `site-design-check` two heads old | **Re-run at `ac35f473`**: PASS x3 + Classic (section 2 R3) |
 | F-002 | MED (new, 19 Dec) | Keyboard focus could land under pinned cells (all three designs) or Stats Desk's bottom tab bar (WCAG 2.2 2.4.11) | **Fixed** `759caedd` + `ac35f473`: before FR 294 / CA 278 / SD 525 `.focus()` failures in the sample, after 0 / 0 / 0; Tab and Shift+Tab 0; already-clear controls never move; clicks unaffected; console errors 0. `results/f002-summary-20261219.md`, `final-measure-summary` |
@@ -82,8 +82,11 @@ Reviewer check: `OWNER-ACCEPTANCE-REVIEW-20261219.md` (judged afresh; the orches
 - **Stats Desk: L-C1-01 (five faint-shade measurements), RA-06 (four padding-only tables), L-C1-02.** Condition met **10 of 10**:
   every case `cut` 0 / `PADONLY` (the classifier cannot print `PADONLY` with a cut glyph); L-C1-02 with the review's wording correction
   (A2-01: in a table with no body rows the head covers the shade entirely; only column labels of an empty table are at stake).
-- **Not covered by any acceptance:** the 2026 Semi Final 2 px text cut at 1024 in Stats Desk (cued since C1; C2 not authorised); listed
-  in the Stats Desk packet as its own row.
+- **Not covered by any acceptance (at the time of writing):** the 2026 Semi Final 2 px text cut at 1024 in Stats Desk (cued since C1; C2
+  not authorised); listed in the Stats Desk packet as its own row. **Accepted by name at the final closure** (below).
+- **Final closure, 19 Dec 2026 (`OWNER-DECISIONS-20261219-CLOSURE.md` section 2):** the owner accepted by name, as LOW residual
+  exceptions with conditions, RA-01 F-003 (Club Archive), RA-01 F-004 and F-005 (Footy Record and Club Archive) and the Stats Desk 2026
+  Semi Final cut. Each condition was found met on the existing evidence.
 
 ## 6. Future LIVE activation (all three designs; mandatory, owner 19 Dec 2026)
 
@@ -93,3 +96,28 @@ route (`sync-dev.ps1 -AcceptSiteDesign <design>`, plan 5.7 / execution plan 9.3:
 Isolated loopback testing in P6 does **not** prove that the shared-service switch works. Also open for production: the owner's tracing
 decision (issue plan `:730-734`), and the fact that once this change is on `main`, the next production release makes the three designs
 **selectable** (not live) in the production admin.
+
+## 7. P6 exit (19 Dec 2026)
+
+**P6 COMPLETE.** All three designs READY (merged and deployed); Classic the only LIVE design. Per criterion at the exit:
+
+| Criterion | Final | Evidence |
+|---|---|---|
+| E1 Classic equals base | Met | section 2; DEV after deploy: body 186/0, SEO 206/0 (re-runs without the fetch cache) |
+| E2 tests | Met | section 2; closure re-run on the workstation 588 passed + 25 Linux-only skipped, tsc 0, eslint 0 |
+| E3 captures and responsive | Met (P6 captures; RA-01 and F-002 measured on every instance, rule 8) | earlier P6 records; `final-measure-summary` |
+| E4 forbidden zones and data | Met: no file under `src/search`, `src/db`; telemetry tagged 0, log 2,294, health 73 unchanged | `results/finaldev-20261219/` |
+| E5 AFLW semantics | Met (no markup change since; body witness) | earlier P6 records |
+| E6 not-found and error | Met as amended (ISSUE-399 open) | earlier P6 records |
+| E7 live path | Met: loopback per design at `ac35f473`; DEV cluster Classic on four workers after the deploy | section 2; `finaldev` |
+| E8 preview on the cluster | Met, carried forward (no preview code changed since `8cac2953`); admin 21 not enabled | section 2 |
+| E9 | Met with the F-002-INFO qualification | section 2 |
+| E10 staff frames Classic | Met | section 2 |
+| E11 P5 lessons | Met: FR 37, CA 37, SD 38 passed, 0 failed (against the regenerated final Classic reference) | `final-measure-summary` section 3 |
+| E12 | Met | section 2; `OWNER-DECISIONS-20261219-CLOSURE.md` |
+| R1-R5 | Met (R5 with the `/admin/settings` limitation) | section 2 |
+| LA1-LA6 | Met for each design | `LIVE-SWITCH-CRITERION-20261219.md` |
+
+Exit census (LA5, read-only, 09:13Z after the deploy): `site.frontend_design` "classic"; four workers Classic; admin 21 disabled, 0 active.
+Re-read 09:40Z: release unchanged (MainPID 1442780), health ok, workers 1-4 answer BUILD_ID `6JMvTHwB5DFXw-6e6Zp4c`.
+
