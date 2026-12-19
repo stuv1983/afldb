@@ -1,0 +1,76 @@
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy attendance records" @360d/360l
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy’s five largest crowds" @360d/360l
+/clubs/footscray :: NOTAB table-wrap "Western Bulldogs attendance records" @360d/360l
+/clubs/footscray :: NOTAB table-wrap "Western Bulldogs’s five largest crowds" @360d/360l
+/clubs/kangaroos :: NOTAB table-wrap "North Melbourne attendance records" @360d/360l
+/clubs/kangaroos :: NOTAB table-wrap "North Melbourne’s five largest crowds" @360d/360l
+/clubs/brisbane-lions :: NOTAB table-wrap "Brisbane Lions attendance records" @360d/360l
+/clubs/brisbane-lions :: NOTAB table-wrap "Brisbane Lions’s five largest crowds" @360d/360l
+/clubs/sydney :: NOTAB table-wrap "Sydney attendance records" @360d/360l
+/clubs/sydney :: NOTAB table-wrap "Sydney’s five largest crowds" @360d/360l
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs attendance records" @360d/360l
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs’s five largest crowds" @360d/360l
+/clubs/university :: NOTAB table-wrap "University attendance records" @360l/360d
+/clubs/university :: NOTAB table-wrap "University’s five largest crowds" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Rivalry records — Carlton and Collingwood" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Streaks" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Carlton versus Collingwood, decade by decade" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Period-score rivalry records — Carlton and Collingwood" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Meetings by venue — Carlton and Collingwood" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Most matches in this rivalry" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Most goals in this rivalry" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Most goals in one match — 11, shared by 3 players" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: SHARED table-wrap "Most goals in one match — 11, shared by 3 players" 2/3 "Harry Vallence" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Most disposals in one match — 45" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Players who represented both Carlton and Collingwood" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Goals — average per recorded rivalry match. Minimum 5 record" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Kicks — average per recorded rivalry match. Minimum 5 record" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Handballs — average per recorded rivalry match. Minimum 5 re" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Disposals — average per recorded rivalry match. Minimum 5 re" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Marks — average per recorded rivalry match. Minimum 5 record" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Tackles — average per recorded rivalry match. Minimum 5 reco" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Hit-outs — average per recorded rivalry match. Minimum 5 rec" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Rebound 50s — average per recorded rivalry match. Minimum 5 " @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Inside 50s — average per recorded rivalry match. Minimum 5 r" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Clearances — average per recorded rivalry match. Minimum 5 r" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Clangers — average per recorded rivalry match. Minimum 5 rec" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Contested possessions — average per recorded rivalry match. " @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Uncontested possessions — average per recorded rivalry match" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Contested marks — average per recorded rivalry match. Minimu" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Marks inside 50 — average per recorded rivalry match. Minimu" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "One percenters — average per recorded rivalry match. Minimum" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Bounces — average per recorded rivalry match. Minimum 5 reco" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Goal assists — average per recorded rivalry match. Minimum 5" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Most club-attributed votes" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Brownlow votes polled in matches between these clubs — 534 v" @360l/360d
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Carlton versus Collingwood — All matches, page 1 of 11" @360l/360d
+/coaches/dan-minogue-20 :: NOTAB table-wrap @360d/360l
+/coaches/dan-minogue-20?opponent=geelong :: NOTAB table-wrap @360l/360d
+/coaches/dan-minogue-20?opponent=not-a-club-zz :: NOTAB table-wrap @360d/360l
+/coaches/compare?a=1&b=3 :: NOTAB table-wrap @360d/360l
+/players/jack-dyer-6244 :: NOTAB table-wrap @360l/360d
+/afldb-design-check-404 :: STATUS 404 @360l/360d
+/records/most-goals-in-a-game :: SHARED match "Match performances" 28/50 "Fred Fanning" @360l/360d
+/records/most-disposals-in-a-game :: SHARED match "Match performances" 27/50 "Tom Mitchell" @360l/360d
+/records/most-goals-in-a-season :: SHARED season "Season leaders" 38/50 "Bob Pratt" @360l/360d
+/records/not-a-record-zz :: STATUS 404 @360l/360d
+/records/first-kick-goal?q=zzzzqx :: LASTCOL players "Every recognised player" @360l/360d
+/records/first-kick-goal?q=zzzzqx :: CUE-R start players "Every recognised player" @360l/360d
+/awards/not-an-award-zz :: STATUS 404 @360l/360d
+/awards/rising-star/1900 :: STATUS 404 @360l/360d
+/brownlow/1942 :: STATUS 404 @360l/360d
+/honour-teams/not-a-team-zz :: STATUS 404 @360l/360d
+/players/dick-reynolds-3786 :: NOTAB table-wrap @360l/360d
+/search/qualifying-matches :: STATUS 404 @360l/360d
+/search/qualifying-matches?plan=not-a-token&club=collingwood :: STATUS 404 @360l/360d
+/matches/04866 :: STATUS 404 @360l/360d
+/matches/0 :: STATUS 404 @360l/360d
+/matches/4866abc :: STATUS 404 @360l/360d
+/matches/2147483648 :: STATUS 404 @360l/360d
+/matches/18275 :: STATUS 404 @360l/360d
+/venues/not-a-venue-zz/matches :: STATUS 404 @360l/360d
+/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWRpY2F0ZXMiOltdLCJjbHViU2Vhc29uQ29uZGl0aW9ucyI6W10sInRpZVBvbGljeSI6ImFsbCIsImxpbWl0IjoxMDB9&club=geelong :: STATUS 404 @360l/360d
+/aflw/players/Zz_No_Such_Player :: STATUS 404 @360l/360d
+/aflw/zz-not-a-page :: CONSOLE Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the @360l/360d
+REGION-AUDIT ca: 408 loads (204 routes), 956 overflowing regions, 954 photographed, 938 cut text at start (938 of them cued), 338 loads clean; {"NOTAB":128,"SHARED":8,"STATUS":32,"LASTCOL":2,"CUE-R":2,"CONSOLE":2}; logging 0; 689 s
+RC=0 t=1866s

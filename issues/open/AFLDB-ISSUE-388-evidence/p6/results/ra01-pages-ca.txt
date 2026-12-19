@@ -1,0 +1,18 @@
+pages 144 (flagged 96 approx), fit paths /seasons /seasons?from=1990 /seasons/1964 /clubs/fitzroy /venues /venues/melbourne-cricket-ground /coaches /coaches/dan-minogue-20, wide paths /clubs/fitzroy /coaches/dan-minogue-20 /players/martin-leslie-9175 /players/martin-leslie-9175/matches /players/jack-dyer-6244/matches /seasons/1964 /draft/1986 /draft/1996
+{"NOTAB":64,"STATUS":288,"PADONLY":16,"CONSOLE":18}
+PADONLY /clubs/fitzroy w390 light :: PADONLY start players "Players" 0% hidden 9
+PADONLY /awards/rising-star w360 light :: PADONLY start nominations-by-season "Nominations by season" 0% hidden 10
+PADONLY /records/first-kick-goal w390 light :: PADONLY start by-club "First-kick goals by club" 0% hidden 10
+PADONLY /awards/brownlow-medal w360 light :: PADONLY start multiple "Players with more than one Brownlow Medal" 0% hidden 9
+PADONLY /brownlow w360 light :: PADONLY start multiple "Players with more than one Brownlow Medal" 0% hidden 9
+PADONLY /records/coaches w761 light :: PADONLY start most-games "Most games coached" 0% hidden 4
+PADONLY /aflw/players w834 light :: PADONLY start players "AFLW players" 0% hidden 9
+PADONLY /awards/rising-star w360 dark :: PADONLY start nominations-by-season "Nominations by season" 0% hidden 10
+PADONLY /awards/brownlow-medal w360 dark :: PADONLY start multiple "Players with more than one Brownlow Medal" 0% hidden 9
+PADONLY /brownlow w360 dark :: PADONLY start multiple "Players with more than one Brownlow Medal" 0% hidden 9
+PADONLY /clubs/fitzroy w390 dark :: PADONLY start players "Players" 0% hidden 9
+PADONLY /records/first-kick-goal w390 dark :: PADONLY start by-club "First-kick goals by club" 0% hidden 10
+PADONLY /records/coaches w761 dark :: PADONLY start most-games "Most games coached" 0% hidden 4
+PADONLY /aflw/players w834 dark :: PADONLY start players "AFLW players" 0% hidden 9
+PADONLY /clubs/footscray w1024 dark :: PADONLY start club-records "Club records" 0% hidden 11
+PADONLY /clubs/western-bulldogs w1024 dark :: PADONLY start club-records "Club records" 0% hidden 11

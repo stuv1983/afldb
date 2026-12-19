@@ -1,0 +1,27 @@
+REGRESS-SCROLL fr v1 regions 101 clear-and-visible focus tests 635 scroll moved 0 | within 4px of an edge/pin 11 moved 11 | console 0 errors 0
+REGRESS-SCROLL fr v2 regions 101 clear-and-visible focus tests 635 scroll moved 0 | within 4px of an edge/pin 11 moved 11 | console 0 errors 0
+REGRESS-SCROLL ca v1 regions 101 clear-and-visible focus tests 595 scroll moved 0 | within 4px of an edge/pin 2 moved 2 | console 0 errors 0
+REGRESS-SCROLL ca v2 regions 101 clear-and-visible focus tests 595 scroll moved 0 | within 4px of an edge/pin 2 moved 2 | console 0 errors 0
+REGRESS-SCROLL sd v1 regions 81 clear-and-visible focus tests 430 scroll moved 0 | within 4px of an edge/pin 1 moved 0 | console 0 errors 0
+REGRESS-SCROLL sd v2 regions 81 clear-and-visible focus tests 430 scroll moved 0 | within 4px of an edge/pin 1 moved 0 | console 0 errors 0
+CLICK fr no-script attempted 37 skipped(not cleanly visible) 19 clicked 18 navigated 18 final==href 16 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+CLICK ca no-script attempted 32 skipped(not cleanly visible) 14 clicked 18 navigated 18 final==href 16 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+CLICK sd no-script attempted 32 skipped(not cleanly visible) 17 clicked 15 navigated 15 final==href 13 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+CLICK fr v1 attempted 37 skipped(not cleanly visible) 19 clicked 18 navigated 18 final==href 16 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+CLICK ca v1 attempted 32 skipped(not cleanly visible) 14 clicked 18 navigated 18 final==href 16 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+CLICK sd v1 attempted 32 skipped(not cleanly visible) 17 clicked 15 navigated 15 final==href 13 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+CLICK fr v2 attempted 37 skipped(not cleanly visible) 19 clicked 18 navigated 18 final==href 16 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+CLICK ca v2 attempted 32 skipped(not cleanly visible) 14 clicked 18 navigated 18 final==href 16 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+CLICK sd v2 attempted 32 skipped(not cleanly visible) 17 clicked 15 navigated 15 final==href 13 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+FRAME fr light before press 3 text Collingwood reach "covered by TD(TD sticky)" scrollLeft 238 fr__v1___aflw_seasons_2017__results__390__light__tab3__before.png
+FRAME fr light injected press 3 text Collingwood reach "" scrollLeft 184 fr__v1___aflw_seasons_2017__results__390__light__tab3__injected.png
+FRAME fr dark before press 3 text Collingwood reach "covered by TD(TD sticky)" scrollLeft 238 fr__v1___aflw_seasons_2017__results__390__dark__tab3__before.png
+FRAME fr dark injected press 3 text Collingwood reach "" scrollLeft 184 fr__v1___aflw_seasons_2017__results__390__dark__tab3__injected.png
+FRAME ca light before press 6 text GWS Giants reach "covered by TD(TD sticky)" scrollLeft 303 ca__v1___aflw_seasons_2017__results__390__light__tab6__before.png
+FRAME ca light injected press 6 text GWS Giants reach "" scrollLeft 257 ca__v1___aflw_seasons_2017__results__390__light__tab6__injected.png
+FRAME ca dark before press 6 text GWS Giants reach "covered by TD(TD sticky)" scrollLeft 303 ca__v1___aflw_seasons_2017__results__390__dark__tab6__before.png
+FRAME ca dark injected press 6 text GWS Giants reach "" scrollLeft 257 ca__v1___aflw_seasons_2017__results__390__dark__tab6__injected.png
+FRAME sd light before press 9 text Walyalup reach "covered by TD(TD sticky)" scrollLeft 259 sd__v1___aflw_seasons_2017__results__390__light__tab9__before.png
+FRAME sd light injected press 9 text Walyalup reach "" scrollLeft 222 sd__v1___aflw_seasons_2017__results__390__light__tab9__injected.png
+FRAME sd dark before press 9 text Walyalup reach "covered by TD(TD sticky)" scrollLeft 259 sd__v1___aflw_seasons_2017__results__390__dark__tab9__before.png
+FRAME sd dark injected press 9 text Walyalup reach "" scrollLeft 222 sd__v1___aflw_seasons_2017__results__390__dark__tab9__injected.png

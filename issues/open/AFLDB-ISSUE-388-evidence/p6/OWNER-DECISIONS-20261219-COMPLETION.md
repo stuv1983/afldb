@@ -413,3 +413,35 @@ acceptance enumeration" of the final readiness packets).
 | The five faint-shade cases (L-C1-01), the four additional padding-only tables (RA-06) and L-C1-02 (RA-07) | "provided the evidence confirms that only decorative shading or empty padding is affected and there is no loss of readable information, functionality or accessibility" |
 | The documented 50 LOW and four INFO findings, as a group | "conditional on review confirming that their descriptions remain accurate, their severity remains appropriate and none represents actual content loss, broken functionality, data integrity, security or material accessibility impairment" |
 | RA-01 | **Not accepted as an exception**: Footy Record and Club Archive must be measured with the C1 method and fixed if defective |
+
+## Owner acceptance enumeration and condition outcomes (added after execution, 19 Dec 2026)
+
+Written by the main session after the reviewer check `OWNER-ACCEPTANCE-REVIEW-20261219.md` (judged afresh). The owner's words above are
+unchanged; this section only lists what they cover and whether each condition was found met.
+
+**Group acceptance: 50 LOW and 4 INFO (`DISPOSITIONS-20261217.md`).** Condition met for all 54 after one correction (DECL-01).
+- Footy Record (11 LOW, 1 INFO): F-R3v-fr-02, F-R3v-fr-05, F-R3v-y-05, F-R3v-y-06, F-S7V-S03-2d, F-S7V-S07-4, F-S4v-fr-390-01, F-S4v-fr-390-02,
+  F-S4v-fr-76x-v12-1, F-S4v-fr-wide-v21-3, F-S4v-fr-wide-v24-2 (LOW); F-R3v-fr-07 (INFO).
+- Stats Desk (12 LOW): F-R3v-sd-02, F-R3v-sd-04, F-S7V-S09-1, F-S7V-S12-2, F-S4v-sd-360-01, F-S4v-sd-360-02, F-S4v-sd-390-s014s033-v05-3,
+  F-S4v-sd-wide-v29-3, F-S4v-sd-r1-v37-1, F-S4v-sd-r1-v37-2, F-S4v-sd-r1-v38-1, F-S4r-04.
+- Club Archive (25 LOW, 2 INFO): F-R3v-ca-05, F-R3v-ca-06, F-R3v-cah-01, F-R3v-x-03, F-R3v-w-01, F-R3v-z-02, F-R3v-y-01, F-R3v-y-02, F-R3v-y-03,
+  F-S7V-S16-1, F-S7V-S20-5, F-S7V-S21-1, F-S4v-ca-360-01, F-S4v-ca-390-v06-3, F-S4v-ca-390-v06-5, F-S4v-ca-390-v08-3, F-S4v-ca-390-v09-2,
+  F-S4v-ca-76x-v16-1, F-S4v-ca-76x-v16-2, F-S4v-ca-76x-v18-1, F-S4v-ca-76x-v19-1, F-S4v-ca-wide-v31-2, F-S4v-ca-wide-v31-cited, F-S4v-ca-wide-v32-3,
+  F-S4v-gap01-ca-01 (LOW); F-R3v-ca-07, S6X-05 (INFO).
+- Every design (2 LOW, 1 INFO): ISSUE-398-limit-b, F-HE-01 (LOW); DECL-01 (INFO).
+- DECL-01 failed "description accurate" once F-002 added `PinnedFocusReveal` to the root layout (review A1-01, MED). Closed by measurement
+  (it is the only new client module on Classic routes and never runs there; `results/final-validation-summary-20261219.md` E). Corrected
+  description: "the layout script Classic loads holds the code of the three design headers, `header-search-scope` and `PinnedFocusReveal`;
+  none of it runs on Classic". Wording corrections C-1 to C-8 of the review apply to the other descriptions.
+
+**Stats Desk acceptance: L-C1-01 (5), RA-06 (4), L-C1-02.** Condition met 10 of 10: L-C1-01 `/seasons/2010` Elimination Final 1024 light and
+dark, `/matches/16491` periods 1024 light and dark, `/records/most-goals-in-a-season` season leaders 1024 dark; RA-06 `/clubs/fitzroy`
+players 360, `/grid-solver` drill-down 390, `/clubs/kangaroos` coach records 1024, `/matches/2762` Carlton squad 1024 (light and dark each); L-C1-02 with the review's wording
+correction A2-01 (in a table with no body rows the head covers the shade entirely; only an empty table's column labels are at stake).
+
+**Not covered by either acceptance** (listed by name in the readiness packets, judged non-material, the owner may reverse): Stats Desk 2026
+Semi Final 2 px cut at 1024 (cued since C1); Footy Record and Club Archive RA-01 remainders F-003 (Club Archive only), F-004, F-005.
+
+**Third checkpoint.** The owner's third-checkpoint decision (18 Dec evening: Footy Record READY, Club Archive READY, Stats Desk HOLD) was
+answered in conversation and no verbatim record exists in the repository; its wording cannot be recovered. Only its effect is recorded
+(`OWNER-DECISIONS-20261218-CHECKPOINT4.md`, issue plan section 6). No historical agent decision is attributed to the owner in these records.

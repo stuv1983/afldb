@@ -1,0 +1,6 @@
+/seasons/1964      none:ok(HIT8) preview=footy-record:ok(HIT8) preview=stats-desk:ok(HIT8) preview=club-archive:ok(HIT8) prerender_bypass:ok(HIT8) bypass+preview_data:ok(HIT8) preview+bypass:ok(HIT8)
+/clubs/fitzroy     none:ok(HIT8) preview=footy-record:ok(HIT8) preview=stats-desk:ok(HIT8) preview=club-archive:ok(HIT8) prerender_bypass:ok(HIT8) bypass+preview_data:ok(HIT8) preview+bypass:ok(HIT8)
+/brownlow/2003     none:ok(HIT8) preview=footy-record:ok(HIT8) preview=stats-desk:ok(HIT8) preview=club-archive:ok(HIT8) prerender_bypass:ok(HIT8) bypass+preview_data:ok(HIT8) preview+bypass:ok(HIT8)
+/matches/16726     none:ok(HIT8) preview=footy-record:ok(HIT8) preview=stats-desk:ok(HIT8) preview=club-archive:ok(HIT8) prerender_bypass:ok(HIT8) bypass+preview_data:ok(HIT8) preview+bypass:ok(HIT8)
+/                  none:ok(HIT8) preview=footy-record:ok(HIT8) preview=stats-desk:ok(HIT8) preview=club-archive:ok(HIT8) prerender_bypass:ok(HIT8) bypass+preview_data:ok(HIT8) preview+bypass:ok(HIT8)
+ISOLATION classic: PASS

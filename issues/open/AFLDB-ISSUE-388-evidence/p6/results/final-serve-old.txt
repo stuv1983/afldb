@@ -1,0 +1,6 @@
+slot budget: running servers 0 cost 0, build 0, new server 6 (workers 1 x (pool 3 + 3)) = 6 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3892 0.0.0.0:* users:(("next-server (v1",pid=914229,fd=21))
+stopped group 914229 (/mnt/ssd/afldb-i388-p6-cand-20261218T0829Z/repo/.next/standalone)
+listener after: 

@@ -1,0 +1,18 @@
+== /clubs/western-bulldogs 360
+run 1: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 1044 ms
+run 2: focusin document listeners right after gotoSettled 0 (3 = reveal attached); attached after 1123 ms
+run 3: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 976 ms
+run 4: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 954 ms
+logging 0
+== /clubs/footscray 360
+run 1: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 790 ms
+run 2: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 1034 ms
+run 3: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 805 ms
+run 4: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 720 ms
+logging 0
+== /seasons/1964 360
+run 1: focusin document listeners right after gotoSettled 3 (3 = reveal attached); attached after 0 ms
+run 2: focusin document listeners right after gotoSettled 3 (3 = reveal attached); attached after 0 ms
+run 3: focusin document listeners right after gotoSettled 3 (3 = reveal attached); attached after 0 ms
+run 4: focusin document listeners right after gotoSettled 3 (3 = reveal attached); attached after 0 ms
+logging 0

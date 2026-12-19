@@ -1,0 +1,23 @@
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy attendance records" @760l/390l/360l/761l/1024l/834l/360d/390d/760d/761d/834d/1024d
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy’s five largest crowds" @760l/390l/360l/761l/834l/360d/390d/760d/761d/834d
+/coaches/dan-minogue-20 :: NOTAB table-wrap @760l/360l/390l/761l/834l/360d/390d/760d/761d/834d
+/afldb-design-check-404 :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/390d/760d/761d/834d/1024d/1280d/1440d
+/records/not-a-record-zz :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/390d/760d/761d/834d/1024d/1280d/1440d
+/awards/not-an-award-zz :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/390d/760d/761d/834d/1024d/1280d/1440d
+/awards/rising-star/1900 :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/390d/760d/761d/834d/1024d/1280d/1440d
+/brownlow/1942 :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/390d/760d/761d/834d/1024d/1280d/1440d
+/honour-teams/not-a-team-zz :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/834d/1024d/1280d/1440d
+/search/qualifying-matches :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/834d/1024d/1280d/1440d
+/search/qualifying-matches?plan=not-a-token&club=collingwood :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/834d/1024d/1280d/1440d
+/matches/04866 :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/834d/1024d/1280d/1440d
+/matches/0 :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/834d/1024d/1280d/1440d
+/matches/4866abc :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/834d/1024d/1280d/1440d
+/matches/2147483648 :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/834d/1024d/1280d/1440d
+/matches/18275 :: STATUS 404 @760l/360l/390l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/834d/1024d/1280d/1440d
+/venues/not-a-venue-zz/matches :: STATUS 404 @760l/390l/360l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/834d/1024d/1280d/1440d
+/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWRpY2F0ZXMiOltdLCJjbHViU2Vhc29uQ29uZGl0aW9ucyI6W10sInRpZVBvbGljeSI6ImFsbCIsImxpbWl0IjoxMDB9&club=geelong :: STATUS 404 @760l/390l/360l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/834d/1024d/1280d/1440d
+/aflw/players/Zz_No_Such_Player :: STATUS 404 @760l/390l/360l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/1024d/834d/1280d/1440d
+/aflw/zz-not-a-page :: CONSOLE Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the @760l/390l/360l/761l/1024l/834l/1280l/1440l/360d/760d/390d/761d/1024d/834d/1280d/1440d
+/records/coaches :: PADONLY start most-games "Most games coached" @761l/761d
+REGION-AUDIT ca: 1312 loads (82 routes), 662 overflowing regions, 662 photographed, 646 cut text at start (646 of them cued), 1016 loads clean; {"NOTAB":32,"STATUS":256,"CONSOLE":16,"PADONLY":2}; logging 0; 826 s
+RC=0 t=1967s

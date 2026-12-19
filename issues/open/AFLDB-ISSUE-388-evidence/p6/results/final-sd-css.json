@@ -1,0 +1,105 @@
+{
+ "cand": "/mnt/ssd/afldb-i388-p6-sd-20261219T0451Z/repo",
+ "base": "/mnt/ssd/afldb-i388-p6-sd-20261218T0829Z/repo",
+ "candSheets": [
+  {
+   "file": "3f0eb6199974483d.css",
+   "bytes": 110893,
+   "sha256": "493b179beb58bf6ea8990ba4be496b9a5a856a969ec663767dde7e2a71728bbb"
+  },
+  {
+   "file": "7ce64ff8f8bb398e.css",
+   "bytes": 112849,
+   "sha256": "b907aaa0f3d45e5d3d10b2b657c0eeb8628f401dd90b3c09d00c9f6a6851ac42"
+  },
+  {
+   "file": "a0bf9893fbcefa7e.css",
+   "bytes": 38401,
+   "sha256": "260c0604d8e555b72c035d172fd96c3611764af904d5ff0d8a93094ee8da52f5"
+  },
+  {
+   "file": "d2c439614f7c76b6.css",
+   "bytes": 124784,
+   "sha256": "21d1998239aa49b67a6af72f906c9fa71a9aad6497d1d9b8f818224391b87fd6"
+  },
+  {
+   "file": "d759cfbaf1e91730.css",
+   "bytes": 24640,
+   "sha256": "59020994acf0bd76bb831141e7b863006d2c43078036bdfd8594f5a07a8788cc"
+  }
+ ],
+ "baseSheets": [
+  {
+   "file": "681b6dcf05361dc4.css",
+   "bytes": 112858,
+   "sha256": "85cdf326b74dd1d40802b2e466283892e15af0f3b3387de7c354ad8178e49f1e"
+  },
+  {
+   "file": "a0bf9893fbcefa7e.css",
+   "bytes": 38401,
+   "sha256": "260c0604d8e555b72c035d172fd96c3611764af904d5ff0d8a93094ee8da52f5"
+  },
+  {
+   "file": "afb92ad500ec07f9.css",
+   "bytes": 110897,
+   "sha256": "edcbc080126e4e2209060379f9ac6e7899322b4b390c3e14b168a528de4dac25"
+  },
+  {
+   "file": "d2c439614f7c76b6.css",
+   "bytes": 124784,
+   "sha256": "21d1998239aa49b67a6af72f906c9fa71a9aad6497d1d9b8f818224391b87fd6"
+  },
+  {
+   "file": "d759cfbaf1e91730.css",
+   "bytes": 24640,
+   "sha256": "59020994acf0bd76bb831141e7b863006d2c43078036bdfd8594f5a07a8788cc"
+  }
+ ],
+ "identicalBytes": [
+  {
+   "cand": "a0bf9893fbcefa7e.css",
+   "base": "a0bf9893fbcefa7e.css",
+   "sha256": "260c0604d8e555b72c035d172fd96c3611764af904d5ff0d8a93094ee8da52f5"
+  },
+  {
+   "cand": "d2c439614f7c76b6.css",
+   "base": "d2c439614f7c76b6.css",
+   "sha256": "21d1998239aa49b67a6af72f906c9fa71a9aad6497d1d9b8f818224391b87fd6"
+  },
+  {
+   "cand": "d759cfbaf1e91730.css",
+   "base": "d759cfbaf1e91730.css",
+   "sha256": "59020994acf0bd76bb831141e7b863006d2c43078036bdfd8594f5a07a8788cc"
+  }
+ ],
+ "pairs": [
+  {
+   "cand": "3f0eb6199974483d.css",
+   "base": "afb92ad500ec07f9.css",
+   "candBytes": 110893,
+   "baseBytes": 110897,
+   "rulesCand": 477,
+   "onlyCand": [
+    ".site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page] .ds-table-scroll{background:linear-gradient(var(--bg-raised),var(--bg-raised)) 0 /calc(.5rem + 2px) 100% no-repeat local,linear-gradient(var(--bg-raised),var(--bg-raised)) 100% /calc(.5rem + 2px) 100% no-repeat local,linear-gradient(to right,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) left 1px top 0 /.5rem 100% no-repeat scroll,linear-gradient(to left,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) right 1px top 0 /.5rem 100% no-repeat scroll,var(--bg-raised)}",
+    ".site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page] .table-wrap{background:linear-gradient(var(--bg),var(--bg)) 0 /calc(.5rem + 2px) 100% no-repeat local,linear-gradient(var(--bg),var(--bg)) 100% /calc(.5rem + 2px) 100% no-repeat local,linear-gradient(to right,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) left 1px top 0 /.5rem 100% no-repeat scroll,linear-gradient(to left,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) right 1px top 0 /.5rem 100% no-repeat scroll,var(--bg)}"
+   ],
+   "onlyBase": [
+    ".site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page] .ds-table-scroll{background:linear-gradient(to right,var(--bg-raised) 40%,transparent) 0 /1.75rem 100% no-repeat local,linear-gradient(to left,var(--bg-raised) 40%,transparent) 100% /1.75rem 100% no-repeat local,linear-gradient(to right,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) left 1px top 0 /.5rem 100% no-repeat scroll,linear-gradient(to left,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) right 1px top 0 /.5rem 100% no-repeat scroll,var(--bg-raised)}",
+    ".site-design.ds-root.ds-club-archive[data-site-design=club-archive] .ds-page[data-ds-page] .table-wrap{background:linear-gradient(to right,var(--bg) 40%,transparent) 0 /1.75rem 100% no-repeat local,linear-gradient(to left,var(--bg) 40%,transparent) 100% /1.75rem 100% no-repeat local,linear-gradient(to right,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) left 1px top 0 /.5rem 100% no-repeat scroll,linear-gradient(to left,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) right 1px top 0 /.5rem 100% no-repeat scroll,var(--bg)}"
+   ]
+  },
+  {
+   "cand": "7ce64ff8f8bb398e.css",
+   "base": "681b6dcf05361dc4.css",
+   "candBytes": 112849,
+   "baseBytes": 112858,
+   "rulesCand": 474,
+   "onlyCand": [
+    ".site-design.ds-root.ds-footy-record[data-site-design=footy-record] .ds-page[data-ds-page] .ds-table-scroll,.site-design.ds-root.ds-footy-record[data-site-design=footy-record] .ds-page[data-ds-page] .table-wrap{background:linear-gradient(var(--bg),var(--bg)) 0 /calc(.5rem + 2px) 100% no-repeat local,linear-gradient(var(--bg),var(--bg)) 100% /calc(.5rem + 2px) 100% no-repeat local,linear-gradient(to right,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) left 1px top 0 /.5rem 100% no-repeat scroll,linear-gradient(to left,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) right 1px top 0 /.5rem 100% no-repeat scroll,var(--bg)}"
+   ],
+   "onlyBase": [
+    ".site-design.ds-root.ds-footy-record[data-site-design=footy-record] .ds-page[data-ds-page] .ds-table-scroll,.site-design.ds-root.ds-footy-record[data-site-design=footy-record] .ds-page[data-ds-page] .table-wrap{background:linear-gradient(to right,var(--bg) 40%,transparent) 0 /1.75rem 100% no-repeat local,linear-gradient(to left,var(--bg) 40%,transparent) 100% /1.75rem 100% no-repeat local,linear-gradient(to right,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) left 1px top 0 /.5rem 100% no-repeat scroll,linear-gradient(to left,color-mix(in srgb,var(--text-muted) 75%,transparent),transparent) right 1px top 0 /.5rem 100% no-repeat scroll,var(--bg)}"
+   ]
+  }
+ ]
+}

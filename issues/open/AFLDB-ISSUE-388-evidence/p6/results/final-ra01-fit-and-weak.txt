@@ -1,0 +1,4 @@
+inj-fr     rows 1486 | fit rows 637 with any edge paint 7 with row share > 0 0 max paint level 22 | overflow rows 849 weak right shade (<40) at scroll 0: 16 of which text cut 0 | hidden > 40 px and weak 0
+final-fr   rows 1486 | fit rows 637 with any edge paint 6 with row share > 0 0 max paint level 22 | overflow rows 849 weak right shade (<40) at scroll 0: 16 of which text cut 0 | hidden > 40 px and weak 0
+inj-ca     rows 1644 | fit rows 778 with any edge paint 20 with row share > 0 12 max paint level 26 | overflow rows 866 weak right shade (<40) at scroll 0: 7 of which text cut 4 | hidden > 40 px and weak 4
+final-ca   rows 1644 | fit rows 778 with any edge paint 20 with row share > 0 12 max paint level 26 | overflow rows 866 weak right shade (<40) at scroll 0: 7 of which text cut 4 | hidden > 40 px and weak 4

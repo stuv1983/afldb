@@ -1,0 +1,30 @@
+15c15
+< if (!label || !FULL || !['focus', 'regress', 'click', 'frames'].includes(mode)) { console.error('usage: f002-probe.cjs <kit> <repo> <url> <out.json> <label> --design fr|ca|sd --mode focus|regress|click|frames'); process.exit(2); }
+---
+> if (!label || !FULL || !['focus', 'regress', 'click', 'frames', 'framesat'].includes(mode)) { console.error('usage: f002-probe.cjs <kit> <repo> <url> <out.json> <label> --design fr|ca|sd --mode focus|regress|click|frames'); process.exit(2); }
+38c38
+<   const load = async (page, p, w) => { await page.setViewportSize({ width: w, height: 900 }); const resp = await gotoSettled(page, url + p); await page.evaluate(`window.__f = (${LIB.toString()})(); 0`); await page.evaluate(() => { document.querySelectorAll('main details').forEach((d) => { d.open = true; }); return document.fonts.ready.then(() => true); }); await page.waitForTimeout(150); return resp; };
+---
+>   const load = async (page, p, w) => { await page.setViewportSize({ width: w, height: 900 }); const resp = await gotoSettled(page, url + p); await page.evaluate(`window.__f = (${LIB.toString()})(); 0`); await page.evaluate(() => { document.querySelectorAll('main details').forEach((d) => { d.open = true; }); return document.fonts.ready.then(() => true); }); await page.waitForTimeout(Number(process.env.F002_SETTLE_MS || 150)); return resp; };
+100a101,121
+>   } else if (mode === 'framesat') {
+>     // cases [{path,w,scheme,kind,press: <n>|'firstfail', viewport?: bool}] : Tab from the region `press` times (or until the first press whose control is covered), then shoot.
+>     const cases = JSON.parse(fs.readFileSync(flag('--cases'), 'utf8')); fs.mkdirSync(SHOTS, { recursive: true });
+>     for (const c of cases) {
+>       const { ctx, page } = await newPage(c.scheme, c.w, !!initJs); await load(page, c.path, c.w); const n = await tag(page); let idx = -1;
+>       for (let i = 0; i < n; i += 1) { const info = await select(page, i); if (info.kind === c.kind && info.over >= 2) { idx = i; break; } }
+>       const rec = { path: c.path, w: c.w, scheme: c.scheme, kind: c.kind, want: c.press, viewport: !!c.viewport, found: idx >= 0, trail: [] }; if (idx < 0) { res.rows.push(rec); await ctx.close(); continue; }
+>       await select(page, idx); await page.evaluate(() => { const e = document.querySelector('[data-f]'); e.scrollLeft = 0; e.scrollIntoView({ block: 'start' }); window.scrollBy(0, -100); e.focus({ preventScroll: true }); }); await frames2(page);
+>       const stop = c.press === 'firstfail' ? 40 : Number(c.press); let k = 0;
+>       for (k = 1; k <= stop; k += 1) {
+>         if (flag('--suppress-fix')) await page.evaluate(() => document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+>         await page.keyboard.press('Tab'); await frames2(page);
+>         const r = await page.evaluate(() => { const e = document.querySelector('[data-f]'); const a = document.activeElement; if (!a || a === e || !e.contains(a)) return { inside: false }; const b = a.getBoundingClientRect(); const bar = document.querySelector('nav.ds-sd-tabs,.ds-sd-tabs'); const bb = bar ? bar.getBoundingClientRect() : null; return { inside: true, why: window.__f.reach(e, a), text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 30), sl: Math.round(e.scrollLeft), sy: Math.round(scrollY), top: Math.round(b.top), bottom: Math.round(b.bottom), barTop: bb ? Math.round(bb.top) : null, vh: innerHeight }; });
+>         rec.trail.push({ k, ...r }); if (!r.inside) break; if (c.press === 'firstfail' && r.why) break;
+>       }
+>       const last = rec.trail[rec.trail.length - 1] || {}; rec.pressed = k > stop ? stop : k; rec.text = last.text; rec.reach = last.why; rec.scrollLeft = last.sl; rec.scrollY = last.sy; rec.controlTop = last.top; rec.controlBottom = last.bottom; rec.barTop = last.barTop; rec.innerHeight = last.vh;
+>       const f = `${design}__${label}__${c.path.replace(/[^a-z0-9]+/gi, '_').slice(0, 50)}__${c.kind}__${c.w}__${c.scheme}__tab${rec.pressed}${c.viewport ? '__viewport' : ''}.png`;
+>       if (c.viewport) { await page.screenshot({ path: path.join(SHOTS, f) }); }
+>       else { const clip = await page.evaluate(async () => { const e = document.querySelector('[data-f]'); const act = document.activeElement; window.scrollBy(0, act.getBoundingClientRect().top - innerHeight / 2); await window.__f.frames(); const b = e.getBoundingClientRect(); const r = act.getBoundingClientRect(); const x = Math.max(0, b.left - 8); const y = Math.max(0, r.top - 150); return { x, y, width: Math.min(innerWidth - x, b.width + 16), height: Math.min(300, innerHeight - y) }; }); await page.screenshot({ path: path.join(SHOTS, f), clip }); }
+>       rec.shot = f; res.rows.push(rec); await ctx.close();
+>     }

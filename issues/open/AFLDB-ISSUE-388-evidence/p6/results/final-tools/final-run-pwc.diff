@@ -1,0 +1,8 @@
+66c66
+< PC=3891; PB=3892
+---
+> PC=3897; PB=3892   # final copy: the Classic candidate on :3897 (3891-3895 are the design servers)
+211a212,214
+>     PW_ROUTES=all pw "http://localhost:$PC" "$OUT/pw-classic-cand" "$C/repo" AFLDB_E2E_P2=1 AFLDB_E2E_P3=1 AFLDB_E2E_P4=1 AFLDB_E2E_P5=1 AFLDB_E2E_P6=1 AFLDB_E2E_DESIGN=classic AFLDB_E2E_CLASSIC_NR_FILE="$NRFILE" \
+>       -- --no-deps --project=capture-1440 --grep "${PW_GREP_CLASSIC:-\\[p[2-6]:classic}" 2>&1 | tee "$OUT/pw-classic-nr.log" ;;
+>   pw-classic-nr) # final copy: ONLY the Classic not-recorded file step of pw-classic (the old file was removed from the host), cand server on :3897

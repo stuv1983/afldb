@@ -1,0 +1,32 @@
+{
+ "candKeys": [
+  "215.js",
+  "4564.js",
+  "7743.js",
+  "9121.js"
+ ],
+ "baseKeys": [
+  "1176.js",
+  "4588.js",
+  "9869.js",
+  "9907.js"
+ ],
+ "modulesCand": 20,
+ "modulesBase": 20,
+ "onlyCand": [
+  "module:#:(e,t,r)=>{\"use strict\";r.d(t,{y:()=>s});var n=r(#),a=r(#),l=r.n(a);function s({label:e,active:t,direction:r,href:a,onClick:i,className:o}){let c=(0,n.jsxs)(\"span\",{className:\"sort-content\",style:{display:\"flex\",alignItems:\"center\",gap:\"0.25em\"},children:[e,(0,n.jsx)(\"span\",{className:\"sort-",
+  "module:#:(e,t,r)=>{\"use strict\";r.d(t,{ReorderableSections:()=>l});var n=r(#),a=r(#);function l({storageKey:e,sections:t}){let r=t.map(e=>e.id),s=(0,a.useRef)(null),[i,o]=(0,a.useState)(null),c=`afldb:table-order:${e}`,u=`${c}|${r.join()}`,[d,f]=(0,a.useState)({signature:u,order:r});d.signature!==u&",
+  "module:#:(e,t,r)=>{\"use strict\";r.r(t),r.d(t,{UnmatchedPlayer:()=>u});var n=r(#),a=r(#),l=r(#);let s=(0,l.createServerReference)(\"ACTIONID\",l.callServer,void 0,l.findSourceMapURL,\"submitPlayerLinkSuggestion\"),i=(0,l.createServerReference)(\"ACTIONID\",l.callServer,void 0,l.findSourceMapURL,\"isSuperAdm",
+  "module:#:(e,t,r)=>{\"use strict\";r.r(t),r.d(t,{SortableTable:()=>s});var n=r(#),a=r(#),l=r(#);function s({columns:e,items:t,defaultSort:r,defaultDir:i=\"desc\",caption:o,className:c}){let[u,d]=(0,a.useState)(r),[f,m]=(0,a.useState)(i),p=(0,a.useMemo)(()=>{if(!u)return t;let r=e.find(e=>e.key===u);if(!r",
+  "module:#:(e,t,r)=>{r.d(t,{SpecialRecordLifecyclePanel:()=>f});var s=r(#),n=r(#),a=r(#),i=r(#);let c=(0,i.createServerReference)(\"ACTIONID\",i.callServer,void 0,i.findSourceMapURL,\"suppressFirstKickGoalAction\"),l=(0,i.createServerReference)(\"ACTIONID\",i.callServer,void 0,i.findSourceMapURL,\"suppressAf",
+  "module:#:(e,t,r)=>{r.d(t,{SpecialRecordReplacePanel:()=>f});var s=r(#),n=r(#),a=r(#),i=r(#),c=r(#);let l=(0,c.createServerReference)(\"ACTIONID\",c.callServer,void 0,c.findSourceMapURL,\"replaceFirstKickGoalAction\"),d=(0,c.createServerReference)(\"ACTIONID\",c.callServer,void 0,c.findSourceMapURL,\"replac"
+ ],
+ "onlyBase": [
+  "module:#:(e,t,r)=>{r.d(t,{SpecialRecordReplacePanel:()=>g});var s=r(#),n=r(#),a=r(#),i=r(#),c=r(#);let l=(0,c.createServerReference)(\"ACTIONID\",c.callServer,void 0,c.findSourceMapURL,\"replaceFirstKickGoalAction\"),d=(0,c.createServerReference)(\"ACTIONID\",c.callServer,void 0,c.findSourceMapURL,\"replac",
+  "module:#:(e,t,r)=>{r.d(t,{SpecialRecordLifecyclePanel:()=>g});var s=r(#),n=r(#),a=r(#),i=r(#);let c=(0,i.createServerReference)(\"ACTIONID\",i.callServer,void 0,i.findSourceMapURL,\"suppressFirstKickGoalAction\"),l=(0,i.createServerReference)(\"ACTIONID\",i.callServer,void 0,i.findSourceMapURL,\"suppressAf",
+  "module:#:(e,t,r)=>{\"use strict\";r.d(t,{y:()=>s});var n=r(#),a=r(#),l=r.n(a);function s({label:e,active:t,direction:r,href:a,onClick:i,className:o}){let c=(0,n.jsxs)(\"span\",{className:\"sort-content\",style:{display:\"flex\",alignItems:\"center\",gap:\"0.25em\"},children:[e,(0,n.jsx)(\"span\",{className:\"sort-",
+  "module:#:(e,t,r)=>{\"use strict\";r.r(t),r.d(t,{UnmatchedPlayer:()=>d});var n=r(#),a=r(#),l=r(#);let s=(0,l.createServerReference)(\"ACTIONID\",l.callServer,void 0,l.findSourceMapURL,\"submitPlayerLinkSuggestion\"),i=(0,l.createServerReference)(\"ACTIONID\",l.callServer,void 0,l.findSourceMapURL,\"isSuperAdm",
+  "module:#:(e,t,r)=>{\"use strict\";r.d(t,{ReorderableSections:()=>l});var n=r(#),a=r(#);function l({storageKey:e,sections:t}){let r=t.map(e=>e.id),s=(0,a.useRef)(null),[i,o]=(0,a.useState)(null),c=`afldb:table-order:${e}`,d=`${c}|${r.join()}`,[u,f]=(0,a.useState)({signature:d,order:r});u.signature!==d&",
+  "module:#:(e,t,r)=>{\"use strict\";r.r(t),r.d(t,{SortableTable:()=>s});var n=r(#),a=r(#),l=r(#);function s({columns:e,items:t,defaultSort:r,defaultDir:i=\"desc\",caption:o,className:c}){let[d,u]=(0,a.useState)(r),[f,m]=(0,a.useState)(i),p=(0,a.useMemo)(()=>{if(!d)return t;let r=e.find(e=>e.key===d);if(!r"
+ ]
+}

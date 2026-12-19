@@ -1,0 +1,124 @@
+{
+  "gate": "masked module bodies (E1-early F-001)",
+  "equal": false,
+  "problems": [
+    "/layout.js: masked modules differ and survive canonical renaming (only cand 1, only base 1)"
+  ],
+  "layoutBytesInfo": {
+    "cand": [
+      {
+        "name": "/admin/layout.js",
+        "file": "layout-ff14a8965c27d3f1.js",
+        "bytes": 3354,
+        "sha256": "38e3282e814776c0cbaab9859563c71c005a792fe19faee47a55830aa7f5dab9"
+      },
+      {
+        "name": "/error.js",
+        "file": "error-685ec23c0c8592ce.js",
+        "bytes": 1320,
+        "sha256": "0ba6c72ba31e25e1868114b78f5d77cc38d8882091ebc2d5fd7eb87165407791"
+      },
+      {
+        "name": "/layout.js",
+        "file": "layout-e766890c37de0aad.js",
+        "bytes": 37282,
+        "sha256": "33e29335fef5f2bf966201ce97efc4ab4bef6c4b0bcff57629988681f80427db"
+      }
+    ],
+    "base": [
+      {
+        "name": "/admin/layout.js",
+        "file": "layout-193bdb2881a2b176.js",
+        "bytes": 3356,
+        "sha256": "c1db1a5f4e8c5f749a69545836b6770f4fcb03ccd22c02448c8d930554973a2e"
+      },
+      {
+        "name": "/error.js",
+        "file": "error-f7bef6b0bbeca468.js",
+        "bytes": 1320,
+        "sha256": "a05e3bec95b25a31f97f3c3194a00e969f17e9bef989dbb7a59f58e305f325d4"
+      },
+      {
+        "name": "/layout.js",
+        "file": "layout-57fd9bdf4b8fa034.js",
+        "bytes": 35445,
+        "sha256": "1d18c3da035aa5b0f7ec3c46f8b6b87e7e223ff97486f0b87aa5af722169e892"
+      }
+    ]
+  },
+  "minifierNaming": [
+    {
+      "name": "/admin/layout.js",
+      "modules": [
+        {
+          "cand": "module:#:(e,a,n)=>{\"use strict\";n.d(a,{AdminNav:()=>h});var r=n(#),i=n(#),s=n.n(i),t=n(#),d=n(#),l=n(#);let c=(0,l.creat",
+          "base": "module:#:(e,a,n)=>{\"use strict\";n.d(a,{AdminNav:()=>h});var r=n(#),i=n(#),s=n.n(i),t=n(#),d=n(#),l=n(#);let c=(0,l.creat"
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "name": "/layout.js",
+      "equal": false,
+      "maskedEqual": false,
+      "minifierNaming": false,
+      "namingModules": [
+        {
+          "cand": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{CompareTray:()=>o});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#);function o(){",
+          "base": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{CompareTray:()=>d});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#);function d(){"
+        },
+        {
+          "cand": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{PrimaryNav:()=>o,TabBar:()=>d});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#);f",
+          "base": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{PrimaryNav:()=>d,TabBar:()=>o});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#);f"
+        },
+        {
+          "cand": "module:#:e=>{e.exports={style:{fontFamily:\"'IBM Plex Sans', 'IBM Plex Sans Fallback'\"},className:\"__className_283fea\",va",
+          "base": "module:#:e=>{e.exports={style:{fontFamily:\"'IBM Plex Sans', 'IBM Plex Sans Fallback'\"},className:\"__className_283fea\",va"
+        },
+        {
+          "cand": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{ConsentBanner:()=>o});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#);let c=(0,i.createS",
+          "base": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{ConsentBanner:()=>d});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#);let c=(0,i.createS"
+        },
+        {
+          "cand": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{MM:()=>u,PE:()=>f,PQ:()=>v,S7:()=>o,Uh:()=>n,Wy:()=>c,XF:()=>t,Xr:()=>h,f5:()=>x,",
+          "base": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{MM:()=>u,PE:()=>f,PQ:()=>v,S7:()=>d,Uh:()=>n,Wy:()=>c,XF:()=>t,Xr:()=>h,f5:()=>p,"
+        },
+        {
+          "cand": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{TopChrome:()=>u});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),o=s(#),d=s(#),h",
+          "base": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{TopChrome:()=>u});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),d=s(#),o=s(#),h"
+        },
+        {
+          "cand": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Uq:()=>d,Vp:()=>i,nc:()=>c,s8:()=>o});var r=s(#),l=s(#);let t=[\"/players\",\"/clubs",
+          "base": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Uq:()=>o,Vp:()=>i,nc:()=>c,s8:()=>d});var r=s(#),l=s(#);let t=[\"/players\",\"/clubs"
+        },
+        {
+          "cand": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{$f:()=>c,IE:()=>n,OX:()=>i,dS:()=>d,wL:()=>o});var r=s(#);let l=new Set;function ",
+          "base": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{$f:()=>c,IE:()=>n,OX:()=>i,dS:()=>o,wL:()=>d});var r=s(#);let l=new Set;function "
+        },
+        {
+          "cand": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>o});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/player",
+          "base": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{Q:()=>i,s:()=>d});var r=s(#);let l=\"club-archive\",t=[\"/clubs\",\"/seasons\",\"/player"
+        },
+        {
+          "cand": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{BottomChrome:()=>m});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),o=s(#);let d",
+          "base": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{BottomChrome:()=>m});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),d=s(#);let o"
+        },
+        {
+          "cand": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{ClubArchiveHeader:()=>f});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),o=s(#),",
+          "base": "module:#:(e,a,s)=>{\"use strict\";s.d(a,{ClubArchiveHeader:()=>f});var r=s(#),l=s(#),t=s.n(l),n=s(#),i=s(#),c=s(#),d=s(#),"
+        }
+      ],
+      "modulesCand": 54,
+      "modulesBase": 54,
+      "onlyCand": [
+        "module:#:(e,a,s)=>{\"use strict\";s.d(a,{SiteFrame:()=>o});var r=s(#),l=s(#),t=s(#);let n=e=>\"sticky\"===getComputedStyle(e).position;function i(){return(0,t.useEffect)(()=>{let e=0,a=-1/0,s=()=>{a=performance.now()},r=s=>{let r=s.target;r instanceof Element&&r.closest(\".ds-root\")&&function(e,a){if(a<1"
+      ],
+      "onlyBase": [
+        "module:#:(e,a,s)=>{\"use strict\";s.d(a,{SiteFrame:()=>n});var r=s(#),l=s(#),t=s(#);function n({design:e,before:a,sidebarLayout:s,sidebarNav:i,after:c,fontClass:d,shell:o,children:h}){let m=(0,l.usePathname)()??\"/\";return(0,t.S7)(m)?(0,r.jsxs)(r.Fragment,{children:[a,s?(0,r.jsxs)(\"div\",{className:\"con"
+      ],
+      "maskedSha256Cand": "7781050f836443e546d2a26ba9d9047074f067b9b1ec329f55265af02cba2e1c",
+      "maskedSha256Base": "36a92c3f5c181d3e316be5a758330ae2a7c3ee4a8d82859ca1c72b6680a95cf8"
+    }
+  ]
+}

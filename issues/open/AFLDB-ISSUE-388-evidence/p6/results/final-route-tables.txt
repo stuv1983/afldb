@@ -1,0 +1,15 @@
+== final cand (ac35f473) vs C1 Classic candidate a557e41b (cand-20261218T0829Z)
+IDENTICAL
+== fr design build vs final cand
+IDENTICAL
+== ca design build vs final cand
+IDENTICAL
+== sd design build vs final cand
+IDENTICAL
+== line counts
+  171 /mnt/ssd/afldb-i388-p6-base-c1final/p6/route-table.txt
+  171 /mnt/ssd/afldb-i388-p6-cand-20261219T0451Z/p6/route-table.txt
+  171 /mnt/ssd/afldb-i388-p6-fr-20261219T0451Z/p6/route-table.txt
+  171 /mnt/ssd/afldb-i388-p6-ca-20261219T0451Z/p6/route-table.txt
+  171 /mnt/ssd/afldb-i388-p6-sd-20261219T0451Z/p6/route-table.txt
+  855 total

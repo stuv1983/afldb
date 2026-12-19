@@ -1,0 +1,49 @@
+pairs 894 (missing in after 0); layout differs (over/tcut/kind) 0; overflow 302, fit 592
+overflow rows with right shade < 40 at scroll 0: before 25, after 1; of these text cut (tcut>0.5): before 7, after 0; padding only: before 18, after 1
+text-cutting overflow rows 284: lowest r0 before 29, after 103; padding-only rows 18
+fit rows with any edge paint: before 21, after 20
+overflow rows: l0>0 before 0 after 0; rMax>0 before 22 after 22; pinned regions lMax>0 after 78; unpinned lMax<40 before 0 after 0
+hidden > 40 px but right shade < 40 (before): 0, after: 0
+worse after (r0 down >3, l0 up >3, rMax up >3, lMax down >3 unpinned): 0
+still weak after (1):
+  PADONLY /records/coaches w761 dark most-games "Most games coached" hid 4 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 1->35 l0 0->0 rMax 0->0 lMax 1->35 ownImg true
+before weak (<40):
+  PADONLY /clubs/fitzroy w390 light players "Players" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star w360 light nominations-by-season "Nominations by season" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 15->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/brownlow-medal w360 light multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /records/first-kick-goal w390 light by-club "First-kick goals by club" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 15->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow w360 light multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /records/coaches w761 light most-games "Most games coached" hid 4 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 1->41 l0 0->0 rMax 0->0 lMax 1->41
+  TEXTCUT /clubs/fitzroy w834 light table-wrap "Fitzroy’s five largest crowds" hid 15 pad 12 tcut 3.3 pins 1 cls table-wrap r0 38->114 l0 0->0 rMax 0->0 lMax 37->114
+  TEXTCUT /aflw/matches/2017-gf-brl-ade w761 light team-sheet-brl "Brisbane team sheet" hid 14 pad 12.8 tcut 1.3 pins 1 cls ds-table-scroll r0 34->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /aflw/players w834 light players "AFLW players" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 12->123 l0 0->0 rMax 0->0 lMax 11->122
+  PADONLY /awards/rising-star w360 dark nominations-by-season "Nominations by season" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 13->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/brownlow-medal w360 dark multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow w360 dark multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/fitzroy w390 dark players "Players" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /records/first-kick-goal w390 dark by-club "First-kick goals by club" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 13->103 l0 0->0 rMax 0->0 lMax 0->0
+  TEXTCUT /aflw/matches/2017-gf-brl-ade w760 dark team-sheet-brl "Brisbane team sheet" hid 15 pad 12.8 tcut 2.3 pins 1 cls ds-table-scroll r0 34->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /records/coaches w761 dark most-games "Most games coached" hid 4 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 1->35 l0 0->0 rMax 0->0 lMax 1->35
+  TEXTCUT /clubs/fitzroy w834 dark table-wrap "Fitzroy’s five largest crowds" hid 15 pad 12 tcut 3.3 pins 1 cls table-wrap r0 36->112 l0 0->0 rMax 0->0 lMax 37->112
+  TEXTCUT /aflw/matches/2017-gf-brl-ade w761 dark team-sheet-brl "Brisbane team sheet" hid 14 pad 12.8 tcut 1.3 pins 1 cls ds-table-scroll r0 29->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /aflw/players w834 dark players "AFLW players" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 10->103
+  PADONLY /clubs/footscray w1024 light club-records "Club records" hid 11 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 23->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/footscray w1024 dark club-records "Club records" hid 11 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 20->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/western-bulldogs w1024 dark club-records "Club records" hid 11 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 20->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/western-bulldogs w1024 light club-records "Club records" hid 11 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 23->123 l0 0->0 rMax 0->0 lMax 0->0
+  TEXTCUT /clubs/compare?club1=carlton&club2=collingwood w1024 light table-wrap "Brownlow votes polled in matches between these clubs — 534 v" hid 15 pad 12 tcut 2.7 pins 1 cls table-wrap r0 38->114 l0 0->0 rMax 0->0 lMax 37->114
+  TEXTCUT /clubs/compare?club1=carlton&club2=collingwood w1024 dark table-wrap "Brownlow votes polled in matches between these clubs — 534 v" hid 15 pad 12 tcut 2.7 pins 1 cls table-wrap r0 36->112 l0 0->0 rMax 0->0 lMax 37->112
+fit rows (first 12):
+  /venues/melbourne-cricket-ground w390 light table-wrap "Games at Melbourne Cricket Ground" hid 0 pad 6.4 tcut 0 pins 0 cls table-wrap paint before 0,0,0,0 after 0,0,0,0
+  /venues/melbourne-cricket-ground w390 light table-wrap "Goals at Melbourne Cricket Ground" hid 0 pad 6.4 tcut 0 pins 0 cls table-wrap paint before 0,0,0,0 after 0,0,0,0
+  /venues/melbourne-cricket-ground w390 light table-wrap "Recorded marks at Melbourne Cricket Ground" hid 0 pad 6.4 tcut 0 pins 0 cls table-wrap paint before 0,0,0,0 after 0,0,0,0
+  /venues/melbourne-cricket-ground w390 light table-wrap "Recorded kicks at Melbourne Cricket Ground" hid 0 pad 6.4 tcut 0 pins 0 cls table-wrap paint before 0,0,0,0 after 0,0,0,0
+  /venues/melbourne-cricket-ground w390 light table-wrap "Recorded handballs at Melbourne Cricket Ground" hid 0 pad 6.4 tcut 0 pins 0 cls table-wrap paint before 0,0,0,0 after 0,0,0,0
+  /matches/4866 w760 light periods "Quarter by quarter" hid 0 pad 12.8 tcut 0 pins 1 cls ds-table-scroll paint before 26,0,26,0 after 26,0,26,0
+  /clubs/fitzroy w360 light premiership-players "Premiership players" hid 0 pad 4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w390 light premiership-players "Premiership players" hid 0 pad 4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 light ds-table-scroll "Best and fairest" hid 0 pad 12.8 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w390 light ds-table-scroll "Best and fairest" hid 0 pad 12.8 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 light ds-table-scroll "Captains" hid 0 pad 12.8 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w390 light ds-table-scroll "Captains" hid 0 pad 12.8 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+overflow rows hidden 2-40 px: 94; shade before min 1, after min 35

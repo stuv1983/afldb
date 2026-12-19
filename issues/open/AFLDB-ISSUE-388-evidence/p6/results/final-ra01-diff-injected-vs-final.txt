@@ -1,0 +1,48 @@
+== fr audit-std
+AUDIT rows injected 1312 final 1312 | rows equal in status, flags, fit, cut count and region layout 1312, differing 0, missing in final 0 | rows whose cue levels differ by 1+ 5, region cue values differing by more than 3: 0 (largest 1 of 255)
+flags injected {"NOTAB":30,"STATUS":256,"PADONLY":8,"CONSOLE":16} final {"NOTAB":30,"STATUS":256,"PADONLY":8,"CONSOLE":16}
+== fr audit-x1024
+AUDIT rows injected 408 final 408 | rows equal in status, flags, fit, cut count and region layout 408, differing 0, missing in final 0 | rows whose cue levels differ by 1+ 4, region cue values differing by more than 3: 0 (largest 2 of 255)
+flags injected {"NOTAB":24,"PADONLY":2,"STATUS":32,"CONSOLE":2} final {"NOTAB":24,"PADONLY":2,"STATUS":32,"CONSOLE":2}
+== ca audit-std
+AUDIT rows injected 1312 final 1312 | rows equal in status, flags, fit, cut count and region layout 1312, differing 0, missing in final 0 | rows whose cue levels differ by 1+ 42, region cue values differing by more than 3: 0 (largest 3 of 255)
+flags injected {"NOTAB":32,"STATUS":256,"CONSOLE":16,"PADONLY":2} final {"NOTAB":32,"STATUS":256,"CONSOLE":16,"PADONLY":2}
+== ca audit-x1024
+AUDIT rows injected 408 final 408 | rows equal in status, flags, fit, cut count and region layout 408, differing 0, missing in final 0 | rows whose cue levels differ by 1+ 0, region cue values differing by more than 3: 0 (largest 0 of 255)
+flags injected {"NOTAB":32,"STATUS":32,"CONSOLE":2} final {"NOTAB":32,"STATUS":32,"CONSOLE":2}
+== fr audit-x360
+AUDIT rows injected 408 final 408 | rows equal in status, flags, fit, cut count and region layout 408, differing 0, missing in final 0 | rows whose cue levels differ by 1+ 12, region cue values differing by more than 3: 0 (largest 2 of 255)
+flags injected {"NOTAB":128,"SHARED":8,"STATUS":32,"LASTCOL":4,"PADONLY":8,"CONSOLE":2} final {"NOTAB":128,"SHARED":8,"STATUS":32,"LASTCOL":4,"PADONLY":8,"CONSOLE":2}
+== fr audit-x834
+AUDIT rows injected 408 final 408 | rows equal in status, flags, fit, cut count and region layout 408, differing 0, missing in final 0 | rows whose cue levels differ by 1+ 4, region cue values differing by more than 3: 0 (largest 1 of 255)
+flags injected {"NOTAB":52,"PADONLY":10,"STATUS":32,"SHARED":2,"CONSOLE":2} final {"NOTAB":52,"PADONLY":10,"STATUS":32,"SHARED":2,"CONSOLE":2}
+== ca audit-x360
+AUDIT rows injected 408 final 408 | rows equal in status, flags, fit, cut count and region layout 408, differing 0, missing in final 0 | rows whose cue levels differ by 1+ 40, region cue values differing by more than 3: 0 (largest 1 of 255)
+flags injected {"NOTAB":128,"SHARED":8,"STATUS":32,"LASTCOL":2,"CUE-R":2,"CONSOLE":2} final {"NOTAB":128,"SHARED":8,"STATUS":32,"LASTCOL":2,"CUE-R":2,"CONSOLE":2}
+== ca audit-x390
+AUDIT rows injected 408 final 408 | rows equal in status, flags, fit, cut count and region layout 408, differing 0, missing in final 0 | rows whose cue levels differ by 1+ 45, region cue values differing by more than 3: 0 (largest 2 of 255)
+flags injected {"PADONLY":8,"NOTAB":124,"SHARED":8,"STATUS":32,"LASTCOL":2,"CUE-R":2,"CONSOLE":2} final {"PADONLY":8,"NOTAB":124,"SHARED":8,"STATUS":32,"LASTCOL":2,"CUE-R":2,"CONSOLE":2}
+== fr probe-shade4
+SHADE rows injected 672 final 672 | missing in final 0 | layout/text-cut differing rows 0 | edge-column differing rows 0 | rows with any shade level differing 3 (largest 116 of 255), shade values differing by more than 3: 2 | rows fully within tolerance 670
+  DIFF /players/martin-leslie-9175/matches|1024|dark|0 matches :: lMid 116->0
+  DIFF /players/jack-dyer-6244/matches|1024|dark|0 matches :: lMid 116->0
+== fr probe-shadex
+SHADE rows injected 814 final 814 | missing in final 0 | layout/text-cut differing rows 0 | edge-column differing rows 0 | rows with any shade level differing 4 (largest 117 of 255), shade values differing by more than 3: 6 | rows fully within tolerance 810
+  DIFF /seasons/1964|360|dark|5 matches-round-3 :: lMid 117->0
+  DIFF /venues/toorak-park|360|dark|2 venue-clubs :: lMax 0->116, lMid 0->116
+  DIFF /awards/rising-star?q=zzzzqx|360|dark|1 nominations-by-club :: lMax 0->7
+  DIFF /aflw/match-search|834|dark|0 results :: lMax 0->116, lMid 0->116
+== ca probe-shade4
+SHADE rows injected 894 final 894 | missing in final 0 | layout/text-cut differing rows 0 | edge-column differing rows 0 | rows with any shade level differing 2 (largest 111 of 255), shade values differing by more than 3: 4 | rows fully within tolerance 892
+  DIFF /coaches/dan-minogue-20|834|dark|2 table-wrap :: lMax 0->111, lMid 0->111
+  DIFF /players/martin-leslie-9175/matches|1024|dark|0 matches :: lMax 0->103, lMid 0->103
+== ca probe-shadex
+SHADE rows injected 750 final 750 | missing in final 0 | layout/text-cut differing rows 0 | edge-column differing rows 0 | rows with any shade level differing 9 (largest 123 of 255), shade values differing by more than 3: 16 | rows fully within tolerance 742
+  DIFF /records/first-kick-goal|360|dark|0 players :: lMax 0->103, lMid 0->103
+  DIFF /records/first-kick-goal?club=geelong|360|light|0 players :: lMax 0->123, lMid 0->123
+  DIFF /records/first-kick-goal?club=geelong|360|light|1 by-club :: lMax 0->123, lMid 0->123
+  DIFF /matches/16726|390|dark|0 periods :: lMax 103->0, lMid 103->0
+  DIFF /matches/16726|390|dark|1 squad-melbourne :: lMax 103->0, lMid 103->0
+  DIFF /matches/16726|390|dark|2 squad-st-kilda :: lMax 103->0, lMid 103->0
+  DIFF /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0&page=2|390|dark|0 board :: lMax 0->103, lMid 0->103
+  DIFF /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0&page=2|390|dark|1 drill-down :: lMax 0->103, lMid 0->103

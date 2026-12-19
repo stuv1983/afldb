@@ -1,0 +1,13 @@
+38s jobs left 121/144 rows 80
+54s jobs left 116/144 rows 120
+62s jobs left 110/144 rows 140
+92s jobs left 90/144 rows 200
+108s jobs left 77/144 rows 240
+123s jobs left 69/144 rows 280
+184s jobs left 48/144 rows 440
+237s jobs left 36/144 rows 640
+249s jobs left 28/144 rows 680
+263s jobs left 16/144 rows 720
+302s jobs left 2/144 rows 860
+DONE ca shade before rows 894 errors 0 logging 0 refused 0 321s
+RC=0 t=322s

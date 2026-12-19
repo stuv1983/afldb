@@ -1,0 +1,78 @@
+pairs 814 (missing in after 0); layout differs (over/tcut/kind) 0; overflow 590, fit 224
+overflow rows with right shade < 40 at scroll 0: before 43, after 12; of these text cut (tcut>0.5): before 5, after 0; padding only: before 38, after 12
+text-cutting overflow rows 552: lowest r0 before 23, after 116; padding-only rows 38
+fit rows with any edge paint: before 2, after 2
+overflow rows: l0>0 before 0 after 0; rMax>0 before 0 after 0; pinned regions lMax>0 after 126; unpinned lMax<40 before 0 after 0
+hidden > 40 px but right shade < 40 (before): 0, after: 0
+worse after (r0 down >3, l0 up >3, rMax up >3, lMax down >3 unpinned): 0
+still weak after (12):
+  PADONLY /awards/rising-star w360 light nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /awards/rising-star w360 dark nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /awards/rising-star?q=zzzzqx w360 light nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /awards/rising-star?q=zzzzqx w360 dark nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /clubs/kangaroos w834 dark table-wrap "North Melbourne’s five largest crowds" hid 4 pad 12 tcut 0 pins 1 cls table-wrap r0 1->39 l0 0->0 rMax 0->0 lMax 1->39 ownImg true
+  PADONLY /clubs/sydney w834 light club-records "Club records" hid 3 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 1->24 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /clubs/sydney w834 dark club-records "Club records" hid 3 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->24 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /players/scott-pendlebury-11724 w834 dark matches "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /players/scott-pendlebury-11724 w834 light matches "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /match-search?search=1&club=collingwood,carlton&club_match=both w834 dark results "Match search results" hid 4 pad 6.4 tcut 0 pins 2 cls ds-table-scroll ds-pinned-scroll r0 1->39 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /aflw/players/Alexandra_Anderson?page=6 w834 dark match-log "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->8 ownImg true
+  PADONLY /aflw/players/Alexandra_Anderson?page=6 w834 light match-log "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->8 ownImg true
+before weak (<40):
+  PADONLY /awards/rising-star w360 light nominations-by-season "Nominations by season" hid 5 pad 12 tcut 0 pins 1 cls ds-table-scroll r0 2->57 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star w360 light nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star w360 dark nominations-by-season "Nominations by season" hid 5 pad 12 tcut 0 pins 1 cls ds-table-scroll r0 2->54 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star w360 dark nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star?q=zzzzqx w360 light nominations-by-season "Nominations by season" hid 5 pad 12 tcut 0 pins 1 cls ds-table-scroll r0 2->57 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star?q=zzzzqx w360 light nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star?q=zzzzqx w360 dark nominations-by-season "Nominations by season" hid 5 pad 12 tcut 0 pins 1 cls ds-table-scroll r0 2->54 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star?q=zzzzqx w360 dark nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/brownlow-medal w360 light multiple "Players with more than one Brownlow Medal" hid 7 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 6->89 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/brownlow-medal w360 dark multiple "Players with more than one Brownlow Medal" hid 7 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 6->85 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow w360 light multiple "Players with more than one Brownlow Medal" hid 7 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 6->89 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?club=collingwood w360 light multiple "Players with more than one Brownlow Medal" hid 7 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 6->89 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow w360 dark multiple "Players with more than one Brownlow Medal" hid 7 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 6->85 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?lq=zzzzqx w360 light multiple "Players with more than one Brownlow Medal" hid 7 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 6->89 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?club=collingwood w360 dark multiple "Players with more than one Brownlow Medal" hid 7 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 6->85 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?q=zzzzqx w360 light multiple "Players with more than one Brownlow Medal" hid 7 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 6->89 l0 0->0 rMax 0->0 lMax 6->88
+  PADONLY /brownlow?lq=zzzzqx w360 dark multiple "Players with more than one Brownlow Medal" hid 7 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 6->85 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?q=zzzzqx w360 dark multiple "Players with more than one Brownlow Medal" hid 7 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 6->85 l0 0->0 rMax 0->0 lMax 6->86
+  PADONLY /clubs/kangaroos w834 light table-wrap "North Melbourne’s five largest crowds" hid 4 pad 12 tcut 0 pins 1 cls table-wrap r0 1->41 l0 0->0 rMax 0->0 lMax 1->40
+  PADONLY /clubs/brisbane-lions w834 light table-wrap "Brisbane Lions’s five largest crowds" hid 6 pad 12 tcut 0 pins 1 cls table-wrap r0 4->73 l0 0->0 rMax 0->0 lMax 4->73
+  PADONLY /clubs/kangaroos w834 dark table-wrap "North Melbourne’s five largest crowds" hid 4 pad 12 tcut 0 pins 1 cls table-wrap r0 1->39 l0 0->0 rMax 0->0 lMax 1->39
+  PADONLY /clubs/brisbane-lions w834 dark table-wrap "Brisbane Lions’s five largest crowds" hid 6 pad 12 tcut 0 pins 1 cls table-wrap r0 4->70 l0 0->0 rMax 0->0 lMax 4->70
+  PADONLY /clubs/sydney w834 light club-records "Club records" hid 3 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 1->24 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/sydney w834 dark club-records "Club records" hid 3 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->24 l0 0->0 rMax 0->0 lMax 0->0
+  TEXTCUT /coaches/dan-minogue-20?opponent=geelong w834 dark table-wrap hid 14 pad 12 tcut 2.2 pins 1 cls table-wrap r0 33->117 l0 0->0 rMax 0->0 lMax 0->0
+  TEXTCUT /coaches/dan-minogue-20?opponent=geelong w834 light table-wrap hid 14 pad 12 tcut 2.2 pins 1 cls table-wrap r0 34->121 l0 0->0 rMax 0->0 lMax 0->0
+  TEXTCUT /records/most-goals?club=collingwood w834 dark career "Most Goals: career leaders" hid 15 pad 12 tcut 3 pins 1 cls ds-table-scroll ds-pinned-scroll r0 38->117 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /players/scott-pendlebury-11724 w834 dark matches "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /players/scott-pendlebury-11724 w834 light matches "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /players/patrick-voss-10252 w834 dark matches "Match log" hid 9 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 11->117 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /players/patrick-voss-10252 w834 light matches "Match log" hid 9 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 11->121 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /match-search?search=1&club=collingwood,carlton&club_match=both w834 dark results "Match search results" hid 4 pad 6.4 tcut 0 pins 2 cls ds-table-scroll ds-pinned-scroll r0 1->39 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /match-search?search=1&club=collingwood,carlton&club_match=both w834 light results "Match search results" hid 4 pad 6.4 tcut 0 pins 2 cls ds-table-scroll ds-pinned-scroll r0 1->41 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /players?page=268 w834 dark players "Players" hid 10 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 14->117 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /players?page=268 w834 light players "Players" hid 10 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 15->121 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /players?page=269 w834 dark players "Players" hid 10 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 14->117 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /players?page=269 w834 light players "Players" hid 10 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 15->121 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /aflw/players/Alexandra_Anderson?page=6 w834 dark match-log "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->8
+  PADONLY /aflw/players/Alexandra_Anderson?page=6 w834 light match-log "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 0->8 l0 0->0 rMax 0->0 lMax 0->8
+  PADONLY /aflw/players/Aasta_O%2527Connor w834 dark match-log "Match log" hid 10 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 14->117 l0 0->0 rMax 0->0 lMax 14->116
+  TEXTCUT /aflw/match-search?outcome=decided&margin_max=5 w834 dark results "Matches" hid 12 pad 6.4 tcut 5.7 pins 2 cls ds-table-scroll ds-pinned-scroll r0 23->117 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /aflw/players/Aasta_O%2527Connor w834 light match-log "Match log" hid 10 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 15->121 l0 0->0 rMax 0->0 lMax 14->121
+  TEXTCUT /aflw/match-search?outcome=decided&margin_max=5 w834 light results "Matches" hid 12 pad 6.4 tcut 5.7 pins 2 cls ds-table-scroll ds-pinned-scroll r0 23->121 l0 0->0 rMax 0->0 lMax 0->0
+fit rows (first 12):
+  /clubs/fitzroy w360 light premiership-players "Premiership players" hid 0 pad 4 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 light ds-table-scroll "Best and fairest winners" hid 0 pad 12 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 light ds-table-scroll "Captains" hid 0 pad 12 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 light ds-table-scroll "National honours" hid 0 pad 6.4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 dark premiership-players "Premiership players" hid 0 pad 4 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 dark ds-table-scroll "Best and fairest winners" hid 0 pad 12 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 dark ds-table-scroll "Captains" hid 0 pad 12 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 dark ds-table-scroll "National honours" hid 0 pad 6.4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/footscray w360 light premiership-players "Premiership players" hid 0 pad 4 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/footscray w360 light ds-table-scroll "Best and fairest winners" hid 0 pad 12 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/footscray w360 light ds-table-scroll "Captains" hid 0 pad 6.4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/footscray w360 dark premiership-players "Premiership players" hid 0 pad 4 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll paint before 0,0,0,0 after 0,0,0,0
+overflow rows hidden 2-40 px: 160; shade before min 0, after min 8
