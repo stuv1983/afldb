@@ -1,0 +1,38 @@
+// deploy | Shared fixes run cleanup record with archive hashes
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+Shared-fixes run cleanup, orchestrator 3, 19 Dec 2026 14:48-14:50Z (20 Dec AEDT). Commands run by the orchestrator over SSH and Git Bash.
+
+1. Liveness check before anything was removed (host 14:49:04Z):
+   - no process matching afldb-shared-fixes / chromium / playwright / vitest / next build / fault-server / isolated-pg / postgres -D /mnt/ssd
+   - listeners on 3890-3899: 0; on 5549x: 0; build lock /mnt/ssd/afldb-shared-fixes-build.lock absent
+   - every agent of the run finished and persisted (ledger rows 1-20); no agent in flight
+   - re-checked at 14:50:00Z: no process cwd inside any /mnt/ssd/afldb-shared-fixes-* path
+
+2. Evidence preserved first (D:\afldb-retained\shared-fixes-20261219\, SHA256SUMS there, `sha256sum -c` OK):
+   - afldb-shared-fixes-archive-20261219T1450Z.tgz (91,494,271 bytes; sha256 4f5393b7424d45bd09380db2a65724d35bcde61377d81830e2114f9a5de92917,
+     equal on host and workstation): the host kit dir (all S1-S6 outputs and frames) + the deploy workspace out/, kit/ and phase log.
+     Excluded: the deploy workspace's database dump and isolated PostgreSQL (the verified backup copy stays on the host, below), the clones.
+   - ui-evidence-2026-12-19-shared-fixes.tgz: reports/ui-evidence/2026-12-19-shared-fixes (762 files, gitignored; originals kept in the worktree)
+   - returns-shared-fixes-20261219.tgz: .phaneslight/returns/shared-fixes-20261219 (gitignored; originals kept)
+   - tracked evidence: docs/v2/evidence/shared-fixes-20261219/results/ (s5a-*, s5b-*, s6-h6-*, s7-dev-*)
+
+3. Removed (host, exact paths; 14:50Z):
+   /mnt/ssd/afldb-shared-fixes-base-20261219T103938Z      (base build 40a24823, sK-ffgRthi1u2fZbnxEqM)
+   /mnt/ssd/afldb-shared-fixes-cand-20261219T133334Z      (Classic final head, aCRE4O0whNsMFvFxP2Sas)
+   /mnt/ssd/afldb-shared-fixes-sd-20261219T133334Z        (Stats Desk final head, A-G2P2dDX3onQcets8iTb)
+   /mnt/ssd/afldb-shared-fixes-fr-20261219T112037Z        (Footy Record 2eb2d787, Qcu5Mvt2VsQ-o1FofbGfY)
+   /mnt/ssd/afldb-shared-fixes-ca-20261219T112037Z        (Club Archive 2eb2d787, 6AhsNggGm3q15KwzwJKFL)
+   /mnt/ssd/afldb-shared-fixes-kit-20261219T103938Z       (kit + outputs, archived above)
+   /mnt/ssd/afldb-shared-fixes-dev-20261219T1428Z and .log (deploy workspace; .env copy already shredded by H7)
+   /mnt/ssd/afldb-shared-fixes-archive-20261219T1450Z.tgz (host copy of the archive, after the workstation copy verified)
+   Earlier in the run (H6): old cand/sd 20261219T112037Z workspaces. Result: no /mnt/ssd/afldb-shared-fixes* left. /mnt/ssd 49% used.
+
+4. Kept (not this run's to remove, or retained by rule):
+   - /home/arm/backups/afldb-shared-fixes-dev-20261219T1428Z (verified pre-deploy DEV backup copy; rolls back to c0696402) and every older backup
+   - /home/arm/afldb-releases/* (current 9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv, previous c0696402165f-6JMvTHwB5DFXw-6e6Zp4c; release-tool managed)
+   - gate records in /mnt/ssd/afldb/records/deploy-preflight/ (shared operational records)
+   - D:\dev\afldb-shared-fixes-20261219 worktree and branch (the main session decides with the owner); D:\dev\afldb-issue-388, branch
+     claude/issue-388-p6, D:\afldb-retained\* (others), .codex/ untouched
+   - the gitignored PNGs and returns in the worktree (also archived above)
+
+5. After: DEV /api/health {"status":"ok","database":"ok"}; current/previous unchanged by the cleanup; the only listener of the AFLDB app is 127.0.0.1:3100.

@@ -1,0 +1,63 @@
+// deploy | Consolidated DEV deploy post-deploy confirmations (a) to (j)
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+Shared-fixes consolidated DEV deploy, post-deploy confirmations, 19 Dec 2026 14:42Z-14:46Z (20 Dec AEDT). Raw output of every item is in s7-dev-host-phases.txt.
+Release 9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv (BUILD_ID zOcOl6HUXK-JwUDVaeBuv), revision 9393220a2dcbd49a2f1b696b9ae232066a032a16. No production access.
+
+(a) state 9393220a...                                                                      PASS
+    current  -> releases/9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv; release.json revision 9393220a2dcbd49a2f1b696b9ae232066a032a16, buildId zOcOl6HUXK-JwUDVaeBuv,
+             siteDesign classic (env), migrationHead 119_draftguru_gate_app_read.sql, 13055 files
+    previous -> releases/c0696402165f-6JMvTHwB5DFXw-6e6Zp4c  (readlink; equals the expected rollback release)
+    live checkout dev-v2-main = 9393220a...; release.json names it; MainPID 1998942 (was 1442780), active/running since 2026-12-20 01:40:34 AEDT
+    health {"status":"ok","database":"ok"}; 8 probes: workers 1, 2, 3 and 4 each answered 2 x BUILD_ID zOcOl6HUXK-JwUDVaeBuv
+(b) sdcheck simon-tregenza-11894 --expect classic --workers 4 (wrapped in `around post-sd`)  PASS
+    7 paths PASS (/, /seasons/1964, /clubs/fitzroy, /about, /privacy, /players/simon-tregenza-11894, /afldb-design-check-404 = 404), design=classic, cache=HIT, workers 1-4
+    (the in-script check during the execute also PASSED with john-yeates-7765: same 7 paths, see s7-dev-execute-console.txt)
+(c) body and seo (wrapped in `around post-body`, `around post-seo`; no fetch cache existed in this workspace, so no pre-deploy cache to move aside)  PASS
+    body-witness: 186 routes x 1 build, 0 failing, 0 answered from the shared fetch cache (186 PASS lines, every one classic, no data-ds-page, no design class)
+    seo-compare : 206 comparisons, 0 different, 0 answers from the shared fetch cache
+    Both passes read only this release (x-afldb-build zOcOl6HUXK-JwUDVaeBuv). The witnesses assert declared status/Location/title/canonical/robots/h1/JSON-LD and absence of
+    design markers; none of them asserts the footer text, Hall of Fame, AFLW seasons or the not-found link, so there was no witness difference to report. Those are item (i).
+    The cluster class sent no logging /search URL (the loopback-only instances are listed by the tool, never sent).
+(d) run-tag-check                                                                          NOT ACCEPTED, as expected (same as the 19 Dec P6 run)
+    MainPID 1998942 and workers 1998952-1998955: run-tag count 0 each; workers 4, accepting 0, unreadable 0; .env run-tag lines 0
+    VERDICT: NOT ACCEPTED (the cluster sees non-logging /search instances only; NL instances are loopback-only)
+(e) stored site.frontend_design (read-only, settings-read.cjs, before and after the deploy)  PASS
+    "classic", updated_at 2026-12-14T10:58:44.396Z, unchanged. site.footer: no stored row (so DEFAULT_SITE_FOOTER is what renders). No write of any kind.
+(f) readiness flags                                                                       PASS
+    deployed server bundle holds {classic:!0,"footy-record":!0,"stats-desk":!0,"club-archive":!0}: 2 occurrences
+    (.next/standalone/.next/server/app/admin/settings/page.js and .next/standalone/.next/server/chunks/3143.js)
+    live checkout src/lib/site-design-names.ts SITE_DESIGN_READINESS block (classic, footy-record, stats-desk, club-archive all true) is byte-equal (cmp) to the block at 40a24823.
+    The whole file differs from 40a24823 by one comment line only (issues/open/ -> issues/closed/AFLDB-ISSUE-388.md at line 9). `git show 40a24823` worked on the host checkout.
+(g) admin 21 census (census other)                                                         PASS, unchanged
+    before (14:29:27Z) and after (14:44:22Z): id 21 super_admin, disabled true (disabledAt 2026-12-19T01:22:02.381Z), sessions total 108, not_revoked 0, active 0, authUsers 5,
+    audit admin.login 108, admin.logout 13, settings.design_preview_ended 39, settings.design_preview_started 194; otherActiveSuperAdmins 3 (identical)
+(h) telemetry totals                                                                       PASS, delta 0
+    before the whole deploy (14:29:26Z): nl_search_log 2294, app_health_events 73, tagged 0
+    after everything incl. page checks and screenshots (14:45:56Z): nl_search_log 2294, app_health_events 73, tagged 0
+    cluster-pass deltas: post-sd +0/+0, post-body +0/+0, post-seo +0/+0. search-check: tagged 0, untaggedChildren 0, reviews 0, feedback 0, healthRefs 0, referencesToTagged 0.
+    Nothing deleted. gridAudience unchanged (stored public, updatedAt 2026-12-10T04:56:41.454Z).
+(i) targeted page checks                                                                   PASS (5 of 5)
+    Plain anonymous curl gets a 307 to the beta gate (location http://10.0.40.100:8090/beta) on DEV, so a first attempt (pagecheck.sh in the host log) proved nothing about content.
+    The checks were repeated through the kit's own cluster reader (lib-telemetry makeTarget cls=cluster, beta claim minted in memory from the workspace .env and never printed;
+    the same mechanism body-witness and release.mjs use). All six requests are non-logging; no /search or /api/search URL was requested.
+    1. GET /  -> 200, x-afldb-build zOcOl6HUXK-JwUDVaeBuv. New footer sentence present once:
+       "Statistics that were not recorded are shown as “—”, “n/r” or “not rec.”, depending on the site design." (DEFAULT_SITE_FOOTER, src/lib/site-content.ts:743-744). Older footer lines still present
+       ("independent hobby project" x1, "Data derived from" x1).
+    2. GET /players -> 200; "players-pin" appears 2 times; context: <div class="table-wrap players-pin"><table><caption>Career totals. ...
+    3. GET /hall-of-fame?q=zzqxnobodyzzqx -> 200; "No inductees match these filters" x1, hint "Try a different name or category, or widen the induction years." x1, "Clear all filters" x1
+       (src/lib/hall-of-fame-empty.ts). Control GET /hall-of-fame -> 200 with the empty title count 0.
+    4. GET /aflw/seasons -> 200; the 2026 row reads "2026 | 11 | 9 Aug 2026 - 1 Nov 2026 | Not yet decided | 2 / 108 | 4 | 84 | In progress"; "Not yet decided" x1;
+       "No premiership awarded" x1 (the 2020 season, which held no Grand Final); 2025 and 2024 show North Melbourne, 2023 Brisbane.
+    5. GET /zz-shared-fixes-404 -> 404 (x-afldb-build zOcOl6HUXK-JwUDVaeBuv), page title "Page not found | AFLDB"; 0 internal-error markers (Application error, Internal Server Error, digest=, ECONN,
+       postgres, stack frames). A curl proves only status and that no internal text leaks; the theme is client-side.
+(j) Chromium capture                                                                       DONE (VISUAL captured, my reading below; not an approval)
+    /players at 390 x 844, reducedMotion reduce, via the kit's cluster context (aborts logging /search, sinks the beacon): aborts [], refused [], blocked [], beacons 0; telemetry totals unchanged.
+    Light: body bg rgb(255,255,255), dark: body bg rgb(0,0,0); .players-pin present in both; document scrollWidth 390 = innerWidth 390 (no page-level horizontal overflow).
+    PNGs (viewport only, 390 x 844), copied from the host with SHA-256 equal on both sides:
+      reports/ui-evidence/2026-12-19-shared-fixes/h7/players-390-light.png  25cfd2ee2311051eece93eed2d69a8a814d2c3f3c6278c0a200f5be8c222bd60
+      reports/ui-evidence/2026-12-19-shared-fixes/h7/players-390-dark.png   004212b0a97dc4544776ec9290ba04cdd6497a245bdb2582b0e1d5f46f458c02
+    What the captures show: the Player column stays at the left of the table while the Clubs column and later columns run off the right edge inside the table wrapper; the bottom tab bar is visible.
+    Judging the sticky-column behaviour while scrolling horizontally needs a human eyeball: a static viewport image cannot show it.
+
+Leftovers: no Chromium or Playwright process; listeners only 127.0.0.1:3100 (the service, pid 1998942); isolated PostgreSQL on 55493 stopped (no postmaster.pid, no listener, no arm postgres process);
+co/.env in the workspace shredded with shred -u and proven absent; no secret directory. The workspace /mnt/ssd/afldb-shared-fixes-dev-20261219T1428Z and its log are kept for the orchestrator's cleanup.

@@ -1,0 +1,43 @@
+// deploy | Consolidated DEV deploy run summary for the orchestrator
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+Shared-fixes consolidated DEV deploy (worker H7), 19 Dec 2026 14:27Z-14:46Z (host clock; 20 Dec AEDT). One -Phase execute, exit 0. No rollback. No production access.
+
+RESULT
+  Release        9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv   BUILD_ID zOcOl6HUXK-JwUDVaeBuv   revision 9393220a2dcbd49a2f1b696b9ae232066a032a16 (origin/main, PR #81)
+  previous       c0696402165f-6JMvTHwB5DFXw-6e6Zp4c   (the rollback release; readlink on /home/arm/afldb-releases/previous)
+  Site design    classic baked ("site design unchanged: DEV serves classic; the build bakes classic (db)"); in-script site-design-check PASS (john-yeates-7765); kit sdcheck PASS (simon-tregenza-11894)
+  Migrations     119 to 119, nothing applied, post-migration parity PASS
+  Service        respawned 1442780 -> 1998942 (restart method: the unit Restart= respawn; no sudo), health ready after 2 s, four workers on the new BUILD_ID
+  Build          366 s, 13,055 files, VERIFY PASS, STATUS PASS; the release tool printed one WARNING: needrestart hold missing for afldb and postgresql (pre-existing host setting, not changed here)
+  Gate exits     assess 0 (READY, 14:31:58Z), execute 0 (RESULT exit=0 14:40:40Z)
+
+BACKUP
+  /mnt/ssd/afldb-shared-fixes-dev-20261219T1428Z/backup-20261219T143020Z (dump 14:30:20Z), restore-verified into isolated PostgreSQL 16 on 55493: pg_restore exit 0, 19 of 19 counts equal,
+  ledger 119, migrate 0 pending, privileges rc 0, BACKUP-VERIFIED.
+  Copied with SHA-256 equality on every file (11 files) to /home/arm/backups/afldb-shared-fixes-dev-20261219T1428Z/ (adds SHA256SUMS-COPY and VERIFIED.txt); rolls back to c0696402.
+
+CONFIRMATIONS (details in s7-dev-post-checks.txt): (a) PASS  (b) PASS  (c) PASS body 186/0 failing, seo 206/0 different  (d) NOT ACCEPTED as expected  (e) PASS classic unchanged
+  (f) PASS bundle holds the readiness object x2, source block equal to 40a24823  (g) PASS admin 21 unchanged  (h) PASS 2294/73 before and after  (i) PASS 5 of 5  (j) captured, two PNGs
+
+TELEMETRY AND CENSUS: nl_search_log 2294 and app_health_events 73 before and after the whole run (every cluster pass +0/+0); nothing deleted.
+  Admin 21: disabled, 0 active sessions, 108 sessions total, before and after, audit counts identical.
+
+DEVIATIONS AND NOTES
+  1. The first kit self-test failed (FAIL: routes.cjs; p5-nl.json was not in the P6 tools folder). p5-nl.json was copied from issues/closed/AFLDB-ISSUE-388-evidence/p5/ (sha256 6b2c0ad3...fccc, equal to the
+     value the 19 Dec host log recorded for the kit's copy) and the self-test then passed (KIT-SELFCHECK PASS). Both attempts are in s7-dev-host-phases.txt.
+  2. The kit's c1-setting.cjs is not in the P6 tools folder; this run's tools/settings-read.cjs was used instead (read-only SELECT of five public presentation keys).
+  3. No pre-deploy body/seo pass was run (the brief listed none), so no fetch cache existed to move aside; the post passes read the new release only (0 cached answers).
+  4. Plain anonymous curl of the pages returned 307 to the beta gate on DEV. The page checks were re-run through the kit's cluster reader with an in-memory beta claim (the mechanism the kit and release.mjs use).
+     The first, useless attempt is in the host log. No admin credential, session or sign-in was involved.
+  5. The brownlow poll timer (every 5 min, flag-gated no-op unless AFLDB_AFL_API_BROWNLOW_ENABLED) was due 01:30 AEDT, 2 minutes after the first state read. It is not in the gate's conflict-timer list and
+     the same timer was due 4 minutes after the P6 deploy start; I judged it not a writer and proceeded. The real writers (afl-api next 05:01 AEDT) were more than 45 min out.
+  6. Slugs: john-yeates-7765 (sync-dev -SiteDesignPlayer) and simon-tregenza-11894 (kit sdcheck). Both verified cold on the serving release before use: absent from its prerender manifest, from .next/server/app/players
+     and from both .next/cache locations; both exist (players id 7765 slug john-yeates, id 11894 slug simon-tregenza, so the canonical URL answers 200). Neither was substituted.
+  7. The kit working copy shredded its .env twice: before pg-up (the isolated-pg refusal ordering) and at the end.
+
+HOST PATHS CREATED OR CHANGED
+  /mnt/ssd/afldb-shared-fixes-dev-20261219T1428Z/ (kit, co clone + npm ci, backup, out, pg isolated cluster, helper scripts slugchk.cjs pagecheck.cjs shot.cjs, readiness comparison files) and /mnt/ssd/afldb-shared-fixes-dev-20261219T1428Z.log
+  /home/arm/backups/afldb-shared-fixes-dev-20261219T1428Z/ (new)
+  /mnt/ssd/afldb/records/deploy-preflight/20261219T143158Z-...-assess-1981277.txt and 20261219T143247Z-...-execute-1985361.txt (written by the gate)
+  /home/arm/afldb-releases: releases/9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv (new), builds/20261219T143327Z-9393220a2dcb-e837a0 (build workspace), current and previous symlinks, events.log (all by the release tool)
+  /home/arm/projects/afldb: checkout fast-forwarded dev-v2-main c0696402 -> 9393220a, npm ci (by sync-dev); service afldb respawned
