@@ -1,0 +1,992 @@
+##### phase ws c0696402165fd257306ed8647bed646891fc4f5e
+co HEAD c0696402165fd257306ed8647bed646891fc4f5e
+npm ci rc=0
+playwright 1.62.1
+co/.env present: no
+59bcb7103c7f01929d0930decddbdff5506e29942c8ec9d5edad2a1524f87926  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/admin21-census.cjs
+504507a8ae45c31c57c5b6b8e6cd7784dccf8cdd3ad82eb5d06e3498448e7177  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/admin21-reset.sh
+1287977ef7ab586586fde2ddf4f93249a1712fde6b0c84cf64ced35b20a4a5ab  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/admin-sessions.cjs
+617f913c986c6e9f3e712b3df52475bfdd338938ccc2ed4fa144a0b815d84e79  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/body-witness.cjs
+cf1f984e098d2975cdd56813157379b6618075382fe815d8aefa40b044ef6890  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/build.sh
+2b520a9f102e416f7c5fff0fbdad2c34ed8c719a81417ceed999af0eb5a71eb5  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-aflw-cache.cjs
+7e57879543b6fa57efa6f1015bf6c88e804b1109bba9f2b0690a3cb49f740f46  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-classic.sh
+289ae2a8aa0cda6c5fb32938d1f65e3f37c1be3f729ee2b7a5badc434a0781cb  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-fitshots.cjs
+d93d87839ab07b46de2bc44bdaabebdb4bd88c1b7ce9795ccaafe6fd694d5dc7  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-post.sh
+8dc16686c0a6e1835a45798eae8e90ea58b5fdc3710bd13c9f26a4dd0903b395  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-prepost.cjs
+f93b73f27c604f2e78f61024480c94b63c28cd3f5ac2fe5062326116c3e46b80  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-probe.cjs
+29287b987c94f739e4e8e1b5b1da717211425dcb121036a21a5bbcb877b70142  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-ro.cjs
+154a9fda68f6b37c6c928cb550e1077189d6889fba0d7fdd371780110a600ed9  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-run-sdpw.sh
+a6a90e82663c82cc0089783727d65220d18bbf43a4adccfb5c69847eef1725eb  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-run.sh
+62d7b70c13a5c95477eb7a18549cdc7dfaa08a8d70b7ff2a33485aa7c6fe4498  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-sdpw.sh
+1b9baa533551875d7bc5f4f0055e58dde339b08a2a789cc0b6592e6e901d6787  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-setting.cjs
+6d286136870617eed8defab03deeee43568aace50c6bbc59788a9f2b33db20d3  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/c1-smoke.cjs
+5d854fccf4923c81a47ec7968d8829ee331b361a1b895f1c86fa79904d239e02  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/classic-font-check.cjs
+084e3215a2709deccb0ea0a17a23f0ccfd2928c079a99d5c5d5440483bf599ce  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/compare-styles.cjs
+1b7e29e2e798a78fe04c04dff16c7cb18f30d9deb8f61de8812884a158852c8f  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/counts.mjs
+7320746d66cb74290a9b90c262d0591d95bc91bdb7c78d996b115d2f83e882c1  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/css-bytes.cjs
+b76aee6e1542c3521e742d8e58b045afe323eaeb92b7c7e833f5c7a5fbed42c7  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/dev-backup-verify.sh
+e97245a52f775789d7ca43fa5ce70cf17a3ab9ded0a3dbdd65f4ae0409eb3eaa  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/dev-deploy-host.sh
+fedf18bac865aeb7c72cb6fbe0ca4f52be9bfed909573d702388acad3bf582f5  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/dev-instances.cjs
+bcdcd28340f5c0c80fb5dc754e6e6cce3e9978c2088f6d57fc1688e59a51041f  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/dev-run-tag-check.sh
+c3804f61fb53b477c6ea09cd417b8a65eeabcc5285f16aeac63af518446ede3e  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/dump-dev.cjs
+58f5ac7d2a5871600229089e13da16014bf8019f8cd476f9b77b5fa3eb965257  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/fault-pilot.cjs
+c568af157c914389b5b1e4c388c77a379b518f141a3524dd0dfe406bdd1eb25d  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/first-paint-p6.cjs
+de9c199cc25da7dad84e152ac60d9dde586b334f548721db54d11e209a0c1253  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/fr-fit.cjs
+6861d57c1637e2b6048d3a5f649c1b4f14c3adeb25a5b465158f69d50efdffaf  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/header-scope.cjs
+9c21d6e2956a38a0ae225eae6e38f29c7f1019a62267955c418a547fb73604bc  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/html-compare.cjs
+3214503af92be47fdc94888e15c04260ae6f6744135b9c015039f60c77c53e98  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/i1-probe.cjs
+4073482dcb49c8d1825acee9c74185aa42a3aaf5298bc24373ad4b0a38eb5cf1  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/instances.json
+aca4698bfbeaa2a3468207cb71d47c8c71b5c8519dbd875c67f25b0f34286554  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/isr-proof.cjs
+c9440b3fe5832fa5b78e968ca3a9ad8c75b7921dbaf476a392c0216fac3fc4e6  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/kit-selfcheck.sh
+6d2b2abfaaf1b9e7a248479a92e5a07b61a16f1620028eafcc311f8e0b98ede0  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/lib-fetch.cjs
+4157b7ec32dffc5264a81670a46d27d67bf6b9601bd506b96f074ffc5eeb8bcd  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/lib-telemetry.cjs
+f1f4c254d91285c53b7f38481516aa3c2bdad7f923832016ecc25326ff64515e  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/masked-compare.cjs
+6b2c0ad35271996f7a2e58830f55a76c617c95ceda0cd61abedc4e593772fccc  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/p5-nl.json
+a076873de30296dc5d8ef923bc473741a7c15980d08a3e442300948d45b9464d  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/pair-probe.cjs
+7a306c8b2cbc29bd3b5b42badcc6788a536d428224db2804a364830fc2666112  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/ph-probe.cjs
+0b90919a5db336bd2e36aa0f80bf993314cda59229b21e26072b9044acf9fef0  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/probe-overflow.cjs
+ce5ec50ba64b0dca5477c81caa664307a53ddfd7f9447222794629903ba2f5d0  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/r9.sh
+056ec4ef42b06cce57848b6e61195b9e92986cd85642f804bf3e98eccf019644  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/region-audit.cjs
+d3d6466de2a45d2d1ebebb8d6a30cda4f1e4185458c10fbd781e81bc21912a2c  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/region-audit.pre-c1.cjs
+66cffbaf82390c3e7f2500d0871fbf4107baa4965c6c884da73701ccc6c4b1d2  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/region-cue.cjs
+7a67492fe6df591c65812d9f65fb4836e11c28cd7f2cbeef1cef93e9cabd81cd  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/remed-probe.cjs
+b1b7fe41353670a6c6f199a4827d5d3c5586bf67b018b7e0377007b8d22ef66c  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/restore.mjs
+fe3e55decf14607879c7a33b0aec47fab2ccbe1464e68e648e3a3befbfd4b25a  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/routes.cjs
+97d34ea0f8d3f2bc4e119b1bf8c34f5feace601f2c16345ab78f49f2e1743173  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/row-links.cjs
+e194c235db31607478cfb6a1b10388732543452df605a901119087473ea0e7a9  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/r.sh
+515866581ee9d48ebc8501ac212f17ca4e711286384c35a6f6c0428b18fa9ba1  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/run-own.sh
+46bb3dee8fbdf35cb5b87936d3ffea8013ad3de9c30b597e8e3c2e4b369f98ff  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/run.sh
+dfb13ac68bbf34be145a89cfc2f792e6a7d410af15fdf6dbc01f13dc210a5c3f  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4a-chain2.sh
+ed7889f4a573bf501b626827a41d3e860fd6147b8074b856d5b8557cd3a54c96  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4a-chain.sh
+091c1d6869a089eb4ee9e0a2f340bd4659808ac71cbcb6c1a587102133e62828  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4a-digest.sh
+6ac5bf817bac56cdba9c0657c8a9e1baeeebd35a906d8bf678f70bfde891684d  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4a-r.sh
+3143b8afee2e8aa44f895ac04e5fb79f193e2bb84b7ebf4c9cadd31c54f493a2  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b2-build-chain.sh
+5e907e5136a754330c506fff98f0f31b21a299fbbf0fde6bdcef0810bbc1988b  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b2-chain.sh
+a4145bf5f19c04d2d5e072a4b89376fded8e2eb0df4459bfdcf0eb3b8bb8661a  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b2-e1.sh
+a8c31eaf5448a4c90ad8447f6ca3e29a8de6fda0e035b077311749f38c23618c  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b2-flush2.sh
+7eeef6efa3c1dac69d04fa61ac95aabdf783a4d3745386f0b757fb3102c0d605  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b2-flush3.sh
+816af4870a4a7fad28959751f99417e2367ee2d38283a68853458d9fde382137  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b2-flush.sh
+6319c3359616c0e6a6d5886963d7b63f3783185ca3c7c9b139fa8e0379460c45  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b2-r.sh
+1a0559e21201dac81cf495e4ea08a44ca649464ded531911edb97e28f3ff16e7  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b3-chain.sh
+21bffc6f3f31fc692b67751179b58e5b2567745fe9edd602824cb5e38cf38cab  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b3-ctlchain.sh
+82826539fd4a83de1b0aa78e75e4c7c1764ed02b42b969541d351797a626e800  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b3-ctl.sh
+67f7ecbbcf6a6bbf6d897079d95337462fd7f4354bceaaffc117079dc5b6d10a  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b3-r.sh
+38c23f5e67162d0f15db76bc7ff5a0749ca00eb088841edd38fd66869a4d36b5  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4b3-run-ctl.sh
+9f8de61022a1fc44df7c828b97273ae76930d96f3f8304ff131539fe29e57365  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4r1-build-chain.sh
+a5dea089774d8aab0a3894ba5ae98a76429ebe00b54fcf2dc2b0cc97bd26bf90  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4r1-e1-chain.sh
+7276601e72e7b5fc2bd0c7e9e3e37372ce64a843b33de9ce5d31b768f31d2362  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4r1-flush.sh
+9405afec08face803f60f123c4aaf587a689eee8c065231b2fd7d1a02ca7d594  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4r1-probe-chain.sh
+0c12241a2532cb1efd1108cba80eb309ea7af1d9532337a231a4364bbce3082f  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4r1-r.sh
+77a23e3baecc679ab39b8999957e068a247186a6eb65d28c58a81b68bba5e48e  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4r1-scan-chain.sh
+9a4be6e0443cee039af0a6927b1d248a0a46ecb9d35572a6d4b3d0da84780f35  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4r1-sd-chain.sh
+70af5fb81f34e6e02ced8532841b15cb98e7a2f671e5e65fea6fe22e3fb3639a  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4r2-r.sh
+03df439cdae0e491575cc127a07c65939d5f80c0ba2d2c57c945987c75739f12  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4r2-sd-chain.sh
+bae813f54bb4e5565410d0eea9da1117e652b50b861668aca91ac2496a5a3262  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s4v-gap01.sh
+1ed387d65261ff9f6a20b7938694f3bd18b21a7c061f77099860faf063760a42  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar3-build-chain.sh
+4f824f01735dd4fb9a359b653303436fe62dcc91decf5a033b8557669ead691c  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar3-e1-chain.sh
+d084b48af12aee236f41b178d60e7ecc812b488ef773eb5dc4b8fea7a0ac4524  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar3-flush-chain.sh
+be94de0000d97930cb1824d5fc3a04bc5f8e06e36a0668e8ddfd1067638e9d60  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar3-fr-chain.sh
+4fb5ae94487cfe782fc37f3f3e8d1bfc05337ee791183d7887b940983106cc9d  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar3-probe-chain2.sh
+ce39b454be231dd53257586481cf8c8a10a01640e8f720b2f17d98d14b1434cc  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar3-probe-chain3.sh
+6116372af32332491ed161321c768d57df5b758b5b25e06123a597acfc024fb0  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar3-probe-chain.sh
+ff8e28088b232243c601c52fae39ddeafd90b93356fac1813f437f36fbdd60a1  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar3-r.sh
+74754d0b315dc1978164c388e25d8349af31adaf65fc64e8368018cc65c7939a  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar4-build-chain.sh
+039f001582323edd841f7ab4aa934d6744eab0d0597ecf613b76945790526a52  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar4-diag-chain.sh
+822b5b4b81720e2dd87d7110d0e2583789b33a69df59c273eb1847af598dff48  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar4-e1-chain.sh
+ef7f7ddd032240cfe923ebc8a8e544715dff57d287bceebb67acf38125317f3c  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar4-flush2-chain.sh
+5f163a93c121f13cbb32714816d14436c0a6965d91f8451d9e03b63a59ffdcb2  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar4-flush-chain.sh
+646527ee4e38ac897ed25974b370a8a46c731c5d2b8fbd248735e08d66daa5d5  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar4-fr-chain.sh
+4b9d9d406ca536d67d39ef36d09927e361f55275272dd117ed970974ede0c7f1  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar4-probe-chain.sh
+c68ff700068c3bb343f33fd85b174f6d6aac2cb8275791f38682d4a03427d0e5  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar4-r.sh
+13223e07714306f183dc639610303c576ef9f26ddbdcee37bd61a5cc34ef179e  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar5-build-chain.sh
+434f1ff30b44130645ed2e1f0f07233ddb5d915dae71b36514d20df01e5604ad  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar5-e1-chain.sh
+7dad167bd56f5350315f2712ae5298cdda06527b5ac6af83ac2001881ea1d8af  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar5-flush2-chain.sh
+0455d2f1f85dfc18e80b3458b9f147d9338758be2ba21ec5e9b46ca9f738848e  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar5-flush-chain.sh
+3466f992fdcb3d052a0191757ce1ffe34c7091f754eba1d583223dc6488086f2  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar5-fr-chain.sh
+841d122e010dc9f3edb0e3359c051375cfdc26fccb6ca84425a9da8cb621641b  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar5-precheck-chain.sh
+14025a203d32494a7cc4f79bf0c2204be53f80fdab05077467d943e4ef904688  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar5-probe-chain.sh
+a84e4aad9995c487018a5c25d30b2b7800873f49f0ed6dec49a6b51c5272be51  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s6ar5-r.sh
+27a4c50b8f2eea9b048b71445485bdf8372a34af0da36f39164012f7ec2e9706  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s7-adhoc-aflw-cache.cjs
+d29a0a2d94b3491f4a5128b106ea0eef3c95fddbd749ed9aff03c2b0d6895716  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s7-chain-a.sh
+0e2ffb0909410f288bc55fb6002c0e4d3a77b210c4eaa6b2179de0d2cf137d04  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s7-chain-b.sh
+851f50e5af1e7620e9e6541be60a4f680c7085888801b663482501773b744912  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s7-chain-cd.sh
+f02a48dd4c4186e4d6edf6eda1485595beefcf8db3746e06e769b2e8c710939f  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s7-e10.sh
+21198de984a3b31ef0763c11b7bc22fc6cc814751718bed5639f0e05906acdea  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s7-master.sh
+044b1d23f88dd37d5184dbe487d803ad349730d2a405b012a4bfadcd8bc8ad4a  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s7-r.sh
+731f781666f041da4c5f17fbe5a133911bf6a81bf71714cccf45bc5688843a2c  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/s7-shake-chain.sh
+704ebb088e246d86b560e978ae8e5c84177ca1ddc51efc7bf52ca3efdf88e94a  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/search-log-cleanup.cjs
+0eb263c07475a08086fa2ecd1360ef15b4ee5f81de38f9df087eba8af74853d1  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/search-log-count.cjs
+280c0918eddc72afad3d732747bb7ad10abb8675923fc828156f25dd0c59d419  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/search-states.cjs
+41ada032bf175a6c885967aa1162677452511cc49c16becc5394d3476a80316b  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/seo-compare.cjs
+a395119e7fa3886bb889628fa06afd5495d14d4cbe6ad637d2360672fd76e122  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/serve.sh
+894af6d76c6c2a30af198679f0a7a0be085e9ccfeca332eaf2495f9a33e3a002  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/sweep-p6.cjs
+fb2a41699d47fe6c813163859ea66d40b1e7f95d3b6fd1a6d09b8e7c18c9422e  /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/kit/vr-probe.cjs
+RC=0
+##### phase state 8cac2953a4a6f1b7acdc9803f43cfde3e8f8f09d
+2026-12-19T09:01:40Z
+checkout dev-v2-main 8cac2953a4a6f1b7acdc9803f43cfde3e8f8f09d
+current -> /home/arm/afldb-releases/releases/8cac2953a4a6-lGt3nUklaZtsbW2xsln5s; BUILD_ID lGt3nUklaZtsbW2xsln5s; release.json {"schema":"afldb-release/1","id":"8cac2953a4a6-lGt3nUklaZtsbW2xsln5s","revision":"8cac2953a4a6f1b7acdc9803f43cfde3e8f8f09d","buildId":"lGt3nUklaZtsbW2xsln5s","afldbEnv":"development","createdBy":"build","migrationHead":"119_draftguru_gate_app_read.sql","siteDesign":{"design":"classic","source":"env"},"createdAt":"2026-12-18T20:23:53.300Z","host":"streamanator","node":"v22.23.2","build":{"heapMb":3072,"workers":1,"typecheck":"in-build","typecheckEvidence":null,"minAvailableMb":24160,"peakBuildRssMb":2328,"phases":{"npmci":{"seconds":14,"minAvailableMb":26106,"peakRssMb":936},"build":{"seconds":362,"minAvailableMb":24160,"peakRssMb":2328}},"memTotalMb":32018,"memAvailableAtStartMb":27187,"swapTotalMb":8191,"buildLogSha256":"2ae09d66898c7eb344b1f4b43c52feb7a12e4d12207d92442428af7555fe68e3"},"smoke":{"authenticated":true,"health":"ok","buildManifest":200,"css":"/_next/static/css/681b6dcf05361dc4.css","pages":{"/":"200HIT"},"serverOutputWritten":[]},"manifest":{"sha256":"f942e297fce4868e686167f45f76cb23bd20f18d86a77377af3e0fff9bc48af8","files":13053}}
+expected revision 8cac2953a4a6f1b7acdc9803f43cfde3e8f8f09d: live checkout HEAD equals it: yes; release.json names it: yes
+MainPID=305032 ExecMainStartTimestamp=Sat 2026-12-19 07:24:15 AEDT ActiveState=active SubState=running 
+health: {"status":"ok","database":"ok","latencyMs":15}
+      2 x-afldb-worker: 1 x-afldb-build: lGt3nUklaZtsbW2xsln5s 
+      2 x-afldb-worker: 2 x-afldb-build: lGt3nUklaZtsbW2xsln5s 
+      2 x-afldb-worker: 3 x-afldb-build: lGt3nUklaZtsbW2xsln5s 
+      2 x-afldb-worker: 4 x-afldb-build: lGt3nUklaZtsbW2xsln5s 
+RC=0
+##### phase timers
+2026-12-19T09:01:40Z
+afldb-settle-afl-api: Sat 2026-12-19 05:11:14 AEDT inactive  next: Sun 2026-12-20 05:01:01 AEDT
+afldb-settle-afltables:  inactive  next: 
+afldb-email-intake:  inactive  next: 
+afldb-settle-afl-api-brownlow: Sat 2026-12-19 20:00:10 AEDT inactive  next: Sat 2026-12-19 20:05:00 AEDT
+RC=0
+##### phase selftest
+earlier-phase tag literal count: 0
+p5 tag literal outside lib-telemetry.cjs: 
+header literal outside lib-telemetry.cjs and its self-test: 
+syntax: 73 shell and 41 node files checked
+PASS isLoggingSearch 15 cases (conservative on a repeated scope: scope=aflw&scope=afl counts as logging)
+PASS cluster target refuses isLoggingSearch URLs before sending; class, port, host and run-tag guards
+PASS cluster browser context aborts logging /search (navigation, prefetch), records each abort, sinks the beacon (204), blocks foreign origins
+PASS pacer default rules: 60 loads, gaps >= 2500 ms, at most 24 in any trailing 60 s
+PASS pacer window cap alone (no minimum gap): 25 at once, the 26th waits 60 s after the first
+PASS pacer: 10 concurrent callers serialise on the lock file, spacing kept, lock released
+PASS ledger: reservation and done lines, +10% budget refusal, run tag fixed on every HTTP request, autocomplete recorded apart from logging
+PASS F-002 _rsc prefetch: its own ledger kind (URL or RSC / Next-Router-Prefetch header), paced, not logging, not budgeted; cluster still refuses and aborts it; old ledgers reclassified by URL
+PASS F-003 settle rule: /search (any query) = load + document.fonts.ready + a fixed settle of at most 1 s; every other route keeps networkidle
+lib-telemetry self-test: 9 groups passed
+search-states self-test: 12 states pass (strict and non-strict), and the wrong-state cases fail as required
+routes self-test: p5 61, p5-nl 27, p6 50, p6e1 57, all 228 instances; page ids search,match-search,players-index,players-compare,match,venue-matches,grid-solver,search-qualifying-matches,aflw-home,aflw-season,aflw-seasons,aflw-clubs,aflw-club,aflw-match,aflw-players,aflw-player,aflw-match-search,aflw-venues,about,privacy
+html-compare self-test: clientRef pre-step equalises two loads (2 occurrences replaced), layout and error chunk matcher finds 2 of 3 chunks, masked module gate: ids and action ids ignored, order ignored, an added module, a changed string or number, a removed empty module, a status, name or order change all differ; F-009 canonical renaming: parameter/local renames equal (INFO minifierNaming), a changed string, number, regex, template, key, property name, 3+ character global, structure or added module survives
+search-log-count self-test: reconcile equals the non-prefetch logging lines exactly (prefetch lines reported apart), db-below and db-above stop, db-above reports possible prefetch writes as context, an old ledger kind is reclassified
+KIT-SELFCHECK PASS
+RC=0
+##### phase envcopy
+co/.env mode 600; equal to live: yes
+RC=0
+##### phase search-count
+{"at":"2026-12-19T09:01:43.548Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+RC=0
+##### phase census other
+{
+  "at": "2026-12-19T09:01:43.697Z",
+  "database": "afldb_dev",
+  "throwaway": true,
+  "user": {
+    "id": 21,
+    "role": "super_admin",
+    "disabled": true,
+    "disabledAt": "2026-12-19T01:22:02.381Z",
+    "mustChangePassword": false
+  },
+  "authUsers": 5,
+  "sessions": {
+    "total": 108,
+    "not_revoked": 0,
+    "active": 0
+  },
+  "audit": [
+    {
+      "action": "admin.login",
+      "n": 108
+    },
+    {
+      "action": "admin.logout",
+      "n": 13
+    },
+    {
+      "action": "settings.design_preview_ended",
+      "n": 39
+    },
+    {
+      "action": "settings.design_preview_started",
+      "n": 194
+    }
+  ],
+  "otherActiveSuperAdmins": 3,
+  "verdict": null
+}
+RC=0
+##### phase around pre-body body
+before: {"at":"2026-12-19T09:01:43.834Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+seasons-index                              classic       PASS status:200 ds-page:[] design:[] want:none
+seasons-year-min                           classic       PASS status:200 ds-page:[] design:[] want:none
+seasons-empty                              classic       PASS status:200 ds-page:[] design:[] want:none
+season-1964                                classic       PASS status:200 ds-page:[] design:[] want:none
+season-1911                                classic       PASS status:200 ds-page:[] design:[] want:none
+season-1999                                classic       PASS status:200 ds-page:[] design:[] want:none
+clubs-index                                classic       PASS status:200 ds-page:[] design:[] want:none
+club-fitzroy                               classic       PASS status:200 ds-page:[] design:[] want:none
+club-footscray                             classic       PASS status:200 ds-page:[] design:[] want:none
+club-kangaroos                             classic       PASS status:200 ds-page:[] design:[] want:none
+club-brisbane-lions                        classic       PASS status:200 ds-page:[] design:[] want:none
+club-sydney                                classic       PASS status:200 ds-page:[] design:[] want:none
+club-western-bulldogs                      classic       PASS status:200 ds-page:[] design:[] want:none
+club-university                            classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-landing                       classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-unselected                    classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-compared                      classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-same                          classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-invalid                       classic       PASS status:200 ds-page:[] design:[] want:none
+venues-index                               classic       PASS status:200 ds-page:[] design:[] want:none
+venues-empty                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg                                  classic       PASS status:200 ds-page:[] design:[] want:none
+venue-toorak-park                          classic       PASS status:200 ds-page:[] design:[] want:none
+venue-corio-oval                           classic       PASS status:200 ds-page:[] design:[] want:none
+coaches-index                              classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue                          classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue-geelong                  classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue-unknown-opponent         classic       PASS status:200 ds-page:[] design:[] want:none
+coach-josh-carr-zero-games                 classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-landing                      classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-unselected                   classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-compared                     classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-same                         classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-invalid                      classic       PASS status:200 ds-page:[] design:[] want:none
+home                                       classic       PASS status:200 ds-page:[] design:[] want:none
+player-martin-leslie                       classic       PASS status:200 ds-page:[] design:[] want:none
+player-jack-dyer                           classic       PASS status:200 ds-page:[] design:[] want:none
+records-index                              classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals                          classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-brownlow-votes                 classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-in-a-game                classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-disposals-in-a-game            classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-in-a-season              classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-club                     classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-empty                    classic       PASS status:200 ds-page:[] design:[] want:none
+record-unknown                             classic       PASS status:404 ds-page:[] design:[] want:none
+records-after-siren                        classic       PASS status:200 ds-page:[] design:[] want:none
+records-coaches                            classic       PASS status:200 ds-page:[] design:[] want:none
+records-family                             classic       PASS status:200 ds-page:[] design:[] want:none
+records-father-son                         classic       PASS status:200 ds-page:[] design:[] want:none
+records-first-kick-goal                    classic       PASS status:200 ds-page:[] design:[] want:none
+records-first-kick-goal-geelong            classic       PASS status:200 ds-page:[] design:[] want:none
+records-first-kick-goal-empty              classic       PASS status:200 ds-page:[] design:[] want:none
+awards-index                               classic       PASS status:200 ds-page:[] design:[] want:none
+award-rising-star                          classic       PASS status:200 ds-page:[] design:[] want:none
+award-coleman                              classic       PASS status:200 ds-page:[] design:[] want:none
+award-22-under-22                          classic       PASS status:200 ds-page:[] design:[] want:none
+award-rising-star-empty                    classic       PASS status:200 ds-page:[] design:[] want:none
+award-unknown                              classic       PASS status:404 ds-page:[] design:[] want:none
+award-season-rising-star-2013              classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-rising-star-2026              classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-22-under-22-2026              classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-aflca-best-young-player-2025  classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-unknown-1900                  classic       PASS status:404 ds-page:[] design:[] want:none
+brownlow-index                             classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-index-club                        classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-index-leaders-empty               classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-index-winners-empty               classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-2003                              classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-2026                              classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-1924                              classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-1942-no-medal                     classic       PASS status:404 ds-page:[] design:[] want:none
+hall-of-fame                               classic       PASS status:200 ds-page:[] design:[] want:none
+hall-of-fame-empty                         classic       PASS status:200 ds-page:[] design:[] want:none
+honour-team-afl-vfl-century                classic       PASS status:200 ds-page:[] design:[] want:none
+honour-team-queensland-20th                classic       PASS status:200 ds-page:[] design:[] want:none
+honour-team-unknown                        classic       PASS status:404 ds-page:[] design:[] want:none
+profile-dick-reynolds-no-medal             classic       PASS status:200 ds-page:[] design:[] want:none
+profile-scott-pendlebury-polled-0          classic       PASS status:200 ds-page:[] design:[] want:none
+profile-patrick-voss-first-kick-aside      classic       PASS status:200 ds-page:[] design:[] want:none
+search-none                                classic       PASS status:200 ds-page:[] design:[] want:none state:ok(none)
+search-below-min                           classic       PASS status:200 ds-page:[] design:[] want:none state:ok(below-min)
+search-aflw-empty                          classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-none)
+qm-bare-404                                classic       PASS status:404 ds-page:[] design:[] want:none
+qm-malformed-404                           classic       PASS status:404 ds-page:[] design:[] want:none
+ms-examples                                classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-1                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-2                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-3                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-4                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-filtered                                classic       PASS status:200 ds-page:[] design:[] want:none
+ms-no-result                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-error                                   classic       PASS status:200 ds-page:[] design:[] want:none
+ms-notice                                  classic       PASS status:200 ds-page:[] design:[] want:none
+ms-two-clubs                               classic       PASS status:200 ds-page:[] design:[] want:none
+players-default                            classic       PASS status:200 ds-page:[] design:[] want:none
+players-page-2                             classic       PASS status:200 ds-page:[] design:[] want:none
+players-page-268-null-clubs                classic       PASS status:200 ds-page:[] design:[] want:none
+players-name-smith                         classic       PASS status:200 ds-page:[] design:[] want:none
+players-games-min-300                      classic       PASS status:200 ds-page:[] design:[] want:none
+players-club-season                        classic       PASS status:200 ds-page:[] design:[] want:none
+players-none-name                          classic       PASS status:200 ds-page:[] design:[] want:none
+players-none-games                         classic       PASS status:200 ds-page:[] design:[] want:none
+players-filter-error                       classic       PASS status:200 ds-page:[] design:[] want:none
+players-sort-brownlow-asc                  classic       PASS status:200 ds-page:[] design:[] want:none
+compare-pick                               classic       PASS status:200 ds-page:[] design:[] want:none
+compare-same                               classic       PASS status:200 ds-page:[] design:[] want:none
+compare-pre1965                            classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern                             classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-teammates                   classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-opponents                   classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-per-game                    classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-best                        classic       PASS status:200 ds-page:[] design:[] want:none
+compare-cross-era                          classic       PASS status:200 ds-page:[] design:[] want:none
+compare-no-honours                         classic       PASS status:200 ds-page:[] design:[] want:none
+match-4866-pre1965                         classic       PASS status:200 ds-page:[] design:[] want:none
+match-2762-bv-null-stats                   classic       PASS status:200 ds-page:[] design:[] want:none
+match-16726-bv-full                        classic       PASS status:200 ds-page:[] design:[] want:none
+match-16838-grand-final                    classic       PASS status:200 ds-page:[] design:[] want:none
+match-9524-draw                            classic       PASS status:200 ds-page:[] design:[] want:none
+match-15973-null-attendance                classic       PASS status:200 ds-page:[] design:[] want:none
+match-leading-zero-404                     classic       PASS status:404 ds-page:[] design:[] want:none
+match-zero-404                             classic       PASS status:404 ds-page:[] design:[] want:none
+match-trailing-text-404                    classic       PASS status:404 ds-page:[] design:[] want:none
+match-oversized-404                        classic       PASS status:404 ds-page:[] design:[] want:none
+match-unknown-404                          classic       PASS status:404 ds-page:[] design:[] want:none
+venue-mcg-p1                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-p2                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-last                             classic       PASS status:200 ds-page:[] design:[] want:none
+venue-victoria-park-p7                     classic       PASS status:200 ds-page:[] design:[] want:none
+venue-victoria-park-p8-all-null-crowd      classic       PASS status:200 ds-page:[] design:[] want:none
+venue-unknown-404                          classic       PASS status:404 ds-page:[] design:[] want:none
+grid-default                               classic       PASS status:200 ds-page:[] design:[] want:none
+grid-solved                                classic       PASS status:200 ds-page:[] design:[] want:none
+grid-empty-axis                            classic       PASS status:200 ds-page:[] design:[] want:none
+grid-drilldown-p2                          classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-results-players                       classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-results)
+aflw-results-clubs                         classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-results)
+qm-rows-geelong                            classic       PASS status:200 ds-page:[] design:[] want:none state:ok(qm-rows)
+qm-empty-brisbane-lions                    classic       PASS status:200 ds-page:[] design:[] want:none state:ok(qm-empty)
+qm-wrong-grain-404                         classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-home                                  classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2017                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2022-season-six                classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-7-season-seven                 classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2020                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2026                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2025-filtered                  classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2025-empty                     classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons                               classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons-2022-both                     classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons-empty                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons-error                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs                                 classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs-filtered                        classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs-empty                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs-error                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-mel                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-mel-empty                        classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-haw                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-2017-gf                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-post-2021                       classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-negative-post-2021              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-negative-scorers                classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players                               classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players-filtered                      classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players-empty                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players-error                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-longest-name                   classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-long-career                    classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-matches-page-2                 classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-shared-name                    classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-encoded-slug                   classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-default                            classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-results                            classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-grand-finals                       classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-empty                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-error                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-venues                                classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-venues-empty                          classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-404                              classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-season-404                            classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-match-404                             classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-player-404                            classic       PASS status:404 ds-page:[] design:[] want:none
+about                                      classic       PASS status:200 ds-page:[] design:[] want:none
+privacy                                    classic       PASS status:200 ds-page:[] design:[] want:none
+body-witness: 186 routes x 1 builds, 0 failing, 0 answered from the shared fetch cache
+after:  {"at":"2026-12-19T09:02:04.066Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA pre-body: nl_search_log +0 (any tag), app_health_events +0
+RC=0
+##### phase around pre-seo seo
+before: {"at":"2026-12-19T09:02:04.259Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+seo-compare: 206 comparisons, 0 different, 0 answers from the shared fetch cache
+after:  {"at":"2026-12-19T09:02:24.648Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA pre-seo: nl_search_log +0 (any tag), app_health_events +0
+RC=0
+##### phase dump
+{"role":"afldb_backup","database":"afldb_dev","host":"loopback","exit":0,"seconds":12,"stderr":[]}
+; Archive created at 2026-12-19 20:02:24 AEDT
+ledger 119 119_draftguru_gate_app_read.sql
+f30f62e276ed637f2a9421ef34101d0292fb3338b88fec083ef12c371212a025  afldb_dev-20261219T090224Z.dump
+e811d5784a028cd66c31de4f7d32807b591bc806ac73007d8e40c20d14ba9b60  live-counts.json
+def537dca824b4067e4aec296e5a90c662268c083da441c22d1653c1572025a5  dump.json
+BACKUP-DUMPED
+RC=0
+##### phase pg-up 55492
+REFUSE: co/.env present (isolated-pg refuses a checkout holding .env)
+RC=4
+co/.env shredded before pg-up
+##### phase pg-up 55492
+The files belonging to this database system will be owned by user "arm".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/pg/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Australia/Melbourne
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+init: cluster initialised
+waiting for server to start.... done
+server started
+roles rc=0
+pg_ctl: server is running (PID: 1422419)
+/usr/lib/postgresql/16/bin/postgres "-D" "/mnt/ssd/afldb-i388-p6-dev-20261219T0900Z/pg/data"
+RC=0
+##### phase verify 55492
+create-db: afldb_v2_devbk20261219090224_test created and marked
+pg_restore exit=0 seconds=7 stderrLines=0
+same players live=13365 restored=13365
+same matches live=17056 restored=17056
+same player_match_stats live=695499 restored=695499
+same match_period_scores live=136448 restored=136448
+same draft_picks live=6810 restored=6810
+same draft_persons live=5057 restored=5057
+same data_overrides live=122 restored=122
+same data_edits live=8 restored=8
+same import_batches live=127 restored=127
+same site_settings live=18 restored=18
+same auth_users live=5 restored=5
+same venues live=52 restored=52
+same venue_name_spans live=null restored=null
+same fixtures live=3 restored=3
+same brownlow_round_votes live=330383 restored=330383
+same award_winners live=3715 restored=3715
+same staging.afl_api_match live=0 restored=0
+same staging.afl_api_brownlow_vote live=0 restored=0
+same ledger live=119/119_draftguru_gate_app_read.sql restored=119/119_draftguru_gate_app_read.sql
+-- schema step rehearsed on the backup copy
+  applied  112_derived_award_results.sql
+  applied  113_brownlow_eligibility_decisions.sql
+  applied  114_award_projections_and_curated_revisions.sql
+  applied  115_adjudication_supersession_fk_index.sql
+  applied  116_brownlow_correction_receipts.sql
+  applied  117_brownlow_provider_eligibility_unknown.sql
+  applied  118_fixtures_unconfirmed_participants.sql
+  applied  119_draftguru_gate_app_read.sql
+
+0 pending.
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55492/afldb_v2_devbk20261219090224_test)
+  119 migration file(s), 119 already applied
+
+Nothing to apply — schema is up to date.
+privileges rc=0
+Nothing to apply — schema is up to date.
+after migrate: ledger 119 119_draftguru_gate_app_read.sql
+verify database: afldb_v2_devbk20261219090224_test (left for inspection)
+BACKUP-VERIFIED
+BACKUP-VERIFIED read in out/backup-verify.txt
+RC=0
+##### phase pg-down 55492
+waiting for server to shut down.... done
+server stopped
+listeners on 55492: 0
+RC=0
+##### phase envcopy
+co/.env mode 600; equal to live: yes
+RC=0
+##### phase state c0696402165fd257306ed8647bed646891fc4f5e
+2026-12-19T09:13:53Z
+checkout dev-v2-main c0696402165fd257306ed8647bed646891fc4f5e
+current -> /home/arm/afldb-releases/releases/c0696402165f-6JMvTHwB5DFXw-6e6Zp4c; BUILD_ID 6JMvTHwB5DFXw-6e6Zp4c; release.json {"schema":"afldb-release/1","id":"c0696402165f-6JMvTHwB5DFXw-6e6Zp4c","revision":"c0696402165fd257306ed8647bed646891fc4f5e","buildId":"6JMvTHwB5DFXw-6e6Zp4c","afldbEnv":"development","createdBy":"build","migrationHead":"119_draftguru_gate_app_read.sql","siteDesign":{"design":"classic","source":"env"},"createdAt":"2026-12-19T09:13:15.313Z","host":"streamanator","node":"v22.23.2","build":{"heapMb":3072,"workers":1,"typecheck":"in-build","typecheckEvidence":null,"minAvailableMb":24159,"peakBuildRssMb":1848,"phases":{"npmci":{"seconds":14,"minAvailableMb":25838,"peakRssMb":908},"build":{"seconds":367,"minAvailableMb":24159,"peakRssMb":1848}},"memTotalMb":32018,"memAvailableAtStartMb":27046,"swapTotalMb":8191,"buildLogSha256":"8ad0cfbe9590ab69543e937694c2fff76cc4fe358b7adf6098217ebc29c59941"},"smoke":{"authenticated":true,"health":"ok","buildManifest":200,"css":"/_next/static/css/3f0eb6199974483d.css","pages":{"/":"200HIT"},"serverOutputWritten":[]},"manifest":{"sha256":"66d95e448636a800c18140b8a252978f1a3654e1879c8a504fc2fda10c4f0c1d","files":13053}}
+expected revision c0696402165fd257306ed8647bed646891fc4f5e: live checkout HEAD equals it: yes; release.json names it: yes
+MainPID=1442780 ExecMainStartTimestamp=Sat 2026-12-19 20:13:37 AEDT ActiveState=active SubState=running 
+health: {"status":"ok","database":"ok","latencyMs":1}
+      2 x-afldb-worker: 1 x-afldb-build: 6JMvTHwB5DFXw-6e6Zp4c 
+      2 x-afldb-worker: 2 x-afldb-build: 6JMvTHwB5DFXw-6e6Zp4c 
+      2 x-afldb-worker: 3 x-afldb-build: 6JMvTHwB5DFXw-6e6Zp4c 
+      2 x-afldb-worker: 4 x-afldb-build: 6JMvTHwB5DFXw-6e6Zp4c 
+RC=0
+##### phase run-tag-check
+check 2026-12-19T09:13:54Z
+MainPID 1442780 run-tag count 0
+worker pid 1442787 run-tag count 0
+worker pid 1442788 run-tag count 0
+worker pid 1442789 run-tag count 0
+worker pid 1442790 run-tag count 0
+workers 4, accepting 0, unreadable 0
+.env run-tag line count 0 (/home/arm/projects/afldb/.env)
+unit: EnvironmentFiles=/home/arm/projects/afldb/.env (ignore_errors=no)
+unit: DropInPaths=/etc/systemd/system/afldb.service.d/release-route.conf
+VERDICT: NOT ACCEPTED (workers 4, accepting 0, unreadable 0): the cluster sees non-logging /search instances only; NL instances are loopback-only
+RC=0
+##### phase around post-sd sdcheck bill-strickland-1659
+before: {"at":"2026-12-19T09:13:54.459Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+release: site design check: expect classic, workers: 4, 7 paths
+release: PASS / status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/bill-strickland-1659 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=classic cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS classic
+after:  {"at":"2026-12-19T09:13:56.187Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA post-sd: nl_search_log +0 (any tag), app_health_events +0
+RC=0
+##### phase around post-body body
+before: {"at":"2026-12-19T09:13:56.368Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+seasons-index                              classic       PASS status:200 ds-page:[] design:[] want:none
+seasons-year-min                           classic       PASS status:200 ds-page:[] design:[] want:none
+seasons-empty                              classic       PASS status:200 ds-page:[] design:[] want:none
+season-1964                                classic       PASS status:200 ds-page:[] design:[] want:none
+season-1911                                classic       PASS status:200 ds-page:[] design:[] want:none
+season-1999                                classic       PASS status:200 ds-page:[] design:[] want:none
+clubs-index                                classic       PASS status:200 ds-page:[] design:[] want:none
+club-fitzroy                               classic       PASS status:200 ds-page:[] design:[] want:none
+club-footscray                             classic       PASS status:200 ds-page:[] design:[] want:none
+club-kangaroos                             classic       PASS status:200 ds-page:[] design:[] want:none
+club-brisbane-lions                        classic       PASS status:200 ds-page:[] design:[] want:none
+club-sydney                                classic       PASS status:200 ds-page:[] design:[] want:none
+club-western-bulldogs                      classic       PASS status:200 ds-page:[] design:[] want:none
+club-university                            classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-landing                       classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-unselected                    classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-compared                      classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-same                          classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-invalid                       classic       PASS status:200 ds-page:[] design:[] want:none
+venues-index                               classic       PASS status:200 ds-page:[] design:[] want:none
+venues-empty                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg                                  classic       PASS status:200 ds-page:[] design:[] want:none
+venue-toorak-park                          classic       PASS status:200 ds-page:[] design:[] want:none
+venue-corio-oval                           classic       PASS status:200 ds-page:[] design:[] want:none
+coaches-index                              classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue                          classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue-geelong                  classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue-unknown-opponent         classic       PASS status:200 ds-page:[] design:[] want:none
+coach-josh-carr-zero-games                 classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-landing                      classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-unselected                   classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-compared                     classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-same                         classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-invalid                      classic       PASS status:200 ds-page:[] design:[] want:none
+home                                       classic       PASS status:200 ds-page:[] design:[] want:none
+player-martin-leslie                       classic       PASS status:200 ds-page:[] design:[] want:none
+player-jack-dyer                           classic       PASS status:200 ds-page:[] design:[] want:none
+records-index                              classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals                          classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-brownlow-votes                 classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-in-a-game                classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-disposals-in-a-game            classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-in-a-season              classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-club                     classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-empty                    classic       PASS status:200 ds-page:[] design:[] want:none
+record-unknown                             classic       PASS status:404 ds-page:[] design:[] want:none
+records-after-siren                        classic       PASS status:200 ds-page:[] design:[] want:none
+records-coaches                            classic       PASS status:200 ds-page:[] design:[] want:none
+records-family                             classic       PASS status:200 ds-page:[] design:[] want:none
+records-father-son                         classic       PASS status:200 ds-page:[] design:[] want:none
+records-first-kick-goal                    classic       PASS status:200 ds-page:[] design:[] want:none
+records-first-kick-goal-geelong            classic       PASS status:200 ds-page:[] design:[] want:none
+records-first-kick-goal-empty              classic       PASS status:200 ds-page:[] design:[] want:none
+awards-index                               classic       PASS status:200 ds-page:[] design:[] want:none
+award-rising-star                          classic       PASS status:200 ds-page:[] design:[] want:none
+award-coleman                              classic       PASS status:200 ds-page:[] design:[] want:none
+award-22-under-22                          classic       PASS status:200 ds-page:[] design:[] want:none
+award-rising-star-empty                    classic       PASS status:200 ds-page:[] design:[] want:none
+award-unknown                              classic       PASS status:404 ds-page:[] design:[] want:none
+award-season-rising-star-2013              classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-rising-star-2026              classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-22-under-22-2026              classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-aflca-best-young-player-2025  classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-unknown-1900                  classic       PASS status:404 ds-page:[] design:[] want:none
+brownlow-index                             classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-index-club                        classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-index-leaders-empty               classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-index-winners-empty               classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-2003                              classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-2026                              classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-1924                              classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-1942-no-medal                     classic       PASS status:404 ds-page:[] design:[] want:none
+hall-of-fame                               classic       PASS status:200 ds-page:[] design:[] want:none
+hall-of-fame-empty                         classic       PASS status:200 ds-page:[] design:[] want:none
+honour-team-afl-vfl-century                classic       PASS status:200 ds-page:[] design:[] want:none
+honour-team-queensland-20th                classic       PASS status:200 ds-page:[] design:[] want:none
+honour-team-unknown                        classic       PASS status:404 ds-page:[] design:[] want:none
+profile-dick-reynolds-no-medal             classic       PASS status:200 ds-page:[] design:[] want:none
+profile-scott-pendlebury-polled-0          classic       PASS status:200 ds-page:[] design:[] want:none
+profile-patrick-voss-first-kick-aside      classic       PASS status:200 ds-page:[] design:[] want:none
+search-none                                classic       PASS status:200 ds-page:[] design:[] want:none state:ok(none)
+search-below-min                           classic       PASS status:200 ds-page:[] design:[] want:none state:ok(below-min)
+search-aflw-empty                          classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-none)
+qm-bare-404                                classic       PASS status:404 ds-page:[] design:[] want:none
+qm-malformed-404                           classic       PASS status:404 ds-page:[] design:[] want:none
+ms-examples                                classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-1                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-2                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-3                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-4                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-filtered                                classic       PASS status:200 ds-page:[] design:[] want:none
+ms-no-result                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-error                                   classic       PASS status:200 ds-page:[] design:[] want:none
+ms-notice                                  classic       PASS status:200 ds-page:[] design:[] want:none
+ms-two-clubs                               classic       PASS status:200 ds-page:[] design:[] want:none
+players-default                            classic       PASS status:200 ds-page:[] design:[] want:none
+players-page-2                             classic       PASS status:200 ds-page:[] design:[] want:none
+players-page-268-null-clubs                classic       PASS status:200 ds-page:[] design:[] want:none
+players-name-smith                         classic       PASS status:200 ds-page:[] design:[] want:none
+players-games-min-300                      classic       PASS status:200 ds-page:[] design:[] want:none
+players-club-season                        classic       PASS status:200 ds-page:[] design:[] want:none
+players-none-name                          classic       PASS status:200 ds-page:[] design:[] want:none
+players-none-games                         classic       PASS status:200 ds-page:[] design:[] want:none
+players-filter-error                       classic       PASS status:200 ds-page:[] design:[] want:none
+players-sort-brownlow-asc                  classic       PASS status:200 ds-page:[] design:[] want:none
+compare-pick                               classic       PASS status:200 ds-page:[] design:[] want:none
+compare-same                               classic       PASS status:200 ds-page:[] design:[] want:none
+compare-pre1965                            classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern                             classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-teammates                   classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-opponents                   classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-per-game                    classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-best                        classic       PASS status:200 ds-page:[] design:[] want:none
+compare-cross-era                          classic       PASS status:200 ds-page:[] design:[] want:none
+compare-no-honours                         classic       PASS status:200 ds-page:[] design:[] want:none
+match-4866-pre1965                         classic       PASS status:200 ds-page:[] design:[] want:none
+match-2762-bv-null-stats                   classic       PASS status:200 ds-page:[] design:[] want:none
+match-16726-bv-full                        classic       PASS status:200 ds-page:[] design:[] want:none
+match-16838-grand-final                    classic       PASS status:200 ds-page:[] design:[] want:none
+match-9524-draw                            classic       PASS status:200 ds-page:[] design:[] want:none
+match-15973-null-attendance                classic       PASS status:200 ds-page:[] design:[] want:none
+match-leading-zero-404                     classic       PASS status:404 ds-page:[] design:[] want:none
+match-zero-404                             classic       PASS status:404 ds-page:[] design:[] want:none
+match-trailing-text-404                    classic       PASS status:404 ds-page:[] design:[] want:none
+match-oversized-404                        classic       PASS status:404 ds-page:[] design:[] want:none
+match-unknown-404                          classic       PASS status:404 ds-page:[] design:[] want:none
+venue-mcg-p1                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-p2                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-last                             classic       PASS status:200 ds-page:[] design:[] want:none
+venue-victoria-park-p7                     classic       PASS status:200 ds-page:[] design:[] want:none
+venue-victoria-park-p8-all-null-crowd      classic       PASS status:200 ds-page:[] design:[] want:none
+venue-unknown-404                          classic       PASS status:404 ds-page:[] design:[] want:none
+grid-default                               classic       PASS status:200 ds-page:[] design:[] want:none
+grid-solved                                classic       PASS status:200 ds-page:[] design:[] want:none
+grid-empty-axis                            classic       PASS status:200 ds-page:[] design:[] want:none
+grid-drilldown-p2                          classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-results-players                       classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-results)
+aflw-results-clubs                         classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-results)
+qm-rows-geelong                            classic       PASS status:200 ds-page:[] design:[] want:none state:ok(qm-rows)
+qm-empty-brisbane-lions                    classic       PASS status:200 ds-page:[] design:[] want:none state:ok(qm-empty)
+qm-wrong-grain-404                         classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-home                                  classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2017                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2022-season-six                classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-7-season-seven                 classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2020                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2026                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2025-filtered                  classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2025-empty                     classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons                               classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons-2022-both                     classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons-empty                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons-error                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs                                 classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs-filtered                        classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs-empty                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs-error                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-mel                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-mel-empty                        classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-haw                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-2017-gf                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-post-2021                       classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-negative-post-2021              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-negative-scorers                classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players                               classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players-filtered                      classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players-empty                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players-error                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-longest-name                   classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-long-career                    classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-matches-page-2                 classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-shared-name                    classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-encoded-slug                   classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-default                            classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-results                            classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-grand-finals                       classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-empty                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-error                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-venues                                classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-venues-empty                          classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-404                              classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-season-404                            classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-match-404                             classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-player-404                            classic       PASS status:404 ds-page:[] design:[] want:none
+about                                      classic       PASS status:200 ds-page:[] design:[] want:none
+privacy                                    classic       PASS status:200 ds-page:[] design:[] want:none
+body-witness: 186 routes x 1 builds, 0 failing, 186 answered from the shared fetch cache
+after:  {"at":"2026-12-19T09:13:56.823Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA post-body: nl_search_log +0 (any tag), app_health_events +0
+RC=0
+##### phase around post-seo seo
+before: {"at":"2026-12-19T09:13:57.018Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+seo-compare: 206 comparisons, 0 different, 206 answers from the shared fetch cache
+after:  {"at":"2026-12-19T09:13:57.635Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA post-seo: nl_search_log +0 (any tag), app_health_events +0
+RC=0
+##### phase search-count
+{"at":"2026-12-19T09:13:57.815Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+RC=0
+##### phase search-check
+{"at":"2026-12-19T09:13:57.957Z","mode":"check","tag":"afldb-issue388-p6","tagged":0,"untaggedChildren":0,"reviews":0,"feedback":0,"healthRefs":0,"referencesToTagged":0}
+RC=0
+##### phase census other
+{
+  "at": "2026-12-19T09:13:58.105Z",
+  "database": "afldb_dev",
+  "throwaway": true,
+  "user": {
+    "id": 21,
+    "role": "super_admin",
+    "disabled": true,
+    "disabledAt": "2026-12-19T01:22:02.381Z",
+    "mustChangePassword": false
+  },
+  "authUsers": 5,
+  "sessions": {
+    "total": 108,
+    "not_revoked": 0,
+    "active": 0
+  },
+  "audit": [
+    {
+      "action": "admin.login",
+      "n": 108
+    },
+    {
+      "action": "admin.logout",
+      "n": 13
+    },
+    {
+      "action": "settings.design_preview_ended",
+      "n": 39
+    },
+    {
+      "action": "settings.design_preview_started",
+      "n": 194
+    }
+  ],
+  "otherActiveSuperAdmins": 3,
+  "verdict": null
+}
+RC=0
+##### phase listeners
+127.0.0.1:3100 users:(("node",pid=1442780,fd=25))
+chromium/playwright processes: 0
+RC=0
+NOTE: post-body/post-seo above answered from the pre-deploy cache (invalid as post evidence); cache moved to out/fetch-cache-pre, both rerun below
+##### phase around post2-body body
+before: {"at":"2026-12-19T09:14:18.750Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+seasons-index                              classic       PASS status:200 ds-page:[] design:[] want:none
+seasons-year-min                           classic       PASS status:200 ds-page:[] design:[] want:none
+seasons-empty                              classic       PASS status:200 ds-page:[] design:[] want:none
+season-1964                                classic       PASS status:200 ds-page:[] design:[] want:none
+season-1911                                classic       PASS status:200 ds-page:[] design:[] want:none
+season-1999                                classic       PASS status:200 ds-page:[] design:[] want:none
+clubs-index                                classic       PASS status:200 ds-page:[] design:[] want:none
+club-fitzroy                               classic       PASS status:200 ds-page:[] design:[] want:none
+club-footscray                             classic       PASS status:200 ds-page:[] design:[] want:none
+club-kangaroos                             classic       PASS status:200 ds-page:[] design:[] want:none
+club-brisbane-lions                        classic       PASS status:200 ds-page:[] design:[] want:none
+club-sydney                                classic       PASS status:200 ds-page:[] design:[] want:none
+club-western-bulldogs                      classic       PASS status:200 ds-page:[] design:[] want:none
+club-university                            classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-landing                       classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-unselected                    classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-compared                      classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-same                          classic       PASS status:200 ds-page:[] design:[] want:none
+club-compare-invalid                       classic       PASS status:200 ds-page:[] design:[] want:none
+venues-index                               classic       PASS status:200 ds-page:[] design:[] want:none
+venues-empty                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg                                  classic       PASS status:200 ds-page:[] design:[] want:none
+venue-toorak-park                          classic       PASS status:200 ds-page:[] design:[] want:none
+venue-corio-oval                           classic       PASS status:200 ds-page:[] design:[] want:none
+coaches-index                              classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue                          classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue-geelong                  classic       PASS status:200 ds-page:[] design:[] want:none
+coach-dan-minogue-unknown-opponent         classic       PASS status:200 ds-page:[] design:[] want:none
+coach-josh-carr-zero-games                 classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-landing                      classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-unselected                   classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-compared                     classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-same                         classic       PASS status:200 ds-page:[] design:[] want:none
+coach-compare-invalid                      classic       PASS status:200 ds-page:[] design:[] want:none
+home                                       classic       PASS status:200 ds-page:[] design:[] want:none
+player-martin-leslie                       classic       PASS status:200 ds-page:[] design:[] want:none
+player-jack-dyer                           classic       PASS status:200 ds-page:[] design:[] want:none
+records-index                              classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals                          classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-brownlow-votes                 classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-in-a-game                classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-disposals-in-a-game            classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-in-a-season              classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-club                     classic       PASS status:200 ds-page:[] design:[] want:none
+record-most-goals-empty                    classic       PASS status:200 ds-page:[] design:[] want:none
+record-unknown                             classic       PASS status:404 ds-page:[] design:[] want:none
+records-after-siren                        classic       PASS status:200 ds-page:[] design:[] want:none
+records-coaches                            classic       PASS status:200 ds-page:[] design:[] want:none
+records-family                             classic       PASS status:200 ds-page:[] design:[] want:none
+records-father-son                         classic       PASS status:200 ds-page:[] design:[] want:none
+records-first-kick-goal                    classic       PASS status:200 ds-page:[] design:[] want:none
+records-first-kick-goal-geelong            classic       PASS status:200 ds-page:[] design:[] want:none
+records-first-kick-goal-empty              classic       PASS status:200 ds-page:[] design:[] want:none
+awards-index                               classic       PASS status:200 ds-page:[] design:[] want:none
+award-rising-star                          classic       PASS status:200 ds-page:[] design:[] want:none
+award-coleman                              classic       PASS status:200 ds-page:[] design:[] want:none
+award-22-under-22                          classic       PASS status:200 ds-page:[] design:[] want:none
+award-rising-star-empty                    classic       PASS status:200 ds-page:[] design:[] want:none
+award-unknown                              classic       PASS status:404 ds-page:[] design:[] want:none
+award-season-rising-star-2013              classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-rising-star-2026              classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-22-under-22-2026              classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-aflca-best-young-player-2025  classic       PASS status:200 ds-page:[] design:[] want:none
+award-season-unknown-1900                  classic       PASS status:404 ds-page:[] design:[] want:none
+brownlow-index                             classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-index-club                        classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-index-leaders-empty               classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-index-winners-empty               classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-2003                              classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-2026                              classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-1924                              classic       PASS status:200 ds-page:[] design:[] want:none
+brownlow-1942-no-medal                     classic       PASS status:404 ds-page:[] design:[] want:none
+hall-of-fame                               classic       PASS status:200 ds-page:[] design:[] want:none
+hall-of-fame-empty                         classic       PASS status:200 ds-page:[] design:[] want:none
+honour-team-afl-vfl-century                classic       PASS status:200 ds-page:[] design:[] want:none
+honour-team-queensland-20th                classic       PASS status:200 ds-page:[] design:[] want:none
+honour-team-unknown                        classic       PASS status:404 ds-page:[] design:[] want:none
+profile-dick-reynolds-no-medal             classic       PASS status:200 ds-page:[] design:[] want:none
+profile-scott-pendlebury-polled-0          classic       PASS status:200 ds-page:[] design:[] want:none
+profile-patrick-voss-first-kick-aside      classic       PASS status:200 ds-page:[] design:[] want:none
+search-none                                classic       PASS status:200 ds-page:[] design:[] want:none state:ok(none)
+search-below-min                           classic       PASS status:200 ds-page:[] design:[] want:none state:ok(below-min)
+search-aflw-empty                          classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-none)
+qm-bare-404                                classic       PASS status:404 ds-page:[] design:[] want:none
+qm-malformed-404                           classic       PASS status:404 ds-page:[] design:[] want:none
+ms-examples                                classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-1                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-2                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-3                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-example-4                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-filtered                                classic       PASS status:200 ds-page:[] design:[] want:none
+ms-no-result                               classic       PASS status:200 ds-page:[] design:[] want:none
+ms-error                                   classic       PASS status:200 ds-page:[] design:[] want:none
+ms-notice                                  classic       PASS status:200 ds-page:[] design:[] want:none
+ms-two-clubs                               classic       PASS status:200 ds-page:[] design:[] want:none
+players-default                            classic       PASS status:200 ds-page:[] design:[] want:none
+players-page-2                             classic       PASS status:200 ds-page:[] design:[] want:none
+players-page-268-null-clubs                classic       PASS status:200 ds-page:[] design:[] want:none
+players-name-smith                         classic       PASS status:200 ds-page:[] design:[] want:none
+players-games-min-300                      classic       PASS status:200 ds-page:[] design:[] want:none
+players-club-season                        classic       PASS status:200 ds-page:[] design:[] want:none
+players-none-name                          classic       PASS status:200 ds-page:[] design:[] want:none
+players-none-games                         classic       PASS status:200 ds-page:[] design:[] want:none
+players-filter-error                       classic       PASS status:200 ds-page:[] design:[] want:none
+players-sort-brownlow-asc                  classic       PASS status:200 ds-page:[] design:[] want:none
+compare-pick                               classic       PASS status:200 ds-page:[] design:[] want:none
+compare-same                               classic       PASS status:200 ds-page:[] design:[] want:none
+compare-pre1965                            classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern                             classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-teammates                   classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-opponents                   classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-per-game                    classic       PASS status:200 ds-page:[] design:[] want:none
+compare-modern-best                        classic       PASS status:200 ds-page:[] design:[] want:none
+compare-cross-era                          classic       PASS status:200 ds-page:[] design:[] want:none
+compare-no-honours                         classic       PASS status:200 ds-page:[] design:[] want:none
+match-4866-pre1965                         classic       PASS status:200 ds-page:[] design:[] want:none
+match-2762-bv-null-stats                   classic       PASS status:200 ds-page:[] design:[] want:none
+match-16726-bv-full                        classic       PASS status:200 ds-page:[] design:[] want:none
+match-16838-grand-final                    classic       PASS status:200 ds-page:[] design:[] want:none
+match-9524-draw                            classic       PASS status:200 ds-page:[] design:[] want:none
+match-15973-null-attendance                classic       PASS status:200 ds-page:[] design:[] want:none
+match-leading-zero-404                     classic       PASS status:404 ds-page:[] design:[] want:none
+match-zero-404                             classic       PASS status:404 ds-page:[] design:[] want:none
+match-trailing-text-404                    classic       PASS status:404 ds-page:[] design:[] want:none
+match-oversized-404                        classic       PASS status:404 ds-page:[] design:[] want:none
+match-unknown-404                          classic       PASS status:404 ds-page:[] design:[] want:none
+venue-mcg-p1                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-p2                               classic       PASS status:200 ds-page:[] design:[] want:none
+venue-mcg-last                             classic       PASS status:200 ds-page:[] design:[] want:none
+venue-victoria-park-p7                     classic       PASS status:200 ds-page:[] design:[] want:none
+venue-victoria-park-p8-all-null-crowd      classic       PASS status:200 ds-page:[] design:[] want:none
+venue-unknown-404                          classic       PASS status:404 ds-page:[] design:[] want:none
+grid-default                               classic       PASS status:200 ds-page:[] design:[] want:none
+grid-solved                                classic       PASS status:200 ds-page:[] design:[] want:none
+grid-empty-axis                            classic       PASS status:200 ds-page:[] design:[] want:none
+grid-drilldown-p2                          classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-results-players                       classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-results)
+aflw-results-clubs                         classic       PASS status:200 ds-page:[] design:[] want:none state:ok(aflw-results)
+qm-rows-geelong                            classic       PASS status:200 ds-page:[] design:[] want:none state:ok(qm-rows)
+qm-empty-brisbane-lions                    classic       PASS status:200 ds-page:[] design:[] want:none state:ok(qm-empty)
+qm-wrong-grain-404                         classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-home                                  classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2017                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2022-season-six                classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-7-season-seven                 classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2020                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2026                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2025-filtered                  classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-season-2025-empty                     classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons                               classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons-2022-both                     classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons-empty                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-seasons-error                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs                                 classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs-filtered                        classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs-empty                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-clubs-error                           classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-mel                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-mel-empty                        classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-haw                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-2017-gf                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-post-2021                       classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-negative-post-2021              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-match-negative-scorers                classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players                               classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players-filtered                      classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players-empty                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-players-error                         classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-longest-name                   classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-long-career                    classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-matches-page-2                 classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-shared-name                    classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-player-encoded-slug                   classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-default                            classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-results                            classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-grand-finals                       classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-empty                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-ms-error                              classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-venues                                classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-venues-empty                          classic       PASS status:200 ds-page:[] design:[] want:none
+aflw-club-404                              classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-season-404                            classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-match-404                             classic       PASS status:404 ds-page:[] design:[] want:none
+aflw-player-404                            classic       PASS status:404 ds-page:[] design:[] want:none
+about                                      classic       PASS status:200 ds-page:[] design:[] want:none
+privacy                                    classic       PASS status:200 ds-page:[] design:[] want:none
+body-witness: 186 routes x 1 builds, 0 failing, 0 answered from the shared fetch cache
+after:  {"at":"2026-12-19T09:14:43.353Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA post2-body: nl_search_log +0 (any tag), app_health_events +0
+RC=0
+##### phase around post2-seo seo
+before: {"at":"2026-12-19T09:14:43.528Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+seo-compare: 206 comparisons, 0 different, 0 answers from the shared fetch cache
+after:  {"at":"2026-12-19T09:15:04.133Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+CLUSTER DELTA post2-seo: nl_search_log +0 (any tag), app_health_events +0
+RC=0
+##### phase search-count
+{"at":"2026-12-19T09:15:04.309Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+RC=0
+##### phase listeners
+127.0.0.1:3100 users:(("node",pid=1442780,fd=25))
+chromium/playwright processes: 0
+RC=0

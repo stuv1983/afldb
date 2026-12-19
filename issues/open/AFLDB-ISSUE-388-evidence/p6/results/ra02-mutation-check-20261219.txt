@@ -1,0 +1,41 @@
+ISSUE-388 P6 closure flag C-04: RA-02 mutation check (workstation, 2026-12-19 ~09:39Z, main session)
+Code: worktree D:/dev/afldb-issue-388 at 6a0b4fde (code = ac35f473 = c0696402). AFLDB_TEST_DATABASE_URL unset; no database.
+Mutation: src/app/admin/settings/actions.ts:170 'if (!SITE_DESIGN_READINESS[design]) {' -> 'if (false && !SITE_DESIGN_READINESS[design]) {' (gate removed)
+File sha256 before 83b4099d6b40fbbbb89d3a2fd628a65b8d8dd8aaf2aedb247d16f819aeb4d5c1; restored from copy, sha256 after identical; git status src: clean
+
+--- npx vitest run tests/admin-settings-actions.test.ts, gate removed (tail) ---
+ FAIL  tests/admin-settings-actions.test.ts > saveSiteDesign (AFLDB-ISSUE-388) > saveSiteDesign refuses an unready design on a direct request and writes nothing
+AssertionError: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/admin-settings-actions.test.ts:187:26
+    185|     const result = await saveSiteDesign({}, formData);
+    186|
+    187|     expect(result.error).toBeTruthy();
+       |                          ^
+    188|     expect(result.message).toBeUndefined();
+    189|     expect(designPool.upserts).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  20:39:21
+   Duration  407ms (transform 122ms, setup 75ms, import 157ms, tests 26ms, environment 0ms)
+
+
+--- same, file restored (tail) ---
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  20:39:22
+   Duration  386ms (transform 113ms, setup 72ms, import 150ms, tests 22ms, environment 0ms)
+
+
+Result: removing the gate fails exactly the refusal test (1 failed, 16 passed); restored 17/17. C-04 closed by evidence.

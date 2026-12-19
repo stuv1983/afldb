@@ -6,7 +6,9 @@
      finish by running `phaneslight doc-index`.
      Consumers: NEVER bulk-read documentation folders, read _index.md first, load only what you need.
      Audit: `phaneslight doc-check`. -->
-# AFLDB-ISSUE-388 P6 execution plan (rev 45, 19 Dec 2026)
+# AFLDB-ISSUE-388 P6 execution plan (rev 46, 19 Dec 2026)
+
+**Rev 46 (19 Dec 2026): P6 COMPLETE.** E1-E12, R1-R5 and LA1-LA6 met (`p6/READINESS-COMMON-20261219.md` section 7); independent closure PASS-WITH-FLAGS, flags dispositioned; owner final-closure decisions verbatim in `p6/OWNER-DECISIONS-20261219-CLOSURE.md`. Process rule added for every later phase: before removing a workspace, build, server, kit or backup, confirm that every worker or background job that may read it has finished, and log that check beside the removal.
 
 **Rev 45 (owner authorisation of 19 Dec 2026, `p6/OWNER-DECISIONS-20261219-COMPLETION.md`):** RA-01 (FR/CA cue covers), RA-02
 (tests), F-002 (keyboard focus clears pinned cells and fixed bars) and the three readiness flags applied; the P6 exit criterion

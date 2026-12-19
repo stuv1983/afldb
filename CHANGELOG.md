@@ -15,7 +15,7 @@ commit.
 
 ## [Unreleased]
 
-### ISSUE-388 P6: Footy Record, Stats Desk and Club Archive marked ready; keyboard focus clears pinned cells and fixed bars (19 December 2026; Classic stays the only live design)
+### ISSUE-388 P6: Footy Record, Stats Desk and Club Archive marked ready; keyboard focus clears pinned cells and fixed bars (19 December 2026; PR #78 merged as `c0696402`, deployed to DEV; Classic stays the only live design; P6 complete)
 
 - `SITE_DESIGN_READINESS` marks the three designs ready (owner approval, one commit each). Ready means selectable through the authorised admin and release paths; no design is switched live, the stored selection stays Classic, and the release gates (`--accept-site-design`, `-AcceptSiteDesign`, exit 48) are unchanged.
 - Footy Record and Club Archive: the edge shade of a scrolling table now shows when only a few pixels are hidden (the Stats Desk C1 rule applied to both; text cut under a weak shade 5 and 8 regions before, 0 after).
