@@ -322,7 +322,7 @@ describe('site design selection (AFLDB-ISSUE-388)', () => {
     expect(SITE_DESIGN_READINESS.classic).toBe(true);
     expect(SITE_DESIGN_READINESS['footy-record']).toBe(true);
     expect(SITE_DESIGN_READINESS['stats-desk']).toBe(true);
-    expect(SITE_DESIGN_READINESS['club-archive']).toBe(false);
+    expect(SITE_DESIGN_READINESS['club-archive']).toBe(true);
   });
 
   it('parseSiteSettings reads frontendDesign leniently, from raw text or a decoded value', () => {
