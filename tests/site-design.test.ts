@@ -509,7 +509,7 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     }
     // One entry per design; an entry changes only in that design's own reviewed P6 readiness commit (plan 3.3, P6-I-10).
     const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
-    expect(SITE_DESIGN_READINESS).toEqual({ classic: true, 'footy-record': false, 'stats-desk': true, 'club-archive': false });
+    expect(SITE_DESIGN_READINESS).toEqual({ classic: true, 'footy-record': true, 'stats-desk': true, 'club-archive': false });
   });
 
   it('every value holds only known, non-Classic designs', () => {
