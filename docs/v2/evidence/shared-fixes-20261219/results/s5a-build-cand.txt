@@ -1,0 +1,16 @@
+=== /mnt/ssd/afldb-shared-fixes-cand-20261219T112037Z start 2026-12-19T11:20:37Z AFLDB_BUILD_WORKERS=4
+HEAD 2eb2d787c92a0db23c77f5c962e2a4329774be2f
+npm ci start 2026-12-19T11:21:17Z
+npm ci end 2026-12-19T11:21:31Z
+typecheck rc=0
+build start 2026-12-19T11:23:49Z design=db AFLDB_BUILD_WORKERS=4
+build end 2026-12-19T11:28:28Z BUILD_ID KHatnsarqKSvrRSxT-x7V duration 279s
+build-record: {"label":"cand","stamp":"20261219T112037Z","sha":"2eb2d787c92a0db23c77f5c962e2a4329774be2f","buildWorkers":4,"buildId":"KHatnsarqKSvrRSxT-x7V","design":"db","typecheckRc":0,"buildSeconds":279,"node":"v22.23.2","at":"2026-12-19T11:28:28.365Z"}
+site-design.build.json: {
+  "design": "classic",
+  "source": "db",
+  "readAt": "2026-12-19T11:23:50.259Z"
+}
+route-table lines: 171
+size: 3.7G
+DONE 2026-12-19T11:28:28Z

@@ -1,0 +1,3241 @@
+{
+  "summary": {
+    "compared": 112,
+    "equal": 112,
+    "differing": [],
+    "controlDifferences": [
+      "360/light: 38 diffs",
+      "360/dark: 38 diffs",
+      "390/light: 38 diffs",
+      "390/dark: 38 diffs",
+      "834/light: 41 diffs",
+      "834/dark: 41 diffs",
+      "1440/light: 1 diffs",
+      "1440/dark: 1 diffs"
+    ]
+  },
+  "widths": [
+    360,
+    390,
+    834,
+    1440
+  ],
+  "schemes": [
+    "light",
+    "dark"
+  ],
+  "props": [
+    "display",
+    "position",
+    "left",
+    "right",
+    "top",
+    "zIndex",
+    "width",
+    "minWidth",
+    "maxWidth",
+    "height",
+    "overflowX",
+    "overflowY",
+    "backgroundColor",
+    "backgroundImage",
+    "color",
+    "borderTopWidth",
+    "borderRightWidth",
+    "borderBottomWidth",
+    "borderLeftWidth",
+    "borderTopColor",
+    "borderRightColor",
+    "borderBottomColor",
+    "borderLeftColor",
+    "borderCollapse",
+    "tableLayout",
+    "paddingTop",
+    "paddingRight",
+    "paddingBottom",
+    "paddingLeft",
+    "marginTop",
+    "marginRight",
+    "marginBottom",
+    "marginLeft",
+    "fontFamily",
+    "fontSize",
+    "fontWeight",
+    "fontStyle",
+    "lineHeight",
+    "letterSpacing",
+    "textAlign",
+    "textTransform",
+    "verticalAlign",
+    "whiteSpace",
+    "boxShadow",
+    "opacity",
+    "textDecorationLine"
+  ],
+  "results": [
+    {
+      "name": "seasons-index",
+      "route": "/seasons",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "seasons-index",
+      "route": "/seasons",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "seasons-index",
+      "route": "/seasons",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "seasons-index",
+      "route": "/seasons",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "seasons-index",
+      "route": "/seasons",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "seasons-index",
+      "route": "/seasons",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "seasons-index",
+      "route": "/seasons",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "seasons-index",
+      "route": "/seasons",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "season-1964",
+      "route": "/seasons/1964",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 42,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "season-1964",
+      "route": "/seasons/1964",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 42,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "season-1964",
+      "route": "/seasons/1964",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 42,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "season-1964",
+      "route": "/seasons/1964",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 42,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "season-1964",
+      "route": "/seasons/1964",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 42,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "season-1964",
+      "route": "/seasons/1964",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 42,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "season-1964",
+      "route": "/seasons/1964",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 42,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "season-1964",
+      "route": "/seasons/1964",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 42,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "club-fitzroy",
+      "route": "/clubs/fitzroy",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 14,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "club-fitzroy",
+      "route": "/clubs/fitzroy",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 14,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "club-fitzroy",
+      "route": "/clubs/fitzroy",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 14,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "club-fitzroy",
+      "route": "/clubs/fitzroy",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 14,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "club-fitzroy",
+      "route": "/clubs/fitzroy",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 14,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "club-fitzroy",
+      "route": "/clubs/fitzroy",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 14,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "club-fitzroy",
+      "route": "/clubs/fitzroy",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 14,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "club-fitzroy",
+      "route": "/clubs/fitzroy",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 14,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "venues",
+      "route": "/venues",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "venues",
+      "route": "/venues",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "venues",
+      "route": "/venues",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "venues",
+      "route": "/venues",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "venues",
+      "route": "/venues",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "venues",
+      "route": "/venues",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "venues",
+      "route": "/venues",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "venues",
+      "route": "/venues",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "coaches",
+      "route": "/coaches",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "coaches",
+      "route": "/coaches",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "coaches",
+      "route": "/coaches",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "coaches",
+      "route": "/coaches",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "coaches",
+      "route": "/coaches",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "coaches",
+      "route": "/coaches",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "coaches",
+      "route": "/coaches",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "coaches",
+      "route": "/coaches",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "records-most-goals",
+      "route": "/records/most-goals",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "records-most-goals",
+      "route": "/records/most-goals",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "records-most-goals",
+      "route": "/records/most-goals",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "records-most-goals",
+      "route": "/records/most-goals",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "records-most-goals",
+      "route": "/records/most-goals",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "records-most-goals",
+      "route": "/records/most-goals",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "records-most-goals",
+      "route": "/records/most-goals",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "records-most-goals",
+      "route": "/records/most-goals",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "brownlow-2003",
+      "route": "/brownlow/2003",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "brownlow-2003",
+      "route": "/brownlow/2003",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "brownlow-2003",
+      "route": "/brownlow/2003",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "brownlow-2003",
+      "route": "/brownlow/2003",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "brownlow-2003",
+      "route": "/brownlow/2003",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "brownlow-2003",
+      "route": "/brownlow/2003",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "brownlow-2003",
+      "route": "/brownlow/2003",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "brownlow-2003",
+      "route": "/brownlow/2003",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "player-jack-dyer",
+      "route": "/players/jack-dyer-6244",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 8,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "player-jack-dyer",
+      "route": "/players/jack-dyer-6244",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 8,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "player-jack-dyer",
+      "route": "/players/jack-dyer-6244",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 8,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "player-jack-dyer",
+      "route": "/players/jack-dyer-6244",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 8,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "player-jack-dyer",
+      "route": "/players/jack-dyer-6244",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 8,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "player-jack-dyer",
+      "route": "/players/jack-dyer-6244",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 8,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "player-jack-dyer",
+      "route": "/players/jack-dyer-6244",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 8,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "player-jack-dyer",
+      "route": "/players/jack-dyer-6244",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 8,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-16726",
+      "route": "/matches/16726",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-16726",
+      "route": "/matches/16726",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-16726",
+      "route": "/matches/16726",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-16726",
+      "route": "/matches/16726",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-16726",
+      "route": "/matches/16726",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-16726",
+      "route": "/matches/16726",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-16726",
+      "route": "/matches/16726",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-16726",
+      "route": "/matches/16726",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "draft-1986",
+      "route": "/draft/1986",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "draft-1986",
+      "route": "/draft/1986",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "draft-1986",
+      "route": "/draft/1986",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "draft-1986",
+      "route": "/draft/1986",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "draft-1986",
+      "route": "/draft/1986",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "draft-1986",
+      "route": "/draft/1986",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "draft-1986",
+      "route": "/draft/1986",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "draft-1986",
+      "route": "/draft/1986",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "hall-of-fame",
+      "route": "/hall-of-fame",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 2,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "hall-of-fame",
+      "route": "/hall-of-fame",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 2,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "hall-of-fame",
+      "route": "/hall-of-fame",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 2,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "hall-of-fame",
+      "route": "/hall-of-fame",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 2,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "hall-of-fame",
+      "route": "/hall-of-fame",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 2,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "hall-of-fame",
+      "route": "/hall-of-fame",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 2,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "hall-of-fame",
+      "route": "/hall-of-fame",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 2,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "hall-of-fame",
+      "route": "/hall-of-fame",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 2,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "aflw-clubs",
+      "route": "/aflw/clubs",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "aflw-clubs",
+      "route": "/aflw/clubs",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "aflw-clubs",
+      "route": "/aflw/clubs",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "aflw-clubs",
+      "route": "/aflw/clubs",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "aflw-clubs",
+      "route": "/aflw/clubs",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "aflw-clubs",
+      "route": "/aflw/clubs",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "aflw-clubs",
+      "route": "/aflw/clubs",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "aflw-clubs",
+      "route": "/aflw/clubs",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "compare-modern",
+      "route": "/players/compare?a=2604&b=10244",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "compare-modern",
+      "route": "/players/compare?a=2604&b=10244",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "compare-modern",
+      "route": "/players/compare?a=2604&b=10244",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "compare-modern",
+      "route": "/players/compare?a=2604&b=10244",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "compare-modern",
+      "route": "/players/compare?a=2604&b=10244",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "compare-modern",
+      "route": "/players/compare?a=2604&b=10244",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "compare-modern",
+      "route": "/players/compare?a=2604&b=10244",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "compare-modern",
+      "route": "/players/compare?a=2604&b=10244",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 3,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-search-filtered",
+      "route": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "width": 360,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-search-filtered",
+      "route": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "width": 360,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-search-filtered",
+      "route": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "width": 390,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-search-filtered",
+      "route": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "width": 390,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-search-filtered",
+      "route": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "width": 834,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-search-filtered",
+      "route": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "width": 834,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-search-filtered",
+      "route": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "width": 1440,
+      "scheme": "light",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "match-search-filtered",
+      "route": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+      "width": 1440,
+      "scheme": "dark",
+      "control": false,
+      "status": "200/200",
+      "tables": 1,
+      "equal": true,
+      "diffCount": 0,
+      "diffs": []
+    },
+    {
+      "name": "players-CONTROL",
+      "route": "/players",
+      "width": 360,
+      "scheme": "light",
+      "control": true,
+      "status": "200/200",
+      "tables": 1,
+      "equal": false,
+      "diffCount": 38,
+      "diffs": [
+        {
+          "where": "table0.wrapClass",
+          "base": "table-wrap",
+          "cand": "table-wrap players-pin"
+        },
+        {
+          "where": "table0.table",
+          "prop": "rect",
+          "base": [
+            16,
+            317,
+            821.4,
+            1992.4
+          ],
+          "cand": [
+            16,
+            317,
+            773.4,
+            1992.4
+          ]
+        },
+        {
+          "where": "table0.table",
+          "prop": "width",
+          "base": "821.391px",
+          "cand": "773.391px"
+        },
+        {
+          "where": "table0.table",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.th",
+          "prop": "rect",
+          "base": [
+            16,
+            356.3,
+            192,
+            28.9
+          ],
+          "cand": [
+            16,
+            356.3,
+            144,
+            29.4
+          ]
+        },
+        {
+          "where": "table0.th",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.th",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.th",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "minWidth",
+          "base": "0px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "height",
+          "base": "28.875px",
+          "cand": "29.375px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.th",
+          "prop": "whiteSpace",
+          "base": "nowrap",
+          "cand": "normal"
+        },
+        {
+          "where": "table0.th",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(204, 204, 204) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "rect",
+          "base": [
+            16,
+            385.1,
+            192,
+            35
+          ],
+          "cand": [
+            16,
+            385.6,
+            144,
+            35
+          ]
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(255, 255, 255)"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(204, 204, 204) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "rect",
+          "base": [
+            750.9,
+            385.1,
+            86.5,
+            35
+          ],
+          "cand": [
+            702.9,
+            385.6,
+            86.5,
+            35
+          ]
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "rect",
+          "base": [
+            16,
+            2255.4,
+            192,
+            54.1
+          ],
+          "cand": [
+            16,
+            2255.9,
+            144,
+            53.6
+          ]
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "height",
+          "base": "54.0625px",
+          "cand": "53.5625px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(255, 255, 255)"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(204, 204, 204) -1px 0px 0px 0px inset"
+        }
+      ]
+    },
+    {
+      "name": "players-CONTROL",
+      "route": "/players",
+      "width": 360,
+      "scheme": "dark",
+      "control": true,
+      "status": "200/200",
+      "tables": 1,
+      "equal": false,
+      "diffCount": 38,
+      "diffs": [
+        {
+          "where": "table0.wrapClass",
+          "base": "table-wrap",
+          "cand": "table-wrap players-pin"
+        },
+        {
+          "where": "table0.table",
+          "prop": "rect",
+          "base": [
+            16,
+            317,
+            821.4,
+            1992.4
+          ],
+          "cand": [
+            16,
+            317,
+            773.4,
+            1992.4
+          ]
+        },
+        {
+          "where": "table0.table",
+          "prop": "width",
+          "base": "821.391px",
+          "cand": "773.391px"
+        },
+        {
+          "where": "table0.table",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.th",
+          "prop": "rect",
+          "base": [
+            16,
+            356.3,
+            192,
+            28.9
+          ],
+          "cand": [
+            16,
+            356.3,
+            144,
+            29.4
+          ]
+        },
+        {
+          "where": "table0.th",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.th",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.th",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "minWidth",
+          "base": "0px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "height",
+          "base": "28.875px",
+          "cand": "29.375px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.th",
+          "prop": "whiteSpace",
+          "base": "nowrap",
+          "cand": "normal"
+        },
+        {
+          "where": "table0.th",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(68, 68, 68) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "rect",
+          "base": [
+            16,
+            385.1,
+            192,
+            35
+          ],
+          "cand": [
+            16,
+            385.6,
+            144,
+            35
+          ]
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(0, 0, 0)"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(68, 68, 68) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "rect",
+          "base": [
+            750.9,
+            385.1,
+            86.5,
+            35
+          ],
+          "cand": [
+            702.9,
+            385.6,
+            86.5,
+            35
+          ]
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "rect",
+          "base": [
+            16,
+            2255.4,
+            192,
+            54.1
+          ],
+          "cand": [
+            16,
+            2255.9,
+            144,
+            53.6
+          ]
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "height",
+          "base": "54.0625px",
+          "cand": "53.5625px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(0, 0, 0)"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(68, 68, 68) -1px 0px 0px 0px inset"
+        }
+      ]
+    },
+    {
+      "name": "players-CONTROL",
+      "route": "/players",
+      "width": 390,
+      "scheme": "light",
+      "control": true,
+      "status": "200/200",
+      "tables": 1,
+      "equal": false,
+      "diffCount": 38,
+      "diffs": [
+        {
+          "where": "table0.wrapClass",
+          "base": "table-wrap",
+          "cand": "table-wrap players-pin"
+        },
+        {
+          "where": "table0.table",
+          "prop": "rect",
+          "base": [
+            16,
+            317,
+            821.4,
+            1992.4
+          ],
+          "cand": [
+            16,
+            317,
+            773.4,
+            1992.4
+          ]
+        },
+        {
+          "where": "table0.table",
+          "prop": "width",
+          "base": "821.391px",
+          "cand": "773.391px"
+        },
+        {
+          "where": "table0.table",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.th",
+          "prop": "rect",
+          "base": [
+            16,
+            356.3,
+            192,
+            28.9
+          ],
+          "cand": [
+            16,
+            356.3,
+            144,
+            29.4
+          ]
+        },
+        {
+          "where": "table0.th",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.th",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.th",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "minWidth",
+          "base": "0px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "height",
+          "base": "28.875px",
+          "cand": "29.375px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.th",
+          "prop": "whiteSpace",
+          "base": "nowrap",
+          "cand": "normal"
+        },
+        {
+          "where": "table0.th",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(204, 204, 204) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "rect",
+          "base": [
+            16,
+            385.1,
+            192,
+            35
+          ],
+          "cand": [
+            16,
+            385.6,
+            144,
+            35
+          ]
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(255, 255, 255)"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(204, 204, 204) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "rect",
+          "base": [
+            750.9,
+            385.1,
+            86.5,
+            35
+          ],
+          "cand": [
+            702.9,
+            385.6,
+            86.5,
+            35
+          ]
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "rect",
+          "base": [
+            16,
+            2255.4,
+            192,
+            54.1
+          ],
+          "cand": [
+            16,
+            2255.9,
+            144,
+            53.6
+          ]
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "height",
+          "base": "54.0625px",
+          "cand": "53.5625px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(255, 255, 255)"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(204, 204, 204) -1px 0px 0px 0px inset"
+        }
+      ]
+    },
+    {
+      "name": "players-CONTROL",
+      "route": "/players",
+      "width": 390,
+      "scheme": "dark",
+      "control": true,
+      "status": "200/200",
+      "tables": 1,
+      "equal": false,
+      "diffCount": 38,
+      "diffs": [
+        {
+          "where": "table0.wrapClass",
+          "base": "table-wrap",
+          "cand": "table-wrap players-pin"
+        },
+        {
+          "where": "table0.table",
+          "prop": "rect",
+          "base": [
+            16,
+            317,
+            821.4,
+            1992.4
+          ],
+          "cand": [
+            16,
+            317,
+            773.4,
+            1992.4
+          ]
+        },
+        {
+          "where": "table0.table",
+          "prop": "width",
+          "base": "821.391px",
+          "cand": "773.391px"
+        },
+        {
+          "where": "table0.table",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.th",
+          "prop": "rect",
+          "base": [
+            16,
+            356.3,
+            192,
+            28.9
+          ],
+          "cand": [
+            16,
+            356.3,
+            144,
+            29.4
+          ]
+        },
+        {
+          "where": "table0.th",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.th",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.th",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "minWidth",
+          "base": "0px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "height",
+          "base": "28.875px",
+          "cand": "29.375px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.th",
+          "prop": "whiteSpace",
+          "base": "nowrap",
+          "cand": "normal"
+        },
+        {
+          "where": "table0.th",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(68, 68, 68) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "rect",
+          "base": [
+            16,
+            385.1,
+            192,
+            35
+          ],
+          "cand": [
+            16,
+            385.6,
+            144,
+            35
+          ]
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(0, 0, 0)"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(68, 68, 68) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "rect",
+          "base": [
+            750.9,
+            385.1,
+            86.5,
+            35
+          ],
+          "cand": [
+            702.9,
+            385.6,
+            86.5,
+            35
+          ]
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "rect",
+          "base": [
+            16,
+            2255.4,
+            192,
+            54.1
+          ],
+          "cand": [
+            16,
+            2255.9,
+            144,
+            53.6
+          ]
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "height",
+          "base": "54.0625px",
+          "cand": "53.5625px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(0, 0, 0)"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(68, 68, 68) -1px 0px 0px 0px inset"
+        }
+      ]
+    },
+    {
+      "name": "players-CONTROL",
+      "route": "/players",
+      "width": 834,
+      "scheme": "light",
+      "control": true,
+      "status": "200/200",
+      "tables": 1,
+      "equal": false,
+      "diffCount": 41,
+      "diffs": [
+        {
+          "where": "table0.wrapClass",
+          "base": "table-wrap",
+          "cand": "table-wrap players-pin"
+        },
+        {
+          "where": "table0.table",
+          "prop": "rect",
+          "base": [
+            288,
+            319.6,
+            850.3,
+            2277
+          ],
+          "cand": [
+            288,
+            319.6,
+            802.3,
+            2296.6
+          ]
+        },
+        {
+          "where": "table0.table",
+          "prop": "width",
+          "base": "850.266px",
+          "cand": "802.266px"
+        },
+        {
+          "where": "table0.table",
+          "prop": "height",
+          "base": "2277.03px",
+          "cand": "2296.62px"
+        },
+        {
+          "where": "table0.table",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.wrap",
+          "prop": "rect",
+          "base": [
+            288,
+            318.6,
+            530,
+            2279
+          ],
+          "cand": [
+            288,
+            318.6,
+            530,
+            2298.6
+          ]
+        },
+        {
+          "where": "table0.wrap",
+          "prop": "height",
+          "base": "2279.03px",
+          "cand": "2298.62px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "rect",
+          "base": [
+            288,
+            358.8,
+            192,
+            33.7
+          ],
+          "cand": [
+            288,
+            358.8,
+            144,
+            34.2
+          ]
+        },
+        {
+          "where": "table0.th",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.th",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.th",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "minWidth",
+          "base": "0px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "height",
+          "base": "33.6875px",
+          "cand": "34.1875px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.th",
+          "prop": "whiteSpace",
+          "base": "nowrap",
+          "cand": "normal"
+        },
+        {
+          "where": "table0.th",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(204, 204, 204) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "rect",
+          "base": [
+            288,
+            392.5,
+            192,
+            39.8
+          ],
+          "cand": [
+            288,
+            393,
+            144,
+            39.8
+          ]
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(255, 255, 255)"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(204, 204, 204) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "rect",
+          "base": [
+            1046.9,
+            392.5,
+            91.3,
+            39.8
+          ],
+          "cand": [
+            998.9,
+            393,
+            91.3,
+            39.8
+          ]
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "rect",
+          "base": [
+            288,
+            2537.8,
+            192,
+            58.9
+          ],
+          "cand": [
+            288,
+            2557.8,
+            144,
+            58.4
+          ]
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "height",
+          "base": "58.875px",
+          "cand": "58.375px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(255, 255, 255)"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        }
+      ]
+    },
+    {
+      "name": "players-CONTROL",
+      "route": "/players",
+      "width": 834,
+      "scheme": "dark",
+      "control": true,
+      "status": "200/200",
+      "tables": 1,
+      "equal": false,
+      "diffCount": 41,
+      "diffs": [
+        {
+          "where": "table0.wrapClass",
+          "base": "table-wrap",
+          "cand": "table-wrap players-pin"
+        },
+        {
+          "where": "table0.table",
+          "prop": "rect",
+          "base": [
+            288,
+            319.6,
+            850.3,
+            2277
+          ],
+          "cand": [
+            288,
+            319.6,
+            802.3,
+            2296.6
+          ]
+        },
+        {
+          "where": "table0.table",
+          "prop": "width",
+          "base": "850.266px",
+          "cand": "802.266px"
+        },
+        {
+          "where": "table0.table",
+          "prop": "height",
+          "base": "2277.03px",
+          "cand": "2296.62px"
+        },
+        {
+          "where": "table0.table",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.wrap",
+          "prop": "rect",
+          "base": [
+            288,
+            318.6,
+            530,
+            2279
+          ],
+          "cand": [
+            288,
+            318.6,
+            530,
+            2298.6
+          ]
+        },
+        {
+          "where": "table0.wrap",
+          "prop": "height",
+          "base": "2279.03px",
+          "cand": "2298.62px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "rect",
+          "base": [
+            288,
+            358.8,
+            192,
+            33.7
+          ],
+          "cand": [
+            288,
+            358.8,
+            144,
+            34.2
+          ]
+        },
+        {
+          "where": "table0.th",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.th",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.th",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "minWidth",
+          "base": "0px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "height",
+          "base": "33.6875px",
+          "cand": "34.1875px"
+        },
+        {
+          "where": "table0.th",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.th",
+          "prop": "whiteSpace",
+          "base": "nowrap",
+          "cand": "normal"
+        },
+        {
+          "where": "table0.th",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(68, 68, 68) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "rect",
+          "base": [
+            288,
+            392.5,
+            192,
+            39.8
+          ],
+          "cand": [
+            288,
+            393,
+            144,
+            39.8
+          ]
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(0, 0, 0)"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.firstCell",
+          "prop": "boxShadow",
+          "base": "none",
+          "cand": "rgb(68, 68, 68) -1px 0px 0px 0px inset"
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "rect",
+          "base": [
+            1046.9,
+            392.5,
+            91.3,
+            39.8
+          ],
+          "cand": [
+            998.9,
+            393,
+            91.3,
+            39.8
+          ]
+        },
+        {
+          "where": "table0.lastCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "rect",
+          "base": [
+            288,
+            2537.8,
+            192,
+            58.9
+          ],
+          "cand": [
+            288,
+            2557.8,
+            144,
+            58.4
+          ]
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "position",
+          "base": "static",
+          "cand": "sticky"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "left",
+          "base": "auto",
+          "cand": "0px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "zIndex",
+          "base": "auto",
+          "cand": "1"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "width",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "minWidth",
+          "base": "192px",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "maxWidth",
+          "base": "none",
+          "cand": "144px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "height",
+          "base": "58.875px",
+          "cand": "58.375px"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "backgroundColor",
+          "base": "rgba(0, 0, 0, 0)",
+          "cand": "rgb(0, 0, 0)"
+        },
+        {
+          "where": "table0.lastRowFirstCell",
+          "prop": "borderCollapse",
+          "base": "collapse",
+          "cand": "separate"
+        }
+      ]
+    },
+    {
+      "name": "players-CONTROL",
+      "route": "/players",
+      "width": 1440,
+      "scheme": "light",
+      "control": true,
+      "status": "200/200",
+      "tables": 1,
+      "equal": false,
+      "diffCount": 1,
+      "diffs": [
+        {
+          "where": "table0.wrapClass",
+          "base": "table-wrap",
+          "cand": "table-wrap players-pin"
+        }
+      ]
+    },
+    {
+      "name": "players-CONTROL",
+      "route": "/players",
+      "width": 1440,
+      "scheme": "dark",
+      "control": true,
+      "status": "200/200",
+      "tables": 1,
+      "equal": false,
+      "diffCount": 1,
+      "diffs": [
+        {
+          "where": "table0.wrapClass",
+          "base": "table-wrap",
+          "cand": "table-wrap players-pin"
+        }
+      ]
+    }
+  ]
+}

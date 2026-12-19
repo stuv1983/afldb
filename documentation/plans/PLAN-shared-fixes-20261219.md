@@ -302,3 +302,38 @@ Telemetry at 11:20Z: nl_search_log 2294, app_health_events 73 (unchanged since S
 8. Cleanup after confirming no worker/browser/server/chain is alive (log it): host workspaces
    `/mnt/ssd/afldb-shared-fixes-{base,cand,fr,sd,ca}-*`, kit dir (after copying any evidence), build lock dir; keep backups,
    releases, `D:\dev\afldb-issue-388`, `D:\afldb-retained\*`.
+
+**Checkpoint 3 = HANDOVER (20 Dec 2026, orchestrator 2 at its context ceiling).** Returns 10-16 persisted (ledger `LEDGER.md`).
+Branch head **`d3220d80`** (pushed): new product commit after review 08 = the F-501/F-502 fix (H5 MED: Shift+Tab left links
+under the Classic `/players` pin at 390/430/834; sort links had no focus ring). Shape: `usePinnedFocusReveal(scope)` in
+`PinnedFocusReveal.tsx` (DESIGN_FOCUS_SCOPE unchanged for designs; PLAYERS_PIN_FOCUS_SCOPE), Classic-only island
+`src/components/PlayersPinFocusReveal.tsx` mounted in `src/app/players/page.tsx`, `.sort-control:focus-visible` ring in
+`globals.css` (also C-004 test strengthening). Local: typecheck 0, lint 338/43, six suites 2015/0 (return 15). The S5 builds at
+`2eb2d787` are now STALE for `/players`, `PinnedFocusReveal` (designs) and `.sort-control` focus.
+**Done at 2eb2d787 (still valid for everything else):** site-design-check --workers 4 PASS x4 (slugs cand brian-parker-2301,
+fr percy-kimberley-10411, sd alec-mawhinney-283, ca bruce-campbell-2362; results/s5a-site-design-check-*.txt); Classic equality
+(return 11): body HTML differs only on 22 approved routes, 112/112 unaffected style combos equal, F-301/F-302 LOW judged in
+APPROVED-DIFFS; H5 (return 13): placeholders whole on every displayed string at 360-1440 in Classic and designs (Chromium ONLY,
+WebKit not installed: declared limit), reduced motion static, SD tray 2-col on /aflw* with selection kept both ways, 0 hydration
+errors in 72 loads, 403-1/2/4 frames, footer text x4; closure (return 14): no MED+, C-001..C-005 LOW, C-006..C-009 INFO, C-07 api-diff
+21 added/0 removed/1 changed reconciled. Linux lint 338/43, sync-dev-remote 42/0. H4 (399/401 fault/theme): see return 12.
+**Successor: exact next actions, in order.**
+1. Return 12 (H4) is in: 399/401 acceptance MET at 2eb2d787 (transient recovers with 1 RSC request, no reload; persistent requests = clicks, no loop, digest only; theme 0 wrong in 180 frames x4 designs; AFLW home link correct; global-error theme/focus/retry OK). F-401 LOW (= V-04, no pending state) recorded, no work. No host process or listener of this run remains (checked 20 Dec).
+2. Reviewer focused DELTA review of `2ea395d7..d3220d80` (src only: F-501/F-502) - src changed after review 08.
+3. Host (one worker, ports 3890-3899, kit unchanged): rebuild cand (Classic) and sd at the final head (`build.sh`, labels cand/sd, new
+   stamp; old workspaces can be removed first after confirming no process uses them); `site-design-check` cand + sd (fresh slugs
+   bert-mccomb-1243, ollie-lord-10128; check prebuilt/ISR first); re-run `probe-h5-pin.cjs` on cand (Shift+Tab never under the pin at
+   360/390/430/834/1023 light+dark, focus ring visible on sort links, pointer click does not scroll) and the sort-link ring on sd;
+   `html cand` equality (expect only the approved rows + F-301 chunk refs; `/players` may add a client reference only);
+   DB-free Linux `s5a-run.sh vitest cand focus tests/site-design.test.ts` (closes C-009); telemetry + admin 21 census after.
+4. Steps 5-8 of checkpoint 2 (PR -> merge head-guarded -> ONE DEV deploy, reserve DEV slug john-yeates-7765 / simon-tregenza-11894,
+   verify not prebuilt and not in DEV ISR first -> records -> records PR -> cleanup). Records ALSO carry: F-501/F-502 fixed (396),
+   declared LOW: F-503 (forward Tab partly clipped at right edge), F-504 (/players at 1024 scrolls 130 px with no pin), F-509 (sticky
+   header can cover focus; pre-existing), F-601 (Stats Desk sort ring 2px vs 3px in FR/CA), C-005 (fixture coverage), Chromium-only
+   placeholder fit; H5's two disclosed read-only git commands (no effect); ISSUE-404: cite
+   `docs/v2/evidence/shared-fixes-20261219/ISSUE-404-EXTERNAL-CHECKS.md` (main session's file; commit it, never edit): X-1 Bunton Jr
+   identity defect CONFIRMED; Lee/Phillips separator genuine; (S6)/(S7) legitimate; Adamson 11 games genuine gap; Carr 23 / Fraser 16
+   (assessment's 15 stale) on AFL Tables, PROD confirmation NOT done (production forbidden) = owner decision; apostrophes absent at
+   source (convention); Hudson 1977 small genuine gap.
+5. Untracked evidence to commit with the next commit: results/s5a-*, results/s5b-h4-*, results/s5b-h5-*, tools/s5b-*.cjs,
+   tools/probe-h5-*.cjs, APPROVED-DIFFS.md (modified), ISSUE-404-EXTERNAL-CHECKS.md.

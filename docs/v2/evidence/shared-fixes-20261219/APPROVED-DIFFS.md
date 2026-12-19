@@ -43,3 +43,14 @@ SearchBox field (V-03; visible only where text overflows). Design search forms a
 stacked, same boxes). The admin and beta `.search-form`s are unchanged everywhere.
 
 Amended 19 Dec 2026 after the focused diff review (return 08, V-01, V-03), before S5.
+
+## Findings judged after S5a (19 Dec 2026, orchestrator 2; recorded as findings, NOT added as masks)
+
+Result of the base-vs-candidate run (return 11, `results/s5a-equal-residual.txt`): body HTML differs on 22 routes, every one on an
+approved row above; the base self-compare shows 2 noise routes (`/coaches/dan-minogue-20`, `/coaches/josh-carr-243`, streaming
+order); computed styles of 112 of 112 unaffected (route, width, scheme) combinations are equal and the `/players` control differs.
+
+| Finding | Grade | Judgement |
+|---|---|---|
+| F-301: 178 routes carry extra async chunk references (`app/global-error.js`, approved; `app/not-found.js`, not named above) and the layout/error chunks grew | LOW | `app/not-found.js` is the client chunk of `NotFoundAflwLink` (ISSUE-401, the `/aflw` not-found link); the layout chunk growth is `ThemeToggle`'s layout effect (401) and the error chunk growth is `retry()` plus focus (399). Covered in substance by mask row 2 (build-hashed chunk references) and the 399/401 row; no body HTML change on any unlisted route. Accepted. |
+| F-302: `/hall-of-fame?q=<no match>` also drops the "… 0 inductees are coaches, umpires …" notice | LOW | Part of the 403-1 empty state (`src/app/hall-of-fame/page.tsx`, rendered only when not empty); the unfiltered page is equal. Accepted. |

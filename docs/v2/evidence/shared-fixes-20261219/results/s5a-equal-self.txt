@@ -1,0 +1,262 @@
+EQUAL                 /seasons                                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /seasons?year_min=1990                                                                     st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /seasons?league=AFL&year_max=1950                                                          st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /seasons?from=1990                                                                         st 307/307 loc /seasons?year_min=1990|/seasons?year_min=1990 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /seasons/1964                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 10/10 sheets 5/5
+EQUAL                 /seasons/1911                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 10/10 sheets 5/5
+EQUAL                 /seasons/1999                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 10/10 sheets 5/5
+EQUAL                 /clubs                                                                                     st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /clubs/fitzroy                                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /clubs/footscray                                                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /clubs/kangaroos                                                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /clubs/brisbane-lions                                                                      st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /clubs/sydney                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /clubs/western-bulldogs                                                                    st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /clubs/university                                                                          st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /clubs/compare                                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /clubs/compare?club1=carlton                                                               st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /clubs/compare?club1=carlton&club2=collingwood                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /clubs/compare?club1=carlton&club2=carlton                                                 st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /clubs/compare?club1=carlton&club2=not-a-club-zz                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /venues                                                                                    st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /venues?q=zzzzqx                                                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /venues/melbourne-cricket-ground                                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /venues/toorak-park                                                                        st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /venues/corio-oval                                                                         st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /coaches                                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 11/11 chunks 9/9 sheets 5/5
+NOISE                 /coaches/dan-minogue-20                                                                    st 200/200 footer(base-old/cand-new) 1/0 scripts 13/9 chunks 5/5 sheets 5/5
+    @@ -19,20 +18,0 @@
+      - base <title>Dan Minogue — VFL/AFL Coaching Record | AFLDB</title>
+      - base <meta name="description" content="Dan Minogue coached 359 VFL/AFL games (1920–1942), winning 2 premierships. Full coaching record and club-by-club breakdown."/>
+      - base <meta name="robots" content="noindex, nofollow"/>
+      - base <link rel="canonical" href="http://10.0.40.100:8090/coaches/dan-minogue-20"/>
+      - base <meta property="og:title" content="Dan Minogue — VFL/AFL Coaching Record | AFLDB"/>
+      - base <meta property="og:description" content="Dan Minogue coached 359 VFL/AFL games (1920–1942), winning 2 premierships. Full coaching record and club-by-club breakdown."/>
+    @@ -104 +84,3 @@
+      - base <!--$-->
+      + cand <!--$?-->
+      + cand <template id="B:0">
+      + cand </template>
+    @@ -696 +678,3 @@
+      - base <!--$-->
+      + cand <!--$?-->
+      + cand <template id="B:1">
+      + cand </template>
+    @@ -718,0 +703 @@
+      + cand <script>requestAnimationFrame(function(){$RT=performance.now()});</script>
+    @@ -720,0 +706,28 @@
+      + cand <title>Dan Minogue — VFL/AFL Coaching Record | AFLDB</title>
+      + cand <meta name="description" content="Dan Minogue coached 359 VFL/AFL games (1920–1942), winning 2 premierships. Full coaching record and club-by-club breakdown."/>
+      + cand <meta name="robots" content="noindex, nofollow"/>
+      + cand <link rel="canonical" href="http://10.0.40.100:8090/coaches/dan-minogue-20"/>
+      + cand <meta property="og:title" content="Dan Minogue — VFL/AFL Coaching Record | AFLDB"/>
+      + cand <meta property="og:description" content="Dan Minogue coached 359 VFL/AFL games (1920–1942), winning 2 premierships. Full coaching record and club-by-club breakdown."/>
+EQUAL                 /coaches/dan-minogue-20?opponent=geelong                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 9/9 chunks 5/5 sheets 5/5
+EQUAL                 /coaches/dan-minogue-20?opponent=not-a-club-zz                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 9/9 chunks 5/5 sheets 5/5
+NOISE                 /coaches/josh-carr-243                                                                     st 200/200 footer(base-old/cand-new) 1/0 scripts 13/9 chunks 5/5 sheets 5/5
+    @@ -19,20 +18,0 @@
+      - base <title>Josh Carr — VFL/AFL Coaching Record | AFLDB</title>
+      - base <meta name="description" content="Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet."/>
+      - base <meta name="robots" content="noindex, nofollow"/>
+      - base <link rel="canonical" href="http://10.0.40.100:8090/coaches/josh-carr-243"/>
+      - base <meta property="og:title" content="Josh Carr — VFL/AFL Coaching Record | AFLDB"/>
+      - base <meta property="og:description" content="Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet."/>
+    @@ -104 +84,3 @@
+      - base <!--$-->
+      + cand <!--$?-->
+      + cand <template id="B:0">
+      + cand </template>
+    @@ -204 +186,3 @@
+      - base <!--$-->
+      + cand <!--$?-->
+      + cand <template id="B:1">
+      + cand </template>
+    @@ -226,0 +211 @@
+      + cand <script>requestAnimationFrame(function(){$RT=performance.now()});</script>
+    @@ -228,0 +214,28 @@
+      + cand <title>Josh Carr — VFL/AFL Coaching Record | AFLDB</title>
+      + cand <meta name="description" content="Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet."/>
+      + cand <meta name="robots" content="noindex, nofollow"/>
+      + cand <link rel="canonical" href="http://10.0.40.100:8090/coaches/josh-carr-243"/>
+      + cand <meta property="og:title" content="Josh Carr — VFL/AFL Coaching Record | AFLDB"/>
+      + cand <meta property="og:description" content="Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet."/>
+EQUAL                 /coaches/compare                                                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /coaches/compare?a=1                                                                       st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /coaches/compare?a=1&b=3                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /coaches/compare?a=1&b=1                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /coaches/compare?a=1&b=2147483647                                                          st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /                                                                                          st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /players/martin-leslie-9175                                                                st 200/200 footer(base-old/cand-new) 1/0 scripts 14/14 chunks 10/10 sheets 5/5
+EQUAL                 /players/jack-dyer-6244                                                                    st 200/200 footer(base-old/cand-new) 1/0 scripts 14/14 chunks 10/10 sheets 5/5
+EQUAL                 /players/martin-leslie-9175/matches                                                        st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /players/jack-dyer-6244/matches                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /draft                                                                                     st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /draft/1986                                                                                st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /draft/1996                                                                                st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /afldb-design-check-404                                                                    st 404/404 footer(base-old/cand-new) 1/0 scripts 11/11 chunks 9/9 sheets 5/5
+EQUAL                 /records                                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 11/11 chunks 9/9 sheets 5/5
+EQUAL                 /records/most-goals                                                                        st 200/200 footer(base-old/cand-new) 1/0 scripts 9/9 chunks 5/5 sheets 5/5
+EQUAL                 /records/most-brownlow-votes                                                               st 200/200 footer(base-old/cand-new) 1/0 scripts 9/9 chunks 5/5 sheets 5/5
+EQUAL                 /records/most-goals-in-a-game                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /records/most-disposals-in-a-game                                                          st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /records/most-goals-in-a-season                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /records/most-goals?club=collingwood                                                       st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /records/most-goals?q=zzzzqx                                                               st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /records/not-a-record-zz                                                                   st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /records/after-the-siren                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /records/coaches                                                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /records/family                                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /records/father-son                                                                        st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /records/first-kick-goal                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /records/first-kick-goal?club=geelong                                                      st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /records/first-kick-goal?q=zzzzqx                                                          st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /awards                                                                                    st 200/200 footer(base-old/cand-new) 1/0 scripts 11/11 chunks 9/9 sheets 5/5
+EQUAL                 /awards/rising-star                                                                        st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /awards/coleman                                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /awards/22-under-22                                                                        st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /awards/rising-star?q=zzzzqx                                                               st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /awards/not-an-award-zz                                                                    st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /awards/brownlow-medal                                                                     st 308/308 loc /brownlow|/brownlow footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /awards/rising-star/2013                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /awards/rising-star/2026                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /awards/22-under-22/2026                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /awards/aflca-best-young-player/2025                                                       st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /awards/brownlow-medal/2003                                                                st 308/308 loc /brownlow/2003|/brownlow/2003 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /awards/rising-star/1900                                                                   st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /brownlow                                                                                  st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /brownlow?club=collingwood                                                                 st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /brownlow?lq=zzzzqx                                                                        st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /brownlow?q=zzzzqx                                                                         st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /brownlow/2003                                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /brownlow/2026                                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /brownlow/1924                                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /brownlow/1942                                                                             st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /hall-of-fame                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /hall-of-fame?q=zzzzqx                                                                     st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /honour-teams/afl-vfl-team-of-the-century                                                  st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /honour-teams/queensland-team-of-the-20th-century                                          st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /honour-teams/not-a-team-zz                                                                st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /players/dick-reynolds-3786                                                                st 200/200 footer(base-old/cand-new) 1/0 scripts 14/14 chunks 10/10 sheets 5/5
+EQUAL                 /players/scott-pendlebury-11724                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 14/14 chunks 10/10 sheets 5/5
+EQUAL                 /players/patrick-voss-10252                                                                st 200/200 footer(base-old/cand-new) 1/0 scripts 14/14 chunks 10/10 sheets 5/5
+EQUAL                 /search                                                                                    st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /search?q=a                                                                                st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /search?q=zzqxv&scope=aflw                                                                 st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /search/qualifying-matches                                                                 st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /search/qualifying-matches?plan=not-a-token&club=collingwood                               st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /advanced-search                                                                           st 308/308 loc /players|/players footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /advanced-search?games_min=100&games_max=300&club=collingwood,carlton&sort=goals&page=2    st 308/308 loc /players?games_min=100&games_max=300&club=collingwood&sort=goals&page=2|/players?games_min=100&games_max=300&club=collingwood&sort=goals&page=2 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /match-search                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=ma st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /match-search?search=1&outcome=draw&total_score_min=200&sort=total_desc                    st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /match-search?search=1&match_type=finals&margin_max=6&sort=margin_asc                      st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /match-search?search=1&high_score_min=180&sort=high_score_desc                             st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /match-search?search=1&season_min=2000&season_max=2005&margin_max=10                       st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /match-search?search=1&margin_min=300&low_score_min=200                                    st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /match-search?search=1&margin_min=50&margin_max=10                                         st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /match-search?search=1&season_min=1800&season_max=1950&margin_max=5                        st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /match-search?search=1&club=collingwood,carlton&club_match=both                            st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /match-search?search=1&club=collingwood,carlton&club_match=both&page=7                     st 307/307 loc /match-search?search=1&club=collingwood%2Ccarlton&club_match=both&page=6|/match-search?search=1&club=collingwood%2Ccarlton&club_match=both&page=6 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /players                                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players?page=2                                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players?page=268                                                                          st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players?page=269                                                                          st 307/307 loc /players?sort=games&dir=desc&page=268|/players?sort=games&dir=desc&page=268 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /players?name=smith                                                                        st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players?games_min=300                                                                     st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players?club=collingwood&season=2010                                                      st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players?name=zzzzqx                                                                       st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players?games_min=500                                                                     st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players?games_min=300&games_max=100                                                       st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players?sort=brownlow_votes&dir=asc                                                       st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players/compare                                                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 9/9 chunks 7/7 sheets 5/5
+EQUAL                 /players/compare?a=6244&b=6244                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players/compare?a=6244&b=3786                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players/compare?a=2604&b=10244                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players/compare?a=2604&b=10244&rel=teammates                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players/compare?a=2604&b=10244&rel=opponents                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players/compare?a=2604&b=10244&basis=per_game                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players/compare?a=2604&b=10244&basis=best                                                 st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players/compare?a=6244&b=11724                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /players/compare?a=2604&b=2468                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /matches/4866                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /matches/2762                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /matches/16726                                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /matches/16838                                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /matches/9524                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /matches/15973                                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 13/13 chunks 9/9 sheets 5/5
+EQUAL                 /matches/04866                                                                             st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /matches/0                                                                                 st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /matches/4866abc                                                                           st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /matches/2147483648                                                                        st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /matches/18275                                                                             st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /venues/melbourne-cricket-ground/matches                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /venues/melbourne-cricket-ground/matches?page=2                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /venues/melbourne-cricket-ground/matches?page=33                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /venues/victoria-park/matches?page=7                                                       st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /venues/victoria-park/matches?page=8                                                       st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /venues/Victoria-Park/matches                                                              st 308/308 loc /venues/victoria-park/matches|/venues/victoria-park/matches footer(base-old/cand-new) 0/0 scripts 8/8 chunks 5/5 sheets 0/0
+EQUAL                 /venues/not-a-venue-zz/matches                                                             st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /grid-solver                                                                               st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiZGVidXRlZF9iZXR3ZWVuIiwicGFyYW1zIjp7ImZyb20iOiI st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /search?q=erin%20phillips&scope=aflw                                                       st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /search?q=carlton&scope=aflw                                                               st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsIm st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsIm st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3 st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /beta                                                                                      st 307/307 loc /|/ footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /admin/login                                                                               st 200/200 footer(base-old/cand-new) 1/0 scripts 9/9 chunks 7/7 sheets 5/5
+EQUAL                 /aflw                                                                                      st 200/200 footer(base-old/cand-new) 1/0 scripts 11/11 chunks 9/9 sheets 5/5
+EQUAL                 /aflw/seasons/2017                                                                         st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/seasons/2022                                                                         st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/seasons/7                                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/seasons/2020                                                                         st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/seasons/2026                                                                         st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/seasons/2025?club=kan&type=finals                                                    st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/seasons/2025?margin_min=300                                                          st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/seasons                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/seasons?year_min=2022&year_max=2022                                                  st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/seasons?year_min=2100                                                                st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/seasons?ordinal_min=9&ordinal_max=3                                                  st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/clubs                                                                                st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/clubs?premierships_min=1                                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/clubs?q=zzzzqx                                                                       st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/clubs?matches_min=100&matches_max=10                                                 st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/clubs/mel                                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/clubs/mel?q=zzzzqx                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/clubs/haw                                                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/matches/2017-gf-brl-ade                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/matches/2025-GF-kan-brl                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/matches/7-1-gee-ric                                                                  st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/matches/2017-6-col-gws                                                               st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/players                                                                              st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/players?club=mel&games_min=50                                                        st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/players?name=zzzzqx                                                                  st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/players?games_min=100&games_max=10                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/players?page=21                                                                      st 307/307 loc /aflw/players?sort=games&page=20|/aflw/players?sort=games&page=20 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /aflw/players/Gabrielle_Biedenweg-Webster                                                  st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/players/Alexandra_Anderson                                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/players/Alexandra_Anderson?page=2                                                    st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/players/Alexandra_Anderson?page=6                                                    st 307/307 loc /aflw/players/Alexandra_Anderson?page=5|/aflw/players/Alexandra_Anderson?page=5 footer(base-old/cand-new) 0/0 scripts 8/8 chunks 5/5 sheets 0/0
+EQUAL                 /aflw/players/Ella_Smith0                                                                  st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/players/Aasta_O%2527Connor                                                           st 200/200 footer(base-old/cand-new) 1/0 scripts 8/8 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/match-search                                                                         st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/match-search?outcome=decided&margin_max=5                                            st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/match-search?match_type=grand_final&sort=date_asc                                    st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/match-search?margin_min=300                                                          st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/match-search?margin_min=50&margin_max=10                                             st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/match-search?match_type=grand_final&page=2                                           st 307/307 loc /aflw/match-search?match_type=grand_final&sort=date_desc|/aflw/match-search?match_type=grand_final&sort=date_desc footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /aflw/venues                                                                               st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/venues?q=zzzzqx                                                                      st 200/200 footer(base-old/cand-new) 1/0 scripts 7/7 chunks 5/5 sheets 5/5
+EQUAL                 /aflw/clubs/zz-no-such-club                                                                st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /aflw/seasons/zz-no-such-season                                                            st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /aflw/matches/zz-no-such-match                                                             st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /aflw/players/Zz_No_Such_Player                                                            st 404/404 footer(base-old/cand-new) 0/0 scripts 5/5 chunks 5/5 sheets 0/0
+EQUAL                 /aflw/zz-not-a-page                                                                        st 404/404 footer(base-old/cand-new) 1/0 scripts 11/11 chunks 9/9 sheets 5/5
+EQUAL                 /about                                                                                     st 200/200 footer(base-old/cand-new) 1/0 scripts 12/12 chunks 9/9 sheets 5/5
+EQUAL                 /privacy                                                                                   st 200/200 footer(base-old/cand-new) 1/0 scripts 11/11 chunks 9/9 sheets 5/5
+
+s5a-equal self (base against base: noise): 206 routes; EQUAL 204, NOISE 2
+script-count differs: 2; chunk-count differs: 0; stylesheet-links differ: 0; layout chunks differ: 0; wrong /search state: 0
+200-routes whose footer mask did not replace exactly once per side: 174: /seasons (1/0), /seasons?year_min=1990 (1/0), /seasons?league=AFL&year_max=1950 (1/0), /seasons/1964 (1/0), /seasons/1911 (1/0), /seasons/1999 (1/0), /clubs (1/0), /clubs/fitzroy (1/0), /clubs/footscray (1/0), /clubs/kangaroos (1/0), /clubs/brisbane-lions (1/0), /clubs/sydney (1/0), /clubs/western-bulldogs (1/0), /clubs/university (1/0), /clubs/compare (1/0), /clubs/compare?club1=carlton (1/0), /clubs/compare?club1=carlton&club2=collingwood (1/0), /clubs/compare?club1=carlton&club2=carlton (1/0), /clubs/compare?club1=carlton&club2=not-a-club-zz (1/0), /venues (1/0)
