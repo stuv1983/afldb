@@ -46,7 +46,7 @@ const DESIGN_WITNESS = `data-site-design="${DESIGN}"`;
 const PAGE_WITNESS = 'data-ds-page="';
 const WITNESS_ROUTES = cfg.witnessRoutes || [];
 
-// The data-ds-page id a design presentation of this route carries, or null for a route with none. The P2-P4 ids are kept; the P5 ids are added.
+// The data-ds-page id a design presentation of this route carries, or null for a route with none. The P2-P4 ids are kept; the P5 and P6 ids are added.
 // The query string is ignored; the more specific routes come before the [slug] routes.
 function expectedPageId(p) {
   const pathname = p.split('?')[0];
@@ -84,6 +84,20 @@ function expectedPageId(p) {
   if (/^\/brownlow\/\d{4}$/.test(pathname)) return 'brownlow-year';
   if (pathname === '/hall-of-fame') return 'hall-of-fame';
   if (/^\/honour-teams\/[^/]+$/.test(pathname)) return 'honour-team';
+  // P6 (E8, 18 Dec): the AFLW, /about and /privacy ids (src/app/aflw page files; p6 routes self-test list). Without them every AFLW dynamic route failed
+  // on a null expected id, and the /aflw item-3 witness skipped its page-body check.
+  if (pathname === '/aflw') return 'aflw-home';
+  if (pathname === '/aflw/clubs') return 'aflw-clubs';
+  if (/^\/aflw\/clubs\/[^/]+$/.test(pathname)) return 'aflw-club';
+  if (pathname === '/aflw/match-search') return 'aflw-match-search';
+  if (/^\/aflw\/matches\/[^/]+$/.test(pathname)) return 'aflw-match';
+  if (pathname === '/aflw/players') return 'aflw-players';
+  if (/^\/aflw\/players\/[^/]+$/.test(pathname)) return 'aflw-player';
+  if (pathname === '/aflw/seasons') return 'aflw-seasons';
+  if (/^\/aflw\/seasons\/[^/]+$/.test(pathname)) return 'aflw-season';
+  if (pathname === '/aflw/venues') return 'aflw-venues';
+  if (pathname === '/about') return 'about';
+  if (pathname === '/privacy') return 'privacy';
   return null;
 }
 const env = readEnv(path.join(cfg.repo, '.env'));

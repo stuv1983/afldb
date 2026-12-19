@@ -1,0 +1,32 @@
+{"at":"2026-12-18T20:25:56.256Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":72,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}
+##### aflw cache
+#14 w4 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#15 w2 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+#16 w3 200 HIT [s-maxage=3600, stale-while-revalidate=31532400]
+##### smoke
+390|/aflw status=200 scrollWidth=390/390 overflow=false h1=["Every player. Every game. Since 2017."] h1Equal=true dsPage=0 siteDesign=0
+390|/aflw/seasons status=200 scrollWidth=390/390 overflow=false h1=["AFLW Seasons"] h1Equal=true dsPage=0 siteDesign=0
+390|/aflw/seasons/2017 status=200 scrollWidth=390/390 overflow=false h1=["2017 AFLW season"] h1Equal=true dsPage=0 siteDesign=0
+390|/aflw/clubs status=200 scrollWidth=390/390 overflow=false h1=["AFLW Clubs"] h1Equal=true dsPage=0 siteDesign=0
+390|/aflw/clubs/mel status=200 scrollWidth=390/390 overflow=false h1=["Narrm"] h1Equal=true dsPage=0 siteDesign=0
+390|/aflw/matches/2017-gf-brl-ade status=200 scrollWidth=390/390 overflow=false h1=["Brisbane v Kuwarna"] h1Equal=true dsPage=0 siteDesign=0
+390|/aflw/players status=200 scrollWidth=390/390 overflow=false h1=["AFLW Players"] h1Equal=true dsPage=0 siteDesign=0
+390|/aflw/players/Alexandra_Anderson status=200 scrollWidth=390/390 overflow=false h1=["Ally Anderson"] h1Equal=true dsPage=0 siteDesign=0
+390|/aflw/match-search status=200 scrollWidth=390/390 overflow=false h1=["AFLW Match Search"] h1Equal=true dsPage=0 siteDesign=0
+390|/aflw/venues status=200 scrollWidth=390/390 overflow=false h1=["AFLW Venues"] h1Equal=true dsPage=0 siteDesign=0
+390|/about status=200 scrollWidth=390/390 overflow=false h1=["About AFLDB"] h1Equal=true dsPage=0 siteDesign=0
+390|/privacy status=200 scrollWidth=390/390 overflow=false h1=["Privacy"] h1Equal=true dsPage=0 siteDesign=0
+1440|/aflw status=200 scrollWidth=1440/1440 overflow=false h1=["Every player. Every game. Since 2017."] h1Equal=true dsPage=0 siteDesign=0
+1440|/aflw/seasons status=200 scrollWidth=1440/1440 overflow=false h1=["AFLW Seasons"] h1Equal=true dsPage=0 siteDesign=0
+1440|/aflw/seasons/2017 status=200 scrollWidth=1440/1440 overflow=false h1=["2017 AFLW season"] h1Equal=true dsPage=0 siteDesign=0
+1440|/aflw/clubs status=200 scrollWidth=1440/1440 overflow=false h1=["AFLW Clubs"] h1Equal=true dsPage=0 siteDesign=0
+1440|/aflw/clubs/mel status=200 scrollWidth=1440/1440 overflow=false h1=["Narrm"] h1Equal=true dsPage=0 siteDesign=0
+1440|/aflw/matches/2017-gf-brl-ade status=200 scrollWidth=1440/1440 overflow=false h1=["Brisbane v Kuwarna"] h1Equal=true dsPage=0 siteDesign=0
+1440|/aflw/players status=200 scrollWidth=1440/1440 overflow=false h1=["AFLW Players"] h1Equal=true dsPage=0 siteDesign=0
+1440|/aflw/players/Alexandra_Anderson status=200 scrollWidth=1440/1440 overflow=false h1=["Ally Anderson"] h1Equal=true dsPage=0 siteDesign=0
+1440|/aflw/match-search status=200 scrollWidth=1440/1440 overflow=false h1=["AFLW Match Search"] h1Equal=true dsPage=0 siteDesign=0
+1440|/aflw/venues status=200 scrollWidth=1440/1440 overflow=false h1=["AFLW Venues"] h1Equal=true dsPage=0 siteDesign=0
+1440|/about status=200 scrollWidth=1440/1440 overflow=false h1=["About AFLDB"] h1Equal=true dsPage=0 siteDesign=0
+1440|/privacy status=200 scrollWidth=1440/1440 overflow=false h1=["Privacy"] h1Equal=true dsPage=0 siteDesign=0
+smoke: 24 loads, non-200 0, overflow 0, no h1 0, h1 differs from reference 0, data-ds-page or .site-design 0; beacons 0, logging 0, aborts 0, refused 0, blocked 0
+{"at":"2026-12-18T20:27:18.079Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2294,"totalHealth":72,"gridAudience":{"stored":"public","updatedAt":"2026-12-10T04:56:41.454Z","public":true}}

@@ -1,0 +1,731 @@
+{
+  "startedAt": "2026-12-19T01:11:34.629Z",
+  "base": "http://localhost:3100",
+  "cls": "cluster",
+  "mode": "main",
+  "steps": {
+    "item2": {
+      "/seasons/1964": {
+        "workersHit": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "requests": 15,
+        "pass": true
+      },
+      "/clubs/fitzroy": {
+        "workersHit": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "requests": 4,
+        "pass": true
+      }
+    },
+    "item3": {
+      "/seasons/1964": {
+        "preview": {
+          "path": "/seasons/1964",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "season-year",
+          "expectedPageId": "season-year",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:04.382Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "1",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "season-year",
+            "anyWitness": false,
+            "at": "2026-12-19T01:12:04.425Z"
+          },
+          {
+            "path": "/seasons/1964",
+            "status": 200,
+            "worker": "1",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "season-year",
+            "anyWitness": false,
+            "at": "2026-12-19T01:12:04.471Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/clubs/fitzroy": {
+        "preview": {
+          "path": "/clubs/fitzroy",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "club-hub",
+          "expectedPageId": "club-hub",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:05.078Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/clubs/fitzroy",
+            "status": 200,
+            "worker": "1",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "club-hub",
+            "anyWitness": false,
+            "at": "2026-12-19T01:12:05.188Z"
+          },
+          {
+            "path": "/clubs/fitzroy",
+            "status": 200,
+            "worker": "1",
+            "cache": "HIT",
+            "cacheControl": "s-maxage=86400, stale-while-revalidate=31449600",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "club-hub",
+            "anyWitness": false,
+            "at": "2026-12-19T01:12:05.307Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/brownlow/2003": {
+        "preview": {
+          "path": "/brownlow/2003",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "brownlow-year",
+          "expectedPageId": "brownlow-year",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:05.466Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/brownlow/2003",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "brownlow-year",
+            "anyWitness": false,
+            "at": "2026-12-19T01:12:05.507Z"
+          },
+          {
+            "path": "/brownlow/2003",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "brownlow-year",
+            "anyWitness": false,
+            "at": "2026-12-19T01:12:05.583Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/matches/16726": {
+        "preview": {
+          "path": "/matches/16726",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "match",
+          "expectedPageId": "match",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:05.656Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/matches/16726",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "match",
+            "anyWitness": false,
+            "at": "2026-12-19T01:12:05.678Z"
+          },
+          {
+            "path": "/matches/16726",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "match",
+            "anyWitness": false,
+            "at": "2026-12-19T01:12:05.706Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "/aflw": {
+        "preview": {
+          "path": "/aflw",
+          "status": 200,
+          "worker": "1",
+          "cache": "HIT",
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "aflw-home",
+          "expectedPageId": "aflw-home",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:05.995Z"
+        },
+        "previewOk": true,
+        "anonSameWorker": [
+          {
+            "path": "/aflw",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "aflw-home",
+            "anyWitness": false,
+            "at": "2026-12-19T01:12:06.023Z"
+          },
+          {
+            "path": "/aflw",
+            "status": 200,
+            "worker": "1",
+            "cache": "STALE",
+            "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+            "witness": false,
+            "pageWitness": null,
+            "expectedPageId": "aflw-home",
+            "anyWitness": false,
+            "at": "2026-12-19T01:12:06.045Z"
+          }
+        ],
+        "anonOk": true,
+        "onDiskWitness": false,
+        "pass": true
+      },
+      "pass": true
+    },
+    "item4": {
+      "slug": "syd-hall-12162",
+      "before": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "preview": {
+        "path": "/players/syd-hall-12162",
+        "status": 200,
+        "worker": "1",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "witness": true,
+        "pageWitness": "player-profile",
+        "expectedPageId": "player-profile",
+        "anyWitness": true,
+        "at": "2026-12-19T01:12:06.313Z"
+      },
+      "afterPreview": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "anon": {
+        "path": "/players/syd-hall-12162",
+        "status": 200,
+        "worker": "1",
+        "cache": "MISS",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+        "witness": false,
+        "pageWitness": null,
+        "expectedPageId": "player-profile",
+        "anyWitness": false,
+        "at": "2026-12-19T01:12:08.441Z"
+      },
+      "afterAnon": {
+        ".html": true,
+        ".rsc": true,
+        ".meta": true,
+        ".segments": true,
+        ".prefetch.rsc": false
+      },
+      "onDiskWitness": false,
+      "pass": true
+    },
+    "item4Match": {
+      "slug": "10472",
+      "before": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "preview": {
+        "path": "/matches/10472",
+        "status": 200,
+        "worker": "1",
+        "cache": "HIT",
+        "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "witness": true,
+        "pageWitness": "match",
+        "expectedPageId": "match",
+        "anyWitness": true,
+        "at": "2026-12-19T01:12:10.539Z"
+      },
+      "afterPreview": {
+        ".html": false,
+        ".rsc": false,
+        ".meta": false,
+        ".segments": false,
+        ".prefetch.rsc": false
+      },
+      "anon": {
+        "path": "/matches/10472",
+        "status": 200,
+        "worker": "1",
+        "cache": "MISS",
+        "cacheControl": "s-maxage=3600, stale-while-revalidate=31532400",
+        "witness": false,
+        "pageWitness": null,
+        "expectedPageId": "match",
+        "anyWitness": false,
+        "at": "2026-12-19T01:12:12.650Z"
+      },
+      "afterAnon": {
+        ".html": true,
+        ".rsc": true,
+        ".meta": true,
+        ".segments": true,
+        ".prefetch.rsc": false
+      },
+      "onDiskWitness": false,
+      "pass": true
+    },
+    "dynamic": [
+      {
+        "route": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+        "preview": {
+          "path": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "match-search",
+          "expectedPageId": "match-search",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:14.725Z"
+        },
+        "anon": {
+          "path": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": false,
+          "pageWitness": null,
+          "expectedPageId": "match-search",
+          "anyWitness": false,
+          "at": "2026-12-19T01:12:14.771Z"
+        },
+        "entries": {
+          ".html": false,
+          ".rsc": false,
+          ".meta": false,
+          ".segments": false,
+          ".prefetch.rsc": false
+        },
+        "noIsrInstance": true,
+        "previewOk": true,
+        "anonOk": true,
+        "pass": true
+      },
+      {
+        "route": "/players?name=smith",
+        "preview": {
+          "path": "/players?name=smith",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "players-index",
+          "expectedPageId": "players-index",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:14.861Z"
+        },
+        "anon": {
+          "path": "/players?name=smith",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": false,
+          "pageWitness": null,
+          "expectedPageId": "players-index",
+          "anyWitness": false,
+          "at": "2026-12-19T01:12:14.936Z"
+        },
+        "entries": {
+          ".html": false,
+          ".rsc": false,
+          ".meta": false,
+          ".segments": false,
+          ".prefetch.rsc": false
+        },
+        "noIsrInstance": true,
+        "previewOk": true,
+        "anonOk": true,
+        "pass": true
+      },
+      {
+        "route": "/players/compare?a=2604&b=10244",
+        "preview": {
+          "path": "/players/compare?a=2604&b=10244",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "players-compare",
+          "expectedPageId": "players-compare",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:15.038Z"
+        },
+        "anon": {
+          "path": "/players/compare?a=2604&b=10244",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": false,
+          "pageWitness": null,
+          "expectedPageId": "players-compare",
+          "anyWitness": false,
+          "at": "2026-12-19T01:12:15.106Z"
+        },
+        "entries": {
+          ".html": false,
+          ".rsc": false,
+          ".meta": false,
+          ".segments": false,
+          ".prefetch.rsc": false
+        },
+        "noIsrInstance": true,
+        "previewOk": true,
+        "anonOk": true,
+        "pass": true
+      },
+      {
+        "route": "/venues/melbourne-cricket-ground/matches",
+        "preview": {
+          "path": "/venues/melbourne-cricket-ground/matches",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "venue-matches",
+          "expectedPageId": "venue-matches",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:15.199Z"
+        },
+        "anon": {
+          "path": "/venues/melbourne-cricket-ground/matches",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": false,
+          "pageWitness": null,
+          "expectedPageId": "venue-matches",
+          "anyWitness": false,
+          "at": "2026-12-19T01:12:15.288Z"
+        },
+        "entries": {
+          ".html": false,
+          ".rsc": false,
+          ".meta": false,
+          ".segments": false,
+          ".prefetch.rsc": false
+        },
+        "noIsrInstance": true,
+        "previewOk": true,
+        "anonOk": true,
+        "pass": true
+      },
+      {
+        "route": "/grid-solver",
+        "preview": {
+          "path": "/grid-solver",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "grid-solver",
+          "expectedPageId": "grid-solver",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:16.085Z"
+        },
+        "anon": {
+          "path": "/grid-solver",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": false,
+          "pageWitness": null,
+          "expectedPageId": "grid-solver",
+          "anyWitness": false,
+          "at": "2026-12-19T01:12:16.774Z"
+        },
+        "entries": {
+          ".html": false,
+          ".rsc": false,
+          ".meta": false,
+          ".segments": false,
+          ".prefetch.rsc": false
+        },
+        "noIsrInstance": true,
+        "previewOk": true,
+        "anonOk": true,
+        "pass": true
+      },
+      {
+        "route": "/aflw/players?name=smith",
+        "preview": {
+          "path": "/aflw/players?name=smith",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "aflw-players",
+          "expectedPageId": "aflw-players",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:17.049Z"
+        },
+        "anon": {
+          "path": "/aflw/players?name=smith",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": false,
+          "pageWitness": null,
+          "expectedPageId": "aflw-players",
+          "anyWitness": false,
+          "at": "2026-12-19T01:12:17.316Z"
+        },
+        "entries": {
+          ".html": false,
+          ".rsc": false,
+          ".meta": false,
+          ".segments": false,
+          ".prefetch.rsc": false
+        },
+        "noIsrInstance": true,
+        "previewOk": true,
+        "anonOk": true,
+        "pass": true
+      },
+      {
+        "route": "/aflw/match-search?search=1",
+        "preview": {
+          "path": "/aflw/match-search?search=1",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "aflw-match-search",
+          "expectedPageId": "aflw-match-search",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:17.460Z"
+        },
+        "anon": {
+          "path": "/aflw/match-search?search=1",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": false,
+          "pageWitness": null,
+          "expectedPageId": "aflw-match-search",
+          "anyWitness": false,
+          "at": "2026-12-19T01:12:17.566Z"
+        },
+        "entries": {
+          ".html": false,
+          ".rsc": false,
+          ".meta": false,
+          ".segments": false,
+          ".prefetch.rsc": false
+        },
+        "noIsrInstance": true,
+        "previewOk": true,
+        "anonOk": true,
+        "pass": true
+      },
+      {
+        "route": "/aflw/clubs/mel",
+        "preview": {
+          "path": "/aflw/clubs/mel",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": true,
+          "pageWitness": "aflw-club",
+          "expectedPageId": "aflw-club",
+          "anyWitness": true,
+          "at": "2026-12-19T01:12:17.884Z"
+        },
+        "anon": {
+          "path": "/aflw/clubs/mel",
+          "status": 200,
+          "worker": "1",
+          "cache": null,
+          "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "witness": false,
+          "pageWitness": null,
+          "expectedPageId": "aflw-club",
+          "anyWitness": false,
+          "at": "2026-12-19T01:12:18.225Z"
+        },
+        "entries": {
+          ".html": false,
+          ".rsc": false,
+          ".meta": false,
+          ".segments": false,
+          ".prefetch.rsc": false
+        },
+        "noIsrInstance": true,
+        "previewOk": true,
+        "anonOk": true,
+        "pass": true
+      }
+    ]
+  },
+  "browser": "151.0.7922.34",
+  "coldSlugs": {
+    "candidates": [
+      "syd-hall-12162",
+      "tom-grimshaw-12548"
+    ],
+    "cold": [
+      "syd-hall-12162",
+      "tom-grimshaw-12548"
+    ],
+    "chosen": "syd-hall-12162"
+  },
+  "coldMatches": {
+    "candidates": [
+      "10472",
+      "10473"
+    ],
+    "cold": [
+      "10472",
+      "10473"
+    ],
+    "chosen": "10472"
+  },
+  "preview": {
+    "design": "stats-desk",
+    "bannerActiveOnHome": 1,
+    "designWitnessOnHome": 1,
+    "pageBodyWitnessOnHome": 1,
+    "cookies": [
+      {
+        "name": "afldb_design_preview",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax",
+        "path": "/",
+        "expires": 1797649923.134982
+      },
+      {
+        "name": "__prerender_bypass",
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None",
+        "path": "/",
+        "expires": -1
+      }
+    ],
+    "startedAt": "2026-12-19T01:12:03.632Z"
+  },
+  "telemetry": {
+    "cls": "cluster",
+    "port": "3100",
+    "build": "dev-cluster",
+    "tool": "isr-proof",
+    "passId": null,
+    "planned": 0,
+    "refused": [],
+    "aborts": [
+      {
+        "at": "2026-12-19T01:12:03.584Z",
+        "url": "/search?q=Michael+Tuck&_rsc=5CB68i4pnAekjehf",
+        "method": "GET",
+        "type": "fetch",
+        "navigation": false
+      }
+    ],
+    "blocked": [],
+    "beacons": 0,
+    "logging": 0,
+    "autocomplete": 0,
+    "rscPrefetch": 0
+  },
+  "finishedAt": "2026-12-19T01:12:18.225Z"
+}

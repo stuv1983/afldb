@@ -1,0 +1,11 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i388-p6-dev-20261218T2005Z/co
+
+ ✓ tests/site-design.test.ts (463 tests) 3918ms
+     ✓ P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design's bound query; the box chain at 360 leaves at least 4 px  340ms
+
+ Test Files  1 passed (1)
+      Tests  463 passed (463)
+   Start at  07:27:57
+   Duration  6.20s (transform 1.24s, setup 342ms, import 1.55s, tests 3.92s, environment 0ms)
+
