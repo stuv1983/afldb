@@ -1,0 +1,3158 @@
+{
+ "at": "2026-12-19T10:54:38.975Z",
+ "base": "http://127.0.0.1:3892",
+ "results": [
+  {
+   "width": 360,
+   "default": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": false,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 328,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 0,
+     "canScroll": true,
+     "left": 16,
+     "width": 328
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Clubs",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "Span↕",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Games↓",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Goals↕",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Finals↕",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Prem↕",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Collingwood",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "2006–2026",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "442",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "209",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "33",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "230",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "atMaxScroll": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": false,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 328,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 493,
+     "canScroll": true,
+     "left": 16,
+     "width": 328
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": -493,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Clubs",
+      "left": -301,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Span↕",
+      "left": -109,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Games↓",
+      "left": -17.8,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "Goals↕",
+      "left": 47.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Finals↕",
+      "left": 112,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Prem↕",
+      "left": 184.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 241.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": -493,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Collingwood",
+      "left": -301,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2006–2026",
+      "left": -109,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "442",
+      "left": -17.8,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "209",
+      "left": 47.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "33",
+      "left": 112,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2",
+      "left": 184.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "230",
+      "left": 241.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "expandedClosedDetails": 1,
+   "expandedLeft": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": true,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 328,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 0,
+     "canScroll": true,
+     "left": 16,
+     "width": 328
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Clubs",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "Span↕",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Games↓",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Goals↕",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Finals↕",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Prem↕",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Collingwood",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "2006–2026",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "442",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "209",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "33",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "230",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "expandedMax": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": true,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 328,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 493,
+     "canScroll": true,
+     "left": 16,
+     "width": 328
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 360,
+     "clientWidth": 360,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": -493,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Clubs",
+      "left": -301,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Span↕",
+      "left": -109,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Games↓",
+      "left": -17.8,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "Goals↕",
+      "left": 47.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Finals↕",
+      "left": 112,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Prem↕",
+      "left": 184.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 241.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": -493,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Collingwood",
+      "left": -301,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2006–2026",
+      "left": -109,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "442",
+      "left": -17.8,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "209",
+      "left": 47.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "33",
+      "left": 112,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2",
+      "left": 184.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "230",
+      "left": 241.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   }
+  },
+  {
+   "width": 390,
+   "default": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": false,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 358,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 0,
+     "canScroll": true,
+     "left": 16,
+     "width": 358
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Clubs",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.9
+     },
+     {
+      "text": "Span↕",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Games↓",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Goals↕",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Finals↕",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Prem↕",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Collingwood",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0.9
+     },
+     {
+      "text": "2006–2026",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "442",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "209",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "33",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "230",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "atMaxScroll": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": false,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 358,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 463,
+     "canScroll": true,
+     "left": 16,
+     "width": 358
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": -463,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Clubs",
+      "left": -271,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Span↕",
+      "left": -79,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.1
+     },
+     {
+      "text": "Games↓",
+      "left": 12.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Goals↕",
+      "left": 77.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Finals↕",
+      "left": 142,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Prem↕",
+      "left": 214.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 271.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": -463,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Collingwood",
+      "left": -271,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2006–2026",
+      "left": -79,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.1
+     },
+     {
+      "text": "442",
+      "left": 12.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "209",
+      "left": 77.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "33",
+      "left": 142,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2",
+      "left": 214.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "230",
+      "left": 271.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "expandedClosedDetails": 1,
+   "expandedLeft": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": true,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 358,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 0,
+     "canScroll": true,
+     "left": 16,
+     "width": 358
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Clubs",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.9
+     },
+     {
+      "text": "Span↕",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Games↓",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Goals↕",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Finals↕",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Prem↕",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Collingwood",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0.9
+     },
+     {
+      "text": "2006–2026",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "442",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "209",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "33",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "230",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "expandedMax": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": true,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 358,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 463,
+     "canScroll": true,
+     "left": 16,
+     "width": 358
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 390,
+     "clientWidth": 390,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": -463,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Clubs",
+      "left": -271,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Span↕",
+      "left": -79,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.1
+     },
+     {
+      "text": "Games↓",
+      "left": 12.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Goals↕",
+      "left": 77.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Finals↕",
+      "left": 142,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Prem↕",
+      "left": 214.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 271.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": -463,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Collingwood",
+      "left": -271,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2006–2026",
+      "left": -79,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.1
+     },
+     {
+      "text": "442",
+      "left": 12.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "209",
+      "left": 77.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "33",
+      "left": 142,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2",
+      "left": 214.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "230",
+      "left": 271.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   }
+  },
+  {
+   "width": 430,
+   "default": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": false,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 398,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 0,
+     "canScroll": true,
+     "left": 16,
+     "width": 398
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 430,
+     "clientWidth": 430,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Clubs",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Span↕",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.2
+     },
+     {
+      "text": "Games↓",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Goals↕",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Finals↕",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Prem↕",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Collingwood",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2006–2026",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.2
+     },
+     {
+      "text": "442",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "209",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "33",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "230",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "atMaxScroll": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": false,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 398,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 423,
+     "canScroll": true,
+     "left": 16,
+     "width": 398
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 430,
+     "clientWidth": 430,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": -423,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Clubs",
+      "left": -231,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Span↕",
+      "left": -39,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.6
+     },
+     {
+      "text": "Games↓",
+      "left": 52.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Goals↕",
+      "left": 117.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Finals↕",
+      "left": 182,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Prem↕",
+      "left": 254.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 311.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": -423,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Collingwood",
+      "left": -231,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2006–2026",
+      "left": -39,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.6
+     },
+     {
+      "text": "442",
+      "left": 52.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "209",
+      "left": 117.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "33",
+      "left": 182,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2",
+      "left": 254.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "230",
+      "left": 311.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "expandedClosedDetails": 1,
+   "expandedLeft": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": true,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 398,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 0,
+     "canScroll": true,
+     "left": 16,
+     "width": 398
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 430,
+     "clientWidth": 430,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Clubs",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Span↕",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.2
+     },
+     {
+      "text": "Games↓",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Goals↕",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Finals↕",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Prem↕",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Collingwood",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2006–2026",
+      "left": 384,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.2
+     },
+     {
+      "text": "442",
+      "left": 475.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "209",
+      "left": 540.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "33",
+      "left": 605,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2",
+      "left": 677.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "230",
+      "left": 734.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "expandedMax": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": true,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 398,
+     "scrollWidth": 821,
+     "overflowX": "auto",
+     "scrollLeft": 423,
+     "canScroll": true,
+     "left": 16,
+     "width": 398
+    },
+    "table": {
+     "scrollWidth": 821,
+     "width": 821.4
+    },
+    "page": {
+     "scrollWidth": 430,
+     "clientWidth": 430,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": -423,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Clubs",
+      "left": -231,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Span↕",
+      "left": -39,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.6
+     },
+     {
+      "text": "Games↓",
+      "left": 52.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Goals↕",
+      "left": 117.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Finals↕",
+      "left": 182,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Prem↕",
+      "left": 254.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 311.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": -423,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Collingwood",
+      "left": -231,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2006–2026",
+      "left": -39,
+      "width": 91.2,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.6
+     },
+     {
+      "text": "442",
+      "left": 52.2,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "209",
+      "left": 117.1,
+      "width": 64.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "33",
+      "left": 182,
+      "width": 72.1,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2",
+      "left": 254.1,
+      "width": 57.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "230",
+      "left": 311.9,
+      "width": 86.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   }
+  },
+  {
+   "width": 834,
+   "default": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": false,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 530,
+     "scrollWidth": 850,
+     "overflowX": "auto",
+     "scrollLeft": 0,
+     "canScroll": true,
+     "left": 288,
+     "width": 530
+    },
+    "table": {
+     "scrollWidth": 850,
+     "width": 850.3
+    },
+    "page": {
+     "scrollWidth": 834,
+     "clientWidth": 834,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Clubs",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Span↕",
+      "left": 384,
+      "width": 96,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Games↓",
+      "left": 480,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "Goals↕",
+      "left": 549.7,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Finals↕",
+      "left": 619.4,
+      "width": 76.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Prem↕",
+      "left": 696.4,
+      "width": 62.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 758.9,
+      "width": 91.3,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Collingwood",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2006–2026",
+      "left": 384,
+      "width": 96,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "442",
+      "left": 480,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "209",
+      "left": 549.7,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "33",
+      "left": 619.4,
+      "width": 76.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2",
+      "left": 696.4,
+      "width": 62.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "230",
+      "left": 758.9,
+      "width": 91.3,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "atMaxScroll": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": false,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 530,
+     "scrollWidth": 850,
+     "overflowX": "auto",
+     "scrollLeft": 320,
+     "canScroll": true,
+     "left": 288,
+     "width": 530
+    },
+    "table": {
+     "scrollWidth": 850,
+     "width": 850.3
+    },
+    "page": {
+     "scrollWidth": 834,
+     "clientWidth": 834,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": -320,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Clubs",
+      "left": -128,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.3
+     },
+     {
+      "text": "Span↕",
+      "left": 64,
+      "width": 96,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Games↓",
+      "left": 160,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Goals↕",
+      "left": 229.7,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Finals↕",
+      "left": 299.4,
+      "width": 76.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Prem↕",
+      "left": 376.4,
+      "width": 62.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 438.9,
+      "width": 91.3,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": -320,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Collingwood",
+      "left": -128,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0.3
+     },
+     {
+      "text": "2006–2026",
+      "left": 64,
+      "width": 96,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "442",
+      "left": 160,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "209",
+      "left": 229.7,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "33",
+      "left": 299.4,
+      "width": 76.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2",
+      "left": 376.4,
+      "width": 62.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "230",
+      "left": 438.9,
+      "width": 91.3,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "expandedClosedDetails": 1,
+   "expandedLeft": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": true,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 530,
+     "scrollWidth": 850,
+     "overflowX": "auto",
+     "scrollLeft": 0,
+     "canScroll": true,
+     "left": 288,
+     "width": 530
+    },
+    "table": {
+     "scrollWidth": 850,
+     "width": 850.3
+    },
+    "page": {
+     "scrollWidth": 834,
+     "clientWidth": 834,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Clubs",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Span↕",
+      "left": 384,
+      "width": 96,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Games↓",
+      "left": 480,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "Goals↕",
+      "left": 549.7,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Finals↕",
+      "left": 619.4,
+      "width": 76.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Prem↕",
+      "left": 696.4,
+      "width": 62.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 758.9,
+      "width": 91.3,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": 0,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Collingwood",
+      "left": 192,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2006–2026",
+      "left": 384,
+      "width": 96,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "442",
+      "left": 480,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.7
+     },
+     {
+      "text": "209",
+      "left": 549.7,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "33",
+      "left": 619.4,
+      "width": 76.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "2",
+      "left": 696.4,
+      "width": 62.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "230",
+      "left": 758.9,
+      "width": 91.3,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   },
+   "expandedMax": {
+    "found": true,
+    "details": [
+     {
+      "open": true,
+      "summary": "Players13,365 matching"
+     },
+     {
+      "open": true,
+      "summary": "Advanced searchAll rows"
+     }
+    ],
+    "wrap": {
+     "clientWidth": 530,
+     "scrollWidth": 850,
+     "overflowX": "auto",
+     "scrollLeft": 320,
+     "canScroll": true,
+     "left": 288,
+     "width": 530
+    },
+    "table": {
+     "scrollWidth": 850,
+     "width": 850.3
+    },
+    "page": {
+     "scrollWidth": 834,
+     "clientWidth": 834,
+     "overflows": false
+    },
+    "headerCells": [
+     {
+      "text": "Player↕",
+      "left": -320,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Clubs",
+      "left": -128,
+      "width": 192,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 0.3
+     },
+     {
+      "text": "Span↕",
+      "left": 64,
+      "width": 96,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Games↓",
+      "left": 160,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Goals↕",
+      "left": 229.7,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Finals↕",
+      "left": 299.4,
+      "width": 76.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Prem↕",
+      "left": 376.4,
+      "width": 62.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "Brownlow↕",
+      "left": 438.9,
+      "width": 91.3,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstRowCells": [
+     {
+      "text": "Scott Pendlebury",
+      "left": -320,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0
+     },
+     {
+      "text": "Collingwood",
+      "left": -128,
+      "width": 192,
+      "position": "static",
+      "minWidth": "192px",
+      "whiteSpace": "normal",
+      "overflow": "visible",
+      "visibleShare": 0.3
+     },
+     {
+      "text": "2006–2026",
+      "left": 64,
+      "width": 96,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "442",
+      "left": 160,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "209",
+      "left": 229.7,
+      "width": 69.7,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "33",
+      "left": 299.4,
+      "width": 76.9,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "2",
+      "left": 376.4,
+      "width": 62.5,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     },
+     {
+      "text": "230",
+      "left": 438.9,
+      "width": 91.3,
+      "position": "static",
+      "minWidth": "0px",
+      "whiteSpace": "nowrap",
+      "overflow": "visible",
+      "visibleShare": 1
+     }
+    ],
+    "firstColumnStickyOrPinned": false
+   }
+  }
+ ]
+}

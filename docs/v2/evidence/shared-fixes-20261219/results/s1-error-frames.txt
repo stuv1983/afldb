@@ -1,0 +1,32 @@
+error_aflw_clubs-390-dark: served 500 nextError=true servedNav=null | dom theme=null htmlId=null nav=["/aflw/players","/aflw/clubs [current]","/aflw/seasons"] h1="Something went wrong" console=3
+  click with the fault still on: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  click after the fault cleared: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  fresh plain request in forward: 200; recovered after the forward click: false
+error_aflw_clubs-390-none: served 500 nextError=true servedNav=null | dom theme=null htmlId=null nav=["/aflw/players","/aflw/clubs [current]","/aflw/seasons"] h1="Something went wrong" console=3
+  click with the fault still on: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  click after the fault cleared: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  fresh plain request in forward: 200; recovered after the forward click: false
+error_aflw_clubs-1440-dark: served 500 nextError=true servedNav=null | dom theme=null htmlId=null nav=["/aflw/players","/aflw/clubs [current]","/aflw/seasons"] h1="Something went wrong" console=3
+  click with the fault still on: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  click after the fault cleared: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  fresh plain request in forward: 200; recovered after the forward click: false
+error_aflw_clubs-1440-none: served 500 nextError=true servedNav=null | dom theme=null htmlId=null nav=["/aflw/players","/aflw/clubs [current]","/aflw/seasons"] h1="Something went wrong" console=3
+  click with the fault still on: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  click after the fault cleared: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  fresh plain request in forward: 200; recovered after the forward click: false
+error_clubs-390-dark: served 500 nextError=true servedNav=null | dom theme=null htmlId=null nav=["/players","/clubs [current]","/seasons"] h1="Something went wrong" console=3
+  click with the fault still on: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  click after the fault cleared: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  fresh plain request in forward: 200; recovered after the forward click: false
+error_clubs-390-none: served 500 nextError=true servedNav=null | dom theme=null htmlId=null nav=["/players","/clubs [current]","/seasons"] h1="Something went wrong" console=3
+  click with the fault still on: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  click after the fault cleared: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  fresh plain request in forward: 200; recovered after the forward click: false
+error_clubs-1440-dark: served 500 nextError=true servedNav=null | dom theme=null htmlId=null nav=["/players","/clubs [current]","/seasons"] h1="Something went wrong" console=3
+  click with the fault still on: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  click after the fault cleared: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  fresh plain request in forward: 200; recovered after the forward click: false
+error_clubs-1440-none: served 500 nextError=true servedNav=null | dom theme=null htmlId=null nav=["/players","/clubs [current]","/seasons"] h1="Something went wrong" console=3
+  click with the fault still on: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  click after the fault cleared: requests 1 [POST /api/health-event ping] statuses [204] navigations 0 -> h1 "Something went wrong" tryAgain true
+  fresh plain request in forward: 200; recovered after the forward click: false

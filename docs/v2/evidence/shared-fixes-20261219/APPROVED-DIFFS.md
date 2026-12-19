@@ -1,0 +1,41 @@
+<!-- deploy | Approved Classic difference routes and masks for the shared-fixes run -->
+# Approved Classic differences, shared-fixes run (19 Dec 2026), written before S5 (plan amendment A-5, review R-06)
+
+Base: loopback build of `40a24823` (`/mnt/ssd/afldb-shared-fixes-base-20261219T103938Z`, BUILD_ID `sK-ffgRthi1u2fZbnxEqM`).
+Candidate: loopback Classic build of the branch head under test. Method: the ISSUE-388 kit `html-compare.cjs` (normalised HTML,
+same anonymous kit context and beta cookie) and `compare-styles.cjs` (computed styles), first base-vs-base (noise), then
+base-vs-candidate. **Any difference not listed here is a finding, never a new mask.**
+
+## Masks applied on every route (approved by the owner's ISSUE-395 decision or inherent in any build)
+
+| Mask | Why |
+|---|---|
+| Footer third line: old `Statistics not collected in a given era are shown as “—”, never as zero.` -> new ISSUE-395 sentence | ISSUE-395 (owner wording) |
+| Build-hashed asset references (`/_next/static/...` chunk and CSS file names, BUILD_ID, Flight chunk ids/references, `$ACTION`-free) | inherent in a new build; the kit already normalises these where it can; anything it does not normalise is listed in the result |
+| A Flight/manifest reference to the new `global-error` client module, if present | ISSUE-399/401 (new `src/app/global-error.tsx`) |
+
+## Routes whose rendered output is approved to differ (compared, differences recorded and judged against the change)
+
+| Route(s) | Approved difference | Issue |
+|---|---|---|
+| `/players` | wrapper class `table-wrap players-pin`; at <=1023 px the first column pinned (sticky, 9rem, opaque, edge cue) | 396 |
+| `/`, `/search` (no `q`), `/aflw` | search form stacked at 381-430 px; placeholder cycle limited to strings that fit (after hydration only; server HTML equal); reduced-motion static placeholder (after hydration only) | 396, 403-5 |
+| `/hall-of-fame?q=<no match>` | empty-state message + "Clear all filters" link instead of two heading-only tables (the unfiltered page must be EQUAL) | 403-1 |
+| `/grid-solver` (and its form when rendered) | `class="grid-solver-field"` on every label; label stacked above its control with a gap | 403-2 |
+| `/aflw/seasons` | premier cell of an in-progress season without a premier reads "Not yet decided" | 403-4 |
+| `/aflw/matches/<key>` | none expected with both club names present (helper returns the same text); differences only for the null-name fixture (tests only) | 400 |
+| error frames (fault), route-level `notFound()`, unmatched URLs | `data-theme` re-applied after client render; `/aflw/*` not-found gets an "AFLW home" link after hydration (server HTML equal); Try again re-fetches | 399, 401 |
+
+## Routes that must be EQUAL (masks above only)
+
+Every other route in the kit's anonymous Classic route set (home-adjacent landing pages, player profile and match log,
+`/seasons`, `/seasons/<year>`, `/clubs`, `/clubs/<slug>`, `/venues`, `/coaches`, `/draft`, `/records`, `/brownlow`, `/about`,
+`/privacy`, AFLW pages other than those listed, unfiltered `/hall-of-fame`), and computed styles of every Classic table other
+than `/players` at 360/390/834/1440.
+
+## Design builds (Footy Record, Stats Desk, Club Archive; loopback only, never the DEV cluster)
+
+Approved design differences: footer sentence (395); compare tray absent on `/aflw` and `/aflw/*` with the main column widened at
+>=1024 px (Stats Desk, 403-3); Hall of Fame empty state (403-1); Grid Solver label gap (403-2); "Not yet decided" (403-4);
+AFLW match labels for missing names (400, fixture only); placeholder fit filter (generic; no change where all strings fit);
+error/not-found theme and AFLW link (399/401). Design search forms at 381-430 px must be UNCHANGED.

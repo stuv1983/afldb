@@ -1,0 +1,2755 @@
+{
+ "stage": "error",
+ "base": "http://127.0.0.1:3891",
+ "at": "2026-12-19T10:50:20.210Z",
+ "results": [
+  {
+   "id": "error_aflw_clubs-390-dark",
+   "route": "/aflw/clubs",
+   "width": 390,
+   "theme": "dark",
+   "stage": "error",
+   "served": {
+    "status": 500,
+    "bytes": 15469,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 500,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 671,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 673.8,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 673.8,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 848.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 848.6,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 934.8,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minif"
+    },
+    {
+     "t": 938.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 938.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 939,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 939,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 939,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 981.9,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "[render] page failed"
+    }
+   ],
+   "dom": {
+    "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "classic",
+     "data-site-layout": "classic"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players",
+     "/aflw/clubs [current]",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players",
+     "/aflw/clubs [current]",
+     "/aflw/seasons"
+    ],
+    "h1": "Something went wrong",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": true,
+    "bodyBg": "rgb(232, 227, 216)",
+    "bodyColor": "rgb(33, 31, 27)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2018603775"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2018603775"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2018603775"
+    }
+   ],
+   "pageErrors": [],
+   "clickRefused": {
+    "name": "click with the fault still on",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 2018603775"
+     }
+    ],
+    "dom": {
+     "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons",
+      "/aflw/venues",
+      "/aflw/match-search",
+      "/"
+     ],
+     "tabBar": [
+      "/aflw",
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      390,
+      390
+     ]
+    }
+   },
+   "freshLoadInForward": {
+    "status": 200
+   },
+   "clickForward": {
+    "name": "click after the fault cleared",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 2018603775"
+     }
+    ],
+    "dom": {
+     "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons",
+      "/aflw/venues",
+      "/aflw/match-search",
+      "/"
+     ],
+     "tabBar": [
+      "/aflw",
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      390,
+      390
+     ]
+    }
+   },
+   "recoveredAfterForwardClick": false,
+   "beaconsSwallowed": [
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2018603775"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2018603775"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2018603775"
+    }
+   ],
+   "aborted": []
+  },
+  {
+   "id": "error_aflw_clubs-390-none",
+   "route": "/aflw/clubs",
+   "width": 390,
+   "theme": "none",
+   "stage": "error",
+   "served": {
+    "status": 500,
+    "bytes": 15469,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 500,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 361,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 363.6,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 363.7,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 527.6,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 527.7,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 603.9,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minif"
+    },
+    {
+     "t": 606,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 606.1,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 606.1,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 606.1,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 606.2,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 641.9,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "[render] page failed"
+    }
+   ],
+   "dom": {
+    "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "classic",
+     "data-site-layout": "classic"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players",
+     "/aflw/clubs [current]",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players",
+     "/aflw/clubs [current]",
+     "/aflw/seasons"
+    ],
+    "h1": "Something went wrong",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": true,
+    "bodyBg": "rgb(232, 227, 216)",
+    "bodyColor": "rgb(33, 31, 27)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2018603775"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2018603775"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2018603775"
+    }
+   ],
+   "pageErrors": [],
+   "clickRefused": {
+    "name": "click with the fault still on",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 2018603775"
+     }
+    ],
+    "dom": {
+     "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons",
+      "/aflw/venues",
+      "/aflw/match-search",
+      "/"
+     ],
+     "tabBar": [
+      "/aflw",
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      390,
+      390
+     ]
+    }
+   },
+   "freshLoadInForward": {
+    "status": 200
+   },
+   "clickForward": {
+    "name": "click after the fault cleared",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 2018603775"
+     }
+    ],
+    "dom": {
+     "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons",
+      "/aflw/venues",
+      "/aflw/match-search",
+      "/"
+     ],
+     "tabBar": [
+      "/aflw",
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      390,
+      390
+     ]
+    }
+   },
+   "recoveredAfterForwardClick": false,
+   "beaconsSwallowed": [
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2018603775"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2018603775"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2018603775"
+    }
+   ],
+   "aborted": []
+  },
+  {
+   "id": "error_aflw_clubs-1440-dark",
+   "route": "/aflw/clubs",
+   "width": 1440,
+   "theme": "dark",
+   "stage": "error",
+   "served": {
+    "status": 500,
+    "bytes": 15469,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 500,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 13948.7,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 13952.2,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 13952.2,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 14120,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 14120.1,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 14197.6,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minif"
+    },
+    {
+     "t": 14199.8,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 14199.8,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 14199.8,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 14199.8,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 14199.8,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 14234.1,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "[render] page failed"
+    }
+   ],
+   "dom": {
+    "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "classic",
+     "data-site-layout": "classic"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players",
+     "/aflw/clubs [current]",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players",
+     "/aflw/clubs [current]",
+     "/aflw/seasons"
+    ],
+    "h1": "Something went wrong",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": true,
+    "bodyBg": "rgb(232, 227, 216)",
+    "bodyColor": "rgb(33, 31, 27)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2018603775"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2018603775"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2018603775"
+    }
+   ],
+   "pageErrors": [],
+   "clickRefused": {
+    "name": "click with the fault still on",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 2018603775"
+     }
+    ],
+    "dom": {
+     "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons",
+      "/aflw/venues",
+      "/aflw/match-search",
+      "/"
+     ],
+     "tabBar": [
+      "/aflw",
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "freshLoadInForward": {
+    "status": 200
+   },
+   "clickForward": {
+    "name": "click after the fault cleared",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 2018603775"
+     }
+    ],
+    "dom": {
+     "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons",
+      "/aflw/venues",
+      "/aflw/match-search",
+      "/"
+     ],
+     "tabBar": [
+      "/aflw",
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "recoveredAfterForwardClick": false,
+   "beaconsSwallowed": [
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2018603775"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2018603775"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2018603775"
+    }
+   ],
+   "aborted": []
+  },
+  {
+   "id": "error_aflw_clubs-1440-none",
+   "route": "/aflw/clubs",
+   "width": 1440,
+   "theme": "none",
+   "stage": "error",
+   "served": {
+    "status": 500,
+    "bytes": 15469,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 500,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 11971.7,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 11974.8,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 11974.9,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 12138.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 12138.6,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 12215.7,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minif"
+    },
+    {
+     "t": 12217.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 12217.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 12218,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 12218,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 12218,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 12249.1,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "[render] page failed"
+    }
+   ],
+   "dom": {
+    "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "classic",
+     "data-site-layout": "classic"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/aflw/players",
+     "/aflw/clubs [current]",
+     "/aflw/seasons",
+     "/aflw/venues",
+     "/aflw/match-search",
+     "/"
+    ],
+    "tabBar": [
+     "/aflw",
+     "/aflw/players",
+     "/aflw/clubs [current]",
+     "/aflw/seasons"
+    ],
+    "h1": "Something went wrong",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": true,
+    "bodyBg": "rgb(232, 227, 216)",
+    "bodyColor": "rgb(33, 31, 27)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2911526878"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2911526878"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 2911526878"
+    }
+   ],
+   "pageErrors": [],
+   "clickRefused": {
+    "name": "click with the fault still on",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 2911526878"
+     }
+    ],
+    "dom": {
+     "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons",
+      "/aflw/venues",
+      "/aflw/match-search",
+      "/"
+     ],
+     "tabBar": [
+      "/aflw",
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "freshLoadInForward": {
+    "status": 200
+   },
+   "clickForward": {
+    "name": "click after the fault cleared",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 2911526878"
+     }
+    ],
+    "dom": {
+     "title": "AFLW Clubs — Records, Finals & Premierships | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons",
+      "/aflw/venues",
+      "/aflw/match-search",
+      "/"
+     ],
+     "tabBar": [
+      "/aflw",
+      "/aflw/players",
+      "/aflw/clubs [current]",
+      "/aflw/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "recoveredAfterForwardClick": false,
+   "beaconsSwallowed": [
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2911526878"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2911526878"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/aflw/clubs",
+     "detail": "digest: 2911526878"
+    }
+   ],
+   "aborted": []
+  },
+  {
+   "id": "error_clubs-390-dark",
+   "route": "/clubs",
+   "width": 390,
+   "theme": "dark",
+   "stage": "error",
+   "served": {
+    "status": 500,
+    "bytes": 15081,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 500,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 1890.7,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 1893.3,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 1893.4,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 2055.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 2055.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 2119.9,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minif"
+    },
+    {
+     "t": 2122.2,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 2122.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 2122.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 2122.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 2122.3,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 2153,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "[render] page failed"
+    }
+   ],
+   "dom": {
+    "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "classic",
+     "data-site-layout": "classic"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/players",
+     "/clubs [current]",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs [current]",
+     "/seasons"
+    ],
+    "h1": "Something went wrong",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": true,
+    "bodyBg": "rgb(232, 227, 216)",
+    "bodyColor": "rgb(33, 31, 27)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    }
+   ],
+   "pageErrors": [],
+   "clickRefused": {
+    "name": "click with the fault still on",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 3810962755"
+     }
+    ],
+    "dom": {
+     "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/players",
+      "/clubs [current]",
+      "/seasons",
+      "/venues",
+      "/records",
+      "/coaches",
+      "/awards",
+      "/draft",
+      "/aflw"
+     ],
+     "tabBar": [
+      "/",
+      "/players",
+      "/clubs [current]",
+      "/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      390,
+      390
+     ]
+    }
+   },
+   "freshLoadInForward": {
+    "status": 200
+   },
+   "clickForward": {
+    "name": "click after the fault cleared",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 3810962755"
+     }
+    ],
+    "dom": {
+     "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/players",
+      "/clubs [current]",
+      "/seasons",
+      "/venues",
+      "/records",
+      "/coaches",
+      "/awards",
+      "/draft",
+      "/aflw"
+     ],
+     "tabBar": [
+      "/",
+      "/players",
+      "/clubs [current]",
+      "/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      390,
+      390
+     ]
+    }
+   },
+   "recoveredAfterForwardClick": false,
+   "beaconsSwallowed": [
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    }
+   ],
+   "aborted": []
+  },
+  {
+   "id": "error_clubs-390-none",
+   "route": "/clubs",
+   "width": 390,
+   "theme": "none",
+   "stage": "error",
+   "served": {
+    "status": 500,
+    "bytes": 15081,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 500,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 3156.7,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 3159.2,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 3159.3,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 3318.4,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 3318.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 3380.9,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minif"
+    },
+    {
+     "t": 3383.2,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 3383.2,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 3383.2,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 3383.2,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 3383.2,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 3415.4,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "[render] page failed"
+    }
+   ],
+   "dom": {
+    "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "classic",
+     "data-site-layout": "classic"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/players",
+     "/clubs [current]",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs [current]",
+     "/seasons"
+    ],
+    "h1": "Something went wrong",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": true,
+    "bodyBg": "rgb(232, 227, 216)",
+    "bodyColor": "rgb(33, 31, 27)",
+    "activeTag": "body",
+    "scroll": [
+     390,
+     390
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    }
+   ],
+   "pageErrors": [],
+   "clickRefused": {
+    "name": "click with the fault still on",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 3810962755"
+     }
+    ],
+    "dom": {
+     "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/players",
+      "/clubs [current]",
+      "/seasons",
+      "/venues",
+      "/records",
+      "/coaches",
+      "/awards",
+      "/draft",
+      "/aflw"
+     ],
+     "tabBar": [
+      "/",
+      "/players",
+      "/clubs [current]",
+      "/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      390,
+      390
+     ]
+    }
+   },
+   "freshLoadInForward": {
+    "status": 200
+   },
+   "clickForward": {
+    "name": "click after the fault cleared",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 3810962755"
+     }
+    ],
+    "dom": {
+     "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/players",
+      "/clubs [current]",
+      "/seasons",
+      "/venues",
+      "/records",
+      "/coaches",
+      "/awards",
+      "/draft",
+      "/aflw"
+     ],
+     "tabBar": [
+      "/",
+      "/players",
+      "/clubs [current]",
+      "/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      390,
+      390
+     ]
+    }
+   },
+   "recoveredAfterForwardClick": false,
+   "beaconsSwallowed": [
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    }
+   ],
+   "aborted": []
+  },
+  {
+   "id": "error_clubs-1440-dark",
+   "route": "/clubs",
+   "width": 1440,
+   "theme": "dark",
+   "stage": "error",
+   "served": {
+    "status": 500,
+    "bytes": 15081,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 500,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 6435.5,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 6438.2,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 6438.2,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 6598,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 6598.1,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 6659.7,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minif"
+    },
+    {
+     "t": 6661.8,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 6661.8,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 6661.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 6661.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 6661.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 6692.5,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "[render] page failed"
+    }
+   ],
+   "dom": {
+    "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "classic",
+     "data-site-layout": "classic"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/players",
+     "/clubs [current]",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs [current]",
+     "/seasons"
+    ],
+    "h1": "Something went wrong",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": true,
+    "bodyBg": "rgb(232, 227, 216)",
+    "bodyColor": "rgb(33, 31, 27)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    }
+   ],
+   "pageErrors": [],
+   "clickRefused": {
+    "name": "click with the fault still on",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 3810962755"
+     }
+    ],
+    "dom": {
+     "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/players",
+      "/clubs [current]",
+      "/seasons",
+      "/venues",
+      "/records",
+      "/coaches",
+      "/awards",
+      "/draft",
+      "/aflw"
+     ],
+     "tabBar": [
+      "/",
+      "/players",
+      "/clubs [current]",
+      "/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "freshLoadInForward": {
+    "status": 200
+   },
+   "clickForward": {
+    "name": "click after the fault cleared",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 3810962755"
+     }
+    ],
+    "dom": {
+     "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/players",
+      "/clubs [current]",
+      "/seasons",
+      "/venues",
+      "/records",
+      "/coaches",
+      "/awards",
+      "/draft",
+      "/aflw"
+     ],
+     "tabBar": [
+      "/",
+      "/players",
+      "/clubs [current]",
+      "/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "recoveredAfterForwardClick": false,
+   "beaconsSwallowed": [
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    }
+   ],
+   "aborted": []
+  },
+  {
+   "id": "error_clubs-1440-none",
+   "route": "/clubs",
+   "width": 1440,
+   "theme": "none",
+   "stage": "error",
+   "served": {
+    "status": 500,
+    "bytes": 15081,
+    "htmlTag": "<html id=\"__next_error__\">",
+    "isNextError": true,
+    "dataThemeInServedTag": false,
+    "nav": null,
+    "tabBar": null,
+    "h1": null,
+    "hasSiteHeader": false,
+    "hasEmpty": false,
+    "hasTryAgain": false
+   },
+   "load": {
+    "status": 500,
+    "navsAtLoad": 1
+   },
+   "timeline": [
+    {
+     "t": 146.1,
+     "kind": "html-seen",
+     "rs": "loading",
+     "attrs": {
+      "id": "__next_error__"
+     }
+    },
+    {
+     "t": 148.6,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 148.7,
+     "kind": "event",
+     "rs": "interactive",
+     "name": "DOMContentLoaded",
+     "theme": null
+    },
+    {
+     "t": 317.5,
+     "kind": "event",
+     "rs": "complete",
+     "name": "readystatechange",
+     "theme": null
+    },
+    {
+     "t": 317.6,
+     "kind": "event",
+     "rs": "complete",
+     "name": "load",
+     "theme": null
+    },
+    {
+     "t": 382.7,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minif"
+    },
+    {
+     "t": 384.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "id",
+     "old": "__next_error__",
+     "now": null
+    },
+    {
+     "t": 384.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "lang",
+     "old": null,
+     "now": "en-AU"
+    },
+    {
+     "t": 384.9,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "class",
+     "old": null,
+     "now": "__variable_c4a81b __variable_283fea __variable_c46a1b"
+    },
+    {
+     "t": 385,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-theme",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 385,
+     "kind": "html-attr",
+     "rs": "complete",
+     "attr": "data-site-layout",
+     "old": null,
+     "now": "classic"
+    },
+    {
+     "t": 416.1,
+     "kind": "console",
+     "rs": "complete",
+     "k": "error",
+     "text": "[render] page failed"
+    }
+   ],
+   "dom": {
+    "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+    "htmlAttrs": {
+     "lang": "en-AU",
+     "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+     "data-site-theme": "classic",
+     "data-site-layout": "classic"
+    },
+    "dataTheme": null,
+    "htmlId": null,
+    "nav": [
+     "/players",
+     "/clubs [current]",
+     "/seasons",
+     "/venues",
+     "/records",
+     "/coaches",
+     "/awards",
+     "/draft",
+     "/aflw"
+    ],
+    "tabBar": [
+     "/",
+     "/players",
+     "/clubs [current]",
+     "/seasons"
+    ],
+    "h1": "Something went wrong",
+    "hasEmpty": true,
+    "emptyLinks": [
+     "/|Search AFLDB"
+    ],
+    "tryAgain": true,
+    "bodyBg": "rgb(232, 227, 216)",
+    "bodyColor": "rgb(33, 31, 27)",
+    "activeTag": "body",
+    "scroll": [
+     1440,
+     1440
+    ]
+   },
+   "console": [
+    {
+     "type": "error",
+     "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    },
+    {
+     "type": "error",
+     "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+     "type": "error",
+     "text": "[render] page failed 3810962755"
+    }
+   ],
+   "pageErrors": [],
+   "clickRefused": {
+    "name": "click with the fault still on",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 3810962755"
+     }
+    ],
+    "dom": {
+     "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/players",
+      "/clubs [current]",
+      "/seasons",
+      "/venues",
+      "/records",
+      "/coaches",
+      "/awards",
+      "/draft",
+      "/aflw"
+     ],
+     "tabBar": [
+      "/",
+      "/players",
+      "/clubs [current]",
+      "/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "freshLoadInForward": {
+    "status": 200
+   },
+   "clickForward": {
+    "name": "click after the fault cleared",
+    "requests": [
+     {
+      "method": "POST",
+      "url": "/api/health-event",
+      "rsc": null,
+      "type": "ping"
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/health-event",
+      "status": 204
+     }
+    ],
+    "navigations": 0,
+    "consoleAfter": [
+     {
+      "type": "error",
+      "text": "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+     },
+     {
+      "type": "error",
+      "text": "[render] page failed 3810962755"
+     }
+    ],
+    "dom": {
+     "title": "AFL & VFL Clubs — Every Club, Current and Historical | AFLDB",
+     "htmlAttrs": {
+      "lang": "en-AU",
+      "class": "__variable_c4a81b __variable_283fea __variable_c46a1b",
+      "data-site-theme": "classic",
+      "data-site-layout": "classic"
+     },
+     "dataTheme": null,
+     "htmlId": null,
+     "nav": [
+      "/players",
+      "/clubs [current]",
+      "/seasons",
+      "/venues",
+      "/records",
+      "/coaches",
+      "/awards",
+      "/draft",
+      "/aflw"
+     ],
+     "tabBar": [
+      "/",
+      "/players",
+      "/clubs [current]",
+      "/seasons"
+     ],
+     "h1": "Something went wrong",
+     "hasEmpty": true,
+     "emptyLinks": [
+      "/|Search AFLDB"
+     ],
+     "tryAgain": true,
+     "bodyBg": "rgb(232, 227, 216)",
+     "bodyColor": "rgb(33, 31, 27)",
+     "activeTag": "body",
+     "scroll": [
+      1440,
+      1440
+     ]
+    }
+   },
+   "recoveredAfterForwardClick": false,
+   "beaconsSwallowed": [
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    },
+    {
+     "eventType": "PAGE_CRASH",
+     "route": "/clubs",
+     "detail": "digest: 3810962755"
+    }
+   ],
+   "aborted": []
+  }
+ ]
+}
