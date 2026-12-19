@@ -1,0 +1,1398 @@
+{
+ "equal": 28,
+ "scriptOnly": [
+  {
+   "path": "/seasons",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/seasons?year_min=1990",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/seasons?league=AFL&year_max=1950",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/seasons/1964",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/seasons/1911",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/seasons/1999",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/clubs",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/clubs/fitzroy",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/clubs/footscray",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/clubs/kangaroos",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/clubs/brisbane-lions",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/clubs/sydney",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/clubs/western-bulldogs",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/clubs/university",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/clubs/compare",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/clubs/compare?club1=carlton",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/clubs/compare?club1=carlton&club2=collingwood",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/clubs/compare?club1=carlton&club2=carlton",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/clubs/compare?club1=carlton&club2=not-a-club-zz",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/venues",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/venues?q=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/venues/melbourne-cricket-ground",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/venues/toorak-park",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/venues/corio-oval",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/coaches",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/coaches/dan-minogue-20",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/coaches/dan-minogue-20?opponent=geelong",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/coaches/dan-minogue-20?opponent=not-a-club-zz",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/coaches/compare",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/coaches/compare?a=1",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/coaches/compare?a=1&b=3",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/coaches/compare?a=1&b=1",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/coaches/compare?a=1&b=2147483647",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/martin-leslie-9175",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/players/jack-dyer-6244",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/players/martin-leslie-9175/matches",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/jack-dyer-6244/matches",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/draft",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/draft/1986",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/draft/1996",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/afldb-design-check-404",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/records",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/records/most-goals",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/records/most-brownlow-votes",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/records/most-goals-in-a-game",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/records/most-disposals-in-a-game",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/records/most-goals-in-a-season",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/records/most-goals?club=collingwood",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/records/most-goals?q=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/records/after-the-siren",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/records/coaches",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/records/family",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/records/father-son",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/records/first-kick-goal",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/records/first-kick-goal?club=geelong",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/records/first-kick-goal?q=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/awards",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/awards/rising-star",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/awards/coleman",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/awards/22-under-22",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/awards/rising-star?q=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/awards/rising-star/2013",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/awards/rising-star/2026",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/awards/22-under-22/2026",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/awards/aflca-best-young-player/2025",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/brownlow",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/brownlow?club=collingwood",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/brownlow?lq=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/brownlow?q=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/brownlow/2003",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/brownlow/2026",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/brownlow/1924",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/hall-of-fame",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/honour-teams/afl-vfl-team-of-the-century",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/honour-teams/queensland-team-of-the-20th-century",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/players/dick-reynolds-3786",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/players/scott-pendlebury-11724",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/players/patrick-voss-10252",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/match-search",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/match-search?search=1&margin_min=1&margin_max=5&low_score_min=100&outcome=decided&sort=margin_asc",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/match-search?search=1&outcome=draw&total_score_min=200&sort=total_desc",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/match-search?search=1&match_type=finals&margin_max=6&sort=margin_asc",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/match-search?search=1&high_score_min=180&sort=high_score_desc",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/match-search?search=1&season_min=2000&season_max=2005&margin_max=10",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/match-search?search=1&margin_min=300&low_score_min=200",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/match-search?search=1&margin_min=50&margin_max=10",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/match-search?search=1&season_min=1800&season_max=1950&margin_max=5",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/match-search?search=1&club=collingwood,carlton&club_match=both",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players?name=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players?games_min=500",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/compare",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/compare?a=6244&b=6244",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/compare?a=6244&b=3786",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/compare?a=2604&b=10244",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/compare?a=2604&b=10244&rel=teammates",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/compare?a=2604&b=10244&rel=opponents",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/compare?a=2604&b=10244&basis=per_game",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/compare?a=2604&b=10244&basis=best",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/compare?a=6244&b=11724",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/players/compare?a=2604&b=2468",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/matches/4866",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/matches/2762",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/matches/16726",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/matches/16838",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/matches/9524",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/matches/15973",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/venues/melbourne-cricket-ground/matches",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/venues/melbourne-cricket-ground/matches?page=2",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/venues/melbourne-cricket-ground/matches?page=33",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/venues/victoria-park/matches?page=7",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/venues/victoria-park/matches?page=8",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/venues/Victoria-Park/matches",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=geelong",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOm51bGwsImFnZyI6eyJraW5kIjoibGlzdCJ9LCJzY29wZSI6eyJjbHViQWdhaW5zdCI6eyJvcmdhbml6YXRpb25JZCI6Mywic2x1ZyI6ImJyaXNiYW5lLWxpb25zIiwibmFtZSI6IkJyaXNiYW5lIExpb25zIn19LCJjYXJlZXJDb25kaXRpb25zIjpbXSwiY2FyZWVyUHJlZGljYXRlcyI6W10sImNsdWJTZWFzb25Db25kaXRpb25zIjpbXSwiaGF2aW5nQ2xhdXNlIjp7Im1ldHJpYyI6IndpbnMiLCJvcCI6Imd0IiwidmFsdWUiOjN9LCJ0aWVQb2xpY3kiOiJhbGwiLCJsaW1pdCI6MTAwfQ&club=brisbane-lions",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/admin/login",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/seasons/2017",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/seasons/2022",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/seasons/7",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/seasons/2020",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/seasons/2026",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/seasons/2025?club=kan&type=finals",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/seasons/2025?margin_min=300",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/seasons?year_min=2022&year_max=2022",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/seasons?year_min=2100",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/clubs",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/clubs?premierships_min=1",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/clubs?q=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/clubs?matches_min=100&matches_max=10",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/clubs/mel",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/clubs/mel?q=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/clubs/haw",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/matches/2017-gf-brl-ade",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/matches/2025-GF-kan-brl",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/matches/7-1-gee-ric",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/matches/2017-6-col-gws",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/players",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/players?club=mel&games_min=50",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/players?name=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/players?games_min=100&games_max=10",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/players/Gabrielle_Biedenweg-Webster",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/players/Alexandra_Anderson",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/players/Alexandra_Anderson?page=2",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/players/Alexandra_Anderson?page=6",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/players/Ella_Smith0",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/players/Aasta_O%2527Connor",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/match-search",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/match-search?outcome=decided&margin_max=5",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/match-search?match_type=grand_final&sort=date_asc",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/match-search?margin_min=300",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/match-search?margin_min=50&margin_max=10",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/venues",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/venues?q=zzzzqx",
+   "scriptDel": 0,
+   "scriptAdd": 2
+  },
+  {
+   "path": "/aflw/zz-not-a-page",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/about",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  },
+  {
+   "path": "/privacy",
+   "scriptDel": 0,
+   "scriptAdd": 4
+  }
+ ],
+ "body": [
+  {
+   "path": "/coaches/josh-carr-243",
+   "del": 35,
+   "add": 22,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <!--$?-->",
+    "- <template id=\"B:0\">",
+    "- </template>",
+    "- <!--$?-->",
+    "- <template id=\"B:1\">",
+    "- </template>",
+    "- <script>requestAnimationFrame(function(){$RT=performance.now()});</script>",
+    "- <title>Josh Carr — VFL/AFL Coaching Record | AFLDB</title>",
+    "- <meta name=\"description\" content=\"Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet.\"/>",
+    "- <meta name=\"robots\" content=\"noindex, nofollow\"/>",
+    "- <link rel=\"canonical\" href=\"http://10.0.40.100:8090/coaches/josh-carr-243\"/>",
+    "- <meta property=\"og:title\" content=\"Josh Carr — VFL/AFL Coaching Record | AFLDB\"/>",
+    "- <meta property=\"og:description\" content=\"Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet.\"/>",
+    "- <meta property=\"og:url\" content=\"http://10.0.40.100:8090/coaches/josh-carr-243\"/>",
+    "- <meta property=\"og:site_name\" content=\"AFLDB\"/>",
+    "- <meta property=\"og:locale\" content=\"en_AU\"/>",
+    "- <meta property=\"og:type\" content=\"profile\"/>",
+    "- <meta name=\"twitter:card\" content=\"summary\"/>",
+    "- <meta name=\"twitter:title\" content=\"Josh Carr — VFL/AFL Coaching Record | AFLDB\"/>",
+    "- <meta name=\"twitter:description\" content=\"Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet.\"/>",
+    "- <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\"/>",
+    "- <link rel=\"icon\" href=\"/favicon-48.png\" sizes=\"48x48\" type=\"image/png\"/>",
+    "- <link rel=\"icon\" href=\"/favicon-32.png\" sizes=\"32x32\" type=\"image/png\"/>",
+    "- <link rel=\"icon\" href=\"/favicon-16.png\" sizes=\"16x16\" type=\"image/png\"/>",
+    "- <link rel=\"icon\" href=\"/icon-192.png\" sizes=\"192x192\" type=\"image/png\"/>",
+    "- <link rel=\"icon\" href=\"/icon-512.png\" sizes=\"512x512\" type=\"image/png\"/>",
+    "- <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" sizes=\"180x180\" type=\"image/png\"/>",
+    "- <script>document.querySelectorAll('body link[rel=\"icon\"], body link[rel=\"apple-touch-icon\"]').forEach(el => document.head.appendChild(el))</script>",
+    "- <div hidden id=\"S:1\">",
+    "- </div>",
+    "- <script>$RB=[];$RV=function(a){$RT=performance.now();for(var b=0;b<a.length;b+=2){var c=a[b],e=a[b+1];null!==e.parentNode&&e.parentNode.removeChild(e);var f=c.parentNode;if(f){var g=c.previousSibling,h=0;do{if(c&&8===c.nodeType){var d=c.data;if(\"/$\"===d||\"/&\"=",
+    "- $RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))?(a.previousSibling.data=\"$~\",$RB.push(a,b),2===$RB.length&&(\"number\"!==typeof $RT?requestAnimationFrame($RV.bind(null,$RB)):(a=performance.now(),setTimeout($RV.bind(null,$RB),2300",
+    "- <div hidden id=\"S:0\">",
+    "- </div>",
+    "- <script>$RC(\"B:0\",\"S:0\")</script>",
+    "+ <title>Josh Carr — VFL/AFL Coaching Record | AFLDB</title>",
+    "+ <meta name=\"description\" content=\"Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet.\"/>",
+    "+ <meta name=\"robots\" content=\"noindex, nofollow\"/>",
+    "+ <link rel=\"canonical\" href=\"http://10.0.40.100:8090/coaches/josh-carr-243\"/>",
+    "+ <meta property=\"og:title\" content=\"Josh Carr — VFL/AFL Coaching Record | AFLDB\"/>",
+    "+ <meta property=\"og:description\" content=\"Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet.\"/>",
+    "+ <meta property=\"og:url\" content=\"http://10.0.40.100:8090/coaches/josh-carr-243\"/>",
+    "+ <meta property=\"og:site_name\" content=\"AFLDB\"/>",
+    "+ <meta property=\"og:locale\" content=\"en_AU\"/>",
+    "+ <meta property=\"og:type\" content=\"profile\"/>",
+    "+ <meta name=\"twitter:card\" content=\"summary\"/>",
+    "+ <meta name=\"twitter:title\" content=\"Josh Carr — VFL/AFL Coaching Record | AFLDB\"/>",
+    "+ <meta name=\"twitter:description\" content=\"Josh Carr is a listed VFL/AFL coach with no coaching games recorded yet.\"/>",
+    "+ <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\"/>",
+    "+ <link rel=\"icon\" href=\"/favicon-48.png\" sizes=\"48x48\" type=\"image/png\"/>",
+    "+ <link rel=\"icon\" href=\"/favicon-32.png\" sizes=\"32x32\" type=\"image/png\"/>",
+    "+ <link rel=\"icon\" href=\"/favicon-16.png\" sizes=\"16x16\" type=\"image/png\"/>",
+    "+ <link rel=\"icon\" href=\"/icon-192.png\" sizes=\"192x192\" type=\"image/png\"/>",
+    "+ <link rel=\"icon\" href=\"/icon-512.png\" sizes=\"512x512\" type=\"image/png\"/>",
+    "+ <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" sizes=\"180x180\" type=\"image/png\"/>",
+    "+ <!--$-->",
+    "+ <!--$-->"
+   ]
+  },
+  {
+   "path": "/",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 4,
+   "lines": [
+    "- <form class=\"search-form\" role=\"search\" action=\"/search\">",
+    "+ <form class=\"search-form search-box-form\" role=\"search\" action=\"/search\">"
+   ]
+  },
+  {
+   "path": "/hall-of-fame?q=zzzzqx",
+   "del": 99,
+   "add": 6,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <p class=\"notice\">The Hall of Fame honours the whole game, not only the national competition.<!-- --> <!-- -->0<!-- --> inductees are coaches, umpires, administrators, media figures or state-league players with no VFL/AFL playing record, so they have no AFLDB ",
+    "- <div class=\"reorderable-section\">",
+    "- <div class=\"reorder-handle\" role=\"button\" tabindex=\"0\" aria-label=\"Reorder Legends. Position 1 of 2. Press the up or down arrow key to move it.\" title=\"Drag, or press ↑ / ↓, to reorder\" draggable=\"true\">⠿⠿</div>",
+    "- <div class=\"reorderable-section-content\">",
+    "- <section class=\"section\">",
+    "- <p class=\"section-note\">Elevated to Legend status, the Hall of Fame’s highest honour.</p>",
+    "- <details class=\"table-details\" open=\"\">",
+    "- <summary>",
+    "- <h2 class=\"table-details-title\">Legends</h2>",
+    "- </summary>",
+    "- <div class=\"table-wrap\">",
+    "- <table>",
+    "- <thead>",
+    "- <tr>",
+    "- <th scope=\"col\" aria-sort=\"none\">",
+    "- <button type=\"button\" class=\"sort-control\" style=\"all:unset;cursor:pointer;display:inline-flex\">",
+    "- <span class=\"sort-content\" style=\"display:flex;align-items:center;gap:0.25em\">Name<span class=\"sort-indicator\" aria-hidden=\"true\" style=\"opacity:0.2\">↕</span>",
+    "- </span>",
+    "- </button>",
+    "- </th>",
+    "- <th scope=\"col\" class=\"num\" aria-sort=\"ascending\">",
+    "- <button type=\"button\" class=\"sort-control\" style=\"all:unset;cursor:pointer;display:inline-flex\">",
+    "- <span class=\"sort-content\" style=\"display:flex;align-items:center;gap:0.25em\">Elevated<span class=\"sort-indicator\" aria-hidden=\"true\" style=\"opacity:1\">↑</span>",
+    "- </span>",
+    "- </button>",
+    "- </th>",
+    "- <th scope=\"col\" aria-sort=\"none\">",
+    "- <button type=\"button\" class=\"sort-control\" style=\"all:unset;cursor:pointer;display:inline-flex\">",
+    "- <span class=\"sort-content\" style=\"display:flex;align-items:center;gap:0.25em\">Club<span class=\"sort-indicator\" aria-hidden=\"true\" style=\"opacity:0.2\">↕</span>",
+    "- </span>",
+    "- </button>",
+    "- </th>",
+    "- <th scope=\"col\" aria-sort=\"none\">",
+    "- <button type=\"button\" class=\"sort-control\" style=\"all:unset;cursor:pointer;display:inline-flex\">",
+    "- <span class=\"sort-content\" style=\"display:flex;align-items:center;gap:0.25em\">Career<span class=\"sort-indicator\" aria-hidden=\"true\" style=\"opacity:0.2\">↕</span>",
+    "- </span>",
+    "- </button>",
+    "- </th>",
+    "- </tr>",
+    "- </thead>",
+    "+ <div class=\"empty\">",
+    "+ <h2>No inductees match these filters</h2>",
+    "+ <p>Try a different name or category, or widen the induction years.</p>",
+    "+ <p class=\"empty-actions\">",
+    "+ <a href=\"/hall-of-fame\">Clear all filters</a>",
+    "+ </p>"
+   ]
+  },
+  {
+   "path": "/search",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <form class=\"search-form\" role=\"search\" action=\"/search\">",
+    "+ <form class=\"search-form search-box-form\" role=\"search\" action=\"/search\">"
+   ]
+  },
+  {
+   "path": "/search?q=a",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <form class=\"search-form\" role=\"search\" action=\"/search\">",
+    "+ <form class=\"search-form search-box-form\" role=\"search\" action=\"/search\">"
+   ]
+  },
+  {
+   "path": "/search?q=zzqxv&scope=aflw",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <form class=\"search-form\" role=\"search\" action=\"/search\">",
+    "+ <form class=\"search-form search-box-form\" role=\"search\" action=\"/search\">"
+   ]
+  },
+  {
+   "path": "/players",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <div class=\"table-wrap\">",
+    "+ <div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?page=2",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <div class=\"table-wrap\">",
+    "+ <div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?page=268",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <div class=\"table-wrap\">",
+    "+ <div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?name=smith",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <div class=\"table-wrap\">",
+    "+ <div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?games_min=300",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <div class=\"table-wrap\">",
+    "+ <div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?club=collingwood&season=2010",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <div class=\"table-wrap\">",
+    "+ <div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?games_min=300&games_max=100",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <div class=\"table-wrap\">",
+    "+ <div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?sort=brownlow_votes&dir=asc",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <div class=\"table-wrap\">",
+    "+ <div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/grid-solver",
+   "del": 19,
+   "add": 19,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1990\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2000\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2010\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"50\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"150\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"300\"/>",
+    "- <label style=\"max-width:16rem\">Rank answers by<select>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1990\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2000\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2010\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"50\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"150\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"300\"/>",
+    "+ <label class=\"grid-solver-field\" style=\"max-width:16rem\">Rank answers by<select>"
+   ]
+  },
+  {
+   "path": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0",
+   "del": 19,
+   "add": 19,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1990\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2000\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2010\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"50\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"150\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"300\"/>",
+    "- <label style=\"max-width:16rem\">Rank answers by<select>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1990\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2000\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2010\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"50\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"150\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"300\"/>",
+    "+ <label class=\"grid-solver-field\" style=\"max-width:16rem\">Rank answers by<select>"
+   ]
+  },
+  {
+   "path": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiZGVidXRlZF9iZXR3ZWVuIiwicGFyYW1zIjp7ImZyb20iOiIxIiwidG8iOiIxIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0",
+   "del": 20,
+   "add": 20,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1990\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2000\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2010\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>From season<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1\"/>",
+    "- <label>To season<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"150\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"300\"/>",
+    "- <label style=\"max-width:16rem\">Rank answers by<select>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1990\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2000\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2010\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">From season<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1\"/>",
+    "+ <label class=\"grid-solver-field\">To season<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"150\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"300\"/>",
+    "+ <label class=\"grid-solver-field\" style=\"max-width:16rem\">Rank answers by<select>"
+   ]
+  },
+  {
+   "path": "/grid-solver?g=eyJyb3dzIjpbeyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjUwIn19LHsiYnVpbGRlciI6ImNhcmVlcl9nYW1lc19taW4iLCJwYXJhbXMiOnsiZ2FtZXMiOiIxNTAifX0seyJidWlsZGVyIjoiY2FyZWVyX2dhbWVzX21pbiIsInBhcmFtcyI6eyJnYW1lcyI6IjMwMCJ9fV0sImNvbHMiOlt7ImJ1aWxkZXIiOiJwbGF5ZWRfaW5fZGVjYWRlIiwicGFyYW1zIjp7ImRlY2FkZSI6IjE5OTAifX0seyJidWlsZGVyIjoicGxheWVkX2luX2RlY2FkZSIsInBhcmFtcyI6eyJkZWNhZGUiOiIyMDAwIn19LHsiYnVpbGRlciI6InBsYXllZF9pbl9kZWNhZGUiLCJwYXJhbXMiOnsiZGVjYWRlIjoiMjAxMCJ9fV0sIm9yZGVyIjoiZ2FtZXNfYXNjIn0&cell=0-0&page=2",
+   "del": 19,
+   "add": 19,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1990\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2000\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2010\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"50\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"150\"/>",
+    "- <label>Category<select>",
+    "- <label>Question<select>",
+    "- <label>Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"300\"/>",
+    "- <label style=\"max-width:16rem\">Rank answers by<select>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"1990\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2000\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Decade start (e.g. 1990)<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"2010\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"50\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"150\"/>",
+    "+ <label class=\"grid-solver-field\">Category<select>",
+    "+ <label class=\"grid-solver-field\">Question<select>",
+    "+ <label class=\"grid-solver-field\">Games<input type=\"number\" step=\"1\" style=\"width:7rem\" value=\"300\"/>",
+    "+ <label class=\"grid-solver-field\" style=\"max-width:16rem\">Rank answers by<select>"
+   ]
+  },
+  {
+   "path": "/search?q=erin%20phillips&scope=aflw",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <form class=\"search-form\" role=\"search\" action=\"/search\">",
+    "+ <form class=\"search-form search-box-form\" role=\"search\" action=\"/search\">"
+   ]
+  },
+  {
+   "path": "/search?q=carlton&scope=aflw",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <form class=\"search-form\" role=\"search\" action=\"/search\">",
+    "+ <form class=\"search-form search-box-form\" role=\"search\" action=\"/search\">"
+   ]
+  },
+  {
+   "path": "/aflw",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 4,
+   "lines": [
+    "- <form class=\"search-form\" role=\"search\" action=\"/search\">",
+    "+ <form class=\"search-form search-box-form\" role=\"search\" action=\"/search\">"
+   ]
+  },
+  {
+   "path": "/aflw/seasons",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <span class=\"not-recorded\">No premiership awarded</span>",
+    "+ <span class=\"not-recorded\">Not yet decided</span>"
+   ]
+  },
+  {
+   "path": "/aflw/seasons?ordinal_min=9&ordinal_max=3",
+   "del": 1,
+   "add": 1,
+   "scriptDel": 0,
+   "scriptAdd": 2,
+   "lines": [
+    "- <span class=\"not-recorded\">No premiership awarded</span>",
+    "+ <span class=\"not-recorded\">Not yet decided</span>"
+   ]
+  }
+ ],
+ "missing": [],
+ "players": [
+  {
+   "path": "/players",
+   "delAll": [
+    "<div class=\"table-wrap\">"
+   ],
+   "addAll": [
+    "<script src=\"/_next/static/[hashed]\" async=\"\">",
+    "</script>",
+    "<div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?page=2",
+   "delAll": [
+    "<div class=\"table-wrap\">"
+   ],
+   "addAll": [
+    "<script src=\"/_next/static/[hashed]\" async=\"\">",
+    "</script>",
+    "<div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?page=268",
+   "delAll": [
+    "<div class=\"table-wrap\">"
+   ],
+   "addAll": [
+    "<script src=\"/_next/static/[hashed]\" async=\"\">",
+    "</script>",
+    "<div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?name=smith",
+   "delAll": [
+    "<div class=\"table-wrap\">"
+   ],
+   "addAll": [
+    "<script src=\"/_next/static/[hashed]\" async=\"\">",
+    "</script>",
+    "<div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?games_min=300",
+   "delAll": [
+    "<div class=\"table-wrap\">"
+   ],
+   "addAll": [
+    "<script src=\"/_next/static/[hashed]\" async=\"\">",
+    "</script>",
+    "<div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?club=collingwood&season=2010",
+   "delAll": [
+    "<div class=\"table-wrap\">"
+   ],
+   "addAll": [
+    "<script src=\"/_next/static/[hashed]\" async=\"\">",
+    "</script>",
+    "<div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?name=zzzzqx",
+   "delAll": [],
+   "addAll": [
+    "<script src=\"/_next/static/[hashed]\" async=\"\">",
+    "</script>"
+   ]
+  },
+  {
+   "path": "/players?games_min=500",
+   "delAll": [],
+   "addAll": [
+    "<script src=\"/_next/static/[hashed]\" async=\"\">",
+    "</script>"
+   ]
+  },
+  {
+   "path": "/players?games_min=300&games_max=100",
+   "delAll": [
+    "<div class=\"table-wrap\">"
+   ],
+   "addAll": [
+    "<script src=\"/_next/static/[hashed]\" async=\"\">",
+    "</script>",
+    "<div class=\"table-wrap players-pin\">"
+   ]
+  },
+  {
+   "path": "/players?sort=brownlow_votes&dir=asc",
+   "delAll": [
+    "<div class=\"table-wrap\">"
+   ],
+   "addAll": [
+    "<script src=\"/_next/static/[hashed]\" async=\"\">",
+    "</script>",
+    "<div class=\"table-wrap players-pin\">"
+   ]
+  }
+ ],
+ "summary": {
+  "routes": 206,
+  "equal": 28,
+  "scriptOnly": 155,
+  "body": 23,
+  "missing": 0,
+  "scriptOnlyHistogram": {
+   "-0/+2": 115,
+   "-0/+4": 40
+  }
+ }
+}

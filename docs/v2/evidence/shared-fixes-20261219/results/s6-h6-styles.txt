@@ -1,0 +1,123 @@
+EQUAL     seasons-index           360 light status 200/200 tables 1
+EQUAL     seasons-index           360 dark  status 200/200 tables 1
+EQUAL     seasons-index           390 light status 200/200 tables 1
+EQUAL     seasons-index           390 dark  status 200/200 tables 1
+EQUAL     seasons-index           834 light status 200/200 tables 1
+EQUAL     seasons-index           834 dark  status 200/200 tables 1
+EQUAL     seasons-index          1440 light status 200/200 tables 1
+EQUAL     seasons-index          1440 dark  status 200/200 tables 1
+EQUAL     season-1964             360 light status 200/200 tables 42
+EQUAL     season-1964             360 dark  status 200/200 tables 42
+EQUAL     season-1964             390 light status 200/200 tables 42
+EQUAL     season-1964             390 dark  status 200/200 tables 42
+EQUAL     season-1964             834 light status 200/200 tables 42
+EQUAL     season-1964             834 dark  status 200/200 tables 42
+EQUAL     season-1964            1440 light status 200/200 tables 42
+EQUAL     season-1964            1440 dark  status 200/200 tables 42
+EQUAL     club-fitzroy            360 light status 200/200 tables 14
+EQUAL     club-fitzroy            360 dark  status 200/200 tables 14
+EQUAL     club-fitzroy            390 light status 200/200 tables 14
+EQUAL     club-fitzroy            390 dark  status 200/200 tables 14
+EQUAL     club-fitzroy            834 light status 200/200 tables 14
+EQUAL     club-fitzroy            834 dark  status 200/200 tables 14
+EQUAL     club-fitzroy           1440 light status 200/200 tables 14
+EQUAL     club-fitzroy           1440 dark  status 200/200 tables 14
+EQUAL     venues                  360 light status 200/200 tables 1
+EQUAL     venues                  360 dark  status 200/200 tables 1
+EQUAL     venues                  390 light status 200/200 tables 1
+EQUAL     venues                  390 dark  status 200/200 tables 1
+EQUAL     venues                  834 light status 200/200 tables 1
+EQUAL     venues                  834 dark  status 200/200 tables 1
+EQUAL     venues                 1440 light status 200/200 tables 1
+EQUAL     venues                 1440 dark  status 200/200 tables 1
+EQUAL     coaches                 360 light status 200/200 tables 1
+EQUAL     coaches                 360 dark  status 200/200 tables 1
+EQUAL     coaches                 390 light status 200/200 tables 1
+EQUAL     coaches                 390 dark  status 200/200 tables 1
+EQUAL     coaches                 834 light status 200/200 tables 1
+EQUAL     coaches                 834 dark  status 200/200 tables 1
+EQUAL     coaches                1440 light status 200/200 tables 1
+EQUAL     coaches                1440 dark  status 200/200 tables 1
+EQUAL     records-most-goals      360 light status 200/200 tables 1
+EQUAL     records-most-goals      360 dark  status 200/200 tables 1
+EQUAL     records-most-goals      390 light status 200/200 tables 1
+EQUAL     records-most-goals      390 dark  status 200/200 tables 1
+EQUAL     records-most-goals      834 light status 200/200 tables 1
+EQUAL     records-most-goals      834 dark  status 200/200 tables 1
+EQUAL     records-most-goals     1440 light status 200/200 tables 1
+EQUAL     records-most-goals     1440 dark  status 200/200 tables 1
+EQUAL     brownlow-2003           360 light status 200/200 tables 1
+EQUAL     brownlow-2003           360 dark  status 200/200 tables 1
+EQUAL     brownlow-2003           390 light status 200/200 tables 1
+EQUAL     brownlow-2003           390 dark  status 200/200 tables 1
+EQUAL     brownlow-2003           834 light status 200/200 tables 1
+EQUAL     brownlow-2003           834 dark  status 200/200 tables 1
+EQUAL     brownlow-2003          1440 light status 200/200 tables 1
+EQUAL     brownlow-2003          1440 dark  status 200/200 tables 1
+EQUAL     player-jack-dyer        360 light status 200/200 tables 8
+EQUAL     player-jack-dyer        360 dark  status 200/200 tables 8
+EQUAL     player-jack-dyer        390 light status 200/200 tables 8
+EQUAL     player-jack-dyer        390 dark  status 200/200 tables 8
+EQUAL     player-jack-dyer        834 light status 200/200 tables 8
+EQUAL     player-jack-dyer        834 dark  status 200/200 tables 8
+EQUAL     player-jack-dyer       1440 light status 200/200 tables 8
+EQUAL     player-jack-dyer       1440 dark  status 200/200 tables 8
+EQUAL     match-16726             360 light status 200/200 tables 3
+EQUAL     match-16726             360 dark  status 200/200 tables 3
+EQUAL     match-16726             390 light status 200/200 tables 3
+EQUAL     match-16726             390 dark  status 200/200 tables 3
+EQUAL     match-16726             834 light status 200/200 tables 3
+EQUAL     match-16726             834 dark  status 200/200 tables 3
+EQUAL     match-16726            1440 light status 200/200 tables 3
+EQUAL     match-16726            1440 dark  status 200/200 tables 3
+EQUAL     draft-1986              360 light status 200/200 tables 1
+EQUAL     draft-1986              360 dark  status 200/200 tables 1
+EQUAL     draft-1986              390 light status 200/200 tables 1
+EQUAL     draft-1986              390 dark  status 200/200 tables 1
+EQUAL     draft-1986              834 light status 200/200 tables 1
+EQUAL     draft-1986              834 dark  status 200/200 tables 1
+EQUAL     draft-1986             1440 light status 200/200 tables 1
+EQUAL     draft-1986             1440 dark  status 200/200 tables 1
+EQUAL     hall-of-fame            360 light status 200/200 tables 2
+EQUAL     hall-of-fame            360 dark  status 200/200 tables 2
+EQUAL     hall-of-fame            390 light status 200/200 tables 2
+EQUAL     hall-of-fame            390 dark  status 200/200 tables 2
+EQUAL     hall-of-fame            834 light status 200/200 tables 2
+EQUAL     hall-of-fame            834 dark  status 200/200 tables 2
+EQUAL     hall-of-fame           1440 light status 200/200 tables 2
+EQUAL     hall-of-fame           1440 dark  status 200/200 tables 2
+EQUAL     aflw-clubs              360 light status 200/200 tables 1
+EQUAL     aflw-clubs              360 dark  status 200/200 tables 1
+EQUAL     aflw-clubs              390 light status 200/200 tables 1
+EQUAL     aflw-clubs              390 dark  status 200/200 tables 1
+EQUAL     aflw-clubs              834 light status 200/200 tables 1
+EQUAL     aflw-clubs              834 dark  status 200/200 tables 1
+EQUAL     aflw-clubs             1440 light status 200/200 tables 1
+EQUAL     aflw-clubs             1440 dark  status 200/200 tables 1
+EQUAL     compare-modern          360 light status 200/200 tables 3
+EQUAL     compare-modern          360 dark  status 200/200 tables 3
+EQUAL     compare-modern          390 light status 200/200 tables 3
+EQUAL     compare-modern          390 dark  status 200/200 tables 3
+EQUAL     compare-modern          834 light status 200/200 tables 3
+EQUAL     compare-modern          834 dark  status 200/200 tables 3
+EQUAL     compare-modern         1440 light status 200/200 tables 3
+EQUAL     compare-modern         1440 dark  status 200/200 tables 3
+EQUAL     match-search-filtered   360 light status 200/200 tables 1
+EQUAL     match-search-filtered   360 dark  status 200/200 tables 1
+EQUAL     match-search-filtered   390 light status 200/200 tables 1
+EQUAL     match-search-filtered   390 dark  status 200/200 tables 1
+EQUAL     match-search-filtered   834 light status 200/200 tables 1
+EQUAL     match-search-filtered   834 dark  status 200/200 tables 1
+EQUAL     match-search-filtered  1440 light status 200/200 tables 1
+EQUAL     match-search-filtered  1440 dark  status 200/200 tables 1
+DIFFERENT players-CONTROL         360 light status 200/200 tables 1 diffs 38: table0.wrapClass "table-wrap"->"table-wrap players-pin"; table0.table.rect [16,317,821.4,1992.4]->[16,317,773.4,1992.4]; table0.table.width "821.391px"->"773.391px"; table0.table.borderCollapse "collapse"->"separate"
+DIFFERENT players-CONTROL         360 dark  status 200/200 tables 1 diffs 38: table0.wrapClass "table-wrap"->"table-wrap players-pin"; table0.table.rect [16,317,821.4,1992.4]->[16,317,773.4,1992.4]; table0.table.width "821.391px"->"773.391px"; table0.table.borderCollapse "collapse"->"separate"
+DIFFERENT players-CONTROL         390 light status 200/200 tables 1 diffs 38: table0.wrapClass "table-wrap"->"table-wrap players-pin"; table0.table.rect [16,317,821.4,1992.4]->[16,317,773.4,1992.4]; table0.table.width "821.391px"->"773.391px"; table0.table.borderCollapse "collapse"->"separate"
+DIFFERENT players-CONTROL         390 dark  status 200/200 tables 1 diffs 38: table0.wrapClass "table-wrap"->"table-wrap players-pin"; table0.table.rect [16,317,821.4,1992.4]->[16,317,773.4,1992.4]; table0.table.width "821.391px"->"773.391px"; table0.table.borderCollapse "collapse"->"separate"
+DIFFERENT players-CONTROL         834 light status 200/200 tables 1 diffs 41: table0.wrapClass "table-wrap"->"table-wrap players-pin"; table0.table.rect [288,319.6,850.3,2277]->[288,319.6,802.3,2296.6]; table0.table.width "850.266px"->"802.266px"; table0.table.height "2277.03px"->"2296.62px"
+DIFFERENT players-CONTROL         834 dark  status 200/200 tables 1 diffs 41: table0.wrapClass "table-wrap"->"table-wrap players-pin"; table0.table.rect [288,319.6,850.3,2277]->[288,319.6,802.3,2296.6]; table0.table.width "850.266px"->"802.266px"; table0.table.height "2277.03px"->"2296.62px"
+DIFFERENT players-CONTROL        1440 light status 200/200 tables 1 diffs 1: table0.wrapClass "table-wrap"->"table-wrap players-pin"
+DIFFERENT players-CONTROL        1440 dark  status 200/200 tables 1 diffs 1: table0.wrapClass "table-wrap"->"table-wrap players-pin"
+
+s5a-styles: 112/112 unaffected (route, width, scheme) combinations equal; differing: none
+positive control /players: 360/light: 38 diffs | 360/dark: 38 diffs | 390/light: 38 diffs | 390/dark: 38 diffs | 834/light: 41 diffs | 834/dark: 41 diffs | 1440/light: 1 diffs | 1440/dark: 1 diffs

@@ -1,0 +1,76 @@
+// deploy | H6 final head host validation summary results
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+
+S6 / H6: FINAL-HEAD HOST VALIDATION, shared-fixes run, branch claude/shared-fixes-20261219 at ba5e4aec68f18c1d20c12f634fd1006475f36149
+(product code identical to d3220d80). Worker H6 (Sonnet). DEV host loopback builds only. Host clock UTC: builds 13:33-13:49, checks to 14:20 on 2026-12-19.
+No production, no :3100, no DEV deploy, no DB write, no fault injection, no /search?q= or /api/search/*, no admin 21 change.
+
+1. BUILDS (build.sh, AFLDB_BUILD_WORKERS=4, one at a time, stamp 20261219T133334Z)
+   cand (Classic, database selection)  /mnt/ssd/afldb-shared-fixes-cand-20261219T133334Z   BUILD_ID aCRE4O0whNsMFvFxP2Sas   293 s  typecheck rc 0   site-design.build.json {classic, source db}
+   sd   (AFLDB_SITE_DESIGN=stats-desk) /mnt/ssd/afldb-shared-fixes-sd-20261219T133334Z     BUILD_ID A-G2P2dDX3onQcets8iTb   346 s  site-design.build.json {stats-desk, source env}
+   Readiness (ready phase): block identical to base (yes, both); all-true object present in 2 built server files each, 0 files with any false entry.
+   src/lib/site-design-names.ts differs from base by ONE comment line (issues/open -> issues/closed), as H2 recorded.
+   Unchanged: base (sK-ffgRthi1u2fZbnxEqM), fr (Qcu5Mvt2VsQ-o1FofbGfY, stamp 20261219T112037Z), ca (not rebuilt, orchestrator decision on review 16).
+   Removed in pre-flight: the old cand (KHatnsarqKSvrRSxT-x7V) and sd (8-v1uJ3Aw8ZbJyr5p0y4J) workspaces of stamp 20261219T112037Z.
+   Raw: s6-h6-build-cand.txt, s6-h6-build-sd.txt, s6-h6-coldslug.txt.
+
+2. site-design-check --workers 4 (four-worker server on 3890, one at a time; both slugs cold, see s6-h6-coldslug.txt)
+   cand --expect classic     --player bert-mccomb-1243  : 7 paths PASS, workers 1,2,3,4 on every path, SITE DESIGN CHECK PASS classic     (s6-h6-sdcheck-cand.txt)
+   sd   --expect stats-desk  --player ollie-lord-10128  : 7 paths PASS, workers 1,2,3,4 on every path, SITE DESIGN CHECK PASS stats-desk  (s6-h6-sdcheck-sd.txt)
+   DB connection slots free before each server start: 89 to 90 (floor 20).
+
+3. CLASSIC /players PIN PROBE (probe-h6-pin.cjs, cand 3890, Chromium): VERDICT 0 fails, 0 warnings, 0 aborted search requests (s6-h6-pin.txt / .json)
+   14 combinations (360, 390, 430, 834, 1023 pinned; 1024 control; 1440; light and dark), 422 keyboard steps (every step measured after 2 animation frames + 100 ms,
+   re-read 400 ms later: 0 steps drifted), 60 pointer clicks.
+   - Pinned widths: no non-pin-column link ever under the pin (0 underPin steps); smallest left-edge-minus-pin-right 3.6 px (the reveal keeps a 4 px gap; sub-pixel
+     snapping), smallest ring clearance -0.4 px (tolerance 0.5). 324 sort-link steps all showed outline solid >= 2 px (2px solid, offset 2px, --focus).
+   - S3 (Games to Span at max scroll), the F-501 case: 360 445/289->231, 390 415/289->231, 430 375->231 (light and dark), 834 272->233: Span lands 4 to 4.5 px right of the pin.
+     (360 and 390 dark showed before-scroll 289: Games' own reveal fired after the probe's scripted max scroll in the same frame; the Span result is unaffected.) 1023: 83->83, 154.5 px clear.
+   - S2 (Shift+Tab chain from the right edge) and the keyboard-after-pointer chain (click, wait 1.3 s, six Shift+Tab): all clear of the pin at every pinned width.
+   - D-001 control, 1024 (no pin): scrollLeft changes only to un-clip a link (Tab forward: Prem 0->31, Brownlow 31->130; Shift+Tab: stays 130 until Player, then 0); no link left clipped.
+     1440 (no overflow): scrollLeft 0 on every step.
+   - Pointer (navigation prevented by a capture handler; scrollLeft read at 2 frames + 100 ms, +600 ms, +1.3 s): 60 clicks (sort link at max scroll, sort link half clipped at the
+     right edge, sort link partly under the pin, body player link, repeat) => 0 scrollLeft changes. 2 body-link clicks SKIPPED at 1024 (the visible part of the link at max scroll was not
+     hit-testable as the link); the sort-link clicks cover that width.
+   - Expanded <details> (S5): Games -> Span repeats the result with the closed details opened (2 details open).
+   Frames: 126 PNG, reports/ui-evidence/2026-12-19-shared-fixes/h6/cand/frames/ ; hashes in s6-h6-png-sha256.txt (138 lines with sd).
+
+4. STATS DESK (sd) SHARED-HOOK PROBE (probe-h6-sd.cjs, sd 3890, 390 and 1440, light and dark): VERDICT 0 fails, 0 warnings (s6-h6-sd-focus.txt / .json)
+   (a) bottom tab bar: 390 light and dark, /clubs/fitzroy, target "Mick Conlan": precondition covered by the bar (bottom 824.8 vs bar top 788), after Tab focused, :focus-visible, bottom 783.8,
+       clearance 4.2 px above the bar, hit-test is the link, window scrollY 14685 -> 14726. 1440: the bar is hidden (display none): not applicable, as expected.
+   (b) clipped link in a .ds-table-scroll region: 390: /players header link "Span" (left-pinRight -257.4 before, +10.6 after, scrollLeft 625 -> 357) and /clubs/fitzroy body link "Richmond"
+       (-233 before, +10 after); 1440 /clubs/fitzroy "Carlton" (-30 before, +4 after). 1440 /players does not overflow (n/a).
+   (c) sort-link ring: /players header link by Tab, computed outline solid 2 px, offset 2 px, in all four combinations (F-601: 2 px accepted); the /clubs table links show 3 px.
+   Frames: 12 PNG under .../h6/sd/frames/. A first sd run (host out/h6/sd-run1-superseded) used a DOM-order target choice that picked a scroll region and a non-adjacent element; the probe was
+   changed to choose pairs from the real Tab order. The final probe is the only one reported.
+
+5. CLASSIC HTML EQUALITY (s5a-run.sh html cand; base 3891 vs cand 3892 single-process servers; group all-nolog, 206 routes; footer mask M1 only)
+   Kit classification (s6-h6-equal.txt): EQUAL 28, DIFF-approved-partly 30, DIFF-UNAPPROVED 148 (as in S5a: the kit has no mask for added chunk script tags). 178 routes differ, stylesheet links 0 differ,
+   layout chunks differ 42, wrong /search state 0, footer mask exactly once per side on all 174 HTTP-200 routes.
+   Uncapped residual (tools/s6-h6-residual.cjs, s6-h6-residual.txt): EQUAL 28; SCRIPT-ONLY 155 (chunk script-line delta +2 on 115 routes, +4 on 40 routes, never a removal); BODY 23.
+   BODY routes: all 22 on APPROVED-DIFFS rows (/players x8, / /search /search?q=a /search?q=zzqxv&scope=aflw /search?q=erin... /search?q=carlton... /aflw (searchbox x7),
+   grid-solver x4, /aflw/seasons x2, /hall-of-fame?q=zzzzqx x1) PLUS /coaches/josh-carr-243, the streaming-order noise route already recorded in the S5a base-vs-base run.
+   /players CLASSIFICATION (review 16 item 4): the exact differences on /players (and its 7 variants with rows) are
+       - <div class="table-wrap">  ->  <div class="table-wrap players-pin">           (approved row 396)
+       + one `<script src="/_next/static/[hashed]" async="">` ... `</script>` pair     (the same single added async chunk script that the other +2 routes carry, F-301 class)
+     The island adds NO element of its own: /players?name=zzzzqx and /players?games_min=500 (no rows, no island mounted) carry the same single added script pair and nothing else.
+     The /players result is the same shape as S5a (one div line changed, one script pair added). No new APPROVED-DIFFS row is needed for the island; no mask was added by H6.
+   Computed styles (s5a-run.sh styles, s6-h6-styles.txt): 112 of 112 unaffected (route, width, scheme) combinations equal; /players positive control differs on 8/8 (38/38/38/38/41/41/1/1 diffs).
+
+6. LINUX TESTS (DB-free: workspace .env moved aside, AFLDB_TEST_DATABASE_URL unset, .env restored)
+   tests/site-design.test.ts on cand at the final head: 1 file passed, 488 tests passed, 0 failed (6.46 s). Closes closure finding C-009.   (s6-h6-vitest-site-design.txt)
+   lint:gate cand: rc 0, "338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43", PASSED.                                   (s6-h6-lint-gate.txt)
+
+7. TELEMETRY AND ADMIN 21
+   nl_search_log total 2294 -> 2294 (max id 8115 -> 8115); app_health_events 73 -> 73; rows since 13:30Z: 0 in both. Admin 21: disabled since 2026-12-19T01:22:02Z, 0 active sessions,
+   --expect after-deactivation PASS before and after. No delta. Nothing deleted. (s6-h6-telemetry-*.json, s6-h6-admin21-*.json)
+
+8. CLEANUP: see s6-h6-cleanup.txt. 0 listeners and 0 connections on 3890-3899, no run process, no chromium, no build lock. The only node process of user arm is the shared DEV service
+   (pid 1442780, older than this task), untouched.
+
+9. FINDINGS (none MED or above)
+   H6-1 INFO  host out/h6/sd-run1-superseded and the S5a-era host outputs are superseded scratch; not repo files.
+   H6-2 INFO  The Classic /players frame at 390 shows a fixed bottom tab bar (HOME PLAYERS CLUBS SEASONS MORE). The F-501 island has pastFixedBars false, so a body link landing under that bar
+              was NOT measured by H6 (the probe checked pin clearance, rings and scroll stability, not the bottom bar). Pre-existing behaviour, outside F-501; recorded for the orchestrator, no work implied.
+   H6-3 INFO  2 of 60 pointer clicks skipped at 1024 (see 3). Sort-link clicks at 1024 passed.
+   H6-4 INFO  Chromium only (WebKit/Firefox not installed), as declared for the run.

@@ -18,7 +18,8 @@ K=/mnt/ssd/afldb-shared-fixes-kit-20261219T103938Z
 O="$K/out/s5a"; mkdir -p "$O"
 STAMP="$(cat "$O/stamp.txt")"
 PH="${1:?phase}"; shift || true
-ws() { case "$1" in base) echo /mnt/ssd/afldb-shared-fixes-base-20261219T103938Z ;; cand|fr|sd|ca) echo "/mnt/ssd/afldb-shared-fixes-$1-$STAMP" ;; *) echo "REFUSE label $1" >&2; exit 4 ;; esac; }
+# H6 (20 Dec 2026): a per-label stamp file out/s5a/stamp-<label>.txt overrides stamp.txt (cand and sd were rebuilt at the final head under a new stamp; fr and ca keep the S5a stamp).
+ws() { case "$1" in base) echo /mnt/ssd/afldb-shared-fixes-base-20261219T103938Z ;; cand|fr|sd|ca) echo "/mnt/ssd/afldb-shared-fixes-$1-$([ -s "$O/stamp-$1.txt" ] && cat "$O/stamp-$1.txt" || echo "$STAMP")" ;; *) echo "REFUSE label $1" >&2; exit 4 ;; esac; }
 declare -A DES=( [cand]=classic [base]=classic [fr]=footy-record [sd]=stats-desk [ca]=club-archive )
 case "$PH" in
   ready)

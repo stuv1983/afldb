@@ -1,0 +1,35 @@
+Read-only cold-slug check, run on each build workspace BEFORE its site-design-check (after the build, before any server start), with the kit-side script coldslug.sh
+(scratch, host only). All times are the host clock, UTC.
+"cold" = no file named like the slug under .next, no prerender-manifest mention (1002 /players/ entries: the prebuilt set), and no .next/cache entry.
+The ".next/server/app files containing the slug" count is other prerendered pages that LINK to the player (e.g. a club or season page), not the player's own page.
+
+workspace /mnt/ssd/afldb-shared-fixes-cand-20261219T133334Z BUILD_ID aCRE4O0whNsMFvFxP2Sas
+generateStaticParams in players routes: src/app/players/[slug]/page.tsx
+prerender-manifest /players/ entries: 1002
+server/app/players entries: 2005
+== slug bert-mccomb-1243
+  files named like slug under .next: 0
+  prerender-manifest mentions: 0
+  .next/server/app files containing the slug: 8
+  .next/cache entries mentioning the slug: 0
+== slug ollie-lord-10128
+  files named like slug under .next: 0
+  prerender-manifest mentions: 0
+  .next/server/app files containing the slug: 76
+  .next/cache entries mentioning the slug: 0
+
+workspace /mnt/ssd/afldb-shared-fixes-sd-20261219T133334Z BUILD_ID A-G2P2dDX3onQcets8iTb
+prerender-manifest /players/ entries: 1002
+server/app/players entries: 2005
+== slug ollie-lord-10128
+  files named like slug under .next: 0
+  prerender-manifest mentions: 0
+  .next/server/app files containing the slug: 76
+  .next/cache entries mentioning the slug: 0
+== slug bert-mccomb-1243
+  files named like slug under .next: 0
+  prerender-manifest mentions: 0
+  .next/server/app files containing the slug: 8
+  .next/cache entries mentioning the slug: 0
+
+Result: bert-mccomb-1243 (cand) and ollie-lord-10128 (sd) were cold in their build; the brief's slugs were used unchanged (no alternative needed).
