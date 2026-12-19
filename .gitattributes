@@ -100,5 +100,6 @@ src/lib/fonts/site-design/*/*  -text
 src/lib/fonts/classic/*/*  -text
 
 # AFLDB-ISSUE-388 P1b self-hosted fonts evidence — six captured build logs whose exact bytes (CR progress output)
-# are pinned by issues/open/AFLDB-ISSUE-388-evidence/p1b/SHA256SUMS; `-text` keeps them, as for remediation-20261114.
-issues/open/AFLDB-ISSUE-388-evidence/p1b/results/fonts-be3591b2/builds/*-build-output-*.log  -text
+# are pinned by issues/closed/AFLDB-ISSUE-388-evidence/p1b/SHA256SUMS (moved from issues/open/ on closure, 19 Dec 2026);
+# `-text` keeps them, as for remediation-20261114. `issues/*/` covers the folder before and after closure.
+issues/*/AFLDB-ISSUE-388-evidence/p1b/results/fonts-be3591b2/builds/*-build-output-*.log  -text

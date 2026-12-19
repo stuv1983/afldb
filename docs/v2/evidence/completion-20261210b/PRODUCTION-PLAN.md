@@ -33,7 +33,7 @@ owner-run or owner-approved one by one (CLAUDE.md §9, §12).
 | O-10 | **ISSUE-332 G0b** signature (statement in the owner packet §4) | 332 | Before the opening |
 | O-11 | **ISSUE-350 execution approval** of the plan re-derived from the 19 Feb capture (digest, write set, revision, window) | 350, 332 | After Fri 19 Feb 2027 |
 | O-12 | **ISSUE-351 attended reboot** to the pending kernel (the 25 Nov window lapsed) | 351 | Its own window; not inside the release sitting |
-| O-13 | **ISSUE-388 production design switch** | 388 | Not in this plan: a later, separate release after P2–P6 and readiness, with production tracing on (D-388-9 (a)) |
+| O-13 | **ISSUE-388 production design switch** (19 Dec 2026: ISSUE-388 resolved; activation tracked in **ISSUE-405**) | 388 → 405 | Not in this plan: a later, separate release after P2–P6 and readiness, with production tracing on (D-388-9 (a)). Shipping READY-capable code is not activation: see section 6 |
 
 ## 3. Execution order
 
@@ -81,10 +81,36 @@ owner-run or owner-approved one by one (CLAUDE.md §9, §12).
 | 367, 376 | Release acceptance in P5/S9/browser |
 | 383 | Re-key step and club_bf reload on production with checks |
 | 384 | First-kick-goal reload on production; A-01 on production before round 2 |
-| 388 | Not by this plan (P1b exit, P2–P6, then a separate design-switch release) |
+| 388 | Resolved 19 Dec 2026 (P6 complete). Its activation work is ISSUE-405: not by this plan (DEV switch-and-restore, then a separate design-switch release); section 6 covers shipping its code with Classic |
 
 ## 5. Not covered here
 
 ISSUE-387 (owner-host monitor catch-up alarm) and ISSUE-392 (DEV release route, owner L0–L3 with sudo) were in progress in the
 main session during this run and are not re-planned here; neither changes the order above. DEV must not be deployed with
 `sync-dev.ps1` before the ISSUE-392 L0–L3 sitting.
+
+## 6. Addendum, 19 December 2026: ISSUE-388 code in the next release (Classic retained)
+
+`main` now carries ISSUE-388's final code `c0696402` (PR #78): Footy Record, Stats Desk and Club Archive are READY in
+`SITE_DESIGN_READINESS`. A release candidate re-pinned at or after `c0696402` (O-2 CAND6, or any later candidate) ships
+**READY-capable code**; that is **not** activation of a design. Production activation of a non-Classic design stays O-13,
+now tracked in ISSUE-405, with its own owner approval, release and window.
+
+Implications of including `c0696402` while retaining Classic:
+1. **Selectable, not live.** The three designs become selectable in the production admin (`/admin/settings`). The live design
+   is baked at build time from the stored selection; with production's `site.frontend_design` absent or "classic" the
+   release builds and serves Classic.
+2. **Acceptance rows for the sitting** (in addition to the existing CAND6 row of step 5): `site-design-check --expect classic`
+   PASS on every production worker; production's stored `site.frontend_design` read-only checked as absent or "classic"
+   before the build; `/admin/settings` showing no `[data-preview-insecure]` (already listed).
+3. **No save before activation.** Nobody saves a non-Classic design in production before ISSUE-405 is approved: the next
+   release build would bake it, and `promote` refuses a design change without `--accept-site-design <design>`
+   (`deploy/release.mjs`), so that release would stop (fail closed). Owner guidance for the release record.
+4. **Limits from that release on (ISSUE-388 RA-12, LOW):** a hand-set `AFLDB_SITE_DESIGN=<ready design>` build is no longer
+   refused as unready (only the change gate stops it); `adoptSiteDesign` has no change check (who may call `adopt` on
+   production is not traced). The ISSUE-405 entry carries both.
+5. **Preview.** Admin-only preview of a ready design becomes available in production (D-388-7, over HTTPS); it has not been
+   exercised on production. Each release build gets a new preview key (ISSUE-388 P1b-F6, closed). A production preview
+   check, if wanted, belongs to ISSUE-405, not to this release.
+6. **Tracing.** D-388-9 (a) (production tracing on) applies to the design-switch release only, not to a release that keeps
+   Classic.
