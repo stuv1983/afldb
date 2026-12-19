@@ -44,11 +44,29 @@ export function fixedBarDelta(
   bar: { top: number; bottom: number },
   viewportHeight: number,
 ): number {
+  // A panel taller than half the viewport (an open menu or tray) is not a bar; scrolling past it would only jump.
+  if (bar.bottom - bar.top > viewportHeight / 2) return 0;
   if (bar.top >= viewportHeight / 2) return box.bottom > bar.top - PINNED_FOCUS_GAP ? box.bottom - bar.top + PINNED_FOCUS_GAP : 0;
   return box.top < bar.bottom + PINNED_FOCUS_GAP ? box.top - bar.bottom - PINNED_FOCUS_GAP : 0;
 }
 
 const isSticky = (el: Element) => getComputedStyle(el).position === 'sticky';
+
+/** A pointer press this recent (ms) means the focus came from the pointer, even where `:focus-visible` matches (text fields). */
+export const POINTER_FOCUS_WINDOW_MS = 1000;
+
+/**
+ * Keyboard focus only: never after a recent pointer press (a text field matches `:focus-visible` on a tap), and where
+ * the engine has no `:focus-visible` the pointer test alone decides.
+ */
+export function isKeyboardFocus(target: Element, msSincePointer: number): boolean {
+  if (msSincePointer < POINTER_FOCUS_WINDOW_MS) return false;
+  try {
+    return target.matches(':focus-visible');
+  } catch {
+    return true;
+  }
+}
 
 /** Scrolls the focused element's table region so the element is not under a pinned cell of its row, nor past the edge. */
 export function revealPinnedFocus(target: Element): void {
@@ -85,17 +103,22 @@ export function revealPastFixedBars(target: Element): void {
  * F-002, WCAG 2.2 2.4.11). Browsers scroll a focused control into the scrollport but ignore sticky cells and fixed bars,
  * and leave a partly visible control where it is, so Tab could stop on a link hidden behind the pinned name column or
  * under Stats Desk's bottom tab bar. After the browser's own focus scroll (next animation frame), the table region and
- * then the page are scrolled just enough to clear them. Keyboard focus only
- * (`:focus-visible`): a pointer press is never moved under the pointer. Rendered once, inside the design root only
+ * then the page are scrolled just enough to clear them. Keyboard focus only (`isKeyboardFocus`): nothing moves
+ * within a second of a pointer press, so a tap or click is never moved under the pointer. Rendered once, inside the design root only
  * (SiteFrame), so it never runs on Classic or staff pages. Its code is still part of the root layout's client script
  * (SiteFrame is imported there), as the design headers are (declared difference DECL-01). Renders nothing.
  */
 export function PinnedFocusReveal() {
   useEffect(() => {
     let frame = 0;
+    let lastPointer = Number.NEGATIVE_INFINITY;
+    const onPointerDown = () => {
+      lastPointer = performance.now();
+    };
     const onFocusIn = (event: FocusEvent) => {
       const target = event.target;
-      if (!(target instanceof Element) || !target.closest('.ds-root') || !target.matches(':focus-visible')) return;
+      if (!(target instanceof Element) || !target.closest('.ds-root')) return;
+      if (!isKeyboardFocus(target, performance.now() - lastPointer)) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (document.activeElement !== target) return;
@@ -103,9 +126,11 @@ export function PinnedFocusReveal() {
         revealPastFixedBars(target);
       });
     };
+    document.addEventListener('pointerdown', onPointerDown, true);
     document.addEventListener('focusin', onFocusIn);
     return () => {
       cancelAnimationFrame(frame);
+      document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('focusin', onFocusIn);
     };
   }, []);

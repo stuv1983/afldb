@@ -3744,10 +3744,13 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
 import {
   PINNED_FOCUS_GAP,
   PINNED_FOCUS_REGION,
+  POINTER_FOCUS_WINDOW_MS,
   PinnedFocusReveal,
   fixedBarDelta,
+  isKeyboardFocus,
   pinnedBandEnd,
   pinnedFocusDelta,
+  revealPastFixedBars,
   revealPinnedFocus,
 } from '@/components/site-design/primitives/PinnedFocusReveal';
 
@@ -3781,6 +3784,53 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(fixedBarDelta({ top: 600, bottom: 630 }, { top: 744, bottom: 800 }, vh)).toBe(0);
     expect(fixedBarDelta({ top: 20, bottom: 50 }, { top: 0, bottom: 60 }, vh)).toBe(20 - 60 - G);
     expect(fixedBarDelta({ top: 100, bottom: 130 }, { top: 0, bottom: 60 }, vh)).toBe(0);
+    // an open panel taller than half the viewport (Stats Desk More) is not a bar: no jump (code review F-001)
+    expect(fixedBarDelta({ top: 300, bottom: 330 }, { top: 0, bottom: 744 }, vh)).toBe(0);
+  });
+
+  it('isKeyboardFocus: never within the pointer window; otherwise :focus-visible decides; an engine without it falls back to true', () => {
+    const el = (matches: boolean | 'throw') => ({
+      matches: () => { if (matches === 'throw') throw new SyntaxError('unknown pseudo-class'); return matches; },
+    }) as never;
+    expect(isKeyboardFocus(el(true), 10)).toBe(false);
+    expect(isKeyboardFocus(el(true), POINTER_FOCUS_WINDOW_MS - 1)).toBe(false);
+    expect(isKeyboardFocus(el(true), POINTER_FOCUS_WINDOW_MS)).toBe(true);
+    expect(isKeyboardFocus(el(false), Number.POSITIVE_INFINITY)).toBe(false);
+    expect(isKeyboardFocus(el('throw'), Number.POSITIVE_INFINITY)).toBe(true);
+    expect(isKeyboardFocus(el('throw'), 5)).toBe(false);
+  });
+
+  it('revealPastFixedBars scrolls past a covering fixed bar only: not when the hit is inside the target or the bar holds it', () => {
+    type Node = { fixed?: boolean; parentElement: Node | null; inside?: Node[]; box?: { top: number; bottom: number } };
+    const g = globalThis as Record<string, unknown>;
+    const saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle };
+    const scrolls: number[] = [];
+    let hit: Node | null = null;
+    g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => scrolls.push(y) };
+    g.document = { elementFromPoint: () => hit };
+    g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : 'static' })) as never;
+    const contains = (n: Node) => (other: Node) => other === n || (n.inside ?? []).includes(other);
+    try {
+      const bar: Node = { fixed: true, parentElement: null, box: { top: 744, bottom: 800 } };
+      const barLink: Node = { parentElement: bar };
+      const target = { getBoundingClientRect: () => ({ left: 100, right: 200, top: 740, bottom: 770 }), contains: (o: unknown) => o === target };
+      Object.assign(bar, { getBoundingClientRect: () => bar.box, contains: contains(bar) });
+      hit = barLink;
+      revealPastFixedBars(target as never);
+      expect(scrolls).toEqual([770 - 744 + G]);
+      hit = target as never;
+      revealPastFixedBars(target as never);
+      bar.inside = [target as never];
+      hit = barLink;
+      revealPastFixedBars(target as never);
+      hit = null;
+      revealPastFixedBars(target as never);
+      expect(scrolls).toHaveLength(1);
+    } finally {
+      g.window = saved.window;
+      g.document = saved.document;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
   });
 
   it('a box wider than the room keeps its start in view, and is never scrolled backwards for the right edge', () => {
@@ -3851,6 +3901,7 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
     );
     expect(source).toContain(":focus-visible");
+    expect(source).toContain("addEventListener('pointerdown', onPointerDown, true)");
     expect(source).toContain('requestAnimationFrame');
     expect(source).toMatch(/revealPinnedFocus\(target\);\s*revealPastFixedBars\(target\);/);
     expect(source).toContain("closest('.ds-root')");

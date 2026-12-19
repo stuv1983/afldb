@@ -82,7 +82,7 @@ function assertReady(
   if (!allowUnready) {
     throw new SiteDesignResolutionError(
       `Site design "${design}" (${where}) is not ready to publish. A design becomes ready only through its reviewed `
-        + 'P6 flip of SITE_DESIGN_READINESS in src/lib/site-settings.ts.',
+        + 'P6 readiness commit of SITE_DESIGN_READINESS in src/lib/site-design-names.ts.',
     );
   }
   return true;
