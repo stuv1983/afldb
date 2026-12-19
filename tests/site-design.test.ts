@@ -3660,8 +3660,9 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
       expect(bg.match(/no-repeat scroll/g)).toHaveLength(2);
       expect(bg).toMatch(/var\(--bg(?:-raised)?\)$/);
       const paper = /(var\(--bg(?:-raised)?\))$/.exec(bg)?.[1] as string;
-      if (design === 'stats-desk') {
-        // C1 (owner 18 Dec 2026): a cover wider than its shade, or one that fades, hides the shade while a few pixels are hidden
+      {
+        // C1 (Stats Desk, owner 18 Dec 2026) and RA-01 (Footy Record, Club Archive, owner 19 Dec 2026): a cover wider than its
+        // shade, or one that fades, hides the shade while a few pixels are hidden
         const layers: string[] = [];
         let depth = 0;
         let start = 0;
@@ -3677,8 +3678,6 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
         for (const cover of covers) expect(cover, 'a cover is solid: no transparent stop').not.toMatch(/transparent|rgba\(/);
         expect(shades.map((s) => /\/ (\S+) 100% no-repeat scroll$/.exec(s)?.[1])).toEqual(['0.5rem', '0.5rem']);
         expect(shades.map((s) => / (left|right) 1px top 0 \//.exec(s)?.[1])).toEqual(['left', 'right']);
-      } else {
-        expect(bg.split(`${paper} 40%`).length - 1, 'the covers take the paper colour').toBe(2);
       }
     }
   });
