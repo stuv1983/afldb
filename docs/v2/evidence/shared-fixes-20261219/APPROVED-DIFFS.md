@@ -19,7 +19,7 @@ base-vs-candidate. **Any difference not listed here is a finding, never a new ma
 | Route(s) | Approved difference | Issue |
 |---|---|---|
 | `/players` | wrapper class `table-wrap players-pin`; at <=1023 px the first column pinned (sticky, 9rem, opaque, edge cue) | 396 |
-| `/`, `/search` (no `q`), `/aflw` | search form stacked at 381-430 px; placeholder cycle limited to strings that fit (after hydration only; server HTML equal); reduced-motion static placeholder (after hydration only) | 396, 403-5 |
+| `/`, `/search` (no `q`), `/aflw` | server HTML: the SearchBox form's class becomes `search-form search-box-form` (V-03 b); search form stacked at 381-430 px; Chromium's hidden clear-button reserve removed while the placeholder shows (V-01, Classic only); `text-overflow: ellipsis` on the SearchBox field; placeholder cycle limited to strings that fit (after hydration only); reduced-motion static placeholder (after hydration only) | 396, 403-5 |
 | `/hall-of-fame?q=<no match>` | empty-state message + "Clear all filters" link instead of two heading-only tables (the unfiltered page must be EQUAL) | 403-1 |
 | `/grid-solver` (and its form when rendered) | `class="grid-solver-field"` on every label; label stacked above its control with a gap | 403-2 |
 | `/aflw/seasons` | premier cell of an in-progress season without a premier reads "Not yet decided" | 403-4 |
@@ -38,4 +38,8 @@ than `/players` at 360/390/834/1440.
 Approved design differences: footer sentence (395); compare tray absent on `/aflw` and `/aflw/*` with the main column widened at
 >=1024 px (Stats Desk, 403-3); Hall of Fame empty state (403-1); Grid Solver label gap (403-2); "Not yet decided" (403-4);
 AFLW match labels for missing names (400, fixture only); placeholder fit filter (generic; no change where all strings fit);
-error/not-found theme and AFLW link (399/401). Design search forms at 381-430 px must be UNCHANGED.
+error/not-found theme and AFLW link (399/401); the SearchBox form class `search-box-form` and `text-overflow: ellipsis` on the
+SearchBox field (V-03; visible only where text overflows). Design search forms at 381-430 px must be otherwise UNCHANGED (not
+stacked, same boxes). The admin and beta `.search-form`s are unchanged everywhere.
+
+Amended 19 Dec 2026 after the focused diff review (return 08, V-01, V-03), before S5.

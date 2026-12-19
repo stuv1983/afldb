@@ -1078,8 +1078,15 @@ label {
   min-width: 0;
   font-size: 1rem;
   padding: 0.65rem 0.8rem;
-  /* A placeholder that cannot fit even on its own (SearchBox always keeps its first string) ends in an ellipsis, not a clip. */
-  text-overflow: ellipsis;
+}
+/* ISSUE-396: in SearchBox's own field a placeholder that cannot fit even on its own (SearchBox always keeps its first string)
+   ends in an ellipsis, not a clip. Not on the admin or beta `.search-form`s. */
+.search-box-form input { text-overflow: ellipsis; }
+/* ISSUE-396: Chromium keeps the hidden clear button of an empty `type="search"` field in layout (16px less room for the
+   placeholder; measured in the designs, ISSUE-388 F-M7-01), which SearchBox's fit check cannot see. Classic only, out of layout
+   only while the placeholder shows; a rule of its own (an unknown pseudo-element drops a whole selector list). */
+.search-form.search-box-form:not(.ds-root .search-form) input[type="search"]:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
 }
 
 /* Pagination --------------------------------------------------------- */

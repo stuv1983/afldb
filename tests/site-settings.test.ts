@@ -592,6 +592,10 @@ describe('SearchBox placeholder fit (ISSUE-396)', () => {
     const selectors = [...range![1].matchAll(/^\s*([^{}]+)\{/gm)].map((m) => m[1].trim());
     expect(selectors.length).toBeGreaterThan(0);
     for (const selector of selectors) expect(selector).toContain(':not(.ds-root .search-form)');
-    expect(css).toMatch(/\.search-form input \{[^}]*text-overflow: ellipsis;/);
+    // V-03: the ellipsis is scoped to SearchBox's own field (admin and beta forms unchanged).
+    expect(css).toMatch(/\.search-box-form input \{ text-overflow: ellipsis; \}/);
+    expect(css).not.toMatch(/\.search-form input \{[^}]*text-overflow/);
+    // V-01: Classic-only, placeholder-shown-only removal of Chromium's hidden clear-button reserve, in a rule of its own.
+    expect(css).toMatch(/^\.search-form\.search-box-form:not\(\.ds-root \.search-form\) input\[type="search"\]:placeholder-shown::-webkit-search-cancel-button \{\s*display: none;\s*\}/m);
   });
 });

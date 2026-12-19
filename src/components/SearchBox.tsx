@@ -63,9 +63,14 @@ export function fittingPlaceholders(candidates: string[], widths: number[], cont
   return candidates.filter((_, index) => index === 0 || widths[index] <= contentWidth);
 }
 
-/** A canvas font string from a computed style: the `font` shorthand where the browser resolves it, else its longhands. */
+/**
+ * A canvas font string from a computed style: the `font` shorthand where the browser resolves it, else its longhands, else
+ * '' (an engine that resolves nothing for `::placeholder` must fall back to the field's own font, never to the canvas default).
+ */
 function canvasFont(style: CSSStyleDeclaration): string {
-  return style.font || [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+  if (style.font) return style.font;
+  if (!style.fontSize || !style.fontFamily) return '';
+  return [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].filter(Boolean).join(' ');
 }
 
 function sameStrings(a: string[], b: string[]): boolean {
