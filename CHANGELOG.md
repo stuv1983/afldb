@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 resolved: admin-selectable site designs complete; activation tracked in ISSUE-405 (19 December 2026; records only)
+
+- ISSUE-388 is resolved. Admins can choose Classic, Footy Record, Stats Desk or Club Archive; the three new designs are ready in code (`c0696402`) and selectable, and Classic stays the only live design on DEV. No behaviour changed with this closeout.
+- Switching a design live, the DEV switch-and-restore through the release route, the signed-in settings check and any production activation are tracked in ISSUE-405 and need their own owner approvals. A production release that includes `c0696402` or later makes the designs selectable there while the build still bakes Classic.
+- The ISSUE-388 plan and evidence moved to `issues/closed/`.
+
 ### ISSUE-388 P6: Footy Record, Stats Desk and Club Archive marked ready; keyboard focus clears pinned cells and fixed bars (19 December 2026; PR #78 merged as `c0696402`, deployed to DEV; Classic stays the only live design; P6 complete)
 
 - `SITE_DESIGN_READINESS` marks the three designs ready (owner approval, one commit each). Ready means selectable through the authorised admin and release paths; no design is switched live, the stored selection stays Classic, and the release gates (`--accept-site-design`, `-AcceptSiteDesign`, exit 48) are unchanged.
@@ -37,7 +43,7 @@ commit.
 - Footy Record and Club Archive underline the links in row headers. Stats Desk already did.
 - The answer to a search question keeps the player, club or coach in view at every width.
 - Values and labels that were cut or overlapped now show in full, for example the venue record board, the coaching totals and the long menu choices. No type was made smaller, and no data or calculation changed.
-- All 43 MED findings of the December checkpoint and 103 of the LOW ones are fixed; the rest are accepted or tracked (`issues/open/AFLDB-ISSUE-388-evidence/p6/DISPOSITIONS-20261217.md`). This also covers ISSUE-394 and ISSUE-397.
+- All 43 MED findings of the December checkpoint and 103 of the LOW ones are fixed; the rest are accepted or tracked (`issues/closed/AFLDB-ISSUE-388-evidence/p6/DISPOSITIONS-20261217.md`). This also covers ISSUE-394 and ISSUE-397.
 - No design is ready or live.
 
 ### ISSUE-402: AFLW club search finds the English club names (17 December 2026; PR #73 merged as `7bd3be4d`, deployed to DEV)
