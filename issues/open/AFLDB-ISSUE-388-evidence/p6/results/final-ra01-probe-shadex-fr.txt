@@ -1,0 +1,8 @@
+89s jobs left 104/112 rows 260
+154s jobs left 93/112 rows 400
+223s jobs left 61/112 rows 600
+278s jobs left 32/112 rows 740
+299s jobs left 11/112 rows 780
+305s jobs left 7/112 rows 800
+DONE fr shade final rows 814 errors 0 logging 0 refused 0 312s
+RC=0 t=2701s

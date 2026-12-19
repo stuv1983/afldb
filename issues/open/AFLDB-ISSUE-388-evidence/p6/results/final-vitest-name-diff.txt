@@ -1,0 +1,18 @@
+ONLY IN DEV (8cac2953):
+  tests/site-design.test.ts :: site design coverage manifest (plan 3.3 (1)) P2, P3, P4 and the P5 redirect-only route (ISSUE-388): converted routes list their landed designs, no other route lists any, and no design is ready
+  tests/site-settings.test.ts :: site design selection (AFLDB-ISSUE-388) SITE_DESIGN_READINESS lists every design, with only classic ready
+ONLY IN FINAL:
+  tests/admin-settings-actions.test.ts :: saveSiteDesign (AFLDB-ISSUE-388) the readiness fixture covers exactly the real designs
+  tests/admin-settings-actions.test.ts :: saveSiteDesign (AFLDB-ISSUE-388) saves a non-Classic design once it is marked ready, and audits it; nothing is revalidated (the live site is unchanged)
+  tests/admin-settings-actions.test.ts :: saveSiteDesign (AFLDB-ISSUE-388) a ready design is still refused without the capability: nothing is read, written or audited
+  tests/site-design.test.ts :: site design coverage manifest (plan 3.3 (1)) P2, P3, P4 and the P5 redirect-only route (ISSUE-388): converted routes list their landed designs, no other route lists any, and the readiness map is the re
+  tests/site-design.test.ts :: P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11) pinnedFocusDelta scrolls back from under a pinned cell, forward past the right edge, and not at all when clear
+  tests/site-design.test.ts :: P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11) pinnedBandEnd: adjacent pinned cells form one band from the region start; a gap or a later cell ends it
+  tests/site-design.test.ts :: P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11) fixedBarDelta clears a bottom bar (Stats Desk tab bar) or a top bar, and leaves a clear control alone
+  tests/site-design.test.ts :: P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11) isKeyboardFocus: never within the pointer window; otherwise :focus-visible decides; an engine without it falls back to true
+  tests/site-design.test.ts :: P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11) revealPastFixedBars scrolls past a covering fixed bar only: not when the hit is inside the target or the bar holds it
+  tests/site-design.test.ts :: P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11) a box wider than the room keeps its start in view, and is never scrolled backwards for the right edge
+  tests/site-design.test.ts :: P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11) revealPinnedFocus scrolls the region so a link under the pinned name cell clears it
+  tests/site-design.test.ts :: P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11) revealPinnedFocus leaves a table that fits, a pinned cell and a clear link alone
+  tests/site-design.test.ts :: P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11) renders nothing, and is mounted once, inside the design root only (never on Classic or staff pages)
+  tests/site-settings.test.ts :: site design selection (AFLDB-ISSUE-388) SITE_DESIGN_READINESS lists every design, each with its reviewed readiness (one entry per P6 readiness commit)

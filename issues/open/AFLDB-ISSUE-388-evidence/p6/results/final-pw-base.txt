@@ -1,0 +1,9 @@
+base 1440 unmatched      status 404 design [] ds-page null ds-root 0 listeners focusin 2 pointerdown 2 total 142; console err/warn 1, pageerrors 0, hydration 0
+base 1440 season-1964    status 200 design [] ds-page null ds-root 0 listeners focusin 2 pointerdown 2 total 143; console err/warn 0, pageerrors 0, hydration 0
+base 1440 club-fitzroy   status 200 design [] ds-page null ds-root 0 listeners focusin 2 pointerdown 2 total 143; console err/warn 0, pageerrors 0, hydration 0
+base 1440 brownlow-2003  status 200 design [] ds-page null ds-root 0 listeners focusin 2 pointerdown 2 total 142; console err/warn 0, pageerrors 0, hydration 0
+base  390 unmatched      status 404 design [] ds-page null ds-root 0 listeners focusin 2 pointerdown 2 total 142; console err/warn 1, pageerrors 0, hydration 0
+base  390 season-1964    status 200 design [] ds-page null ds-root 0 listeners focusin 2 pointerdown 2 total 143; console err/warn 0, pageerrors 0, hydration 0
+base  390 club-fitzroy   status 200 design [] ds-page null ds-root 0 listeners focusin 2 pointerdown 2 total 143; console err/warn 0, pageerrors 0, hydration 0
+base  390 brownlow-2003  status 200 design [] ds-page null ds-root 0 listeners focusin 2 pointerdown 2 total 142; console err/warn 0, pageerrors 0, hydration 0
+PW base: PASS (no hydration error, no page error)

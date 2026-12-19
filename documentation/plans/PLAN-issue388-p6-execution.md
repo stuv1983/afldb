@@ -6,7 +6,12 @@
      finish by running `phaneslight doc-index`.
      Consumers: NEVER bulk-read documentation folders, read _index.md first, load only what you need.
      Audit: `phaneslight doc-check`. -->
-# AFLDB-ISSUE-388 P6 execution plan (rev 41, 17 Dec 2026)
+# AFLDB-ISSUE-388 P6 execution plan (rev 45, 19 Dec 2026)
+
+**Rev 45 (owner authorisation of 19 Dec 2026, `p6/OWNER-DECISIONS-20261219-COMPLETION.md`):** RA-01 (FR/CA cue covers), RA-02
+(tests), F-002 (keyboard focus clears pinned cells and fixed bars) and the three readiness flags applied; the P6 exit criterion
+for the live switch amended to Option A (LA1-LA6, amended LA6) in sections 2 and 5; the mandatory future condition recorded.
+Packets `p6/READINESS-{COMMON,FOOTY-RECORD,STATS-DESK,CLUB-ARCHIVE}-20261219.md`.
 
 **Rev 41 (owner decisions of 17 Dec 2026 on the S7 checkpoint):** section 16 adds the approved P1-P5 remediation (ten design-scoped items) and
 ISSUE-398 (competition-aware header search); it extends rule 8.2 and section 3 item 6 for those items only. Gate A = A1; gate R withheld.
@@ -37,7 +42,9 @@ health 200; live checkout `574948f8` on `dev-v2-main`; no `/mnt/ssd/afldb-i388-*
   children, `/about`, `/privacy`. **Two boundary files, CSS only:** `src/app/not-found.tsx`, `src/app/error.tsx`.
 - **Then per design:** the readiness switch (3.3) and the DEV live switch (5.7), each only after its own explicit owner
   approval (section 9). Six approvals in total; none is folded into the deploy authority.
-- **Section 4 exit:** coverage manifest complete; `/beta` stays Classic; live path proven on all DEV workers.
+- **Section 4 exit:** coverage manifest complete; `/beta` stays Classic; live path proven on all DEV workers. **Amended 19 Dec
+  2026 (owner, Option A, `p6/OWNER-DECISIONS-20261219-COMPLETION.md`):** "Classic proven on all DEV workers (LA5) and each
+  design's live path proven on loopback DEV-host builds (LA2)"; L1-L3 are replaced by LA1-LA6 for P6 (section 5).
 - **Out of scope:** `src/search/**`, `src/db/**` (queries incl. `aflw.ts`, migrations), `tools/` importers (`tools/aflw/`,
   `tools/migration/`), data, middleware, `src/lib/auth/**`, `requireAudience`, stored settings other than the approved
   live-switch selection, `src/app/layout.tsx`, `SiteFrame`, the design shells, `club-archive/nav.ts`, `frame.css`, Classic
@@ -182,6 +189,20 @@ the approved hold) PASS, rollback capability verified against an explicitly name
 census that `site.frontend_design` on `afldb_dev` equals the design DEV serves (R22-388-07). **P6 exits** when E1-E12 are met
 and, for each design, R1-R5 and L1-L3 are met or the owner has recorded a decision not to switch it; the selection census
 is repeated at exit.
+
+**Amendment, 19 Dec 2026 (owner-approved alternative live-switch criterion, Option A, with the LA6 amendment; verbatim in
+`p6/OWNER-DECISIONS-20261219-COMPLETION.md`; definitions `p6/PROPOSAL-ALT-LIVE-SWITCH-CRITERION-20261219.md` section 2).** The owner
+recorded the decision not to switch any design live in P6: "I do not authorise Footy Record, Stats Desk or Club Archive to become
+LIVE on the shared DEV service or in production during P6. I approve the amended Option A alternative live-switch exit criterion.
+Classic must remain the only LIVE design. READY status is authorised separately for each design that satisfies its readiness
+requirements." For P6, L1-L3 are replaced by **LA1-LA6** per design: LA1 the decision and this approval recorded verbatim; LA2 each
+design's live path (5.6 items 1-5) proven on loopback DEV-host builds at the final head; LA3 the release gates refuse an unaccepted
+design switch (focused tests); LA4 saving gated, preview the only way a non-live design is shown; LA5 Classic served on all four
+DEV workers and the stored selection Classic, repeated read-only at exit; LA6 (amended) "LA6 permits the owner-approved readiness
+flag changes and their deployment to DEV while prohibiting changes to the stored design selection, activation of a non-Classic
+design on the shared DEV service and any production access or changes." Not replaced: E1-E12, R1-R5. **Mandatory future
+condition:** "Before any non-Classic design becomes LIVE anywhere, perform the full approved DEV switch-and-restore sequence
+through the real deployment route under separate owner authorisation." Loopback testing does not prove the shared-service switch.
 
 ## 6. Instances and visual evidence declaration (5.3; before any apply)
 

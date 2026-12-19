@@ -1,0 +1,28 @@
+# LA3 (19 Dec 2026): tests/sync-dev-static.test.ps1 on the workstation (Windows PowerShell 5.1, -WhatIf transport only, no host contact), worktree HEAD 82694f32; deploy/ unchanged since cfd27c9b: 0 changed lines
+﻿Using Git Bash at C:\Program Files\Git\usr\bin\bash.exe (from registry HKLM:\SOFTWARE\GitForWindows)
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (assess)" on target "arm@10.0.40.100".
+release script sudo invocation: if sudo -n systemctl restart "$AFLDB_PF_SERVICE" 2>/dev/null; then
+release script owner-command literal: printf '[deploy]   %s. owner: sudo systemctl reset-failed %s && sudo systemctl start %s\n' "$n" "$AFLDB_PF_SERVICE" "$AFLDB_PF_SERVICE" >&2
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (assess)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (assess)" on target "arm@10.0.40.100".
+payload base64 characters (worst-case inputs, accept club-archive, long club/player/backup/artifact, window, ledger): building (Issue107Gate, auto) 22720; building (Issue107Gate, respawn) 22720; SkipBuild + restart (auto) 22524; SkipBuild + restart (respawn) 22524; migration-only 22168; assess (Issue107Gate) 21616; assess (migration-only) 21612; maximum 22720, headroom 1280 (limit 24000)
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+What if: Performing the operation "AFLDB dev deployment (execute)" on target "arm@10.0.40.100".
+ISSUE-390: native ssh stderr under *> redirection returned the remote status 127
+PASS: sync-dev PowerShell/static integration (AFLDB-ISSUE-339 gate ordering, refusals, transport, exit status; AFLDB-ISSUE-346 migration-only route)
+
+EXIT=0

@@ -1,0 +1,12 @@
+215.js <-> 1176.js: DIFFERENT (only cand 1, only base 1)
+  + whole:(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[#],{215:(e,t,r)=>{Promise.resolve().then(r.t.bind(r,#,23)),Promise.resolve().then(r.bind(r,#)),Promise.resolve().then(r.bind(r,#)),Promis
+  - whole:"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[#],{1176:(e,a,s)=>{s.d(a,{ColemanWorkbench:()=>Q,CreateProposalsForm:()=>K,DecisionPanel:()=>B,ReviseApprovedPanel:()=>H});v
+4564.js <-> 4588.js: DIFFERENT (only cand 1, only base 1)
+  + whole:"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[#],{9339:(e,a,s)=>{Object.defineProperty(a,"__esModule",{value:!0});var i={callServer:function(){return n.callServer},create
+  - whole:"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[#],{11398:(e,a,t)=>{t.d(a,{H8:()=>n});var r=t(#);function n({name:e="note",label:a="Correction note",disabled:t=!1,rows:s=2,
+7743.js <-> 9869.js: DIFFERENT (only cand 1, only base 1)
+  + whole:"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[#],{8943:(e,t,r)=>{r.d(t,{SpecialRecordLifecyclePanel:()=>f});var s=r(#),n=r(#),a=r(#),i=r(#);let c=(0,i.createServerReferen
+  - whole:"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[#],{52481:(e,t,r)=>{r.d(t,{SpecialRecordReplacePanel:()=>g});var s=r(#),n=r(#),a=r(#),i=r(#),c=r(#);let l=(0,c.createServerR
+9121.js <-> 9907.js: DIFFERENT (only cand 1, only base 1)
+  + whole:"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[#],{11398:(e,a,t)=>{t.d(a,{H8:()=>n});var r=t(#);function n({name:e="note",label:a="Correction note",disabled:t=!1,rows:s=2,
+  - whole:(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[#],{9339:(e,t,r)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0});var n={callServer:function(){return l.callServer},create

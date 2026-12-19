@@ -1,0 +1,10 @@
+59,60c59,60
+< declare -A COLD=( [fr]=bruce-reid-2407 [sd]=beau-mccreery-1060 [ca]=esava-ratugolea-4255 )
+< CAND_COLD=bailey-banfield-938      # the Classic candidate's site-design-check cold check
+---
+> declare -A COLD=( [fr]=tom-williams-12691 [sd]=denis-marshall-3647 [ca]=graham-moss-5358 )
+> CAND_COLD=tom-grimshaw-12548      # the Classic candidate's site-design-check cold check
+156c156
+<       runTag: e.TAG_, out: e.OUT_, group: "p5all", cls: "loopback", telemetryDir: e.TELE_, passId: e.PASS_, planned: Number(e.PLAN_), cacheDir: e.CACHE_,
+---
+>       runTag: e.TAG_, out: e.OUT_, group: "all-nolog", cls: "loopback", telemetryDir: e.TELE_, passId: e.PASS_, planned: Number(e.PLAN_), cacheDir: e.CACHE_,

@@ -1,0 +1,63 @@
+== compare injected -> final fr shade4
+pairs 672 (missing in after 0); layout differs (over/tcut/kind) 0; overflow 259, fit 413
+overflow rows with right shade < 40 at scroll 0: before 4, after 4; of these text cut (tcut>0.5): before 0, after 0; padding only: before 4, after 4
+text-cutting overflow rows 242: lowest r0 before 116, after 116; padding-only rows 17
+fit rows with any edge paint: before 5, after 4
+overflow rows: l0>0 before 0 after 0; rMax>0 before 0 after 0; pinned regions lMax>0 after 39; unpinned lMax<40 before 0 after 0
+hidden > 40 px but right shade < 40 (before): 0, after: 0
+worse after (r0 down >3, l0 up >3, rMax up >3, lMax down >3 unpinned): 0
+still weak after (4):
+  PADONLY /awards/rising-star w360 light nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /aflw/players/Alexandra_Anderson?page=6 w834 light match-log "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 8->8 ownImg true
+  PADONLY /awards/rising-star w360 dark nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /aflw/players/Alexandra_Anderson?page=6 w834 dark match-log "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 8->8 ownImg true
+overflow rows hidden 2-40 px: 69; shade before min 8, after min 8
+== compare injected -> final fr shadex
+pairs 814 (missing in after 0); layout differs (over/tcut/kind) 0; overflow 590, fit 224
+overflow rows with right shade < 40 at scroll 0: before 12, after 12; of these text cut (tcut>0.5): before 0, after 0; padding only: before 12, after 12
+text-cutting overflow rows 552: lowest r0 before 116, after 116; padding-only rows 38
+fit rows with any edge paint: before 2, after 2
+overflow rows: l0>0 before 0 after 0; rMax>0 before 0 after 0; pinned regions lMax>0 after 129; unpinned lMax<40 before 0 after 0
+hidden > 40 px but right shade < 40 (before): 0, after: 0
+worse after (r0 down >3, l0 up >3, rMax up >3, lMax down >3 unpinned): 0
+still weak after (12):
+  PADONLY /awards/rising-star w360 light nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /awards/rising-star w360 dark nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /awards/rising-star?q=zzzzqx w360 light nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /awards/rising-star?q=zzzzqx w360 dark nominations-by-club "Nominations by club" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 0->7 ownImg true
+  PADONLY /clubs/kangaroos w834 dark table-wrap "North Melbourne’s five largest crowds" hid 4 pad 12 tcut 0 pins 1 cls table-wrap r0 39->39 l0 0->0 rMax 0->0 lMax 39->39 ownImg true
+  PADONLY /clubs/sydney w834 light club-records "Club records" hid 3 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 24->24 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /clubs/sydney w834 dark club-records "Club records" hid 3 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 24->24 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /players/scott-pendlebury-11724 w834 dark matches "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /players/scott-pendlebury-11724 w834 light matches "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /match-search?search=1&club=collingwood,carlton&club_match=both w834 dark results "Match search results" hid 4 pad 6.4 tcut 0 pins 2 cls ds-table-scroll ds-pinned-scroll r0 39->39 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /aflw/players/Alexandra_Anderson?page=6 w834 dark match-log "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 8->8 ownImg true
+  PADONLY /aflw/players/Alexandra_Anderson?page=6 w834 light match-log "Match log" hid 2 pad 12 tcut 0 pins 1 cls ds-table-scroll ds-pinned-scroll r0 8->8 l0 0->0 rMax 0->0 lMax 8->8 ownImg true
+overflow rows hidden 2-40 px: 160; shade before min 8, after min 8
+== compare injected -> final ca shade4
+pairs 894 (missing in after 0); layout differs (over/tcut/kind) 0; overflow 302, fit 592
+overflow rows with right shade < 40 at scroll 0: before 1, after 1; of these text cut (tcut>0.5): before 0, after 0; padding only: before 1, after 1
+text-cutting overflow rows 284: lowest r0 before 103, after 103; padding-only rows 18
+fit rows with any edge paint: before 20, after 20
+overflow rows: l0>0 before 0 after 0; rMax>0 before 22 after 22; pinned regions lMax>0 after 80; unpinned lMax<40 before 0 after 0
+hidden > 40 px but right shade < 40 (before): 0, after: 0
+worse after (r0 down >3, l0 up >3, rMax up >3, lMax down >3 unpinned): 0
+still weak after (1):
+  PADONLY /records/coaches w761 dark most-games "Most games coached" hid 4 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 35->35 l0 0->0 rMax 0->0 lMax 35->35 ownImg true
+overflow rows hidden 2-40 px: 94; shade before min 35, after min 35
+== compare injected -> final ca shadex
+pairs 750 (missing in after 0); layout differs (over/tcut/kind) 0; overflow 564, fit 186
+overflow rows with right shade < 40 at scroll 0: before 6, after 6; of these text cut (tcut>0.5): before 4, after 4; padding only: before 2, after 2
+text-cutting overflow rows 530: lowest r0 before 0, after 0; padding-only rows 34
+fit rows with any edge paint: before 0, after 0
+overflow rows: l0>0 before 0 after 0; rMax>0 before 4 after 4; pinned regions lMax>0 after 174; unpinned lMax<40 before 4 after 4
+hidden > 40 px but right shade < 40 (before): 4, after: 4
+worse after (r0 down >3, l0 up >3, rMax up >3, lMax down >3 unpinned): 0
+still weak after (6):
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w360 dark players "Every recognised player" hid 82 pad 0 tcut 69.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w360 light players "Every recognised player" hid 82 pad 0 tcut 69.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w390 light players "Every recognised player" hid 52 pad 0 tcut 39.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w390 dark players "Every recognised player" hid 52 pad 0 tcut 39.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /brownlow?club=collingwood w390 light winners "Winners by season" hid 3 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 24->24 l0 0->0 rMax 0->0 lMax 25->25 ownImg true
+  PADONLY /brownlow?club=collingwood w390 dark winners "Winners by season" hid 3 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 21->21 l0 0->0 rMax 0->0 lMax 21->21 ownImg true
+overflow rows hidden 2-40 px: 130; shade before min 21, after min 21

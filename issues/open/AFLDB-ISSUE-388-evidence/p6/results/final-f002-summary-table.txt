@@ -1,0 +1,53 @@
+== FOCUS (run sample: 390 / 834 / 1024; same page list and limits as the 19 Dec F-002 run) ==
+before(old)    fr | regions 113 pages 57 | .focus tests 4850 fails 294 (scroll0 54 / max 240) [fixed-bar 0] | Tab in-region 1633 fails 58 [fixed 0] | Shift+Tab in-region 1574 fails 199 [fixed 0] | failing regions 46 | console 0 | errors 0 | logging 0 refused 0
+inj-v2(old)    fr | regions 113 pages 57 | .focus tests 4850 fails 0 (scroll0 0 / max 0) [fixed-bar 0] | Tab in-region 1633 fails 0 [fixed 0] | Shift+Tab in-region 1574 fails 0 [fixed 0] | failing regions 0 | console 0 | errors 0 | logging 0 refused 0
+FINAL          fr | regions 113 pages 57 | .focus tests 4850 fails 0 (scroll0 0 / max 0) [fixed-bar 0] | Tab in-region 1633 fails 0 [fixed 0] | Shift+Tab in-region 1574 fails 0 [fixed 0] | failing regions 0 | console 0 | errors 0 | logging 0 refused 0
+before(old)    ca | regions 111 pages 50 | .focus tests 4552 fails 278 (scroll0 31 / max 247) [fixed-bar 0] | Tab in-region 1586 fails 91 [fixed 0] | Shift+Tab in-region 1522 fails 144 [fixed 0] | failing regions 47 | console 0 | errors 0 | logging 0 refused 0
+inj-v2(old)    ca | regions 111 pages 50 | .focus tests 4552 fails 0 (scroll0 0 / max 0) [fixed-bar 0] | Tab in-region 1586 fails 0 [fixed 0] | Shift+Tab in-region 1522 fails 0 [fixed 0] | failing regions 0 | console 0 | errors 0 | logging 0 refused 0
+FINAL          ca | regions 111 pages 50 | .focus tests 4552 fails 1 (scroll0 0 / max 1) [fixed-bar 0] | Tab in-region 1586 fails 0 [fixed 0] | Shift+Tab in-region 1522 fails 0 [fixed 0] | failing regions 1 | console 0 | errors 0 | logging 0 refused 0
+before(old)    sd | regions 88 pages 41 | .focus tests 3588 fails 525 (scroll0 195 / max 330) [fixed-bar 276] | Tab in-region 1257 fails 52 [fixed 2] | Shift+Tab in-region 1208 fails 186 [fixed 0] | failing regions 70 | console 0 | errors 0 | logging 0 refused 0
+inj-v2(old)    sd | regions 88 pages 41 | .focus tests 3588 fails 276 (scroll0 151 / max 125) [fixed-bar 276] | Tab in-region 1257 fails 2 [fixed 2] | Shift+Tab in-region 1208 fails 0 [fixed 0] | failing regions 43 | console 0 | errors 0 | logging 0 refused 0
+FINAL          sd | regions 88 pages 41 | .focus tests 3588 fails 0 (scroll0 0 / max 0) [fixed-bar 0] | Tab in-region 1257 fails 0 [fixed 0] | Shift+Tab in-region 1208 fails 0 [fixed 0] | failing regions 0 | console 0 | errors 0 | logging 0 refused 0
+
+== FOCUS at 360 (the 390 route sample at 360) ==
+FINAL-360      fr | regions 93 pages 36 | .focus tests 3896 fails 0 (scroll0 0 / max 0) [fixed-bar 0] | Tab in-region 1341 fails 0 [fixed 0] | Shift+Tab in-region 1290 fails 0 [fixed 0] | failing regions 0 | console 0 | errors 0 | logging 0 refused 0
+FINAL-360      ca | regions 88 pages 34 | .focus tests 3576 fails 5 (scroll0 4 / max 1) [fixed-bar 0] | Tab in-region 1261 fails 0 [fixed 0] | Shift+Tab in-region 1210 fails 0 [fixed 0] | failing regions 2 | console 0 | errors 0 | logging 0 refused 0
+FINAL-360      sd | regions 79 pages 35 | .focus tests 3376 fails 0 (scroll0 0 / max 0) [fixed-bar 0] | Tab in-region 1161 fails 0 [fixed 0] | Shift+Tab in-region 1120 fails 0 [fixed 0] | failing regions 0 | console 0 | errors 0 | logging 0 refused 0
+
+== FOCUS large sample (118 pages, 40 regions, 80 focusables, 30 presses) ==
+FINAL-large    fr | regions 281 pages 111 | .focus tests 16506 fails 0 (scroll0 0 / max 0) [fixed-bar 0] | Tab in-region 5063 fails 0 [fixed 0] | Shift+Tab in-region 4877 fails 0 [fixed 0] | failing regions 0 | console 0 | errors 0 | logging 0 refused 0
+FINAL-large    ca | regions 283 pages 104 | .focus tests 15760 fails 0 (scroll0 0 / max 0) [fixed-bar 0] | Tab in-region 4942 fails 0 [fixed 0] | Shift+Tab in-region 4744 fails 0 [fixed 0] | failing regions 0 | console 0 | errors 0 | logging 0 refused 0
+FINAL-large    sd | regions 239 pages 86 | .focus tests 12940 fails 0 (scroll0 0 / max 0) [fixed-bar 0] | Tab in-region 4111 fails 0 [fixed 0] | Shift+Tab in-region 3945 fails 0 [fixed 0] | failing regions 0 | console 0 | errors 0 | logging 0 refused 0
+
+== REMAINING FAILURES (any final focus file) ==
+F ca /clubs/western-bulldogs w390 premierships pins 1 focus 1 tab 0 stab 0 {"start":"max","tag":"A","text":"Melbourne Cricket Ground","why":"covered by TH(TH sticky)"}
+F360 ca /clubs/footscray w360 premierships pins 1 focus 2 tab 0 stab 0 {"start":"0","tag":"A","text":"Melbourne Cricket Ground","why":"outside 25.1px; covered by MAIN"}
+F360 ca /clubs/western-bulldogs w360 premierships pins 1 focus 3 tab 0 stab 0 {"start":"0","tag":"A","text":"Melbourne Cricket Ground","why":"outside 25.1px; covered by MAIN"}
+
+== REGRESS (controls already clear: scroll must not move) ==
+REGRESS-SCROLL fr regions 101 clear-and-visible focus tests 635 scroll moved 0 | within 4px of an edge or pin 11 moved 11 | console 0 errors 0
+REGRESS-SCROLL ca regions 101 clear-and-visible focus tests 595 scroll moved 0 | within 4px of an edge or pin 2 moved 2 | console 0 errors 0
+REGRESS-SCROLL sd regions 81 clear-and-visible focus tests 430 scroll moved 0 | within 4px of an edge or pin 1 moved 0 | console 0 errors 0
+
+== CLICK ==
+CLICK fr attempted 37 skipped 19 clicked 18 navigated 18 final==href 16 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+CLICK ca attempted 32 skipped 14 clicked 18 navigated 18 final==href 16 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+CLICK sd attempted 32 skipped 17 clicked 15 navigated 15 final==href 13 scroll moved before mouseup 0 errors 0 console 0 | non-matching finals /players/paul-roos-10339->/players ; /players/jack-darling-6219->/players
+
+== FRAMES ==
+BEFORE(fix suppressed) fr light /aflw/seasons/2017 press 3 text "Collingwood" reach "covered by TD(TD sticky)" scrollLeft 238 scrollY 1422  fr__final___aflw_seasons_2017__results__390__light__tab3.png
+BEFORE(fix suppressed) fr dark /aflw/seasons/2017 press 3 text "Collingwood" reach "covered by TD(TD sticky)" scrollLeft 238 scrollY 1422  fr__final___aflw_seasons_2017__results__390__dark__tab3.png
+FINAL fr light /aflw/seasons/2017 press 3 text "Collingwood" reach "" scrollLeft 184 scrollY 1422  fr__final___aflw_seasons_2017__results__390__light__tab3.png
+FINAL fr dark /aflw/seasons/2017 press 3 text "Collingwood" reach "" scrollLeft 184 scrollY 1422  fr__final___aflw_seasons_2017__results__390__dark__tab3.png
+BEFORE(fix suppressed) ca light /aflw/seasons/2017 press 6 text "GWS Giants" reach "covered by TD(TD sticky)" scrollLeft 303 scrollY 1421  ca__final___aflw_seasons_2017__results__390__light__tab6.png
+BEFORE(fix suppressed) ca dark /aflw/seasons/2017 press 6 text "GWS Giants" reach "covered by TD(TD sticky)" scrollLeft 303 scrollY 1421  ca__final___aflw_seasons_2017__results__390__dark__tab6.png
+FINAL ca light /aflw/seasons/2017 press 6 text "GWS Giants" reach "" scrollLeft 257 scrollY 1421  ca__final___aflw_seasons_2017__results__390__light__tab6.png
+FINAL ca dark /aflw/seasons/2017 press 6 text "GWS Giants" reach "" scrollLeft 257 scrollY 1421  ca__final___aflw_seasons_2017__results__390__dark__tab6.png
+BEFORE(fix suppressed) sd light /aflw/seasons/2017 press 9 text "Walyalup" reach "covered by TD(TD sticky)" scrollLeft 259 scrollY 819 control 544-562 bar top 844 vh 900 sd__final___aflw_seasons_2017__results__390__light__tab9.png
+BEFORE(fix suppressed) sd dark /aflw/seasons/2017 press 9 text "Walyalup" reach "covered by TD(TD sticky)" scrollLeft 259 scrollY 819 control 544-562 bar top 844 vh 900 sd__final___aflw_seasons_2017__results__390__dark__tab9.png
+BEFORE(fix suppressed) sd light /brownlow/2003 press 11 text "Andrew McLeod" reach "covered by FIXED NAV.ds-sd-tabs" scrollLeft 0 scrollY 86 control 853-892 bar top 844 vh 900 sd__final___brownlow_2003__vote-count__390__light__tab11__viewport.png
+BEFORE(fix suppressed) sd dark /brownlow/2003 press 11 text "Andrew McLeod" reach "covered by FIXED NAV.ds-sd-tabs" scrollLeft 0 scrollY 86 control 853-892 bar top 844 vh 900 sd__final___brownlow_2003__vote-count__390__dark__tab11__viewport.png
+FINAL sd light /aflw/seasons/2017 press 9 text "Walyalup" reach "" scrollLeft 222 scrollY 819 control 544-562 bar top 844 vh 900 sd__final___aflw_seasons_2017__results__390__light__tab9.png
+FINAL sd dark /aflw/seasons/2017 press 9 text "Walyalup" reach "" scrollLeft 222 scrollY 819 control 544-562 bar top 844 vh 900 sd__final___aflw_seasons_2017__results__390__dark__tab9.png
+FINAL sd light /brownlow/2003 press 11 text "Andrew McLeod" reach "" scrollLeft 0 scrollY 138 control 801-840 bar top 844 vh 900 sd__final___brownlow_2003__vote-count__390__light__tab11__viewport.png
+FINAL sd dark /brownlow/2003 press 11 text "Andrew McLeod" reach "" scrollLeft 0 scrollY 138 control 801-840 bar top 844 vh 900 sd__final___brownlow_2003__vote-count__390__dark__tab11__viewport.png

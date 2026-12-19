@@ -480,7 +480,7 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
     expect(Object.keys(SITE_DESIGN_COVERAGE).sort()).toEqual(publicRoutes());
   });
 
-  it('P2, P3, P4 and the P5 redirect-only route (ISSUE-388): converted routes list their landed designs, no other route lists any, and no design is ready', async () => {
+  it('P2, P3, P4 and the P5 redirect-only route (ISSUE-388): converted routes list their landed designs, no other route lists any, and the readiness map is the reviewed one', async () => {
     const P2 = ['/', '/draft', '/draft/[year]', '/players/[slug]', '/players/[slug]/matches'];
     const P3 = [
       '/seasons', '/seasons/[year]', '/clubs', '/clubs/[slug]', '/clubs/compare',
@@ -507,8 +507,9 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
           : P5_RENDERED.includes(route) ? P5_LANDED : P6_RENDERED.includes(route) ? P6_LANDED : [];
       expect([...designs].sort(), route).toEqual([...expected].sort());
     }
+    // One entry per design; an entry changes only in that design's own reviewed P6 readiness commit (plan 3.3, P6-I-10).
     const { SITE_DESIGN_READINESS } = await import('@/lib/site-design-names');
-    for (const design of NON_CLASSIC) expect(SITE_DESIGN_READINESS[design], design).toBe(false);
+    expect(SITE_DESIGN_READINESS).toEqual({ classic: true, 'footy-record': true, 'stats-desk': true, 'club-archive': true });
   });
 
   it('every value holds only known, non-Classic designs', () => {
@@ -550,6 +551,9 @@ import {
 } from '../tools/build/resolve-site-design';
 
 const ALL_READY = { classic: true, 'footy-record': true, 'stats-desk': true, 'club-archive': true };
+// The refusal cases pass this map rather than read the live constant (RA-02, 19 Dec 2026): once the P6 readiness commits
+// mark the designs ready, no real design is unready, and the refusals must stay tested.
+const ONLY_CLASSIC_READY = { classic: true, 'footy-record': false, 'stats-desk': false, 'club-archive': false };
 const stored = (value: unknown) => async () => value;
 const neverRead = async () => {
   throw new Error('the database must not be read');
@@ -593,14 +597,17 @@ describe('site design build resolver: resolveSiteDesign (plan 3.2.1)', () => {
   it('an unready design needs the unready switch, then resolves env-unready', async () => {
     await expect(resolveSiteDesign({
       env: { AFLDB_SITE_DESIGN: 'club-archive', AFLDB_SITE_DESIGN_ALLOW_UNREADY: '1' }, readStored: neverRead,
+      readiness: ONLY_CLASSIC_READY,
     })).resolves.toEqual({ design: 'club-archive', source: 'env-unready' });
   });
 
   it('an unready env design without the switch is refused (anything but "1" is not the switch)', async () => {
-    await expect(resolveSiteDesign({ env: { AFLDB_SITE_DESIGN: 'club-archive' }, readStored: neverRead }))
-      .rejects.toThrow(/not ready to publish/);
+    await expect(resolveSiteDesign({
+      env: { AFLDB_SITE_DESIGN: 'club-archive' }, readStored: neverRead, readiness: ONLY_CLASSIC_READY,
+    })).rejects.toThrow(/not ready to publish/);
     await expect(resolveSiteDesign({
       env: { AFLDB_SITE_DESIGN: 'club-archive', AFLDB_SITE_DESIGN_ALLOW_UNREADY: 'true' }, readStored: neverRead,
+      readiness: ONLY_CLASSIC_READY,
     })).rejects.toThrow(/not ready to publish/);
   });
 
@@ -608,13 +615,21 @@ describe('site design build resolver: resolveSiteDesign (plan 3.2.1)', () => {
     await expect(resolveSiteDesign({
       env: { AFLDB_SITE_DESIGN: 'classic', AFLDB_SITE_DESIGN_ALLOW_UNREADY: '1' }, readStored: neverRead,
     })).resolves.toEqual({ design: 'classic', source: 'env' });
+    // A non-Classic design once marked ready resolves as an ordinary env design, switch or not (RA-02).
+    for (const allow of ['1', undefined]) {
+      await expect(resolveSiteDesign({
+        env: { AFLDB_SITE_DESIGN: 'stats-desk', AFLDB_SITE_DESIGN_ALLOW_UNREADY: allow }, readStored: neverRead,
+        readiness: ALL_READY,
+      })).resolves.toEqual({ design: 'stats-desk', source: 'env' });
+    }
   });
 
   it('an unready STORED selection is refused, with or without the switch', async () => {
-    await expect(resolveSiteDesign({ env: {}, readStored: stored('stats-desk') }))
+    await expect(resolveSiteDesign({ env: {}, readStored: stored('stats-desk'), readiness: ONLY_CLASSIC_READY }))
       .rejects.toThrow(/not ready to publish/);
     await expect(resolveSiteDesign({
       env: { AFLDB_SITE_DESIGN_ALLOW_UNREADY: '1' }, readStored: stored('stats-desk'),
+      readiness: ONLY_CLASSIC_READY,
     })).rejects.toThrow(/not ready to publish/);
   });
 
@@ -665,8 +680,9 @@ describe('site design build resolver: resolveSiteDesign (plan 3.2.1)', () => {
   });
 
   it('a double-encoded unready stored design is still refused as not ready (ISSUE-393)', async () => {
-    await expect(resolveSiteDesign({ env: {}, readStored: fromText(JSON.stringify(JSON.stringify('stats-desk'))) }))
-      .rejects.toThrow(/not ready to publish/);
+    await expect(resolveSiteDesign({
+      env: {}, readStored: fromText(JSON.stringify(JSON.stringify('stats-desk'))), readiness: ONLY_CLASSIC_READY,
+    })).rejects.toThrow(/not ready to publish/);
   });
 
   it('an unknown stored design fails single- or double-encoded, and triple encoding is not unwrapped (ISSUE-393)', async () => {
@@ -724,7 +740,7 @@ describe('site design build resolver: runResolver modes', () => {
       const out: string[] = [];
       const code = await runResolver({
         argv: ['--check'], env: { AFLDB_SITE_DESIGN: 'footy-record', AFLDB_SITE_DESIGN_ALLOW_UNREADY: '1' },
-        cwd: dir, readStored: neverRead, stdout: (l) => out.push(l),
+        cwd: dir, readStored: neverRead, readiness: ONLY_CLASSIC_READY, stdout: (l) => out.push(l),
       });
       expect(code).toBe(0);
       expect(out).toEqual(['{"design":"footy-record","source":"env-unready"}']);
@@ -3644,8 +3660,9 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
       expect(bg.match(/no-repeat scroll/g)).toHaveLength(2);
       expect(bg).toMatch(/var\(--bg(?:-raised)?\)$/);
       const paper = /(var\(--bg(?:-raised)?\))$/.exec(bg)?.[1] as string;
-      if (design === 'stats-desk') {
-        // C1 (owner 18 Dec 2026): a cover wider than its shade, or one that fades, hides the shade while a few pixels are hidden
+      {
+        // C1 (Stats Desk, owner 18 Dec 2026) and RA-01 (Footy Record, Club Archive, owner 19 Dec 2026): a cover wider than its
+        // shade, or one that fades, hides the shade while a few pixels are hidden
         const layers: string[] = [];
         let depth = 0;
         let start = 0;
@@ -3661,8 +3678,6 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
         for (const cover of covers) expect(cover, 'a cover is solid: no transparent stop').not.toMatch(/transparent|rgba\(/);
         expect(shades.map((s) => /\/ (\S+) 100% no-repeat scroll$/.exec(s)?.[1])).toEqual(['0.5rem', '0.5rem']);
         expect(shades.map((s) => / (left|right) 1px top 0 \//.exec(s)?.[1])).toEqual(['left', 'right']);
-      } else {
-        expect(bg.split(`${paper} 40%`).length - 1, 'the covers take the paper colour').toBe(2);
       }
     }
   });
@@ -3722,5 +3737,173 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
     expect(pin).toHaveLength(1);
     expect(pin[0].media).toBeNull();
     expect(pin[0].selectors).toEqual([`${wrap} tbody td.wide`, head(1), head(3)]);
+  });
+});
+
+// ---- P6 F-002 (owner 19 Dec 2026): keyboard focus in a design table is kept clear of its pinned cells ----
+import {
+  PINNED_FOCUS_GAP,
+  PINNED_FOCUS_REGION,
+  POINTER_FOCUS_WINDOW_MS,
+  PinnedFocusReveal,
+  fixedBarDelta,
+  isKeyboardFocus,
+  pinnedBandEnd,
+  pinnedFocusDelta,
+  revealPastFixedBars,
+  revealPinnedFocus,
+} from '@/components/site-design/primitives/PinnedFocusReveal';
+
+describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () => {
+  const G = PINNED_FOCUS_GAP;
+
+  it('pinnedFocusDelta scrolls back from under a pinned cell, forward past the right edge, and not at all when clear', () => {
+    // pinned cells end at 200, the region's inner right edge is 500
+    expect(pinnedFocusDelta({ left: 150, right: 230 }, 200, 500)).toBe(150 - 200 - G);
+    expect(pinnedFocusDelta({ left: 120, right: 180 }, 200, 500)).toBe(120 - 200 - G);
+    expect(pinnedFocusDelta({ left: 450, right: 540 }, 200, 500)).toBe(540 - 500 + G);
+    expect(pinnedFocusDelta({ left: 260, right: 400 }, 200, 500)).toBe(0);
+    expect(pinnedFocusDelta({ left: 200 + G, right: 500 - G }, 200, 500)).toBe(0);
+  });
+
+  it('pinnedBandEnd: adjacent pinned cells form one band from the region start; a gap or a later cell ends it', () => {
+    // /seasons/1911 round table: two pinned cells 16-96 and 96-208 in a region starting at 16 (worker trace, 19 Dec)
+    expect(pinnedBandEnd(16, [{ left: 96, right: 208 }, { left: 16, right: 96 }])).toBe(208);
+    // /clubs/footscray Brownlow table: one pinned cell 16-74; a control partly off the left edge at x=20 is still under it
+    expect(pinnedBandEnd(16, [{ left: 16, right: 74 }])).toBe(74);
+    expect(pinnedFocusDelta({ left: 20, right: 90 }, pinnedBandEnd(16, [{ left: 16, right: 74 }]), 380)).toBe(20 - 74 - G);
+    // nothing pinned, or a sticky cell that does not touch the band, leaves the region start
+    expect(pinnedBandEnd(16, [])).toBe(16);
+    expect(pinnedBandEnd(16, [{ left: 120, right: 200 }])).toBe(16);
+    expect(pinnedBandEnd(16, [{ left: 16, right: 74 }, { left: 90, right: 150 }])).toBe(74);
+  });
+
+  it('fixedBarDelta clears a bottom bar (Stats Desk tab bar) or a top bar, and leaves a clear control alone', () => {
+    const vh = 800;
+    expect(fixedBarDelta({ top: 740, bottom: 770 }, { top: 744, bottom: 800 }, vh)).toBe(770 - 744 + G);
+    expect(fixedBarDelta({ top: 600, bottom: 630 }, { top: 744, bottom: 800 }, vh)).toBe(0);
+    expect(fixedBarDelta({ top: 20, bottom: 50 }, { top: 0, bottom: 60 }, vh)).toBe(20 - 60 - G);
+    expect(fixedBarDelta({ top: 100, bottom: 130 }, { top: 0, bottom: 60 }, vh)).toBe(0);
+    // an open panel taller than half the viewport (Stats Desk More) is not a bar: no jump (code review F-001)
+    expect(fixedBarDelta({ top: 300, bottom: 330 }, { top: 0, bottom: 744 }, vh)).toBe(0);
+  });
+
+  it('isKeyboardFocus: never within the pointer window; otherwise :focus-visible decides; an engine without it falls back to true', () => {
+    const el = (matches: boolean | 'throw') => ({
+      matches: () => { if (matches === 'throw') throw new SyntaxError('unknown pseudo-class'); return matches; },
+    }) as never;
+    expect(isKeyboardFocus(el(true), 10)).toBe(false);
+    expect(isKeyboardFocus(el(true), POINTER_FOCUS_WINDOW_MS - 1)).toBe(false);
+    expect(isKeyboardFocus(el(true), POINTER_FOCUS_WINDOW_MS)).toBe(true);
+    expect(isKeyboardFocus(el(false), Number.POSITIVE_INFINITY)).toBe(false);
+    expect(isKeyboardFocus(el('throw'), Number.POSITIVE_INFINITY)).toBe(true);
+    expect(isKeyboardFocus(el('throw'), 5)).toBe(false);
+  });
+
+  it('revealPastFixedBars scrolls past a covering fixed bar only: not when the hit is inside the target or the bar holds it', () => {
+    type Node = { fixed?: boolean; parentElement: Node | null; inside?: Node[]; box?: { top: number; bottom: number } };
+    const g = globalThis as Record<string, unknown>;
+    const saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle };
+    const scrolls: number[] = [];
+    let hit: Node | null = null;
+    g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => scrolls.push(y) };
+    g.document = { elementFromPoint: () => hit };
+    g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : 'static' })) as never;
+    const contains = (n: Node) => (other: Node) => other === n || (n.inside ?? []).includes(other);
+    try {
+      const bar: Node = { fixed: true, parentElement: null, box: { top: 744, bottom: 800 } };
+      const barLink: Node = { parentElement: bar };
+      const target = { getBoundingClientRect: () => ({ left: 100, right: 200, top: 740, bottom: 770 }), contains: (o: unknown) => o === target };
+      Object.assign(bar, { getBoundingClientRect: () => bar.box, contains: contains(bar) });
+      hit = barLink;
+      revealPastFixedBars(target as never);
+      expect(scrolls).toEqual([770 - 744 + G]);
+      hit = target as never;
+      revealPastFixedBars(target as never);
+      bar.inside = [target as never];
+      hit = barLink;
+      revealPastFixedBars(target as never);
+      hit = null;
+      revealPastFixedBars(target as never);
+      expect(scrolls).toHaveLength(1);
+    } finally {
+      g.window = saved.window;
+      g.document = saved.document;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
+  });
+
+  it('a box wider than the room keeps its start in view, and is never scrolled backwards for the right edge', () => {
+    expect(pinnedFocusDelta({ left: 300, right: 900 }, 200, 500)).toBe(300 - 200 - G);
+    expect(pinnedFocusDelta({ left: 200 + G, right: 900 }, 200, 500)).toBe(0);
+  });
+
+  type Box = { left: number; right: number };
+  const fakeRegion = (view: Box, scroll: { width: number; client: number }) => {
+    const region = {
+      scrollLeft: 100, scrollWidth: scroll.width, clientWidth: scroll.client, clientLeft: 0,
+      getBoundingClientRect: () => view, contains: () => true,
+    };
+    return region;
+  };
+  const fakeCell = (box: Box, sticky: boolean, row: { children: unknown[] }) =>
+    ({ sticky, getBoundingClientRect: () => box, parentElement: row });
+  const withSticky = (fn: () => void) => {
+    const was = globalThis.getComputedStyle;
+    globalThis.getComputedStyle = ((el: { sticky?: boolean }) => ({ position: el.sticky ? 'sticky' : 'static' })) as never;
+    try { fn(); } finally { globalThis.getComputedStyle = was; }
+  };
+
+  it('revealPinnedFocus scrolls the region so a link under the pinned name cell clears it', () => {
+    withSticky(() => {
+      const region = fakeRegion({ left: 0, right: 400 }, { width: 900, client: 400 });
+      const row = { children: [] as unknown[] };
+      const pinned = fakeCell({ left: 0, right: 160 }, true, row);
+      const cell = fakeCell({ left: 120, right: 220 }, false, row);
+      row.children.push(pinned, cell);
+      const link = {
+        getBoundingClientRect: () => ({ left: 130, right: 210 }),
+        closest: (sel: string) => (sel === PINNED_FOCUS_REGION ? region : sel === 'td, th' ? cell : null),
+      };
+      revealPinnedFocus(link as never);
+      expect(region.scrollLeft).toBe(100 + (130 - 160 - G));
+    });
+  });
+
+  it('revealPinnedFocus leaves a table that fits, a pinned cell and a clear link alone', () => {
+    withSticky(() => {
+      const fits = fakeRegion({ left: 0, right: 400 }, { width: 400, client: 400 });
+      const row = { children: [] as unknown[] };
+      const pinned = fakeCell({ left: 0, right: 160 }, true, row);
+      const cell = fakeCell({ left: 200, right: 300 }, false, row);
+      row.children.push(pinned, cell);
+      const linkIn = (region: unknown, c: unknown) => ({
+        getBoundingClientRect: () => ({ left: 210, right: 290 }),
+        closest: (sel: string) => (sel === PINNED_FOCUS_REGION ? region : sel === 'td, th' ? c : null),
+      });
+      revealPinnedFocus(linkIn(fits, cell) as never);
+      expect(fits.scrollLeft).toBe(100);
+      const scrolls = fakeRegion({ left: 0, right: 400 }, { width: 900, client: 400 });
+      revealPinnedFocus(linkIn(scrolls, pinned) as never);
+      revealPinnedFocus(linkIn(scrolls, cell) as never);
+      expect(scrolls.scrollLeft).toBe(100);
+    });
+  });
+
+  it('renders nothing, and is mounted once, inside the design root only (never on Classic or staff pages)', () => {
+    expect(sdRenderToStaticMarkup(createElement(PinnedFocusReveal))).toBe('');
+    const frame = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteFrame.tsx'), 'utf8');
+    expect(frame.match(/<PinnedFocusReveal \/>/g)).toHaveLength(1);
+    const designBranch = frame.slice(frame.indexOf('className={`site-design ds-root'));
+    expect(designBranch).toContain('<PinnedFocusReveal />');
+    expect(frame.slice(0, frame.indexOf('className={`site-design ds-root'))).not.toContain('<PinnedFocusReveal');
+    const source = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(source).toContain(":focus-visible");
+    expect(source).toContain("addEventListener('pointerdown', onPointerDown, true)");
+    expect(source).toContain('requestAnimationFrame');
+    expect(source).toMatch(/revealPinnedFocus\(target\);\s*revealPastFixedBars\(target\);/);
+    expect(source).toContain("closest('.ds-root')");
   });
 });

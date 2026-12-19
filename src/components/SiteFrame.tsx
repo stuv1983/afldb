@@ -5,6 +5,7 @@
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 
+import { PinnedFocusReveal } from '@/components/site-design/primitives/PinnedFocusReveal';
 import type { SiteDesign } from '@/lib/site-settings';
 import { isStaffPath } from '@/lib/site-nav-model';
 
@@ -82,6 +83,7 @@ export function SiteFrame({
       {shell.before}
       <main id="main" className="ds-main">{children}</main>
       {shell.after}
+      <PinnedFocusReveal />
     </div>
   );
 }

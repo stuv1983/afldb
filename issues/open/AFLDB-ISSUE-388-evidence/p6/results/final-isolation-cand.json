@@ -1,0 +1,1374 @@
+{
+ "expect": "classic",
+ "port": 3891,
+ "roundsPerVariant": 8,
+ "paths": [
+  {
+   "path": "/seasons/1964",
+   "variants": [
+    {
+     "variant": "none",
+     "cookie": "",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "5c2c18ea9777f4b804b01be5a0d608a07024fa1c1535cbc60e2778a27c9af603"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=footy-record",
+     "cookie": "afldb_design_preview=footy-record",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "5c2c18ea9777f4b804b01be5a0d608a07024fa1c1535cbc60e2778a27c9af603"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=stats-desk",
+     "cookie": "afldb_design_preview=stats-desk",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "5c2c18ea9777f4b804b01be5a0d608a07024fa1c1535cbc60e2778a27c9af603"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=club-archive",
+     "cookie": "afldb_design_preview=club-archive",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "5c2c18ea9777f4b804b01be5a0d608a07024fa1c1535cbc60e2778a27c9af603"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "prerender_bypass",
+     "cookie": "__prerender_bypass=<forged>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "5c2c18ea9777f4b804b01be5a0d608a07024fa1c1535cbc60e2778a27c9af603"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "bypass+preview_data",
+     "cookie": "__prerender_bypass=<forged>; __next_preview_data=<forged2>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "5c2c18ea9777f4b804b01be5a0d608a07024fa1c1535cbc60e2778a27c9af603"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview+bypass",
+     "cookie": "afldb_design_preview=stats-desk; __prerender_bypass=<forged>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "5c2c18ea9777f4b804b01be5a0d608a07024fa1c1535cbc60e2778a27c9af603"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "path": "/clubs/fitzroy",
+   "variants": [
+    {
+     "variant": "none",
+     "cookie": "",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=86400, stale-while-revalidate=31449600"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "d736a890008f4ab991e113f378e5b77633beda13aa8da900c8cfb465e65a781e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=footy-record",
+     "cookie": "afldb_design_preview=footy-record",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=86400, stale-while-revalidate=31449600"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "d736a890008f4ab991e113f378e5b77633beda13aa8da900c8cfb465e65a781e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=stats-desk",
+     "cookie": "afldb_design_preview=stats-desk",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=86400, stale-while-revalidate=31449600"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "d736a890008f4ab991e113f378e5b77633beda13aa8da900c8cfb465e65a781e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=club-archive",
+     "cookie": "afldb_design_preview=club-archive",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=86400, stale-while-revalidate=31449600"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "d736a890008f4ab991e113f378e5b77633beda13aa8da900c8cfb465e65a781e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "prerender_bypass",
+     "cookie": "__prerender_bypass=<forged>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=86400, stale-while-revalidate=31449600"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "d736a890008f4ab991e113f378e5b77633beda13aa8da900c8cfb465e65a781e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "bypass+preview_data",
+     "cookie": "__prerender_bypass=<forged>; __next_preview_data=<forged2>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=86400, stale-while-revalidate=31449600"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "d736a890008f4ab991e113f378e5b77633beda13aa8da900c8cfb465e65a781e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview+bypass",
+     "cookie": "afldb_design_preview=stats-desk; __prerender_bypass=<forged>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=86400, stale-while-revalidate=31449600"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "d736a890008f4ab991e113f378e5b77633beda13aa8da900c8cfb465e65a781e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "path": "/brownlow/2003",
+   "variants": [
+    {
+     "variant": "none",
+     "cookie": "",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "36d2806ed267163719b89add1ecd683cc772ab415e10c13d7402266a4e5fbf7e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=footy-record",
+     "cookie": "afldb_design_preview=footy-record",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "36d2806ed267163719b89add1ecd683cc772ab415e10c13d7402266a4e5fbf7e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=stats-desk",
+     "cookie": "afldb_design_preview=stats-desk",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "36d2806ed267163719b89add1ecd683cc772ab415e10c13d7402266a4e5fbf7e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=club-archive",
+     "cookie": "afldb_design_preview=club-archive",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "36d2806ed267163719b89add1ecd683cc772ab415e10c13d7402266a4e5fbf7e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "prerender_bypass",
+     "cookie": "__prerender_bypass=<forged>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "36d2806ed267163719b89add1ecd683cc772ab415e10c13d7402266a4e5fbf7e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "bypass+preview_data",
+     "cookie": "__prerender_bypass=<forged>; __next_preview_data=<forged2>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "36d2806ed267163719b89add1ecd683cc772ab415e10c13d7402266a4e5fbf7e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview+bypass",
+     "cookie": "afldb_design_preview=stats-desk; __prerender_bypass=<forged>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "36d2806ed267163719b89add1ecd683cc772ab415e10c13d7402266a4e5fbf7e"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "path": "/matches/16726",
+   "variants": [
+    {
+     "variant": "none",
+     "cookie": "",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "20ba4dd11a6e25c60024457fd5b238ae7d48fbb9ede2b99416c0c85e4105d4a2"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=footy-record",
+     "cookie": "afldb_design_preview=footy-record",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "20ba4dd11a6e25c60024457fd5b238ae7d48fbb9ede2b99416c0c85e4105d4a2"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=stats-desk",
+     "cookie": "afldb_design_preview=stats-desk",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "20ba4dd11a6e25c60024457fd5b238ae7d48fbb9ede2b99416c0c85e4105d4a2"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=club-archive",
+     "cookie": "afldb_design_preview=club-archive",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "20ba4dd11a6e25c60024457fd5b238ae7d48fbb9ede2b99416c0c85e4105d4a2"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "prerender_bypass",
+     "cookie": "__prerender_bypass=<forged>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "20ba4dd11a6e25c60024457fd5b238ae7d48fbb9ede2b99416c0c85e4105d4a2"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "bypass+preview_data",
+     "cookie": "__prerender_bypass=<forged>; __next_preview_data=<forged2>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "20ba4dd11a6e25c60024457fd5b238ae7d48fbb9ede2b99416c0c85e4105d4a2"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview+bypass",
+     "cookie": "afldb_design_preview=stats-desk; __prerender_bypass=<forged>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "20ba4dd11a6e25c60024457fd5b238ae7d48fbb9ede2b99416c0c85e4105d4a2"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "path": "/",
+   "variants": [
+    {
+     "variant": "none",
+     "cookie": "",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "46baaddc73a9d4867b78217d8d2a69fb617eb41cfe6010e496e06827b52b5f8b"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=footy-record",
+     "cookie": "afldb_design_preview=footy-record",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "46baaddc73a9d4867b78217d8d2a69fb617eb41cfe6010e496e06827b52b5f8b"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=stats-desk",
+     "cookie": "afldb_design_preview=stats-desk",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "46baaddc73a9d4867b78217d8d2a69fb617eb41cfe6010e496e06827b52b5f8b"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview=club-archive",
+     "cookie": "afldb_design_preview=club-archive",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      null
+     ],
+     "bodySha": [
+      "46baaddc73a9d4867b78217d8d2a69fb617eb41cfe6010e496e06827b52b5f8b"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": false,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "prerender_bypass",
+     "cookie": "__prerender_bypass=<forged>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "46baaddc73a9d4867b78217d8d2a69fb617eb41cfe6010e496e06827b52b5f8b"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "bypass+preview_data",
+     "cookie": "__prerender_bypass=<forged>; __next_preview_data=<forged2>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "46baaddc73a9d4867b78217d8d2a69fb617eb41cfe6010e496e06827b52b5f8b"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    },
+    {
+     "variant": "preview+bypass",
+     "cookie": "afldb_design_preview=stats-desk; __prerender_bypass=<forged>",
+     "statuses": [
+      200
+     ],
+     "cache": {
+      "HIT": 8
+     },
+     "workers": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "cacheControl": [
+      "s-maxage=3600, stale-while-revalidate=31532400"
+     ],
+     "setCookie": [
+      [
+       "__prerender_bypass=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None",
+       "__next_preview_data=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None"
+      ]
+     ],
+     "bodySha": [
+      "46baaddc73a9d4867b78217d8d2a69fb617eb41cfe6010e496e06827b52b5f8b"
+     ],
+     "banner": [
+      false
+     ],
+     "designs": [
+      []
+     ],
+     "dsPage": [
+      false
+     ],
+     "clearsPreviewCookies": true,
+     "cacheable": true,
+     "problems": []
+    }
+   ]
+  }
+ ],
+ "pass": true,
+ "problems": []
+}

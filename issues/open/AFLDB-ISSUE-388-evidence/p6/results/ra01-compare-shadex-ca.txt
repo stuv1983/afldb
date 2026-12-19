@@ -1,0 +1,68 @@
+pairs 750 (missing in after 0); layout differs (over/tcut/kind) 0; overflow 564, fit 186
+overflow rows with right shade < 40 at scroll 0: before 39, after 6; of these text cut (tcut>0.5): before 5, after 4; padding only: before 34, after 2
+text-cutting overflow rows 530: lowest r0 before 0, after 0; padding-only rows 34
+fit rows with any edge paint: before 0, after 0
+overflow rows: l0>0 before 0 after 0; rMax>0 before 4 after 4; pinned regions lMax>0 after 172; unpinned lMax<40 before 4 after 4
+hidden > 40 px but right shade < 40 (before): 4, after: 4
+worse after (r0 down >3, l0 up >3, rMax up >3, lMax down >3 unpinned): 0
+still weak after (6):
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w360 dark players "Every recognised player" hid 82 pad 0 tcut 69.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w360 light players "Every recognised player" hid 82 pad 0 tcut 69.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w390 light players "Every recognised player" hid 52 pad 0 tcut 39.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w390 dark players "Every recognised player" hid 52 pad 0 tcut 39.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0 ownImg true
+  PADONLY /brownlow?club=collingwood w390 light winners "Winners by season" hid 3 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 1->24 l0 0->0 rMax 0->0 lMax 0->25 ownImg true
+  PADONLY /brownlow?club=collingwood w390 dark winners "Winners by season" hid 3 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 0->21 l0 0->0 rMax 0->0 lMax 1->21 ownImg true
+before weak (<40):
+  PADONLY /seasons/1999 w360 light votes-round-6 "Brownlow votes" hid 5 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 2->57 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /seasons/1999 w360 dark votes-round-6 "Brownlow votes" hid 5 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 2->49 l0 0->0 rMax 0->0 lMax 0->0
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w360 dark players "Every recognised player" hid 82 pad 0 tcut 69.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star w360 dark nominations-by-season "Nominations by season" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 13->103 l0 0->0 rMax 0->0 lMax 0->0
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w360 light players "Every recognised player" hid 82 pad 0 tcut 69.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star w360 light nominations-by-season "Nominations by season" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 15->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star?q=zzzzqx w360 dark nominations-by-season "Nominations by season" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 13->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/rising-star?q=zzzzqx w360 light nominations-by-season "Nominations by season" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 15->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/brownlow-medal w360 light multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/brownlow-medal w360 dark multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow w360 dark multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?club=collingwood w360 dark multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?lq=zzzzqx w360 dark multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow w360 light multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?q=zzzzqx w360 dark multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?lq=zzzzqx w360 light multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?club=collingwood w360 light multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?q=zzzzqx w360 light multiple "Players with more than one Brownlow Medal" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/fitzroy w390 light players "Players" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/fitzroy w390 dark players "Players" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/footscray w390 light players "Players" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/footscray w390 dark players "Players" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/brisbane-lions w390 light players "Players" hid 5 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 2->57 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/brisbane-lions w390 dark players "Players" hid 5 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 2->49 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/western-bulldogs w390 light players "Players" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 11->123 l0 0->0 rMax 0->0 lMax 0->0
+  TEXTCUT /clubs/sydney w390 dark players "Players" hid 15 pad 12.8 tcut 1.8 pins 1 cls ds-table-scroll r0 34->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /clubs/western-bulldogs w390 dark players "Players" hid 9 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 10->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /records/first-kick-goal?club=geelong w390 light by-club "First-kick goals by club" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 15->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /records/first-kick-goal w390 light by-club "First-kick goals by club" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 15->123 l0 0->0 rMax 0->0 lMax 0->0
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w390 light players "Every recognised player" hid 52 pad 0 tcut 39.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /records/first-kick-goal?q=zzzzqx w390 light by-club "First-kick goals by club" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 15->123 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /records/first-kick-goal w390 dark by-club "First-kick goals by club" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 13->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /records/first-kick-goal?club=geelong w390 dark by-club "First-kick goals by club" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 13->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/coleman w390 light multiple-winners "Multiple winners" hid 5 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 2->57 l0 0->0 rMax 0->0 lMax 0->0
+  TEXTCUT /records/first-kick-goal?q=zzzzqx w390 dark players "Every recognised player" hid 52 pad 0 tcut 39.6 pins 0 cls ds-table-scroll r0 0->0 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /records/first-kick-goal?q=zzzzqx w390 dark by-club "First-kick goals by club" hid 10 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 13->103 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /awards/coleman w390 dark multiple-winners "Multiple winners" hid 5 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 2->49 l0 0->0 rMax 0->0 lMax 0->0
+  PADONLY /brownlow?club=collingwood w390 light winners "Winners by season" hid 3 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 1->24 l0 0->0 rMax 0->0 lMax 0->25
+  PADONLY /brownlow?club=collingwood w390 dark winners "Winners by season" hid 3 pad 12.8 tcut 0 pins 1 cls ds-table-scroll r0 0->21 l0 0->0 rMax 0->0 lMax 1->21
+fit rows (first 12):
+  /clubs/fitzroy w360 light premiership-players "Premiership players" hid 0 pad 4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 light ds-table-scroll "Best and fairest" hid 0 pad 12.8 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 light ds-table-scroll "Captains" hid 0 pad 12.8 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 light ds-table-scroll "National honours" hid 0 pad 6.4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 dark premiership-players "Premiership players" hid 0 pad 4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 dark ds-table-scroll "Best and fairest" hid 0 pad 12.8 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 dark ds-table-scroll "Captains" hid 0 pad 12.8 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/fitzroy w360 dark ds-table-scroll "National honours" hid 0 pad 6.4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/footscray w360 light premiership-players "Premiership players" hid 0 pad 4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/footscray w360 light ds-table-scroll "Best and fairest" hid 0 pad 12.8 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/footscray w360 light ds-table-scroll "Captains" hid 0 pad 6.4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+  /clubs/footscray w360 light ds-table-scroll "National honours" hid 0 pad 6.4 tcut 0 pins 1 cls ds-table-scroll paint before 0,0,0,0 after 0,0,0,0
+overflow rows hidden 2-40 px: 130; shade before min 0, after min 21

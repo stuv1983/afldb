@@ -1,0 +1,21 @@
+1s jobs left 609/612 rows 0
+2s jobs left 608/612 rows 0
+2s jobs left 607/612 rows 0
+3s jobs left 606/612 rows 0
+48s jobs left 592/612 rows 180
+48s jobs left 591/612 rows 180
+58s jobs left 577/612 rows 220
+59s jobs left 576/612 rows 220
+72s jobs left 560/612 rows 240
+88s jobs left 539/612 rows 260
+88s jobs left 538/612 rows 260
+104s jobs left 514/612 rows 280
+133s jobs left 468/612 rows 340
+155s jobs left 437/612 rows 380
+163s jobs left 426/612 rows 400
+208s jobs left 366/612 rows 460
+265s jobs left 282/612 rows 480
+305s jobs left 219/612 rows 500
+307s jobs left 218/612 rows 500
+DONE ca focus before rows 534 errors 0 logging 0 refused 0 448s
+RC=0 t=997s

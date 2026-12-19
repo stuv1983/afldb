@@ -1,0 +1,9 @@
+ca 1440 unmatched      status 404 design ["club-archive"] ds-page null ds-root 1 listeners focusin 3 pointerdown 3 total 144; console err/warn 1, pageerrors 0, hydration 0
+ca 1440 season-1964    status 200 design ["club-archive"] ds-page season-year ds-root 1 listeners focusin 3 pointerdown 3 total 145; console err/warn 0, pageerrors 0, hydration 0
+ca 1440 club-fitzroy   status 200 design ["club-archive"] ds-page club-hub ds-root 1 listeners focusin 3 pointerdown 3 total 145; console err/warn 0, pageerrors 0, hydration 0
+ca 1440 brownlow-2003  status 200 design ["club-archive"] ds-page brownlow-year ds-root 1 listeners focusin 3 pointerdown 3 total 144; console err/warn 0, pageerrors 0, hydration 0
+ca  390 unmatched      status 404 design ["club-archive"] ds-page null ds-root 1 listeners focusin 3 pointerdown 3 total 144; console err/warn 1, pageerrors 0, hydration 0
+ca  390 season-1964    status 200 design ["club-archive"] ds-page season-year ds-root 1 listeners focusin 3 pointerdown 3 total 145; console err/warn 0, pageerrors 0, hydration 0
+ca  390 club-fitzroy   status 200 design ["club-archive"] ds-page club-hub ds-root 1 listeners focusin 2 pointerdown 2 total 143; console err/warn 0, pageerrors 0, hydration 0
+ca  390 brownlow-2003  status 200 design ["club-archive"] ds-page brownlow-year ds-root 1 listeners focusin 3 pointerdown 3 total 144; console err/warn 0, pageerrors 0, hydration 0
+PW ca: PASS (no hydration error, no page error)

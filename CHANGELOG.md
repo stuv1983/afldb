@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### ISSUE-388 P6: Footy Record, Stats Desk and Club Archive marked ready; keyboard focus clears pinned cells and fixed bars (19 December 2026; Classic stays the only live design)
+
+- `SITE_DESIGN_READINESS` marks the three designs ready (owner approval, one commit each). Ready means selectable through the authorised admin and release paths; no design is switched live, the stored selection stays Classic, and the release gates (`--accept-site-design`, `-AcceptSiteDesign`, exit 48) are unchanged.
+- Footy Record and Club Archive: the edge shade of a scrolling table now shows when only a few pixels are hidden (the Stats Desk C1 rule applied to both; text cut under a weak shade 5 and 8 regions before, 0 after).
+- All three designs: a keyboard-focused control inside a wide table is scrolled clear of the pinned first column(s), the right edge and Stats Desk's fixed bottom tab bar (WCAG 2.2 2.4.11). New `PinnedFocusReveal` client component in the design frame only; pointer focus and Classic are unaffected.
+- Readiness tests no longer depend on the live readiness constant; the refusal of an unready design is tested with a fixture.
+
 ### ISSUE-388 P6 C1: the Stats Desk edge shade shows when only a few pixels of a table are hidden (18 December 2026; commit `a557e41b`; PR #76 merged as `8cac2953`, deployed to DEV; Classic stays the live design)
 
 - Stats Desk only; Classic, Footy Record and Club Archive are unchanged (Classic HTML and computed styles equal to before).

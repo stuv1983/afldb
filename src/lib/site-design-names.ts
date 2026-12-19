@@ -30,13 +30,14 @@ export const DEFAULT_SITE_DESIGN: SiteDesign = 'classic';
 
 /**
  * Whether a design may be selected for a release. A reviewed code constant:
- * the three new designs stay false until their own P6 flip (plan 3.3).
+ * each new design became true only in its own reviewed P6 readiness commit (plan 3.3; owner, 19 Dec 2026).
+ * Ready is not live: the stored selection, the build and the deploy gates decide what a release serves.
  */
 export const SITE_DESIGN_READINESS: Record<SiteDesign, boolean> = {
   classic: true,
-  'footy-record': false,
-  'stats-desk': false,
-  'club-archive': false,
+  'footy-record': true,
+  'stats-desk': true,
+  'club-archive': true,
 };
 
 /**

@@ -1,0 +1,13 @@
+1s jobs left 609/612 rows 0
+22s jobs left 601/612 rows 120
+36s jobs left 591/612 rows 160
+65s jobs left 553/612 rows 240
+79s jobs left 533/612 rows 260
+91s jobs left 514/612 rows 280
+122s jobs left 468/612 rows 340
+149s jobs left 437/612 rows 380
+158s jobs left 426/612 rows 400
+258s jobs left 288/612 rows 480
+296s jobs left 224/612 rows 500
+DONE fr focus before rows 529 errors 0 logging 0 refused 0 418s
+RC=0 t=836s

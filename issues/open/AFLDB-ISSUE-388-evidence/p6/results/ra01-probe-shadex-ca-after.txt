@@ -1,0 +1,6 @@
+150s jobs left 68/96 rows 360
+160s jobs left 60/96 rows 380
+212s jobs left 46/96 rows 500
+293s jobs left 25/96 rows 700
+DONE ca shade after rows 750 errors 0 logging 0 refused 0 318s
+RC=0 t=654s

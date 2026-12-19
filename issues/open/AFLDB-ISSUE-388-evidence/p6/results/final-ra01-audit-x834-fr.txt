@@ -1,0 +1,46 @@
+/clubs/fitzroy :: NOTAB table-wrap "Fitzroy attendance records" @834d/834l
+/clubs/footscray :: NOTAB table-wrap "Western Bulldogs attendance records" @834d/834l
+/clubs/kangaroos :: NOTAB table-wrap "North Melbourne attendance records" @834d/834l
+/clubs/kangaroos :: NOTAB table-wrap "North Melbourne’s five largest crowds" @834d/834l
+/clubs/kangaroos :: PADONLY start table-wrap "North Melbourne’s five largest crowds" @834d/834l
+/clubs/brisbane-lions :: NOTAB table-wrap "Brisbane Lions attendance records" @834d/834l
+/clubs/brisbane-lions :: NOTAB table-wrap "Brisbane Lions’s five largest crowds" @834d/834l
+/clubs/sydney :: PADONLY start club-records "Club records" @834d/834l
+/clubs/sydney :: NOTAB table-wrap "Sydney attendance records" @834d/834l
+/clubs/western-bulldogs :: NOTAB table-wrap "Western Bulldogs attendance records" @834d/834l
+/clubs/university :: NOTAB table-wrap "University attendance records" @834d/834l
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Carlton versus Collingwood, decade by decade" @834d/834l
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Period-score rivalry records — Carlton and Collingwood" @834d/834l
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Meetings by venue — Carlton and Collingwood" @834d/834l
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Players who represented both Carlton and Collingwood" @834d/834l
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Brownlow votes polled in matches between these clubs — 534 v" @834d/834l
+/clubs/compare?club1=carlton&club2=collingwood :: NOTAB table-wrap "Carlton versus Collingwood — All matches, page 1 of 11" @834d/834l
+/coaches/dan-minogue-20 :: NOTAB table-wrap @834l/834d
+/coaches/dan-minogue-20?opponent=geelong :: NOTAB table-wrap @834d/834l
+/coaches/dan-minogue-20?opponent=not-a-club-zz :: NOTAB table-wrap @834l/834d
+/coaches/compare?a=1&b=3 :: NOTAB table-wrap @834d/834l
+/players/jack-dyer-6244 :: NOTAB table-wrap @834d/834l
+/afldb-design-check-404 :: STATUS 404 @834d/834l
+/records/most-disposals-in-a-game :: SHARED match "Most Disposals in a Match: match performances" 27/50 "Tom Mitchell" @834d/834l
+/records/not-a-record-zz :: STATUS 404 @834d/834l
+/awards/not-an-award-zz :: STATUS 404 @834d/834l
+/awards/rising-star/1900 :: STATUS 404 @834d/834l
+/brownlow/1942 :: STATUS 404 @834d/834l
+/honour-teams/not-a-team-zz :: STATUS 404 @834d/834l
+/players/dick-reynolds-3786 :: NOTAB table-wrap @834d/834l
+/players/scott-pendlebury-11724 :: PADONLY start matches "Match log" @834d/834l
+/search/qualifying-matches :: STATUS 404 @834d/834l
+/search/qualifying-matches?plan=not-a-token&club=collingwood :: STATUS 404 @834d/834l
+/match-search?search=1&club=collingwood,carlton&club_match=both :: PADONLY start results "Match search results" @834d/834l
+/matches/04866 :: STATUS 404 @834d/834l
+/matches/0 :: STATUS 404 @834d/834l
+/matches/4866abc :: STATUS 404 @834d/834l
+/matches/2147483648 :: STATUS 404 @834d/834l
+/matches/18275 :: STATUS 404 @834d/834l
+/venues/not-a-venue-zz/matches :: STATUS 404 @834d/834l
+/search/qualifying-matches?plan=eyJ2IjoxLCJncmFpbiI6InRlYW1fbWF0Y2giLCJtZXRyaWMiOiJ0ZWFtX3Njb3JlIiwiYWdnIjp7ImtpbmQiOiJtYXgifSwic2NvcGUiOnsiY2x1YkFnYWluc3QiOnsib3JnYW5pemF0aW9uSWQiOjMsInNsdWciOiJicmlzYmFuZS1saW9ucyIsIm5hbWUiOiJCcmlzYmFuZSBMaW9ucyJ9fSwiY2FyZWVyQ29uZGl0aW9ucyI6W10sImNhcmVlclByZWRpY2F0ZXMiOltdLCJjbHViU2Vhc29uQ29uZGl0aW9ucyI6W10sInRpZVBvbGljeSI6ImFsbCIsImxpbWl0IjoxMDB9&club=geelong :: STATUS 404 @834d/834l
+/aflw/players/Alexandra_Anderson?page=6 :: PADONLY start match-log "Match log" @834d/834l
+/aflw/players/Zz_No_Such_Player :: STATUS 404 @834d/834l
+/aflw/zz-not-a-page :: CONSOLE Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the @834d/834l
+REGION-AUDIT fr: 408 loads (204 routes), 194 overflowing regions, 194 photographed, 174 cut text at start (174 of them cued), 338 loads clean; {"NOTAB":52,"PADONLY":10,"STATUS":32,"SHARED":2,"CONSOLE":2}; logging 0; 338 s
+RC=0 t=2128s

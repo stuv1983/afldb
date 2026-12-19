@@ -1,0 +1,31 @@
+/* ISSUE-388 P6 RA-01 (19 Dec 2026): candidate scroll-cue covers for Footy Record and Club Archive, injected into the kept
+   11eabb7a loopback builds by region-audit.cjs --inject. Same selectors as the source rules (footy-record.css "Scroll cue",
+   club-archive.css "Scroll cue"); only the two `local` covers change: solid, calc(0.5rem + 2px) wide, in the container's own
+   background colour. Shades, offsets and the base colour unchanged. */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page] .ds-table-scroll,
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page[data-ds-page] .table-wrap {
+  background:
+    linear-gradient(var(--bg), var(--bg)) left / calc(0.5rem + 2px) 100% no-repeat local,
+    linear-gradient(var(--bg), var(--bg)) right / calc(0.5rem + 2px) 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--text-muted) 75%, transparent), transparent) left 1px top 0 / 0.5rem 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--text-muted) 75%, transparent), transparent) right 1px top 0 / 0.5rem 100% no-repeat scroll,
+    var(--bg);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] .ds-table-scroll {
+  background:
+    linear-gradient(var(--bg-raised), var(--bg-raised)) left / calc(0.5rem + 2px) 100% no-repeat local,
+    linear-gradient(var(--bg-raised), var(--bg-raised)) right / calc(0.5rem + 2px) 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--text-muted) 75%, transparent), transparent) left 1px top 0 / 0.5rem 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--text-muted) 75%, transparent), transparent) right 1px top 0 / 0.5rem 100% no-repeat scroll,
+    var(--bg-raised);
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] .table-wrap {
+  background:
+    linear-gradient(var(--bg), var(--bg)) left / calc(0.5rem + 2px) 100% no-repeat local,
+    linear-gradient(var(--bg), var(--bg)) right / calc(0.5rem + 2px) 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--text-muted) 75%, transparent), transparent) left 1px top 0 / 0.5rem 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--text-muted) 75%, transparent), transparent) right 1px top 0 / 0.5rem 100% no-repeat scroll,
+    var(--bg);
+}

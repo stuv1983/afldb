@@ -1,0 +1,58 @@
+{
+ "keyOnly": [
+  {
+   "cand": "215.js",
+   "base": "1176.js",
+   "candBytes": 6982,
+   "baseBytes": 44091,
+   "equalAfterMasking": false,
+   "minifierNaming": false,
+   "onlyCand": 1,
+   "onlyBase": 1
+  },
+  {
+   "cand": "4564.js",
+   "base": "4588.js",
+   "candBytes": 44092,
+   "baseBytes": 24227,
+   "equalAfterMasking": false,
+   "minifierNaming": false,
+   "onlyCand": 1,
+   "onlyBase": 1
+  },
+  {
+   "cand": "7743.js",
+   "base": "9869.js",
+   "candBytes": 9320,
+   "baseBytes": 9321,
+   "equalAfterMasking": false,
+   "minifierNaming": false,
+   "onlyCand": 1,
+   "onlyBase": 1
+  },
+  {
+   "cand": "9121.js",
+   "base": "9907.js",
+   "candBytes": 24227,
+   "baseBytes": 6985,
+   "equalAfterMasking": false,
+   "minifierNaming": false,
+   "onlyCand": 1,
+   "onlyBase": 1
+  }
+ ],
+ "mainApp": {
+  "candBytes": 529,
+  "baseBytes": 529,
+  "equalWithNumbersMasked": true
+ },
+ "siteFrame": {
+  "candModuleBytes": 2570,
+  "baseModuleBytes": 733,
+  "commonPrefix": 0,
+  "commonSuffix": 5,
+  "insertedInCand": "84084:(e,a,s)=>{\"use strict\";s.d(a,{SiteFrame:()=>o});var r=s(95155),l=s(73321),t=s(12115);let n=e=>\"sticky\"===getComputedStyle(e).position;function i(){return(0,t.useEffect)(()=>{let e=0,a=-1/0,s=()=>{a=performance.now()},r=s=>{let r=s.target;r instanceof Element&&r.closest(\".ds-root\")&&function(e,a){if(a<1e3)return!1;try{return e.matches(\":focus-visible\")}catch{return!0}}(r,performance.now()-a)&&(cancelAnimationFrame(e),e=requestAnimationFrame(()=>{document.activeElement===r&&(!function(e){var a,s;let r=e.closest(\".ds-page[data-ds-page] .ds-table-scroll, .ds-page[data-ds-page] .table-wrap\");if(!r||r.scrollWidth<=r.clientWidth+1)return;let l=e.closest(\"td, th\");if(!l||!r.contains(l)||n(l))return;let t=e.getBoundingClientRect(),i=r.getBoundingClientRect().left+r.clientLeft,c=(a=function(e,a){let s=e;for(let e of[...a].sort((e,a)=>e.left-a.left))e.left<=s+1&&e.right>s&&(s=e.right);return s}(i,Array.from(l.parentElement?.children??[]).filter(e=>e!==l&&n(e)).map(e=>e.getBoundingClientRect())),s=i+r.clientWidth,t.left<a+4?t.left-a-4:t.right>s-4?Math.max(0,Math.min(t.right-s+4,t.left-a-4)):0);0!==c&&(r.scrollLeft+=c)}(r),function(e){var a,s;let r=e.getBoundingClientRect(),l=Math.min(Math.max((r.left+r.right)/2,0),window.innerWidth-1),t=Math.min(Math.max((r.top+r.bottom)/2,0),window.innerHeight-1),n=document.elementFromPoint(l,t);if(!n||e.contains(n))return;let i=n;for(;i&&\"fixed\"!==getComputedStyle(i).position;)i=i.parentElement;if(!i||i.contains(e))return;let c=(a=i.getBoundingClientRect(),s=window.innerHeight,a.bottom-a.top>s/2?0:a.top>=s/2?r.bottom>a.top-4?r.bottom-a.top+4:0:r.top<a.bottom+4?r.top-a.bottom-4:0);0!==c&&window.scrollBy(0,c)}(r))}))};return document.addEventListener(\"pointerdown\",s,!0),document.addEventListener(\"focusin\",r),()=>{cancelAnimationFrame(e),document.removeEventListener(\"pointerdown\",s,!0),document.removeEventListener(\"focusin\",r)}},[]),null}var c=s(30772);function o({design:e,before:a,sidebarLayout:s,sidebarNav:t,after:n,fontClass:d,shell:h,children:m}){let u=(0,l.usePathname)()??\"/\";return(0,c.S7)(u)?(0,r.jsxs)(r.Fragment,{children:[a,s?(0,r.jsxs)(\"div\",{className:\"container layout-shell\",children:[(0,r.jsx)(\"div\",{className:\"layout-nav\",children:t}),(0,r.jsx)(\"main\",{id:\"main\",className:\"layout-main\",children:m})]}):(0,r.jsx)(\"main\",{id:\"main\",children:(0,r.jsx)(\"div\",{className:\"container\",children:m})}),n]}):(0,r.jsxs)(\"div\",{className:`site-design ds-root ds-${e} ${d}`,\"data-site-design\":e,children:[h.before,(0,r.jsx)(\"main\",{id:\"main\",className:\"ds-main\",children:m}),h.after,(0,r.jsx)(i,{})",
+  "removedFromBase": "98430:(e,a,s)=>{\"use strict\";s.d(a,{SiteFrame:()=>n});var r=s(95155),l=s(73321),t=s(30772);function n({design:e,before:a,sidebarLayout:s,sidebarNav:i,after:c,fontClass:d,shell:o,children:h}){let m=(0,l.usePathname)()??\"/\";return(0,t.S7)(m)?(0,r.jsxs)(r.Fragment,{children:[a,s?(0,r.jsxs)(\"div\",{className:\"container layout-shell\",children:[(0,r.jsx)(\"div\",{className:\"layout-nav\",children:i}),(0,r.jsx)(\"main\",{id:\"main\",className:\"layout-main\",children:h})]}):(0,r.jsx)(\"main\",{id:\"main\",children:(0,r.jsx)(\"div\",{className:\"container\",children:h})}),c]}):(0,r.jsxs)(\"div\",{className:`site-design ds-root ds-${e} ${d}`,\"data-site-design\":e,children:[o.before,(0,r.jsx)(\"main\",{id:\"main\",className:\"ds-main\",children:h}),o.after"
+ },
+ "keyOnlyBaseUnpaired": []
+}

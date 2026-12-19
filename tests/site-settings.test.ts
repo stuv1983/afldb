@@ -316,13 +316,13 @@ describe('site design selection (AFLDB-ISSUE-388)', () => {
     expect(DEFAULT_SITE_DESIGN).toBe('classic');
   });
 
-  it('SITE_DESIGN_READINESS lists every design, with only classic ready', () => {
+  it('SITE_DESIGN_READINESS lists every design, each with its reviewed readiness (one entry per P6 readiness commit)', () => {
     expect(Object.keys(SITE_DESIGN_READINESS).sort()).toEqual(SITE_DESIGNS.map((d) => d.value).sort());
     expect(SITE_DESIGNS.map((d) => d.label)).toEqual(['Classic', 'Footy Record', 'Stats Desk', 'Club Archive']);
     expect(SITE_DESIGN_READINESS.classic).toBe(true);
-    expect(SITE_DESIGN_READINESS['footy-record']).toBe(false);
-    expect(SITE_DESIGN_READINESS['stats-desk']).toBe(false);
-    expect(SITE_DESIGN_READINESS['club-archive']).toBe(false);
+    expect(SITE_DESIGN_READINESS['footy-record']).toBe(true);
+    expect(SITE_DESIGN_READINESS['stats-desk']).toBe(true);
+    expect(SITE_DESIGN_READINESS['club-archive']).toBe(true);
   });
 
   it('parseSiteSettings reads frontendDesign leniently, from raw text or a decoded value', () => {

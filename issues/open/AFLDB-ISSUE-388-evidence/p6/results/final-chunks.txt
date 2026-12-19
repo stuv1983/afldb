@@ -1,0 +1,22 @@
+chunk files cand 165 base 165; keys only cand 4, only base 4; masked-equal 158; differing 3; ambiguous keys 0
+KEY ONLY CAND 215.js 7004 B
+KEY ONLY CAND 4564.js 44112 B
+KEY ONLY CAND 7743.js 9338 B
+KEY ONLY CAND 9121.js 24259 B
+KEY ONLY BASE 1176.js
+KEY ONLY BASE 4588.js
+KEY ONLY BASE 9869.js
+KEY ONLY BASE 9907.js
+DIFF app/admin/settings/page.js cand 42845 B base 42845 B; modules only cand 1, only base 1; loaded by 0/206 route instances
+  + module:#:(e,a,t)=>{"use strict";t.d(a,{e5:()=>h,_2:()=>p,hM:()=>m,fP:()=>b,GJ:()=>r,Cb:()=>o,_j:()=>v,lY:()=>f,hI:()=>c,U2:()=>u,VU:()=>y});let s={"most-games":{slug:"most-games",title:"Most Games",definition:"Total VFL/AFL matches played, including finals, across all clubs.",unit:"Games"},"most-goa
+  - module:#:(e,a,t)=>{"use strict";t.d(a,{e5:()=>h,_2:()=>p,hM:()=>m,fP:()=>b,GJ:()=>r,Cb:()=>o,_j:()=>v,lY:()=>f,hI:()=>c,U2:()=>u,VU:()=>y});let s={"most-games":{slug:"most-games",title:"Most Games",definition:"Total VFL/AFL matches played, including finals, across all clubs.",unit:"Games"},"most-goa
+DIFF app/layout.js cand 37276 B base 35439 B; modules only cand 1, only base 1; loaded by 42/206 route instances
+  + module:#:(e,a,s)=>{"use strict";s.d(a,{SiteFrame:()=>o});var r=s(#),l=s(#),t=s(#);let n=e=>"sticky"===getComputedStyle(e).position;function i(){return(0,t.useEffect)(()=>{let e=0,a=-1/0,s=()=>{a=performance.now()},r=s=>{let r=s.target;r instanceof Element&&r.closest(".ds-root")&&function(e,a){if(a<1
+  - module:#:(e,a,s)=>{"use strict";s.d(a,{SiteFrame:()=>n});var r=s(#),l=s(#),t=s(#);function n({design:e,before:a,sidebarLayout:s,sidebarNav:i,after:c,fontClass:d,shell:o,children:h}){let m=(0,l.usePathname)()??"/";return(0,t.S7)(m)?(0,r.jsxs)(r.Fragment,{children:[a,s?(0,r.jsxs)("div",{className:"con
+DIFF main-app.js cand 529 B base 529 B; modules only cand 1, only base 1; loaded by 206/206 route instances
+  + whole:(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[#],{35703:()=>{},89360:(e,s,n)=>{Promise.resolve().then(n.t.bind(n,#,23)),Promise.resolve().then(n.t.bind(n,#,23)),Promise.resolve().then(n.t.bind(n,#,23)),Promise.resolve().then(n.t.bind(n,#,23)),Promise.resolve().then(n.t.bind(n,#,23))
+  - whole:(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[#],{35703:()=>{},55332:(e,s,n)=>{Promise.resolve().then(n.t.bind(n,#,23)),Promise.resolve().then(n.t.bind(n,#,23)),Promise.resolve().then(n.t.bind(n,#,23)),Promise.resolve().then(n.t.bind(n,#,23)),Promise.resolve().then(n.t.bind(n,#,23))
+route instances 206; with a chunk-name set different from base: 3
+  season-1911: only cand [215.js] only base [9907.js]
+  season-1964: only cand [215.js] only base [9907.js]
+  season-1999: only cand [215.js] only base [9907.js]

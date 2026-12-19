@@ -1,0 +1,11 @@
+slot budget: running servers 0 cost 0, build 0, new server 24 (workers 4 x (pool 3 + 3)) = 24 of 30
+live connections: {"max":100,"reserved":3,"used":7,"free":90}
+beta status: 200
+listener: LISTEN 0      511    127.0.0.1:3895 0.0.0.0:* users:(("node",pid=909008,fd=25))
+listener after: 
+listener after: 
+listener after: 
+listener after: 
+stopped group 909008 (/mnt/ssd/afldb-i388-p6-ca-20261219T0451Z/repo/.next/standalone)
+stopped straggler 909008 (/mnt/ssd/afldb-i388-p6-ca-20261219T0451Z/repo/.next/standalone)
+listener after: 

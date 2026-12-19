@@ -1,0 +1,19 @@
+design phase | regions pages | .focus tests fails(from0/max) [fixed-nav] | Tab inRegion fails [fixed] | ShiftTab inRegion fails [fixed] | failing regions | console | errors
+fr before     | 113 57 | 4850 294 (54/240) [0] | 1633 58 [0] | 1574 199 [0] | 46 | 0 | 0
+fr injected   | 113 57 | 4850 128 (0/128) [0] | 1633 1 [0] | 1574 3 [0] | 21 | 0 | 0
+fr injectedv2 | 113 57 | 4850 0 (0/0) [0] | 1633 0 [0] | 1574 0 [0] | 0 | 0 | 0
+ca before     | 111 50 | 4552 278 (31/247) [0] | 1586 91 [0] | 1522 144 [0] | 47 | 0 | 0
+ca injected   | 111 50 | 4552 181 (0/181) [0] | 1586 11 [0] | 1522 28 [0] | 36 | 0 | 0
+ca injectedv2 | 111 50 | 4552 0 (0/0) [0] | 1586 0 [0] | 1522 0 [0] | 0 | 0 | 0
+sd before     | 88 41 | 3588 525 (195/330) [276] | 1257 52 [2] | 1208 186 [0] | 70 | 0 | 0
+sd injected   | 88 41 | 3588 421 (151/270) [276] | 1257 4 [2] | 1208 32 [0] | 63 | 0 | 0
+sd injectedv2 | 88 41 | 3588 276 (151/125) [276] | 1257 2 [2] | 1208 0 [0] | 43 | 0 | 0
+
+REMAINING fr injectedv2
+
+REMAINING ca injectedv2
+
+REMAINING sd injectedv2
+  ds-table-scroll w390 pins1 :: covered by FIXED NAV.ds-sd-tabs regions 32 focus 199 tab 2 stab 0 | e.g. /aflw/clubs/mel season-by-season win 356 over 224 "2022 (Season 6)"
+  ds-table-scroll w390 pins2 :: covered by FIXED NAV.ds-sd-tabs regions 7 focus 53 tab 0 stab 0 | e.g. /aflw/match-search results win 356 over 470 "Euro-Yroke"
+  table-wrap w390 pins1 :: covered by FIXED NAV.ds-sd-tabs regions 4 focus 24 tab 0 stab 0 | e.g. /clubs/footscray table-wrap win 358 over 498 "Hawthorn"

@@ -1,0 +1,5 @@
+96s jobs left 103/112 rows 260
+200s jobs left 82/112 rows 520
+291s jobs left 32/112 rows 740
+DONE fr shade after rows 814 errors 0 logging 0 refused 0 323s
+RC=0 t=640s

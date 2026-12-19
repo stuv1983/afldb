@@ -21,6 +21,17 @@ const designPool = vi.hoisted(() => ({
   previousRows: [] as { key: string; value: unknown }[],
 }));
 
+// The readiness gate of saveSiteDesign (actions.ts) reads SITE_DESIGN_READINESS. The cases below set it per case
+// (RA-02, 19 Dec 2026) instead of reading the live constant, so a design's P6 readiness commit cannot remove the
+// refusal's only test, and a ready non-Classic design's save path is tested too. Every other export is the real one.
+const designReadiness = vi.hoisted(() => ({} as Record<string, boolean>));
+const ONLY_CLASSIC_READY = { classic: true, 'footy-record': false, 'stats-desk': false, 'club-archive': false };
+vi.mock('@/lib/site-settings', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/site-settings')>();
+  Object.assign(designReadiness, actual.SITE_DESIGN_READINESS);
+  return { ...actual, SITE_DESIGN_READINESS: designReadiness };
+});
+
 vi.mock('next/cache', () => ({
   revalidatePath: vi.fn(),
 }));
@@ -153,15 +164,23 @@ describe('saveSiteDesign (AFLDB-ISSUE-388)', () => {
     vi.mocked(audit).mockClear();
     vi.mocked(requireCapability).mockClear();
     delete process.env.AFLDB_SITE_DESIGN_BUILT;
+    Object.assign(designReadiness, ONLY_CLASSIC_READY);
   });
 
   afterEach(() => {
     delete process.env.AFLDB_SITE_DESIGN_BUILT;
   });
 
+  it('the readiness fixture covers exactly the real designs', async () => {
+    const actual = await vi.importActual<typeof import('@/lib/site-settings')>('@/lib/site-settings');
+    expect(Object.keys(designReadiness).sort()).toEqual(Object.keys(actual.SITE_DESIGN_READINESS).sort());
+    expect(actual.SITE_DESIGN_READINESS.classic).toBe(true);
+  });
+
   it('saveSiteDesign refuses an unready design on a direct request and writes nothing', async () => {
     const formData = new FormData();
     formData.set('design', 'stats-desk');
+    expect(designReadiness['stats-desk']).toBe(false);
 
     const result = await saveSiteDesign({}, formData);
 
@@ -219,6 +238,38 @@ describe('saveSiteDesign (AFLDB-ISSUE-388)', () => {
       { selected: 'classic', previous: null, liveBuilt: 'classic' },
       { userId: 1, label: 'admin@example.com' },
     );
+  });
+
+  it('saves a non-Classic design once it is marked ready, and audits it; nothing is revalidated (the live site is unchanged)', async () => {
+    designReadiness['stats-desk'] = true;
+    designPool.previousRows = [{ key: SETTING_KEYS.frontendDesign, value: '"classic"' }];
+    const formData = new FormData();
+    formData.set('design', 'stats-desk');
+
+    const result = await saveSiteDesign({}, formData);
+
+    expect(result.error).toBeUndefined();
+    expect(requireCapability).toHaveBeenCalledWith('site.settings');
+    expect(designPool.upserts).toEqual([[SETTING_KEYS.frontendDesign, '"stats-desk"', 1]]);
+    expect(audit).toHaveBeenCalledWith(
+      'settings.design_selected',
+      { selected: 'stats-desk', previous: 'classic', liveBuilt: 'classic' },
+      { userId: 1, label: 'admin@example.com' },
+    );
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it('a ready design is still refused without the capability: nothing is read, written or audited', async () => {
+    designReadiness['footy-record'] = true;
+    vi.mocked(requireCapability).mockRejectedValueOnce(new Error('NEXT_REDIRECT'));
+    const formData = new FormData();
+    formData.set('design', 'footy-record');
+
+    await expect(saveSiteDesign({}, formData)).rejects.toThrow('NEXT_REDIRECT');
+
+    expect(designPool.selects).toEqual([]);
+    expect(designPool.upserts).toEqual([]);
+    expect(audit).not.toHaveBeenCalled();
   });
 
   it('does not call revalidatePath: the live design is a build input', async () => {

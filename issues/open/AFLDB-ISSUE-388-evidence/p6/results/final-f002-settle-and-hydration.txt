@@ -1,0 +1,33 @@
+settle-ca-150-24703.json tested 960 focus fails 3 tab fails 0 stab fails 0 /clubs/footscray@360:2 /clubs/western-bulldogs@360:1
+settle-ca-150-7911.json tested 960 focus fails 1 tab fails 0 stab fails 0 /clubs/western-bulldogs@360:1
+settle-ca-3000-19345.json tested 960 focus fails 0 tab fails 0 stab fails 0 
+settle-ca-3000-367.json tested 960 focus fails 0 tab fails 0 stab fails 0 
+
+== /clubs/western-bulldogs 360
+run 1: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 1044 ms
+run 2: focusin document listeners right after gotoSettled 0 (3 = reveal attached); attached after 1123 ms
+run 3: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 976 ms
+run 4: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 954 ms
+logging 0
+== /clubs/footscray 360
+run 1: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 790 ms
+run 2: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 1034 ms
+run 3: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 805 ms
+run 4: focusin document listeners right after gotoSettled 2 (3 = reveal attached); attached after 720 ms
+logging 0
+== /seasons/1964 360
+run 1: focusin document listeners right after gotoSettled 3 (3 = reveal attached); attached after 0 ms
+run 2: focusin document listeners right after gotoSettled 3 (3 = reveal attached); attached after 0 ms
+run 3: focusin document listeners right after gotoSettled 3 (3 = reveal attached); attached after 0 ms
+run 4: focusin document listeners right after gotoSettled 3 (3 = reveal attached); attached after 0 ms
+logging 0
+
+dbg3 (3 pages, focus-visible logged, 500 ms settle):
+Sydney                     0 0 -> 0 fv true SPAN./TD
+Sydney                     max 297 -> 0 fv true SPAN./TD
+Melbourne Cricket Ground   0 0 -> 89 fv true A./TD
+Melbourne Cricket Ground   max 297 -> 194 fv true A./TD
+Melbourne                  0 0 -> 0 fv true SPAN./TD
+Melbourne                  max 297 -> 0 fv true SPAN./TD
+Melbourne Cricket Ground   0 0 -> 89 fv true A./TD
+Melbourne Cricket Ground   max 297 -> 194 fv true A./TD

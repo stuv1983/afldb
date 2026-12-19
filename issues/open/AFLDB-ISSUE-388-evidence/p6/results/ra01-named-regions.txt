@@ -1,0 +1,102 @@
+FR | PADONLY | /aflw/players/Aasta_O%2527Connor | match-log "Match log" | w834 | dark | hidden 10px | textcut 0px | shade before 14 | injected 117 | pad 12 | pins 1
+FR | PADONLY | /aflw/players/Aasta_O%2527Connor | match-log "Match log" | w834 | light | hidden 10px | textcut 0px | shade before 15 | injected 121 | pad 12 | pins 1
+FR | PADONLY | /aflw/players/Alexandra_Anderson?page=6 | match-log "Match log" | w834 | dark | hidden 2px | textcut 0px | shade before 0 | injected 8 | pad 12 | pins 1
+FR | PADONLY | /aflw/players/Alexandra_Anderson?page=6 | match-log "Match log" | w834 | light | hidden 2px | textcut 0px | shade before 0 | injected 8 | pad 12 | pins 1
+FR | PADONLY | /awards/brownlow-medal | multiple "Players with more than one Brownlow Medal" | w360 | dark | hidden 7px | textcut 0px | shade before 6 | injected 85 | pad 12 | pins 1
+FR | PADONLY | /awards/brownlow-medal | multiple "Players with more than one Brownlow Medal" | w360 | light | hidden 7px | textcut 0px | shade before 6 | injected 89 | pad 12 | pins 1
+FR | PADONLY | /awards/rising-star | nominations-by-season "Nominations by season" | w360 | dark | hidden 5px | textcut 0px | shade before 2 | injected 54 | pad 12 | pins 1
+FR | PADONLY | /awards/rising-star | nominations-by-club "Nominations by club" | w360 | dark | hidden 2px | textcut 0px | shade before 0 | injected 8 | pad 12 | pins 1
+FR | PADONLY | /awards/rising-star | nominations-by-season "Nominations by season" | w360 | light | hidden 5px | textcut 0px | shade before 2 | injected 57 | pad 12 | pins 1
+FR | PADONLY | /awards/rising-star | nominations-by-club "Nominations by club" | w360 | light | hidden 2px | textcut 0px | shade before 0 | injected 8 | pad 12 | pins 1
+FR | PADONLY | /awards/rising-star?q=zzzzqx | nominations-by-season "Nominations by season" | w360 | dark | hidden 5px | textcut 0px | shade before 2 | injected 54 | pad 12 | pins 1
+FR | PADONLY | /awards/rising-star?q=zzzzqx | nominations-by-club "Nominations by club" | w360 | dark | hidden 2px | textcut 0px | shade before 0 | injected 8 | pad 12 | pins 1
+FR | PADONLY | /awards/rising-star?q=zzzzqx | nominations-by-season "Nominations by season" | w360 | light | hidden 5px | textcut 0px | shade before 2 | injected 57 | pad 12 | pins 1
+FR | PADONLY | /awards/rising-star?q=zzzzqx | nominations-by-club "Nominations by club" | w360 | light | hidden 2px | textcut 0px | shade before 0 | injected 8 | pad 12 | pins 1
+FR | PADONLY | /brownlow | multiple "Players with more than one Brownlow Medal" | w360 | dark | hidden 7px | textcut 0px | shade before 6 | injected 85 | pad 12 | pins 1
+FR | PADONLY | /brownlow | multiple "Players with more than one Brownlow Medal" | w360 | light | hidden 7px | textcut 0px | shade before 6 | injected 89 | pad 12 | pins 1
+FR | PADONLY | /brownlow?club=collingwood | multiple "Players with more than one Brownlow Medal" | w360 | dark | hidden 7px | textcut 0px | shade before 6 | injected 85 | pad 12 | pins 1
+FR | PADONLY | /brownlow?club=collingwood | multiple "Players with more than one Brownlow Medal" | w360 | light | hidden 7px | textcut 0px | shade before 6 | injected 89 | pad 12 | pins 1
+FR | PADONLY | /brownlow?lq=zzzzqx | multiple "Players with more than one Brownlow Medal" | w360 | dark | hidden 7px | textcut 0px | shade before 6 | injected 85 | pad 12 | pins 1
+FR | PADONLY | /brownlow?lq=zzzzqx | multiple "Players with more than one Brownlow Medal" | w360 | light | hidden 7px | textcut 0px | shade before 6 | injected 89 | pad 12 | pins 1
+FR | PADONLY | /brownlow?q=zzzzqx | multiple "Players with more than one Brownlow Medal" | w360 | dark | hidden 7px | textcut 0px | shade before 6 | injected 85 | pad 12 | pins 1
+FR | PADONLY | /brownlow?q=zzzzqx | multiple "Players with more than one Brownlow Medal" | w360 | light | hidden 7px | textcut 0px | shade before 6 | injected 89 | pad 12 | pins 1
+FR | PADONLY | /clubs/brisbane-lions | table-wrap "Brisbane Lions’s five largest crowds" | w834 | dark | hidden 6px | textcut 0px | shade before 4 | injected 70 | pad 12 | pins 1
+FR | PADONLY | /clubs/brisbane-lions | table-wrap "Brisbane Lions’s five largest crowds" | w834 | light | hidden 6px | textcut 0px | shade before 4 | injected 73 | pad 12 | pins 1
+FR | PADONLY | /clubs/brisbane-lions | table-wrap "Brisbane Lions attendance records" | w1024 | dark | hidden 7px | textcut 0px | shade before 8 | injected 101 | pad 12 | pins 1
+FR | PADONLY | /clubs/brisbane-lions | table-wrap "Brisbane Lions attendance records" | w1024 | light | hidden 7px | textcut 0px | shade before 9 | injected 105 | pad 12 | pins 1
+FR | PADONLY | /clubs/fitzroy | table-wrap "Fitzroy attendance records" | w1024 | dark | hidden 5px | textcut 0px | shade before 4 | injected 70 | pad 12 | pins 1
+FR | PADONLY | /clubs/fitzroy | table-wrap "Fitzroy attendance records" | w1024 | light | hidden 5px | textcut 0px | shade before 4 | injected 73 | pad 12 | pins 1
+FR | PADONLY | /clubs/kangaroos | table-wrap "North Melbourne’s five largest crowds" | w834 | dark | hidden 4px | textcut 0px | shade before 1 | injected 39 | pad 12 | pins 1
+FR | PADONLY | /clubs/kangaroos | table-wrap "North Melbourne’s five largest crowds" | w834 | light | hidden 4px | textcut 0px | shade before 1 | injected 41 | pad 12 | pins 1
+FR | PADONLY | /clubs/sydney | club-records "Club records" | w834 | dark | hidden 3px | textcut 0px | shade before 0 | injected 24 | pad 12 | pins 1
+FR | PADONLY | /clubs/sydney | club-records "Club records" | w834 | light | hidden 3px | textcut 0px | shade before 1 | injected 24 | pad 12 | pins 1
+FR | PADONLY | /clubs/sydney | table-wrap "Sydney attendance records" | w1024 | light | hidden 11px | textcut 0px | shade before 23 | injected 121 | pad 12 | pins 1
+FR | PADONLY | /match-search?search=1&club=collingwood,carlton&club_match=both | results "Match search results" | w834 | dark | hidden 4px | textcut 0px | shade before 1 | injected 39 | pad 6.4 | pins 2
+FR | PADONLY | /match-search?search=1&club=collingwood,carlton&club_match=both | results "Match search results" | w834 | light | hidden 4px | textcut 0px | shade before 1 | injected 41 | pad 6.4 | pins 2
+FR | PADONLY | /players?page=268 | players "Players" | w834 | dark | hidden 10px | textcut 0px | shade before 14 | injected 117 | pad 12 | pins 1
+FR | PADONLY | /players?page=268 | players "Players" | w834 | light | hidden 10px | textcut 0px | shade before 15 | injected 121 | pad 12 | pins 1
+FR | PADONLY | /players?page=269 | players "Players" | w834 | dark | hidden 10px | textcut 0px | shade before 14 | injected 117 | pad 12 | pins 1
+FR | PADONLY | /players?page=269 | players "Players" | w834 | light | hidden 10px | textcut 0px | shade before 15 | injected 121 | pad 12 | pins 1
+FR | PADONLY | /players/patrick-voss-10252 | matches "Match log" | w834 | dark | hidden 9px | textcut 0px | shade before 11 | injected 117 | pad 12 | pins 1
+FR | PADONLY | /players/patrick-voss-10252 | matches "Match log" | w834 | light | hidden 9px | textcut 0px | shade before 11 | injected 121 | pad 12 | pins 1
+FR | PADONLY | /players/scott-pendlebury-11724 | matches "Match log" | w834 | dark | hidden 2px | textcut 0px | shade before 0 | injected 8 | pad 12 | pins 1
+FR | PADONLY | /players/scott-pendlebury-11724 | matches "Match log" | w834 | light | hidden 2px | textcut 0px | shade before 0 | injected 8 | pad 12 | pins 1
+FR | TEXTCUT | /aflw/match-search?outcome=decided&margin_max=5 | results "Matches" | w834 | dark | hidden 12px | textcut 5.7px | shade before 23 | injected 117 | pad 6.4 | pins 2
+FR | TEXTCUT | /aflw/match-search?outcome=decided&margin_max=5 | results "Matches" | w834 | light | hidden 12px | textcut 5.7px | shade before 23 | injected 121 | pad 6.4 | pins 2
+FR | TEXTCUT | /coaches/dan-minogue-20?opponent=geelong | table-wrap | w834 | dark | hidden 14px | textcut 2.2px | shade before 33 | injected 117 | pad 12 | pins 1
+FR | TEXTCUT | /coaches/dan-minogue-20?opponent=geelong | table-wrap | w834 | light | hidden 14px | textcut 2.2px | shade before 34 | injected 121 | pad 12 | pins 1
+FR | TEXTCUT | /records/most-goals?club=collingwood | career "Most Goals: career leaders" | w834 | dark | hidden 15px | textcut 3px | shade before 38 | injected 117 | pad 12 | pins 1
+CA | PADONLY | /aflw/players | players "AFLW players" | w834 | dark | hidden 9px | textcut 0px | shade before 10 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /aflw/players | players "AFLW players" | w834 | light | hidden 9px | textcut 0px | shade before 12 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /awards/brownlow-medal | multiple "Players with more than one Brownlow Medal" | w360 | dark | hidden 9px | textcut 0px | shade before 10 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /awards/brownlow-medal | multiple "Players with more than one Brownlow Medal" | w360 | light | hidden 9px | textcut 0px | shade before 11 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /awards/coleman | multiple-winners "Multiple winners" | w390 | dark | hidden 5px | textcut 0px | shade before 2 | injected 49 | pad 12.8 | pins 1
+CA | PADONLY | /awards/coleman | multiple-winners "Multiple winners" | w390 | light | hidden 5px | textcut 0px | shade before 2 | injected 57 | pad 12.8 | pins 1
+CA | PADONLY | /awards/rising-star | nominations-by-season "Nominations by season" | w360 | dark | hidden 10px | textcut 0px | shade before 13 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /awards/rising-star | nominations-by-season "Nominations by season" | w360 | light | hidden 10px | textcut 0px | shade before 15 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /awards/rising-star?q=zzzzqx | nominations-by-season "Nominations by season" | w360 | dark | hidden 10px | textcut 0px | shade before 13 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /awards/rising-star?q=zzzzqx | nominations-by-season "Nominations by season" | w360 | light | hidden 10px | textcut 0px | shade before 15 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /brownlow | multiple "Players with more than one Brownlow Medal" | w360 | dark | hidden 9px | textcut 0px | shade before 10 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /brownlow | multiple "Players with more than one Brownlow Medal" | w360 | light | hidden 9px | textcut 0px | shade before 11 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /brownlow?club=collingwood | multiple "Players with more than one Brownlow Medal" | w360 | dark | hidden 9px | textcut 0px | shade before 10 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /brownlow?club=collingwood | multiple "Players with more than one Brownlow Medal" | w360 | light | hidden 9px | textcut 0px | shade before 11 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /brownlow?club=collingwood | winners "Winners by season" | w390 | dark | hidden 3px | textcut 0px | shade before 0 | injected 21 | pad 12.8 | pins 1
+CA | PADONLY | /brownlow?club=collingwood | winners "Winners by season" | w390 | light | hidden 3px | textcut 0px | shade before 1 | injected 24 | pad 12.8 | pins 1
+CA | PADONLY | /brownlow?lq=zzzzqx | multiple "Players with more than one Brownlow Medal" | w360 | dark | hidden 9px | textcut 0px | shade before 10 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /brownlow?lq=zzzzqx | multiple "Players with more than one Brownlow Medal" | w360 | light | hidden 9px | textcut 0px | shade before 11 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /brownlow?q=zzzzqx | multiple "Players with more than one Brownlow Medal" | w360 | dark | hidden 9px | textcut 0px | shade before 10 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /brownlow?q=zzzzqx | multiple "Players with more than one Brownlow Medal" | w360 | light | hidden 9px | textcut 0px | shade before 11 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/brisbane-lions | players "Players" | w390 | dark | hidden 5px | textcut 0px | shade before 2 | injected 49 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/brisbane-lions | players "Players" | w390 | light | hidden 5px | textcut 0px | shade before 2 | injected 57 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/fitzroy | players "Players" | w390 | dark | hidden 9px | textcut 0px | shade before 10 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/fitzroy | players "Players" | w390 | light | hidden 9px | textcut 0px | shade before 11 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/footscray | players "Players" | w390 | dark | hidden 9px | textcut 0px | shade before 10 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/footscray | players "Players" | w390 | light | hidden 9px | textcut 0px | shade before 11 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/footscray | club-records "Club records" | w1024 | dark | hidden 11px | textcut 0px | shade before 20 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/footscray | club-records "Club records" | w1024 | light | hidden 11px | textcut 0px | shade before 23 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/western-bulldogs | players "Players" | w390 | dark | hidden 9px | textcut 0px | shade before 10 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/western-bulldogs | players "Players" | w390 | light | hidden 9px | textcut 0px | shade before 11 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/western-bulldogs | club-records "Club records" | w1024 | dark | hidden 11px | textcut 0px | shade before 20 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /clubs/western-bulldogs | club-records "Club records" | w1024 | light | hidden 11px | textcut 0px | shade before 23 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /records/coaches | most-games "Most games coached" | w761 | dark | hidden 4px | textcut 0px | shade before 1 | injected 35 | pad 12.8 | pins 1
+CA | PADONLY | /records/coaches | most-games "Most games coached" | w761 | light | hidden 4px | textcut 0px | shade before 1 | injected 41 | pad 12.8 | pins 1
+CA | PADONLY | /records/first-kick-goal | by-club "First-kick goals by club" | w390 | dark | hidden 10px | textcut 0px | shade before 13 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /records/first-kick-goal | by-club "First-kick goals by club" | w390 | light | hidden 10px | textcut 0px | shade before 15 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /records/first-kick-goal?club=geelong | by-club "First-kick goals by club" | w390 | dark | hidden 10px | textcut 0px | shade before 13 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /records/first-kick-goal?club=geelong | by-club "First-kick goals by club" | w390 | light | hidden 10px | textcut 0px | shade before 15 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /records/first-kick-goal?q=zzzzqx | by-club "First-kick goals by club" | w390 | dark | hidden 10px | textcut 0px | shade before 13 | injected 103 | pad 12.8 | pins 1
+CA | PADONLY | /records/first-kick-goal?q=zzzzqx | by-club "First-kick goals by club" | w390 | light | hidden 10px | textcut 0px | shade before 15 | injected 123 | pad 12.8 | pins 1
+CA | PADONLY | /seasons/1999 | votes-round-6 "Brownlow votes" | w360 | dark | hidden 5px | textcut 0px | shade before 2 | injected 49 | pad 12.8 | pins 1
+CA | PADONLY | /seasons/1999 | votes-round-6 "Brownlow votes" | w360 | light | hidden 5px | textcut 0px | shade before 2 | injected 57 | pad 12.8 | pins 1
+CA | TEXTCUT | /aflw/matches/2017-gf-brl-ade | team-sheet-brl "Brisbane team sheet" | w760 | dark | hidden 15px | textcut 2.3px | shade before 34 | injected 103 | pad 12.8 | pins 1
+CA | TEXTCUT | /aflw/matches/2017-gf-brl-ade | team-sheet-brl "Brisbane team sheet" | w761 | dark | hidden 14px | textcut 1.3px | shade before 29 | injected 103 | pad 12.8 | pins 1
+CA | TEXTCUT | /aflw/matches/2017-gf-brl-ade | team-sheet-brl "Brisbane team sheet" | w761 | light | hidden 14px | textcut 1.3px | shade before 34 | injected 123 | pad 12.8 | pins 1
+CA | TEXTCUT | /clubs/compare?club1=carlton&club2=collingwood | table-wrap "Brownlow votes polled in matches between these clubs — 534 v" | w1024 | dark | hidden 15px | textcut 2.7px | shade before 36 | injected 112 | pad 12 | pins 1
+CA | TEXTCUT | /clubs/compare?club1=carlton&club2=collingwood | table-wrap "Brownlow votes polled in matches between these clubs — 534 v" | w1024 | light | hidden 15px | textcut 2.7px | shade before 38 | injected 114 | pad 12 | pins 1
+CA | TEXTCUT | /clubs/fitzroy | table-wrap "Fitzroy’s five largest crowds" | w834 | dark | hidden 15px | textcut 3.3px | shade before 36 | injected 112 | pad 12 | pins 1
+CA | TEXTCUT | /clubs/fitzroy | table-wrap "Fitzroy’s five largest crowds" | w834 | light | hidden 15px | textcut 3.3px | shade before 38 | injected 114 | pad 12 | pins 1
+CA | TEXTCUT | /clubs/sydney | players "Players" | w390 | dark | hidden 15px | textcut 1.8px | shade before 34 | injected 103 | pad 12.8 | pins 1
+CA | TEXTCUT | /records/first-kick-goal?q=zzzzqx | players "Every recognised player" | w360 | dark | hidden 82px | textcut 69.6px | shade before 0 | injected 0 | pad 0 | pins 0
+CA | TEXTCUT | /records/first-kick-goal?q=zzzzqx | players "Every recognised player" | w360 | light | hidden 82px | textcut 69.6px | shade before 0 | injected 0 | pad 0 | pins 0
+CA | TEXTCUT | /records/first-kick-goal?q=zzzzqx | players "Every recognised player" | w390 | dark | hidden 52px | textcut 39.6px | shade before 0 | injected 0 | pad 0 | pins 0
+CA | TEXTCUT | /records/first-kick-goal?q=zzzzqx | players "Every recognised player" | w390 | light | hidden 52px | textcut 39.6px | shade before 0 | injected 0 | pad 0 | pins 0
