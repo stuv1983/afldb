@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-19T01:19:37.642Z",
+ "db": "afldb_dev",
+ "settings": [
+  {
+   "key": "site.frontend_design",
+   "value": "\"\\\"classic\\\"\"",
+   "updated_at": "2026-12-14T10:58:44.396Z",
+   "updated_by": 4
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+##### release status and verify
+release: current  8cac2953a4a6-lGt3nUklaZtsbW2xsln5s revision 8cac2953a4a6f1b7acdc9803f43cfde3e8f8f09d BUILD_ID lGt3nUklaZtsbW2xsln5s development
+release: previous 3208d9297130-xT7plZUB6SQmhSgDQYl_E revision 3208d92971303275e7910e4a6ae992344f92b43c BUILD_ID xT7plZUB6SQmhSgDQYl_E
+release: design   classic (source env)
+release: memory   afldb MemoryCurrent 728 MB
+release: process  305032 runs in /home/arm/afldb-releases/releases/8cac2953a4a6-lGt3nUklaZtsbW2xsln5s
+release: health   200 status=ok database=ok
+release: build    /_next/static/lGt3nUklaZtsbW2xsln5s/_buildManifest.js 200
+release: build    /_next/static/xT7plZUB6SQmhSgDQYl_E/_buildManifest.js 404 (previous; expect 404)
+release: activation service InvocationID 75c2789fc880491eaa2b77e0dfb0d06f NRestarts 5 ActiveEnter 2026-12-18T20:24:15.000Z
+release: activation restarted since promote (InvocationID 64ba670c566e4f819a83416f657eab6f -> 75c2789fc880491eaa2b77e0dfb0d06f)
+release: STATUS PASS 8cac2953a4a6-lGt3nUklaZtsbW2xsln5s
+release: 8cac2953a4a6-lGt3nUklaZtsbW2xsln5s: 105 server-output file(s) differ (ISR; allowed)
+release: VERIFY PASS 8cac2953a4a6-lGt3nUklaZtsbW2xsln5s (revision 8cac2953a4a6f1b7acdc9803f43cfde3e8f8f09d, BUILD_ID lGt3nUklaZtsbW2xsln5s, 13053 files)
+release: 3208d9297130-xT7plZUB6SQmhSgDQYl_E: 298 server-output file(s) differ (ISR; allowed)
+release: VERIFY PASS 3208d9297130-xT7plZUB6SQmhSgDQYl_E (revision 3208d92971303275e7910e4a6ae992344f92b43c, BUILD_ID xT7plZUB6SQmhSgDQYl_E, 13053 files)
+##### route tables
+new build dir /home/arm/afldb-releases/builds/20261218T201711Z-8cac2953a4a6-4c3fab
+previous build dir /home/arm/afldb-releases/builds/20261217T161703Z-3208d9297130-aeeef9
+lines new 171 prev 171
+4677c4c66ef84c433e0d8ab8e5e25d605a5a3f925c1f52d65ba5f188a31c5cbb  route-table-new.txt
+4677c4c66ef84c433e0d8ab8e5e25d605a5a3f925c1f52d65ba5f188a31c5cbb  route-table-prev.txt
+4677c4c66ef84c433e0d8ab8e5e25d605a5a3f925c1f52d65ba5f188a31c5cbb  /mnt/ssd/afldb-i388-p6-cand-20261218T0829Z/p6/route-table.txt
+4677c4c66ef84c433e0d8ab8e5e25d605a5a3f925c1f52d65ba5f188a31c5cbb  /mnt/ssd/afldb-i388-p6-sd-20261218T0829Z/p6/route-table.txt
+ROUTE TABLE new vs previous release: IDENTICAL
+ROUTE TABLE new vs C1 Classic cand a557e41b: IDENTICAL
+##### compiled CSS
+-- new release
+85cdf326b74dd1d40802b2e466283892e15af0f3b3387de7c354ad8178e49f1e 681b6dcf05361dc4.css
+260c0604d8e555b72c035d172fd96c3611764af904d5ff0d8a93094ee8da52f5 a0bf9893fbcefa7e.css
+edcbc080126e4e2209060379f9ac6e7899322b4b390c3e14b168a528de4dac25 afb92ad500ec07f9.css
+21d1998239aa49b67a6af72f906c9fa71a9aad6497d1d9b8f818224391b87fd6 d2c439614f7c76b6.css
+59020994acf0bd76bb831141e7b863006d2c43078036bdfd8594f5a07a8788cc d759cfbaf1e91730.css
+-- previous release
+4682ed58760dd52010cad17c5b332f502d8f362374780824d83112b6c00aa1cc 474ede0226b2576f.css
+85cdf326b74dd1d40802b2e466283892e15af0f3b3387de7c354ad8178e49f1e 681b6dcf05361dc4.css
+260c0604d8e555b72c035d172fd96c3611764af904d5ff0d8a93094ee8da52f5 a0bf9893fbcefa7e.css
+edcbc080126e4e2209060379f9ac6e7899322b4b390c3e14b168a528de4dac25 afb92ad500ec07f9.css
+59020994acf0bd76bb831141e7b863006d2c43078036bdfd8594f5a07a8788cc d759cfbaf1e91730.css
+CSS new release vs C1 SD build a557e41b (LbRpzeI9...): ALL 5 SHEETS BYTE-IDENTICAL
+CSS new release vs C1 Classic build a557e41b: ALL 5 SHEETS BYTE-IDENTICAL
+-- new vs previous release (expected: only the sheet holding the cue rule differs)
+1d0
+< 4682ed58760dd52010cad17c5b332f502d8f362374780824d83112b6c00aa1cc 474ede0226b2576f.css
+4a4
+> 21d1998239aa49b67a6af72f906c9fa71a9aad6497d1d9b8f818224391b87fd6 d2c439614f7c76b6.css
+sheets holding Stats Desk rules: d2c439614f7c76b6.css 
+d2c439614f7c76b6.css: C1 solid cover present: 0
+d2c439614f7c76b6.css: old 1.75rem fading cover present: 0
+##### anonymous /beta on the four workers
+      2 worker=1 build=lGt3nUklaZtsbW2xsln5s status=200 bytes=25218 data-ds-page=0 site-design=0 data-site-design= h1=Closed beta title=AFLDB Beta | AFLDB
+      2 worker=2 build=lGt3nUklaZtsbW2xsln5s status=200 bytes=25218 data-ds-page=0 site-design=0 data-site-design= h1=Closed beta title=AFLDB Beta | AFLDB
+      2 worker=3 build=lGt3nUklaZtsbW2xsln5s status=200 bytes=25218 data-ds-page=0 site-design=0 data-site-design= h1=Closed beta title=AFLDB Beta | AFLDB
+      2 worker=4 build=lGt3nUklaZtsbW2xsln5s status=200 bytes=25218 data-ds-page=0 site-design=0 data-site-design= h1=Closed beta title=AFLDB Beta | AFLDB
+##### health rows 63-68 and totals (read only)
+{"at":"2026-12-18T20:25:40.209Z","db":"afldb_dev","health63to68":["63","64","65","66","67","68"],"health":{"max_id":72,"max_at":"2026-12-17T07:05:43.869Z"},"log":{"max_id":8115,"max_at":"2026-12-10T20:08:14.829Z"}}
