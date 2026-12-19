@@ -6,7 +6,7 @@
  * and `SiteLayout`, which apply to Classic and to the admin pages only.
  *
  * The stored value is the SELECTION for the next release; the live design is
- * a build input (`AFLDB_SITE_DESIGN_BUILT`). See issues/open/AFLDB-ISSUE-388.md
+ * a build input (`AFLDB_SITE_DESIGN_BUILT`). See issues/closed/AFLDB-ISSUE-388.md
  * section 3.1. `src/lib/site-settings.ts` re-exports everything here, and is
  * the import site for application code.
  *

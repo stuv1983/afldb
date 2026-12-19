@@ -18,11 +18,13 @@ import type { SiteDesign } from '@/lib/site-design-names';
  * empty: no design presents any page body yet. P2 (AFLDB-ISSUE-388) covers `/`, the player profile and match log,
  * `/draft` and `/draft/[year]` in all three designs; P3 covers `/seasons`, `/seasons/[year]`, `/clubs`,
  * `/clubs/[slug]`, `/clubs/compare`, `/venues`, `/venues/[slug]`, `/coaches`, `/coaches/[slug]` and `/coaches/compare`
- * in all three designs (the two compare pages as the shared view in a design wrapper, P3 review 3.5); readiness is
- * unchanged (no design is ready). P5 (AFLDB-ISSUE-388, P5-I-2, R11-388-14): `/advanced-search` is listed for all three
+ * in all three designs (the two compare pages as the shared view in a design wrapper, P3 review 3.5); readiness was
+ * unchanged at P3. P5 (AFLDB-ISSUE-388, P5-I-2, R11-388-14): `/advanced-search` is listed for all three
  * designs as a redirect-only route (it only `permanentRedirect`s to `/players`, has no body and no page branch); the
  * eight rendered P5 routes join the manifest as each design lands. P6 (AFLDB-ISSUE-388): `/aflw` and its nine children,
- * `/about` and `/privacy` in all three designs (not-found and error are CSS-only boundaries, not routes here).
+ * `/about` and `/privacy` in all three designs (not-found and error are CSS-only boundaries, not routes here). Since
+ * ISSUE-388 P6 (`c0696402`) all three designs are ready in `SITE_DESIGN_READINESS`; Classic is the only live design,
+ * and activation is tracked by AFLDB-ISSUE-405.
  */
 export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]>> = {
   '/': ['footy-record', 'stats-desk', 'club-archive'],
