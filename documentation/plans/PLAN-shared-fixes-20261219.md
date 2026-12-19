@@ -246,3 +246,59 @@ Checkpoint 1 (19 Dec 2026, ~22:30 AEDT): S0-S4 done. Branch pushed at `0f004571`
 395/396/400/403, 174588d5 405-F comments, 0f004571 docs). Local: typecheck 0, lint gate 338/43 (ratchet unchanged), focused suites
 green. Host: base workspace `/mnt/ssd/afldb-shared-fixes-base-20261219T103938Z` (BUILD_ID `sK-ffgRthi1u2fZbnxEqM`) and kit dir
 `/mnt/ssd/afldb-shared-fixes-kit-20261219T103938Z` kept; no server running. Next: reviewer diff review (return 08), then S5.
+
+**Checkpoint 2 = HANDOVER (19 Dec 2026, ~23:10 AEDT; first orchestrator at its context ceiling).** Returns 01-09 persisted in
+`.phaneslight/returns/shared-fixes-20261219/` (ledger `LEDGER.md`). Branch head **`2ea395d7`** (pushed): d4d7b0c9 399/401,
+4615d1a0 395/396/400/403, 174588d5 405-F comments, 0f004571 docs, 2eb2d787 V-01..V-03 placeholder follow-ups (diff review 08
+PASS-WITH-MED, all three MED fixed), 2ea395d7 test-only re-pin of the F-M7-01 cancel-button census (H2 F-101, my omission).
+**Product code is identical at 2eb2d787 and 2ea395d7** (2ea395d7 changes tests/docs only), so the S5a builds remain valid.
+Local at 2ea395d7: typecheck 0; lint gate 338/43 PASS (at 2eb2d787); focused suites 2070 passed / 25 skipped / 0 failed
+(site-design, site-settings, site-design-parity, format, grid-solver-spec, deploy-release, admin-settings-actions);
+`tests/sync-dev-static.test.ps1` PASS (local, Windows). Windows full vitest: only environmental failures (integration needs
+`_test` DB; python/data) — Linux diff below is authoritative.
+**S5a done (return 09):** builds at 2eb2d787 — cand `/mnt/ssd/afldb-shared-fixes-cand-20261219T112037Z` BUILD_ID
+`KHatnsarqKSvrRSxT-x7V` (Classic, db), fr `/mnt/ssd/afldb-shared-fixes-fr-20261219T112037Z` `Qcu5Mvt2VsQ-o1FofbGfY`; sd and ca
+were BUILDING unattended at handover (`build-chain.sh`, status `out/s5a/build-chain.log` in the kit dir; workspaces
+`…-sd-20261219T112037Z`, `…-ca-20261219T112037Z`); `tests-chain.sh` running lint:gate (cand) then `tests/sync-dev-remote.test.sh`
+(results `out/s5a/s5a-lint-gate-cand.txt`, `s5a-sync-dev-remote-cand.txt`). Linux DB-free full vitest: base 110 failing files,
+cand 111; the ONLY cand-only failure was F-101, now re-pinned (re-run `tests/site-design.test.ts` in cand after `git fetch` +
+checkout of 2ea395d7's test file, or accept the local pass). Readiness all true in cand/fr bundles; built CSS has the new selectors.
+Telemetry at 11:20Z: nl_search_log 2294, app_health_events 73 (unchanged since S1); admin 21 disabled, 0 active.
+**Successor: exact next actions, in order.**
+1. Check the host chains finished (`ps -eo pid,etime,cmd | grep -E 'build-chain|tests-chain|flock'`), read build-chain.log
+   (sd/ca BUILD_IDs, readiness all true in their bundles), lint and sync-dev-remote results; confirm
+   `/mnt/ssd/afldb-shared-fixes-base-20261219T103938Z/repo/.env` exists (H2 moved it aside for vitest).
+2. Finish S5a: `site-design-check --expect <design> --workers 4 --expect-build <id>` on cand/fr/sd/ca (kit `s5a-run.sh sdcheck`,
+   `fault-server.cjs --four-workers`); Classic equality base-vs-base then base-vs-cand (`s5a-run.sh html`, `styles`; masks ONLY
+   from `docs/v2/evidence/shared-fixes-20261219/APPROVED-DIFFS.md`); telemetry + census after.
+3. S5b (can split into two workers on separate ports): (a) 399/401 fault + theme on cand and one design build with
+   `fault-proxy.cjs`/`fault-server.cjs`: transient recovery (one RSC request, no reload, URL kept), persistent (requests = clicks,
+   hard navigation or not, one PAGE_CRASH per failure, digest only, time to failure), focus after failed retry (keyboard and
+   pointer), `data-theme` for stored dark/light/none on error frame, route `notFound()`, unmatched URL, `/aflw/zz-not-a-page`
+   (after #418), AFLW home link under /aflw on not-found, all four designs at 360/390/1440; global-error via a Playwright `route`
+   rewrite of one root-layout client chunk (theme, focus ring, retry). (b) changed-surface visuals per review 08 "Mandatory S5
+   checks" 3-9 and return 06/07 lists: /players pin (360/390/430/834/1024/1440, light/dark, max scroll, hover, Shift+Tab focus
+   not under pin, expanded state), placeholders all displayed strings fully visible on /, /search, /aflw at
+   360/390/430/760/834/1440 in Chromium AND WebKit if installed (else declare "Chromium only"), designs' forms unchanged at
+   381-430, Hall of Fame empty state, Grid Solver label gap, /aflw/seasons "Not yet decided", Stats Desk tray absent on /aflw*
+   with two-column grid at >=1024 and selection kept, reduced-motion static placeholder, no new #418. PNGs gitignored under
+   `reports/ui-evidence/2026-12-19-shared-fixes/` (or host), listed with hashes; else `VISUAL: UNVERIFIED`.
+4. afldb-closure at the phase close (re-run typecheck/tests/build facts itself; `regen-registry`/`api-diff` for C-07 incl. the new
+   exports: aflw-club-label, aflw-season-premier, hall-of-fame-empty, NotFoundAflwLink, theme helpers, SearchBox helpers; review
+   `git diff 40a24823..HEAD -- tests` for removed `expect(` lines, V-10).
+5. PR to main from `claude/shared-fixes-20261219`, verify head, head-guarded merge (`gh.cjs PUT /repos/stuv1983/afldb/pulls/<n>/merge`
+   with `sha`; `MSYS_NO_PATHCONV=1`).
+6. ONE DEV deploy via `deploy/sync-dev.ps1` (PowerShell tool, no output redirection, no `-AcceptSiteDesign`; verified backup
+   first; fresh cold player slug never used on DEV — avoid bailey-banfield-938, ben-mckay-1114, fred-bamford-4519,
+   lachlan-keeffe-8368, bruce-reid-2407, beau-mccreery-1060, esava-ratugolea-4255). Confirmations per plan A-6 (rollback release
+   should become `c0696402165f-6JMvTHwB5DFXw-6e6Zp4c`). On failure: `release.mjs rollback`, stop for the owner.
+7. Records (S9): issues.md entries 395/396/399/400/401/403 (+ Open Issues table), 404 (from `ISSUE-404-ASSESSMENT.md`, external
+   URLs PENDING main session; include D1 F-001 MED: Haydn Bunton Jr hall_of_fame id 47 linked to player 5744 = Sr), 405 section F
+   dispositions (C-06 + old paths DONE in 174588d5 and 4615d1a0; C-07 per closure); declared limits: R-09/V-05 (403-4 window),
+   V-06 (null club names on other AFLW lists, empty link), A-9(b) #418 on unmatched /aflw/* (pre-existing beacon), A-9(d) no-JS
+   empty shell on error/route-404, V-04 no in-flight state, placeholders fit proven per engine as measured; P6-I-1 supersession
+   of both boundary pins and the F-M7-01 census re-pin; IssuesIndex.md; CHANGELOG.md Unreleased; run README + SHA256SUMS;
+   records PR + merge.
+8. Cleanup after confirming no worker/browser/server/chain is alive (log it): host workspaces
+   `/mnt/ssd/afldb-shared-fixes-{base,cand,fr,sd,ca}-*`, kit dir (after copying any evidence), build lock dir; keep backups,
+   releases, `D:\dev\afldb-issue-388`, `D:\afldb-retained\*`.
