@@ -1,0 +1,113 @@
+// components | Design root client hook keeping keyboard focus in scrolling tables clear of pinned cells
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+'use client';
+
+import { useEffect } from 'react';
+
+/** A design page's horizontally scrolling table regions (the same selectors as the design CSS scroll cue). */
+export const PINNED_FOCUS_REGION = '.ds-page[data-ds-page] .ds-table-scroll, .ds-page[data-ds-page] .table-wrap';
+
+/** Clearance kept between a focused control and a pinned cell or the region's edge, in CSS pixels. */
+export const PINNED_FOCUS_GAP = 4;
+
+/**
+ * How far to scroll a region (positive: towards its end) so a focused box sits clear of the pinned cells on its left
+ * (`left` is their right edge, or the region's inner start when nothing is pinned) and inside the region's inner right
+ * edge. A box wider than the room between them keeps its start in view. 0 when it is already clear.
+ */
+export function pinnedFocusDelta(box: { left: number; right: number }, left: number, right: number): number {
+  if (box.left < left + PINNED_FOCUS_GAP) return box.left - left - PINNED_FOCUS_GAP;
+  if (box.right > right - PINNED_FOCUS_GAP) {
+    return Math.max(0, Math.min(box.right - right + PINNED_FOCUS_GAP, box.left - left - PINNED_FOCUS_GAP));
+  }
+  return 0;
+}
+
+/**
+ * The right edge of a row's pinned band: the contiguous run of its sticky cells that grows from the region's inner start.
+ * Two adjacent pinned cells form one band, and a control partly scrolled off the left edge is still under it.
+ */
+export function pinnedBandEnd(start: number, pins: readonly { left: number; right: number }[]): number {
+  let end = start;
+  for (const r of [...pins].sort((p, q) => p.left - q.left)) {
+    if (r.left <= end + 1 && r.right > end) end = r.right;
+  }
+  return end;
+}
+
+/**
+ * How far to scroll the page (positive: down) so a focused box clears a fixed bar that covers it: a bar in the lower half
+ * of the viewport (Stats Desk's bottom tab bar) or the upper half. 0 when it is already clear.
+ */
+export function fixedBarDelta(
+  box: { top: number; bottom: number },
+  bar: { top: number; bottom: number },
+  viewportHeight: number,
+): number {
+  if (bar.top >= viewportHeight / 2) return box.bottom > bar.top - PINNED_FOCUS_GAP ? box.bottom - bar.top + PINNED_FOCUS_GAP : 0;
+  return box.top < bar.bottom + PINNED_FOCUS_GAP ? box.top - bar.bottom - PINNED_FOCUS_GAP : 0;
+}
+
+const isSticky = (el: Element) => getComputedStyle(el).position === 'sticky';
+
+/** Scrolls the focused element's table region so the element is not under a pinned cell of its row, nor past the edge. */
+export function revealPinnedFocus(target: Element): void {
+  const region = target.closest<HTMLElement>(PINNED_FOCUS_REGION);
+  if (!region || region.scrollWidth <= region.clientWidth + 1) return;
+  const cell = target.closest('td, th');
+  if (!cell || !region.contains(cell) || isSticky(cell)) return;
+  const box = target.getBoundingClientRect();
+  const view = region.getBoundingClientRect();
+  const start = view.left + region.clientLeft;
+  const pins = Array.from(cell.parentElement?.children ?? [])
+    .filter((other) => other !== cell && isSticky(other))
+    .map((other) => other.getBoundingClientRect());
+  const delta = pinnedFocusDelta(box, pinnedBandEnd(start, pins), start + region.clientWidth);
+  if (delta !== 0) region.scrollLeft += delta;
+}
+
+/** Scrolls the page so the focused element is not hidden under a fixed bar (checked at the element's centre). */
+export function revealPastFixedBars(target: Element): void {
+  const box = target.getBoundingClientRect();
+  const x = Math.min(Math.max((box.left + box.right) / 2, 0), window.innerWidth - 1);
+  const y = Math.min(Math.max((box.top + box.bottom) / 2, 0), window.innerHeight - 1);
+  const hit = document.elementFromPoint(x, y);
+  if (!hit || target.contains(hit)) return;
+  let bar: Element | null = hit;
+  while (bar && getComputedStyle(bar).position !== 'fixed') bar = bar.parentElement;
+  if (!bar || bar.contains(target)) return;
+  const delta = fixedBarDelta(box, bar.getBoundingClientRect(), window.innerHeight);
+  if (delta !== 0) window.scrollBy(0, delta);
+}
+
+/**
+ * Keyboard focus on a design page must not land under its pinned table cells or a fixed bar (AFLDB-ISSUE-388 P6
+ * F-002, WCAG 2.2 2.4.11). Browsers scroll a focused control into the scrollport but ignore sticky cells and fixed bars,
+ * and leave a partly visible control where it is, so Tab could stop on a link hidden behind the pinned name column or
+ * under Stats Desk's bottom tab bar. After the browser's own focus scroll (next animation frame), the table region and
+ * then the page are scrolled just enough to clear them. Keyboard focus only
+ * (`:focus-visible`): a pointer press is never moved under the pointer. Rendered once, inside the design root only
+ * (SiteFrame), so it never runs on Classic or staff pages. Its code is still part of the root layout's client script
+ * (SiteFrame is imported there), as the design headers are (declared difference DECL-01). Renders nothing.
+ */
+export function PinnedFocusReveal() {
+  useEffect(() => {
+    let frame = 0;
+    const onFocusIn = (event: FocusEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !target.closest('.ds-root') || !target.matches(':focus-visible')) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (document.activeElement !== target) return;
+        revealPinnedFocus(target);
+        revealPastFixedBars(target);
+      });
+    };
+    document.addEventListener('focusin', onFocusIn);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener('focusin', onFocusIn);
+    };
+  }, []);
+  return null;
+}

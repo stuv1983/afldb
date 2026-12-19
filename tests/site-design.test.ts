@@ -3739,3 +3739,120 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
     expect(pin[0].selectors).toEqual([`${wrap} tbody td.wide`, head(1), head(3)]);
   });
 });
+
+// ---- P6 F-002 (owner 19 Dec 2026): keyboard focus in a design table is kept clear of its pinned cells ----
+import {
+  PINNED_FOCUS_GAP,
+  PINNED_FOCUS_REGION,
+  PinnedFocusReveal,
+  fixedBarDelta,
+  pinnedBandEnd,
+  pinnedFocusDelta,
+  revealPinnedFocus,
+} from '@/components/site-design/primitives/PinnedFocusReveal';
+
+describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () => {
+  const G = PINNED_FOCUS_GAP;
+
+  it('pinnedFocusDelta scrolls back from under a pinned cell, forward past the right edge, and not at all when clear', () => {
+    // pinned cells end at 200, the region's inner right edge is 500
+    expect(pinnedFocusDelta({ left: 150, right: 230 }, 200, 500)).toBe(150 - 200 - G);
+    expect(pinnedFocusDelta({ left: 120, right: 180 }, 200, 500)).toBe(120 - 200 - G);
+    expect(pinnedFocusDelta({ left: 450, right: 540 }, 200, 500)).toBe(540 - 500 + G);
+    expect(pinnedFocusDelta({ left: 260, right: 400 }, 200, 500)).toBe(0);
+    expect(pinnedFocusDelta({ left: 200 + G, right: 500 - G }, 200, 500)).toBe(0);
+  });
+
+  it('pinnedBandEnd: adjacent pinned cells form one band from the region start; a gap or a later cell ends it', () => {
+    // /seasons/1911 round table: two pinned cells 16-96 and 96-208 in a region starting at 16 (worker trace, 19 Dec)
+    expect(pinnedBandEnd(16, [{ left: 96, right: 208 }, { left: 16, right: 96 }])).toBe(208);
+    // /clubs/footscray Brownlow table: one pinned cell 16-74; a control partly off the left edge at x=20 is still under it
+    expect(pinnedBandEnd(16, [{ left: 16, right: 74 }])).toBe(74);
+    expect(pinnedFocusDelta({ left: 20, right: 90 }, pinnedBandEnd(16, [{ left: 16, right: 74 }]), 380)).toBe(20 - 74 - G);
+    // nothing pinned, or a sticky cell that does not touch the band, leaves the region start
+    expect(pinnedBandEnd(16, [])).toBe(16);
+    expect(pinnedBandEnd(16, [{ left: 120, right: 200 }])).toBe(16);
+    expect(pinnedBandEnd(16, [{ left: 16, right: 74 }, { left: 90, right: 150 }])).toBe(74);
+  });
+
+  it('fixedBarDelta clears a bottom bar (Stats Desk tab bar) or a top bar, and leaves a clear control alone', () => {
+    const vh = 800;
+    expect(fixedBarDelta({ top: 740, bottom: 770 }, { top: 744, bottom: 800 }, vh)).toBe(770 - 744 + G);
+    expect(fixedBarDelta({ top: 600, bottom: 630 }, { top: 744, bottom: 800 }, vh)).toBe(0);
+    expect(fixedBarDelta({ top: 20, bottom: 50 }, { top: 0, bottom: 60 }, vh)).toBe(20 - 60 - G);
+    expect(fixedBarDelta({ top: 100, bottom: 130 }, { top: 0, bottom: 60 }, vh)).toBe(0);
+  });
+
+  it('a box wider than the room keeps its start in view, and is never scrolled backwards for the right edge', () => {
+    expect(pinnedFocusDelta({ left: 300, right: 900 }, 200, 500)).toBe(300 - 200 - G);
+    expect(pinnedFocusDelta({ left: 200 + G, right: 900 }, 200, 500)).toBe(0);
+  });
+
+  type Box = { left: number; right: number };
+  const fakeRegion = (view: Box, scroll: { width: number; client: number }) => {
+    const region = {
+      scrollLeft: 100, scrollWidth: scroll.width, clientWidth: scroll.client, clientLeft: 0,
+      getBoundingClientRect: () => view, contains: () => true,
+    };
+    return region;
+  };
+  const fakeCell = (box: Box, sticky: boolean, row: { children: unknown[] }) =>
+    ({ sticky, getBoundingClientRect: () => box, parentElement: row });
+  const withSticky = (fn: () => void) => {
+    const was = globalThis.getComputedStyle;
+    globalThis.getComputedStyle = ((el: { sticky?: boolean }) => ({ position: el.sticky ? 'sticky' : 'static' })) as never;
+    try { fn(); } finally { globalThis.getComputedStyle = was; }
+  };
+
+  it('revealPinnedFocus scrolls the region so a link under the pinned name cell clears it', () => {
+    withSticky(() => {
+      const region = fakeRegion({ left: 0, right: 400 }, { width: 900, client: 400 });
+      const row = { children: [] as unknown[] };
+      const pinned = fakeCell({ left: 0, right: 160 }, true, row);
+      const cell = fakeCell({ left: 120, right: 220 }, false, row);
+      row.children.push(pinned, cell);
+      const link = {
+        getBoundingClientRect: () => ({ left: 130, right: 210 }),
+        closest: (sel: string) => (sel === PINNED_FOCUS_REGION ? region : sel === 'td, th' ? cell : null),
+      };
+      revealPinnedFocus(link as never);
+      expect(region.scrollLeft).toBe(100 + (130 - 160 - G));
+    });
+  });
+
+  it('revealPinnedFocus leaves a table that fits, a pinned cell and a clear link alone', () => {
+    withSticky(() => {
+      const fits = fakeRegion({ left: 0, right: 400 }, { width: 400, client: 400 });
+      const row = { children: [] as unknown[] };
+      const pinned = fakeCell({ left: 0, right: 160 }, true, row);
+      const cell = fakeCell({ left: 200, right: 300 }, false, row);
+      row.children.push(pinned, cell);
+      const linkIn = (region: unknown, c: unknown) => ({
+        getBoundingClientRect: () => ({ left: 210, right: 290 }),
+        closest: (sel: string) => (sel === PINNED_FOCUS_REGION ? region : sel === 'td, th' ? c : null),
+      });
+      revealPinnedFocus(linkIn(fits, cell) as never);
+      expect(fits.scrollLeft).toBe(100);
+      const scrolls = fakeRegion({ left: 0, right: 400 }, { width: 900, client: 400 });
+      revealPinnedFocus(linkIn(scrolls, pinned) as never);
+      revealPinnedFocus(linkIn(scrolls, cell) as never);
+      expect(scrolls.scrollLeft).toBe(100);
+    });
+  });
+
+  it('renders nothing, and is mounted once, inside the design root only (never on Classic or staff pages)', () => {
+    expect(sdRenderToStaticMarkup(createElement(PinnedFocusReveal))).toBe('');
+    const frame = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteFrame.tsx'), 'utf8');
+    expect(frame.match(/<PinnedFocusReveal \/>/g)).toHaveLength(1);
+    const designBranch = frame.slice(frame.indexOf('className={`site-design ds-root'));
+    expect(designBranch).toContain('<PinnedFocusReveal />');
+    expect(frame.slice(0, frame.indexOf('className={`site-design ds-root'))).not.toContain('<PinnedFocusReveal');
+    const source = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(source).toContain(":focus-visible");
+    expect(source).toContain('requestAnimationFrame');
+    expect(source).toMatch(/revealPinnedFocus\(target\);\s*revealPastFixedBars\(target\);/);
+    expect(source).toContain("closest('.ds-root')");
+  });
+});
