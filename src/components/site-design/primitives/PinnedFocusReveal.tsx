@@ -1,4 +1,4 @@
-// components | Design root client hook keeping keyboard focus in scrolling tables clear of pinned cells
+// components | Client hooks keeping keyboard focus in scrolling tables (design root, Classic /players pin) clear of pinned cells
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 'use client';
 
@@ -68,9 +68,12 @@ export function isKeyboardFocus(target: Element, msSincePointer: number): boolea
   }
 }
 
-/** Scrolls the focused element's table region so the element is not under a pinned cell of its row, nor past the edge. */
-export function revealPinnedFocus(target: Element): void {
-  const region = target.closest<HTMLElement>(PINNED_FOCUS_REGION);
+/**
+ * Scrolls the focused element's table region so the element is not under a pinned cell of its row, nor past the edge.
+ * `regionSelector` names the scrolling region: the design regions by default, Classic's `.players-pin` for that island.
+ */
+export function revealPinnedFocus(target: Element, regionSelector: string = PINNED_FOCUS_REGION): void {
+  const region = target.closest<HTMLElement>(regionSelector);
   if (!region || region.scrollWidth <= region.clientWidth + 1) return;
   const cell = target.closest('td, th');
   if (!cell || !region.contains(cell) || isSticky(cell)) return;
@@ -98,17 +101,27 @@ export function revealPastFixedBars(target: Element): void {
   if (delta !== 0) window.scrollBy(0, delta);
 }
 
+/** Where a keyboard-focus reveal listens (`within`), which scrolling region it moves, and whether it also clears fixed bars. */
+export interface PinnedFocusScope {
+  readonly within: string;
+  readonly region: string;
+  readonly pastFixedBars: boolean;
+}
+
+/** The design root: the design table regions and the fixed bars (Stats Desk's bottom tab bar). */
+export const DESIGN_FOCUS_SCOPE: PinnedFocusScope = { within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true };
+
+/** Classic's `/players` pinned table only (AFLDB-ISSUE-396 F-501): its own wrapper, and no fixed-bar handling. */
+export const PLAYERS_PIN_FOCUS_SCOPE: PinnedFocusScope = { within: '.players-pin', region: '.players-pin', pastFixedBars: false };
+
 /**
- * Keyboard focus on a design page must not land under its pinned table cells or a fixed bar (AFLDB-ISSUE-388 P6
- * F-002, WCAG 2.2 2.4.11). Browsers scroll a focused control into the scrollport but ignore sticky cells and fixed bars,
- * and leave a partly visible control where it is, so Tab could stop on a link hidden behind the pinned name column or
- * under Stats Desk's bottom tab bar. After the browser's own focus scroll (next animation frame), the table region and
- * then the page are scrolled just enough to clear them. Keyboard focus only (`isKeyboardFocus`): nothing moves
- * within a second of a pointer press, so a tap or click is never moved under the pointer. Rendered once, inside the design root only
- * (SiteFrame), so it never runs on Classic or staff pages. Its code is still part of the root layout's client script
- * (SiteFrame is imported there), as the design headers are (declared difference DECL-01). Renders nothing.
+ * The shared keyboard-focus listener: after the browser's own focus scroll (next animation frame) the scope's table
+ * region, and for the designs the page, are scrolled just enough to clear pinned cells and fixed bars. Keyboard focus
+ * only (`isKeyboardFocus`): nothing moves within a second of a pointer press, so a tap or click is never moved under the
+ * pointer. Focus outside `scope.within` is ignored.
  */
-export function PinnedFocusReveal() {
+export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
+  const { within, region, pastFixedBars } = scope;
   useEffect(() => {
     let frame = 0;
     let lastPointer = Number.NEGATIVE_INFINITY;
@@ -117,13 +130,13 @@ export function PinnedFocusReveal() {
     };
     const onFocusIn = (event: FocusEvent) => {
       const target = event.target;
-      if (!(target instanceof Element) || !target.closest('.ds-root')) return;
+      if (!(target instanceof Element) || !target.closest(within)) return;
       if (!isKeyboardFocus(target, performance.now() - lastPointer)) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (document.activeElement !== target) return;
-        revealPinnedFocus(target);
-        revealPastFixedBars(target);
+        revealPinnedFocus(target, region);
+        if (pastFixedBars) revealPastFixedBars(target);
       });
     };
     document.addEventListener('pointerdown', onPointerDown, true);
@@ -133,6 +146,18 @@ export function PinnedFocusReveal() {
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('focusin', onFocusIn);
     };
-  }, []);
+  }, [within, region, pastFixedBars]);
+}
+
+/**
+ * Keyboard focus on a design page must not land under its pinned table cells or a fixed bar (AFLDB-ISSUE-388 P6
+ * F-002, WCAG 2.2 2.4.11). Browsers scroll a focused control into the scrollport but ignore sticky cells and fixed bars,
+ * and leave a partly visible control where it is, so Tab could stop on a link hidden behind the pinned name column or
+ * under Stats Desk's bottom tab bar. See `usePinnedFocusReveal`. Rendered once, inside the design root only
+ * (SiteFrame), so it never runs on Classic or staff pages. Its code is still part of the root layout's client script
+ * (SiteFrame is imported there), as the design headers are (declared difference DECL-01). Renders nothing.
+ */
+export function PinnedFocusReveal() {
+  usePinnedFocusReveal(DESIGN_FOCUS_SCOPE);
   return null;
 }

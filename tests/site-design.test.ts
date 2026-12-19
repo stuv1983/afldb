@@ -1912,6 +1912,11 @@ describe('P1b design CSS scope grammar (R5-388-01, R5-388-02)', () => {
     expect(classicRules).toEqual([
       '.search-form.search-box-form:not(.ds-root .search-form) input[type="search"]:placeholder-shown::-webkit-search-cancel-button {',
     ]);
+    // Closure C-004 (19 Dec 2026): pin the declaration block too, so the rule cannot grow beyond `display: none`.
+    const globalsCss = sfs.readFileSync(spath.join(SD_ROOT, 'src/styles/globals.css'), 'utf8').replace(/\r\n/g, '\n');
+    const ruleAt = globalsCss.indexOf(classicRules[0]);
+    const body = globalsCss.slice(ruleAt + classicRules[0].length, globalsCss.indexOf('}', ruleAt)).trim();
+    expect(body).toBe('display: none;');
   });
 
   it('F-M7-01 false pass: margin and fit are taken against the rendered text area, never the content box, and an unknown text area fails closed', () => {
@@ -4002,8 +4007,10 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
 
 // ---- P6 F-002 (owner 19 Dec 2026): keyboard focus in a design table is kept clear of its pinned cells ----
 import {
+  DESIGN_FOCUS_SCOPE,
   PINNED_FOCUS_GAP,
   PINNED_FOCUS_REGION,
+  PLAYERS_PIN_FOCUS_SCOPE,
   POINTER_FOCUS_WINDOW_MS,
   PinnedFocusReveal,
   fixedBarDelta,
@@ -4013,6 +4020,7 @@ import {
   revealPastFixedBars,
   revealPinnedFocus,
 } from '@/components/site-design/primitives/PinnedFocusReveal';
+import { PlayersPinFocusReveal } from '@/components/PlayersPinFocusReveal';
 
 describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () => {
   const G = PINNED_FOCUS_GAP;
@@ -4163,7 +4171,92 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(source).toContain(":focus-visible");
     expect(source).toContain("addEventListener('pointerdown', onPointerDown, true)");
     expect(source).toContain('requestAnimationFrame');
-    expect(source).toMatch(/revealPinnedFocus\(target\);\s*revealPastFixedBars\(target\);/);
-    expect(source).toContain("closest('.ds-root')");
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-396, shared-fixes 19 Dec 2026, F-501/F-502): the listener is now one shared hook
+    // (`usePinnedFocusReveal(scope)`) used by the design component with DESIGN_FOCUS_SCOPE (same `.ds-root` guard, same
+    // region selector, same reveal-then-fixed-bars order) and by Classic's `/players` island. The two source pins that
+    // named the literal `closest('.ds-root')` and the unconditional call pair now pin the same behaviour through the scope.
+    expect(source).toMatch(/revealPinnedFocus\(target, region\);\s*if \(pastFixedBars\) revealPastFixedBars\(target\);/);
+    expect(source).toContain('target.closest(within)');
+    expect(source).toContain("within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true");
+    expect(source).toMatch(/export function PinnedFocusReveal\(\) \{\s*usePinnedFocusReveal\(DESIGN_FOCUS_SCOPE\);/);
+    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true });
+  });
+
+  // ---- ISSUE-396 F-501 (shared-fixes 19 Dec 2026): Classic /players pin, keyboard focus never under the pinned column ----
+  it('F-501: the same reveal serves a `.players-pin` region (Classic), and stays a no-op for the design selector and for pinned or clear links', () => {
+    withSticky(() => {
+      const region = fakeRegion({ left: 0, right: 400 }, { width: 900, client: 400 });
+      const row = { children: [] as unknown[] };
+      const pinned = fakeCell({ left: 0, right: 144 }, true, row);
+      const cell = fakeCell({ left: 100, right: 180 }, false, row);
+      row.children.push(pinned, cell);
+      const link = (box: Box, c: unknown) => ({
+        getBoundingClientRect: () => box,
+        // only the Classic wrapper selector resolves to a region: the design selector finds nothing on a Classic page
+        closest: (sel: string) => (sel === PLAYERS_PIN_FOCUS_SCOPE.region ? region : sel === 'td, th' ? c : null),
+      });
+      // Shift+Tab to "Span": the browser leaves it under the 144 px pin (box.left 110 < 144), so it is scrolled back out
+      revealPinnedFocus(link({ left: 110, right: 170 }, cell) as never);
+      expect(region.scrollLeft, 'default (design) selector: nothing found, no scroll').toBe(100);
+      revealPinnedFocus(link({ left: 110, right: 170 }, cell) as never, PLAYERS_PIN_FOCUS_SCOPE.region);
+      expect(region.scrollLeft).toBe(100 + (110 - 144 - G));
+      // a link already clear of the pin, and the pinned column's own link, do not move the table
+      revealPinnedFocus(link({ left: 200, right: 260 }, cell) as never, PLAYERS_PIN_FOCUS_SCOPE.region);
+      revealPinnedFocus(link({ left: 10, right: 70 }, pinned) as never, PLAYERS_PIN_FOCUS_SCOPE.region);
+      expect(region.scrollLeft).toBe(100 + (110 - 144 - G));
+    });
+  });
+
+  it('F-501: the Classic island is scoped to `.players-pin`, ignores fixed bars, renders nothing and is mounted only by the Classic /players branch', () => {
+    expect(PLAYERS_PIN_FOCUS_SCOPE).toEqual({ within: '.players-pin', region: '.players-pin', pastFixedBars: false });
+    expect(sdRenderToStaticMarkup(createElement(PlayersPinFocusReveal))).toBe('');
+    const page = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/players/page.tsx'), 'utf8');
+    expect(page.match(/<PlayersPinFocusReveal \/>/g)).toHaveLength(1);
+    // after the design branch's return, so a design never mounts it, and inside the Classic table markup's fragment
+    expect(page.indexOf('<PlayersPinFocusReveal />')).toBeGreaterThan(page.indexOf("if (design !== 'classic')"));
+    expect(page.indexOf('<PlayersPinFocusReveal />')).toBeLessThan(page.indexOf('<div className="table-wrap players-pin">'));
+    // never in the root frame (it would run on every route) nor in a design page
+    const frame = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteFrame.tsx'), 'utf8');
+    expect(frame).not.toContain('PlayersPinFocusReveal');
+    // the island lives outside `site-design/` (the page-branch invariant keeps design components inside the design branch)
+    const island = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/PlayersPinFocusReveal.tsx'), 'utf8');
+    expect(island).toContain("'use client'");
+    expect(island).toMatch(/export function PlayersPinFocusReveal\(\) \{\s*usePinnedFocusReveal\(PLAYERS_PIN_FOCUS_SCOPE\);/);
+    const source = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(source).not.toContain('PlayersPinFocusReveal');
+    // pointer focus never moves the table: the keyboard test precedes the scheduled reveal
+    expect(source.indexOf('isKeyboardFocus(target, performance.now() - lastPointer)')).toBeLessThan(source.indexOf('requestAnimationFrame(() =>'));
+  });
+
+  it('F-502: a sort control keeps a visible focus ring although its inline `all: unset` resets outline (only outline is !important)', () => {
+    const rules: { decls: Record<string, string>; important: string[] }[] = [];
+    parseCss(sdRead('src/styles/globals.css')).walkRules((rule) => {
+      if (!rule.selectors.map((s) => s.trim()).includes('.sort-control:focus-visible')) return;
+      const decls: Record<string, string> = {};
+      const important: string[] = [];
+      rule.each((child) => {
+        if (child.type !== 'decl') return;
+        decls[child.prop] = child.value;
+        if (child.important) important.push(child.prop);
+      });
+      rules.push({ decls, important });
+    });
+    expect(rules, 'exactly one Classic rule').toHaveLength(1);
+    // same values as the global `:focus-visible` ring (2px solid var(--focus), offset 2px), beating the inline reset
+    expect(rules[0].decls).toEqual({ outline: '2px solid var(--focus)', 'outline-offset': '2px' });
+    expect(rules[0].important.sort()).toEqual(['outline', 'outline-offset']);
+    const global = parseCss(sdRead('src/styles/globals.css'));
+    let ring: Record<string, string> | null = null;
+    global.walkRules((rule) => {
+      if (rule.parent?.type !== 'root' || rule.selector.trim() !== ':focus-visible') return;
+      ring = {};
+      rule.each((child) => { if (child.type === 'decl') ring![child.prop] = child.value; });
+    });
+    expect(ring).toMatchObject({ outline: rules[0].decls.outline, 'outline-offset': rules[0].decls['outline-offset'] });
+    // the inline reset that makes the rule necessary is still in the component (unfocused rendering is unchanged)
+    const header = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SortableHeader.tsx'), 'utf8');
+    expect(header.match(/style=\{\{ all: 'unset', cursor: 'pointer', display: 'inline-flex' \}\}/g)).toHaveLength(2);
   });
 });

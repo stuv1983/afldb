@@ -547,6 +547,16 @@ td.wide { white-space: normal; min-width: 12rem; }
   .players-pin :is(th, td):not(:first-child) :is(a, button) { scroll-margin-inline-start: 9.5rem; }
 }
 
+/* ISSUE-396 F-502: SortableHeader's inline `all: unset` also resets `outline`, so the global `:focus-visible` ring
+   never showed on a sort link or button. An inline style outranks any stylesheet rule that is not `!important`, so
+   only the two outline properties are `!important` here. Same ring as the global rule above (2px, offset 2px,
+   `--focus`). Keyboard focus only: nothing changes unfocused. Footy Record and Club Archive keep their own 3px
+   `!important` rules (higher specificity). */
+.sort-control:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
 /* Admin audit viewer (AFLDB-ISSUE-157). The ledgers hold emails, JSON
    payloads and before/after values with no natural break point; `normal`
    white space alone cannot wrap those, so a long value used to widen the
