@@ -1,0 +1,10 @@
+Pager usage is off.
+BEGIN
+psql:/mnt/ssd/afldb-i404-val-20261220T1855/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/00-actor-apply.sql:81: NOTICE:  ACTOR CREATED: auth_users.id 42 (system-data-corrections@afldb.com), role super_admin, disabled, no password, no TOTP; 1 write
+DO
+ id |               email               |    role     | disabled | no_password | no_totp | no_totp_counter | no_temp_flag | no_delegated_power | sessions 
+----+-----------------------------------+-------------+----------+-------------+---------+-----------------+--------------+--------------------+----------
+ 42 | system-data-corrections@afldb.com | super_admin | t        | t           | t       | t               | t            | t                  |        0
+(1 row)
+
+COMMIT

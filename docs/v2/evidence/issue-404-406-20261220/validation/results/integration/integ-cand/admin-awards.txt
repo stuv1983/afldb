@@ -1,0 +1,102 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/repo
+
+ ❯ tests/integration/admin-awards.test.ts (43 tests | 2 failed) 7298ms
+     ✓ applies cleanly: three columns and two CHECKs on each of the three tables 29ms
+     ✓ makes the identity keys active-row-only, and leaves award_winners alone 7ms
+     ✓ admits the three entity types and no settle target 1ms
+     ✓ B-1 holds on this database: every award winner carries a durable key 4ms
+     ✓ corrects a source-owned row as a DELTA, and audits it atomically 50ms
+     ✓ refuses a stale expectedUpdatedAt without writing anything 34ms
+     ✓ refuses to correct an identity-bearing field at all 4ms
+     ✓ refuses a row with no durable key (B-1 defensive path) 32ms
+     ✓ voids, reinstates, and moves the award span inside the same transaction (D-11) 83ms
+     ✓ voids a voided row no further, and refuses a second void 62ms
+     ✓ replaces the wrong winner with the right one, cross-linked by natural key 69ms
+     ✓ replacing onto a season the player already holds refuses the duplicate, then honours the confirmation (ISSUE-285) 105ms
+     ✓ surfaces a same-player duplicate for confirmation rather than refusing it (R-5) 130ms
+     ✓ rolls the canonical write back when its audit row cannot be written 47ms
+     ✓ D-10: a voided winner leaves the admin player-link queue 72ms
+     ✓ refuses to write a Brownlow winner into award_winners at all 26ms
+     ✓ stamps the HISTORICAL club identity on a club best-and-fairest season 76ms
+     ✓ corrects removed_year without touching status, and vice versa 105ms
+     ✓ replaces a source-owned entry under the same name and year 72ms
+     ✓ replacing an entry into another induction year revalidates both years (ISSUE-282) 46ms
+     ✓ records, corrects and voids a linked row and a raw-name row 164ms
+     ✓ replacing a selection revalidates the old AND the new team and player pages (ISSUE-282) 86ms
+     ✓ an award winner create records the admin note, and keeps the row note in new_values 47ms
+     ✓ a create without an admin note leaves the audit note empty rather than copying the row note 41ms
+     ✓ a Hall of Fame create records the admin note, and keeps the biography in new_values 36ms
+     ✓ an honour-team create records the admin note, and keeps the row note in new_values 34ms
+     ✓ an award winner replacement records the admin note on BOTH audit halves 52ms
+     ✓ a Hall of Fame replacement records the admin note on BOTH audit halves 42ms
+     ✓ an honour-team replacement records the admin note on BOTH audit halves 75ms
+     ✓ an ORDINARY reload leaves the lifecycle alone and reverts a correction  1084ms
+     ✓ a DESTRUCTIVE rebuild re-creates a manual row from its record override  380ms
+     ✓ D-9: a missing CORRECTION target fails the reload closed  356ms
+     ✓ D-9: a missing LIFECYCLE target warns and RETAINS the override  410ms
+     ✓ re-creates a manual Hall of Fame row and a manual honour-team row  569ms
+     × a VOIDED out-of-scope row no longer refuses the awards import 672ms
+     ✓ refuses a promotion over a row carrying an active lifecycle override  458ms
+     × changes nothing at all while nothing is voided (gate 6) 125ms
+     ✓ takes a voided award winner out of every public surface, and puts it back (gate 7) 184ms
+     ✓ takes a voided Hall of Fame entry out of every public surface  543ms
+     ✓ keeps a REMOVED Hall of Fame inductee public: removal is history, not lifecycle (§6.6) 206ms
+     ✓ takes a voided honour-team selection out of every public surface 128ms
+     ✓ stops advertising a season and a team the sitemap can no longer fill (§4.5) 282ms
+     ✓ lists no /awards/brownlow-medal URL, only the canonical /brownlow ones 90ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/admin-awards.test.ts > reload and rebuild survival — the real Python > a VOIDED out-of-scope row no longer refuses the awards import
+AssertionError: Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/repo/tools/migration/common.py", line 644, in reload_keyed
+    raise LinkDecisionLoss(
+common.LinkDecisionLoss: 2 human identity decision(s) cannot survive this hall_of_fame reload; nothing has been written:
+  hall_of_fame id=47 key=[Haydn Bunton Jr | 1996] name='Haydn Bunton Jr' decision=confirmed_unlinked (no player): the source no longer carries this key
+  hall_of_fame id=173 key=[Wilfred Smallhorn | 2006] name='Wilfred Smallhorn' decision=linked (player 13176): the source no longer carries this key
+Review them in /admin/player-links, or rerun with --allow-link-loss to discard them deliberately.
+: expected '' to contain 'RELOAD OK'
+
+- Expected
++ Received
+
+- RELOAD OK
+
+ ❯ tests/integration/admin-awards.test.ts:1591:42
+    1589|
+    1590|     const voided = reload();
+    1591|     expect(voided.stdout, voided.stderr).toContain('RELOAD OK');
+       |                                          ^
+    1592|     // The source now owns its own row for that identity, alongside th…
+    1593|     // one — which is the state a replacement leaves behind.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/integration/admin-awards.test.ts > Stage 4 — the public read model > changes nothing at all while nothing is voided (gate 6)
+AssertionError: expected [ { id: 1, …(13) }, …(339) ] to have a length of 343 but got 340
+
+- Expected
++ Received
+
+- 343
++ 340
+
+ ❯ tests/integration/admin-awards.test.ts:1698:23
+    1696|       SELECT count(*)::int AS n FROM hall_of_fame WHERE name NOT LIKE …
+    1697|     const publicHof = (await listHallOfFame()).filter((r) => !r.name.s…
+    1698|     expect(publicHof).toHaveLength(hof.n);
+       |                       ^
+    1699|
+    1700|     const [teams] = await admin<{ n: number }[]>`
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 41 passed (43)
+   Start at  06:22:06
+   Duration  9.35s (transform 1.45s, setup 170ms, import 1.51s, tests 7.30s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-cand/admin-awards.json

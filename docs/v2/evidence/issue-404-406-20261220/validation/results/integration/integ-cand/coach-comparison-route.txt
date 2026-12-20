@@ -1,0 +1,11 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/repo
+
+ ✓ tests/integration/coach-comparison-route.test.ts (32 tests) 1651ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  06:21:29
+   Duration  2.94s (transform 587ms, setup 173ms, import 748ms, tests 1.65s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-cand/coach-comparison-route.json

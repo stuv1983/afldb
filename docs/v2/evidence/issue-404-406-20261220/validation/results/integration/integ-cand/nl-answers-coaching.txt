@@ -1,0 +1,12 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/repo
+
+ ✓ tests/integration/nl-answers-coaching.test.ts (23 tests) 2199ms
+     ✓ every decline row declines, or refuses honestly at validation  917ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  06:21:19
+   Duration  4.03s (transform 1.11s, setup 162ms, import 1.30s, tests 2.20s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-cand/nl-answers-coaching.json

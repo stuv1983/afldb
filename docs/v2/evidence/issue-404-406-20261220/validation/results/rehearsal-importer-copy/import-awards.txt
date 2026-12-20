@@ -1,0 +1,7 @@
+  groups        : hall_of_fame
+  target        : afldb_import@127.0.0.1:55441/afldb_i404_valimp_rehearsal
+  hall_of_fame — Australian Football Hall of Fame
+      hall_of_fame decisions preserved         2
+    WARNING: hall_of_fame: 2 censused player(s) carry no AFL Tables profile identity in the bootstrap source, so their rows load unlinked: 2173 (Wilfred Smallhorn), 6613 (Bob Scott)
+    hall_of_fame                             343  (37 legends, 244 linked)
+  done in 0 s

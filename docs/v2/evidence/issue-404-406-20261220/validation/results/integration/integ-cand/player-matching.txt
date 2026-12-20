@@ -1,0 +1,15 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/repo
+
+ ✓ tests/integration/player-matching.test.ts (27 tests) 3810ms
+     ✓ recalls the true player for confirmed links (empirical corpus)  654ms
+     ✓ carries the lineage on every source row and candidate club  359ms
+     ✓ raises no contradiction from a club-text source, resolved or not  617ms
+     ✓ raises no contradiction against links AFLDB already confirmed (empirical corpus)  551ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  06:22:17
+   Duration  4.64s (transform 302ms, setup 169ms, import 287ms, tests 3.81s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-cand/player-matching.json

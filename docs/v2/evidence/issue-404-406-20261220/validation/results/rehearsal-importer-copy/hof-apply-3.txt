@@ -1,0 +1,28 @@
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 10
+psql:/mnt/ssd/afldb-i404-val-20261220T1855/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-apply.sql:176: NOTICE:  state by spec row (ord:id:state): 1:42:after 2:47:after 3:48:after 4:64:after 5:87:after 6:263:after 7:287:after 8:313:after 9:317:after 10:327:after 
+psql:/mnt/ssd/afldb-i404-val-20261220T1855/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-apply.sql:176: NOTICE:  ALREADY APPLIED: all 10 rows, 6 overrides, 10 audit rows and the link decision are in the after-state; nothing written
+DO
+ id  |         name          | year | player_id |   link    | legend | legend_yr | status |                   club                   |                         career                         
+-----+-----------------------+------+-----------+-----------+--------+-----------+--------+------------------------------------------+--------------------------------------------------------
+  42 | Graham 'Polly' Farmer | 1996 |      5335 | resolved  | t      |      1996 | active | East Perth | Geelong | West Perth        | 1953-1961, 1962-1967, 1968-1971
+  47 | Haydn Bunton Jr       | 1996 |           | unmatched | f      |           | active | Norwood | Launceston | Swan Districts |  | 
+  48 | Haydn Bunton Sr       | 1996 |      5744 | unique    | t      |      1996 | active | Fitzroy | Subiaco | Port Adelaide        | 1931-1937, 1942, 1938-1941, 1945
+  64 | John Kennedy Sr       | 1996 |      7600 | resolved  | t      |      2020 | active | Hawthorn | North Melbourne               | 
+  87 | Peter Hudson          | 1996 |     10545 | unique    | t      |      1999 | active | Hawthorn | New Norfolk | Glenorchy       | 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981
+ 263 | Debbie Lee            | 2021 |           | unmatched | f      |           | active | East Brunswick Scorpions (VWFL) | St Alb | 1991-2014
+ 287 | Erin Phillips         | 2025 |           | unmatched | f      |           | active | Adelaide (AFLW) | Port Adelaide (AFLW)   | 2017-2022 (S6), 2022 (S7)-2023
+ 313 | Graham Farmer         |      |      5335 | unique    | t      |      1996 | void   |                                          | 
+ 317 | Haydn Bunton Sr.      |      |      5744 | unique    | t      |      1996 | void   |                                          | 
+ 327 | John Kennedy Sr.      |      |      7600 | resolved  | t      |      2020 | void   |                                          | 
+(10 rows)
+
+ status | rows | legend_flagged 
+--------+------+----------------
+ active |  340 |             34
+ void   |    3 |              3
+(2 rows)
+
+COMMIT

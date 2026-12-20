@@ -1,0 +1,255 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/repo
+
+ ❯ tests/integration/grid-solver.test.ts (228 tests | 1 failed) 30770ms
+     ✓ solves a cell using "played_for_club" without throwing 101ms
+     ✓ solves a cell using "debut_club" without throwing 50ms
+     ✓ solves a cell using "one_club_player" without throwing 75ms
+     ✓ solves a cell using "multi_club_player" without throwing 34ms
+     ✓ solves a cell using "games_at_one_club_min" without throwing  310ms
+     ✓ solves a cell using "clubs_played_min" without throwing 73ms
+     ✓ solves a cell using "goals_at_multiple_clubs_min" without throwing  330ms
+     ✓ solves a cell using "games_at_multiple_clubs_min" without throwing  333ms
+     ✓ solves a cell using "played_for_club_incl_merged" without throwing 31ms
+     ✓ solves a cell using "debut_club_incl_merged" without throwing 61ms
+     ✓ solves a cell using "one_club_player_incl_merged" without throwing  348ms
+     ✓ solves a cell using "multi_club_player_incl_merged" without throwing  313ms
+     ✓ solves a cell using "clubs_played_min_incl_merged" without throwing  438ms
+     ✓ solves a cell using "games_at_one_club_min_incl_merged" without throwing  385ms
+     ✓ solves a cell using "games_at_multiple_clubs_min_incl_merged" without throwing  448ms
+     ✓ solves a cell using "goals_at_multiple_clubs_min_incl_merged" without throwing  393ms
+     ✓ solves a cell using "finals_clubs_min_incl_merged" without throwing 118ms
+     ✓ solves a cell using "grand_final_clubs_min_incl_merged" without throwing 37ms
+     ✓ solves a cell using "career_games_min" without throwing 74ms
+     ✓ solves a cell using "career_games_max" without throwing 34ms
+     ✓ solves a cell using "career_goals_min" without throwing 67ms
+     ✓ solves a cell using "career_goals_max" without throwing 43ms
+     ✓ solves a cell using "career_stat_total_min" without throwing 52ms
+     ✓ solves a cell using "career_stat_avg_min" without throwing 215ms
+     ✓ solves a cell using "career_stat_exceeds" without throwing 26ms
+     ✓ solves a cell using "career_teammates_min" without throwing  2254ms
+     ✓ solves a cell using "single_game_stat_min" without throwing 264ms
+     ✓ solves a cell using "single_game_two_stats_min" without throwing 254ms
+     ✓ solves a cell using "games_with_stat_min_count" without throwing 127ms
+     ✓ solves a cell using "single_game_stat_multi_club_min" without throwing  1686ms
+     ✓ solves a cell using "after_siren_winner" without throwing 50ms
+     ✓ solves a cell using "debuted_between" without throwing 32ms
+     ✓ solves a cell using "debuted_in_decade" without throwing 17ms
+     ✓ solves a cell using "played_in_decade" without throwing 22ms
+     ✓ solves a cell using "played_between_seasons" without throwing 24ms
+     ✓ solves a cell using "season_stat_total_min" without throwing 95ms
+     ✓ solves a cell using "games_in_season_min" without throwing 161ms
+     ✓ solves a cell using "season_stat_avg_min" without throwing  386ms
+     ✓ solves a cell using "season_wins_min" without throwing 105ms
+     ✓ solves a cell using "season_losses_min" without throwing 95ms
+     ✓ solves a cell using "season_draws_min" without throwing 44ms
+     ✓ solves a cell using "drawn_matches_min" without throwing 43ms
+     ✓ solves a cell using "never_played_in_draw" without throwing 75ms
+     ✓ solves a cell using "club_season_stat_leader" without throwing 79ms
+     ✓ solves a cell using "club_season_stat_leader_min_times" without throwing 77ms
+     ✓ solves a cell using "wooden_spoon_season" without throwing 63ms
+     ✓ solves a cell using "minor_premiership_season" without throwing 37ms
+     ✓ solves a cell using "never_minor_premier" without throwing 84ms
+     ✓ solves a cell using "minor_premierships_min" without throwing 43ms
+     ✓ solves a cell using "games_in_named_season_min" without throwing 19ms
+     ✓ solves a cell using "named_season_stat_total_min" without throwing 19ms
+     ✓ solves a cell using "league_season_stat_rank_top" without throwing 47ms
+     ✓ solves a cell using "club_season_brownlow_leader" without throwing  680ms
+     ✓ solves a cell using "won_by_margin_min" without throwing 205ms
+     ✓ solves a cell using "consecutive_wins_min" without throwing  646ms
+     ✓ solves a cell using "played_in_a_final" without throwing 42ms
+     ✓ solves a cell using "never_played_finals" without throwing 61ms
+     ✓ solves a cell using "finals_games_min" without throwing 44ms
+     ✓ solves a cell using "premiership_player" without throwing 26ms
+     ✓ solves a cell using "won_a_final" without throwing 43ms
+     ✓ solves a cell using "finals_wins_min" without throwing 47ms
+     ✓ solves a cell using "never_won_a_final" without throwing  613ms
+     ✓ solves a cell using "played_finals_no_wins" without throwing 26ms
+     ✓ solves a cell using "finals_clubs_min" without throwing 61ms
+     ✓ solves a cell using "final_game_stat_min" without throwing 39ms
+     ✓ solves a cell using "grand_final_game_stat_min" without throwing 28ms
+     ✓ solves a cell using "finals_stat_total_min" without throwing 39ms
+     ✓ solves a cell using "finals_stat_avg_min" without throwing 54ms
+     ✓ solves a cell using "played_a_grand_final" without throwing 30ms
+     ✓ solves a cell using "never_played_grand_final" without throwing 86ms
+     ✓ solves a cell using "grand_finals_played_min" without throwing 30ms
+     ✓ solves a cell using "prelim_finals_played_min" without throwing 33ms
+     ✓ solves a cell using "grand_final_clubs_min" without throwing 31ms
+     ✓ solves a cell using "grand_final_between_seasons" without throwing 16ms
+     ✓ solves a cell using "premierships_min" without throwing 33ms
+     ✓ solves a cell using "premiership_between_seasons" without throwing 18ms
+     ✓ solves a cell using "grand_finals_lost_min" without throwing 26ms
+     ✓ solves a cell using "lost_grand_final_against" without throwing 21ms
+     ✓ solves a cell using "finals_winning_record" without throwing 33ms
+     ✓ solves a cell using "grand_finals_with_stat_min_count" without throwing 27ms
+     ✓ solves a cell using "grand_final_won_against_club" without throwing 17ms
+     ✓ solves a cell using "premiership_captain" without throwing 18ms
+     ✓ solves a cell using "played_at_venue" without throwing 34ms
+     ✓ solves a cell using "games_at_venue_min" without throwing 25ms
+     ✓ solves a cell using "won_final_at_venue" without throwing 27ms
+     ✓ solves a cell using "venue_game_stat_min" without throwing 38ms
+     ✓ solves a cell using "venue_stat_total_min" without throwing 25ms
+     ✓ solves a cell using "venue_goals_max" without throwing 26ms
+     ✓ solves a cell using "match_event_played" without throwing 17ms
+     ✓ solves a cell using "match_event_min" without throwing 17ms
+     ✓ solves a cell using "matchup_played_min" without throwing 21ms
+     ✓ solves a cell using "match_event_won" without throwing 17ms
+     ✓ solves a cell using "match_event_played_between" without throwing 17ms
+     ✓ solves a cell using "matchup_won_min" without throwing 19ms
+     ✓ solves a cell using "matchup_game_stat_min" without throwing 17ms
+     ✓ solves a cell using "matchup_winning_record" without throwing 20ms
+     ✓ solves a cell using "gather_round_played" without throwing 21ms
+     ✓ solves a cell using "gather_round_game_stat_min" without throwing 24ms
+     ✓ solves a cell using "teammate_of" without throwing 25ms
+     ✓ solves a cell using "played_against" without throwing 29ms
+     ✓ solves a cell using "coached_by" without throwing 58ms
+     ✓ solves a cell using "premiership_coach" without throwing 18ms
+     ✓ solves a cell using "has_coached" without throwing 28ms
+     ✓ solves a cell using "coached_club" without throwing 27ms
+     ✓ solves a cell using "club_captain" without throwing 18ms
+     ✓ solves a cell using "club_captain_any" without throwing 27ms
+     ✓ solves a cell using "captain_between_seasons" without throwing 21ms
+     ✓ solves a cell using "captain_of_club_between_seasons" without throwing 22ms
+     ✓ solves a cell using "hall_of_fame_player" without throwing 22ms
+     ✓ solves a cell using "first_kick_goal_player" without throwing 25ms
+     ✓ solves a cell using "first_kick_goal_only_career_goal" without throwing 20ms
+     ✓ solves a cell using "first_kick_goal_consecutive_min" without throwing 26ms
+     ✓ solves a cell using "first_kick_goal_for_club" without throwing 21ms
+     ✓ solves a cell using "first_kick_goal_between" without throwing 23ms
+     ✓ solves a cell using "brownlow_medallist" without throwing 22ms
+     ✓ solves a cell using "brownlow_votes_career_min" without throwing 44ms
+     ✓ solves a cell using "award_winner" without throwing 22ms
+     ✓ solves a cell using "award_winner_min_times" without throwing 26ms
+     ✓ solves a cell using "award_winner_between_seasons" without throwing 28ms
+     ✓ solves a cell using "under_22_selection" without throwing 25ms
+     ✓ solves a cell using "all_australian_captain" without throwing 27ms
+     ✓ solves a cell using "all_australian_position" without throwing 16ms
+     ✓ solves a cell using "club_best_and_fairest_min_times" without throwing 21ms
+     ✓ solves a cell using "best_and_fairest_multi_club" without throwing 25ms
+     ✓ solves a cell using "brownlow_finish_exact" without throwing 24ms
+     ✓ solves a cell using "brownlow_top_finish" without throwing 19ms
+     ✓ solves a cell using "brownlow_top_finish_min_times" without throwing 28ms
+     ✓ solves a cell using "brownlow_winner_votes_min" without throwing 19ms
+     ✓ solves a cell using "brownlow_season_votes_min" without throwing 120ms
+     ✓ solves a cell using "rising_star_nominee" without throwing 22ms
+     ✓ solves a cell using "rising_star_nominee_between_seasons" without throwing 17ms
+     ✓ solves a cell using "rising_star_nominee_for_club" without throwing 21ms
+     ✓ solves a cell using "rising_star_nominee_for_club_between_seasons" without throwing 19ms
+     ✓ solves a cell using "rising_star_nominee_in_season" without throwing 18ms
+     ✓ solves a cell using "all_australian_defender" without throwing 25ms
+     ✓ solves a cell using "all_australian_forward" without throwing 18ms
+     ✓ solves a cell using "all_australian_midfielder" without throwing 25ms
+     ✓ solves a cell using "all_australian_team" without throwing 29ms
+     ✓ solves a cell using "all_australian_team_min_times" without throwing 24ms
+     ✓ solves a cell using "all_australian_team_between_seasons" without throwing 20ms
+     ✓ solves a cell using "all_australian_squad_member" without throwing 24ms
+     ✓ solves a cell using "all_australian_squad_in_season" without throwing 27ms
+     ✓ solves a cell using "best_and_fairest_in_premiership_season" without throwing 18ms
+     ✓ solves a cell using "drafted_by_club" without throwing 23ms
+     ✓ solves a cell using "draft_pick_between" without throwing 20ms
+     ✓ solves a cell using "draft_year_between" without throwing 24ms
+     ✓ solves a cell using "draft_type_is" without throwing 37ms
+     ✓ solves a cell using "drafted_by_club_never_played" without throwing 19ms
+     ✓ solves a cell using "recruited_via" without throwing 22ms
+     ✓ solves a cell using "traded_min_times" without throwing 23ms
+     ✓ solves a cell using "father_son_selection" without throwing 19ms
+     ✓ solves a cell using "father_son_father" without throwing 23ms
+     ✓ solves a cell using "father_son_selection_for_club" without throwing 17ms
+     ✓ solves a cell using "father_son_selection_between" without throwing 16ms
+     ✓ solves a cell using "national_draft_pick_between" without throwing 20ms
+     ✓ solves a cell using "given_name_in" without throwing 17ms
+     ✓ solves a cell using "surname_hyphenated" without throwing 21ms
+     ✓ solves a cell using "jumper_number_worn" without throwing 64ms
+     ✓ solves a cell using "height_min" without throwing 92ms
+     ✓ solves a cell using "height_max" without throwing 18ms
+     ✓ solves a cell using "age_on_debut_min" without throwing 101ms
+     ✓ solves a cell using "has_brother" without throwing 22ms
+     ✓ solves a cell using "has_afl_father" without throwing 21ms
+     ✓ solves a cell using "has_afl_son" without throwing 20ms
+     ✓ solves a cell using "has_afl_parent_or_child" without throwing 25ms
+     ✓ solves a cell using "brother_of_player" without throwing 18ms
+     ✓ solves a cell using "father_of_player" without throwing 16ms
+     ✓ solves a cell using "son_of_player" without throwing 17ms
+     ✓ the final team is the all-australian award alone, never the squad rows 48ms
+     ✓ repeat selections count distinct seasons, so a two-row 1984 selection is one honour 51ms
+     ✓ an unknown height never qualifies on either side of the bound 228ms
+     ✓ counts completed years on debut day and never qualifies an unknown date 109ms
+     ✓ solves the mapped ISSUE-076 won-final grid within the four-second safety margin  684ms
+     ✓ 22Under22 selection matches linked rows from the fixed award series 23ms
+     ✓ career_games_min(200) AND career_games_min(0) matches a hand-written equivalent count  670ms
+     ✓ no premiership player is also flagged as never having played a final 16ms
+     ✓ teammate_of includes a player independently known to share a club in a season 34ms
+     ✓ coached_by is exactly the players who played a match for a club while that coach was assigned to it (ISSUE-118 Stage E2) 92ms
+     ✓ premiership_coach is the linked coaches of Grand Final winners, and coach-only people never appear as players 83ms
+     ✓ father_son_father and father_son_selection are the linked ends of father_son_selections, and the Abletts sit on the right ends 148ms
+     ✓ has_brother is exactly the linked ends of brothers-labelled sibling rows, and the Abletts sit on the right ends 158ms
+     ✓ after_siren_winner is exactly the linked, premiership-season, scoring, match-winning kickers 62ms
+     ✓ solveCellRows returns exactly min(eligible, limit) rows for a real cell 121ms
+     ✓ rejects an incomplete axis rather than silently matching everything 3ms
+     ✓ career_stat_total_min on a live_only stat (clangers) matches a hand-written SUM  1330ms
+     ✓ no minor_premiership_season player is also flagged never_minor_premier 51ms
+     ✓ career_games_max is inclusive (<=) of the threshold 29ms
+     ✓ single_game_stat_min correctly returns 0 for a player whose matches predate stat recording (NULL semantics) 28ms
+     ✓ no won_a_final player is also flagged never_won_a_final  531ms
+     × solves the three ISSUE-103 finals-win cells under one second with an independent oracle 17ms
+     ✓ lost_grand_final_against finds a real losing-side player against a real winning-side player 48ms
+     ✓ brownlow_top_finish(1) matches a hand-written equivalent count 25ms
+     ✓ drafted_by_club_never_played matches a hand-written equivalent for a real club 27ms
+     ✓ games_at_multiple_clubs_min never matches a one-organization career 82ms
+     ✓ goals_at_multiple_clubs_min never matches a one-organization career 91ms
+     ✓ finals_clubs_min(2) never matches a one-organization career 55ms
+     ✓ games_at_one_club_min counts a whole organization stint across a rename  521ms
+     ✓ season_draws_min(2) matches a hand-written equivalent count 41ms
+     ✓ drawn_matches_min(1) matches a hand-written equivalent count 52ms
+     ✓ club_season_stat_leader(goals) rows really did lead a club-season in goals 112ms
+     ✓ club_season_stat_leader(clearances) is exactly the players with a recorded leading season  1490ms
+     ✓ club_season_stat_leader(rebounds) is exactly the players with a recorded leading season  1394ms
+     ✓ club_season_stat_leader(inside_50s) is exactly the players with a recorded leading season  1423ms
+     ✓ club_season_stat_leader(goal_assists) is exactly the players with a recorded leading season  1624ms
+     ✓ club_season_stat_leader_min_times(clearances, 5) counts only recorded leading seasons  1450ms
+     ✓ a player whose every season is unrecorded for the stat never led a club in it  993ms
+     ✓ the fixture season is isolated: only the two fixture players are in the cell 17ms
+     ✓ a wildcard-only player does not satisfy "played_in_a_final" 10ms
+     ✓ a wildcard-only player does not satisfy "won_a_final" 31ms
+     ✓ a wildcard-only player does not satisfy "finals_games_min" 15ms
+     ✓ a wildcard-only player does not satisfy "final_game_stat_min" 32ms
+     ✓ a wildcard-only player does not satisfy "played_a_grand_final" 16ms
+     ✓ a wildcard-only player does not satisfy "finals_wins_min" 42ms
+     ✓ an elimination-final player still satisfies "played_in_a_final" 9ms
+     ✓ an elimination-final player still satisfies "finals_games_min" 11ms
+     ✓ an elimination-final player still satisfies "final_game_stat_min" 27ms
+     ✓ "never played finals" now includes the wildcard-only player 14ms
+     ✓ the grand_final_* criteria are untouched by the new enum value 53ms
+     ✓ national_draft_pick_between reads the 1982 "National Draft" spelling as a national pick; draft_pick_between spans every kind 7ms
+     ✓ draft_type_is is asked of draft_kind, so both national spellings and a legacy label find the same row 12ms
+     ✓ the "drafted" builders exclude the trade and free-agency list moves, which the trade builder counts 20ms
+     ✓ solveCellSummary tells an axis nobody matches apart from an empty intersection 183ms
+     ✓ Fraser shape: drafted by the National Draft club, not by the club of a later Pre-Draft signing 12ms
+     ✓ McCartin shape: a Post-Draft SSP signing is not a draft by that club or in that year 8ms
+     ✓ a signing-only player is never "drafted", but answers the clues that name the signing 12ms
+     ✓ Rookie, Pre-Season, Mid-Season and Mini-Draft selections are drafts, but none is a National pick 21ms
+     ✓ C1: Pre-draft and Post-draft signings answer when chosen explicitly, by value or legacy label 5ms
+     ✓ C3: a Training Squad Selection is not "any draft", not "drafted", but answers its own Draft type 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/grid-solver.test.ts > grid solver correctness > solves the three ISSUE-103 finals-win cells under one second with an independent oracle
+Error: Isolated integration target refused: database_name, port, runner
+ ❯ verifyIsolatedIntegrationDatabase tests/integration/guard.ts:106:30
+    104|     }));
+    105|   }
+    106|   if (findings.length) throw new Error(`Isolated integration target re…
+       |                              ^
+    107|   return database;
+    108| }
+ ❯ tests/integration/grid-solver.test.ts:753:45
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 227 passed (228)
+   Start at  06:21:33
+   Duration  31.84s (transform 439ms, setup 174ms, import 489ms, tests 30.77s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-cand/grid-solver.json

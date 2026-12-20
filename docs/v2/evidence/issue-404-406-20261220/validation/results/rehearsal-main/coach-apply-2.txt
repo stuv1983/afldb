@@ -1,0 +1,9 @@
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+psql:/mnt/ssd/afldb-i404-val-20261220T1855/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-apply.sql:344: NOTICE:  ALREADY APPLIED, 0 writes: D1:3815:after D2:3818:after D3:3828:after D4:3830:after D5:3840:after D6:3843:after D7:3851:after D8:3854:after D9:3862:after D10:3870:after D11:3876:after G1:coach270/after:player10597/after G2:coach350/after:player10180/after G3:coach363/after:player7673/after G4:coach368/after:player4738/after 
+DO
+COMMIT

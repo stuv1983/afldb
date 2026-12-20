@@ -1,0 +1,11 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/repo
+
+ ✓ tests/integration/club-coach-records.test.ts (9 tests) 355ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  06:21:24
+   Duration  1.11s (transform 252ms, setup 161ms, import 228ms, tests 355ms, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-cand/club-coach-records.json

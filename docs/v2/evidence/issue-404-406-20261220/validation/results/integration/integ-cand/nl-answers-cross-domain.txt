@@ -1,0 +1,11 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/repo
+
+ ✓ tests/integration/nl-answers-cross-domain.test.ts (22 tests) 511ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  06:21:16
+   Duration  1.53s (transform 473ms, setup 171ms, import 475ms, tests 511ms, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-cand/nl-answers-cross-domain.json

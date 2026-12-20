@@ -1,0 +1,82 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/repo
+
+ ❯ tests/integration/admin-awards.test.ts (43 tests | 1 failed) 6892ms
+     ✓ applies cleanly: three columns and two CHECKs on each of the three tables 24ms
+     ✓ makes the identity keys active-row-only, and leaves award_winners alone 5ms
+     ✓ admits the three entity types and no settle target 1ms
+     ✓ B-1 holds on this database: every award winner carries a durable key 4ms
+     ✓ corrects a source-owned row as a DELTA, and audits it atomically 50ms
+     ✓ refuses a stale expectedUpdatedAt without writing anything 31ms
+     ✓ refuses to correct an identity-bearing field at all 3ms
+     ✓ refuses a row with no durable key (B-1 defensive path) 33ms
+     ✓ voids, reinstates, and moves the award span inside the same transaction (D-11) 75ms
+     ✓ voids a voided row no further, and refuses a second void 61ms
+     ✓ replaces the wrong winner with the right one, cross-linked by natural key 77ms
+     ✓ replacing onto a season the player already holds refuses the duplicate, then honours the confirmation (ISSUE-285) 117ms
+     ✓ surfaces a same-player duplicate for confirmation rather than refusing it (R-5) 125ms
+     ✓ rolls the canonical write back when its audit row cannot be written 52ms
+     ✓ D-10: a voided winner leaves the admin player-link queue 63ms
+     ✓ refuses to write a Brownlow winner into award_winners at all 25ms
+     ✓ stamps the HISTORICAL club identity on a club best-and-fairest season 81ms
+     ✓ corrects removed_year without touching status, and vice versa 103ms
+     ✓ replaces a source-owned entry under the same name and year 70ms
+     ✓ replacing an entry into another induction year revalidates both years (ISSUE-282) 45ms
+     ✓ records, corrects and voids a linked row and a raw-name row 167ms
+     ✓ replacing a selection revalidates the old AND the new team and player pages (ISSUE-282) 79ms
+     ✓ an award winner create records the admin note, and keeps the row note in new_values 48ms
+     ✓ a create without an admin note leaves the audit note empty rather than copying the row note 50ms
+     ✓ a Hall of Fame create records the admin note, and keeps the biography in new_values 34ms
+     ✓ an honour-team create records the admin note, and keeps the row note in new_values 37ms
+     ✓ an award winner replacement records the admin note on BOTH audit halves 49ms
+     ✓ a Hall of Fame replacement records the admin note on BOTH audit halves 38ms
+     ✓ an honour-team replacement records the admin note on BOTH audit halves 80ms
+     ✓ an ORDINARY reload leaves the lifecycle alone and reverts a correction  1044ms
+     ✓ a DESTRUCTIVE rebuild re-creates a manual row from its record override  392ms
+     ✓ D-9: a missing CORRECTION target fails the reload closed  349ms
+     ✓ D-9: a missing LIFECYCLE target warns and RETAINS the override  362ms
+     ✓ re-creates a manual Hall of Fame row and a manual honour-team row  450ms
+     × a VOIDED out-of-scope row no longer refuses the awards import 632ms
+     ✓ refuses a promotion over a row carrying an active lifecycle override  423ms
+     ✓ changes nothing at all while nothing is voided (gate 6) 114ms
+     ✓ takes a voided award winner out of every public surface, and puts it back (gate 7) 163ms
+     ✓ takes a voided Hall of Fame entry out of every public surface  504ms
+     ✓ keeps a REMOVED Hall of Fame inductee public: removal is history, not lifecycle (§6.6) 198ms
+     ✓ takes a voided honour-team selection out of every public surface 117ms
+     ✓ stops advertising a season and a team the sitemap can no longer fill (§4.5) 257ms
+     ✓ lists no /awards/brownlow-medal URL, only the canonical /brownlow ones 82ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/admin-awards.test.ts > reload and rebuild survival — the real Python > a VOIDED out-of-scope row no longer refuses the awards import
+AssertionError: Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/repo/tools/migration/common.py", line 644, in reload_keyed
+    raise LinkDecisionLoss(
+common.LinkDecisionLoss: 1 human identity decision(s) cannot survive this hall_of_fame reload; nothing has been written:
+  hall_of_fame id=173 key=[Wilfred Smallhorn | 2006] name='Wilfred Smallhorn' decision=linked (player 13176): the source no longer carries this key
+Review them in /admin/player-links, or rerun with --allow-link-loss to discard them deliberately.
+: expected '' to contain 'RELOAD OK'
+
+- Expected
++ Received
+
+- RELOAD OK
+
+ ❯ tests/integration/admin-awards.test.ts:1591:42
+    1589|
+    1590|     const voided = reload();
+    1591|     expect(voided.stdout, voided.stderr).toContain('RELOAD OK');
+       |                                          ^
+    1592|     // The source now owns its own row for that identity, alongside th…
+    1593|     // one — which is the state a replacement leaves behind.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 42 passed (43)
+   Start at  06:32:00
+   Duration  8.84s (transform 1.34s, setup 185ms, import 1.38s, tests 6.89s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-cand0/admin-awards.json

@@ -1,0 +1,15 @@
+AFLDB ISSUE-404 data-corrections attribution actor
+
+target database : afldb_i404_val_rehearsal
+purpose         : AFLDB automated data corrections (attribution only; cannot sign in)
+email           : system-data-corrections@afldb.com
+role            : super_admin
+enabled         : no
+password        : absent
+totp            : absent
+
+action          : verified, unchanged
+admin_user_id   : 42
+writes          : 0
+transaction     : COMMITTED (no writes)
+PASS

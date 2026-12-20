@@ -1,0 +1,11 @@
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+psql:/mnt/ssd/afldb-i404-val-20261220T1855/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-rollback.sql:331: NOTICE:  D ROLLED BACK: 11 match_coaches + 11 data_overrides + 11 data_edits rows removed
+psql:/mnt/ssd/afldb-i404-val-20261220T1855/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-rollback.sql:331: NOTICE:  G ROLLED BACK: 4 coaches + 4 players restored, 8 data_overrides + 8 data_edits rows removed
+psql:/mnt/ssd/afldb-i404-val-20261220T1855/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-rollback.sql:331: NOTICE:  COACH ROLLBACK VERIFIED IN TRANSACTION; every row outside the 11 + 4 + 4 targets and their 27 override and 27 audit rows is byte-identical (the audit rows the repair added are deleted, not reversed)
+DO
+COMMIT

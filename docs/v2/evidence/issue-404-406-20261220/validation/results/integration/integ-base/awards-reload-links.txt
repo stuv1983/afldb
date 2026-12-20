@@ -1,0 +1,755 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/base
+
+ ❯ tests/integration/awards-reload-links.test.ts (109 tests | 22 failed | 12 skipped) 191395ms
+     ✓ imports the canonical Under 22 group as afldb_import (AFLDB-ISSUE-083)  64729ms
+     ✓ keeps a resolved Hall of Fame link, and its row id, across a reload  597ms
+     ✓ keeps a confirmed-unlinked decision pointing at the same row  597ms
+     ✓ keeps the admin's link when the source later names someone else, and says so  589ms
+     ✓ aborts rather than lose a decision when a name-keyed source row is renamed  1043ms
+     ✓ aborts on a renamed honour-team member for the same reason  1008ms
+     ✓ keeps an award-winner link across the full legacy awards reload  1190ms
+     ✓ reloads the full 113-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  548ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  1567ms
+     ✓ keeps the one explicit honour_team_members link decision (Ted Whitten) resolved across a reload  1008ms
+     ✓ leaves every unlinked observation unlinked, and unlinks no resolvable one  508ms
+     ✓ does not touch a manual_admin_edit honour_team_members row  504ms
+     ✓ does not change hall_of_fame, captaincies, award_winners or award_nominations row counts  535ms
+     × reloads the full 343-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset 590ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  1625ms
+     ✓ keeps all five explicit hall_of_fame link decisions resolved across a reload  3269ms
+     × leaves every name-only observation unlinked 576ms
+     ✓ does not touch a manual_admin_edit hall_of_fame row  551ms
+     ✓ does not change honour_team_members, captaincies, award_winners or award_nominations row counts  546ms
+     ✓ reloads the full current manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  1580ms
+     ✓ re-resolves each era identity from the canonical club name, season-aware  1589ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  5105ms
+     ✓ keeps a resolved captaincy link stable across a reload  3385ms
+     ✓ leaves every wikipedia-owned captaincy linked (none dropped to unlinked)  1693ms
+     ✓ does not touch a manual_admin_edit captaincy row (AFLDB-ISSUE-085)  1744ms
+     ✓ fails closed when an incoming natural key is held by a foreign-owned row (AFLDB-ISSUE-085)  4514ms
+     ✓ does not change hall_of_fame, honour_team_members, award_winners or award_nominations row counts  2503ms
+     ✓ reloads the full 766-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  902ms
+     ✓ re-resolves each era identity from the canonical club name, season-aware  772ms
+     ✓ preserves the NULL club and NULL opponent rows exactly  799ms
+     ✓ round-trips a stat_line jsonb object byte-for-byte  795ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  2595ms
+     ✓ keeps a resolved nomination link stable across a reload  1810ms
+     ✓ drops a link only where the player_id cannot be resolved — never otherwise  929ms
+     ✓ does not touch a manual_admin_edit nomination row (AFLDB-ISSUE-080)  911ms
+     ✓ does not change hall_of_fame, honour_team_members, captaincies or award_winners row counts  914ms
+     × reloads the full 1,244-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset 1073ms
+     ✓ re-resolves each era identity from the source club string, season-aware  1089ms
+     ✓ keeps the 1984 club/state dual selections and the 2016 Josh Kennedy pair as distinct rows  1068ms
+     ✓ preserves the carried link state and any player_link_resolutions decision on this award (G5 shape)  2126ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  3240ms
+     × drops a link only where the player_id cannot be resolved — never otherwise 1072ms
+     ✓ does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)  1063ms
+     ✓ does not change other award families or the other honours tables  1068ms
+     × reloads the full 752-row manifest plus 20 definitions with AFLDB_LEGACY_SQLITE unset 775ms
+     ✓ re-resolves each era identity from the source club string, season-aware  747ms
+     ✓ every winner club_id round-trips from its source club string (0 mismatches)  741ms
+     ✓ keeps a tied season as two distinct winner rows  742ms
+     × preserves carried link state and any player_link_resolutions decision (G5 shape) 744ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  2237ms
+     × drops a link only where the player_id cannot be resolved — never otherwise 748ms
+     ✓ does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)  754ms
+     ✓ does not change other award families or the other honours tables  757ms
+     × reloads the full 979-row manifest plus 17 definitions with AFLDB_LEGACY_SQLITE unset 1180ms
+     ✓ re-resolves each era identity from the source club string, season-aware  1125ms
+     ✓ resolves a club_id for every row that carries a club string, NULL for the rest (680 / 299)  1108ms
+     ✓ keeps the 2003 Brownlow as three distinct winner rows, each with its votes tally  1115ms
+     ✓ carries the Brownlow votes tally on exactly those rows and nowhere else  1118ms
+     ✓ preserves carried link state and any player_link_resolutions decision (G5 shape)  2220ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  3382ms
+     × drops a link only where the player_id cannot be resolved — never otherwise 1116ms
+     ✓ does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)  1126ms
+     ✓ does not change other award families or the other honours tables  1181ms
+     ✓ keeps admin-created honours rows across a reload, linked, decided or not  715ms
+     ✓ keeps foreign-owned award rows across manifest award reloads  2379ms
+     ✓ refuses the Hall of Fame reload when a foreign row occupies an incoming key  474ms
+     ✓ refuses an honour-team reload over a foreign unlinked row with an incoming unlinked name  455ms
+     ✓ refuses when a foreign unlinked row meets the same name incoming linked  450ms
+     ✓ refuses when a foreign linked row meets the same name incoming unlinked, creating no duplicate  454ms
+     ✓ refuses when a foreign row and the incoming row assert the same linked player  449ms
+     ✓ refuses the same linked player recorded under a different raw name (§4.4)  450ms
+     ✓ createHonourTeamMember refuses the same linked player under a different display name (§4.4 axis 2, real database) 33ms
+     ✓ lets two distinct linked players share a display name in one team (AFLDB-ISSUE-025)  505ms
+     ✓ reloads idempotently: a second identical run changes nothing  1335ms
+       ✓ serialises both writers over one identity and releases on commit and rollback 40ms
+       ✓ createHonourTeamMember fails fast while the reload lock is held, then succeeds 63ms
+       ✓ create-refusal is provenance-independent: a wikipedia-owned entry also refuses 23ms
+       ✓ the real runtime role can take both lock forms and contend across roles (§9.4b) 38ms
+     × derives and loads with AFLDB_LEGACY_SQLITE unset (G9) 2ms
+     × records its own batch against the derived provenance 2ms
+     ✓ owns every row under the derived provenance and the durable key 10ms
+     ✓ is born linked, and records the goal total in note rather than votes 17ms
+     × reproduces the persisted winner set with an independent oracle query (G2) 340ms
+     × honours the declared span and the completed-season rule 316ms
+     ✓ persists the sole home-and-away club, or NULL when there is more than one (G4) 2ms
+     × is stable across three consecutive reloads (G8) 374ms
+     ✓ creates no player-link decision of its own 1ms
+     × loads the fixture corpus without refusing 1ms
+     × awards every player tied on the season maximum 2ms
+     × persists NULL rather than inventing a club for a two-club winner 1ms
+     ✓ decides nothing in a season still in progress 2ms
+     ✓ never reaches behind the declared first season 5ms
+     × counts home-and-away goals only, never finals (G4 corollary) 1ms
+     × refuses the whole load when a winner holds no durable identity 378ms
+     × refuses rather than choosing when a winner holds two durable identities 378ms
+     × refuses a normalised path containing the key separator, and does not sanitise it 374ms
+     × loads that same winner once the identity contract is satisfied 378ms
+     ↓ verifies and no-ops when every Coleman row is already derived
+     ↓ refuses a mixed ownership state and writes nothing
+     ↓ refuses an all-legacy family that also carries a later-season row: the legacy scope is bounded
+     ↓ is manufactured for the legacy scope only: later-season winners are set aside, not rekeyed
+     ↓ refuses when a season cannot bridge 1:1, aborting the whole transaction
+     ↓ rekeys an all-legacy family exactly 1:1, preserving every surrogate id
+     ↓ leaves every other award family untouched
+     ↓ reports 46 updated / 0 inserted / 0 deleted for the legacy scope on the first derived load
+     ↓ keeps an admin's link across the derived reload, and reports the disagreement
+     ↓ keeps a confirmed-unlinked decision, and reports that disagreement too
+     ↓ refuses the reload when a decided row no longer carries the derived name
+     ↓ loads again once the name agrees, with both decisions still standing
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman derivation rules that history cannot demonstrate (AFLDB-ISSUE-111)
+Error: the restoring Coleman load failed (1); afldb_test may still hold fixture-derived winners.
+  groups        : coleman
+  target        : afldb_import@127.0.0.1:55441/afldb_i404_valbase_test
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/legacy/offline/coleman.py", line 8, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 3055, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2900, in main
+    require_offline_coleman_target(pg, args)
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2742, in require_offline_coleman_target
+    raise RuntimeError("Offline Coleman requires the dedicated loopback cluster on the isolated launcher port")
+RuntimeError: Offline Coleman requires the dedicated loopback cluster on the isolated launcher port
+
+ ❯ tests/integration/awards-reload-links.test.ts:4636:15
+    4634|       const restored = runColeman();
+    4635|       if (restored.status !== 0) {
+    4636|         throw new Error(
+       |               ^
+    4637|           `the restoring Coleman load failed (${restored.status}); afl…
+    4638|           + `hold fixture-derived winners.\n${restored.stdout}${restor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman durable-identity refusals against a real database (AFLDB-ISSUE-111 G5a)
+Error: the restoring Coleman load failed (1); afldb_test may still hold fixture-derived winners.
+  groups        : coleman
+  target        : afldb_import@127.0.0.1:55441/afldb_i404_valbase_test
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/legacy/offline/coleman.py", line 8, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 3055, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2900, in main
+    require_offline_coleman_target(pg, args)
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2742, in require_offline_coleman_target
+    raise RuntimeError("Offline Coleman requires the dedicated loopback cluster on the isolated launcher port")
+RuntimeError: Offline Coleman requires the dedicated loopback cluster on the isolated launcher port
+
+ ❯ tests/integration/awards-reload-links.test.ts:4950:15
+    4948|       const restored = runColeman();
+    4949|       if (restored.status !== 0) {
+    4950|         throw new Error(
+       |               ^
+    4951|           `the restoring Coleman load failed (${restored.status}); afl…
+    4952|           + `hold fixture-derived winners.\n${restored.stdout}${restor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman legacy to derived ownership transition (AFLDB-ISSUE-111)
+Error: afldb_test holds 46 Coleman winner row(s) that are not the 47 the contract's derivation_method yields in this database (independent oracle, season:player_id). The legacy state is manufactured from the derived family, so the family must first be the derived one: run the derived loader, or rebuild afldb_test.
+ ❯ tests/integration/awards-reload-links.test.ts:5422:15
+    5420|       const familyKeys = family.map((r) => `${r.season}:${r.playerId}`…
+    5421|       if (JSON.stringify(familyKeys) !== JSON.stringify(oracle)) {
+    5422|         throw new Error(
+       |               ^
+    5423|           `afldb_test holds ${family.length} Coleman winner row(s) tha…
+    5424|           + "the contract's derivation_method yields in this database …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman derived reload preserves human link decisions (AFLDB-ISSUE-111)
+Error: afldb_test holds 46 Coleman winner row(s) that are not the 47 the contract's derivation_method yields in this database (independent oracle, season:player_id). The reload signal asserted below is that family size, so it cannot be measured against a family that is not the derived one.
+ ❯ tests/integration/awards-reload-links.test.ts:5890:15
+    5888|       const familyKeys = baseline.map((r) => `${r.season}:${r.playerId…
+    5889|       if (JSON.stringify(familyKeys) !== JSON.stringify(familyOracle))…
+    5890|         throw new Error(
+       |               ^
+    5891|           `afldb_test holds ${baseline.length} Coleman winner row(s) t…
+    5892|           + "the contract's derivation_method yields in this database …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > hall-of-fame manifest reload (AFLDB-ISSUE-112) > reloads the full 343-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset
+AssertionError: expected { total: 343, linked: 245, …(2) } to deeply equal { total: 343, linked: 244, …(2) }
+
+- Expected
++ Received
+
+  {
+    "legends": 34,
+-   "linked": 244,
++   "linked": 245,
+    "total": 343,
+-   "unlinked": 99,
++   "unlinked": 98,
+  }
+
+ ❯ tests/integration/awards-reload-links.test.ts:1062:22
+    1060|         .map(Number);
+    1061|       const hofLinked = await countResolvable(hofBootstrapIds);
+    1062|       expect(counts).toEqual({
+       |                      ^
+    1063|         total: 343, linked: hofLinked, unlinked: 343 - hofLinked, lege…
+    1064|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > hall-of-fame manifest reload (AFLDB-ISSUE-112) > leaves every name-only observation unlinked
+AssertionError: expected 98 to be 99 // Object.is equality
+
+- Expected
++ Received
+
+- 99
++ 98
+
+ ❯ tests/integration/awards-reload-links.test.ts:1144:17
+    1142|         .filter((cell) => cell !== '')
+    1143|         .map(Number);
+    1144|       expect(n).toBe(343 - await countResolvable(hofBootstrapIds));
+       |                 ^
+    1145|     });
+    1146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > all-australian manifest reload (AFLDB-ISSUE-112) > reloads the full 1,244-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset
+AssertionError: expected 1167 to be 1161 // Object.is equality
+
+- Expected
++ Received
+
+- 1161
++ 1167
+
+ ❯ tests/integration/awards-reload-links.test.ts:2080:29
+    2078|       // Every selection whose player_id this DB can resolve is linked…
+    2079|       // only the unresolvable ones are not.
+    2080|       expect(counts.linked).toBe(expectedLinked);
+       |                             ^
+    2081|       expect(counts.unlinked).toBe(1244 - expectedLinked);
+    2082|     }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > all-australian manifest reload (AFLDB-ISSUE-112) > drops a link only where the player_id cannot be resolved — never otherwise
+AssertionError: expected [ { status: 'implausible' }, …(76) ] to have a length of 83 but got 77
+
+- Expected
++ Received
+
+- 83
++ 77
+
+ ❯ tests/integration/awards-reload-links.test.ts:2250:24
+    2248|            AND player_id IS NULL
+    2249|       `;
+    2250|       expect(unlinked).toHaveLength(1244 - expectedLinked);
+       |                        ^
+    2251|       for (const row of unlinked) {
+    2252|         expect(['unmatched', 'implausible', 'ambiguous']).toContain(ro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > club best-and-fairest manifest reload (AFLDB-ISSUE-112) > reloads the full 752-row manifest plus 20 definitions with AFLDB_LEGACY_SQLITE unset
+AssertionError: expected [ 1980, 2025 ] to deeply equal [ 1980, 2026 ]
+
+- Expected
++ Received
+
+  [
+    1980,
+-   2026,
++   2025,
+  ]
+
+ ❯ tests/integration/awards-reload-links.test.ts:2490:39
+    2488|            WHERE a.slug = ${def.slug}
+    2489|         `;
+    2490|         expect([def.first, def.last]).toEqual([span.mn, span.mx]);
+       |                                       ^
+    2491|       }
+    2492|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > club best-and-fairest manifest reload (AFLDB-ISSUE-112) > preserves carried link state and any player_link_resolutions decision (G5 shape)
+AssertionError: expected 12099 to be null
+
+- Expected:
+null
+
++ Received:
+12099
+
+ ❯ tests/integration/awards-reload-links.test.ts:2604:33
+    2602|            AND source_record_id = ${UNLINKED_ROW}
+    2603|       `;
+    2604|       expect(unlinked.playerId).toBeNull();
+       |                                 ^
+    2605|       expect(unlinked.status).toBe('unmatched');
+    2606|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > club best-and-fairest manifest reload (AFLDB-ISSUE-112) > drops a link only where the player_id cannot be resolved — never otherwise
+AssertionError: expected [ { status: 'unmatched' } ] to have a length of 8 but got 1
+
+- Expected
++ Received
+
+- 8
++ 1
+
+ ❯ tests/integration/awards-reload-links.test.ts:2660:24
+    2658|            AND player_id IS NULL
+    2659|       `;
+    2660|       expect(unlinked).toHaveLength(752 - expectedLinked);
+       |                        ^
+    2661|       for (const row of unlinked) {
+    2662|         expect(['unmatched', 'implausible', 'ambiguous']).toContain(ro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > named-medals manifest reload (AFLDB-ISSUE-112) > reloads the full 979-row manifest plus 17 definitions with AFLDB_LEGACY_SQLITE unset
+AssertionError: expected [ 1976, 2025 ] to deeply equal [ 1976, 2026 ]
+
+- Expected
++ Received
+
+  [
+    1976,
+-   2026,
++   2025,
+  ]
+
+ ❯ tests/integration/awards-reload-links.test.ts:2903:39
+    2901|            WHERE a.slug = ${def.slug}
+    2902|         `;
+    2903|         expect([def.first, def.last]).toEqual([span.mn, span.mx]);
+       |                                       ^
+    2904|       }
+    2905|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > named-medals manifest reload (AFLDB-ISSUE-112) > drops a link only where the player_id cannot be resolved — never otherwise
+AssertionError: expected [ { status: 'unmatched' }, …(115) ] to have a length of 117 but got 116
+
+- Expected
++ Received
+
+- 117
++ 116
+
+ ❯ tests/integration/awards-reload-links.test.ts:3107:24
+    3105|            AND player_id IS NULL
+    3106|       `;
+    3107|       expect(unlinked).toHaveLength(979 - expectedLinked);
+       |                        ^
+    3108|       for (const row of unlinked) {
+    3109|         expect(['unmatched', 'implausible', 'ambiguous']).toContain(ro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman Medal derived from canonical match facts (AFLDB-ISSUE-111) > derives and loads with AFLDB_LEGACY_SQLITE unset (G9)
+AssertionError:   groups        : coleman
+  target        : afldb_import@127.0.0.1:55441/afldb_i404_valbase_test
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/legacy/offline/coleman.py", line 8, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 3055, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2900, in main
+    require_offline_coleman_target(pg, args)
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2742, in require_offline_coleman_target
+    raise RuntimeError("Offline Coleman requires the dedicated loopback cluster on the isolated launcher port")
+RuntimeError: Offline Coleman requires the dedicated loopback cluster on the isolated launcher port
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/integration/awards-reload-links.test.ts:4113:66
+    4111|
+    4112|     it('derives and loads with AFLDB_LEGACY_SQLITE unset (G9)', () => {
+    4113|       expect(firstRun.status, firstRun.stdout + firstRun.stderr).toBe(…
+       |                                                                  ^
+    4114|       expect(
+    4115|         firstRun.stdout,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman Medal derived from canonical match facts (AFLDB-ISSUE-111) > records its own batch against the derived provenance
+AssertionError: the restricted importer must record its completed batch: expected undefined to be defined
+ ❯ tests/integration/awards-reload-links.test.ts:4148:80
+    4146|          LIMIT 1
+    4147|       `;
+    4148|       expect(batch, 'the restricted importer must record its completed…
+       |                                                                                ^
+    4149|       expect(batch.status).toBe('completed');
+    4150|       // A derived row carries the canonical source of the facts it wa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman Medal derived from canonical match facts (AFLDB-ISSUE-111) > reproduces the persisted winner set with an independent oracle query (G2)
+AssertionError: the loader and an independently shaped query must name the same winners: expected [ '1980:9577', '1981:9577', …(44) ] to deeply equal [ '1980:9577', '1981:9577', …(45) ]
+
+- Expected
++ Received
+
+@@ -43,7 +43,6 @@
+    "2021:5660",
+    "2022:2619",
+    "2023:2619",
+    "2024:6950",
+    "2025:6930",
+-   "2026:2619",
+  ]
+
+ ❯ tests/integration/awards-reload-links.test.ts:4251:9
+    4249|         winners.map((w) => `${w.season}:${w.playerId}`),
+    4250|         'the loader and an independently shaped query must name the sa…
+    4251|       ).toEqual(oracle.map((o) => `${o.season}:${o.playerId}`));
+       |         ^
+    4252|
+    4253|       // The persisted goal total is the same fact, not merely the sam…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman Medal derived from canonical match facts (AFLDB-ISSUE-111) > honours the declared span and the completed-season rule
+AssertionError: expected 46 to be 47 // Object.is equality
+
+- Expected
++ Received
+
+- 47
++ 46
+
+ ❯ tests/integration/awards-reload-links.test.ts:4300:37
+    4298|           ) q
+    4299|       `;
+    4300|       expect(new Set(seasons).size).toBe(expected.n);
+       |                                     ^
+    4301|       expect(firstRun.seasons).toBe(expected.n);
+    4302|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman Medal derived from canonical match facts (AFLDB-ISSUE-111) > is stable across three consecutive reloads (G8)
+AssertionError:   groups        : coleman
+  target        : afldb_import@127.0.0.1:55441/afldb_i404_valbase_test
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/legacy/offline/coleman.py", line 8, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 3055, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2900, in main
+    require_offline_coleman_target(pg, args)
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2742, in require_offline_coleman_target
+    raise RuntimeError("Offline Coleman requires the dedicated loopback cluster on the isolated launcher port")
+RuntimeError: Offline Coleman requires the dedicated loopback cluster on the isolated launcher port
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/integration/awards-reload-links.test.ts:4327:60
+    4325|
+    4326|       const second = runColeman();
+    4327|       expect(second.status, second.stdout + second.stderr).toBe(0);
+       |                                                            ^
+    4328|       expect(second.updated).toBe(winners.length);
+    4329|       expect(second.inserted, 'a reload must match on the durable key,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman derivation rules that history cannot demonstrate (AFLDB-ISSUE-111) > loads the fixture corpus without refusing
+AssertionError:   groups        : coleman
+  target        : afldb_import@127.0.0.1:55441/afldb_i404_valbase_test
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/legacy/offline/coleman.py", line 8, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 3055, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2900, in main
+    require_offline_coleman_target(pg, args)
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2742, in require_offline_coleman_target
+    raise RuntimeError("Offline Coleman requires the dedicated loopback cluster on the isolated launcher port")
+RuntimeError: Offline Coleman requires the dedicated loopback cluster on the isolated launcher port
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/integration/awards-reload-links.test.ts:4651:72
+    4649|
+    4650|     it('loads the fixture corpus without refusing', () => {
+    4651|       expect(fixtureRun.status, fixtureRun.stdout + fixtureRun.stderr)…
+       |                                                                        ^
+    4652|       // Four new winners (two tied, one multi-club, one finals season…
+    4653|       // three new seasons: the in-progress and pre-span seasons decid…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman derivation rules that history cannot demonstrate (AFLDB-ISSUE-111) > awards every player tied on the season maximum
+AssertionError: both leaders win; there is no tie-break and no silent single-row pick: expected [] to deeply equal [ 1, 2 ]
+
+- Expected
++ Received
+
+- [
+-   1,
+-   2,
+- ]
++ []
+
+ ❯ tests/integration/awards-reload-links.test.ts:4666:9
+    4664|         tied.map((w) => w.playerId).sort((a, b) => (a ?? 0) - (b ?? 0)…
+    4665|         'both leaders win; there is no tie-break and no silent single-…
+    4666|       ).toEqual([playerA, playerB].sort((a, b) => a - b));
+       |         ^
+    4667|       expect(tied.map(goalsIn)).toEqual([5, 5]);
+    4668|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman derivation rules that history cannot demonstrate (AFLDB-ISSUE-111) > persists NULL rather than inventing a club for a two-club winner
+AssertionError: exactly one leader that season: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/integration/awards-reload-links.test.ts:4684:77
+    4682|     it('persists NULL rather than inventing a club for a two-club winn…
+    4683|       const rows = rowsFor(MULTI_CLUB_SEASON);
+    4684|       expect(rows.map((w) => w.playerId), 'exactly one leader that sea…
+       |                                                                             ^
+    4685|       const [winner] = rows;
+    4686|       expect(winner.playerId).toBe(playerA);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman derivation rules that history cannot demonstrate (AFLDB-ISSUE-111) > counts home-and-away goals only, never finals (G4 corollary)
+AssertionError: exactly one leader that season: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/integration/awards-reload-links.test.ts:4745:77
+    4743|     it('counts home-and-away goals only, never finals (G4 corollary)',…
+    4744|       const rows = rowsFor(FINALS_SEASON);
+    4745|       expect(rows.map((w) => w.playerId), 'exactly one leader that sea…
+       |                                                                             ^
+    4746|       const [winner] = rows;
+    4747|       // B kicked 14 across the season and 4 across home-and-away; A k…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman durable-identity refusals against a real database (AFLDB-ISSUE-111 G5a) > refuses the whole load when a winner holds no durable identity
+AssertionError: expected '  groups        : coleman\n  target  …' to contain 'coleman: the derivation cannot produc…'
+
+- Expected
++ Received
+
+- coleman: the derivation cannot produce a durable source_record_id
++   groups        : coleman
++   target        : afldb_import@127.0.0.1:55441/afldb_i404_valbase_test
++ Traceback (most recent call last):
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/legacy/offline/coleman.py", line 8, in <module>
++     runpy.run_path(sys.argv[0], run_name="__main__")
++   File "<frozen runpy>", line 286, in run_path
++   File "<frozen runpy>", line 98, in _run_module_code
++   File "<frozen runpy>", line 88, in _run_code
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 3055, in <module>
++     raise SystemExit(main())
++                      ^^^^^^
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2900, in main
++     require_offline_coleman_target(pg, args)
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2742, in require_offline_coleman_target
++     raise RuntimeError("Offline Coleman requires the dedicated loopback cluster on the isolated launcher port")
++ RuntimeError: Offline Coleman requires the dedicated loopback cluster on the isolated launcher port
++
+
+ ❯ expectRefusal tests/integration/awards-reload-links.test.ts:4836:22
+    4834|       expect(run.status, `the loader must refuse this load, not perfor…
+    4835|         .not.toBe(0);
+    4836|       expect(output).toContain(
+       |                      ^
+    4837|         'coleman: the derivation cannot produce a durable source_recor…
+    4838|       );
+ ❯ tests/integration/awards-reload-links.test.ts:4965:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman durable-identity refusals against a real database (AFLDB-ISSUE-111 G5a) > refuses rather than choosing when a winner holds two durable identities
+AssertionError: expected '  groups        : coleman\n  target  …' to contain 'coleman: the derivation cannot produc…'
+
+- Expected
++ Received
+
+- coleman: the derivation cannot produce a durable source_record_id
++   groups        : coleman
++   target        : afldb_import@127.0.0.1:55441/afldb_i404_valbase_test
++ Traceback (most recent call last):
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/legacy/offline/coleman.py", line 8, in <module>
++     runpy.run_path(sys.argv[0], run_name="__main__")
++   File "<frozen runpy>", line 286, in run_path
++   File "<frozen runpy>", line 98, in _run_module_code
++   File "<frozen runpy>", line 88, in _run_code
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 3055, in <module>
++     raise SystemExit(main())
++                      ^^^^^^
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2900, in main
++     require_offline_coleman_target(pg, args)
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2742, in require_offline_coleman_target
++     raise RuntimeError("Offline Coleman requires the dedicated loopback cluster on the isolated launcher port")
++ RuntimeError: Offline Coleman requires the dedicated loopback cluster on the isolated launcher port
++
+
+ ❯ expectRefusal tests/integration/awards-reload-links.test.ts:4836:22
+    4834|       expect(run.status, `the loader must refuse this load, not perfor…
+    4835|         .not.toBe(0);
+    4836|       expect(output).toContain(
+       |                      ^
+    4837|         'coleman: the derivation cannot produce a durable source_recor…
+    4838|       );
+ ❯ tests/integration/awards-reload-links.test.ts:4988:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman durable-identity refusals against a real database (AFLDB-ISSUE-111 G5a) > refuses a normalised path containing the key separator, and does not sanitise it
+AssertionError: expected '  groups        : coleman\n  target  …' to contain 'coleman: the derivation cannot produc…'
+
+- Expected
++ Received
+
+- coleman: the derivation cannot produce a durable source_record_id
++   groups        : coleman
++   target        : afldb_import@127.0.0.1:55441/afldb_i404_valbase_test
++ Traceback (most recent call last):
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/legacy/offline/coleman.py", line 8, in <module>
++     runpy.run_path(sys.argv[0], run_name="__main__")
++   File "<frozen runpy>", line 286, in run_path
++   File "<frozen runpy>", line 98, in _run_module_code
++   File "<frozen runpy>", line 88, in _run_code
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 3055, in <module>
++     raise SystemExit(main())
++                      ^^^^^^
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2900, in main
++     require_offline_coleman_target(pg, args)
++   File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2742, in require_offline_coleman_target
++     raise RuntimeError("Offline Coleman requires the dedicated loopback cluster on the isolated launcher port")
++ RuntimeError: Offline Coleman requires the dedicated loopback cluster on the isolated launcher port
++
+
+ ❯ expectRefusal tests/integration/awards-reload-links.test.ts:4836:22
+    4834|       expect(run.status, `the loader must refuse this load, not perfor…
+    4835|         .not.toBe(0);
+    4836|       expect(output).toContain(
+       |                      ^
+    4837|         'coleman: the derivation cannot produce a durable source_recor…
+    4838|       );
+ ❯ tests/integration/awards-reload-links.test.ts:5000:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/26]⎯
+
+ FAIL  tests/integration/awards-reload-links.test.ts > Coleman durable-identity refusals against a real database (AFLDB-ISSUE-111 G5a) > loads that same winner once the identity contract is satisfied
+AssertionError:   groups        : coleman
+  target        : afldb_import@127.0.0.1:55441/afldb_i404_valbase_test
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/legacy/offline/coleman.py", line 8, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 3055, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2900, in main
+    require_offline_coleman_target(pg, args)
+  File "/mnt/ssd/afldb-i404-val-20261220T1855/base/tools/migration/import_awards.py", line 2742, in require_offline_coleman_target
+    raise RuntimeError("Offline Coleman requires the dedicated loopback cluster on the isolated launcher port")
+RuntimeError: Offline Coleman requires the dedicated loopback cluster on the isolated launcher port
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/integration/awards-reload-links.test.ts:5013:51
+    5011|       await setIdentities([IDENTITY_PATH]);
+    5012|       const run = runColeman();
+    5013|       expect(run.status, run.stdout + run.stderr).toBe(0);
+       |                                                   ^
+    5014|       expect(run.inserted, 'exactly the one fixture winner is new').to…
+    5015|       expect(run.deleted, 'no real winner is displaced').toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/26]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  22 failed | 75 passed | 12 skipped (109)
+   Start at  06:22:59
+   Duration  193.07s (transform 787ms, setup 162ms, import 1.14s, tests 191.39s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-base/awards-reload-links.json

@@ -1,0 +1,5 @@
+Pager usage is off.
+BEGIN
+psql:/mnt/ssd/afldb-i404-val-20261220T1855/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/00-actor-rollback.sql:55: NOTICE:  ACTOR REMOVED: auth_users.id 41 (system-data-corrections@afldb.com); 1 write
+DO
+COMMIT
