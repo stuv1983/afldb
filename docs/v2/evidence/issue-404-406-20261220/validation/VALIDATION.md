@@ -149,3 +149,26 @@ Wider Firefox sweep, Classic, 17 routes, widths 360 and 390, 30 steps per direct
 * Integration databases were disposable restores/clones; the 22 `awards-reload-links` failures prevent calling that suite a pass.
 * Not run: the full integration suite, the NL corpus, browsers other than Chromium and Firefox, any production access, any DEV write.
 * Clean-up: stopped by PID the five loopback servers and the private cluster; removed the workspace, three Playwright cache symlinks (shared cache left intact), `/tmp/i404val-*` scripts and the build lock. No Read-hook stray files (`TARGET`, `t.kind`, `void`, `$null`) found in the worktree.
+
+## 6. S7 re-rehearsal of packet 02 with the S6-02 actor role guard (successor orchestrator, 21 Dec 2026)
+
+Why: the `a.role <> 'super_admin'` guard line in the four `02-coach-*.sql` files (`7c7382f5`) postdates section 1. Clone of
+`b3093663` on the DEV host, private PostgreSQL 16 cluster in the disposable workspace `/mnt/ssd/afldb-i404-rr-20261221`
+(127.0.0.1:55443, scram password in a 0600 file), ONE read-only `pg_dump -Fc` of `afldb_dev` as `afldb_backup`
+(`default_transaction_read_only=on`), restored with 0 errors. **No write to `afldb_dev`; no production access.** Script:
+`tools/s9-rerehearse-02.sh`; outputs: `results/rerehearsal-02-20261221/` (42 files, no credentials).
+
+| Check | Result |
+|---|---|
+| Restored pre-state | hall_of_fame 343, match_coaches 32,034, auth_users 5, data_overrides 122, data_edits 8 (equal to section 1) |
+| 00 actor, 01 HoF | `ACTOR CREATED` (id 40 in the copy), HoF `APPLIED: 10 ... 6 overrides, 10 audit rows, 1 link decision` |
+| Negative role guard, apply, role `admin` | `STOP: auth_users 40 is not the exact attribution-only actor ...; nothing written`, fingerprints identical |
+| Negative role guard, apply, role `contributor` | same STOP, every non-actor fingerprint identical |
+| Negative role guard, rollback, role `admin` (after a correct apply) | same STOP, fingerprints identical |
+| 02 apply | `D APPLIED: 11` + `G APPLIED: 4`; `COACH REPAIR VERIFIED IN TRANSACTION: match_coaches 32034 -> 32045, data_overrides 128 -> 147, data_edits 18 -> 37` |
+| 02 repeat | `ALREADY APPLIED, 0 writes`; fingerprints identical |
+| 02 rollback, then repeat | `D/G ROLLED BACK`, fingerprints **equal to the pre-02 state**; repeat `NOTHING TO ROLL BACK`, still equal |
+| 02 re-apply after rollback | APPLIED again (same counts); differs from the first apply only in `data_overrides`/`data_edits` (new serial ids and timestamps) |
+| Full reverse cycle (02, 01, 00 rollback) | every fingerprint equal to the restored copy except `hall_of_fame` (the documented `updated_at` difference) |
+| Production files on a stand-in named `afldb_prod` (copy of DEV in the private cluster, **not production**) | `00-actor-PROD` CREATED, `01-hof-PROD` APPLIED, `02-coach-PROD` with role `admin` STOP (non-actor fingerprints identical), apply, repeat identical, rollback equal to the pre-02 state, rollback repeat `NOTHING TO ROLL BACK` |
+| Clean-up | cluster stopped, port 55443 free, workspace and the host-side script/tarball removed |

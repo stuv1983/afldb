@@ -1,0 +1,11 @@
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+psql:/mnt/ssd/afldb-i404-rr-20261221/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql:352: NOTICE:  D APPLIED: 11 match_coaches + 11 data_overrides + 11 data_edits rows (actor auth_users.id 41, coach 315, club 16)
+psql:/mnt/ssd/afldb-i404-rr-20261221/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql:352: NOTICE:  G APPLIED: 4 coaches + 4 players display_name updates, 8 data_overrides + 8 data_edits rows
+psql:/mnt/ssd/afldb-i404-rr-20261221/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql:352: NOTICE:  COACH REPAIR VERIFIED IN TRANSACTION: match_coaches 32034 -> 32045, data_overrides 128 -> 147, data_edits 18 -> 37; every untouched row of match_coaches, coaches, players, data_overrides, data_edits and auth_users is byte-identical
+DO
+COMMIT
