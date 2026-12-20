@@ -1,0 +1,1575 @@
+{
+ "at": "2026-12-20T20:24:41.675Z",
+ "reps": 12,
+ "results": [
+  {
+   "path": "/coaches",
+   "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "statuses": [
+    200
+   ],
+   "caches": "4:HIT 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT",
+   "good": 0,
+   "of": 12,
+   "goodWorkers": [],
+   "rows": [
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      false
+     ],
+     "notWant": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "path": "/players/paddy-obrien-10180",
+   "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "statuses": [
+    200
+   ],
+   "caches": "4:MISS 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT",
+   "good": 12,
+   "of": 12,
+   "goodWorkers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "MISS",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    }
+   ]
+  },
+  {
+   "path": "/players/peter-odonohue-10597",
+   "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "statuses": [
+    200
+   ],
+   "caches": "4:MISS 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT",
+   "good": 12,
+   "of": 12,
+   "goodWorkers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "MISS",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    }
+   ]
+  },
+  {
+   "path": "/players/john-oneill-7673",
+   "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "statuses": [
+    200
+   ],
+   "caches": "4:MISS 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT",
+   "good": 12,
+   "of": 12,
+   "goodWorkers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "MISS",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    }
+   ]
+  },
+  {
+   "path": "/players/gary-odonnell-4738",
+   "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "statuses": [
+    200
+   ],
+   "caches": "4:MISS 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT",
+   "good": 12,
+   "of": 12,
+   "goodWorkers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "MISS",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    }
+   ]
+  },
+  {
+   "path": "/players/graham-farmer-5335",
+   "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "statuses": [
+    200
+   ],
+   "caches": "4:MISS 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT",
+   "good": 12,
+   "of": 12,
+   "goodWorkers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "MISS",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    }
+   ]
+  },
+  {
+   "path": "/players/haydn-bunton-5744",
+   "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "statuses": [
+    200
+   ],
+   "caches": "4:MISS 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT",
+   "good": 12,
+   "of": 12,
+   "goodWorkers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "MISS",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    }
+   ]
+  },
+  {
+   "path": "/players/john-kennedy-7600",
+   "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "statuses": [
+    200
+   ],
+   "caches": "4:MISS 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT 4:HIT 1:HIT 3:HIT 2:HIT",
+   "good": 12,
+   "of": 12,
+   "goodWorkers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "MISS",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "HIT",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    }
+   ]
+  },
+  {
+   "path": "/hall-of-fame",
+   "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "statuses": [
+    200
+   ],
+   "caches": "4: 1: 3: 2: 4: 1: 3: 2: 1: 3: 2: 4:",
+   "good": 12,
+   "of": 12,
+   "goodWorkers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    }
+   ]
+  },
+  {
+   "path": "/coaches/jim-adamson-315",
+   "workers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "statuses": [
+    200
+   ],
+   "caches": "1: 3: 2: 4: 1: 3: 2: 4: 1: 3: 2: 4:",
+   "good": 12,
+   "of": 12,
+   "goodWorkers": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "1",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "3",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "2",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    },
+    {
+     "status": 200,
+     "worker": "4",
+     "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+     "cache": "",
+     "location": "",
+     "want": [
+      true
+     ],
+     "notWant": []
+    }
+   ]
+  }
+ ]
+}

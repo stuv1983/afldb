@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### Hall of Fame and coach data corrections, "not recorded" coach games, keyboard focus clear of fixed page chrome (ISSUE-404, ISSUE-406) (21 December 2026; PR #83 merged as `3d3b89fb`, deployed to DEV and the corrections applied to `afldb_dev`; production not changed, its corrections tracked by ISSUE-408)
+
+- **Coaches list (404):** a coach with no recorded match now shows "not recorded" instead of 0 games in every design, and the summary sentence counts those coaches separately ("... more are listed with no match recorded").
+- **Hall of Fame source (404):** `data/awards/hall-of-fame.csv` restores the club separators for Debbie Lee and Erin Phillips (with a readable Phillips career keeping the real AFLW S6/S7 labels) and adds Peter Hudson's 1977 Hawthorn stint, so a reload keeps the corrections.
+- **Repair packets (404):** guarded, transactional, repeat-safe SQL packets with verify and rollback scripts in `docs/v2/evidence/issue-404-406-20261220/data-repair/`, attributed to a new disabled, password-less, attribution-only actor (`tools/maintenance/ensure_issue404_data_corrections_actor.ts`). On DEV they unlinked Haydn Bunton Jr from his father's player record, merged the three undated Legend duplicates into the inductee rows (Hall of Fame active 343 to 340, Legend years kept), added Jim Adamson's 11 games of 1940 and gave four coaches and their linked players their apostrophes (old coach addresses redirect). Production versions are written and rehearsed, not run (ISSUE-408).
+- **Keyboard focus (406):** the page now reserves room for the sticky Classic header and the fixed Classic and Stats Desk mobile bars when the browser scrolls a focused control into view (root `scroll-padding`, CSS only, no visual change), so Tab and Shift+Tab no longer land under them in Chromium. A Firefox step at 390 px and WebKit remain open under ISSUE-406.
+
 ### Shared fixes: error recovery, theme on error pages, footer wording, Classic mobile and shared reading fixes (ISSUE-395, 396, 399, 400, 401, 403) (20 December 2026; PR #81 merged as `9393220a`, deployed to DEV; Classic stays the only live design)
 
 - **Try again (399):** the error boundary's "Try again" now re-requests the current page, so a failure that was only a blip recovers in place, with no reload and the same address; a failure that persists stays on the message, one request per click, with no automatic retry. The root layout failing now shows its own page (new global error boundary) with Try again and a home link. Neither shows an internal error message. There is still no "busy" indication while a retry is in flight.

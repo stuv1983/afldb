@@ -1,0 +1,10 @@
+ALLGOOD /coaches good 12/12 workers 1,2,3,4 goodWorkers 1,2,3,4 cache 2:HIT 3:HIT 4:HIT 1:HIT 2:HIT 3:HIT 4:HIT 1:HIT 2:HIT 3:HIT 4:HIT 1:HIT
+ALLGOOD /players/paddy-obrien-10180 good 12/12 workers 1,2,3,4 goodWorkers 1,2,3,4 cache 2:STALE 3:HIT 4:HIT 1:STALE 2:STALE 3:HIT 4:HIT 1:STALE 2:STALE 3:HIT 4:HIT 1:STALE
+ALLGOOD /players/peter-odonohue-10597 good 12/12 workers 1,2,3,4 goodWorkers 1,2,3,4 cache 2:STALE 3:HIT 4:HIT 1:STALE 2:STALE 3:HIT 4:HIT 1:STALE 2:HIT 3:HIT 4:HIT 1:HIT
+ALLGOOD /players/john-oneill-7673 good 12/12 workers 1,2,3,4 goodWorkers 1,2,3,4 cache 2:STALE 3:HIT 4:HIT 1:STALE 2:STALE 3:HIT 4:HIT 1:STALE 2:HIT 3:HIT 4:HIT 1:HIT
+ALLGOOD /players/gary-odonnell-4738 good 12/12 workers 1,2,3,4 goodWorkers 1,2,3,4 cache 2:HIT 3:HIT 4:HIT 1:HIT 2:HIT 3:HIT 4:HIT 1:HIT 2:HIT 3:HIT 4:HIT 1:HIT
+ALLGOOD /players/graham-farmer-5335 good 12/12 workers 1,2,3,4 goodWorkers 1,2,3,4 cache 2:STALE 3:STALE 4:HIT 1:STALE 2:STALE 3:STALE 4:HIT 1:STALE 2:HIT 3:STALE 4:HIT 1:HIT
+ALLGOOD /players/haydn-bunton-5744 good 12/12 workers 1,2,3,4 goodWorkers 1,2,3,4 cache 2:STALE 3:STALE 4:HIT 1:STALE 2:STALE 3:STALE 4:HIT 1:HIT 2:HIT 3:HIT 4:HIT 1:HIT
+ALLGOOD /players/john-kennedy-7600 good 12/12 workers 1,2,3,4 goodWorkers 1,2,3,4 cache 2:STALE 3:STALE 4:HIT 1:STALE 2:STALE 3:STALE 4:HIT 1:STALE 2:HIT 3:HIT 4:HIT 1:HIT
+ALLGOOD /hall-of-fame good 12/12 workers 1,2,3,4 goodWorkers 1,2,3,4 cache 2: 3: 4: 1: 2: 3: 4: 1: 2: 3: 4: 1:
+ALLGOOD /coaches/jim-adamson-315 good 12/12 workers 1,2,3,4 goodWorkers 1,2,3,4 cache 2: 3: 4: 1: 2: 3: 4: 1: 2: 3: 4: 1:

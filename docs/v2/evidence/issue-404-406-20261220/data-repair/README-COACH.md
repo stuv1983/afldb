@@ -1,5 +1,7 @@
 # AFLDB-ISSUE-404: coach data repair (D Jim Adamson, G apostrophes) and presentation (P)
 
+(Archived 21 Dec 2026: the PNG images and `.tgz` raw results of this run are not in the repository; they are in `D:\afldb-retained\issue404-406-20261221\ui-evidence-part1-20261221.tgz`, listed with per-file SHA-256 in `ui-evidence-part1-files.sha256`, see `../README.md` section 5. The extracted text and JSON stay here.)
+
 Owner decisions of 20-21 Dec 2026 (OWNER-BRIEF §4 D, G; §5 presentation: "approved, show "not recorded" instead of 0"; actor: Option 1).
 **Nothing in this packet has been run on `afldb_dev` or production.** Everything was rehearsed on disposable databases in a private cluster on the
 DEV host (`02-coach-REHEARSAL.md`, transcript `02-coach-REHEARSAL-transcript.txt`).

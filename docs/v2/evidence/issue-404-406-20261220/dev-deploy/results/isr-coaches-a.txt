@@ -1,0 +1,1 @@
+MIXED   /coaches good 0/8 workers 1,2,3,4 goodWorkers  cache 4:STALE 1:STALE 2:STALE 3:STALE 4:STALE 1:STALE 2:STALE 3:STALE

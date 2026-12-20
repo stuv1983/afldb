@@ -1,0 +1,343 @@
+{
+ "label": "final",
+ "base": "http://127.0.0.1:3100",
+ "at": "2026-12-20T21:22:40.641Z",
+ "checks": [
+  {
+   "name": "hof status 200",
+   "pass": true,
+   "detail": 200
+  },
+  {
+   "name": "hof Bunton Jr row present",
+   "pass": true,
+   "detail": "[{\"text\":\"1996 Haydn Bunton Jr Coach Norwood | Launceston | Swan Districts | Subiaco | Sou\",\"hrefs\":[]}]"
+  },
+  {
+   "name": "hof Bunton Jr row NOT linked to /players/haydn-bunton*",
+   "pass": true,
+   "detail": "[[]]"
+  },
+  {
+   "name": "hof Farmer: appears once in Legends table with 1996",
+   "pass": true,
+   "detail": "[\"Graham 'Polly' Farmer 1996 East Perth | Geelong | West Perth 1953-1961, 1962-1967, 1968-1971\"]"
+  },
+  {
+   "name": "hof Farmer: appears once in All inductees with 1996",
+   "pass": true,
+   "detail": "[\"1996 Graham 'Polly' Farmer · Legend Player East Perth | Geelong | West Perth 1953-1961, 1962-1967, 1\"]"
+  },
+  {
+   "name": "hof Bunton Sr: appears once in Legends table with 1996",
+   "pass": true,
+   "detail": "[\"Haydn Bunton Sr 1996 Fitzroy | Subiaco | Port Adelaide 1931-1937, 1942, 1938-1941, 1945\"]"
+  },
+  {
+   "name": "hof Bunton Sr: appears once in All inductees with 1996",
+   "pass": true,
+   "detail": "[\"1996 Haydn Bunton Sr · Legend Player Fitzroy | Subiaco | Port Adelaide 1931-1937, 1942, 1938-1941, 1\"]"
+  },
+  {
+   "name": "hof Kennedy Sr: appears once in Legends table with 2020",
+   "pass": true,
+   "detail": "[\"John Kennedy Sr 2020 Hawthorn | North Melbourne —\"]"
+  },
+  {
+   "name": "hof Kennedy Sr: appears once in All inductees with 1996",
+   "pass": true,
+   "detail": "[\"1996 John Kennedy Sr · Legend Coach Hawthorn | North Melbourne —\"]"
+  },
+  {
+   "name": "hof Hudson career includes 1977",
+   "pass": true,
+   "detail": "Peter Hudson 1999 Hawthorn | New Norfolk | Glenorchy 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981 || 1996 Peter Hudson · Legend Player Hawthorn | New Norfolk | Glenorchy 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981"
+  },
+  {
+   "name": "hof Lee club separator",
+   "pass": true,
+   "detail": "2021 Debbie Lee Player East Brunswick Scorpions (VWFL) | St Albans Spurs (VWFL) 1991-2014"
+  },
+  {
+   "name": "hof Phillips clubs/career separators, S6/S7 kept",
+   "pass": true,
+   "detail": "2025 Erin Phillips Player Adelaide (AFLW) | Port Adelaide (AFLW) 2017-2022 (S6), 2022 (S7)-2023"
+  },
+  {
+   "name": "hof summary: 340 inductees, 34 Legends",
+   "pass": true,
+   "detail": "340 inductees, of whom 34 are Legends"
+  },
+  {
+   "name": "hof void duplicates not listed (Graham Farmer / Haydn Bunton Sr. / John Kennedy Sr. undated rows)",
+   "pass": true,
+   "detail": "0,0,0"
+  },
+  {
+   "name": "coaches status 200",
+   "pass": true,
+   "detail": 200
+  },
+  {
+   "name": "coaches Adamson row shows 11 games",
+   "pass": true,
+   "detail": "{\"cells\":[{\"t\":\"Jim Adamson\",\"aria\":\"\"},{\"t\":\"1940\",\"aria\":\"\"},{\"t\":\"11\",\"aria\":\"\"}],\"href\":\"/coaches/jim-adamson-315\"}"
+  },
+  {
+   "name": "coaches Josh Carr games cell prints \"not recorded\"",
+   "pass": true,
+   "detail": "{\"cells\":[{\"t\":\"Josh Carr\",\"aria\":\"\"},{\"t\":\"—\",\"aria\":\"\"},{\"t\":\"not recorded\",\"aria\":\"\"}],\"href\":\"/coaches/josh-carr-243\"}"
+  },
+  {
+   "name": "coaches Josh Fraser games cell prints \"not recorded\"",
+   "pass": true,
+   "detail": "{\"cells\":[{\"t\":\"Josh Fraser\",\"aria\":\"\"},{\"t\":\"—\",\"aria\":\"\"},{\"t\":\"not recorded\",\"aria\":\"\"}],\"href\":\"/coaches/josh-fraser-293\"}"
+  },
+  {
+   "name": "coaches summary sentence names the unrecorded",
+   "pass": true,
+   "detail": "384 people have coached a VFL/AFL match. 2 more are listed with no match recorded."
+  },
+  {
+   "name": "coach page jim-adamson-315 200 + 11 games + 1940",
+   "pass": true,
+   "detail": "200 "
+  },
+  {
+   "name": "coach page paddy-o-brien-350: 200, h1 \"Paddy O'Brien\"",
+   "pass": true,
+   "detail": "200 h1=Paddy O'Brien playerLinks=/players/paddy-obrien-10180"
+  },
+  {
+   "name": "player page paddy-obrien-10180: 200 h1 \"Paddy O'Brien\" + coach link",
+   "pass": true,
+   "detail": "200 h1=Paddy O'Brien coachLinks=/coaches/paddy-o-brien-350"
+  },
+  {
+   "name": "coach page peter-o-donohue-270: 200, h1 \"Peter O'Donohue\"",
+   "pass": true,
+   "detail": "200 h1=Peter O'Donohue playerLinks=/players/peter-odonohue-10597"
+  },
+  {
+   "name": "player page peter-odonohue-10597: 200 h1 \"Peter O'Donohue\" + coach link",
+   "pass": true,
+   "detail": "200 h1=Peter O'Donohue coachLinks=/coaches/peter-o-donohue-270"
+  },
+  {
+   "name": "coach page gary-o-donnell-368: 200, h1 \"Gary O'Donnell\"",
+   "pass": true,
+   "detail": "200 h1=Gary O'Donnell playerLinks=/players/gary-odonnell-4738"
+  },
+  {
+   "name": "player page gary-odonnell-4738: 200 h1 \"Gary O'Donnell\" + coach link",
+   "pass": true,
+   "detail": "200 h1=Gary O'Donnell coachLinks=/coaches/gary-o-donnell-368"
+  },
+  {
+   "name": "coach page john-o-neill-363: 200, h1 \"John O'Neill\"",
+   "pass": true,
+   "detail": "200 h1=John O'Neill playerLinks=/players/john-oneill-7673"
+  },
+  {
+   "name": "player page john-oneill-7673: 200 h1 \"John O'Neill\" + coach link",
+   "pass": true,
+   "detail": "200 h1=John O'Neill coachLinks=/coaches/john-o-neill-363"
+  },
+  {
+   "name": "old slug /coaches/paddy-obrien-350 redirects",
+   "pass": true,
+   "detail": "308 -> /coaches/paddy-o-brien-350"
+  },
+  {
+   "name": "old slug /coaches/john-oneil-363 redirects",
+   "pass": true,
+   "detail": "308 -> /coaches/john-o-neill-363"
+  },
+  {
+   "name": "old slug /coaches/gary-odonnell-368 redirects",
+   "pass": true,
+   "detail": "308 -> /coaches/gary-o-donnell-368"
+  },
+  {
+   "name": "old slug /coaches/peter-odonohue-270 redirects",
+   "pass": true,
+   "detail": "308 -> /coaches/peter-o-donohue-270"
+  },
+  {
+   "name": "autocomplete q=o'brien: finds Paddy O'Brien",
+   "pass": true,
+   "detail": "200 {\"results\":[{\"type\":\"player\",\"id\":12425,\"slug\":\"tim-obrien\",\"title\":\"Tim OBrien\",\"subtitle\":\"Hawthorn, Western Bulldogs · 2014–2023 · 115 games\",\"rank\":325.1363"
+  },
+  {
+   "name": "autocomplete q=obrien: finds Paddy O'Brien",
+   "pass": true,
+   "detail": "200 {\"results\":[{\"type\":\"player\",\"id\":12425,\"slug\":\"tim-obrien\",\"title\":\"Tim OBrien\",\"subtitle\":\"Hawthorn, Western Bulldogs · 2014–2023 · 115 games\",\"rank\":325.1363"
+  },
+  {
+   "name": "autocomplete q=gary o'donnell: finds Gary O.?Donnell",
+   "pass": true,
+   "detail": "200 {\"results\":[{\"type\":\"player\",\"id\":4738,\"slug\":\"gary-odonnell\",\"title\":\"Gary O'Donnell\",\"subtitle\":\"Essendon · 1987–1998 · 243 games\",\"rank\":1124.3,\"matchedName\""
+  },
+  {
+   "name": "autocomplete q=gary odonnell: finds Gary O.?Donnell",
+   "pass": true,
+   "detail": "200 {\"results\":[{\"type\":\"player\",\"id\":4738,\"slug\":\"gary-odonnell\",\"title\":\"Gary O'Donnell\",\"subtitle\":\"Essendon · 1987–1998 · 243 games\",\"rank\":1124.3,\"matchedName\""
+  },
+  {
+   "name": "autocomplete q=peter o'donohue: finds Peter O.?Donohue",
+   "pass": true,
+   "detail": "200 {\"results\":[{\"type\":\"player\",\"id\":10597,\"slug\":\"peter-odonohue\",\"title\":\"Peter O'Donohue\",\"subtitle\":\"Hawthorn · 1942–1952 · 109 games\",\"rank\":1110.9,\"matchedNa"
+  },
+  {
+   "name": "autocomplete q=peter odonohue: finds Peter O.?Donohue",
+   "pass": true,
+   "detail": "200 {\"results\":[{\"type\":\"player\",\"id\":10597,\"slug\":\"peter-odonohue\",\"title\":\"Peter O'Donohue\",\"subtitle\":\"Hawthorn · 1942–1952 · 109 games\",\"rank\":1110.9,\"matchedNa"
+  },
+  {
+   "name": "autocomplete q=john o'neill: finds John O.?Neill",
+   "pass": true,
+   "detail": "200 {\"results\":[{\"type\":\"player\",\"id\":7673,\"slug\":\"john-oneill\",\"title\":\"John O'Neill\",\"subtitle\":\"Geelong · 1954–1962 · 136 games\",\"rank\":1113.6,\"matchedName\":\"Joh"
+  },
+  {
+   "name": "autocomplete q=john oneill: finds John O.?Neill",
+   "pass": true,
+   "detail": "200 {\"results\":[{\"type\":\"player\",\"id\":7673,\"slug\":\"john-oneill\",\"title\":\"John O'Neill\",\"subtitle\":\"Geelong · 1954–1962 · 136 games\",\"rank\":1113.6,\"matchedName\":\"Joh"
+  }
+ ],
+ "notes": {
+  "hofTables": [
+   {
+    "i": 0,
+    "rows": 34,
+    "head": "NAME\n↕|ELEVATED\n↑|CLUB\n↕|CAREER\n↕",
+    "cap": "Legends"
+   },
+   {
+    "i": 1,
+    "rows": 340,
+    "head": "INDUCTED\n↑|NAME\n↕|CATEGORY\n↕|CLUB\n↕|CAREER\n↕",
+    "cap": "All inductees"
+   }
+  ],
+  "buntonRows": [
+   {
+    "cap": "Legends",
+    "text": "Haydn Bunton Sr 1996 Fitzroy | Subiaco | Port Adelaide 1931-1937, 1942, 1938-1941, 1945",
+    "hrefs": [
+     "/players/haydn-bunton-5744"
+    ]
+   },
+   {
+    "cap": "All inductees",
+    "text": "1996 Haydn Bunton Jr Coach Norwood | Launceston | Swan Districts | Subiaco | South Adelaide | Sturt —",
+    "hrefs": []
+   },
+   {
+    "cap": "All inductees",
+    "text": "1996 Haydn Bunton Sr · Legend Player Fitzroy | Subiaco | Port Adelaide 1931-1937, 1942, 1938-1941, 1945",
+    "hrefs": [
+     "/players/haydn-bunton-5744"
+    ]
+   }
+  ],
+  "rows_Farmer": [
+   {
+    "cap": "Legends",
+    "text": "Graham 'Polly' Farmer 1996 East Perth | Geelong | West Perth 1953-1961, 1962-1967, 1968-1971",
+    "hrefs": [
+     "/players/graham-farmer-5335"
+    ]
+   },
+   {
+    "cap": "All inductees",
+    "text": "1996 Graham 'Polly' Farmer · Legend Player East Perth | Geelong | West Perth 1953-1961, 1962-1967, 1968-1971",
+    "hrefs": [
+     "/players/graham-farmer-5335"
+    ]
+   }
+  ],
+  "rows_Bunton Sr": [
+   {
+    "cap": "Legends",
+    "text": "Haydn Bunton Sr 1996 Fitzroy | Subiaco | Port Adelaide 1931-1937, 1942, 1938-1941, 1945",
+    "hrefs": [
+     "/players/haydn-bunton-5744"
+    ]
+   },
+   {
+    "cap": "All inductees",
+    "text": "1996 Haydn Bunton Sr · Legend Player Fitzroy | Subiaco | Port Adelaide 1931-1937, 1942, 1938-1941, 1945",
+    "hrefs": [
+     "/players/haydn-bunton-5744"
+    ]
+   }
+  ],
+  "rows_Kennedy Sr": [
+   {
+    "cap": "Legends",
+    "text": "John Kennedy Sr 2020 Hawthorn | North Melbourne —",
+    "hrefs": [
+     "/players/john-kennedy-7600"
+    ]
+   },
+   {
+    "cap": "All inductees",
+    "text": "1996 John Kennedy Sr · Legend Coach Hawthorn | North Melbourne —",
+    "hrefs": [
+     "/players/john-kennedy-7600"
+    ]
+   }
+  ],
+  "hudson": [
+   "Peter Hudson 1999 Hawthorn | New Norfolk | Glenorchy 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981",
+   "1996 Peter Hudson · Legend Player Hawthorn | New Norfolk | Glenorchy 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981"
+  ],
+  "coachHeaders": [
+   "NAME\n↑",
+   "SEASONS\n↕",
+   "GAMES\n↕"
+  ],
+  "coaches_Carr": {
+   "cells": [
+    {
+     "t": "Josh Carr",
+     "aria": ""
+    },
+    {
+     "t": "—",
+     "aria": ""
+    },
+    {
+     "t": "not recorded",
+     "aria": ""
+    }
+   ],
+   "href": "/coaches/josh-carr-243"
+  },
+  "coaches_Fraser": {
+   "cells": [
+    {
+     "t": "Josh Fraser",
+     "aria": ""
+    },
+    {
+     "t": "—",
+     "aria": ""
+    },
+    {
+     "t": "not recorded",
+     "aria": ""
+    }
+   ],
+   "href": "/coaches/josh-fraser-293"
+  },
+  "coachesSentence": "384 people have coached a VFL/AFL match. 2 more are listed with no match recorded.",
+  "adamsonHead": "Skip to content\nAFLDB\n1897 — PRESENT\nSwitch to dark mode\nPLAYERS\nCLUBS\nSEASONS\nVENUES\nRECORDS\nCOACHES\nAWARDS\nDRAFT\nAFLW\nAFLDB/Coaches/Jim Adamson\nJim Adamson\n\nNorth Melbourne · 1940\n\nJim Adamson coached 11 VFL/AFL games (1940). Full coaching record and club-by-club breakdown.\n\nCompare with another coach → · View playing career →\n\n11\nGAMES\n2–9–0\nW–L–D\n18.2\nWIN %\n0\nFINALS\n0\nGRAND FINALS\n0\nPREMIERSHIPS\nCoaching record\nExpand table\nCLUB\n↕\n\t\nSEASONS\n↑\n\t\nGAMES\n↕\n\t\nW–L–D\n↕\n\t\nWIN %\n↕\n\t\nFINALS\n↕\n\t\nGF\n↕\n\t"
+ },
+ "browser": "151.0.7922.34",
+ "pass": true,
+ "counts": {
+  "pass": 40,
+  "fail": 0
+ }
+}
