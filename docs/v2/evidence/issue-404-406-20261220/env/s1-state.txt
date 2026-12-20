@@ -1,0 +1,251 @@
+== date
+2026-12-20T16:45:12Z
+== release links
+current  -> releases/9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv  (/home/arm/afldb-releases/releases/9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv)
+previous -> releases/c0696402165f-6JMvTHwB5DFXw-6e6Zp4c  (/home/arm/afldb-releases/releases/c0696402165f-6JMvTHwB5DFXw-6e6Zp4c)
+== releases dir
+total 60
+drwxrwxr-x 15 arm arm 4096 2026-12-20 01:40 .
+drwxrwxr-x  4 arm arm 4096 2026-12-20 01:40 ..
+drwx------  4 arm arm 4096 2026-12-12 01:18 03411d33b4bc-_Ct0as38o_o8Zd9T1tvXJ
+drwxrwxr-x  4 arm arm 4096 2026-12-10 18:23 0878299f1f9f-j4b8alNTzPzBIgtNwxeeP
+drwx------  4 arm arm 4096 2026-12-12 20:26 216000d47d6c-59UkLIDVmf1GHklNhqtij
+drwx------  4 arm arm 4096 2026-12-16 21:22 220a585910d1-rUAFDM_qa3-SONpt-XGhN
+drwx------  4 arm arm 4096 2026-12-18 03:23 3208d9297130-xT7plZUB6SQmhSgDQYl_E
+drwx------  4 arm arm 4096 2026-12-10 19:10 4bd63b473852-urK2fBnLyCKIe_b1PS5qs
+drwx------  4 arm arm 4096 2026-12-14 18:47 574948f840c4-758OdT0rsI-9Lkq81Mgil
+drwx------  4 arm arm 4096 2026-12-19 07:23 8cac2953a4a6-lGt3nUklaZtsbW2xsln5s
+drwx------  4 arm arm 4096 2026-12-20 01:40 9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv
+drwx------  4 arm arm 4096 2026-12-11 17:40 a3dd404cade1-elnTKhl_6ap-6pW7OW-Ba
+drwx------  4 arm arm 4096 2026-12-11 07:59 ae697d89dfce-quBzYmYJ1tc3uAegbuIYV
+drwx------  4 arm arm 4096 2026-12-17 15:57 b5974982589e-bHhy41Bshk_qeWvnxDhz3
+drwx------  4 arm arm 4096 2026-12-19 20:13 c0696402165f-6JMvTHwB5DFXw-6e6Zp4c
+== current release.json
+{
+  "schema": "afldb-release/1",
+  "id": "9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv",
+  "revision": "9393220a2dcbd49a2f1b696b9ae232066a032a16",
+  "buildId": "zOcOl6HUXK-JwUDVaeBuv",
+  "afldbEnv": "development",
+  "createdBy": "build",
+  "migrationHead": "119_draftguru_gate_app_read.sql",
+  "siteDesign": {
+    "design": "classic",
+    "source": "env"
+  },
+  "createdAt": "2026-12-19T14:40:12.153Z",
+  "host": "streamanator",
+  "node": "v22.23.2",
+  "build": {
+    "heapMb": 3072,
+    "workers": 1,
+    "typecheck": "in-build",
+    "typecheckEvidence": null,
+    "minAvailableMb": 24213,
+    "peakBuildRssMb": 2317,
+    "phases": {
+      "npm ci": {
+        "seconds": 14,
+        "minAvailableMb": 26225,
+        "peakRssMb": 903
+      },
+      "build": {
+        "seconds": 366,
+        "minAvailableMb": 24213,
+        "peakRssMb": 2317
+      }
+    },
+    "memTotalMb": 32018,
+    "memAvailableAtStartMb": 27505,
+    "swapTotalMb": 8191,
+    "buildLogSha256": "138a5907fa9a6f2bf63736181ba564fce926ca6c5921e3ebe27e5468a629bffd"
+  },
+  "smoke": {
+    "authenticated": true,
+    "health": "ok",
+    "buildManifest": 200,
+    "css": "/_next/static/css/073a402652516b78.css",
+    "pages": {
+      "/": "200 HIT"
+    },
+    "serverOutputWritten": []
+  },
+  "manifest": {
+    "sha256": "30375fc77a30c8e2159060c0a0ca366c069a45724586651680f7f2f8e95ea2ae",
+    "files": 13055
+  }
+}
+
+== previous release.json
+{
+  "schema": "afldb-release/1",
+  "id": "c0696402165f-6JMvTHwB5DFXw-6e6Zp4c",
+  "revision": "c0696402165fd257306ed8647bed646891fc4f5e",
+  "buildId": "6JMvTHwB5DFXw-6e6Zp4c",
+  "afldbEnv": "development",
+  "createdBy": "build",
+  "migrationHead": "119_draftguru_gate_app_read.sql",
+  "siteDesign": {
+    "design": "classic",
+    "source": "env"
+  },
+  "createdAt": "2026-12-19T09:13:15.313Z",
+  "host": "streamanator",
+  "node": "v22.23.2",
+  "build": {
+    "heapMb": 3072,
+    "workers": 1,
+    "typecheck": "in-build",
+    "typecheckEvidence": null,
+    "minAvailableMb": 24159,
+    "peakBuildRssMb": 1848,
+    "phases": {
+      "npm ci": {
+        "seconds": 14,
+        "minAvailableMb": 25838,
+        "peakRssMb": 908
+      },
+      "build": {
+        "seconds": 367,
+        "minAvailableMb": 24159,
+        "peakRssMb": 1848
+      }
+    },
+    "memTotalMb": 32018,
+    "memAvailableAtStartMb": 27046,
+    "swapTotalMb": 8191,
+    "buildLogSha256": "8ad0cfbe9590ab69543e937694c2fff76cc4fe358b7adf6098217ebc29c59941"
+  },
+  "smoke": {
+    "authenticated": true,
+    "health": "ok",
+    "buildManifest": 200,
+    "css": "/_next/static/css/3f0eb6199974483d.css",
+    "pages": {
+      "/": "200 HIT"
+    },
+    "serverOutputWritten": []
+  },
+  "manifest": {
+    "sha256": "66d95e448636a800c18140b8a252978f1a3654e1879c8a504fc2fda10c4f0c1d",
+    "files": 13053
+  }
+}
+
+== BUILD_ID current
+zOcOl6HUXK-JwUDVaeBuv
+== BUILD_ID previous
+6JMvTHwB5DFXw-6e6Zp4c
+== live checkout
+branch dev-v2-main HEAD 9393220a2dcbd49a2f1b696b9ae232066a032a16
+?? .afldb-release-route
+?? .env.bak-issue272-u1b-20261010-191158
+?? .env.bak-pre385-20261207T232429Z
+?? docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-15-2201.json
+?? docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-15-2203.json
+== events.log tail
+{"ts":"2026-12-19T09:06:29.306Z","op":"build-start","revision":"c0696402165fd257306ed8647bed646891fc4f5e","workspace":"/home/arm/afldb-releases/builds/20261219T090629Z-c0696402165f-23b2d1","afldbEnv":"development","memAvailableMb":27046}
+{"ts":"2026-12-19T09:13:15.341Z","op":"build-pass","id":"c0696402165f-6JMvTHwB5DFXw-6e6Zp4c","revision":"c0696402165fd257306ed8647bed646891fc4f5e","buildId":"6JMvTHwB5DFXw-6e6Zp4c","manifest":"66d95e448636a800c18140b8a252978f1a3654e1879c8a504fc2fda10c4f0c1d","workspace":"/home/arm/afldb-releases/builds/20261219T090629Z-c0696402165f-23b2d1"}
+{"ts":"2026-12-19T09:13:27.230Z","op":"promote","id":"c0696402165f-6JMvTHwB5DFXw-6e6Zp4c","previous":"8cac2953a4a6-lGt3nUklaZtsbW2xsln5s","attended":true,"hostGateSkipped":null,"window":{"at":"2026-12-19T09:13:26.976Z","afldb":{"activeState":"active","mainPid":305032,"invocationId":"75c2789fc880491eaa2b77e0dfb0d06f","nRestarts":5,"activeEnterMs":1797625455000},"postgres":{"activeState":"active","mainPid":271346,"invocationId":"037c0783721c49f6932125b56d4d60f6","nRestarts":0,"activeEnterMs":1797092247000},"warnings":["needrestart hold missing for afldb and postgresql: an unattended upgrade restarts it"]},"siteDesign":{"from":"classic","to":"classic","changed":false}}
+{"ts":"2026-12-19T09:13:40.587Z","op":"status-pass","id":"c0696402165f-6JMvTHwB5DFXw-6e6Zp4c","invocationId":"e7cd60275e374adc98f153e2dfee44e9","nRestarts":6,"restartConfirmation":{"invocationId":"e7cd60275e374adc98f153e2dfee44e9"}}
+{"ts":"2026-12-19T14:33:27.050Z","op":"build-start","revision":"9393220a2dcbd49a2f1b696b9ae232066a032a16","workspace":"/home/arm/afldb-releases/builds/20261219T143327Z-9393220a2dcb-e837a0","afldbEnv":"development","memAvailableMb":27505}
+{"ts":"2026-12-19T14:40:12.180Z","op":"build-pass","id":"9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv","revision":"9393220a2dcbd49a2f1b696b9ae232066a032a16","buildId":"zOcOl6HUXK-JwUDVaeBuv","manifest":"30375fc77a30c8e2159060c0a0ca366c069a45724586651680f7f2f8e95ea2ae","workspace":"/home/arm/afldb-releases/builds/20261219T143327Z-9393220a2dcb-e837a0"}
+{"ts":"2026-12-19T14:40:24.600Z","op":"promote","id":"9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv","previous":"c0696402165f-6JMvTHwB5DFXw-6e6Zp4c","attended":true,"hostGateSkipped":null,"window":{"at":"2026-12-19T14:40:24.335Z","afldb":{"activeState":"active","mainPid":1442780,"invocationId":"e7cd60275e374adc98f153e2dfee44e9","nRestarts":6,"activeEnterMs":1797671617000},"postgres":{"activeState":"active","mainPid":271346,"invocationId":"037c0783721c49f6932125b56d4d60f6","nRestarts":0,"activeEnterMs":1797092247000},"warnings":["needrestart hold missing for afldb and postgresql: an unattended upgrade restarts it"]},"siteDesign":{"from":"classic","to":"classic","changed":false}}
+{"ts":"2026-12-19T14:40:37.969Z","op":"status-pass","id":"9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv","invocationId":"af11e19ef42442a7a6b20d3d0a38b784","nRestarts":7,"restartConfirmation":{"invocationId":"af11e19ef42442a7a6b20d3d0a38b784"}}
+== service
+MainPID=1998942 ExecMainStartTimestamp=Sun 2026-12-20 01:40:34 AEDT ActiveState=active SubState=running 
+== health
+{"status":"ok","database":"ok","latencyMs":15}
+== workers (8 probes, build/worker headers)
+      3 x-afldb-worker: 1 x-afldb-build: zOcOl6HUXK-JwUDVaeBuv 
+      3 x-afldb-worker: 2 x-afldb-build: zOcOl6HUXK-JwUDVaeBuv 
+      3 x-afldb-worker: 3 x-afldb-build: zOcOl6HUXK-JwUDVaeBuv 
+      3 x-afldb-worker: 4 x-afldb-build: zOcOl6HUXK-JwUDVaeBuv 
+== backups
+total 64
+drwxrwxr-x   6 arm arm  4096 2026-12-20 01:31 .
+drwxr-x--- 133 arm arm 28672 2026-12-15 08:08 ..
+drwx------  16 arm arm 12288 2026-10-01 07:30 afldb
+drwx------   2 arm arm  4096 2026-12-19 07:14 afldb-i388-p6-dev-20261218T201327Z
+drwx------   2 arm arm  4096 2026-12-19 20:15 afldb-i388-p6-dev-20261219T090224Z
+drwx------   2 arm arm  4096 2026-12-20 01:31 afldb-shared-fixes-dev-20261219T1428Z
+-rw-rw-r--   1 arm arm  1006 2026-12-19 20:47 i388-p6-b2b5-removal-20261219.log
+-- /home/arm/backups/afldb
+722M	/home/arm/backups/afldb
+total 414696
+drwx------ 16 arm arm    12288 2026-10-01 07:30 .
+drwxrwxr-x  6 arm arm     4096 2026-12-20 01:31 ..
+-rw-------  1 arm arm      913 2026-09-26 03:47 afl-api-dev-regeneration-20260926-033212.json
+-rw-------  1 arm arm     1049 2026-09-26 09:14 afl-api-dev-regeneration-20260926-085511.json
+-rw-------  1 arm arm     1023 2026-09-26 19:57 afl-api-dev-regeneration-20260926-195601.json
+-rw-------  1 arm arm 25286081 2026-08-20 12:06 afldb_dev-20260820-120615.dump
+-rw-------  1 arm arm 25286081 2026-08-20 12:20 afldb_dev-20260820-122007.dump
+-rw-------  1 arm arm 25286341 2026-08-20 12:32 afldb_dev-20260820-123203.dump
+-rw-------  1 arm arm 25286341 2026-08-20 12:56 afldb_dev-20260820-125630.dump
+-rw-------  1 arm arm 27640233 2026-09-06 11:17 afldb_dev-20260906-111743.dump
+-rw-------  1 arm arm 30398415 2026-09-19 10:26 afldb_dev-20260919-102636.dump
+-rw-------  1 arm arm 30441530 2026-09-19 12:40 afldb_dev-20260919-124047.dump
+-rw-------  1 arm arm 34174354 2026-09-25 21:19 afldb_dev-20260925-211927.dump
+-rw-------  1 arm arm 34175064 2026-09-26 03:28 afldb_dev-20260926-032829.dump
+-rw-------  1 arm arm 34174799 2026-09-26 03:33 afldb_dev-20260926-033342.dump
+-rw-------  1 arm arm 34174799 2026-09-26 08:59 afldb_dev-20260926-085910.dump
+-rw-------  1 arm arm 30667417 2026-09-26 19:30 afldb_dev-20260926-193040.dump
+-rw-------  1 arm arm 30667944 2026-09-26 19:48 afldb_dev-20260926-194759.dump
+-rw-------  1 arm arm 30667944 2026-09-26 19:56 afldb_dev-20260926-195611.dump
+-- /home/arm/backups/afldb-i388-p6-dev-20261218T201327Z
+38M	/home/arm/backups/afldb-i388-p6-dev-20261218T201327Z
+total 38376
+drwx------ 2 arm arm     4096 2026-12-19 07:14 .
+drwxrwxr-x 6 arm arm     4096 2026-12-20 01:31 ..
+-rw------- 1 arm arm 39231637 2026-12-19 07:13 afldb_dev-20261218T201327Z.dump
+-rw------- 1 arm arm       99 2026-12-19 07:13 dump.json
+-rw------- 1 arm arm      666 2026-12-19 07:13 live-counts.json
+-rw------- 1 arm arm      692 2026-12-19 07:13 migrated-counts.json
+-rw------- 1 arm arm      694 2026-12-19 07:13 restored-counts.json
+-rw------- 1 arm arm      257 2026-12-19 07:13 SHA256SUMS
+-rw------- 1 arm arm     1003 2026-12-19 07:14 SHA256SUMS-COPY
+-rw------- 1 arm arm       46 2026-12-19 07:13 toc.txt
+-rw------- 1 arm arm     1178 2026-12-19 07:14 VERIFIED.txt
+-rw------- 1 arm arm      861 2026-12-19 07:13 verify-counts.txt
+-rw------- 1 arm arm      756 2026-12-19 07:13 verify-migrate.txt
+-rw------- 1 arm arm      746 2026-12-19 07:13 verify-privileges.txt
+-rw------- 1 arm arm       42 2026-12-19 07:13 verify-restore.txt
+-- /home/arm/backups/afldb-i388-p6-dev-20261219T090224Z
+38M	/home/arm/backups/afldb-i388-p6-dev-20261219T090224Z
+total 38376
+drwx------ 2 arm arm     4096 2026-12-19 20:15 .
+drwxrwxr-x 6 arm arm     4096 2026-12-20 01:31 ..
+-rw------- 1 arm arm 39232307 2026-12-19 20:02 afldb_dev-20261219T090224Z.dump
+-rw------- 1 arm arm       99 2026-12-19 20:02 dump.json
+-rw------- 1 arm arm      666 2026-12-19 20:02 live-counts.json
+-rw------- 1 arm arm      694 2026-12-19 20:03 migrated-counts.json
+-rw------- 1 arm arm      694 2026-12-19 20:02 restored-counts.json
+-rw------- 1 arm arm      257 2026-12-19 20:02 SHA256SUMS
+-rw------- 1 arm arm      847 2026-12-19 20:15 SHA256SUMS-COPY
+-rw------- 1 arm arm       46 2026-12-19 20:02 toc.txt
+-rw------- 1 arm arm     1290 2026-12-19 20:15 VERIFIED.txt
+-rw------- 1 arm arm      861 2026-12-19 20:02 verify-counts.txt
+-rw------- 1 arm arm      756 2026-12-19 20:03 verify-migrate.txt
+-rw------- 1 arm arm      746 2026-12-19 20:03 verify-privileges.txt
+-rw------- 1 arm arm       42 2026-12-19 20:02 verify-restore.txt
+-- /home/arm/backups/afldb-shared-fixes-dev-20261219T1428Z
+38M	/home/arm/backups/afldb-shared-fixes-dev-20261219T1428Z
+total 38376
+drwx------ 2 arm arm     4096 2026-12-20 01:31 .
+drwxrwxr-x 6 arm arm     4096 2026-12-20 01:31 ..
+-rw------- 1 arm arm 39232307 2026-12-20 01:30 afldb_dev-20261219T143020Z.dump
+-rw------- 1 arm arm       99 2026-12-20 01:30 dump.json
+-rw------- 1 arm arm      666 2026-12-20 01:30 live-counts.json
+-rw------- 1 arm arm      694 2026-12-20 01:31 migrated-counts.json
+-rw------- 1 arm arm      694 2026-12-20 01:30 restored-counts.json
+-rw------- 1 arm arm      257 2026-12-20 01:30 SHA256SUMS
+-rw------- 1 arm arm      924 2026-12-20 01:31 SHA256SUMS-COPY
+-rw------- 1 arm arm       46 2026-12-20 01:30 toc.txt
+-rw------- 1 arm arm     1334 2026-12-20 01:31 VERIFIED.txt
+-rw------- 1 arm arm      861 2026-12-20 01:30 verify-counts.txt
+-rw------- 1 arm arm      756 2026-12-20 01:31 verify-migrate.txt
+-rw------- 1 arm arm      746 2026-12-20 01:30 verify-privileges.txt
+-rw------- 1 arm arm       42 2026-12-20 01:30 verify-restore.txt
+-- /home/arm/backups/i388-p6-b2b5-removal-20261219.log
+4.0K	/home/arm/backups/i388-p6-b2b5-removal-20261219.log
+-rw-rw-r-- 1 arm arm 1006 2026-12-19 20:47 /home/arm/backups/i388-p6-b2b5-removal-20261219.log

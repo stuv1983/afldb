@@ -1,0 +1,14 @@
+release id: 9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv
+server files with the all-true readiness object: 2
+server files with any false design entry: 0
+  .next/server/app/admin/settings/page.js
+  .next/server/chunks/3143.js
+site-design.build.json in release: 
+release.json siteDesign: "siteDesign":{"design":"classic","source":"env"},
+source readiness block at the release revision:
+export const SITE_DESIGN_READINESS: Record<SiteDesign, boolean> = {
+  classic: true,
+  'footy-record': true,
+  'stats-desk': true,
+  'club-archive': true,
+};

@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-20T16:45:58.577Z",
+  "db": "afldb_dev",
+  "settings": {
+    "site.footer": {
+      "stored": false
+    },
+    "search.placeholders_afl": {
+      "stored": true,
+      "updatedAt": "2026-12-10T04:56:41.454Z",
+      "rawType": "string",
+      "value": [
+        "Search players, clubs, venues, seasons…",
+        "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "Ask “Who won the Brownlow in 2004?”…"
+      ]
+    },
+    "search.placeholders_aflw": {
+      "stored": true,
+      "updatedAt": "2026-12-10T04:56:41.454Z",
+      "rawType": "string",
+      "value": [
+        "Search AFLW players and clubs…",
+        "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "Try “Most disposals in AFLW”…"
+      ]
+    },
+    "search.placeholder_animation": {
+      "stored": true,
+      "updatedAt": "2026-12-10T04:56:41.454Z",
+      "rawType": "string",
+      "value": "typewriter"
+    },
+    "site.frontend_design": {
+      "stored": true,
+      "updatedAt": "2026-12-14T10:58:44.396Z",
+      "rawType": "string",
+      "value": "classic"
+    }
+  }
+}
+rc=0
