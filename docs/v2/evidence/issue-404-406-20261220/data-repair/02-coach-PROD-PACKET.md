@@ -24,7 +24,7 @@ Files (this folder): `02-coach-PROD-apply.sql`, `02-coach-PROD-rollback.sql`; th
 * Everything else is the same logic, generated from the same specification as the DEV files.
 
 ## Preconditions the operator must satisfy first
-1. **Owner decision on finding F-A1** (`00-actor-AUTH-PATHS.md` section 3): the reserved `.invalid` actor address fails the production promotion identity gate. Either choose a non-reserved address and pass `-v actor_email=...` to **every** production file (this packet looks the actor up by that email), or accept removing the actor before the next promotion check.
+1. **Actor address (F-A1, resolved 21 Dec 2026):** the actor is `system-data-corrections@afldb.com` (not `.invalid`, which the production promotion identity gate refuses); run `00-actor-PROD-apply.sql` first. **Hard precondition (S6-04):** the production release that contains the ISSUE-404 `data/awards/hall-of-fame.csv` change is deployed BEFORE this packet runs, so no Hall of Fame reload from an older CSV can revert rows 47/87/263/287 afterwards.
 2. `00-actor-PROD-apply.sql` has been applied (it is the only creator of the actor; this packet never creates one and STOPs if it is absent).
 3. Production read-only pre-check: `psql -X -v expected_db=afldb_prod -f 02-coach-verify.sql`. Expect the 11 sides to show no coach; "coaches without a match row" to include Adamson (plus Carr and Fraser); the four people at their source spellings. If production already reflects any change, the apply STOPs.
 4. A restore-verified production backup taken immediately before; the rollback is the logical undo, the backup the physical one.

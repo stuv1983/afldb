@@ -84,7 +84,7 @@ BEGIN
     RAISE EXCEPTION 'STOP: % auth_users rows match %; run the actor step first (00-actor-apply.sql). Nothing written.', v_n, v_email;
   END IF;
   SELECT * INTO a FROM auth_users WHERE lower(email) = v_email;
-  IF a.email <> v_email OR a.disabled_at IS NULL OR a.password_hash IS NOT NULL
+  IF a.email <> v_email OR a.role <> 'super_admin' OR a.disabled_at IS NULL OR a.password_hash IS NOT NULL
      OR a.totp_secret IS NOT NULL OR a.totp_last_step IS NOT NULL OR a.must_change_password
      OR a.password_changed_at IS NOT NULL OR a.can_manage_admins
      OR EXISTS (SELECT 1 FROM auth_sessions xs WHERE xs.user_id = a.id)

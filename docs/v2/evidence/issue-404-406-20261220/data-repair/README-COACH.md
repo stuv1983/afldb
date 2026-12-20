@@ -70,11 +70,11 @@ AFL Tables (and so the stored data) never carries apostrophes in these names. Ea
 
 Rule: a coach with no `match_coaches` row has `games = NULL` ("not recorded"), never 0; counted totals are unchanged.
 * `listCoaches`: `NULLIF(count(mc.match_id), 0)::int AS games`; `CoachIndexRow.games` is `number | null`.
-* Classic `/coaches`: the games cell prints the site's missing-value mark (the same `—` Classic uses for every unrecorded statistic) with `aria-label="not recorded"`; the seasons cell already printed it; sort puts it last in both directions.
+* Classic `/coaches`: the games cell prints the words "not recorded" (orchestrator change after the captures, following the owner's wording; the Classic parity classifier accepts the words as the null cell); the seasons cell keeps the site dash; sort puts it last in both directions. The 02-coach-ui-evidence Classic captures predate this change and show the dash (S6-01): Classic is recaptured after the DEV deploy.
 * Footy Record, Stats Desk, Club Archive: the games column is `kind: 'stat'`, so a null renders through `StatValue` as the design's glyph plus the visually hidden words "not recorded", with the design's own not-recorded key. (The designs' parity harness forbids dash wording in prose, so the summary sentence below never names the glyph.)
 * Summary sentence (`src/lib/coach-index.ts`, `coachIndexSummary`): unchanged when every coach has a recorded match ("N people have coached a VFL/AFL match."); otherwise "384 people have coached a VFL/AFL match. 2 more are listed with no match recorded." The count is the recorded coaches, not the listed ones, so it no longer says 386 people coached when two did not.
 * Metadata description no longer claims "N people have coached": "Every coach on record in the VFL/AFL: seasons coached and games coached, including coaches who never played at senior level."
-* **Interpretation to flag:** the owner wrote "show "not recorded"". Classic's visible cell is the site convention `—` with the accessible name "not recorded"; the designs show their glyph plus "not recorded" for assistive technology and the on-page key. Putting the literal words in the Classic cell would be a further decision for the owner (it is a one-line change in `src/app/coaches/page.tsx`).
+* **Interpretation (settled):** the owner wrote "show "not recorded""; Classic now prints those words; the designs show their established not-recorded glyph plus "not recorded" for assistive technology and the on-page key.
 * The Grid Solver comment in `src/db/queries/grid-solver.ts` (~1027-1036) no longer says 3 of the 368 never coached on DEV: it records the DEV snapshot of 20 Dec 2026 (Carr, Fraser, Adamson) and that the repair gives Adamson his 11 (2 left).
 
 Visual evidence: `02-coach-ui-evidence/` (before/after /coaches, four designs, 390 and 1440 px light, 390 px dark); see `02-coach-REHEARSAL.md` section 7 for what was and was not captured.
@@ -109,3 +109,6 @@ Use `PG*` environment variables or a 0600 service file; never a DSN with a passw
 * Josh Carr (243) and Josh Fraser (293) were not touched; they remain with no match row (shown "not recorded").
 * `tools/migration/` unchanged (no mapping fix applies). `coachSlug` unchanged (outside scope, LOW).
 * Integration tests were run on the DEV host against two disposable copies (repaired and unrepaired); see the rehearsal document for the counts.
+
+
+**Sealed season 1940 (S6-05).** The 11 Adamson `match_coaches` rows are fact rows of sealed season 1940, written by the audited direct-SQL packet (not the application editor, whose seal guard does not cover it). Each write has a same-transaction `data_edits` row with a human note inside the 20-2000 character bound, attributed to the corrections actor. Any later historical-manifest comparison will show `match_coaches` 1940 +11 for this reason; the actor id and the 11 `data_edits` ids are recorded with the DEV application evidence.

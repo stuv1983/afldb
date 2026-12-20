@@ -16,7 +16,7 @@ and (read-only) `01-hof-verify.sql` with `-v expected_db=afldb_prod`.
   1911-07-05 and that no second Bunton exists in `players`, asserted counts, idempotent re-run, exact rollback.
 
 ## Preconditions the operator must satisfy first
-1. **Owner decision on finding F-A1** (`00-actor-AUTH-PATHS.md` §3): the `.invalid` address fails the production promotion identity gate
+1. **Actor address (F-A1, resolved 21 Dec 2026):** the actor is `system-data-corrections@afldb.com` (not `.invalid`, which the production promotion identity gate refuses); run `00-actor-PROD-apply.sql` first. **Hard precondition (S6-04):** the production release that contains the ISSUE-404 `data/awards/hall-of-fame.csv` change is deployed BEFORE this packet runs, so no Hall of Fame reload from an older CSV can revert rows 47/87/263/287 afterwards.
    (`tools/db/promotion-check.ts:961-1006`). Either choose a non-reserved address (pass `-v actor_email=...` to **all** the production files, or edit the
    single `\set actor_email` line) or accept that the actor must be removed (`00-actor-PROD-rollback.sql`) before the next promotion check.
 2. Production read-only pre-check: `psql -v expected_db=afldb_prod -f 01-hof-verify.sql` and compare to the before-state in `README-HOF.md`. In particular
