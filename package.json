@@ -33,6 +33,7 @@
     "db:code-test:issue239-241-rehearsal": "tsx tools/db/afl-api-identity-bulk-rehearsal.ts",
     "import:afl-api-player-bridge": "tsx tools/migration/import_afl_api_player_bridge.ts",
     "db:issue237:ensure-recovery-actor": "tsx tools/migration/ensure_issue237_recovery_actor.ts",
+    "db:issue404:ensure-corrections-actor": "tsx tools/migration/ensure_issue404_data_corrections_actor.ts",
     "db:issue246:retire-issue109-fixture": "tsx tools/maintenance/issue246-retire-issue109-fixture.ts",
     "db:issue248:cleanup-dev-auth-fixtures": "tsx tools/maintenance/issue248-cleanup-dev-auth-fixtures.ts",
     "db:promotion:check": "tsx tools/db/promotion-check.ts",

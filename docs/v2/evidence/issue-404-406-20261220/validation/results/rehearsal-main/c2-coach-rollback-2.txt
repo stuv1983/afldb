@@ -1,0 +1,9 @@
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+psql:/mnt/ssd/afldb-i404-val-20261220T1855/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-rollback.sql:331: NOTICE:  NOTHING TO ROLL BACK (already in the before-state), 0 writes: D1:3815:before D2:3818:before D3:3828:before D4:3830:before D5:3840:before D6:3843:before D7:3851:before D8:3854:before D9:3862:before D10:3870:before D11:3876:before G1:coach270/before:player10597/before G2:coach350/before:player10180/before G3:coach363/before:player7673/before G4:coach368/before:player4738/before 
+DO
+COMMIT

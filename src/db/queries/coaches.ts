@@ -717,7 +717,8 @@ export type CoachIndexRow = {
   displayName: string;
   firstSeason: number | null;
   lastSeason: number | null;
-  games: number;
+  /** Counted `match_coaches` rows; `null` (never 0) for a coach with no assignment row: not recorded. */
+  games: number | null;
   playerId: number | null;
   playerSlug: string | null;
 };
@@ -728,12 +729,17 @@ export type CoachIndexRow = {
  * here resolves to that coach's own `/coaches/[slug]-id` page, player-linked
  * or not. `playerId`/`playerSlug` are retained because callers still need to
  * know that a playing career exists, not to redirect to it.
+ *
+ * `games` is NULL for a coach with no `match_coaches` row (AFLDB-ISSUE-404,
+ * owner decision 20 Dec 2026): "no assignment recorded" is not "coached zero
+ * matches", and a count of 0 under the sentence "people have coached a match"
+ * said so. The counted totals themselves are unchanged.
  */
 export async function listCoaches(): Promise<CoachIndexRow[]> {
   return sql<CoachIndexRow[]>`
     SELECT c.id, c.display_name AS "displayName",
            min(m.season)::int AS "firstSeason", max(m.season)::int AS "lastSeason",
-           count(mc.match_id)::int AS games,
+           NULLIF(count(mc.match_id), 0)::int AS games,
            c.player_id AS "playerId", p.slug AS "playerSlug"
       FROM coaches c
       LEFT JOIN players p ON p.id = c.player_id

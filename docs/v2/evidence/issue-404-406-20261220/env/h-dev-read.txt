@@ -1,0 +1,20 @@
+role=afldb_backup db=afldb_dev (host/port not printed)
+k	v	db
+transaction_read_only	on	afldb_dev
+(1 row)
+k	id	display_name	afltables_coach_path	source_games_coached
+coach	243	Josh Carr	coaches/Josh_Carr.html	23
+coach	293	Josh Fraser	coaches/Josh_Fraser.html	15
+(2 rows)
+k	coach_id	club	side	is_final	match_coaches_rows	wins	losses	draws
+(0 rows)
+k	coach_id	round_code	round_number	is_final
+(0 rows)
+k	matches_2026	finals_matches_2026	match_coaches_rows_2026	sides_without_coach_2026
+totals2026	218	11	0	436
+(1 row)
+k	club	coach_id	display_name	sides
+club2026_coach_breakdown	Carlton			25
+club2026_coach_breakdown	Port Adelaide			23
+(2 rows)
+rc=0

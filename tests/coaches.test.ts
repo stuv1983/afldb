@@ -6,6 +6,8 @@ import {
   selectCareerRecordMatch,
   type CoachCareerMatch,
 } from '@/db/queries/coaches';
+import { coachIndexSummary } from '@/lib/coach-index';
+import { compareValues } from '@/lib/sorting';
 
 /**
  * Pure-function coverage for the AFLDB-ISSUE-170 Stage 1A biggest-win/loss
@@ -108,7 +110,7 @@ describe('selectCareerRecordMatch', () => {
  * which is what actually pins the change rather than the label on the prop.
  */
 const listCoachesMock = vi.hoisted(() => ({
-  coaches: [] as { id: number; displayName: string; firstSeason: number | null; lastSeason: number | null; games: number }[],
+  coaches: [] as { id: number; displayName: string; firstSeason: number | null; lastSeason: number | null; games: number | null }[],
 }));
 
 // src/db/queries/coaches.ts imports `sql` from here at module load, and the
@@ -164,5 +166,55 @@ describe('/coaches index defaults to name-ascending, not games-descending', () =
 
     expect(html).toContain('href="/records/coaches"');
     expect(html).toContain('Games and win-percentage leaderboards');
+  });
+});
+
+/**
+ * AFLDB-ISSUE-404, owner decision 20 Dec 2026 ("approved, show \"not recorded\" instead of 0"): a coach with no
+ * `match_coaches` row has `games: null` (never 0), shows the words "not recorded" in Classic, sorts last, and the
+ * "people have coached a match" sentence counts only coaches with a recorded match.
+ */
+describe('/coaches index: a coach with no recorded match is not recorded, never 0', () => {
+  const recorded = { id: 2, displayName: 'Amy Adams', firstSeason: 1990, lastSeason: 1995, games: 10 };
+  const unrecorded = { id: 3, displayName: 'Nobody Recorded', firstSeason: null, lastSeason: null, games: null };
+
+  it('the sentence counts only coaches with a recorded match and names the rest once', () => {
+    expect(coachIndexSummary([recorded, recorded])).toBe('2 people have coached a VFL/AFL match.');
+    expect(coachIndexSummary([recorded, unrecorded])).toBe(
+      '1 people have coached a VFL/AFL match. 1 more is listed with no match recorded.',
+    );
+    expect(coachIndexSummary([recorded, unrecorded, { ...unrecorded, id: 4 }])).toContain('2 more are listed with no match recorded');
+    expect(coachIndexSummary([])).toBe('0 people have coached a VFL/AFL match.');
+  });
+
+  it('Classic renders the words "not recorded", not 0, and the sentence stays true', async () => {
+    listCoachesMock.coaches = [recorded, unrecorded];
+    const CoachesPage = (await import('@/app/coaches/page')).default;
+    const html = renderToStaticMarkup(await CoachesPage());
+
+    const row = html.slice(html.indexOf('Nobody Recorded'));
+    const cells = [...row.slice(0, row.indexOf('</tr>')).matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)];
+    const games = cells[cells.length - 1][0];
+    expect(games).toMatch(/>not recorded<\/td>$/);
+    expect(games).not.toMatch(/>0</);
+    // the recorded coach's cell is untouched: the number, no aria-label
+    expect(html).toMatch(/<td class="num">10<\/td>/);
+    expect(html).toContain('1 people have coached a VFL/AFL match. 1 more is listed with no match recorded');
+    // The count note counts table rows and so still includes the unrecorded coach.
+    expect(html).toContain('2 found');
+  });
+
+  it('is byte-identical to the previous sentence and cell when every coach has a recorded match', async () => {
+    listCoachesMock.coaches = [recorded, { ...recorded, id: 5, displayName: 'Bob Brown' }];
+    const CoachesPage = (await import('@/app/coaches/page')).default;
+    const html = renderToStaticMarkup(await CoachesPage());
+    expect(html).toContain('2 people have coached a VFL/AFL match.');
+    expect(html).not.toContain('not recorded');
+  });
+
+  it('a null games value sorts after every number, in both directions (the Classic sort comparison)', () => {
+    expect(compareValues(null, 10, 'number', 'asc')).toBeGreaterThan(0);
+    expect(compareValues(null, 10, 'number', 'desc')).toBeGreaterThan(0);
+    expect(compareValues(0, null, 'number', 'desc')).toBeLessThan(0);
   });
 });

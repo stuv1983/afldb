@@ -1,0 +1,94 @@
+Pager usage is off.
+BEGIN
+DO
+== target
+            db            | read_only 
+--------------------------+-----------
+ afldb_i404_val_rehearsal | on
+(1 row)
+
+== the ten target rows by natural key
+ ord | id  |         name          | year | player_id |   link    | legend | legend_year | status |                              club_name_raw                               |                  playing_career                  |                       notes                        | reason | batch 
+-----+-----+-----------------------+------+-----------+-----------+--------+-------------+--------+--------------------------------------------------------------------------+--------------------------------------------------+----------------------------------------------------+--------+-------
+   1 |  42 | Graham 'Polly' Farmer | 1996 |      5335 | resolved  | f      |             | active | East Perth | Geelong | West Perth                                        | 1953-1961, 1962-1967, 1968-1971                  | no player with this name                           |        |    21
+   2 |  47 | Haydn Bunton Jr       | 1996 |      5744 | unique    | f      |             | active | Norwood | Launceston | Swan Districts | Subiaco | South Adelaide | Sturt |                                                  |                                                    |        |    21
+   3 |  48 | Haydn Bunton Sr       | 1996 |      5744 | unique    | f      |             | active | Fitzroy | Subiaco | Port Adelaide                                        | 1931-1937, 1942, 1938-1941, 1945                 | 119 (207), 72 (190), 17 (30)                       |        |    21
+   4 |  64 | John Kennedy Sr       | 1996 |      7600 | resolved  | f      |             | active | Hawthorn | North Melbourne                                               |                                                  | John Kennedy (1979-1991); John Kennedy (1950-1959) |        |    21
+   5 |  87 | Peter Hudson          | 1996 |     10545 | unique    | t      |        1999 | active | Hawthorn | New Norfolk | Glenorchy                                       | 1967-1974, 1963-1966, 1975-1976, 1978-1979, 1981 |                                                    |        |    21
+   6 | 263 | Debbie Lee            | 2021 |           | unmatched | f      |             | active | East Brunswick Scorpions (VWFL) St Albans Spurs (VWFL)                   | 1991-2014                                        | no player with this name · 302                     |        |    21
+   7 | 287 | Erin Phillips         | 2025 |           | unmatched | f      |             | active | Adelaide (AFLW) Port Adelaide (AFLW)                                     | 2017-2022 (S6) 2022 (S7)-2023                    | no player with this name · 46 (50) 20 (3)          |        |    21
+   8 | 313 | Graham Farmer         |      |      5335 | unique    | t      |        1996 | active |                                                                          |                                                  |                                                    |        |    21
+   9 | 317 | Haydn Bunton Sr.      |      |      5744 | unique    | t      |        1996 | active |                                                                          |                                                  |                                                    |        |    21
+  10 | 327 | John Kennedy Sr.      |      |      7600 | resolved  | t      |        2020 | active |                                                                          |                                                  | John Kennedy (1979-1991); John Kennedy (1950-1959) |        |    21
+(10 rows)
+
+== counts
+ total | active | void | active_legend_flagged | active_linked | active_unlinked | active_category_legend 
+-------+--------+------+-----------------------+---------------+-----------------+------------------------
+   343 |    343 |    0 |                    34 |           245 |              98 |                      3
+(1 row)
+
+== active hall_of_fame rows sharing one player_id (expected after repair: none)
+ player_id | rows |                        names                         
+-----------+------+------------------------------------------------------
+      5335 |    2 | Graham 'Polly' Farmer / Graham Farmer
+      5744 |    3 | Haydn Bunton Jr / Haydn Bunton Sr / Haydn Bunton Sr.
+      7600 |    2 | John Kennedy Sr / John Kennedy Sr.
+(3 rows)
+
+== overrides, audit rows and link decision written by this repair (empty before apply)
+ id | entity_key | field_group | is_active | admin_user_id | override_values 
+----+------------+-------------+-----------+---------------+-----------------
+(0 rows)
+
+ id | row_id | field_group | admin_user_id | note 
+----+--------+-------------+---------------+------
+(0 rows)
+
+ id | target_id | action | player_id | previous_status | admin_user_id |                             note                             
+----+-----------+--------+-----------+-----------------+---------------+--------------------------------------------------------------
+ 51 |       173 | linked |     13176 | unmatched       |             4 | Owner-approved DEV review 7 Dec 2026: Hall of Fame entry Wil
+(1 row)
+
+== actor
+ id | email | role | disabled | no_password | no_totp | no_totp_counter | no_temp_flag | no_delegated_power | sessions 
+----+-------+------+----------+-------------+---------+-----------------+--------------+--------------------+----------
+(0 rows)
+
+== fingerprints of everything OUTSIDE the target keys (must be identical before and after apply and after rollback)
+                 what                  | rows |               md5                
+---------------------------------------+------+----------------------------------
+ hall_of_fame excluding the 10 targets |  333 | d2861ba73ac6c1559f3df134e30fc66f
+(1 row)
+
+                    what                    | rows |               md5                
+--------------------------------------------+------+----------------------------------
+ data_overrides excluding the 6 target keys |  122 | a95eb4bb57559c667988c9c4f1075676
+(1 row)
+
+                              what                              | rows |               md5                
+----------------------------------------------------------------+------+----------------------------------
+ player_link_resolutions excluding hall_of_fame Haydn Bunton Jr |   53 | 293995e1dc78ad18b1c1af29dce42e5b
+(1 row)
+
+                             what                              | rows |               md5                
+---------------------------------------------------------------+------+----------------------------------
+ data_edits excluding hall_of_fame rows written by this repair |    8 | 99ee2481dfe70af6b1098193cf373eec
+(1 row)
+
+                               what                               | rows |               md5                
+------------------------------------------------------------------+------+----------------------------------
+ auth_users excluding the actor (credential presence, not values) |    5 | 783b9f79555d89d147983aaeb9db57d5
+(1 row)
+
+        what         | rows |               md5                
+---------------------+------+----------------------------------
+ auth_sessions (all) |  150 | c5449886b84e970c8c690c81082a6061
+(1 row)
+
+                   what                    | coaches | match_coaches 
+-------------------------------------------+---------+---------------
+ coaches + match_coaches (row counts only) |     386 |         32034
+(1 row)
+
+COMMIT

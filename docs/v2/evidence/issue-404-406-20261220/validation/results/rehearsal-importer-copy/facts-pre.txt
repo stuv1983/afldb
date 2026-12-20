@@ -1,0 +1,54 @@
+Pager usage is off.
+ total | active | void | active_legends | active_linked | active_unlinked 
+-------+--------+------+----------------+---------------+-----------------
+   343 |    340 |    3 |             34 |           241 |              99
+(1 row)
+
+ match_coaches | data_overrides | data_edits | plr | auth_users 
+---------------+----------------+------------+-----+------------
+         32045 |            147 |         37 |  54 |          6
+(1 row)
+
+ id  | display_name | games | first_yr | last_yr 
+-----+--------------+-------+----------+---------
+ 236 | Len Thomas   |    25 |     1939 |    1940
+ 315 | Jim Adamson  |    11 |     1940 |    1940
+(2 rows)
+
+ id  |  display_name   
+-----+-----------------
+ 270 | Peter O'Donohue
+ 350 | Paddy O'Brien
+ 363 | John O'Neill
+ 368 | Gary O'Donnell
+(4 rows)
+
+  id   |  display_name   
+-------+-----------------
+  4738 | Gary O'Donnell
+  7673 | John O'Neill
+ 10180 | Paddy O'Brien
+ 10597 | Peter O'Donohue
+(4 rows)
+
+ id |               email               |    role     | disabled | no_pw | no_totp 
+----+-----------------------------------+-------------+----------+-------+---------
+ 40 | system-data-corrections@afldb.com | super_admin | t        | t     | t
+(1 row)
+
+ coaches_without_match_row 
+---------------------------
+                         2
+(1 row)
+
+ id  | player_id |         name          | inducted_year | status | is_legend | legend_year 
+-----+-----------+-----------------------+---------------+--------+-----------+-------------
+  42 |      5335 | Graham 'Polly' Farmer |          1996 | active | t         |        1996
+  47 |           | Haydn Bunton Jr       |          1996 | active | f         |            
+  48 |      5744 | Haydn Bunton Sr       |          1996 | active | t         |        1996
+  64 |      7600 | John Kennedy Sr       |          1996 | active | t         |        2020
+ 313 |      5335 | Graham Farmer         |               | void   | t         |        1996
+ 317 |      5744 | Haydn Bunton Sr.      |               | void   | t         |        1996
+ 327 |      7600 | John Kennedy Sr.      |               | void   | t         |        2020
+(7 rows)
+

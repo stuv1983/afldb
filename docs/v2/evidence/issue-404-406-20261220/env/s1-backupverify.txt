@@ -1,0 +1,24 @@
+BACKUP-VERIFIED 2026-12-19T14:31:21Z
+source /mnt/ssd/afldb-shared-fixes-dev-20261219T1428Z/backup-20261219T143020Z
+database afldb_dev; restore test into isolated PG 16 on 55493: pg_restore exit 0; 19/19 counts equal; ledger 119; migrate 0 pending; privileges rc 0
+taken before the shared-fixes consolidated DEV deploy of 9393220a2dcbd49a2f1b696b9ae232066a032a16; rolls back to c0696402 (release c0696402165f-6JMvTHwB5DFXw-6e6Zp4c)
+pg_restore exit=0 seconds=7 stderrLines=0
+
+2be82cb5aad5ad185c659301ed99bcef147c88216a520b410c6f7ce1898b1a0c  afldb_dev-20261219T143020Z.dump
+d81b82045be1f5255a043274a15aa27bb7f321d0e8362c1363fe32306a4f0851  live-counts.json
+def537dca824b4067e4aec296e5a90c662268c083da441c22d1653c1572025a5  dump.json
+
+2be82cb5aad5ad185c659301ed99bcef147c88216a520b410c6f7ce1898b1a0c  afldb_dev-20261219T143020Z.dump
+def537dca824b4067e4aec296e5a90c662268c083da441c22d1653c1572025a5  dump.json
+d81b82045be1f5255a043274a15aa27bb7f321d0e8362c1363fe32306a4f0851  live-counts.json
+1eaa2e9debc47d34a00c1451f554a619d817914b6126f4960d13ace1e3285d3a  migrated-counts.json
+1ff2db4f1362c799cb504c7b06394b65542e7e954d1c172571ad5a137dfa896e  restored-counts.json
+b9165f65cfb1bf1964762461bdf37be02a3640f4b6b3081cad9b0900ea12e743  SHA256SUMS
+741e842349631d214e6f2d57a6f723ae7615d8c4e5f5b5092b917be4e40e53b7  toc.txt
+e69b83f6e6b561983b65c4928eb3c607e8bdcb13c5036a9b24bf2d821ecf887a  verify-counts.txt
+f9ebc931308d3ef62ace2b37d77665e4d8825c29209752d2baf8da1472116d2b  verify-migrate.txt
+8f158dada0af19d018b08fa9a0dc875ee69ab9b3f2f70ccf77d7aebcefd379fb  verify-privileges.txt
+b7ce36afb2ed2342c3ee61433bb4fd71f01d0a22061b3080fa4cfb71a5035edb  verify-restore.txt
+afldb_dev-20261219T143020Z.dump: OK
+live-counts.json: OK
+dump.json: OK

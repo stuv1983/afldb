@@ -1,0 +1,11 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/repo
+
+ ✓ tests/integration/coach-head-to-head.test.ts (15 tests) 727ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  06:21:26
+   Duration  1.50s (transform 258ms, setup 171ms, import 226ms, tests 727ms, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-cand/coach-head-to-head.json

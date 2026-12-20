@@ -1,0 +1,11 @@
+AFLDB coaches import (AFL Tables coach pages + fitzRoy per-match Coach column)
+  coaches-20260905: 386 index rows, 386 pages verified; raw/ not present (the tracked parsed artefacts are the rebuild input)
+  fitzRoy player_stats files verified: full-history-20260902 + [] = 129 files
+  rows 685,471: team-match groups 33,676, with a coach 32,034, without 1,642; distinct strings 383
+  target: afldb_import@127.0.0.1:55441/afldb_i404_valimp_rehearsal
+  canonical: matches 17,056 (seasons 1897–2026), afltables identities 13,367
+  coaches 386: linked to a player 368, coach-only 18
+  match_coaches 32,034: matches with both coaches 15,817, one 400, none 839
+  cross-check: coach pages whose Games Coached equals the canonical assignment count 364 / 386 (differences are the source's own pre-1923/1940 gaps and seasons beyond the baseline)
+  measured: {"coaches": 386, "coaches_linked_to_players": 368, "coaches_unlinked": 18, "match_coaches": 32034, "matches_with_both_coaches": 15817, "matches_with_one_coach": 400, "matches_without_coach": 839}
+  batch 199: coaches 386, match_coaches 32034 (stale removed 0); write 3.2s; done in 26.4s

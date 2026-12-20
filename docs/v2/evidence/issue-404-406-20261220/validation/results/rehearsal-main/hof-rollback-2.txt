@@ -1,0 +1,6 @@
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 10
+psql:/mnt/ssd/afldb-i404-val-20261220T1855/repo/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-rollback.sql:175: ERROR:  STOP: 0 auth_users rows match system-data-corrections@afldb.com; run the actor step first
+CONTEXT:  PL/pgSQL function inline_code_block line 22 at RAISE

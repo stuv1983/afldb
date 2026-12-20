@@ -18,7 +18,8 @@ export const norm = (text: string): string => clean(text).replace(/[↑↓↕]/g
 export const cellsOf = (tr: HNode): HNode[] => tr.children.filter((c): c is HNode => typeof c !== 'string' && (c.tag === 'td' || c.tag === 'th'));
 export const kindOf = (text: string): Cell['kind'] => {
   const t = clean(text);
-  return t === NOT_RECORDED ? 'null' : t === '0' ? 'zero' : 'value';
+  // The /coaches games cell spells the words out (AFLDB-ISSUE-404, owner decision 20 Dec 2026); both are "not recorded".
+  return t === NOT_RECORDED || t === 'not recorded' ? 'null' : t === '0' ? 'zero' : 'value';
 };
 
 export const headersOf = (table: HNode): string[] => {

@@ -1,0 +1,109 @@
+Pager usage is off.
+BEGIN
+DO
+== target
+             db              | read_only 
+-----------------------------+-----------
+ afldb_i404_valimp_rehearsal | on
+(1 row)
+
+== the ten target rows by natural key
+ ord | id  |         name          | year | player_id |   link    | legend | legend_year | status |                              club_name_raw                               |                     playing_career                     |                       notes                        |                                 reason                                 | batch 
+-----+-----+-----------------------+------+-----------+-----------+--------+-------------+--------+--------------------------------------------------------------------------+--------------------------------------------------------+----------------------------------------------------+------------------------------------------------------------------------+-------
+   1 |  42 | Graham 'Polly' Farmer | 1996 |      5335 | resolved  | t      |        1996 | active | East Perth | Geelong | West Perth                                        | 1953-1961, 1962-1967, 1968-1971                        | no player with this name                           |                                                                        |   197
+   2 |  47 | Haydn Bunton Jr       | 1996 |           | unmatched | f      |             | active | Norwood | Launceston | Swan Districts | Subiaco | South Adelaide | Sturt |                                                        |                                                    |                                                                        |   197
+   3 |  48 | Haydn Bunton Sr       | 1996 |      5744 | unique    | t      |        1996 | active | Fitzroy | Subiaco | Port Adelaide                                        | 1931-1937, 1942, 1938-1941, 1945                       | 119 (207), 72 (190), 17 (30)                       |                                                                        |   197
+   4 |  64 | John Kennedy Sr       | 1996 |      7600 | resolved  | t      |        2020 | active | Hawthorn | North Melbourne                                               |                                                        | John Kennedy (1979-1991); John Kennedy (1950-1959) |                                                                        |   197
+   5 |  87 | Peter Hudson          | 1996 |     10545 | unique    | t      |        1999 | active | Hawthorn | New Norfolk | Glenorchy                                       | 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981 |                                                    |                                                                        |   197
+   6 | 263 | Debbie Lee            | 2021 |           | unmatched | f      |             | active | East Brunswick Scorpions (VWFL) | St Albans Spurs (VWFL)                 | 1991-2014                                              | no player with this name · 302                     |                                                                        |   197
+   7 | 287 | Erin Phillips         | 2025 |           | unmatched | f      |             | active | Adelaide (AFLW) | Port Adelaide (AFLW)                                   | 2017-2022 (S6), 2022 (S7)-2023                         | no player with this name · 46 (50), 20 (3)         |                                                                        |   197
+   8 | 313 | Graham Farmer         |      |      5335 | unique    | t      |        1996 | void   |                                                                          |                                                        |                                                    | AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Graha |   197
+   9 | 317 | Haydn Bunton Sr.      |      |      5744 | unique    | t      |        1996 | void   |                                                                          |                                                        |                                                    | AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Haydn |   197
+  10 | 327 | John Kennedy Sr.      |      |      7600 | resolved  | t      |        2020 | void   |                                                                          |                                                        | John Kennedy (1979-1991); John Kennedy (1950-1959) | AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee John  |   197
+(10 rows)
+
+== counts
+ total | active | void | active_legend_flagged | active_linked | active_unlinked | active_category_legend 
+-------+--------+------+-----------------------+---------------+-----------------+------------------------
+   343 |    340 |    3 |                    34 |           241 |              99 |                      0
+(1 row)
+
+== active hall_of_fame rows sharing one player_id (expected after repair: none)
+ player_id | rows | names 
+-----------+------+-------
+(0 rows)
+
+== overrides, audit rows and link decision written by this repair (empty before apply)
+ id  |              entity_key              | field_group | is_active | admin_user_id |                                                                                                                                  override_values                                                                                                                                  
+-----+--------------------------------------+-------------+-----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 251 | wikipedia:Graham 'Polly' Farmer|1996 | correction  | t         |            40 | {"is_legend": true, "legend_year": 1996}
+ 252 | wikipedia:Haydn Bunton Sr|1996       | correction  | t         |            40 | {"is_legend": true, "legend_year": 1996}
+ 253 | wikipedia:John Kennedy Sr|1996       | correction  | t         |            40 | {"is_legend": true, "legend_year": 2020}
+ 254 | wikipedia:Graham Farmer|             | lifecycle   | t         |            40 | {"status": "void", "status_reason": "AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Graham 'Polly' Farmer; his Legend elevation (1996) is now recorded on the inductee row. Source: Wikipedia, Australian Football Hall of Fame (Players and Legends tables)."}
+ 255 | wikipedia:Haydn Bunton Sr.|          | lifecycle   | t         |            40 | {"status": "void", "status_reason": "AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Haydn Bunton Sr; his Legend elevation (1996) is now recorded on the inductee row. Source: Wikipedia, Australian Football Hall of Fame (Players and Legends tables)."}
+ 256 | wikipedia:John Kennedy Sr.|          | lifecycle   | t         |            40 | {"status": "void", "status_reason": "AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee John Kennedy Sr; his Legend elevation (2020) is now recorded on the inductee row. Source: Wikipedia, Australian Football Hall of Fame (Players and Legends tables)."}
+(6 rows)
+
+ id | row_id |      field_group       | admin_user_id |                             note                             
+----+--------+------------------------+---------------+--------------------------------------------------------------
+ 11 |     42 | hall_of_fame_corrected |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): Graham 'Po
+ 12 |     47 | hall_of_fame_corrected |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4A): Haydn Bunt
+ 13 |     48 | hall_of_fame_corrected |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): Haydn Bunt
+ 14 |     64 | hall_of_fame_corrected |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): John Kenne
+ 15 |     87 | hall_of_fame_corrected |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4E): added the 
+ 16 |    263 | hall_of_fame_corrected |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4C): restored t
+ 17 |    287 | hall_of_fame_corrected |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4C/4F): restore
+ 18 |    313 | hall_of_fame_voided    |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): voided the
+ 19 |    317 | hall_of_fame_voided    |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): voided the
+ 20 |    327 | hall_of_fame_voided    |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): voided the
+(10 rows)
+
+ id | target_id |       action       | player_id | previous_status | admin_user_id |                             note                             
+----+-----------+--------------------+-----------+-----------------+---------------+--------------------------------------------------------------
+ 51 |       173 | linked             |     13176 | unmatched       |             4 | Owner-approved DEV review 7 Dec 2026: Hall of Fame entry Wil
+ 54 |        47 | confirmed_unlinked |           | unmatched       |            40 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4A): Haydn Bunt
+(2 rows)
+
+== actor
+ id |               email               |    role     | disabled | no_password | no_totp | no_totp_counter | no_temp_flag | no_delegated_power | sessions 
+----+-----------------------------------+-------------+----------+-------------+---------+-----------------+--------------+--------------------+----------
+ 40 | system-data-corrections@afldb.com | super_admin | t        | t           | t       | t               | t            | t                  |        0
+(1 row)
+
+== fingerprints of everything OUTSIDE the target keys (must be identical before and after apply and after rollback)
+                 what                  | rows |               md5                
+---------------------------------------+------+----------------------------------
+ hall_of_fame excluding the 10 targets |  333 | 8ff056f3604e467b648bb0d6cd62734d
+(1 row)
+
+                    what                    | rows |               md5                
+--------------------------------------------+------+----------------------------------
+ data_overrides excluding the 6 target keys |  141 | 3ace28faddfc230eb7dacdce189e969a
+(1 row)
+
+                              what                              | rows |               md5                
+----------------------------------------------------------------+------+----------------------------------
+ player_link_resolutions excluding hall_of_fame Haydn Bunton Jr |   53 | 293995e1dc78ad18b1c1af29dce42e5b
+(1 row)
+
+                             what                              | rows |               md5                
+---------------------------------------------------------------+------+----------------------------------
+ data_edits excluding hall_of_fame rows written by this repair |   27 | 9de7e8872802b0a00b0b40d29baff78a
+(1 row)
+
+                               what                               | rows |               md5                
+------------------------------------------------------------------+------+----------------------------------
+ auth_users excluding the actor (credential presence, not values) |    5 | 783b9f79555d89d147983aaeb9db57d5
+(1 row)
+
+        what         | rows |               md5                
+---------------------+------+----------------------------------
+ auth_sessions (all) |  150 | c5449886b84e970c8c690c81082a6061
+(1 row)
+
+                   what                    | coaches | match_coaches 
+-------------------------------------------+---------+---------------
+ coaches + match_coaches (row counts only) |     386 |         32045
+(1 row)
+
+COMMIT

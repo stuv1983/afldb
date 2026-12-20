@@ -8,6 +8,7 @@ import { CaPageHead, HookedTable, openingOrder } from '@/components/site-design/
 import type { DsColumn } from '@/components/site-design/primitives/table-model';
 import type { CoachesIndexDesignProps } from '@/components/site-design/pages/types';
 import type { CoachIndexRow } from '@/db/queries/coaches';
+import { coachIndexSummary } from '@/lib/coach-index';
 import { coachProfilePath, formatNumber, formatSpan } from '@/lib/format';
 import { coachSlug } from '@/lib/slugs';
 
@@ -37,7 +38,7 @@ export function ClubArchiveCoachesIndex({ coaches }: CoachesIndexDesignProps): R
       <CaPageHead
         kicker="Coaches · People on record for a VFL/AFL match"
         title="Coaches"
-        lede={`${formatNumber(coaches.length)} people have coached a VFL/AFL match.`}
+        lede={coachIndexSummary(coaches)}
       >
         <p className="ds-ca-links">
           See also: <Link href="/records/coaches">Games and win-percentage leaderboards →</Link>

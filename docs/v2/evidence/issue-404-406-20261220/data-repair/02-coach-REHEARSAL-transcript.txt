@@ -1,0 +1,279 @@
+AFLDB-ISSUE-404 coach repair rehearsal transcript (20-21 Dec 2026). Private disposable PostgreSQL 16 cluster on the DEV host; NOT afldb_dev, NOT production.
+Outputs are verbatim from the host; no DSN or password appears (loopback, role password kept in a 0600 file). Long NOTICE lines are cut at 200-260 characters.
+
+==================================================================
+== final-transcript.txt
+==================================================================
+
+##### 00-actor-apply.sql (W-HOF packet, prerequisite)
+psql:packets/00-actor-apply.sql:81: NOTICE:  ACTOR CREATED: auth_users.id 40 (system-data-corrections@afldb.invalid), role super_admin, disabled, no password, no TOTP; 1 write
+
+##### verify BEFORE (full output)
+ section | id |                 email                 |    role     | disabled | no_password | no_totp | no_sessions 
+---------+----+---------------------------------------+-------------+----------+-------------+---------+-------------
+ actor   | 40 | system-data-corrections@afldb.invalid | super_admin | t        | t           | t       | t
+(1 row)
+
+               db                |    role     | read_only | database_ok 
+---------------------------------+-------------+-----------+-------------
+ afldb_i404_coachfinal_rehearsal | afldb_owner | on        | t
+(1 row)
+
+ section | ord | match_id | round | match_date | coach_id | coach | source | no_batch | record_is_override_key | active_overrides | audit_rows 
+---------+-----+----------+-------+------------+----------+-------+--------+----------+------------------------+------------------+------------
+ D side  |   1 |     3815 | 8     | 1940-06-15 |          |       |        | t        |                        |                0 |          0
+ D side  |   2 |     3818 | 9     | 1940-06-22 |          |       |        | t        |                        |                0 |          0
+ D side  |   3 |     3828 | 10    | 1940-06-29 |          |       |        | t        |                        |                0 |          0
+ D side  |   4 |     3830 | 11    | 1940-07-06 |          |       |        | t        |                        |                0 |          0
+ D side  |   5 |     3840 | 12    | 1940-07-13 |          |       |        | t        |                        |                0 |          0
+ D side  |   6 |     3843 | 13    | 1940-07-20 |          |       |        | t        |                        |                0 |          0
+ D side  |   7 |     3851 | 14    | 1940-07-27 |          |       |        | t        |                        |                0 |          0
+ D side  |   8 |     3854 | 15    | 1940-08-10 |          |       |        | t        |                        |                0 |          0
+ D side  |   9 |     3862 | 16    | 1940-08-17 |          |       |        | t        |                        |                0 |          0
+ D side  |  10 |     3870 | 17    | 1940-08-24 |          |       |        | t        |                        |                0 |          0
+ D side  |  11 |     3876 | 18    | 1940-08-31 |          |       |        | t        |                        |                0 |          0
+(11 rows)
+
+   section   | id  |   afltables_coach_path   | display_name | games | first_season | last_season 
+-------------+-----+--------------------------+--------------+-------+--------------+-------------
+ coach games | 236 | coaches/Len_Thomas.html  | Len Thomas   |    25 |         1939 |        1940
+ coach games | 243 | coaches/Josh_Carr.html   | Josh Carr    |       |              |            
+ coach games | 293 | coaches/Josh_Fraser.html | Josh Fraser  |       |              |            
+ coach games | 315 | coaches/Jim_Adamson.html | Jim Adamson  |       |              |            
+(4 rows)
+
+    section     | rows 
+----------------+------
+ thomas 1940 NM |    7
+(1 row)
+
+           section           | n 
+-----------------------------+---
+ coaches without a match row | 3
+(1 row)
+
+ section  | ord | coach_id |    name_key     |    afltables_coach_path     | given_name | surname  | coach_display  | player_id |      slug      | player_display |  search_name   |    sort_name    |    norm_new    |    norm_old    | player_search_matches_new | player_search_matches_old | coach_overrides | player_overrides 
+----------+-----+----------+-----------------+-----------------------------+------------+----------+----------------+-----------+----------------+----------------+----------------+-----------------+----------------+----------------+---------------------------+---------------------------+-----------------+------------------
+ G person |   1 |      270 | ODonohue, Peter | coaches/Peter_ODonohue.html | Peter      | ODonohue | Peter ODonohue |     10597 | peter-odonohue | Peter ODonohue | peter odonohue | ODonohue, Peter | peter odonohue | peter odonohue | t                         | t                         |               0 |                0
+ G person |   2 |      350 | OBrien, Paddy   | coaches/Paddy_OBrien.html   | Paddy      | OBrien   | Paddy OBrien   |     10180 | paddy-obrien   | Paddy OBrien   | paddy obrien   | OBrien, Paddy   | paddy obrien   | paddy obrien   | t                         | t                         |               0 |                0
+ G person |   3 |      363 | ONeil, John     | coaches/John_ONeil.html     | John       | ONeil    | John ONeil     |      7673 | john-oneill    | John ONeill    | john oneill    | ONeill, John    | john oneill    | john oneil     | t                         | t                         |               0 |                0
+ G person |   4 |      368 | ODonnell, Gary  | coaches/Gary_ODonnell.html  | Gary       | ODonnell | Gary ODonnell  |      4738 | gary-odonnell  | Gary ODonnell  | gary odonnell  | ODonnell, Gary  | gary odonnell  | gary odonnell  | t                         | t                         |               0 |                0
+(4 rows)
+
+   section   |                   what                   |   n   |               md5                
+-------------+------------------------------------------+-------+----------------------------------
+ fingerprint | auth_users full                          |     6 | 30257170a7fd6a057af484f2c6ee69d2
+ fingerprint | coaches excluding the target rows        |   382 | 03c799d4aa16c4361b852bfb0a7628ac
+ fingerprint | coaches full                             |   386 | 4424fa046b4afa3eb7c3a76485bdc0b1
+ fingerprint | data_edits excluding the 19 repair rows  |     8 | 8cd360ce37c9eb9ab284bb6b6e165ae1
+ fingerprint | data_edits full                          |     8 | 8cd360ce37c9eb9ab284bb6b6e165ae1
+ fingerprint | data_overrides excluding the target rows |   122 | f1764882b397b1fe8ac5b4e048833e77
+ fingerprint | data_overrides full                      |   122 | f1764882b397b1fe8ac5b4e048833e77
+ fingerprint | match_coaches excluding the target rows  | 32034 | cf3758cf2ae0169f5a55cc784311a273
+ fingerprint | match_coaches full                       | 32034 | cf3758cf2ae0169f5a55cc784311a273
+ fingerprint | players excluding the target rows        | 13361 | ac423d5d7700095085e938894d882df3
+ fingerprint | players full                             | 13365 | 2a7b8ae2c3e8a88be840c6f827d0ecf4
+(11 rows)
+
+
+##### apply #1
+psql:packets/02-coach-apply.sql:344: NOTICE:  D APPLIED: 11 match_coaches + 11 data_overrides + 11 data_edits rows (actor auth_users.id 40, coach 315, club 16)
+psql:packets/02-coach-apply.sql:344: NOTICE:  G APPLIED: 4 coaches + 4 players display_name updates, 8 data_overrides + 8 data_edits rows
+psql:packets/02-coach-apply.sql:344: NOTICE:  COACH REPAIR VERIFIED IN TRANSACTION: match_coaches 32034 -> 32045, data_overrides 122 -> 141, data_edits 8 -> 27; every untouched row of match_coaches, coaches, players, data_overrides, data_edits and auth_users is byte-identical
+
+##### verify AFTER apply (fingerprints and D sides)
+ D side  |   1 |     3815 | 8     | 1940-06-15 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   2 |     3818 | 9     | 1940-06-22 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   3 |     3828 | 10    | 1940-06-29 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   4 |     3830 | 11    | 1940-07-06 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   5 |     3840 | 12    | 1940-07-13 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   6 |     3843 | 13    | 1940-07-20 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   7 |     3851 | 14    | 1940-07-27 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   8 |     3854 | 15    | 1940-08-10 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   9 |     3862 | 16    | 1940-08-17 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |  10 |     3870 | 17    | 1940-08-24 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |  11 |     3876 | 18    | 1940-08-31 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ coach games | 236 | coaches/Len_Thomas.html  | Len Thomas   |    25 |         1939 |        1940
+ coach games | 243 | coaches/Josh_Carr.html   | Josh Carr    |       |              |            
+ coach games | 293 | coaches/Josh_Fraser.html | Josh Fraser  |       |              |            
+ coach games | 315 | coaches/Jim_Adamson.html | Jim Adamson  |    11 |         1940 |        1940
+ thomas 1940 NM |    7
+ coaches without a match row | 2
+ fingerprint | auth_users full                          |     6 | 30257170a7fd6a057af484f2c6ee69d2
+ fingerprint | coaches excluding the target rows        |   382 | 03c799d4aa16c4361b852bfb0a7628ac
+ fingerprint | coaches full                             |   386 | 5856e73712051227f592ea9fb2a076a3
+ fingerprint | data_edits excluding the 19 repair rows  |     8 | 8cd360ce37c9eb9ab284bb6b6e165ae1
+ fingerprint | data_edits full                          |    27 | 4f7e18aed150c8bb663372dfc7eea71a
+ fingerprint | data_overrides excluding the target rows |   122 | f1764882b397b1fe8ac5b4e048833e77
+ fingerprint | data_overrides full                      |   141 | 8e89f73a1a274068500df7031631d645
+ fingerprint | match_coaches excluding the target rows  | 32034 | cf3758cf2ae0169f5a55cc784311a273
+ fingerprint | match_coaches full                       | 32045 | 7b09f29c39e0823331258ca6335f72f4
+ fingerprint | players excluding the target rows        | 13361 | ac423d5d7700095085e938894d882df3
+ fingerprint | players full                             | 13365 | 6cd57a2ab6d6e411925cb4e49c73e8ca
+
+##### apply #2 (idempotent)
+psql:packets/02-coach-apply.sql:344: NOTICE:  ALREADY APPLIED, 0 writes: D1:3815:after D2:3818:after D3:3828:after D4:3830:after D5:3840:after D6:3843:after D7:3851:after D8:3854:after D9:3862:after D10:3870:after D11:3876:after G1:coach270/after:player10597/after G2:coach350/after:player10180/after G3:coach363/after:player7673/after G4:coach368/after:player4738/after 
+verify output identical after the second apply
+
+##### importer re-run on the repaired database (survival)
+  match_coaches 32,034: matches with both coaches 15,817, one 400, none 839
+  cross-check: coach pages whose Games Coached equals the canonical assignment count 364 / 386 (differences are the source's own pre-1923/1940 gaps and seasons beyond the baseline)
+  measured: {"coaches": 386, "coaches_linked_to_players": 368, "coaches_unlinked": 18, "match_coaches": 32034, "matches_with_both_coaches": 15817, "matches_with_one_coach": 400, "matches_without_coach
+  batch 196: coaches 386, match_coaches 32034 (stale removed 0); write 3.9s; done in 29.8s
+-- fingerprints after the importer (repaired) vs the control that ran the importer with no repair:
+coaches excluding the target rows        |   382 | 24f103fd0ad6d3729bffd2c56a963dd9
+data_edits excluding the 19 repair rows  |     8 | 8cd360ce37c9eb9ab284bb6b6e165ae1
+data_overrides excluding the target rows |   122 | f1764882b397b1fe8ac5b4e048833e77
+match_coaches excluding the target rows  | 32034 | 9012371b1f88f9ad9e1cddad16b10190
+players excluding the target rows        | 13361 | ac423d5d7700095085e938894d882df3
+EXCLUDING-FINGERPRINTS EQUAL THE CONTROL
+ D side  |   1 |     3815 | 8     | 1940-06-15 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   2 |     3818 | 9     | 1940-06-22 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   3 |     3828 | 10    | 1940-06-29 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   4 |     3830 | 11    | 1940-07-06 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   5 |     3840 | 12    | 1940-07-13 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   6 |     3843 | 13    | 1940-07-20 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   7 |     3851 | 14    | 1940-07-27 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   8 |     3854 | 15    | 1940-08-10 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   9 |     3862 | 16    | 1940-08-17 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |  10 |     3870 | 17    | 1940-08-24 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |  11 |     3876 | 18    | 1940-08-31 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ coach games | 236 | coaches/Len_Thomas.html  | Len Thomas   |    25 |         1939 |        1940
+ coach games | 243 | coaches/Josh_Carr.html   | Josh Carr    |       |              |            
+ coach games | 293 | coaches/Josh_Fraser.html | Josh Fraser  |       |              |            
+ coach games | 315 | coaches/Jim_Adamson.html | Jim Adamson  |    11 |         1940 |        1940
+ thomas 1940 NM |    7
+ G person |   1 |      270 | ODonohue, Peter | coaches/Peter_ODonohue.html | Peter      | ODonohue | Peter O'Donohue |     10597 | peter-odonohue | Peter O'Donohue | peter odonohue | ODonohue, Peter |
+ G person |   2 |      350 | OBrien, Paddy   | coaches/Paddy_OBrien.html   | Paddy      | OBrien   | Paddy O'Brien   |     10180 | paddy-obrien   | Paddy O'Brien   | paddy obrien   | OBrien, Paddy   |
+ G person |   3 |      363 | ONeil, John     | coaches/John_ONeil.html     | John       | ONeil    | John O'Neill    |      7673 | john-oneill    | John O'Neill    | john oneill    | ONeill, John    |
+ G person |   4 |      368 | ODonnell, Gary  | coaches/Gary_ODonnell.html  | Gary       | ODonnell | Gary O'Donnell  |      4738 | gary-odonnell  | Gary O'Donnell  | gary odonnell  | ODonnell, Gary  |
+
+##### rollback
+psql:packets/02-coach-rollback.sql:331: NOTICE:  D ROLLED BACK: 11 match_coaches + 11 data_overrides + 11 data_edits rows removed
+psql:packets/02-coach-rollback.sql:331: NOTICE:  G ROLLED BACK: 4 coaches + 4 players restored, 8 data_overrides + 8 data_edits rows removed
+psql:packets/02-coach-rollback.sql:331: NOTICE:  COACH ROLLBACK VERIFIED IN TRANSACTION; every row outside the 11 + 4 + 4 targets and their 27 override and 27 audit rows is byte-identical (the audit rows the repair added are deleted, not reversed)
+
+##### rollback again (idempotent)
+psql:packets/02-coach-rollback.sql:331: NOTICE:  NOTHING TO ROLL BACK (already in the before-state), 0 writes: D1:3815:before D2:3818:before D3:3828:before D4:3830:before D5:3840:before D6:3843:before
+
+==================================================================
+== negative-tests.txt
+==================================================================
+1 default expected_db afldb_dev, connected to a rehearsal db
+psql:packets/02-coach-apply.sql:344: ERROR:  STOP: connected to afldb_i404_coachneg_rehearsal but expected_db is afldb_dev
+2 no actor
+psql:packets/02-coach-apply.sql:344: ERROR:  STOP: 0 auth_users rows match system-data-corrections@afldb.invalid; run the actor step first (00-actor-apply.sql). Nothing written.
+3 afldb_prod via the dev file
+psql:packets/02-coach-apply.sql:344: ERROR:  STOP: expected_db afldb_prod is not afldb_dev or a *_rehearsal database
+4 prod file on rehearsal
+psql:packets/02-coach-PROD-apply.sql:342: ERROR:  STOP: connected to afldb_i404_coachneg_rehearsal but this packet targets afldb_prod
+5 enabled actor
+psql:packets/02-coach-apply.sql:344: ERROR:  STOP: auth_users 40 is not the exact attribution-only actor (it must be disabled with no credentials, sessions or open invite); nothing written
+6 pre-existing inactive override on a target key
+psql:packets/02-coach-apply.sql:344: ERROR:  STOP: the 4 name corrections are not uniformly before or after (before 3, after 0, other 1): D1:3815:before D2:3818:before D3:3828:before D4:3830:before D5:3840:before D6:3843:before D7:3851:before D8:3854:before D9
+7 mixed state: apply, then remove one assignment row
+2
+7a apply again
+psql:packets/02-coach-apply.sql:344: ERROR:  STOP: the 11 Adamson sides are not uniformly before or after (before 0, after 10, other 1): D1:3815:after D2:3818:after D3:3828:after D4:3830:after D5:3840:after D6:3843:after D7:3851:after D8:3854:after D9:3862:aft
+7b rollback
+psql:packets/02-coach-rollback.sql:331: ERROR:  STOP: the 11 Adamson sides are not uniformly before or after (before 0, after 10, other 1): D1:3815:after D2:3818:after D3:3828:after D4:3830:after D5:3840:after D6:3843:after D7:3851:after D8:3854:after D9:3862:
+8 a coach display name drifted to a third value
+psql:packets/02-coach-rollback.sql:331: ERROR:  STOP: the 11 Adamson sides are not uniformly before or after (before 0, after 10, other 1): D1:3815:after D2:3818:after D3:3828:after D4:3830:after D5:3840:after D6:3843:after D7:3851:after D8:3854:after D9:3862:
+
+==================================================================
+== prod-stub-rehearsal.txt
+==================================================================
+psql:packets/00-actor-apply.sql:81: NOTICE:  ACTOR CREATED: auth_users.id 40 (system-data-corrections@afldb.invalid), role super_admin, disabled, no password, no TOTP; 1 write
+1 no approval flag
+STOP: production_packet_approved is not set. This packet is not executed without the owner's approval.
+2 approval false
+STOP: production_packet_approved is not true.
+3 prod file on a rehearsal DB
+psql:packets/02-coach-PROD-apply.sql:352: ERROR:  STOP: connected to afldb_i404_coachctl_rehearsal but this packet targets afldb_prod
+4 dev file refuses afldb_prod by name
+psql:packets/02-coach-apply.sql:344: ERROR:  STOP: expected_db afldb_prod is not afldb_dev or a *_rehearsal database
+5 prod apply
+psql:packets/02-coach-PROD-apply.sql:352: NOTICE:  D APPLIED: 11 match_coaches + 11 data_overrides + 11 data_edits rows (actor auth_users.id 40, coach 315, club 16)
+psql:packets/02-coach-PROD-apply.sql:352: NOTICE:  G APPLIED: 4 coaches + 4 players display_name updates, 8 data_overrides + 8 data_edits rows
+psql:packets/02-coach-PROD-apply.sql:352: NOTICE:  COACH REPAIR VERIFIED IN TRANSACTION: match_coaches 32034 -> 32045, data_overrides 122 -> 141, data_edits 8 -> 27; every untouched row of match_coaches, coaches, players, data_ove
+6 prod apply again
+psql:packets/02-coach-PROD-apply.sql:352: NOTICE:  ALREADY APPLIED, 0 writes: D1:3815:after D2:3818:after D3:3828:after D4:3830:after D5:3840:after D6:3843:after D7:3851:after D8:3854:after D9:3862:after D10:3870:after D11:3876:af
+7 verify with expected_db=afldb_prod
+     db     |    role     | read_only | database_ok 
+ D side  |   1 |     3815 | 8     | 1940-06-15 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   2 |     3818 | 9     | 1940-06-22 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   3 |     3828 | 10    | 1940-06-29 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   4 |     3830 | 11    | 1940-07-06 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   5 |     3840 | 12    | 1940-07-13 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   6 |     3843 | 13    | 1940-07-20 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   7 |     3851 | 14    | 1940-07-27 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+8 prod rollback
+psql:packets/02-coach-PROD-rollback.sql:339: NOTICE:  D ROLLED BACK: 11 match_coaches + 11 data_overrides + 11 data_edits rows removed
+psql:packets/02-coach-PROD-rollback.sql:339: NOTICE:  G ROLLED BACK: 4 coaches + 4 players restored, 8 data_overrides + 8 data_edits rows removed
+psql:packets/02-coach-PROD-rollback.sql:339: NOTICE:  COACH ROLLBACK VERIFIED IN TRANSACTION; every row outside the 11 + 4 + 4 targets and their 27 override and 27 audit rows is byte-identical (the audit rows the repair added are 
+9 prod rollback again
+psql:packets/02-coach-PROD-rollback.sql:339: NOTICE:  NOTHING TO ROLL BACK (already in the before-state), 0 writes: D1:3815:before D2:3818:before D3:3828:before D4:3830:before D5:3840:before D6:3843:before D7:3851:before D8:3854:b
+10 fingerprints after rollback vs the source copy
+PROD-STUB-EXACTLY-RESTORED
+
+==================================================================
+== importer-run-repaired.txt
+==================================================================
+AFLDB coaches import (AFL Tables coach pages + fitzRoy per-match Coach column)
+  coaches-20260905: 386 index rows, 386 pages verified; raw/ not present (the tracked parsed artefacts are the rebuild input)
+  fitzRoy player_stats files verified: full-history-20260902 + [] = 129 files
+  rows 685,471: team-match groups 33,676, with a coach 32,034, without 1,642; distinct strings 383
+  target: afldb_import@None:None/afldb_i404_coach_rehearsal
+  canonical: matches 17,056 (seasons 1897–2026), afltables identities 13,367
+  coaches 386: linked to a player 368, coach-only 18
+  match_coaches 32,034: matches with both coaches 15,817, one 400, none 839
+  cross-check: coach pages whose Games Coached equals the canonical assignment count 364 / 386 (differences are the source's own pre-1923/1940 gaps and seasons beyond the baseline)
+  measured: {"coaches": 386, "coaches_linked_to_players": 368, "coaches_unlinked": 18, "match_coaches": 32034, "matches_with_both_coaches": 15817, "matches_with_one_coach": 400, "matches_without_coach": 839}
+  batch 196: coaches 386, match_coaches 32034 (stale removed 0); write 3.1s; done in 27.6s
+
+==================================================================
+== vitest-int-both-states.txt
+==================================================================
+=== afldb_i404_coach_test
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-coach-20261220T1650/repo
+
+ ✓ tests/integration/player-family-and-coaching.test.ts (35 tests) 889ms
+ ✓ tests/integration/nl-answers-cross-domain.test.ts (22 tests) 722ms
+
+ Test Files  2 passed (2)
+      Tests  57 passed (57)
+   Start at  04:09:32
+   Duration  4.47s (transform 1.52s, setup 274ms, import 1.89s, tests 1.61s, environment 0ms)
+
+=== afldb_i404_coachctl_test
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-coach-20261220T1650/repo
+
+ ✓ tests/integration/player-family-and-coaching.test.ts (35 tests) 967ms
+ ✓ tests/integration/nl-answers-cross-domain.test.ts (22 tests) 688ms
+
+ Test Files  2 passed (2)
+      Tests  57 passed (57)
+   Start at  04:09:38
+   Duration  4.83s (transform 1.78s, setup 314ms, import 2.15s, tests 1.65s, environment 1ms)
+
+
+==================================================================
+== vitest-int-coach-suites-repaired.txt
+==================================================================
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-coach-20261220T1650/repo
+
+ ✓ tests/integration/coach-head-to-head.test.ts (15 tests) 908ms
+ ✓ tests/integration/nl-answers-coaching.test.ts (23 tests) 2876ms
+     ✓ every plan row parses to a coaching plan that validates  371ms
+     ✓ every decline row declines, or refuses honestly at validation  1294ms
+ ✓ tests/integration/coach-comparison-route.test.ts (32 tests) 1609ms
+ ✓ tests/integration/club-coach-records.test.ts (9 tests) 515ms
+
+ Test Files  4 passed (4)
+      Tests  79 passed (79)
+   Start at  04:09:57
+   Duration  9.86s (transform 1.54s, setup 427ms, import 2.28s, tests 5.91s, environment 1ms)
+

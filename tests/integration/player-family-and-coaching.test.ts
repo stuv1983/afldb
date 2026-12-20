@@ -21,7 +21,7 @@ import {
   getPlayerCoachingCareer,
   listCoaches,
 } from '@/db/queries/coaches';
-import { searchCoaches } from '@/db/queries/search';
+import { searchCoaches, searchPlayers } from '@/db/queries/search';
 import { getPlayerFamily } from '@/db/queries/players';
 import { resolveCoachOpponentSelection } from '@/lib/coach-opponent-history';
 
@@ -127,6 +127,20 @@ function sumTruth(truth: Awaited<ReturnType<typeof coachTruth>>) {
     losses: acc.losses + t.losses, finals: acc.finals + t.finals,
     grandFinals: acc.grandFinals + t.grandFinals, premierships: acc.premierships + t.premierships,
   }), { games: 0, wins: 0, draws: 0, losses: 0, finals: 0, grandFinals: 0, premierships: 0 });
+}
+
+/**
+ * A coach with no `match_coaches` row (AFLDB-ISSUE-404: no longer a hard-coded id, because the Jim Adamson repair gives
+ * the former example 11 assignments). Fails loudly when every coach has one, since the zero-row contract would then be untested.
+ */
+async function zeroAssignmentCoachId(): Promise<number> {
+  const [row] = await sql<{ id: number }[]>`
+    SELECT c.id FROM coaches c
+     WHERE NOT EXISTS (SELECT 1 FROM match_coaches mc WHERE mc.coach_id = c.id)
+     ORDER BY c.id LIMIT 1
+  `;
+  expect(row, 'a coach with no match_coaches rows (the zero-assignment case) must exist in the test database').toBeDefined();
+  return row.id;
 }
 
 describe('getCoachCareer', () => {
@@ -255,11 +269,15 @@ describe('getCoachCareer — biggest win/loss', () => {
     expect(career!.biggestLoss).toMatchObject({ matchId: expectedLoss.matchId, margin: expectedLoss.margin });
   });
 
-  it('Jim Adamson (coach id 315): zero canonical coaching assignments render safely, never a fabricated record', async () => {
-    const adamson = await getCoach(315);
-    expect(adamson, 'Jim Adamson (id 315) — see issues/closed/AFLDB-ISSUE-170.md §0.2; discovery evidence may be stale').toBeDefined();
+  it('a coach with zero canonical coaching assignments renders safely, never a fabricated record', async () => {
+    // AFLDB-ISSUE-170 §0.2 used Jim Adamson (id 315) here. AFLDB-ISSUE-404 gives him his 11 North Melbourne 1940
+    // assignments (manual_admin_edit) on a repaired database, so the zero-assignment contract is proved on whichever coach
+    // has no `match_coaches` row (afldb_test holds the source-only data: Adamson, Josh Carr and Josh Fraser).
+    const zeroId = await zeroAssignmentCoachId();
+    const zeroCoach = await getCoach(zeroId);
+    expect(zeroCoach, `coach ${zeroId}`).toBeDefined();
 
-    const career = await getCoachCareer(315);
+    const career = await getCoachCareer(zeroId);
     expect(career).not.toBeNull();
     expect(career!.totals).toMatchObject({ games: 0, wins: 0, draws: 0, losses: 0 });
     expect(career!.totals.winPct).toBeNull();
@@ -356,8 +374,8 @@ describe('getCoachCareer — venue history', () => {
     }
   });
 
-  it('Jim Adamson (coach id 315): zero canonical coaching assignments yield an empty venue list, never a fabricated venue', async () => {
-    const career = await getCoachCareer(315);
+  it('a coach with zero canonical coaching assignments yields an empty venue list, never a fabricated venue', async () => {
+    const career = await getCoachCareer(await zeroAssignmentCoachId());
     expect(career).not.toBeNull();
     expect(career!.venues).toEqual([]);
   });
@@ -750,6 +768,17 @@ describe('listCoaches', () => {
     expect(fagan!.playerId).toBeNull();
     expect(fagan!.playerSlug).toBeNull();
   });
+
+  it('reports games as the counted match_coaches rows, and as null (never 0) for a coach with none (AFLDB-ISSUE-404)', async () => {
+    const coaches = await listCoaches();
+    const counted = new Map((await sql<{ coachId: number; n: number }[]>`
+      SELECT coach_id AS "coachId", count(*)::int AS n FROM match_coaches GROUP BY coach_id
+    `).map((r) => [r.coachId, r.n]));
+    for (const c of coaches) {
+      expect(c.games, `coach ${c.id}`).toBe(counted.get(c.id) ?? null);
+      expect(c.games, `coach ${c.id} must never be 0`).not.toBe(0);
+    }
+  });
 });
 
 describe('searchCoaches', () => {
@@ -763,5 +792,45 @@ describe('searchCoaches', () => {
   it('never returns a coach who also played -- that person is a Player search result, not a Coach one', async () => {
     const results = await searchCoaches('Leigh Matthews');
     expect(results.find((r) => r.title.includes('Leigh Matthews'))).toBeUndefined();
+  });
+});
+
+// AFLDB-ISSUE-404 (G): four coach/player names are stored without their apostrophe by the AFL Tables source ("Paddy OBrien").
+// The ISSUE-404 repair sets the display names to the conventional spelling. These tests hold whether or not the repair has
+// been applied to this database: search works with and without the apostrophe, the stored slug is stable, and the coach and
+// the linked player never disagree on whether the apostrophe is there.
+describe('names with an apostrophe (AFLDB-ISSUE-404)', () => {
+  const people = [
+    { path: 'players/P/Paddy_OBrien.html', plain: 'Paddy OBrien', conventional: "Paddy O'Brien", slug: 'paddy-obrien' },
+    { path: 'players/P/Peter_ODonohue.html', plain: 'Peter ODonohue', conventional: "Peter O'Donohue", slug: 'peter-odonohue' },
+    { path: 'players/J/John_ONeill.html', plain: 'John ONeill', conventional: "John O'Neill", slug: 'john-oneill' },
+    { path: 'players/G/Gary_ODonnell.html', plain: 'Gary ODonnell', conventional: "Gary O'Donnell", slug: 'gary-odonnell' },
+  ];
+
+  it.each(people)('$conventional is found by player search with and without the apostrophe, and keeps its stored slug', async (p) => {
+    const [row] = await sql<{ id: number; displayName: string; slug: string; searchName: string }[]>`
+      SELECT pl.id, pl.display_name AS "displayName", pl.slug, pl.search_name AS "searchName"
+        FROM external_identities e JOIN sources s ON s.id = e.source_id AND s.key = 'afltables'
+        JOIN players pl ON pl.id = e.player_id
+       WHERE e.external_id = ${p.path} AND e.status IN ('unique', 'resolved')`;
+    expect(row, 'the player stage has not loaded this database').toBeDefined();
+    expect([p.plain, p.conventional]).toContain(row.displayName);
+    expect(row.slug).toBe(p.slug);
+    expect(row.searchName).toBe(p.plain.toLowerCase());
+
+    for (const form of [p.plain, p.conventional]) {
+      const hits = await searchPlayers(form);
+      expect(hits.map((h) => h.id), `search "${form}"`).toContain(row.id);
+      expect(hits[0].id, `search "${form}" ranks the person first`).toBe(row.id);
+    }
+  });
+
+  it('a coach and the linked player either both carry the corrected spelling or both the source spelling', async () => {
+    const rows = await sql<{ coach: string; player: string }[]>`
+      SELECT c.display_name AS coach, pl.display_name AS player
+        FROM coaches c JOIN players pl ON pl.id = c.player_id
+       WHERE c.afltables_coach_path IN ('coaches/Paddy_OBrien.html', 'coaches/Peter_ODonohue.html', 'coaches/Gary_ODonnell.html')`;
+    expect(rows).toHaveLength(3);
+    for (const r of rows) expect(r.coach).toBe(r.player);
   });
 });

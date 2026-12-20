@@ -1,0 +1,91 @@
+# Production read for decision H (OB section 3), W-ENV, 2026-12-20
+# Reader: hs_parse_dsn, q and backup_identity replicated verbatim from docs/v2/evidence/block-c-package-20261102/c-prod.sh (lines 14-75 region); nothing else from that script.
+# Identity pin passed (afldb_prod, OID 66668, read-only session) before the one query call below.
+# Connections to `ssh afldb`: TWO were made (disclosed; see the W-ENV report). #1 at 16:48:20Z from Git-Bash ssh: no credential could be offered
+#   (the passphrase-protected key is only in the Windows ssh-agent), so it ended with "Permission denied (publickey)" and ran no command.
+#   #2 at 16:50:25Z (about 125 s later) from the Windows OpenSSH client: authenticated, ran this script once, rc 0. No third connection.
+# The script was streamed on stdin (`bash -s`), so nothing was written to the production host. Credentials and DSNs are never printed;
+# output is passed through `grep -viE 'postgres(ql)?://|password'` on the host.
+# ---- exact SQL (ONE psql -f call) ----
+BEGIN TRANSACTION READ ONLY;
+SELECT 'transaction_read_only' AS k, current_setting('transaction_read_only') AS v;
+SELECT 'coach' AS k, c.id, c.display_name, c.afltables_coach_path, c.source_games_coached
+  FROM coaches c
+ WHERE c.afltables_coach_path IN ('coaches/Josh_Carr.html', 'coaches/Josh_Fraser.html')
+ ORDER BY c.afltables_coach_path;
+SELECT 'mc2026_by_club_finals' AS k, c.afltables_coach_path, cl.short_name AS club, m.is_final, count(*)::int AS match_coaches_rows
+  FROM match_coaches mc
+  JOIN coaches c ON c.id = mc.coach_id
+  JOIN matches m ON m.id = mc.match_id
+  JOIN clubs cl ON cl.id = mc.club_id
+ WHERE c.afltables_coach_path IN ('coaches/Josh_Carr.html', 'coaches/Josh_Fraser.html')
+   AND m.season = 2026
+ GROUP BY c.afltables_coach_path, cl.short_name, m.is_final
+ ORDER BY c.afltables_coach_path, cl.short_name, m.is_final;
+SELECT 'rounds2026' AS k, c.afltables_coach_path, m.round_code, m.round_number, m.is_final
+  FROM match_coaches mc
+  JOIN coaches c ON c.id = mc.coach_id
+  JOIN matches m ON m.id = mc.match_id
+ WHERE c.afltables_coach_path IN ('coaches/Josh_Carr.html', 'coaches/Josh_Fraser.html')
+   AND m.season = 2026
+ ORDER BY c.afltables_coach_path, m.is_final, m.round_number NULLS LAST, m.round_code;
+COMMIT;
+# ---- scrubbed output ----
+== host afldb-prod user arm 2026-12-20T16:50:27Z
+== identity pin 2026-12-20T16:50:27Z
+identity ok (afldb_prod, OID 66668, read-only session)
+== ONE read-only psql call (BEGIN TRANSACTION READ ONLY ... COMMIT) 2026-12-20T16:50:27Z
+k	v
+transaction_read_only	on
+(1 row)
+k	id	display_name	afltables_coach_path	source_games_coached
+coach	243	Josh Carr	coaches/Josh_Carr.html	23
+coach	293	Josh Fraser	coaches/Josh_Fraser.html	15
+(2 rows)
+k	afltables_coach_path	club	is_final	match_coaches_rows
+mc2026_by_club_finals	coaches/Josh_Carr.html	Port Adelaide	f	23
+mc2026_by_club_finals	coaches/Josh_Fraser.html	Carlton	f	14
+mc2026_by_club_finals	coaches/Josh_Fraser.html	Carlton	t	2
+(3 rows)
+k	afltables_coach_path	round_code	round_number	is_final
+rounds2026	coaches/Josh_Carr.html	2	2	f
+rounds2026	coaches/Josh_Carr.html	3	3	f
+rounds2026	coaches/Josh_Carr.html	4	4	f
+rounds2026	coaches/Josh_Carr.html	5	5	f
+rounds2026	coaches/Josh_Carr.html	6	6	f
+rounds2026	coaches/Josh_Carr.html	7	7	f
+rounds2026	coaches/Josh_Carr.html	8	8	f
+rounds2026	coaches/Josh_Carr.html	9	9	f
+rounds2026	coaches/Josh_Carr.html	10	10	f
+rounds2026	coaches/Josh_Carr.html	11	11	f
+rounds2026	coaches/Josh_Carr.html	12	12	f
+rounds2026	coaches/Josh_Carr.html	14	14	f
+rounds2026	coaches/Josh_Carr.html	15	15	f
+rounds2026	coaches/Josh_Carr.html	16	16	f
+rounds2026	coaches/Josh_Carr.html	17	17	f
+rounds2026	coaches/Josh_Carr.html	18	18	f
+rounds2026	coaches/Josh_Carr.html	19	19	f
+rounds2026	coaches/Josh_Carr.html	20	20	f
+rounds2026	coaches/Josh_Carr.html	21	21	f
+rounds2026	coaches/Josh_Carr.html	22	22	f
+rounds2026	coaches/Josh_Carr.html	23	23	f
+rounds2026	coaches/Josh_Carr.html	24	24	f
+rounds2026	coaches/Josh_Carr.html	25	25	f
+rounds2026	coaches/Josh_Fraser.html	11	11	f
+rounds2026	coaches/Josh_Fraser.html	12	12	f
+rounds2026	coaches/Josh_Fraser.html	13	13	f
+rounds2026	coaches/Josh_Fraser.html	14	14	f
+rounds2026	coaches/Josh_Fraser.html	16	16	f
+rounds2026	coaches/Josh_Fraser.html	17	17	f
+rounds2026	coaches/Josh_Fraser.html	18	18	f
+rounds2026	coaches/Josh_Fraser.html	19	19	f
+rounds2026	coaches/Josh_Fraser.html	20	20	f
+rounds2026	coaches/Josh_Fraser.html	21	21	f
+rounds2026	coaches/Josh_Fraser.html	22	22	f
+rounds2026	coaches/Josh_Fraser.html	23	23	f
+rounds2026	coaches/Josh_Fraser.html	24	24	f
+rounds2026	coaches/Josh_Fraser.html	25	25	f
+rounds2026	coaches/Josh_Fraser.html	EF		t
+rounds2026	coaches/Josh_Fraser.html	WF		t
+(39 rows)
+== done 2026-12-20T16:50:27Z

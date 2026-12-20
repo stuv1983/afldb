@@ -1,0 +1,53 @@
+Pager usage is off.
+ total | active | void | active_legends | active_linked | active_unlinked 
+-------+--------+------+----------------+---------------+-----------------
+   343 |    343 |    0 |             34 |           245 |              98
+(1 row)
+
+ match_coaches | data_overrides | data_edits | plr | auth_users 
+---------------+----------------+------------+-----+------------
+         32034 |            122 |          8 |  53 |          5
+(1 row)
+
+ id  | display_name | games | first_yr | last_yr 
+-----+--------------+-------+----------+---------
+ 236 | Len Thomas   |    25 |     1939 |    1940
+ 315 | Jim Adamson  |     0 |          |        
+(2 rows)
+
+ id  |  display_name  
+-----+----------------
+ 270 | Peter ODonohue
+ 350 | Paddy OBrien
+ 363 | John ONeil
+ 368 | Gary ODonnell
+(4 rows)
+
+  id   |  display_name  
+-------+----------------
+  4738 | Gary ODonnell
+  7673 | John ONeill
+ 10180 | Paddy OBrien
+ 10597 | Peter ODonohue
+(4 rows)
+
+ id | email | role | disabled | no_pw | no_totp 
+----+-------+------+----------+-------+---------
+(0 rows)
+
+ coaches_without_match_row 
+---------------------------
+                         3
+(1 row)
+
+ id  | player_id |         name          | inducted_year | status | is_legend | legend_year 
+-----+-----------+-----------------------+---------------+--------+-----------+-------------
+  42 |      5335 | Graham 'Polly' Farmer |          1996 | active | f         |            
+  47 |      5744 | Haydn Bunton Jr       |          1996 | active | f         |            
+  48 |      5744 | Haydn Bunton Sr       |          1996 | active | f         |            
+  64 |      7600 | John Kennedy Sr       |          1996 | active | f         |            
+ 313 |      5335 | Graham Farmer         |               | active | t         |        1996
+ 317 |      5744 | Haydn Bunton Sr.      |               | active | t         |        1996
+ 327 |      7600 | John Kennedy Sr.      |               | active | t         |        2020
+(7 rows)
+

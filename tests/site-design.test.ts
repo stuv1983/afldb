@@ -4259,4 +4259,52 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     const header = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SortableHeader.tsx'), 'utf8');
     expect(header.match(/style=\{\{ all: 'unset', cursor: 'pointer', display: 'inline-flex' \}\}/g)).toHaveLength(2);
   });
+
+  it('ISSUE-406: Classic page chrome never covers keyboard focus: root block-axis scroll-padding, anchors reconciled, no container padding, no smooth scroll', () => {
+    type Found = { selector: string; decls: Record<string, string>; media: string | null };
+    const rulesOf = (css: string): Found[] => {
+      const found: Found[] = [];
+      parseCss(css).walkRules((rule) => {
+        const decls: Record<string, string> = {};
+        rule.each((child) => { if (child.type === 'decl') decls[child.prop] = child.value; });
+        const parent = rule.parent;
+        const media = parent?.type === 'atrule' && (parent as AtRule).name.toLowerCase() === 'media' ? (parent as AtRule).params.replace(/\s+/g, ' ') : null;
+        for (const selector of rule.selectors.map((s) => s.trim().replace(/\s+/g, ' '))) found.push({ selector, decls, media });
+      });
+      return found;
+    };
+    const globals = rulesOf(sdRead('src/styles/globals.css'));
+    const padded = globals.filter((r) => Object.keys(r.decls).some((p) => p.startsWith('scroll-padding')));
+    // Top: the root only, scoped to a page that renders the sticky Classic header, reusing the one anchor-offset token.
+    const top = padded.filter((r) => r.decls['scroll-padding-top']);
+    expect(top.map((r) => [r.selector, r.media, r.decls['scroll-padding-top']])).toEqual([['html:has(.site-header)', null, 'var(--anchor-offset)']]);
+    // Bottom: only inside the 640px band where `.tab-bar` is fixed, and it clears the home-indicator inset.
+    const bottom = padded.filter((r) => r.decls['scroll-padding-bottom']);
+    expect(bottom.map((r) => `${r.selector} @ ${r.media}`).sort()).toEqual([
+      'html:has(.ds-sd-tabs) @ (max-width: 760px)', // Stats Desk's bottom tabs (its own band), the only design with fixed chrome
+      'html:has(.tab-bar) @ (max-width: 640px)', // Classic's tab bar
+    ]);
+    for (const r of bottom) expect(r.decls['scroll-padding-bottom']).toMatch(/^calc\((3\.3125rem|3\.5rem) \+ env\(safe-area-inset-bottom, 0px\)\)$/);
+    // No other scroll-padding anywhere (a container's padding re-scrolls every Tab inside a pinned column, globals.css pinned-table note);
+    // the three designs and the frame carry none, and the block axis is the only one used.
+    expect(padded.every((r) => r.selector.startsWith('html:has('))).toBe(true);
+    expect([...new Set(padded.flatMap((r) => Object.keys(r.decls)).filter((p) => p.startsWith('scroll-padding')))].sort())
+      .toEqual(['scroll-padding-bottom', 'scroll-padding-top']);
+    for (const file of ['frame', 'footy-record', 'stats-desk', 'club-archive']) {
+      expect(sdRead(`src/styles/designs/${file}.css`), `${file}.css has no scroll-padding`).not.toMatch(/scroll-padding/);
+    }
+    // Anchors are reconciled: padding ADDS to scroll-margin-top, so every Classic rule that offsets a target by --anchor-offset
+    // is zeroed under the same `:has(.site-header)` scope, leaving the landing position (--anchor-offset below the top) unchanged.
+    const offsetRules = globals.filter((r) => r.decls['scroll-margin-top'] === 'var(--anchor-offset)').map((r) => r.selector).sort();
+    expect(offsetRules).toEqual(['.anchor', 'details.table-details']);
+    const zeroed = globals.filter((r) => r.decls['scroll-margin-top'] === '0');
+    expect(zeroed.map((r) => r.selector)).toEqual(['html:has(.site-header) :is(details.table-details, .anchor)']);
+    expect(zeroed[0].media).toBeNull();
+    // Reduced motion stays respected because nothing opts in to smooth scrolling.
+    for (const file of ['globals.css', 'themes.css', 'layouts.css', 'designs/frame.css', 'designs/footy-record.css', 'designs/stats-desk.css', 'designs/club-archive.css']) {
+      expect(rulesOf(sdRead(`src/styles/${file}`)).filter((r) => 'scroll-behavior' in r.decls), `${file} declares no scroll-behavior`).toEqual([]);
+    }
+    // The pinned column's own convention is untouched (horizontal, per control, no container padding).
+    expect(globals.some((r) => r.decls['scroll-margin-inline-start'] === '9.5rem')).toBe(true);
+  });
 });

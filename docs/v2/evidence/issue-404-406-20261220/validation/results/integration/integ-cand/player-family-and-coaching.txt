@@ -1,0 +1,11 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i404-val-20261220T1855/repo
+
+ ✓ tests/integration/player-family-and-coaching.test.ts (35 tests) 765ms
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  06:21:12
+   Duration  2.75s (transform 1.23s, setup 170ms, import 1.45s, tests 765ms, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-i404-val-20261220T1855/res/integ-cand/player-family-and-coaching.json
