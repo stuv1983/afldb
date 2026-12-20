@@ -724,6 +724,32 @@ details.table-details {
 /* Anything else a #id points at — a round on a season page, a named table
    on a page that carries two — clears the header by the same amount. */
 .anchor { scroll-margin-top: var(--anchor-offset); }
+
+/* ISSUE-406 (WCAG 2.2 SC 2.4.11 Focus Not Obscured): the sticky `.site-header` is part of the viewport's
+   scrollport as far as the browser is concerned, so a control Tab moved to just under it counted as "in view"
+   and was left there, covered. A root `scroll-padding-top` of the same --anchor-offset shrinks the region that
+   focus and fragment scrolling treat as visible, so the control is scrolled clear. Block axis, the root only: a
+   container's `scroll-padding` is deliberately not used (see the pinned-column note above), and nothing here
+   moves a table sideways.
+   It is scoped to a page that renders the Classic header (`:has(.site-header)`): the three designs' own headers
+   are not sticky, so their pages are untouched, while a staff page inside a design keeps the Classic header and
+   gets the fix.
+   `scroll-padding-top` ADDS to an element's `scroll-margin-top`, so the two rules above would land every #anchor
+   a second --anchor-offset down. The margin is therefore zeroed here, where the padding takes over: a `.anchor`
+   or `details.table-details` target lands exactly where it did (--anchor-offset below the top), and a target
+   with no margin of its own (`#main` from the skip link, a bare id) now clears the header instead of sitting
+   under it. No `scroll-behavior` is set anywhere, so reduced motion is unchanged. */
+html:has(.site-header) { scroll-padding-top: var(--anchor-offset); }
+html:has(.site-header) :is(details.table-details, .anchor) { scroll-margin-top: 0; }
+
+/* ISSUE-406: Stats Desk is the one design with fixed page chrome, a bottom tab bar at 760px and narrower
+   (stats-desk.css, `.ds-sd-tabs`, 3.5rem plus the device inset). Its reveal island clears focus only after
+   hydration; without this a Tab before then, or with scripts off, lands under the bar. A design file cannot
+   style the root (the frame rules), so the one root declaration lives here, keyed on the bar. Footy Record and
+   Club Archive have no sticky or fixed chrome and need none. */
+@media (max-width: 760px) {
+  html:has(.ds-sd-tabs) { scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px)); }
+}
 details.table-details > summary {
   display: flex;
   align-items: baseline;
@@ -1863,6 +1889,13 @@ details.admin-section > summary h2 {
 
   /* Clear the fixed bar so the last row of any page stays reachable. */
   body { padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ISSUE-406: the same for the fixed bar. A focused control scrolled into the bottom edge of the viewport sat
+     under the tab bar (52px item plus its 1px top rule, plus the home-indicator inset); this keeps it above.
+     Block axis, the root only, and only where the bar is fixed (this block), so wider screens are untouched.
+     In rem (3.3125rem is 53px at the default size) because the bar grows with the reader's text size: at a 200%
+     text-only zoom it measured 74px, and a fixed 53px would have left a short link wholly under it. */
+  html:has(.tab-bar) { scroll-padding-bottom: calc(3.3125rem + env(safe-area-inset-bottom, 0px)); }
 
   /* "More" sheet --------------------------------------------------------
      The mobile equivalent of the rest of the masthead nav: the same

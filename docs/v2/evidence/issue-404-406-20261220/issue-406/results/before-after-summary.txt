@@ -1,0 +1,412 @@
+ISSUE-406 W-A11Y before/after summary, generated 2026-12-20T18:33:50Z
+Chromium 151.0.7922.34; base = e042beca, candidate = e042beca + src/styles/globals.css (ISSUE-406)
+
+################ classic: keyboard Tab / Shift+Tab (light), BASE then CANDIDATE
+== res/base-classic-tab.json (chromium 151.0.7922.34) rows 102 errors 0
+  w360: pages 17 steps 928 | chrome-obscured fwd 55 rev 45 | pinned-cell fwd 0 rev 0 | any-covered fwd 55 rev 45 | offscreen 11 | routes: home,clubs,players,player,search,matc
+  w390: pages 17 steps 928 | chrome-obscured fwd 55 rev 46 | pinned-cell fwd 0 rev 0 | any-covered fwd 55 rev 46 | offscreen 8 | routes: home,players,player,clubs,season,match
+  w430: pages 17 steps 928 | chrome-obscured fwd 63 rev 48 | pinned-cell fwd 0 rev 0 | any-covered fwd 63 rev 48 | offscreen 11 | routes: home,players,player,clubs,club,season
+  w768: pages 17 steps 942 | chrome-obscured fwd 0 rev 66 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 66 | offscreen 3 | routes: home,players,player,clubs,club,match,sea
+  w1024: pages 17 steps 942 | chrome-obscured fwd 0 rev 60 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 60 | offscreen 0 | routes: players,player,clubs,club,season,match,
+  w1440: pages 17 steps 942 | chrome-obscured fwd 0 rev 54 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 54 | offscreen 0 | routes: players,player,clubs,club,season,match,
+  non-200: notfound:404
+== res/cand-classic-tab.json (chromium 151.0.7922.34) rows 102 errors 0
+  w360: pages 17 steps 928 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 11 | routes: 
+  w390: pages 17 steps 928 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  w430: pages 17 steps 928 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 2 rev 0 | any-covered fwd 2 rev 0 | offscreen 11 | routes: club,grid
+  w768: pages 17 steps 942 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 3 | routes: 
+  w1024: pages 17 steps 942 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 0 | routes: 
+  w1440: pages 17 steps 942 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 0 | routes: 
+  non-200: notfound:404
+---- dark (390 and 1440)
+== res/base-classic-tabdark.json (chromium 151.0.7922.34) rows 34 errors 0
+  w390: pages 17 steps 928 | chrome-obscured fwd 55 rev 46 | pinned-cell fwd 0 rev 0 | any-covered fwd 55 rev 46 | offscreen 8 | routes: home,clubs,players,player,club,season,
+  w1440: pages 17 steps 942 | chrome-obscured fwd 0 rev 54 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 54 | offscreen 0 | routes: club,players,player,clubs,season,match,
+  non-200: notfound:404
+== res/cand-classic-tabdark.json (chromium 151.0.7922.34) rows 34 errors 0
+  w390: pages 17 steps 928 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  w1440: pages 17 steps 942 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 0 | routes: 
+  non-200: notfound:404
+
+################ footy-record: keyboard Tab / Shift+Tab (light), BASE then CANDIDATE
+== res/base-footy-record-tab.json (chromium 151.0.7922.34) rows 68 errors 0
+  w360: pages 17 steps 913 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 5 | routes: 
+  w390: pages 17 steps 913 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 5 | routes: 
+  w768: pages 17 steps 953 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 1 rev 0 | offscreen 5 | routes: 
+  w1440: pages 17 steps 953 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 1 rev 0 | offscreen 5 | routes: 
+  non-200: notfound:404
+== res/cand-footy-record-tab.json (chromium 151.0.7922.34) rows 68 errors 0
+  w360: pages 17 steps 913 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 5 | routes: 
+  w390: pages 17 steps 913 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 5 | routes: 
+  w768: pages 17 steps 953 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 1 rev 0 | offscreen 5 | routes: 
+  w1440: pages 17 steps 953 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 1 rev 0 | offscreen 5 | routes: 
+  non-200: notfound:404
+---- dark (390 and 1440)
+== res/base-footy-record-tabdark.json (chromium 151.0.7922.34) rows 34 errors 0
+  w390: pages 17 steps 913 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 5 | routes: 
+  w1440: pages 17 steps 953 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 1 rev 0 | offscreen 5 | routes: 
+  non-200: notfound:404
+== res/cand-footy-record-tabdark.json (chromium 151.0.7922.34) rows 34 errors 0
+  w390: pages 17 steps 913 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 5 | routes: 
+  w1440: pages 17 steps 953 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 1 rev 0 | offscreen 5 | routes: 
+  non-200: notfound:404
+
+################ stats-desk: keyboard Tab / Shift+Tab (light), BASE then CANDIDATE
+== res/base-stats-desk-tab.json (chromium 151.0.7922.34) rows 68 errors 0
+  w360: pages 17 steps 938 | chrome-obscured fwd 5 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 5 rev 0 | offscreen 4 | routes: clubs,draft,aflw,grid,recordcat
+  w390: pages 17 steps 938 | chrome-obscured fwd 5 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 5 rev 0 | offscreen 4 | routes: club,clubs,draft,grid,aflw
+  w768: pages 17 steps 933 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 4 | routes: 
+  w1440: pages 17 steps 970 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 3 | routes: 
+  non-200: notfound:404
+== res/cand-stats-desk-tab.json (chromium 151.0.7922.34) rows 68 errors 0
+  w360: pages 17 steps 938 | chrome-obscured fwd 1 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 1 rev 0 | offscreen 4 | routes: clubs
+  w390: pages 17 steps 938 | chrome-obscured fwd 1 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 1 rev 0 | offscreen 4 | routes: clubs
+  w768: pages 17 steps 933 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 4 | routes: 
+  w1440: pages 17 steps 970 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 3 | routes: 
+  non-200: notfound:404
+---- dark (390 and 1440)
+== res/base-stats-desk-tabdark.json (chromium 151.0.7922.34) rows 34 errors 0
+  w390: pages 17 steps 938 | chrome-obscured fwd 5 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 5 rev 0 | offscreen 4 | routes: clubs,club,draft,grid,aflw
+  w1440: pages 17 steps 970 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 3 | routes: 
+  non-200: notfound:404
+== res/cand-stats-desk-tabdark.json (chromium 151.0.7922.34) rows 34 errors 0
+  w390: pages 17 steps 938 | chrome-obscured fwd 1 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 1 rev 0 | offscreen 4 | routes: clubs
+  w1440: pages 17 steps 970 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 3 | routes: 
+  non-200: notfound:404
+
+################ club-archive: keyboard Tab / Shift+Tab (light), BASE then CANDIDATE
+== res/base-club-archive-tab.json (chromium 151.0.7922.34) rows 68 errors 0
+  w360: pages 17 steps 916 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  w390: pages 17 steps 916 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  w768: pages 17 steps 956 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 7 | routes: 
+  w1440: pages 17 steps 956 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  non-200: notfound:404
+== res/cand-club-archive-tab.json (chromium 151.0.7922.34) rows 68 errors 0
+  w360: pages 17 steps 916 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  w390: pages 17 steps 916 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  w768: pages 17 steps 956 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 7 | routes: 
+  w1440: pages 17 steps 956 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  non-200: notfound:404
+---- dark (390 and 1440)
+== res/base-club-archive-tabdark.json (chromium 151.0.7922.34) rows 34 errors 0
+  w390: pages 17 steps 916 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  w1440: pages 17 steps 956 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  non-200: notfound:404
+== res/cand-club-archive-tabdark.json (chromium 151.0.7922.34) rows 34 errors 0
+  w390: pages 17 steps 916 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  w1440: pages 17 steps 956 | chrome-obscured fwd 0 rev 0 | pinned-cell fwd 0 rev 0 | any-covered fwd 0 rev 0 | offscreen 8 | routes: 
+  non-200: notfound:404
+
+################ Stats Desk, scripts blocked (CSS-only state), 390
+== res/base-stats-desk-tab-nojs.json (chromium 151.0.7922.34) rows 17 errors 0
+  w390: pages 17 steps 1196 | chrome-obscured fwd 51 rev 3 | pinned-cell fwd 10 rev 17 | any-covered fwd 61 rev 20 | offscreen 14 | routes: home,player,players,clubs,club,seas
+  non-200: notfound:404
+== res/cand-stats-desk-tab-nojs.json (chromium 151.0.7922.34) rows 17 errors 0
+  w390: pages 17 steps 1196 | chrome-obscured fwd 1 rev 1 | pinned-cell fwd 10 rev 17 | any-covered fwd 13 rev 18 | offscreen 14 | routes: clubs,recordcat,grid,aflwseason
+  non-200: notfound:404
+
+################ appearance: masked first-viewport screenshots, base vs candidate (identical = same sha256 of the PNG)
+classic light: shots: base 102 cand 102 identical 99 different 3   different: home|430|light, home|1024|light, home|1440|light 
+classic dark: shots: base 34 cand 34 identical 33 different 1   different: home|1440|dark 
+footy-record light: shots: base 68 cand 68 identical 68 different 0 
+footy-record dark: shots: base 34 cand 34 identical 34 different 0 
+stats-desk light: shots: base 68 cand 68 identical 60 different 8   different: grid|360|light, grid|390|light, home|768|light, grid|768|light, aflw|768|light, home|1440|light, grid|1440|light, aflw|1440|light 
+stats-desk dark: shots: base 34 cand 34 identical 28 different 6   different: player|390|dark, grid|390|dark, home|1440|dark, search|1440|dark, grid|1440|dark, aflw|1440|dark 
+club-archive light: shots: base 68 cand 68 identical 66 different 2   different: players|360|light, aflwseason|390|light 
+club-archive dark: shots: base 34 cand 34 identical 34 different 0 
+noise control, base vs base (unmasked): shots: base 102 cand 102 identical 91 different 11   different: search|360|light, home|390|light, search|390|light, home|430|light, aflw|430|light, home|768|light, home|1024|light, search|1024|light, home|1440|light, search|1440|light, aflw|1440|light 
+
+################ anchors and skip link (target top in viewport px; base vs candidate)
+== classic
+  home w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  clubs w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  player w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  players w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  players w390 #players: base top 79.8 (y 139) cand top 79.8 (y 139)
+  club w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  season w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  season w390 #round-1: base top 79.8 (y 225) cand top 79.8 (y 225)
+  season w390 #round-2: base top 79.9 (y 427) cand top 79.9 (y 427)
+  season w390 #round-3: base top 80.1 (y 629) cand top 80.1 (y 629)
+  match w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  search w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  matchsearch w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  records w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  draft w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  recordcat w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  recordcat w390 #players: base top 80 (y 438) cand top 80 (y 438)
+  recordcat w390 #by-club: base top 80.1 (y 12301) cand top 80.1 (y 12301)
+  recordcat w390 #by-decade: base top 79.8 (y 13171) cand top 79.8 (y 13171)
+  aflw w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  hof w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  aflwseason w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  aflwseason w390 #results: base top 79.5 (y 575) cand top 79.5 (y 575)
+  grid w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  notfound w390 #main: base top 0 (y 75) cand top 75 (y 0)  <-- differs
+  home w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  player w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  players w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  players w1440 #players: base top 80.2 (y 134) cand top 80.2 (y 134)
+  clubs w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  club w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  season w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  season w1440 #round-1: base top 79.8 (y 268) cand top 79.8 (y 268)
+  season w1440 #round-2: base top 79.9 (y 470) cand top 79.9 (y 470)
+  season w1440 #round-3: base top 80.1 (y 672) cand top 80.1 (y 672)
+  match w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  search w1440 #main: base top 62 (y 33) cand top 80 (y 15)  <-- differs
+  matchsearch w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  draft w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  records w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  recordcat w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  recordcat w1440 #players: base top 80.3 (y 314) cand top 80.3 (y 314)
+  recordcat w1440 #by-club: base top 79.5 (y 13806) cand top 79.5 (y 13806)
+  recordcat w1440 #by-decade: base top 79.9 (y 14770) cand top 79.9 (y 14770)
+  hof w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  aflw w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  grid w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  notfound w1440 #main: base top 62 (y 33) cand top 80 (y 15)  <-- differs
+  aflwseason w1440 #main: base top 0 (y 95) cand top 80 (y 15)  <-- differs
+  aflwseason w1440 #results: base top 79.8 (y 677) cand top 79.8 (y 677)
+== footy-record
+  home w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  home w390 #ds-fr-vault-title: base top -0.5 (y 1108) cand top -0.5 (y 1108)
+  clubs w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  clubs w390 #ds-fr-clubs-title: base top 0.3 (y 627) cand top 0.3 (y 627)
+  players w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  club w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  club w390 #fr-premierships: base top 0.4 (y 1133) cand top 0.4 (y 1133)
+  club w390 #fr-club-records: base top -0.4 (y 1525) cand top -0.4 (y 1525)
+  club w390 #fr-record-crowds: base top -0.5 (y 2312) cand top -0.5 (y 2312)
+  season w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  season w390 #fr-matches: base top -0.1 (y 589) cand top -0.1 (y 589)
+  season w390 #fr-ladder: base top 0.4 (y 19888) cand top 0.4 (y 19888)
+  season w390 #fr-leaders: base top -0.1 (y 20869) cand top -0.1 (y 20869)
+  season w390 #ds-fr-matches-title: base top -0.1 (y 604) cand top -0.1 (y 604)
+  search w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  matchsearch w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  draft w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  draft w390 #ds-fr-decade-2020: base top 0 (y 433) cand top 0 (y 433)
+  records w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  player w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  player w390 #season-by-season: base top 0.2 (y 1022) cand top 0.2 (y 1022)
+  player w390 #career: base top 0.1 (y 1570) cand top 0.1 (y 1570)
+  player w390 #draft: base top 0.1 (y 1980) cand top 0.1 (y 1980)
+  player w390 #season-by-season-title: base top 0.2 (y 1037) cand top 0.2 (y 1037)
+  match w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  grid w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  aflw w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  aflw w390 #ds-p6-vault-title: base top -0.2 (y 1052) cand top -0.2 (y 1052)
+  recordcat w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  hof w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  aflwseason w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  notfound w390 #main: base top 0 (y 226) cand top 0 (y 226)
+  home w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  home w1440 #ds-fr-vault-title: base top 0 (y 977) cand top 0 (y 977)
+  players w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  club w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  club w1440 #fr-premierships: base top 0 (y 1078) cand top 0 (y 1078)
+  club w1440 #fr-club-records: base top 0.5 (y 1413) cand top 0.5 (y 1413)
+  club w1440 #fr-record-crowds: base top 0.2 (y 2082) cand top 0.2 (y 2082)
+  season w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  season w1440 #fr-matches: base top 0.3 (y 578) cand top 0.3 (y 578)
+  season w1440 #fr-ladder: base top 0.2 (y 15828) cand top 0.2 (y 15828)
+  season w1440 #fr-leaders: base top -0.1 (y 16733) cand top -0.1 (y 16733)
+  season w1440 #ds-fr-matches-title: base top 0.3 (y 593) cand top 0.3 (y 593)
+  clubs w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  clubs w1440 #ds-fr-clubs-title: base top 0.5 (y 600) cand top 0.5 (y 600)
+  search w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  matchsearch w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  draft w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  draft w1440 #ds-fr-decade-2020: base top 0.2 (y 520) cand top 0.2 (y 520)
+  player w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  player w1440 #season-by-season: base top 0.3 (y 869) cand top 0.3 (y 869)
+  player w1440 #career: base top 0.3 (y 1429) cand top 0.3 (y 1429)
+  player w1440 #draft: base top 0.2 (y 1851) cand top 0.2 (y 1851)
+  player w1440 #season-by-season-title: base top 0.3 (y 884) cand top 0.3 (y 884)
+  match w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  grid w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  records w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  aflw w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  aflw w1440 #ds-p6-vault-title: base top 0.2 (y 921) cand top 0.2 (y 921)
+  recordcat w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  hof w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  aflwseason w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+  notfound w1440 #main: base top -0.3 (y 268) cand top -0.3 (y 268)
+== stats-desk
+  home w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  home w390 #ds-home-vault: base top -0.1 (y 705) cand top -0.1 (y 705)
+  clubs w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  player w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  players w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  players w390 #players: base top 80.4 (y 206) cand top 80.4 (y 206)
+  search w390 #main: base top 56 (y 56) cand top 56 (y 56)
+  club w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  season w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  matchsearch w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  records w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  draft w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  grid w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  aflw w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  aflw w390 #ds-aflw-vault: base top 0.3 (y 709) cand top 0.3 (y 709)
+  match w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  recordcat w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  recordcat w390 #players: base top 80.3 (y 577) cand top 80.3 (y 577)
+  recordcat w390 #by-club: base top 79.5 (y 14950) cand top 79.5 (y 14950)
+  recordcat w390 #by-decade: base top 80 (y 15939) cand top 80 (y 15939)
+  hof w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  aflwseason w390 #main: base top 0 (y 112) cand top 0 (y 112)
+  aflwseason w390 #results: base top 80.4 (y 619) cand top 80.4 (y 619)
+  notfound w390 #main: base top 56 (y 56) cand top 56 (y 56)
+  home w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  home w1440 #ds-home-vault: base top -0.2 (y 475) cand top -0.2 (y 475)
+  players w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  players w1440 #players: base top 79.6 (y 159) cand top 79.6 (y 159)
+  club w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  season w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  search w1440 #main: base top 64 (y 0) cand top 64 (y 0)
+  player w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  matchsearch w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  draft w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  clubs w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  match w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  grid w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  records w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  aflw w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  aflw w1440 #ds-aflw-vault: base top -0.1 (y 482) cand top -0.1 (y 482)
+  recordcat w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  recordcat w1440 #players: base top 80.3 (y 346) cand top 80.3 (y 346)
+  recordcat w1440 #by-club: base top 79.6 (y 13039) cand top 79.6 (y 13039)
+  recordcat w1440 #by-decade: base top 80.1 (y 13920) cand top 80.1 (y 13920)
+  hof w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  aflwseason w1440 #main: base top 0 (y 64) cand top 0 (y 64)
+  aflwseason w1440 #results: base top 80.4 (y 569) cand top 80.4 (y 569)
+  notfound w1440 #main: base top 64 (y 0) cand top 64 (y 0)
+== club-archive
+  home w390 #main: base top -0.4 (y 161) cand top -0.4 (y 161)
+  home w390 #ca-vault-title: base top 0.2 (y 810) cand top 0.2 (y 810)
+  clubs w390 #main: base top -0.2 (y 194) cand top -0.2 (y 194)
+  clubs w390 #clubs-title: base top -0.1 (y 567) cand top -0.1 (y 567)
+  player w390 #main: base top -0.4 (y 161) cand top -0.4 (y 161)
+  player w390 #ca-career-title: base top 0.3 (y 1146) cand top 0.3 (y 1146)
+  players w390 #main: base top -0.2 (y 194) cand top -0.2 (y 194)
+  players w390 #players-title: base top 0.5 (y 463) cand top 0.5 (y 463)
+  season w390 #main: base top -0.4 (y 161) cand top -0.4 (y 161)
+  season w390 #ca-matches-title: base top 0 (y 478) cand top 0 (y 478)
+  club w390 #main: base top -0.4 (y 161) cand top -0.4 (y 161)
+  club w390 #ca-season-history-title: base top -0.4 (y 849) cand top -0.4 (y 849)
+  match w390 #main: base top -0.4 (y 161) cand top -0.4 (y 161)
+  match w390 #quarter-by-quarter-title: base top 0 (y 662) cand top 0 (y 662)
+  search w390 #main: base top -0.2 (y 194) cand top -0.2 (y 194)
+  matchsearch w390 #main: base top -0.2 (y 194) cand top -0.2 (y 194)
+  matchsearch w390 #examples-title: base top 221.2 (y 1480) cand top 221.2 (y 1480)
+  draft w390 #main: base top -0.4 (y 161) cand top -0.4 (y 161)
+  records w390 #main: base top -0.2 (y 194) cand top -0.2 (y 194)
+  records w390 #record-boards-title: base top 0.3 (y 429) cand top 0.3 (y 429)
+  recordcat w390 #main: base top -0.4 (y 161) cand top -0.4 (y 161)
+  recordcat w390 #players-title: base top 0.1 (y 1083) cand top 0.1 (y 1083)
+  hof w390 #main: base top -0.4 (y 161) cand top -0.4 (y 161)
+  hof w390 #legends-title: base top 0.3 (y 1011) cand top 0.3 (y 1011)
+  grid w390 #main: base top -0.2 (y 194) cand top -0.2 (y 194)
+  grid w390 #grid-filters-title: base top 0.3 (y 456) cand top 0.3 (y 456)
+  aflw w390 #main: base top -0.2 (y 194) cand top -0.2 (y 194)
+  aflw w390 #aflw-vault-title: base top 0.5 (y 970) cand top 0.5 (y 970)
+  aflwseason w390 #main: base top -0.4 (y 161) cand top -0.4 (y 161)
+  aflwseason w390 #ladder-title: base top -0.4 (y 445) cand top -0.4 (y 445)
+  notfound w390 #main: base top -0.4 (y 161) cand top -0.4 (y 161)
+  home w1440 #main: base top -0.3 (y 116) cand top -0.3 (y 116)
+  home w1440 #ca-vault-title: base top -0.1 (y 733) cand top -0.1 (y 733)
+  club w1440 #main: base top -0.3 (y 116) cand top -0.3 (y 116)
+  club w1440 #ca-season-history-title: base top 0.3 (y 659) cand top 0.3 (y 659)
+  players w1440 #main: base top 0.5 (y 150) cand top 0.5 (y 150)
+  players w1440 #players-title: base top 0.4 (y 446) cand top 0.4 (y 446)
+  player w1440 #main: base top -0.3 (y 116) cand top -0.3 (y 116)
+  player w1440 #ca-career-title: base top 0.5 (y 858) cand top 0.5 (y 858)
+  clubs w1440 #main: base top 0.5 (y 150) cand top 0.5 (y 150)
+  clubs w1440 #clubs-title: base top -0.4 (y 520) cand top -0.4 (y 520)
+  season w1440 #main: base top -0.3 (y 116) cand top -0.3 (y 116)
+  season w1440 #ca-matches-title: base top -0.2 (y 478) cand top -0.2 (y 478)
+  match w1440 #main: base top -0.3 (y 116) cand top -0.3 (y 116)
+  match w1440 #quarter-by-quarter-title: base top -0.2 (y 531) cand top -0.2 (y 531)
+  search w1440 #main: base top 46.5 (y 104) cand top 46.5 (y 104)
+  matchsearch w1440 #main: base top 0.5 (y 150) cand top 0.5 (y 150)
+  matchsearch w1440 #examples-title: base top 333.1 (y 879) cand top 333.1 (y 879)
+  draft w1440 #main: base top -0.3 (y 116) cand top -0.3 (y 116)
+  records w1440 #main: base top 0.5 (y 150) cand top 0.5 (y 150)
+  records w1440 #record-boards-title: base top -0.2 (y 415) cand top -0.2 (y 415)
+  recordcat w1440 #main: base top -0.3 (y 116) cand top -0.3 (y 116)
+  recordcat w1440 #players-title: base top -0.4 (y 825) cand top -0.4 (y 825)
+  hof w1440 #main: base top -0.3 (y 116) cand top -0.3 (y 116)
+  hof w1440 #legends-title: base top 0.2 (y 815) cand top 0.2 (y 815)
+  grid w1440 #main: base top 0.5 (y 150) cand top 0.5 (y 150)
+  grid w1440 #grid-filters-title: base top -0.2 (y 415) cand top -0.2 (y 415)
+  aflw w1440 #main: base top 0.5 (y 150) cand top 0.5 (y 150)
+  aflw w1440 #aflw-vault-title: base top 0.3 (y 813) cand top 0.3 (y 813)
+  aflwseason w1440 #main: base top -0.3 (y 116) cand top -0.3 (y 116)
+  aflwseason w1440 #ladder-title: base top 0 (y 423) cand top 0 (y 423)
+  notfound w1440 #main: base top 46.7 (y 69) cand top 46.7 (y 69)
+
+################ pointer, touch, reduced motion
+classic: pointer: 34 pages | wheel equal 34 | click-scroll delta equal 34 | scroll-behavior auto both 34 | max touch difference 46px (fling noise, base-vs-base up to ~55)
+footy-record: pointer: 34 pages | wheel equal 34 | click-scroll delta equal 34 | scroll-behavior auto both 34 | max touch difference 56px (fling noise, base-vs-base up to ~55)
+stats-desk: pointer: 34 pages | wheel equal 34 | click-scroll delta equal 34 | scroll-behavior auto both 34 | max touch difference 81px (fling noise, base-vs-base up to ~55)
+club-archive: pointer: 34 pages | wheel equal 34 | click-scroll delta equal 34 | scroll-behavior auto both 34 | max touch difference 12px (fling noise, base-vs-base up to ~55)
+
+################ pinned table regions (Tab through the table)
+classic: pinned/regions: 12 regions (2 with a sticky column), 334 Tab steps | horizontal scroll moves identical base vs cand in 12/12 | covered fully base 12 cand 0 | partly base 6 cand 0
+footy-record: pinned/regions: 13 regions (13 with a sticky column), 334 Tab steps | horizontal scroll moves identical base vs cand in 13/13 | covered fully base 0 cand 0 | partly base 0 cand 0
+stats-desk: pinned/regions: 9 regions (9 with a sticky column), 192 Tab steps | horizontal scroll moves identical base vs cand in 9/9 | covered fully base 0 cand 0 | partly base 0 cand 0
+club-archive: pinned/regions: 13 regions (13 with a sticky column), 301 Tab steps | horizontal scroll moves identical base vs cand in 13/13 | covered fully base 0 cand 0 | partly base 0 cand 0
+
+################ nested containers (expanded table, nav sheet)
+== res/base-classic-nested.json errors 0
+  home w390 expand false more true: nav-sheet steps 14 fullyCovered 0 partlyCovered 0 pageMoved 0
+  coaches w390 expand true more true: expanded-table steps 20 fullyCovered 0 partlyCovered 0 pageMoved 0 | nav-sheet steps 14 fullyCovered 0 partlyCovered 0 pageMoved 0
+  home w1440 expand false more false: 
+  coaches w1440 expand true more false: expanded-table steps 20 fullyCovered 0 partlyCovered 0 pageMoved 0
+== res/cand-classic-nested.json errors 0
+  home w390 expand false more true: nav-sheet steps 14 fullyCovered 0 partlyCovered 0 pageMoved 0
+  coaches w390 expand true more true: expanded-table steps 20 fullyCovered 0 partlyCovered 0 pageMoved 0 | nav-sheet steps 14 fullyCovered 0 partlyCovered 0 pageMoved 0
+  home w1440 expand false more false: 
+  coaches w1440 expand true more false: expanded-table steps 20 fullyCovered 0 partlyCovered 0 pageMoved 0
+== res/base-footy-record-nested.json errors 0
+  home w390 expand false more false: 
+  coaches w390 expand false more false: 
+  home w1440 expand false more true: nav-sheet steps 14 fullyCovered 0 partlyCovered 0 pageMoved 2
+  coaches w1440 expand false more true: nav-sheet steps 14 fullyCovered 0 partlyCovered 0 pageMoved 9
+== res/cand-footy-record-nested.json errors 0
+  home w390 expand false more false: 
+  coaches w390 expand false more false: 
+  home w1440 expand false more true: nav-sheet steps 14 fullyCovered 0 partlyCovered 0 pageMoved 2
+  coaches w1440 expand false more true: nav-sheet steps 14 fullyCovered 0 partlyCovered 0 pageMoved 9
+== res/base-stats-desk-nested.json errors 0
+  home w390 expand false more true: nav-sheet steps 13 fullyCovered 0 partlyCovered 0 pageMoved 0
+  coaches w390 expand false more true: nav-sheet steps 13 fullyCovered 0 partlyCovered 0 pageMoved 0
+  home w1440 expand false more false: 
+  coaches w1440 expand false more false: 
+== res/cand-stats-desk-nested.json errors 0
+  home w390 expand false more true: nav-sheet steps 13 fullyCovered 0 partlyCovered 0 pageMoved 0
+  coaches w390 expand false more true: nav-sheet steps 13 fullyCovered 0 partlyCovered 0 pageMoved 0
+  home w1440 expand false more false: 
+  coaches w1440 expand false more false: 
+== res/base-club-archive-nested.json errors 0
+  coaches w390 expand false more false: 
+  home w390 expand false more false: 
+  home w1440 expand false more false: 
+  coaches w1440 expand false more false: 
+== res/cand-club-archive-nested.json errors 0
+  home w390 expand false more false: 
+  coaches w390 expand false more false: 
+  home w1440 expand false more false: 
+  coaches w1440 expand false more false: 
+
+################ error boundary (fault server, DB port closed), Classic
+base-classic clubs w390 status 500 steps 24 fullyCovered 0 partlyCovered 0
+base-classic clubs w1440 status 500 steps 32 fullyCovered 0 partlyCovered 0
+cand-classic clubs w390 status 500 steps 24 fullyCovered 0 partlyCovered 0
+cand-classic clubs w1440 status 500 steps 32 fullyCovered 0 partlyCovered 0
+
+################ F-002-INFO pre-hydration (chunks blocked) .focus() failures, Club Archive base build, 390
+f002-ca-base-blocked [{"route":"/aflw/seasons/2017","tested":186,"fails":20},{"route":"/clubs/western-bulldogs","tested":360,"fails":25}]
+f002-ca-base-blocked-css [{"route":"/aflw/seasons/2017","tested":186,"fails":20},{"route":"/clubs/western-bulldogs","tested":360,"fails":25}]
+f002-ca-base-blocked-css2 [{"route":"/aflw/seasons/2017","tested":186,"fails":20},{"route":"/clubs/western-bulldogs","tested":360,"fails":25}]
