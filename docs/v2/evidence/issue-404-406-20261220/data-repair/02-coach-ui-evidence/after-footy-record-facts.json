@@ -1,0 +1,92 @@
+[
+ {
+  "tag": "after-footy-record-390-light",
+  "viewport": "390x844",
+  "theme": "light",
+  "lede": "384 people have coached a VFL/AFL match. 2 more are listed with no match recorded.",
+  "rows": {
+   "Josh Carr": {
+    "text": "Josh Carr — n/r not recorded",
+    "hasNotRecordedText": true,
+    "htmlLen": 431
+   },
+   "Josh Fraser": {
+    "text": "Josh Fraser — n/r not recorded",
+    "hasNotRecordedText": true,
+    "htmlLen": 435
+   },
+   "Jim Adamson": {
+    "text": "Jim Adamson 1940 11",
+    "hasNotRecordedText": false,
+    "htmlLen": 335
+   },
+   "Len Thomas": {
+    "text": "Len Thomas 1939–1940 25",
+    "hasNotRecordedText": false,
+    "htmlLen": 338
+   }
+  },
+  "title": "AFL & VFL Coaches | AFLDB",
+  "metaDescription": "Every coach on record in the VFL/AFL: seasons coached and games coached, including coaches who never played at senior level."
+ },
+ {
+  "tag": "after-footy-record-1440-light",
+  "viewport": "1440x900",
+  "theme": "light",
+  "lede": "384 people have coached a VFL/AFL match. 2 more are listed with no match recorded.",
+  "rows": {
+   "Josh Carr": {
+    "text": "Josh Carr — n/r not recorded",
+    "hasNotRecordedText": true,
+    "htmlLen": 431
+   },
+   "Josh Fraser": {
+    "text": "Josh Fraser — n/r not recorded",
+    "hasNotRecordedText": true,
+    "htmlLen": 435
+   },
+   "Jim Adamson": {
+    "text": "Jim Adamson 1940 11",
+    "hasNotRecordedText": false,
+    "htmlLen": 335
+   },
+   "Len Thomas": {
+    "text": "Len Thomas 1939–1940 25",
+    "hasNotRecordedText": false,
+    "htmlLen": 338
+   }
+  },
+  "title": "AFL & VFL Coaches | AFLDB",
+  "metaDescription": "Every coach on record in the VFL/AFL: seasons coached and games coached, including coaches who never played at senior level."
+ },
+ {
+  "tag": "after-footy-record-390-dark",
+  "viewport": "390x844",
+  "theme": "dark",
+  "lede": "384 people have coached a VFL/AFL match. 2 more are listed with no match recorded.",
+  "rows": {
+   "Josh Carr": {
+    "text": "Josh Carr — n/r not recorded",
+    "hasNotRecordedText": true,
+    "htmlLen": 431
+   },
+   "Josh Fraser": {
+    "text": "Josh Fraser — n/r not recorded",
+    "hasNotRecordedText": true,
+    "htmlLen": 435
+   },
+   "Jim Adamson": {
+    "text": "Jim Adamson 1940 11",
+    "hasNotRecordedText": false,
+    "htmlLen": 335
+   },
+   "Len Thomas": {
+    "text": "Len Thomas 1939–1940 25",
+    "hasNotRecordedText": false,
+    "htmlLen": 338
+   }
+  },
+  "title": "AFL & VFL Coaches | AFLDB",
+  "metaDescription": "Every coach on record in the VFL/AFL: seasons coached and games coached, including coaches who never played at senior level."
+ }
+]

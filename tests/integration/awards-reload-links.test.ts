@@ -1051,7 +1051,8 @@ describe.skipIf(!canRunHallOfFameImporter)(
           FROM hall_of_fame
          WHERE source_id = ${wikipediaId}
       `;
-      // 246 rows carry a bootstrap player_id; a link survives only where that
+      // 245 rows carry a bootstrap player_id (246 until AFLDB-ISSUE-404 unlinked hof:47, Haydn
+      // Bunton Jr; the count below is computed from the CSV, not pinned); a link survives only where that
       // id resolves through the tracked identity census (§24.5).
       const hofBootstrapIds = readFileSync(HALL_OF_FAME_CSV, 'utf8')
         .trimEnd().split(/\r?\n/).slice(1)

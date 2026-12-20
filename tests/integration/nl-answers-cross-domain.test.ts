@@ -19,8 +19,11 @@
  *    through season 2025 (Josh Carr and Josh Fraser coached only in 2026,
  *    so a database holding the 2026 coaching assignments answers 367).
  *    Jim Adamson (North Melbourne 1940, 11 games) has no per-match
- *    assignment in the accepted source. X1 is those people, and the
- *    match_coaches join is the whole difference;
+ *    assignment in the accepted source, so a source-rebuilt database
+ *    holds 365; a database carrying the AFLDB-ISSUE-404 manual
+ *    assignments (11 manual_admin_edit rows) holds 366 (see
+ *    `expectedX1`). X1 is those people, and the match_coaches join is
+ *    the whole difference;
  *  - a coached club is an ORGANIZATION lineage, never a raw
  *    match_coaches.club_id -- real coaches diverge on it (Pagan 3 raw ids
  *    / 2 organizations, Wallace 3/2, Laidley 2/1);
@@ -227,7 +230,14 @@ async function expectedX1(): Promise<number> {
       JOIN matches m ON m.id = mc.match_id
      WHERE c.player_id IS NOT NULL AND c.link_status_value = 'unique'
   `;
-  expect(Number(row.through2025)).toBe(M_F.x1Through2025);
+  // AFLDB-ISSUE-404: Jim Adamson (North Melbourne 1940) is the one linked coach whose assignments are not in the accepted
+  // source. A database carrying the ISSUE-404 repair holds exactly his 11 manual_admin_edit rows (a through-2025 coach, so
+  // +1); one without it holds none. Anything else is a partial repair and must fail, never be absorbed.
+  const adamsonRows = await scalar(sql<{ n: string }[]>`
+    SELECT count(*) AS n FROM match_coaches mc JOIN coaches c ON c.id = mc.coach_id
+     WHERE c.afltables_coach_path = 'coaches/Jim_Adamson.html'`);
+  expect([0, 11], 'Jim Adamson holds all 11 repair rows or none').toContain(adamsonRows);
+  expect(Number(row.through2025)).toBe(M_F.x1Through2025 + (adamsonRows === 11 ? 1 : 0));
   return Number(row.through2025) + Number(row.laterOnly);
 }
 

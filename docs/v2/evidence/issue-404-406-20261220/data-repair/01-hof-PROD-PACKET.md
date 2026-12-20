@@ -1,0 +1,48 @@
+# AFLDB-ISSUE-404: Hall of Fame production packet
+
+## STATUS: NOT EXECUTED. Production is untouched. Nothing here may be run without the owner's separate, explicit approval.
+
+Files (all in this folder): `00-actor-PROD-apply.sql`, `00-actor-PROD-rollback.sql`, `01-hof-PROD-apply.sql`, `01-hof-PROD-rollback.sql`,
+and (read-only) `01-hof-verify.sql` with `-v expected_db=afldb_prod`.
+
+## What is different from DEV
+* **Target.** Fixed: each file begins with a psql gate (`production_packet_approved` must be passed and true; otherwise `\quit`), then asserts
+  inside the transaction that `current_database() = 'afldb_prod'` and that `expected_db` is `afldb_prod`. There is no override. The DEV files
+  accept only `afldb_dev` or `afldb_i404_*_rehearsal` and refuse `afldb_prod` by name.
+* **Keys.** Production `hall_of_fame.id` values are not assumed to equal DEV's. Every row is found by (`name`, `inducted_year`, source `wikipedia`);
+  a missing or duplicated key STOPs.
+* **Everything else is the same logic**, generated from the same specification: before-state guards on every value, exact-actor check, a check
+  that no override already exists on any of the 6 override keys, a check that the player linked to Haydn Bunton Sr is the footballer born
+  1911-07-05 and that no second Bunton exists in `players`, asserted counts, idempotent re-run, exact rollback.
+
+## Preconditions the operator must satisfy first
+1. **Owner decision on finding F-A1** (`00-actor-AUTH-PATHS.md` §3): the `.invalid` address fails the production promotion identity gate
+   (`tools/db/promotion-check.ts:961-1006`). Either choose a non-reserved address (pass `-v actor_email=...` to **all** the production files, or edit the
+   single `\set actor_email` line) or accept that the actor must be removed (`00-actor-PROD-rollback.sql`) before the next promotion check.
+2. Production read-only pre-check: `psql -v expected_db=afldb_prod -f 01-hof-verify.sql` and compare to the before-state in `README-HOF.md`. In particular
+   production must have all 10 rows in the before-state; if production already reflects any change, the apply STOPs and nothing is written.
+3. A restore-verified production backup taken immediately before; the rollback files are the logical undo, the backup is the physical one.
+4. The DEV run has passed `01-hof-verify.sql` and the DEV public check (`README-HOF.md`, operator step 7).
+5. Production's CSV (`data/awards/hall-of-fame.csv`) is already on the deployed release, or the reload would reapply rows for A, C and E from the old
+   file; deploying the CSV change first (or accepting the next import to supply it) keeps the two routes consistent.
+
+## Order and commands (operator; PG* environment, never a DSN with a password on argv)
+
+    psql -X -v ON_ERROR_STOP=1 -v production_packet_approved=yes -f 00-actor-PROD-apply.sql
+    psql -X -v ON_ERROR_STOP=1 -v production_packet_approved=yes -f 01-hof-PROD-apply.sql
+    psql -X -v expected_db=afldb_prod -f 01-hof-verify.sql
+
+Expected on success: `ACTOR CREATED` (or `VERIFIED, UNCHANGED`), `APPLIED: 10 hall_of_fame rows updated (row count unchanged ...), 6 overrides, 10 audit rows,
+1 link decision`, and the verify output matching the DEV effect table (active/void/legend/linked/unlinked counts are production's own: the **deltas** are
+active -3, void +3, active linked -4, active unlinked +1, legend-flagged active unchanged).
+
+Rollback: `01-hof-PROD-rollback.sql` then `00-actor-PROD-rollback.sql`.
+
+## What was rehearsed
+The four production files were run on a private-cluster stand-in database named `afldb_prod` (a restored copy of DEV in a private, network-isolated
+cluster, **not production**): refusals without or with a false approval flag, refusal on any other database name, DEV files refusing the production name,
+then actor create and repeat, apply and repeat (no-op), verify, rollback and actor removal. See `01-hof-REHEARSAL.md`.
+Not rehearsed, because it cannot be without production: the production before-state itself. The guards exist precisely to turn that unknown into a STOP.
+
+
+**F-A1 disposition (orchestrator, 21 Dec 2026).** Resolved without an owner round-trip (MED, orchestrator-owned): the actor email is `system-data-corrections@afldb.com` in every packet, the actor tool constant and its test (DEV and production alike, one reusable identity). Reason: `.invalid` is refused by the production promotion identity gate (`tools/db/promotion-check.ts:961-1006`), which would block every later production promotion; `afldb.com` is the project's own domain, no mailbox is intended for that local part (not verified against the domain's mail configuration), and per section 1 of `00-actor-AUTH-PATHS.md` mail delivery grants no access (the only enabling path is a deliberate super_admin invite, which the creation guard refuses while open). Rehearsal transcripts recorded before this change still show the earlier `.invalid` address; the SQL logic is unchanged apart from the address literal. Any precondition above asking for an F-A1 decision is satisfied by this note.

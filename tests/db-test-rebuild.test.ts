@@ -2039,6 +2039,14 @@ import {
   runEnsureRecoveryActor,
 } from '../tools/migration/ensure_issue237_recovery_actor';
 import {
+  CORRECTIONS_ACTOR_EMAIL,
+  CORRECTIONS_ACTOR_ROLE,
+  isAllowedCorrectionsTarget,
+  parseCorrectionsActorArgs,
+  resolveCorrectionsActorDsn,
+  runEnsureCorrectionsActor,
+} from '../tools/migration/ensure_issue404_data_corrections_actor';
+import {
   AflApiReplayAbort, readAflApiForwardIdentities, replayAflApiAdjudications, replayAflApiImporterRows, resolveAflApiPlayerIdentity,
 } from '../tools/migration/replay_afl_api_adjudications';
 import {
@@ -13572,6 +13580,183 @@ describe('AFLDB-ISSUE-237 recovery attribution actor — ensure_issue237_recover
   it('is invoked through its own package script', () => {
     const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { scripts: Record<string, string> };
     expect(pkg.scripts['db:issue237:ensure-recovery-actor']).toBe('tsx tools/migration/ensure_issue237_recovery_actor.ts');
+  });
+});
+
+/*
+ * AFLDB-ISSUE-404 (owner decision 21 Dec 2026, Option 1) — the DEV/rehearsal sibling of the
+ * ISSUE-237 actor tool: the disabled, attribution-only "AFLDB automated data corrections" actor.
+ * DB-free, same in-memory auth_users approach as above. The SQL twin (00-actor-apply.sql) and the
+ * production packet are exercised on a disposable rehearsal database, recorded in 01-hof-REHEARSAL.md.
+ */
+describe('AFLDB-ISSUE-404 data-corrections attribution actor — ensure_issue404_data_corrections_actor.ts (DB-free)', () => {
+  const EMAIL = CORRECTIONS_ACTOR_EMAIL;
+  const SECRET = 'S3cretOwnerPw';
+  const dsnFor = (db: string) => `postgres://afldb_owner:${SECRET}@127.0.0.1:55432/${db}`;
+  type Stored = {
+    id: number; email: string; role: string; password_hash: string | null; totp_secret: string | null;
+    totp_last_step: number | null; must_change_password: boolean; password_changed_at: string | null;
+    can_manage_admins: boolean; disabled_at: string | null;
+  };
+  const actor = (id: number, over: Partial<Stored> = {}): Stored => ({
+    id, email: EMAIL, role: 'super_admin', password_hash: null, totp_secret: null, totp_last_step: null,
+    must_change_password: false, password_changed_at: null, can_manage_admins: false,
+    disabled_at: '2026-12-21T00:00:00Z', ...over,
+  });
+
+  function fakeDb(init: {
+    database?: string; users?: Stored[]; sessions?: Record<number, number>; openInvites?: number;
+  } = {}) {
+    const state = { users: (init.users ?? []).map((u) => ({ ...u })), nextId: 900 };
+    const statements: Array<{ text: string; params: unknown[] }> = [];
+    const tx = ((strings: TemplateStringsArray, ...params: unknown[]) => {
+      const text = strings.reduce((acc, s, i) => `${acc}${i ? `$${i}` : ''}${s}`, '').replace(/\s+/g, ' ').trim();
+      statements.push({ text, params });
+      if (text.startsWith('SELECT current_database()')) {
+        return Promise.resolve([{ database: init.database ?? 'afldb_dev', canInsert: true }]);
+      }
+      if (text.includes('FROM admin_invites')) return Promise.resolve([{ openInvites: init.openInvites ?? 0 }]);
+      if (text.includes('FROM auth_users u WHERE lower(u.email) = $1')) {
+        return Promise.resolve(state.users.filter((u) => u.email.toLowerCase() === params[0]).map((u) => ({
+          id: u.id, email: u.email, role: u.role, disabled: u.disabled_at !== null,
+          hasPassword: u.password_hash !== null, hasTotp: u.totp_secret !== null,
+          hasTotpLastStep: u.totp_last_step !== null, mustChangePassword: u.must_change_password,
+          hasPasswordChangedAt: u.password_changed_at !== null, canManageAdmins: u.can_manage_admins,
+          sessions: init.sessions?.[u.id] ?? 0,
+        })));
+      }
+      if (text.startsWith('INSERT INTO auth_users')) {
+        const [email, role] = params as [string, string];
+        const id = state.nextId++;
+        state.users.push(actor(id, { email, role, disabled_at: 'now()' }));
+        return Promise.resolve([{ id }]);
+      }
+      return Promise.reject(new Error(`unexpected statement: ${text}`));
+    }) as unknown as TransactionSql;
+    const connect = () => ({
+      begin: async <T>(fn: (t: TransactionSql) => Promise<T>): Promise<T> => {
+        const snapshot = state.users.map((u) => ({ ...u }));
+        try { return await fn(tx); } catch (error) { state.users = snapshot; throw error; }
+      },
+      end: async () => {},
+    });
+    return { state, statements, connect };
+  }
+  const ENV = { AFLDB_OWNER_DATABASE_URL: dsnFor('afldb_dev') };
+  const run = (db: ReturnType<typeof fakeDb>, argv: string[] = ['--target', 'afldb_dev'],
+    env: Record<string, string | undefined> = ENV) => runEnsureCorrectionsActor({ argv, env, connect: db.connect });
+
+  it('pins the fixed identity: super_admin, the agreed address, and the tool is not the afldb_test one', () => {
+    expect(CORRECTIONS_ACTOR_EMAIL).toBe('system-data-corrections@afldb.com');
+    expect(CORRECTIONS_ACTOR_ROLE).toBe('super_admin');
+    expect(parseCorrectionsActorArgs(['--target', 'afldb_dev'])).toEqual({ target: 'afldb_dev', email: EMAIL, role: 'super_admin' });
+  });
+
+  it('allows only afldb_dev or an afldb_i404_*_rehearsal database; production and afldb_test are refused before any connection', async () => {
+    for (const ok of ['afldb_dev', 'afldb_i404_hof_rehearsal', 'afldb_i404_hofrb_rehearsal']) {
+      expect(isAllowedCorrectionsTarget(ok), ok).toBe(true);
+    }
+    for (const name of ['afldb_prod', 'afldb', 'afldb_test', 'afldb_dev2', 'afldb_i404_rehearsal', 'afldb_i404_x_rehearsal_extra', 'postgres', '']) {
+      expect(isAllowedCorrectionsTarget(name), name).toBe(false);
+      if (!name) continue;
+      const db = fakeDb();
+      await expect(run(db, ['--target', name], { AFLDB_OWNER_DATABASE_URL: dsnFor(name) })).rejects.toThrow(/the only targets are/);
+      expect(db.statements, name).toEqual([]);
+    }
+    // a DSN that names a different database than --target is refused, as is a missing or malformed DSN
+    await expect(run(fakeDb(), ['--target', 'afldb_dev'], { AFLDB_OWNER_DATABASE_URL: dsnFor('afldb_i404_hof_rehearsal') }))
+      .rejects.toThrow(/names 'afldb_i404_hof_rehearsal' but --target is 'afldb_dev'/);
+    expect(() => resolveCorrectionsActorDsn({}, 'afldb_dev')).toThrow(/AFLDB_OWNER_DATABASE_URL is not set/);
+    expect(() => resolveCorrectionsActorDsn({ AFLDB_OWNER_DATABASE_URL: 'not a url' }, 'afldb_dev')).toThrow(/not a valid connection URL/);
+    // the DSN variable is the only source: a test or import variable is never a fallback
+    await expect(run(fakeDb(), ['--target', 'afldb_dev'], { AFLDB_TEST_DATABASE_URL: dsnFor('afldb_dev') }))
+      .rejects.toThrow(/AFLDB_OWNER_DATABASE_URL is not set/);
+  });
+
+  it('refuses a session that lands on another database (current_database()), before reading any row', async () => {
+    const moved = fakeDb({ database: 'afldb_prod' });
+    await expect(run(moved)).rejects.toThrow(/live current_database\(\) is 'afldb_prod'/);
+    expect(moved.statements).toHaveLength(1);
+    const elsewhere = fakeDb({ database: 'afldb_i404_hof_rehearsal' });
+    await expect(run(elsewhere)).rejects.toThrow(/live current_database\(\) is 'afldb_i404_hof_rehearsal' but --target is 'afldb_dev'/);
+    expect(elsewhere.state.users).toEqual([]);
+  });
+
+  it('refuses malformed arguments: --target required, no role or other flag, bad email', () => {
+    expect(() => parseCorrectionsActorArgs([])).toThrow(/--target is required/);
+    expect(() => parseCorrectionsActorArgs(['--target'])).toThrow(/--target needs a value/);
+    expect(() => parseCorrectionsActorArgs(['--target', 'afldb_dev', '--target', 'afldb_dev'])).toThrow(/more than once/);
+    expect(() => parseCorrectionsActorArgs(['--target', 'afldb_dev', '--role', 'admin'])).toThrow(/Unknown argument/);
+    expect(() => parseCorrectionsActorArgs(['--target', 'afldb_dev', '--email', 'no-at-sign'])).toThrow(/not a valid email address/);
+    expect(parseCorrectionsActorArgs(['--target', 'afldb_dev', '--email', ' Other@Example.TEST ']).email).toBe('other@example.test');
+  });
+
+  it('creates one disabled, credential-free super_admin through the shared ISSUE-235 INSERT, then reports "verified, unchanged" on a second run', async () => {
+    const db = fakeDb();
+    const first = await run(db);
+    expect(first).toContain('action          : CREATED');
+    expect(first).toContain('purpose         : AFLDB automated data corrections (attribution only; cannot sign in)');
+    expect(db.state.users).toEqual([actor(900, { disabled_at: 'now()' })]);
+    expect(db.statements.filter((s) => s.text.startsWith('INSERT'))).toEqual([{
+      text: 'INSERT INTO auth_users (email, role, password_hash, totp_secret, disabled_at) VALUES ($1, $2, NULL, NULL, now()) RETURNING id',
+      params: [EMAIL, 'super_admin'],
+    }]);
+    expect(db.statements.map((s) => s.text).join('\n')).not.toMatch(/\bUPDATE\b|\bDELETE\b|auth_sessions\s*\(/i);
+    const writesBefore = db.statements.filter((s) => s.text.startsWith('INSERT')).length;
+    const second = await run(db);
+    expect(second).toContain('action          : verified, unchanged');
+    expect(second).toContain('admin_user_id   : 900');
+    expect(second).toContain('writes          : 0');
+    expect(db.statements.filter((s) => s.text.startsWith('INSERT'))).toHaveLength(writesBefore); // no second INSERT
+    expect(db.state.users).toHaveLength(1);
+  });
+
+  it('never repurposes an existing row: every deviation STOPs and leaves the row exactly as it was', async () => {
+    const deviations: Array<[string, Partial<Stored>, Record<number, number> | undefined]> = [
+      ['enabled', { disabled_at: null }, undefined],
+      ['wrong role', { role: 'admin' }, undefined],
+      ['password', { password_hash: 'x' }, undefined],
+      ['totp', { totp_secret: 'x' }, undefined],
+      ['totp counter', { totp_last_step: 7 }, undefined],
+      ['temporary password flag', { must_change_password: true }, undefined],
+      ['password changed', { password_changed_at: '2026-12-01T00:00:00Z' }, undefined],
+      ['delegated admin power', { can_manage_admins: true }, undefined],
+      ['session', {}, { 41: 1 }],
+    ];
+    for (const [label, over, sessions] of deviations) {
+      const row = actor(41, over);
+      const db = fakeDb({ users: [row], sessions });
+      await expect(run(db), label).rejects.toThrow(/NOT modified; nothing was written/);
+      expect(db.state.users, label).toEqual([row]);
+      expect(db.statements.some((s) => s.text.startsWith('INSERT')), label).toBe(false);
+    }
+    const invite = fakeDb({ openInvites: 1 });
+    await expect(run(invite)).rejects.toThrow(/open admin invite/);
+    expect(invite.state.users).toEqual([]);
+    const dup = fakeDb({ users: [actor(41), actor(42, { email: EMAIL.toUpperCase() })] });
+    await expect(run(dup)).rejects.toThrow(/2 auth_users rows match/);
+  });
+
+  it('never prints the DSN or its password and is wired to its own package script; the afldb_test tool is untouched', async () => {
+    const leaks = (text: string) => text.includes(SECRET) || text.includes('postgres://');
+    expect(leaks(await run(fakeDb()))).toBe(false);
+    for (const f of [
+      () => run(fakeDb(), ['--target', 'afldb_dev'], { AFLDB_OWNER_DATABASE_URL: dsnFor('afldb_prod') }),
+      () => run(fakeDb({ users: [actor(41, { disabled_at: null })] })),
+      () => run(fakeDb({ database: 'afldb_prod' })),
+    ]) {
+      const error = await f().then(() => null, (e: Error) => e);
+      expect(leaks(error!.message), error!.message).toBe(false);
+    }
+    const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { scripts: Record<string, string> };
+    expect(pkg.scripts['db:issue404:ensure-corrections-actor']).toBe('tsx tools/migration/ensure_issue404_data_corrections_actor.ts');
+    const source = readFileSync(join(root, 'tools', 'migration', 'ensure_issue404_data_corrections_actor.ts'), 'utf8');
+    expect(source).toContain("import { insertAttributionOnlyActor } from './rebuild_afl_api_adjudications';");
+    expect(source).not.toMatch(/INSERT INTO|UPDATE auth_users/);
+    expect(source).toContain('console.error(`    REFUSED: ${redact((error as Error).message)}`);');
+    // the ISSUE-237 tool stays hard-wired to afldb_test (the 404 tool is a sibling, not a loosening)
+    const t237 = readFileSync(join(root, 'tools', 'migration', 'ensure_issue237_recovery_actor.ts'), 'utf8');
+    expect(t237).toContain("export const RECOVERY_ACTOR_TARGET_DATABASE = 'afldb_test';");
   });
 });
 

@@ -1027,9 +1027,15 @@ export function compileAxis(axis: GridAxisState): SqlFragment {
     // AFLDB-ISSUE-152 Phase F. "Played AND coached" -- the person, not
     // their players. The match_coaches join is the semantic, not an
     // optimisation: coaches.player_id alone is an identity claim and
-    // returns 368 people, 3 of whom never coached a match. The
-    // 'unique' link rule is premiership_coach's own, reused verbatim so
-    // one identity contract covers the whole Coaching group.
+    // returns 368 people. On the DEV snapshot of 20 Dec 2026, 3 of them
+    // had no recorded coached match: Josh Carr and Josh Fraser (their
+    // 2026 assignments exist on production only) and Jim Adamson (North
+    // Melbourne 1940, 11 games). The ISSUE-404 repair records Adamson's
+    // 11 as manual_admin_edit assignments (2 left on DEV; production
+    // holds the 2026 assignments, so only Adamson there until the
+    // production packet is applied). The 'unique' link rule is
+    // premiership_coach's own, reused verbatim so one identity contract
+    // covers the whole Coaching group.
     case 'has_coached':
       return sql`p.id IN (SELECT c.player_id FROM coaches c
                             JOIN match_coaches mc ON mc.coach_id = c.id

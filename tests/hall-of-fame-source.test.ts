@@ -142,8 +142,10 @@ describe('canonical Hall of Fame source (AFLDB-ISSUE-112 phase 2)', () => {
       ok: true,
       row_count: 343,
       legend_count: 34,
-      linked_count: 246,
-      unlinked_count: 97,
+      // AFLDB-ISSUE-404: hof:47 (Haydn Bunton Jr) was linked to his father's bootstrap id and is now
+      // unlinked (246 -> 245 linked, 97 -> 98 unlinked). A contract update, not a weakened pin.
+      linked_count: 245,
+      unlinked_count: 98,
       null_inducted_year_count: 45,
       inducted_year_min: 1996,
       inducted_year_max: 2026,
@@ -174,6 +176,55 @@ describe('canonical Hall of Fame source (AFLDB-ISSUE-112 phase 2)', () => {
       'hof:299,Alf Brown,,media,false,,"print, Victoria",,,,,'
         + 'unmatched,no player with this name,wikipedia',
     );
+  });
+
+  // AFLDB-ISSUE-404 (A). Haydn Bunton Jr (coach, born 1937, no VFL/AFL career) carried his father's
+  // bootstrap player_id, so the public entry resolved to the Sr. player page. The importer never
+  // matches a name (PlayerResolver), so the only way the link can come back is this manifest.
+  it('keeps Haydn Bunton Jr unlinked and never shares a bootstrap player_id across different people', () => {
+    const csv = canonicalLines.join('\n');
+    expect(csv).toContain(
+      'hof:47,Haydn Bunton Jr,1996,coach,false,,'
+        + 'Norwood | Launceston | Swan Districts | Subiaco | South Adelaide | Sturt,,,,,unmatched,,wikipedia',
+    );
+
+    const normalise = (name: string) => name
+      .replace(/'[^']*'\s*/g, '').replace(/[.']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const namesById = new Map<string, Set<string>>();
+    for (const line of canonicalLines.slice(1)) {
+      const cells = parseCsvLine(line);
+      const id = cells[COL.playerId];
+      if (id === '') continue;
+      const names = namesById.get(id) ?? new Set<string>();
+      names.add(normalise(cells[COL.name]));
+      namesById.set(id, names);
+    }
+    // Only spelling variants of one person (the inductee row and its Legend row) may share an id.
+    const mixed = [...namesById].filter(([, names]) => names.size > 1);
+    expect(mixed).toEqual([]);
+  });
+
+  // AFLDB-ISSUE-404 (C, E). Deterministic defects of the legacy extract, pinned so they cannot return.
+  it('keeps club, career and note separators intact and Peter Hudson\'s 1977 Hawthorn stint', () => {
+    const csv = canonicalLines.join('\n');
+    expect(csv).toContain('East Brunswick Scorpions (VWFL) | St Albans Spurs (VWFL)');
+    expect(csv).toContain(
+      'hof:287,Erin Phillips,2025,player,false,,Adelaide (AFLW) | Port Adelaide (AFLW),South Australia,'
+        + '"2017-2022 (S6), 2022 (S7)-2023",,,unmatched,"no player with this name · 46 (50), 20 (3)",wikipedia',
+    );
+    // Club-ordered ranges (Hawthorn, New Norfolk, Glenorchy); 1977 is a separate Hawthorn period
+    // and the gap 1975-1976 / 1978 stays visible.
+    expect(csv).toContain(
+      'hof:87,Peter Hudson,1996,player,true,1999,Hawthorn | New Norfolk | Glenorchy,Victoria,'
+        + '"1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981",,1822,unique,,wikipedia',
+    );
+    // The lost-separator defect: a closing parenthesis followed directly by a capital or a digit.
+    for (const line of canonicalLines.slice(1)) {
+      const cells = parseCsvLine(line);
+      for (const column of [COL.club, COL.playingCareer, COL.note]) {
+        expect(cells[column], `${cells[COL.sourceKey]} column ${column}`).not.toMatch(/\) +[A-Z0-9]/);
+      }
+    }
   });
 
   it('every row is source-granularity wikipedia provenance, not a page citation', () => {

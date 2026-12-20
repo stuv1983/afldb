@@ -45,7 +45,7 @@ hof:43,Graham Arthur,1996,player,false,,Hawthorn,Victoria,1955-1968,,2468,unique
 hof:44,Graham Moss,1996,player,false,,Essendon | Claremont,Victoria,"1973-1976, 1969-1972, 1977-1985",,2007,unique,,wikipedia
 hof:45,Harry Collier,1996,player,false,,Collingwood,Victoria,1926-1940,,1612,unique,253 (299),wikipedia
 hof:46,Harry Vallence,1996,player,false,,Carlton,Victoria,1926-1938,,2239,unique,,wikipedia
-hof:47,Haydn Bunton Jr,1996,coach,false,,Norwood | Launceston | Swan Districts | Subiaco | South Adelaide | Sturt,,,,1466,unique,,wikipedia
+hof:47,Haydn Bunton Jr,1996,coach,false,,Norwood | Launceston | Swan Districts | Subiaco | South Adelaide | Sturt,,,,,unmatched,,wikipedia
 hof:48,Haydn Bunton Sr,1996,player,false,,Fitzroy | Subiaco | Port Adelaide,Victoria,"1931-1937, 1942, 1938-1941, 1945",,1466,unique,"119 (207), 72 (190), 17 (30)",wikipedia
 hof:49,Henry Young,1996,player,false,,Geelong,Victoria,1893-1910,,4414,unique,,wikipedia
 hof:50,Horrie Clover,1996,player,false,,Carlton,Victoria,1920-1931,,2694,unique,147 (396),wikipedia
@@ -85,7 +85,7 @@ hof:83,Norm Smith,1996,player,true,2007,Melbourne | Fitzroy | South Melbourne,Vi
 hof:84,Percy Beames,1996,player,false,,Melbourne,Victoria,1931-1944,,1516,unique,213 (323),wikipedia
 hof:85,Percy Bentley,1996,player,false,,Richmond,Victoria,1925-1940,,,unmatched,no player with this name · 263 (275),wikipedia
 hof:86,Peter Burns,1996,player,false,,Ballarat Imperial | South Melbourne | Geelong,Victoria,"1885, 1885-1891, 1892-1902",,4384,unique,"2 (5), 126 (100), 177 (34)",wikipedia
-hof:87,Peter Hudson,1996,player,true,1999,Hawthorn | New Norfolk | Glenorchy,Victoria,"1967-1974, 1963-1966, 1975-1976, 1978-1979, 1981",,1822,unique,,wikipedia
+hof:87,Peter Hudson,1996,player,true,1999,Hawthorn | New Norfolk | Glenorchy,Victoria,"1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981",,1822,unique,,wikipedia
 hof:88,Peter Knights,1996,player,false,,Hawthorn,Victoria,1969-1985,,1882,unique,,wikipedia
 hof:89,Phonse Kyne,1996,player,false,,Collingwood,Victoria,"1934-1944, 1946-1950",,3182,unique,,wikipedia
 hof:90,Reg Hickey,1996,player,false,,Geelong,Victoria,1926-1940,,1468,unique,,wikipedia
@@ -261,7 +261,7 @@ hof:259,Jonathan Brown,2020,player,false,,Brisbane Lions,Queensland,2000-2014,,1
 hof:260,Lenny Hayes,2020,player,false,,St Kilda,Victoria,1999-2014,,966,unique,,wikipedia
 hof:261,Simon Black,2020,player,false,,East Fremantle | Brisbane Lions,Western Australia,"1997, 1998-2013",,1083,unique,"2 (0), 322 (171)",wikipedia
 hof:262,Chris Judd,2021,player,false,,West Coast | Carlton,Western Australia,"2002-2007, 2008-2015",,1122,unique,,wikipedia
-hof:263,Debbie Lee,2021,player,false,,East Brunswick Scorpions (VWFL) St Albans Spurs (VWFL),Victoria,1991-2014,,,unmatched,no player with this name · 302,wikipedia
+hof:263,Debbie Lee,2021,player,false,,East Brunswick Scorpions (VWFL) | St Albans Spurs (VWFL),Victoria,1991-2014,,,unmatched,no player with this name · 302,wikipedia
 hof:264,Nathan Burke,2021,player,false,,St Kilda,Victoria,1987-2003,,919,unique,323 (123),wikipedia
 hof:265,Robert Wiley,2021,player,false,,Perth | Richmond | West Coast,Western Australia,"1974-78, 1984-88, 1979-1983, 1987",,2280,unique,"179 (415), 95 (127), 18 (24)",wikipedia
 hof:266,Bill Dempsey,2022,player,false,,West Perth,Western Australia,1960-1976,,,unmatched,no player with this name · 343 (89),wikipedia
@@ -285,7 +285,7 @@ hof:283,Michael Graham,2024,player,false,,Sturt | St Mary's,South Australia,1971
 hof:284,Ralph Robertson,2024,player,false,,St Kilda | East Sydney | North Shore,Victoria,"1899-1900, 1903-1909, 1909-1914",,4647,unique,14 (1),wikipedia
 hof:285,Ray Schofield,2024,player,false,,West Perth,Western Australia,1946-1958,,,unmatched,no player with this name · 259 (169),wikipedia
 hof:286,Daisy Pearce,2025,player,false,,Melbourne (AFLW),Victoria,2017-2022 (season 7),,,unmatched,no player with this name · 55 (25),wikipedia
-hof:287,Erin Phillips,2025,player,false,,Adelaide (AFLW) Port Adelaide (AFLW),South Australia,2017-2022 (S6) 2022 (S7)-2023,,,unmatched,no player with this name · 46 (50) 20 (3),wikipedia
+hof:287,Erin Phillips,2025,player,false,,Adelaide (AFLW) | Port Adelaide (AFLW),South Australia,"2017-2022 (S6), 2022 (S7)-2023",,,unmatched,"no player with this name · 46 (50), 20 (3)",wikipedia
 hof:288,Garry Lyon,2025,player,false,,Melbourne,Victoria,1986-1999,,695,unique,226 (426),wikipedia
 hof:289,George Owens,2025,player,false,,East Perth,Western Australia,1917-1932,,,unmatched,no player with this name · 195 (226),wikipedia
 hof:290,John Leedham,2025,player,false,,North Launceston | Campbell Town | North Hobart,Tasmania,"1946-1950, 1953, 1951-1952, 1954-1959",,,unmatched,no player with this name,wikipedia
