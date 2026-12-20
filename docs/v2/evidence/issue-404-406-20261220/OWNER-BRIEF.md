@@ -476,3 +476,7 @@ Begin now.
   writes.Proceed with all remaining previously authorised work."
   (Option 1 as put to the owner: one dedicated attribution-only `auth_users` account on DEV, no password, no TOTP, disabled at
   creation, ISSUE-235/237 pattern; admin 21 untouched; the production packet carries the same guarded creation, not executed.)
+- **21 Dec 2026, Peter Hudson career (decision E, hall_of_fame id 87 / hof:87), relayed by the main session, verbatim:**
+  "approved, keep Hudson's other career ranges unchanged". Effect: the only change is adding 1977 to the Hawthorn stint as a
+  separate period; the New Norfolk and Glenorchy ranges and their order stay as stored (expected
+  '1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981'); no other Hall of Fame career string is re-sorted.
