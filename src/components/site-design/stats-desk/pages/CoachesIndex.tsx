@@ -12,6 +12,7 @@ import {
   type SdColumn,
 } from '@/components/site-design/stats-desk/pages/sd-p3-parts';
 import type { CoachIndexRow } from '@/db/queries/coaches';
+import { coachIndexSummary } from '@/lib/coach-index';
 import { coachProfilePath, formatNumber, formatSpan } from '@/lib/format';
 import { coachSlug } from '@/lib/slugs';
 
@@ -34,7 +35,7 @@ export function StatsDeskCoachesIndex({ coaches }: CoachesIndexDesignProps) {
       <header className="ds-page-head">
         <div className="ds-page-title">
           <h1>Coaches</h1>
-          <p className="ds-subline">{formatNumber(coaches.length)} people have coached a VFL/AFL match.</p>
+          <p className="ds-subline">{coachIndexSummary(coaches)}</p>
           <p className="ds-links">
             See also: <Link href="/records/coaches">Games and win-percentage leaderboards →</Link>
           </p>

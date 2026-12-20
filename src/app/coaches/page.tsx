@@ -6,6 +6,7 @@ import { ExpandableTableFrame } from '@/components/ExpandableTableFrame';
 import { CoachesIndexDesign } from '@/components/site-design/pages/CoachesIndexDesign';
 import { SortableTable } from '@/components/SortableTable';
 import { listCoaches } from '@/db/queries/coaches';
+import { coachIndexSummary } from '@/lib/coach-index';
 import { coachProfilePath, formatNumber, formatSpan } from '@/lib/format';
 import { pageMetadata } from '@/lib/seo';
 import { getEffectiveSiteDesign } from '@/lib/site-design';
@@ -16,7 +17,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = pageMetadata({
   title: 'AFL & VFL Coaches',
   description:
-    'Every coach on record for a VFL/AFL match: seasons coached, clubs and games, '
+    'Every coach on record in the VFL/AFL: seasons coached and games coached, '
     + 'including coaches who never played at senior level.',
   path: '/coaches',
 });
@@ -34,7 +35,7 @@ export default async function CoachesPage() {
       <div className="page-header">
         <h1>Coaches</h1>
         <p className="subtitle">
-          {formatNumber(coaches.length)} people have coached a VFL/AFL match.
+          {coachIndexSummary(coaches)}
         </p>
         <p className="section-note">
           See also: <Link href="/records/coaches">Games and win-percentage leaderboards →</Link>
@@ -70,7 +71,8 @@ export default async function CoachesPage() {
                         <Link href={href}>{c.displayName}</Link>
                       </td>
                       <td className="num nowrap">{formatSpan(c.firstSeason, c.lastSeason)}</td>
-                      <td className="num">{formatNumber(c.games)}</td>
+                      {/* A coach with no assignment row has games null: "not recorded", never 0 (AFLDB-ISSUE-404, owner decision 20 Dec 2026). */}
+                      <td className="num">{c.games === null ? 'not recorded' : formatNumber(c.games)}</td>
                     </tr>
                   ),
                 };

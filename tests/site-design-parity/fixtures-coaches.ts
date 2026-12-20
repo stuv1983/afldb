@@ -20,14 +20,17 @@ const index = (id: number, displayName: string, over: Partial<CoachIndexRow> = {
 /** Raw order is not alphabetical; Classic sorts by name ascending (`defaultSort="name"`). */
 const INDEX: CoachIndexRow[] = [
   index(3, 'Zeta Coach', { games: 300 }), index(1, 'Alpha Coach', { games: 50 }),
-  index(2, 'Zero Games', { firstSeason: null, lastSeason: null, games: 0 }),
+  index(2, 'No Recorded Matches', { firstSeason: null, lastSeason: null, games: null }),
+  // listCoaches never yields 0 any more (AFLDB-ISSUE-404); this row keeps the harness's null-versus-zero rule honest: a
+  // present 0 still prints 0 and only null prints the not-recorded mark.
+  index(4, 'Zero Recorded', { games: 0 }),
 ];
 export const COACHES_INDEX_FULL: Fixture = {
-  route: 'coaches-index', key: 'full', note: 'a coach with no recorded seasons and zero games, sorted by name ascending',
+  route: 'coaches-index', key: 'full', note: 'a coach with no recorded seasons and no recorded games (games null: not recorded, never 0; AFLDB-ISSUE-404) beside a present 0, sorted by name ascending',
   apply: () => set({ coachList: INDEX }), props: () => ({}),
   expected: expectedFrom([{ table: 'coaches', rows: INDEX.map((c) => ({ id: String(c.id), values: c })), cols: ['games'] }]),
   countsOnly: true,
-  brownlowText: {}, headings: ['Coaches'], anchors: ['coaches'], expectedOrder: { coaches: ['1', '2', '3'] },
+  brownlowText: {}, headings: ['Coaches'], anchors: ['coaches'], expectedOrder: { coaches: ['1', '2', '4', '3'] },
 };
 
 const stint = (clubId: number, slug: string, name: string, over: Partial<CoachingClubStint> = {}): CoachingClubStint => ({

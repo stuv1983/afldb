@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { CoachesIndexDesignProps } from '@/components/site-design/pages/types';
 import type { DsColumn } from '@/components/site-design/primitives/table-model';
 import type { CoachIndexRow } from '@/db/queries/coaches';
+import { coachIndexSummary } from '@/lib/coach-index';
 import { coachProfilePath, formatNumber, formatSpan } from '@/lib/format';
 import { coachSlug } from '@/lib/slugs';
 
@@ -34,7 +35,7 @@ export function FootyRecordCoachesIndex({ coaches }: CoachesIndexDesignProps) {
       <header className="ds-fr-masthead ds-fr-masthead-compact">
         <p className="ds-fr-kicker">The coaching box</p>
         <h1>Coaches</h1>
-        <p className="ds-fr-lede">{formatNumber(coaches.length)} people have coached a VFL/AFL match.</p>
+        <p className="ds-fr-lede">{coachIndexSummary(coaches)}</p>
         <p className="ds-fr-links">
           See also: <Link href="/records/coaches">Games and win-percentage leaderboards →</Link>
         </p>
