@@ -1,0 +1,29 @@
+Pager usage is off.
+ id |               email               |    role     |          disabled_at          |          created_at           
+----+-----------------------------------+-------------+-------------------------------+-------------------------------
+ 40 | system-data-corrections@afldb.com | super_admin | 2026-12-21 07:24:12.067184+11 | 2026-12-21 07:24:12.067184+11
+(1 row)
+
+  entity_type  | field_group | count | min | max |                 string_agg                  
+---------------+-------------+-------+-----+-----+---------------------------------------------
+ coaches       | identity    |     4 | 268 | 271 | 268,269,270,271
+ hall_of_fame  | correction  |     3 | 251 | 253 | 251,252,253
+ hall_of_fame  | lifecycle   |     3 | 254 | 256 | 254,255,256
+ match_coaches | assignment  |    11 | 257 | 267 | 257,258,259,260,261,262,263,264,265,266,267
+ players       | name        |     4 | 272 | 275 | 272,273,274,275
+(5 rows)
+
+  table_name  |      field_group       | count | min | max |            string_agg            
+--------------+------------------------+-------+-----+-----+----------------------------------
+ coaches      | identity               |     4 |  32 |  35 | 32,33,34,35
+ hall_of_fame | hall_of_fame_corrected |     7 |  11 |  17 | 11,12,13,14,15,16,17
+ hall_of_fame | hall_of_fame_voided    |     3 |  18 |  20 | 18,19,20
+ matches      | coach_assignment       |    11 |  21 |  31 | 21,22,23,24,25,26,27,28,29,30,31
+ players      | name                   |     4 |  36 |  39 | 36,37,38,39
+(5 rows)
+
+ id | target_table | target_id |       action       
+----+--------------+-----------+--------------------
+ 54 | hall_of_fame |        47 | confirmed_unlinked
+(1 row)
+

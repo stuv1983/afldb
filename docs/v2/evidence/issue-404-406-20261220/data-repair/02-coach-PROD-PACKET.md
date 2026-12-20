@@ -26,10 +26,10 @@ Files (this folder): `02-coach-PROD-apply.sql`, `02-coach-PROD-rollback.sql`; th
 ## Preconditions the operator must satisfy first
 1. **Actor address (F-A1, resolved 21 Dec 2026):** the actor is `system-data-corrections@afldb.com` (not `.invalid`, which the production promotion identity gate refuses); run `00-actor-PROD-apply.sql` first. **Hard precondition (S6-04):** the production release that contains the ISSUE-404 `data/awards/hall-of-fame.csv` change is deployed BEFORE this packet runs, so no Hall of Fame reload from an older CSV can revert rows 47/87/263/287 afterwards.
 2. `00-actor-PROD-apply.sql` has been applied (it is the only creator of the actor; this packet never creates one and STOPs if it is absent).
-3. Production read-only pre-check: `psql -X -v expected_db=afldb_prod -f 02-coach-verify.sql`. Expect the 11 sides to show no coach; "coaches without a match row" to include Adamson (plus Carr and Fraser); the four people at their source spellings. If production already reflects any change, the apply STOPs.
+3. Production read-only pre-check: `psql -X -v expected_db=afldb_prod -f 02-coach-verify.sql`. Expect the 11 sides to show no coach; "coaches without a match row" to include Adamson (Carr and Fraser are NOT in it on production: the 21 Dec read-only check found their 2026 assignments there, 23 and 16, `env/H-CARR-FRASER.md`; the DEV-only expectation of three was corrected here on 21 Dec 2026); the four people at their source spellings. If production already reflects any change, the apply STOPs.
 4. A restore-verified production backup taken immediately before; the rollback is the logical undo, the backup the physical one.
 5. The DEV run passed `02-coach-verify.sql` and the DEV public check (`README-COACH.md`, operator step 5).
-6. Release order: the presentation change (`games` NULL for a coach with no match, the summary sentence) is code and ships with the release; the data packet does not depend on it. After the data packet, Adamson has 11 games; Carr and Fraser keep none and show "not recorded".
+6. Release order: the presentation change (`games` NULL for a coach with no match, the summary sentence) is code and ships with the release; the data packet does not depend on it. After the data packet, Adamson has 11 games; Carr (23) and Fraser (16) are unchanged on production (this packet never touches them; on DEV they still show "not recorded" until the ISSUE-333 O1 catch-up, ISSUE-409).
 
 ## Order and commands (operator; PG* environment, never a DSN with a password on argv; run as `afldb_owner`)
 

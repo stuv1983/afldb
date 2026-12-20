@@ -1,5 +1,7 @@
 # ISSUE-404 / ISSUE-406 S6 consolidated validation (W-VAL), 21 Dec 2026
 
+(Archived 21 Dec 2026: the PNG images and `.tgz` raw results of this run are not in the repository; they are in `D:\afldb-retained\issue404-406-20261221\ui-evidence-part1-20261221.tgz`, listed with per-file SHA-256 in `ui-evidence-part1-files.sha256`, see `../README.md` section 5. The extracted text and JSON stay here.)
+
 Candidate: origin branch `claude/issue-404-406` at `fbddd075` (base `e042beca`), cloned fresh on the DEV host (`git rev-parse HEAD` = `fbddd07561a4158efa83ea60b70a9612a2735ab7`, `npm ci`, Node 22.23.2).
 Everything ran in one workspace, `/mnt/ssd/afldb-i404-val-20261220T1855/`, **removed at the end** (nothing of mine left running; ports 3890-3899 and 55441 verified closed).
 

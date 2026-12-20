@@ -1,0 +1,12 @@
+[
+ {"path": "/coaches", "want": ["2 more are listed with no match recorded"], "notWant": ["3 more are listed with no match recorded"]},
+ {"path": "/players/paddy-obrien-10180", "want": ["Paddy O'Brien"]},
+ {"path": "/players/peter-odonohue-10597", "want": ["Peter O'Donohue"]},
+ {"path": "/players/john-oneill-7673", "want": ["John O'Neill"]},
+ {"path": "/players/gary-odonnell-4738", "want": ["Gary O'Donnell"]},
+ {"path": "/players/graham-farmer-5335", "want": ["inducted 1996. <strong>Legend</strong> (1996)"]},
+ {"path": "/players/haydn-bunton-5744", "want": ["inducted 1996. <strong>Legend</strong> (1996)"]},
+ {"path": "/players/john-kennedy-7600", "want": ["inducted 1996. <strong>Legend</strong> (2020)"]},
+ {"path": "/hall-of-fame", "want": ["1967-1974, 1977, 1963-1966"]},
+ {"path": "/coaches/jim-adamson-315", "want": ["Jim Adamson"]}
+]

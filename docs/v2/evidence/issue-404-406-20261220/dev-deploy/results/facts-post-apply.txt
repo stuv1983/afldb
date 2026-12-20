@@ -1,0 +1,78 @@
+Pager usage is off.
+ current_database | current_user |              now              
+------------------+--------------+-------------------------------
+ afldb_dev        | afldb_owner  | 2026-12-21 07:25:02.818057+11
+(1 row)
+
+ total | active | void | active_legends | active_linked | active_unlinked 
+-------+--------+------+----------------+---------------+-----------------
+   343 |    340 |    3 |             34 |           241 |              99
+(1 row)
+
+ match_coaches | data_overrides | data_edits | plr | auth_users 
+---------------+----------------+------------+-----+------------
+         32045 |            147 |         37 |  54 |          6
+(1 row)
+
+ id  | display_name | games | first_yr | last_yr 
+-----+--------------+-------+----------+---------
+ 236 | Len Thomas   |    25 |     1939 |    1940
+ 243 | Josh Carr    |     0 |          |        
+ 293 | Josh Fraser  |     0 |          |        
+ 315 | Jim Adamson  |    11 |     1940 |    1940
+(4 rows)
+
+ id  |  display_name   
+-----+-----------------
+ 270 | Peter O'Donohue
+ 350 | Paddy O'Brien
+ 363 | John O'Neill
+ 368 | Gary O'Donnell
+(4 rows)
+
+  id   |  display_name   |      slug      
+-------+-----------------+----------------
+  4738 | Gary O'Donnell  | gary-odonnell
+  7673 | John O'Neill    | john-oneill
+ 10180 | Paddy O'Brien   | paddy-obrien
+ 10597 | Peter O'Donohue | peter-odonohue
+(4 rows)
+
+ id |    role     | disabled | no_pw | no_totp | sessions 
+----+-------------+----------+-------+---------+----------
+ 40 | super_admin | t        | t     | t       |        0
+(1 row)
+
+ coaches_without_match_row 
+---------------------------
+                         2
+(1 row)
+
+ id  | player_id |         name          | inducted_year | status | is_legend | legend_year | link_status_value 
+-----+-----------+-----------------------+---------------+--------+-----------+-------------+-------------------
+  42 |      5335 | Graham 'Polly' Farmer |          1996 | active | t         |        1996 | resolved
+  47 |           | Haydn Bunton Jr       |          1996 | active | f         |             | unmatched
+  48 |      5744 | Haydn Bunton Sr       |          1996 | active | t         |        1996 | unique
+  64 |      7600 | John Kennedy Sr       |          1996 | active | t         |        2020 | resolved
+  87 |     10545 | Peter Hudson          |          1996 | active | t         |        1999 | unique
+ 263 |           | Debbie Lee            |          2021 | active | f         |             | unmatched
+ 287 |           | Erin Phillips         |          2025 | active | f         |             | unmatched
+ 313 |      5335 | Graham Farmer         |               | void   | t         |        1996 | unique
+ 317 |      5744 | Haydn Bunton Sr.      |               | void   | t         |        1996 | unique
+ 327 |      7600 | John Kennedy Sr.      |               | void   | t         |        2020 | resolved
+(10 rows)
+
+ id  |                      club_name_raw                       |                     playing_career                     
+-----+----------------------------------------------------------+--------------------------------------------------------
+  87 | Hawthorn | New Norfolk | Glenorchy                       | 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981
+ 263 | East Brunswick Scorpions (VWFL) | St Albans Spurs (VWFL) | 1991-2014
+ 287 | Adelaide (AFLW) | Port Adelaide (AFLW)                   | 2017-2022 (S6), 2022 (S7)-2023
+(3 rows)
+
+ player_id |     slug      
+-----------+---------------
+      5335 | graham-farmer
+      5744 | haydn-bunton
+      7600 | john-kennedy
+(3 rows)
+

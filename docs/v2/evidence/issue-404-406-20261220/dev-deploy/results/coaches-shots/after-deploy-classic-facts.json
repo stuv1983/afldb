@@ -1,0 +1,96 @@
+{
+ "at": "2026-12-20T21:22:53.760Z",
+ "browser": "151.0.7922.34",
+ "frames": [
+  {
+   "w": 1440,
+   "scheme": "light",
+   "status": 200,
+   "worker": "2",
+   "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+   "cache": "HIT",
+   "design": "",
+   "theme": "light",
+   "sentence": "384 people have coached a VFL/AFL match. 2 more are listed with no match recorded.",
+   "adamson": [
+    "Jim Adamson",
+    "1940",
+    "11"
+   ],
+   "carr": [
+    "Josh Carr",
+    "—",
+    "not recorded"
+   ],
+   "fraser": [
+    "Josh Fraser",
+    "—",
+    "not recorded"
+   ],
+   "png": {
+    "after-deploy-classic-1440-light-top.png": "7850ab21a57175795038dffb04c57b917fcd2fab018085ce861b4d29687c92d6",
+    "after-deploy-classic-1440-light-carr-row.png": "ca563ef387ae4a488e0b27481eea9ea1eb157fec4450cc20063085877d208a45"
+   }
+  },
+  {
+   "w": 390,
+   "scheme": "light",
+   "status": 200,
+   "worker": "4",
+   "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+   "cache": "HIT",
+   "design": "",
+   "theme": "light",
+   "sentence": "384 people have coached a VFL/AFL match. 2 more are listed with no match recorded.",
+   "adamson": [
+    "Jim Adamson",
+    "1940",
+    "11"
+   ],
+   "carr": [
+    "Josh Carr",
+    "—",
+    "not recorded"
+   ],
+   "fraser": [
+    "Josh Fraser",
+    "—",
+    "not recorded"
+   ],
+   "png": {
+    "after-deploy-classic-390-light-top.png": "0cdb41bf275f2a736b978b4e3273b22b0ffe53623cf7b2619546eb3ccce7fbe5",
+    "after-deploy-classic-390-light-carr-row.png": "b79192328561b07932a856209e36429798b13adb15fbb656c9f44870a8ccd5f1"
+   }
+  },
+  {
+   "w": 390,
+   "scheme": "dark",
+   "status": 200,
+   "worker": "2",
+   "build": "Q8qYIkKA_0Wq6fSlsaJt6",
+   "cache": "HIT",
+   "design": "",
+   "theme": "dark",
+   "sentence": "384 people have coached a VFL/AFL match. 2 more are listed with no match recorded.",
+   "adamson": [
+    "Jim Adamson",
+    "1940",
+    "11"
+   ],
+   "carr": [
+    "Josh Carr",
+    "—",
+    "not recorded"
+   ],
+   "fraser": [
+    "Josh Fraser",
+    "—",
+    "not recorded"
+   ],
+   "png": {
+    "after-deploy-classic-390-dark-top.png": "f5eef3075d94f0158d31ba94a01e6327f60316fc252da4ba136abe3b98d707cc",
+    "after-deploy-classic-390-dark-carr-row.png": "334a38f56bcd4312f48bd658e38aa344741468d240c4561d6b6f2ee1d92855a8"
+   }
+  }
+ ]
+}

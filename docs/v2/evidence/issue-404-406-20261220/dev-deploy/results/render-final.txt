@@ -1,0 +1,41 @@
+PASS hof status 200 :: 200
+PASS hof Bunton Jr row present :: [{"text":"1996 Haydn Bunton Jr Coach Norwood | Launceston | Swan Districts | Subiaco | Sou","hrefs":[]}]
+PASS hof Bunton Jr row NOT linked to /players/haydn-bunton* :: [[]]
+PASS hof Farmer: appears once in Legends table with 1996 :: ["Graham 'Polly' Farmer 1996 East Perth | Geelong | West Perth 1953-1961, 1962-1967, 1968-1971"]
+PASS hof Farmer: appears once in All inductees with 1996 :: ["1996 Graham 'Polly' Farmer · Legend Player East Perth | Geelong | West Perth 1953-1961, 1962-1967, 1"]
+PASS hof Bunton Sr: appears once in Legends table with 1996 :: ["Haydn Bunton Sr 1996 Fitzroy | Subiaco | Port Adelaide 1931-1937, 1942, 1938-1941, 1945"]
+PASS hof Bunton Sr: appears once in All inductees with 1996 :: ["1996 Haydn Bunton Sr · Legend Player Fitzroy | Subiaco | Port Adelaide 1931-1937, 1942, 1938-1941, 1"]
+PASS hof Kennedy Sr: appears once in Legends table with 2020 :: ["John Kennedy Sr 2020 Hawthorn | North Melbourne —"]
+PASS hof Kennedy Sr: appears once in All inductees with 1996 :: ["1996 John Kennedy Sr · Legend Coach Hawthorn | North Melbourne —"]
+PASS hof Hudson career includes 1977 :: Peter Hudson 1999 Hawthorn | New Norfolk | Glenorchy 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981 || 1996 Peter Hudson · Legend Player Hawthorn | New Norfolk | Glenorchy 1967-1974, 1977, 1963-1966, 1975-1976, 1
+PASS hof Lee club separator :: 2021 Debbie Lee Player East Brunswick Scorpions (VWFL) | St Albans Spurs (VWFL) 1991-2014
+PASS hof Phillips clubs/career separators, S6/S7 kept :: 2025 Erin Phillips Player Adelaide (AFLW) | Port Adelaide (AFLW) 2017-2022 (S6), 2022 (S7)-2023
+PASS hof summary: 340 inductees, 34 Legends :: 340 inductees, of whom 34 are Legends
+PASS hof void duplicates not listed (Graham Farmer / Haydn Bunton Sr. / John Kennedy Sr. undated rows) :: 0,0,0
+PASS coaches status 200 :: 200
+PASS coaches Adamson row shows 11 games :: {"cells":[{"t":"Jim Adamson","aria":""},{"t":"1940","aria":""},{"t":"11","aria":""}],"href":"/coaches/jim-adamson-315"}
+PASS coaches Josh Carr games cell prints "not recorded" :: {"cells":[{"t":"Josh Carr","aria":""},{"t":"—","aria":""},{"t":"not recorded","aria":""}],"href":"/coaches/josh-carr-243"}
+PASS coaches Josh Fraser games cell prints "not recorded" :: {"cells":[{"t":"Josh Fraser","aria":""},{"t":"—","aria":""},{"t":"not recorded","aria":""}],"href":"/coaches/josh-fraser-293"}
+PASS coaches summary sentence names the unrecorded :: 384 people have coached a VFL/AFL match. 2 more are listed with no match recorded.
+PASS coach page jim-adamson-315 200 + 11 games + 1940 :: 200 
+PASS coach page paddy-o-brien-350: 200, h1 "Paddy O'Brien" :: 200 h1=Paddy O'Brien playerLinks=/players/paddy-obrien-10180
+PASS player page paddy-obrien-10180: 200 h1 "Paddy O'Brien" + coach link :: 200 h1=Paddy O'Brien coachLinks=/coaches/paddy-o-brien-350
+PASS coach page peter-o-donohue-270: 200, h1 "Peter O'Donohue" :: 200 h1=Peter O'Donohue playerLinks=/players/peter-odonohue-10597
+PASS player page peter-odonohue-10597: 200 h1 "Peter O'Donohue" + coach link :: 200 h1=Peter O'Donohue coachLinks=/coaches/peter-o-donohue-270
+PASS coach page gary-o-donnell-368: 200, h1 "Gary O'Donnell" :: 200 h1=Gary O'Donnell playerLinks=/players/gary-odonnell-4738
+PASS player page gary-odonnell-4738: 200 h1 "Gary O'Donnell" + coach link :: 200 h1=Gary O'Donnell coachLinks=/coaches/gary-o-donnell-368
+PASS coach page john-o-neill-363: 200, h1 "John O'Neill" :: 200 h1=John O'Neill playerLinks=/players/john-oneill-7673
+PASS player page john-oneill-7673: 200 h1 "John O'Neill" + coach link :: 200 h1=John O'Neill coachLinks=/coaches/john-o-neill-363
+PASS old slug /coaches/paddy-obrien-350 redirects :: 308 -> /coaches/paddy-o-brien-350
+PASS old slug /coaches/john-oneil-363 redirects :: 308 -> /coaches/john-o-neill-363
+PASS old slug /coaches/gary-odonnell-368 redirects :: 308 -> /coaches/gary-o-donnell-368
+PASS old slug /coaches/peter-odonohue-270 redirects :: 308 -> /coaches/peter-o-donohue-270
+PASS autocomplete q=o'brien: finds Paddy O'Brien :: 200 {"results":[{"type":"player","id":12425,"slug":"tim-obrien","title":"Tim OBrien","subtitle":"Hawthorn, Western Bulldogs · 2014–2023 · 115 games","rank":325.1363
+PASS autocomplete q=obrien: finds Paddy O'Brien :: 200 {"results":[{"type":"player","id":12425,"slug":"tim-obrien","title":"Tim OBrien","subtitle":"Hawthorn, Western Bulldogs · 2014–2023 · 115 games","rank":325.1363
+PASS autocomplete q=gary o'donnell: finds Gary O.?Donnell :: 200 {"results":[{"type":"player","id":4738,"slug":"gary-odonnell","title":"Gary O'Donnell","subtitle":"Essendon · 1987–1998 · 243 games","rank":1124.3,"matchedName"
+PASS autocomplete q=gary odonnell: finds Gary O.?Donnell :: 200 {"results":[{"type":"player","id":4738,"slug":"gary-odonnell","title":"Gary O'Donnell","subtitle":"Essendon · 1987–1998 · 243 games","rank":1124.3,"matchedName"
+PASS autocomplete q=peter o'donohue: finds Peter O.?Donohue :: 200 {"results":[{"type":"player","id":10597,"slug":"peter-odonohue","title":"Peter O'Donohue","subtitle":"Hawthorn · 1942–1952 · 109 games","rank":1110.9,"matchedNa
+PASS autocomplete q=peter odonohue: finds Peter O.?Donohue :: 200 {"results":[{"type":"player","id":10597,"slug":"peter-odonohue","title":"Peter O'Donohue","subtitle":"Hawthorn · 1942–1952 · 109 games","rank":1110.9,"matchedNa
+PASS autocomplete q=john o'neill: finds John O.?Neill :: 200 {"results":[{"type":"player","id":7673,"slug":"john-oneill","title":"John O'Neill","subtitle":"Geelong · 1954–1962 · 136 games","rank":1113.6,"matchedName":"Joh
+PASS autocomplete q=john oneill: finds John O.?Neill :: 200 {"results":[{"type":"player","id":7673,"slug":"john-oneill","title":"John O'Neill","subtitle":"Geelong · 1954–1962 · 136 games","rank":1113.6,"matchedName":"Joh
+RESULT final: 40 pass, 0 fail

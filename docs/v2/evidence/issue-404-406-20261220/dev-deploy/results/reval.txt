@@ -1,0 +1,44 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+Error: Transform failed with 2 errors:
+/mnt/ssd/afldb-i404-dev-20261220T2009Z/kit/reval.ts:9:12: ERROR: Top-level await is currently not supported with the "cjs" output format
+/mnt/ssd/afldb-i404-dev-20261220T2009Z/kit/reval.ts:23:16: ERROR: Top-level await is currently not supported with the "cjs" output format
+    at failureErrorWithLog (/mnt/ssd/afldb-i404-dev-20261220T2009Z/co/node_modules/tsx/node_modules/esbuild/lib/main.js:1752:15)
+    at /mnt/ssd/afldb-i404-dev-20261220T2009Z/co/node_modules/tsx/node_modules/esbuild/lib/main.js:1019:50
+    at responseCallbacks.<computed> (/mnt/ssd/afldb-i404-dev-20261220T2009Z/co/node_modules/tsx/node_modules/esbuild/lib/main.js:886:9)
+    at handleIncomingPacket (/mnt/ssd/afldb-i404-dev-20261220T2009Z/co/node_modules/tsx/node_modules/esbuild/lib/main.js:941:12)
+    at Socket.readFromStdout (/mnt/ssd/afldb-i404-dev-20261220T2009Z/co/node_modules/tsx/node_modules/esbuild/lib/main.js:864:7)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+  name: 'TransformError'
+}
+
+Node.js v22.23.2
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+Error: Transform failed with 2 errors:
+/mnt/ssd/afldb-i404-dev-20261220T2009Z/kit/reval.ts:9:12: ERROR: Top-level await is currently not supported with the "cjs" output format
+/mnt/ssd/afldb-i404-dev-20261220T2009Z/kit/reval.ts:23:16: ERROR: Top-level await is currently not supported with the "cjs" output format
+    at failureErrorWithLog (/mnt/ssd/afldb-i404-dev-20261220T2009Z/co/node_modules/tsx/node_modules/esbuild/lib/main.js:1752:15)
+    at /mnt/ssd/afldb-i404-dev-20261220T2009Z/co/node_modules/tsx/node_modules/esbuild/lib/main.js:1019:50
+    at responseCallbacks.<computed> (/mnt/ssd/afldb-i404-dev-20261220T2009Z/co/node_modules/tsx/node_modules/esbuild/lib/main.js:886:9)
+    at handleIncomingPacket (/mnt/ssd/afldb-i404-dev-20261220T2009Z/co/node_modules/tsx/node_modules/esbuild/lib/main.js:941:12)
+    at Socket.readFromStdout (/mnt/ssd/afldb-i404-dev-20261220T2009Z/co/node_modules/tsx/node_modules/esbuild/lib/main.js:864:7)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+  name: 'TransformError'
+}
+
+Node.js v22.23.2
+REVALIDATED season 1940 + 6 player path(s): workers reached 4,1,3,2 of 4 in 4 request(s)
+REVALIDATED season 1940 + 1 player path(s): workers reached 4,1,3,2 of 4 in 4 request(s)
