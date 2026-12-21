@@ -1,0 +1,24 @@
+sim cluster: 127.0.0.1|55494|/mnt/ssd/afldb-i350-20261221/sim/pg-sim/data
+2026-12-21T00:03:33Z P1 second apply of the accepted stage (expect refusal)
+== apply I350 (I350-20261221T000226Z): wrapper gates (nothing is written by them) 2026-12-21T00:03:33Z
+STOP: I350 is already accepted; no further plan, approval or apply for it
+P1 exit=21
+2026-12-21T00:03:33Z P2 capture after acceptance (expect refusal; no backup taken)
+== preflight I350: order gate 2026-12-21T00:03:33Z
+STOP: I350 is already accepted; no further plan, approval or apply for it
+P2 exit=21 backups before=1 after=1
+2026-12-21T00:03:33Z P3 plan after acceptance (expect refusal)
+STOP: I350 is already accepted; no further plan, approval or apply for it
+P3 exit=21
+2026-12-21T00:03:33Z P4 state after (expect the planned result present)
+STATE PLANNED RESULT PRESENT (the season is open as contracted)
+[tool log /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z/logs/state-6.log exit 0]
+P4 exit=0
+seasons n=131 max=2027
+season2027 2027/AFL/in_progress/Season in progress at time of import.
+clubs last_season2027=18 current=18
+orgs last_season2027=18
+identity2027 resolved=18
+import_batches n=127 i350=1
+ledger=118 last=118_fixtures_unconfirmed_participants.sql
+identity db=afldb_simprod oid=16390 sysid=7721540714686325096

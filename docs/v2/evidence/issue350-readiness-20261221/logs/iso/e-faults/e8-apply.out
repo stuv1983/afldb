@@ -1,0 +1,4 @@
+isolated-pg: afldb_v2_i350_e8_test verified (cluster afldb_v2_isolated, 127.0.0.1:61721); running bash
+scripts/i350-iso.sh: line 19: 28621 Killed                  ( cd "$SRC" && node --import tsx tools/v2/isolated-pg.ts "$@" )
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.

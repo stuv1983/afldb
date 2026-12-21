@@ -1,0 +1,52 @@
+identity|afldb_v2_i350_tpl_test|160016|118|118_fixtures_unconfirmed_participants.sql
+seasons|130|1897|2026|2024:complete,2025:complete,2026:complete
+clubs_current|18|18|0|24
+orgs|21|18|0
+identity_2027_resolved|0|21
+lists|18|18
+fixtures_2027|home_and_away|1|24|207
+fixtures_2027|wildcard_final|||2
+fixtures_2027|elimination_final|||2
+fixtures_2027|qualifying_final|||2
+fixtures_2027|semi_final|||2
+fixtures_2027|preliminary_final|||2
+fixtures_2027|grand_final|||1
+fixtures_2027_dates|2027-03-17|2027-07-04|218
+matches_2027|0
+staging_afl_api_match_2027|0
+import_batches|126|133
+last_settle_batch|133|settle-afl-api.ts|completed|2026-12-19 18:01:47.845743+00|AFLDB-ISSUE-228 settle; snapshot=afl-api-2027-2026-12-19-180146; season=2027; mode=apply; auto-apply
+last_settle_batch|132|settle-afl-api.ts|completed|2026-12-18 18:10:17.77835+00|AFLDB-ISSUE-228 settle; snapshot=afl-api-2027-2026-12-18-181016; season=2027; mode=apply; auto-apply
+last_settle_batch|131|settle-afl-api.ts|completed|2026-12-17 18:11:03.43395+00|AFLDB-ISSUE-228 settle; snapshot=afl-api-2027-2026-12-17-181101; season=2027; mode=apply; auto-apply
+draft_picks|6853
+sources_manual_admin_edit|1
+--- G0 instrument on the template (expect exit 10 NOT_OPEN)
+check-template rc=10
+  verdict NOT_OPEN exit 10 seasonRow change clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2026 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c problems []
+--- historical digest (template)
+seasons_le_2026|130|3474235afba2ba3f070685f9c6f42c72
+clubs_normalised|24|7e2356de680ad4702e7e85374b754e08
+club_organizations_normalised|21|843d70c96935bfd368edf82a0931aab5
+identity_history_le_2026|2730|336d099c7db71d790502016a65ace6fe
+auth_users|4|3be926aff47f6b812a2a7048ae8f8f86
+brownlow_season_votes|16303|81af9fbb121a9cbd7cc6e6e19cef078d
+club_seasons|1640|1043758f0a14fcd79f221251332a93e6
+coaches|386|66cda777f2af5986e3e00326728c73e7
+data_edits|206|be1f9663c16ac98ee58933e0b7fe9ea1
+data_overrides|165|a7eca8fc524f4fe7745aa4f87360f276
+draft_persons|5088|2078999217f666eca9e9bc0863f84796
+draft_picks|6853|a5173cb19c82f21b858033b764d102a5
+external_identities|19350|1dd7dc2940fa7425ff4add71be509d46
+fixtures|218|8b76ede8676d6d61587ff11ebd1171bb
+match_coaches|32470|441b435a2135e6bda7d6c5ffbc02a55a
+match_period_scores|136448|72f39dfd26ed7f80a3b07edc370955e1
+matches|17056|7792bab80b208c4a812d3c20a3363e11
+player_career_stats|13363|c47c642e223fd01ff79b994fe96f4b65
+player_club_season_stats|59094|1f3bf8a6fa09d572b42ced5652381ce6
+player_clubs|16842|a356c4eae45163dba6928d3e4b71dd40
+player_match_stats|695499|a4d0416efcff65d375bc715445c54eae
+player_season_stats|58845|421cd7f4eff88a88050b3fe939047401
+players|13365|485807646cc9890db75c14550052fbd3
+season_list_members|0|d41d8cd98f00b204e9800998ecf8427e
+site_settings|17|eade1407627c803f026b3f5fa858937b
+venues|52|65ecf29dc1b95ff12f2ac9748ec8a1fc

@@ -1,0 +1,74 @@
+sim cluster: 127.0.0.1|55494|/mnt/ssd/afldb-i350-20261221/sim/pg-sim/data
+seasons n=130 max=2026
+season2027 absent
+clubs last_season2027=0 current=18
+orgs last_season2027=0
+identity2027 resolved=0
+import_batches n=126 i350=0
+ledger=118 last=118_fixtures_unconfirmed_participants.sql
+identity db=afldb_simprod oid=16390 sysid=7721540714686325096
+== apply I350 (I350-20261221T000226Z): wrapper gates (nothing is written by them) 2026-12-21T00:03:22Z
+MANIFEST VERIFY PASS stage I350 revision 7d92042fd11010eaa20966e2f49ae7a93e286568 plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8 class SIMULATION
+CAPTURE CHECK PASS stage I350 class SIMULATION profile sim dump afldb_prod-20261221T000226Z.dump bytes 29911705 sha256 e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b captured 2026-12-21T00:02:26.881588Z ledger 118
+APPROVAL CHECK PASS for I350 plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8
+no conflicting writer, migration or dump process
+app: active MainPID=4010875
+apply launched detached (a dropped session does not stop it); waiting up to 1800 s for the recorded outcome
+== apply I350 (I350-20261221T000226Z): tool apply (single attempt) 2026-12-21T00:03:24Z
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+[tool log /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z/logs/apply-1.log exit 0]
+== apply I350 (I350-20261221T000226Z): read-only post-run state probe 2026-12-21T00:03:25Z
+tool exit 0; state probe exit 0
+== apply I350 (I350-20261221T000226Z): outcome 2026-12-21T00:03:26Z
+WRAPPER OUTCOME COMMITTED_VERIFIED (exit 0) stage I350
+COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+post-run state probe: PLANNED RESULT PRESENT
+Next: run `accept` (read-only state + verification); only then prepare the next stage with its OWN fresh backup.
+The wrapper never retries an apply, never claims rollback after a commit and never restores a backup.
+apply exit=0
+RECORDED OUTCOME:
+{
+  "stage": "I350",
+  "classification": "COMMITTED_VERIFIED",
+  "exitCode": 0,
+  "committed": true,
+  "notes": [],
+  "toolLogSha256": "6725520be78f519c5269d649e8fc9fb3f573436167a4e483e819b562fed085e9",
+  "at": "2026-12-21T00:03:26.326Z"
+}
+
+== apply I350 (I350-20261221T000226Z): tool apply (single attempt) 2026-12-21T00:03:24Z
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+[tool log /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z/logs/apply-1.log exit 0]
+== apply I350 (I350-20261221T000226Z): read-only post-run state probe 2026-12-21T00:03:25Z
+tool exit 0; state probe exit 0
+== apply I350 (I350-20261221T000226Z): outcome 2026-12-21T00:03:26Z
+WRAPPER OUTCOME COMMITTED_VERIFIED (exit 0) stage I350
+COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+post-run state probe: PLANNED RESULT PRESENT
+Next: run `accept` (read-only state + verification); only then prepare the next stage with its OWN fresh backup.
+The wrapper never retries an apply, never claims rollback after a commit and never restores a backup.
+report exit=0
+STATE PLANNED RESULT PRESENT (the season is open as contracted)
+[tool log /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z/logs/state-4.log exit 0]
+state exit=0
+MANIFEST VERIFY PASS stage I350 revision 7d92042fd11010eaa20966e2f49ae7a93e286568 plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8 class SIMULATION
+STATE PLANNED RESULT PRESENT (the season is open as contracted)
+[tool log /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z/logs/state-5.log exit 0]
+Read-only verification: state OPEN; 0 problems; audit batch present: true
+[tool log /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z/logs/verify-1.log exit 0]
+ACCEPTANCE RECORDED for I350 plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8
+ACCEPTED stage=I350 run=I350-20261221T000226Z
+ANALYZE is not run by this wrapper (no privilege grant is authorised); the stage tools and autovacuum own statistics.
+== DONE accept 2026-12-21T00:03:33Z
+accept exit=0
+seasons n=131 max=2027
+season2027 2027/AFL/in_progress/Season in progress at time of import.
+clubs last_season2027=18 current=18
+orgs last_season2027=18
+identity2027 resolved=18
+import_batches n=127 i350=1
+ledger=118 last=118_fixtures_unconfirmed_participants.sql
+identity db=afldb_simprod oid=16390 sysid=7721540714686325096

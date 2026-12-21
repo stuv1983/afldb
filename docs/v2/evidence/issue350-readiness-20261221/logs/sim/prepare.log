@@ -1,0 +1,188 @@
+sim cluster: 127.0.0.1|55494|/mnt/ssd/afldb-i350-20261221/sim/pg-sim/data
+
+##### 2026-12-21T00:02:07.837Z 1 upload the pinned checkout to dev (private staging directory /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/in) and bootstrap
+== prep: verify upload, extract, pin (idempotent) 2026-12-21T00:02:14Z
+pinned_checkout=/mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/cand HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 tracked=10280 dirty=0 node=v22.23.2
+prod_checkout_unchanged: head=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0
+wrapper library loads; stages S1,S2,S3,S4,I336,I350
+python 3.12.3 psycopg 3.3.4
+profile=sim class=SIMULATION profile_sha256=7bb39b8870f61586d6fb04bbf57f1dde53411213984790c4709394725fc619da
+== DONE prep 2026-12-21T00:02:26Z
+
+##### 2026-12-21T00:02:26.263Z 2 I350: capture on dev (preflight, actor check, ONE fresh backup, target identity)
+== preflight I350: order gate 2026-12-21T00:02:26Z
+== preflight I350: exclusivity (read-only) 2026-12-21T00:02:26Z
+no conflicting writer, migration or dump process
+== preflight I350: live identity, ledger and extensions (read-only session) 2026-12-21T00:02:26Z
+live identity: db=afldb_simprod user=afldb_backup oid=16390 system=7721540714686325096 ledger=118/118_fixtures_unconfirmed_participants.sql
+== preflight I350: actor auth_users.id 1 (migration-105 predicate by plain SELECTs; no function call) 2026-12-21T00:02:26Z
+actor1 (id, role, enabled, enrolled, non_fixture_email, owner_email_match): 1	super_admin	true	true	true	unchecked; enabled super_admin count: 1
+== capture I350: ONE fresh backup (capture-prod-stage.sh) 2026-12-21T00:02:26Z
+== P0 host, tools, target directory (profile sim, evidence class SIMULATION) 2026-12-21T00:02:26Z
+host=streamanator user=arm kernel=6.8.0-155-generic boot_id=3e6683ee-0e52-4d6b-8718-717db34f741b
+pg_dump (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+pg_restore (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+== P1 writer and service state (read-only systemctl queries) 2026-12-21T00:02:26Z
+afldb-sim-writer-nonexistent.service active=inactive enabled=not-found
+afldb-sim-timer-nonexistent.timer active=inactive enabled=not-found
+afldb-sim-timer-nonexistent.timer next=
+no settle/migrate/dump process
+deployed_checkout=7d92042fd11010eaa20966e2f49ae7a93e286568 build_id=SIMULATION
+== P2 disk 2026-12-21T00:02:26Z
+backup_root_avail_bytes=474041073664
+== P3 credential channel (values never printed) 2026-12-21T00:02:26Z
+env_file_mode=600 arm:arm
+dsn_identity user=afldb_backup host=127.0.0.1 port=55494 database=afldb_simprod
+== P4 identity, ledger and inspection (each a single statement, so one snapshot, in a read-only session) 2026-12-21T00:02:26Z
+identity afldb_simprod	afldb_backup	16390	7721540714686325096	160016	127.0.0.1	55494	on	f	t	afldb_owner	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+extensions pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+ledger rows=118 last=118_fixtures_unconfirmed_participants.sql digest=573594e9365b642ec518c252b17de11d3a423872c53c3020ab525db5904aaf57
+inspect access_exclusive_relation_locks	0
+inspect visible_nonidle_sessions	0
+inspect staging_default_acl_entries	1
+inspect staged_brownlow_seasons	2025:621
+inspect public_base_tables	83
+== P5 capture: one full custom-format pg_dump (single MVCC snapshot; writers stay enabled) 2026-12-21T00:02:26Z
+CAPTURE_DIR=/mnt/ssd/afldb-i350-20261221/sim/backups/gap029-I350-20261221T000226Z
+pg_dump exit=0 start=2026-12-21T00:02:26.881588Z end=2026-12-21T00:02:35.527498Z stderr_bytes=0
+archive afldb_prod-20261221T000226Z.dump bytes=29911705 sha256=e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b toc_entries=1329
+== P6 post-capture drift checks 2026-12-21T00:02:35Z
+writers_before: afltables_service=inactive timer=not-found/inactive app=active
+writers_after:  afltables_service=inactive timer=not-found/inactive app=active
+== P7 sidecar (exclusive create; no credential) 2026-12-21T00:02:35Z
+== P8 manifest and result 2026-12-21T00:02:35Z
+e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b  afldb_prod-20261221T000226Z.dump
+d02b706ff1f34881e0de23a6d40ebcd0737309b898bcb8100b9b9ad601743869  afldb_prod-20261221T000226Z.provenance.json
+c1c64e90925fe42adac28ea43446848a445b8dd655dd5f8b7da21ff3ac9cb471  archive.toc
+573594e9365b642ec518c252b17de11d3a423872c53c3020ab525db5904aaf57  ledger-before.tsv
+573594e9365b642ec518c252b17de11d3a423872c53c3020ab525db5904aaf57  ledger-after.tsv
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  pg-dump.stderr
+total 29368
+drwx------ 2 arm arm     4096 Dec 21 11:02 .
+drwx------ 3 arm arm     4096 Dec 21 11:02 ..
+-rw------- 1 arm arm      535 Dec 21 11:02 SHA256SUMS
+-rw------- 1 arm arm 29911705 Dec 21 11:02 afldb_prod-20261221T000226Z.dump
+-rw------- 1 arm arm    20150 Dec 21 11:02 afldb_prod-20261221T000226Z.provenance.json
+-rw------- 1 arm arm   100180 Dec 21 11:02 archive.toc
+-rw------- 1 arm arm    11355 Dec 21 11:02 ledger-after.tsv
+-rw------- 1 arm arm    11355 Dec 21 11:02 ledger-before.tsv
+-rw------- 1 arm arm        0 Dec 21 11:02 pg-dump.stderr
+elapsed_seconds=9
+RESULT PASS stamp=20261221T000226Z archive_sha256=e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b bytes=29911705 toc=1329 staged_brownlow=2025:621 class=SIMULATION
+== capture I350: independent check of the capture directory and target identity 2026-12-21T00:02:35Z
+CAPTURE CHECK PASS stage I350 class SIMULATION profile sim dump afldb_prod-20261221T000226Z.dump bytes 29911705 sha256 e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b captured 2026-12-21T00:02:26.881588Z ledger 118
+TARGET CHECK PASS
+RUN=I350-20261221T000226Z
+RUN_DIR=/mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z
+CAPTURE_DIR=/mnt/ssd/afldb-i350-20261221/sim/backups/gap029-I350-20261221T000226Z
+TARGET_SHA256=281b03f63d9368138b5eade4be4d7c23d3bd703231c4ff1212e6b2bc868f3c51
+CAPTURE_COMPLETE stage=I350 run=I350-20261221T000226Z class=SIMULATION
+== DONE capture 2026-12-21T00:02:37Z
+
+##### 2026-12-21T00:02:37.021Z 3 fetch the capture directory and target.json, verify every hash locally
+CAPTURE CHECK PASS stage I350 class SIMULATION profile sim dump afldb_prod-20261221T000226Z.dump bytes 29911705 sha256 e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b captured 2026-12-21T00:02:26.881588Z ledger 118
+
+##### 2026-12-21T00:02:38.146Z 4 copy to dev (private workspace), restore into a guarded disposable database and assemble the sealed evidence
+restore host holds identical bytes (dump e039549912fd2467..., target 281b03f63d936813...)
+2026-12-21T00:02:38Z A0 inputs (profile sim, evidence class SIMULATION)
+CAPTURE CHECK PASS stage I350 class SIMULATION profile sim dump afldb_prod-20261221T000226Z.dump bytes 29911705 sha256 e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b captured 2026-12-21T00:02:26.881588Z ledger 118
+TARGET CHECK PASS
+dump sha256 e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b verified by check-capture; candidate clean at 7d92042fd11010eaa20966e2f49ae7a93e286568; stage I350
+DEV services BEFORE:
+afldb.service active MainPID=4010875
+postgresql@16-main.service active MainPID=271346
+2026-12-21T00:02:43Z A1 start the guarded cluster
+pg_ctl: server is running (PID: 55610)
+/usr/lib/postgresql/16/bin/postgres "-D" "/mnt/ssd/afldb-i350-20261221/sim/rw/pg-root/data"
+LISTEN 0      600        127.0.0.1:55493      0.0.0.0:*    users:(("postgres",pid=55610,fd=7))         
+2026-12-21T00:02:48Z A2 restore into a guarded disposable database
+create-db: afldb_v2_gap029_i350_20261221_000226_rst_test created and marked
+isolated-pg: afldb_v2_gap029_i350_20261221_000226_rst_test verified (cluster afldb_v2_isolated, 127.0.0.1:55493); running node
+pg_restore exit=0 seconds=6 stderrLines=0
+restore_started=2026-12-21T00:02:48.910Z restored_at=2026-12-21T00:02:55.614Z
+isolated-pg: afldb_v2_gap029_i350_20261221_000226_rst_test verified (cluster afldb_v2_isolated, 127.0.0.1:55493); running node
+afldb_v2_gap029_i350_20261221_000226_rst_test {"ledger":"118_fixtures_unconfirmed_participants.sql","matches":17056,"fixtures":218,"receipts":5}
+archive toc entries: 1329
+2026-12-21T00:02:56Z A3 restore evidence (identity proven by query inside the guarded database; source identity from the capture provenance, checked against the production target)
+isolated-pg: afldb_v2_gap029_i350_20261221_000226_rst_test verified (cluster afldb_v2_isolated, 127.0.0.1:55493); running bash
+Restore evidence written (118 ledger rows, 1329 archive entries); sha256 02689eac9fa34e17d30d09b0680f59cf97dbe35ad1c9767d0e22319bcc9af33b
+2026-12-21T00:02:57Z A4 assemble the sealed backup evidence for I350 from the restored copy
+isolated-pg: afldb_v2_gap029_i350_20261221_000226_rst_test verified (cluster afldb_v2_isolated, 127.0.0.1:55493); running bash
+Assembled I350 restore evidence at revision 7d92042fd110; backup sha256 e039549912fd; seal 48bc2d64a74e; sha256 651275dab76be32cd0d643462126558248d39e04d3acb6b13f26009f107b1bbf
+OUTPUT backup.json 651275dab76be32cd0d643462126558248d39e04d3acb6b13f26009f107b1bbf
+OUTPUT restore-evidence.json 02689eac9fa34e17d30d09b0680f59cf97dbe35ad1c9767d0e22319bcc9af33b
+ASSEMBLY_COMPLETE stage=I350 class=SIMULATION evidence_dir=/mnt/ssd/afldb-i350-20261221/sim/rw/evidence-private/i350_20261221_000226
+2026-12-21T00:02:58Z A9 stop the cluster and prove isolation
+waiting for server to shut down.... done
+server stopped
+DEV services AFTER:
+afldb.service active MainPID=4010875
+postgresql@16-main.service active MainPID=271346
+DEV services unchanged
+2026-12-21T00:03:01Z DONE rc=0
+
+##### 2026-12-21T00:03:01.954Z 5 fetch the assembled evidence and verify it
+assembled evidence verified: stage I350 revision 7d92042fd110 dump e039549912fd2467... restoreTarget afldb_v2_gap029_i350_20261221_000226_rst_test
+
+##### 2026-12-21T00:03:01.979Z 6 upload the evidence to dev and generate the read-only plan
+== plan I350 (I350-20261221T000226Z): inputs 2026-12-21T00:03:02Z
+CAPTURE CHECK PASS stage I350 class SIMULATION profile sim dump afldb_prod-20261221T000226Z.dump bytes 29911705 sha256 e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b captured 2026-12-21T00:02:26.881588Z ledger 118
+TARGET CHECK PASS
+no conflicting writer, migration or dump process
+== plan I350 (I350-20261221T000226Z): tool plan (read-only; writes only the plan file) 2026-12-21T00:03:03Z
+Review plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+[tool log /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z/logs/plan-1.log exit 0]
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+== plan I350 (I350-20261221T000226Z): manifest 2026-12-21T00:03:04Z
+MANIFEST WRITTEN stage I350 revision 7d92042fd11010eaa20966e2f49ae7a93e286568 plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8 class SIMULATION sha256 2923a5b2bbbed0b3ddd93b3915bae9a240a6de745c685eb4a5d3add80826d110
+== plan I350 (I350-20261221T000226Z): read-only state against the new plan (also re-verifies the plan digest) 2026-12-21T00:03:04Z
+STATE BASELINE (the plan has not been applied)
+[tool log /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z/logs/state-1.log exit 0]
+PLAN I350 open the in-progress season (the seasons row and the current clubs last_season)
+  digest 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8
+  plan file sha256 728b28f674eb42982891c61e52d8d73ffb31b849cdcd102647f1f44f03f324c5
+  revision 7d92042fd11010eaa20966e2f49ae7a93e286568
+  evidence class SIMULATION
+  target afldb_simprod OID 16390 system 7721540714686325096 as afldb_backup
+  backup sha256 e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b captured 2026-12-21T00:02:26.881Z restored 2026-12-21T00:02:55.614Z
+  restore evidence sha256 02689eac9fa34e17d30d09b0680f59cf97dbe35ad1c9767d0e22319bcc9af33b
+  plan expires 2026-12-22T00:03:03.719Z; approvals must expire before 2026-12-21T23:42:26.881Z (backup 24 h limit minus 20 min)
+  expected changes:
+    INSERT 1 seasons row for 2027 (league and status from the tracked contract, every measured column and date NULL), UPDATE clubs.last_season to 2027 for 18 identities and club_organizations.last_season for 18 organisations (only identities open in clubs.json that hold 2026), and one audit import_batches row; nothing else, no DELETE, no first_season, no closed identity, no club_seasons
+      club ids [1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24]; organisation ids [1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24]
+PLAN_COMPLETE stage=I350 run=I350-20261221T000226Z
+== DONE plan 2026-12-21T00:03:05Z
+
+##### 2026-12-21T00:03:05.669Z 7 fetch the plan and manifest; record the run
+
+PREPARATION COMPLETE stage I350 run I350-20261221T000226Z plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8 class SIMULATION
+
+===== COPY-READY OWNER COMMANDS (each line is labelled with the machine it runs on) =====
+
+[WORKSTATION  D:\dev\afldb]
+  node --import tsx tools/v2/gap029-stage.ts approve --run-dir /mnt/ssd/afldb-i350-20261221/sim/ws-runs/I350-20261221T000226Z --digest 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8 --expires <ISO-8601 UTC, before the plan/backup limits>
+  expect: APPROVAL WRITTEN for I350 plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8 ... (refused if the digest is not this plan's)
+
+[WORKSTATION  D:\dev\afldb]
+  node --import tsx tools/v2/gap029-stage.ts apply --run-dir /mnt/ssd/afldb-i350-20261221/sim/ws-runs/I350-20261221T000226Z
+  expect: WRAPPER OUTCOME COMMITTED_VERIFIED (exit 0) ... or the named non-zero outcome; the apply runs ONCE, detached on the production host
+
+[WORKSTATION  D:\dev\afldb]
+  node --import tsx tools/v2/gap029-stage.ts report --run-dir /mnt/ssd/afldb-i350-20261221/sim/ws-runs/I350-20261221T000226Z
+  expect: RECORDED OUTCOME (use this if the apply session drops; it never starts another apply)
+
+[WORKSTATION  D:\dev\afldb]
+  node --import tsx tools/v2/gap029-stage.ts accept --run-dir /mnt/ssd/afldb-i350-20261221/sim/ws-runs/I350-20261221T000226Z
+  expect: ACCEPTED stage=I350 (read-only; only after a COMMITTED_VERIFIED or NOTHING_WRITTEN outcome)
+
+(production-host equivalent for the apply step: ssh dev "bash /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/cand/tools/v2/gap029-ops/prod-stage.sh apply 7d92042fd11010eaa20966e2f49ae7a93e286568 I350 I350-20261221T000226Z")
+prepare exit=0
+plan: {"revision":"7d92042fd11010eaa20966e2f49ae7a93e286568","rehearsal":false,"state":"NOT_OPEN","year":2027,"changes":{"insertSeason":true,"clubIds":[1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24],"orgIds":[1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24]},"baselineDigest":"de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c","createdAt":"2026-12-21T00:03:03.719Z","expiresAt":"2026-12-22T00:03:03.719Z","backupCapturedAt":"2026-12-21T00:02:26.881Z","backupRestoredAt":"2026-12-21T00:02:55.614Z","digest":"5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8"}
+seasons n=130 max=2026
+season2027 absent
+clubs last_season2027=0 current=18
+orgs last_season2027=0
+identity2027 resolved=0
+import_batches n=126 i350=0
+ledger=118 last=118_fixtures_unconfirmed_participants.sql
+identity db=afldb_simprod oid=16390 sysid=7721540714686325096

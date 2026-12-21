@@ -1,0 +1,34 @@
+{
+  "format": "afldb.gap029.restore-evidence.1",
+  "revision": "7d92042fd11010eaa20966e2f49ae7a93e286568",
+  "backup": {
+    "archive": "afldb_prod-20261221T000226Z.dump",
+    "sha256": "e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b",
+    "bytes": 29911705,
+    "provenanceSha256": "d02b706ff1f34881e0de23a6d40ebcd0737309b898bcb8100b9b9ad601743869"
+  },
+  "source": {
+    "host": "streamanator",
+    "database": "afldb_simprod",
+    "systemIdentifier": "7721540714686325096",
+    "databaseOid": "16390",
+    "ledgerRows": 118,
+    "ledgerLast": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "restore": {
+    "target": {
+      "host": "127.0.0.1",
+      "port": 55493,
+      "database": "afldb_v2_gap029_i350_20261221_000226_rst_test",
+      "user": "afldb_owner",
+      "systemIdentifier": "7721540772466983596",
+      "databaseOid": "16390",
+      "clusterName": "afldb_v2_isolated",
+      "databaseComment": "afldb-v2-isolated-test"
+    },
+    "restoredAt": "2026-12-21T00:02:55.614Z",
+    "tocEntries": 1329
+  },
+  "capturedAt": "2026-12-21T00:02:26.881Z",
+  "restoredAt": "2026-12-21T00:02:55.614Z"
+}

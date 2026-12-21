@@ -1,0 +1,8 @@
+sim cluster: 127.0.0.1|55494|/mnt/ssd/afldb-i350-20261221/sim/pg-sim/data
+Statement being recorded as the approval reference:
+I approve D-350-1: apply, once, to afldb_simprod (database OID 16390, system identifier 7721540714686325096) the digest-pinned I350 plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8 (open the in-progress season (the seasons row and the current clubs last_season)), at execution revision 7d92042fd11010eaa20966e2f49ae7a93e286568, after this stage's own fresh restore-verified backup e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b (restore evidence 02689eac9fa34e17d30d09b0680f59cf97dbe35ad1c9767d0e22319bcc9af33b; evidence class SIMULATION). Exactly the opening of season 2027 named in the plan (the tracked contract seasons.json 1368e9b100788fd67d2f378830445df424591368536c22473b11add62be629b0, clubs.json 9aaa8d4688206d03b0960bd03dcda199a642c5f7343570cc8bc2d439f5674f32): one seasons row with every measured column NULL, last_season set to 2027 on the clubs and organisations named in the plan, and one audit import_batches row. I accept that a committed opening is never retried or restored automatically and that, before any row depends on the new season, recovery is the owner-run reversal statement. Nothing else. No retry and no automatic restore. Window: from 2026-12-21T00:02:21.646Z until 2026-12-21T01:33:21Z.
+
+MANIFEST VERIFY PASS stage I350 revision 7d92042fd11010eaa20966e2f49ae7a93e286568 plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8 class SIMULATION
+APPROVAL WRITTEN for I350 plan 5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8 window 2026-12-21T00:02:21.646Z .. 2026-12-21T01:33:21.000Z
+== DONE approve 2026-12-21T00:03:22Z
+approve exit=0

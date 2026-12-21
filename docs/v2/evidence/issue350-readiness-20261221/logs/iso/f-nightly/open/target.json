@@ -1,0 +1,10 @@
+{
+  "host": "127.0.0.1",
+  "port": 61721,
+  "database": "afldb_v2_i350_offs_test",
+  "user": "afldb_backup",
+  "systemIdentifier": "7721536115706733956",
+  "databaseOid": "20158",
+  "clusterName": "afldb_v2_isolated",
+  "databaseComment": "afldb-v2-isolated-test"
+}

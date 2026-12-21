@@ -1,0 +1,132 @@
+
+##### E2b incomplete opening: a contract-exact 2027 row present, clubs/orgs still 2026 -> NOT_OPEN, plan completes only the clubs/orgs
+create-db: afldb_v2_i350_e2b_test created from afldb_v2_i350_tpl_test and marked
+check rc=10
+  verdict NOT_OPEN exit 10 seasonRow present clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest 8b8bfc7ea87e9db8ed2f5f9f8da8228326d61ab2f208a601fa69e4070f96305c problems []
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan ffed6612b87e6b57250cfd55cbdfc63b3df5ec2b34e3046a355556dffa575810; no writes (NOT_OPEN: season row present, 18 clubs and 18 organisations to update)
+state="NOT_OPEN"
+changes.insertSeason=false
+changes.clubIds=[1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24]
+apply rc=0
+  apply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+outcome="COMMITTED_VERIFIED"
+check-after rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest 803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb problems []
+batches: 127
+
+##### E7b a contract-exact 2027 row is inserted between plan and apply -> apply refuses (drift); re-plan writes only the clubs/orgs
+create-db: afldb_v2_i350_e7b_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 316c3a17967d4e2ce1778a35a30979e86f3159ef3b02ddbe15963eaff25c2a76; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=1
+  apply| OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+  apply| REFUSED BEFORE MUTATION: a check failed before the first write statement; nothing was written.
+  apply| detail: ISSUE-350 season opening refused: baseline drift; re-plan and obtain new execution approval
+batches: 126
+replan rc=0
+  replan| Review plan cde4916acf5d66531da9e249141f1d330037089ec93ec470794c87f939d72032; no writes (NOT_OPEN: season row present, 18 clubs and 18 organisations to update)
+changes.insertSeason=false
+changes.clubIds=[1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24]
+reapply rc=0
+  reapply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  reapply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+outcome="COMMITTED_VERIFIED"
+check-after rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest 803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb problems []
+
+##### E8b interrupted apply: the apply node process is SIGKILLed while it waits on the table lock -> nothing written; state BASELINE; a new run succeeds
+create-db: afldb_v2_i350_e8b_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 3f31dd62c591acf021f62e82206fa96f223ab48b1e1543c6c4489006c3dc73aa; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+after 40s: apply backends waiting on the I350 LOCK: 0; apply node pid=none
+SIGKILL sent to the apply process
+apply node still alive: 0
+waiting for the locker to finish (60 s hold)
+apply record written: yes
+state rc=0
+  state| STATE PLANNED RESULT PRESENT (the season is open as contracted)
+batches: 127
+check-after rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest 803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb problems []
+apply-again rc=1
+  apply-again| OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+  apply-again| REFUSED BEFORE MUTATION: a check failed before the first write statement; nothing was written.
+  apply-again| detail: ISSUE-350 season opening refused: baseline drift; re-plan and obtain new execution approval
+(no record apply-again.json: the tool wrote none)
+check-final rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest 803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb problems []
+
+##### E2b incomplete opening: a contract-exact 2027 row present, clubs/orgs still 2026 -> NOT_OPEN, plan completes only the clubs/orgs
+drop-db: afldb_v2_i350_e2b_test dropped
+create-db: afldb_v2_i350_e2b_test created from afldb_v2_i350_tpl_test and marked
+check rc=10
+  verdict NOT_OPEN exit 10 seasonRow present clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest 8b8bfc7ea87e9db8ed2f5f9f8da8228326d61ab2f208a601fa69e4070f96305c problems []
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 5e2986b41660335121e331f3597520f15edf1c960022a8da6a418f0f33ff4991; no writes (NOT_OPEN: season row present, 18 clubs and 18 organisations to update)
+state="NOT_OPEN"
+changes.insertSeason=false
+changes.clubIds=[1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24]
+apply rc=0
+  apply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+outcome="COMMITTED_VERIFIED"
+check-after rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest 803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb problems []
+batches: 127
+
+##### E7b a contract-exact 2027 row is inserted between plan and apply -> apply refuses (drift); re-plan writes only the clubs/orgs
+drop-db: afldb_v2_i350_e7b_test dropped
+create-db: afldb_v2_i350_e7b_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan be592ac0fe9175465c8ed9c4b5a13e8f54486d82dda4aae362f5864d4e9a5717; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=1
+  apply| OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+  apply| REFUSED BEFORE MUTATION: a check failed before the first write statement; nothing was written.
+  apply| detail: ISSUE-350 season opening refused: baseline drift; re-plan and obtain new execution approval
+batches: 126
+replan rc=0
+  replan| Review plan dbed207dcbf4c40f1e20a718b8ffce8048337b5a2fd9a0c5bec3c482c513a663; no writes (NOT_OPEN: season row present, 18 clubs and 18 organisations to update)
+changes.insertSeason=false
+changes.clubIds=[1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24]
+reapply rc=0
+  reapply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  reapply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+outcome="COMMITTED_VERIFIED"
+check-after rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest 803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb problems []
+
+##### E8b interrupted apply: the apply node process is SIGKILLed while it waits on the table lock -> nothing written; state BASELINE; a new run succeeds
+drop-db: afldb_v2_i350_e8b_test dropped
+create-db: afldb_v2_i350_e8b_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 6837d228ff22fa9db0218197602e1180e8869af635ae39c13156bdbf117746f5; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply node pid=37822 (found after 2s, +10 s); ungranted lock requests on seasons/clubs: 1
+SIGKILL sent to the apply process
+apply node still alive: 0
+waiting for the locker to finish (120 s hold)
+apply record written: no
+state rc=0
+  state| STATE BASELINE (the plan has not been applied)
+batches: 126
+check-after rc=10
+  verdict NOT_OPEN exit 10 seasonRow change clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2026 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c problems []
+apply-again rc=0
+  apply-again| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply-again| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+outcome="COMMITTED_VERIFIED"
+check-final rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest 803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb problems []

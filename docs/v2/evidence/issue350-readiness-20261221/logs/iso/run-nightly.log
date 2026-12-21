@@ -1,0 +1,360 @@
+create-db: afldb_v2_i350_plain_test created from afldb_v2_i350_tpl_test and marked
+##### F-A before the opening: nightly-shaped 2027 settle with one unit (expect HALT season_row_missing, nothing written)
+create-db: afldb_v2_i350_night_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan c4ba78850a8c08fd6c457a0894353dbbedfaf2cb237db902662f14a7cc8c2664; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=0
+  apply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+##### F-N after the opening, off-season (empty season feed, zero units): expect applied no-op batch
+##### F-H after the opening: SIMULATED 2027 Round 1 unit, real 2027 vocabulary; then H2 the same unit again
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@vitest/utils' imported from /mnt/ssd/afldb-i350-20261221/nm/vitest/dist/cli.js
+pinned checkout clean after the scratch tests: 0
+--- historical digest across the simulated nightlies (matches/club_seasons/player rows of 2027 are expected to differ; nothing before 2027):
+--- pre-2027 rows only, template vs after the nightlies:
+pre-2027 matches, club_seasons and player_match_stats IDENTICAL
+matches_le_2026|17056|6982b278e6eb891ca0212322ceadf334
+club_seasons_le_2026|1640|b0af2d8f3be279bf737e4f02a4c9ca31
+pms_le_2026|695499|a029308f0bb58ea6e06bacfb4ddbdb89
+--- G2 instrument c7-observe on the copy (simulated match; information only)
+  "verdict": "NO_BATCH",
+  "reasons": [
+    "no completed settle-afl-api.ts batch since the cutover: no scheduled run retained one (it did not run, or it refused and rolled back); read the unit result and journal"
+  ],
+  "figures": {
+    "database": "afldb_v2_i350_night_test",
+    "season": 2027,
+    "since": "2026-12-20T00:00:00.000Z",
+    "round": null,
+    "settleBatchesSinceCutover": 0,
+    "completedBatches": 0,
+    "notCompletedBatches": 0,
+    "newestCompletedBatch": null,
+    "canonicalAflApiMatches": 0,
+    "canonicalOtherSourceMatches": 0,
+    "afltablesBatchesSince": 0
+  },
+  "notMeasured": [
+    "criterion 1: the scheduled unit ended Result=success, ExecMainStatus=0 on each night of the round week (pass --systemd on the host, and read each night)",
+    "criterion 8: public season pages show the round within the ISR window the owner chose (D-316-10); a database read cannot measure it",
+    "criterion 7, host-side part: no new AFL Tables snapshot label, timer disabled, register retired (c5-accept covers the timers and register; the snapshot-label listing is host-side)"
+  ],
+  "exitCode": 13
+}
+c7 rc=13
+drop-db: afldb_v2_i350_plain_test dropped
+create-db: afldb_v2_i350_plain_test created from afldb_v2_i350_tpl_test and marked
+##### F-A before the opening: nightly-shaped 2027 settle with one unit (expect HALT season_row_missing, nothing written)
+[rem350] A: {"seasonRowBefore":0,"units":1,"buildFailures":0,"applied":false,"rollbackReason":null,"halt":{"reason":"season_row_missing","detail":{"season":2027,"units":1,"remedy":"the season row does not exist; the settle never creates it. Run the audited season-opening operation (tools/v2/issue350-season-open-production.ts, AFLDB-ISSUE-350) and re-run; nothing was written."}},"canonicalApplyFailures":0,"canonicalRowsInserted":0,"matchesAfter":0,"batchesRetained":0}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+drop-db: afldb_v2_i350_night_test dropped
+create-db: afldb_v2_i350_night_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 2eb8932ee1dd36f37cccefd2634978ca8c72cbd8f7d4171f868a97e7e49bf1bd; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=0
+  apply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+##### F-N after the opening, off-season (empty season feed, zero units): expect applied no-op batch
+[rem350] N: {"seasonRow":1,"feedComplete":false,"gaps":2,"applied":true,"rollbackReason":null,"halt":null,"completeness":"complete","batchesBefore":127,"batchesAfter":128}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+##### F-H after the opening: SIMULATED 2027 Round 1 unit, real 2027 vocabulary; then H2 the same unit again
+AssertionError: a leftover fixture row exists; remove it deliberately, this file will not adopt it: expected { seasons: 1, matches: +0, …(16) } to deeply equal { seasons: 1, matches: +0, …(16) }
+ Test Files  1 failed (1)
+      Tests  1 skipped (1)
+pinned checkout clean after the scratch tests: 0
+--- historical digest across the simulated nightlies (matches/club_seasons/player rows of 2027 are expected to differ; nothing before 2027):
+5c5
+< auth_users|4|3be926aff47f6b812a2a7048ae8f8f86
+---
+> auth_users|5|087910ce9ab897e3859cec3c222963be
+--- pre-2027 rows only, template vs after the nightlies:
+pre-2027 matches, club_seasons and player_match_stats IDENTICAL
+matches_le_2026|17056|6982b278e6eb891ca0212322ceadf334
+club_seasons_le_2026|1640|b0af2d8f3be279bf737e4f02a4c9ca31
+pms_le_2026|695499|a029308f0bb58ea6e06bacfb4ddbdb89
+--- G2 instrument c7-observe on the copy (simulated match; information only)
+  "verdict": "NO_BATCH",
+  "reasons": [
+    "no completed settle-afl-api.ts batch since the cutover: no scheduled run retained one (it did not run, or it refused and rolled back); read the unit result and journal"
+  ],
+  "figures": {
+    "database": "afldb_v2_i350_night_test",
+    "season": 2027,
+    "since": "2026-12-20T00:00:00.000Z",
+    "round": null,
+    "settleBatchesSinceCutover": 0,
+    "completedBatches": 0,
+    "notCompletedBatches": 0,
+    "newestCompletedBatch": null,
+    "canonicalAflApiMatches": 0,
+    "canonicalOtherSourceMatches": 0,
+    "afltablesBatchesSince": 0
+  },
+  "notMeasured": [
+    "criterion 1: the scheduled unit ended Result=success, ExecMainStatus=0 on each night of the round week (pass --systemd on the host, and read each night)",
+    "criterion 8: public season pages show the round within the ISR window the owner chose (D-316-10); a database read cannot measure it",
+    "criterion 7, host-side part: no new AFL Tables snapshot label, timer disabled, register retired (c5-accept covers the timers and register; the snapshot-label listing is host-side)"
+  ],
+  "exitCode": 13
+}
+c7 rc=13
+drop-db: afldb_v2_i350_plain_test dropped
+create-db: afldb_v2_i350_plain_test created from afldb_v2_i350_tpl_test and marked
+##### F-A before the opening: nightly-shaped 2027 settle with one unit (expect HALT season_row_missing, nothing written)
+[rem350] A: {"seasonRowBefore":0,"units":1,"buildFailures":0,"applied":false,"rollbackReason":null,"halt":{"reason":"season_row_missing","detail":{"season":2027,"units":1,"remedy":"the season row does not exist; the settle never creates it. Run the audited season-opening operation (tools/v2/issue350-season-open-production.ts, AFLDB-ISSUE-350) and re-run; nothing was written."}},"canonicalApplyFailures":0,"canonicalRowsInserted":0,"matchesAfter":0,"batchesRetained":0}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+create-db: afldb_v2_i350_offs_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 863653b6927e488c4e53e9f098aa7e0f6ffe9d3c0a04de8b6e1578e0eda092e7; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=0
+  apply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+##### F-N after the opening, off-season (empty season feed, zero units): expect applied no-op batch
+[rem350] N: {"seasonRow":1,"feedComplete":false,"gaps":2,"applied":true,"rollbackReason":null,"halt":null,"completeness":"complete","batchesBefore":127,"batchesAfter":128}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+drop-db: afldb_v2_i350_night_test dropped
+create-db: afldb_v2_i350_night_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 4a1c847ca3db4f36ee281f57bf9ce07817cf4d6f956ca5287bd884a8ffdacb3b; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=0
+  apply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+##### F-H after the opening: SIMULATED 2027 Round 1 unit, real 2027 vocabulary; then H2 the same unit again
+[rem350] H: {"units":1,"buildFailures":[],"applied":false,"rollbackReason":"require_complete_source","halt":null,"canonicalApplyFailures":0,"canonicalRowsInserted":0,"canonicalRowsUpdated":0,"derivedRecomputeRuns":0,"completeness":"incomplete","before":{"matches":0,"season_rows":1,"club_seasons":0,"other_matches":17056,"batches":127},"after":{"matches":0,"season_rows":1,"club_seasons":0,"other_matches":17056,"batches":127}}
+[rem350] H-result: {"match":null,"season":{"status":"in_progress","match_count":null,"club_count":null,"last_loaded_round":null,"first_match_date":null},"clubSeasons":[],"playerRows":0,"nullVsZero":{}}
+[rem350] H2: {"units":1,"buildFailures":[],"applied":false,"rollbackReason":"require_complete_source","halt":null,"canonicalApplyFailures":0,"canonicalRowsInserted":0,"canonicalRowsUpdated":0,"derivedRecomputeRuns":0,"completeness":"incomplete","before":{"matches":0,"season_rows":1,"club_seasons":0,"other_matches":17056,"batches":127},"after":{"matches":0,"season_rows":1,"club_seasons":0,"other_matches":17056,"batches":127}}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+pinned checkout clean after the scratch tests: 0
+--- historical digest across the simulated nightlies (matches/club_seasons/player rows of 2027 are expected to differ; nothing before 2027):
+5c5
+< auth_users|4|3be926aff47f6b812a2a7048ae8f8f86
+---
+> auth_users|5|fad7e4c5b70d72516786f31d03517704
+13c13
+< external_identities|19350|1dd7dc2940fa7425ff4add71be509d46
+---
+> external_identities|19352|63cc7c3c3dd73296d86a8a519eaf9ebc
+23c23
+< players|13365|485807646cc9890db75c14550052fbd3
+---
+> players|13366|3154da330ed89531150c06f62aad615b
+--- pre-2027 rows only, template vs after the nightlies:
+pre-2027 matches, club_seasons and player_match_stats IDENTICAL
+matches_le_2026|17056|6982b278e6eb891ca0212322ceadf334
+club_seasons_le_2026|1640|b0af2d8f3be279bf737e4f02a4c9ca31
+pms_le_2026|695499|a029308f0bb58ea6e06bacfb4ddbdb89
+--- G2 instrument c7-observe on the copy (simulated match; information only)
+  "verdict": "NO_BATCH",
+  "reasons": [
+    "no completed settle-afl-api.ts batch since the cutover: no scheduled run retained one (it did not run, or it refused and rolled back); read the unit result and journal"
+  ],
+  "figures": {
+    "database": "afldb_v2_i350_night_test",
+    "season": 2027,
+    "since": "2026-12-20T00:00:00.000Z",
+    "round": null,
+    "settleBatchesSinceCutover": 0,
+    "completedBatches": 0,
+    "notCompletedBatches": 0,
+    "newestCompletedBatch": null,
+    "canonicalAflApiMatches": 0,
+    "canonicalOtherSourceMatches": 0,
+    "afltablesBatchesSince": 0
+  },
+  "notMeasured": [
+    "criterion 1: the scheduled unit ended Result=success, ExecMainStatus=0 on each night of the round week (pass --systemd on the host, and read each night)",
+    "criterion 8: public season pages show the round within the ISR window the owner chose (D-316-10); a database read cannot measure it",
+    "criterion 7, host-side part: no new AFL Tables snapshot label, timer disabled, register retired (c5-accept covers the timers and register; the snapshot-label listing is host-side)"
+  ],
+  "exitCode": 13
+}
+c7 rc=13
+drop-db: afldb_v2_i350_plain_test dropped
+create-db: afldb_v2_i350_plain_test created from afldb_v2_i350_tpl_test and marked
+##### F-A before the opening: nightly-shaped 2027 settle with one unit (expect HALT season_row_missing, nothing written)
+[rem350] A: {"seasonRowBefore":0,"units":1,"buildFailures":0,"applied":false,"rollbackReason":null,"halt":{"reason":"season_row_missing","detail":{"season":2027,"units":1,"remedy":"the season row does not exist; the settle never creates it. Run the audited season-opening operation (tools/v2/issue350-season-open-production.ts, AFLDB-ISSUE-350) and re-run; nothing was written."}},"canonicalApplyFailures":0,"canonicalRowsInserted":0,"matchesAfter":0,"batchesRetained":0}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+drop-db: afldb_v2_i350_offs_test dropped
+create-db: afldb_v2_i350_offs_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 0cae21e89ee74f201bee376555992e56f202605e162ad6a6c7c1185b58698670; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=0
+  apply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+##### F-N after the opening, off-season (empty season feed, zero units): expect applied no-op batch
+[rem350] N: {"seasonRow":1,"feedComplete":false,"gaps":2,"applied":true,"rollbackReason":null,"halt":null,"completeness":"complete","batchesBefore":127,"batchesAfter":128}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+drop-db: afldb_v2_i350_night_test dropped
+create-db: afldb_v2_i350_night_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 313aab5a6d76dedbc15ba9228ecf5ef2beef05d9f83cf418153f7629af346c1c; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=0
+  apply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+##### F-H after the opening: SIMULATED 2027 Round 1 unit, real 2027 vocabulary; then H2 the same unit again
+[rem350] H: {"units":1,"buildFailures":[],"applied":false,"rollbackReason":"require_complete_source","halt":null,"canonicalApplyFailures":0,"canonicalRowsInserted":0,"canonicalRowsUpdated":0,"derivedRecomputeRuns":0,"completeness":"incomplete","completenessReasons":[{"code":"rejected_records","count":1,"detail":"1 enumerated record(s) did not project, so nothing was proposed for them. Their presence is recorded; their content is not."}],"informational":[],"snapshotMatches":1,"snapshotPlayerMatchRows":2,"unresolvedIdentityMatch":0,"unresolvedIdentityPlayer":1,"recordsDeferred":{},"dataIssuesOpened":0,"before":{"matches":0,"season_rows":1,"club_seasons":0,"other_matches":17056,"batches":127},"after":{"matches":0,"season_rows":1,"club_seasons":0,"other_matches":17056,"batches":127}}
+[rem350] H-result: {"match":null,"season":{"status":"in_progress","match_count":null,"club_count":null,"last_loaded_round":null,"first_match_date":null},"clubSeasons":[],"playerRows":0,"nullVsZero":{}}
+[rem350] H2: {"units":1,"buildFailures":[],"applied":false,"rollbackReason":"require_complete_source","halt":null,"canonicalApplyFailures":0,"canonicalRowsInserted":0,"canonicalRowsUpdated":0,"derivedRecomputeRuns":0,"completeness":"incomplete","completenessReasons":[{"code":"rejected_records","count":1,"detail":"1 enumerated record(s) did not project, so nothing was proposed for them. Their presence is recorded; their content is not."}],"informational":[],"snapshotMatches":1,"snapshotPlayerMatchRows":2,"unresolvedIdentityMatch":0,"unresolvedIdentityPlayer":1,"recordsDeferred":{},"dataIssuesOpened":0,"before":{"matches":0,"season_rows":1,"club_seasons":0,"other_matches":17056,"batches":127},"after":{"matches":0,"season_rows":1,"club_seasons":0,"other_matches":17056,"batches":127}}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+pinned checkout clean after the scratch tests: 0
+--- historical digest across the simulated nightlies (matches/club_seasons/player rows of 2027 are expected to differ; nothing before 2027):
+5c5
+< auth_users|4|3be926aff47f6b812a2a7048ae8f8f86
+---
+> auth_users|5|f94df527add184646454519cbb7ad762
+13c13
+< external_identities|19350|1dd7dc2940fa7425ff4add71be509d46
+---
+> external_identities|19352|63cc7c3c3dd73296d86a8a519eaf9ebc
+23c23
+< players|13365|485807646cc9890db75c14550052fbd3
+---
+> players|13366|3154da330ed89531150c06f62aad615b
+--- pre-2027 rows only, template vs after the nightlies:
+pre-2027 matches, club_seasons and player_match_stats IDENTICAL
+matches_le_2026|17056|6982b278e6eb891ca0212322ceadf334
+club_seasons_le_2026|1640|b0af2d8f3be279bf737e4f02a4c9ca31
+pms_le_2026|695499|a029308f0bb58ea6e06bacfb4ddbdb89
+--- G2 instrument c7-observe on the copy (simulated match; information only)
+  "verdict": "NO_BATCH",
+  "reasons": [
+    "no completed settle-afl-api.ts batch since the cutover: no scheduled run retained one (it did not run, or it refused and rolled back); read the unit result and journal"
+  ],
+  "figures": {
+    "database": "afldb_v2_i350_night_test",
+    "season": 2027,
+    "since": "2026-12-20T00:00:00.000Z",
+    "round": null,
+    "settleBatchesSinceCutover": 0,
+    "completedBatches": 0,
+    "notCompletedBatches": 0,
+    "newestCompletedBatch": null,
+    "canonicalAflApiMatches": 0,
+    "canonicalOtherSourceMatches": 0,
+    "afltablesBatchesSince": 0
+  },
+  "notMeasured": [
+    "criterion 1: the scheduled unit ended Result=success, ExecMainStatus=0 on each night of the round week (pass --systemd on the host, and read each night)",
+    "criterion 8: public season pages show the round within the ISR window the owner chose (D-316-10); a database read cannot measure it",
+    "criterion 7, host-side part: no new AFL Tables snapshot label, timer disabled, register retired (c5-accept covers the timers and register; the snapshot-label listing is host-side)"
+  ],
+  "exitCode": 13
+}
+c7 rc=13
+drop-db: afldb_v2_i350_plain_test dropped
+create-db: afldb_v2_i350_plain_test created from afldb_v2_i350_tpl_test and marked
+##### F-A before the opening: nightly-shaped 2027 settle with one unit (expect HALT season_row_missing, nothing written)
+[rem350] A: {"seasonRowBefore":0,"units":1,"buildFailures":0,"applied":false,"rollbackReason":null,"halt":{"reason":"season_row_missing","detail":{"season":2027,"units":1,"remedy":"the season row does not exist; the settle never creates it. Run the audited season-opening operation (tools/v2/issue350-season-open-production.ts, AFLDB-ISSUE-350) and re-run; nothing was written."}},"canonicalApplyFailures":0,"canonicalRowsInserted":0,"matchesAfter":0,"batchesRetained":0}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+drop-db: afldb_v2_i350_offs_test dropped
+create-db: afldb_v2_i350_offs_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan c68bf734ee3396cc997b534f752db266c955838576d759114ce5347268f92c96; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=0
+  apply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+##### F-N after the opening, off-season (empty season feed, zero units): expect applied no-op batch
+[rem350] N: {"seasonRow":1,"feedComplete":false,"gaps":2,"applied":true,"rollbackReason":null,"halt":null,"completeness":"complete","batchesBefore":127,"batchesAfter":128}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+drop-db: afldb_v2_i350_night_test dropped
+create-db: afldb_v2_i350_night_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 6b65081869f4de6e757d217c2d219b36891b30e7eaefe3851083d1ae648aa340; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=0
+  apply| OUTCOME COMMITTED_VERIFIED (exit 0)
+  apply| COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+##### F-H after the opening: SIMULATED 2027 Round 1 unit, real 2027 vocabulary; then H2 the same unit again
+[rem350] H: {"units":1,"buildFailures":[],"applied":true,"rollbackReason":null,"halt":null,"canonicalApplyFailures":0,"canonicalRowsInserted":11,"canonicalRowsUpdated":0,"derivedRecomputeRuns":1,"completeness":"complete","completenessReasons":[],"informational":[],"snapshotMatches":1,"snapshotPlayerMatchRows":2,"unresolvedIdentityMatch":0,"unresolvedIdentityPlayer":0,"recordsDeferred":{},"dataIssuesOpened":0,"before":{"matches":0,"season_rows":1,"club_seasons":0,"other_matches":17056,"batches":127},"after":{"matches":1,"season_rows":1,"club_seasons":2,"other_matches":17056,"batches":128}}
+[rem350] H-result: {"match":{"id":17275,"season":2027,"round_code":"1","round_type":"home_and_away","round_number":1,"is_final":false,"home_club_id":13,"away_club_id":3,"attendance":null,"home_identity_2027":13,"home_hist":"Hawthorn","away_hist":"Brisbane Lions"},"season":{"status":"in_progress","match_count":1,"club_count":2,"last_loaded_round":"1","first_match_date":"2027-06-03"},"clubSeasons":[{"club_id":3,"played":1,"wins":1,"losses":0,"premiership_points":4,"ladder_rank":1,"wooden_spoon":false},{"club_id":13,"played":1,"wins":0,"losses":1,"premiership_points":0,"ladder_rank":2,"wooden_spoon":false}],"playerRows":2,"nullVsZero":{"id":{"nulls":0,"zeros":0},"goals":{"nulls":0,"zeros":1},"kicks":{"nulls":0,"zeros":0},"marks":{"nulls":0,"zeros":0},"behinds":{"nulls":0,"zeros":1},"bounces":{"nulls":0,"zeros":2},"club_id":{"nulls":0,"zeros":0},"hitouts":{"nulls":0,"zeros":2},"tackles":{"nulls":0,"zeros":0},"clangers":{"nulls":0,"zeros":1},"match_id":{"nulls":0,"zeros":0},"rebounds":{"nulls":0,"zeros":1},"contested":{"nulls":0,"zeros":0},"disposals":{"nulls":0,"zeros":0},"frees_for":{"nulls":0,"zeros":1},"handballs":{"nulls":0,"zeros":0},"player_id":{"nulls":0,"zeros":0},"source_id":{"nulls":0,"zeros":0},"clearances":{"nulls":0,"zeros":2},"inside_50s":{"nulls":0,"zeros":1},"uncontested":{"nulls":0,"zeros":0},"goal_assists":{"nulls":0,"zeros":1},"frees_against":{"nulls":0,"zeros":2},"brownlow_votes":{"nulls":2,"zeros":0},"career_game_no":{"nulls":0,"zeros":0},"one_percenters":{"nulls":0,"zeros":1},"contested_marks":{"nulls":0,"zeros":1},"import_batch_id":{"nulls":0,"zeros":0},"marks_inside_50":{"nulls":0,"zeros":1}}}
+[rem350] H2: {"units":1,"buildFailures":[],"applied":true,"rollbackReason":null,"halt":null,"canonicalApplyFailures":0,"canonicalRowsInserted":0,"canonicalRowsUpdated":0,"derivedRecomputeRuns":0,"completeness":"complete","completenessReasons":[],"informational":[],"snapshotMatches":1,"snapshotPlayerMatchRows":2,"unresolvedIdentityMatch":0,"unresolvedIdentityPlayer":0,"recordsDeferred":{},"dataIssuesOpened":0,"before":{"matches":1,"season_rows":1,"club_seasons":2,"other_matches":17056,"batches":128},"after":{"matches":1,"season_rows":1,"club_seasons":2,"other_matches":17056,"batches":129}}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+pinned checkout clean after the scratch tests: 0
+--- historical digest across the simulated nightlies (matches/club_seasons/player rows of 2027 are expected to differ; nothing before 2027):
+5c5
+< auth_users|4|3be926aff47f6b812a2a7048ae8f8f86
+---
+> auth_users|5|7f808a67c8e30b8ff673f8cb7c4e2964
+7c7
+< club_seasons|1640|1043758f0a14fcd79f221251332a93e6
+---
+> club_seasons|1642|2d65aa5cf795b88f31df8fa773c83610
+13c13
+< external_identities|19350|1dd7dc2940fa7425ff4add71be509d46
+---
+> external_identities|19354|189d7ab7778561bb5d666236ebe2e34c
+16,23c16,23
+< match_period_scores|136448|72f39dfd26ed7f80a3b07edc370955e1
+< matches|17056|7792bab80b208c4a812d3c20a3363e11
+< player_career_stats|13363|c47c642e223fd01ff79b994fe96f4b65
+< player_club_season_stats|59094|1f3bf8a6fa09d572b42ced5652381ce6
+< player_clubs|16842|a356c4eae45163dba6928d3e4b71dd40
+< player_match_stats|695499|a4d0416efcff65d375bc715445c54eae
+< player_season_stats|58845|421cd7f4eff88a88050b3fe939047401
+< players|13365|485807646cc9890db75c14550052fbd3
+---
+> match_period_scores|136456|7093daff5bb1beea3463b2b572ea40e9
+> matches|17057|cdc54fdbcee11e2299125b13998ed6e2
+> player_career_stats|13365|b674a23e41f268e23e7dd393a170cec2
+> player_club_season_stats|59096|f143bd2fe46aceeda604f095206fac8c
+> player_clubs|16844|34f9c0a2a57e2ae012e6e571912474b3
+> player_match_stats|695501|31b0602ffce9e35de07ae6c682de882f
+> player_season_stats|58847|7c0aadf69240821837d64f1615d14164
+> players|13367|6f86d2e731490019c2db222b3fd8b8b4
+--- pre-2027 rows only, template vs after the nightlies:
+pre-2027 matches, club_seasons and player_match_stats IDENTICAL
+matches_le_2026|17056|6982b278e6eb891ca0212322ceadf334
+club_seasons_le_2026|1640|b0af2d8f3be279bf737e4f02a4c9ca31
+pms_le_2026|695499|a029308f0bb58ea6e06bacfb4ddbdb89
+--- G2 instrument c7-observe on the copy (simulated match; information only)
+  "figures": {
+    "database": "afldb_v2_i350_night_test",
+    "season": 2027,
+    "since": "2026-12-20T00:00:00.000Z",
+    "round": null,
+    "settleBatchesSinceCutover": 2,
+    "completedBatches": 2,
+    "notCompletedBatches": 0,
+    "newestCompletedBatch": "136",
+    "canonicalAflApiMatches": 1,
+    "canonicalOtherSourceMatches": 0,
+    "afltablesBatchesSince": 0,
+    "seasonFeedMatches": 0,
+    "seasonFeedComplete": 0,
+    "concludedInFeed": 0,
+    "expectedConcluded": 0
+  },
+  "notMeasured": [
+    "criterion 1: the scheduled unit ended Result=success, ExecMainStatus=0 on each night of the round week (pass --systemd on the host, and read each night)",
+    "criterion 8: public season pages show the round within the ISR window the owner chose (D-316-10); a database read cannot measure it",
+    "criterion 7, host-side part: no new AFL Tables snapshot label, timer disabled, register retired (c5-accept covers the timers and register; the snapshot-label listing is host-side)"
+  ],
+  "exitCode": 12
+}
+c7 rc=12

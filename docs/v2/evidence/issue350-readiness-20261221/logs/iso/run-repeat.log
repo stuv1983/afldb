@@ -1,0 +1,40 @@
+batches before: 127
+plan2 rc=0
+  plan2| Review plan c6193ef36e250d96798e3bca11bf206afb833a66f037452a591100d5f8a67cba; no writes (OPEN: season row present, 0 clubs and 0 organisations to update)
+state="OPEN"
+changes={"insertSeason":false,"clubIds":[],"orgIds":[]}
+apply2 rc=0
+  apply2| OUTCOME NOTHING_WRITTEN (exit 0)
+  apply2| NOTHING WRITTEN: every reviewed row was already present; the transaction made no change.
+outcome="NOTHING_WRITTEN"
+exitCode=0
+--- the ORIGINAL plan applied again (stale-by-state: its baseline digest is the pre-opening one)
+apply-orig rc=1
+  apply-orig| OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+  apply-orig| REFUSED BEFORE MUTATION: a check failed before the first write statement; nothing was written.
+  apply-orig| detail: ISSUE-350 season opening refused: baseline drift; re-plan and obtain new execution approval
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/mnt/ssd/afldb-i350-20261221/ev/d-repeat/apply-orig.json'
+    at Object.readFileSync (node:fs:440:20)
+    at [eval]:1:34
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/mnt/ssd/afldb-i350-20261221/ev/d-repeat/apply-orig.json'
+}
+
+Node.js v22.23.2
+check-repeat rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest 803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb problems []
+batches after: 127
+HISTORICAL DIGEST unchanged by the repeats

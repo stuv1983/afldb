@@ -1,0 +1,3 @@
+OUTCOME ROLLED_BACK (exit 2)
+ROLLED BACK: the transaction did not commit; the database holds its pre-transaction state (sequence values consumed by the attempt are not returned).
+detail: ISSUE-350 season opening refused: post-write verification failed; rolled back: clubs 1 is not exactly its planned content; clubs 3 is not exactly its planned content; clubs 4 is not exactly its planned content; clubs 5 is not exactly its planned content; clubs 6 is not exactly its planned content; clubs 9 is not exactly its planned content; clubs 10 is not exactly its planned content; clubs 11 is 

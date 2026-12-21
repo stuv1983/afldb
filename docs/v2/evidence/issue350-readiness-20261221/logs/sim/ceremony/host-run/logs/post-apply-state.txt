@@ -1,0 +1,2 @@
+STATE PLANNED RESULT PRESENT (the season is open as contracted)
+[tool log /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z/logs/state-3.log exit 0]
