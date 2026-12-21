@@ -244,3 +244,22 @@ Under the stubbed run, `tests/draftguru-acquisition.test.ts` > "tolerates CRLF f
 - Brownlow fixture-identity prerequisite (stage B0) loads the retained authentic snapshot: 212 records, four finals refusals, stable digest
 - Brownlow fixture-identity prerequisite (stage B0) refuses a single changed byte in a retained fixture file
 
+
+## Final Windows run at round 2 (22 Dec 2026, workstation, Node v26.13.1)
+
+`npx vitest run --exclude "tests/integration/**"` in `D:\dev\afldb-issue-412b` at `1c7bc2c2`'s test tree (no `.env`,
+`AFLDB_TEST_DATABASE_URL` unset, `AFLDB_PYTHON` = an isolated venv with Python 3.15.2 + psycopg 3.3.10 + tzdata, the
+1,219 git-ignored snapshot files copied by name from the Linux workspace, nothing under `afl_api/fixtures`):
+**220 files, 14,552 tests: 14,325 passed, 0 failed, 227 skipped** (`windows/win-final-nodb-summary.txt`).
+
+An earlier pass of the same tree without the snapshots staged gave 21 failures, all one named prerequisite (20
+"Required git-ignored source snapshot is missing", 1 DraftGuru gate check stopping at the missing snapshot directory)
+plus **one genuine defect introduced in round 2 and fixed**: `tests/v2-season-seal.test.ts` writer inventory found the
+new `tools/dev/prepare-brownlow-clean-clone.ts` (it UPDATEs `brownlow_round_votes`) unclassified; it is now `offline`.
+
+Skips (227) = 23 of the 24 Linux skips (all but the `db-test-rebuild` non-22 inverse test, which RUNS on Node 26) +
+`db-test-rebuild` 19 (16 guard cases `[requires Node 22]`, T3 included, and 3 symlink/POSIX-path cases) + 185
+pre-existing platform-declared skips: `afl-api-cutover` 60, `prune-not-found` 35 (4 of them PR #90's
+`[requires Linux]`), `gap029-ops` 27, `deploy-release` 25, `afl-api-ingestion-safety` 17, `deploy-web-unit` 15,
+`b1a-successor-lib` 3, `afl-api-lineup` 2, `db-promotion-check` 1. Linux is authoritative; none of the 185 or the
+16 Node-gated cases is skipped on Linux Node 22.
