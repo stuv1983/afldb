@@ -52,6 +52,7 @@ import {
 } from '../tools/dev/preflight-core';
 import {
   classifySeedTier,
+  classifyTierP,
   EXPECTED_NODE_MAJOR,
   nodeVersionFinding,
   platformFinding,
@@ -64,7 +65,14 @@ import {
   seedTierFinding,
   snapshotFindings,
   testDsnProblems,
+  TIER_P_EXPECTED,
+  TIER_P_LABEL_ACTOR_EMAIL,
+  TIER_P_ROOKIE_ACTOR_EMAIL,
+  TIER_P_SIGNAL_SQL,
+  tierPFinding,
+  type TierPSignal,
 } from '../tools/dev/test-preflight-core';
+import { ACTOR_EMAIL, EVIDENCE_PATH, EXPECTED_ROOKIES } from '../tools/v2/rebuild-tier-p';
 import { runBootstrap } from '../tools/dev/bootstrap-worktree';
 import { runMergeReadiness } from '../tools/dev/merge-readiness';
 
@@ -400,6 +408,11 @@ describe('operator preflight safety', () => {
 });
 
 describe('AFLDB-ISSUE-412 test-environment preflight (--mode test)', () => {
+  it('accepts --expect-base tier-p (round 2) and still refuses an unknown base', () => {
+    expect(defaultsFor(parsePreflightArgs(['--mode', 'test', '--expect-base', 'tier-p'])).expectBase).toBe('tier-p');
+    expect(() => parsePreflightArgs(['--mode', 'test', '--expect-base', 'tierp'])).toThrow(/Unknown --expect-base/);
+  });
+
   it('parses --mode test, defaults the base to any, and never inherits deploy defaults', () => {
     const options = defaultsFor(parsePreflightArgs(['--mode', 'test']));
     expect(options).toMatchObject({ mode: 'test', expectBase: 'any' });
@@ -492,6 +505,89 @@ describe('AFLDB-ISSUE-412 test-environment preflight (--mode test)', () => {
     expect(seedTierFinding('partial', leaked, 'any').status).toBe('FAIL');
     expect(SEED_COUNTS_SQL).toMatch(/::int AS award_winners/);
     expect(SEED_COUNTS_SQL).not.toMatch(/\b(INSERT|UPDATE|DELETE|DROP|TRUNCATE)\b/i);
+  });
+
+  describe('tier P overlay detection (--expect-base tier-p, ISSUE-412 round 2 S6)', () => {
+    const empty = { clubs: 0, organizations: 0, afltables_source: 0, seasons: 0, players: 0, matches: 0, draft_picks: 0, award_winners: 0 };
+    const seeded = { clubs: 24, organizations: 21, afltables_source: 1, seasons: 130, players: 13000, matches: 16000, draft_picks: 6810, award_winners: 4000 };
+    const present: TierPSignal = { label_overrides: 64, rookie_overrides: 8, labelled_matches: 64 };
+    const absent: TierPSignal = { label_overrides: 0, rookie_overrides: 0, labelled_matches: 0 };
+
+    it('pins the signal to the overlay tool: constants, actor emails and the evidence entry count', () => {
+      const evidence = JSON.parse(readFileSync(join(process.cwd(), EVIDENCE_PATH), 'utf8')) as { entries: unknown[] };
+      expect(TIER_P_EXPECTED.labels).toBe(evidence.entries.length);
+      expect(TIER_P_EXPECTED.rookies).toBe(EXPECTED_ROOKIES);
+      expect(TIER_P_ROOKIE_ACTOR_EMAIL).toBe(ACTOR_EMAIL);
+      const applier = readFileSync(join(process.cwd(), 'tools/v2/apply-gap029-match-events.ts'), 'utf8');
+      expect(applier).toContain(`'${TIER_P_LABEL_ACTOR_EMAIL}'`);
+    });
+
+    it('classifies present, absent and partial overlays by the exact signature, never a loose threshold', () => {
+      expect(classifyTierP(present)).toBe('present');
+      expect(classifyTierP(absent)).toBe('absent');
+      // a tier S base with some labelled matches from elsewhere but no overlay overrides is still absent
+      expect(classifyTierP({ ...absent, labelled_matches: 3 })).toBe('absent');
+      // interrupted or hand-edited overlays are partial: one family only, one short, one over, or labels without effect
+      expect(classifyTierP({ ...present, rookie_overrides: 0 })).toBe('partial');
+      expect(classifyTierP({ ...present, label_overrides: 0 })).toBe('partial');
+      expect(classifyTierP({ ...present, label_overrides: 63 })).toBe('partial');
+      expect(classifyTierP({ ...present, label_overrides: 65 })).toBe('partial');
+      expect(classifyTierP({ ...present, rookie_overrides: 7 })).toBe('partial');
+      expect(classifyTierP({ ...present, rookie_overrides: 9 })).toBe('partial');
+      expect(classifyTierP({ ...present, labelled_matches: 63 })).toBe('partial');
+      expect(classifyTierP({ ...present, labelled_matches: 65 })).toBe('partial');
+    });
+
+    it('is READY only on a seeded base that carries the overlay when tier-p is expected', () => {
+      expect(seedTierFinding('seeded', seeded, 'tier-p').status).toBe('PASS');
+      expect(tierPFinding('seeded', present, 'tier-p')).toMatchObject({ status: 'PASS' });
+    });
+
+    it('is BLOCKED naming the overlay step and the docs section when the base lacks it, is partial, or is not seeded', () => {
+      const lacks = tierPFinding('seeded', absent, 'tier-p');
+      expect(lacks?.status).toBe('FAIL');
+      expect(lacks?.details.join(' ')).toMatch(/rebuild-tier-p\.ts/);
+      expect(lacks?.details.join(' ')).toContain('"Tier P overlay"');
+      expect(lacks?.details.join(' ')).toMatch(/G-a and G-b/);
+      const half = tierPFinding('seeded', { ...present, label_overrides: 10 }, 'tier-p');
+      expect(half?.status).toBe('FAIL');
+      expect(half?.details.join(' ')).toMatch(/Drop the copy and rebuild/);
+      const schemaOnly = seedTierFinding('schema-only', empty, 'tier-p');
+      expect(schemaOnly.status).toBe('FAIL');
+      expect(schemaOnly.details.join(' ')).toContain('"Tier P overlay"');
+      const partialBase = seedTierFinding('partial', { ...empty, clubs: 2 }, 'tier-p');
+      expect(partialBase.status).toBe('FAIL');
+      // no overlay read on a base that is not seeded
+      expect(tierPFinding('schema-only', null, 'tier-p')).toBeUndefined();
+      expect(tierPFinding('partial', null, 'tier-p')).toBeUndefined();
+    });
+
+    it('states under --expect-base seeded or any that G-a and G-b need the overlay, as INFO or WARN and never FAIL', () => {
+      for (const expected of ['seeded', 'any'] as const) {
+        const lacks = tierPFinding('seeded', absent, expected);
+        expect(lacks?.status).toBe('INFO');
+        expect(lacks?.label).toMatch(/gridley-corpus G-a and G-b/);
+        expect(tierPFinding('seeded', present, expected)?.status).toBe('INFO');
+        expect(tierPFinding('seeded', { ...present, label_overrides: 1 }, expected)?.status).toBe('WARN');
+      }
+      expect(seedTierFinding('seeded', seeded, 'seeded').status).toBe('PASS');
+    });
+
+    it('says nothing about the overlay when a schema-only base is expected', () => {
+      expect(tierPFinding('seeded', present, 'schema-only')).toBeUndefined();
+      expect(tierPFinding('schema-only', null, 'schema-only')).toBeUndefined();
+      expect(seedTierFinding('schema-only', empty, 'schema-only').status).toBe('PASS');
+    });
+
+    it('reads the signal with one read-only, cast SELECT that names the overlay actors by exact email', () => {
+      expect(TIER_P_SIGNAL_SQL).toMatch(/^\s*SELECT/);
+      expect(TIER_P_SIGNAL_SQL).not.toMatch(/\b(INSERT|UPDATE|DELETE|DROP|TRUNCATE|ALTER|CREATE|GRANT)\b/i);
+      expect(TIER_P_SIGNAL_SQL).toContain(`u.email = '${TIER_P_LABEL_ACTOR_EMAIL}'`);
+      expect(TIER_P_SIGNAL_SQL).toContain(`u.email = '${TIER_P_ROOKIE_ACTOR_EMAIL}'`);
+      for (const column of ['label_overrides', 'rookie_overrides', 'labelled_matches']) {
+        expect(TIER_P_SIGNAL_SQL).toContain(`::int AS ${column}`);
+      }
+    });
   });
 
   it('exposes the documented package scripts', () => {

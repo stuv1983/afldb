@@ -32,16 +32,19 @@ import {
 } from './preflight-core';
 import {
   SEED_COUNTS_SQL,
+  TIER_P_SIGNAL_SQL,
   classifySeedTier,
   nodeVersionFinding,
   platformFinding,
   pythonFinding,
   retiredPythonEnvFinding,
   seedTierFinding,
+  tierPFinding,
   snapshotFindings,
   withheldInputFindings,
   testDsnProblems,
   type ExpectedBase,
+  type TierPSignal,
   type SeedCounts,
 } from './test-preflight-core';
 import { resolveTestPython } from '../../tests/python-interpreter';
@@ -296,8 +299,13 @@ async function checkTestEnvironment(report: Report, expectBase: ExpectedBase): P
       localMigrations: collectMigrationSources(PROJECT_ROOT).current.migrations },
     (finding) => report.add(finding.status, finding.label, finding.details));
     const [counts] = await sql.unsafe<SeedCounts[]>(SEED_COUNTS_SQL);
-    const tier = seedTierFinding(classifySeedTier(counts), counts, expectBase);
+    const baseTier = classifySeedTier(counts);
+    const tier = seedTierFinding(baseTier, counts, expectBase);
     report.add(tier.status, tier.label, tier.details);
+    // AFLDB-ISSUE-412 round 2: the tier P overlay is read only on a seeded base, in the same read-only session.
+    const [signal] = baseTier === 'seeded' && expectBase !== 'schema-only' ? await sql.unsafe<TierPSignal[]>(TIER_P_SIGNAL_SQL) : [];
+    const overlay = tierPFinding(baseTier, signal ?? null, expectBase);
+    if (overlay) report.add(overlay.status, overlay.label, overlay.details);
   } catch (error) {
     report.add('FAIL', 'integration database preflight', [
       error instanceof Error ? redactConnectionError(error.message, dsn) : 'connection/query failed',
@@ -319,7 +327,7 @@ function usage(): void {
   --expect-database NAME                           exact database identity
   --expect-role NAME                               optional exact PostgreSQL role
   --ssh-host HOST                                  require a read-only BatchMode SSH probe
-  --expect-base seeded|schema-only|any             --mode test only: integration base tier (default any)
+  --expect-base seeded|schema-only|tier-p|any      --mode test only: integration base tier (default any); tier-p = seeded + overlay
 
 Promotion sides:
   source  a *_test database (default AFLDB_TEST_DATABASE_URL / afldb_test); migration parity required

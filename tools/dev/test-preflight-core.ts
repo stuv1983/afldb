@@ -228,7 +228,11 @@ export function classifySeedTier(counts: SeedCounts): TestBaseTier {
   return 'partial';
 }
 
-export type ExpectedBase = 'seeded' | 'schema-only' | 'any';
+/**
+ * `tier-p` is the seeded base PLUS the tier P overlay (tools/v2/rebuild-tier-p.ts, ISSUE-363). The overlay is what
+ * tests/integration/gridley-corpus.test.ts G-a and G-b need (docs/testing.md "Tier P overlay").
+ */
+export type ExpectedBase = 'seeded' | 'schema-only' | 'tier-p' | 'any';
 
 export function seedTierFinding(tier: TestBaseTier, counts: SeedCounts, expected: ExpectedBase): PreflightFinding {
   const details = [Object.entries(counts).map(([k, v]) => `${k}=${v}`).join(' ')];
@@ -237,11 +241,17 @@ export function seedTierFinding(tier: TestBaseTier, counts: SeedCounts, expected
       + ' Recreate the database from its template before trusting any result.');
     return { status: 'FAIL', label: 'integration database base tier: partial', details };
   }
-  if (expected !== 'any' && tier !== expected) {
+  // tier-p is judged in two parts: this function requires the seeded tier S base, tierPFinding the overlay on it.
+  const wanted = expected === 'tier-p' ? 'seeded' : expected;
+  if (wanted !== 'any' && tier !== wanted) {
     details.push(tier === 'schema-only'
       ? 'A schema-only base is valid only for the suites designed for it (docs/testing.md "Bases"); about 76'
         + ' integration files need the seeded tier S rebuild and fail on missing clubs, sources or players.'
       : 'A seeded base was found where a schema-only base was expected.');
+    if (expected === 'tier-p') {
+      details.push('--expect-base tier-p needs the seeded base first (docs/testing.md "Build the seeded base"), then the'
+        + ' tier P overlay on a fresh copy of it (docs/testing.md "Tier P overlay").');
+    }
     return { status: 'FAIL', label: `integration database base tier: ${tier} (expected ${expected})`, details };
   }
   if (tier === 'schema-only' && expected === 'any') {
@@ -250,4 +260,73 @@ export function seedTierFinding(tier: TestBaseTier, counts: SeedCounts, expected
     return { status: 'WARN', label: 'integration database base tier: schema-only', details };
   }
   return { status: 'PASS', label: `integration database base tier: ${tier}`, details };
+}
+
+/**
+ * AFLDB-ISSUE-412 round 2 (S6): the tier P overlay signal. tools/v2/rebuild-tier-p.ts writes no marker row, so the
+ * signal is the overlay's own, exact content signature: the active `matches/match_event` overrides authored by the
+ * GAP-029 label applier's actor, the active `draft_picks/selection` overrides authored by the overlay's own Super
+ * Admin, and the labelled matches those overrides produce. A tier S base holds none of these (it has zero
+ * auth_users; the tool refuses a target that already has any). The counts are the tool's own constants
+ * (64 evidence entries, EXPECTED_ROOKIES = 8), pinned against the tool and the evidence file in
+ * tests/workflow-preflight.test.ts so a change there cannot silently make this signal stale.
+ */
+export const TIER_P_LABEL_ACTOR_EMAIL = 'v2-gap-029-event-correction@example.invalid';
+export const TIER_P_ROOKIE_ACTOR_EMAIL = 'tier-p-overlay@tier-p-overlay.net';
+export const TIER_P_EXPECTED = { labels: 64, rookies: 8 } as const;
+
+export type TierPSignal = { label_overrides: number; rookie_overrides: number; labelled_matches: number };
+export type TierPState = 'present' | 'absent' | 'partial';
+
+/** One read-only statement; every count is cast so postgres.js returns numbers, not strings. */
+export const TIER_P_SIGNAL_SQL = `
+SELECT (SELECT count(*) FROM data_overrides o JOIN auth_users u ON u.id = o.admin_user_id
+         WHERE o.is_active AND o.entity_type = 'matches' AND o.field_group = 'match_event'
+           AND u.email = '${TIER_P_LABEL_ACTOR_EMAIL}')::int AS label_overrides,
+       (SELECT count(*) FROM data_overrides o JOIN auth_users u ON u.id = o.admin_user_id
+         WHERE o.is_active AND o.entity_type = 'draft_picks' AND o.field_group = 'selection'
+           AND u.email = '${TIER_P_ROOKIE_ACTOR_EMAIL}')::int AS rookie_overrides,
+       (SELECT count(*) FROM matches WHERE match_event IS NOT NULL)::int AS labelled_matches`;
+
+/**
+ * present: exactly the overlay's counts. absent: neither override family exists (tier S, whatever else the base
+ * holds). Anything else is partial: an interrupted overlay (the tool has no repair path) or a base edited by hand.
+ */
+export function classifyTierP(signal: TierPSignal): TierPState {
+  if (signal.label_overrides === TIER_P_EXPECTED.labels && signal.rookie_overrides === TIER_P_EXPECTED.rookies
+    && signal.labelled_matches === TIER_P_EXPECTED.labels) return 'present';
+  if (signal.label_overrides === 0 && signal.rookie_overrides === 0) return 'absent';
+  return 'partial';
+}
+
+const OVERLAY_STEP = 'Build it on a fresh copy of the seeded base with tools/v2/rebuild-tier-p.ts (docs/testing.md "Tier P overlay"),'
+  + ' then run the Gridley suite on a further copy of that overlay.';
+
+/**
+ * The tier P verdict. `signal` is null when the base is not seeded (nothing to read). Under --expect-base tier-p an
+ * absent or partial overlay is a FAIL (BLOCKED) naming the overlay step; under seeded/any it is INFO or WARN, so a
+ * routine seeded run still states that gridley-corpus G-a and G-b cannot pass without it. schema-only expects none.
+ */
+export function tierPFinding(tier: TestBaseTier, signal: TierPSignal | null, expected: ExpectedBase): PreflightFinding | undefined {
+  if (expected === 'schema-only') return undefined;
+  if (tier !== 'seeded' || signal === null) return undefined;
+  const state = classifyTierP(signal);
+  const counts = `label_overrides=${signal.label_overrides} rookie_overrides=${signal.rookie_overrides} labelled_matches=${signal.labelled_matches}`;
+  if (state === 'present') {
+    return { status: expected === 'tier-p' ? 'PASS' : 'INFO', label: 'tier P overlay present (seeded base plus the GAP-029 labels and Rookie selections)',
+      details: [counts] };
+  }
+  if (expected === 'tier-p') {
+    return state === 'absent'
+      ? { status: 'FAIL', label: 'tier P overlay absent on the seeded base (expected tier-p)',
+        details: [counts, 'tests/integration/gridley-corpus.test.ts G-a and G-b fail on tier S alone.', OVERLAY_STEP] }
+      : { status: 'FAIL', label: 'tier P overlay incomplete on the seeded base (expected tier-p)',
+        details: [counts, `Expected label_overrides=${TIER_P_EXPECTED.labels} rookie_overrides=${TIER_P_EXPECTED.rookies}`
+          + ` labelled_matches=${TIER_P_EXPECTED.labels}: an interrupted overlay has no repair path. Drop the copy and rebuild it.`, OVERLAY_STEP] };
+  }
+  return state === 'absent'
+    ? { status: 'INFO', label: 'tier P overlay absent: gridley-corpus G-a and G-b need it and fail on this base',
+      details: [counts, 'Every other seeded suite is unaffected. Pass --expect-base tier-p to require it. ' + OVERLAY_STEP] }
+    : { status: 'WARN', label: 'tier P overlay incomplete on the seeded base',
+      details: [counts, 'An interrupted or hand-edited overlay: drop the copy and rebuild it. ' + OVERLAY_STEP] };
 }

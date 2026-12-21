@@ -590,6 +590,153 @@ describe('import_external_grids.py — a dry run writes nothing', () => {
 });
 
 // ---------------------------------------------------------------------------
+// A legacy-schema archive rebuilt, at test time, from the tracked corpus
+// ---------------------------------------------------------------------------
+
+/**
+ * AFLDB-ISSUE-412 round 2 (S4). The only case that proved the importer at the scale and shape of the real
+ * rescued archive (V-S1.1, ISSUE-118 section 20.6) needed the 537 MB legacy `sports_data_lab` SQLite, which is
+ * outside this repository. Everything the importer does with such an archive is reproducible from tracked data:
+ * `tests/fixtures/gridley/corpus.json` holds every board the live Gridley API served, with `title` and
+ * `subtitle` kept apart. This block rebuilds a `historic_grids` table from boards #1-#1123 in a temp directory,
+ * flattening each axis item with the legacy `gridley_label()` rule documented in ISSUE-118 section 4.1
+ * (empty subtitle -> title; title casefold-contained in subtitle -> subtitle alone; otherwise
+ * "title subtitle"), and drives the real importer over it.
+ *
+ * What this proves that the two-board synthetic cases above do not: 1,123 real-shaped rows validate with no
+ * rejection; the importer's report reproduces the archive's own figures (1,123 boards, #1-#1123, 2023-07-17 to
+ * 2026-08-12, 6,738 axis occurrences, 788 distinct raw labels) from a source the archive does not share;
+ * and every real label, emoji and variation selector included, survives sqlite -> JSON -> importer verbatim.
+ *
+ * What it does NOT prove, and why the archive case below stays: it is a RECONSTRUCTION by the documented rule,
+ * not the archive. The 788/6,738 expected values were measured on the real archive (ISSUE-118 sections 3 and 4);
+ * that the reconstruction reproduces them corroborates both sides, but only the real file can show that the
+ * legacy bytes themselves (their JSON encoding, their other tables, the independent capture-time provenance of
+ * ISSUE-118 section 10.1) are still importable.
+ */
+describe('import_external_grids.py — a legacy-schema archive rebuilt from the tracked Gridley corpus', () => {
+  const CORPUS_PATH = join(root, 'tests', 'fixtures', 'gridley', 'corpus.json');
+  /** The archive ended at board #1123; the tracked corpus runs past it, so the rebuild is cut to match. */
+  const ARCHIVE_LAST_BOARD = 1123;
+
+  let rebuilt: { archive: string; expectedLabels: string } | undefined;
+  function rebuild(): { archive: string; expectedLabels: string } {
+    if (rebuilt) return rebuilt;
+    const dir = workspace();
+    const archive = join(dir, 'rebuilt-afl.db');
+    const expectedLabels = join(dir, 'expected-labels.json');
+    const program = [
+      'import json, sqlite3, sys',
+      'corpus = json.load(open(sys.argv[2], encoding="utf-8"))',
+      'last = int(sys.argv[4])',
+      'def label(item):',
+      '    title = item.get("title") or ""',
+      '    subtitle = item.get("subtitle") or ""',
+      '    if not subtitle:',
+      '        return title',
+      '    if title.casefold() in subtitle.casefold():',
+      '        return subtitle',
+      '    return title + " " + subtitle',
+      'con = sqlite3.connect(sys.argv[1])',
+      'con.execute("CREATE TABLE historic_grids (grid_num INTEGER PRIMARY KEY, date TEXT,'
+        + ' source TEXT, rows_json TEXT, cols_json TEXT, unsupported_json TEXT, note TEXT)")',
+      'expected = {}',
+      'for board in sorted(corpus["boards"], key=lambda b: b["board"]):',
+      '    if board["board"] > last:',
+      '        continue',
+      '    rows = [label(i) for i in board["rows"]]',
+      '    cols = [label(i) for i in board["cols"]]',
+      '    con.execute("INSERT INTO historic_grids VALUES (?,?,?,?,?,?,?)",',
+      '        (board["board"], board["date"], "Gridley", json.dumps(rows), json.dumps(cols), "[]", ""))',
+      '    expected[str(board["board"])] = rows + cols',
+      'con.commit(); con.close()',
+      'json.dump(expected, open(sys.argv[3], "w", encoding="utf-8"))',
+    ].join('\n');
+    const built = runPython(program, [archive, CORPUS_PATH, expectedLabels, String(ARCHIVE_LAST_BOARD)]);
+    expect(built.status, built.stderr).toBe(0);
+    rebuilt = { archive, expectedLabels };
+    return rebuilt;
+  }
+
+  it('is cut from a corpus that holds the archive’s one-board-per-day numbering', () => {
+    // ISSUE-118 section 3: date = 2023-07-16 + grid_num days, for every board, with no gap.
+    const { boards } = JSON.parse(readFileSync(CORPUS_PATH, 'utf8')) as { boards: Array<{ board: number; date: string }> };
+    const cut = boards.filter((b) => b.board <= ARCHIVE_LAST_BOARD).sort((a, b) => a.board - b.board);
+    expect(cut.map((b) => b.board)).toEqual(Array.from({ length: ARCHIVE_LAST_BOARD }, (_, i) => i + 1));
+    const day0 = Date.UTC(2023, 6, 16);
+    for (const b of cut) {
+      expect(b.date, `board #${b.board}`).toBe(new Date(day0 + b.board * 86_400_000).toISOString().slice(0, 10));
+    }
+  });
+
+  it('validates all 1,123 boards without a single rejection, reproducing the archive’s own figures', () => {
+    const run = dryRun(rebuild().archive);
+    expect(run.status, run.stderr).toBe(0);
+    expect(run.stdout).toContain('boards parsed        : 1123');
+    expect(run.stdout).toContain('rows rejected        : 0');
+    expect(run.stdout).toContain('board number range   : #1 - #1123');
+    expect(run.stdout).toContain('board date range     : 2023-07-17 - 2026-08-12');
+    expect(run.stdout).toContain('gaps in number range : 0');
+    expect(run.stdout).toContain('duplicate numbers    : 0');
+    expect(run.stdout).toContain('duplicate dates      : 0');
+    // ISSUE-118 sections 3 and 4, measured on the real archive and here reproduced from live-API boards.
+    expect(run.stdout).toContain('axis occurrences     : 6738');
+    expect(run.stdout).toContain('distinct raw labels  : 788');
+    expect(run.stdout).toContain('No database was contacted.');
+  }, 120_000);
+
+  it('carries every label through sqlite, JSON and the importer byte-for-byte, emoji included', () => {
+    const { archive, expectedLabels } = rebuild();
+    const result = runPython([
+      'import json, sys',
+      'sys.path.insert(0, "tools/migration")',
+      'import import_external_grids as m',
+      'expected = json.load(open(sys.argv[2], encoding="utf-8"))',
+      'con = m.open_legacy(sys.argv[1])',
+      'checked, bad, non_ascii = 0, [], 0',
+      'for row in m.read_rows(con):',
+      '    board = m.parse_board(row)',
+      '    got = [label for _, _, label in board.axes()]',
+      '    checked += 1',
+      '    non_ascii += sum(1 for label in got if any(ord(ch) > 127 for ch in label))',
+      '    if got != expected[str(board.board_number)]:',
+      '        bad.append(board.board_number)',
+      'print(json.dumps({"checked": checked, "bad": bad[:10], "nonAscii": non_ascii}))',
+    ].join('\n'), [archive, expectedLabels]);
+    expect(result.status, result.stderr).toBe(0);
+    const out = JSON.parse(result.stdout.trim()) as { checked: number; bad: number[]; nonAscii: number };
+    expect(out.checked).toBe(1123);
+    expect(out.bad).toEqual([]);
+    // Guards the guard: the corpus really does contain non-ASCII labels, so this case exercises them.
+    expect(out.nonAscii).toBeGreaterThan(0);
+  }, 120_000);
+
+  it('leaves the rebuilt archive byte-identical and rejects the whole corpus when one row is corrupted', () => {
+    const { archive } = rebuild();
+    const before = sha256(archive);
+    expect(dryRun(archive).status).toBe(0);
+    expect(sha256(archive)).toBe(before);
+
+    // Corrupt one row of a copy: at 1,123 rows the importer must still fail closed for the WHOLE archive.
+    const corrupted = join(workspace(), 'corrupted.db');
+    const program = [
+      'import shutil, sqlite3, sys',
+      'shutil.copyfile(sys.argv[1], sys.argv[2])',
+      'con = sqlite3.connect(sys.argv[2])',
+      'con.execute("UPDATE historic_grids SET date = ? WHERE grid_num = 600", ("2025-03-01x",))',
+      'con.commit(); con.close()',
+    ].join('\n');
+    const prepared = runPython(program, [archive, corrupted]);
+    expect(prepared.status, prepared.stderr).toBe(0);
+    const run = dryRun(corrupted);
+    expect(run.status).toBe(1);
+    expect(run.stdout).toContain('date_not_iso');
+    expect(run.stdout).toContain('rows rejected        : 1');
+    expect(run.stderr).toContain('Nothing was written.');
+  }, 120_000);
+});
+
+// ---------------------------------------------------------------------------
 // The real archive
 // ---------------------------------------------------------------------------
 
