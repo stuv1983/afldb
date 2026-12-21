@@ -344,11 +344,12 @@ describe.runIf(blocksBash)('ISSUE-366 — the successor sitting blocks (stub pro
     });
   });
 
-  describe('R1: the probe verdict is the block\'s exit status', () => {
+  // AFLDB-ISSUE-412: r1-state.sh creates its record directory with `mkdir -p -m 700`, which Git Bash on NTFS refuses
+  // ("cannot change permissions"), so the block STOPs before the probe; a case passed there only when an earlier case
+  // had left the directory behind. The block runs on Linux only, so the whole describe is declared.
+  describe.skipIf(process.platform !== 'linux')('R1 [requires Linux: POSIX directory modes]: the probe verdict is the block\'s exit status', () => {
     const r1 = (env: Record<string, string>, probe = true) => block('r1-state.sh', probe ? [STAMP, 'probe'] : [STAMP], env);
-    // AFLDB-ISSUE-412: r1-state.sh creates its record directory with `mkdir -p -m 700`, which Git Bash on NTFS
-    // refuses ("cannot change permissions"), so the block STOPs before the probe. Linux is the only platform it runs on.
-    it.skipIf(process.platform !== 'linux')('[requires Linux: POSIX directory modes] COMMITTED exits 0, NOT-COMMITTED exits 10, STOP exits 3', () => {
+    it('COMMITTED exits 0, NOT-COMMITTED exits 10, STOP exits 3', () => {
       const c = r1({ STUB_RECOVER_OUT: 'R1 DECISION COMMITTED: x\\n', STUB_RECOVER_RC: '0' });
       expect(c.out).toContain('R1 RESULT COMMITTED'); expect(c.code).toBe(0);
       expect(c.calls).toMatch(new RegExp(`--recover-attempt ${STAMP}-commit-1 --record-dir ${home}/b1a-r6r-${STAMP} --baseline ${home}/backups/afldb-b1a-${STAMP}/baseline-v2.txt --baseline-sha256 missing`));

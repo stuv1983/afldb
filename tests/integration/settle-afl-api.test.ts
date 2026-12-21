@@ -1016,22 +1016,30 @@ beforeEach(async () => {
 }, 60_000);
 
 afterAll(async () => {
-  await cleanup();
-  // ISSUE-363: read here, asserted at the end (after the connection is released), so a change still lets every
-  // restoring step below run.
-  const snapshotIdentityAfter = snapshotIdentityBefore ? await snapshotProviderIdentity() : null;
-  // I244-F001 test-harness fix: this suite's cases legitimately drove real
-  // recomputes of seasons/club_seasons (§36 of afldb-issue244.md); cleanup()
-  // above removes the matches that produced that state but does not itself
-  // refresh the derived tables. Restore them to canonical truth from
-  // whatever season-2026 matches genuinely remain, so afldb_test is not left
-  // holding stale season/club rows keyed to fixture matches that no longer
-  // exist (see the helper's own doc comment for the full failure mode).
-  await recompute2026SeasonDerivedState();
-  await sql`DELETE FROM club_seasons WHERE club_id IN (${homeClubId}, ${awayClubId})`;
-  await sql`DELETE FROM clubs WHERE legacy_club_hist IN (${HOME_HIST}, ${AWAY_HIST})`;
-  await sql`DELETE FROM club_organizations WHERE name IN (${HOME_HIST}, ${AWAY_HIST})`;
-  await sql.end({ timeout: 5 });
+  let snapshotIdentityAfter: Awaited<ReturnType<typeof snapshotProviderIdentity>> | null = null;
+  try {
+    await cleanup();
+    // ISSUE-363: read here, asserted at the end (after the connection is released), so a change still lets every
+    // restoring step below run.
+    snapshotIdentityAfter = snapshotIdentityBefore ? await snapshotProviderIdentity() : null;
+    // I244-F001 test-harness fix: this suite's cases legitimately drove real
+    // recomputes of seasons/club_seasons (§36 of afldb-issue244.md); cleanup()
+    // above removes the matches that produced that state but does not itself
+    // refresh the derived tables. Restore them to canonical truth from
+    // whatever season-2026 matches genuinely remain, so afldb_test is not left
+    // holding stale season/club rows keyed to fixture matches that no longer
+    // exist (see the helper's own doc comment for the full failure mode).
+    await recompute2026SeasonDerivedState();
+  } finally {
+    // AFLDB-ISSUE-412: beforeAll commits these two namespaced fixture clubs BEFORE its precondition checks. When a
+    // check then failed (a schema-only database has no 'afltables' source), cleanup() threw first and the clubs
+    // stayed committed, so every later file in a shared run saw two clubs with a legacy_club_hist (settle-afltables
+    // then ran instead of refusing). They are removed by their own key whatever happened above.
+    await sql`DELETE FROM club_seasons WHERE club_id IN (SELECT id FROM clubs WHERE legacy_club_hist IN (${HOME_HIST}, ${AWAY_HIST}))`;
+    await sql`DELETE FROM clubs WHERE legacy_club_hist IN (${HOME_HIST}, ${AWAY_HIST})`;
+    await sql`DELETE FROM club_organizations WHERE name IN (${HOME_HIST}, ${AWAY_HIST})`;
+    await sql.end({ timeout: 5 });
+  }
   if (snapshotIdentityBefore) {
     // The snapshot's real identity row is exactly as this suite found it (content, or absence).
     expect(
