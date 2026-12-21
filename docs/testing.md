@@ -66,6 +66,7 @@ Some DB-free suites read git-ignored snapshots under `data/sources/`. They are n
 | `data/sources/draftguru/person-html-20260826` (247 files: sample.json, input/, raw/persons, http/, parsed/) | `draftguru-acquisition` | DraftGuru frozen Stage B1 sample; every file pinned in `issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/fixture-inputs.json` |
 | `data/sources/draftguru/full-history-20260826` (42 CSV) | `draftguru-acquisition` | DraftGuru browser-export CSV corpus, a non-importable parity oracle |
 | `data/sources/afltables/coaches/coaches-20260905/coaches-20260905-raw.tar` | `coach-reconciliation` | AFL Tables coaches raw bundle (387 members), owner-retained RB-1 input; pinned in `tools/rebuild/afltables/afltables-contract.json` |
+| `data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218` | `v2-brownlow-production-correction` (stage B0) | AFL API 2025 fixture snapshot; manifest sha256 pinned in `tools/v2/brownlow-fixture-prerequisite.ts` (`FIXTURE_PREREQUISITE_PIN`). `AFLDB_B0_RETAINED_ROOT` may name another root holding it plus `data/reference` |
 
 These are snapshot-contract tests: they pin counts and bytes of the accepted real snapshots, so synthetic fixtures would
 not test the same thing. Their logic is also covered by synthetic fixtures elsewhere in the same files.
@@ -86,6 +87,8 @@ never write to, move or delete the sources:
   `/mnt/ssd/afldb-close-20261108T061620Z/data/sources/draftguru/person-html-20260826` (also
   `/mnt/ssd/afldb-verify-20261108T002136Z`).
 - `/mnt/ssd/afldb-backlog-20261122-dg/src/data/sources/draftguru/full-history-20260826`.
+- `/mnt/ssd/afldb-close-20261108T061620Z/data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218` (its manifest
+  equals the pin; the B0 test re-verifies every file).
 - The owner-retained RB-1 package holds the C2 pair and the coaches tar
   (`docs/v2/isolated-rebuild.md` section 6). It is read-only and never cleaned.
 
@@ -131,7 +134,7 @@ IR run afldb_v2_<label>base_test -- $AFLDB_PYTHON tools/rebuild/draftguru/import
 IR run afldb_v2_<label>base_test -- node <a script that runs ANALYZE>   # club-comparison ceilings need it
 ```
 
-The rebuild takes about 20 to 30 minutes. Success ends `FINAL VALIDATION PASSED: 91 checks`. A PRECHECK or
+The rebuild took 574 s on streamanator (21 Dec 2026). Success ends `AFLDB-FINAL-VALIDATION PASSED: 91 checks`. A PRECHECK or
 validation failure is a finding: never edit a pin, contract or expected value to get past it. Rebuild the template
 whenever a commit touches `src/db/migrations`, `tools/db`, `tools/migration`, `tools/rebuild` or `data/`.
 
@@ -179,7 +182,8 @@ Every skipped test has a declared reason; the record lists them.
 Not authoritative. Known differences, all declared in the tests:
 
 - `[requires Linux: POSIX symlinks]` / `[requires Linux: chmod read-denial]` in `tests/prune-not-found.test.ts` (4) and
-  `[requires Linux: POSIX directory modes]` in `tests/b1a-successor-lib.test.ts` (1) are skipped off Linux, by title.
+  the `R1 [requires Linux: POSIX directory modes]` block in `tests/b1a-successor-lib.test.ts` (3) are skipped off Linux,
+  by title.
 - The `b1a-successor-lib` P10 historical-scenarios test gets a 300 s budget on Windows only (Git Bash spawns slowly).
 - Python-backed suites need `AFLDB_PYTHON` pointing at your own interpreter with psycopg (section 2).
 

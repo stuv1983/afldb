@@ -15,6 +15,28 @@ commit.
 
 ## [Unreleased]
 
+### Test infrastructure: one Python resolution, absent prerequisites fail instead of skip, a test preflight, and a seeded-base recipe (ISSUE-412) (21 December 2026; tests, tooling and docs only; no application behaviour changed; nothing deployed)
+
+- **Python:** every Python-backed test resolves its interpreter through `tests/python-interpreter.ts`. The order is `AFLDB_PYTHON`, then `PYTHON`, then the in-tree `.venv`, then the system interpreter. `AFLDB_TEST_PYTHON` is retired. The `.venv` is built from the existing hashed `tools/rebuild/python-runtime.requirements.txt` (`docs/testing.md` section 2). A missing interpreter or psycopg now fails with a message naming the remedy, instead of skipping.
+- **Source snapshots:** the suites that need the accepted real snapshots (fitzRoy, DraftGuru, AFL Tables coaches, the AFL API 2025 fixtures for Brownlow stage B0) now fail when a snapshot is absent, through `tests/source-snapshots.ts`, naming the path and the staging section. Their skips, their early returns and one vacuous pass are gone. `tools/dev/test-preflight-core.ts` lists the six required snapshots. The legacy Gridley archive test, whose input is outside the repository, names `AFLDB_LEGACY_SQLITE` in its skipped title.
+- **Isolation:**
+  - `settle-afl-api` now always removes its two fixture clubs, even when its `beforeAll` refuses. Before, they leaked into a shared database and changed later files' results. That leak caused the 68-test difference in the ISSUE-388 P6 worker's runs.
+  - The ordered scenario blocks in `settle-afltables` declare `{ shuffle: false }`.
+  - `venue-records` asserts instead of returning early, and names the seeded base when it is absent.
+- **Reporting:** `db-test-rebuild` now quotes a child's stderr line by line. Before, Vitest took a child's Node stack for the assertion's own stack. It then reported a real failure as an "unhandled error" from `convert-source-map`.
+- **Windows:**
+  - Linux-only tests are declared and skipped off Linux, with `[requires Linux: …]` in the title: 4 in `prune-not-found` and the 3-test R1 block in `b1a-successor-lib`.
+  - The P10 historical-scenarios test gets a 300 s budget on win32 only.
+  - No production code changed.
+- **New commands:**
+  - `npm run test:preflight` (`preflight --mode test [--expect-base seeded|schema]`), which prints READY or BLOCKED.
+  - `npm run test:unit` and `npm run test:integration`.
+  - `npm test` is unchanged.
+- **Docs:**
+  - New: `docs/testing.md`. It covers runtimes, Python, snapshots, building the seeded base, safety checks, commands and expected results.
+  - `docs/v2/isolated-rebuild.md` sections 3 and 5 are marked historical.
+  - Record: `issues/open/AFLDB-ISSUE-412.md`.
+
 ### 2027 season opened on production (ISSUE-350, 332) (21 December 2026; production data change)
 
 - **Production now holds the 2027 season.** The owner amended D-350-1 to permit opening on Mon 21 Dec 2026 and gave O-11 for plan `94b7c325adf367e8b352fe1be09769c5939592f38f5c8abfca2acc91595ce745` at revision `7d92042f`. The audited I350 opening ran once at 2026-12-21T05:42:31Z (16:42 AEDT) on the workstation runner route and ended **COMMITTED_VERIFIED**. It inserted one `seasons` row for 2027 (every measured column NULL) and set `last_season` to 2027 on 18 `clubs` and 18 `club_organizations` rows, ids `[1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24]`. It also added one audit `import_batches` row (id 135). Nothing else was written.

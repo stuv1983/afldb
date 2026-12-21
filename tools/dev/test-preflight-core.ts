@@ -59,6 +59,12 @@ export const REQUIRED_SOURCE_SNAPSHOTS: readonly SourceSnapshot[] = [
       + 'tools/rebuild/afltables/afltables-contract.json coaches raw_bundle; docs/v2/isolated-rebuild.md section 6)',
     readBy: ['tests/coach-reconciliation.test.ts'],
   },
+  {
+    path: 'data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218',
+    provenance: 'AFL API 2025 fixture snapshot, the Brownlow stage B0 prerequisite (manifest sha256 pinned in '
+      + 'tools/v2/brownlow-fixture-prerequisite.ts FIXTURE_PREREQUISITE_PIN)',
+    readBy: ['tests/v2-brownlow-production-correction.test.ts'],
+  },
 ];
 
 export function nodeVersionFinding(version: string): PreflightFinding {

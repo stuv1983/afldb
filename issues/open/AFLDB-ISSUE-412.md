@@ -113,7 +113,14 @@ must be set" (99) or "DATABASE_URL is not set" (2), so none of their tests ran.
 - **Same class elsewhere, also converted:**
   - `draftguru-import`: the snapshot skip `itPy`.
   - `coach-reconciliation`: the raw-bundle skip.
-- **Inventory:** `REQUIRED_SOURCE_SNAPSHOTS` in `tools/dev/test-preflight-core.ts`, with provenance in
+- **Also converted, found in the final skip ledger:**
+  - `v2-brownlow-production-correction`: its two stage-B0 tests skipped unless `AFLDB_B0_RETAINED_ROOT` was set.
+    They now read the snapshot `data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218` from the checkout (or
+    from that root) and fail when it is absent. The snapshot was staged read-only from
+    `/mnt/ssd/afldb-close-20261108T061620Z`; the test itself checks the manifest pin and every file hash, and passed.
+  - `external-grids-import`: the archive test reads the legacy `sports_data_lab` SQLite database, which is outside
+    the repository. It is a declared optional input: the skip now names `AFLDB_LEGACY_SQLITE` in its title.
+- **Inventory:** `REQUIRED_SOURCE_SNAPSHOTS` in `tools/dev/test-preflight-core.ts` (six snapshots), with provenance in
   `docs/testing.md` section 3.
 - **Provenance found:**
   - The rem3 `person-html-20260826` copy is incomplete: it holds `sample.json` and `input/` only.
@@ -134,10 +141,12 @@ must be set" (99) or "DATABASE_URL is not set" (2), so none of their tests ran.
   - The script itself is Linux-only.
   - These are now `skipIf(process.platform !== 'linux')`, with `[requires Linux: …]` in the title.
 - **`b1a-successor-lib`:**
-  - R1 COMMITTED is Linux only: `r1-state.sh:29` runs `mkdir -p -m 700`, which Git Bash on NTFS refuses ("cannot change
-    permissions"). It is declared as above.
-  - P10 historical scenarios is **not** a defect: it took about 110 s under Git Bash against the 30 s budget, and passed
-    with a longer one. It now gets 300 s on win32 only. Its assertions are unchanged.
+  - The R1 block (3 tests) is Linux only: `r1-state.sh:29` runs `mkdir -p -m 700`, which Git Bash on NTFS refuses
+    ("cannot change permissions"), so the block STOPs before its probe. The first Windows run showed one case failing;
+    a second showed a different one, because a case passed only when an earlier case had left the directory behind. The
+    whole `describe` is declared as above.
+  - P10 historical scenarios is **not** a defect: it took 112 s under Git Bash (measured in the final Windows run)
+    against the 30 s budget, and passed with a longer one. It now gets 300 s on win32 only. Its assertions are unchanged.
   - Both pass on Linux under Node 22 and Node 26.
 - **The convert-source-map "unhandled error", root cause found.**
   - The masked test is `tests/db-test-rebuild.test.ts`, "loads the runner-style CommonJS TypeScript path with real type
@@ -152,3 +161,113 @@ must be set" (99) or "DATABASE_URL is not set" (2), so none of their tests ran.
     on Linux Node 26.13.1 (downloaded into the workspace, checksum verified). The rehearsal tool is bound to Node 22 on
     streamanator (ISSUE-320). The preflight warns on any Node major other than 22.
   - Recorded here as a known limitation (LOW). No production code changed.
+
+## 7. Seeded integration base (S7)
+
+- **Tier S rebuild at `faef8899`** in `isolated-pg run` on the workspace's own cluster (port 55712), into
+  `afldb_v2_rb_i412_test`:
+  - rc 0, 574 s, 30 stages, `AFLDB-FINAL-VALIDATION PASSED: 91 checks`, ledger 119;
+  - no DSN in its output;
+  - 97 tables (clubs 24, players 13,365, matches 17,056, seasons 131, draft_picks 6,810);
+  - template content fingerprint `08d7b41ae3113f35b5b07456de15be65839a74d73e4cdcec06ca59417b6bd685`, taken before any copy.
+- **Bridge (F-003, F-004):**
+  - The child was exported read-only from the template against parent `-v3` (rc 0).
+  - It was imported into the copy `afldb_v2_i412base_test` (rc 0; 5,057 persons, 6,810 picks, 3,559 bridge
+    authorities, 1,493 unmatched), followed by `ANALYZE` (rc 0).
+  - `git status --porcelain` was empty afterwards.
+  - Vitest never ran against the rb template or the bridged base. Every run used a fresh `create-db --template` copy.
+- **The schema-only base** is `create-db` plus `db:migrate:test` plus `db:privileges:test`.
+- **Suite-to-base matrix (F-001):**
+
+| Suites | Base | Result |
+|---|---|---|
+| The integration suite as a whole (104 files, per-file mode) | seeded, bridged | section 10 |
+| `v2-coleman-publication` (28) | schema-only (its file refuses any Coleman 2001 row it did not create) | 28/28 |
+| `settle-afl-api` OD-5 block (74) | an `afldb_v2_rb_*_test` copy of the seeded base, shared mode | 74/74 |
+| `isolated-populated-lifecycle` (17), destructive | a fresh migrated rb copy plus `load_reference_data.py` (ISSUE-316 L7 recipe) | 17/17 |
+| `db-promotion-receipts` (7) | the ISSUE-322 recipe (`afldb_v2_i322_base_test` plus its three template copies) | 7/7 |
+| `import-role-match-lock` (1) | an rb copy of the seeded base, with its own import DSN set inside the child | 1/1 |
+| `gridley-corpus` (1,213) | a copy of the tier P overlay (`tools/v2/rebuild-tier-p.ts`, rc 0) | 1,212/1,213; the one failure is G-c (known, ISSUE-118) |
+| `v2-brownlow-production-correction`, `v2-brownlow-eligibility-2025-rehearsal` | dedicated Brownlow clones | **blocked**: their template derives from the quarantined ISSUE-331 WSL store (CLAUDE.md "Quarantined local stores") |
+| `settle-promotion-deadlock` Phase B (11) | the dedicated Windows `afldb_test` window runner | **blocked**: not a disposable database |
+| `brownlow-pending-populated` (4) | a C2 rehearsal database | **blocked**: no such database may be created here |
+
+- **The first two lifecycle attempts were refused correctly:**
+  - On the seeded base: "the target must be a fresh migrated database".
+  - On a migrated rb copy without reference data: "sources 'afl_api' … 'afltables' must both exist".
+  - Both refusals are the suite's own guards, so neither was a defect. The third attempt, with the documented recipe,
+    passed.
+- **F-010 (rebuild failure branch):** not needed, because the rebuild passed first time.
+
+## 8. Isolation (S8)
+
+The worker saw `settle-afltables` skip 68 tests at one revision and pass them at the other, and one `venue-records`
+test fail and then pass. Both ran on a schema-only database. Every run below used its own fresh copy
+(`logs/iso-rc.txt` on the host).
+
+| Run | Result |
+|---|---|
+| Schema-only, each alone | `settle-afltables` 85 skipped, with a clear `beforeAll` refusal ("fewer than two clubs with a legacy_club_hist"); `venue-records` 10 failed / 5 passed |
+| Seeded, each alone | 85/85 and 15/15 |
+| Seeded pair: default order, file shuffle (seeds 101 and 202), per-file | 100/100 each |
+| Seeded pair, full shuffle (seed 303) | **28 failed** (see below) |
+| Seeded pair after the fix, full shuffle (seeds 303 and 404) | 100/100 each |
+| Seeded, per-file, files in parallel (`--fileParallelism --maxWorkers=4`): the pair plus `club-coach-records` and `match-admin-create` | 119/119 |
+
+- **Root cause 1, a fixture leak (fixed).** `tests/integration/settle-afl-api.test.ts` commits two namespaced
+  fixture clubs (`HOME_HIST` and `AWAY_HIST`) in `beforeAll`, before its precondition checks.
+  - On a schema-only base the check "sources 'afl_api' and 'afltables' must both exist" throws.
+  - `afterAll` then threw inside `cleanup()` (`matchKeyFor() was called before beforeAll() resolved…`), before
+    reaching its club deletes.
+  - So the two clubs stayed committed. Every later file in a shared run then saw two clubs with a legacy_club_hist,
+    and `settle-afltables` ran instead of refusing.
+  - Reproduced on a fresh schema-only copy: before 0 clubs; after `settle-afl-api` alone, 2 clubs (hist 2); then
+    `settle-afltables` plus `venue-records` gave 9 failed / 74 passed / 17 skipped.
+  - The worker's base and head runs differ in exactly this way: in the head run the seven `settle-afl-api*` files came
+    before `settle-afltables`.
+  - A walk over the other 23 files that ran before it in the worker's head run left 0 clubs after each
+    (`evidence/iso-E-walk.txt` on the host).
+  - **Fix:** the restoring steps of `afterAll` run inside `try`. A `finally` removes the two clubs, their
+    `club_seasons` and their organisations by the suite's own keys, then closes the connection. The snapshot-identity
+    assertion is unchanged.
+  - After the fix, the same reproduction leaves 0 clubs, and the victims refuse cleanly: `settle-afltables` 85 skipped
+    with its message; `venue-records` 10 failed, all with clear messages.
+  - On its designed rb seeded copy the file still passes 74/74.
+- **Root cause 2, ordered scenarios (fixed).** Two `describe` blocks in `settle-afltables` are ordered scenarios: a
+  later test reads the state an earlier one committed (AFLDB-ISSUE-099 "the transaction against PostgreSQL" and
+  ISSUE-122 S5 "the canonical applier").
+  - Vitest's full shuffle (`--sequence.shuffle`) reorders tests inside a block and broke them (28 failures). File
+    order alone never did.
+  - **Fix:** both blocks declare `{ shuffle: false }`, with a comment explaining why. That is Vitest's per-suite
+    option, honoured by the runner (`options.shuffle ?? suite.shuffle`).
+  - Assertions are unchanged.
+- **Root cause 3, a vacuous test (fixed).** In `venue-records`, the identity-pair test returned early
+  (`if (!pair) return;`) when no pair was found. That is why it "passed" on one schema-only run.
+  - It now asserts that the pair exists, with a message naming the seeded base.
+  - The venue helpers throw one clear "needs the seeded integration base" error instead of a `TypeError`.
+  - On the seeded base, all three identity pairs are present (North Melbourne/Kangaroos, Sydney/South Melbourne,
+    Western Bulldogs/Footscray).
+- **Per-file mode:** a file whose tests are all skipped never runs its `afterAll`. The global teardown reaps such
+  databases and says so (`per-file databases: reaped …`). That is by design (`packages/testing/src/per-file-global-setup.ts`
+  header). After every per-file run, 0 `afldb_v2_pf_*` databases remained.
+- **Residue audit (per-file, seeded):** the only nonzero net residue is `import_batches` rows, from
+  `draftguru-import` (29) and `first-kick-goal-reload-links` (27). These are append-only import audit rows, and no
+  suite asserts on a global count of them. Recorded, LOW.
+
+## 9. Test preflight and scripts (S9)
+
+- **`npm run test:preflight`** (`tsx tools/dev/preflight.ts --mode test [--expect-base seeded|schema]`) prints
+  READY/BLOCKED. It checks:
+  - the Node major (22 expected; 26 warns);
+  - the platform (Linux is authoritative);
+  - the resolved Python and psycopg;
+  - a lone `AFLDB_TEST_PYTHON`;
+  - the six required source snapshots;
+  - a `*_test` DSN (refused before connecting if not `_test` or if `afldb_dev`/`afldb_prod`);
+  - the live `current_database()` and the seed tier, in a read-only session (D3);
+  - the package scripts.
+- **Logic** lives in `tools/dev/test-preflight-core.ts`, covered by 10 tests in `tests/workflow-preflight.test.ts`.
+- **Scripts:**
+  - `test:unit` = `vitest run --exclude "tests/integration/**"`.
+  - `test:integration` = `tests/integration/` plus the two DB-backed files outside it (F-008).
+  - `npm test` is unchanged.

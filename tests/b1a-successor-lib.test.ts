@@ -264,8 +264,8 @@ describe.runIf(blocksBash)('ISSUE-366 — the successor sitting blocks (stub pro
       expect(r.code).toBe(1);
     });
 
-    // AFLDB-ISSUE-412: about 25 stub-program runs; Git Bash on Windows spawns each far more slowly (about 110 s in
-    // all, measured), so Windows gets a longer budget. Linux keeps the default; no assertion changes.
+    // AFLDB-ISSUE-412: about 25 stub-program runs; Git Bash on Windows spawns each far more slowly (112 s in all,
+    // measured on Windows 11 on 21 Dec 2026), so Windows gets a longer budget. Linux keeps the default; no assertion changes.
     it('the historical scenarios: stale or interim text after, HTTP 500, baseline with the old text, new text at baseline, too few eligible players', { timeout: process.platform === 'win32' ? 300_000 : undefined }, () => {
       const stale = p10({ STUB_PAGE_BODY: `${dir}/page-old.html` });
       expect(stale.out).toContain('P10 CHECK players     FAIL samples=64 bad=64');

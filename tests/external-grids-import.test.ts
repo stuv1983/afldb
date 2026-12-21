@@ -597,8 +597,10 @@ describe('the rescued Gridley archive', () => {
   const legacyPath = process.env.AFLDB_LEGACY_SQLITE ?? 'D:/dev/sports_data_lab/data/afl/afl.db';
   const available = existsSync(legacyPath);
 
+  // AFLDB-ISSUE-412: the archive is the legacy sports_data_lab SQLite database, outside this repository and not a
+  // git-ignored snapshot of it, so it is a declared optional input: the skip names it in the title.
   it.skipIf(!available)(
-    'validates all 1,123 archived boards without a single rejection',
+    '[requires AFLDB_LEGACY_SQLITE: the legacy sports_data_lab archive, outside this repository] validates all 1,123 archived boards without a single rejection',
     () => {
       const run = dryRun(legacyPath);
       expect(run.status, run.stderr).toBe(0);
