@@ -45,7 +45,13 @@ const page = (file: string, display: string, profile = '', born = '1-Jan-1950', 
 
 function run(script: string, payload: object): string {
   const proc = spawnSync(python, ['-c', script], { cwd: repositoryRoot, input: JSON.stringify(payload), encoding: 'utf8' });
-  if (proc.status !== 0) throw new Error(`python exited ${proc.status}: ${proc.stderr}`);
+  if (proc.status !== 0) {
+    // AFLDB-ISSUE-412: name the interpreter and the remedy, not only the child's traceback.
+    const remedy = /No module named 'psycopg'/.test(proc.stderr ?? '')
+      ? ` The resolved interpreter ${python} has no psycopg: build the in-tree .venv or set AFLDB_PYTHON (docs/testing.md section 2).`
+      : '';
+    throw new Error(`python exited ${proc.status}:${remedy} ${proc.stderr}`);
+  }
   return proc.stdout;
 }
 
