@@ -19,6 +19,12 @@
  *    provider responses by the same `emitAflApiMatch()` the settle tool uses.
  *
  * Changing a pin is a code change that goes through review; it is never a flag or an input file.
+ *
+ * AFLDB-ISSUE-413: `loadFixturePrerequisite` takes the pin as an optional THIRD argument so the Brownlow rehearsal
+ * tests can prove this same governed loader on the re-pinned public 2025 acquisition
+ * (tools/dev/brownlow-2025-rehearsal-pin.ts). The default is `FIXTURE_PREREQUISITE_PIN`, and the production runner
+ * (tools/v2/brownlow-production-correction.ts) passes only a label, so the governed stage B0 is still bound to the
+ * 2026-10-20 snapshot it executed; there is no flag or input that selects another pin.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -44,7 +50,16 @@ import { fixturesRawFrom, verifyManifest } from '../current-season/settle-afl-ap
 export const FIXTURE_PREREQUISITE_STAGE = FIXTURE_IDENTITIES_STAGE;
 
 /** The one snapshot this stage may observe. Reviewed constants, never inputs. */
-export const FIXTURE_PREREQUISITE_PIN = Object.freeze({
+export type FixturePrerequisitePin = Readonly<{
+  season: number;
+  label: string;
+  manifestSha256: string;
+  scopeKey: string;
+  builtRecords: number;
+  refusedProviderMatchIds: readonly string[];
+}>;
+
+export const FIXTURE_PREREQUISITE_PIN: FixturePrerequisitePin = Object.freeze({
   season: 2025,
   label: 'afl-api-2025-2026-10-20-014218',
   /** sha256 of the retained manifest.json bytes; the manifest lists every file's sha256. */
@@ -70,13 +85,16 @@ export interface LoadedFixturePrerequisite {
   observation: FixturePrerequisiteObservation;
   records: readonly AflApiFixtureRecord[];
   registry: SourceFamilyRegistry;
+  /** The pin this load was proven against (the production pin unless a rehearsal passed its own). */
+  pin: FixturePrerequisitePin;
 }
 
 const refuse = (reason: string): never => { throw new Error(`Fixture prerequisite refused: ${reason}`); };
 
 /** Offline and fail-closed: no connection, no provider contact. */
-export function loadFixturePrerequisite(projectRoot: string, label: string): LoadedFixturePrerequisite {
-  const pin = FIXTURE_PREREQUISITE_PIN;
+export function loadFixturePrerequisite(
+  projectRoot: string, label: string, pin: FixturePrerequisitePin = FIXTURE_PREREQUISITE_PIN,
+): LoadedFixturePrerequisite {
   if (label !== pin.label) refuse(`only the pinned snapshot '${pin.label}' may be observed by this stage`);
   const snapshotDir = join(projectRoot, 'data', 'sources', 'afl_api', 'fixtures', label);
   const manifestSha256 = createHash('sha256').update(readFileSync(join(snapshotDir, 'manifest.json'))).digest('hex');
@@ -98,7 +116,7 @@ export function loadFixturePrerequisite(projectRoot: string, label: string): Loa
     refusedProviderMatchIds: refused,
     recordsDigest: correctionHash(ordered.map((r) => [r.providerMatchId, correctionHash(r.payload)])),
   };
-  return { observation, records: ordered, registry };
+  return { observation, records: ordered, registry, pin };
 }
 
 export interface FixturePrerequisiteResult {
@@ -113,7 +131,7 @@ export interface FixturePrerequisiteResult {
 export async function applyFixturePrerequisite(
   tx: postgres.TransactionSql, loaded: LoadedFixturePrerequisite, notesRevision: string,
 ): Promise<FixturePrerequisiteResult> {
-  const pin = FIXTURE_PREREQUISITE_PIN;
+  const { pin } = loaded;
   const sourceId = await resolveAflApiSourceId(tx);
   const [batch] = await tx<{ id: string }[]>`
     INSERT INTO import_batches (source_id, tool, target_table, records_read, notes)

@@ -42,12 +42,14 @@ import {
   tierPFinding,
   snapshotFindings,
   withheldInputFindings,
+  brownlowRehearsalSourceFinding,
   testDsnProblems,
   type ExpectedBase,
   type TierPSignal,
   type SeedCounts,
 } from './test-preflight-core';
 import { resolveTestPython } from '../../tests/python-interpreter';
+import { rehearsalSourceProblem } from './brownlow-2025-rehearsal-pin';
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -262,6 +264,8 @@ async function checkTestEnvironment(report: Report, expectBase: ExpectedBase): P
   for (const finding of withheldInputFindings((path) => existsSync(join(PROJECT_ROOT, path)))) {
     report.add(finding.status, finding.label, finding.details);
   }
+  const rehearsal = brownlowRehearsalSourceFinding(process.env.AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT, rehearsalSourceProblem);
+  report.add(rehearsal.status, rehearsal.label, rehearsal.details);
 
   const envFile = loadEnvFile(join(PROJECT_ROOT, '.env'));
   const dsn = envValue('AFLDB_TEST_DATABASE_URL', envFile);

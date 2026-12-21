@@ -60,6 +60,7 @@ import {
   REQUIRED_SOURCE_SNAPSHOTS,
   WITHHELD_SOURCE_INPUTS,
   withheldInputFindings,
+  brownlowRehearsalSourceFinding,
   retiredPythonEnvFinding,
   SEED_COUNTS_SQL,
   seedTierFinding,
@@ -486,6 +487,21 @@ describe('AFLDB-ISSUE-412 test-environment preflight (--mode test)', () => {
     const present = withheldInputFindings(() => true);
     expect(present.every((f) => f.status === 'WARN')).toBe(true);
     expect(present[0].details.join(' ')).toMatch(/not authorised/);
+    expect(withheld).toContain('data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-10-20-014218');
+    // AFLDB-ISSUE-413: no test reads a withheld input any more.
+    expect(WITHHELD_SOURCE_INPUTS.every((w) => w.readBy.length === 0)).toBe(true);
+  });
+
+  it('checks the re-pinned ISSUE-413 rehearsal source root only when it is set, and blocks a broken one', () => {
+    expect(brownlowRehearsalSourceFinding(undefined, () => { throw new Error('must not be called'); }).status).toBe('PASS');
+    expect(brownlowRehearsalSourceFinding('/r', () => null).status).toBe('PASS');
+    const bad = brownlowRehearsalSourceFinding('/r', () => 'refused: fixtures afl-api-2025-x is not under /r');
+    expect(bad.status).toBe('FAIL');
+    expect(bad.details[0]).toMatch(/not under/);
+    // The real verifier refuses an empty root, naming the first missing snapshot, without throwing.
+    const root = mkdtempSync(join(tmpdir(), 'afldb-413-'));
+    try { expect(rehearsalSourceProblem(root)).toMatch(/^refused: fixtures snapshot afl-api-2025-2026-12-21-214621 is not under/); }
+    finally { rmSync(root, { recursive: true, force: true }); }
   });
 
   it('classifies schema-only, seeded and partial bases and judges them against the expected tier', () => {
@@ -1192,6 +1208,7 @@ import {
   checkDedicatedTargets, DEDICATED_PROFILES, DedicatedRefusal, evaluateDedicatedReport, freeFormExpectation,
   type JsonAssertion, type VitestJsonReport,
 } from '../tools/dev/dedicated-suite-core';
+import { rehearsalSourceProblem } from '../tools/dev/brownlow-2025-rehearsal-pin';
 
 describe('AFLDB-ISSUE-415 dedicated-suite result verification', () => {
   const a = (fullName: string, status: string): JsonAssertion => ({ fullName, title: fullName, status });
