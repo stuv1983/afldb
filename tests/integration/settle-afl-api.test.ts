@@ -100,7 +100,7 @@ import {
   type PendingCaptureDecision,
   type ReinstateReport,
 } from '../../tools/migration/rebuild_afl_api_adjudications';
-import { RESET_SQL } from '../../tools/db/rebuild-test';
+import { assertRebuildTargetName, databaseOf, RebuildRefused, RESET_SQL } from '../../tools/db/rebuild-test';
 import { runAflApiSettleCli } from '../../tools/current-season/settle-afl-api';
 import { writeSnapshot } from '../afl-api-snapshot-fixture';
 import { predecessorText } from '../rollover-predecessor-fixture';
@@ -5405,6 +5405,28 @@ describe('AFLDB-ISSUE-235 S6 (I15, I16): the D15 replay fails closed and is idem
  * so it would move the shared sequence outside any rollback; assertSequenceAboveLedger() is pinned
  * DB-free (db-test-rebuild.test.ts C6).
  */
+/**
+ * ISSUE-412 S5 (R2-007 fallback): exactly one OD-5 case, "reinstate (rolled back, no rebuild)", calls
+ * setRebuildMarker()/reinstateAndReplay(), which call assertRebuildTargetName() on the connected database
+ * (tools/db/rebuild-test.ts). That allowlist admits `afldb_test` and, only inside an isolated run, the
+ * `afldb_v2_rb_*_test` family; a per-file copy (`afldb_v2_pf_*_test`) is refused BY DESIGN and the per-file
+ * prefix policy is deliberately not widened. So on a per-file database the case is a declared prerequisite
+ * that runs in the dedicated OD-5 step (tools/dev/run-dedicated-suite.sh, docs/testing.md), where every
+ * assertion below is unchanged. The decision is the allowlist's own (the predicate is NOT re-implemented here),
+ * read from the database name the connection below actually uses: tests/setup.ts redirects
+ * AFLDB_TEST_DATABASE_URL to the per-file copy before this file is imported. A skip is never a pass.
+ */
+const OD5_REBUILD_TARGET_ADMISSIBLE = (() => {
+  try {
+    assertRebuildTargetName(databaseOf(process.env.AFLDB_TEST_DATABASE_URL as string));
+    return true;
+  } catch (error) {
+    if (error instanceof RebuildRefused) return false;
+    throw error;
+  }
+})();
+const OD5_DEDICATED_STEP = '[runs in the dedicated OD-5 step: needs an afldb_v2_rb_*_test copy; docs/testing.md]';
+
 describe('AFLDB-ISSUE-235 OD-5: observeLiveReinstatement() against real PostgreSQL (post-COMMIT, pre-archive recovery)', () => {
   let refs: S6Refs;
   let actorId: number;
@@ -5586,7 +5608,8 @@ describe('AFLDB-ISSUE-235 OD-5: observeLiveReinstatement() against real PostgreS
     expect(await databaseState()).toEqual(before); // read-only: no ledger, identity or sequence change
   });
 
-  it('OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back byte-for-byte under its original ids, replays it and passes the bijection', async () => {
+  it.skipIf(!OD5_REBUILD_TARGET_ADMISSIBLE)('OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back byte-for-byte under its original ids, replays it and passes the bijection'
+    + (OD5_REBUILD_TARGET_ADMISSIBLE ? '' : ` ${OD5_DEDICATED_STEP}`), async () => {
     // Not I18 and not a rebuild: exercise the stage-(ii) function itself against
     // real PostgreSQL inside ONE transaction that is always rolled back. A real
     // recreate removes every afl_api external_identity, so clear that source

@@ -8,7 +8,8 @@ import { delimiter, isAbsolute, join } from 'node:path';
 import * as nativeFs from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { inventoryEntries, strictJson, verifyRehearsalPackage, launchRehearsal, resolutionLaunch, assertRehearsalResolution, guardedListenerTool, pythonStartupLandmarks, nativePolicyText, assertLauncherNativeImage } from '../tools/v2/rehearsal-package.mjs';
-import { assertNativeEnforcement } from '../tools/v2/rehearsal-resolution-guard.mjs';
+import { assertNativeEnforcement, assertQualifiedNode, QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-resolution-guard.mjs';
+import { EXPECTED_NODE_MAJOR } from '../tools/dev/test-preflight-core';
 
 import {
   CLUB_SEASONS_EXPECTED,
@@ -508,6 +509,10 @@ describe('ISSUE-316 ladder-season-scope', () => {
       let base: string, loader: string, binary: string, python: string, stdlib: string[];
       let runtimeFiles: Record<string, string>;
       let runtimeLinkCounts: Record<string, number>; // installed files with nlink > 1 (npm hard-links tsx's esbuild binary on Linux)
+      // ISSUE-412 D1-N: the guard refuses to install on any Node major it is not qualified for, so the cases that
+      // spawn Node through it cannot run there. Keyed on the fixed runtime major, never a capability probe.
+      const qualified = QUALIFIED_NODE_MAJORS.includes(Number(process.versions.node.split('.')[0]));
+      const N22 = qualified ? '' : ` [requires Node 22: the resolution guard refuses to install on Node ${process.versions.node}]`;
       const put = (p: string, bytes: string | Buffer) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, bytes); };
       beforeAll(() => {
         base = nativeFs.realpathSync(mkdtempSync(join(tmpdir(), 'issue316-resolution-')));
@@ -565,25 +570,48 @@ describe('ISSUE-316 ladder-season-scope', () => {
         };
         return { root, src, entry, sentinel, dependency, ambient, policy, bind, put, launch, run };
       }
-      it.each(['mjs', 'cjs', 'ts'])('loads a real bound dependency through %s and the actual tsx preload', (extension) => {
+      it('the guard qualifies exactly the supported Node major', () => {
+        expect([...QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR]);
+      });
+      it('refuses every unqualified or unparseable Node version, and accepts 22.x', () => {
+        for (const v of ['22.23.2', '22.24.0', 'v22.0.0']) expect(() => assertQualifiedNode(v), v).not.toThrow();
+        for (const v of ['26.13.1', '24.0.0', '20.19.0', '21.7.3', '220.0.0', '2.22.0', '', 'garbage']) {
+          expect(() => assertQualifiedNode(v), v).toThrow(/^Rehearsal runtime refused: Node .* is not a qualified major \(22\)$/);
+          expect(() => assertQualifiedNode(v), v).not.toThrow(/Rehearsal resolution refused/);
+        }
+      });
+      it.skipIf(qualified)('[requires a non-22 Node: the qualified major has nothing to refuse] the real interpreter refuses to install the guard before the entry runs', () => {
+        const f = realFixture('mjs');
+        const result = f.run(`import { writeFileSync } from 'node:fs'; writeFileSync(${JSON.stringify(f.sentinel)}, 'BAD'); console.log('application');`);
+        expect(result.status).not.toBe(0); expect(result.stderr).toContain('Rehearsal runtime refused');
+        expect(result.stdout).not.toContain('application'); expect(existsSync(f.sentinel)).toBe(false);
+      });
+      it.skipIf(!qualified)(`refuses an unbound .node addon on the runner-style CommonJS TypeScript path before it is loaded${N22}`, () => {
+        const f = realFixture('ts');
+        f.put(join(f.src, 'package.json'), '{"type":"commonjs"}'); f.bind(join(f.src, 'package.json'));
+        f.put(join(f.src, 'addon.node'), Buffer.from('not a real native addon: junk bytes, never bound'));
+        const result = f.run(`const a: unknown = require('./addon.node'); console.log(typeof a);`);
+        expect(result.status).not.toBe(0); expect(result.stderr).toContain('Rehearsal resolution refused');
+      });
+      it.skipIf(!qualified).each(['mjs', 'cjs', 'ts'])(`loads a real bound dependency through %s and the actual tsx preload${N22}`, (extension) => {
         const f = realFixture(extension);
         const result = f.run(extension === 'cjs' ? `console.log(require('bound'));` : `import value from 'bound'; console.log(value);`);
         expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('42');
       });
-      it('loads the runner-style CommonJS TypeScript path with real type transformation', () => {
+      it.skipIf(!qualified)(`loads the runner-style CommonJS TypeScript path with real type transformation${N22}`, () => {
         const f = realFixture('ts');
         f.put(join(f.src, 'package.json'), '{"type":"commonjs"}'); f.bind(join(f.src, 'package.json'));
         const result = f.run(`const value: number = require('bound'); console.log(value);`);
         expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('42');
       });
-      it('refuses ancestor imports on the runner-style CommonJS TypeScript path', () => {
+      it.skipIf(!qualified)(`refuses ancestor imports on the runner-style CommonJS TypeScript path${N22}`, () => {
         const f = realFixture('ts');
         f.put(join(f.src, 'package.json'), '{"type":"commonjs"}'); f.bind(join(f.src, 'package.json'));
         const result = f.run(`const value: number = require('ambient');`);
         expect(result.status).not.toBe(0); expect(result.stderr).toContain('Rehearsal resolution refused');
         expect(existsSync(f.sentinel)).toBe(false);
       });
-      it.each(['mjs', 'cjs', 'ts'])('refuses resolvable ancestor dependency before sentinel execution via %s', (extension) => {
+      it.skipIf(!qualified).each(['mjs', 'cjs', 'ts'])(`refuses resolvable ancestor dependency before sentinel execution via %s${N22}`, (extension) => {
         const f = realFixture(extension);
         // Control proves this is a resolvable module, not a missing-module success.
         const control = spawnSync(process.execPath, ['-p', `require.resolve('ambient')`], { cwd: f.src, encoding: 'utf8', shell: false });
@@ -592,21 +620,21 @@ describe('ISSUE-316 ladder-season-scope', () => {
         expect(result.status, childOutput(result.stderr)).not.toBe(0); expect(existsSync(f.sentinel)).toBe(false);
         expect(result.stderr).toContain('Rehearsal resolution refused');
       });
-      it.each(['mjs', 'cjs', 'ts'])('rejects changed bound dependency bytes at module load via %s', (extension) => {
+      it.skipIf(!qualified).each(['mjs', 'cjs', 'ts'])(`rejects changed bound dependency bytes at module load via %s${N22}`, (extension) => {
         const f = realFixture(extension);
         f.put(f.dependency, `require('node:fs').writeFileSync(${JSON.stringify(f.sentinel)}, 'BAD');`);
         const result = f.run(extension === 'cjs' ? `require('bound');` : `import 'bound';`);
         expect(result.status).not.toBe(0); expect(result.stderr).toContain('Rehearsal resolution refused');
         expect(existsSync(f.sentinel)).toBe(false);
       });
-      it('guards the TS loader graph itself before unbound loader bytes execute', () => {
+      it.skipIf(!qualified)(`guards the TS loader graph itself before unbound loader bytes execute${N22}`, () => {
         const f = realFixture();
         f.policy.tsx_loader = f.ambient;
         const result = f.run(`console.log('application');`);
         expect(result.status).not.toBe(0); expect(result.stdout).not.toContain('application'); expect(existsSync(f.sentinel)).toBe(false);
         expect(result.stderr).toContain('Rehearsal resolution refused');
       });
-      it('uses the real TS loader for an inventoried workspace alias and transitive import', () => {
+      it.skipIf(!qualified)(`uses the real TS loader for an inventoried workspace alias and transitive import${N22}`, () => {
         const f = realFixture('ts'), config = join(f.src, 'tsconfig.json'), workspace = join(f.src, 'packages/example/src/index.ts');
         f.put(config, JSON.stringify({ compilerOptions: { baseUrl: '.', paths: { '@afldb/example': ['packages/example/src/index.ts'] } } }));
         f.put(workspace, `import value from 'bound'; export const result: number = value;`);
@@ -614,7 +642,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
         const result = f.run(`import { result } from '@afldb/example'; console.log(result);`);
         expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('42');
       });
-      it('refuses an unbound workspace alias target before its code executes', () => {
+      it.skipIf(!qualified)(`refuses an unbound workspace alias target before its code executes${N22}`, () => {
         const f = realFixture('ts'), config = join(f.src, 'tsconfig.json');
         f.put(config, JSON.stringify({ compilerOptions: { baseUrl: '.', paths: { '@afldb/example': [f.ambient] } } })); f.bind(config);
         const result = f.run(`import '@afldb/example';`);
@@ -708,7 +736,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
         expect(guard).not.toContain('os.path.lexists');
       });
       // Node: a real hard-linked module pair loads only under an exactly declared count.
-      it.skipIf(!linkSupport.hardlink)('loads a real hard-linked module only when the policy declares that exact link count', () => {
+      it.skipIf(!linkSupport.hardlink || !qualified)(`loads a real hard-linked module only when the policy declares that exact link count${N22}`, () => {
         const f = realFixture('mjs'), a = join(f.src, 'native-a.mjs'), b = join(f.src, 'native-b.mjs');
         f.put(a, 'export default 42;\n'); nativeFs.linkSync(a, b); f.bind(a); f.bind(b);
         expect(nativeFs.lstatSync(a).nlink).toBe(2);

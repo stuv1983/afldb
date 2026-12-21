@@ -34,8 +34,9 @@ export type PreflightOptions = {
   expectDatabase?: string;
   expectRole?: string;
   sshHost?: string;
-  /** --mode test only: the integration base tier the run needs (seeded | schema-only | any). */
-  expectBase?: 'seeded' | 'schema-only' | 'any';
+  /** --mode test only: the integration base tier the run needs (seeded | schema-only | tier-p | any; tier-p = seeded plus
+   * the tier P overlay, AFLDB-ISSUE-412 round 2). */
+  expectBase?: 'seeded' | 'schema-only' | 'tier-p' | 'any';
   help: boolean;
 };
 
@@ -80,7 +81,7 @@ export function parsePreflightArgs(argv: readonly string[]): PreflightOptions {
       case '--ssh-host': options.sshHost = need(argv, i, arg); i += 1; break;
       case '--expect-base': {
         const value = need(argv, i, arg);
-        if (!['seeded', 'schema-only', 'any'].includes(value)) throw new Error(`Unknown --expect-base '${value}'.`);
+        if (!['seeded', 'schema-only', 'tier-p', 'any'].includes(value)) throw new Error(`Unknown --expect-base '${value}'.`);
         options.expectBase = value as PreflightOptions['expectBase'];
         i += 1;
         break;

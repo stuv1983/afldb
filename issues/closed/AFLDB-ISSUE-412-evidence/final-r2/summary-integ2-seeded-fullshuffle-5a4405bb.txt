@@ -1,0 +1,231 @@
+rc=1 secs=2933
+files 104 | passed 3706 failed 104 skipped 91 | total 3901 | file-level 1 | success false
+FAIL tests/integration/brownlow-season-attachment.test.ts :: Brownlow season attachment (owner dispute 2026-11-21) before: the stored votes are complete but withheld, and publication refuses them :: AssertionError: expected { unattached: +0, mirror: 144, …(3
+FAIL tests/integration/admin-special-records.test.ts :: Stage 6 — the durable authority combinations Stage 4 must never meet replays a correction and a lifecycle decision together, in order :: Error: replay_admin_overrides(player_achievements): refusing to c
+FAIL tests/integration/admin-special-records.test.ts :: Stage 6 — a match carrying a curated record cannot be deleted (§8.3) refuses even when the curated record is already suppressed :: AssertionError: expected null not to be null at /mnt/ssd/afldb-i412r2-
+FAIL tests/integration/data-editor.test.ts :: AFLDB-ISSUE-277 (D-277-1): an edit to a player with no AFL Tables identity is written into the creation record writes dob, birth year, height, weight and notes into the record, audits each, and the replay re-create
+FAIL tests/integration/data-editor.test.ts :: AFLDB-ISSUE-277 (D-277-1): an edit to a player with no AFL Tables identity is written into the creation record a cleared value is an explicit null in the record, and the replay clears it :: AssertionError: expected
+FAIL tests/integration/data-editor.test.ts :: AFLDB-ISSUE-277 (D-277-1): an edit to a player with no AFL Tables identity is written into the creation record the guard does not turn a record that was already unreplayable into a block on every edit :: AssertionE
+FAIL tests/integration/v2-brownlow-eligibility.test.ts :: sealed season 2089: a missing leader, a decision, a superseding decision a leader whose stored row is a bare default is MISSING => requires_review naming the player; no winner :: AssertionError: expecte
+FAIL tests/integration/v2-brownlow-eligibility.test.ts :: sealed season 2089: a missing leader, a decision, a superseding decision with unresolved leading eligibility publication clears a stale medal flag and preserves raw votes :: AssertionError: expected 'de
+FAIL tests/integration/v2-brownlow-eligibility.test.ts :: sealed season 2089: a missing leader, a decision, a superseding decision an ineligible ruling on a SEALED season is an audited correction: one audit-complete row, the winner changes to the runner-up :: 
+FAIL tests/integration/v2-brownlow-eligibility.test.ts :: sealed season 2089: a missing leader, a decision, a superseding decision the recompute is the SAME as a fresh read: a deterministic function of the evidence :: AssertionError: expected [ { playerId: 133
+FAIL tests/integration/v2-brownlow-eligibility.test.ts :: sealed season 2089: a missing leader, a decision, a superseding decision a decision made against a STALE view is refused and writes nothing :: AssertionError: expected { ok: true, …(3) } to match obje
+FAIL tests/integration/v2-brownlow-eligibility.test.ts :: sealed season 2089: a missing leader, a decision, a superseding decision a later decision SUPERSEDES the first (a single chain); the winner is recomputed; nothing is edited or deleted :: AssertionError:
+FAIL tests/integration/v2-brownlow-eligibility.test.ts :: sealed season 2089: a missing leader, a decision, a superseding decision through all of it the RAW VOTES are untouched, byte for byte :: AssertionError: expected 'c48f878fb9e5f8de81c28894a662dd3f' to be
+FAIL tests/integration/v2-brownlow-eligibility.test.ts :: ambiguous: the AFL API flag disagrees with the stored statement (season 2087, staged votes) requires_review naming the ambiguous leader; the loader reads the staged flag; a provider flag contradicting a
+FAIL tests/integration/v2-brownlow-eligibility.test.ts :: ties among eligible leaders (season 2086) are joint winners; the stored flags agree :: AssertionError: expected false to be true // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests
+FAIL tests/integration/settle-afl-api-brownlow.test.ts :: AFLDB-ISSUE-228 S7 — Brownlow match resolution against afldb_test auto-applies a complete 3/2/1 vote set to brownlow_round_votes atomically, and a replay is a no-op (the canonical write path itself �
+FAIL tests/integration/settle-afl-api-brownlow.test.ts :: AFLDB-ISSUE-228 S7 — Brownlow match resolution against afldb_test refuses whole-set canonical promotion when a required staging.afl_api_brownlow_vote row is unavailable — never falling back to the i
+FAIL tests/integration/settle-afl-api-brownlow.test.ts :: AFLDB-ISSUE-228 S7 — Brownlow match resolution against afldb_test cleanup() self-heals a stale player_clubs pointer left by a crashed prior teardown (one that deleted player_match_stats but never reac
+FAIL tests/integration/first-kick-goal-reload-links.test.ts :: first-kick-goal reloads preserve identity and manual links (AFLDB-ISSUE-078) rekeys the legacy source_record_id in place, retry-safely :: AssertionError: expected 'Parsed 332 rows from /tmp/afldb-f
+FAIL tests/integration/first-kick-goal-reload-links.test.ts :: first-kick-goal reloads preserve identity and manual links (AFLDB-ISSUE-078) keeps a resolved link, and the row id, across a reload :: AssertionError: expected [ 1 ] to deeply equal [] at /mnt/ssd/
+FAIL tests/integration/first-kick-goal-reload-links.test.ts :: first-kick-goal reloads preserve identity and manual links (AFLDB-ISSUE-078) keeps a confirmed-unlinked decision, with its audit target alive :: AssertionError: expected [ 1 ] to deeply equal [] at
+FAIL tests/integration/first-kick-goal-reload-links.test.ts :: first-kick-goal reloads preserve identity and manual links (AFLDB-ISSUE-078) keeps the row id across a spelling correction (why 078 was reopened) :: AssertionError: expected 333 to be 334 // Object
+FAIL tests/integration/first-kick-goal-reload-links.test.ts :: first-kick-goal reloads preserve identity and manual links (AFLDB-ISSUE-078) retirement passes the same preflight as everything else :: AssertionError: expected 332 to be 333 // Object.is equality 
+FAIL tests/integration/first-kick-goal-reload-links.test.ts :: first-kick-goal reloads preserve identity and manual links (AFLDB-ISSUE-078) reads decisions in the bigint representation the driver actually returns :: AssertionError: earlier tests recorded decis
+FAIL tests/integration/after-siren.test.ts :: after-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4) re-asserts a lifecycle decision the canonical row lost (Layer 2) :: PostgresError: insert or update on table "data_overrides" violates foreign key const
+FAIL tests/integration/after-siren.test.ts :: after-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4) re-creates a manual record row, and the stale-row DELETE leaves it alone :: PostgresError: insert or update on table "data_overrides" violates foreign k
+FAIL tests/integration/after-siren.test.ts :: after-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4) WARNS AND RETAINS a lifecycle override whose row is absent, and proceeds :: PostgresError: insert or update on table "data_overrides" violates foreign k
+FAIL tests/integration/after-siren.test.ts :: after-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4) REFUSES to delete a stale row carrying an active override, and writes nothing :: PostgresError: insert or update on table "data_overrides" violates fore
+FAIL tests/integration/admin-coaches.test.ts :: saveCoachMetadata §10.2 gate 9: the override above survives a reload that reimports different source values, running the importer's own replay SQL verbatim :: AssertionError: expected 'Reimported From Source' to
+FAIL tests/integration/brownlow-pending-coverage.test.ts :: D-365-1: a completed season with no loaded medal is pending, never not_applicable precondition: the fixture season is completed, holds no medal rows, no decisions and no coverage row :: AssertionError
+FAIL tests/integration/settle-afl-api-brownlow-backtest.test.ts :: AFLDB-ISSUE-228 §10 follow-up — the completed-season Brownlow backtest authority against afldb_test #1 refuses season_not_in_progress without the backtest authority, exactly as default behav
+FAIL tests/integration/settle-afl-api-brownlow-backtest.test.ts :: AFLDB-ISSUE-228 §10 follow-up — the completed-season Brownlow backtest authority against afldb_test #2/#3/#4 authorised afldb_test override writes exactly one atomic 3/2/1 set, with its cano
+FAIL tests/integration/settle-afl-api-brownlow-backtest.test.ts :: AFLDB-ISSUE-228 §10 follow-up — the completed-season Brownlow backtest authority against afldb_test #5 an identical replay (still authorised, still a completed season) is a no-op :: Assertio
+FAIL tests/integration/settle-afl-api-brownlow-backtest.test.ts :: AFLDB-ISSUE-228 §10 follow-up — the completed-season Brownlow backtest authority against afldb_test #6 the override does not permit an invalid vote set (duplicate canonical player identity) 
+FAIL tests/integration/settle-afl-api-brownlow-backtest.test.ts :: AFLDB-ISSUE-228 §10 follow-up — the completed-season Brownlow backtest authority against afldb_test #8 finals remain excluded even with the override active :: AssertionError: expected '0' to
+FAIL tests/integration/admin-draft.test.ts :: createManualPick — an existing player (6.3) writes the canonical row, its durable record and its audit in one transaction :: AssertionError: {"ok":false,"error":"That player already has a 2027 rookie selection (#
+FAIL tests/integration/admin-draft.test.ts :: createManualPick — an existing player (6.3) J-1 refuses a second selection in the same year and kind, live :: AssertionError: expected { ok: true, pickId: 6840, …(3) } to match object { ok: false, reason: 'dupl
+FAIL tests/integration/admin-draft.test.ts :: createPlayerAndDraftPick — a genuinely new person (6.3b) creates one player, one identity, two durable records and two audits :: AssertionError: {"ok":false,"error":"\"AFLDB-ISSUE-160-TEST New Draftee\" (#13395) 
+FAIL tests/integration/admin-draft.test.ts :: createPlayerAndDraftPick — a genuinely new person (6.3b) shows the new player as awaiting an AFL Tables identity :: AssertionError: expected undefined to be '' // Object.is equality at /mnt/ssd/afldb-i412r2-20261
+FAIL tests/integration/admin-draft.test.ts :: createPlayerAndDraftPick — a genuinely new person (6.3b) lists the selection with its provenance and identity key :: AssertionError: expected undefined to be 'manual' // Object.is equality at /mnt/ssd/afldb-i412r
+FAIL tests/integration/admin-draft.test.ts :: createPlayerAndDraftPick — a genuinely new person (6.3b) J-10 refuses a namesake with no distinguishing date of birth, and leaves nothing behind :: AssertionError: expected { ok: true, playerId: 13395, …(4) } t
+FAIL tests/integration/admin-draft.test.ts :: createPlayerAndDraftPick — a genuinely new person (6.3b) J-12 admits a distinct namesake once the operator confirms it :: AssertionError: expected { ok: false, …(2) } to match object { ok: false, needsConfirmat
+FAIL tests/integration/admin-draft.test.ts :: source-owned corrections (6.1, 6.2) retires an override without rewriting the canonical row :: AssertionError: {"ok":false,"error":"That selection has no active override in this field group.","reason":"not_found"}:
+FAIL tests/integration/admin-fixtures.test.ts :: creating a fixture (§13) writes the canonical row, the durable record and the audit row together :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for.
+FAIL tests/integration/admin-fixtures.test.ts :: creating a fixture (§13) has no score, result, attendance or statistic anywhere on it :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The season
+FAIL tests/integration/admin-fixtures.test.ts :: creating a fixture (§13) refuses the duplicate, the double-booked club and the same club twice :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. T
+FAIL tests/integration/admin-fixtures.test.ts :: creating a fixture (§13) lets two other clubs play in the same round — a round is not one game :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for.
+FAIL tests/integration/admin-fixtures.test.ts :: TBC facts (§10, §11, D-5) stores an unknown date, time and venue as NULL and nothing else :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The s
+FAIL tests/integration/admin-fixtures.test.ts :: TBC facts (§10, §11, D-5) accepts a known date with an unknown time :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The season register has to 
+FAIL tests/integration/admin-fixtures.test.ts :: TBC facts (§10, §11, D-5) keeps a named but unmapped venue rather than creating one :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The season 
+FAIL tests/integration/admin-fixtures.test.ts :: TBC facts (§10, §11, D-5) fills a TBC in later without moving the identity :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The season register 
+FAIL tests/integration/admin-fixtures.test.ts :: finals (§17) creates a finals fixture with no round number and no placeholder club :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The season re
+FAIL tests/integration/admin-fixtures.test.ts :: transaction safety (§25) rolls the canonical row back when the AUDIT insert fails :: AssertionError: expected { ok: false, …(2) } to match object { ok: false, reason: 'failed' } (1 matching property omitted f
+FAIL tests/integration/admin-fixtures.test.ts :: transaction safety (§25) rolls the canonical row back when the DURABLE RECORD insert fails :: AssertionError: expected { ok: false, …(2) } to match object { ok: false, reason: 'failed' } (1 matching property 
+FAIL tests/integration/admin-fixtures.test.ts :: transaction safety (§25) rolls back an EDIT completely when its audit fails :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The season register 
+FAIL tests/integration/admin-fixtures.test.ts :: transaction safety (§25) writes the WHOLE round or none of it :: AssertionError: expected { ok: false, …(2) } to match object { ok: true, dryRun: true, created: +0 } (2 matching properties omitted from actual
+FAIL tests/integration/admin-fixtures.test.ts :: transaction safety (§25) commits a whole clean round under one batch id :: AssertionError: expected { ok: false, …(2) } to match object { ok: true, created: 2 } (2 matching properties omitted from actual) at 
+FAIL tests/integration/admin-fixtures.test.ts :: the REAL replay (§20) re-creates a scheduled, a cancelled and a void fixture identically :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The sea
+FAIL tests/integration/admin-fixtures.test.ts :: the REAL replay (§20) re-applies an edit made while the canonical row was absent :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The season regi
+FAIL tests/integration/admin-fixtures.test.ts :: the REAL replay (§20) degrades an unresolvable VENUE and reports it, rather than stopping :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The se
+FAIL tests/integration/admin-fixtures.test.ts :: the REAL replay (§20) FAILS CLOSED on an unresolvable club, and writes nothing at all :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The season
+FAIL tests/integration/admin-fixtures.test.ts :: the REAL replay (§20) FAILS CLOSED on an invalid status and on a broken round :: AssertionError: {"ok":false,"error":"2072 is beyond 2028, the latest season a fixture may be administered for. The season registe
+FAIL tests/integration/awards-reload-links.test.ts :: Coleman durable-identity refusals against a real database (AFLDB-ISSUE-111 G5a) refuses the whole load when a winner holds no durable identity :: AssertionError: the loader must refuse this load, not perfor
+FAIL tests/integration/admin-season-lists.test.ts :: add (§12.1) writes the canonical row, the durable override and the audit row together :: AssertionError: {"ok":false,"error":"AFLDB-ISSUE-161-TEST Afl Identified is already on Brisbane Lions's 2028 list. A 
+FAIL tests/integration/admin-season-lists.test.ts :: add (§12.1) lists a player who has played no games and holds no statistics at all :: AssertionError: expected undefined to be defined at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests/integration/admin-se
+FAIL tests/integration/admin-season-lists.test.ts :: add (§12.1) refuses a second club for the same player in the same season (I-1) :: AssertionError: expected 'AFLDB-ISSUE-161-TEST Afl Identified i…' to contain 'Adelaide' at /mnt/ssd/afldb-i412r2-20261221T
+FAIL tests/integration/admin-season-lists.test.ts :: remove is not retirement (§12.2, D-4) deletes the row, tombstones the record, and changes nothing about the player :: TypeError: Cannot read properties of undefined (reading 'membershipId') at /mnt/ssd/afld
+FAIL tests/integration/admin-season-lists.test.ts :: remove is not retirement (§12.2, D-4) refuses a stale compare-and-swap and leaves the row in place :: TypeError: Cannot read properties of undefined (reading 'membershipId') at /mnt/ssd/afldb-i412r2-2026122
+FAIL tests/integration/admin-season-lists.test.ts :: remove is not retirement (§12.2, D-4) lifts the tombstone when the player is added again — same record, not a second one :: AssertionError: expected [] to have a length of 1 but got +0 at Proxy.<anonymous
+FAIL tests/integration/admin-season-lists.test.ts :: transfer within a season (§13) refuses a transfer to the club the player is already at :: TypeError: Cannot read properties of undefined (reading 'membershipId') at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-
+FAIL tests/integration/admin-season-lists.test.ts :: transfer within a season (§13) leaves the original membership intact when the transfer fails mid-flight :: TypeError: Cannot read properties of undefined (reading 'membershipId') at /mnt/ssd/afldb-i412r2-20
+FAIL tests/integration/admin-season-lists.test.ts :: the transaction contract (§18) rolls a multi-select add back entirely when one player of it refuses :: AssertionError: expected true to be false // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z
+FAIL tests/integration/admin-season-lists.test.ts :: the appearances review projection is not a list (§23, D-2) offers who PLAYED last season, and writes absolutely nothing by itself :: AssertionError: expected 0 to be greater than 0 at /mnt/ssd/afldb-i412r2-
+FAIL tests/integration/admin-season-lists.test.ts :: copy forward (§11a) previews without writing, then copies with copied_list provenance :: AssertionError: expected 0 to be greater than 0 at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests/integration/admin
+FAIL tests/integration/admin-season-lists.test.ts :: copy forward (§11a) refuses when a target club already holds rows, naming it, before any write :: AssertionError: expected 'not_found' to be 'conflict' // Object.is equality at /mnt/ssd/afldb-i412r2-2026122
+FAIL tests/integration/admin-season-lists.test.ts :: derivations (§8) reads the current list season from the data, never from a clock :: AssertionError: expected null to be 2029 // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests/integra
+FAIL tests/integration/admin-season-lists.test.ts :: derivations (§8) reports per-club completeness so "no membership" is never read as "retired" :: AssertionError: expected 0 to be greater than 0 at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests/integratio
+FAIL tests/integration/admin-season-lists.test.ts :: replay and rebuild (§19) will not resurrect a tombstoned membership, whoever planted the row :: AssertionError: expected undefined to be defined at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests/integrati
+FAIL tests/integration/match-results-promotion.test.ts :: AFLDB-ISSUE-258 optional columns keep stored figures on re-promotion player_match_stats: a malformed cell is a validation error and the row is untouched :: AssertionError: expected undefined to be defin
+FAIL tests/integration/match-results-promotion.test.ts :: AFLDB-ISSUE-258 optional columns keep stored figures on re-promotion AFLDB-ISSUE-271/272 canonical match identity and Data Editor authority 271: validation reports the conflict under the canonical key, 
+FAIL tests/integration/admin-brownlow.test.ts :: the fitzRoy loader resolves match_id by the 094 rule (AFLDB-ISSUE-263) attributes exactly one candidate, keeps NULL for none or several, and re-resolves on reload :: AssertionError: expected 'Traceback (most rec
+FAIL tests/integration/admin-brownlow.test.ts :: refusals that write nothing refuses a player who has no line-up row in the match :: AssertionError: expected 'stale' to be 'not_participant' // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/te
+FAIL tests/integration/admin-brownlow.test.ts :: refusals that write nothing refuses the same player twice :: AssertionError: expected 'stale' to be 'duplicate_player' // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests/integration/admin-
+FAIL tests/integration/admin-brownlow.test.ts :: refusals that write nothing refuses to finalise an incomplete selection, though a draft may hold one :: AssertionError: expected 'stale' to be 'incomplete' // Object.is equality at /mnt/ssd/afldb-i412r2-20261221
+FAIL tests/integration/admin-brownlow.test.ts :: the main season, administered in order creates a draft that reaches no public fact table :: AssertionError: expected false to be true // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests/int
+FAIL tests/integration/admin-brownlow.test.ts :: the main season, administered in order updates the draft and bumps the revision :: AssertionError: expected false to be true // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests/integration/
+FAIL tests/integration/admin-brownlow.test.ts :: the main season, administered in order refuses a stale revision without writing anything :: AssertionError: expected 'already_final' to be 'stale' // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/sr
+FAIL tests/integration/admin-brownlow.test.ts :: the main season, administered in order leaves a source-published season total completely alone, and reports the disagreement :: AssertionError: expected 2 to be 1 // Object.is equality at /mnt/ssd/afldb-i412r2-2
+FAIL tests/integration/admin-brownlow.test.ts :: the main season, administered in order corrects a finalised match, recording the reason and the full before and after :: AssertionError: expected false to be true // Object.is equality at /mnt/ssd/afldb-i412r2-2
+FAIL tests/integration/admin-brownlow.test.ts :: the main season, administered in order refuses a finalisation whose canonical picture moved since the page was rendered :: PostgresError: duplicate key value violates unique constraint "ux_brownlow_round_votes_m
+FAIL tests/integration/admin-brownlow.test.ts :: the main season, administered in order adopts the imported rows on a fresh finalisation, demoting rather than deleting them :: TypeError: Cannot read properties of undefined (reading 'votes') at /mnt/ssd/afldb-i
+FAIL tests/integration/admin-brownlow.test.ts :: publication publishes: manual rows, measured ranks and winners, derived totals in step :: AssertionError: expected [ …(3) ] to have a length of 1 but got 3 at Proxy.<anonymous> (file:///mnt/ssd/afldb-i412r2-20
+FAIL tests/integration/admin-brownlow.test.ts :: publication re-derives a published season inside the correction that changed it :: AssertionError: expected [ …(2) ] to have a length of 1 but got 2 at Proxy.<anonymous> (file:///mnt/ssd/afldb-i412r2-20261221T
+FAIL tests/integration/admin-brownlow.test.ts :: precedence over the reload paths (§27.11) the artefact loader's own refusal predicate sees the admin-published season :: AssertionError: expected [] to include 2089 at Proxy.<anonymous> (file:///mnt/ssd/afldb-i
+FAIL tests/integration/admin-brownlow.test.ts :: two administrators acting at once a draft and a finalisation of the same match: the loser is refused stale :: AssertionError: expected [] to have a length of 1 but got +0 at Proxy.<anonymous> (file:///mnt/ssd/af
+FAIL tests/integration/admin-brownlow.test.ts :: the season list reports each fixture season with the state it is actually in :: AssertionError: expected 'source' to be 'manual' // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests/integrat
+FAIL tests/integration/draftguru-import.test.ts :: DraftGuru reload guard, AFLDB-ISSUE-348 (afldb_test) refuses an audited pick the snapshot does not carry — normal run and --dry-run — and writes nothing :: AssertionError: expected 'AFLDB DraftGuru import 
+FAIL tests/integration/afl-api-lineup-store.test.ts :: afl_api.lineup persistence stages a valid provider row with every canonical FK unresolved :: AssertionError: expected +0 to be 1 // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tests/in
+FAIL tests/integration/afl-api-lineup-store.test.ts :: afl_api.lineup persistence links the projection to the exact persisted source version :: AssertionError: expected [ { versionSeq: 1, …(1) }, …(1) ] to have a length of 1 but got 2 at Proxy.<anonymous> 
+FAIL tests/integration/afl-api-lineup-store.test.ts :: afl_api.lineup persistence is idempotent: an identical bundle invents no revision and no duplicate row :: AssertionError: expected 1 to be +0 // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/s
+FAIL tests/integration/afl-api-lineup-store.test.ts :: afl_api.lineup persistence replays a revision: new version, projection moves forward, history kept :: AssertionError: expected 3 to be 2 // Object.is equality at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/
+FAIL tests/integration/gridley-corpus.test.ts :: Gridley corpus -- criteria has no probed dataset gap, unless run in diagnostic mode :: AssertionError: expected [ 'anzac-playedin-1', …(3) ] to deeply equal [] at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-f/tes
+FAIL tests/integration/gridley-corpus.test.ts :: Gridley corpus -- every cell through solveCellSummary writes the run report and has no failing cells beyond the accepted ISSUE-373 residual :: AssertionError: expected [ …(9) ] to deeply equal [] at /mnt/ssd/a
+FAIL tests/integration/gridley-corpus.test.ts :: Gridley corpus -- every cell through solveCellSummary conforms to the bounded approved-deferral policy, independently of diagnostic mode :: AssertionError: expected [ …(18) ] to deeply equal [] at /mnt/ssd/afl
+FILE tests/integration/v2-coleman-publication.test.ts :: refusing to run: 1 Coleman 2001 row(s) already exist that this suite did not create
+SKIP 4 tests/integration/brownlow-pending-populated.test.ts :: baseline: every career total equals the sum of its ACCEPTED season votes (history and 2025 intact; 2026 contri | plants three UNACCEPTED 2026 source votes on real 2026 players; no projection expose
+SKIP 1 tests/integration/data-editor.test.ts :: (5) D-257-9: a save records the folded continuing_url identity and the replay resolves it back
+SKIP 1 tests/integration/settle-afl-api.test.ts :: OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back byte-for-byte unde
+SKIP 11 tests/integration/settle-promotion-deadlock.test.ts :: B1: AFL Tables · match_results · the promotion is refused at the gate while a settle holds it, and a retry suc | B2: AFL Tables · match_results · the promotion waits at the gate, then succeeds 
+SKIP 7 tests/integration/db-promotion-receipts.test.ts :: a non-empty candidate refuses the whole promotion transaction; nothing is emptied | the generated LOCK holds the receipts table against another session until the transaction ends | "production" holds re
+SKIP 1 tests/integration/special-records-lifecycle.test.ts :: reports the restricted importer validation was skipped
+SKIP 28 tests/integration/v2-coleman-publication.test.ts :: inserts the winner in the loader's exact format, with the ledger row, the provenance row and the audit row | the preview reports the same effect without writing anything | refuses to run outside the p
+SKIP 1 tests/integration/import-role-match-lock.test.ts :: afldb_import takes FOR NO KEY UPDATE on exactly one test-owned matches row, which is free again after the roll
+SKIP 8 tests/integration/v2-brownlow-production-correction.test.ts :: plans read-only, refuses a wrong live target and pre-apply row drift | rolls a failed backfill back, then applies/replays/reverses preserving all vote values and provenance | [blocked: owner
+SKIP 7 tests/integration/release-gates.test.ts :: resolves identity once per person across 5,057 people | separates genuine non-players from a real matching backlog | records the backlog as open data issues
+SKIP 17 tests/integration/isolated-populated-lifecycle.test.ts :: seeds a populated state through the product writers: 4 ledger rows, 1 importer row, 3 registrations | the real capture stage captures all three sections and sets the rebuild marker | the real RE
+SKIP 3 tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts :: [blocked: owner-withheld 2025 AFL API Brownlow snapshot and afl_api identities; AFLDB-ISSUE-413] before any ru | applies the twelve approved rulings through the guarded runner (all or n
+SKIP 1 tests/integration/gridley-aa-oracle.test.ts :: compares AFLDB against Gridley answer keys
+SKIP 1 tests/integration/gridley-height-oracle.test.ts :: measures coverage and compares AFLDB against Gridley answer keys
+pf-after: 0
+run1-vs-run2 tests/integration/brownlow-season-attachment.test.ts::Brownlow season attachment (owner dispute 2026-11-21) before: the  passed failed
+tp-vs-run2 tests/integration/brownlow-season-attachment.test.ts::Brownlow season attachment (owner dispute 2026-11-21) before: the  passed failed
+run1-vs-run2 tests/integration/admin-special-records.test.ts::Stage 6 — the durable authority combinations Stage 4 must never meet re passed failed
+tp-vs-run2 tests/integration/admin-special-records.test.ts::Stage 6 — the durable authority combinations Stage 4 must never meet re passed failed
+run1-vs-run2 tests/integration/admin-special-records.test.ts::Stage 6 — a match carrying a curated record cannot be deleted (§8.3) re passed failed
+tp-vs-run2 tests/integration/admin-special-records.test.ts::Stage 6 — a match carrying a curated record cannot be deleted (§8.3) re passed failed
+run1-vs-run2 tests/integration/data-editor.test.ts::AFLDB-ISSUE-277 (D-277-1): an edit to a player with no AFL Tables identity is wri passed failed
+tp-vs-run2 tests/integration/data-editor.test.ts::AFLDB-ISSUE-277 (D-277-1): an edit to a player with no AFL Tables identity is wri passed failed
+run1-vs-run2 tests/integration/data-editor.test.ts::AFLDB-ISSUE-277 (D-277-1): an edit to a player with no AFL Tables identity is wri passed failed
+tp-vs-run2 tests/integration/data-editor.test.ts::AFLDB-ISSUE-277 (D-277-1): an edit to a player with no AFL Tables identity is wri passed failed
+run1-vs-run2 tests/integration/data-editor.test.ts::AFLDB-ISSUE-277 (D-277-1): an edit to a player with no AFL Tables identity is wri passed failed
+tp-vs-run2 tests/integration/data-editor.test.ts::AFLDB-ISSUE-277 (D-277-1): an edit to a player with no AFL Tables identity is wri passed failed
+run1-vs-run2 tests/integration/v2-brownlow-eligibility.test.ts::sealed season 2089: a missing leader, a decision, a superseding decis passed failed
+tp-vs-run2 tests/integration/v2-brownlow-eligibility.test.ts::sealed season 2089: a missing leader, a decision, a superseding decis passed failed
+run1-vs-run2 tests/integration/v2-brownlow-eligibility.test.ts::sealed season 2089: a missing leader, a decision, a superseding decis passed failed
+run1-vs-run2 tests/integration/v2-brownlow-eligibility.test.ts::sealed season 2089: a missing leader, a decision, a superseding decis passed failed
+run1-vs-run2 tests/integration/v2-brownlow-eligibility.test.ts::sealed season 2089: a missing leader, a decision, a superseding decis passed failed
+run1-vs-run2 tests/integration/v2-brownlow-eligibility.test.ts::sealed season 2089: a missing leader, a decision, a superseding decis passed failed
+run1-vs-run2 tests/integration/v2-brownlow-eligibility.test.ts::sealed season 2089: a missing leader, a decision, a superseding decis passed failed
+run1-vs-run2 tests/integration/v2-brownlow-eligibility.test.ts::sealed season 2089: a missing leader, a decision, a superseding decis passed failed
+run1-vs-run2 tests/integration/v2-brownlow-eligibility.test.ts::ambiguous: the AFL API flag disagrees with the stored statement (seas passed failed
+run1-vs-run2 tests/integration/v2-brownlow-eligibility.test.ts::ties among eligible leaders (season 2086) are joint winners; the stor passed failed
+run1-vs-run2 tests/integration/settle-afl-api-brownlow.test.ts::AFLDB-ISSUE-228 S7 — Brownlow match resolution against afldb_test aut passed failed
+run1-vs-run2 tests/integration/settle-afl-api-brownlow.test.ts::AFLDB-ISSUE-228 S7 — Brownlow match resolution against afldb_test ref passed failed
+run1-vs-run2 tests/integration/settle-afl-api-brownlow.test.ts::AFLDB-ISSUE-228 S7 — Brownlow match resolution against afldb_test cle passed failed
+run1-vs-run2 tests/integration/first-kick-goal-reload-links.test.ts::first-kick-goal reloads preserve identity and manual links (AFLD passed failed
+run1-vs-run2 tests/integration/first-kick-goal-reload-links.test.ts::first-kick-goal reloads preserve identity and manual links (AFLD passed failed
+run1-vs-run2 tests/integration/first-kick-goal-reload-links.test.ts::first-kick-goal reloads preserve identity and manual links (AFLD passed failed
+run1-vs-run2 tests/integration/first-kick-goal-reload-links.test.ts::first-kick-goal reloads preserve identity and manual links (AFLD passed failed
+run1-vs-run2 tests/integration/first-kick-goal-reload-links.test.ts::first-kick-goal reloads preserve identity and manual links (AFLD passed failed
+run1-vs-run2 tests/integration/first-kick-goal-reload-links.test.ts::first-kick-goal reloads preserve identity and manual links (AFLD passed failed
+run1-vs-run2 tests/integration/after-siren.test.ts::after-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4) re-asserts a lifecy passed failed
+run1-vs-run2 tests/integration/after-siren.test.ts::after-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4) re-creates a manual passed failed
+run1-vs-run2 tests/integration/after-siren.test.ts::after-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4) WARNS AND RETAINS a passed failed
+run1-vs-run2 tests/integration/after-siren.test.ts::after-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4) REFUSES to delete a passed failed
+run1-vs-run2 tests/integration/admin-coaches.test.ts::saveCoachMetadata §10.2 gate 9: the override above survives a reload that reimp passed failed
+run1-vs-run2 tests/integration/brownlow-pending-coverage.test.ts::D-365-1: a completed season with no loaded medal is pending, never  passed failed
+run1-vs-run2 tests/integration/settle-afl-api-brownlow-backtest.test.ts::AFLDB-ISSUE-228 §10 follow-up — the completed-season Brownlo passed failed
+run1-vs-run2 tests/integration/settle-afl-api-brownlow-backtest.test.ts::AFLDB-ISSUE-228 §10 follow-up — the completed-season Brownlo passed failed
+run1-vs-run2 tests/integration/settle-afl-api-brownlow-backtest.test.ts::AFLDB-ISSUE-228 §10 follow-up — the completed-season Brownlo passed failed
+run1-vs-run2 tests/integration/settle-afl-api-brownlow-backtest.test.ts::AFLDB-ISSUE-228 §10 follow-up — the completed-season Brownlo passed failed
+run1-vs-run2 tests/integration/settle-afl-api-brownlow-backtest.test.ts::AFLDB-ISSUE-228 §10 follow-up — the completed-season Brownlo passed failed
+run1-vs-run2 tests/integration/admin-draft.test.ts::createManualPick — an existing player (6.3) writes the canonical row, its durable passed failed
+run1-vs-run2 tests/integration/admin-draft.test.ts::createManualPick — an existing player (6.3) J-1 refuses a second selection in the passed failed
+run1-vs-run2 tests/integration/admin-draft.test.ts::createPlayerAndDraftPick — a genuinely new person (6.3b) creates one player, one  passed failed
+run1-vs-run2 tests/integration/admin-draft.test.ts::createPlayerAndDraftPick — a genuinely new person (6.3b) shows the new player as  passed failed
+run1-vs-run2 tests/integration/admin-draft.test.ts::createPlayerAndDraftPick — a genuinely new person (6.3b) lists the selection with passed failed
+run1-vs-run2 tests/integration/admin-draft.test.ts::createPlayerAndDraftPick — a genuinely new person (6.3b) J-10 refuses a namesake  passed failed
+run1-vs-run2 tests/integration/admin-draft.test.ts::createPlayerAndDraftPick — a genuinely new person (6.3b) J-12 admits a distinct n passed failed
+run1-vs-run2 tests/integration/admin-draft.test.ts::source-owned corrections (6.1, 6.2) retires an override without rewriting the can passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::creating a fixture (§13) writes the canonical row, the durable record and the  passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::creating a fixture (§13) has no score, result, attendance or statistic anywher passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::creating a fixture (§13) refuses the duplicate, the double-booked club and the passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::creating a fixture (§13) lets two other clubs play in the same round — a round passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::TBC facts (§10, §11, D-5) stores an unknown date, time and venue as NULL and n passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::TBC facts (§10, §11, D-5) accepts a known date with an unknown time passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::TBC facts (§10, §11, D-5) keeps a named but unmapped venue rather than creatin passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::TBC facts (§10, §11, D-5) fills a TBC in later without moving the identity passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::finals (§17) creates a finals fixture with no round number and no placeholder  passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::transaction safety (§25) rolls the canonical row back when the AUDIT insert fa passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::transaction safety (§25) rolls the canonical row back when the DURABLE RECORD  passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::transaction safety (§25) rolls back an EDIT completely when its audit fails passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::transaction safety (§25) writes the WHOLE round or none of it passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::transaction safety (§25) commits a whole clean round under one batch id passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::the REAL replay (§20) re-creates a scheduled, a cancelled and a void fixture i passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::the REAL replay (§20) re-applies an edit made while the canonical row was abse passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::the REAL replay (§20) degrades an unresolvable VENUE and reports it, rather th passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::the REAL replay (§20) FAILS CLOSED on an unresolvable club, and writes nothing passed failed
+run1-vs-run2 tests/integration/admin-fixtures.test.ts::the REAL replay (§20) FAILS CLOSED on an invalid status and on a broken round passed failed
+run1-vs-run2 tests/integration/awards-reload-links.test.ts::Coleman durable-identity refusals against a real database (AFLDB-ISSUE-11 passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::add (§12.1) writes the canonical row, the durable override and the audit r passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::add (§12.1) lists a player who has played no games and holds no statistics passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::add (§12.1) refuses a second club for the same player in the same season ( passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::remove is not retirement (§12.2, D-4) deletes the row, tombstones the reco passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::remove is not retirement (§12.2, D-4) refuses a stale compare-and-swap and passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::remove is not retirement (§12.2, D-4) lifts the tombstone when the player  passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::transfer within a season (§13) refuses a transfer to the club the player i passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::transfer within a season (§13) leaves the original membership intact when  passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::the transaction contract (§18) rolls a multi-select add back entirely when passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::the appearances review projection is not a list (§23, D-2) offers who PLAY passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::copy forward (§11a) previews without writing, then copies with copied_list passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::copy forward (§11a) refuses when a target club already holds rows, naming  passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::derivations (§8) reads the current list season from the data, never from a passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::derivations (§8) reports per-club completeness so "no membership" is never passed failed
+run1-vs-run2 tests/integration/admin-season-lists.test.ts::replay and rebuild (§19) will not resurrect a tombstoned membership, whoev passed failed
+run1-vs-run2 tests/integration/match-results-promotion.test.ts::AFLDB-ISSUE-258 optional columns keep stored figures on re-promotion  passed failed
+run1-vs-run2 tests/integration/match-results-promotion.test.ts::AFLDB-ISSUE-258 optional columns keep stored figures on re-promotion  passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::the fitzRoy loader resolves match_id by the 094 rule (AFLDB-ISSUE-263) attribu passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::refusals that write nothing refuses a player who has no line-up row in the mat passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::refusals that write nothing refuses the same player twice passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::refusals that write nothing refuses to finalise an incomplete selection, thoug passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::the main season, administered in order creates a draft that reaches no public  passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::the main season, administered in order updates the draft and bumps the revisio passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::the main season, administered in order refuses a stale revision without writin passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::the main season, administered in order leaves a source-published season total  passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::the main season, administered in order corrects a finalised match, recording t passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::the main season, administered in order refuses a finalisation whose canonical  passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::the main season, administered in order adopts the imported rows on a fresh fin passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::publication publishes: manual rows, measured ranks and winners, derived totals passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::publication re-derives a published season inside the correction that changed i passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::precedence over the reload paths (§27.11) the artefact loader's own refusal pr passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::two administrators acting at once a draft and a finalisation of the same match passed failed
+run1-vs-run2 tests/integration/admin-brownlow.test.ts::the season list reports each fixture season with the state it is actually in passed failed
+run1-vs-run2 tests/integration/draftguru-import.test.ts::DraftGuru reload guard, AFLDB-ISSUE-348 (afldb_test) refuses an audited pick passed failed
+run1-vs-run2 tests/integration/afl-api-lineup-store.test.ts::afl_api.lineup persistence stages a valid provider row with every canoni passed failed
+run1-vs-run2 tests/integration/afl-api-lineup-store.test.ts::afl_api.lineup persistence links the projection to the exact persisted s passed failed
+run1-vs-run2 tests/integration/afl-api-lineup-store.test.ts::afl_api.lineup persistence is idempotent: an identical bundle invents no passed failed
+run1-vs-run2 tests/integration/afl-api-lineup-store.test.ts::afl_api.lineup persistence replays a revision: new version, projection m passed failed
+diffs run1/run2 101 tp/run2 104 keys 3901

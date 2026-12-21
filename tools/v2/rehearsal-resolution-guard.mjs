@@ -11,6 +11,18 @@ import { isMainThread } from 'node:worker_threads';
 
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const refuse = () => { throw new Error('Rehearsal resolution refused'); };
+/** The guard is qualified only on the supported runtime major (deploy/afldb.service, EXPECTED_NODE_MAJOR).
+ * Node >= 24 loads runner-style CommonJS TypeScript and native addons through a path that bypasses the
+ * registerHooks resolve hook, so an unqualified major is refused outright rather than half-guarded.
+ * Deliberately a different message from `refuse`: negative tests assert on that string. */
+export const QUALIFIED_NODE_MAJORS = Object.freeze([22]);
+/** `version` is a test seam for this pure helper only; installResolutionGuard never passes it. */
+export function assertQualifiedNode(version = process.versions.node) {
+  const m = /^v?(\d+)\.\d+\.\d+/.exec(String(version));
+  if (!m || !QUALIFIED_NODE_MAJORS.includes(Number(m[1]))) {
+    throw new Error(`Rehearsal runtime refused: Node ${version} is not a qualified major (${QUALIFIED_NODE_MAJORS.join(', ')})`);
+  }
+}
 let policy;
 function checked(url) {
   if (isBuiltin(url)) return;
@@ -75,6 +87,7 @@ export async function resolve(s, c, next) {
 }
 export async function load(url, c, next) { checked(url); return next(url, c); }
 export async function installResolutionGuard(data) {
+  assertQualifiedNode();
   if (typeof registerHooks !== 'function') refuse(); // No version-only/probe fallback.
   assertNativeEnforcement(data);
   policy = data;

@@ -1,0 +1,26 @@
+rc=1 secs=2961
+files 104 | passed 3807 failed 3 skipped 91 | total 3901 | file-level 1 | success false
+FAIL tests/integration/gridley-corpus.test.ts :: Gridley corpus -- criteria has no probed dataset gap, unless run in diagnostic mode :: AssertionError: expected [ 'anzac-playedin-1', …(3) ] to deeply equal [] at /mnt/ssd/afldb-i412r2-20261221T1751Z/src-n/tes
+FAIL tests/integration/gridley-corpus.test.ts :: Gridley corpus -- every cell through solveCellSummary writes the run report and has no failing cells beyond the accepted ISSUE-373 residual :: AssertionError: expected [ …(65) ] to deeply equal [] at /mnt/ssd/
+FAIL tests/integration/gridley-corpus.test.ts :: Gridley corpus -- every cell through solveCellSummary conforms to the bounded approved-deferral policy, independently of diagnostic mode :: AssertionError: expected [ …(65) ] to deeply equal [] at /mnt/ssd/afl
+FILE tests/integration/v2-coleman-publication.test.ts :: refusing to run: 1 Coleman 2001 row(s) already exist that this suite did not create
+SKIP 7 tests/integration/db-promotion-receipts.test.ts :: a non-empty candidate refuses the whole promotion transaction; nothing is emptied | the generated LOCK holds the receipts table against another session until the transaction ends | "production" holds re
+SKIP 1 tests/integration/special-records-lifecycle.test.ts :: reports the restricted importer validation was skipped
+SKIP 1 tests/integration/data-editor.test.ts :: (5) D-257-9: a save records the folded continuing_url identity and the replay resolves it back
+SKIP 8 tests/integration/v2-brownlow-production-correction.test.ts :: plans read-only, refuses a wrong live target and pre-apply row drift | rolls a failed backfill back, then applies/replays/reverses preserving all vote values and provenance | [blocked: owner
+SKIP 11 tests/integration/settle-promotion-deadlock.test.ts :: B1: AFL Tables · match_results · the promotion is refused at the gate while a settle holds it, and a retry suc | B2: AFL Tables · match_results · the promotion waits at the gate, then succeeds 
+SKIP 4 tests/integration/brownlow-pending-populated.test.ts :: baseline: every career total equals the sum of its ACCEPTED season votes (history and 2025 intact; 2026 contri | plants three UNACCEPTED 2026 source votes on real 2026 players; no projection expose
+SKIP 3 tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts :: [blocked: owner-withheld 2025 AFL API Brownlow snapshot and afl_api identities; AFLDB-ISSUE-413] before any ru | applies the twelve approved rulings through the guarded runner (all or n
+SKIP 28 tests/integration/v2-coleman-publication.test.ts :: inserts the winner in the loader's exact format, with the ledger row, the provenance row and the audit row | the preview reports the same effect without writing anything | refuses to run outside the p
+SKIP 1 tests/integration/import-role-match-lock.test.ts :: afldb_import takes FOR NO KEY UPDATE on exactly one test-owned matches row, which is free again after the roll
+SKIP 1 tests/integration/settle-afl-api.test.ts :: OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back byte-for-byte unde
+SKIP 7 tests/integration/release-gates.test.ts :: resolves identity once per person across 5,057 people | separates genuine non-players from a real matching backlog | records the backlog as open data issues
+SKIP 1 tests/integration/gridley-aa-oracle.test.ts :: compares AFLDB against Gridley answer keys
+SKIP 17 tests/integration/isolated-populated-lifecycle.test.ts :: seeds a populated state through the product writers: 4 ledger rows, 1 importer row, 3 registrations | the real capture stage captures all three sections and sets the rebuild marker | the real RE
+SKIP 1 tests/integration/gridley-height-oracle.test.ts :: measures coverage and compares AFLDB against Gridley answer keys
+pf-after: 0
+tp-vs-run3 tests/integration/gridley-corpus.test.ts::Gridley corpus -- criteria has no probed dataset gap, unless run in diagnostic passed failed
+tp-vs-run3 tests/integration/gridley-corpus.test.ts::Gridley corpus -- every cell through solveCellSummary writes the run report an passed failed
+tp-vs-run3 tests/integration/gridley-corpus.test.ts::Gridley corpus -- every cell through solveCellSummary conforms to the bounded  passed failed
+diffs run1/run3 0 new-in-run3 36 tp/run3 3 keys 3901
+file order differs: ["tests/fitzroy-core-import.test.ts","tests/special-records-replay-parity.test.ts","tests/integration/access-codes.test.ts"] ["tests/integration/admin-special-records.test.ts","tests/integration/afl-api-c7-observation.test.ts","tests/integr

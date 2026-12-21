@@ -23,8 +23,9 @@
  * settle releasing the gate; B9 promotions serialise; B10 the helper restores both previous settings; B11 both
  * advisory-lock queue shapes.
  *
- * PHASE GATING. This file runs ONLY when the dedicated Phase B runner
- * (D:\tmp\issue265\Invoke-Issue265PhaseB.ps1) arms it. All of these must hold:
+ * PHASE GATING. This file runs ONLY when the dedicated Phase B runner arms it: `tools/dev/run-issue265-phase-b.sh`
+ * (Linux, a private disposable PostgreSQL 16 cluster; AFLDB-ISSUE-412). The original Windows window runner
+ * (D:\tmp\issue265\Invoke-Issue265PhaseB.ps1) is retired and gone. All of these must hold:
  *
  *   AFLDB_ISSUE265_PHASE=B;
  *   AFLDB_ISSUE265_ARMED_AT = the epoch milliseconds at which the runner launched vitest, at most 15 min

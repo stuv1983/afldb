@@ -1,0 +1,30 @@
+isolated-pg: afldb_v2_i412r2base_test verified (cluster afldb_v2_isolated, 127.0.0.1:55741); running node
+AFLDB read-only preflight: test / dev
+No Git fetch, database write, migration, plan write, deploy, or service action will run.
+
+PASS Node v22.23.2 (major 22, as the hosts run)
+PASS platform linux (the authoritative test platform)
+PASS node_modules has vitest
+PASS the test Python (/mnt/ssd/afldb-i412r2-20261221T1751Z/src-v/.venv/bin/python, 3.12.3) imports psycopg
+PASS source snapshot data/sources/afltables/fitzroy_core/full-history-20260902
+PASS source snapshot data/sources/draftguru/annual-html-20260826
+PASS source snapshot data/sources/draftguru/person-html-20260826/raw/persons
+PASS source snapshot data/sources/draftguru/full-history-20260826
+PASS source snapshot data/sources/afltables/coaches/coaches-20260905/coaches-20260905-raw.tar
+PASS withheld input data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218 absent (expected; its tests are declared blocked)
+PASS AFLDB_TEST_IMPORT_DATABASE_URL is set
+     value intentionally not printed
+PASS AFLDB_AUTH_DATABASE_URL is set
+     value intentionally not printed
+PASS database reachable via AFLDB_TEST_DATABASE_URL
+     database: afldb_v2_i412r2base_test
+     role: afldb_owner
+PASS migration parity (119/119)
+PASS integration database base tier: seeded
+     clubs=24 organizations=21 afltables_source=1 seasons=131 players=13365 matches=17056 draft_picks=6810 award_winners=3713
+FAIL tier P overlay absent on the seeded base (expected tier-p)
+     label_overrides=0 rookie_overrides=0 labelled_matches=0
+     tests/integration/gridley-corpus.test.ts G-a and G-b fail on tier S alone.
+     Build it on a fresh copy of the seeded base with tools/v2/rebuild-tier-p.ts (docs/testing.md "Tier P overlay"), then run the Gridley suite on a further copy of that overlay.
+
+Test preflight result: BLOCKED (1 blocker(s), 0 warning(s)).

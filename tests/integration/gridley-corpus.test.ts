@@ -62,6 +62,7 @@ import { loadGridleyKnownAnswerAdjudications } from '../gridley-known-answer-adj
 import { adjudicationStaleness, loadHeightAdjudications, type HeightAdjudication } from '../height-adjudications';
 import { loadRookieRelistingOutcomes, type RookieRelistingOutcome } from '../rookie-relisting-outcomes';
 import { gridleyPolicyResults, loadGridleyDeferrals } from '../gridley-release-policy';
+import { ACCEPTED_RESIDUAL_CELLS, ACCEPTED_RESIDUAL_FINDINGS, compareAcceptedResidual, loadAcceptedResidual } from '../gridley-accepted-residual';
 
 afterAll(async () => {
   await sql.end();
@@ -797,7 +798,7 @@ describe('Gridley corpus -- every cell through solveCellSummary', () => {
     })));
   }, 120_000);
 
-  it('writes the run report and has no failing cells', () => {
+  it('writes the run report and has no failing cells beyond the accepted ISSUE-373 residual', () => {
     const byCategory = new Map<string, number>();
     for (const f of findings) byCategory.set(f.category, (byCategory.get(f.category) ?? 0) + 1);
     const slowCells = cellStats.filter((s) => s.ms > 1000).sort((a, b) => b.ms - a.ms);
@@ -829,9 +830,23 @@ describe('Gridley corpus -- every cell through solveCellSummary', () => {
       if (byCategory.has(category)) console.log(`[gridley-corpus]   ${category} (${byCategory.get(category)}): ${reason}${DIAGNOSTIC ? ' [diagnostic: not failed]' : ' [FAILS: acceptance is zero]'}`);
     }
 
-    const failing = findings.filter((f) => !Object.hasOwn(INFORMATIONAL, f.category) && !(DIAGNOSTIC && Object.hasOwn(DATA_GAPS, f.category)));
-    expect(failing.slice(0, 40).map((f) => `#${f.board} ${f.cell} [${f.category}] ${f.row} x ${f.col} :: ${f.rowAxis} x ${f.colAxis} :: ${f.detail}`)).toEqual([]);
-    expect(failing).toHaveLength(0);
+    if (DIAGNOSTIC) {
+      // Diagnostic mode is unchanged and never uses the equality path below: it drops the DATA_GAPS categories, and a
+      // reduced set must not be allowed to pass by being compared with the full accepted list.
+      const failing = findings.filter((f) => !Object.hasOwn(INFORMATIONAL, f.category) && !(DIAGNOSTIC && Object.hasOwn(DATA_GAPS, f.category)));
+      expect(failing.slice(0, 40).map((f) => `#${f.board} ${f.cell} [${f.category}] ${f.row} x ${f.col} :: ${f.rowAxis} x ${f.colAxis} :: ${f.detail}`)).toEqual([]);
+      expect(failing).toHaveLength(0);
+    } else {
+      // AFLDB-ISSUE-373 accepted residual (ISSUE-412 round 2, plan R2-005/R2-006): the strict findings must EQUAL the tracked
+      // list of 118 findings over 113 cells (Gridley player in the key); any added, vanished or duplicated finding fails.
+      // The list is read, never written (tests/gridley-accepted-residual.ts, sha256 pinned). Tier P only: tier S gives 183.
+      const residual = compareAcceptedResidual(findings.filter((f) => !Object.hasOwn(INFORMATIONAL, f.category)), loadAcceptedResidual());
+      expect(residual.added).toEqual([]);
+      expect(residual.removed).toEqual([]);
+      expect(residual.findings).toBe(ACCEPTED_RESIDUAL_FINDINGS);
+      expect(residual.distinctCells).toBe(ACCEPTED_RESIDUAL_CELLS);
+      expect(residual.passed).toBe(true);
+    }
     // Over 1 s is flagged in the report; over 4 s (the ISSUE-076 margin) fails.
     expect(slowCells.filter((s) => s.ms > 4000).map((s) => `#${s.board} ${s.cell}: ${Math.round(s.ms)} ms`)).toEqual([]);
   });

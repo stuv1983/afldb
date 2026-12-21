@@ -4,4 +4,8 @@ export function assertNativeEnforcement(
   data: { native_auditor?: string; native_auditor_sha256?: string; native_policy_sha256?: string },
   env?: Readonly<Record<string, string | undefined>>, io?: Pick<typeof fs, 'readFileSync' | 'statSync'>,
 ): void;
+/** Node majors on which the guard is qualified to install. */
+export const QUALIFIED_NODE_MAJORS: readonly number[];
+/** Refuses an unqualified or unparseable Node version; defaults to the running interpreter. */
+export function assertQualifiedNode(version?: string): void;
 export function installResolutionGuard(data: unknown): Promise<void>;

@@ -1,6 +1,31 @@
-/** Dedicated disposable archive clone ONLY. Never uses a shared test database.
- * Install migration 116 separately on this clone before running. No test installs schema implicitly.
- * The baseline template and all older evidence databases stay untouched.
+/** Dedicated disposable clone ONLY (database name pinned below). Never uses a shared test database.
+ * No test installs schema implicitly; migration 116 must already be on the clone.
+ *
+ * AFLDB-ISSUE-412 round 2 (owner decision of 2026-12-22): the retained 2025 Brownlow template and every copy of the
+ * 2025 AFL API acquisition of 2026-10-20 (`afl-api-2025-2026-10-20-014218`, `afl-api-brownlow-2025-2026-10-20-014218`)
+ * are owner-withheld ISSUE-331 derivatives. This suite is NOT to be cloned from, restored from or fed by them, and
+ * nothing here may be read as an instruction to do so.
+ *
+ * Clean base: a clone of the clean seeded base (rebuilt from authorised sources; migrations 116 and 117 are already in
+ * it) created as `tools/v2/isolated-pg.ts create-db afldb_v2_brownlow_policy_final_test --template <seeded base>`,
+ * then prepared with `tools/dev/prepare-brownlow-clean-clone.ts` (run under `isolated-pg run`; it resets only the
+ * DERIVED `brownlow_round_votes.match_id` of the 1984-2025 rows to NULL, the "pre-correction" state cases 2 and 8
+ * start from). The clone holds 2025 round votes 9,522 / 621 positive / 8,901 zero, every row source-less, no
+ * `staging.afl_api_*` rows and no `afl_api` identities.
+ *
+ * DEDICATED-DATABASE GATE. The whole suite is a declared skip (title names the dedicated step) on any database but the
+ * one named below, whether the name is read from the DSN (the way tests/integration/settle-afl-api.test.ts reads it for
+ * OD-5; tests/setup.ts redirects the DSN to an `afldb_v2_pf_*_test` copy in per-file mode) or not. ON the dedicated
+ * name every guard below still throws: isolated launcher, `current_database()`, target identity, migration 116. A skip
+ * is never a pass; the suite must still refuse to run anywhere but its dedicated clone.
+ *
+ * PER-CASE STATUS (round-2 analysis, BROWNLOW-S9-DISPOSITION.md): cases 1, 2, 4, 6 and 8 run on the prepared clone.
+ * The archive-local player ids case 6 needs differ on a rebuilt base, so they are resolved in `beforeAll` from the
+ * durable `afltables:players/X/Name.html` identity (exactly one player per identity). Cases 3, 5 and 7 need the staged
+ * 2025 AFL API vote sets (207 sets, 621 rows, 188 players), `afl_api` player identities and, for case 5, the 2025 AFL
+ * API Brownlow snapshot; those are BLOCKED on an owner decision (AFLDB-ISSUE-413, round 2 R2-003) and run only when
+ * AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT names an owner-authorised root. Their bodies and assertions are unchanged.
+ * Synthetic rows must never be used to meet these historical-parity pins.
  */
 import './guard';
 
@@ -19,8 +44,17 @@ import { parseSourceFamilyRegistry } from '@/lib/acquisition/source-families';
 import { loadSeasonRegistry } from '@/lib/seasons/sealed-seasons';
 
 import { loadSnapshot } from '../../tools/current-season/settle-afl-api-brownlow';
+import { databaseOf } from '../../tools/db/rebuild-test';
 
 const DB = 'afldb_v2_brownlow_policy_final_test';
+// Declared skip, never a file-level failure: the database the suite connects to is read from the DSN exactly as the
+// OD-5 gate in settle-afl-api.test.ts reads it. A skip is not a pass; it is reported with its dedicated step.
+const DEDICATED_ACTIVE = databaseOf(process.env.AFLDB_TEST_DATABASE_URL as string) === DB;
+const DEDICATED_STEP = `[runs in the dedicated Brownlow step on ${DB}; docs/testing.md]`;
+// Cases 3, 5 and 7 need the owner-withheld 2025 AFL API Brownlow snapshot and its afl_api identities (AFLDB-ISSUE-413).
+const OWNER_INPUT = Boolean(process.env.AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT);
+const BLOCKED = '[blocked: owner-withheld 2025 AFL API Brownlow snapshot and afl_api identities; AFLDB-ISSUE-413] ';
+const blockedTitle = (title: string) => (OWNER_INPUT ? title : `${BLOCKED}${title}`);
 // Each case re-fingerprints 22 tables, player_match_stats included, several times. On the workstation WSL the slowest
 // case takes about 156 s; on the Linux verification host the suite runs about 2.7x slower, past the old 120-240 s
 // budgets. One timed-out case leaves the shared clone part-changed and the rest then fail. No assertion depends on this.
@@ -31,6 +65,9 @@ const revision = 'a'.repeat(40); // synthetic approval; NEVER a production execu
 const registry = loadSeasonRegistry();
 let target: CorrectionTarget;
 let backup: FreshBackup;
+/** Archive-local ids of the two audited players, resolved from their durable identity (never hard-coded). */
+let greeneId = 0;
+let xerriId = 0;
 let backfill: CorrectionPlan;
 let adoption: CorrectionPlan;
 const context = () => ({ revision, now: new Date().toISOString(), registry });
@@ -43,7 +80,16 @@ const plan = async (request: CorrectionRequest) => planBrownlowCorrection(execut
 const apply = (p: CorrectionPlan) => applyBrownlowCorrection(executor, p, approval(p), context());
 const raw = async () => (await sql`SELECT md5(string_agg((to_jsonb(r) - 'match_id')::text, '|' ORDER BY id)) AS hash FROM brownlow_round_votes r`)[0].hash;
 
-beforeAll(async () => {
+/** The one player carrying an AFL Tables profile identity (`players/<path>.html`), the way resolvePlayerIdentity reads it. */
+async function archivePlayerId(path: string): Promise<number> {
+  const rows = await sql`SELECT DISTINCT e.player_id::int AS id FROM external_identities e JOIN sources s ON s.id = e.source_id
+    WHERE s.key = 'afltables' AND e.match_method = 'afltables_profile_url' AND e.status IN ('unique', 'resolved')
+      AND e.player_id IS NOT NULL AND e.external_id = ${`players/${path}.html`}`;
+  expect(rows, `exactly one player must carry afltables:players/${path}.html`).toHaveLength(1);
+  return rows[0].id as number;
+}
+
+const beforeAllDedicated = () => beforeAll(async () => {
   if (process.env.AFLDB_V2_ISOLATED_PG !== '1') throw new Error('Marked isolated launcher required');
   const [row] = await sql`SELECT current_database() AS database, current_user AS "user", c.system_identifier::text AS "systemIdentifier",
     d.oid::text AS "databaseOid", current_setting('cluster_name') AS "clusterName", shobj_description(d.oid,'pg_database') AS "databaseComment"
@@ -55,10 +101,17 @@ beforeAll(async () => {
   backup = { target, baselineDigest: '0'.repeat(64), sha256: 'b'.repeat(64), restoreEvidenceSha256: 'c'.repeat(64),
     capturedAt: new Date().toISOString(), restoredAt: new Date().toISOString() };
   await sql`SELECT 1 FROM brownlow_correction_receipts LIMIT 1`;
+  // The pre-correction state is prepared OUTSIDE the suite (tools/dev/prepare-brownlow-clean-clone.ts); fail with the cause, not a count.
+  const [mapped] = await sql`SELECT count(*)::int AS n FROM brownlow_round_votes WHERE season IN (2024, 2025) AND match_id IS NOT NULL`;
+  if (mapped.n !== 0) throw new Error('Clone is not in the pre-correction state: run tools/dev/prepare-brownlow-clean-clone.ts under isolated-pg run first');
+  greeneId = await archivePlayerId('T/Toby_Greene');
+  xerriId = await archivePlayerId('T/Tristan_Xerri');
 });
 afterAll(async () => { await sql.end({ timeout: 5 }); });
 
-describe.sequential('guarded Brownlow production entry logic on a dedicated isolated copy', () => {
+(DEDICATED_ACTIVE ? describe.sequential : describe.skip)(`${DEDICATED_ACTIVE ? '' : `${DEDICATED_STEP} `}guarded Brownlow production entry logic on a dedicated isolated copy`, () => {
+  beforeAllDedicated();
+
   it('plans read-only, refuses a wrong live target and pre-apply row drift', async () => {
     const before = await correctionBaseline(executor);
     backfill = await plan({ operation: 'backfill', seasons: [2025] });
@@ -93,7 +146,7 @@ describe.sequential('guarded Brownlow production entry logic on a dedicated isol
     expect((await sql`SELECT count(*)::int AS n FROM brownlow_round_votes WHERE season = 2025 AND match_id IS NOT NULL`)[0].n).toBe(0);
   }, CASE_BUDGET_MS);
 
-  it('adopts exactly 621 positives, preserves 8901 zero rows, replays and reverses; refuses subsequent-write reversal', async () => {
+  it.runIf(OWNER_INPUT)(blockedTitle('adopts exactly 621 positives, preserves 8901 zero rows, replays and reverses; refuses subsequent-write reversal'), async () => {
     adoption = await plan({ operation: 'adopt', seasons: [2025] });
     const before = await raw();
     const exported = (adoption.payload as { export: { sets: Array<{ rows: Array<{ rowId: number }> }> } }).export;
@@ -121,12 +174,12 @@ describe.sequential('guarded Brownlow production entry logic on a dedicated isol
 
   it('refuses premature issue resolution and unapproved or ambiguous eligibility', async () => {
     await expect(plan({ operation: 'resolve', seasons: [2025], issueIds: [999999999], resolution: 'Synthetic issue resolution must never be accepted' })).rejects.toThrow();
-    await expect(plan({ operation: 'eligibility', seasons: [2025], actorId: 1, rulings: [{ playerId: 12446,
+    await expect(plan({ operation: 'eligibility', seasons: [2025], actorId: 1, rulings: [{ playerId: greeneId,
       identity: 'afltables:players/T/Somebody_Else.html', verdict: 'ineligible', citation: 'https://www.afl.com.au/news/1427225',
       note: 'Synthetic wrong identity refusal, not an approved ruling', expectedCurrentDecisionId: null }] })).rejects.toThrow(/identity/);
   }, CASE_BUDGET_MS);
 
-  it('records and replays an authentic observe-only snapshot in the outer transaction', async () => {
+  it.runIf(OWNER_INPUT)(blockedTitle('records and replays an authentic observe-only snapshot in the outer transaction'), async () => {
     const root = process.env.AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT;
     if (!root) throw new Error('Explicit retained snapshot root required');
     const sourceRegistry = parseSourceFamilyRegistry(JSON.parse(readFileSync(`${root}/data/reference/source-families.json`, 'utf8')));
@@ -155,15 +208,15 @@ describe.sequential('guarded Brownlow production entry logic on a dedicated isol
   it('rolls all eligibility decisions/publication back on partial failure, then records an approved subset through the audited service', async () => {
     const [actor] = await sql`INSERT INTO auth_users (email, role) VALUES ('brownlow-package-synthetic@example.invalid', 'super_admin') RETURNING id`;
     const rulings = [
-      { playerId: 12446, identity: 'afltables:players/T/Toby_Greene.html', verdict: 'ineligible' as const,
+      { playerId: greeneId, identity: 'afltables:players/T/Toby_Greene.html', verdict: 'ineligible' as const,
         citation: 'https://www.afl.com.au/news/1427225', note: 'SYNTHETIC isolated approval of proposed Greene correction; no live authority.', expectedCurrentDecisionId: null },
-      { playerId: 12869, identity: 'afltables:players/T/Tristan_Xerri.html', verdict: 'ineligible' as const,
+      { playerId: xerriId, identity: 'afltables:players/T/Tristan_Xerri.html', verdict: 'ineligible' as const,
         citation: 'https://www.afl.com.au/news/1365899', note: 'SYNTHETIC isolated approval of proposed Xerri correction; no live authority.', expectedCurrentDecisionId: null },
     ];
     const p = await plan({ operation: 'eligibility', seasons: [2025], actorId: actor.id, rulings });
     await expect(applyBrownlowCorrection(executor, p, { ...approval(p), rulings: [] }, context())).rejects.toThrow(/unapproved eligibility/);
     await sql.unsafe(`CREATE FUNCTION pg_temp.fail_eligibility() RETURNS trigger LANGUAGE plpgsql AS $$
-      BEGIN IF NEW.player_id_at_decision = 12869 THEN RAISE EXCEPTION 'synthetic second decision failure'; END IF; RETURN NEW; END $$;
+      BEGIN IF NEW.player_id_at_decision = ${xerriId} THEN RAISE EXCEPTION 'synthetic second decision failure'; END IF; RETURN NEW; END $$;
       CREATE TRIGGER test_eligibility_failure BEFORE INSERT ON brownlow_eligibility_decisions FOR EACH ROW EXECUTE FUNCTION pg_temp.fail_eligibility()`);
     try { await expect(apply(p)).rejects.toThrow(/second decision failure/); }
     finally { await sql`DROP TRIGGER test_eligibility_failure ON brownlow_eligibility_decisions`; }
@@ -175,7 +228,7 @@ describe.sequential('guarded Brownlow production entry logic on a dedicated isol
     expect(decisions.every((d) => d.verdict === 'ineligible' && d.basis === 'audited_correction')).toBe(true);
   }, CASE_BUDGET_MS);
 
-  it('resolves only a genuinely healed ownership issue, atomically with its receipt and with replay', async () => {
+  it.runIf(OWNER_INPUT)(blockedTitle('resolves only a genuinely healed ownership issue, atomically with its receipt and with replay'), async () => {
     await apply(await plan({ operation: 'backfill', seasons: [2025] }));
     const a = await plan({ operation: 'adopt', seasons: [2025] });
     await apply(a);
