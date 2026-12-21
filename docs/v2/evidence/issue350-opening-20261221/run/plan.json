@@ -1,0 +1,120 @@
+{
+  "operation": "issue350-season-open",
+  "revision": "7d92042fd11010eaa20966e2f49ae7a93e286568",
+  "target": {
+    "host": "localhost",
+    "port": 5432,
+    "database": "afldb_prod",
+    "user": "afldb_backup",
+    "systemIdentifier": "7674454702926115004",
+    "databaseOid": "66668",
+    "clusterName": "16/main",
+    "databaseComment": null
+  },
+  "rehearsal": false,
+  "year": 2027,
+  "seasonsSha256": "1368e9b100788fd67d2f378830445df424591368536c22473b11add62be629b0",
+  "clubsSha256": "9aaa8d4688206d03b0960bd03dcda199a642c5f7343570cc8bc2d439f5674f32",
+  "baselineDigest": "de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c",
+  "changes": {
+    "insertSeason": true,
+    "clubIds": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      23,
+      24
+    ],
+    "orgIds": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      23,
+      24
+    ]
+  },
+  "state": "NOT_OPEN",
+  "backup": {
+    "target": {
+      "host": "localhost",
+      "port": 5432,
+      "database": "afldb_prod",
+      "user": "afldb_backup",
+      "systemIdentifier": "7674454702926115004",
+      "databaseOid": "66668",
+      "clusterName": "16/main",
+      "databaseComment": null
+    },
+    "sha256": "f9f3cec34538b25048c57d27822e02a3326b48489be3f103ed3e82e0147c118f",
+    "restoreEvidenceSha256": "e9dc147b9e73e1dfff835c11414635e6be49b4ef60538304ab23cefadf2701e5",
+    "capturedAt": "2026-12-21T05:22:14.822Z",
+    "restoredAt": "2026-12-21T05:23:26.895Z",
+    "baselineDigest": "de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c",
+    "assembly": {
+      "format": "afldb.gap029.restore-evidence-assembly.1",
+      "stage": "I350",
+      "operation": "issue350-season-open",
+      "revision": "7d92042fd11010eaa20966e2f49ae7a93e286568",
+      "assembledAt": "2026-12-21T05:23:29.901Z",
+      "restoreTarget": {
+        "host": "127.0.0.1",
+        "port": 55493,
+        "database": "afldb_v2_gap029_i350_20261221_052214_rst_test",
+        "user": "afldb_owner",
+        "systemIdentifier": "7721576213975251815",
+        "databaseOid": "20337",
+        "clusterName": "afldb_v2_isolated",
+        "databaseComment": "afldb-v2-isolated-test"
+      },
+      "inputs": {
+        "dumpSha256": "f9f3cec34538b25048c57d27822e02a3326b48489be3f103ed3e82e0147c118f",
+        "restoreEvidenceSha256": "e9dc147b9e73e1dfff835c11414635e6be49b4ef60538304ab23cefadf2701e5",
+        "toolSha256": {
+          "tools/v2/issue350-season-open-production.ts": "26e7c5e6580e30040a64feee293e2e5daed8b51706db87308f1348aa9ff6aeea",
+          "tools/v2/gap029-common.ts": "9a42b41bbeffa9b73dec9d8b1d34cc164194cc29ed2319e2512dab971522fe55",
+          "src/lib/rollover/season-opening.ts": "a6fe9e428c50b9a40d525dc8e94e688805e2b2ad3f88a060561c3bba08a65d0d",
+          "data/reference/seasons.json": "1368e9b100788fd67d2f378830445df424591368536c22473b11add62be629b0",
+          "data/reference/clubs.json": "9aaa8d4688206d03b0960bd03dcda199a642c5f7343570cc8bc2d439f5674f32"
+        }
+      },
+      "derived": {
+        "mode": "baseline --rehearsal",
+        "outputSha256": "cb8fe261a8403d7dcfdc43e4b035a93cb460a602c165a04ccc1878cb99b2fa2f",
+        "values": {
+          "baselineDigest": "de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c"
+        }
+      },
+      "sealedBody": "{\"assembly\":{\"assembledAt\":\"2026-12-21T05:23:29.901Z\",\"derived\":{\"mode\":\"baseline --rehearsal\",\"outputSha256\":\"cb8fe261a8403d7dcfdc43e4b035a93cb460a602c165a04ccc1878cb99b2fa2f\",\"values\":{\"baselineDigest\":\"de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c\"}},\"format\":\"afldb.gap029.restore-evidence-assembly.1\",\"inputs\":{\"dumpSha256\":\"f9f3cec34538b25048c57d27822e02a3326b48489be3f103ed3e82e0147c118f\",\"restoreEvidenceSha256\":\"e9dc147b9e73e1dfff835c11414635e6be49b4ef60538304ab23cefadf2701e5\",\"toolSha256\":{\"data/reference/clubs.json\":\"9aaa8d4688206d03b0960bd03dcda199a642c5f7343570cc8bc2d439f5674f32\",\"data/reference/seasons.json\":\"1368e9b100788fd67d2f378830445df424591368536c22473b11add62be629b0\",\"src/lib/rollover/season-opening.ts\":\"a6fe9e428c50b9a40d525dc8e94e688805e2b2ad3f88a060561c3bba08a65d0d\",\"tools/v2/gap029-common.ts\":\"9a42b41bbeffa9b73dec9d8b1d34cc164194cc29ed2319e2512dab971522fe55\",\"tools/v2/issue350-season-open-production.ts\":\"26e7c5e6580e30040a64feee293e2e5daed8b51706db87308f1348aa9ff6aeea\"}},\"operation\":\"issue350-season-open\",\"restoreTarget\":{\"clusterName\":\"afldb_v2_isolated\",\"database\":\"afldb_v2_gap029_i350_20261221_052214_rst_test\",\"databaseComment\":\"afldb-v2-isolated-test\",\"databaseOid\":\"20337\",\"host\":\"127.0.0.1\",\"port\":55493,\"systemIdentifier\":\"7721576213975251815\",\"user\":\"afldb_owner\"},\"revision\":\"7d92042fd11010eaa20966e2f49ae7a93e286568\",\"stage\":\"I350\"},\"baselineDigest\":\"de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c\",\"capturedAt\":\"2026-12-21T05:22:14.822Z\",\"restoreEvidenceSha256\":\"e9dc147b9e73e1dfff835c11414635e6be49b4ef60538304ab23cefadf2701e5\",\"restoredAt\":\"2026-12-21T05:23:26.895Z\",\"sha256\":\"f9f3cec34538b25048c57d27822e02a3326b48489be3f103ed3e82e0147c118f\",\"target\":{\"clusterName\":\"16/main\",\"database\":\"afldb_prod\",\"databaseComment\":null,\"databaseOid\":\"66668\",\"host\":\"localhost\",\"port\":5432,\"systemIdentifier\":\"7674454702926115004\",\"user\":\"afldb_backup\"}}",
+      "sealedBodySha256": "a58ebdccb455a26ae9df3309e70ba9c2220f85695135f0f09311c380d838c919"
+    }
+  },
+  "createdAt": "2026-12-21T05:24:14.975Z",
+  "expiresAt": "2026-12-22T05:24:14.975Z",
+  "digest": "94b7c325adf367e8b352fe1be09769c5939592f38f5c8abfca2acc91595ce745"
+}

@@ -1,4 +1,14 @@
-# AFLDB-ISSUE-350: readiness packet and opening runbook (revision 4: Wed 23 Dec 2026 sitting, final readiness)
+# AFLDB-ISSUE-350: readiness packet and opening runbook (revision 5: EXECUTED Mon 21 Dec 2026; G0 OPEN; G0c pending)
+
+**Revision 5, 21 Dec 2026 (execution; [opening record](../../docs/v2/evidence/issue350-opening-20261221/README.md)).** The owner
+amended D-350-1 to permit the opening on Mon 21 Dec 2026 (superseding the Wed 23 Dec schedule; every safeguard kept) and authorised
+the sitting. On the workstation runner route at R = `7d92042f`: `prepare` 05:21–05:24Z (capture `f9f3cec3…`, restore evidence
+`e9dc147b…`, plan `94b7c325…`, NOT_OPEN, baseline `de1f574b…`); O-11 given 05:40Z; `approve` 05:42:17Z (window to 10:00Z);
+**`apply` 05:42:31Z COMMITTED_VERIFIED** (1 seasons row, 18 clubs, 18 organisations, 1 audit batch id 135); `accept` ACCEPTED;
+**G0 exit 0 OPEN**, after digest `803bd836…`; step 9 2/2 workers; G0b liveness 694/698 (the four known outage hours). Signed-in
+public pages VISUAL: UNVERIFIED (owner browser check requested). **Remaining: G0c** on the first nightly after the opening,
+**Tue 22 Dec 05:06 AEDT** (read from ~07:30 AEDT, §14 H). The 23 Dec dates and times in §3, §5 and §14 below are superseded by this
+execution; §10–§12 and §14 H–I still apply. Workspaces retained until G0c.
 
 **Revision 4, 21 Dec 2026 (evening; [final readiness record](../../docs/v2/evidence/issue350-final-readiness-20261221/README.md)).
 Not an execution approval.** **G0b is signed and MET** through the automated monitoring route: the owner confirmed both alarm receipts
@@ -37,6 +47,9 @@ Nothing in this preparation contacted production, opened 2027 on the shared DEV 
 anything. Every database write below happened on disposable copies of the verified off-host production dump of 21 Dec 2026.
 
 ## 0. Verdict
+
+**Revision 5 (21 Dec, executed): OPENED.** COMMITTED_VERIFIED, ACCEPTED, G0 OPEN on production at 2026-12-21T05:42Z. ISSUE-350 stays
+open until G0c passes (Tue 22 Dec). Record: [opening record](../../docs/v2/evidence/issue350-opening-20261221/README.md).
 
 **Revision 4 (21 Dec, final): READY. GO to commence the 23 Dec sitting at 07:30 AEDT on the workstation runner route.** Every §14 part
 A item is done: G0b is signed, the route is chosen, the tarball, workspace and access are ready, and no release has been promoted (re-check
