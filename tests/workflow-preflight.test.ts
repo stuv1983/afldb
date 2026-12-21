@@ -1285,6 +1285,12 @@ describe('AFLDB-ISSUE-415 dedicated-suite result verification', () => {
     expect(() => checkDedicatedTargets('brownlow-policy', 'afldb_v2_x1base_test', 'afldb_v2_brownlow_other_test', {})).toThrow(/dedicated clone/);
     expect(() => checkDedicatedTargets('nope', 'a', 'b', {})).toThrow(DedicatedRefusal);
     expect(() => freeFormExpectation(0, [], [])).toThrow(/positive integer/);
+    // ISSUE-413: the Brownlow profiles stage the re-pinned sources only when the root is set, after the match_id reset.
+    const policyPrep = DEDICATED_PROFILES['brownlow-policy'].prepare!;
+    expect(policyPrep({}).map((c) => c.at(-1))).toEqual(['tools/dev/prepare-brownlow-clean-clone.ts']);
+    expect(policyPrep({ AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT: '/r' }).map((c) => c.slice(-3))).toEqual([
+      ['--import', 'tsx', 'tools/dev/prepare-brownlow-clean-clone.ts'], ['tools/dev/prepare-brownlow-2025-rehearsal.ts', '--root', '/r']]);
+    expect(DEDICATED_PROFILES['brownlow-eligibility'].prepare!({})).toEqual([]);
     // Every profile's files exist and every profile refuses the protected names through its own patterns too.
     for (const p of Object.values(DEDICATED_PROFILES)) {
       for (const f of p.files) expect(existsSync(join(__dirname, '..', f)), f).toBe(true);

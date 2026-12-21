@@ -108,14 +108,14 @@ unset AFLDB_TEST_PER_FILE_DB AFLDB_TEST_PER_FILE_DB_PREFIX AFLDB_TEST_PER_FILE_A
   AFLDB_TEST_PER_FILE_ADMIN_PASSWORD_FILE NODE_OPTIONS NODE_PATH
 
 V() { node --import tsx tools/dev/dedicated-suite-verify.ts "$@"; }
-prep=()
+prep=() # one tab-joined argv per prepare command, in order
 if [ -n "$profile" ]; then
   # Refuses (exit 2) a base/copy name, environment or file set the profile's cases cannot run on.
   targets=$(V targets --profile "$profile" --base "$base" --copy "$copy") || exit 2
-  while IFS=$'\t' read -r kind value; do
-    case $kind in
-      FILE) files+=("$value") ;;
-      PREP) prep+=("$value") ;;
+  while IFS= read -r line; do
+    case $line in
+      FILE$'\t'*) files+=("${line#FILE$'\t'}") ;;
+      PREP$'\t'*) prep+=("${line#PREP$'\t'}") ;;
     esac
   done <<<"$targets"
   [ ${#files[@]} -ge 1 ] || die "profile $profile resolved no files"
@@ -159,10 +159,11 @@ trap 'exit 143' TERM
 IR create-db "$copy" --template "$base"
 created=1
 
-if [ ${#prep[@]} -gt 0 ]; then
-  echo "$me: prepare on $copy: ${prep[*]}" >&2
-  IR run "$copy" -- "${prep[@]}"
-fi
+for p in "${prep[@]}"; do
+  IFS=$'\t' read -r -a argv <<<"$p"
+  echo "$me: prepare on $copy: ${argv[*]}" >&2
+  IR run "$copy" -- "${argv[@]}" # a failed prepare exits non-zero here (set -e) and the copy is dropped
+done
 
 # The JSON report lives outside the checkout, in a private directory removed on exit with the rest.
 report_dir=$(mktemp -d "${TMPDIR:-/tmp}/afldb-dedicated-XXXXXX")

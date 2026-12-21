@@ -49,8 +49,8 @@ export type DedicatedProfile = {
   /** Variables that must be set to exactly this value / must be unset. */
   requireEnv?: Record<string, string>;
   forbidEnv?: string[];
-  /** A command run inside `isolated-pg run <copy>` after the copy is made and before vitest (argv, no shell). */
-  prepare?: string[];
+  /** Commands run in order inside `isolated-pg run <copy>` after the copy is made and before vitest (argv, no shell). */
+  prepare?: (env: Env) => string[][];
   /** The expectation, which may depend on the environment (an owner-authorised input present or not). */
   expect: (env: Env) => DedicatedExpectation;
 };
@@ -61,6 +61,10 @@ const seededBase = { pattern: /^(?!afldb_v2_rb_)afldb_v2_[a-z0-9]+(_[a-z0-9]+)*_
 /** ISSUE-413: the seven Brownlow cases need the re-pinned 2025 acquisition root; with it set, none may skip. */
 const BROWNLOW_SOURCE_ENV = 'AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT';
 const BLOCKED_413 = /\[blocked: [^\]]*AFLDB-ISSUE-413\]/;
+/** With the re-pinned source root set, stage it on the fresh clone (tools/dev/prepare-brownlow-2025-rehearsal.ts). */
+const stage2025 = (env: Env): string[][] => (env[BROWNLOW_SOURCE_ENV]
+  ? [['node', '--conditions=react-server', '--import', 'tsx', 'tools/dev/prepare-brownlow-2025-rehearsal.ts', '--root', env[BROWNLOW_SOURCE_ENV] as string]]
+  : []);
 
 export const DEDICATED_PROFILES: Readonly<Record<string, DedicatedProfile>> = Object.freeze({
   od5: {
@@ -111,7 +115,7 @@ export const DEDICATED_PROFILES: Readonly<Record<string, DedicatedProfile>> = Ob
     files: ['tests/integration/v2-brownlow-production-correction.test.ts'],
     base: seededBase,
     copy: { pattern: /^afldb_v2_brownlow_policy_final_test$/, why: 'the suite runs only on its dedicated clone afldb_v2_brownlow_policy_final_test; any other name skips the whole suite' },
-    prepare: ['node', '--import', 'tsx', 'tools/dev/prepare-brownlow-clean-clone.ts'],
+    prepare: (env) => [['node', '--import', 'tsx', 'tools/dev/prepare-brownlow-clean-clone.ts'], ...stage2025(env)],
     expect: (env) => (env[BROWNLOW_SOURCE_ENV]
       ? { requiredPassed: ['adopts exactly 621 positives', 'records and replays an authentic observe-only snapshot', 'resolves only a genuinely healed ownership issue'], minPassed: 8, allowedSkips: [] }
       : { requiredPassed: ['plans read-only, refuses a wrong live target'], minPassed: 5,
@@ -123,8 +127,9 @@ export const DEDICATED_PROFILES: Readonly<Record<string, DedicatedProfile>> = Ob
     files: ['tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts'],
     base: seededBase,
     copy: { pattern: /^afldb_v2_brownlow_tristate_twelve_test$/, why: 'the suite runs only on its dedicated clone afldb_v2_brownlow_tristate_twelve_test; any other name skips the whole suite' },
+    prepare: (env) => stage2025(env),
     expect: (env) => (env[BROWNLOW_SOURCE_ENV]
-      ? { requiredPassed: [], minPassed: 3, allowedSkips: [] }
+      ? { requiredPassed: ['before any ruling: explicit provider flags are read with provenance', 'after the rulings: audited decisions take precedence'], minPassed: 3, allowedSkips: [] }
       : { requiredPassed: [], minPassed: 1,
         allowedSkips: [{ pattern: BLOCKED_413, count: 2, why: `T1, T3 need ${BROWNLOW_SOURCE_ENV} (AFLDB-ISSUE-413)` }] }),
   },

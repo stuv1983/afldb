@@ -4,7 +4,7 @@
  *
  *   targets --profile <name> --base <db> --copy <db>
  *       Exit 2 (refusal) if the profile cannot run on these names or the environment lacks what it needs.
- *       Otherwise prints `FILE\t<path>` per test file and `PREP\t<arg>` per argument of the profile's prepare command.
+ *       Otherwise prints `FILE\t<path>` per test file and one `PREP\t<arg>\t<arg>…` line per prepare command (in order).
  *   verify --report <vitest json> (--profile <name> | --min-passed <n> [--require <title>]... [--allow-skip <regex>]...)
  *          [--file <path>]...
  *       Exit 0 only when the report proves the expected execution (tools/dev/dedicated-suite-core.ts); exit 1 otherwise,
@@ -48,7 +48,10 @@ function main(argv: string[]): number {
       if (!existsSync(f)) throw new DedicatedRefusal(`profile ${profile}: test file ${f} does not exist (run from the checkout root)`);
       console.log(`FILE\t${f}`);
     }
-    for (const a of DEDICATED_PROFILES[profile].prepare ?? []) console.log(`PREP\t${a}`);
+    for (const argv of DEDICATED_PROFILES[profile].prepare?.(process.env) ?? []) {
+      if (argv.some((a) => a.includes('\t') || a.includes('\n'))) throw new DedicatedRefusal('a prepare argument contains a tab or newline');
+      console.log(['PREP', ...argv].join('\t'));
+    }
     return 0;
   }
   if (cmd === 'verify') {
