@@ -24,10 +24,18 @@ named, its `*_test` identity, migration parity and base tier (schema-only, seede
 | Python | **3.12** with psycopg 3.3.4 in an in-tree `.venv` | `tools/rebuild/python-runtime.requirements.txt` |
 | PostgreSQL | 16 (`/usr/lib/postgresql/16/bin` on streamanator) for the isolated cluster | `tools/v2/isolated-pg.ts` |
 
-Node 26 (the Windows workstation) fails one rehearsal-resolution test in `tests/db-test-rebuild.test.ts`
-("loads the runner-style CommonJS TypeScript path": `Cannot find module 'bound'`); it passes on Node 22 and fails on
-Linux Node 26 too, so it is a runtime-version difference in a tool bound to Node 22, not a platform one
-(AFLDB-ISSUE-412 record). The preflight warns on any major other than 22.
+**Node 22 is the only supported runtime** (`deploy/afldb.service`, `EXPECTED_NODE_MAJOR` in
+`tools/dev/test-preflight-core.ts`, the ISSUE-320 rehearsal runtime record that hash-binds v22.23.2). The preflight warns
+on any other major. Round 2 of AFLDB-ISSUE-412 found why Node 26 failed "loads the runner-style CommonJS TypeScript path"
+(`Cannot find module 'bound'`): on Node 26 a CommonJS entry whose source the guard's async loader hooks customise runs
+under Node's internal ESM-translator `require`, which bypasses the `module.registerHooks` resolve hook. The same path
+loaded an unbound `.node` addon without a JS refusal (fail-open). The rehearsal resolution guard
+(`tools/v2/rehearsal-resolution-guard.mjs`) therefore now **refuses to install on any Node major but 22**
+("Rehearsal runtime refused: Node X is not a qualified major (22)"). On another major, the 15 tests in
+`tests/db-test-rebuild.test.ts` "real interpreter resolution boundary" that spawn Node through the guard are declared
+skips titled `[requires Node 22: …]` (counted as skipped, never passed), and one inverse test runs only there and proves
+the refusal. On Node 22 nothing changes title; a new test proves an unbound `.node` addon is refused. Moving off Node 22
+needs the guard reworked and requalified first (tracked separately).
 
 ## 2. Python
 
@@ -45,7 +53,9 @@ python3.12 -m venv .venv
 ```
 
 `.venv/` is git-ignored, so the checkout stays clean. With it in place no variable is needed. The pinned wheels are
-Linux cp312 x86_64 only: on Windows point `AFLDB_PYTHON` at an interpreter of your own that has psycopg.
+Linux cp312 x86_64 only: on Windows point `AFLDB_PYTHON` at an interpreter of your own that has psycopg **and the
+`tzdata` package** (Windows has no system zoneinfo; `tools/v2/issue333_o2_common.py` needs `Australia/Melbourne`).
+psycopg-binary 3.3.4 has no wheel for Python 3.15; use 3.3.6 or later there (round 2 used 3.3.10 in a throwaway venv).
 
 Without psycopg, about 80 DB-free tests fail (`after-siren-normalisation`, `brownlow-season-artefact`,
 `father-son-reconciliation`, `sibling-reconciliation`, `height-reconciliation`, `reference-data`,
@@ -66,7 +76,15 @@ Some DB-free suites read git-ignored snapshots under `data/sources/`. They are n
 | `data/sources/draftguru/person-html-20260826` (247 files: sample.json, input/, raw/persons, http/, parsed/) | `draftguru-acquisition` | DraftGuru frozen Stage B1 sample; every file pinned in `issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/fixture-inputs.json` |
 | `data/sources/draftguru/full-history-20260826` (42 CSV) | `draftguru-acquisition` | DraftGuru browser-export CSV corpus, a non-importable parity oracle |
 | `data/sources/afltables/coaches/coaches-20260905/coaches-20260905-raw.tar` | `coach-reconciliation` | AFL Tables coaches raw bundle (387 members), owner-retained RB-1 input; pinned in `tools/rebuild/afltables/afltables-contract.json` |
-| `data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218` | `v2-brownlow-production-correction` (stage B0) | AFL API 2025 fixture snapshot; manifest sha256 pinned in `tools/v2/brownlow-fixture-prerequisite.ts` (`FIXTURE_PREREQUISITE_PIN`). `AFLDB_B0_RETAINED_ROOT` may name another root holding it plus `data/reference` |
+
+**Withheld inputs (owner decision, 22 Dec 2026).** Every known copy of the 2025 AFL API acquisition of 2026-10-20
+(`afl-api-2025-2026-10-20-014218` fixtures and `afl-api-brownlow-2025-2026-10-20-014218`) descends from the ISSUE-331
+quarantined store, and the owner refused those derivatives, together with the retained 2025 Brownlow template. **Never
+stage, copy, read or hash any of them.** They are listed in `WITHHELD_SOURCE_INPUTS`: the preflight passes when they are
+absent and warns if one is present. The two stage B0 tests in `tests/v2-brownlow-production-correction.test.ts` run only
+when `AFLDB_B0_RETAINED_ROOT` explicitly names an owner-authorised root; otherwise they are skips titled
+`[blocked: owner-withheld 2025 AFL API snapshot …]` and count as **blocked**, never as passed (a deliberate exception to
+round 1's rule that a missing snapshot fails). See section 9 and AFLDB-ISSUE-413.
 
 These are snapshot-contract tests: they pin counts and bytes of the accepted real snapshots, so synthetic fixtures would
 not test the same thing. Their logic is also covered by synthetic fixtures elsewhere in the same files.
@@ -87,8 +105,6 @@ never write to, move or delete the sources:
   `/mnt/ssd/afldb-close-20261108T061620Z/data/sources/draftguru/person-html-20260826` (also
   `/mnt/ssd/afldb-verify-20261108T002136Z`).
 - `/mnt/ssd/afldb-backlog-20261122-dg/src/data/sources/draftguru/full-history-20260826`.
-- `/mnt/ssd/afldb-close-20261108T061620Z/data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218` (its manifest
-  equals the pin; the B0 test re-verifies every file).
 - The owner-retained RB-1 package holds the C2 pair and the coaches tar
   (`docs/v2/isolated-rebuild.md` section 6). It is read-only and never cleaned.
 
