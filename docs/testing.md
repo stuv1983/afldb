@@ -227,6 +227,10 @@ requires `--min-passed`. Profiles (`tools/dev/dedicated-suite-core.ts` `DEDICATE
 | Brownlow policy | `[AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT=<root>] run-dedicated-suite.sh afldb_v2_<label>base_test afldb_v2_brownlow_policy_final_test --profile brownlow-policy` | with the root: 8/8, S3, S5, S7 passed, no skips; without: 5 passed, exactly 3 declared ISSUE-413 skips |
 | Brownlow eligibility | `[AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT=<root>] run-dedicated-suite.sh afldb_v2_<label>base_test afldb_v2_brownlow_tristate_twelve_test --profile brownlow-eligibility` | with the root: 3/3, T1, T3 passed; without: 1 passed, exactly 2 declared ISSUE-413 skips |
 
+`brownlow-policy-2025` and `brownlow-eligibility-2025` are the strict variants: identical, except that they refuse (exit 2)
+unless `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` is set, so they can never accept the blocked skips. Use them for any run
+that must prove the ISSUE-413 cases. A required file named by a directory matches the files under it.
+
 **Why OD-5 needs an rb name.** The case "OD-5 reinstate (rolled back, no rebuild)" calls `setRebuildMarker` and
 `reinstateAndReplay`, which call `assertRebuildTargetName` (`tools/db/rebuild-test.ts`): an allowlist that admits
 `afldb_test` and, only inside an isolated run, `afldb_v2_rb_*_test`. A per-file copy (`afldb_v2_pf_*_test`) is refused by
