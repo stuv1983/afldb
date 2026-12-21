@@ -46,7 +46,7 @@ ceiling and db-health max 2026→2027, seasons in progress 0→1.
 **D. Repeat** (`run-repeat.log`): re-plan OPEN 0/0 → NOTHING_WRITTEN; the original plan re-applied → REFUSED_BEFORE_MUTATION "baseline
 drift"; batches and digests unchanged. (The `apply-orig.json` ENOENT line is noise: a refused apply writes no record.)
 
-**E. Failure cases** (`run-faults.log`, `run-faults2.log`):
+**E. Failure cases** (`run-faults.log`, `run-faults2.log`). 12 valid cases. Harness runs that failed are disclosed in the table: E8 and the first E8b attempt are superseded. `faults2` ran twice, so E2b and E7b each appear twice in the log with the same results, and only the second E8b attempt is valid:
 
 | Case | Result |
 |---|---|
@@ -60,7 +60,8 @@ drift"; batches and digests unchanged. (The `apply-orig.json` ENOENT line is noi
 | E7 notes-NULL row inserted between plan and apply | apply refused (drift); re-plan refused (non-contract row) |
 | E7b contract-exact row inserted between plan and apply | apply refused (drift); re-plan writes only clubs/orgs; COMMITTED_VERIFIED |
 | E8 (first attempt) | **harness defect**: the kill hit the `isolated-pg run` wrapper, not the apply, which then committed once the lock was released. Superseded by E8b |
-| E8b apply node process SIGKILLed while its lock request waited (1 ungranted lock observed) | no record written; state BASELINE; batches unchanged; G0 NOT_OPEN; a new apply then COMMITTED_VERIFIED |
+| E8b, first attempt (`run-faults2.log:43-66`) | **harness defect**: the waiter query found no waiting backend ("apply node pid=none"), so nothing was killed and the apply committed after the lock was released. Superseded |
+| E8b, second attempt: apply node process SIGKILLed while its lock request waited (1 ungranted lock observed) | no record written; state BASELINE; batches unchanged; G0 NOT_OPEN; a new apply then COMMITTED_VERIFIED |
 | E9 read DSN naming another database; writer = backup role; G0 with a wrong asserted OID | "wrong target; no connection authorised"; "permission denied for table seasons" → REFUSED_BEFORE_MUTATION; G0 exit 2 with no read |
 | E10 trigger changes `clubs.notes` during the UPDATE | ROLLED_BACK (exit 2), "post-write verification failed"; nothing committed |
 
@@ -106,3 +107,20 @@ P1–P3 apply, capture and plan after acceptance all STOP exit 21 (no extra back
 - `logs/iso` excludes page HTML and full page text (only the diffs and the empty 2027 page text are kept). `ev-private` (server logs)
   stayed on the host and was deleted with the workspace.
 - The R8 timing statement is corrected in the packet §2; R8 itself is a retained historical record and is not edited.
+
+## Independent review (21 Dec 2026)
+
+One read-only reviewer (a fresh agent; no edits, no server contact) checked the packet, this evidence, the new test and the tracker
+edits. It found no CRIT or HIGH issues. It verified the core claim in code: 24 h limits on plan, approval and backup; the wrapper's
+capture + 23 h 40 min approval cap; one plan per run. It also confirmed that the same-day 23 Feb sequence, including a future
+`--not-before`, is admissible by every gate. All findings were applied in the packet:
+
+- **M1, retry rules:** a wrapper STOP before the apply lock can be re-run on the same run, and an OUTCOME_UNDETERMINED (killed apply,
+  or a tool refusal with no OUTCOME line) blocks every new I350 run until an owner decision (`stage_run_gate`). Packet §3 and §10 now say
+  so, and recommend launching at about 11:02, off 5-minute timer boundaries.
+- **M2, G0b:** one rule. G0b is signed before the apply, or the owner records the R8 §3 row 1 decision in writing.
+- **M3, no release before the apply:** the production profile pins ledger 118; the ISSUE-351 successor carries migration 119.
+- **M4, reversal in case (b):** the script would delete a seasons row the opening did not insert; this is an owner decision first.
+- **LOW:** this README now discloses the first E8b miss and the doubled E2b/E7b runs (12 valid cases); a wrapper test for the future
+  `--not-before` path and the 23 h 40 min cap (`tests/gap029-ops.test.ts`); `GENUINE_PRODUCTION`; the approval timing kept out of the
+  weekly slot; the two drift meanings separated; the line citation corrected.

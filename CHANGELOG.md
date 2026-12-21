@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### 2027 season opening: February readiness packet and corrected opening timing (ISSUE-350) (21 December 2026; records and one regression test; nothing run on production or deployed)
+
+- **Opening runbook:** `issues/open/AFLDB-ISSUE-350.md` is the February packet: the timeline, preconditions, commands, the expected writes and digests, drift and existing-state handling, the outcome table, recovery and monitoring. It separates verified rehearsal evidence, known facts, February-only values, owner decisions and the execution approval.
+- **Timing correction:** every plan, approval and backup lives at most 24 hours, and a run cannot be re-planned without a new capture. So the binding capture, restore, plan, approval and apply for the opening all run on Tue 23 Feb 2027, and the confirmed Fri 19 Feb capture is a preview. Tests in `tests/season-rollover.test.ts` (tool) and `tests/gap029-ops.test.ts` (wrapper, including a future `--not-before` start) pin this. The R8 draft's "re-plan on the day if the digest drifts" is superseded. Nightlies never drift the opening plan: its digest excludes `import_batches`, and it read `de1f574b…` on 14 Nov, 5 Dec and 21 Dec despite daily settles.
+- **Validation:** rehearsed on copies of the 21 Dec off-host production dump at the serving revision (opening, idempotency, 12 valid failure cases, nightly behaviour before and after, simulated Round 1, reversal, public pages). The stage ran end to end for the first time through the real wrapper against a simulated production host. Evidence: `docs/v2/evidence/issue350-readiness-20261221/`.
+
 ### Hall of Fame and coach data corrections, "not recorded" coach games, keyboard focus clear of fixed page chrome (ISSUE-404, ISSUE-406) (21 December 2026; PR #83 merged as `3d3b89fb`, deployed to DEV and the corrections applied to `afldb_dev`; production not changed, its corrections tracked by ISSUE-408)
 
 - **Coaches list (404):** a coach with no recorded match now shows "not recorded" instead of 0 games in every design, and the summary sentence counts those coaches separately ("... more are listed with no match recorded").
