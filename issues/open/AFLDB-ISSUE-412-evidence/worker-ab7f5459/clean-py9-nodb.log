@@ -1,0 +1,679 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src[39m
+
+ [31m❯[39m tests/draftguru-acquisition.test.ts [2m([22m[2m167 tests[22m[2m | [22m[31m3 failed[39m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 22883[2mms[22m[39m
+     [32m✓[39m pins the canonical player_url form settled by U1 (absolute https, no trailing slash, ordinal preserved)[32m 6[2mms[22m[39m
+     [32m✓[39m constructs annual URLs from the single base constant[32m 1[2mms[22m[39m
+     [32m✓[39m pins exactly the 42 expected years[32m 5[2mms[22m[39m
+     [32m✓[39m records 1983-1985 as intentional coverage gaps, not failures[32m 2[2mms[22m[39m
+     [32m✓[39m pins the three CSV schema variants and the live Trade-column rule[32m 2[2mms[22m[39m
+     [32m✓[39m declares the frozen CSV artifact as a non-importable parity oracle[32m 1[2mms[22m[39m
+     [32m✓[39m pins the parity baseline and respectful HTTP policy[32m 1[2mms[22m[39m
+     [32m✓[39m have zero legacy-database and zero application-database dependency[32m 2[2mms[22m[39m
+     [32m✓[39m performs no destructive filesystem or data operation anywhere[32m 2[2mms[22m[39m
+     [32m✓[39m implements the §4 respectful-HTTP contract[32m 1[2mms[22m[39m
+     [32m✓[39m writes the manifest LAST, refuses partials, and treats labels as immutable[32m 1[2mms[22m[39m
+     [32m✓[39m extracts verbatim hrefs and canonicalises to the U1 stored form[32m 118[2mms[22m[39m
+     [32m✓[39m preserves the ordinal exactly (gary_ablett/2 never collapses to /1 or slug-only)[32m 117[2mms[22m[39m
+     [32m✓[39m keeps the two Brad Millers distinct (the canonical identity regression)[32m 121[2mms[22m[39m
+     [33m[2m✓[22m[39m canonicalisation is idempotent and rejects trailing slashes and foreign hosts [33m 467[2mms[22m[39m
+     [32m✓[39m accepts the 14-column variant A shape (1981: no Draft, no Trade)[32m 101[2mms[22m[39m
+     [32m✓[39m fails closed on an unknown header (schema drift)[32m 111[2mms[22m[39m
+     [32m✓[39m treats blank as absence: null selection numbers, parity-only career figures, absent Trade[32m 100[2mms[22m[39m
+     [32m✓[39m separates text nodes across <br> in Pick and Signing cells (live 2001 structure)[32m 114[2mms[22m[39m
+     [32m✓[39m never modifies raw/ bytes and counts encoding artefacts instead of repairing them[32m 110[2mms[22m[39m
+     [32m✓[39m --validate-only writes nothing[32m 111[2mms[22m[39m
+     [32m✓[39m --require-complete refuses a partial snapshot[32m 99[2mms[22m[39m
+     [32m✓[39m refuses the frozen browser-export CSV label outright[32m 103[2mms[22m[39m
+     [32m✓[39m reconciles the 2001 fixture against its browser-export shape[32m 111[2mms[22m[39m
+     [32m✓[39m fails on an unexplained population difference[32m 113[2mms[22m[39m
+     [32m✓[39m reconciles the four damaged CSV names without altering the live values[32m 114[2mms[22m[39m
+     [32m✓[39m still fails when a CSV name differs by more than the known damage[32m 111[2mms[22m[39m
+     [32m✓[39m still fails on an unrelated name difference among the damaged rows[32m 98[2mms[22m[39m
+     [32m✓[39m aborts on an existing manifest label before touching anything[32m 120[2mms[22m[39m
+     [32m✓[39m rejects labels outside the pinned pattern (the frozen CSV path is unreachable)[32m 122[2mms[22m[39m
+     [32m✓[39m never requests the intentional 1983-1985 coverage gaps[32m 150[2mms[22m[39m
+     [32m✓[39m keeps raw snapshots gitignored while manifests stay tracked[32m 1[2mms[22m[39m
+     [32m✓[39m the retrospective CSV manifest refuses identity/import without opening a file[32m 1[2mms[22m[39m
+     [2m[90m↓[39m[22m the frozen CSV corpus itself is intact (42 files, expected years)
+     [32m✓[39m is additive — every Stage A key it depends on is unchanged[32m 0[2mms[22m[39m
+     [32m✓[39m pins the Stage B1 snapshot label shape and refuses Stage A labels outright[32m 1[2mms[22m[39m
+     [32m✓[39m declares a profiling-only manifest: identity_complete and import_capable are false[32m 0[2mms[22m[39m
+     [32m✓[39m pins the frozen 120-person sample shape[32m 1[2mms[22m[39m
+     [32m✓[39m recognises the AFL Tables vocabulary and keeps the www host a FINDING[32m 1[2mms[22m[39m
+     [32m✓[39m inherits the settled Stage A HTTP policy unchanged[32m 1[2mms[22m[39m
+     [32m✓[39m pins terminal-classification and resume semantics[32m 0[2mms[22m[39m
+     [32m✓[39m acquisition and profiler carry zero legacy-store and zero application-database dependency[32m 2[2mms[22m[39m
+     [32m✓[39m no Stage B1 tool imports a database driver or a legacy embedded store[32m 1[2mms[22m[39m
+     [32m✓[39m the sample freezer and the profiler import no network module at all[32m 1[2mms[22m[39m
+     [32m✓[39m performs no destructive filesystem or data operation anywhere[32m 2[2mms[22m[39m
+     [32m✓[39m mirrors normalise_profile_url() exactly — a www host does not reduce[32m 1[2mms[22m[39m
+     [32m✓[39m the adapter writes the manifest LAST, after profiling and the terminal-count gate[32m 1[2mms[22m[39m
+     [32m✓[39m pins resume semantics: terminal states are reused, never silently retried[32m 1[2mms[22m[39m
+     [32m✓[39m keeps a filename from ever becoming identity[32m 1[2mms[22m[39m
+     [32m✓[39m freezes exactly 120 persons as 8 / 68 / 30 / 14, one primary cohort each[32m 138[2mms[22m[39m
+     [32m✓[39m carries all eight convergence persons and both ordinals of every pair[32m 120[2mms[22m[39m
+     [33m[2m✓[22m[39m is deterministic: a rebuild is byte-identical and --validate-only proves it [33m 405[2mms[22m[39m
+     [32m✓[39m records the residual input evidence verbatim (lines, bytes, sha256)[32m 136[2mms[22m[39m
+     [32m✓[39m tolerates CRLF from the query output and nothing else[32m 249[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a residual input that is short, blank-padded, duplicated or foreign [33m 456[2mms[22m[39m
+     [32m✓[39m fails closed when the residual input hash or size drifts[32m 222[2mms[22m[39m
+     [32m✓[39m round-trips percent-encoded identities without ever decoding them[32m 116[2mms[22m[39m
+     [32m✓[39m refuses a Stage A label and writes nothing[32m 98[2mms[22m[39m
+     [32m✓[39m aborts on an existing manifest label before touching anything[32m 286[2mms[22m[39m
+     [32m✓[39m refuses a Stage A label[32m 143[2mms[22m[39m
+     [32m✓[39m plans acquisition deterministically by slug then ordinal, with storage-only names[32m 235[2mms[22m[39m
+     [32m✓[39m refuses a probe target that is not in the frozen sample[32m 279[2mms[22m[39m
+     [32m✓[39m extracts an AFL Tables identity from the href alone and reduces it canonically[32m 254[2mms[22m[39m
+     [32m✓[39m treats a www host that does not reduce as a FINDING, never a silent repair[32m 266[2mms[22m[39m
+     [32m✓[39m classifies a page with no AFL Tables link, and never infers identity from a name[32m 234[2mms[22m[39m
+     [32m✓[39m refuses to choose between multiple AFL Tables candidates on one page[32m 250[2mms[22m[39m
+     [32m✓[39m reports a two-persons-one-profile collision as a finding, never a merge[32m 205[2mms[22m[39m
+     [32m✓[39m answers the convergence-pair question per pair[32m 210[2mms[22m[39m
+     [32m✓[39m keeps a terminal failure profiled as a missing page, not as an absent link[32m 203[2mms[22m[39m
+     [32m✓[39m declares itself profiling-only in the aggregate output[32m 204[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to profile an incomplete experiment as complete [33m 327[2mms[22m[39m
+     [32m✓[39m captures a single person-page Wikipedia href verbatim, additively to the general vocabulary stream[32m 211[2mms[22m[39m
+     [32m✓[39m records absence honestly -- no Wikipedia href on the page means null, never invented[32m 249[2mms[22m[39m
+     [32m✓[39m refuses to choose between multiple distinct Wikipedia candidates on one page[32m 207[2mms[22m[39m
+     [32m✓[39m captures an unrelated Wikipedia link verbatim -- relevance is never judged or fetched[32m 203[2mms[22m[39m
+     [32m✓[39m deduplicates the identical href linked twice -- not ambiguous[32m 217[2mms[22m[39m
+     [32m✓[39m reports Wikipedia coverage in the aggregate, separately from AFL Tables coverage[32m 254[2mms[22m[39m
+     [33m[2m✓[22m[39m completes with fetched + failed = 120 (failed > 0) and writes the manifest LAST [33m 502[2mms[22m[39m
+     [32m✓[39m writes NO manifest when fetched + failed < 120[32m 269[2mms[22m[39m
+     [33m[2m✓[22m[39m reuses terminal successes and terminal failures byte-for-byte on resume [33m 422[2mms[22m[39m
+     [33m[2m✓[22m[39m probe mode acquires nothing beyond its targets and writes no manifest [33m 347[2mms[22m[39m
+     [33m[2m✓[22m[39m maps every stored filename back to its exact player_url [33m 480[2mms[22m[39m
+[31m     [31m×[31m rebuilds byte-identically from the accepted Stage A snapshot[39m[32m 39[2mms[22m[39m
+[31m     [31m×[31m is the frozen 120 / 8 / 68 / 30 / 14 contract over the accepted Stage A label[39m[32m 2[2mms[22m[39m
+     [32m✓[39m can never publish an importable Stage B1 manifest[32m 1[2mms[22m[39m
+     [32m✓[39m are labelled real-source, carry provenance, and stay distinct from synthetic ones[32m 1[2mms[22m[39m
+     [32m✓[39m pin the observed structure exactly: h2 heading, no h1, one href on /1 and none on /2[32m 1[2mms[22m[39m
+     [32m✓[39m extracts the one real AFL Tables identity from the href, not from the name[32m 256[2mms[22m[39m
+     [32m✓[39m reads the real display name from <h2> with no <h1>, as evidence only[32m 254[2mms[22m[39m
+     [32m✓[39m classifies the real /2 page as no_afltables_link despite its statistics tables[32m 250[2mms[22m[39m
+     [32m✓[39m records Footywire and Wikipedia as vocabulary only, never as identity[32m 231[2mms[22m[39m
+     [32m✓[39m answers the real convergence pair honestly: one bridge, one absence, no collision[32m 251[2mms[22m[39m
+     [32m✓[39m are faithful excerpts of the acquired bytes (local snapshot only)[32m 0[2mms[22m[39m
+     [32m✓[39m reconciles to the accepted Stage A population exactly[32m 1[2mms[22m[39m
+     [32m✓[39m classifies every observed Stage A label, with nothing left over[32m 0[2mms[22m[39m
+     [32m✓[39m treats the missing Draft column as null, never as a sentinel string[32m 0[2mms[22m[39m
+     [32m✓[39m maps the absent Draft column to National Draft/national[32m 0[2mms[22m[39m
+     [32m✓[39m keeps the label byte-exact: no trimming, folding or case collapse[32m 1[2mms[22m[39m
+     [32m✓[39m fails closed on an unseen label rather than deriving a kind for it[32m 0[2mms[22m[39m
+     [32m✓[39m cannot be replaced by a mechanical draft_type -> draft_kind rule[32m 1[2mms[22m[39m
+     [32m✓[39m collapses National and National Draft onto one kind, and only those two[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the mapping's draft_type vocabulary set-equal to GRID_DRAFT_TYPES/LEGACY_DRAFT_TYPE_LABELS[32m 4[2mms[22m[39m
+     [32m✓[39m keeps the signing head vocabulary set-equal to GRID_SIGNING_KINDS[32m 3[2mms[22m[39m
+     [32m✓[39m reproduces every derivable signing_kind from Stage A by the frozen head rule[32m 0[2mms[22m[39m
+     [32m✓[39m does not pretend signing_detail is settled[32m 1[2mms[22m[39m
+     [32m✓[39m resolves by exact slug equality and needs no new mapping table[32m 1[2mms[22m[39m
+     [32m✓[39m reconciles to the accepted Stage A population exactly[32m 1[2mms[22m[39m
+     [32m✓[39m declares exactly one deliberate NULL, and it is brisbane[32m 4[2mms[22m[39m
+     [32m✓[39m cannot resolve brisbane through any other clubs.json field either[32m 1[2mms[22m[39m
+     [32m✓[39m forbids every fallback mechanism by name[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the modernised labels mapped as-is, never era-rewritten[32m 1[2mms[22m[39m
+     [32m✓[39m fails closed on an unknown slug, as a bare machine token[32m 0[2mms[22m[39m
+     [32m✓[39m matches the real Stage A club population[32m 0[2mms[22m[39m
+     [32m✓[39m exporter issues no write statement of any kind[32m 2[2mms[22m[39m
+     [32m✓[39m exporter keeps the mandatory safety envelope[32m 1[2mms[22m[39m
+     [32m✓[39m exporter pins the expected population and distribution as hard gates[32m 0[2mms[22m[39m
+     [32m✓[39m exporter treats the Stage B1 oracle as opt-in, never a default source[32m 0[2mms[22m[39m
+     [32m✓[39m exporter proves the B1 evidence is the accepted snapshot, not a local file[32m 1[2mms[22m[39m
+     [32m✓[39m exporter admits a B1 bridge only under the full §14 contract[32m 0[2mms[22m[39m
+     [32m✓[39m exporter caps the reviewed promotion at exactly one decision[32m 0[2mms[22m[39m
+     [32m✓[39m has the frozen schema shape[32m 1[2mms[22m[39m
+     [32m✓[39m carries exactly six decisions on six distinct persons[32m 2[2mms[22m[39m
+     [32m✓[39m is 5 linked + 1 confirmed_unlinked, distributed 3 afltables / 2 draftguru / 1 null[32m 1[2mms[22m[39m
+     [32m✓[39m uses only the settled decision and source vocabulary[32m 2[2mms[22m[39m
+     [32m✓[39m keeps each target identity in its canonical form[32m 1[2mms[22m[39m
+     [32m✓[39m carries no surrogate id and no private or seed metadata[32m 5[2mms[22m[39m
+     [32m✓[39m is deterministically ordered by the durable key[32m 1[2mms[22m[39m
+     [32m✓[39m records provenance only where an identity did not come from external_identities[32m 0[2mms[22m[39m
+     [32m✓[39m declares the whole-population rule and reuses the Stage B1 label pattern[32m 3[2mms[22m[39m
+     [32m✓[39m pins the crawl-failure ceiling and concentration triggers (runbook §2.6)[32m 0[2mms[22m[39m
+     [32m✓[39m restates the profiler's admissibility flags by name, exhaustively[32m 0[2mms[22m[39m
+     [32m✓[39m declares the bridge dataset schema as additive to load_bridge()'s schema_version 1[32m 0[2mms[22m[39m
+     [32m✓[39m never declares identity_complete/import_capable true for the raw snapshot itself[32m 0[2mms[22m[39m
+     [32m✓[39m carries zero legacy-store, zero application-database and zero network dependency[32m 1[2mms[22m[39m
+     [32m✓[39m performs no destructive filesystem or data operation anywhere[32m 1[2mms[22m[39m
+     [32m✓[39m the exporter self-validates every dataset it writes against the load_bridge() schema[32m 0[2mms[22m[39m
+     [32m✓[39m the exporter opens no database connection outside --resolve-against[32m 1[2mms[22m[39m
+     [32m✓[39m selects the WHOLE Stage A population as one 'population' cohort[32m 121[2mms[22m[39m
+     [32m✓[39m refuses to write under the accepted Stage B1 label[32m 111[2mms[22m[39m
+     [33m[2m✓[22m[39m is deterministic: a rebuild is byte-identical and --validate-only proves it [33m 305[2mms[22m[39m
+     [32m✓[39m tags reported-zero-games persons descriptively, never as a selection criterion[32m 92[2mms[22m[39m
+     [33m[2m✓[22m[39m aggregates a fully-fetched population snapshot without crashing (KeyError regression) [33m 435[2mms[22m[39m
+     [33m[2m✓[22m[39m records Stage B3's own provenance in sample_basis, never Stage B1's residual_input [33m 473[2mms[22m[39m
+     [33m[2m✓[22m[39m computes the O-3 crawl_failure_ceiling and failure_concentration fields for a real B3 run [33m 425[2mms[22m[39m
+     [33m[2m✓[22m[39m profile_person_pages.py run standalone against a B3 sample also stages itself correctly [33m 341[2mms[22m[39m
+     [32m✓[39m classifies every admissibility outcome by name, matching the contract[32m 85[2mms[22m[39m
+     [32m✓[39m refuses an unacknowledged collision and writes nothing[32m 82[2mms[22m[39m
+     [32m✓[39m withholds BOTH sides of an acknowledged collision -- never a merge[32m 87[2mms[22m[39m
+     [32m✓[39m refuses when the profiling output does not match the tracked manifest sha256[32m 79[2mms[22m[39m
+     [32m✓[39m every output round-trips through the local load_bridge()-shape self-check[32m 82[2mms[22m[39m
+     [32m✓[39m puts every bridged national top-10 person in the census stratum, exhaustively[32m 165[2mms[22m[39m
+     [32m✓[39m the random stratum is deterministic for one salt and n truncates it[32m 264[2mms[22m[39m
+     [32m✓[39m orders the random stratum by the pinned sha256(salt + "|" + player_url) digest[32m 287[2mms[22m[39m
+     [32m✓[39m --review-sample rejects a deployment child (kind: "deployment") as input[32m 173[2mms[22m[39m
+     [32m✓[39m REGISTRATION_SQL filters on the importer's own match_method, not just the source[32m 1[2mms[22m[39m
+     [32m✓[39m admissibility_reason withholds a record whose identity count is not exactly 1, even when afltables_identity is non-null (contract canonical_required, both conjuncts)[32m 90[2mms[22m[39m
+     [32m✓[39m admits a record carrying every real person_profile.jsonl key, not just the minimal fixture shape[32m 85[2mms[22m[39m
+     [33m[2m✓[22m[39m duplicate-row registration, target_ambiguous/target_not_registered and agreeing human-decision bridge exclusion all hold on the real functions [33m 337[2mms[22m[39m
+     [33m[2m✓[22m[39m every outcome, name-variant table, club-overlap gating, games/birth-year rules, deterministic audit selection, refusals and the no-network/no-database guarantee all hold on the real tool [33m 577[2mms[22m[39m
+     [33m[2m✓[22m[39m pack validation, checkpoint/lock/finalisation, the event-club appearance relationship derivation, its acknowledgement gate, identity-verdict independence and checkpoint schema migration all hold on the real tool [33m 2096[2mms[22m[39m
+     [33m[2m✓[22m[39m lineage hash chain, schema/partition, parent containment, the exact v1 -> v2 transition, fail-closed refusals and the read-only/no-database guarantee all hold on the real tool [33m 452[2mms[22m[39m
+     [33m[2m✓[22m[39m frame derivation, salted ordering, disjointness, the child-validation gate, refusals and the output lifecycle all hold on the real tool [33m 367[2mms[22m[39m
+     [33m[2m✓[22m[39m sample-order review, identity/deployment separation, failure surfacing, refusals, the output lifecycle, the operator-verdict link and the acceptance rule all hold on the real tools [33m 1567[2mms[22m[39m
+     [33m[2m✓[22m[39m queue deduplication, navigation, filters, checkpoint/resume, verdict contract, evidence links, finalisation gating and deterministic rendering all hold on the real tool [33m 462[2mms[22m[39m
+[31m     [31m×[31m DSN guard, read-only discipline, hash pins, classification refusals, verify checks and the no-artefact guarantee all hold on the real tool[39m[33m 829[2mms[22m[39m
+     [32m✓[39m reads only AFLDB_TEST_DATABASE_URL, forces read-only, refuses non-SELECT, never prints a DSN[32m 2[2mms[22m[39m
+     [32m✓[39m models the link-only write set without weakening 6.4 / 6.6 / 6.7 or the target guards[32m 2[2mms[22m[39m
+ [31m❯[39m tests/fitzroy-core-import.test.ts [2m([22m[2m117 tests[22m[2m | [22m[31m4 failed[39m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 15699[2mms[22m[39m
+     [32m✓[39m has zero legacy-SQLite dependency and no top-level database import[32m 10[2mms[22m[39m
+     [32m✓[39m refuses a round-vote reload over admin-finalised matches (§27.11)[32m 3[2mms[22m[39m
+     [32m✓[39m resolves match_id by migration 094's own statement, scoped to the loaded seasons (ISSUE-263)[32m 3[2mms[22m[39m
+     [32m✓[39m resolves inside the reload transaction: after the COPY, before the commit (ISSUE-263)[32m 1[2mms[22m[39m
+     [32m✓[39m pins the explicit stat field mapping by name, not CSV position[32m 7[2mms[22m[39m
+     [32m✓[39m reuses the ISSUE-092 population-drop safety for external identities[32m 2[2mms[22m[39m
+     [32m✓[39m a stored profile-URL mapping to a different player fails closed[32m 2[2mms[22m[39m
+     [32m✓[39m keeps the fitzRoy DOB evidence source distinct from the club-list layer[32m 3[2mms[22m[39m
+     [32m✓[39m never downloads: consumes only the acquired snapshot[32m 3[2mms[22m[39m
+     [32m✓[39m a valid snapshot passes and reports the deterministic plan[32m 196[2mms[22m[39m
+     [32m✓[39m a SHA-256 mismatch between snapshot and manifest fails closed[32m 195[2mms[22m[39m
+     [32m✓[39m a row-count mismatch fails closed[32m 175[2mms[22m[39m
+     [32m✓[39m a missing required column fails closed[32m 170[2mms[22m[39m
+     [32m✓[39m a snapshot acquired on an unpinned fitzRoy version fails closed[32m 143[2mms[22m[39m
+     [32m✓[39m blank attendance is no observation and 0 is a real value[32m 142[2mms[22m[39m
+     [32m✓[39m conflicting non-null attendance for one match fails closed[32m 149[2mms[22m[39m
+     [32m✓[39m a player row with no results.csv match fails closed[32m 155[2mms[22m[39m
+     [32m✓[39m a duplicate player-match row fails closed[32m 162[2mms[22m[39m
+     [32m✓[39m an unrecognised round code fails closed[32m 176[2mms[22m[39m
+     [32m✓[39m goals/behinds that do not reconcile with points fail closed[32m 160[2mms[22m[39m
+     [32m✓[39m two players sharing one profile URL in a match fail closed[32m 163[2mms[22m[39m
+     [32m✓[39m one stable ID appearing under two profile URLs fails closed[32m 149[2mms[22m[39m
+     [32m✓[39m accepts a debut row whose stable ID is absent but whose profile URL is canonical[32m 148[2mms[22m[39m
+     [32m✓[39m still refuses a row with no profile URL at all[32m 146[2mms[22m[39m
+     [32m✓[39m a club string with no era identity for the season fails closed[32m 143[2mms[22m[39m
+     [32m✓[39m 1987 "Brisbane Lions" resolves to Brisbane Bears[32m 155[2mms[22m[39m
+     [32m✓[39m 1996 "Brisbane Lions" resolves to Brisbane Bears[32m 172[2mms[22m[39m
+     [32m✓[39m 1997 "Brisbane Lions" stays Brisbane Lions[32m 173[2mms[22m[39m
+     [32m✓[39m 2024 "Brisbane Lions" stays Brisbane Lions[32m 151[2mms[22m[39m
+     [32m✓[39m keeps Bears and Lions as distinct canonical organizations[32m 1[2mms[22m[39m
+     [32m✓[39m introduces no global alias or generic brisbane mapping[32m 2[2mms[22m[39m
+     [32m✓[39m scopes the rule to one source string and one exact season range[32m 3[2mms[22m[39m
+     [32m✓[39m refuses a tracked rule that is itself inconsistent[32m 0[2mms[22m[39m
+     [33m[2m✓[22m[39m adjudicates from the artefacts, not from the manifest claim [33m 342[2mms[22m[39m
+     [32m✓[39m refuses a known trial label even when the manifest claims full history[32m 163[2mms[22m[39m
+     [32m✓[39m refuses a claim whose requested_range is not the contract range[32m 155[2mms[22m[39m
+     [32m✓[39m refuses a claim with required seasons absent[32m 174[2mms[22m[39m
+     [32m✓[39m refuses a duplicate season artefact[32m 172[2mms[22m[39m
+     [32m✓[39m refuses a missing required dataset[32m 172[2mms[22m[39m
+     [32m✓[39m still refuses on raw hash drift before any full-history gate is reached[32m 165[2mms[22m[39m
+     [32m✓[39m declares the identity requirement the gate enforces[32m 1[2mms[22m[39m
+     [32m✓[39m treats a missing season as failure while no gap is approved[32m 0[2mms[22m[39m
+     [32m✓[39m passes a single in-progress season acquired as an in_season_partial[32m 158[2mms[22m[39m
+     [32m✓[39m refuses a snapshot that is not an in_season_partial acquisition[32m 184[2mms[22m[39m
+     [32m✓[39m refuses a range covering more than one season[32m 160[2mms[22m[39m
+     [32m✓[39m refuses a completed season, whatever the manifest claims[32m 170[2mms[22m[39m
+     [32m✓[39m refuses a dataset the in-season contract does not permit[32m 178[2mms[22m[39m
+     [33m[2m✓[22m[39m tolerates an absent fitzRoy ID but never an absent profile URL (P5) [33m 315[2mms[22m[39m
+     [32m✓[39m --require-full-history refuses an in_season_partial explicitly, not by range[32m 160[2mms[22m[39m
+     [32m✓[39m --require-accepted-baseline refuses an in_season_partial before the register[32m 164[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to combine the in-season and historical gates [33m 356[2mms[22m[39m
+     [32m✓[39m never reaches the database import path[32m 156[2mms[22m[39m
+     [32m✓[39m declares the in-season contract the gate re-derives[32m 2[2mms[22m[39m
+     [32m✓[39m keeps ONE implementation of the identity-coverage contract[32m 1[2mms[22m[39m
+     [32m✓[39m the tracked contract names exactly the four measured renumberings, and not the debutant[32m 4[2mms[22m[39m
+     [32m✓[39m pins the fail-closed structure in the importer[32m 1[2mms[22m[39m
+     [32m✓[39m without a rule, a blank-ID profile that continues a career is refused, never seeded[32m 185[2mms[22m[39m
+     [32m✓[39m under a tracked rule the renumbered profile folds into the continuing player[32m 178[2mms[22m[39m
+     [32m✓[39m a blank-ID profile that debuts at career game 1 is a new player and needs no rule[32m 174[2mms[22m[39m
+     [33m[2m✓[22m[39m a rule is out of scope when the artefact it names is absent, and the refusal still runs [33m 312[2mms[22m[39m
+     [32m✓[39m a rule in scope whose continuing profile is absent is refused (partial snapshot)[32m 193[2mms[22m[39m
+     [32m✓[39m refuses when the renumbered profile carries a fitzRoy ID[32m 195[2mms[22m[39m
+     [32m✓[39m refuses when the continuing profile does not carry the bound ID[32m 180[2mms[22m[39m
+     [32m✓[39m refuses when AFL Tables' career-game numbering does not continue by one[32m 158[2mms[22m[39m
+     [32m✓[39m refuses when the boundary row has no career-game count to prove continuity[32m 158[2mms[22m[39m
+     [32m✓[39m refuses when the two profiles overlap in a season[32m 172[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses when the two profiles disagree on DOB or on the name fields [33m 372[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses when the bound row count or seasons no longer match the artefacts [33m 371[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a malformed rule before any row is read [33m 459[2mms[22m[39m
+     [32m✓[39m never applies in-season: a blank-ID veteran row still validates under --require-in-season[32m 161[2mms[22m[39m
+     [32m✓[39m maps both source vocabularies to wildcard_final, exactly[32m 107[2mms[22m[39m
+     [32m✓[39m refuses every near miss rather than guessing[32m 94[2mms[22m[39m
+     [32m✓[39m keeps the existing round vocabulary unchanged[32m 102[2mms[22m[39m
+     [32m✓[39m treats a Wildcard Final as never polled for the Brownlow[32m 89[2mms[22m[39m
+     [32m✓[39m now emits the Wildcard Final it used to drop[32m 205[2mms[22m[39m
+     [32m✓[39m reports COMPLETE for the Wildcard Final snapshot[32m 169[2mms[22m[39m
+     [32m✓[39m still states INCOMPLETE for a round it genuinely cannot represent[32m 144[2mms[22m[39m
+     [32m✓[39m reports COMPLETE when every acquired row is represented[32m 158[2mms[22m[39m
+     [32m✓[39m the tracked registry refuses the same 2026 snapshot in-season since the 2026 rollover sealed it[32m 156[2mms[22m[39m
+     [33m[2m✓[22m[39m is idempotent: the same input emits an identical bundle [33m 353[2mms[22m[39m
+     [32m✓[39m the historical rebuild path still ABORTS on an unknown round code[32m 171[2mms[22m[39m
+     [32m✓[39m binds each correction to an exact artefact and row fingerprint[32m 2[2mms[22m[39m
+     [32m✓[39m introduces no name-based matching[32m 1[2mms[22m[39m
+     [32m✓[39m fails closed when the raw rows no longer match the evidence[32m 1[2mms[22m[39m
+     [32m✓[39m does not re-collapse the two canonical URLs[32m 2[2mms[22m[39m
+[31m     [31m×[31m leaves exactly the two genuine Round 10 rows[39m[32m 24[2mms[22m[39m
+[31m     [31m×[31m leaves the younger player's other appearances untouched[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m corrects exactly two rows and nothing else in 1909[39m[32m 1[2mms[22m[39m
+     [32m✓[39m resolves the results dataset to Kangaroos across the era, and only there[32m 112[2mms[22m[39m
+     [32m✓[39m never applies the results correction to player_stats[32m 117[2mms[22m[39m
+     [32m✓[39m leaves the Brisbane rule unscoped, so it still applies to both datasets[32m 135[2mms[22m[39m
+     [32m✓[39m scopes the Kangaroos rule to one dataset, string and era[32m 1[2mms[22m[39m
+     [32m✓[39m keeps North Melbourne and Kangaroos distinct, with no global equivalence[32m 1[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a tracked rule outside the target identity era or with an unknown dataset [33m 306[2mms[22m[39m
+     [32m✓[39m rebuilds display_name from First.name and Surname when Player is blank[32m 186[2mms[22m[39m
+     [32m✓[39m keeps a non-blank Player winning, unchanged[32m 207[2mms[22m[39m
+     [32m✓[39m still fails closed when Player and First.name are both absent[32m 188[2mms[22m[39m
+     [32m✓[39m still fails closed when Player and Surname are both absent[32m 180[2mms[22m[39m
+     [32m✓[39m leaves given_name, surname and sort_name derivation untouched[32m 1[2mms[22m[39m
+     [32m✓[39m introduces no name-based player resolution[32m 1[2mms[22m[39m
+[31m     [31m×[31m covers the four real 2025 players, retaining all 79 rows[39m[32m 1[2mms[22m[39m
+     [32m✓[39m cannot bless a snapshot that fails the full-history gates[32m 163[2mms[22m[39m
+     [32m✓[39m refuses when nothing is accepted[32m 184[2mms[22m[39m
+     [32m✓[39m refuses more than one accepted baseline instead of picking the newest[32m 189[2mms[22m[39m
+     [32m✓[39m refuses a label that is not the accepted baseline[32m 181[2mms[22m[39m
+     [32m✓[39m refuses an unknown selection policy rather than guessing[32m 171[2mms[22m[39m
+     [32m✓[39m refuses a document that is not an acceptance register[32m 150[2mms[22m[39m
+     [32m✓[39m refuses when the acquisition manifest no longer hashes to the accepted value[32m 151[2mms[22m[39m
+     [32m✓[39m refuses when the artefact-set digest no longer matches[32m 157[2mms[22m[39m
+     [32m✓[39m exposes the acceptance register path it reads, and reads only that[32m 1[2mms[22m[39m
+     [32m✓[39m reaches every phase that applies them[32m 275[2mms[22m[39m
+     [32m✓[39m keys every tracked entry by source + stable external identity, never players.id[32m 2[2mms[22m[39m
+     [32m✓[39m loads as its own import group after players, insert-only, with no player-specific logic[32m 1[2mms[22m[39m
+     [32m✓[39m accepts the tracked reference file exactly as written[32m 95[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses malformed, surrogate-keyed, and duplicate entries [33m 725[2mms[22m[39m
+     [32m✓[39m refuses an identity that resolves to more than one player[32m 82[2mms[22m[39m
+     [2m[90m↓[39m[22m loads through external identity into player_name_aliases: normalised, idempotent, preserving, fail-closed (rolled back)
+ [32m✓[39m tests/after-siren-normalisation.test.ts [2m([22m[2m31 tests[22m[2m)[22m[33m 22202[2mms[22m[39m
+     [33m[2m✓[22m[39m classifies each file by its name and derives scored / effect / result per table [33m 407[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps other-competition rows with their competition, supergoal notation and no premiership flag [33m 1469[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a score that does not add up, a separator that disagrees with the margin, and a category that disagrees with the scores [33m 4729[2mms[22m[39m
+     [33m[2m✓[22m[39m Shuey 2017: the [a] footnote is refused without an adjudication and is a goal to win after the extra-time siren with one [33m 1388[2mms[22m[39m
+     [33m[2m✓[22m[39m King 1994: a miss in a 23-point win is refused until the end_of_regulation adjudication types it as a miss with no effect [33m 1198[2mms[22m[39m
+     [33m[2m✓[22m[39m an uncited row needs a citation adjudication, and a score that does not add up needs a score_arithmetic one; both are recorded, neither may be stale [33m 2764[2mms[22m[39m
+     [33m[2m✓[22m[39m strips the repeat marker from the name, refuses the same event in two files, and orders deterministically [33m 665[2mms[22m[39m
+     [33m[2m✓[22m[39m keys on season, round and both club organisations, and takes the clubs from the match [33m 380[2mms[22m[39m
+     [33m[2m✓[22m[39m reads the kicker first whichever side of the fixture the club was on [33m 408[2mms[22m[39m
+     [33m[2m✓[22m[39m separates a drawn final from its replay on the source's own points [33m 406[2mms[22m[39m
+     [33m[2m✓[22m[39m retries one round higher only in a season shaped by an Opening Round [33m 682[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves match_id NULL for a season this database does not carry, and says so [33m 322[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves match_id NULL for another competition without ever looking for one [33m 430[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a season it carries whose fixture it cannot find [33m 379[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a fixture whose score disagrees with the source's [33m 392[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a club name that is not exactly one organisation [33m 371[2mms[22m[39m
+     [33m[2m✓[22m[39m links the one player of that name in the match for the kicker club [33m 376[2mms[22m[39m
+     [33m[2m✓[22m[39m never reaches across to the opponent, and leaves the source spelling when nobody matches [33m 423[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves same-name team-mates ambiguous rather than picking one [33m 414[2mms[22m[39m
+     [33m[2m✓[22m[39m separates same-name candidates by a generational suffix, and records that it did [33m 765[2mms[22m[39m
+     [33m[2m✓[22m[39m confirms a goal against the kicker's own scoring line [33m 359[2mms[22m[39m
+     [33m[2m✓[22m[39m treats an unrecorded statistic as unknown, never as zero [33m 400[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a recorded zero, which contradicts the source [33m 396[2mms[22m[39m
+     [33m[2m✓[22m[39m checks nothing for a kick that scored nothing [33m 393[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a header that is not the tracked shape [33m 355[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a duplicated event key [33m 350[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses an unknown enum value [33m 346[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a premiership row of another competition [33m 374[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts the tracked artefact through load --validate-only, and its provenance agrees [33m 406[2mms[22m[39m
+     [33m[2m✓[22m[39m writes only columns migration 089 declares [33m 418[2mms[22m[39m
+ [32m✓[39m tests/reference-data.test.ts [2m([22m[2m71 tests[22m[2m)[22m[33m 8024[2mms[22m[39m
+     [33m[2m✓[22m[39m --print-plan validates the datasets and is deterministic [33m 777[2mms[22m[39m
+     [33m[2m✓[22m[39m cascade guard behaves correctly (tests/python/reference_cascade_contract.py) [33m 405[2mms[22m[39m
+     [33m[2m✓[22m[39m aflw_staging_contract.py exits 0 and prints its closing line [33m 1385[2mms[22m[39m
+     [33m[2m✓[22m[39m brownlow_afl_api_season_rehearsal_contract.py exits 0 and prints its closing line [33m 480[2mms[22m[39m
+     [33m[2m✓[22m[39m draftguru_bridge_v2_contract.py exits 0 and prints its closing line [33m 1739[2mms[22m[39m
+     [33m[2m✓[22m[39m draftguru_child_validation_v3_contract.py exits 0 and prints its closing line [33m 944[2mms[22m[39m
+     [33m[2m✓[22m[39m draftguru_population_scan_contract.py exits 0 and prints its closing line [33m 664[2mms[22m[39m
+     [33m[2m✓[22m[39m issue333_o2_contract.py exits 0 and prints its closing line [33m 641[2mms[22m[39m
+ [32m✓[39m tests/brownlow-season-artefact.test.ts [2m([22m[2m44 tests[22m[2m)[22m[33m 27368[2mms[22m[39m
+     [33m[2m✓[22m[39m is unique and deterministically ordered on (season, profile path) [33m 540[2mms[22m[39m
+     [33m[2m✓[22m[39m gives each bootstrap player exactly one profile path [33m 340[2mms[22m[39m
+     [33m[2m✓[22m[39m passes the loader's own offline validation through its CLI [33m 1821[2mms[22m[39m
+     [33m[2m✓[22m[39m passes the AFL API Brownlow season artefact contract (builder + D-233-2 loader) [33m 18563[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a tampered artefact (hash mismatch) through the same CLI [33m 1515[2mms[22m[39m
+     [33m[2m✓[22m[39m applies all five adjudications when the row names the exact recovery path [33m 371[2mms[22m[39m
+     [33m[2m✓[22m[39m carries an unadjudicated mismatched recovery path through unchanged (no correction) [33m 335[2mms[22m[39m
+     [33m[2m✓[22m[39m fails hard when an override names a recovery path the export does not carry [33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m fails hard when an override names a legacy player the export lacks [33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a gap-fill row (no recovery path) for a player the export already bridges [33m 316[2mms[22m[39m
+     [33m[2m✓[22m[39m agrees on the real tracked contract, and folds Jack Ross to players/J/Jack_Ross.html [33m 395[2mms[22m[39m
+     [33m[2m✓[22m[39m agrees on a synthetic contract where continuing_url sorts after renumbered_url [33m 322[2mms[22m[39m
+     [33m[2m✓[22m[39m both sides refuse a contract with a duplicated renumbered_url [33m 319[2mms[22m[39m
+     [33m[2m✓[22m[39m both sides refuse a contract with a chain [33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m both sides refuse a contract with a broken career-game continuity [33m 317[2mms[22m[39m
+     [33m[2m✓[22m[39m both sides refuse a contract with a non-normalised path [33m 316[2mms[22m[39m
+ [32m✓[39m tests/father-son-reconciliation.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 8283[2mms[22m[39m
+     [33m[2m✓[22m[39m strips the listed marker, punctuation, middle initials and the generational suffix [33m 312[2mms[22m[39m
+     [33m[2m✓[22m[39m resolves son and father by name, era window and club lineage, with the suffix rule deciding same-name pairs [33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m a son with 0 listed games and no candidate is a non-player; one with games needs an adjudication [33m 632[2mms[22m[39m
+     [33m[2m✓[22m[39m a father with a state-league or administrator annotation and no candidate is unlinked; a plain games figure needs an adjudication [33m 887[2mms[22m[39m
+     [33m[2m✓[22m[39m a father who matches by name and era but never played for the club's lineage refuses without an adjudication, and an explicit unlinked adjudication is honoured [33m 933[2mms[22m[39m
+     [33m[2m✓[22m[39m the Brisbane Lions lineage admits Fitzroy and Bears games; no other organisation borrows [33m 601[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses an ambiguous son, a stale adjudication, an unused adjudication and a repeated pair [33m 1196[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a well-formed artefact and measures it [33m 305[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a status that disagrees with its profile, a duplicate key, a repeated pair, a pre-draft pick and a bad competition [33m 2478[2mms[22m[39m
+     [33m[2m✓[22m[39m the tracked artefact validates offline through the loader, and its adjudications are exactly the seven recorded [33m 331[2mms[22m[39m
+ [32m✓[39m tests/height-reconciliation.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3723[2mms[22m[39m
+     [33m[2m✓[22m[39m maps on club + games + goals + exact season set + the source name [33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m folds the renamed clubs into the register club, and refuses an unknown one [33m 629[2mms[22m[39m
+     [33m[2m✓[22m[39m fails closed when the facts fit but the name is spelled differently [33m 322[2mms[22m[39m
+     [33m[2m✓[22m[39m separates two same-name players at one club by their facts, and refuses when it cannot [33m 626[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects differing goals with otherwise identical facts/name, including literal blank register Goals [33m 304[2mms[22m[39m
+     [33m[2m✓[22m[39m never merges split raw URLs to satisfy a combined games/goals/season-set claim [33m 304[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps an unknown or implausible height as null without affecting identity [33m 301[2mms[22m[39m
+ [32m✓[39m tests/sibling-reconciliation.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 10969[2mms[22m[39m
+     [33m[2m✓[22m[39m splits listed clubs on the export's separators, maps organisation spellings, and reads the title birth year [33m 312[2mms[22m[39m
+     [33m[2m✓[22m[39m labels what the source evidences: brothers, twin brothers, sisters, else the export's label [33m 304[2mms[22m[39m
+     [33m[2m✓[22m[39m resolves by name, suffix and listed club; orders each pair deterministically with roles travelling [33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m a same-name pair narrows by the listed club, then by the title birth year only when every candidate is dated [33m 916[2mms[22m[39m
+     [33m[2m✓[22m[39m listed clubs all outside the VFL/AFL are unlinked whatever the name matches; no candidate is unmatched [33m 609[2mms[22m[39m
+     [33m[2m✓[22m[39m an adjudication decides an ambiguous member, must be needed, and an explicit unlinked one is honoured [33m 1223[2mms[22m[39m
+     [33m[2m✓[22m[39m a supplement adds an explicitly evidenced pair the export lacks; a stale or non-identity supplement refuses [33m 927[2mms[22m[39m
+     [33m[2m✓[22m[39m two people who both resolve to canonical players are brothers whatever the export called them; the men's competition decides [33m 923[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a self-pair, merges a family listed twice into one pair, and refuses two unlinked namesake pairs [33m 916[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a well-formed artefact and measures it [33m 306[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses a status that disagrees with its profile, a duplicate or unordered pair, a self-pair, a repeated key and an unevidenced brothers label [33m 3686[2mms[22m[39m
+     [33m[2m✓[22m[39m the tracked artefact validates offline, its adjudications are exactly the eight recorded, its supplements are the fourteen evidenced pairs, and its reconciliation counts hold [33m 530[2mms[22m[39m
+ [32m✓[39m tests/coach-reconciliation.test.ts [2m([22m[2m39 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 5336[2mms[22m[39m
+     [33m[2m✓[22m[39m links a player/coach ONLY through the page profile path, and leaves a coach-only person unlinked with no player [33m 329[2mms[22m[39m
+     [33m[2m✓[22m[39m never binds an ambiguous name: the page profile decides which Ron Barassi, and a same-name player is no substitute for a profile [33m 954[2mms[22m[39m
+     [33m[2m✓[22m[39m folds a renumbered profile through the contract continuity rule, and refuses two pages on one player [33m 628[2mms[22m[39m
+     [33m[2m✓[22m[39m applies a tracked profile-link correction by exact page and href, exactly once, and refuses a rule that no longer matches [33m 1266[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps an unparseable or absent birth date as null without affecting identity [33m 321[2mms[22m[39m
+     [33m[2m✓[22m[39m yields one string per (match, club), keys the match exactly as the fitzRoy import does, and keeps a blank cell as a gap [33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses two coach strings for one (match, club), and a club that is not in the match [33m 631[2mms[22m[39m
+     [33m[2m✓[22m[39m maps every string to a coach page by exact index name, and refuses any other string [33m 640[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 7 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/draftguru-acquisition.test.ts[2m > [22mfrozen Stage B1 sample (local snapshot)[2m > [22mrebuilds byte-identically from the accepted Stage A snapshot
+[31m[1mAssertionError[22m: Required frozen sample is missing: /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/data/sources/draftguru/person-html-20260826/sample.json: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/draftguru-acquisition.test.ts:[2m1757:92[22m[39m
+    [90m1755|[39m   itFrozen("rebuilds byte-identically from the accepted Stage A snapsh…
+    [90m1756|[39m     expect(canSpawn, 'Required frozen-sample verification needs AFLDB_…
+    [90m1757|[39m     expect(existsSync(frozenSample), `Required frozen sample is missin…
+    [90m   |[39m                                                                                            [31m^[39m
+    [90m1758|[39m     const run = runSampleTool(["--label", "person-html-20260826", "--v…
+    [90m1759|[39m     expect(run.status).toBe(0);
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/draftguru-acquisition.test.ts[2m > [22mfrozen Stage B1 sample (local snapshot)[2m > [22mis the frozen 120 / 8 / 68 / 30 / 14 contract over the accepted Stage A label
+[31m[1mError[22m: ENOENT: no such file or directory, open '/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/data/sources/draftguru/person-html-20260826/sample.json'[39m
+[36m [2m❯[22m tests/draftguru-acquisition.test.ts:[2m1764:31[22m[39m
+    [90m1762|[39m
+    [90m1763|[39m   itFrozen("is the frozen 120 / 8 / 68 / 30 / 14 contract over the acc…
+    [90m1764|[39m     const sample = JSON.parse(readFileSync(frozenSample, "utf8"));
+    [90m   |[39m                               [31m^[39m
+    [90m1765|[39m     expect(sample.counts.total).toBe(120);
+    [90m1766|[39m     expect(sample.counts.by_primary_cohort).toEqual({
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/draftguru-acquisition.test.ts[2m > [22mDraftGuru bridge import gate (plan / verify, read-only)[2m > [22mDSN guard, read-only discipline, hash pins, classification refusals, verify checks and the no-artefact guarantee all hold on the real tool
+[31m[1mAssertionError[22m[39m: 
+1. Clean plan on the pre-import state
+  PASS  1.1 the plan holds (no failures)
+  PASS  1.2 newly linked is exactly the one non-decided bridge person
+  PASS  1.3 the ledger person in the bridge is already-agreeing human-linked
+  PASS  1.4 the three withheld persons are already-agreeing unlinked
+  PASS  1.5 authority: bridge 1, ledger 1, seeded 0
+  PASS  1.6 pick link changes belong to the newly linked person only
+  PASS  1.7 identity link changes are the newly linked person only
+  PASS  1.8 totals_after: 2 linked persons, 2 linked picks, vocabulary keys
+  PASS  1.9 only SELECT statements reached the connection
+  PASS  1.10 the transaction was rolled back once and the connection closed
+  PASS  1.11 the gate never toggles autocommit
+  PASS  1.12 import_batches_expected_after = before + 1 in the summary
+  PASS  1.12a the plan PRINTS import_batches_before and import_batches_expected_after
+  PASS  1.12b the printed values equal the summary's (same read-only snapshot)
+  PASS  1.12c both counters are inside the hashed summary payload
+  PASS  1.13 a second plan over the same state reproduces every hash and the summary_sha256
+  PASS  1.13a the second plan prints the same two batch counters
+  PASS  1.14 changes_sha256 covers exactly the one changing person
+
+2. Guards
+  PASS  2.1 legacy/default resolve_dsn() (no --target) for None: refused
+  PASS  2.2 the refusal never echoes the DSN or a password
+  PASS  2.1 legacy/default resolve_dsn() (no --target) for 'postgresql://u:pw@h:5432/afldb_dev': refused
+  PASS  2.2 the refusal never echoes the DSN or a password
+  PASS  2.1 legacy/default resolve_dsn() (no --target) for 'postgresql://u:pw@h:5432/afldb_test_shadow': refused
+  PASS  2.2 the refusal never echoes the DSN or a password
+  PASS  2.1 legacy/default resolve_dsn() (no --target) for 'mysql://u:pw@h/afldb_test': refused
+  PASS  2.2 the refusal never echoes the DSN or a password
+  PASS  2.1 legacy/default resolve_dsn() (no --target) for 'postgresql://u:pw@h:5432/afldb_test?sslmode=require': accepted
+
+2b. --target generalisation: explicit test, explicit dev, DSN separation, PROD refusal
+  PASS  2b.0 the default target is test, and dev is a separate, closed second entry
+  PASS  2b.0aa the target specification carries the physical database and the child's own deployment-target LABEL as SEPARATE fields, and they differ for dev
+  PASS  2b.0a test and dev read different environment variables (never the importer's write DSN)
+  PASS  2b.1 explicit --target test DSN guard for None: refused
+  PASS  2b.2 the refusal never echoes the DSN or a password
+  PASS  2b.1 explicit --target test DSN guard for 'postgresql://u:pw@h:5432/afldb_test': accepted
+  PASS  2b.1 explicit --target test DSN guard for 'postgresql://u:pw@h:5432/afldb_dev': refused
+  PASS  2b.2 the refusal never echoes the DSN or a password
+  PASS  2b.1 explicit --target dev DSN guard for None: refused
+  PASS  2b.2 the refusal never echoes the DSN or a password
+  PASS  2b.1 explicit --target dev DSN guard for 'postgresql://u:pw@h:5432/afldb_dev': accepted
+  PASS  2b.1 explicit --target dev DSN guard for 'postgresql://u:pw@h:5432/afldb_test': refused
+  PASS  2b.2 the refusal never echoes the DSN or a password
+  PASS  2b.1 explicit --target dev DSN guard for 'postgresql://u:pw@h:5432/afldb_import': refused
+  PASS  2b.2 the refusal never echoes the DSN or a password
+  PASS  2b.3 target 'prod' is refused before any DSN is read -- no PROD target exists
+  PASS  2b.3 target 'PROD' is refused before any DSN is read -- no PROD target exists
+  PASS  2b.3 target 'afldb_prod' is refused before any DSN is read -- no PROD target exists
+  PASS  2b.3 target '' is refused before any DSN is read -- no PROD target exists
+  PASS  2.3 a server that reports transaction_read_only=off is refused before any read
+  PASS  2.4 a server whose current_database() is not afldb_test is refused
+  PASS  2.5 the SELECT-only cursor refuses a write before it is sent
+  PASS  2.6 a commented, lower-case SELECT is still a SELECT
+  PASS  2.7 rollback and close happen even when the read-only assertion refuses
+  PASS  2.8 a child whose sha256 is not the pinned value is refused
+  PASS  2.9 the pinned child loads with its counts
+  PASS  2.10 a count that differs from the pinned expectation is refused
+  PASS  2.11 a parent the child's parent_sha256 does not name is refused
+  PASS  2.12 the parent map carries the withheld person's identity
+  PASS  2.13 a source-evidence parent passed as --bridge is refused
+
+3. Registration and authority refusals
+  PASS  3.1 an unregistered bridge target fails 4.1 and stops before the replay
+  PASS  3.2 a bridge target registered twice (ambiguous) fails 4.1
+  PASS  3.3 a target_not_registered identity that became registered fails 4.2 (stale child)
+  PASS  3.4 a bridge contradicting a human decision fails 5.1 with the importer's HALT message
+  PASS  3.5 a ledger decision that would mint a player shell fails 5.1 as seed_required
+  PASS  3.6 a live confirmed_unlinked decision on a bridged person HALTs the replay (5.1)
+  PASS  3.7 a live decision on a non-bridged person (clean, uniquely registered, non-rejected target) is honoured, warned, and not a refusal
+  PASS  3.9 a non-bridged live decision targeting a rejected identity's player is refused by 4.3 (the invariant holds even against human authority)
+  PASS  3.8 contradictory live decisions across one person's picks fail 2.4 (read_live_decisions HALT)
+
+4. Classification refusals
+  PASS  4.1 a person already linked to a different player is 'relinked' and fails 6.3
+  PASS  4.2 a stored link the import would drop is 'link_dropped' and fails 6.3
+  PASS  4.3 a snapshot person absent from the target is 'missing' and fails 6.1 and 3.1
+  PASS  4.4 a stored person the snapshot no longer carries is 'extra' and fails 6.1
+  PASS  4.5 a non-link person column that would change fails 6.4
+  PASS  4.6 a dg_person_id permutation fails 6.5
+  PASS  4.7 external_identities notes carrying another Stage A label fail 6.7 (unexpected state)
+  PASS  4.8 a non-link pick column that would change fails 6.6
+  PASS  4.9 the same change explained by an active source-owned override is expected (6.6 holds)
+  PASS  4.10 an active manual selection with no stored row (would be re-created) fails 6.10
+  PASS  4.11 two stored persons on one canonical player surface as dropped links (never silently kept)
+  PASS  4.12 a stored person reaching a rejected identity fails 4.3
+
+5. Verify
+  PASS  5.1 the post-import state verifies against the plan's four hashes and the PRINTED batch count
+  PASS  5.1a verify prints import_batches_before (now = printed plan value + 1) and no expected_after
+  PASS  5.2 verify reports 0 changes and the bridge-linked set equals the plan's
+  PASS  5.3 verify is read-only too: SELECT only, one rollback, closed
+  PASS  5.4 a rejected person that re-entered fails 4.3, 8.7 and the state hash
+  PASS  5.5 a withheld person linked by the bridge fails 8.5, 8.6 and 8.1
+  PASS  5.6 a bridge link stored as 'resolved' is outside the vocabulary (8.9) and provenance (8.4)
+  PASS  5.7 a changed unrelated-table digest fails 8.14 baseline_sha256 only
+  PASS  5.8 a running draftguru batch fails 8.10, 8.11, 8.12 and 8.13
+  PASS  5.9 a failed newest batch fails 8.10
+  PASS  5.10 a canonical player claimed by two persons fails 8.8
+  PASS  5.11 verify on the PRE-import state refuses (8.1, 8.4, 8.5, 8.12, 8.13)
+
+6. No artefact; CLI guards
+  PASS  6.1 neither mode writes a file to the working directory
+  PASS  6.2 missing DSN exits 2 with an ERROR line
+  PASS  6.3 a DSN for another database exits 2 and never prints the DSN
+
+7. --target dev: plan/verify parity with test, on the same frame
+  PASS  7.1 a DEV-target plan over the equivalent frame holds and reproduces the test-target hashes
+  PASS  7.2 the DEV plan's hashed summary records target_database=afldb_dev
+  PASS  7.3 the DEV plan is read-only too: SELECT only, one rollback, closed, no autocommit toggle
+  PASS  7.4 a second DEV plan over the same state reproduces the summary_sha256 deterministically
+  PASS  7.5 the DEV verify holds against the DEV plan's four hashes and batch count
+  PASS  7.6 the DEV verify's hashed summary also records target_database=afldb_dev
+  PASS  7.7 a server reporting afldb_test when required_database is afldb_dev is refused before any read
+  PASS  7.8 a server whose current_database() is the LABEL 'dev' is refused -- the DEV physical database guard remains exactly afldb_dev
+  PASS  7.9 the DEV target's current_database guard is the database name, not the child label
+
+8. Refusal of cross-target child artefacts (target LABEL, never the database name)
+  PASS  8.1 an afldb_test-labelled child is refused under the dev target label
+  PASS  8.2 the real DEV child shape (target='dev') loads cleanly under the dev target label
+  PASS  8.3 the reverse is also refused: a target='dev' child under the test target label
+  PASS  8.4 a child labelled with the PHYSICAL database name ('afldb_dev') is refused under the dev target -- the label is never the database name
+  PASS  8.5 the pinned afldb_test child is refused under --target dev by its BYTES even under a neutral filename
+  PASS  8.6 a .afldb_test.json name is refused under --target dev (DENY rule, file need not exist)
+  PASS  8.7 the same guard never fires on --target test (the default path is unchanged)
+
+8b. The real committed DEV child carries the exporter's real label
+  PASS  8b.1 the real DEV deployment child exists, hashes to the operator-reported sha256, and declares target='dev'
+  PASS  8b.2 load_child accepts the real DEV child under the dev target label
+  PASS  8b.3 the real DEV child is refused under the test target label
+  PASS  8b.4 the real afldb_test child still loads under the test target label with its pinned hash and counts, and declares target='afldb_test'
+  PASS  8b.5 every target's child_target is one of the exporter's own TARGET_DSN_ENV labels, and each label's exporter database equals this target's physical database
+
+9. CLI --target dev: mandatory --bridge, no silent afldb_test reuse, no PROD choice
+  PASS  9.1 --target dev with no --bridge and no AFLDB_DEV_DATABASE_URL exits ERROR before any DSN is read (never reaches open_read_only)
+  PASS  9.2 --target dev with AFLDB_DEV_DATABASE_URL set but still no --bridge still exits ERROR
+  PASS  9.3 --target dev with --bridge pointed at the afldb_test child is refused (must not silently reuse the afldb_test child)
+  PASS  9.4 --target prod does not exist as a choice
+  PASS  9.5 --target dev with the REAL committed DEV child is no longer refused on its target label (the exact fail-closed bug the DEV pre-import attempt hit)
+  FAIL  9.6 that run passed every offline guard -- the real DEV child's pinned bytes, the v2 parent_sha256 chain and the Stage A snapshot -- and stopped only where it would open a connection -- ['AFLDB DraftGuru bridge import gate -- plan (read-only, afldb_dev only) [target=dev]', '', 'ERROR: snapshot directory not found: /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/data/sources/draftguru/annual-html-20260826']
+
+10. --lineage: v2/v3 artefact-pair selection (AFLDB-ISSUE-227)
+  PASS  10.1 omitted --lineage (DEFAULT_LINEAGE) resolves identically to explicit --lineage v2 for both test and dev targets, including the resolved parent path/hash
+  PASS  10.2 --lineage v2 yields exactly the pre-existing historical child and parent values
+  PASS  10.3 --lineage v3 yields the v3 parent AND the v3 child together (asserted in one check so they cannot drift apart)
+  PASS  10.3b --lineage v3 under --target dev still leaves the three child fields None (a DEV deployment child is a live measurement, never a pinned artefact, in every lineage)
+  PASS  10.4 an unsupported lineage is refused both by effective_config (GateError, fail closed) and by argparse's own --lineage choices (exit 2)
+  PASS  10.5 resolving --lineage v3 does not mutate TARGETS -- the v2 test child hash is still pinned and DEV's three child fields are still None (F-101 regression guard against in-process leakage across repeated main() calls)
+  PASS  10.6 the target set is unchanged by lineages -- exactly {'dev', 'test'}, no PROD, and the literal string 'test-v3' appears in neither tool's source
+  PASS  10.7 no lineage value can reach a PROD target through effective_config
+  PASS  10.8 the pre-existing v2 afldb_test child BYTES DENY rule still fires under --target dev after lineages were added (adds alongside 8.5, does not weaken it)
+  PASS  10.9 the v3 afldb_test child is likewise refused under --target dev by its BYTES under a neutral filename (mirrors 8.5 for the new lineage)
+  PASS  10.10 the real committed v3 parent exists and hashes to the pinned v3 parent sha256
+  PASS  10.11 the real committed v3 test child exists, hashes to the pinned v3 child sha256, declares target='afldb_test', and names the pinned v3 parent by parent_sha256
+  PASS  10.12 load_child() accepts the real committed v3 test child under its pinned sha256 AND the full pinned v3 count set (3470 bridges, 1587 withheld, 1493 U-no-href, 92 target_not_registered, 2 different_person_wrong_href)
+  PASS  10.13 a v3 child count drift (bridges off by one from the pinned expectation) fails closed
+  PASS  10.14 the real v3 test child paired with the real v2 parent fails the parent_sha256 chain (the v3 child names the v3 parent, never the v2 one)
+
+10b. --lineage v3: main() CLI resolution proofs (AFLDB-ISSUE-227)
+  PASS  10.15 main() CLI: --target test --lineage v3 with no overrides resolves the committed v3 child path/sha and v3 parent path/sha (via the real load_child/load_parent_map calls), stopping only at the connection stub
+  PASS  10.16 main() CLI: an explicit --parent/--expect-parent-sha256 pointed at the v2 parent overrides the --lineage v3 default rather than being replaced after argument parsing -- proven by the cross-lineage parent_sha256 refusal this produces, which the v3 default parent would not have produced
+  PASS  10.17 main() CLI: an explicit --bridge/--expect-child-sha256 pointed at the v2 test child overrides the --lineage v3 default rather than being replaced after argument parsing -- proven by the resulting v3-expected-count mismatch against the v2 child's real counts, which loading the v3 child itself would not have produced
+  PASS  10.18 main() CLI: --target dev --lineage v3 with no --bridge still exits ERROR before any DSN or file is read -- a DEV deployment child is never a pinned artefact in any lineage
+  PASS  10.19 main() CLI: --target dev --lineage v3 resolves the v3 parent by default (not v2) -- a synthetic DEV-shaped child naming the v3 parent's sha256 passes load_parent_map and the run stops only at the connection stub, printing the v3 parent path
+
+10c. --lineage v3-r20261206: the fresh afldb_test child (AFLDB-ISSUE-379 D-379-7)
+  PASS  10.20 the lineage set only grew: exactly {v2, v3, v3-r20261206}, v2 still the default, and v2/v3 resolve exactly as sections 10/10b pin them
+  PASS  10.21 --lineage v3-r20261206 pairs the UNCHANGED v3 parent with the fresh child and its full count set (0 target_not_registered, 0 target_ambiguous); under --target dev the three child fields stay None
+  PASS  10.22 the committed fresh test child hashes to its pin, passes load_child with the full pinned counts, names the v3 parent, and every accepted mapping is the parent's own
+  PASS  10.23 the stale v3 child cannot satisfy the v3-r20261206 pin (refused by sha256)
+  PASS  10.23b the v3-r20261206 COUNT pin alone (no sha256) refuses the stale v3 child
+  PASS  10.24 the fresh afldb_test child is refused under --target dev by its BYTES under a neutral filename (the new lineage joined the DENY set)
+  PASS  10.25 the committed fresh DEV child is not denied under --target dev, loads under the 'dev' label at its own sha256, names the v3 parent, and carries the same mappings as the test child
+  PASS  10.26 the fresh DEV child is refused as an afldb_test child (target label 'dev')
+  PASS  10.27 main() CLI: --target test --lineage v3-r20261206 resolves the fresh child and the v3 parent and stops only at the connection stub
+  PASS  10.28 main() CLI: --target dev --lineage v3-r20261206 with the fresh DEV child resolves the v3 parent and stops only at the connection stub
+
+1 DraftGuru import-gate check(s) FAILED:
+  - 9.6 that run passed every offline guard -- the real DEV child's pinned bytes, the v2 parent_sha256 chain and the Stage A snapshot -- and stopped only where it would open a connection
+
+: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/draftguru-acquisition.test.ts:[2m3461:65[22m[39m
+    [90m3459|[39m       ["tests/python/draftguru_import_gate_contract.py"],
+    [90m3460|[39m       { cwd: root, encoding: "utf8" });
+    [90m3461|[39m     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    [90m   |[39m                                                                 [31m^[39m
+    [90m3462|[39m     expect(result.stdout).toContain("All DraftGuru import-gate checks …
+    [90m3463|[39m     expect(result.stdout).not.toContain("FAIL ");
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mfitzRoy source row corrections[2m > [22mleaves exactly the two genuine Round 10 rows
+[31m[1mError[22m: ENOENT: no such file or directory, open '/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/data/sources/afltables/fitzroy_core/full-history-20260902/player_stats_1909.csv'[39m
+[36m [2m❯[22m corrected1909 tests/fitzroy-core-import.test.ts:[2m1802:18[22m[39m
+    [90m1800|[39m     };
+    [90m1801|[39m
+    [90m1802|[39m     const text = readFileSync(join(SNAP, 'player_stats_1909.csv'), 'ut…
+    [90m   |[39m                  [31m^[39m
+    [90m1803|[39m     const lines = text.split('\n').map((l) => l.replace(/\r$/, '')).fi…
+    [90m1804|[39m     const header = parseLine(lines[0]);
+[90m [2m❯[22m tests/fitzroy-core-import.test.ts:[2m1854:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mfitzRoy source row corrections[2m > [22mleaves the younger player's other appearances untouched
+[31m[1mError[22m: ENOENT: no such file or directory, open '/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/data/sources/afltables/fitzroy_core/full-history-20260902/player_stats_1909.csv'[39m
+[36m [2m❯[22m corrected1909 tests/fitzroy-core-import.test.ts:[2m1802:18[22m[39m
+    [90m1800|[39m     };
+    [90m1801|[39m
+    [90m1802|[39m     const text = readFileSync(join(SNAP, 'player_stats_1909.csv'), 'ut…
+    [90m   |[39m                  [31m^[39m
+    [90m1803|[39m     const lines = text.split('\n').map((l) => l.replace(/\r$/, '')).fi…
+    [90m1804|[39m     const header = parseLine(lines[0]);
+[90m [2m❯[22m tests/fitzroy-core-import.test.ts:[2m1878:18[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mfitzRoy source row corrections[2m > [22mcorrects exactly two rows and nothing else in 1909
+[31m[1mError[22m: ENOENT: no such file or directory, open '/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/data/sources/afltables/fitzroy_core/full-history-20260902/player_stats_1909.csv'[39m
+[36m [2m❯[22m tests/fitzroy-core-import.test.ts:[2m1886:20[22m[39m
+    [90m1884|[39m
+    [90m1885|[39m   it('corrects exactly two rows and nothing else in 1909', () => {
+    [90m1886|[39m     const before = readFileSync(join(SNAP, 'player_stats_1909.csv'), '…
+    [90m   |[39m                    [31m^[39m
+    [90m1887|[39m       .split('\n').filter((l) => l.trim()).length - 1;
+    [90m1888|[39m     expect(before - corrected1909().length).toBe(2);
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mblank Player fallback[2m > [22mcovers the four real 2025 players, retaining all 79 rows
+[31m[1mError[22m: ENOENT: no such file or directory, open '/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/data/sources/afltables/fitzroy_core/full-history-20260902/player_stats_2025.csv'[39m
+[36m [2m❯[22m tests/fitzroy-core-import.test.ts:[2m2089:18[22m[39m
+    [90m2087|[39m
+    [90m2088|[39m   it('covers the four real 2025 players, retaining all 79 rows', () =>…
+    [90m2089|[39m     const text = readFileSync(join(SNAP, 'player_stats_2025.csv'), 'ut…
+    [90m   |[39m                  [31m^[39m
+    [90m2090|[39m     const lines = text.split('\n').map((l) => l.replace(/\r$/, '')).fi…
+    [90m2091|[39m     const parse = (line: string): string[] => {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (9)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m496 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (506)[39m
+[2m   Start at [22m 18:32:23
+[2m   Duration [22m 133.91s[2m (transform 2.40s, setup 871ms, import 5.85s, tests 124.49s, environment 3ms)[22m
+
+JSON report written to /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/py9-nodb.json

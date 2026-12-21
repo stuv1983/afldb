@@ -7,6 +7,8 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 
 import { predecessorJson, predecessorText } from './rollover-predecessor-fixture';
+import { resolveTestPython } from './python-interpreter';
+import { requireSourceSnapshot } from './source-snapshots';
 
 /**
  * AFLDB-ISSUE-093 §13.4a — canonical fitzRoy snapshot → PostgreSQL core
@@ -29,17 +31,19 @@ const importerPath = join(root, 'tools', 'migration', 'import_fitzroy_core.py');
 // to do with what the importer does. The assertions themselves are unchanged.
 const importerSource = readFileSync(importerPath, 'utf8').replace(/\r\n/g, '\n');
 
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 
 function hasPython(): boolean {
   const probe = spawnSync(python, ['--version'], { encoding: 'utf8' });
   return !probe.error && probe.status === 0;
 }
 const canSpawn = hasPython();
+
+// AFLDB-ISSUE-412: the Python-backed blocks below used to skip when the interpreter could not run. They now
+// run and fail, and this test names the cause, so a missing interpreter is never reported as a pass.
+it('AFLDB-ISSUE-412: the resolved Python interpreter runs (absence fails, never skips)', () => {
+  expect(canSpawn, `cannot run ${python}; create the test .venv as docs/testing.md describes`).toBe(true);
+});
 
 const LABEL = 'issue093-core-fixture';
 
@@ -420,7 +424,7 @@ describe('fitzRoy core importer contracts (AFLDB-ISSUE-093 §13.4a)', () => {
 // --validate-only spawn tests (no database, no psycopg)
 // ---------------------------------------------------------------------------
 
-describe.skipIf(!canSpawn)('snapshot validation and scan (no database)', () => {
+describe('snapshot validation and scan (no database)', () => {
   it('a valid snapshot passes and reports the deterministic plan', () => {
     const result = run(buildSnapshot());
     expect(result.stderr).toBe('');
@@ -670,7 +674,7 @@ describe.skipIf(!canSpawn)('snapshot validation and scan (no database)', () => {
  * rule in the fitzRoy contract — never as a club alias, which would make the two
  * interchangeable everywhere.
  */
-describe.skipIf(!canSpawn)('fitzRoy source club normalisation', () => {
+describe('fitzRoy source club normalisation', () => {
   const clubs = JSON.parse(readFileSync(
     join(root, 'data', 'reference', 'clubs.json'), 'utf8'));
   const contract = JSON.parse(readFileSync(
@@ -763,7 +767,7 @@ describe.skipIf(!canSpawn)('fitzRoy source club normalisation', () => {
  * 129 required seasons and their matching results, so it is earned by the real
  * acquisition and measured then, not asserted by a fixture here.
  */
-describe.skipIf(!canSpawn)('full-history completeness gates', () => {
+describe('full-history completeness gates', () => {
   const CONTRACT = JSON.parse(readFileSync(
     join(root, 'tools', 'rebuild', 'fitzroy', 'fitzroy-contract.json'), 'utf8'));
   const FH = CONTRACT.full_history;
@@ -879,7 +883,7 @@ describe.skipIf(!canSpawn)('full-history completeness gates', () => {
  * refuse each other explicitly so an in-season partial can never drift into the historical
  * fail-closed contract or into the accepted-baseline register.
  */
-describe.skipIf(!canSpawn)('in-season completeness gates (AFLDB-ISSUE-099)', () => {
+describe('in-season completeness gates (AFLDB-ISSUE-099)', () => {
   const CONTRACT = JSON.parse(readFileSync(
     join(root, 'tools', 'rebuild', 'fitzroy', 'fitzroy-contract.json'), 'utf8'));
   const SEASONS = JSON.parse(readFileSync(
@@ -1069,7 +1073,7 @@ describe.skipIf(!canSpawn)('in-season completeness gates (AFLDB-ISSUE-099)', () 
  * four renumbered profiles (Cameron, Graham, Ross, Williams) and one
  * debutant (Billy Wilson).
  * ------------------------------------------------------------------ */
-describe.skipIf(!canSpawn)('renumbered profile URL continuity (AFLDB-ISSUE-136)', () => {
+describe('renumbered profile URL continuity (AFLDB-ISSUE-136)', () => {
   const contractPath = join(root, 'tools', 'rebuild', 'fitzroy', 'fitzroy-contract.json');
   const REAL_CONTRACT = JSON.parse(readFileSync(contractPath, 'utf8'));
 
@@ -1549,7 +1553,7 @@ print(json.dumps(out))
     return JSON.parse(run.stdout) as string[];
   }
 
-  it.runIf(canSpawn)('maps both source vocabularies to wildcard_final, exactly', () => {
+  it('maps both source vocabularies to wildcard_final, exactly', () => {
     expect(normaliseRounds([
       ['WF', 'results'],
       ['Wildcard Final', 'stats'],
@@ -1557,7 +1561,7 @@ print(json.dumps(out))
     ])).toEqual(['WF|wildcard_final', 'WF', 'WF']);
   });
 
-  it.runIf(canSpawn)('refuses every near miss rather than guessing', () => {
+  it('refuses every near miss rather than guessing', () => {
     // No case-folding, no partial match, no regex, no fallback. Each of these
     // would be a silent mis-import if the mapping were fuzzy.
     expect(normaliseRounds([
@@ -1573,7 +1577,7 @@ print(json.dumps(out))
     ])).toEqual(Array(9).fill('REFUSED:MatchIdentityError'));
   });
 
-  it.runIf(canSpawn)('keeps the existing round vocabulary unchanged', () => {
+  it('keeps the existing round vocabulary unchanged', () => {
     expect(normaliseRounds([
       ['R1', 'results'], ['R25', 'results'], ['EF', 'results'], ['GF', 'results'],
       ['1', 'stats'], ['GF', 'stats'], ['ZZ', 'results'],
@@ -1583,7 +1587,7 @@ print(json.dumps(out))
     ]);
   });
 
-  it.runIf(canSpawn)('treats a Wildcard Final as never polled for the Brownlow', () => {
+  it('treats a Wildcard Final as never polled for the Brownlow', () => {
     // The gate is `round_code in FINALS_CODES`, which also protects the
     // int(round_code) round-vote key from a ValueError on 'WF'.
     const script = `
@@ -1602,7 +1606,7 @@ print(json.dumps({"wf": ifc.FINALS_CODES.get("WF"),
 });
 
 describe('AFLDB-ISSUE-128/129 — in-season source completeness is reported, not swallowed', () => {
-  it.runIf(canSpawn)('now emits the Wildcard Final it used to drop', () => {
+  it('now emits the Wildcard Final it used to drop', () => {
     // AFLDB-ISSUE-128 pinned this fixture while the rows were UNREPRESENTABLE:
     // 1 match emitted, 3 unkeyed rejections, both enumerations incomplete. Those
     // assertions are inverted here, deliberately, because ISSUE-129 made the
@@ -1675,13 +1679,13 @@ describe('AFLDB-ISSUE-128/129 — in-season source completeness is reported, not
     }
   });
 
-  it.runIf(canSpawn)('reports COMPLETE for the Wildcard Final snapshot', () => {
+  it('reports COMPLETE for the Wildcard Final snapshot', () => {
     const out = String(emitInSeason(inSeason2026Snapshot()).run.stdout);
     expect(out).toContain('SOURCE COMPLETENESS: COMPLETE');
     expect(out).not.toContain('INCOMPLETE');
   });
 
-  it.runIf(canSpawn)('still states INCOMPLETE for a round it genuinely cannot represent', () => {
+  it('still states INCOMPLETE for a round it genuinely cannot represent', () => {
     // ISSUE-128's guarantee, re-proved on a vocabulary AFLDB does not know. Teaching
     // the importer one new round must not switch the reporting off for the next one.
     const emitted = emitInSeason(inSeason2026UnrepresentableSnapshot());
@@ -1705,7 +1709,7 @@ describe('AFLDB-ISSUE-128/129 — in-season source completeness is reported, not
     }
   });
 
-  it.runIf(canSpawn)('reports COMPLETE when every acquired row is represented', () => {
+  it('reports COMPLETE when every acquired row is represented', () => {
     // The same in-season path with the Wildcard Final removed. Proves the
     // verdict is a measurement rather than a permanent warning, and that a bye
     // or a quiet week reads as complete instead of raising an alarm nobody can
@@ -1734,7 +1738,7 @@ describe('AFLDB-ISSUE-128/129 — in-season source completeness is reported, not
     for (const enumeration of bundle.enumerations) expect(enumeration.complete).toBe(true);
   });
 
-  it.runIf(canSpawn)('the tracked registry refuses the same 2026 snapshot in-season since the 2026 rollover sealed it', () => {
+  it('the tracked registry refuses the same 2026 snapshot in-season since the 2026 rollover sealed it', () => {
     const refused = emitInSeason(inSeason2026Snapshot(), { importer: importerPath, cwd: root });
     expect(refused.run.status).not.toBe(0);
     expect(String(refused.run.stderr)).toContain('season 2026 is not declared in progress by data/reference/seasons.json (in_progress_seasons: 2027)');
@@ -1742,7 +1746,7 @@ describe('AFLDB-ISSUE-128/129 — in-season source completeness is reported, not
     expect(existsSync(refused.bundlePath)).toBe(false);
   });
 
-  it.runIf(canSpawn)('is idempotent: the same input emits an identical bundle', () => {
+  it('is idempotent: the same input emits an identical bundle', () => {
     // Re-emission over the same acquired rows must produce the same evidence,
     // so a rerun cannot make the completeness verdict drift.
     const snapshot = inSeason2026Snapshot();
@@ -1798,6 +1802,8 @@ describe('fitzRoy source row corrections', () => {
       cells.push(cell);
       return cells;
     };
+
+    requireSourceSnapshot(join(SNAP, 'player_stats_1909.csv'), 'fitzRoy core full-history-20260902');
 
     const text = readFileSync(join(SNAP, 'player_stats_1909.csv'), 'utf8');
     const lines = text.split('\n').map((l) => l.replace(/\r$/, '')).filter((l) => l.trim());
@@ -1883,6 +1889,7 @@ describe('fitzRoy source row corrections', () => {
   });
 
   it('corrects exactly two rows and nothing else in 1909', () => {
+    requireSourceSnapshot(join(SNAP, 'player_stats_1909.csv'), 'fitzRoy core full-history-20260902');
     const before = readFileSync(join(SNAP, 'player_stats_1909.csv'), 'utf8')
       .split('\n').filter((l) => l.trim()).length - 1;
     expect(before - corrected1909().length).toBe(2);
@@ -1897,7 +1904,7 @@ describe('fitzRoy source row corrections', () => {
  * two different historical identities and 9,196 player_stats rows could not join. The
  * correction is scoped to the results dataset alone.
  */
-describe.skipIf(!canSpawn)('dataset-scoped club normalisation', () => {
+describe('dataset-scoped club normalisation', () => {
   const contract = JSON.parse(readFileSync(
     join(root, 'tools', 'rebuild', 'fitzroy', 'fitzroy-contract.json'), 'utf8'));
   const clubs = JSON.parse(readFileSync(
@@ -2024,7 +2031,7 @@ except Exception as exc:
  * (measured: 79 rows, 4 players, all 2025). The importer rebuilds it from fields it
  * already reads on the same row. Identity is unaffected: it is the profile URL.
  */
-describe.skipIf(!canSpawn)('blank Player fallback', () => {
+describe('blank Player fallback', () => {
   const NAMELESS: FixturePlayer = {
     id: '901', first: 'Charlie', sur: 'Cameron',
     url: 'https://afltables.com/afl/stats/players/C/Charlie_Cameron9.html',
@@ -2086,6 +2093,7 @@ describe.skipIf(!canSpawn)('blank Player fallback', () => {
     'full-history-20260902');
 
   it('covers the four real 2025 players, retaining all 79 rows', () => {
+    requireSourceSnapshot(join(SNAP, 'player_stats_2025.csv'), 'fitzRoy core full-history-20260902');
     const text = readFileSync(join(SNAP, 'player_stats_2025.csv'), 'utf8');
     const lines = text.split('\n').map((l) => l.replace(/\r$/, '')).filter((l) => l.trim());
     const parse = (line: string): string[] => {
@@ -2137,7 +2145,7 @@ describe.skipIf(!canSpawn)('blank Player fallback', () => {
  * with a synthetic register, so a hand-edited acceptance record is shown to be insufficient
  * rather than merely asserted to be.
  */
-describe.skipIf(!canSpawn)('accepted-baseline enforcement', () => {
+describe('accepted-baseline enforcement', () => {
   function runAccepted(register: unknown, label = LABEL, spec: SnapshotSpec = {}) {
     const snapshot = buildSnapshot(spec);
     const path = join(snapshot.dir, 'accepted.json');
@@ -2296,7 +2304,7 @@ describe.skipIf(!canSpawn)('accepted-baseline enforcement', () => {
  * and a source-string assertion cannot see it.
  */
 describe('accepted corrections threading (§H14)', () => {
-  it.skipIf(!canSpawn)('reaches every phase that applies them', () => {
+  it('reaches every phase that applies them', () => {
     const result = spawnSync(python, ['tests/python/fitzroy_corrections_contract.py'],
       { cwd: root, encoding: 'utf8' });
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
@@ -2403,7 +2411,7 @@ describe('curated player alias reference (AFLDB-ISSUE-110 Stage 2)', () => {
     expect(applyBody).toContain('afldb_normalise_name(%s)');
   });
 
-  it.skipIf(!canSpawn)('accepts the tracked reference file exactly as written', () => {
+  it('accepts the tracked reference file exactly as written', () => {
     const result = readAliasReference(aliasReference);
     expect(result.startsWith('ACCEPTED:'), result).toBe(true);
     const entries = JSON.parse(result.slice('ACCEPTED:'.length));
@@ -2412,7 +2420,7 @@ describe('curated player alias reference (AFLDB-ISSUE-110 Stage 2)', () => {
       ['players/G/Gary_Ablett0.html', 'players/G/Gary_Ablett1.html']);
   });
 
-  it.skipIf(!canSpawn)('refuses malformed, surrogate-keyed, and duplicate entries', () => {
+  it('refuses malformed, surrogate-keyed, and duplicate entries', () => {
     const ok = { source: 'afltables', external_id: 'players/G/Gary_Ablett0.html',
       alias: 'Gary Ablett Snr' };
     expect(readAliasReference({ aliases: [{ ...ok, player_id: 4242 }] }))
@@ -2437,7 +2445,7 @@ describe('curated player alias reference (AFLDB-ISSUE-110 Stage 2)', () => {
       .toMatch(/^ACCEPTED:/);
   });
 
-  it.skipIf(!canSpawn)('refuses an identity that resolves to more than one player', () => {
+  it('refuses an identity that resolves to more than one player', () => {
     // external_identities_uq makes this state unreachable through the table, so
     // the fail-closed decision is proven on the resolver itself with the rows it
     // would otherwise have to trust.

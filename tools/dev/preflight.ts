@@ -30,6 +30,20 @@ import {
   type PreflightStatus,
   type PromotionSide,
 } from './preflight-core';
+import {
+  SEED_COUNTS_SQL,
+  classifySeedTier,
+  nodeVersionFinding,
+  platformFinding,
+  pythonFinding,
+  retiredPythonEnvFinding,
+  seedTierFinding,
+  snapshotFindings,
+  testDsnProblems,
+  type ExpectedBase,
+  type SeedCounts,
+} from './test-preflight-core';
+import { resolveTestPython } from '../../tests/python-interpreter';
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -215,10 +229,84 @@ async function checkDatabase(
   }
 }
 
+/**
+ * AFLDB-ISSUE-412: --mode test. Read-only: probes the interpreter, the snapshot paths and, when
+ * AFLDB_TEST_DATABASE_URL is set (environment, else .env, as tests/setup.ts reads it), the database identity,
+ * migration parity and base tier inside a read-only session. No Git, lint, write or migration.
+ */
+async function checkTestEnvironment(report: Report, expectBase: ExpectedBase): Promise<void> {
+  const node = nodeVersionFinding(process.version);
+  report.add(node.status, node.label, node.details);
+  const platform = platformFinding(process.platform);
+  report.add(platform.status, platform.label, platform.details);
+  const vitest = existsSync(join(PROJECT_ROOT, 'node_modules', 'vitest', 'package.json'));
+  report.add(vitest ? 'PASS' : 'FAIL', 'node_modules has vitest', vitest ? [] : ['Run npm ci in this checkout.']);
+
+  const python = resolveTestPython(PROJECT_ROOT);
+  const version = spawnSync(python, ['-c', 'import sys; print(sys.version.split()[0])'], { encoding: 'utf8', windowsHide: true });
+  const spawned = !version.error && version.status === 0;
+  const psycopg = spawned
+    && spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8', windowsHide: true }).status === 0;
+  const py = pythonFinding(python, { spawned, version: version.stdout?.trim() || undefined, psycopg }, process.platform);
+  report.add(py.status, py.label, py.details);
+  const retired = retiredPythonEnvFinding(process.env);
+  if (retired) report.add(retired.status, retired.label, retired.details);
+
+  for (const finding of snapshotFindings((path) => existsSync(join(PROJECT_ROOT, path)))) {
+    report.add(finding.status, finding.label, finding.details);
+  }
+
+  const envFile = loadEnvFile(join(PROJECT_ROOT, '.env'));
+  const dsn = envValue('AFLDB_TEST_DATABASE_URL', envFile);
+  if (!dsn) {
+    report.add(expectBase === 'any' ? 'WARN' : 'FAIL', 'AFLDB_TEST_DATABASE_URL is not set', [
+      'DB-free suites run; every tests/integration file fails at load ("must be set") and DB-backed blocks in'
+      + ' other files are not exercised. docs/testing.md "Integration database" builds an isolated seeded base.',
+    ]);
+    return;
+  }
+  for (const name of ['AFLDB_TEST_IMPORT_DATABASE_URL', 'AFLDB_AUTH_DATABASE_URL']) {
+    const set = Boolean(envValue(name, envFile));
+    report.add(set ? 'PASS' : 'WARN', `${name} ${set ? 'is set' : 'is not set'}`,
+      set ? ['value intentionally not printed'] : ['Restricted-role suites skip or fail without it; tools/v2/isolated-pg.ts run sets it.']);
+  }
+  const problems = testDsnProblems(dsn);
+  if (problems.length) {
+    report.add('FAIL', 'AFLDB_TEST_DATABASE_URL is refused before connecting', problems);
+    return;
+  }
+  const postgres = (await import('postgres')).default;
+  const sql = postgres(dsn, { max: 1, connect_timeout: 5, idle_timeout: 5, onnotice: () => {},
+    connection: { application_name: 'afldb-preflight:test' } });
+  try {
+    await sql.unsafe('SET default_transaction_read_only = on');
+    const expectedDatabase = decodeURIComponent(new URL(dsn).pathname.replace(/^\//, ''));
+    await probeDatabase({
+      identity: async () => (await sql<{ database: string; role: string }[]>`
+        SELECT current_database() AS database, current_user AS role
+      `)[0],
+      appliedMigrations: () => sql<AppliedMigration[]>`
+        SELECT name, checksum FROM afldb_meta.schema_migrations ORDER BY name
+      `,
+    }, { mode: 'test', dsnEnv: 'AFLDB_TEST_DATABASE_URL', expectedDatabase,
+      localMigrations: collectMigrationSources(PROJECT_ROOT).current.migrations },
+    (finding) => report.add(finding.status, finding.label, finding.details));
+    const [counts] = await sql.unsafe<SeedCounts[]>(SEED_COUNTS_SQL);
+    const tier = seedTierFinding(classifySeedTier(counts), counts, expectBase);
+    report.add(tier.status, tier.label, tier.details);
+  } catch (error) {
+    report.add('FAIL', 'integration database preflight', [
+      error instanceof Error ? redactConnectionError(error.message, dsn) : 'connection/query failed',
+    ]);
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
+}
+
 function usage(): void {
   console.log(`Usage: npm run preflight -- [options]
 
-  --mode implementation|merge|read-only|rebuild|promotion|deploy
+  --mode implementation|merge|read-only|rebuild|promotion|deploy|test
                                                    default: implementation
   --environment dev|prod                           default: dev
   --promotion-side source|target                   required with --mode promotion, refused otherwise
@@ -227,6 +315,7 @@ function usage(): void {
   --expect-database NAME                           exact database identity
   --expect-role NAME                               optional exact PostgreSQL role
   --ssh-host HOST                                  require a read-only BatchMode SSH probe
+  --expect-base seeded|schema-only|any             --mode test only: integration base tier (default any)
 
 Promotion sides:
   source  a *_test database (default AFLDB_TEST_DATABASE_URL / afldb_test); migration parity required
@@ -237,6 +326,10 @@ Promotion sides:
 about a minute or two). It is a ratchet against the recorded existing errors (tools/dev/lint-baseline.json),
 not clean lint: it blocks on an increase in any file's error count, a new file with errors, or a gate that
 cannot reach a verdict.
+
+--mode test (AFLDB-ISSUE-412; npm run test:preflight) checks the test environment only: Node major, the
+Python tests/python-interpreter.ts resolves and psycopg, the git-ignored source snapshots, the platform and, when
+AFLDB_TEST_DATABASE_URL is set, its *_test identity, migration parity and base tier. See docs/testing.md.
 
 The command is read-only. It does not fetch refs, write plans, migrate, deploy, or mutate a database.`);
 }
@@ -258,6 +351,14 @@ async function main(): Promise<void> {
     + (options.promotionSide ? ` / ${options.promotionSide}` : '')
     + (options.issue ? ` / ${options.issue.toUpperCase()}` : ''));
   console.log('No Git fetch, database write, migration, plan write, deploy, or service action will run.');
+  if (options.mode === 'test') {
+    console.log('');
+    await checkTestEnvironment(report, options.expectBase ?? 'any');
+    console.log(`\nTest preflight result: ${report.failed ? 'BLOCKED' : 'READY'} `
+      + `(${report.failed} blocker(s), ${report.warned} warning(s)).`);
+    if (report.failed) process.exitCode = 1;
+    return;
+  }
   if (LINT_GATE_MODES.includes(options.mode)) {
     console.log('The lint ratchet gate (ESLint, read-only) will run; it can take a minute or two.');
   }

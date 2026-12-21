@@ -28,7 +28,6 @@ vi.mock('@/lib/seasons/sealed-seasons', async (importOriginal) =>
 import { createImportRoleParityHarness } from './import-role-parity';
 
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import postgres from 'postgres';
@@ -79,6 +78,7 @@ import { honourTeamSlug } from '@/lib/slugs';
 import type { GridAxisState } from '@/search/grid-solver-spec';
 import type { QueryBuilderState } from '@/search/query-builder-spec';
 import sitemap from '@/app/sitemap';
+import { resolveTestPython } from '../python-interpreter';
 
 /*
  * TEST DATABASE SAFETY. tests/setup.ts redirects DATABASE_URL to afldb_test and
@@ -145,11 +145,7 @@ const MARKER = 'AFLDB-ISSUE-165-TEST';
 const AWARD_PREFIX = 'afldb-issue-165-test-';
 const AUDIT_FAIL_NOTE = 'AFLDB-ISSUE-165-GATE-FORCE-FAIL';
 
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 
 function hasPsycopg(): boolean {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });

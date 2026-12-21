@@ -1,0 +1,466 @@
+isolated-pg: afldb_v2_i388p6b_test verified (cluster afldb_v2_isolated, 127.0.0.1:55671); running npx
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src[39m
+
+ [32m✓[39m tests/integration/v2-coleman-publication.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 4290[2mms[22m[39m
+     [33m[2m✓[22m[39m the offline guard rejects invalid launcher ports and non-loopback targets before database reads [33m 351[2mms[22m[39m
+     [33m[2m✓[22m[39m the offline guard holds canonical season locks across import-batch commits and releases them on close [33m 391[2mms[22m[39m
+     [33m[2m✓[22m[39m after a canonical publication the offline loader refuses and preserves every tuple [33m 480[2mms[22m[39m
+     [33m[2m✓[22m[39m a loader-written season is what the projection retains (no row of either writer is rewritten by the other) [33m 504[2mms[22m[39m
+ [31m❯[39m tests/integration/awards-reload-links.test.ts [2m([22m[2m109 tests[22m[2m | [22m[31m5 failed[39m[2m | [22m[33m99 skipped[39m[2m)[22m[33m 1947[2mms[22m[39m
+[31m     [31m×[31m imports the canonical Under 22 group as afldb_import (AFLDB-ISSUE-083)[39m[33m 431[2mms[22m[39m
+     [2m[90m↓[39m[22m keeps a resolved Hall of Fame link, and its row id, across a reload
+     [2m[90m↓[39m[22m keeps a confirmed-unlinked decision pointing at the same row
+     [2m[90m↓[39m[22m keeps the admin's link when the source later names someone else, and says so
+     [2m[90m↓[39m[22m aborts rather than lose a decision when a name-keyed source row is renamed
+     [2m[90m↓[39m[22m aborts on a renamed honour-team member for the same reason
+     [2m[90m↓[39m[22m keeps an award-winner link across the full legacy awards reload
+     [2m[90m↓[39m[22m reloads the full 113-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset
+     [2m[90m↓[39m[22m is idempotent across three consecutive reloads with a byte-identical row-id fingerprint
+     [2m[90m↓[39m[22m keeps the one explicit honour_team_members link decision (Ted Whitten) resolved across a reload
+     [2m[90m↓[39m[22m leaves every unlinked observation unlinked, and unlinks no resolvable one
+     [2m[90m↓[39m[22m does not touch a manual_admin_edit honour_team_members row
+     [2m[90m↓[39m[22m does not change hall_of_fame, captaincies, award_winners or award_nominations row counts
+     [2m[90m↓[39m[22m reloads the full 343-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset
+     [2m[90m↓[39m[22m is idempotent across three consecutive reloads with a byte-identical row-id fingerprint
+     [2m[90m↓[39m[22m keeps all five explicit hall_of_fame link decisions resolved across a reload
+     [2m[90m↓[39m[22m leaves every name-only observation unlinked
+     [2m[90m↓[39m[22m does not touch a manual_admin_edit hall_of_fame row
+     [2m[90m↓[39m[22m does not change honour_team_members, captaincies, award_winners or award_nominations row counts
+     [2m[90m↓[39m[22m reloads the full current manifest as afldb_import with AFLDB_LEGACY_SQLITE unset
+     [2m[90m↓[39m[22m re-resolves each era identity from the canonical club name, season-aware
+     [2m[90m↓[39m[22m is idempotent across three consecutive reloads with a byte-identical row-id fingerprint
+     [2m[90m↓[39m[22m keeps a resolved captaincy link stable across a reload
+     [2m[90m↓[39m[22m leaves every wikipedia-owned captaincy linked (none dropped to unlinked)
+     [2m[90m↓[39m[22m does not touch a manual_admin_edit captaincy row (AFLDB-ISSUE-085)
+     [2m[90m↓[39m[22m fails closed when an incoming natural key is held by a foreign-owned row (AFLDB-ISSUE-085)
+     [2m[90m↓[39m[22m does not change hall_of_fame, honour_team_members, award_winners or award_nominations row counts
+     [2m[90m↓[39m[22m reloads the full 766-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset
+     [2m[90m↓[39m[22m re-resolves each era identity from the canonical club name, season-aware
+     [2m[90m↓[39m[22m preserves the NULL club and NULL opponent rows exactly
+     [2m[90m↓[39m[22m round-trips a stat_line jsonb object byte-for-byte
+     [2m[90m↓[39m[22m is idempotent across three consecutive reloads with a byte-identical row-id fingerprint
+     [2m[90m↓[39m[22m keeps a resolved nomination link stable across a reload
+     [2m[90m↓[39m[22m drops a link only where the player_id cannot be resolved — never otherwise
+     [2m[90m↓[39m[22m does not touch a manual_admin_edit nomination row (AFLDB-ISSUE-080)
+     [2m[90m↓[39m[22m does not change hall_of_fame, honour_team_members, captaincies or award_winners row counts
+     [2m[90m↓[39m[22m reloads the full 1,244-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset
+     [2m[90m↓[39m[22m re-resolves each era identity from the source club string, season-aware
+     [2m[90m↓[39m[22m keeps the 1984 club/state dual selections and the 2016 Josh Kennedy pair as distinct rows
+     [2m[90m↓[39m[22m preserves the carried link state and any player_link_resolutions decision on this award (G5 shape)
+     [2m[90m↓[39m[22m is idempotent across three consecutive reloads with a byte-identical row-id fingerprint
+     [2m[90m↓[39m[22m drops a link only where the player_id cannot be resolved — never otherwise
+     [2m[90m↓[39m[22m does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)
+     [2m[90m↓[39m[22m does not change other award families or the other honours tables
+     [2m[90m↓[39m[22m reloads the full 752-row manifest plus 20 definitions with AFLDB_LEGACY_SQLITE unset
+     [2m[90m↓[39m[22m re-resolves each era identity from the source club string, season-aware
+     [2m[90m↓[39m[22m every winner club_id round-trips from its source club string (0 mismatches)
+     [2m[90m↓[39m[22m keeps a tied season as two distinct winner rows
+     [2m[90m↓[39m[22m preserves carried link state and any player_link_resolutions decision (G5 shape)
+     [2m[90m↓[39m[22m is idempotent across three consecutive reloads with a byte-identical row-id fingerprint
+     [2m[90m↓[39m[22m drops a link only where the player_id cannot be resolved — never otherwise
+     [2m[90m↓[39m[22m does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)
+     [2m[90m↓[39m[22m does not change other award families or the other honours tables
+     [2m[90m↓[39m[22m reloads the full 979-row manifest plus 17 definitions with AFLDB_LEGACY_SQLITE unset
+     [2m[90m↓[39m[22m re-resolves each era identity from the source club string, season-aware
+     [2m[90m↓[39m[22m resolves a club_id for every row that carries a club string, NULL for the rest (680 / 299)
+     [2m[90m↓[39m[22m keeps the 2003 Brownlow as three distinct winner rows, each with its votes tally
+     [2m[90m↓[39m[22m carries the Brownlow votes tally on exactly those rows and nowhere else
+     [2m[90m↓[39m[22m preserves carried link state and any player_link_resolutions decision (G5 shape)
+     [2m[90m↓[39m[22m is idempotent across three consecutive reloads with a byte-identical row-id fingerprint
+     [2m[90m↓[39m[22m drops a link only where the player_id cannot be resolved — never otherwise
+     [2m[90m↓[39m[22m does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)
+     [2m[90m↓[39m[22m does not change other award families or the other honours tables
+     [2m[90m↓[39m[22m keeps admin-created honours rows across a reload, linked, decided or not
+     [2m[90m↓[39m[22m keeps foreign-owned award rows across manifest award reloads
+     [2m[90m↓[39m[22m refuses the Hall of Fame reload when a foreign row occupies an incoming key
+     [2m[90m↓[39m[22m refuses an honour-team reload over a foreign unlinked row with an incoming unlinked name
+     [2m[90m↓[39m[22m refuses when a foreign unlinked row meets the same name incoming linked
+     [2m[90m↓[39m[22m refuses when a foreign linked row meets the same name incoming unlinked, creating no duplicate
+     [2m[90m↓[39m[22m refuses when a foreign row and the incoming row assert the same linked player
+     [2m[90m↓[39m[22m refuses the same linked player recorded under a different raw name (§4.4)
+     [2m[90m↓[39m[22m createHonourTeamMember refuses the same linked player under a different display name (§4.4 axis 2, real database)
+     [2m[90m↓[39m[22m lets two distinct linked players share a display name in one team (AFLDB-ISSUE-025)
+     [2m[90m↓[39m[22m reloads idempotently: a second identical run changes nothing
+       [2m[90m↓[39m[22m serialises both writers over one identity and releases on commit and rollback
+       [2m[90m↓[39m[22m createHonourTeamMember fails fast while the reload lock is held, then succeeds
+       [2m[90m↓[39m[22m create-refusal is provenance-independent: a wikipedia-owned entry also refuses
+       [2m[90m↓[39m[22m the real runtime role can take both lock forms and contend across roles (§9.4b)
+[31m     [31m×[31m derives and loads with AFLDB_LEGACY_SQLITE unset (G9)[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m records its own batch against the derived provenance[39m[32m 12[2mms[22m[39m
+     [32m✓[39m owns every row under the derived provenance and the durable key[32m 2[2mms[22m[39m
+     [32m✓[39m is born linked, and records the goal total in note rather than votes[32m 1[2mms[22m[39m
+     [32m✓[39m reproduces the persisted winner set with an independent oracle query (G2)[32m 7[2mms[22m[39m
+[31m     [31m×[31m honours the declared span and the completed-season rule[39m[32m 3[2mms[22m[39m
+     [32m✓[39m persists the sole home-and-away club, or NULL when there is more than one (G4)[32m 1[2mms[22m[39m
+[31m     [31m×[31m is stable across three consecutive reloads (G8)[39m[32m 6[2mms[22m[39m
+     [32m✓[39m creates no player-link decision of its own[32m 2[2mms[22m[39m
+     [2m[90m↓[39m[22m loads the fixture corpus without refusing
+     [2m[90m↓[39m[22m awards every player tied on the season maximum
+     [2m[90m↓[39m[22m persists NULL rather than inventing a club for a two-club winner
+     [2m[90m↓[39m[22m decides nothing in a season still in progress
+     [2m[90m↓[39m[22m never reaches behind the declared first season
+     [2m[90m↓[39m[22m counts home-and-away goals only, never finals (G4 corollary)
+     [2m[90m↓[39m[22m refuses the whole load when a winner holds no durable identity
+     [2m[90m↓[39m[22m refuses rather than choosing when a winner holds two durable identities
+     [2m[90m↓[39m[22m refuses a normalised path containing the key separator, and does not sanitise it
+     [2m[90m↓[39m[22m loads that same winner once the identity contract is satisfied
+     [2m[90m↓[39m[22m verifies and no-ops when every Coleman row is already derived
+     [2m[90m↓[39m[22m refuses a mixed ownership state and writes nothing
+     [2m[90m↓[39m[22m refuses an all-legacy family that also carries a later-season row: the legacy scope is bounded
+     [2m[90m↓[39m[22m is manufactured for the legacy scope only: later-season winners are set aside, not rekeyed
+     [2m[90m↓[39m[22m refuses when a season cannot bridge 1:1, aborting the whole transaction
+     [2m[90m↓[39m[22m rekeys an all-legacy family exactly 1:1, preserving every surrogate id
+     [2m[90m↓[39m[22m leaves every other award family untouched
+     [2m[90m↓[39m[22m reports 46 updated / 0 inserted / 0 deleted for the legacy scope on the first derived load
+     [2m[90m↓[39m[22m keeps an admin's link across the derived reload, and reports the disagreement
+     [2m[90m↓[39m[22m keeps a confirmed-unlinked decision, and reports that disagreement too
+     [2m[90m↓[39m[22m refuses the reload when a decided row no longer carries the derived name
+     [2m[90m↓[39m[22m loads again once the name agrees, with both decisions still standing
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 13 [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mhonours reloads preserve manual player links (AFLDB-ISSUE-044)
+[31m[1mAssertionError[22m: expected +0 to be 2 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m463:30[22m[39m
+    [90m461|[39m         SELECT id FROM players ORDER BY id LIMIT 2
+    [90m462|[39m       `;
+    [90m463|[39m       expect(players.length).toBe(2);
+    [90m   |[39m                              [31m^[39m
+    [90m464|[39m       playerA = players[0].id;
+    [90m465|[39m       playerB = players[1].id;
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mhonour-teams manifest reload (AFLDB-ISSUE-112)
+[31m[1mAssertionError[22m: wikipedia source must exist: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m778:58[22m[39m
+    [90m776|[39m       wikipediaId = byKey.get('wikipedia') ?? 0;
+    [90m777|[39m       manualId = byKey.get('manual_admin_edit') ?? 0;
+    [90m778|[39m       expect(wikipediaId, 'wikipedia source must exist').toBeGreaterTh…
+    [90m   |[39m                                                          [31m^[39m
+    [90m779|[39m       expect(manualId, 'manual_admin_edit source must exist').toBeGrea…
+    [90m780|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mhall-of-fame manifest reload (AFLDB-ISSUE-112)
+[31m[1mAssertionError[22m: wikipedia source must exist: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m998:58[22m[39m
+    [90m996|[39m       wikipediaId = byKey.get('wikipedia') ?? 0;
+    [90m997|[39m       manualId = byKey.get('manual_admin_edit') ?? 0;
+    [90m998|[39m       expect(wikipediaId, 'wikipedia source must exist').toBeGreaterTh…
+    [90m   |[39m                                                          [31m^[39m
+    [90m999|[39m       expect(manualId, 'manual_admin_edit source must exist').toBeGrea…
+    [90m1000|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mcaptaincies manifest reload (AFLDB-ISSUE-112)
+[31m[1mAssertionError[22m: wikipedia source must exist: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m1238:58[22m[39m
+    [90m1236|[39m       wikipediaId = byKey.get('wikipedia') ?? 0;
+    [90m1237|[39m       manualId = byKey.get('manual_admin_edit') ?? 0;
+    [90m1238|[39m       expect(wikipediaId, 'wikipedia source must exist').toBeGreaterTh…
+    [90m   |[39m                                                          [31m^[39m
+    [90m1239|[39m       expect(manualId, 'manual_admin_edit source must exist').toBeGrea…
+    [90m1240|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mrising-star manifest reload (AFLDB-ISSUE-112)
+[31m[1mAssertionError[22m: footywire source must exist: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m1559:58[22m[39m
+    [90m1557|[39m       footywireId = byKey.get('footywire') ?? 0;
+    [90m1558|[39m       manualId = byKey.get('manual_admin_edit') ?? 0;
+    [90m1559|[39m       expect(footywireId, 'footywire source must exist').toBeGreaterTh…
+    [90m   |[39m                                                          [31m^[39m
+    [90m1560|[39m       expect(manualId, 'manual_admin_edit source must exist').toBeGrea…
+    [90m1561|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mall-australian manifest reload (AFLDB-ISSUE-112)
+[31m[1mAssertionError[22m: draftguru source must exist: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m1960:58[22m[39m
+    [90m1958|[39m       wikipediaId = byKey.get('wikipedia') ?? 0;
+    [90m1959|[39m       manualId = byKey.get('manual_admin_edit') ?? 0;
+    [90m1960|[39m       expect(draftguruId, 'draftguru source must exist').toBeGreaterTh…
+    [90m   |[39m                                                          [31m^[39m
+    [90m1961|[39m       expect(wikipediaId, 'wikipedia source must exist').toBeGreaterTh…
+    [90m1962|[39m       expect(manualId, 'manual_admin_edit source must exist').toBeGrea…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mclub best-and-fairest manifest reload (AFLDB-ISSUE-112)
+[31m[1mAssertionError[22m: draftguru source must exist: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m2373:58[22m[39m
+    [90m2371|[39m       draftguruId = byKey.get('draftguru') ?? 0;
+    [90m2372|[39m       manualId = byKey.get('manual_admin_edit') ?? 0;
+    [90m2373|[39m       expect(draftguruId, 'draftguru source must exist').toBeGreaterTh…
+    [90m   |[39m                                                          [31m^[39m
+    [90m2374|[39m       expect(manualId, 'manual_admin_edit source must exist').toBeGrea…
+    [90m2375|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mnamed-medals manifest reload (AFLDB-ISSUE-112)
+[31m[1mAssertionError[22m: draftguru source must exist: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m2789:58[22m[39m
+    [90m2787|[39m       draftguruId = byKey.get('draftguru') ?? 0;
+    [90m2788|[39m       manualId = byKey.get('manual_admin_edit') ?? 0;
+    [90m2789|[39m       expect(draftguruId, 'draftguru source must exist').toBeGreaterTh…
+    [90m   |[39m                                                          [31m^[39m
+    [90m2790|[39m       expect(manualId, 'manual_admin_edit source must exist').toBeGrea…
+    [90m2791|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mhonours reloads reconcile only rows they own (AFLDB-ISSUE-080)
+[31m[1mAssertionError[22m: wikipedia source must exist: expected 0 to be greater than 0[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m3262:58[22m[39m
+    [90m3260|[39m       manualId = byKey.get('manual_admin_edit') ?? 0;
+    [90m3261|[39m       sportsDataLabId = byKey.get('sports_data_lab') ?? 0;
+    [90m3262|[39m       expect(wikipediaId, 'wikipedia source must exist').toBeGreaterTh…
+    [90m   |[39m                                                          [31m^[39m
+    [90m3263|[39m       expect(manualId, 'manual_admin_edit source must exist').toBeGrea…
+    [90m3264|[39m       expect(sportsDataLabId, 'sports_data_lab source must exist').toB…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman derivation rules that history cannot demonstrate (AFLDB-ISSUE-111)
+[31m[1mError[22m: afldb_test lacks three singly-identified players or two clubs; the canonical corpus is not loaded, so the derivation fixtures cannot be built.[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m4562:15[22m[39m
+    [90m4560|[39m       `;
+    [90m4561|[39m       if (players.length < 3 || clubs.length < 2) {
+    [90m4562|[39m         throw new Error(
+    [90m   |[39m               [31m^[39m
+    [90m4563|[39m           'afldb_test lacks three singly-identified players or two clu…
+    [90m4564|[39m           + 'corpus is not loaded, so the derivation fixtures cannot b…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman derivation rules that history cannot demonstrate (AFLDB-ISSUE-111)
+[31m[1mError[22m: the restoring Coleman load failed (1); afldb_test may still hold fixture-derived winners.
+  groups        : coleman
+  target        : afldb_import@127.0.0.1:55671/afldb_v2_i388p6b_test
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/legacy/offline/coleman.py", line 8, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 3055, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 2926, in main
+    require_source(sources, coleman_contract["source_key"])
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 397, in require_source
+    raise RuntimeError(
+RuntimeError: source 'afltables' is missing from the sources table; this loader cannot establish its ownership scope without it
+[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m4636:15[22m[39m
+    [90m4634|[39m       const restored = runColeman();
+    [90m4635|[39m       if (restored.status !== 0) {
+    [90m4636|[39m         throw new Error(
+    [90m   |[39m               [31m^[39m
+    [90m4637|[39m           `the restoring Coleman load failed (${restored.status}); afl…
+    [90m4638|[39m           + `hold fixture-derived winners.\n${restored.stdout}${restor…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman durable-identity refusals against a real database (AFLDB-ISSUE-111 G5a)
+[31m[1mError[22m: afldb_test lacks the 'afltables' source or two clubs; the canonical corpus is not loaded, so the identity fixtures cannot be built.[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m4891:15[22m[39m
+    [90m4889|[39m       `;
+    [90m4890|[39m       if (!source || clubs.length < 2) {
+    [90m4891|[39m         throw new Error(
+    [90m   |[39m               [31m^[39m
+    [90m4892|[39m           `afldb_test lacks the '${coleman.source_key}' source or two …
+    [90m4893|[39m           + 'corpus is not loaded, so the identity fixtures cannot be …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman durable-identity refusals against a real database (AFLDB-ISSUE-111 G5a)
+[31m[1mError[22m: the restoring Coleman load failed (1); afldb_test may still hold fixture-derived winners.
+  groups        : coleman
+  target        : afldb_import@127.0.0.1:55671/afldb_v2_i388p6b_test
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/legacy/offline/coleman.py", line 8, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 3055, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 2926, in main
+    require_source(sources, coleman_contract["source_key"])
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 397, in require_source
+    raise RuntimeError(
+RuntimeError: source 'afltables' is missing from the sources table; this loader cannot establish its ownership scope without it
+[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m4950:15[22m[39m
+    [90m4948|[39m       const restored = runColeman();
+    [90m4949|[39m       if (restored.status !== 0) {
+    [90m4950|[39m         throw new Error(
+    [90m   |[39m               [31m^[39m
+    [90m4951|[39m           `the restoring Coleman load failed (${restored.status}); afl…
+    [90m4952|[39m           + `hold fixture-derived winners.\n${restored.stdout}${restor…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman legacy to derived ownership transition (AFLDB-ISSUE-111)
+[31m[1mError[22m: afldb_test is missing the 'afltables' or 'draftguru' source row; the transition cannot be exercised without both provenances.[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m5396:15[22m[39m
+    [90m5394|[39m       const legacySource = sources.find((s) => s.key === TRANSITION.le…
+    [90m5395|[39m       if (!derivedSource || !legacySource) {
+    [90m5396|[39m         throw new Error(
+    [90m   |[39m               [31m^[39m
+    [90m5397|[39m           `afldb_test is missing the '${coleman.source_key}' or `
+    [90m5398|[39m           + `'${TRANSITION.legacy_source_key}' source row; the transit…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman derived reload preserves human link decisions (AFLDB-ISSUE-111)
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'id')[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m5907:33[22m[39m
+    [90m5905|[39m
+    [90m5906|[39m       const bySeason = [...baseline].sort((a, b) => a.season - b.seaso…
+    [90m5907|[39m       linkedRowId = bySeason[0].id;
+    [90m   |[39m                                 [31m^[39m
+    [90m5908|[39m       unlinkedRowId = bySeason[bySeason.length - 1].id;
+    [90m5909|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯[22m[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mawards importer production-role parity (AFLDB-ISSUE-083)[2m > [22mimports the canonical Under 22 group as afldb_import (AFLDB-ISSUE-083)
+[31m[1mAssertionError[22m: status: 1
+stdout:
+  groups        : under_22
+  target        : afldb_import@127.0.0.1:55671/afldb_v2_i388p6b_test
+
+stderr:
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 3055, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 2984, in main
+    under_22_prepared = prepare_under_22(
+                        ^^^^^^^^^^^^^^^^^
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 1330, in prepare_under_22
+    raise RuntimeError(
+RuntimeError: 22 Under 22 source refers to seasons not loaded in AFLDB: 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026
+: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m405:55[22m[39m
+    [90m403|[39m       // surrogate ids equal the old SQLite ids.
+    [90m404|[39m       const run = runImporter(['under_22']);
+    [90m405|[39m       expect(run.status, importRole.diagnostics(run)).toBe(0);
+    [90m   |[39m                                                       [31m^[39m
+    [90m406|[39m
+    [90m407|[39m       const [batch] = await sql<{
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman Medal derived from canonical match facts (AFLDB-ISSUE-111)[2m > [22mderives and loads with AFLDB_LEGACY_SQLITE unset (G9)
+[31m[1mAssertionError[22m:   groups        : coleman
+  target        : afldb_import@127.0.0.1:55671/afldb_v2_i388p6b_test
+Traceback (most recent call last):
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/legacy/offline/coleman.py", line 8, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 3055, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 2926, in main
+    require_source(sources, coleman_contract["source_key"])
+  File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_awards.py", line 397, in require_source
+    raise RuntimeError(
+RuntimeError: source 'afltables' is missing from the sources table; this loader cannot establish its ownership scope without it
+: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m4113:66[22m[39m
+    [90m4111|[39m
+    [90m4112|[39m     it('derives and loads with AFLDB_LEGACY_SQLITE unset (G9)', () => {
+    [90m4113|[39m       expect(firstRun.status, firstRun.stdout + firstRun.stderr).toBe(…
+    [90m   |[39m                                                                  [31m^[39m
+    [90m4114|[39m       expect(
+    [90m4115|[39m         firstRun.stdout,
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman Medal derived from canonical match facts (AFLDB-ISSUE-111)[2m > [22mrecords its own batch against the derived provenance
+[31m[1mAssertionError[22m: the restricted importer must record its completed batch: expected undefined to be defined[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m4148:80[22m[39m
+    [90m4146|[39m          LIMIT 1
+    [90m4147|[39m       `;
+    [90m4148|[39m       expect(batch, 'the restricted importer must record its completed…
+    [90m   |[39m                                                                                [31m^[39m
+    [90m4149|[39m       expect(batch.status).toBe('completed');
+    [90m4150|[39m       // A derived row carries the canonical source of the facts it wa…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman Medal derived from canonical match facts (AFLDB-ISSUE-111)[2m > [22mhonours the declared span and the completed-season rule
+[31m[1mAssertionError[22m: the declared span opens at the contract's first_season; a later value means afldb_test is missing that season's canonical match facts: expected Infinity to be 1980 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1980[39m
+[31m+ Infinity[39m
+
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m4264:9[22m[39m
+    [90m4262|[39m         'the declared span opens at the contract\'s first_season; a la…
+    [90m4263|[39m         + 'afldb_test is missing that season\'s canonical match facts',
+    [90m4264|[39m       ).toBe(coleman.first_season);
+    [90m   |[39m         [31m^[39m
+    [90m4265|[39m       expect(
+    [90m4266|[39m         seasons.filter((season) => season < coleman.first_season),
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/20]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman Medal derived from canonical match facts (AFLDB-ISSUE-111)[2m > [22mis stable across three consecutive reloads (G8)
+[31m[1mAssertionError[22m: expected '' not to be '' // Object.is equality[39m
+[36m [2m❯[22m tests/integration/awards-reload-links.test.ts:[2m4324:25[22m[39m
+    [90m4322|[39m     it('is stable across three consecutive reloads (G8)', async () => {
+    [90m4323|[39m       const first = await colemanFingerprint();
+    [90m4324|[39m       expect(first).not.toBe('');
+    [90m   |[39m                         [31m^[39m
+    [90m4325|[39m
+    [90m4326|[39m       const second = runColeman();
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/20]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m33 passed[39m[22m[2m | [22m[33m99 skipped[39m[90m (137)[39m
+[2m   Start at [22m 19:06:05
+[2m   Duration [22m 9.42s[2m (transform 1.31s, setup 231ms, import 2.34s, tests 6.24s, environment 1ms)[22m
+
+JSON report written to /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/coleman.json

@@ -1,0 +1,215 @@
+# Extract of clean-db-b5974982.log (60616 lines, 2781713 bytes; raw log retained off-tree, sha256 in ../RAW-LOGS.sha256)
+# Final vitest summary (last 12 lines, with line numbers):
+60605:[90m [2m❯[22m tests/integration/venue-records.test.ts:[2m448:21[22m[39m
+60606:
+60607:[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[529/562]⎯[22m[39m
+60608:
+60609:
+60610:[2m Test Files [22m [1m[31m79 failed[39m[22m[2m | [22m[1m[32m237 passed[39m[22m[2m | [22m[33m6 skipped[39m[90m (322)[39m
+60611:[2m      Tests [22m [1m[31m489 failed[39m[22m[2m | [22m[1m[32m16513 passed[39m[22m[2m | [22m[36m2 expected fail[39m[2m | [22m[33m1087 skipped[39m[90m (18114)[39m
+60612:[2m   Start at [22m 18:35:01
+60613:[2m   Duration [22m 1316.21s[2m (transform 33.39s, setup 19.98s, import 454.48s, tests 760.06s, environment 87ms)[22m
+60614:
+60615:JSON report written to /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/db-b5974982.json
+60616:EXIT 1
+# FAIL lines (file-level, first 200):
+4580:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is
+4588:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is
+4594:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is
+4600:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is
+4608:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is
+4614:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is
+5146:[90mstdout[2m | tests/correct-afl-api-identity-cli.test.ts[2m > [22m[2mAFLDB-ISSUE-238 stage-aware PRE-SWAP SAT-1 / CRV: exactly the declared pending-D15 providers may lack a resolved row (production contract correction found by the DEV rehearsal)[2m > [2
+5370:     [33m[2m✓[22m[39m two applicable overrides resolving to one entity_key FAIL CLOSED — identically in both adapters [33m 339[2mms[22m[39m
+5382:[41m[1m FAIL [22m[49m tests/integration/admin-awards.test.ts[2m [ tests/integration/admin-awards.test.ts ][22m
+5394:[41m[1m FAIL [22m[49m tests/integration/admin-brownlow.test.ts[2m [ tests/integration/admin-brownlow.test.ts ][22m
+5406:[41m[1m FAIL [22m[49m tests/integration/admin-club-leadership.test.ts[2m [ tests/integration/admin-club-leadership.test.ts ][22m
+5418:[41m[1m FAIL [22m[49m tests/integration/admin-coaches.test.ts[2m [ tests/integration/admin-coaches.test.ts ][22m
+5436:[41m[1m FAIL [22m[49m tests/integration/admin-draft.test.ts[2m [ tests/integration/admin-draft.test.ts ][22m
+5448:[41m[1m FAIL [22m[49m tests/integration/admin-fixtures.test.ts[2m [ tests/integration/admin-fixtures.test.ts ][22m
+5460:[41m[1m FAIL [22m[49m tests/integration/admin-season-lists.test.ts[2m [ tests/integration/admin-season-lists.test.ts ][22m
+5472:[41m[1m FAIL [22m[49m tests/integration/admin-special-records.test.ts[2m [ tests/integration/admin-special-records.test.ts ][22m
+5490:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mhonours reloads preserve manual player links (AFLDB-ISSUE-044)
+5509:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mhonour-teams manifest reload (AFLDB-ISSUE-112)
+5521:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mhall-of-fame manifest reload (AFLDB-ISSUE-112)
+5533:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mcaptaincies manifest reload (AFLDB-ISSUE-112)
+5545:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mrising-star manifest reload (AFLDB-ISSUE-112)
+5557:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mall-australian manifest reload (AFLDB-ISSUE-112)
+5569:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mclub best-and-fairest manifest reload (AFLDB-ISSUE-112)
+5581:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mnamed-medals manifest reload (AFLDB-ISSUE-112)
+5593:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mhonours reloads reconcile only rows they own (AFLDB-ISSUE-080)
+5605:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman derivation rules that history cannot demonstrate (AFLDB-ISSUE-111)
+5617:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman derivation rules that history cannot demonstrate (AFLDB-ISSUE-111)
+5646:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman durable-identity refusals against a real database (AFLDB-ISSUE-111 G5a)
+5658:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman durable-identity refusals against a real database (AFLDB-ISSUE-111 G5a)
+5687:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman legacy to derived ownership transition (AFLDB-ISSUE-111)
+5699:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman derived reload preserves human link decisions (AFLDB-ISSUE-111)
+5711:[41m[1m FAIL [22m[49m tests/integration/brownlow-pending-coverage.test.ts[2m [ tests/integration/brownlow-pending-coverage.test.ts ][22m
+5724:[41m[1m FAIL [22m[49m tests/integration/brownlow-pending-projection.test.ts[2m > [22mAFLDB-ISSUE-316 L2: unaccepted pending-Brownlow source votes reach no authoritative projection
+5739:[41m[1m FAIL [22m[49m tests/integration/brownlow-season-attachment.test.ts[2m [ tests/integration/brownlow-season-attachment.test.ts ][22m
+5751:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: head-to-head core
+5764:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: crossover players
+5777:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: head-to-head player leaders
+5790:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: club Brownlow history
+5803:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: head-to-head Brownlow
+5816:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: selected season identity and record
+5829:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: selected season stat coverage
+5842:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: head-to-head by decade
+5855:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: period-score rivalry records
+5868:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: head-to-head player averages
+5881:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: long rivalry performance
+5894:[41m[1m FAIL [22m[49m tests/integration/data-editor.test.ts[2m > [22mAFLDB-ISSUE-155 §27.15: the match sheet is not a Brownlow writer
+5907:[41m[1m FAIL [22m[49m tests/integration/database.test.ts[2m > [22mAFLDB-ISSUE-129 wildcard finals semantics (player career and ladder)
+5920:[41m[1m FAIL [22m[49m tests/integration/database.test.ts[2m > [22mAFLDB-ISSUE-132 wildcard final visibility (public and admin query surfaces)
+5933:[41m[1m FAIL [22m[49m tests/integration/database.test.ts[2m > [22mAFLDB-ISSUE-367 Brownlow acceptance on round, match, player and NL views
+5945:[41m[1m FAIL [22m[49m tests/integration/dob-enrichment-issues.test.ts[2m > [22mDOB enrichment issue reconciliation (AFLDB-ISSUE-090)
+5957:[41m[1m FAIL [22m[49m tests/integration/draftguru-import.test.ts[2m > [22mDraftGuru reload guard, AFLDB-ISSUE-348 (afldb_test)
+5975:[41m[1m FAIL [22m[49m tests/integration/grid-solver.test.ts[2m > [22mAFLDB-ISSUE-129 wildcard finals semantics (grid solver)
+5988:[41m[1m FAIL [22m[49m tests/integration/grid-solver.test.ts[2m > [22mdraft builders on a committed draft fixture (AFLDB-ISSUE-221)
+6007:[41m[1m FAIL [22m[49m tests/integration/grid-solver.test.ts[2m > [22m"drafted" builders count only eligible draft selections (AFLDB-ISSUE-379)
+6026:[41m[1m FAIL [22m[49m tests/integration/match-admin-delete.test.ts[2m [ tests/integration/match-admin-delete.test.ts ][22m
+6038:[41m[1m FAIL [22m[49m tests/integration/match-admin-delete.test.ts[2m [ tests/integration/match-admin-delete.test.ts ][22m
+6061:[41m[1m FAIL [22m[49m tests/integration/match-results-promotion.test.ts[2m [ tests/integration/match-results-promotion.test.ts ][22m
+6073:[41m[1m FAIL [22m[49m tests/integration/nl-answers-cross-domain.test.ts[2m [ tests/integration/nl-answers-cross-domain.test.ts ][22m
+6086:[41m[1m FAIL [22m[49m tests/integration/nl-answers-relationships.test.ts[2m [ tests/integration/nl-answers-relationships.test.ts ][22m
+6099:[41m[1m FAIL [22m[49m tests/integration/nl-answers-team-club.test.ts[2m > [22mAFLDB-ISSUE-129 wildcard finals semantics (club_season)
+6112:[41m[1m FAIL [22m[49m tests/integration/nl-semantic-mapping.test.ts[2m [ tests/integration/nl-semantic-mapping.test.ts ][22m
+6127:[41m[1m FAIL [22m[49m tests/integration/player-link-concurrency.test.ts[2m > [22mAFLDB-ISSUE-235 S6 (I8–I10): afl_api adjudication races
+6140:[41m[1m FAIL [22m[49m tests/integration/player-link-concurrency.test.ts[2m > [22mAFLDB-ISSUE-235 S6 (I8–I10): afl_api adjudication races
+6153:[41m[1m FAIL [22m[49m tests/integration/sealed-editor-guard.test.ts[2m [ tests/integration/sealed-editor-guard.test.ts ][22m
+6173:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-brownlow-backtest.test.ts[2m [ tests/integration/settle-afl-api-brownlow-backtest.test.ts ][22m
+6185:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-brownlow-backtest.test.ts[2m [ tests/integration/settle-afl-api-brownlow-backtest.test.ts ][22m
+6199:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-brownlow-reschedule.test.ts[2m [ tests/integration/settle-afl-api-brownlow-reschedule.test.ts ][22m
+6211:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-brownlow-reschedule.test.ts[2m [ tests/integration/settle-afl-api-brownlow-reschedule.test.ts ][22m
+6227:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-brownlow.test.ts[2m [ tests/integration/settle-afl-api-brownlow.test.ts ][22m
+6239:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-brownlow.test.ts[2m [ tests/integration/settle-afl-api-brownlow.test.ts ][22m
+6255:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-fixtures.test.ts[2m [ tests/integration/settle-afl-api-fixtures.test.ts ][22m
+6267:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-issue276.test.ts[2m [ tests/integration/settle-afl-api-issue276.test.ts ][22m
+6279:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-state-b.test.ts[2m [ tests/integration/settle-afl-api-state-b.test.ts ][22m
+6291:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api.test.ts[2m [ tests/integration/settle-afl-api.test.ts ][22m
+6303:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api.test.ts[2m [ tests/integration/settle-afl-api.test.ts ][22m
+6319:[41m[1m FAIL [22m[49m tests/integration/settle-afltables.test.ts[2m > [22mAFLDB-ISSUE-122 S5 — the canonical applier[2m > [22mAFLDB-ISSUE-131 — an upstream rekey must not duplicate the match
+6331:[41m[1m FAIL [22m[49m tests/integration/special-records-lifecycle.test.ts[2m [ tests/integration/special-records-lifecycle.test.ts ][22m
+6349:[41m[1m FAIL [22m[49m tests/integration/special-records-public-suppression.test.ts[2m [ tests/integration/special-records-public-suppression.test.ts ][22m
+6367:[41m[1m FAIL [22m[49m tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts[2m [ tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts ][22m
+6379:[41m[1m FAIL [22m[49m tests/integration/v2-brownlow-production-correction.test.ts[2m [ tests/integration/v2-brownlow-production-correction.test.ts ][22m
+6394:[41m[1m FAIL [22m[49m tests/draftguru-acquisition.test.ts[2m > [22mfrozen Stage B1 sample (local snapshot)[2m > [22mrebuilds byte-identically from the accepted Stage A snapshot
+6413:[41m[1m FAIL [22m[49m tests/draftguru-acquisition.test.ts[2m > [22mfrozen Stage B1 sample (local snapshot)[2m > [22mis the frozen 120 / 8 / 68 / 30 / 14 contract over the accepted Stage A label
+6425:[41m[1m FAIL [22m[49m tests/draftguru-acquisition.test.ts[2m > [22mDraftGuru bridge import gate (plan / verify, read-only)[2m > [22mDSN guard, read-only discipline, hash pins, classification refusals, verify checks and the no-artefact guarantee all hold o
+6567:  FAIL  9.6 that run passed every offline guard -- the real DEV child's pinned bytes, the v2 parent_sha256 chain and the Stage A snapshot -- and stopped only where it would open a connection -- ['AFLDB DraftGuru bridge import gate -- plan (read-only, afld
+6626:[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mfitzRoy source row corrections[2m > [22mleaves exactly the two genuine Round 10 rows
+6639:[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mfitzRoy source row corrections[2m > [22mleaves the younger player's other appearances untouched
+6652:[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mfitzRoy source row corrections[2m > [22mcorrects exactly two rows and nothing else in 1909
+6664:[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mblank Player fallback[2m > [22mcovers the four real 2025 players, retaining all 79 rows
+6676:[41m[1m FAIL [22m[49m tests/special-records-replay-parity.test.ts[2m > [22mspecial-record replay adapter parity (AFLDB-ISSUE-167 G-9)[2m > [22mlifecycle on a present row applies the decision — identically in both adapters
+6677:[41m[1m FAIL [22m[49m tests/special-records-replay-parity.test.ts[2m > [22mspecial-record replay adapter parity (AFLDB-ISSUE-167 G-9)[2m > [22mcorrection on a present row applies a DELTA, key presence being the semantics — identically in both adapters
+6678:[41m[1m FAIL [22m[49m tests/special-records-replay-parity.test.ts[2m > [22mspecial-record replay adapter parity (AFLDB-ISSUE-167 G-9)[2m > [22mcorrection and lifecycle on one row are NOT a collision — identically in both adapters
+6679:[41m[1m FAIL [22m[49m tests/special-records-replay-parity.test.ts[2m > [22mspecial-record replay adapter parity (AFLDB-ISSUE-167 G-9)[2m > [22man unknown field_group FAILS CLOSED — identically in both adapters
+6680:[41m[1m FAIL [22m[49m tests/special-records-replay-parity.test.ts[2m > [22mspecial-record replay adapter parity (AFLDB-ISSUE-167 G-9)[2m > [22ma lifecycle payload carrying no valid status FAILS CLOSED — identically in both adapters
+6681:[41m[1m FAIL [22m[49m tests/special-records-replay-parity.test.ts[2m > [22mspecial-record replay adapter parity (AFLDB-ISSUE-167 G-9)[2m > [22ma void payload carrying no status_reason FAILS CLOSED — identically in both adapters
+6699:[41m[1m FAIL [22m[49m tests/special-records-replay-parity.test.ts[2m > [22mspecial-record replay adapter parity (AFLDB-ISSUE-167 G-9)[2m > [22mrecord re-creates the manual row a destructive rebuild removed — identically in both adapters
+6720:[41m[1m FAIL [22m[49m tests/special-records-replay-parity.test.ts[2m > [22mspecial-record replay adapter parity (AFLDB-ISSUE-167 G-9)[2m > [22mrecord re-creates a VOIDED manual row and voids it again — identically in both adapters
+6741:[41m[1m FAIL [22m[49m tests/special-records-replay-parity.test.ts[2m > [22mspecial-record replay adapter parity (AFLDB-ISSUE-167 G-9)[2m > [22ma record payload whose player_identity resolves restores the link — identically in both adapters
+6754:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m > [22mafl_api.lineup persistence[2m > [22mtargets a _test database with migration 077 applied
+6766:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m > [22mafl_api.lineup persistence[2m > [22mstages a valid provider row with every canonical FK unresolved
+6767:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m > [22mafl_api.lineup persistence[2m > [22mis idempotent: an identical bundle invents no revision and no duplicate row
+6768:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m > [22mafl_api.lineup persistence[2m > [22mreplays a revision: new version, projection moves forward, history kept
+6769:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m > [22mafl_api.lineup persistence[2m > [22mkeeps an omitted optional column absent rather than fabricating null
+6770:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m > [22mafl_api.lineup persistence[2m > [22mwrites no canonical row and queues no promotion candidate
+6771:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m > [22mafl_api.lineup persistence[2m > [22mrecords the batch against the resolved afl_api source only
+6772:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m > [22mafl_api.lineup persistence[2m > [22mruns the whole lineup write path under the restricted afldb_import role
+6790:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m > [22mafl_api.lineup persistence[2m > [22mlinks the projection to the exact persisted source version
+6802:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m > [22mafl_api.lineup persistence[2m > [22mkeeps raw fidelity in the payload the projection narrows
+6815:[41m[1m FAIL [22m[49m tests/integration/afl-api-ownership-census.test.ts[2m > [22mAFLDB-ISSUE-233 D-233-3 census SQL (rollback-only)[2m > [22mcounts afl_api-owned matches per completed season, exactly, and nothing else
+6834:[41m[1m FAIL [22m[49m tests/integration/afl-api-ownership-census.test.ts[2m > [22mAFLDB-ISSUE-233 D-233-3 census SQL (rollback-only)[2m > [22mnever treats an excluded (in-progress) season as completed
+6853:[41m[1m FAIL [22m[49m tests/integration/afl-api-ownership-census.test.ts[2m > [22mAFLDB-ISSUE-233 D-233-3 census SQL (rollback-only)[2m > [22mthe ENFORCING form raises, naming every affected season and count, before the sentinel
+6879:[41m[1m FAIL [22m[49m tests/integration/after-siren.test.ts[2m > [22mgetPlayerAfterSirenEvents[2m > [22mLuke Shuey 2017: an extra-time-siren goal to win, linked to its match
+6891:[41m[1m FAIL [22m[49m tests/integration/after-siren.test.ts[2m > [22mgetPlayerAfterSirenEvents[2m > [22mDavid King 1994: an end_of_regulation miss, kick_effect none
+6903:[41m[1m FAIL [22m[49m tests/integration/after-siren.test.ts[2m > [22mgetPlayerAfterSirenEvents[2m > [22mKerry Good 1980: a non-premiership-season event carries no match id
+6915:[41m[1m FAIL [22m[49m tests/integration/after-siren.test.ts[2m > [22mgetPlayerAfterSirenEvents[2m > [22ma player with no after-siren events returns an empty array
+6927:[41m[1m FAIL [22m[49m tests/integration/after-siren.test.ts[2m > [22mafter-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4)[2m > [22mleaves the lifecycle columns alone on an ordinary reload (Layer 1)
+6940:[41m[1m FAIL [22m[49m tests/integration/after-siren.test.ts[2m > [22mafter-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4)[2m > [22mre-asserts a lifecycle decision the canonical row lost (Layer 2)
+6953:[41m[1m FAIL [22m[49m tests/integration/after-siren.test.ts[2m > [22mafter-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4)[2m > [22mre-creates a manual record row, and the stale-row DELETE leaves it alone
+6975:[41m[1m FAIL [22m[49m tests/integration/after-siren.test.ts[2m > [22mafter-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4)[2m > [22mWARNS AND RETAINS a lifecycle override whose row is absent, and proceeds
+6997:[41m[1m FAIL [22m[49m tests/integration/after-siren.test.ts[2m > [22mafter-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4)[2m > [22mREFUSES to delete a stale row carrying an active override, and writes nothing
+7015:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mawards importer production-role parity (AFLDB-ISSUE-083)[2m > [22mimports the canonical Under 22 group as afldb_import (AFLDB-ISSUE-083)
+7050:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman Medal derived from canonical match facts (AFLDB-ISSUE-111)[2m > [22mderives and loads with AFLDB_LEGACY_SQLITE unset (G9)
+7085:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman Medal derived from canonical match facts (AFLDB-ISSUE-111)[2m > [22mrecords its own batch against the derived provenance
+7097:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman Medal derived from canonical match facts (AFLDB-ISSUE-111)[2m > [22mhonours the declared span and the completed-season rule
+7116:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m > [22mColeman Medal derived from canonical match facts (AFLDB-ISSUE-111)[2m > [22mis stable across three consecutive reloads (G8)
+7128:[41m[1m FAIL [22m[49m tests/integration/club-coach-records.test.ts[2m > [22mgetClubCoachRecords[2m > [22mRichmond: every row is games = W + D + L and agrees with independent scoreline truth
+7141:[41m[1m FAIL [22m[49m tests/integration/club-coach-records.test.ts[2m > [22mgetClubCoachRecords[2m > [22ma coach who also coached another club contributes only their matches for this club
+7154:[41m[1m FAIL [22m[49m tests/integration/club-coach-records.test.ts[2m > [22mgetClubCoachRecords[2m > [22ma coach who never coached this club is absent
+7167:[41m[1m FAIL [22m[49m tests/integration/club-coach-records.test.ts[2m > [22mgetClubCoachRecords[2m > [22mseparate periods in charge for one coach at one club aggregate into a single row
+7180:[41m[1m FAIL [22m[49m tests/integration/club-coach-records.test.ts[2m > [22mgetClubCoachRecords[2m > [22man equal-scores match counts as a draw for the coach, not a win or loss
+7193:[41m[1m FAIL [22m[49m tests/integration/club-coach-records.test.ts[2m > [22mgetClubCoachRecords[2m > [22mrows are ordered most recently in charge first
+7206:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route state: unselected landing[2m > [22moffers canonical organisations to the selectors
+7218:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route state: valid pair[2m > [22mloads the comparison with dynamic defaults
+7234:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route state: valid pair[2m > [22mkeeps requested presentation order while canonicalising alphabetically
+7246:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route state: valid pair[2m > [22mcompares related but distinct organisations
+7262:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route state: filter and page normalisation[2m > [22mapplies a valid match filter
+7274:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route state: filter and page normalisation[2m > [22mpreserves a page beyond the last one and reports honest totals
+7286:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route state: filter and page normalisation[2m > [22mdoes not let the page change the head-to-head population
+7298:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage FR-2 route state: era filtering (Club Rivalry Explorer follow-up)[2m > [22mscopes rivalry records and match history to the chosen era, leaving everything else all-time
+7310:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage FR-2 route state: era filtering (Club Rivalry Explorer follow-up)[2m > [22mfalls back to all time on an era outside this rivalry’s recorded history, with a notice
+7322:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage FR-2 route state: era filtering (Club Rivalry Explorer follow-up)[2m > [22mfalls back to all time on an unparsable era, with a notice
+7334:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route state: rejected pairs[2m > [22mrejects the same organisation before any comparison query
+7350:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route state: rejected pairs[2m > [22mfails safely on an unknown or malformed slug
+7371:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 canonical metadata[2m > [22mcanonicalises a valid pair to the alphabetical pair only
+7387:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route budget[2m > [22mloads adelaide vs brisbane-lions inside the route budget
+7388:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 7 route budget[2m > [22mloads carlton vs collingwood inside the route budget
+7404:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 9 rendered route metadata[2m > [22memits one alphabetical canonical for a pair in either order
+7420:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 9 rendered route metadata[2m > [22mkeeps match filter and page out of the canonical
+7436:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mStage 9 club page comparison seed[2m > [22mseeds an organisation slug from every club row
+7448:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mAFLDB-ISSUE-361 pair comparisons are bounded and unchanged[2m > [22mloads at most the default number of comparisons at once and returns what a lone load returns
+7460:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m > [22mreview B-06 a comparison beyond the queue bound is refused, not queued[2m > [22manswers busy without loading the pair, then recovers once the slots drain
+7476:[41m[1m FAIL [22m[49m tests/integration/club-comparison-view.test.ts[2m > [22mStage 8 view over real route state[2m > [22mrenders every section of a real comparison
+7492:[41m[1m FAIL [22m[49m tests/integration/club-comparison-view.test.ts[2m > [22mStage 8 view over real route state[2m > [22mcarries the match filter and page through the rendered pagination links
+7508:[41m[1m FAIL [22m[49m tests/integration/club-comparison-view.test.ts[2m > [22mStage 8 view over real route state[2m > [22mrenders the era explorer and scopes rivalry records to the chosen era (Club Rivalry Explorer follow-up, FR-2)
+7524:[41m[1m FAIL [22m[49m tests/integration/club-comparison-view.test.ts[2m > [22mStage 8 view over real route state[2m > [22msurfaces an era outside the rivalry’s recorded history as a notice, not a crash
+7540:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m > [22mclub comparison: maximum canonical season[2m > [22mruns the complete selected season path for the maximum canonical season without naming it
+7552:[41m[1m FAIL [22m[49m tests/integration/club-crowd-records.test.ts[2m > [22mgetClubCrowdRecords[2m > [22mRichmond: the three records match the raw attendance maxima and are real crowds
+7565:[41m[1m FAIL [22m[49m tests/integration/club-crowd-records.test.ts[2m > [22mgetClubCrowdRecords[2m > [22mTop 5 is the five largest recorded crowds, strictly ordered, deterministic
+7578:[41m[1m FAIL [22m[49m tests/integration/club-crowd-records.test.ts[2m > [22mgetClubCrowdRecords[2m > [22mthe club can be the home or the away team in a crowd record
+7591:[41m[1m FAIL [22m[49m tests/integration/club-honours.test.ts[2m > [22mgetClubBrownlowMedallists[2m > [22mRichmond: every row is a genuine is_winner row attributed to the player's same-season club, within Richmond's lineage
+7604:[41m[1m FAIL [22m[49m tests/integration/club-honours.test.ts[2m > [22mgetClubBrownlowMedallists[2m > [22mincludes the known Richmond Brownlow medallists
+7617:[41m[1m FAIL [22m[49m tests/integration/club-honours.test.ts[2m > [22mgetClubBrownlowMedallists[2m > [22ma Brownlow won at another club does not appear on this club's page
+7630:[41m[1m FAIL [22m[49m tests/integration/club-honours.test.ts[2m > [22mgetClubHonours[2m > [22mRichmond: every row is a category=award winner attributed to a lineage club, not the Brownlow
+7643:[41m[1m FAIL [22m[49m tests/integration/club-honours.test.ts[2m > [22mgetClubHonours[2m > [22man award won at another club does not appear on this club's page
+7656:[41m[1m FAIL [22m[49m tests/integration/club-honours.test.ts[2m > [22mgetClubHonours[2m > [22mis ordered newest first
+7669:[41m[1m FAIL [22m[49m tests/integration/club-match-records.test.ts[2m > [22mgetClubMatchRecords[2m > [22mRichmond: every record value and orientation matches the raw scoreline truth
+7682:[41m[1m FAIL [22m[49m tests/integration/club-match-records.test.ts[2m > [22mgetClubMatchRecords[2m > [22mcovers a home case and an away case across the six records
+7695:[41m[1m FAIL [22m[49m tests/integration/club-match-records.test.ts[2m > [22mgetClubMatchRecords[2m > [22mis deterministic — the same match ids on repeated calls
+7708:[41m[1m FAIL [22m[49m tests/integration/club-players.test.ts[2m > [22mgetClubPlayers[2m > [22mRichmond: one row per player, club-scoped totals equal to summed player_clubs
+7721:[41m[1m FAIL [22m[49m tests/integration/club-players.test.ts[2m > [22mgetClubPlayers[2m > [22mdefault order is games descending, then goals descending
+7734:[41m[1m FAIL [22m[49m tests/integration/club-players.test.ts[2m > [22mgetClubPlayers[2m > [22manother club's games do not leak into this club's totals
+7747:[41m[1m FAIL [22m[49m tests/integration/club-premiership-players.test.ts[2m > [22mgetClubPremiershipPlayers[2m > [22mRichmond: every row is an is_premier player_club_season_stats row for a lineage club
+7760:[41m[1m FAIL [22m[49m tests/integration/club-premiership-players.test.ts[2m > [22mgetClubPremiershipPlayers[2m > [22mpremiership seasons agree with club_seasons.is_premier and with getClubPremierships
+7773:[41m[1m FAIL [22m[49m tests/integration/club-premiership-players.test.ts[2m > [22mgetClubPremiershipPlayers[2m > [22ma player who won more than one flag appears once per premiership season
+7786:[41m[1m FAIL [22m[49m tests/integration/club-premiership-players.test.ts[2m > [22mgetClubPremiershipPlayers[2m > [22mis ordered newest premiership season first
+7799:[41m[1m FAIL [22m[49m tests/integration/club-premiership-players.test.ts[2m > [22mgetClubPremiershipPlayers[2m > [22mexcludes a non-premiership player-season for the same club
+7812:[41m[1m FAIL [22m[49m tests/integration/club-premierships.test.ts[2m > [22mgetClubPremierships[2m > [22mRichmond: the premiership years equal club_seasons.is_premier, and every row is a won Grand Final
+7825:[41m[1m FAIL [22m[49m tests/integration/club-premierships.test.ts[2m > [22mgetClubPremierships[2m > [22mresolves the opponent whether the premiership club was home or away
+7838:[41m[1m FAIL [22m[49m tests/integration/club-premierships.test.ts[2m > [22mgetClubPremierships[2m > [22mexcludes a finals match that is not a Grand Final
+7851:[41m[1m FAIL [22m[49m tests/integration/club-premierships.test.ts[2m > [22mgetClubPremierships[2m > [22mexcludes a Grand Final the club lost
+7864:[41m[1m FAIL [22m[49m tests/integration/club-premierships.test.ts[2m > [22mgetClubPremierships[2m > [22mreturns one row per premiership, unique years, newest first
+7877:[41m[1m FAIL [22m[49m tests/integration/club-premierships.test.ts[2m > [22mgetClubPremierships[2m > [22ma club with no premierships returns an empty list
+7889:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A route state: unselected landing[2m > [22moffers the full canonical coach population to the selectors
+7901:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A route state: unselected landing[2m > [22mtreats one selected coach as unselected, but echoes it back
+7914:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A route state: unselected landing[2m > [22mdoes the same for only the second coach selected
+7927:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A route state: valid pair[2m > [22mresolves two distinct coaches by id, never by name
+7940:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A route state: valid pair[2m > [22maccepts a coach-only identity paired with a player-linked identity
+7953:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A route state: valid pair[2m > [22morders the SEO canonical path by id, independent of requested order
+7966:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A route state: same coach[2m > [22mrejects the same coach on both sides
+7979:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A route state: invalid/stale selection[2m > [22mflags a stale second coach id
+7992:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A route state: invalid/stale selection[2m > [22mflags a stale first coach id
+8005:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A route state: invalid/stale selection[2m > [22mfails safely on a malformed full pair, classified as invalid rather than a thrown error
+8017:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A metadata[2m > [22mnames both coaches for a valid pair, canonical URL ordered by id
+8030:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A metadata[2m > [22mis noindex for the same coach twice
+8043:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2A metadata[2m > [22mis noindex for a stale coach id
+8056:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2B route state: career comparison[2m > [22mloads both coaches' CoachCareer records for a resolved pair, using getCoachCareer
+8069:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2B route state: career comparison[2m > [22mresolves internally consistent career totals: games = wins + draws + losses
+8082:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2B route state: career comparison[2m > [22mresolves both careers for a coach-only + player-linked pair
+8095:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2B route state: career comparison[2m > [22mdoes not attempt career comparison for the same-coach state
+8108:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2B route state: career comparison[2m > [22mdoes not attempt career comparison for the invalid/stale state
+8121:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m > [22mStage 2C route state: direct head-to-head[2m > [22mloads the pair's head-to-head using getCoachHeadToHead, oriented to the requested A/B order

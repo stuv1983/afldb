@@ -1751,8 +1751,11 @@ invocation, not something either `.service` file offers a flag for.
 
 ## 8. Testing
 
+The repeatable workflow (runtimes, Python, source snapshots, the seeded isolated integration database, safety
+checks, expected results, cleanup) is [docs/testing.md](testing.md); start with `npm run test:preflight`.
+
 ```bash
-npm run test                 # unit + integration (integration needs afldb_test)
+npm run test                 # unit + integration (integration needs a *_test database)
 npx playwright test          # E2E, desktop and mobile
 node tools/maintenance/loadtest.mjs --concurrency 20 --duration 20
 ```

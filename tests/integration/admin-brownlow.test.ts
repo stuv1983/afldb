@@ -25,7 +25,6 @@
 import './guard';
 
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import postgres from 'postgres';
@@ -59,6 +58,7 @@ import {
   type BrownlowFixture,
 } from './brownlow-fixture';
 import { clearFixtureSeasonOpen, setFixtureSeasonOpen } from './sealed-registry-fixture';
+import { resolveTestPython } from '../python-interpreter';
 
 // V2-GAP-006: the season seal reads the REAL registry (1897-2026 sealed, 2027 open), so this suite's synthetic seasons
 // are open for the seal. A test that needs one sealed declares it through the fixture seam (setFixtureSeasonOpen).
@@ -467,11 +467,7 @@ describe('migration 094 objects and backfill', () => {
  * ------------------------------------------------------------------ */
 
 const root = process.cwd();
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 const canRunImporter = (() => {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
   return !probe.error && probe.status === 0;

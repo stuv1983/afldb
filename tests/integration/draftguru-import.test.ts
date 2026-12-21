@@ -13,6 +13,7 @@ import { confirmUnlinked, resolveLink } from '@/db/queries/player-links';
 
 import { lockDraftTables, unlockDraftTables } from './draft-lock';
 import { createImportRoleParityHarness } from './import-role-parity';
+import { resolveTestPython } from '../python-interpreter';
 
 /*
  * TEST DATABASE SAFETY — this must run before anything imports a production helper.
@@ -62,11 +63,7 @@ const root = process.cwd();
 const LEDGER_PATH = join(root, 'data', 'reference', 'draftguru-link-decisions.json');
 const SNAPSHOT_DIR = join(root, 'data', 'sources', 'draftguru', 'annual-html-20260826');
 
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 
 function hasPsycopg(): boolean {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });

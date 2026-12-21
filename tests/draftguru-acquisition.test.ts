@@ -6,6 +6,8 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { resolveTestPython } from "./python-interpreter";
+import { requireSourceSnapshot } from "./source-snapshots";
 
 /*
  * AFLDB-ISSUE-093 §13.5 — DraftGuru acquisition/parser contract (runbook §14).
@@ -30,18 +32,19 @@ const ARROW = "↧";
 const SELECTION_HEADER = `# ${ARROW}`;
 const BASE = "https://www.draftguru.com.au";
 
-const venvPython = process.platform === "win32"
-  ? join(root, ".venv", "Scripts", "python.exe")
-  : join(root, ".venv", "bin", "python");
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === "win32" ? "python" : "python3"));
+const python = resolveTestPython(root);
 
 function hasPython(): boolean {
   const probe = spawnSync(python, ["--version"], { encoding: "utf8" });
   return !probe.error && probe.status === 0;
 }
 const canSpawn = hasPython();
-const itPy = canSpawn ? it : it.skip;
+// AFLDB-ISSUE-412: an interpreter that cannot run fails the Python-backed tests; they are never skipped.
+const itPy = it;
+
+it("AFLDB-ISSUE-412: the resolved Python interpreter runs (absence fails, never skips)", () => {
+  expect(canSpawn, `cannot run ${python}; create the test .venv as docs/testing.md describes`).toBe(true);
+});
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -715,12 +718,13 @@ describe("snapshot layout", () => {
 
   // The frozen browser-export CSV corpus is a gitignored parity oracle (contract
   // csv_artifact, import_capable: false). It is reproduced by acquisition and is not
-  // part of any rebuild, so a checkout without it skips this pin rather than failing
-  // (AFLDB-ISSUE-108) — the same posture as the Python-spawn tests above.
+  // part of any rebuild. AFLDB-ISSUE-412 replaced the ISSUE-108 skip: a checkout without it now FAILS this
+  // pin, naming the snapshot, instead of reporting it verified (docs/testing.md "Source snapshots").
   const csvCorpusDir = join(root, "data", "sources", "draftguru", "full-history-20260826");
-  const itCsvCorpus = existsSync(csvCorpusDir) ? it : it.skip;
+  const itCsvCorpus = it;
 
   itCsvCorpus("the frozen CSV corpus itself is intact (42 files, expected years)", () => {
+    requireSourceSnapshot(csvCorpusDir, "DraftGuru frozen CSV corpus full-history-20260826");
     const dir = csvCorpusDir;
     const files = readdirSync(dir).filter((f) => f.endsWith(".csv"));
     expect(files).toHaveLength(42);
@@ -1782,7 +1786,7 @@ describe("frozen Stage B1 sample (local snapshot)", () => {
     // the real run instead of pinning "not yet acquired".
     const manifestPath = join(root, "docs", "rebuild-manifests", "draftguru",
       "person-html-20260826.json");
-    if (!existsSync(manifestPath)) return;
+    expect(existsSync(manifestPath), `tracked manifest is missing: ${manifestPath}`).toBe(true);
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
     expect(manifest.snapshot_label).toBe("person-html-20260826");
     expect(manifest.stage).toBe("B1");
@@ -1937,7 +1941,8 @@ describe("Stage B1 real-source person fixtures", () => {
       "raw", "persons");
     const rawOne = join(rawDir, "brad_miller__1.html");
     const rawTwo = join(rawDir, "brad_miller__2.html");
-    if (!existsSync(rawOne) || !existsSync(rawTwo)) return;   // gitignored snapshot
+    requireSourceSnapshot(rawOne, "DraftGuru person-html-20260826 raw person page");
+    requireSourceSnapshot(rawTwo, "DraftGuru person-html-20260826 raw person page");
     const acquiredOne = readFileSync(rawOne, "utf8");
     const acquiredTwo = readFileSync(rawTwo, "utf8");
     // nothing was invented: the pinned markup exists byte-for-byte in the real pages
@@ -1974,8 +1979,8 @@ describe("Stage B2-2 event-kind mapping contract", () => {
   const stageARowsPath = join(root, "data", "sources", "draftguru", "annual-html-20260826",
     "parsed", "rows.jsonl");
 
-  function stageAEventCounts(): Map<string | null, number> | null {
-    if (!existsSync(stageARowsPath)) return null;   // gitignored snapshot
+  function stageAEventCounts(): Map<string | null, number> {
+    requireSourceSnapshot(stageARowsPath, "DraftGuru Stage A parsed rows (annual-html-20260826)");
     const counts = new Map<string | null, number>();
     for (const line of readFileSync(stageARowsPath, "utf8").split("\n")) {
       if (!line.trim()) continue;
@@ -2001,7 +2006,6 @@ describe("Stage B2-2 event-kind mapping contract", () => {
 
   it("classifies every observed Stage A label, with nothing left over", () => {
     const counts = stageAEventCounts();
-    if (!counts) return;
 
     const mapped = new Map<string | null, any>(
       eventKinds.events.map((e: any) => [e.event_type_raw, e]),
@@ -2021,7 +2025,6 @@ describe("Stage B2-2 event-kind mapping contract", () => {
 
   it("treats the missing Draft column as null, never as a sentinel string", () => {
     const counts = stageAEventCounts();
-    if (!counts) return;
     // the source really does store JSON null, not "__no_draft_column__"
     expect(counts.get(null)).toBe(113);
     for (const key of counts.keys()) {
@@ -2045,7 +2048,6 @@ describe("Stage B2-2 event-kind mapping contract", () => {
     expect(eventKinds.matching.unicode_fold).toBe(false);
 
     const counts = stageAEventCounts();
-    if (!counts) return;
     const labels = [...counts.keys()].filter((k): k is string => k !== null);
     for (const label of labels) {
       expect(label).toBe(label.trim());
@@ -2155,7 +2157,7 @@ describe("Stage B2-2 event-kind mapping contract", () => {
   });
 
   it("reproduces every derivable signing_kind from Stage A by the frozen head rule", () => {
-    if (!existsSync(stageARowsPath)) return;   // gitignored snapshot
+    requireSourceSnapshot(stageARowsPath, "DraftGuru Stage A parsed rows (annual-html-20260826)");
     const heads = new Set<string>();
     let present = 0;
     let withParenthetical = 0;
@@ -2210,8 +2212,8 @@ describe("Stage B2-2b club resolution contract", () => {
   const stageARowsPath = join(root, "data", "sources", "draftguru", "annual-html-20260826",
     "parsed", "rows.jsonl");
 
-  function stageAClubCounts(): Map<string, number> | null {
-    if (!existsSync(stageARowsPath)) return null;   // gitignored snapshot
+  function stageAClubCounts(): Map<string, number> {
+    requireSourceSnapshot(stageARowsPath, "DraftGuru Stage A parsed rows (annual-html-20260826)");
     const counts = new Map<string, number>();
     for (const line of readFileSync(stageARowsPath, "utf8").split("\n")) {
       if (!line.trim()) continue;
@@ -2320,7 +2322,6 @@ describe("Stage B2-2b club resolution contract", () => {
 
   it("matches the real Stage A club population", () => {
     const counts = stageAClubCounts();
-    if (!counts) return;
 
     const observed = [...counts.keys()];
     expect(observed).toHaveLength(19);
@@ -3450,7 +3451,12 @@ describe("DraftGuru Phase F operator-adjudication GUI", () => {
 // ---------------------------------------------------------------------------
 
 const hasPsycopg = spawnSync(python, ["-c", "import psycopg"], { encoding: "utf8" }).status === 0;
-const itPyDriver = canSpawn && hasPsycopg ? it : it.skip;
+// AFLDB-ISSUE-412: missing psycopg fails (explicitly, below), never skips.
+const itPyDriver = it;
+
+it("AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)", () => {
+  expect(hasPsycopg, `${python} cannot import psycopg; create the test .venv as docs/testing.md describes`).toBe(true);
+});
 
 describe("DraftGuru bridge import gate (plan / verify, read-only)", () => {
   itPyDriver("DSN guard, read-only discipline, hash pins, classification refusals, verify checks "

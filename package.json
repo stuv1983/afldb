@@ -59,6 +59,9 @@
     "nl:stress": "tsx --conditions=react-server tools/nl/stress-test.ts",
     "nl:stress:compare": "tsx tools/nl/compare-runs.ts",
     "test": "vitest run",
+    "test:preflight": "tsx tools/dev/preflight.ts --mode test",
+    "test:unit": "vitest run --exclude \"tests/integration/**\"",
+    "test:integration": "vitest run tests/integration/ tests/fitzroy-core-import.test.ts tests/special-records-replay-parity.test.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "nl:ui": "playwright test --config playwright.nl-stress.config.ts"

@@ -50,6 +50,19 @@ import {
   worktreeFinding,
   type PreflightFinding,
 } from '../tools/dev/preflight-core';
+import {
+  classifySeedTier,
+  EXPECTED_NODE_MAJOR,
+  nodeVersionFinding,
+  platformFinding,
+  pythonFinding,
+  REQUIRED_SOURCE_SNAPSHOTS,
+  retiredPythonEnvFinding,
+  SEED_COUNTS_SQL,
+  seedTierFinding,
+  snapshotFindings,
+  testDsnProblems,
+} from '../tools/dev/test-preflight-core';
 import { runBootstrap } from '../tools/dev/bootstrap-worktree';
 import { runMergeReadiness } from '../tools/dev/merge-readiness';
 
@@ -381,6 +394,98 @@ describe('operator preflight safety', () => {
     expect(msysEnvironmentProblem('promotion', {
       MSYSTEM: 'MINGW64', MSYS_NO_PATHCONV: '1',
     })).toBeUndefined();
+  });
+});
+
+describe('AFLDB-ISSUE-412 test-environment preflight (--mode test)', () => {
+  it('parses --mode test, defaults the base to any, and never inherits deploy defaults', () => {
+    const options = defaultsFor(parsePreflightArgs(['--mode', 'test']));
+    expect(options).toMatchObject({ mode: 'test', expectBase: 'any' });
+    expect(options).not.toHaveProperty('dsnEnv');
+    expect(options).not.toHaveProperty('expectDatabase');
+    expect(defaultsFor(parsePreflightArgs(['--mode', 'test', '--expect-base', 'seeded'])).expectBase).toBe('seeded');
+  });
+
+  it('refuses --expect-base outside test mode, unknown tiers and DSN-shaped options in test mode', () => {
+    expect(() => parsePreflightArgs(['--mode', 'rebuild', '--expect-base', 'seeded'])).toThrow(/only valid with --mode test/);
+    expect(() => parsePreflightArgs(['--mode', 'test', '--expect-base', 'full'])).toThrow(/Unknown --expect-base/);
+    expect(() => parsePreflightArgs(['--mode', 'test', '--dsn-env', 'AFLDB_TEST_DATABASE_URL'])).toThrow(/refused/);
+    expect(() => parsePreflightArgs(['--mode', 'test', '--expect-database', 'afldb_test'])).toThrow(/refused/);
+  });
+
+  it('requires a *_test database in test mode', () => {
+    expect(databaseTargetProblems('test', undefined, 'afldb_dev')).toContain(
+      "mode 'test' requires a *_test source database, got 'afldb_dev'",
+    );
+    expect(databaseTargetProblems('test', 'afldb_v2_x_test', 'afldb_v2_x_test')).toEqual([]);
+  });
+
+  it('refuses unsafe test DSNs before connecting, without printing the value', () => {
+    expect(testDsnProblems('postgres://u:pw@h:5432/afldb_v2_x_test')).toEqual([]);
+    expect(testDsnProblems('postgres://u:pw@h/afldb_dev')).toEqual(expect.arrayContaining([
+      "database 'afldb_dev' does not end in _test",
+    ]));
+    expect(testDsnProblems('mysql://u:pw@h/x_test')).toContain('unexpected scheme mysql:');
+    const unparseable = testDsnProblems('not a url pw=secret');
+    expect(unparseable).toHaveLength(1);
+    expect(unparseable[0]).not.toContain('secret');
+  });
+
+  it('warns on a Node major other than the hosts\' and on a non-Linux platform', () => {
+    expect(nodeVersionFinding('v22.23.2').status).toBe('PASS');
+    expect(nodeVersionFinding('v26.13.1')).toMatchObject({ status: 'WARN' });
+    expect(EXPECTED_NODE_MAJOR).toBe(22);
+    expect(platformFinding('linux').status).toBe('PASS');
+    expect(platformFinding('win32').status).toBe('WARN');
+  });
+
+  it('fails a Python that does not run or cannot import psycopg, with a platform-specific remedy', () => {
+    expect(pythonFinding('/x/.venv/bin/python', { spawned: true, version: '3.12.3', psycopg: true }, 'linux').status).toBe('PASS');
+    const linux = pythonFinding('python3', { spawned: true, version: '3.12.3', psycopg: false }, 'linux');
+    expect(linux.status).toBe('FAIL');
+    expect(linux.details.join(' ')).toContain('--require-hashes');
+    const windows = pythonFinding('python', { spawned: false, psycopg: false }, 'win32');
+    expect(windows.status).toBe('FAIL');
+    expect(windows.details.join(' ')).toContain('AFLDB_PYTHON');
+  });
+
+  it('fails the retired AFLDB_TEST_PYTHON when it is the only setting, and warns when AFLDB_PYTHON also is', () => {
+    expect(retiredPythonEnvFinding({})).toBeUndefined();
+    expect(retiredPythonEnvFinding({ AFLDB_TEST_PYTHON: '/p' })?.status).toBe('FAIL');
+    expect(retiredPythonEnvFinding({ AFLDB_TEST_PYTHON: '/p', AFLDB_PYTHON: '/q' })?.status).toBe('WARN');
+  });
+
+  it('reports every missing source snapshot by path, and passes present ones', () => {
+    const all = snapshotFindings(() => false);
+    expect(all).toHaveLength(REQUIRED_SOURCE_SNAPSHOTS.length);
+    expect(all.every((f) => f.status === 'FAIL')).toBe(true);
+    expect(all.map((f) => f.label)).toContain('source snapshot data/sources/draftguru/full-history-20260826 is missing');
+    expect(snapshotFindings(() => true).every((f) => f.status === 'PASS')).toBe(true);
+  });
+
+  it('classifies schema-only, seeded and partial bases and judges them against the expected tier', () => {
+    const empty = { clubs: 0, organizations: 0, afltables_source: 1, seasons: 0, players: 0, matches: 0, draft_picks: 0, award_winners: 0 };
+    const seeded = { clubs: 24, organizations: 21, afltables_source: 1, seasons: 130, players: 13000, matches: 16000, draft_picks: 6810, award_winners: 4000 };
+    const leaked = { ...empty, clubs: 2, seasons: 1, matches: 1 };
+    expect(classifySeedTier(empty)).toBe('schema-only');
+    expect(classifySeedTier(seeded)).toBe('seeded');
+    expect(classifySeedTier(leaked)).toBe('partial');
+    expect(seedTierFinding('seeded', seeded, 'seeded').status).toBe('PASS');
+    expect(seedTierFinding('schema-only', empty, 'seeded').status).toBe('FAIL');
+    expect(seedTierFinding('schema-only', empty, 'any').status).toBe('WARN');
+    expect(seedTierFinding('schema-only', empty, 'schema-only').status).toBe('PASS');
+    expect(seedTierFinding('partial', leaked, 'any').status).toBe('FAIL');
+    expect(SEED_COUNTS_SQL).toMatch(/::int AS award_winners/);
+    expect(SEED_COUNTS_SQL).not.toMatch(/\b(INSERT|UPDATE|DELETE|DROP|TRUNCATE)\b/i);
+  });
+
+  it('exposes the documented package scripts', () => {
+    const scripts = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8')).scripts as Record<string, string>;
+    expect(scripts['test:preflight']).toBe('tsx tools/dev/preflight.ts --mode test');
+    expect(scripts['test:unit']).toContain('--exclude "tests/integration/**"');
+    for (const file of ['tests/integration/', 'tests/fitzroy-core-import.test.ts', 'tests/special-records-replay-parity.test.ts']) {
+      expect(scripts['test:integration']).toContain(file);
+    }
   });
 });
 

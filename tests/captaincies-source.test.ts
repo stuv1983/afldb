@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { resolveTestPython } from './python-interpreter';
 
 /**
  * AFLDB-ISSUE-112 captaincies slice (phase 3, §19). DB-free
@@ -22,7 +23,7 @@ const repositoryRoot = process.cwd();
 const checker = resolve(repositoryRoot, 'tools/migration/captaincies.py');
 const canonicalCsv = resolve(repositoryRoot, 'data/awards/captaincies.csv');
 const importAwards = resolve(repositoryRoot, 'tools/migration/import_awards.py');
-const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+const python = resolveTestPython();
 const temporaryDirectory = mkdtempSync(join(tmpdir(), 'afldb-captaincies-'));
 const canonicalLines = readFileSync(canonicalCsv, 'utf8').trimEnd().split(/\r?\n/);
 let variantNumber = 0;

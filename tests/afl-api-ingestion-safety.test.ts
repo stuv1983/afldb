@@ -62,6 +62,7 @@ import { loadEnv, SKIP_DOTENV_ENV } from '../tools/current-season/load-env';
 import { runAflApiFixturesSettleCli } from '../tools/current-season/settle-afl-api-fixtures';
 import { runFixtureScheduleCli } from '../tools/current-season/settle-afl-api-fixture-schedule';
 import { predecessorText } from './rollover-predecessor-fixture';
+import { resolveTestPython } from './python-interpreter';
 
 const ROOT = join(__dirname, '..');
 const readSource = (path: string): string => readFileSync(join(ROOT, path), 'utf8');
@@ -2055,7 +2056,7 @@ describe('AFLDB-ISSUE-244 F029 — the AFL API systemd wrappers set the skip fla
 describe('AFLDB-ISSUE-381 — the Python loader honours the same skip flag', () => {
   // Any Python importer a systemd wrapper runs must not reopen .env and bring back what
   // UnsetEnvironment= stripped. Same rule as tools/current-season/load-env.ts.
-  const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  const python = resolveTestPython();
   const probe = (skip: string | undefined) => {
     const dir = mkdtempSync(join(tmpdir(), 'afldb-381-env-'));
     try {

@@ -38,6 +38,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { resolveTestPython } from './python-interpreter';
 
 const root = process.cwd();
 const read = (...parts: string[]) => readFileSync(join(root, ...parts), 'utf8').replace(/\r\n/g, '\n');
@@ -84,11 +85,7 @@ const sql = [...importerSource.matchAll(
   /cur\.execute(?:many)?\(\s*(?:"""([\s\S]*?)"""|"([^"]*)")/g)]
   .map((match) => (match[1] ?? match[2]).replace(/\s+/g, ' ').trim());
 
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 const pythonEnv = { ...process.env, PYTHONIOENCODING: 'utf-8' };
 
 function hasPython(): boolean {

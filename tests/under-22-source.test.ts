@@ -3,11 +3,12 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { resolveTestPython } from './python-interpreter';
 
 const repositoryRoot = process.cwd();
 const checker = resolve(repositoryRoot, 'tools/migration/under_22.py');
 const canonicalCsv = resolve(repositoryRoot, 'data/awards/22-under-22.csv');
-const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+const python = resolveTestPython();
 const temporaryDirectory = mkdtempSync(join(tmpdir(), 'afldb-under22-'));
 const canonicalLines = readFileSync(canonicalCsv, 'utf8').trimEnd().split(/\r?\n/);
 let variantNumber = 0;

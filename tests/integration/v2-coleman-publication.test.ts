@@ -28,7 +28,6 @@ import './guard';
 import { createImportRoleParityHarness } from './import-role-parity';
 
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import postgres from 'postgres';
@@ -49,6 +48,7 @@ import { getAwardSeason, getAwardSeasons, getAwardWinners, listAwards } from '@/
 import { colemanAwardWinnerProjection } from '@/db/queries/coleman-award-winners';
 import { loadColemanContract, loadColemanDerivationInput } from '@/db/queries/coleman-inputs';
 import { loadSeasonRegistry } from '@/lib/seasons/sealed-seasons';
+import { resolveTestPython } from '../python-interpreter';
 
 const importRole = createImportRoleParityHarness(
   process.env.AFLDB_TEST_DATABASE_URL,
@@ -774,9 +774,7 @@ describe('the public award queries return the published rows (SYNTHETIC, Postgre
  * ------------------------------------------------------------------ */
 
 const root = process.cwd();
-const venvPython = join(root, '.venv', process.platform === 'win32' ? 'Scripts' : 'bin', process.platform === 'win32' ? 'python.exe' : 'python');
-const python = process.env.AFLDB_TEST_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 const canRunLoader = (() => {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
   return !probe.error && probe.status === 0;
@@ -813,7 +811,7 @@ for configured, launched, host, actual in [
   });
 
   function runLoader() {
-    if (!canRunLoader) throw new Error('Offline Coleman verification requires AFLDB_TEST_PYTHON with psycopg');
+    if (!canRunLoader) throw new Error(`Offline Coleman verification requires a Python with psycopg; resolved ${python} (AFLDB_PYTHON, then PYTHON, then <root>/.venv; AFLDB_TEST_PYTHON is retired, AFLDB-ISSUE-412; see docs/testing.md)`);
     return spawnSync(python, [join(root, 'legacy', 'offline', 'coleman.py'), '--groups', 'coleman'], {
       cwd: root,
       encoding: 'utf8',
@@ -822,7 +820,7 @@ for configured, launched, host, actual in [
   }
 
   loaderTest('the offline guard holds canonical season locks across import-batch commits and releases them on close', () => {
-    if (!canRunLoader) throw new Error('Offline Coleman verification requires AFLDB_TEST_PYTHON with psycopg');
+    if (!canRunLoader) throw new Error(`Offline Coleman verification requires a Python with psycopg; resolved ${python} (AFLDB_PYTHON, then PYTHON, then <root>/.venv; AFLDB_TEST_PYTHON is retired, AFLDB-ISSUE-412; see docs/testing.md)`);
     const script = `
 import os, sys
 from types import SimpleNamespace

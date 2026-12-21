@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
+import { resolveTestPython } from './python-interpreter';
 
 /*
  * AFLDB-ISSUE-111 — the Coleman Medal derivation contract, proved without a database.
@@ -29,7 +30,7 @@ const contract = JSON.parse(
   readNormalized('data', 'reference', 'coleman-derivation.json'),
 ) as Record<string, any>;
 
-const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+const python = resolveTestPython();
 
 function between(source: string, start: string, end: string): string {
   const startAt = source.indexOf(start);

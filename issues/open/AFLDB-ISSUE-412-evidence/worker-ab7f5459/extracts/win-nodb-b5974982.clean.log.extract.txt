@@ -1,0 +1,215 @@
+# Extract of win-nodb-b5974982.clean.log (6491 lines, 423710 bytes; raw log retained off-tree, sha256 in ../RAW-LOGS.sha256)
+# Final vitest summary (last 12 lines, with line numbers):
+6480:
+6481:⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+6482:
+6483:
+6484: Test Files  113 failed | 207 passed | 2 skipped (322)
+6485:      Tests  92 failed | 14037 passed | 233 skipped (14363)
+6486:     Errors  1 error
+6487:   Start at  18:32:16
+6488:   Duration  838.15s (transform 9.60s, setup 7.92s, import 41.97s, tests 751.83s, environment 18ms)
+6489:
+6490:JSON report written to D:/tmp/afldb-i388-p6-winrun-nodb.json
+6491:EXIT 1
+# FAIL lines (file-level, first 200):
+1187:stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+1195:stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+1201:stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+1207:stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+1215:stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+1221:stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+1356:stdout | tests/correct-afl-api-identity-cli.test.ts > AFLDB-ISSUE-238 stage-aware PRE-SWAP SAT-1 / CRV: exactly the declared pending-D15 providers may lack a resolved row (production contract correction found by the DEV rehearsal) > CRV (gateAflApiCorrect
+3056: FAIL  tests/coach-reconciliation.test.ts [ tests/coach-reconciliation.test.ts ]
+3078: FAIL  tests/integration/access-codes.test.ts [ tests/integration/access-codes.test.ts ]
+3091: FAIL  tests/integration/admin-audit.test.ts [ tests/integration/admin-audit.test.ts ]
+3104: FAIL  tests/integration/admin-awards.test.ts [ tests/integration/admin-awards.test.ts ]
+3117: FAIL  tests/integration/admin-brownlow.test.ts [ tests/integration/admin-brownlow.test.ts ]
+3130: FAIL  tests/integration/admin-club-leadership.test.ts [ tests/integration/admin-club-leadership.test.ts ]
+3143: FAIL  tests/integration/admin-coaches.test.ts [ tests/integration/admin-coaches.test.ts ]
+3156: FAIL  tests/integration/admin-draft.test.ts [ tests/integration/admin-draft.test.ts ]
+3169: FAIL  tests/integration/admin-fixtures.test.ts [ tests/integration/admin-fixtures.test.ts ]
+3182: FAIL  tests/integration/admin-lifecycle.test.ts [ tests/integration/admin-lifecycle.test.ts ]
+3195: FAIL  tests/integration/admin-season-lists.test.ts [ tests/integration/admin-season-lists.test.ts ]
+3208: FAIL  tests/integration/admin-special-records.test.ts [ tests/integration/admin-special-records.test.ts ]
+3221: FAIL  tests/integration/admin-upload-route.test.ts [ tests/integration/admin-upload-route.test.ts ]
+3234: FAIL  tests/integration/afl-api-c7-observation.test.ts [ tests/integration/afl-api-c7-observation.test.ts ]
+3247: FAIL  tests/integration/afl-api-lineup-store.test.ts [ tests/integration/afl-api-lineup-store.test.ts ]
+3260: FAIL  tests/integration/afl-api-ownership-census.test.ts [ tests/integration/afl-api-ownership-census.test.ts ]
+3273: FAIL  tests/integration/after-siren.test.ts [ tests/integration/after-siren.test.ts ]
+3286: FAIL  tests/integration/auth-audit-jsonb.test.ts [ tests/integration/auth-audit-jsonb.test.ts ]
+3299: FAIL  tests/integration/awards-reload-links.test.ts [ tests/integration/awards-reload-links.test.ts ]
+3312: FAIL  tests/integration/b1a-successor.test.ts [ tests/integration/b1a-successor.test.ts ]
+3325: FAIL  tests/integration/brownlow-pending-coverage.test.ts [ tests/integration/brownlow-pending-coverage.test.ts ]
+3338: FAIL  tests/integration/brownlow-pending-populated.test.ts [ tests/integration/brownlow-pending-populated.test.ts ]
+3351: FAIL  tests/integration/brownlow-pending-projection.test.ts [ tests/integration/brownlow-pending-projection.test.ts ]
+3364: FAIL  tests/integration/brownlow-season-attachment.test.ts [ tests/integration/brownlow-season-attachment.test.ts ]
+3377: FAIL  tests/integration/club-coach-records.test.ts [ tests/integration/club-coach-records.test.ts ]
+3390: FAIL  tests/integration/club-comparison-route.test.ts [ tests/integration/club-comparison-route.test.ts ]
+3403: FAIL  tests/integration/club-comparison-view.test.ts [ tests/integration/club-comparison-view.test.ts ]
+3416: FAIL  tests/integration/club-comparison.test.ts [ tests/integration/club-comparison.test.ts ]
+3429: FAIL  tests/integration/club-crowd-records.test.ts [ tests/integration/club-crowd-records.test.ts ]
+3442: FAIL  tests/integration/club-honours.test.ts [ tests/integration/club-honours.test.ts ]
+3455: FAIL  tests/integration/club-match-records.test.ts [ tests/integration/club-match-records.test.ts ]
+3468: FAIL  tests/integration/club-players.test.ts [ tests/integration/club-players.test.ts ]
+3481: FAIL  tests/integration/club-premiership-players.test.ts [ tests/integration/club-premiership-players.test.ts ]
+3494: FAIL  tests/integration/club-premierships.test.ts [ tests/integration/club-premierships.test.ts ]
+3507: FAIL  tests/integration/coach-comparison-route.test.ts [ tests/integration/coach-comparison-route.test.ts ]
+3520: FAIL  tests/integration/coach-head-to-head.test.ts [ tests/integration/coach-head-to-head.test.ts ]
+3533: FAIL  tests/integration/data-editor.test.ts [ tests/integration/data-editor.test.ts ]
+3546: FAIL  tests/integration/database.test.ts [ tests/integration/database.test.ts ]
+3559: FAIL  tests/integration/datasets.test.ts [ tests/integration/datasets.test.ts ]
+3572: FAIL  tests/integration/db-health.test.ts [ tests/integration/db-health.test.ts ]
+3585: FAIL  tests/integration/db-promotion-receipts.test.ts [ tests/integration/db-promotion-receipts.test.ts ]
+3598: FAIL  tests/integration/derived-rebuild-parity.test.ts [ tests/integration/derived-rebuild-parity.test.ts ]
+3611: FAIL  tests/integration/dob-enrichment-issues.test.ts [ tests/integration/dob-enrichment-issues.test.ts ]
+3624: FAIL  tests/integration/draft-linkage.test.ts [ tests/integration/draft-linkage.test.ts ]
+3637: FAIL  tests/integration/draftguru-import.test.ts [ tests/integration/draftguru-import.test.ts ]
+3650: FAIL  tests/integration/email-intake.test.ts [ tests/integration/email-intake.test.ts ]
+3663: FAIL  tests/integration/first-kick-goal-reload-links.test.ts [ tests/integration/first-kick-goal-reload-links.test.ts ]
+3676: FAIL  tests/integration/fk-indexes.test.ts [ tests/integration/fk-indexes.test.ts ]
+3689: FAIL  tests/integration/grid-solver-investigation.test.ts [ tests/integration/grid-solver-investigation.test.ts ]
+3703: FAIL  tests/integration/grid-solver.test.ts [ tests/integration/grid-solver.test.ts ]
+3716: FAIL  tests/integration/gridley-aa-oracle.test.ts [ tests/integration/gridley-aa-oracle.test.ts ]
+3729: FAIL  tests/integration/gridley-corpus.test.ts [ tests/integration/gridley-corpus.test.ts ]
+3742: FAIL  tests/integration/gridley-height-oracle.test.ts [ tests/integration/gridley-height-oracle.test.ts ]
+3755: FAIL  tests/integration/home-records.test.ts [ tests/integration/home-records.test.ts ]
+3768: FAIL  tests/integration/import-role-match-lock.test.ts [ tests/integration/import-role-match-lock.test.ts ]
+3781: FAIL  tests/integration/import-role-parity.test.ts [ tests/integration/import-role-parity.test.ts ]
+3794: FAIL  tests/integration/isolated-populated-lifecycle.test.ts [ tests/integration/isolated-populated-lifecycle.test.ts ]
+3807: FAIL  tests/integration/join-request-approval.test.ts [ tests/integration/join-request-approval.test.ts ]
+3820: FAIL  tests/integration/match-admin-create.test.ts [ tests/integration/match-admin-create.test.ts ]
+3833: FAIL  tests/integration/match-admin-delete.test.ts [ tests/integration/match-admin-delete.test.ts ]
+3846: FAIL  tests/integration/match-results-promotion.test.ts [ tests/integration/match-results-promotion.test.ts ]
+3859: FAIL  tests/integration/nl-answer-boundary.test.ts [ tests/integration/nl-answer-boundary.test.ts ]
+3872: FAIL  tests/integration/nl-answers-after-siren.test.ts [ tests/integration/nl-answers-after-siren.test.ts ]
+3885: FAIL  tests/integration/nl-answers-coaching.test.ts [ tests/integration/nl-answers-coaching.test.ts ]
+3898: FAIL  tests/integration/nl-answers-cross-domain.test.ts [ tests/integration/nl-answers-cross-domain.test.ts ]
+3911: FAIL  tests/integration/nl-answers-first-kick-goal.test.ts [ tests/integration/nl-answers-first-kick-goal.test.ts ]
+3924: FAIL  tests/integration/nl-answers-game-season.test.ts [ tests/integration/nl-answers-game-season.test.ts ]
+3937: FAIL  tests/integration/nl-answers-relationships.test.ts [ tests/integration/nl-answers-relationships.test.ts ]
+3950: FAIL  tests/integration/nl-answers-team-club.test.ts [ tests/integration/nl-answers-team-club.test.ts ]
+3963: FAIL  tests/integration/nl-answers.test.ts [ tests/integration/nl-answers.test.ts ]
+3976: FAIL  tests/integration/nl-search-telemetry-clear.test.ts [ tests/integration/nl-search-telemetry-clear.test.ts ]
+3989: FAIL  tests/integration/nl-semantic-mapping.test.ts [ tests/integration/nl-semantic-mapping.test.ts ]
+4002: FAIL  tests/integration/nl-vocab.test.ts [ tests/integration/nl-vocab.test.ts ]
+4015: FAIL  tests/integration/observation-spine.test.ts [ tests/integration/observation-spine.test.ts ]
+4028: FAIL  tests/integration/player-compare.test.ts [ tests/integration/player-compare.test.ts ]
+4041: FAIL  tests/integration/player-family-and-coaching.test.ts [ tests/integration/player-family-and-coaching.test.ts ]
+4054: FAIL  tests/integration/player-honours.test.ts [ tests/integration/player-honours.test.ts ]
+4067: FAIL  tests/integration/player-link-concurrency.test.ts [ tests/integration/player-link-concurrency.test.ts ]
+4081: FAIL  tests/integration/player-matching.test.ts [ tests/integration/player-matching.test.ts ]
+4094: FAIL  tests/integration/privileges.test.ts [ tests/integration/privileges.test.ts ]
+4107: FAIL  tests/integration/query-builder.test.ts [ tests/integration/query-builder.test.ts ]
+4120: FAIL  tests/integration/release-gates.test.ts [ tests/integration/release-gates.test.ts ]
+4133: FAIL  tests/integration/sealed-editor-guard.test.ts [ tests/integration/sealed-editor-guard.test.ts ]
+4146: FAIL  tests/integration/settle-afl-api-brownlow-backtest.test.ts [ tests/integration/settle-afl-api-brownlow-backtest.test.ts ]
+4159: FAIL  tests/integration/settle-afl-api-brownlow-reschedule.test.ts [ tests/integration/settle-afl-api-brownlow-reschedule.test.ts ]
+4172: FAIL  tests/integration/settle-afl-api-brownlow.test.ts [ tests/integration/settle-afl-api-brownlow.test.ts ]
+4185: FAIL  tests/integration/settle-afl-api-fixtures.test.ts [ tests/integration/settle-afl-api-fixtures.test.ts ]
+4198: FAIL  tests/integration/settle-afl-api-issue276.test.ts [ tests/integration/settle-afl-api-issue276.test.ts ]
+4211: FAIL  tests/integration/settle-afl-api-state-b.test.ts [ tests/integration/settle-afl-api-state-b.test.ts ]
+4224: FAIL  tests/integration/settle-afl-api.test.ts [ tests/integration/settle-afl-api.test.ts ]
+4237: FAIL  tests/integration/settle-afltables.test.ts [ tests/integration/settle-afltables.test.ts ]
+4250: FAIL  tests/integration/special-records-lifecycle.test.ts [ tests/integration/special-records-lifecycle.test.ts ]
+4263: FAIL  tests/integration/special-records-public-suppression.test.ts [ tests/integration/special-records-public-suppression.test.ts ]
+4276: FAIL  tests/integration/submission-promotion.test.ts [ tests/integration/submission-promotion.test.ts ]
+4289: FAIL  tests/integration/v2-afl-api-settle-findings.test.ts [ tests/integration/v2-afl-api-settle-findings.test.ts ]
+4302: FAIL  tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts [ tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts ]
+4315: FAIL  tests/integration/v2-brownlow-eligibility.test.ts [ tests/integration/v2-brownlow-eligibility.test.ts ]
+4328: FAIL  tests/integration/v2-brownlow-production-correction.test.ts [ tests/integration/v2-brownlow-production-correction.test.ts ]
+4341: FAIL  tests/integration/v2-coleman-publication.test.ts [ tests/integration/v2-coleman-publication.test.ts ]
+4354: FAIL  tests/integration/v2-curated-awards.test.ts [ tests/integration/v2-curated-awards.test.ts ]
+4367: FAIL  tests/integration/v2-fixture-writer.test.ts [ tests/integration/v2-fixture-writer.test.ts ]
+4380: FAIL  tests/integration/venue-records.test.ts [ tests/integration/venue-records.test.ts ]
+4396: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py normalisation > classifies each file by its name and derives scored / effect / result per table
+4419: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py normalisation > keeps other-competition rows with their competition, supergoal notation and no premiership flag
+4442: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py normalisation > refuses a score that does not add up, a separator that disagrees with the margin, and a category that disagrees with the scores
+4466: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py normalisation > Shuey 2017: the [a] footnote is refused without an adjudication and is a goal to win after the extra-time siren with one
+4489: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py normalisation > King 1994: a miss in a 23-point win is refused until the end_of_regulation adjudication types it as a miss with no effect
+4512: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py normalisation > an uncited row needs a citation adjudication, and a score that does not add up needs a score_arithmetic one; both are recorded, neither may be stale
+4535: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py normalisation > strips the repeat marker from the name, refuses the same event in two files, and orders deterministically
+4558: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py match resolution > keys on season, round and both club organisations, and takes the clubs from the match
+4581: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py match resolution > reads the kicker first whichever side of the fixture the club was on
+4604: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py match resolution > separates a drawn final from its replay on the source's own points
+4627: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py match resolution > retries one round higher only in a season shaped by an Opening Round
+4650: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py match resolution > leaves match_id NULL for a season this database does not carry, and says so
+4673: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py match resolution > leaves match_id NULL for another competition without ever looking for one
+4696: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py match resolution > refuses a season it carries whose fixture it cannot find
+4719: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py match resolution > refuses a fixture whose score disagrees with the source's
+4742: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py match resolution > refuses a club name that is not exactly one organisation
+4765: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py player resolution > links the one player of that name in the match for the kicker club
+4788: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py player resolution > never reaches across to the opponent, and leaves the source spelling when nobody matches
+4811: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py player resolution > leaves same-name team-mates ambiguous rather than picking one
+4834: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py player resolution > separates same-name candidates by a generational suffix, and records that it did
+4857: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py score confirmation > confirms a goal against the kicker's own scoring line
+4880: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py score confirmation > treats an unrecorded statistic as unknown, never as zero
+4903: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py score confirmation > refuses a recorded zero, which contradicts the source
+4926: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py score confirmation > checks nothing for a kick that scored nothing
+4949: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py artefact contract for the loader > refuses a header that is not the tracked shape
+4972: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py artefact contract for the loader > refuses a duplicated event key
+4995: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py artefact contract for the loader > refuses an unknown enum value
+5018: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py artefact contract for the loader > refuses a premiership row of another competition
+5041: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py artefact contract for the loader > accepts the tracked artefact through load --validate-only, and its provenance agrees
+5068: FAIL  tests/after-siren-normalisation.test.ts > after_siren.py artefact contract for the loader > writes only columns migration 089 declares
+5098: FAIL  tests/b1a-successor-lib.test.ts > ISSUE-366 — the successor sitting blocks (stub programs; no network, no database) > P10: every control is part of the verdict > the historical scenarios: stale or interim text after, HTTP 500, baseline with the o
+5107:    269|       expect(stale.out).toContain('P10 CHECK players     FAIL samples=…
+5111: FAIL  tests/b1a-successor-lib.test.ts > ISSUE-366 — the successor sitting blocks (stub programs; no network, no database) > R1: the probe verdict is the block's exit status > COMMITTED exits 0, NOT-COMMITTED exits 10, STOP exits 3
+5142: FAIL  tests/brownlow-season-artefact.test.ts > brownlow season artefact: manifest and loader validation > passes the loader's own offline validation through its CLI
+5168: FAIL  tests/brownlow-season-artefact.test.ts > brownlow season artefact: manifest and loader validation > passes the AFL API Brownlow season artefact contract (builder + D-233-2 loader)
+5186: FAIL  tests/brownlow-season-artefact.test.ts > brownlow season artefact: manifest and loader validation > refuses a tampered artefact (hash mismatch) through the same CLI
+5198: FAIL  tests/brownlow-season-artefact.test.ts > brownlow season builder: override rule (§8.14.5) > applies all five adjudications when the row names the exact recovery path
+5228: FAIL  tests/brownlow-season-artefact.test.ts > brownlow season builder: override rule (§8.14.5) > carries an unadjudicated mismatched recovery path through unchanged (no correction)
+5258: FAIL  tests/brownlow-season-artefact.test.ts > brownlow season builder: override rule (§8.14.5) > fails hard when an override names a recovery path the export does not carry
+5289: FAIL  tests/brownlow-season-artefact.test.ts > brownlow season builder: override rule (§8.14.5) > fails hard when an override names a legacy player the export lacks
+5320: FAIL  tests/brownlow-season-artefact.test.ts > brownlow season builder: override rule (§8.14.5) > refuses a gap-fill row (no recovery path) for a player the export already bridges
+5351: FAIL  tests/brownlow-season-artefact.test.ts > brownlow season loader: unadjudicated recovery paths are rejected > rejects each original recovery path and resolves each adjudicated path
+5379: FAIL  tests/brownlow-season-artefact.test.ts > AFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity > agrees on the real tracked contract, and folds Jack Ross to players/J/Jack_Ross.html
+5405: FAIL  tests/brownlow-season-artefact.test.ts > AFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity > agrees on a synthetic contract where continuing_url sorts after renumbered_url
+5431: FAIL  tests/brownlow-season-artefact.test.ts > AFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity > both sides refuse a contract with a duplicated renumbered_url
+5432: FAIL  tests/brownlow-season-artefact.test.ts > AFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity > both sides refuse a contract with a chain
+5433: FAIL  tests/brownlow-season-artefact.test.ts > AFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity > both sides refuse a contract with a broken career-game continuity
+5434: FAIL  tests/brownlow-season-artefact.test.ts > AFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity > both sides refuse a contract with a non-normalised path
+5460: FAIL  tests/draftguru-acquisition.test.ts > frozen Stage B1 sample (local snapshot) > rebuilds byte-identically from the accepted Stage A snapshot
+5479: FAIL  tests/draftguru-acquisition.test.ts > frozen Stage B1 sample (local snapshot) > is the frozen 120 / 8 / 68 / 30 / 14 contract over the accepted Stage A label
+5491: FAIL  tests/father-son-reconciliation.test.ts > father_son.py name normalisation > strips the listed marker, punctuation, middle initials and the generational suffix
+5515: FAIL  tests/father-son-reconciliation.test.ts > father_son.py resolution rules > resolves son and father by name, era window and club lineage, with the suffix rule deciding same-name pairs
+5539: FAIL  tests/father-son-reconciliation.test.ts > father_son.py resolution rules > classifies pre-draft and rookie selections from the list's own pick column
+5563: FAIL  tests/father-son-reconciliation.test.ts > father_son.py resolution rules > a son with 0 listed games and no candidate is a non-player; one with games needs an adjudication
+5587: FAIL  tests/father-son-reconciliation.test.ts > father_son.py resolution rules > a father with a state-league or administrator annotation and no candidate is unlinked; a plain games figure needs an adjudication
+5611: FAIL  tests/father-son-reconciliation.test.ts > father_son.py resolution rules > a father who matches by name and era but never played for the club's lineage refuses without an adjudication, and an explicit unlinked adjudication is honoured
+5635: FAIL  tests/father-son-reconciliation.test.ts > father_son.py resolution rules > the Brisbane Lions lineage admits Fitzroy and Bears games; no other organisation borrows
+5659: FAIL  tests/father-son-reconciliation.test.ts > father_son.py resolution rules > refuses an ambiguous son, a stale adjudication, an unused adjudication and a repeated pair
+5683: FAIL  tests/father-son-reconciliation.test.ts > father_son.py accepted artefact > accepts a well-formed artefact and measures it
+5707: FAIL  tests/father-son-reconciliation.test.ts > father_son.py accepted artefact > refuses a status that disagrees with its profile, a duplicate key, a repeated pair, a pre-draft pick and a bad competition
+5731: FAIL  tests/father-son-reconciliation.test.ts > father_son.py accepted artefact > the tracked artefact validates offline through the loader, and its adjudications are exactly the seven recorded
+5758: FAIL  tests/fitzroy-core-import.test.ts > fitzRoy source row corrections > leaves exactly the two genuine Round 10 rows
+5771: FAIL  tests/fitzroy-core-import.test.ts > fitzRoy source row corrections > leaves the younger player's other appearances untouched
+5784: FAIL  tests/fitzroy-core-import.test.ts > fitzRoy source row corrections > corrects exactly two rows and nothing else in 1909
+5796: FAIL  tests/fitzroy-core-import.test.ts > blank Player fallback > covers the four real 2025 players, retaining all 79 rows
+5808: FAIL  tests/height-reconciliation.test.ts > enrich_heights reconciliation > maps on club + games + goals + exact season set + the source name
+5831: FAIL  tests/height-reconciliation.test.ts > enrich_heights reconciliation > folds the renamed clubs into the register club, and refuses an unknown one
+5854: FAIL  tests/height-reconciliation.test.ts > enrich_heights reconciliation > fails closed when the facts fit but the name is spelled differently
+5877: FAIL  tests/height-reconciliation.test.ts > enrich_heights reconciliation > separates two same-name players at one club by their facts, and refuses when it cannot
+5900: FAIL  tests/height-reconciliation.test.ts > enrich_heights reconciliation > is unmatched when a game count differs (a current player without the in-season rows)
+5923: FAIL  tests/height-reconciliation.test.ts > enrich_heights reconciliation > rejects differing goals with otherwise identical facts/name, including literal blank register Goals
+5946: FAIL  tests/height-reconciliation.test.ts > enrich_heights reconciliation > keeps multiple named candidates ambiguous even if a jumper favors one
+5969: FAIL  tests/height-reconciliation.test.ts > enrich_heights reconciliation > keeps disjoint nonempty jumpers informational for an otherwise mapped identity
+5992: FAIL  tests/height-reconciliation.test.ts > enrich_heights reconciliation > never merges split raw URLs to satisfy a combined games/goals/season-set claim
+6015: FAIL  tests/height-reconciliation.test.ts > enrich_heights reconciliation > keeps an unknown or implausible height as null without affecting identity
+6038: FAIL  tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > a missing, unknown or invalid argument exits 2 without touching anything
+6050: FAIL  tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > an unreadable .meta stops the run with exit 4 before anything is deleted
+6062: FAIL  tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > never follows or removes anything outside the cache root, even through symlinks
+6074: FAIL  tests/prune-not-found.test.ts > AFLDB-ISSUE-357 prune-not-found.sh > a failed delete chunk exits non-zero, keeps that chunk's .meta files and prints no deleted: line
+6086: FAIL  tests/reference-data.test.ts > standalone Python contracts (ISSUE-363 TST-5) > brownlow_afl_api_season_rehearsal_contract.py exits 0 and prints its closing line
+6114: FAIL  tests/reference-data.test.ts > standalone Python contracts (ISSUE-363 TST-5) > issue333_o2_contract.py exits 0 and prints its closing line
+6174: FAIL  tests/sibling-reconciliation.test.ts > family_siblings.py helpers > splits listed clubs on the export's separators, maps organisation spellings, and reads the title birth year
+6198: FAIL  tests/sibling-reconciliation.test.ts > family_siblings.py helpers > labels what the source evidences: brothers, twin brothers, sisters, else the export's label
+6222: FAIL  tests/sibling-reconciliation.test.ts > family_siblings.py resolution rules > resolves by name, suffix and listed club; orders each pair deterministically with roles travelling
+6246: FAIL  tests/sibling-reconciliation.test.ts > family_siblings.py resolution rules > a same-name pair narrows by the listed club, then by the title birth year only when every candidate is dated
+6270: FAIL  tests/sibling-reconciliation.test.ts > family_siblings.py resolution rules > listed clubs all outside the VFL/AFL are unlinked whatever the name matches; no candidate is unmatched
+6294: FAIL  tests/sibling-reconciliation.test.ts > family_siblings.py resolution rules > an adjudication decides an ambiguous member, must be needed, and an explicit unlinked one is honoured
+6318: FAIL  tests/sibling-reconciliation.test.ts > family_siblings.py resolution rules > a supplement adds an explicitly evidenced pair the export lacks; a stale or non-identity supplement refuses
+6342: FAIL  tests/sibling-reconciliation.test.ts > family_siblings.py resolution rules > two people who both resolve to canonical players are brothers whatever the export called them; the men's competition decides
+6366: FAIL  tests/sibling-reconciliation.test.ts > family_siblings.py resolution rules > refuses a self-pair, merges a family listed twice into one pair, and refuses two unlinked namesake pairs
+6390: FAIL  tests/sibling-reconciliation.test.ts > family_siblings.py accepted artefact > accepts a well-formed artefact and measures it

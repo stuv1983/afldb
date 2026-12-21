@@ -26,7 +26,6 @@
 import './guard';
 
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import postgres from 'postgres';
@@ -52,6 +51,7 @@ import {
 } from '@/db/queries/admin-season-lists';
 import { clearFixtureSeasonOpen, setFixtureSeasonOpen } from './sealed-registry-fixture';
 import { assertNoLeakedFixtureSeasons } from './leaked-fixtures';
+import { resolveTestPython } from '../python-interpreter';
 
 // V2-GAP-006: the real registry applies unless a test seals the fixture season through the seam (setFixtureSeasonOpen).
 vi.mock('@/lib/seasons/sealed-seasons', async (importOriginal) =>
@@ -73,11 +73,7 @@ const admin = postgres(testDbUrl, { max: 1, onnotice: () => {} });
 const MARKER = 'AFLDB-ISSUE-161-TEST';
 const GATE_FAIL_NOTE = 'AFLDB-ISSUE-161-GATE-FORCE-FAIL';
 
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 
 function hasPsycopg(): boolean {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });

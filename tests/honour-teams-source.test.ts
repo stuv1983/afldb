@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { resolveTestPython } from './python-interpreter';
 
 /**
  * AFLDB-ISSUE-112 honour-teams slice (§15.4). DB-free parser/validation
@@ -13,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 const repositoryRoot = process.cwd();
 const checker = resolve(repositoryRoot, 'tools/migration/honour_teams.py');
 const canonicalCsv = resolve(repositoryRoot, 'data/awards/honour-teams.csv');
-const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+const python = resolveTestPython();
 const temporaryDirectory = mkdtempSync(join(tmpdir(), 'afldb-honour-teams-'));
 const canonicalLines = readFileSync(canonicalCsv, 'utf8').trimEnd().split(/\r?\n/);
 let variantNumber = 0;

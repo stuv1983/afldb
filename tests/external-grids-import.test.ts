@@ -30,6 +30,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterAll, describe, expect, it } from 'vitest';
+import { resolveTestPython } from './python-interpreter';
 
 const root = process.cwd();
 const read = (...parts: string[]) => readFileSync(join(root, ...parts), 'utf8').replace(/\r\n/g, '\n');
@@ -50,7 +51,7 @@ const statements = executable
   .map((s) => s.replace(/\s+/g, ' ').trim())
   .filter(Boolean);
 
-const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+const python = resolveTestPython();
 const pythonEnv = { ...process.env, PYTHONIOENCODING: 'utf-8' };
 
 /**

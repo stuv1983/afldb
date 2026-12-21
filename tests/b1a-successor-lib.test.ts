@@ -264,7 +264,9 @@ describe.runIf(blocksBash)('ISSUE-366 — the successor sitting blocks (stub pro
       expect(r.code).toBe(1);
     });
 
-    it('the historical scenarios: stale or interim text after, HTTP 500, baseline with the old text, new text at baseline, too few eligible players', () => {
+    // AFLDB-ISSUE-412: about 25 stub-program runs; Git Bash on Windows spawns each far more slowly (about 110 s in
+    // all, measured), so Windows gets a longer budget. Linux keeps the default; no assertion changes.
+    it('the historical scenarios: stale or interim text after, HTTP 500, baseline with the old text, new text at baseline, too few eligible players', { timeout: process.platform === 'win32' ? 300_000 : undefined }, () => {
       const stale = p10({ STUB_PAGE_BODY: `${dir}/page-old.html` });
       expect(stale.out).toContain('P10 CHECK players     FAIL samples=64 bad=64');
       expect(stale.code).toBe(1);
@@ -344,7 +346,9 @@ describe.runIf(blocksBash)('ISSUE-366 — the successor sitting blocks (stub pro
 
   describe('R1: the probe verdict is the block\'s exit status', () => {
     const r1 = (env: Record<string, string>, probe = true) => block('r1-state.sh', probe ? [STAMP, 'probe'] : [STAMP], env);
-    it('COMMITTED exits 0, NOT-COMMITTED exits 10, STOP exits 3', () => {
+    // AFLDB-ISSUE-412: r1-state.sh creates its record directory with `mkdir -p -m 700`, which Git Bash on NTFS
+    // refuses ("cannot change permissions"), so the block STOPs before the probe. Linux is the only platform it runs on.
+    it.skipIf(process.platform !== 'linux')('[requires Linux: POSIX directory modes] COMMITTED exits 0, NOT-COMMITTED exits 10, STOP exits 3', () => {
       const c = r1({ STUB_RECOVER_OUT: 'R1 DECISION COMMITTED: x\\n', STUB_RECOVER_RC: '0' });
       expect(c.out).toContain('R1 RESULT COMMITTED'); expect(c.code).toBe(0);
       expect(c.calls).toMatch(new RegExp(`--recover-attempt ${STAMP}-commit-1 --record-dir ${home}/b1a-r6r-${STAMP} --baseline ${home}/backups/afldb-b1a-${STAMP}/baseline-v2.txt --baseline-sha256 missing`));

@@ -18,6 +18,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { sql } from '@/db/client';
 import { getPlayerAfterSirenEvents } from '@/db/queries/after-siren';
+import { resolveTestPython } from '../python-interpreter';
 
 afterAll(async () => {
   await sql.end();
@@ -98,11 +99,7 @@ const ARTEFACT = join(root, 'data', 'records', 'after-siren-events.csv');
 const MARKER = 'afldb-issue-167-stage4-siren';
 const FIXTURE_EMAIL = 'afldb-issue-167-siren@example.test';
 
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 
 function hasPsycopg(): boolean {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });

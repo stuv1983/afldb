@@ -30,7 +30,7 @@
  * already records.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import postgres from 'postgres';
@@ -42,6 +42,7 @@ import {
   specialRecordEntityKey,
 } from '../src/lib/special-records/identity';
 import { replaySpecialRecordOverrides } from '../tools/records/special-records-replay';
+import { resolveTestPython } from './python-interpreter';
 
 const root = process.cwd();
 
@@ -110,11 +111,7 @@ function targetIsSafe(): boolean {
   }
 }
 
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 
 function hasPsycopg(): boolean {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });

@@ -1,0 +1,81 @@
+totals tests 18114 passed 16515 failed 489 pending 1087 files 322
+tests/draftguru-acquisition.test.ts	3/167	AssertionError: Required frozen sample is missing: /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/data/sources/draftguru/person-html-20260826/sample.json: expected false
+tests/fitzroy-core-import.test.ts	4/117	Error: ENOENT: no such file or directory, open '/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/data/sources/afltables/fitzroy_core/full-history-20260902/player_stats_190
+tests/special-records-replay-parity.test.ts	9/19	PostgresError: insert or update on table "player_achievements" violates foreign key constraint "player_achievements_season_fkey" at ErrorResponse (file:///mnt/ssd/afldb-i
+tests/integration/admin-awards.test.ts	0/43	Cannot read properties of undefined (reading 'id')
+tests/integration/admin-brownlow.test.ts	0/47	Both sources 'manual_admin_edit' and 'afltables' must exist in this database; the Brownlow writer refuses without the manual one.
+tests/integration/admin-club-leadership.test.ts	0/42	need eligible clubs for the first leadership season: expected 0 to be greater than 1
+tests/integration/admin-coaches.test.ts	0/18	null value in column "source_id" of relation "coaches" violates not-null constraint
+tests/integration/admin-draft.test.ts	0/55	need an empty draft year with active club identities: expected 0 to be greater than 0
+tests/integration/admin-fixtures.test.ts	0/46	actual value must be number or bigint, received "object"
+tests/integration/admin-season-lists.test.ts	0/42	need eligible clubs for the first list season: expected 0 to be greater than 1
+tests/integration/admin-special-records.test.ts	0/43	insert or update on table "player_achievements" violates foreign key constraint "player_achievements_season_fkey"
+tests/integration/afl-api-lineup-store.test.ts	10/11	AssertionError: expected undefined to be defined at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/afl-api-lineup-store.test.ts:303:20 at processTicksA
+tests/integration/afl-api-ownership-census.test.ts	3/11	AssertionError: expected +0 to be 3 // Object.is equality at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/afl-api-ownership-census.test.ts:117:76 at 
+tests/integration/after-siren.test.ts	9/11	AssertionError: the after-siren stage has not loaded this database: expected null not to be null at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/afte
+tests/integration/awards-reload-links.test.ts	5/109	AssertionError: status: 1 stdout: groups : under_22 target : afldb_import@127.0.0.1:55671/afldb_v2_i388p6_test stderr: Traceback (most recent call last): File "/mnt/ssd/a
+tests/integration/brownlow-pending-coverage.test.ts	0/8	the ISSUE-155 fixture needs four club identities
+tests/integration/brownlow-pending-projection.test.ts	0/17	
+tests/integration/brownlow-season-attachment.test.ts	0/5	Cannot read properties of undefined (reading 'id')
+tests/integration/club-coach-records.test.ts	6/9	AssertionError: club richmond is missing from afldb_test: expected undefined to be defined at clubIdBySlug (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integrat
+tests/integration/club-comparison-route.test.ts	20/31	AssertionError: expected 0 to be greater than 0 at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/club-comparison-route.test.ts:113:48 at processTicksA
+tests/integration/club-comparison-view.test.ts	4/6	AssertionError: missing section: Head-to-head: expected '<div class="page-header"><p class="ey…' to contain 'Head-to-head' at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/
+tests/integration/club-comparison.test.ts	1/70	AssertionError: expected null not to be null at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/club-comparison.test.ts:2745:21 at processTicksAndReject
+tests/integration/club-crowd-records.test.ts	3/5	AssertionError: club richmond is missing from afldb_test: expected undefined to be defined at clubIdBySlug (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integrat
+tests/integration/club-honours.test.ts	6/11	AssertionError: club richmond is missing from afldb_test: expected undefined to be defined at clubIdBySlug (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integrat
+tests/integration/club-match-records.test.ts	3/5	AssertionError: club richmond is missing from afldb_test: expected undefined to be defined at clubIdBySlug (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integrat
+tests/integration/club-players.test.ts	3/5	AssertionError: club richmond is missing from afldb_test: expected undefined to be defined at clubIdBySlug (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integrat
+tests/integration/club-premiership-players.test.ts	5/6	AssertionError: club richmond is missing from afldb_test: expected undefined to be defined at clubIdBySlug (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integrat
+tests/integration/club-premierships.test.ts	6/9	AssertionError: club richmond is missing from afldb_test: expected undefined to be defined at clubIdBySlug (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integrat
+tests/integration/coach-comparison-route.test.ts	22/32	AssertionError: expected 0 to be greater than 300 at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/coach-comparison-route.test.ts:94:42 at processTick
+tests/integration/coach-head-to-head.test.ts	9/15	AssertionError: afldb_test needs at least one direct coach-v-coach matchup: expected undefined to be defined at mostFrequentMatchup (/mnt/ssd/afldb-i388-p6-tests-20261217
+tests/integration/data-editor.test.ts	50/64	Error: ISSUE-257 fixture needs two club identities at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/data-editor.test.ts:128:33 at processTicksAndRejec
+tests/integration/database.test.ts	25/76	AssertionError: expected +0 to be null // Object.is equality at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/database.test.ts:290:19 at processTicksA
+tests/integration/datasets.test.ts	5/16	AssertionError: expected 'error' to be 'warning' // Object.is equality at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/datasets.test.ts:115:28 at pro
+tests/integration/db-health.test.ts	1/5	AssertionError: expected 0 to be greater than 0 at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/db-health.test.ts:44:26 at processTicksAndRejections 
+tests/integration/derived-rebuild-parity.test.ts	1/1	TypeError: Cannot read properties of undefined (reading 'id') at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/derived-rebuild-parity.test.ts:109:22 a
+tests/integration/dob-enrichment-issues.test.ts	0/28	
+tests/integration/draft-linkage.test.ts	8/11	AssertionError: expected +0 to be 5057 // Object.is equality at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/draft-linkage.test.ts:75:47 at processTi
+tests/integration/draftguru-import.test.ts	0/30	
+tests/integration/grid-solver.test.ts	20/228	AssertionError: expected 0 to be greater than 0 at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/grid-solver.test.ts:78:24 at processTicksAndRejection
+tests/integration/gridley-corpus.test.ts	5/1213	AssertionError: expected [ …(515) ] to deeply equal [] at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/gridley-corpus.test.ts:481:27 at file:///mnt/s
+tests/integration/home-records.test.ts	7/7	AssertionError: expected undefined to match object { displayName: 'Tony Lockett', …(1) } at Proxy.<anonymous> (file:///mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/node
+tests/integration/match-admin-delete.test.ts	0/7	Cannot read properties of undefined (reading 'id')
+tests/integration/match-results-promotion.test.ts	0/46	fixture needs two existing club identities
+tests/integration/nl-answer-boundary.test.ts	2/4	AssertionError: expected undefined to be defined at playerOpponentFixture (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/nl-answer-boundary.test.ts:87
+tests/integration/nl-answers-after-siren.test.ts	14/20	AssertionError: expected 0 to be less than 0 at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/nl-answers-after-siren.test.ts:138:19 at processTicksAnd
+tests/integration/nl-answers-coaching.test.ts	21/23	Error: no club organization named Richmond at clubRef (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/nl-answers-coaching.test.ts:74:19) at processTick
+tests/integration/nl-answers-cross-domain.test.ts	0/22	fixture identity Tom Hafey (players/T/Tom_Hafey.html) must resolve to exactly one player; found 0
+tests/integration/nl-answers-first-kick-goal.test.ts	15/20	AssertionError: expected +0 to be 334 // Object.is equality at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/nl-answers-first-kick-goal.test.ts:132:31
+tests/integration/nl-answers-game-season.test.ts	24/24	AssertionError: expected null not to be null at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/nl-answers-game-season.test.ts:80:22 at processTicksAndR
+tests/integration/nl-answers-relationships.test.ts	0/49	fixture identity players/S/Shane_Harvey.html must resolve to exactly one player; found 0
+tests/integration/nl-answers-team-club.test.ts	29/36	AssertionError: expected null not to be null at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/nl-answers-team-club.test.ts:81:22 at processTicksAndRej
+tests/integration/nl-answers.test.ts	12/33	AssertionError: expected 0 to be greater than 0 at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/nl-answers.test.ts:61:19 at processTicksAndRejections
+tests/integration/nl-semantic-mapping.test.ts	0/44	afldb_test needs one baseline season for ISSUE-094 fixtures
+tests/integration/nl-vocab.test.ts	3/5	AssertionError: These nicknames merged into no venue. The canonical value must be a string the venues table actually holds (canonical_name, legacy_name or a venue_aliases
+tests/integration/player-compare.test.ts	3/3	AssertionError: expected undefined to be defined at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/player-compare.test.ts:33:20 at processTicksAndRejec
+tests/integration/player-family-and-coaching.test.ts	26/29	AssertionError: players/G/Gary_Ablett0.html: expected undefined to be defined at profilePlayerId (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/player
+tests/integration/player-honours.test.ts	3/3	AssertionError: the named-medals award family has not loaded this database: expected undefined to be defined at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/inte
+tests/integration/player-link-concurrency.test.ts	1/8	Error: sources 'afl_api' (migration 077) and 'afltables' must both exist on afldb_test. at loadS6Refs (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/a
+tests/integration/player-matching.test.ts	4/27	TypeError: Cannot read properties of undefined (reading 'searchName') at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/player-matching.test.ts:363:28 
+tests/integration/query-builder.test.ts	16/27	AssertionError: expected +0 to be 110 // Object.is equality at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/query-builder.test.ts:36:26 at processTic
+tests/integration/release-gates.test.ts	45/75	AssertionError: expected null to be 79113 // Object.is equality at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/release-gates.test.ts:107:19 at proce
+tests/integration/sealed-editor-guard.test.ts	0/21	two eligible club identities for 1990: expected +0 to be 2 // Object.is equality
+tests/integration/settle-afl-api-brownlow-backtest.test.ts	0/6	Hawthorn and Brisbane Lions must both exist on afldb_test.
+tests/integration/settle-afl-api-brownlow-reschedule.test.ts	0/3	Hawthorn and Brisbane Lions must both exist on afldb_test.
+tests/integration/settle-afl-api-brownlow.test.ts	0/21	source 'afltables' must exist on afldb_test.
+tests/integration/settle-afl-api-fixtures.test.ts	0/16	source 'afltables' must exist on afldb_test.
+tests/integration/settle-afl-api-issue276.test.ts	0/8	sources 'afl_api' and 'afltables' must both exist on afldb_test.
+tests/integration/settle-afl-api-state-b.test.ts	0/1	sources 'afl_api' and 'afltables' must both exist on afldb_test.
+tests/integration/settle-afl-api.test.ts	0/74	sources 'afl_api' (migration 077) and 'afltables' must both exist on afldb_test.
+tests/integration/settle-afltables.test.ts	0/85	
+tests/integration/special-records-lifecycle.test.ts	0/16	insert or update on table "player_achievements" violates foreign key constraint "player_achievements_season_fkey"
+tests/integration/special-records-public-suppression.test.ts	0/23	insert or update on table "player_achievements" violates foreign key constraint "player_achievements_season_fkey"
+tests/integration/submission-promotion.test.ts	4/21	AssertionError: expected [] to have a length of 1 but got +0 at Proxy.<anonymous> (file:///mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/node_modules/@vitest/expect/dist
+tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts	0/3	Dedicated 2025 twelve-ruling clone required
+tests/integration/v2-brownlow-eligibility.test.ts	1/47	AssertionError: historical Brownlow definition is required: expected undefined to be defined at /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/v2-brown
+tests/integration/v2-brownlow-production-correction.test.ts	0/8	Dedicated Brownlow package clone required
+tests/integration/v2-coleman-publication.test.ts	4/28	AssertionError: Traceback (most recent call last): File "<string>", line 5, in <module> File "/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tools/migration/import_award
+tests/integration/v2-fixture-writer.test.ts	1/29	PostgresError: insert or update on table "matches" violates foreign key constraint "matches_season_fkey" at ErrorResponse (file:///mnt/ssd/afldb-i388-p6-tests-20261217T07
+tests/integration/venue-records.test.ts	8/15	TypeError: Cannot read properties of undefined (reading 'venueId') at busiestVenueId (/mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/src/tests/integration/venue-records.test
+failed files 79 of which file-level (0 tests) 31

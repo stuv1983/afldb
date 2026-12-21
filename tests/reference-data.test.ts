@@ -10,7 +10,7 @@
  * here is --print-plan only, which validates and counts without connecting.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { rebuildCensusScope } from '../src/lib/rollover/afl-api-ownership-census';
 import { BROWNLOW_DECLARED_NO_MEDAL_SEASONS } from '../src/db/queries/player-derived';
@@ -651,17 +651,17 @@ describe('load_reference_data.py', () => {
 
   // .venv layout differs by platform: POSIX venvs put the interpreter under
   // bin/, Windows venvs under Scripts/ with a .exe suffix.
-  const venvPython = process.platform === 'win32'
-    ? join(root, '.venv', 'Scripts', 'python.exe')
-    : join(root, '.venv', 'bin', 'python');
-  const python = process.env.AFLDB_PYTHON
-    ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+  const python = resolveTestPython(root);
   // common.py imports psycopg at module level, so --print-plan needs it even
   // though it never connects.
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
   const canRun = !probe.error && probe.status === 0;
 
-  it.skipIf(!canRun)('--print-plan validates the datasets and is deterministic', () => {
+  it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+    expect(canRun, `${python} cannot import psycopg; see docs/testing.md section 2`).toBe(true);
+  });
+
+  it('--print-plan validates the datasets and is deterministic', () => {
     const run = () => spawnSync(
       python, ['tools/migration/load_reference_data.py', '--print-plan'],
       { cwd: root, encoding: 'utf8' },
@@ -684,7 +684,7 @@ describe('load_reference_data.py', () => {
    * that it ever fired. This drives the real guard_cascade() and reload_truncate()
    * against a fake connection and asserts what they actually do. No database.
    */
-  it.skipIf(!canRun)('cascade guard behaves correctly (tests/python/reference_cascade_contract.py)',
+  it('cascade guard behaves correctly (tests/python/reference_cascade_contract.py)',
     () => {
       const run = spawnSync(python, ['tests/python/reference_cascade_contract.py'],
         { cwd: root, encoding: 'utf8' });

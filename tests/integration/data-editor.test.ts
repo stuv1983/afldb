@@ -1,6 +1,6 @@
 import './guard';
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import postgres from 'postgres';
@@ -23,6 +23,7 @@ import { DERIVED_RECOMPUTE_DEADLOCK_BACKOFF_MS, runDerivedRecomputeWithDeadlockR
 import { BROWNLOW_MATCH_SHEET_REFUSAL } from '@/lib/match-sheet';
 import { createImportRoleParityHarness } from './import-role-parity';
 import { seedWildcardFinalSeason, type WildcardFixture } from './wildcard-final-fixture';
+import { resolveTestPython } from '../python-interpreter';
 
 // Ensure saveMatchSheet uses the test database.
 process.env.AFLDB_IMPORT_DATABASE_URL = process.env.AFLDB_TEST_DATABASE_URL;
@@ -842,11 +843,7 @@ describe('AFLDB-ISSUE-277 (D-277-1): an edit to a player with no AFL Tables iden
   const PREFIX = 'Issue277';
   const NOTE = 'issue-277 creation record sync';
   const root = process.cwd();
-  const venvPython = process.platform === 'win32'
-    ? join(root, '.venv', 'Scripts', 'python.exe')
-    : join(root, '.venv', 'bin', 'python');
-  const python = process.env.AFLDB_PYTHON
-    ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+  const python = resolveTestPython(root);
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8', timeout: 30_000 });
   const canReplay = !probe.error && probe.status === 0;
   if (!canReplay) {
@@ -2386,11 +2383,7 @@ describe('Durable Match Sheet authority: rollback, replay and continuity (AFLDB-
   const TIMEOUT = 120_000;
 
   const root = process.cwd();
-  const venvPython = process.platform === 'win32'
-    ? join(root, '.venv', 'Scripts', 'python.exe')
-    : join(root, '.venv', 'bin', 'python');
-  const python = process.env.AFLDB_PYTHON
-    ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+  const python = resolveTestPython(root);
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
   const canReplay = !probe.error && probe.status === 0;
 
@@ -3462,11 +3455,7 @@ async function residue267(): Promise<typeof NO_RESIDUE_267> {
 describe('AFLDB-ISSUE-267/269: the matches override replay merges every active row and syncs the final period', () => {
   const TIMEOUT = 120_000;
   const root = process.cwd();
-  const venvPython = process.platform === 'win32'
-    ? join(root, '.venv', 'Scripts', 'python.exe')
-    : join(root, '.venv', 'bin', 'python');
-  const python = process.env.AFLDB_PYTHON
-    ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+  const python = resolveTestPython(root);
   // Every subprocess and database wait is bounded. The process limit sits inside the test
   // TIMEOUT so a hang is reported as a hang, not as a vitest timeout.
   const PROBE_TIMEOUT_MS = 30_000;
