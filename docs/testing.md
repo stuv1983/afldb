@@ -281,6 +281,12 @@ shared `afldb_test` in `.env` when running either.
 `fileParallelism` is off in `vitest.config.mts` (ISSUE-108): in shared mode every file writes the one database.
 Per-file mode gives each file its own copy, so it removes the cross-file leak class.
 
+**Shuffling.** To check isolation, shuffle FILE order only: `--sequence.shuffle.files --sequence.seed=<n>`. Vitest's full
+`--sequence.shuffle` also reorders tests inside each file, and many integration files are ordered scenarios (a
+`describe` whose later tests build on earlier ones): on 22 Dec 2026 a full shuffle of the whole list failed 101 such tests
+in 18 files that pass in order. Full shuffle is not a supported mode for the whole list; a block that must stay ordered
+under it declares `{ shuffle: false }` (as `settle-afltables` does).
+
 ## 6. Expected results
 
 Measured on streamanator (Node 22.23.2, Python 3.12.3 + psycopg, snapshots staged, the 2025 AFL API snapshot absent) for
@@ -322,8 +328,8 @@ Not authoritative. Known differences, all declared in the tests:
 - On Node 26 the 16 guard-spawning `db-test-rebuild` cases are `[requires Node 22: …]` and the inverse refusal test runs
   (section 1).
 - Measured 22 Dec 2026 (Node 26.13.1, an isolated venv with psycopg and tzdata, the snapshots copied by name): 220 files,
-  14,325 passed, 0 failed, 227 skipped. The 122 failures of PR #90's Windows run were 101 missing psycopg, 20 missing
-  snapshots, 1 Node 26 and 1 missing tzdata; none was a Linux-only test or a defect
+  14,325 passed, 0 failed, 227 skipped. The 122 failing tests of PR #90's Windows run (plus one file-level failure) were 101 missing
+  psycopg, 20 missing snapshots, 1 Node 26 and 1 missing tzdata; none was a Linux-only test or a defect
   (`issues/closed/AFLDB-ISSUE-412-evidence/final-r2/WINDOWS-122-BREAKDOWN.md`).
 
 ## 8. Cleanup

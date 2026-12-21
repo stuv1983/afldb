@@ -465,7 +465,7 @@ touched; the withheld 014218 snapshot was absent from every checkout (checked be
 | 2 Gridley | G-a/G-b: tier P documented and detected (`--expect-base tier-p`, READY/BLOCKED; INFO line under `seeded`). G-c: obsolete test assumption; N7 asserts equality with the accepted ISSUE-373 residual (supersedes decision 7's "N7 unchanged", dated addenda on 118 and 373). Per-file on a tier P copy: 0 failures. OD-5: declared prerequisite plus a dedicated `rb`-named copy step; allowlist, `_test` and per-file prefix policy unchanged. | [GRIDLEY-GC-S7.md](AFLDB-ISSUE-412-evidence/final-r2/GRIDLEY-GC-S7.md); `docs/testing.md` §4 |
 | 3 Phase B | 11/11 on a private Linux PG16 cluster (`tools/dev/run-issue265-phase-b.sh`, 338 s); runner proves its own cluster on three sessions before arming; cluster stopped, port free, workspace removed. Deviation (accepted, review F2-007): it loads the committed `sources` reference group the preflight needs. | [phase-b/](AFLDB-ISSUE-412-evidence/final-r2/phase-b/) |
 | 4 Legacy archive | A legacy-schema archive is rebuilt from the tracked Gridley corpus and reproduces the 1,123 boards, 6,738/788 and the date range (4 tests). The real archive is opt-in only, with no default path into another project (F2-001). Real archive data is not needed. | `tests/external-grids-import.test.ts` |
-| 5 Node / Windows | Node 22 is the only supported runtime. Node 26's CJS translator bypasses the guard's resolve hooks (a `.node` addon path was fail-open, S2-F1 HIGH); the guard now refuses non-22 majors (fix plan Candidate A; D1-N); requalification is AFLDB-ISSUE-414. The 122 Windows failures: 101 psycopg, 20 snapshots, 1 Node 26, 1 tzdata (0 Linux-only, 0 genuine). Final Windows run with prerequisites: 0 failed. | [plan/03](AFLDB-ISSUE-412-evidence/plan/03-reviewer-fixplan-node26-guard.md); [WINDOWS-122-BREAKDOWN.md](AFLDB-ISSUE-412-evidence/final-r2/WINDOWS-122-BREAKDOWN.md) |
+| 5 Node / Windows | Node 22 is the only supported runtime. Node 26's CJS translator bypasses the guard's resolve hooks (a `.node` addon path was fail-open, S2-F1 HIGH); the guard now refuses non-22 majors (fix plan Candidate A; D1-N); requalification is AFLDB-ISSUE-414. The 122 Windows failures (123 records: 122 test ids plus the file-level `coach-reconciliation` failure, counted in the psycopg 101): 101 psycopg, 20 snapshots, 1 Node 26, 1 tzdata (0 Linux-only, 0 genuine). Final Windows run with prerequisites: 0 failed. | [plan/03](AFLDB-ISSUE-412-evidence/plan/03-reviewer-fixplan-node26-guard.md); [WINDOWS-122-BREAKDOWN.md](AFLDB-ISSUE-412-evidence/final-r2/WINDOWS-122-BREAKDOWN.md) |
 | 6 Skips | Every skip reconciled: why, prerequisite, where it runs, legitimate or eliminable. | `docs/testing.md` §9 |
 | 8 Validation | Below. | `final-r2/` |
 
@@ -476,8 +476,9 @@ touched; the withheld 014218 snapshot was absent from every checkout (checked be
 | PR #90 DB-free | `d1a4eb7a` | 220 | 14,506 | 0 | 21 | 0 | 0 |
 | **DB-free** | `65037a99` | 220 | **14,528** | **0** | **24** | 2 | 0 |
 | PR #90 integration, per-file, seeded | `f1b2bd2e` | 104 | 3,772 | 4 | 90 | 11 | 0 |
-| Integration, per-file, seeded (run 1) | `6f6ec98c` | 104 | 3,783 | 3 | 91 | 11 | 0 |
-| **Integration, per-file, seeded, shuffled (run 2)** | `5a4405bb` | 104 | INTEG2 | | | 5 | 0 |
+| Integration, per-file, seeded (run 1, before S7/S9b) | `6f6ec98c` | 104 | 3,783 | 3 | 91 | 11 | 0 (3 file-level refusals, below) |
+| Integration, per-file, seeded, FULL shuffle (run 2, seed 412022) | `5a4405bb` | 104 | 3,706 | 104 | 91 | 5 | 0 |
+| **Integration, per-file, seeded, FILE shuffle (run 3, seed 412023)** | `65037a99` | 104 | INTEG3 | | | 5 | 0 |
 | **Integration, per-file, tier P copy** | `5a4405bb` | 104 | **3,810** | **0** | **91** | 5 | 0 |
 | OD-5 step (`rb` copy) / same file on a non-`rb` copy | `65037a99` | 1 | 74 / 73 | 0 | 0 / 1 | 0 | 0 |
 | Coleman (schema-only copy) | `65037a99` | 1 | 28 | 0 | 0 | 0 | 0 |
@@ -488,7 +489,10 @@ touched; the withheld 014218 snapshot was absent from every checkout (checked be
 | Windows DB-free (Node 26, venv, snapshots) | `1c7bc2c2` | 220 | 14,325 | 0 | 227 | 2 | 0 |
 
 - **Unexecuted** = tests in files that did not load: none. `v2-coleman-publication` refuses the seeded base in its
-  `beforeAll` (by design, D4); its 28 tests are counted skipped there and pass on schema-only.
+  `beforeAll` (by design, D4); its 28 tests are counted skipped there and pass on schema-only. In run 1 (before S9b)
+  the two Brownlow suites also refused in `beforeAll` ("Dedicated … clone required"), their 11 tests counted skipped;
+  from S9b they are declared skips with no refusal. The tier P run's shell rc line was lost because its runner script was
+  edited while it ran (bash reads scripts incrementally); its vitest JSON is complete and is the evidence.
 - **Differences from PR #90, all explained.** DB-free: +25 tests added in round 2 (external-grids 4, gridley-compat 8,
   workflow-preflight 9, db-test-rebuild 4); skips +3 (B1/B2 now blocked, one non-22 inverse test). Integration: +11 tests
   added by PR #90's own commits after `f1b2bd2e` (`git diff f1b2bd2e 7eb4be3d`: 11 `it(` lines, 0 removed); +24 at the
@@ -497,7 +501,13 @@ touched; the withheld 014218 snapshot was absent from every checkout (checked be
   to declared skips.
 - **Failures:** the only integration failures at the final head are G-a, G-b and N7 on a base without tier P, which is by
   design (they need the overlay; on a tier P copy all pass). DB-free and Windows: 0.
-- **Isolation and reproducibility:** run 1 and run 2 (shuffled, seed 412022) on independent copies give INTEG2CMP; per-file
+- **Isolation and reproducibility:** run 3 (files in shuffled order, seed 412023) against run 1 (default order) on
+  independent copies: INTEG3CMP. Run 2 used Vitest's FULL shuffle (`--sequence.shuffle`, which also reorders tests inside a
+  file): 101 failures beyond the three by-design Gridley ones, in 18 files whose `describe` blocks are ordered scenarios
+  (admin-fixtures 19, admin-brownlow 16, admin-season-lists 15, v2-brownlow-eligibility 9, admin-draft 8, …; full list in
+  `summary-integ2-seeded-fullshuffle-5a4405bb.txt`). That is intra-file test order, not cross-file isolation: every
+  failing test passed in run 1 and on the tier P copy, and none of those files changed in round 2. Full shuffle of the
+  whole list is therefore not a supported mode (documented in `docs/testing.md` §5); file shuffle is. per-file
   databases of fully skipped files are reaped at run end by the ledger (designed); 0 `afldb_v2_pf_*` remained after the
   last run. The base and overlay were only ever templates. The tier S rebuild passed the same 91 checks as PR #90.
 - **Preflight matrix** ([preflight/](AFLDB-ISSUE-412-evidence/final-r2/preflight/)): READY on the complete environment
