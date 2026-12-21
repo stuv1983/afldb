@@ -17,7 +17,7 @@ commit.
 
 ### Test infrastructure: one Python resolution, absent prerequisites fail instead of skip, a test preflight, and a seeded-base recipe (ISSUE-412) (21 December 2026; tests, tooling and docs only; no application behaviour changed; nothing deployed)
 
-- **Python:** every Python-backed test resolves its interpreter through `tests/python-interpreter.ts`. The order is `AFLDB_PYTHON`, then `PYTHON`, then the in-tree `.venv`, then the system interpreter. `AFLDB_TEST_PYTHON` is retired. The `.venv` is built from the existing hashed `tools/rebuild/python-runtime.requirements.txt` (`docs/testing.md` section 2). A missing interpreter or psycopg now fails with a message naming the remedy, instead of skipping.
+- **Python:** every Python-backed test resolves its interpreter through `tests/python-interpreter.ts`. The order is `AFLDB_PYTHON`, then `PYTHON`, then the in-tree `.venv`, then the system interpreter. `AFLDB_TEST_PYTHON` is retired. The `.venv` is built from the existing hashed `tools/rebuild/python-runtime.requirements.txt` (`docs/testing.md` section 2). A missing interpreter or psycopg now fails with a message naming the remedy, instead of skipping. Each Python-backed file, ten integration files included, has one named prerequisite test.
 - **Source snapshots:** the suites that need the accepted real snapshots (fitzRoy, DraftGuru, AFL Tables coaches, the AFL API 2025 fixtures for Brownlow stage B0) now fail when a snapshot is absent, through `tests/source-snapshots.ts`, naming the path and the staging section. Their skips, their early returns and one vacuous pass are gone. `tools/dev/test-preflight-core.ts` lists the six required snapshots. The legacy Gridley archive test, whose input is outside the repository, names `AFLDB_LEGACY_SQLITE` in its skipped title.
 - **Isolation:**
   - `settle-afl-api` now always removes its two fixture clubs, even when its `beforeAll` refuses. Before, they leaked into a shared database and changed later files' results. That leak caused the 68-test difference in the ISSUE-388 P6 worker's runs.
@@ -29,7 +29,7 @@ commit.
   - The P10 historical-scenarios test gets a 300 s budget on win32 only.
   - No production code changed.
 - **New commands:**
-  - `npm run test:preflight` (`preflight --mode test [--expect-base seeded|schema-only|any]`), which prints READY or BLOCKED.
+  - `npm run test:preflight` (`preflight --mode test [--expect-base seeded|schema-only|any]`), which prints READY or BLOCKED. A database that is neither all-empty nor fully seeded counts as partial and is refused.
   - `npm run test:unit` and `npm run test:integration`.
   - `npm test` is unchanged.
 - **Docs:**

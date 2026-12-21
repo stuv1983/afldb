@@ -22,3 +22,5 @@ a3-bare-novenv-nosrc-final rc=1
 final3-nodb rc=0
 a4-bare-novenv-nosrc-final rc=1
 final4-nodb rc=0
+final-bpop rc=0 elapsed_s=4
+final5-review-pf rc=0 elapsed_s=1597

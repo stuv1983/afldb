@@ -379,3 +379,68 @@ provided, or one of the test defects fixed in sections 4 to 8.
 - LOW: Node 26 only, `db-test-rebuild` "runner-style CommonJS" (`Cannot find module 'bound'`).
 - LOW: shared-mode content drift (above).
 - LOW: `import_batches` residue.
+
+## 11. Closure and independent review (S13)
+
+The returns are kept verbatim in [returns/](AFLDB-ISSUE-412-evidence/returns/).
+
+**`afldb-closure`, at `5703e50d`: PASS. No CRIT or HIGH.**
+- **Re-derived:**
+  - The edit list: 65 files, exactly the intended ones, and nothing under `src/`, `packages/`, `deploy/` or the migrations.
+  - No weakened assertion and no undeclared skip.
+  - `tsc` and `lint:gate` (338/43).
+  - The focused Windows run: only the 3 expected failures, and no unhandled error.
+  - The records against the `final/` summaries.
+  - A secret scan of the 6,090 added lines.
+- **MED F-001, applied:** the records said "fix merged" before the merge. They now name the PR.
+- **LOW F-002, applied:** the no-venv "after" row now counts skips like cell (a).
+- **LOW F-003, applied:** the Windows summary is now in `final/`.
+- **LOW F-004:** the same finding as review F-102, applied.
+- **INFO F-005:** the six integration files edited during the check were this orchestrator's F-102 edits. They are disclosed and committed.
+
+**`afldb-reviewer`, independent review of the test infrastructure and DB safety controls: PASS-WITH-MED. No CRIT or HIGH.**
+- **Confirmed:**
+  - The preflight refuses before connecting and reads in a read-only session.
+  - No DSN is printed.
+  - `--mode test` cannot inherit deploy defaults.
+  - The `settle-afl-api` deletes reach only its own namespaced fixtures.
+  - `{ shuffle: false }` is the right Vitest mechanism.
+  - No coverage was weakened.
+  - Keeping ISSUE-412 open is correct under §5.
+- **All six MED findings were applied:**
+  - **F-101:** `classifySeedTier` now calls a database schema-only only when every count is zero. Anything else is partial, so a schema-only base holding the leaked ISSUE-228 clubs is no longer READY. Two cases were added to `tests/workflow-preflight.test.ts` (71/71).
+  - **F-102:** ten integration files gate Python blocks on psycopg: `admin-awards`, `admin-brownlow`, `admin-club-leadership`, `admin-draft`, `admin-fixtures`, `after-siren`, `awards-reload-links`, `data-editor`, `dob-enrichment-issues` and `draftguru-import`. Each now has one named prerequisite test, so its absence fails instead of only skipping. `draftguru-import` also requires its Stage A snapshot. On Linux the ten files gave 485 passed, 0 failed, 1 skipped (the data-dependent D-257-9 case, as before), per-file on a seeded copy at `097d4df0` ([summary](AFLDB-ISSUE-412-evidence/final/summary-final5-review-pf.txt)).
+  - **F-103:** the Brownlow blocker was restated: the inputs are present and hash-verified, and their provenance and the owner gate are given (section 10).
+  - **F-104:** `brownlow-pending-populated` ran 4/4 on a fresh copy of the seeded base. The copy's fingerprint afterwards equals the base. It is no longer listed as blocked.
+  - **F-105:** `docs/testing.md` now says that `test:unit` and `test:integration` honour `.env`.
+  - **F-106:** the ANALYZE step is now an exact command that reads the DSN from the environment inside `isolated-pg run`.
+- **LOW, left as recorded (no work):**
+  - F-107: an error from the `finally` deletes could mask the original teardown error.
+  - F-108: preflight edge cases (no host or port refusal, an unreachable dev/prod check, an uncaught `decodeURIComponent`, no warning on an `rb` name).
+  - F-110: `smallVenueId` reuses the "no matches with a venue" message.
+  - `docs/v2/local-release-review.md:284` is a dated historical record and is left unchanged.
+  - The cleanup commands in `docs/testing.md` now use `${W:?}` (F-109).
+
+**Linux preflight with the new rule:** on the seeded copy with `--expect-base seeded`, READY; on a schema-only copy with `--expect-base schema-only`, READY; the same schema-only copy with `--expect-base seeded`, BLOCKED ([logs](AFLDB-ISSUE-412-evidence/final/preflight2-seeded.log)).
+
+## 12. Cleanup (S12)
+
+- **The original worker (`ab7f5459`):**
+  - Its host workspace and its Windows clone were already absent when this run began. The stale activity indicator
+    reflected no real process.
+  - Its 14 scratchpad originals, their directory and the three `D:\tmp\afldb-i388-p6-winrun-*` files were deleted
+    only after each was byte-compared with the recovered copies in `D:\tmp\test-infra-20261221\worker-logs\`.
+- **The streamanator workspace:**
+  - No vitest process remained.
+  - `isolated-pg stop` stopped the cluster, and port 55712 was free afterwards.
+  - These were deleted by literal path: `/mnt/ssd/afldb-i412-tests-20261221T0647Z`, its `-pg` cluster (every `afldb_v2_*` database in it) and the four `/home/arm/i412-*` files.
+  - Reclaimed: 13,427,728,384 bytes on `/mnt/ssd` (about 12.5 GiB), plus about 279 MiB in `/home/arm`.
+  - The ISSUE-350 workspace, RB-1, the rem3, backlog and close-20261108 sources, the DEV checkout and the retained
+    Brownlow artefacts were not touched. The sources were only read.
+- **The workstation:**
+  - Deleted: the two git bundles (about 279 MiB) and two temporary backups of `node_modules` files, which had been
+    used for a diagnostic probe, compared byte for byte and restored.
+  - Retained for the owner: `D:\tmp\test-infra-20261221\` (26 MiB: owner request, worker report, transcript and raw
+    logs, returns, Windows run logs).
+  - The worktree `D:\dev\afldb-issue-412` stays until the PR is merged and the owner disposes of it.
+- No background process, agent or database is left running.
