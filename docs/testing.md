@@ -416,6 +416,17 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 1 | `special-records-lifecycle` | the complement case, valid only without the restricted importer | no; legitimate by construction |
 | 1 | `data-editor` (5) D-257-9 | runtime skip with a logged reason: no collision-free continuity rule in the seeded base | no; needs such a fixture (LOW) |
 
+**The 7 `release-gates` skips (reviewed 22 Dec 2026, AFLDB-ISSUE-108 addendum).** All seven are unconditional `it.skip`
+(lines 714, 757, 787, 997, 1009, 1360, 1375 of `tests/integration/release-gates.test.ts`): no environment makes them run,
+and isolation would not help. Each pins a value that canonical data can no longer reach, measured on a disposable copy of
+the seeded, bridged base (read-only transaction): DraftGuru linked 3,564 (pinned 3,459) and never-played 1,493 / backlog 0
+(pinned 1,498 / 100), the pins are legacy figures although Stage B3 is now in the seeded base; open
+`unlinked_player_with_games` 0 (pinned 100; no writer exists, a product gap owned by ISSUE-090 §27.5); `dob_disputed` 0
+and open `dob_conflict` 0 (pinned 2 / 2; canonical rebuild never sets them, the mechanism is covered by
+`dob-enrichment-issues`); 2026 `complete` (pinned in progress) and `staging.team_seasons` 0 rows (pinned 1; the only writer
+is the retired legacy importer). Re-arming #1 and #2 with values derived from the bridged base is a release-gate change for
+the owner; it is not done here, and no release coverage is removed.
+
 So with every dedicated step run and the re-pinned source root set, the only tests that never execute on Linux are the 7
 `release-gates` cases (ISSUE-108), the complement case, the D-257-9 runtime skip, the two opt-in oracles and the
 real-archive variant. On Windows, more are declared (section 7).
