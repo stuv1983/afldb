@@ -1,6 +1,6 @@
 # Windows 122 DB-free failures: categorised breakdown (ISSUE-412 r2 S3)
 
-Source: `D:\tmp\test-infra-20261221\win-final2-nodb.json` (round 1, Windows Node 26, no psycopg, no snapshots, d1a4eb7a): 14,157 passed / 122 failed / 209 skipped, plus 1 file-level failure (`tests/coach-reconciliation.test.ts`, 0 tests collected: its ~39 tests are unexecuted and in no total). 123 failure records in all (122 test ids + 1 file-level). Every record classified once, from the failure message text.
+Source: `D:\tmp\test-infra-20261221\win-final2-nodb.json` (preserved 22 Dec 2026 as `windows-source/win-final2-nodb.json.gz`, with the classifier inputs `failures.json` and `rows.json`; `windows-source/SHA256SUMS` hashes the uncompressed files) (round 1, Windows Node 26, no psycopg, no snapshots, d1a4eb7a): 14,157 passed / 122 failed / 209 skipped, plus 1 file-level failure (`tests/coach-reconciliation.test.ts`, 0 tests collected: its ~39 tests are unexecuted and in no total). 123 failure records in all (122 test ids + 1 file-level). Every record classified once, from the failure message text.
 
 ## Totals by category
 
