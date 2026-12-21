@@ -14,7 +14,9 @@ export type PreflightMode =
   | 'read-only'
   | 'rebuild'
   | 'promotion'
-  | 'deploy';
+  | 'deploy'
+  /** AFLDB-ISSUE-412: test-environment readiness (tools/dev/test-preflight-core.ts); no Git or lint checks. */
+  | 'test';
 export type PreflightEnvironment = 'dev' | 'prod';
 /**
  * AFLDB-ISSUE-243. A promotion reads a rebuilt *_test SOURCE and replaces a live TARGET, and the
@@ -32,6 +34,8 @@ export type PreflightOptions = {
   expectDatabase?: string;
   expectRole?: string;
   sshHost?: string;
+  /** --mode test only: the integration base tier the run needs (seeded | schema-only | any). */
+  expectBase?: 'seeded' | 'schema-only' | 'any';
   help: boolean;
 };
 
@@ -48,7 +52,7 @@ export function parsePreflightArgs(argv: readonly string[]): PreflightOptions {
     switch (arg) {
       case '--mode': {
         const value = need(argv, i, arg);
-        if (!['implementation', 'merge', 'read-only', 'rebuild', 'promotion', 'deploy'].includes(value)) {
+        if (!['implementation', 'merge', 'read-only', 'rebuild', 'promotion', 'deploy', 'test'].includes(value)) {
           throw new Error(`Unknown preflight mode '${value}'.`);
         }
         options.mode = value as PreflightMode;
@@ -74,6 +78,13 @@ export function parsePreflightArgs(argv: readonly string[]): PreflightOptions {
       case '--expect-database': options.expectDatabase = need(argv, i, arg); i += 1; break;
       case '--expect-role': options.expectRole = need(argv, i, arg); i += 1; break;
       case '--ssh-host': options.sshHost = need(argv, i, arg); i += 1; break;
+      case '--expect-base': {
+        const value = need(argv, i, arg);
+        if (!['seeded', 'schema-only', 'any'].includes(value)) throw new Error(`Unknown --expect-base '${value}'.`);
+        options.expectBase = value as PreflightOptions['expectBase'];
+        i += 1;
+        break;
+      }
       case '--help': case '-h': options.help = true; break;
       default: throw new Error(`Unknown argument: ${arg}`);
     }
@@ -87,6 +98,10 @@ export function parsePreflightArgs(argv: readonly string[]): PreflightOptions {
   }
   if (options.expectRole && !/^[a-z_][a-z0-9_-]*$/i.test(options.expectRole)) {
     throw new Error('--expect-role is not a plausible PostgreSQL role name.');
+  }
+  if (options.expectBase && options.mode !== 'test') throw new Error('--expect-base is only valid with --mode test.');
+  if (options.mode === 'test' && (options.dsnEnv || options.expectDatabase || options.expectRole || options.sshHost)) {
+    throw new Error('--mode test reads AFLDB_TEST_DATABASE_URL itself; --dsn-env/--expect-database/--expect-role/--ssh-host are refused.');
   }
   const sideProblem = promotionSideProblem(options);
   if (sideProblem) throw new Error(sideProblem);
@@ -127,6 +142,8 @@ function promotionSideProblem(options: PreflightOptions): string | undefined {
 }
 
 export function defaultsFor(options: PreflightOptions): PreflightOptions {
+  // AFLDB-ISSUE-412: --mode test never falls through to the deploy defaults (the owner DSN / afldb_dev).
+  if (options.mode === 'test') return { ...options, expectBase: options.expectBase ?? 'any' };
   if (['implementation', 'merge', 'read-only'].includes(options.mode)) return options;
   const prod = options.environment === 'prod';
   if (options.mode === 'promotion' && options.promotionSide === 'target') {
@@ -170,7 +187,7 @@ export function databaseTargetProblems(
     if (actual.endsWith('_test')) {
       problems.push(`promotion target must not be a *_test database, got '${actual}'`);
     }
-  } else if ((mode === 'rebuild' || mode === 'promotion') && !actual.endsWith('_test')) {
+  } else if ((mode === 'rebuild' || mode === 'promotion' || mode === 'test') && !actual.endsWith('_test')) {
     // Promotion without a stated side is judged as the stricter source.
     problems.push(`mode '${mode}' requires a *_test source database, got '${actual}'`);
   }

@@ -1,0 +1,4 @@
+files 1 | tests passed 7 failed 0 skipped 0 todo 0 | file-level failures 0 (integration 0) | numTotalTests 7 success true
+failed tests by file: {}
+skipped by file: {}
+integration file-level reasons: {}

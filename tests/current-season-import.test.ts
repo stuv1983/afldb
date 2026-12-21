@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 
@@ -4484,11 +4484,7 @@ describe('ISSUE-257 Slice 5 — replay/settle parity corpus (TypeScript vs the r
   };
 
   const root = process.cwd();
-  const venvPython = process.platform === 'win32'
-    ? join(root, '.venv', 'Scripts', 'python.exe')
-    : join(root, '.venv', 'bin', 'python');
-  const python = process.env.AFLDB_PYTHON
-    ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+  const python = resolveTestPython(root);
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
   const hasPython = !probe.error && probe.status === 0;
 
@@ -4535,7 +4531,11 @@ describe('ISSUE-257 Slice 5 — replay/settle parity corpus (TypeScript vs the r
     }
   });
 
-  it.skipIf(!hasPython)('the real Python replay decision agrees with the corpus, and with TypeScript', () => {
+  it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+    expect(hasPython, `${python} cannot import psycopg; see docs/testing.md section 2`).toBe(true);
+  });
+
+  it('the real Python replay decision agrees with the corpus, and with TypeScript', () => {
     const results = runPython(corpus);
     corpus.forEach((c, i) => {
       const py = results[i].length === 0 ? 'resolve' : 'refuse';
@@ -4544,7 +4544,7 @@ describe('ISSUE-257 Slice 5 — replay/settle parity corpus (TypeScript vs the r
     });
   });
 
-  it.skipIf(!hasPython)('Python names EVERY offending key in one pass', () => {
+  it('Python names EVERY offending key in one pass', () => {
     const two = runPython([{
       name: 'two offenders',
       records: [sheet({ bogus: 1 }), sheet({ goals: 1 }, 'afltables:players/Q/Quin.html')],
@@ -5900,6 +5900,7 @@ import {
   splitRejectionReason,
   type SettleExceptionReport,
 } from '@/lib/acquisition/settle-report';
+import { resolveTestPython } from './python-interpreter';
 
 /**
  * The S6 facts that need no database: the CLI's flag contract, the pure

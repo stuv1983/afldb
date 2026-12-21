@@ -62,6 +62,12 @@ npx tsx tools/v2/isolated-pg.ts run afldb_v2_hist_test -- node node_modules/tsx/
 
 ## 3. Recorded result (2026-10-19)
 
+> **Current (AFLDB-ISSUE-412, 21 Dec 2026):** this section and section 5 are the historical 2026-10-19/20 record. The current
+> rebuild loads the accepted baseline `c2-2026-final-core-v1`, runs migrations to 119 and ends
+> `FINAL VALIDATION PASSED: 91 checks` (reproduced at `faef8899` on streamanator, 30 stages, about 10 minutes). The DraftGuru
+> bridge parent is `draftguru-person-bridge-20260918-v3.json`, and the bridge child is imported into a **copy** of the rebuilt
+> template, never the template itself, followed by `ANALYZE`. The maintained recipe is [docs/testing.md](../testing.md) section 4.
+
 The first attempt stopped at `brownlow-season` with Windows exit `3221225794` (`0xC0000142`, a
 process DLL-initialisation failure). That was a host fault, not a refusal: no rows were rejected.
 
@@ -91,6 +97,10 @@ database marker. Remote/redirected DSNs and unmarked databases refuse. Linux ver
 still a separate release gate, not a reason to require a literal local database name.
 
 ## 5. Reproducing the local-release inputs
+
+> **Historical (2026-10-20).** The parent named below (`-v2`), the 89 checks and the two-pass flow are superseded: use parent
+> `-v3`, export the child read-only from the rebuilt template, import it into a `--template` copy, run `ANALYZE`, and set
+> `AFLDB_DRAFTGURU_BRIDGE` to the child for every DB test run ([docs/testing.md](../testing.md) section 4; AFLDB-ISSUE-412).
 
 Use an absolute existing `AFLDB_PYTHON` executable with psycopg and the retained source snapshots
 listed above. No network acquisition is necessary. Missing snapshots or Python are errors.

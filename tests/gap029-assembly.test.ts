@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ASSEMBLY_FORMAT, assemblyProblem, canonJson, sealAssembly, sha256, type AssemblyContext, type TargetId } from '../tools/v2/gap029-common';
 import { buildBackup, restoreEvidenceProblem, stageFieldsFrom, RESTORE_EVIDENCE_FORMAT, type RestoreEvidence } from '../tools/v2/gap029-assemble-restore-evidence';
+import { resolveTestPython } from './python-interpreter';
 
 const root = join(__dirname, '..');
 const NOW = Date.parse('2026-11-03T06:00:00.000Z');
@@ -163,7 +164,7 @@ describe('the seal: a production plan refuses hand-written, edited, mismatched a
 });
 
 describe('cross-language: the Python stages accept and refuse exactly what the TypeScript stages do', () => {
-  const py = process.env.AFLDB_PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  const py = resolveTestPython();
   const hasPy = spawnSync(py, ['--version']).status === 0;
   (hasPy ? it : it.skip)('a sealed fixture is accepted by Python; every single-field edit is refused by Python as it is by TypeScript', () => {
     const dir = mkdtempSync(join(tmpdir(), 'gap029-seal-'));

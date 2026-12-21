@@ -120,6 +120,9 @@ async function seedCrowdVenue(): Promise<CrowdVenue> {
   };
 }
 
+// AFLDB-ISSUE-412: on a schema-only database these lookups found nothing and the tests died on "reading 'venueId'".
+const NEEDS_SEEDED_BASE = 'no matches with a venue: venue-records needs the seeded integration base (docs/testing.md "Bases")';
+
 async function busiestVenueId(): Promise<number> {
   const [row] = await sql<{ venueId: number }[]>`
     SELECT venue_id AS "venueId"
@@ -129,6 +132,7 @@ async function busiestVenueId(): Promise<number> {
      ORDER BY count(*) DESC, venue_id
      LIMIT 1
   `;
+  if (!row) throw new Error(NEEDS_SEEDED_BASE);
   return row.venueId;
 }
 
@@ -142,6 +146,7 @@ async function smallVenueId(): Promise<number> {
      ORDER BY count(*), venue_id
      LIMIT 1
   `;
+  if (!row) throw new Error(NEEDS_SEEDED_BASE);
   return row.venueId;
 }
 
@@ -237,12 +242,14 @@ describe('getVenueClubRecords', () => {
        )
        LIMIT 1
     `;
-    if (!pair) return; // no such venue in this dataset — nothing to assert
+    // AFLDB-ISSUE-412: this used to return early (a vacuous pass) when no such venue existed. The seeded base
+    // always has one (for example South Melbourne and Sydney: one organisation, both played at the M.C.G.).
+    expect(pair, 'no venue where two identities of one organisation both played: is this the seeded base?').toBeDefined();
 
-    const records = await getVenueClubRecords(pair.venueId);
+    const records = await getVenueClubRecords(pair!.venueId);
     const ids = records.map((r) => r.clubId);
-    expect(ids).toContain(pair.a);
-    expect(ids).toContain(pair.b);
+    expect(ids).toContain(pair!.a);
+    expect(ids).toContain(pair!.b);
   });
 
   it('an unknown venue id returns an empty list', async () => {

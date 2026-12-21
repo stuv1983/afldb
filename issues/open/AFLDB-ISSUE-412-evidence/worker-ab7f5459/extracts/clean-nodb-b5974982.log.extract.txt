@@ -1,0 +1,210 @@
+# Extract of clean-nodb-b5974982.log (5043 lines, 395010 bytes; raw log retained off-tree, sha256 in ../RAW-LOGS.sha256)
+# Final vitest summary (last 12 lines, with line numbers):
+5032:    [90m295|[39m     // Every supplement is a pair the export lacks (its prose rule saw…
+5033:
+5034:[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[185/188]⎯[22m[39m
+5035:
+5036:
+5037:[2m Test Files [22m [1m[31m110 failed[39m[22m[2m | [22m[1m[32m210 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (322)[39m
+5038:[2m      Tests [22m [1m[31m86 failed[39m[22m[2m | [22m[1m[32m14225 passed[39m[22m[2m | [22m[33m52 skipped[39m[90m (14363)[39m
+5039:[2m   Start at [22m 18:15:35
+5040:[2m   Duration [22m 747.56s[2m (transform 32.89s, setup 20.85s, import 145.99s, tests 485.11s, environment 91ms)[22m
+5041:
+5042:JSON report written to /mnt/ssd/afldb-i388-p6-tests-20261217T0714Z/nodb-b5974982.json
+5043:EXIT 1
+# FAIL lines (file-level, first 200):
+49:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is a
+57:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is a
+63:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is a
+69:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is a
+77:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is a
+83:[90mstdout[2m | tests/db-promotion-check.test.ts[2m > [22m[2mAFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free)[2m > [22m[2mthe gate reads the candidate narrowly and PASSes a resolving record; a failure is a
+257:[90mstdout[2m | tests/correct-afl-api-identity-cli.test.ts[2m > [22m[2mAFLDB-ISSUE-238 stage-aware PRE-SWAP SAT-1 / CRV: exactly the declared pending-D15 providers may lack a resolved row (production contract correction found by the DEV rehearsal)[2m > [22
+1962:[41m[1m FAIL [22m[49m tests/coach-reconciliation.test.ts[2m [ tests/coach-reconciliation.test.ts ][22m
+1983:[41m[1m FAIL [22m[49m tests/integration/access-codes.test.ts[2m [ tests/integration/access-codes.test.ts ][22m
+1996:[41m[1m FAIL [22m[49m tests/integration/admin-audit.test.ts[2m [ tests/integration/admin-audit.test.ts ][22m
+2009:[41m[1m FAIL [22m[49m tests/integration/admin-awards.test.ts[2m [ tests/integration/admin-awards.test.ts ][22m
+2022:[41m[1m FAIL [22m[49m tests/integration/admin-brownlow.test.ts[2m [ tests/integration/admin-brownlow.test.ts ][22m
+2035:[41m[1m FAIL [22m[49m tests/integration/admin-club-leadership.test.ts[2m [ tests/integration/admin-club-leadership.test.ts ][22m
+2048:[41m[1m FAIL [22m[49m tests/integration/admin-coaches.test.ts[2m [ tests/integration/admin-coaches.test.ts ][22m
+2061:[41m[1m FAIL [22m[49m tests/integration/admin-draft.test.ts[2m [ tests/integration/admin-draft.test.ts ][22m
+2074:[41m[1m FAIL [22m[49m tests/integration/admin-fixtures.test.ts[2m [ tests/integration/admin-fixtures.test.ts ][22m
+2087:[41m[1m FAIL [22m[49m tests/integration/admin-lifecycle.test.ts[2m [ tests/integration/admin-lifecycle.test.ts ][22m
+2100:[41m[1m FAIL [22m[49m tests/integration/admin-season-lists.test.ts[2m [ tests/integration/admin-season-lists.test.ts ][22m
+2113:[41m[1m FAIL [22m[49m tests/integration/admin-special-records.test.ts[2m [ tests/integration/admin-special-records.test.ts ][22m
+2126:[41m[1m FAIL [22m[49m tests/integration/admin-upload-route.test.ts[2m [ tests/integration/admin-upload-route.test.ts ][22m
+2139:[41m[1m FAIL [22m[49m tests/integration/afl-api-c7-observation.test.ts[2m [ tests/integration/afl-api-c7-observation.test.ts ][22m
+2152:[41m[1m FAIL [22m[49m tests/integration/afl-api-lineup-store.test.ts[2m [ tests/integration/afl-api-lineup-store.test.ts ][22m
+2165:[41m[1m FAIL [22m[49m tests/integration/afl-api-ownership-census.test.ts[2m [ tests/integration/afl-api-ownership-census.test.ts ][22m
+2178:[41m[1m FAIL [22m[49m tests/integration/after-siren.test.ts[2m [ tests/integration/after-siren.test.ts ][22m
+2191:[41m[1m FAIL [22m[49m tests/integration/auth-audit-jsonb.test.ts[2m [ tests/integration/auth-audit-jsonb.test.ts ][22m
+2204:[41m[1m FAIL [22m[49m tests/integration/awards-reload-links.test.ts[2m [ tests/integration/awards-reload-links.test.ts ][22m
+2217:[41m[1m FAIL [22m[49m tests/integration/b1a-successor.test.ts[2m [ tests/integration/b1a-successor.test.ts ][22m
+2230:[41m[1m FAIL [22m[49m tests/integration/brownlow-pending-coverage.test.ts[2m [ tests/integration/brownlow-pending-coverage.test.ts ][22m
+2243:[41m[1m FAIL [22m[49m tests/integration/brownlow-pending-populated.test.ts[2m [ tests/integration/brownlow-pending-populated.test.ts ][22m
+2256:[41m[1m FAIL [22m[49m tests/integration/brownlow-pending-projection.test.ts[2m [ tests/integration/brownlow-pending-projection.test.ts ][22m
+2269:[41m[1m FAIL [22m[49m tests/integration/brownlow-season-attachment.test.ts[2m [ tests/integration/brownlow-season-attachment.test.ts ][22m
+2282:[41m[1m FAIL [22m[49m tests/integration/club-coach-records.test.ts[2m [ tests/integration/club-coach-records.test.ts ][22m
+2295:[41m[1m FAIL [22m[49m tests/integration/club-comparison-route.test.ts[2m [ tests/integration/club-comparison-route.test.ts ][22m
+2308:[41m[1m FAIL [22m[49m tests/integration/club-comparison-view.test.ts[2m [ tests/integration/club-comparison-view.test.ts ][22m
+2321:[41m[1m FAIL [22m[49m tests/integration/club-comparison.test.ts[2m [ tests/integration/club-comparison.test.ts ][22m
+2334:[41m[1m FAIL [22m[49m tests/integration/club-crowd-records.test.ts[2m [ tests/integration/club-crowd-records.test.ts ][22m
+2347:[41m[1m FAIL [22m[49m tests/integration/club-honours.test.ts[2m [ tests/integration/club-honours.test.ts ][22m
+2360:[41m[1m FAIL [22m[49m tests/integration/club-match-records.test.ts[2m [ tests/integration/club-match-records.test.ts ][22m
+2373:[41m[1m FAIL [22m[49m tests/integration/club-players.test.ts[2m [ tests/integration/club-players.test.ts ][22m
+2386:[41m[1m FAIL [22m[49m tests/integration/club-premiership-players.test.ts[2m [ tests/integration/club-premiership-players.test.ts ][22m
+2399:[41m[1m FAIL [22m[49m tests/integration/club-premierships.test.ts[2m [ tests/integration/club-premierships.test.ts ][22m
+2412:[41m[1m FAIL [22m[49m tests/integration/coach-comparison-route.test.ts[2m [ tests/integration/coach-comparison-route.test.ts ][22m
+2425:[41m[1m FAIL [22m[49m tests/integration/coach-head-to-head.test.ts[2m [ tests/integration/coach-head-to-head.test.ts ][22m
+2438:[41m[1m FAIL [22m[49m tests/integration/data-editor.test.ts[2m [ tests/integration/data-editor.test.ts ][22m
+2451:[41m[1m FAIL [22m[49m tests/integration/database.test.ts[2m [ tests/integration/database.test.ts ][22m
+2464:[41m[1m FAIL [22m[49m tests/integration/datasets.test.ts[2m [ tests/integration/datasets.test.ts ][22m
+2477:[41m[1m FAIL [22m[49m tests/integration/db-health.test.ts[2m [ tests/integration/db-health.test.ts ][22m
+2490:[41m[1m FAIL [22m[49m tests/integration/db-promotion-receipts.test.ts[2m [ tests/integration/db-promotion-receipts.test.ts ][22m
+2503:[41m[1m FAIL [22m[49m tests/integration/derived-rebuild-parity.test.ts[2m [ tests/integration/derived-rebuild-parity.test.ts ][22m
+2516:[41m[1m FAIL [22m[49m tests/integration/dob-enrichment-issues.test.ts[2m [ tests/integration/dob-enrichment-issues.test.ts ][22m
+2529:[41m[1m FAIL [22m[49m tests/integration/draft-linkage.test.ts[2m [ tests/integration/draft-linkage.test.ts ][22m
+2542:[41m[1m FAIL [22m[49m tests/integration/draftguru-import.test.ts[2m [ tests/integration/draftguru-import.test.ts ][22m
+2555:[41m[1m FAIL [22m[49m tests/integration/email-intake.test.ts[2m [ tests/integration/email-intake.test.ts ][22m
+2568:[41m[1m FAIL [22m[49m tests/integration/first-kick-goal-reload-links.test.ts[2m [ tests/integration/first-kick-goal-reload-links.test.ts ][22m
+2581:[41m[1m FAIL [22m[49m tests/integration/fk-indexes.test.ts[2m [ tests/integration/fk-indexes.test.ts ][22m
+2594:[41m[1m FAIL [22m[49m tests/integration/grid-solver-investigation.test.ts[2m [ tests/integration/grid-solver-investigation.test.ts ][22m
+2608:[41m[1m FAIL [22m[49m tests/integration/grid-solver.test.ts[2m [ tests/integration/grid-solver.test.ts ][22m
+2621:[41m[1m FAIL [22m[49m tests/integration/gridley-aa-oracle.test.ts[2m [ tests/integration/gridley-aa-oracle.test.ts ][22m
+2634:[41m[1m FAIL [22m[49m tests/integration/gridley-corpus.test.ts[2m [ tests/integration/gridley-corpus.test.ts ][22m
+2647:[41m[1m FAIL [22m[49m tests/integration/gridley-height-oracle.test.ts[2m [ tests/integration/gridley-height-oracle.test.ts ][22m
+2660:[41m[1m FAIL [22m[49m tests/integration/home-records.test.ts[2m [ tests/integration/home-records.test.ts ][22m
+2673:[41m[1m FAIL [22m[49m tests/integration/import-role-match-lock.test.ts[2m [ tests/integration/import-role-match-lock.test.ts ][22m
+2686:[41m[1m FAIL [22m[49m tests/integration/import-role-parity.test.ts[2m [ tests/integration/import-role-parity.test.ts ][22m
+2699:[41m[1m FAIL [22m[49m tests/integration/isolated-populated-lifecycle.test.ts[2m [ tests/integration/isolated-populated-lifecycle.test.ts ][22m
+2712:[41m[1m FAIL [22m[49m tests/integration/join-request-approval.test.ts[2m [ tests/integration/join-request-approval.test.ts ][22m
+2725:[41m[1m FAIL [22m[49m tests/integration/match-admin-create.test.ts[2m [ tests/integration/match-admin-create.test.ts ][22m
+2738:[41m[1m FAIL [22m[49m tests/integration/match-admin-delete.test.ts[2m [ tests/integration/match-admin-delete.test.ts ][22m
+2751:[41m[1m FAIL [22m[49m tests/integration/match-results-promotion.test.ts[2m [ tests/integration/match-results-promotion.test.ts ][22m
+2764:[41m[1m FAIL [22m[49m tests/integration/nl-answer-boundary.test.ts[2m [ tests/integration/nl-answer-boundary.test.ts ][22m
+2777:[41m[1m FAIL [22m[49m tests/integration/nl-answers-after-siren.test.ts[2m [ tests/integration/nl-answers-after-siren.test.ts ][22m
+2790:[41m[1m FAIL [22m[49m tests/integration/nl-answers-coaching.test.ts[2m [ tests/integration/nl-answers-coaching.test.ts ][22m
+2803:[41m[1m FAIL [22m[49m tests/integration/nl-answers-cross-domain.test.ts[2m [ tests/integration/nl-answers-cross-domain.test.ts ][22m
+2816:[41m[1m FAIL [22m[49m tests/integration/nl-answers-first-kick-goal.test.ts[2m [ tests/integration/nl-answers-first-kick-goal.test.ts ][22m
+2829:[41m[1m FAIL [22m[49m tests/integration/nl-answers-game-season.test.ts[2m [ tests/integration/nl-answers-game-season.test.ts ][22m
+2842:[41m[1m FAIL [22m[49m tests/integration/nl-answers-relationships.test.ts[2m [ tests/integration/nl-answers-relationships.test.ts ][22m
+2855:[41m[1m FAIL [22m[49m tests/integration/nl-answers-team-club.test.ts[2m [ tests/integration/nl-answers-team-club.test.ts ][22m
+2868:[41m[1m FAIL [22m[49m tests/integration/nl-answers.test.ts[2m [ tests/integration/nl-answers.test.ts ][22m
+2881:[41m[1m FAIL [22m[49m tests/integration/nl-search-telemetry-clear.test.ts[2m [ tests/integration/nl-search-telemetry-clear.test.ts ][22m
+2894:[41m[1m FAIL [22m[49m tests/integration/nl-semantic-mapping.test.ts[2m [ tests/integration/nl-semantic-mapping.test.ts ][22m
+2907:[41m[1m FAIL [22m[49m tests/integration/nl-vocab.test.ts[2m [ tests/integration/nl-vocab.test.ts ][22m
+2920:[41m[1m FAIL [22m[49m tests/integration/observation-spine.test.ts[2m [ tests/integration/observation-spine.test.ts ][22m
+2933:[41m[1m FAIL [22m[49m tests/integration/player-compare.test.ts[2m [ tests/integration/player-compare.test.ts ][22m
+2946:[41m[1m FAIL [22m[49m tests/integration/player-family-and-coaching.test.ts[2m [ tests/integration/player-family-and-coaching.test.ts ][22m
+2959:[41m[1m FAIL [22m[49m tests/integration/player-honours.test.ts[2m [ tests/integration/player-honours.test.ts ][22m
+2972:[41m[1m FAIL [22m[49m tests/integration/player-link-concurrency.test.ts[2m [ tests/integration/player-link-concurrency.test.ts ][22m
+2986:[41m[1m FAIL [22m[49m tests/integration/player-matching.test.ts[2m [ tests/integration/player-matching.test.ts ][22m
+2999:[41m[1m FAIL [22m[49m tests/integration/privileges.test.ts[2m [ tests/integration/privileges.test.ts ][22m
+3012:[41m[1m FAIL [22m[49m tests/integration/query-builder.test.ts[2m [ tests/integration/query-builder.test.ts ][22m
+3025:[41m[1m FAIL [22m[49m tests/integration/release-gates.test.ts[2m [ tests/integration/release-gates.test.ts ][22m
+3038:[41m[1m FAIL [22m[49m tests/integration/sealed-editor-guard.test.ts[2m [ tests/integration/sealed-editor-guard.test.ts ][22m
+3051:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-brownlow-backtest.test.ts[2m [ tests/integration/settle-afl-api-brownlow-backtest.test.ts ][22m
+3064:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-brownlow-reschedule.test.ts[2m [ tests/integration/settle-afl-api-brownlow-reschedule.test.ts ][22m
+3077:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-brownlow.test.ts[2m [ tests/integration/settle-afl-api-brownlow.test.ts ][22m
+3090:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-fixtures.test.ts[2m [ tests/integration/settle-afl-api-fixtures.test.ts ][22m
+3103:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-issue276.test.ts[2m [ tests/integration/settle-afl-api-issue276.test.ts ][22m
+3116:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api-state-b.test.ts[2m [ tests/integration/settle-afl-api-state-b.test.ts ][22m
+3129:[41m[1m FAIL [22m[49m tests/integration/settle-afl-api.test.ts[2m [ tests/integration/settle-afl-api.test.ts ][22m
+3142:[41m[1m FAIL [22m[49m tests/integration/settle-afltables.test.ts[2m [ tests/integration/settle-afltables.test.ts ][22m
+3155:[41m[1m FAIL [22m[49m tests/integration/special-records-lifecycle.test.ts[2m [ tests/integration/special-records-lifecycle.test.ts ][22m
+3168:[41m[1m FAIL [22m[49m tests/integration/special-records-public-suppression.test.ts[2m [ tests/integration/special-records-public-suppression.test.ts ][22m
+3181:[41m[1m FAIL [22m[49m tests/integration/submission-promotion.test.ts[2m [ tests/integration/submission-promotion.test.ts ][22m
+3194:[41m[1m FAIL [22m[49m tests/integration/v2-afl-api-settle-findings.test.ts[2m [ tests/integration/v2-afl-api-settle-findings.test.ts ][22m
+3207:[41m[1m FAIL [22m[49m tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts[2m [ tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts ][22m
+3220:[41m[1m FAIL [22m[49m tests/integration/v2-brownlow-eligibility.test.ts[2m [ tests/integration/v2-brownlow-eligibility.test.ts ][22m
+3233:[41m[1m FAIL [22m[49m tests/integration/v2-brownlow-production-correction.test.ts[2m [ tests/integration/v2-brownlow-production-correction.test.ts ][22m
+3246:[41m[1m FAIL [22m[49m tests/integration/v2-coleman-publication.test.ts[2m [ tests/integration/v2-coleman-publication.test.ts ][22m
+3259:[41m[1m FAIL [22m[49m tests/integration/v2-curated-awards.test.ts[2m [ tests/integration/v2-curated-awards.test.ts ][22m
+3272:[41m[1m FAIL [22m[49m tests/integration/v2-fixture-writer.test.ts[2m [ tests/integration/v2-fixture-writer.test.ts ][22m
+3285:[41m[1m FAIL [22m[49m tests/integration/venue-records.test.ts[2m [ tests/integration/venue-records.test.ts ][22m
+3301:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py normalisation[2m > [22mclassifies each file by its name and derives scored / effect / result per table
+3321:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py normalisation[2m > [22mkeeps other-competition rows with their competition, supergoal notation and no premiership flag
+3341:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py normalisation[2m > [22mrefuses a score that does not add up, a separator that disagrees with the margin, and a category that disagrees with the scores
+3362:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py normalisation[2m > [22mShuey 2017: the [a] footnote is refused without an adjudication and is a goal to win after the extra-time siren with one
+3382:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py normalisation[2m > [22mKing 1994: a miss in a 23-point win is refused until the end_of_regulation adjudication types it as a miss with no effect
+3402:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py normalisation[2m > [22man uncited row needs a citation adjudication, and a score that does not add up needs a score_arithmetic one; both are recorded, neither may be sta
+3422:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py normalisation[2m > [22mstrips the repeat marker from the name, refuses the same event in two files, and orders deterministically
+3442:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py match resolution[2m > [22mkeys on season, round and both club organisations, and takes the clubs from the match
+3462:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py match resolution[2m > [22mreads the kicker first whichever side of the fixture the club was on
+3482:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py match resolution[2m > [22mseparates a drawn final from its replay on the source's own points
+3502:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py match resolution[2m > [22mretries one round higher only in a season shaped by an Opening Round
+3522:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py match resolution[2m > [22mleaves match_id NULL for a season this database does not carry, and says so
+3542:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py match resolution[2m > [22mleaves match_id NULL for another competition without ever looking for one
+3562:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py match resolution[2m > [22mrefuses a season it carries whose fixture it cannot find
+3582:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py match resolution[2m > [22mrefuses a fixture whose score disagrees with the source's
+3602:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py match resolution[2m > [22mrefuses a club name that is not exactly one organisation
+3622:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py player resolution[2m > [22mlinks the one player of that name in the match for the kicker club
+3642:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py player resolution[2m > [22mnever reaches across to the opponent, and leaves the source spelling when nobody matches
+3662:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py player resolution[2m > [22mleaves same-name team-mates ambiguous rather than picking one
+3682:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py player resolution[2m > [22mseparates same-name candidates by a generational suffix, and records that it did
+3702:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py score confirmation[2m > [22mconfirms a goal against the kicker's own scoring line
+3722:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py score confirmation[2m > [22mtreats an unrecorded statistic as unknown, never as zero
+3742:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py score confirmation[2m > [22mrefuses a recorded zero, which contradicts the source
+3762:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py score confirmation[2m > [22mchecks nothing for a kick that scored nothing
+3782:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py artefact contract for the loader[2m > [22mrefuses a header that is not the tracked shape
+3802:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py artefact contract for the loader[2m > [22mrefuses a duplicated event key
+3822:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py artefact contract for the loader[2m > [22mrefuses an unknown enum value
+3842:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py artefact contract for the loader[2m > [22mrefuses a premiership row of another competition
+3862:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py artefact contract for the loader[2m > [22maccepts the tracked artefact through load --validate-only, and its provenance agrees
+3887:[41m[1m FAIL [22m[49m tests/after-siren-normalisation.test.ts[2m > [22mafter_siren.py artefact contract for the loader[2m > [22mwrites only columns migration 089 declares
+3913:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mbrownlow season artefact: manifest and loader validation[2m > [22mpasses the loader's own offline validation through its CLI
+3937:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mbrownlow season artefact: manifest and loader validation[2m > [22mpasses the AFL API Brownlow season artefact contract (builder + D-233-2 loader)
+3955:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mbrownlow season artefact: manifest and loader validation[2m > [22mrefuses a tampered artefact (hash mismatch) through the same CLI
+3967:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mbrownlow season builder: override rule (§8.14.5)[2m > [22mapplies all five adjudications when the row names the exact recovery path
+3993:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mbrownlow season builder: override rule (§8.14.5)[2m > [22mcarries an unadjudicated mismatched recovery path through unchanged (no correction)
+4019:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mbrownlow season builder: override rule (§8.14.5)[2m > [22mfails hard when an override names a recovery path the export does not carry
+4046:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mbrownlow season builder: override rule (§8.14.5)[2m > [22mfails hard when an override names a legacy player the export lacks
+4073:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mbrownlow season builder: override rule (§8.14.5)[2m > [22mrefuses a gap-fill row (no recovery path) for a player the export already bridges
+4100:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mbrownlow season loader: unadjudicated recovery paths are rejected[2m > [22mrejects each original recovery path and resolves each adjudicated path
+4125:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mAFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity[2m > [22magrees on the real tracked contract, and folds Jack Ross to players/J/Jack_Ross.html
+4150:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mAFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity[2m > [22magrees on a synthetic contract where continuing_url sorts after renumbered_url
+4175:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mAFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity[2m > [22mboth sides refuse a contract with a duplicated renumbered_url
+4176:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mAFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity[2m > [22mboth sides refuse a contract with a chain
+4177:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mAFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity[2m > [22mboth sides refuse a contract with a broken career-game continuity
+4178:[41m[1m FAIL [22m[49m tests/brownlow-season-artefact.test.ts[2m > [22mAFL API Brownlow builder: stable identity parity with classifyAflApiForwardIdentity[2m > [22mboth sides refuse a contract with a non-normalised path
+4203:[41m[1m FAIL [22m[49m tests/draftguru-acquisition.test.ts[2m > [22mfrozen Stage B1 sample (local snapshot)[2m > [22mrebuilds byte-identically from the accepted Stage A snapshot
+4222:[41m[1m FAIL [22m[49m tests/draftguru-acquisition.test.ts[2m > [22mfrozen Stage B1 sample (local snapshot)[2m > [22mis the frozen 120 / 8 / 68 / 30 / 14 contract over the accepted Stage A label
+4234:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py name normalisation[2m > [22mstrips the listed marker, punctuation, middle initials and the generational suffix
+4255:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py resolution rules[2m > [22mresolves son and father by name, era window and club lineage, with the suffix rule deciding same-name pairs
+4276:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py resolution rules[2m > [22mclassifies pre-draft and rookie selections from the list's own pick column
+4297:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py resolution rules[2m > [22ma son with 0 listed games and no candidate is a non-player; one with games needs an adjudication
+4318:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py resolution rules[2m > [22ma father with a state-league or administrator annotation and no candidate is unlinked; a plain games figure needs an adjudication
+4339:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py resolution rules[2m > [22ma father who matches by name and era but never played for the club's lineage refuses without an adjudication, and an explicit unlinked adjudicat
+4360:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py resolution rules[2m > [22mthe Brisbane Lions lineage admits Fitzroy and Bears games; no other organisation borrows
+4381:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py resolution rules[2m > [22mrefuses an ambiguous son, a stale adjudication, an unused adjudication and a repeated pair
+4402:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py accepted artefact[2m > [22maccepts a well-formed artefact and measures it
+4423:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py accepted artefact[2m > [22mrefuses a status that disagrees with its profile, a duplicate key, a repeated pair, a pre-draft pick and a bad competition
+4444:[41m[1m FAIL [22m[49m tests/father-son-reconciliation.test.ts[2m > [22mfather_son.py accepted artefact[2m > [22mthe tracked artefact validates offline through the loader, and its adjudications are exactly the seven recorded
+4469:[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mfitzRoy source row corrections[2m > [22mleaves exactly the two genuine Round 10 rows
+4482:[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mfitzRoy source row corrections[2m > [22mleaves the younger player's other appearances untouched
+4495:[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mfitzRoy source row corrections[2m > [22mcorrects exactly two rows and nothing else in 1909
+4507:[41m[1m FAIL [22m[49m tests/fitzroy-core-import.test.ts[2m > [22mblank Player fallback[2m > [22mcovers the four real 2025 players, retaining all 79 rows
+4519:[41m[1m FAIL [22m[49m tests/height-reconciliation.test.ts[2m > [22menrich_heights reconciliation[2m > [22mmaps on club + games + goals + exact season set + the source name
+4539:[41m[1m FAIL [22m[49m tests/height-reconciliation.test.ts[2m > [22menrich_heights reconciliation[2m > [22mfolds the renamed clubs into the register club, and refuses an unknown one
+4559:[41m[1m FAIL [22m[49m tests/height-reconciliation.test.ts[2m > [22menrich_heights reconciliation[2m > [22mfails closed when the facts fit but the name is spelled differently
+4579:[41m[1m FAIL [22m[49m tests/height-reconciliation.test.ts[2m > [22menrich_heights reconciliation[2m > [22mseparates two same-name players at one club by their facts, and refuses when it cannot
+4599:[41m[1m FAIL [22m[49m tests/height-reconciliation.test.ts[2m > [22menrich_heights reconciliation[2m > [22mis unmatched when a game count differs (a current player without the in-season rows)
+4619:[41m[1m FAIL [22m[49m tests/height-reconciliation.test.ts[2m > [22menrich_heights reconciliation[2m > [22mrejects differing goals with otherwise identical facts/name, including literal blank register Goals
+4639:[41m[1m FAIL [22m[49m tests/height-reconciliation.test.ts[2m > [22menrich_heights reconciliation[2m > [22mkeeps multiple named candidates ambiguous even if a jumper favors one
+4659:[41m[1m FAIL [22m[49m tests/height-reconciliation.test.ts[2m > [22menrich_heights reconciliation[2m > [22mkeeps disjoint nonempty jumpers informational for an otherwise mapped identity
+4679:[41m[1m FAIL [22m[49m tests/height-reconciliation.test.ts[2m > [22menrich_heights reconciliation[2m > [22mnever merges split raw URLs to satisfy a combined games/goals/season-set claim
+4699:[41m[1m FAIL [22m[49m tests/height-reconciliation.test.ts[2m > [22menrich_heights reconciliation[2m > [22mkeeps an unknown or implausible height as null without affecting identity
+4719:[41m[1m FAIL [22m[49m tests/reference-data.test.ts[2m > [22mstandalone Python contracts (ISSUE-363 TST-5)[2m > [22mbrownlow_afl_api_season_rehearsal_contract.py exits 0 and prints its closing line
+4747:[41m[1m FAIL [22m[49m tests/reference-data.test.ts[2m > [22mstandalone Python contracts (ISSUE-363 TST-5)[2m > [22missue333_o2_contract.py exits 0 and prints its closing line
+4780:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py helpers[2m > [22msplits listed clubs on the export's separators, maps organisation spellings, and reads the title birth year
+4801:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py helpers[2m > [22mlabels what the source evidences: brothers, twin brothers, sisters, else the export's label
+4822:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py resolution rules[2m > [22mresolves by name, suffix and listed club; orders each pair deterministically with roles travelling
+4843:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py resolution rules[2m > [22ma same-name pair narrows by the listed club, then by the title birth year only when every candidate is dated
+4864:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py resolution rules[2m > [22mlisted clubs all outside the VFL/AFL are unlinked whatever the name matches; no candidate is unmatched
+4885:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py resolution rules[2m > [22man adjudication decides an ambiguous member, must be needed, and an explicit unlinked one is honoured
+4906:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py resolution rules[2m > [22ma supplement adds an explicitly evidenced pair the export lacks; a stale or non-identity supplement refuses
+4927:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py resolution rules[2m > [22mtwo people who both resolve to canonical players are brothers whatever the export called them; the men's competition decides
+4948:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py resolution rules[2m > [22mrefuses a self-pair, merges a family listed twice into one pair, and refuses two unlinked namesake pairs
+4969:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py accepted artefact[2m > [22maccepts a well-formed artefact and measures it
+4990:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py accepted artefact[2m > [22mrefuses a status that disagrees with its profile, a duplicate or unordered pair, a self-pair, a repeated key and an unevidenced brothers labe
+5011:[41m[1m FAIL [22m[49m tests/sibling-reconciliation.test.ts[2m > [22mfamily_siblings.py accepted artefact[2m > [22mthe tracked artefact validates offline, its adjudications are exactly the eight recorded, its supplements are the fourteen evidenced pairs, a

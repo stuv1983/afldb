@@ -1,4 +1,8 @@
+import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
+import { requireSourceSnapshot } from './source-snapshots';
 
 import { checkCorrectionApproval, checkCorrectionTransport, correctionHash,
   type CorrectionApproval, type CorrectionPlan, type CorrectionTarget } from '@/db/queries/brownlow-production-correction';
@@ -111,21 +115,31 @@ describe('Brownlow fixture-identity prerequisite (stage B0)', () => {
     mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'manifest.json'), '{"season":2025}');
     expect(() => loadFixturePrerequisite(root, FIXTURE_PREREQUISITE_PIN.label)).toThrow(/differs from the pinned bytes/);
   });
-  const retainedRoot = process.env.AFLDB_B0_RETAINED_ROOT;
-  it.skipIf(!retainedRoot)('loads the retained authentic snapshot: 212 records, four finals refusals, stable digest', async () => {
+  // AFLDB-ISSUE-412: the retained snapshot is a required git-ignored source snapshot, staged in the checkout
+  // (docs/testing.md "Source snapshots"). AFLDB_B0_RETAINED_ROOT may still name another root holding it. Absent, the
+  // two tests below FAIL naming the path; they no longer skip.
+  const retainedRoot = process.env.AFLDB_B0_RETAINED_ROOT ?? join(__dirname, '..');
+  const requireRetained = (label: string): void => requireSourceSnapshot(
+    join(retainedRoot, 'data', 'sources', 'afl_api', 'fixtures', label),
+    'AFL API 2025 fixture snapshot, the Brownlow stage B0 prerequisite (data/sources/afl_api/fixtures)',
+  );
+  it('loads the retained authentic snapshot: 212 records, four finals refusals, stable digest', async () => {
     const { loadFixturePrerequisite, FIXTURE_PREREQUISITE_PIN } = await import('../tools/v2/brownlow-fixture-prerequisite');
-    const a = loadFixturePrerequisite(retainedRoot!, FIXTURE_PREREQUISITE_PIN.label);
-    const b = loadFixturePrerequisite(retainedRoot!, FIXTURE_PREREQUISITE_PIN.label);
+    requireRetained(FIXTURE_PREREQUISITE_PIN.label);
+    const a = loadFixturePrerequisite(retainedRoot, FIXTURE_PREREQUISITE_PIN.label);
+    const b = loadFixturePrerequisite(retainedRoot, FIXTURE_PREREQUISITE_PIN.label);
     expect(a.records).toHaveLength(212);
     expect(a.observation.refusedProviderMatchIds).toEqual([...FIXTURE_PREREQUISITE_PIN.refusedProviderMatchIds]);
     expect(a.observation.recordsDigest).toBe(b.observation.recordsDigest);
     expect(a.observation.manifestSha256).toBe(FIXTURE_PREREQUISITE_PIN.manifestSha256);
   });
-  it.skipIf(!retainedRoot)('refuses a single changed byte in a retained fixture file', async () => {
+  it('refuses a single changed byte in a retained fixture file', async () => {
     const { loadFixturePrerequisite, FIXTURE_PREREQUISITE_PIN } = await import('../tools/v2/brownlow-fixture-prerequisite');
+    requireRetained(FIXTURE_PREREQUISITE_PIN.label);
     const { cpSync, mkdtempSync, readFileSync, writeFileSync, chmodSync } = await import('node:fs');
     const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
-    const root = mkdtempSync(join(tmpdir(), 'b0-drift-')); cpSync(join(retainedRoot!, 'data'), join(root, 'data'), { recursive: true });
+    const root = mkdtempSync(join(tmpdir(), 'b0-drift-')); cpSync(join(retainedRoot, 'data', 'sources', 'afl_api', 'fixtures', FIXTURE_PREREQUISITE_PIN.label), join(root, 'data', 'sources', 'afl_api', 'fixtures', FIXTURE_PREREQUISITE_PIN.label), { recursive: true });
+    cpSync(join(retainedRoot, 'data', 'reference'), join(root, 'data', 'reference'), { recursive: true });
     const file = join(root, 'data', 'sources', 'afl_api', 'fixtures', FIXTURE_PREREQUISITE_PIN.label, '00-season-matches.json');
     chmodSync(file, 0o644); writeFileSync(file, `${readFileSync(file, 'utf8')} `);
     expect(() => loadFixturePrerequisite(root, FIXTURE_PREREQUISITE_PIN.label)).toThrow(/sha256 mismatch/);

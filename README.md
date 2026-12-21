@@ -190,12 +190,17 @@ safeguard against pointing them at development or production data.
 ## Testing
 
 ```bash
+npm run test:preflight  # read-only: Node, Python + psycopg, source snapshots, test database tier
 npm run typecheck     # TypeScript checks
 npm test              # Vitest: unit, integration and release-gate tests
+npm run test:unit     # DB-free files only
 npm run test:e2e       # Playwright end-to-end tests
 npm run nl:stress      # run the natural-language search corpus through the parser directly
 npm run nl:ui          # drive the natural-language corpus through the rendered page
 ```
+
+Runtimes, the Python venv, the git-ignored source snapshots, the seeded integration database and the expected
+results are in [docs/testing.md](docs/testing.md). Linux on Node 22 is the authoritative test platform.
 
 ## Admin and data management
 

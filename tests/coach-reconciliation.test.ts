@@ -25,6 +25,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { resolveTestPython } from './python-interpreter';
+import { requireSourceSnapshot } from './source-snapshots';
 
 const repositoryRoot = join(__dirname, '..');
 const python = resolveTestPython(repositoryRoot); // ISSUE-363 TST-6: AFLDB_PYTHON, then PYTHON, .venv, system
@@ -44,7 +45,13 @@ const page = (file: string, display: string, profile = '', born = '1-Jan-1950', 
 
 function run(script: string, payload: object): string {
   const proc = spawnSync(python, ['-c', script], { cwd: repositoryRoot, input: JSON.stringify(payload), encoding: 'utf8' });
-  if (proc.status !== 0) throw new Error(`python exited ${proc.status}: ${proc.stderr}`);
+  if (proc.status !== 0) {
+    // AFLDB-ISSUE-412: name the interpreter and the remedy, not only the child's traceback.
+    const remedy = /No module named 'psycopg'/.test(proc.stderr ?? '')
+      ? ` The resolved interpreter ${python} has no psycopg: build the in-tree .venv or set AFLDB_PYTHON (docs/testing.md section 2).`
+      : '';
+    throw new Error(`python exited ${proc.status}:${remedy} ${proc.stderr}`);
+  }
   return proc.stdout;
 }
 
@@ -597,7 +604,9 @@ print(json.dumps({'same': same, 'equal': (d / 'new.csv').read_bytes() == (d / 'o
     expect(JSON.parse(run(script, {}))).toEqual({ same: true, equal: true });
   });
 
-  it.skipIf(!existsSync(genuineBundle))('the recovered bundle replays to the tracked parsed files and the manifest (525ae887…, ec4959a4…)', () => {
+  // AFLDB-ISSUE-412: the git-ignored raw bundle is required; its absence fails here, naming it (it used to skip).
+  it('the recovered bundle replays to the tracked parsed files and the manifest (525ae887…, ec4959a4…)', () => {
+    requireSourceSnapshot(genuineBundle, 'AFL Tables coaches raw bundle (data/sources/afltables/coaches)');
     const script = String.raw`
 import json, sys
 sys.path.insert(0, 'tools/migration')

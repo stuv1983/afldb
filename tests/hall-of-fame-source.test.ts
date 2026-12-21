@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { resolveTestPython } from './python-interpreter';
 
 /**
  * AFLDB-ISSUE-112 Hall of Fame slice (phase 2, §18). DB-free
@@ -14,7 +15,7 @@ import { spawnSync } from 'node:child_process';
 const repositoryRoot = process.cwd();
 const checker = resolve(repositoryRoot, 'tools/migration/hall_of_fame.py');
 const canonicalCsv = resolve(repositoryRoot, 'data/awards/hall-of-fame.csv');
-const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+const python = resolveTestPython();
 const temporaryDirectory = mkdtempSync(join(tmpdir(), 'afldb-hall-of-fame-'));
 const canonicalLines = readFileSync(canonicalCsv, 'utf8').trimEnd().split(/\r?\n/);
 let variantNumber = 0;

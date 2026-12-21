@@ -30,6 +30,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterAll, describe, expect, it } from 'vitest';
+import { resolveTestPython } from './python-interpreter';
 
 const root = process.cwd();
 const read = (...parts: string[]) => readFileSync(join(root, ...parts), 'utf8').replace(/\r\n/g, '\n');
@@ -50,7 +51,7 @@ const statements = executable
   .map((s) => s.replace(/\s+/g, ' ').trim())
   .filter(Boolean);
 
-const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+const python = resolveTestPython();
 const pythonEnv = { ...process.env, PYTHONIOENCODING: 'utf-8' };
 
 /**
@@ -596,8 +597,10 @@ describe('the rescued Gridley archive', () => {
   const legacyPath = process.env.AFLDB_LEGACY_SQLITE ?? 'D:/dev/sports_data_lab/data/afl/afl.db';
   const available = existsSync(legacyPath);
 
+  // AFLDB-ISSUE-412: the archive is the legacy sports_data_lab SQLite database, outside this repository and not a
+  // git-ignored snapshot of it, so it is a declared optional input: the skip names it in the title.
   it.skipIf(!available)(
-    'validates all 1,123 archived boards without a single rejection',
+    '[requires AFLDB_LEGACY_SQLITE: the legacy sports_data_lab archive, outside this repository] validates all 1,123 archived boards without a single rejection',
     () => {
       const run = dryRun(legacyPath);
       expect(run.status, run.stderr).toBe(0);

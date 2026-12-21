@@ -1,0 +1,98 @@
+database afldb_v2_i412bp_test tables 97 fingerprint ccb122884f36b21b532000d7c1edabe4709892f2b6498212df0454863d3b73bb
+afldb_meta.app_readable_tables	57	48228b63a37af769fb8a646ac9243bef
+afldb_meta.import_writable_tables	47	517d88c1f50c9d6e9c490f034dce191d
+afldb_meta.schema_migrations	119	8da7178b81dd5cdb279469047d6618f2
+public.admin_invites	0	
+public.afl_api_identity_adjudications	0	
+public.after_siren_kicks	126	cd25fb187f1f827399e50cee11925243
+public.app_health_events	0	
+public.auth_audit_log	0	
+public.auth_sessions	0	
+public.auth_users	0	
+public.award_nominations	766	ca3b903b93f8648b8482c461c40589a0
+public.award_proposal_decisions	0	
+public.award_proposals	0	
+public.award_winners	3713	fd1eaf0b5c7355a5ea7bc20974c388a0
+public.awards	48	e7e5707c8ce0989d00e1b73f17ac0903
+public.beta_access_codes	0	
+public.beta_allowed_emails	0	
+public.beta_join_requests	0	
+public.beta_login_tokens	0	
+public.brownlow_correction_receipts	0	
+public.brownlow_eligibility_decisions	0	
+public.brownlow_round_votes	320861	dac7b523b2c1022bbe949bdc2f3556f8
+public.brownlow_season_authority	0	
+public.brownlow_season_votes	16120	80c120b217f561e023a28b9c0f518248
+public.brownlow_vote_entry_state	0	
+public.canonical_applications	0	
+public.captaincies	1781	16d4fd040f71d5361dc11d1f62222cd1
+public.club_aliases	48	13823311c131316bc5108c22aed8d35b
+public.club_leadership	0	
+public.club_organization_relations	3	85c1250f7e659716b25943c56c2be14d
+public.club_organizations	21	b3b2879e3160f2ca53aec051ed1d45a4
+public.club_seasons	1640	d401a4b44d6ab3e45a07e140b7ab88ea
+public.clubs	24	58ce35185a64a79370c07612c821b90a
+public.coaches	386	222e1af738c412d0306c1b627099826f
+public.data_edits	0	
+public.data_issues	5	83319fee8014a68e4c6c718a3a173bcb
+public.data_overrides	0	
+public.data_submission_rows	0	
+public.data_submissions	0	
+public.derived_award_projections	0	
+public.derived_award_results	0	
+public.derived_rebuilds	7	4c9bc886ac3dc555a6a6bd31d459dc64
+public.draft_persons	5057	2ae3d69143a53a8f1fe3e3928571302b
+public.draft_picks	6810	40f96e49ee3eb839c9a3589ba3131f44
+public.external_grid_axes	0	
+public.external_grid_sources	1	765fdc098c92df70f77b8f834aa46977
+public.external_grids	0	
+public.external_identities	18424	b79ec06c73d995bfba8fa1690fe47b0e
+public.father_son_selections	127	89459801c8426e34cfe718ec5f83b084
+public.fixtures	0	
+public.hall_of_fame	343	afaafdceb335695693f781b3a88889d2
+public.honour_team_members	113	4f3363f002e6900201cdbac3182dcb26
+public.import_batches	27	a339d99d7e6c7f748e28d4d891468dec
+public.import_rejections	497	08f8c3ba3d1ddc8ca160a4efc0adb026
+public.match_coaches	32470	e1125936fe2052a705a64d1a5222290f
+public.match_period_scores	136448	d94a78081d94b544833e65224846275c
+public.matches	17056	0ba7ed4ff4736cefa00ab48563ad0cd4
+public.nl_search_feedback	0	
+public.nl_search_log	0	
+public.nl_search_review	0	
+public.player_achievements	334	3899fcbe7bab7b199a0029fd5336da2a
+public.player_birth_evidence	14294	6cf2a89f56626ef0235eb6d86c0aa964
+public.player_career_stats	13363	be68de3a9728cf97333ad88658ae9dac
+public.player_club_season_stats	59094	c24c738fce1d53d01a6ce9ad4d24282d
+public.player_clubs	16842	7f7a3fc2d08ae9aa3bb161e492d3a1f6
+public.player_height_evidence	14579	39cc87ce1035ef658769c36b1e9e67b0
+public.player_link_match_candidates	0	
+public.player_link_resolutions	0	
+public.player_link_suggestions	0	
+public.player_match_period_stats	0	
+public.player_match_stats	695499	4d2d97f1779a2bf4c01aed9ffdf9b24f
+public.player_name_aliases	13365	617da8fc023691537e3943c2c9b00aff
+public.player_relationships	626	c8a6e3aba3074394041eb41146acd0e6
+public.player_season_stats	58845	fea26c642d17e832a18a335441aa2f5d
+public.players	13365	4b4cfbca584e7b531b4a260e662e9916
+public.promotion_candidates	0	
+public.promotion_decisions	0	
+public.season_list_members	0	
+public.seasons	131	8fcf0ab2d14a2268f6ec0de03e21b29e
+public.site_media	0	
+public.site_settings	0	
+public.sources	14	a97ffc7301fb41a21a9955766c8b19c1
+public.stat_availability	3120	bff6960e46c40d889a51a690db52b32e
+public.stat_definitions	24	82249b12951363a5abff20879ea2ba0e
+public.venue_aliases	55	c33f2ac7adc2b8e73ebdbbd29d2855d5
+public.venues	52	5f820eb849950ef80be88e7a293a1731
+staging.afl_api_brownlow_vote	0	
+staging.afl_api_lineup	0	
+staging.afl_api_match	0	
+staging.afl_api_player_match	0	
+staging.afltables_match	0	
+staging.afltables_player_match	0	
+staging.external_current_matches	0	
+staging.source_payloads	0	
+staging.source_record_versions	0	
+staging.source_records	0	
+staging.team_seasons	0	

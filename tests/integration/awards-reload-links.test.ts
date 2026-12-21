@@ -17,6 +17,7 @@ import {
 } from '@/db/queries/player-links';
 import { lockHonoursTables, unlockHonoursTables } from './draft-lock';
 import { createImportRoleParityHarness } from './import-role-parity';
+import { resolveTestPython } from '../python-interpreter';
 
 /**
  * A full honours reload must not discard a human identity decision
@@ -63,13 +64,14 @@ const NAMED_MEDALS_DEFS_CSV = join(
 // The dev host keeps psycopg in the repo virtualenv; a bare python3 there
 // cannot import it. .venv layout differs by platform: POSIX venvs put the
 // interpreter under bin/, Windows venvs under Scripts/ with a .exe suffix.
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython)
-    ? venvPython
-    : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
+
+// AFLDB-ISSUE-412: the Python-backed blocks below are gated on psycopg. Name the prerequisite in one failing test, so
+// its absence reads as environment and never as a silent skip.
+it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+  const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
+  expect(probe.status, `${python} cannot import psycopg; see docs/testing.md section 2. ${probe.stderr ?? probe.error ?? ''}`).toBe(0);
+});
 
 const legacySqlite = process.env.AFLDB_LEGACY_SQLITE;
 

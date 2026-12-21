@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { resolveTestPython } from './python-interpreter';
 
 /**
  * AFLDB-ISSUE-112 closeout (§24). DB-free parser/validation coverage for
@@ -25,7 +26,7 @@ const repositoryRoot = process.cwd();
 const checker = resolve(repositoryRoot, 'tools/migration/award_definitions.py');
 const canonicalCsv = resolve(repositoryRoot, 'data/awards/award-definitions.csv');
 const importAwards = resolve(repositoryRoot, 'tools/migration/import_awards.py');
-const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+const python = resolveTestPython();
 const temporaryDirectory = mkdtempSync(join(tmpdir(), 'afldb-award-defs-'));
 const canonicalLines = readFileSync(canonicalCsv, 'utf8').trimEnd().split(/\r?\n/);
 let variantNumber = 0;

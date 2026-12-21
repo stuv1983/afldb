@@ -172,7 +172,9 @@ describe('AFLDB-ISSUE-357 prune-not-found.sh', () => {
     expect(existsSync(join(app, 'players/fresh404-1.meta'))).toBe(false);
   });
 
-  it('a missing, unknown or invalid argument exits 2 without touching anything', () => {
+  // AFLDB-ISSUE-412: the [requires Linux] tests below need POSIX symlinks or chmod read-denial, which Windows does not
+  // give an unprivileged process (symlink EPERM; chmod 0 leaves the file readable). The script is Linux-only.
+  it.skipIf(process.platform !== 'linux')('[requires Linux: POSIX symlinks] a missing, unknown or invalid argument exits 2 without touching anything', () => {
     const notADir = join(root, 'file.txt');
     writeFileSync(notADir, 'x');
     const noPlayers = join(root, 'empty-cache');
@@ -207,7 +209,7 @@ describe('AFLDB-ISSUE-357 prune-not-found.sh', () => {
     }
   });
 
-  it.skipIf(process.getuid?.() === 0)('an unreadable .meta stops the run with exit 4 before anything is deleted', () => {
+  it.skipIf(process.platform !== 'linux' || process.getuid?.() === 0)('[requires Linux: chmod read-denial] an unreadable .meta stops the run with exit 4 before anything is deleted', () => {
     chmodSync(join(app, 'players', 'prunetest2-92.meta'), 0o000);
     try {
       const before = snapshot(join(app, 'seasons'));
@@ -222,7 +224,7 @@ describe('AFLDB-ISSUE-357 prune-not-found.sh', () => {
     }
   });
 
-  it('never follows or removes anything outside the cache root, even through symlinks', () => {
+  it.skipIf(process.platform !== 'linux')('[requires Linux: POSIX symlinks] never follows or removes anything outside the cache root, even through symlinks', () => {
     const outside = join(root, 'outside');
     mkdirSync(join(outside, 'segdir'), { recursive: true });
     mkdirSync(join(outside, 'brownlow-dir'));
@@ -301,7 +303,7 @@ describe('AFLDB-ISSUE-357 prune-not-found.sh', () => {
 
   // Astra review of PR #17, finding 10: a delete chunk that FAILS (the exit-4 test above fails in listing, before any
   // deletion), and an order check a .meta-first regression cannot pass.
-  it.skipIf(process.getuid?.() === 0)('a failed delete chunk exits non-zero, keeps that chunk\'s .meta files and prints no deleted: line', () => {
+  it.skipIf(process.platform !== 'linux' || process.getuid?.() === 0)('[requires Linux: chmod read-denial] a failed delete chunk exits non-zero, keeps that chunk\'s .meta files and prints no deleted: line', () => {
     for (const name of ['stuck-1', 'free-2', 'free-3']) entry('clubs', name, OLD, ['html', 'rsc']);
     put('clubs/stuck-1.segments/locked/file', 'seg');
     const locked = join(app, 'clubs', 'stuck-1.segments', 'locked');

@@ -1,7 +1,6 @@
 import './guard';
 
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type postgres from 'postgres';
@@ -9,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 import { sql } from '@/db/client';
 import { recomputeClubSeasons, recomputePlayerDerivedStats, recomputeSeasonMetadata } from '@/db/queries/player-derived';
+import { resolveTestPython } from '../python-interpreter';
 
 /**
  * AFLDB-ISSUE-254 — the full derived rebuild and the targeted recompute define ONE derived state.
@@ -36,11 +36,7 @@ import { recomputeClubSeasons, recomputePlayerDerivedStats, recomputeSeasonMetad
 
 const SEASON = 2082;
 const root = process.cwd();
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 
 type RebuildSql = { context: string; order: string[]; rebuilds: Record<string, string> };
 

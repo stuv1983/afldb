@@ -1,0 +1,230 @@
+// tools-ops | Pure test-environment preflight checks for DB-free and integration runs
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+/**
+ * AFLDB-ISSUE-412: `npm run preflight -- --mode test` (alias `npm run test:preflight`) names every known
+ * environment cause of a red suite BEFORE a long run: Node major, the Python that
+ * tests/python-interpreter.ts resolves (and whether it imports psycopg), the retired
+ * AFLDB_TEST_PYTHON, the git-ignored source snapshots DB-free suites read, the platform, and, when an
+ * integration database is named, its identity and its base tier (schema-only versus seeded).
+ *
+ * Everything here is pure (inputs are parameters) so tests/workflow-preflight.test.ts can drive it.
+ * tools/dev/preflight.ts does the I/O. Nothing here writes a file or a database.
+ */
+import type { PreflightFinding } from './preflight-core';
+
+/** The Node major the hosts run (deploy/afldb.service and the settle wrappers pin v22.23.2). */
+export const EXPECTED_NODE_MAJOR = 22;
+
+export type SourceSnapshot = {
+  /** Repository-relative path of the git-ignored snapshot. */
+  path: string;
+  /** What it is and where the accepted bytes come from. */
+  provenance: string;
+  /** The DB-free suites that read it directly. */
+  readBy: readonly string[];
+};
+
+/**
+ * The git-ignored snapshots that DB-free suites read directly (tests/source-snapshots.ts fails those
+ * tests by name when one is absent). The integration seed needs more: docs/testing.md lists them.
+ */
+export const REQUIRED_SOURCE_SNAPSHOTS: readonly SourceSnapshot[] = [
+  {
+    path: 'data/sources/afltables/fitzroy_core/full-history-20260902',
+    provenance: 'fitzRoy core full history accepted 2026-09-02 (131 files; '
+      + 'docs/rebuild-manifests/afltables_fitzroy_core/full-history-20260902.json)',
+    readBy: ['tests/fitzroy-core-import.test.ts'],
+  },
+  {
+    path: 'data/sources/draftguru/annual-html-20260826',
+    provenance: 'DraftGuru Stage A annual pages (raw/years pinned by '
+      + 'docs/rebuild-manifests/draftguru/annual-html-20260826.json; parsed/rows.jsonl is derived)',
+    readBy: ['tests/draftguru-acquisition.test.ts', 'tests/draftguru-import.test.ts'],
+  },
+  {
+    path: 'data/sources/draftguru/person-html-20260826/raw/persons',
+    provenance: 'DraftGuru frozen Stage B1 person sample, 247 files incl. sample.json and 120 raw pages (each pinned '
+      + 'in issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/fixture-inputs.json)',
+    readBy: ['tests/draftguru-acquisition.test.ts'],
+  },
+  {
+    path: 'data/sources/draftguru/full-history-20260826',
+    provenance: 'DraftGuru frozen browser-export CSV corpus, a non-importable parity oracle '
+      + '(DraftGuru contract csv_artifact; 42 CSV files)',
+    readBy: ['tests/draftguru-acquisition.test.ts'],
+  },
+  {
+    path: 'data/sources/afltables/coaches/coaches-20260905/coaches-20260905-raw.tar',
+    provenance: 'AFL Tables coaches raw bundle (387 members), an owner-retained RB-1 input (pinned by '
+      + 'tools/rebuild/afltables/afltables-contract.json coaches raw_bundle; docs/v2/isolated-rebuild.md section 6)',
+    readBy: ['tests/coach-reconciliation.test.ts'],
+  },
+  {
+    path: 'data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218',
+    provenance: 'AFL API 2025 fixture snapshot, the Brownlow stage B0 prerequisite (manifest sha256 pinned in '
+      + 'tools/v2/brownlow-fixture-prerequisite.ts FIXTURE_PREREQUISITE_PIN)',
+    readBy: ['tests/v2-brownlow-production-correction.test.ts'],
+  },
+];
+
+export function nodeVersionFinding(version: string): PreflightFinding {
+  const major = Number(/^v?(\d+)\./.exec(version)?.[1]);
+  if (major === EXPECTED_NODE_MAJOR) {
+    return { status: 'PASS', label: `Node ${version} (major ${EXPECTED_NODE_MAJOR}, as the hosts run)`, details: [] };
+  }
+  return {
+    status: 'WARN',
+    label: `Node ${version} is not major ${EXPECTED_NODE_MAJOR}`,
+    details: [
+      `The DEV and production hosts run v22.23.2 (deploy/afldb.service). Results on another major are not the`
+      + ' authoritative Linux result; on streamanator put $HOME/.nvm/versions/node/v22.23.2/bin first on PATH.',
+    ],
+  };
+}
+
+export type PythonProbe = { spawned: boolean; version?: string; psycopg: boolean };
+
+export function pythonFinding(python: string, probe: PythonProbe, platform: string): PreflightFinding {
+  if (!probe.spawned) {
+    return {
+      status: 'FAIL',
+      label: `the test Python (${python}) does not run`,
+      details: [setupHint(platform)],
+    };
+  }
+  if (!probe.psycopg) {
+    return {
+      status: 'FAIL',
+      label: `the test Python (${python}, ${probe.version ?? 'unknown version'}) cannot import psycopg`,
+      details: [
+        'About 80 Python-backed DB-free tests and every importer-spawning integration test fail without it.',
+        setupHint(platform),
+      ],
+    };
+  }
+  return { status: 'PASS', label: `the test Python (${python}, ${probe.version ?? '?'}) imports psycopg`, details: [] };
+}
+
+function setupHint(platform: string): string {
+  return platform === 'win32'
+    ? 'tools/rebuild/python-runtime.requirements.txt pins Linux cp312 wheels only: on Windows set AFLDB_PYTHON to'
+      + ' an interpreter of your own that has psycopg (never pip install into a global interpreter for this).'
+    : 'Create the in-tree venv (docs/testing.md "Python"): python3.12 -m venv .venv && .venv/bin/python -m pip'
+      + ' install --isolated --require-hashes --no-deps --only-binary=:all: -r tools/rebuild/python-runtime.requirements.txt';
+}
+
+/** AFLDB_TEST_PYTHON was read by one suite only; ISSUE-412 retired it in favour of resolveTestPython. */
+export function retiredPythonEnvFinding(env: Readonly<Record<string, string | undefined>>): PreflightFinding | undefined {
+  if (!(env.AFLDB_TEST_PYTHON ?? '').trim()) return undefined;
+  const alsoSet = (env.AFLDB_PYTHON ?? '').trim() !== '';
+  return {
+    status: alsoSet ? 'WARN' : 'FAIL',
+    label: 'AFLDB_TEST_PYTHON is set but no test reads it any more (AFLDB-ISSUE-412)',
+    details: [alsoSet
+      ? 'AFLDB_PYTHON is also set and wins; unset AFLDB_TEST_PYTHON to avoid confusion.'
+      : 'Rename it to AFLDB_PYTHON (or create the in-tree .venv); every Python-backed suite resolves through'
+        + ' tests/python-interpreter.ts: AFLDB_PYTHON, then PYTHON, then <root>/.venv, then the system python.'],
+  };
+}
+
+export function snapshotFindings(exists: (relativePath: string) => boolean): PreflightFinding[] {
+  return REQUIRED_SOURCE_SNAPSHOTS.map((s) => (exists(s.path)
+    ? { status: 'PASS' as const, label: `source snapshot ${s.path}`, details: [] }
+    : {
+      status: 'FAIL' as const,
+      label: `source snapshot ${s.path} is missing`,
+      details: [
+        `${s.provenance}. Read by ${s.readBy.join(', ')}, whose snapshot tests FAIL without it (never skip).`,
+        'Stage it read-only as docs/testing.md "Source snapshots" describes.',
+      ],
+    }));
+}
+
+export function platformFinding(platform: string): PreflightFinding {
+  if (platform === 'linux') return { status: 'PASS', label: 'platform linux (the authoritative test platform)', details: [] };
+  return {
+    status: 'WARN',
+    label: `platform ${platform} is not the authoritative test platform`,
+    details: [
+      'Linux is authoritative. Tests that need POSIX symlinks, chmod or bash are declared "[requires Linux]" and'
+      + ' reported as skipped here; docs/testing.md lists them. A green run here is not the release result.',
+    ],
+  };
+}
+
+/** Refusals for the integration DSN before any connection (the value itself is never printed). */
+export function testDsnProblems(dsn: string): string[] {
+  let url: URL;
+  try {
+    url = new URL(dsn);
+  } catch {
+    return ['AFLDB_TEST_DATABASE_URL is not a parseable URL (value not printed).'];
+  }
+  const problems: string[] = [];
+  if (!['postgres:', 'postgresql:'].includes(url.protocol)) problems.push(`unexpected scheme ${url.protocol}`);
+  if (url.hostname.includes(',')) problems.push('a multi-host DSN is refused');
+  const database = decodeURIComponent(url.pathname.replace(/^\//, ''));
+  if (!database.endsWith('_test')) problems.push(`database '${database}' does not end in _test`);
+  if (['afldb_dev', 'afldb_prod'].includes(database)) problems.push(`database '${database}' is never a test target`);
+  return problems;
+}
+
+export type TestBaseTier = 'schema-only' | 'seeded' | 'partial';
+export type SeedCounts = {
+  clubs: number;
+  organizations: number;
+  afltables_source: number;
+  seasons: number;
+  players: number;
+  matches: number;
+  draft_picks: number;
+  award_winners: number;
+};
+
+/** One read-only statement; every count is cast so postgres.js returns numbers, not strings. */
+export const SEED_COUNTS_SQL = `
+SELECT (SELECT count(*) FROM clubs)::int AS clubs,
+       (SELECT count(*) FROM club_organizations)::int AS organizations,
+       (SELECT count(*) FROM sources WHERE key = 'afltables')::int AS afltables_source,
+       (SELECT count(*) FROM seasons)::int AS seasons,
+       (SELECT count(*) FROM players)::int AS players,
+       (SELECT count(*) FROM matches)::int AS matches,
+       (SELECT count(*) FROM draft_picks)::int AS draft_picks,
+       (SELECT count(*) FROM award_winners)::int AS award_winners`;
+
+/**
+ * Seeded means every reference class the integration suites read is populated (the tier S rebuild,
+ * docs/testing.md). Every count zero is a migrated schema-only base (migrations seed none of these rows:
+ * measured on the AFLDB-ISSUE-412 schema-only base). Anything else is partial: a leaked fixture (for example
+ * the two ISSUE-228 clubs that settle-afl-api once left behind) or an interrupted seed, which is neither base.
+ */
+export function classifySeedTier(counts: SeedCounts): TestBaseTier {
+  const values = Object.values(counts);
+  if (values.every((n) => n > 0)) return 'seeded';
+  if (values.every((n) => n === 0)) return 'schema-only';
+  return 'partial';
+}
+
+export type ExpectedBase = 'seeded' | 'schema-only' | 'any';
+
+export function seedTierFinding(tier: TestBaseTier, counts: SeedCounts, expected: ExpectedBase): PreflightFinding {
+  const details = [Object.entries(counts).map(([k, v]) => `${k}=${v}`).join(' ')];
+  if (tier === 'partial') {
+    details.push('Neither a migrated schema-only base nor a seeded one: a leaked fixture or an interrupted seed.'
+      + ' Recreate the database from its template before trusting any result.');
+    return { status: 'FAIL', label: 'integration database base tier: partial', details };
+  }
+  if (expected !== 'any' && tier !== expected) {
+    details.push(tier === 'schema-only'
+      ? 'A schema-only base is valid only for the suites designed for it (docs/testing.md "Bases"); about 76'
+        + ' integration files need the seeded tier S rebuild and fail on missing clubs, sources or players.'
+      : 'A seeded base was found where a schema-only base was expected.');
+    return { status: 'FAIL', label: `integration database base tier: ${tier} (expected ${expected})`, details };
+  }
+  if (tier === 'schema-only' && expected === 'any') {
+    details.push('Schema-only: suites that need seeded reference data will fail; pass --expect-base seeded for a'
+      + ' full integration run (docs/testing.md "Bases").');
+    return { status: 'WARN', label: 'integration database base tier: schema-only', details };
+  }
+  return { status: 'PASS', label: `integration database base tier: ${tier}`, details };
+}

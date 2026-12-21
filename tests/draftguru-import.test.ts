@@ -3,6 +3,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { resolveTestPython } from "./python-interpreter";
+import { requireSourceSnapshot } from "./source-snapshots";
 
 /*
  * AFLDB-ISSUE-093 Stage B2-4/5 — the supported DraftGuru importer.
@@ -33,30 +35,29 @@ const importerCode = importerSource.slice(
   importerSource.indexOf('"""', importerSource.indexOf('"""') + 3) + 3,
 );
 
-const venvPython = process.platform === "win32"
-  ? join(root, ".venv", "Scripts", "python.exe")
-  : join(root, ".venv", "bin", "python");
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === "win32" ? "python" : "python3"));
+const python = resolveTestPython(root);
 
-function hasPython(): boolean {
-  return spawnSync(python, ["--version"], { encoding: "utf8" }).status === 0;
-}
+/*
+ * AFLDB-ISSUE-412: the interpreter, psycopg and the accepted Stage A snapshot are required, not optional. These
+ * tests used to skip when any was missing; now an absent prerequisite fails, naming what is missing
+ * (docs/testing.md). The snapshot is git-ignored and staged by copy.
+ */
+const stageASnapshot = join(root, "data", "sources", "draftguru", "annual-html-20260826", "raw", "years");
 
-/** The accepted Stage A snapshot is gitignored, so snapshot-dependent runs skip without it. */
-function hasSnapshot(): boolean {
-  return existsSync(join(root, "data", "sources", "draftguru", "annual-html-20260826",
-    "raw", "years"));
-}
+it("AFLDB-ISSUE-412: the resolved Python runs and imports psycopg (absence fails, never skips)", () => {
+  const probe = spawnSync(python, ["-c", "import psycopg"], { encoding: "utf8" });
+  expect(probe.error, `cannot spawn ${python}`).toBeUndefined();
+  expect(probe.status, `${python} cannot import psycopg (docs/testing.md section 2): ${probe.stderr}`).toBe(0);
+});
 
-const itPy = hasPython() && hasSnapshot() ? it : it.skip;
+/** Snapshot-dependent tests: fail with the staging instruction when the snapshot is absent. */
+const itPy = (name: string, fn: () => void) => it(name, () => {
+  requireSourceSnapshot(stageASnapshot, "DraftGuru annual-html-20260826 raw pages");
+  fn();
+});
 
 /** The scripted-connection contracts import tools/migration/common.py, which imports psycopg. */
-function hasPsycopg(): boolean {
-  return spawnSync(python, ["-c", "import psycopg"], { encoding: "utf8" }).status === 0;
-}
-
-const itPyDriver = hasPython() && hasPsycopg() ? it : it.skip;
+const itPyDriver = it;
 
 function runImporter(args: string[]) {
   return spawnSync(python, [importerPath, ...args], { encoding: "utf8", cwd: root });
@@ -148,7 +149,7 @@ describe("legacy draft importer retirement", () => {
     expect(legacySource.length).toBeLessThan(6000);
   });
 
-  itPy("actually fails when invoked", () => {
+  it("actually fails when invoked", () => {
     const run = spawnSync(python, [legacyPath], { encoding: "utf8", cwd: root });
     expect(run.status).not.toBe(0);
     expect(run.stdout + run.stderr).toContain("RETIRED");
@@ -457,7 +458,7 @@ describe("DraftGuru importer — fail-closed vocabulary", () => {
   });
 
   // AFLDB-ISSUE-379 D-379-1: the one owner-decided year-conditional rule, for 'brisbane' only.
-  (hasPython() ? it : it.skip)("resolves 'brisbane' by the D-379-1 era rule and halts outside it", () => {
+  it("resolves 'brisbane' by the D-379-1 era rule and halts outside it", () => {
     const script = [
       "import json, sys",
       "sys.path.insert(0, 'tools/rebuild/draftguru'); sys.path.insert(0, 'tools/migration')",
@@ -673,7 +674,7 @@ describe("DraftGuru importer — Phase A against the accepted snapshot", () => {
  * 6,810 / 5,057 baseline. Its real-data section runs where the untracked raw pages exist.
  */
 describe("DraftGuru importer — reviewed acquisition pin (ISSUE-348 F-348-1)", () => {
-  const itPin = hasPython() ? it : it.skip;
+  const itPin = it;
   itPin("the pinned input passes, altered input is refused, unpinned labels are unchanged", () => {
     const result = spawnSync(python, ["tests/python/draftguru_reviewed_pin_contract.py"],
       { cwd: root, encoding: "utf8", timeout: 110_000 });

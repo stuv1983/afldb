@@ -48,7 +48,6 @@
 import './guard';
 
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import postgres from 'postgres';
@@ -76,6 +75,7 @@ import {
   updateFixtureNotes,
   voidFixture,
 } from '@/db/queries/admin-fixtures';
+import { resolveTestPython } from '../python-interpreter';
 
 /*
  * TEST DATABASE SAFETY. tests/setup.ts redirects DATABASE_URL to afldb_test and
@@ -106,11 +106,14 @@ const MARKER_ROUND = 30;
 const SUITE_SEASON_NOW = 2071;
 const SUITE_SEASON_NEXT = SUITE_SEASON_NOW + 1;
 
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
+
+// AFLDB-ISSUE-412: the Python-backed blocks below are gated on psycopg. Name the prerequisite in one failing test, so
+// its absence reads as environment and never as a silent skip.
+it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+  const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
+  expect(probe.status, `${python} cannot import psycopg; see docs/testing.md section 2. ${probe.stderr ?? probe.error ?? ''}`).toBe(0);
+});
 
 function hasPsycopg(): boolean {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });

@@ -1,9 +1,10 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterAll, describe, expect, it } from 'vitest';
+import { resolveTestPython } from './python-interpreter';
 
 /**
  * AFLDB-ISSUE-093 Phase 3 — five-club-list canonical source contract.
@@ -36,11 +37,7 @@ const CANONICAL_DIR_SEGMENTS = ['data', 'sources', 'afltables', 'club_lists'];
 const REQUIRED_HEADERS = ['Cap', 'Player', 'DOB', 'Games (W-D-L)', 'Goals', 'Seasons'];
 const CSV_HEADER = 'Cap,#,Player,DOB,HT,WT,Games (W-D-L),Goals,Seasons,Debut,Last';
 
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
 
 function hasPsycopg(): boolean {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
@@ -104,7 +101,11 @@ describe('club-list canonical source contract (AFLDB-ISSUE-093 Phase 3)', () => 
     }
   });
 
-  describe.skipIf(!canSpawn)('fail-closed source validation (no database touched)', () => {
+  it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+    expect(canSpawn, `${python} cannot import psycopg; see docs/testing.md section 2`).toBe(true);
+  });
+
+  describe('fail-closed source validation (no database touched)', () => {
     it('a missing expected file fails closed under --require-complete', () => {
       const dir = makeDir();
       writeFileSync(join(dir, 'University_-_All_Time_Player_List.csv'),

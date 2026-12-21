@@ -135,6 +135,17 @@ import { predecessorJson, predecessorText } from './rollover-predecessor-fixture
 // contract is exercised separately below, without this fixture's injected block. The documents
 // are the EXPLICIT predecessor of the 2026 rollover (tests/rollover-predecessor-fixture.ts), never
 // the tracked files, which the rollover rewrites.
+/**
+ * AFLDB-ISSUE-412: quote a child process's stderr before it becomes an assertion message. A raw Node stack in
+ * the message (for example frames inside node_modules/tsx/dist/register-*.cjs) is parsed by Vitest as the error's
+ * own stack; Vitest then reads that tsx bundle for a source map and convert-source-map throws on a literal
+ * inline-map template in it. That turned a genuine failure into an "unhandled error" with 0 failed tests (seen
+ * under Node 26). Prefixing every line keeps the full text for the reader and stops it parsing as stack frames.
+ */
+function childOutput(text: string | null | undefined): string {
+  return String(text ?? '').split(/\r?\n/).map((line) => `child| ${line}`).join('\n');
+}
+
 function predecessorDocuments() {
   const read = predecessorJson;
   const register = read('data/reference/fitzroy-accepted-baselines.json');
@@ -557,13 +568,13 @@ describe('ISSUE-316 ladder-season-scope', () => {
       it.each(['mjs', 'cjs', 'ts'])('loads a real bound dependency through %s and the actual tsx preload', (extension) => {
         const f = realFixture(extension);
         const result = f.run(extension === 'cjs' ? `console.log(require('bound'));` : `import value from 'bound'; console.log(value);`);
-        expect(result.status, result.stderr).toBe(0); expect(result.stdout.trim()).toBe('42');
+        expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('42');
       });
       it('loads the runner-style CommonJS TypeScript path with real type transformation', () => {
         const f = realFixture('ts');
         f.put(join(f.src, 'package.json'), '{"type":"commonjs"}'); f.bind(join(f.src, 'package.json'));
         const result = f.run(`const value: number = require('bound'); console.log(value);`);
-        expect(result.status, result.stderr).toBe(0); expect(result.stdout.trim()).toBe('42');
+        expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('42');
       });
       it('refuses ancestor imports on the runner-style CommonJS TypeScript path', () => {
         const f = realFixture('ts');
@@ -578,7 +589,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
         const control = spawnSync(process.execPath, ['-p', `require.resolve('ambient')`], { cwd: f.src, encoding: 'utf8', shell: false });
         expect(control.status).toBe(0); expect(control.stdout.trim()).toBe(f.ambient);
         const result = f.run(extension === 'cjs' ? `require('ambient');` : `import 'ambient';`);
-        expect(result.status, result.stderr).not.toBe(0); expect(existsSync(f.sentinel)).toBe(false);
+        expect(result.status, childOutput(result.stderr)).not.toBe(0); expect(existsSync(f.sentinel)).toBe(false);
         expect(result.stderr).toContain('Rehearsal resolution refused');
       });
       it.each(['mjs', 'cjs', 'ts'])('rejects changed bound dependency bytes at module load via %s', (extension) => {
@@ -601,7 +612,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
         f.put(workspace, `import value from 'bound'; export const result: number = value;`);
         f.bind(config); f.bind(workspace);
         const result = f.run(`import { result } from '@afldb/example'; console.log(result);`);
-        expect(result.status, result.stderr).toBe(0); expect(result.stdout.trim()).toBe('42');
+        expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('42');
       });
       it('refuses an unbound workspace alias target before its code executes', () => {
         const f = realFixture('ts'), config = join(f.src, 'tsconfig.json');
@@ -614,14 +625,14 @@ describe('ISSUE-316 ladder-season-scope', () => {
         const f = realFixture('py'), dep = join(f.root, 'pydeps/bound_python.py');
         f.put(dep, 'value = 42\n'); f.bind(dep);
         const result = f.run('import bound_python\nprint(bound_python.value)\n', true);
-        expect(result.status, result.stderr).toBe(0); expect(result.stdout.trim()).toBe('42');
+        expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('42');
       });
       it.each(['ambient', 'changed'])('refuses Python %s bytes before sentinel code executes', (kind) => {
         const f = realFixture('py'), dep = join(f.root, 'pydeps/unbound.py');
         f.put(dep, 'value = 42\n'); if (kind === 'changed') f.bind(dep);
         f.put(dep, `open(${JSON.stringify(f.sentinel.replaceAll('\\', '/'))}, 'w').write('BAD')\n`);
         const result = f.run('import unbound\n', true);
-        expect(result.status, result.stderr).not.toBe(0); expect(result.stderr).toMatch(/Rehearsal Python (resolution|bytes) refused/);
+        expect(result.status, childOutput(result.stderr)).not.toBe(0); expect(result.stderr).toMatch(/Rehearsal Python (resolution|bytes) refused/);
         expect(existsSync(f.sentinel)).toBe(false);
       });
       it('refuses a real ambient Python import even after sys.path injection', () => {
@@ -629,7 +640,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
         f.put(join(ambient, 'ambient_module.py'), `open(${JSON.stringify(f.sentinel.replaceAll('\\', '/'))}, 'w').write('BAD')\n`);
         const inject = `import sys\nsys.path.insert(0, ${JSON.stringify(ambient.replaceAll('\\', '/'))})\n`;
         const control = spawnSync(python, ['-I', '-S', '-c', `${inject}import importlib.util\nprint(importlib.util.find_spec('ambient_module').origin)`], { encoding: 'utf8', shell: false });
-        expect(control.status, control.stderr).toBe(0); expect(control.stdout).toContain('ambient_module.py');
+        expect(control.status, childOutput(control.stderr)).toBe(0); expect(control.stdout).toContain('ambient_module.py');
         const result = f.run(`${inject}import ambient_module\n`, true);
         expect(result.status).not.toBe(0); expect(result.stderr).toContain('Rehearsal Python resolution refused');
         expect(existsSync(f.sentinel)).toBe(false);
@@ -646,7 +657,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
         const zip = join(dir, name);
         const made = spawnSync(python, ['-I', '-S', '-c', 'import zipfile, sys\nz = zipfile.ZipFile(sys.argv[1], "w")\nz.writestr("json.py", sys.argv[2])\nz.close()',
           zip, `open(${JSON.stringify(sentinel.replaceAll('\\', '/'))}, 'w').write('BAD')\n`], { encoding: 'utf8', shell: false });
-        expect(made.status, made.stderr).toBe(0);
+        expect(made.status, childOutput(made.stderr)).toBe(0);
         return zip;
       };
       // JSON string syntax is valid Python string syntax, so the path is inserted exactly as the policy lists it.
@@ -662,7 +673,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
       it('refuses a present startup zip before any module in it can run, where a bare interpreter would run it', () => {
         const f = realFixture('py'), zip = zipWithJson(f.root, 'startup.zip', f.sentinel);
         const control = spawnSync(python, ['-I', '-S', '-c', zipFirst(zip, 'import json\n')], { encoding: 'utf8', shell: false });
-        expect(control.status, control.stderr).toBe(0); expect(existsSync(f.sentinel)).toBe(true); // the zip really would execute
+        expect(control.status, childOutput(control.stderr)).toBe(0); expect(existsSync(f.sentinel)).toBe(true); // the zip really would execute
         rmSync(f.sentinel);
         const result = guardedWithStartupZip(f, zip);
         expect(result.status).not.toBe(0); expect(result.stderr).toContain('Rehearsal Python resolution refused');
@@ -683,7 +694,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
         const a = f.launch().pythonArgs;
         const result = spawnSync(python, [...a.slice(0, 4), zipFirst(absent, a[4]), a[5], a[6], f.entry],
           { cwd: f.src, encoding: 'utf8', timeout: 20_000, shell: false, env: { NODE_ENV: process.env.NODE_ENV, SystemRoot: process.env.SystemRoot } });
-        expect(result.status, result.stderr).toBe(0); expect(result.stdout.trim()).toBe('application');
+        expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('application');
       });
       it('checks every startup zip with the built-in file-system module before the guard imports os or anything path-based', () => {
         const f = realFixture('py'), guard = f.launch().pythonArgs[4];
@@ -711,7 +722,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
         }
         policy.hardlink_counts = { ...installed, [a]: 2, [b]: 2 };
         for (const name of ['native-a.mjs', 'native-b.mjs']) {
-          const loaded = f.run(imports(name)); expect(loaded.status, loaded.stderr).toBe(0); expect(loaded.stdout.trim()).toBe('42');
+          const loaded = f.run(imports(name)); expect(loaded.status, childOutput(loaded.stderr)).toBe(0); expect(loaded.stdout.trim()).toBe('42');
         }
         // An ordinary bound module still needs nlink 1, whatever else the policy declares.
         f.put(join(f.src, 'solo.mjs'), 'export default 7;\n'); f.bind(join(f.src, 'solo.mjs'));

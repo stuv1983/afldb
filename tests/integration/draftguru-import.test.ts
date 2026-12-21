@@ -13,6 +13,8 @@ import { confirmUnlinked, resolveLink } from '@/db/queries/player-links';
 
 import { lockDraftTables, unlockDraftTables } from './draft-lock';
 import { createImportRoleParityHarness } from './import-role-parity';
+import { resolveTestPython } from '../python-interpreter';
+import { requireSourceSnapshot } from '../source-snapshots';
 
 /*
  * TEST DATABASE SAFETY — this must run before anything imports a production helper.
@@ -62,11 +64,18 @@ const root = process.cwd();
 const LEDGER_PATH = join(root, 'data', 'reference', 'draftguru-link-decisions.json');
 const SNAPSHOT_DIR = join(root, 'data', 'sources', 'draftguru', 'annual-html-20260826');
 
-const venvPython = process.platform === 'win32'
-  ? join(root, '.venv', 'Scripts', 'python.exe')
-  : join(root, '.venv', 'bin', 'python');
-const python = process.env.AFLDB_PYTHON
-  ?? (existsSync(venvPython) ? venvPython : (process.platform === 'win32' ? 'python' : 'python3'));
+const python = resolveTestPython(root);
+
+// AFLDB-ISSUE-412: the Python-backed blocks below are gated on psycopg. Name the prerequisite in one failing test, so
+// its absence reads as environment and never as a silent skip.
+it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+  const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
+  expect(probe.status, `${python} cannot import psycopg; see docs/testing.md section 2. ${probe.stderr ?? probe.error ?? ''}`).toBe(0);
+});
+
+it('AFLDB-ISSUE-412: the DraftGuru Stage A snapshot is staged (absence fails, never skips)', () => {
+  requireSourceSnapshot(join(SNAPSHOT_DIR, 'raw', 'years'), 'DraftGuru Stage A annual pages (data/sources/draftguru/annual-html-20260826)');
+});
 
 function hasPsycopg(): boolean {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });

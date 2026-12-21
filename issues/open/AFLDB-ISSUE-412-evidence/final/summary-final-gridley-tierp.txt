@@ -1,0 +1,5 @@
+files 1 | tests passed 1212 failed 1 skipped 0 todo 0 | file-level failures 0 (integration 0) | numTotalTests 1213 success false
+failed tests by file: {"tests/integration/gridley-corpus.test.ts":1}
+skipped by file: {}
+integration file-level reasons: {}
+FAILED tests/integration/gridley-corpus.test.ts :: Gridley corpus -- every cell through solveCellSummary writes the run report and has no failing cells

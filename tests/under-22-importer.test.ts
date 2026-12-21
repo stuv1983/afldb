@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
+import { resolveTestPython } from './python-interpreter';
 
 const root = process.cwd();
 const readNormalized = (...parts: string[]) => readFileSync(join(root, ...parts), 'utf8').replace(/\r\n/g, '\n');
@@ -14,7 +15,7 @@ const coreCommon = readNormalized('tools', 'migration', 'common.py');
 const linkResolutionGrant = readNormalized('src', 'db', 'migrations', '068_import_reads_link_resolutions.sql');
 const privileges = readNormalized('tools', 'maintenance', 'privileges.sql');
 const ignoreRules = readNormalized('.gitignore');
-const python = process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+const python = resolveTestPython();
 
 function expandGroups(...groups: string[]): string[] {
   const program = [

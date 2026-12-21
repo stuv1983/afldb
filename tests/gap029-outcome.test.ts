@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { EXIT_CODE, OUTCOMES, STATEMENT, isCommitted, reportLines, runApply, type ApplySteps, type Marks, type Outcome } from '../tools/v2/gap029-common';
+import { resolveTestPython } from './python-interpreter';
 
 const root = join(__dirname, '..');
 const read = (p: string) => readFileSync(join(root, p), 'utf8').replace(/\r\n/g, '\n');
@@ -176,7 +177,7 @@ describe('every production tool routes its apply through the runner and never re
 });
 
 describe('Python stages (S2 draft link-only, S4 sibling pair): the same semantics, held by the DB-free contract', () => {
-  const py = process.env.AFLDB_PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  const py = resolveTestPython();
   const hasPy = spawnSync(py, ['--version']).status === 0;
   (hasPy ? it : it.skip)('tests/python/gap029_common_contract.py passes (writer exit codes are never trusted; the probe decides; committed states are never called rolled back)', () => {
     const r = spawnSync(py, ['tests/python/gap029_common_contract.py'], { cwd: root, encoding: 'utf8' });

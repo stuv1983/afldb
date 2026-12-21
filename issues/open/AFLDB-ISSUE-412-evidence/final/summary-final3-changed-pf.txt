@@ -1,0 +1,5 @@
+files 3 | tests passed 173 failed 1 skipped 0 todo 0 | file-level failures 0 (integration 0) | numTotalTests 174 success false
+failed tests by file: {"tests/integration/settle-afl-api.test.ts":1}
+skipped by file: {}
+integration file-level reasons: {}
+FAILED tests/integration/settle-afl-api.test.ts :: AFLDB-ISSUE-235 OD-5: observeLiveReinstatement() against real PostgreSQL (post-COMMIT, pre-archive recovery) OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back byte-for-byte under its original ids, replays it and passes the bijection
