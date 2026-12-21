@@ -442,5 +442,5 @@ The returns are kept verbatim in [returns/](AFLDB-ISSUE-412-evidence/returns/).
     used for a diagnostic probe, compared byte for byte and restored.
   - Retained for the owner: `D:\tmp\test-infra-20261221\` (26 MiB: owner request, worker report, transcript and raw
     logs, returns, Windows run logs).
-  - The worktree `D:\dev\afldb-issue-412` stays until the PR is merged and the owner disposes of it.
+  - The worktree `D:\dev\afldb-issue-412` stays until PR #90 is merged and the owner disposes of it.
 - No background process, agent or database is left running.
