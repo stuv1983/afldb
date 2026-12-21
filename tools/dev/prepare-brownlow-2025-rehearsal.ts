@@ -19,9 +19,13 @@
  *     proven to be this clone; then loaded by the existing importer core (`importAflApiBridge`, the ISSUE-241 stable
  *     identity contract) as `afldb_import`. The artefact never leaves memory; it is built from and applied to the same
  *     database in one run, which is what the importer's per-target provenance gate otherwise proves from a file.
- *  3. The Brownlow snapshot observed into staging with exactly the call the governed `observe` stage (and case S5) makes:
- *     `runSettleAflApiBrownlow` with apply, observe-only, no auto-apply and the fixture-identity fallback. Observe-only
- *     writes staging projections and observations only: no canonical row, no correction receipt.
+ *  3. The Brownlow snapshot settled into STAGING by the existing settle core (`runSettleAflApiBrownlow`, the call case S5
+ *     and the governed `observe` stage make, with the fixture-identity fallback) but with `apply` and WITHOUT
+ *     `autoApply` or `observeOnly`: the spine observations plus the typed projection `staging.afl_api_brownlow_vote`
+ *     (with the leaderboard's provider `eligible` flags) that the adopt and eligibility cases read. That branch never
+ *     reaches the canonical writer (`applyAflApiBrownlowVoteSet`), so no canonical row, data issue or correction receipt
+ *     is written. (The 2026-10-20 template ran the settle WITH auto-apply: all 207 canonical attempts were refused as
+ *     `ownership_indeterminate` and opened 207 data issues; no case reads those issues.)
  *
  * It asserts NO historical result: the counts it prints are evidence; the tests assert the historical pins (207 sets,
  * 621 rows, 188 players, the twelve provider-ineligible players) unchanged, and a fresh source that disagrees fails them.
@@ -138,10 +142,14 @@ async function main(argv: string[]): Promise<void> {
     out.identities = { evidenceCounters: counters, linkedRows: rows.length, artefactSha256: loaded.fileSha256,
       report: await importAflApiBridge({ mode: 'apply', connection: imp as never, expected: { database, role: null }, loaded }) };
 
-    // 3. Observe the Brownlow snapshot into staging, exactly as the governed observe stage / case S5 does.
+    // 3. Settle the Brownlow snapshot into staging: observations + typed projection, no canonical attempt.
     const settle = await runSettleAflApiBrownlow(imp, { ...brownlow, registry, inProgressSeasons: [], apply: true, autoApply: false,
-      observeOnly: true, fixtureIdentityFallback: { registry, identities } });
+      observeOnly: false, fixtureIdentityFallback: { registry, identities } });
     out.brownlow = { applied: settle.applied, halt: settle.halt ?? null, counters: settle.counters };
+    const c = settle.counters;
+    if (c.canonicalRowsInserted || c.canonicalRowsUpdated || c.canonicalApplicationsLogged || c.dataIssuesOpened) {
+      refuse(`the staging settle reported a canonical or diagnostic write (${JSON.stringify({ inserted: c.canonicalRowsInserted, updated: c.canonicalRowsUpdated, issues: c.dataIssuesOpened })})`);
+    }
     const [staged] = await ro`SELECT count(DISTINCT external_record_id)::int AS sets, count(*) FILTER (WHERE votes > 0)::int AS positive,
       count(DISTINCT player_id)::int AS players, count(*) FILTER (WHERE player_id IS NULL)::int AS unresolved
       FROM staging.afl_api_brownlow_vote WHERE season = ${pins.season}`;
