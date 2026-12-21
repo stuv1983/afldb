@@ -1,4 +1,12 @@
-# AFLDB-ISSUE-350: readiness packet and opening runbook (revision 2: Wed 23 Dec 2026 sitting)
+# AFLDB-ISSUE-350: readiness packet and opening runbook (revision 3: Wed 23 Dec 2026 sitting, preparation done)
+
+**Revision 3, 21 Dec 2026 (afternoon; preparation results, [record](../../docs/v2/evidence/issue350-preparation-20261221/README.md)).
+Not an execution approval.** Under the owner's 21 Dec authorisation: the streamanator restore workspace is ready at R
+(`/mnt/ssd/afldb-i350-20261223/rw`); the R tarball is packed (sha256 `176a6df1…8d3fbc`); one read-only production session confirmed
+R = `7d92042f` serving, ledger 118, the recorded identity and 2027 NOT_OPEN with the 18 contract ids. The workstation now has Node,
+so the workstation runner route is available again (§4 row 2a; the owner chooses). G0b: the owner approved the statement subject to
+confirming the recorded alarm receipts; **not signed yet**. O-11 is not given. Revision 3 changes §0, §4 rows 2a/2b, §5, §13, §14
+part A and §15. The tooling, contract, writes and failure handling are unchanged.
 
 **Revision 2, 21 Dec 2026 (branch `claude/issue-350-early-opening`, base `origin/main` `004192e3`). Not an execution approval.**
 On 21 Dec the owner chose Option A: an attended opening on **Wed 23 Dec 2026 from 11:00 AEDT**. D-350-1 is amended, the 8 Dec
@@ -19,6 +27,14 @@ Nothing in this preparation contacted production, opened 2027 on the shared DEV 
 anything. Every database write below happened on disposable copies of the verified off-host production dump of 21 Dec 2026.
 
 ## 0. Verdict
+
+**Revision 3 (21 Dec, after preparation): GO to commence the 23 Dec sitting at 07:30 AEDT, subject to the conditions below; the
+apply stays gated.** Every preparation-only item in §14 part A is done except two owner acts: confirming the G0b alarm receipts (then
+the signature is recorded) and choosing the runner route. The read-only production observation of 21 Dec 02:11Z matched every recorded
+assumption that binds the opening ([record](../../docs/v2/evidence/issue350-preparation-20261221/README.md) §2). The one new fact,
+the serving checkout at `17822b29` rather than R, does not change G0 or step 9 (record §4). Before the **apply**: G0b signed (or the
+written R8 §3 row 1 decision), O-11 given at the sitting on the actual plan, and none of the §4 and §15 STOP conditions present on the
+day. Nothing from 21 Dec substitutes for the binding capture, backup, restore verification, plan or approval.
 
 **Revision 2 (21 Dec): READY WITH CONDITIONS for the Wed 23 Dec 2026 sitting.** No technical blocker is known in the repository.
 The tooling, the contract, the wrapper ceremony and the nightly behaviour are verified on production-copy rehearsals at the revision
@@ -94,7 +110,7 @@ Wed 23 Dec is not a weekly-slot Tuesday, so 11:00 is clear of every avoided time
 
 | When | What | Writes production? |
 |---|---|---|
-| Before Wed 23 Dec (Tue 22 Dec) | Checklist §14 part A: G0b decision, the runner route, the tarball of R, the streamanator restore workspace at R (needs its own authorisation for DEV-host writes), access test (one SSH login; do not burst, see §15) | No |
+| Before Wed 23 Dec (Tue 22 Dec) | Checklist §14 part A: G0b decision, the runner route, the tarball of R, the streamanator restore workspace at R (needs its own authorisation for DEV-host writes), access test (one SSH login; do not burst, see §15). *Revision 3: tarball, workspace and access done 21 Dec; G0b receipts confirmation and the route choice remain* | No |
 | Wed 23 Dec 07:30–09:30 | Binding: `prep`, `preflight`, `capture` (one backup into BACKUP_ROOT), copy the capture to streamanator, restore-assemble, `plan` | Backup file only |
 | Wed 23 Dec ~09:30–10:50 | Owner reviews the plan summary against §7 and the live state (O-11), then runs `approve` with `NOT_BEFORE` `2026-12-23T00:00:00Z` (11:00 AEDT) and `EXPIRES` the same day, no later than the earlier of the plan expiry and the printed "approvals must expire before". `approve` only writes files under the run directory; it does not touch the database | No |
 | Wed 23 Dec from 11:00 (launch at about 11:02, off the 5-minute timer boundary; see §10) | `apply` (one detached run), `report` if the session drops, `accept`, G0 with a fresh ISSUE-332 liveness reading, `revalidate-season --season 2027` | **Yes: the opening** |
@@ -121,14 +137,24 @@ Revision 1 timeline (superseded): preview Fri 19 Feb, binding Tue 23 Feb 2027, G
    release-readiness defect with a remediation plan
    ([record](../../docs/v2/evidence/issue350-early-opening-20261221/ISSUE-351-M119-LEDGER-MISMATCH.md)). Opening at 23 Dec
    does not fix it, and the opening must not wait for it.
-2a. **Runner route (revision 2):** the workstation has no Node, and streamanator has no `afldb` SSH alias (read 21 Dec). So the
-   workstation runner in §5 is not available as things stand. Use the **production-host route** (procedure 01 §5,
-   `prod-stage.sh` on the production host with the profile's pinned node), the route the wrapper uses on production. A different
-   runner host is an owner choice made before the sitting and checked there. Do not set it up during the sitting.
-2b. **Restore workspace:** restore-assemble needs a workspace on streamanator with `cand/` (the checkout at R plus `node_modules`),
-   `pg-root/` and `venv/` (`restore-assemble-host.sh` usage line). The 21 Dec workspace was deleted. Preparing one writes to the
-   DEV host and is outside this records task. It needs its own authorisation. streamanator had 456 G free on `/mnt/ssd` and
-   PostgreSQL 16 (21 Dec).
+2a. **Runner route (revision 3; the owner chooses before the sitting):**
+   - **Workstation runner (recommended):** `gap029-stage.ts` from `D:\tmp\i350-20261223\runner\cand` (a clean checkout at R
+     extracted from the same tarball). This is the route of the genuine S1–S4 (3 Nov) and I336 (12 Nov) production runs: every file
+     that crosses a host is hash-verified on both sides and connections are paced. On 21 Dec the workstation had node v26.13.1; the
+     runner packed the tarball, loaded the production profile and stage I350, passed its unit tests (125 passed, 27 POSIX-only
+     skipped), and Windows OpenSSH with the agent reached both `afldb` and `dev`. Residual: not run end to end under node 26.
+   - **Production-host route (fallback):** `prod-stage.sh` phases by hand on the production host (procedure 01 §5), with the capture
+     directory and `target.json` copied to streamanator and `backup.json`/`restore-evidence.json` back by hand, checking every sha256
+     on both sides as the runner does.
+   - Revision 2 chose the production-host route because the workstation had no Node; that no longer holds. streamanator still has no
+     `afldb` alias, so the runner does not run there.
+2b. **Restore workspace (revision 3): READY.** `/mnt/ssd/afldb-i350-20261223/rw` on streamanator, made at R by the unmodified
+   `restore-workspace-setup.sh` from the tarball with sha256 `176a6df1ab34dbd308d321060456498e2c1487e5e0f7c314e4dc9c66148d3fbc`
+   (`cand/` clean at R, `node_modules` 427 packages matching the lock, `venv` with psycopg, isolated cluster on port 55493, stopped).
+   Pins, tooling and 569 unit tests verified at R. A restore of the authorised off-host copy of the 21 Dec production backup passed,
+   and DEV services were unchanged ([record](../../docs/v2/evidence/issue350-preparation-20261221/README.md) §3). The same tarball
+   goes to production on 23 Dec. If production serves a revision other than `7d92042f` on the day, this workspace does not match:
+   STOP (§15).
 3. The production checkout's `package.json`/`package-lock.json` equal R's (`prep` refuses otherwise).
 4. R8 §3 rows 1, 2, 4 and 5 re-checked on the day: G0b route (ISSUE-332), R3 backups verified, procedure 01 §3 rows 1–8 (settle HALT
    present at R, `.env` key names present, no settle due or running, no release in flight), admin season editor quiet.
@@ -150,6 +176,24 @@ node --import tsx tools/v2/gap029-stage.ts apply   --run-dir <RUN>
 node --import tsx tools/v2/gap029-stage.ts report  --run-dir <RUN>     # only if the session dropped; never starts another apply
 node --import tsx tools/v2/gap029-stage.ts accept  --run-dir <RUN>
 ```
+
+**Revision 3, the prepared values for 23 Dec (workstation runner; PowerShell, from `D:\tmp\i350-20261223\runner\cand`).** Each line
+is one step; run them in order and stop at any failure (§10):
+
+```
+# 0. ~07:30, one connection: confirm R is still what production serves (no --expect, so status writes nothing)
+C:\Windows\System32\OpenSSH\ssh.exe -o BatchMode=yes afldb "cd /home/arm/projects/afldb && env PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:/usr/bin:/bin node deploy/release.mjs status"
+#    expect: current 7d92042fd110-XWruOm_9nLCSMY8nGPqYU, revision 7d92042fd11010eaa20966e2f49ae7a93e286568, STATUS PASS. Anything else: STOP (§15)
+# 1. prepare: upload + prep, preflight + capture, copy to streamanator, restore-assemble, evidence back, plan (not at :15-:20)
+$env:GAP029_SSH_GAP_MS = '10000'   # optional: 10 s between connections instead of the 2.5 s default (home IPS, §15); it changes no gate
+node --import tsx tools/v2/gap029-stage.ts prepare --stage I350 --rev 7d92042fd11010eaa20966e2f49ae7a93e286568 --tar D:\tmp\i350-20261223\pack-7d92042f\cand.tar.gz --tar-sha256 176a6df1ab34dbd308d321060456498e2c1487e5e0f7c314e4dc9c66148d3fbc --private-root D:\tmp\i350-20261223\runs --restore-workspace /mnt/ssd/afldb-i350-20261223/rw --restore-host dev
+#    expect: PREPARATION COMPLETE stage I350 run I350-<stamp> plan <64 hex> class GENUINE_PRODUCTION, then the copy-ready owner
+#    commands. They are labelled "WORKSTATION D:\dev\afldb": run them from D:\tmp\i350-20261223\runner\cand instead
+# 2. owner review (§6, §7, §8, §14 D/E), then approve, apply at ~11:02, accept: the runner's printed commands with --not-before 2026-12-23T00:00:00Z
+# 3. G0 and step 9: one interactive `ssh afldb` session, the two commands below
+```
+
+The tarball upload in step 1 is 351,715,051 bytes over the home uplink: allow for it in the 07:30–09:30 slot.
 
 Production-host route: R8 §4 / procedure 01 §5 verbatim (`prod-stage.sh prep|preflight|capture`, restore-assemble on streamanator with
 `STAGE=I350`, `plan|approve|apply|accept`). Then, from the serving checkout, R8 §4's G0 and step 9:
@@ -267,25 +311,34 @@ whether the row goes (and the DELETE is removed or kept by an explicit decision)
   a disposable copy.
 - The production host route (`prod-stage.sh` on the real host, BACKUP_ROOT, the real SSH path) is unexercised. The simulation ran the
   same scripts with local ssh/scp stand-ins on streamanator.
-- Production state since the 21 Dec off-host dump is not read. Every February value comes from February.
+- Production state since the 21 Dec off-host dump is not read. Every February value comes from February. (Revision 3: one
+  read-only production session at 2026-12-21T02:11Z read the state in [record](../../docs/v2/evidence/issue350-preparation-20261221/README.md)
+  §2. It is an observation, not the binding capture; every value is re-read on 23 Dec.)
+- Revision 3: the workstation runner under node 26 has not run `prepare` end to end. The sealed-evidence assembly was not re-run in
+  the new restore workspace (it needs a genuine capture directory); only its restore step was tested there.
 
 ## 14. Owner execution checklist (revision 2, Wed 23 Dec 2026)
 
 Tick each box at the sitting from what the tools print that day. No value from this packet counts as current production evidence;
 the 21 Dec column in §7 is only the reference to compare against. A box that cannot be ticked is a STOP.
 
-**A. Before the sitting (by Tue 22 Dec)**
+**A. Before the sitting (by Tue 22 Dec)** (revision 3: state at 21 Dec, [record](../../docs/v2/evidence/issue350-preparation-20261221/README.md))
 
 - [ ] **G0b:** sign the refreshed statement ([decision record](../../docs/v2/evidence/issue350-early-opening-20261221/README.md) §2), or
-      record the written R8 §3 row 1 decision to open with G0b only partly met.
-- [ ] **Route:** production-host route chosen (§4 row 2a); the tarball of R (`7d92042f` unless production serves another revision) and
-      its sha256 ready for `prep`.
-- [ ] **Restore workspace:** the streamanator workspace at R prepared under its own authorisation (§4 row 2b); disk and PostgreSQL 16
-      re-checked.
-- [ ] **Access:** one SSH login to production as `arm` and one to streamanator succeed. No rapid retries: a burst of SSH attempts can
-      trip the home firewall's IPS and reset port 22 (§15).
+      record the written R8 §3 row 1 decision to open with G0b only partly met. *21 Dec: the owner approved the statement unaltered,
+      subject to confirming the recorded alarm receipts (22 Nov and 10 Dec, record §1). The signature is recorded only after that
+      confirmation. OPEN.*
+- [ ] **Route:** the owner chooses the workstation runner (recommended) or the production-host route (§4 row 2a). *Tarball of R
+      ready: `D:\tmp\i350-20261223\pack-7d92042f\cand.tar.gz`, sha256 `176a6df1ab34dbd308d321060456498e2c1487e5e0f7c314e4dc9c66148d3fbc`
+      (same bytes on streamanator). Route choice OPEN.*
+- [x] **Restore workspace:** *done 21 Dec: `/mnt/ssd/afldb-i350-20261223/rw` at R, port 55493; disk 456 G free; PostgreSQL 16.16;
+      restore test passed (record §3).*
+- [x] **Access:** *done 21 Dec: one production session (Windows OpenSSH, agent key; host key = known_hosts) and the streamanator
+      sessions succeeded. Git Bash's ssh cannot use the agent: use `C:\Windows\System32\OpenSSH\ssh.exe`.* No rapid retries: a burst
+      of SSH attempts can trip the home firewall's IPS and reset port 22 (§15).
 - [ ] **No release:** nothing promoted on production since `7d92042f`; no release, settle trigger or admin data edit planned before
-      the apply.
+      the apply. *21 Dec 02:11Z: true (current = `7d92042fd110-XWruOm_9nLCSMY8nGPqYU`, STATUS PASS). Re-check at 07:30 on 23 Dec (§5
+      step 0).*
 
 **B. Production host and identity (23 Dec, from 07:30)**
 
@@ -331,12 +384,16 @@ the 21 Dec column in §7 is only the reference to compare against. A box that ca
 
 **G. G0 acceptance (ISSUE-332)**
 
-- [ ] A fresh hourly-check liveness reading (runs present / expected since 22 Nov, all OK) taken with G0 and recorded.
+- [ ] A fresh hourly-check liveness reading (runs present / expected since 22 Nov, all OK) taken with G0 and recorded
+      (revision 3: `docs/v2/evidence/issue350-preparation-20261221/scripts/g0b-liveness.sh`, read-only on streamanator:
+      `C:\Windows\System32\OpenSSH\ssh.exe -o BatchMode=yes dev "bash -s" < g0b-liveness.sh`).
 - [ ] G0 recorded OPEN in ISSUE-332's register with the date.
 
 **H. G0c (Thu 24 Dec)**
 
 - [ ] The settle unit ended `Result=success`; a completed settle batch for 2027; no `season_row_missing`; the hourly check OK.
+      (revision 3: one read-only session, `docs/v2/evidence/issue350-preparation-20261221/scripts/g0c-prod-readonly.sh`, plus
+      `g0b-liveness.sh` on streamanator.)
 
 **I. Recovery and reversal conditions**
 
@@ -352,8 +409,9 @@ the 21 Dec column in §7 is only the reference to compare against. A box that ca
 | Risk | Effect | Mitigation |
 |---|---|---|
 | G0b neither signed nor replaced by the written R8 §3 row 1 decision | the R8 precondition fails: no apply | sign the statement or record the decision before the sitting |
-| No runner route ready (workstation without Node; streamanator without an `afldb` alias) | cannot start | production-host route (§4 row 2a), decided before the sitting |
-| Restore workspace at R missing on streamanator | `plan` refuses without sealed restore evidence | prepare it on 22 Dec under its own authorisation |
+| No runner route chosen (revision 3: the workstation has node 26 again; streamanator still has no `afldb` alias) | cannot start | the owner chooses the workstation runner or the production-host route before the sitting (§4 row 2a) |
+| Workstation runner fails under node 26 mid-`prepare` | that run stops; the runner says what it left behind and retries nothing | not improvised: a STOP before the apply lock writes nothing to the database; a new attempt needs a new capture (§10), on the production-host route if the owner so decides |
+| Restore workspace at R missing on streamanator | `plan` refuses without sealed restore evidence | revision 3: ready at `/mnt/ssd/afldb-i350-20261223/rw` (retained until G0c); a different R on the day needs a new workspace and review: STOP |
 | A release promoted, or ledger ≠ 118 | `preflight` / capture refuse (ISSUE-351 mismatch) | no release before the apply; a different ledger is a STOP |
 | Production serves a revision other than `7d92042f` | pins re-derived; an I350 surface difference needs a review | STOP for review; it cannot be absorbed on the day |
 | A 2027 `seasons` row exists that is not the contract row, or club identity problems | plan refuses | STOP, owner decision (§8) |

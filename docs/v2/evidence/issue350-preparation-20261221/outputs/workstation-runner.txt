@@ -1,0 +1,43 @@
+Workstation runner qualification, 21 Dec 2026 (transcribed verbatim from the session; Windows 11, PowerShell/Git Bash)
+
+== node
+node v26.13.1   (C:\Program Files\nodejs\node; the 21 Dec rev 2 note "the workstation has no Node" no longer holds)
+
+== pack (tools/v2/gap029-stage.ts at R, identical to the branch head; run from D:\dev\afldb-issue-350 with node_modules junctioned to D:\dev\afldb\node_modules, lockfile 984b44221f8f...)
+> node --import tsx tools/v2/gap029-stage.ts pack --rev 7d92042fd11010eaa20966e2f49ae7a93e286568 --out-dir D:\tmp\i350-20261223
+PACKED revision 7d92042fd11010eaa20966e2f49ae7a93e286568 tar D:\tmp\i350-20261223\pack-7d92042f\cand.tar.gz sha256 176a6df1ab34dbd308d321060456498e2c1487e5e0f7c314e4dc9c66148d3fbc tracked 10280
+exit=0
+
+== runner checkout extracted from the same tarball: D:\tmp\i350-20261223\runner\cand (node_modules junction -> D:\dev\afldb\node_modules)
+git rev-parse HEAD: 7d92042fd11010eaa20966e2f49ae7a93e286568
+git status --porcelain: 0 lines; core.autocrlf=false; core.filemode=false
+(GNU/MSYS tar and Linux GNU tar print "Ignoring unknown extended header keyword 'SCHILY.fflags'" for this Windows-made tarball; the extracted checkouts are clean at R on both sides)
+
+== runner library and production profile under node 26
+profile production GENUINE_PRODUCTION sha256 9bee98b5b071694100a867d14008b9316652f93894568a5db01fd0833baa8170 SSH_HOST afldb
+isStage(I350) true stages S1,S2,S3,S4,I336,I350
+exit=0
+> node --import tsx tools/v2/gap029-stage.ts
+GAP-029 stage runner refused: unknown command      (expected: no command given)
+
+== unit tests at R in the runner checkout (node 26, --no-cache, TEMP redirected to D:\tmp\i350-20261223\tmp)
+> node node_modules/vitest/vitest.mjs run --no-cache tests/gap029-ops.test.ts tests/gap029-outcome.test.ts tests/gap029-assembly.test.ts
+ Test Files  3 passed (3)
+      Tests  125 passed | 27 skipped (152)
+(27 skipped on Windows; on streamanator under node 22 the same files plus season-rollover ran 569 passed, 0 skipped: dev-rw-validate.txt)
+git status lines: 0
+
+== SSH reachability with the runner's transport (C:\Windows\System32\OpenSSH, keys in the Windows agent, BatchMode)
+afldb (production, profile SSH_HOST): one session 2026-12-21T02:11:20Z, exit 0, host key ED25519 SHA256:onvWB/gRr8b9SfJCOYp5TEu7hPYpY8FfA9hej80mEyg (= known_hosts)
+   (an earlier attempt with Git Bash's /usr/bin/ssh was refused "Permission denied (publickey)": that ssh cannot use the Windows agent; one attempt only)
+dev (streamanator, the runner's default --restore-host): several sessions, all exit 0
+
+== G0b liveness reading method (scripts/g0b-liveness.sh, read-only on streamanator, 2026-12-21 ~02:21Z; INFORMATION ONLY: the
+   owner-approved statement keeps 689/693 to 00:17Z, and the binding reading is taken fresh at G0)
+window 2026-11-22T04:17:00Z .. 2026-12-21T02:17:00Z  log lines total 693
+expected 695  present 691  present_ok 691  missing 4
+MISSING: 2026-12-07T16:17Z
+MISSING: 2026-12-07T17:17Z
+MISSING: 2026-12-07T18:17Z
+MISSING: 2026-12-07T19:17Z
+last line: 2026-12-21T02:17:01Z rc=0 AFLDB_SETTLE_STATUS OK

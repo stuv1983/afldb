@@ -1,0 +1,201 @@
+
+=== 1 host identity (2026-12-21T02:11:21Z)
+hostname=afldb-prod user=arm groups=arm sudo users kernel=6.8.0-137-generic
+uptime: up 18 weeks, 23 hours, 56 minutes
+256 SHA256:onvWB/gRr8b9SfJCOYp5TEu7hPYpY8FfA9hej80mEyg root@afldb-prod (ED25519)
+256 SHA256:xVI4n7g6pLGGClzIX7k0QcgOLhyRk76TtWeW6XsOboQ root@afldb-prod (ECDSA)
+timezone: Australia/Melbourne now_local=2026-12-21 13:11:21 AEDT
+
+=== 2 runtime (2026-12-21T02:11:21Z)
+profile node: v22.23.2
+psql: psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+pg_dump: pg_dump (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+pg_restore: pg_restore (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+python 3.12.3 psycopg 3.3.4
+git: git version 2.43.0
+sha256sum ok
+timeout ok
+setsid ok
+tar ok
+nohup ok
+ss ok
+pgrep ok
+curl ok
+tsx in serving node_modules: 4.23.12
+
+=== 3 serving checkout and release identity (2026-12-21T02:11:21Z)
+checkout HEAD=17822b29e6de2b6248cd7ada4221800fd81e0003 branch=main status_lines=0
+checkout BUILD_ID=QNEHXAtU53TzUjj0Mb7mv
+R known to checkout: commit
+package.json sha256=f6234a14546918dca76727a533dd4ae39b52e748ee26065b5eeef0024f1bf56f
+package-lock.json sha256=984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86
+release: current  7d92042fd110-XWruOm_9nLCSMY8nGPqYU revision 7d92042fd11010eaa20966e2f49ae7a93e286568 BUILD_ID XWruOm_9nLCSMY8nGPqYU production
+release: previous c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC revision c8d4202a4cb3cf0ccdd1cad01e1227a1610c2d76 BUILD_ID aATnIlFOIQjq2z5oDdoHC
+release: memory   afldb MemoryCurrent 597 MB
+release: process  4105253 runs in /home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+release: health   200 status=ok database=ok
+release: build    /_next/static/XWruOm_9nLCSMY8nGPqYU/_buildManifest.js 200
+release: build    /_next/static/aATnIlFOIQjq2z5oDdoHC/_buildManifest.js 404 (previous; expect 404)
+release: activation service InvocationID 342040625f6d4012a35d598dfbf9afe6 NRestarts 0 ActiveEnter 2026-11-22T03:42:40.000Z
+release: activation restarted since promote (InvocationID 0f8ca9f3c9104a1b98547c2b7a56398f -> 342040625f6d4012a35d598dfbf9afe6)
+release: activation 63 apt run(s) since the promote: 2026-12-01T19:05:01.000Z, 2026-12-01T19:05:18.000Z, 2026-12-01T19:05:28.000Z, 2026-12-01T19:05:37.000Z, 2026-12-01T19:05:49.000Z, 2026-12-01T19:05:59.000Z, 2026-12-01T19:06:12.000Z, 2026-12-02T19:30:55.000Z, 2026-12-02T19:31:09.000Z, 2026-12-02T19:31:24.000Z, 2026-12-02T19:31:36.000Z, 2026-12-02T19:31:45.000Z, 2026-12-02T19:31:55.000Z, 2026-12-02T19:32:04.000Z, 2026-12-03T19:26:38.000Z, 2026-12-03T19:26:53.000Z, 2026-12-03T19:27:03.000Z, 2026-12-03T19:27:15.000Z, 2026-12-03T19:27:24.000Z, 2026-12-07T19:46:36.000Z, 2026-12-07T19:46:48.000Z, 2026-12-07T19:46:58.000Z, 2026-12-07T19:47:09.000Z, 2026-12-07T19:47:20.000Z, 2026-12-09T19:30:14.000Z, 2026-12-09T19:30:33.000Z, 2026-12-09T19:30:45.000Z, 2026-12-09T19:30:55.000Z, 2026-12-09T19:31:06.000Z, 2026-12-09T19:31:35.000Z, 2026-12-09T19:31:45.000Z, 2026-12-09T19:31:54.000Z, 2026-12-09T19:32:03.000Z, 2026-12-09T19:32:13.000Z, 2026-12-09T19:32:23.000Z, 2026-12-10T19:51:46.000Z, 2026-12-10T19:51:56.000Z, 2026-12-10T19:52:06.000Z, 2026-12-10T19:52:19.000Z, 2026-12-11T19:46:57.000Z, 2026-12-11T20:13:25.000Z, 2026-12-12T19:25:17.000Z, 2026-12-13T19:52:00.000Z, 2026-12-13T19:52:14.000Z, 2026-12-14T19:12:09.000Z, 2026-12-14T19:12:23.000Z, 2026-12-14T19:12:35.000Z, 2026-12-15T19:32:28.000Z, 2026-12-16T19:53:50.000Z, 2026-12-16T19:54:05.000Z, 2026-12-16T19:54:16.000Z, 2026-12-16T19:54:27.000Z, 2026-12-17T19:54:09.000Z, 2026-12-17T19:54:21.000Z, 2026-12-17T19:54:36.000Z, 2026-12-17T19:54:47.000Z, 2026-12-17T19:54:57.000Z, 2026-12-17T19:55:10.000Z, 2026-12-17T19:55:22.000Z, 2026-12-17T19:55:32.000Z, 2026-12-17T19:55:41.000Z, 2026-12-19T19:38:49.000Z, 2026-12-19T19:39:02.000Z
+release: STATUS PASS 7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+release.mjs status exit=0
+
+=== 4 I350 surface pins in the serving checkout (compare with R) (2026-12-21T02:11:22Z)
+26e7c5e6580e30040a64feee293e2e5daed8b51706db87308f1348aa9ff6aeea tools/v2/issue350-season-open-production.ts
+5ebd2ef85fd61634c70fd317ffabb69f2ff48ae4323dcd397919400e14452bc8 tools/v2/season-opening-check.ts
+a6fe9e428c50b9a40d525dc8e94e688805e2b2ad3f88a060561c3bba08a65d0d src/lib/rollover/season-opening.ts
+9a42b41bbeffa9b73dec9d8b1d34cc164194cc29ed2319e2512dab971522fe55 tools/v2/gap029-common.ts
+1368e9b100788fd67d2f378830445df424591368536c22473b11add62be629b0 data/reference/seasons.json
+9aaa8d4688206d03b0960bd03dcda199a642c5f7343570cc8bc2d439f5674f32 data/reference/clubs.json
+f8ff92fe8601983c3055b804f2e75589b486661df167e2ddf3d5dc45747fcde8 tools/v2/gap029-ops/prod-stage.sh
+9bee98b5b071694100a867d14008b9316652f93894568a5db01fd0833baa8170 tools/v2/gap029-ops/profile.production.env
+20ee3b452da9cb025a938a75c3200f44101fb094c1ad4662e70673df3d96b14e tools/maintenance/revalidate-season.ts
+3f3fe8ee8a4da5fea30f24e8320df0f62271e8202d055f90c7661d114705c984 src/lib/acquisition/settle-afl-api.ts
+cb1abeceb057618712489fd4947063704432a904250cd9e3f2fb94afc1f5b2a0 data/reference/source-families.json
+131541c13452be8304f17ffe1769403ae2f1885fbafb82cace87e893a552b31d data/reference/afl-api-identities.json
+
+=== 5 ops root, existing stage runs, stage_run_gate inputs (2026-12-21T02:11:22Z)
+drwx------ 5 arm arm 4096 Nov 12 13:48 /home/arm/ops/gap029-stages
+total 12
+drwx------ 6 arm arm 4096 Nov 12 13:49 a25306f9
+drwx------ 6 arm arm 4096 Nov 12 12:05 c1c4b22e
+drwx------ 7 arm arm 4096 Nov  3 20:10 f05a2e78
+-- /home/arm/ops/gap029-stages/a25306f9/
+   total 16
+   drwx------  2 arm arm 4096 Nov 12 16:01 accepted
+   drwxrwxr-x 18 arm arm 4096 Nov 12 13:49 cand
+   drwx------  2 arm arm 4096 Nov 12 13:50 in
+   drwx------  3 arm arm 4096 Nov 12 13:50 runs
+   cand HEAD=a25306f930015acef602bcc60d76613bdcc3d466 status_lines=0
+   accepted: I336.json 
+   runs: I336-20261112T025001Z 
+   in: cand.tar.gz 
+-- /home/arm/ops/gap029-stages/c1c4b22e/
+   total 16
+   drwx------  2 arm arm 4096 Nov 12 12:05 accepted
+   drwxrwxr-x 18 arm arm 4096 Nov 12 12:05 cand
+   drwx------  2 arm arm 4096 Nov 12 12:06 in
+   drwx------  3 arm arm 4096 Nov 12 12:06 runs
+   cand HEAD=c1c4b22ee15007111eab66f6d354e0b9ecbb2ade status_lines=0
+   accepted: 
+   runs: I336-20261112T010605Z 
+   in: cand.tar.gz 
+-- /home/arm/ops/gap029-stages/f05a2e78/
+   total 20
+   drwx------  2 arm arm 4096 Nov  3 20:08 accepted
+   drwxr-xr-x 18 arm arm 4096 Nov  3 18:44 cand
+   drwx------  3 arm arm 4096 Nov  3 20:10 final
+   drwx------  2 arm arm 4096 Nov  3 20:02 in
+   drwx------  6 arm arm 4096 Nov  3 20:02 runs
+   cand HEAD=f05a2e78fdd0d90824789ab81ee2d2e4ffe3ab8f status_lines=0
+   accepted: S1.json S2.json S3.json S4.json 
+   runs: S1-20261103T074434Z S2-20261103T080332Z S3-20261103T081918Z S4-20261103T090149Z 
+   in: cand.tar.gz 
+I350 runs anywhere: 0; I350 accepted anywhere: 0
+
+=== 6 backup root, disk, permissions (2026-12-21T02:11:22Z)
+drwx------ 34 arm arm 12288 Nov 12 13:50 /home/arm/backups/afldb
+backup root writable by arm: yes
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        77G   38G   39G  50% /
+/dev/vda1        77G   38G   39G  50% /
+/dev/vda1        77G   38G   39G  50% /
+backup_root_avail_bytes=41634353152 (capture needs >= 2147483648)
+backup root entries: 90; newest 10:
+   total 248400
+   drwx------ 2 arm arm     4096 Nov 12 13:50 gap029-I336-20261112T025001Z
+   drwx------ 2 arm arm     4096 Nov 12 12:06 gap029-I336-20261112T010605Z
+   drwx------ 2 arm arm     4096 Nov  4 13:10 issue333-o2-20261104T021037Z
+   drwx------ 2 arm arm     4096 Nov  3 20:10 gap029-S4-20261103T091009Z
+   drwx------ 2 arm arm     4096 Nov  3 20:01 gap029-S4-20261103T090149Z
+   drwx------ 2 arm arm     4096 Nov  3 19:19 gap029-S3-20261103T081918Z
+   drwx------ 2 arm arm     4096 Nov  3 19:03 gap029-S2-20261103T080332Z
+   drwx------ 2 arm arm     4096 Nov  3 18:44 gap029-S1-20261103T074434Z
+   drwx------ 2 arm arm     4096 Nov  2 19:37 c4b-924ff273-r2
+   drwx------ 2 arm arm     4096 Nov  2 16:27 c4b-ea98a35f-r1
+gap029 capture dirs: 8
+880M	/home/arm/backups/afldb
+
+=== 7 credential channel: key NAMES only (2026-12-21T02:11:22Z)
+AFLDB_BACKUP_DATABASE_URL present
+AFLDB_IMPORT_DATABASE_URL present
+AFLDB_OWNER_DATABASE_URL present
+DATABASE_URL present
+AFLDB_REVALIDATE_URL present
+AFLDB_REVALIDATE_SECRET present
+AFLDB_BETA_GATE present
+AFLDB_BETA_GATE value: on
+env file mode -rw------- arm
+
+=== 8 services, timers, schedules (read-only) (2026-12-21T02:11:22Z)
+afldb.service active=active enabled=enabled
+afldb-settle-afltables.service active=inactive enabled=static
+afldb-settle-afltables.timer active=inactive enabled=disabled
+afldb-settle-afl-api.service active=inactive enabled=static
+afldb-settle-afl-api.timer active=active enabled=enabled
+afldb-settle-afl-api-brownlow.service active=inactive enabled=static
+afldb-settle-afl-api-brownlow.timer active=inactive enabled=disabled
+afldb-email-intake.service active=inactive enabled=not-found
+afldb-email-intake.timer active=inactive enabled=not-found
+postgresql@16-main.service active=active enabled=enabled-runtime
+afldb.service MainPID=4105253 ActiveEnter=Sun 2026-11-22 14:42:40 AEDT NRestarts=0
+   NEXT                              LEFT LAST                                PASSED UNIT                           ACTIVATES
+   Mon 2026-12-21 13:22:00 AEDT     10min Mon 2026-12-21 13:07:01 AEDT  4min 21s ago afldb-isr-prune.timer          afldb-isr-prune.service
+   Mon 2026-12-21 14:30:16 AEDT  1h 18min Sun 2026-12-20 23:00:01 AEDT       14h ago apt-daily.timer                apt-daily.service
+   Tue 2026-12-22 00:00:00 AEDT       10h Mon 2026-12-21 00:00:01 AEDT       13h ago dpkg-db-backup.timer           dpkg-db-backup.service
+   Tue 2026-12-22 02:26:32 AEDT       13h Mon 2026-12-21 02:25:01 AEDT       10h ago afldb-backup.timer             afldb-backup.service
+   Tue 2026-12-22 05:06:35 AEDT       15h Mon 2026-12-21 05:05:45 AEDT        8h ago afldb-settle-afl-api.timer     afldb-settle-afl-api.service
+   Tue 2026-12-22 06:23:11 AEDT       17h Mon 2026-12-21 06:27:39 AEDT        6h ago apt-daily-upgrade.timer        apt-daily-upgrade.service
+   Wed 2026-12-23 03:36:14 AEDT 1 day 14h Wed 2026-12-16 03:35:35 AEDT    5 days ago afldb-backup-verify.timer      afldb-backup-verify.service
+crontab (arm, values after = masked):
+authorized_keys forced-command lines: 3
+   command="/bin/sh /home/arm/projects/afldb/deploy/afldb-settle-failure-status.sh"
+   command="/usr/bin/rrsync -ro /home/arm/backups/afldb-scheduled"
+   command="/bin/sh /home/arm/afldb-ops-prod/afldb-disk-status.sh"
+no writer/migration/dump process
+
+=== 9 database identity, ledger, actor, 2027 state (afldb_backup, read-only session) (2026-12-21T02:11:23Z)
+credential parsed: user=afldb_backup host=localhost port=5432 db=afldb_prod (password not printed)
+transaction_read_only | on
+identity | afldb_prod | afldb_backup | 66668 | 7674454702926115004 | 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) | 16/main
+db_owner | afldb_owner
+ledger | 118 | 118_fixtures_unconfirmed_participants.sql
+ledger_last3 | 118_fixtures_unconfirmed_participants.sql
+ledger_last3 | 117_brownlow_provider_eligibility_unknown.sql
+ledger_last3 | 116_brownlow_correction_receipts.sql
+extensions | pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+actor1 | 1 | super_admin | t | t
+enabled_super_admins | 1
+seasons | 130 | 1897 | 2026 | 2024:complete,2025:complete,2026:complete
+season2027_rows | 0
+clubs_current | 18 | 18 | 0 | 24
+clubs_2026_ids | {1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24}
+orgs | 21 | 18 | 0
+orgs_2026_ids | {1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24}
+identity_2027_resolved | 0 | 21
+lists | 18 | 18
+fixtures_2027_dates | 2027-03-17 | 2027-07-04 | 218
+fixtures_2027 | home_and_away | 1 | 24 | 207
+fixtures_2027 | semi_final |  |  | 2
+fixtures_2027 | grand_final |  |  | 1
+fixtures_2027 | elimination_final |  |  | 2
+fixtures_2027 | qualifying_final |  |  | 2
+fixtures_2027 | wildcard_final |  |  | 2
+fixtures_2027 | preliminary_final |  |  | 2
+matches_2027 | 0
+staging_afl_api_match_2027 | 0
+import_batches | 127 | 134
+last_batches | 134 | settle-afl-api.ts | completed | 2026-12-21 05:05:47.70776+11 | AFLDB-ISSUE-228 settle; snapshot=afl-api-2027-2026-12-20-180546; season=2027; mode=apply; auto-apply
+last_batches | 133 | settle-afl-api.ts | completed | 2026-12-20 05:01:47.845743+11 | AFLDB-ISSUE-228 settle; snapshot=afl-api-2027-2026-12-19-180146; season=2027; mode=apply; auto-apply
+last_batches | 132 | settle-afl-api.ts | completed | 2026-12-19 05:10:17.77835+11 | AFLDB-ISSUE-228 settle; snapshot=afl-api-2027-2026-12-18-181016; season=2027; mode=apply; auto-apply
+last_batches | 131 | settle-afl-api.ts | completed | 2026-12-18 05:11:03.43395+11 | AFLDB-ISSUE-228 settle; snapshot=afl-api-2027-2026-12-17-181101; season=2027; mode=apply; auto-apply
+sessions_by_app | postgres.js | 2
+sessions_by_app | afldb-i350-ro-preflight | 1
+psql exit=0
+
+=== 10 local HTTP health (loopback) (2026-12-21T02:11:23Z)
+health http=200
+
+=== END read-only preflight 2026-12-21T02:11:23Z
