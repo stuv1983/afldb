@@ -1,6 +1,14 @@
-# AFLDB-ISSUE-350: February 2027 readiness packet and opening runbook
+# AFLDB-ISSUE-350: readiness packet and opening runbook (revision 2: Wed 23 Dec 2026 sitting)
 
-**Prepared 21 Dec 2026 (branch `claude/issue-350`, base `origin/main` `e810acf8`). Not an execution approval.** It corrects and
+**Revision 2, 21 Dec 2026 (branch `claude/issue-350-early-opening`, base `origin/main` `004192e3`). Not an execution approval.**
+On 21 Dec the owner chose Option A: an attended opening on **Wed 23 Dec 2026 from 11:00 AEDT**. D-350-1 is amended, the 8 Dec
+"do not open 2027 early" direction is superseded for this issue, D-350-R is retained, and O-350-T is acknowledged. O-11 is still
+outstanding ([decision record](../../docs/v2/evidence/issue350-early-opening-20261221/README.md)). Revision 2 changes the dates,
+the timeline (§3), the preconditions (§4), the drift comparison (§8) and the monitoring (§12). It adds the owner checklist (§14) and
+the list of what can stop 23 Dec (§15). The tooling, contract, expected writes and failure handling are unchanged. The February dates
+in §2 explain the 24 h rule. They are no longer the schedule.
+
+**Revision 1, prepared 21 Dec 2026 (branch `claude/issue-350`, base `origin/main` `e810acf8`).** It corrects and
 extends the approved R8 draft
 ([R8-OPENING-PLAN-2027-DRAFT.md](../../docs/v2/evidence/backlog-20261121/R8-OPENING-PLAN-2027-DRAFT.md)) and procedure 01
 ([01-season-opening.md](../../docs/v2/evidence/remediation-20261114/run2/ops/procedures/01-season-opening.md)). Where this page and R8
@@ -12,20 +20,26 @@ anything. Every database write below happened on disposable copies of the verifi
 
 ## 0. Verdict
 
-**READY WITH CONDITIONS for the February capture.** The tooling, the contract, the wrapper ceremony and the nightly behaviour are
-verified on production-copy rehearsals at the revision production serves per the records (`7d92042f`). Capture readiness is not
-execution approval. Three conditions stand before **execution**:
+**Revision 2 (21 Dec): READY WITH CONDITIONS for the Wed 23 Dec 2026 sitting.** No technical blocker is known in the repository.
+The tooling, the contract, the wrapper ceremony and the nightly behaviour are verified on production-copy rehearsals at the revision
+production serves per the records (`7d92042f`). That is readiness, not execution approval. The conditions before **execution**:
 
-1. **Owner decision O-350-T (new, §2):** acknowledge that the binding capture, restore, plan, approval and apply all run on
-   **Tue 23 Feb 2027**, within about 23 h 40 min of one backup. The Fri 19 Feb run stays as confirmed, but it can only be a preview:
-   no plan, approval or backup from 19 Feb can open the season on 23 Feb. Neither date moves.
-2. **G0b (ISSUE-332, R8 §3 row 1):** signed before the 23 Feb apply, or the owner records in writing the R8 §3 row 1 decision to open
-   with G0b only partly met. The prepared statement is still unsigned (owner packet 8 Dec §4; refreshed 10 Dec, O-10). ISSUE-332 needs
-   G0b before Opening Round (17 Mar) either way.
-3. **Execution approval (O-11):** the owner approves the actual 23 Feb plan digest through `approve`. It does not exist yet.
+1. ~~O-350-T~~ **acknowledged 21 Dec**: the whole binding sequence runs in the one 23 Dec sitting (§2).
+2. **G0b (ISSUE-332, R8 §3 row 1):** the refreshed statement (689 of 693, [decision record](../../docs/v2/evidence/issue350-early-opening-20261221/README.md)
+   §2) is signed before the apply. Otherwise the owner records in writing the R8 §3 row 1 decision to open with G0b only partly met.
+   ISSUE-332 needs G0b before Opening Round (17 Mar) either way.
+3. **Execution approval (O-11):** the owner reviews the actual 23 Dec plan digest, revision, database state and write set, then
+   approves through `approve`. None of these exists yet.
+4. **The sitting's own STOP conditions** (§4, §15): above all, R = `7d92042f` with ledger 118, the production-host route and the
+   streamanator restore workspace ready, and live state NOT_OPEN.
 
-ISSUE-350 stays OPEN until the opening is applied and accepted on production, G0 reads OPEN (by 10 Mar 2027) and G0c passes on the
-first nightly after the opening.
+No value in this packet is current production evidence. The 21 Dec reference values come from a copy of the 21 Dec off-host dump.
+
+ISSUE-350 stays OPEN until the opening is applied and accepted on production, G0 reads OPEN and G0c passes on the first nightly
+after the opening (Thu 24 Dec ~05:00 AEDT if opened on 23 Dec).
+
+Revision 1's verdict (21 Dec, superseded by the above): READY WITH CONDITIONS for the February capture; conditions O-350-T, G0b,
+O-11.
 
 ## 1. What is verified, what is known, what only February can supply
 
@@ -40,14 +54,14 @@ first nightly after the opening.
 | Verified rehearsal | Nightly: before the opening a 2027 unit HALTs `season_row_missing` with nothing written; after it, an empty feed applies a no-op batch; a simulated Round 1 unit (real 2027 vocabulary) loads 1 match, 2 club-seasons, NULL attendance and Brownlow kept NULL; a repeat changes nothing; no pre-2027 row changes | evidence F |
 | Verified rehearsal | Reversal restores the pre-opening digest, works after an empty nightly, and refuses once a 2027 match exists | evidence R |
 | Verified rehearsal | Public pages at `7d92042f` and at `3d3b89fb` (DEV/main) render with no error in all three states; differences are only the expected ones (§9) | evidence G |
-| Known fact (records) | D-350-1 window 15 Feb–3 Mar 2027; G0 by 10 Mar; D-350-R: R = serving revision at capture, pins re-derived, ISSUE-348 load a prerequisite, no wait for ISSUE-351 | issues.md ISSUE-350 |
-| Known fact (records) | Owner, 8 Dec: "Keep Friday 19 February 2027 for capture. I confirm Tuesday 23 February 2027 at 11:00 AEDT as the planned opening. Production execution remains subject to the refreshed plan and its approval." | owner packet 8 Dec §5 |
+| Known fact (records) | D-350-1 **amended 21 Dec: Wed 23 Dec 2026 from 11:00 AEDT** (was 15 Feb–3 Mar 2027); G0 still no later than 10 Mar; D-350-R retained: R = serving revision at capture, pins re-derived, ISSUE-348 load a prerequisite, no wait for ISSUE-351 | decision record §1 |
+| Superseded (records) | Owner, 8 Dec: "Keep Friday 19 February 2027 for capture. I confirm Tuesday 23 February 2027 at 11:00 AEDT as the planned opening. …"; and the 8 Dec "Do not open 2027 early" | owner packet 8 Dec §5; successor-repin-20261208 README:16-18 |
 | Known fact (records) | ISSUE-348 RESOLVED 7 Dec 2026 (production load, batch 119): the prerequisite is met, and the load did not touch the I350 surface (digest still `de1f574b…` on the 21 Dec copy) | issues.md ISSUE-348; evidence A |
 | Known fact (records) | R8 precondition 3 (revalidation keys on every worker) met at sitting A1, 22 Nov (`revalidate-season` exit 0, 2/2 workers) | SITTING-A1-A2-20261122.md |
 | Known fact (code) | 2027 has no Opening Round: rounds 1–24, then WF/QE/SF/PF/GF (`source-families.json` `afl_api_2027`, from the 1 Nov 2026 feed); the 2027 fixtures start 2027-03-17 | evidence A |
-| February only | R (re-derived at capture), every pin at R, the production identity, ledger head, the backup sha256 and times, the restore evidence, the plan digest and expiry, the live baseline digest | `prep`/`preflight`/`capture`/`plan` |
-| Owner decision | O-350-T (§2), G0b signature (ISSUE-332) | this page; owner packet |
-| Separate approval | O-11 execution approval of the 23 Feb digest (typed in `approve`); nothing else is approved by this page | `approve` |
+| Sitting only (23 Dec) | R (re-derived at capture), every pin at R, the production identity, ledger head, the backup sha256 and times, the restore evidence, the plan digest and expiry, the live baseline digest | `prep`/`preflight`/`capture`/`plan` |
+| Owner decision | O-350-T acknowledged 21 Dec; G0b signature (ISSUE-332) outstanding | decision record |
+| Separate approval | O-11 execution approval of the 23 Dec digest (typed in `approve`); nothing else is approved by this page | `approve` |
 
 ## 2. Correction to R8 §1: one backup, one plan, one day
 
@@ -68,39 +82,53 @@ on 23 Feb. Both parts are wrong, and the safeguards that make them wrong must no
 Verified: simulation N3 (approval to 4 days later: both refusals), N4 (expiry past capture + 23 h 40 min: refused), and the unit test
 "a plan, backup or approval from the Friday 19 Feb capture cannot execute the Tuesday 23 Feb opening".
 
-**Consequence:** on Tue 23 Feb the owner runs the full sequence (capture → restore-assemble → plan → approve → apply → accept) inside
-one backup's window. On 19 Feb the same sequence stops after `plan`: a dress rehearsal that proves R, the pins, the production identity,
-the capture path and the expected writes four days early. **O-350-T asks the owner to acknowledge this.** It changes neither date
-(capture 19 Feb as confirmed; opening 23 Feb 11:00 AEDT as confirmed) and no write. It moves the binding backup to the opening day.
+**Consequence (revision 2):** on Wed 23 Dec 2026 the owner runs the full sequence (capture → restore-assemble → plan → approve →
+apply → accept) inside one backup's window. There is no preview run. The owner acknowledged this (O-350-T, 21 Dec). The 21 Dec
+production-copy values (§7) are the only reference to compare against.
 
-## 3. Timeline (AEDT; avoid 02:10–02:40, Wed 03:20–03:45, 04:50–05:45 settle, 05:45–07:15 apt, the weekly 10:00–10:30 slot)
+Revision 1 consequence (superseded): Tue 23 Feb binding, Fri 19 Feb preview stopping after `plan`.
+
+## 3. Timeline (revision 2; AEDT; avoid 02:10–02:40, Wed 03:20–03:45, 04:50–05:45 settle, 05:45–07:15 apt, the Tuesday 10:00–10:30 slot)
+
+Wed 23 Dec is not a weekly-slot Tuesday, so 11:00 is clear of every avoided time. 11:00 AEDT = `2026-12-23T00:00:00Z`.
 
 | When | What | Writes production? |
 |---|---|---|
-| Fri 19 Feb from 10:30 | Preview: `prep`, `preflight`, `capture` (one backup into BACKUP_ROOT), restore-assemble on streamanator, `plan`. Record R, pins, identity, baseline digest, changes. **No `approve`, no `apply`.** | Backup file only |
-| Fri 19 Feb | Compare the preview with §7. Any difference in R's pins, changes or baseline digest is investigated before 23 Feb | No |
-| Tue 23 Feb 07:30–09:30 | Binding: `preflight`, `capture` (new run), restore-assemble, `plan` | Backup file only |
-| Tue 23 Feb ~09:30–10:00, or 10:30–10:50 | Owner reviews the plan summary against §7 and runs `approve` (it only writes files under the run directory; it does not touch the database) with `NOT_BEFORE` 2027-02-23T00:00:00Z (11:00 AEDT) and `EXPIRES` the same day, no later than the earlier of the plan expiry and the printed "approvals must expire before" | No |
-| Tue 23 Feb from 11:00 (launch at about 11:02, off the 5-minute timer boundary; see §10) | `apply` (one detached run), `report` if the session drops, `accept`, G0, `revalidate-season --season 2027` | **Yes: the opening** |
-| Wed 24 Feb ~05:00 | G0c: the first nightly after the opening applies, with no `season_row_missing` HALT | Settle as usual |
-| By Wed 10 Mar | G0 recorded OPEN (ISSUE-332) | No |
+| Before Wed 23 Dec (Tue 22 Dec) | Checklist §14 part A: G0b decision, the runner route, the tarball of R, the streamanator restore workspace at R (needs its own authorisation for DEV-host writes), access test (one SSH login; do not burst, see §15) | No |
+| Wed 23 Dec 07:30–09:30 | Binding: `prep`, `preflight`, `capture` (one backup into BACKUP_ROOT), copy the capture to streamanator, restore-assemble, `plan` | Backup file only |
+| Wed 23 Dec ~09:30–10:50 | Owner reviews the plan summary against §7 and the live state (O-11), then runs `approve` with `NOT_BEFORE` `2026-12-23T00:00:00Z` (11:00 AEDT) and `EXPIRES` the same day, no later than the earlier of the plan expiry and the printed "approvals must expire before". `approve` only writes files under the run directory; it does not touch the database | No |
+| Wed 23 Dec from 11:00 (launch at about 11:02, off the 5-minute timer boundary; see §10) | `apply` (one detached run), `report` if the session drops, `accept`, G0 with a fresh ISSUE-332 liveness reading, `revalidate-season --season 2027` | **Yes: the opening** |
+| Thu 24 Dec ~05:00 (read from 07:30) | G0c: the first nightly after the opening applies, with no `season_row_missing` HALT; the hourly check OK | Settle as usual |
 | Before the apply | G0b signed, or the owner's written R8 §3 row 1 decision (§0) | No |
-| Wed 17 Mar | first 2027 match | No |
+| 24 Dec – 17 Mar | The empty 2027 season is public to beta users (§9; owner-accepted). Reversal stays possible until a 2027 row depends on the season (§11) | No |
+| Wed 17 Mar 2027 | first 2027 match; the first real 2027 load the next morning (§12) | No |
 
-If 23 Feb fails before the apply, nothing is written. What a retry needs depends on where it stopped (§10). A wrapper STOP before the
-apply lock is taken can be re-run on the same run. A tool refusal or rollback needs a new capture, plan and approval, possibly the same
-day. A later day inside D-350-1's window (to 3 Mar) is a new owner decision, not an amendment of D-350-1.
+If 23 Dec fails before the apply, nothing is written. What a retry needs depends on where it stopped (§10). A wrapper STOP before the
+apply lock is taken can be re-run on the same run, while the approval and backup are still inside their limits. A tool refusal or
+rollback needs a new capture, plan and approval, possibly the same day. **Any other day is a new owner decision on D-350-1**, not
+a carry-over: no backup, plan or approval from 23 Dec survives 24 h. The latest date for G0 remains 10 Mar 2027.
+
+Revision 1 timeline (superseded): preview Fri 19 Feb, binding Tue 23 Feb 2027, G0c Wed 24 Feb.
 
 ## 4. Preconditions (each a STOP)
 
-1. O-350-T acknowledged (§2), and on 23 Feb the owner is present for `approve`.
+1. O-350-T acknowledged (done 21 Dec), and the owner is present from `preflight` to `accept` on 23 Dec.
 2. R = the revision production serves when the capture starts (`release.mjs status`). If it is not `7d92042f`, re-derive every pin
-   (§7); if the I350 surface files differ from §7, STOP for a new review. **No release may be promoted before the 23 Feb apply.** The
+   (§7); if the I350 surface files differ from §7, STOP for a new review. **No release may be promoted before the 23 Dec apply.** The
    ISSUE-351 successor carries migration 119 (`119_draftguru_gate_app_read.sql`, already on `main`), while
    `profile.production.env:20-21` (identical at R and `main`) expects ledger 118. After such a release, `preflight`
-   (`prod-stage.sh:127-128`) and the capture check refuse. Opening on that route needs a re-pinned profile, re-derived pins and a new
-   review: an owner decision.
-   If one is, the 23 Feb pins are re-derived and compared again.
+   (`prod-stage.sh:127-128`), the capture, the capture check and restore assembly all refuse. This is now tracked as an ISSUE-351
+   release-readiness defect with a remediation plan
+   ([record](../../docs/v2/evidence/issue350-early-opening-20261221/ISSUE-351-M119-LEDGER-MISMATCH.md)). Opening at 23 Dec
+   does not fix it, and the opening must not wait for it.
+2a. **Runner route (revision 2):** the workstation has no Node, and streamanator has no `afldb` SSH alias (read 21 Dec). So the
+   workstation runner in §5 is not available as things stand. Use the **production-host route** (procedure 01 §5,
+   `prod-stage.sh` on the production host with the profile's pinned node), the route the wrapper uses on production. A different
+   runner host is an owner choice made before the sitting and checked there. Do not set it up during the sitting.
+2b. **Restore workspace:** restore-assemble needs a workspace on streamanator with `cand/` (the checkout at R plus `node_modules`),
+   `pg-root/` and `venv/` (`restore-assemble-host.sh` usage line). The 21 Dec workspace was deleted. Preparing one writes to the
+   DEV host and is outside this records task. It needs its own authorisation. streamanator had 456 G free on `/mnt/ssd` and
+   PostgreSQL 16 (21 Dec).
 3. The production checkout's `package.json`/`package-lock.json` equal R's (`prep` refuses otherwise).
 4. R8 §3 rows 1, 2, 4 and 5 re-checked on the day: G0b route (ISSUE-332), R3 backups verified, procedure 01 §3 rows 1–8 (settle HALT
    present at R, `.env` key names present, no settle due or running, no release in flight), admin season editor quiet.
@@ -116,8 +144,8 @@ simulated). The runner prints copy-ready owner commands after `prepare`:
 ```
 node --import tsx tools/v2/gap029-stage.ts pack    --rev <R> --out-dir <PACK>
 node --import tsx tools/v2/gap029-stage.ts prepare --stage I350 --rev <R> --tar <TAR> --tar-sha256 <SHA> --private-root <RUNS> --restore-workspace <RW> --restore-host <streamanator alias>
-#   19 Feb: STOP HERE (preview). 23 Feb: continue.
-node --import tsx tools/v2/gap029-stage.ts approve --run-dir <RUN> --digest <PLAN DIGEST> --expires <ISO Z> [--not-before 2027-02-23T00:00:00Z]
+#   revision 2: no preview; continue on the same day
+node --import tsx tools/v2/gap029-stage.ts approve --run-dir <RUN> --digest <PLAN DIGEST> --expires <ISO Z> [--not-before 2026-12-23T00:00:00Z]
 node --import tsx tools/v2/gap029-stage.ts apply   --run-dir <RUN>
 node --import tsx tools/v2/gap029-stage.ts report  --run-dir <RUN>     # only if the session dropped; never starts another apply
 node --import tsx tools/v2/gap029-stage.ts accept  --run-dir <RUN>
@@ -162,12 +190,13 @@ revision = R; window on 23 Feb from 11:00 AEDT; expiry before both printed limit
 Main (`e810acf8`) and DEV (`3d3b89fb`) hold the same I350 tool, library, contract, check, wrapper and settle bytes as `7d92042f`. Only
 `revalidate-season.ts` (adds `--checkout-env`) and `season-revalidation.ts` differ, and the step 9 command is unchanged.
 
-## 8. Drift and existing-state handling between 19 and 23 Feb
+## 8. Drift and existing-state handling (revision 2: against the 21 Dec reference)
 
-Compare the 23 Feb plan with the 19 Feb preview on `changes`, `state`, `baselineDigest`, `seasonsSha256`/`clubsSha256` and `revision`.
-Do not compare the plan digest: it always differs, because it binds the run's own backup and times.
+With no preview, compare the 23 Dec plan with §7 (the 21 Dec copy at `7d92042f`) on `changes`, `state`, `baselineDigest`,
+`seasonsSha256`/`clubsSha256` and `revision`. Do not compare the plan digest: it always differs, because it binds the run's own
+backup and times. Admin edits to clubs or lists between 21 and 23 Dec would change the baseline digest (row (a)).
 
-| What 23 Feb shows | Meaning | Action |
+| What 23 Dec shows | Meaning | Action |
 |---|---|---|
 | Same changes and baseline digest | Nothing on the I350 surface moved (nightlies never move it) | proceed to approval |
 | (a) Different baseline digest, same changes | A clubs, organisations or list row changed (e.g. an admin edit) | find the change; approve only if it is understood and the contract still holds |
@@ -188,6 +217,9 @@ written. A new plan needs a new capture and a new approval.
   Up to one ISR window per worker until step 9 runs.
 - **After the first 2027 round:** the season page shows the round, ladder, leading goalkickers and "as at <date> (round 1)"; club pages
   gain a 2027 row; attendance not supplied shows "—" (NULL, not 0); `brownlow_votes` stays NULL; search answers 2027 questions.
+- **Duration (revision 2, owner-accepted):** the empty state lasts from 23 Dec 2026 to the first match on 17 Mar 2027, not about three
+  weeks. Separately, ISSUE-410: the player profile closes current players' career spans at 2027-01-01T00:00Z, because it reads the
+  wall clock. That happens whether or not 2027 is open; the opening does not change it.
 - **Nightly:** before the opening, any 2027 unit HALTs with nothing written (the ISSUE-332 alarm fires). After it, empty feeds apply a
   no-op batch and leave the season row untouched. Units load as above, and re-runs are idempotent.
 
@@ -219,8 +251,12 @@ whether the row goes (and the DELETE is removed or kept by an explicit decision)
 
 ## 12. Monitoring after the opening
 
-- G0c (Wed 24 Feb ~05:00): the settle unit `Result=success`, the hourly ISSUE-332 check OK, and a completed settle batch for season 2027
-  with no `season_row_missing`.
+- G0c (Thu 24 Dec ~05:00 AEDT, if opened 23 Dec): the settle unit `Result=success`, the hourly ISSUE-332 check OK, and a completed
+  settle batch for season 2027 with no `season_row_missing`. The nightly takes its season from the repository register
+  `data/reference/seasons.json` (`deploy/afldb-settle-afltables.sh:130-136`), not from the database row. So opening the row does not
+  change what the nightly fetches. It only removes the HALT that 2027 units would otherwise hit.
+- 24 Dec – 17 Mar (revision 2): about twelve weeks of empty-feed nightlies against an open 2027 (rehearsed behaviour: no-op batch,
+  season row untouched). The hourly ISSUE-332 check continues. Fixture amendments do not touch the I350 surface.
 - First match night (2027-03-17 → morning of 18 Mar): the first real 2027 load; `c7-observe.ts` and the ISSUE-332 hourly check.
 - **ISSUE-384 A-01** (Opening Round matching fix, on `main` only) does not affect 2027, which has no Opening Round. The production
   release plan recommends it before 2027 round 2. That is release work (ISSUE-351 path), outside this packet.
@@ -232,3 +268,97 @@ whether the row goes (and the DELETE is removed or kept by an explicit decision)
 - The production host route (`prod-stage.sh` on the real host, BACKUP_ROOT, the real SSH path) is unexercised. The simulation ran the
   same scripts with local ssh/scp stand-ins on streamanator.
 - Production state since the 21 Dec off-host dump is not read. Every February value comes from February.
+
+## 14. Owner execution checklist (revision 2, Wed 23 Dec 2026)
+
+Tick each box at the sitting from what the tools print that day. No value from this packet counts as current production evidence;
+the 21 Dec column in §7 is only the reference to compare against. A box that cannot be ticked is a STOP.
+
+**A. Before the sitting (by Tue 22 Dec)**
+
+- [ ] **G0b:** sign the refreshed statement ([decision record](../../docs/v2/evidence/issue350-early-opening-20261221/README.md) §2), or
+      record the written R8 §3 row 1 decision to open with G0b only partly met.
+- [ ] **Route:** production-host route chosen (§4 row 2a); the tarball of R (`7d92042f` unless production serves another revision) and
+      its sha256 ready for `prep`.
+- [ ] **Restore workspace:** the streamanator workspace at R prepared under its own authorisation (§4 row 2b); disk and PostgreSQL 16
+      re-checked.
+- [ ] **Access:** one SSH login to production as `arm` and one to streamanator succeed. No rapid retries: a burst of SSH attempts can
+      trip the home firewall's IPS and reset port 22 (§15).
+- [ ] **No release:** nothing promoted on production since `7d92042f`; no release, settle trigger or admin data edit planned before
+      the apply.
+
+**B. Production host and identity (23 Dec, from 07:30)**
+
+- [ ] `prep R <tar sha256>` passes: checkout equals R, `package.json`/`package-lock.json` equal R's.
+- [ ] `preflight R I350` passes: host `afldb-prod`, user `arm`, database `afldb_prod`, OID and system identifier as `preflight` prints
+      (R8 recorded 66668 / 7674454702926115004: a difference is a STOP), extensions as the profile, no writer unit active, order gate
+      clear, no earlier I350 run blocked by `stage_run_gate`.
+- [ ] **Serving revision** = R (`release.mjs status`), and the I350 surface pins at R match §7 (a difference is a STOP for review).
+- [ ] **Migration ledger** = 118 rows, last `118_fixtures_unconfirmed_participants.sql` (preflight prints it; any other value is a STOP;
+      see ISSUE-351).
+
+**C. Backup and restore verification**
+
+- [ ] `capture R I350`: one fresh backup in BACKUP_ROOT; the capture check passes; the ledger is unchanged across the capture.
+- [ ] Copy the capture directory to streamanator; `restore-assemble-host.sh` with `STAGE=I350` restores it on a NEW isolated cluster and
+      writes sealed restore evidence (restored ledger 118; production-target identity check passes).
+- [ ] Note the backup sha256, the restore-evidence sha256 and the backup time. The apply must start before backup + 24 h − 20 min.
+
+**D. Fresh plan and the exact expected write set**
+
+- [ ] `plan R I350 RUN`: state NOT_OPEN (or exactly case (b), §8), evidence class `GENUINE_PRODUCTION`, revision = R.
+- [ ] Write set **exactly**: INSERT 1 `seasons` row (2027, AFL, `in_progress`, notes "Season in progress at time of import.", every
+      measured column NULL); `clubs.last_season` and `club_organizations.last_season` 2026 → 2027 for ids
+      `[1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24]`; 1 audit `import_batches` row. Anything else is a STOP.
+- [ ] Baseline digest compared with `de1f574b…` (§7): equal, or the difference explained before approval (§8 row (a)).
+- [ ] The plan's `changes.clubIds`/`orgIds` equal the id lists hardcoded in `reverse-opening.sql` (§11).
+
+**E. O-11 approval**
+
+- [ ] The owner reviews the plan summary, the full digest, revision R, the live state and the write set, and is satisfied.
+- [ ] `approve R I350 RUN <DIGEST> <STATEMENT_FILE> <EXPIRES> 2026-12-23T00:00:00Z`: the statement names D-350-1, the full digest and the
+      full revision; window from 11:00 AEDT 23 Dec; expiry the same day and before both printed limits.
+
+**F. Application and verification**
+
+- [ ] At about 11:02 AEDT: `apply R I350 RUN` (once; detached). If the session drops, `report` only; never a second apply.
+- [ ] Outcome COMMITTED_VERIFIED (or NOTHING_WRITTEN with the reason found); `accept R I350 RUN` passes (outcome, state, verify).
+- [ ] **G0** (`season-opening-check.ts`, §5): exit 0 OPEN, `identityResolvedForYear` 18, lists 18/18, maxYear 2027, problems [];
+      after-digest equals `803bd836…` if the baseline was `de1f574b…`.
+- [ ] `revalidate-season.ts --season 2027`: exit 0, "2/2 worker(s)". Never restart as a fallback.
+- [ ] Public spot check (beta): `/seasons/2027` shows the empty "Season in progress" page; `/seasons/2026`, `/brownlow/2027` (404) and
+      `/clubs` as §9.
+
+**G. G0 acceptance (ISSUE-332)**
+
+- [ ] A fresh hourly-check liveness reading (runs present / expected since 22 Nov, all OK) taken with G0 and recorded.
+- [ ] G0 recorded OPEN in ISSUE-332's register with the date.
+
+**H. G0c (Thu 24 Dec)**
+
+- [ ] The settle unit ended `Result=success`; a completed settle batch for 2027; no `season_row_missing`; the hourly check OK.
+
+**I. Recovery and reversal conditions**
+
+- [ ] Any STOP before the apply: nothing is written. Follow §10 for what a retry needs. A different day needs a new owner decision.
+- [ ] OUTCOME_UNDETERMINED: `report`, then `state`; no second apply; owner decision (`stage_run_gate`). Do not touch lock or outcome files.
+- [ ] G0 not 0 after COMMITTED_VERIFIED: STOP and escalate; do not reverse in a hurry.
+- [ ] Reversal (`reverse-opening.sql`, owner-run, as `afldb_owner`) is available only while no 2027 match, club-season or staging
+      match exists (until 17–18 Mar 2027 at the earliest). Mind the case (b) caveat (§11). After that, a problem is a new incident.
+- [ ] Rollback of the application is unrelated to the opening and is not a recovery path for it.
+
+## 15. What could prevent execution on 23 Dec (revision 2)
+
+| Risk | Effect | Mitigation |
+|---|---|---|
+| G0b neither signed nor replaced by the written R8 §3 row 1 decision | the R8 precondition fails: no apply | sign the statement or record the decision before the sitting |
+| No runner route ready (workstation without Node; streamanator without an `afldb` alias) | cannot start | production-host route (§4 row 2a), decided before the sitting |
+| Restore workspace at R missing on streamanator | `plan` refuses without sealed restore evidence | prepare it on 22 Dec under its own authorisation |
+| A release promoted, or ledger ≠ 118 | `preflight` / capture refuse (ISSUE-351 mismatch) | no release before the apply; a different ledger is a STOP |
+| Production serves a revision other than `7d92042f` | pins re-derived; an I350 surface difference needs a review | STOP for review; it cannot be absorbed on the day |
+| A 2027 `seasons` row exists that is not the contract row, or club identity problems | plan refuses | STOP, owner decision (§8) |
+| SSH resets after repeated attempts (home firewall IPS, Aug 2026 record) | access lost mid-sitting | few, spaced SSH sessions; if it trips, the owner clears it in the firewall app; HTTP still works |
+| A writer unit or `settle-` process active at capture or apply (the :17 hourly check; 5-minute timers) | wrapper STOP before the lock | avoid :15–:20 for capture; launch apply at ~11:02 |
+| Backup freshness runs out (approval limit capture + 23 h 40 min; apply needs > 20 min left) | apply refuses | the whole sequence in one morning |
+| Owner unavailable for the full sitting or for G0c on 24 Dec | cannot approve / G0c unread | the owner confirms availability; G0c can be read later on 24 Dec from the logs |
+| Live production state unread since 21 Dec | unknown drift | the plan shows it; §8 decides |
