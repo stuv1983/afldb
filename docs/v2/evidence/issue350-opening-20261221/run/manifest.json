@@ -1,0 +1,42 @@
+{
+  "format": "afldb.gap029.stage-run.1",
+  "stage": "I350",
+  "operation": "issue350-season-open",
+  "revision": "7d92042fd11010eaa20966e2f49ae7a93e286568",
+  "evidenceClass": "GENUINE_PRODUCTION",
+  "profileName": "production",
+  "profileSha256": "9bee98b5b071694100a867d14008b9316652f93894568a5db01fd0833baa8170",
+  "target": {
+    "host": "localhost",
+    "port": 5432,
+    "database": "afldb_prod",
+    "user": "afldb_backup",
+    "systemIdentifier": "7674454702926115004",
+    "databaseOid": "66668",
+    "clusterName": "16/main",
+    "databaseComment": null
+  },
+  "planDigest": "94b7c325adf367e8b352fe1be09769c5939592f38f5c8abfca2acc91595ce745",
+  "planExpiresAt": "2026-12-22T05:24:14.975Z",
+  "backupCapturedAt": "2026-12-21T05:22:14.822Z",
+  "createdAt": "2026-12-21T05:24:15.921Z",
+  "captureDir": "/home/arm/backups/afldb/gap029-I350-20261221T052214Z",
+  "dumpName": "afldb_prod-20261221T052214Z.dump",
+  "provenanceName": "afldb_prod-20261221T052214Z.provenance.json",
+  "files": {
+    "dump": "f9f3cec34538b25048c57d27822e02a3326b48489be3f103ed3e82e0147c118f",
+    "provenance": "5c25c7083e41a72bebc59667967d304b27f60c5954b463e5e6d06b131f438c76",
+    "target.json": "5b0a54ee050f4d2d277efa0a8f557838f06e20c26e4eff8cf9d38c1d79f8a3b9",
+    "backup.json": "e6fc4600844d5d6f16984ee670e81ab342c620c0858d81db206046d37fdcda79",
+    "restore-evidence.json": "e9dc147b9e73e1dfff835c11414635e6be49b4ef60538304ab23cefadf2701e5",
+    "plan.json": "5c7cba772386581595684b161395b07dca86b8db86b8afe2841780785c1c5122"
+  },
+  "opsToolSha256": {
+    "tools/v2/gap029-ops.ts": "127aac5baa57246138339604947415bd94aca59d2a7f58f4bd240f589fc5c2ed",
+    "tools/v2/gap029-ops-lib.ts": "3c26358fc55d6aef1e8b80c581ce7794ad3bc5769619b11b25ad73d24d6ffd45",
+    "tools/v2/gap029-common.ts": "9a42b41bbeffa9b73dec9d8b1d34cc164194cc29ed2319e2512dab971522fe55",
+    "tools/v2/gap029-ops/prod-stage.sh": "f8ff92fe8601983c3055b804f2e75589b486661df167e2ddf3d5dc45747fcde8",
+    "tools/v2/gap029-ops/capture-prod-stage.sh": "5475c23cb45047c3a4ea0d5dc4023da3c42af3982838c9bd31c7a45ffd79b657",
+    "tools/v2/gap029-ops/restore-assemble-host.sh": "fb8b9e20648f1cd893847f42fdd1081e0d4d16d5eea8905e48d4536488582cdd"
+  }
+}

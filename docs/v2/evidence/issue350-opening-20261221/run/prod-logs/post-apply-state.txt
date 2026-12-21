@@ -1,0 +1,2 @@
+STATE PLANNED RESULT PRESENT (the season is open as contracted)
+[tool log /home/arm/ops/gap029-stages/7d92042f/runs/I350-20261221T052214Z/logs/state-2.log exit 0]

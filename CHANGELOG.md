@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### 2027 season opened on production (ISSUE-350, 332) (21 December 2026; production data change)
+
+- **Production now holds the 2027 season.** The owner amended D-350-1 to permit opening on Mon 21 Dec 2026 and gave O-11 for plan `94b7c325adf367e8b352fe1be09769c5939592f38f5c8abfca2acc91595ce745` at revision `7d92042f`. The audited I350 opening ran once at 2026-12-21T05:42:31Z (16:42 AEDT) on the workstation runner route and ended **COMMITTED_VERIFIED**. It inserted one `seasons` row for 2027 (every measured column NULL) and set `last_season` to 2027 on 18 `clubs` and 18 `club_organizations` rows, ids `[1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24]`. It also added one audit `import_batches` row (id 135). Nothing else was written.
+- **Verified:** `accept` ACCEPTED; G0 exit 0 OPEN, 18/18 identities, maxYear 2027, no problems; surface digest `803bd836…`, the rehearsed value; `revalidate-season --season 2027` reached 2/2 workers; release STATUS PASS. ISSUE-332 G0 is met, with a liveness reading of 694 of 698 hourly runs: only the four recorded 7 Dec outage hours are missing.
+- **Effect:** 2027 units in the nightly AFL API settle are expected to stop HALTing on `season_row_missing` (rehearsed; G0c will confirm it on production). Beta users now see `/seasons/2027` as an empty "Season in progress" page until the first 2027 match (17 Mar 2027). The signed-in page check is VISUAL: UNVERIFIED and was requested from the owner.
+- **Still open:** G0c on the first nightly after the opening (Tue 22 Dec 05:06 AEDT). Reversal (`reverse-opening.sql`) is available only by a separate owner decision, and only until a 2027 match, club-season or staging match exists. Record: `docs/v2/evidence/issue350-opening-20261221/README.md`.
+
 ### 2027 season opening: final readiness for the 23 Dec sitting; G0b signed (ISSUE-350, 332) (21 December 2026; records and an isolated simulation only; production not contacted)
 
 - **G0b (ISSUE-332) met through the automated monitoring route:** the owner confirmed both deliberate test alarm receipts (22 Nov and 10 Dec 2026) and signed the complete G0b statement. The fresh liveness reading at G0 stays required; G0, G0c and G1–G7 remain outstanding.

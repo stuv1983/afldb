@@ -1,0 +1,2 @@
+STATE BASELINE (the plan has not been applied)
+[tool log /home/arm/ops/gap029-stages/7d92042f/runs/I350-20261221T052214Z/logs/state-1.log exit 0]
