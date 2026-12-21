@@ -63,17 +63,32 @@ export const DEDICATED_DATABASES = Object.freeze(['afldb_v2_brownlow_policy_fina
 const TOOL = 'tools/dev/prepare-brownlow-2025-rehearsal.ts';
 const refuse = (why: string): never => { throw new Error(`refused: ${why}`); };
 
-async function proveTarget(dsn: string, database: string): Promise<void> {
-  const findings = checkIsolatedTestDsn(dsn, Number(process.env.AFLDB_V2_ISOLATED_PORT));
+/** The isolated-target checks on one session: DSN shape (loopback, the isolated port) and the server's own facts. */
+async function isolatedFindings(dsn: string, database: string): Promise<string[]> {
+  const findings = checkIsolatedTestDsn(dsn, Number(process.env.AFLDB_V2_ISOLATED_PORT)).map((f) => f.check);
+  if (findings.length) return findings;
   const sql = postgres(dsn, { connect_timeout: 5, max: 1, onnotice: () => {} });
   try {
-    if (!findings.length) {
-      const [row] = await sql.unsafe(ISOLATED_SERVER_FACTS_SQL);
-      findings.push(...checkIsolatedTestServer(database, {
-        clusterName: row?.cluster_name ?? null, databaseComment: row?.database_comment ?? null, currentDatabase: row?.current_database ?? null,
-      }));
-    }
-    if (findings.length) refuse(`isolated target checks failed (${findings.map((f) => f.check).join(', ')})`);
+    const [row] = await sql.unsafe(ISOLATED_SERVER_FACTS_SQL);
+    return checkIsolatedTestServer(database, {
+      clusterName: row?.cluster_name ?? null, databaseComment: row?.database_comment ?? null, currentDatabase: row?.current_database ?? null,
+    }).map((f) => f.check);
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
+}
+
+async function proveTarget(dsn: string, importDsn: string, database: string): Promise<void> {
+  // Both sessions are proven: every write goes through the import DSN (review L3), so it gets the same checks, and both
+  // must name one endpoint.
+  const a = new URL(dsn); const b = new URL(importDsn);
+  if (a.hostname !== b.hostname || a.port !== b.port) refuse('the owner and import DSNs name different endpoints');
+  for (const [name, d] of [['owner', dsn], ['import', importDsn]] as const) {
+    const bad = await isolatedFindings(d, database);
+    if (bad.length) refuse(`isolated target checks failed on the ${name} session (${bad.join(', ')})`);
+  }
+  const sql = postgres(dsn, { connect_timeout: 5, max: 1, onnotice: () => {} });
+  try {
     const [fresh] = await sql`SELECT
       (SELECT count(*)::int FROM external_identities e JOIN sources s ON s.id = e.source_id WHERE s.key = 'afl_api') AS identities,
       (SELECT count(*)::int FROM staging.afl_api_brownlow_vote) AS votes,
@@ -117,7 +132,7 @@ async function main(argv: string[]): Promise<void> {
   const brownlow = loadBrownlowSnapshot(root, pins.brownlow.label, registry);
   if (brownlow.season !== pins.season) refuse(`brownlow snapshot season ${brownlow.season}`);
 
-  await proveTarget(ownerDsn, database);
+  await proveTarget(ownerDsn, importDsn, database);
   const log = (line: string) => process.stderr.write(`${line}\n`);
   const out: Record<string, unknown> = { database, root, pins: { fixtures: pins.fixtures, matches: pins.matches, brownlow: pins.brownlow } };
   const imp = postgres(importDsn, { max: 1, onnotice: () => {} });

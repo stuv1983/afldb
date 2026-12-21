@@ -48,6 +48,8 @@ export type DedicatedProfile = {
   copy: { pattern: RegExp; why: string };
   /** Variables that must be set to exactly this value / must be unset. */
   requireEnv?: Record<string, string>;
+  /** Variables that must be set to a non-empty value (review L5: a strict closure run cannot silently skip). */
+  requireSetEnv?: string[];
   forbidEnv?: string[];
   /** Commands run in order inside `isolated-pg run <copy>` after the copy is made and before vitest (argv, no shell). */
   prepare?: (env: Env) => string[][];
@@ -66,7 +68,7 @@ const stage2025 = (env: Env): string[][] => (env[BROWNLOW_SOURCE_ENV]
   ? [['node', '--conditions=react-server', '--import', 'tsx', 'tools/dev/prepare-brownlow-2025-rehearsal.ts', '--root', env[BROWNLOW_SOURCE_ENV] as string]]
   : []);
 
-export const DEDICATED_PROFILES: Readonly<Record<string, DedicatedProfile>> = Object.freeze({
+const BASE_PROFILES: Record<string, DedicatedProfile> = {
   od5: {
     name: 'od5',
     description: 'settle-afl-api OD-5 reinstate on an afldb_v2_rb_*_test COPY of the seeded base (whole file)',
@@ -133,6 +135,18 @@ export const DEDICATED_PROFILES: Readonly<Record<string, DedicatedProfile>> = Ob
       : { requiredPassed: [], minPassed: 1,
         allowedSkips: [{ pattern: BLOCKED_413, count: 2, why: `T1, T3 need ${BROWNLOW_SOURCE_ENV} (AFLDB-ISSUE-413)` }] }),
   },
+};
+
+// Strict variants for the runs that close AFLDB-ISSUE-413 (review L5): the source root is required, so the blocked
+// skips can never be accepted; otherwise identical to the base profiles.
+const strict2025 = (name: 'brownlow-policy' | 'brownlow-eligibility'): DedicatedProfile => {
+  const p = BASE_PROFILES[name];
+  return { ...p, name: `${name}-2025`, description: `${p.description}; strict: requires ${BROWNLOW_SOURCE_ENV}`, requireSetEnv: [BROWNLOW_SOURCE_ENV] };
+};
+export const DEDICATED_PROFILES: Readonly<Record<string, DedicatedProfile>> = Object.freeze({
+  ...BASE_PROFILES,
+  'brownlow-policy-2025': strict2025('brownlow-policy'),
+  'brownlow-eligibility-2025': strict2025('brownlow-eligibility'),
 });
 
 export class DedicatedRefusal extends Error {}
@@ -145,6 +159,9 @@ export function checkDedicatedTargets(profileName: string, base: string, copy: s
   if (!profile.copy.pattern.test(copy)) throw new DedicatedRefusal(`profile ${profileName}: copy '${copy}' refused: ${profile.copy.why}`);
   for (const [k, v] of Object.entries(profile.requireEnv ?? {})) {
     if (env[k] !== v) throw new DedicatedRefusal(`profile ${profileName}: ${k}=${v} is required (the suite skips itself without it)`);
+  }
+  for (const k of profile.requireSetEnv ?? []) {
+    if (!env[k]) throw new DedicatedRefusal(`profile ${profileName}: ${k} must be set (this strict profile never accepts the blocked skips)`);
   }
   for (const k of profile.forbidEnv ?? []) {
     if (env[k] !== undefined && env[k] !== '') throw new DedicatedRefusal(`profile ${profileName}: ${k} must be unset (it changes what the acceptance step asserts)`);
@@ -182,7 +199,12 @@ export function evaluateDedicatedReport(report: VitestJsonReport, files: string[
 
   if (report.testResults.length === 0) problems.push('no test file ran (vitest found nothing for the given paths)');
   for (const f of files) {
-    const hit = report.testResults.filter((r) => norm(r.name).endsWith(norm(f).replace(/^\.\//, '')));
+    // Anchored at a path segment (review L2): a file matches itself, a directory matches the files under it.
+    const rel = norm(f).replace(/^\.\//, '').replace(/\/+$/, '');
+    const hit = report.testResults.filter((r) => {
+      const n = norm(r.name);
+      return n === rel || n.endsWith(`/${rel}`) || n.startsWith(`${rel}/`) || n.includes(`/${rel}/`);
+    });
     if (hit.length === 0) problems.push(`required file did not run: ${f}`);
   }
   for (const r of report.testResults) {

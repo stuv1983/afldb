@@ -143,6 +143,13 @@ describe('Brownlow fixture-identity prerequisite (stage B0)', () => {
     expect(WITHHELD_2025_LABELS).not.toContain(pin.label);
     expect(pin.manifestSha256).toMatch(/^[0-9a-f]{64}$/);
     expect(pin.manifestSha256).not.toBe(FIXTURE_PREREQUISITE_PIN.manifestSha256);
+    // Review L4: the production runner loads stage B0 with exactly two arguments (the default production pin) and
+    // refuses any loaded snapshot that is not bound to that pin, so a rehearsal pin cannot reach its write path.
+    const { readFileSync: rf } = await import('node:fs');
+    const runner = rf(join(__dirname, '..', 'tools', 'v2', 'brownlow-production-correction.ts'), 'utf8');
+    expect(runner.match(/loadFixturePrerequisite\(([^()]|\([^()]*\))*\)/g)).toEqual(["loadFixturePrerequisite(process.cwd(), opt('--snapshot-label'))"]);
+    expect(runner).toContain('if (fixtureStage.pin !== FIXTURE_PREREQUISITE_PIN) throw');
+    expect(runner).not.toMatch(/brownlow-2025-rehearsal-pin|rehearsalFixturePin/);
     // The production entry point (no pin argument) refuses the rehearsal label before reading anything.
     expect(() => loadFixturePrerequisite('/nonexistent-root', pin.label)).toThrow(/only the pinned snapshot 'afl-api-2025-2026-10-20-014218'/);
   });

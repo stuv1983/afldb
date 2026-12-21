@@ -591,12 +591,14 @@ describe('ISSUE-316 ladder-season-scope', () => {
             if (e.name === 'node_modules' || e.name === '.next') continue;
             const p = join(d, e.name);
             if (e.isDirectory()) files(p, out);
-            else if (/\.(ts|tsx|mts|mjs|cjs|js|py|sh)$/.test(e.name) && !e.name.endsWith('.d.mts')) out.push(p);
+            else if (/\.(ts|tsx|mts|mjs|cjs|js|py|sh|ya?ml|md|json)$/.test(e.name) && !e.name.endsWith('.d.mts')) out.push(p);
           }
           return out;
         };
         const rel = (p: string) => p.slice(process.cwd().length + 1).split('\\').join('/');
-        const all = ['src', 'tools', 'deploy', 'packages'].filter((d) => existsSync(d)).flatMap((d) => files(join(process.cwd(), d)));
+        // Review L6: also package.json scripts, playbooks and the agent workflows, wherever a launch could be wired in.
+        const all = ['src', 'tools', 'deploy', 'packages', 'playbooks', '.claude/workflows'].filter((d) => existsSync(d))
+          .flatMap((d) => files(join(process.cwd(), d))).concat(join(process.cwd(), 'package.json'));
         const naming = (re: RegExp) => all.filter((p) => re.test(readFileSync(p, 'utf8'))).map(rel).sort();
         expect(naming(/rehearsal-resolution-guard/)).toEqual(['tools/v2/rehearsal-package.mjs']);
         expect(naming(/\bresolutionLaunch\(/)).toEqual(['tools/db/rebuild-test.ts', 'tools/v2/rehearsal-package.mjs']);

@@ -1291,6 +1291,22 @@ describe('AFLDB-ISSUE-415 dedicated-suite result verification', () => {
     expect(policyPrep({ AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT: '/r' }).map((c) => c.slice(-3))).toEqual([
       ['--import', 'tsx', 'tools/dev/prepare-brownlow-clean-clone.ts'], ['tools/dev/prepare-brownlow-2025-rehearsal.ts', '--root', '/r']]);
     expect(DEDICATED_PROFILES['brownlow-eligibility'].prepare!({})).toEqual([]);
+    // Review L5: the strict -2025 variants refuse without the root and then never accept a blocked skip.
+    for (const name of ['brownlow-policy-2025', 'brownlow-eligibility-2025']) {
+      const p = DEDICATED_PROFILES[name];
+      const copy = name.startsWith('brownlow-policy') ? 'afldb_v2_brownlow_policy_final_test' : 'afldb_v2_brownlow_tristate_twelve_test';
+      expect(() => checkDedicatedTargets(name, 'afldb_v2_xbase_test', copy, {})).toThrow(/must be set/);
+      expect(checkDedicatedTargets(name, 'afldb_v2_xbase_test', copy, { AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT: '/r' })).toEqual(p.files);
+      expect(p.expect({ AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT: '/r' }).allowedSkips).toEqual([]);
+    }
+    // Review L2: required files match at a path segment; a directory matches the files under it.
+    const one = report([{ name: 'tests/integration/foo-x.test.ts', tests: [a('t', 'passed')] }]);
+    const floor1 = freeFormExpectation(1, [], []);
+    expect(evaluateDedicatedReport(one, ['x.test.ts'], floor1).problems.join(' ')).toMatch(/required file did not run: x\.test\.ts/);
+    expect(evaluateDedicatedReport(one, ['foo-x.test.ts'], floor1).ok).toBe(true);
+    expect(evaluateDedicatedReport(one, ['tests/integration'], floor1).ok).toBe(true);
+    expect(evaluateDedicatedReport(one, ['tests/integration/'], floor1).ok).toBe(true);
+    expect(evaluateDedicatedReport(one, ['tests/unit'], floor1).ok).toBe(false);
     // Every profile's files exist and every profile refuses the protected names through its own patterns too.
     for (const p of Object.values(DEDICATED_PROFILES)) {
       for (const f of p.files) expect(existsSync(join(__dirname, '..', f)), f).toBe(true);
@@ -1356,6 +1372,10 @@ if (cmd === 'run') { const i = rest.indexOf('--'); const r = spawnSync(rest[i + 
       expect(run('--profile', 'od5').status).toBe(2);
       expect(run('--profile', 'brownlow-pending-populated').status).toBe(2);
       expect(run('--profile', 'od5', '--', 'cases/passing.test.ts').status).toBe(2);
+      // Review L1: an invalid expectation is refused before the copy is made, not after a full run.
+      for (const bad of [['--min-passed', '0'], ['--min-passed', 'abc'], ['--min-passed', '1', '--min-passed', '2'], ['--min-passed', '1', '--allow-skip', '(']]) {
+        expect(run(...bad, '--', 'cases/passing.test.ts').status, bad.join(' ')).toBe(2);
+      }
       expect(existsSync(join(root, 'ir.log'))).toBe(false);
     }, 150_000);
   });

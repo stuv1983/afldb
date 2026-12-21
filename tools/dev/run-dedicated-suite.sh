@@ -121,6 +121,10 @@ if [ -n "$profile" ]; then
   [ ${#files[@]} -ge 1 ] || die "profile $profile resolved no files"
   expect=(--profile "$profile")
 fi
+if [ -z "$profile" ]; then
+  # Refuses (exit 2) an invalid --min-passed/--allow-skip before anything is created (review L1).
+  V check-expect "${expect[@]}" || exit 2
+fi
 verify_files=()
 for f in "${files[@]}"; do verify_files+=(--file "$f"); done
 

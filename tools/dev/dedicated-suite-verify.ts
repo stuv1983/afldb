@@ -5,6 +5,7 @@
  *   targets --profile <name> --base <db> --copy <db>
  *       Exit 2 (refusal) if the profile cannot run on these names or the environment lacks what it needs.
  *       Otherwise prints `FILE\t<path>` per test file and one `PREP\t<arg>\t<arg>…` line per prepare command (in order).
+ *   check-expect --min-passed <n> [--require <title>]... [--allow-skip <regex>]...   (exit 2 on an invalid value)
  *   verify --report <vitest json> (--profile <name> | --min-passed <n> [--require <title>]... [--allow-skip <regex>]...)
  *          [--file <path>]...
  *       Exit 0 only when the report proves the expected execution (tools/dev/dedicated-suite-core.ts); exit 1 otherwise,
@@ -79,7 +80,17 @@ function main(argv: string[]): number {
     console.log(`${me}: ${verdict.ok ? 'VERIFIED' : 'NOT VERIFIED'}`);
     return verdict.ok ? 0 : 1;
   }
-  throw new DedicatedRefusal('usage: dedicated-suite-verify.ts targets|verify …');
+  if (cmd === 'check-expect') {
+    // Review L1: the free-form expectation is validated before any database is created (exit 2 on a bad value).
+    const minPassed = one(rest, '--min-passed');
+    if (!minPassed || !/^[0-9]+$/.test(minPassed)) throw new DedicatedRefusal('--min-passed must be a positive integer');
+    for (const p of take(rest, '--allow-skip')) {
+      try { new RegExp(p); } catch (e) { throw new DedicatedRefusal(`--allow-skip '${p}' is not a valid regular expression: ${(e as Error).message}`); }
+    }
+    freeFormExpectation(Number(minPassed), take(rest, '--require'), take(rest, '--allow-skip'));
+    return 0;
+  }
+  throw new DedicatedRefusal('usage: dedicated-suite-verify.ts targets|check-expect|verify …');
 }
 
 try {
