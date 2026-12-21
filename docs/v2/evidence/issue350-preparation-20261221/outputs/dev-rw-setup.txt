@@ -1,0 +1,30 @@
+2026-12-21T02:18:48Z S0 inputs
+tarball sha256 176a6df1ab34dbd308d321060456498e2c1487e5e0f7c314e4dc9c66148d3fbc bytes 351715051
+DEV services BEFORE:
+afldb.service active MainPID=4010875
+postgresql@16-main.service active MainPID=271346
+2026-12-21T02:18:50Z S1 qualification checkout from the same tarball
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+qual checkout clean at 7d92042fd11010eaa20966e2f49ae7a93e286568, tracked 10280
+2026-12-21T02:18:59Z S2 dependencies: verified copy of the DEV checkout's node_modules (read only from DEV; lockfile equality first)
+package-lock R=984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86 DEV=984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86 ; package.json R=f6234a14546918dca76727a533dd4ae39b52e748ee26065b5eeef0024f1bf56f DEV=0e8fbd73bbdcd44dd94e896e0d4abe1a5ba869e561978708f6a3dcce096d7e9d
+package.json: identical apart from "scripts"
+deps: 699M, packages 333
+release: NODE_MODULES OK (427 installed packages match the lock)
+2026-12-21T02:19:08Z S3 restore workspace (tools/v2/gap029-ops/restore-workspace-setup.sh at R, unmodified)
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+tar: Ignoring unknown extended header keyword 'SCHILY.fflags'
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+waiting for server to shut down.... done
+server stopped
+RESTORE_WORKSPACE_READY /mnt/ssd/afldb-i350-20261223/rw revision 7d92042fd11010eaa20966e2f49ae7a93e286568
+DEV services AFTER:
+afldb.service active MainPID=4010875
+postgresql@16-main.service active MainPID=271346
+DEV services unchanged
+2026-12-21T02:19:27Z SETUP_DONE

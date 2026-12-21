@@ -1,0 +1,34 @@
+2026-12-21T02:19:33Z V1 pinned workspace checkout
+W/cand HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0 node_modules -> /mnt/ssd/afldb-i350-20261223/deps/node_modules
+venv -> /home/arm/projects/afldb/.venv; python 3.12.3 psycopg 3.3.4
+pg-root: data logs secrets  ; setup log: init: cluster initialised
+2026-12-21T02:19:33Z V2 I350 surface pins in W/cand (sha256)
+26e7c5e6580e30040a64feee293e2e5daed8b51706db87308f1348aa9ff6aeea  tools/v2/issue350-season-open-production.ts
+5ebd2ef85fd61634c70fd317ffabb69f2ff48ae4323dcd397919400e14452bc8  tools/v2/season-opening-check.ts
+a6fe9e428c50b9a40d525dc8e94e688805e2b2ad3f88a060561c3bba08a65d0d  src/lib/rollover/season-opening.ts
+9a42b41bbeffa9b73dec9d8b1d34cc164194cc29ed2319e2512dab971522fe55  tools/v2/gap029-common.ts
+1368e9b100788fd67d2f378830445df424591368536c22473b11add62be629b0  data/reference/seasons.json
+9aaa8d4688206d03b0960bd03dcda199a642c5f7343570cc8bc2d439f5674f32  data/reference/clubs.json
+f8ff92fe8601983c3055b804f2e75589b486661df167e2ddf3d5dc45747fcde8  tools/v2/gap029-ops/prod-stage.sh
+9bee98b5b071694100a867d14008b9316652f93894568a5db01fd0833baa8170  tools/v2/gap029-ops/profile.production.env
+796864852885d9fd0e58c2d160e407276b771a739487f1f2296280fb68e6ca08  tools/maintenance/revalidate-season.ts
+3f3fe8ee8a4da5fea30f24e8320df0f62271e8202d055f90c7661d114705c984  src/lib/acquisition/settle-afl-api.ts
+cb1abeceb057618712489fd4947063704432a904250cd9e3f2fb94afc1f5b2a0  data/reference/source-families.json
+131541c13452be8304f17ffe1769403ae2f1885fbafb82cace87e893a552b31d  data/reference/afl-api-identities.json
+fb8b9e20648f1cd893847f42fdd1081e0d4d16d5eea8905e48d4536488582cdd  tools/v2/gap029-ops/restore-assemble-host.sh
+1674835761f58df97eb58ed904ceec90934bfe91a895bc09280f89149027ad48  tools/v2/gap029-ops/restore.mjs
+20fe2309ca1fae417de4b77c79021e983d798f4a75aa5ed3206fc6588b14fc02  tools/v2/gap029-assemble-restore-evidence.ts
+2026-12-21T02:19:33Z V3 tooling loads under node v22.23.2 (as prep does on production)
+wrapper library loads; stages S1,S2,S3,S4,I336,I350
+GAP-029 ops refused: unknown command 
+GAP-029 evidence assembly refused: mode must be restore-evidence or assemble
+pg_ctl: no server running
+bash -n: restore-assemble, prod-stage, capture OK
+2026-12-21T02:19:35Z V4 unit tests at R (qualification checkout, no database)
+ [32m✓[39m tests/season-rollover.test.ts [2m([22m[2m417 tests[22m[2m)[22m[33m 2559[2mms[22m[39m
+ [32m✓[39m tests/gap029-ops.test.ts [2m([22m[2m97 tests[22m[2m)[22m[32m 210[2mms[22m[39m
+ [32m✓[39m tests/gap029-assembly.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 138[2mms[22m[39m
+ [32m✓[39m tests/gap029-outcome.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 272[2mms[22m[39m
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m569 passed[39m[22m[90m (569)[39m
+2026-12-21T02:19:42Z VALIDATE_DONE

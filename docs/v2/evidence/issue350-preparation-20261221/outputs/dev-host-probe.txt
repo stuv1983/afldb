@@ -1,0 +1,284 @@
+host=streamanator user=arm now=2026-12-21T02:13:02Z local=2026-12-21 13:13:02 AEDT
+node22: v22.23.2  npm: 10.9.8  system node: v18.19.1
+v22.23.2 
+initdb initdb (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+pg_ctl pg_ctl (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+postgres postgres (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+psql psql (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+pg_restore pg_restore (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/sdf1                          938G  435G  456G  49% /mnt/ssd
+/dev/mapper/ubuntu--vg-ubuntu--lv  232G  159G   62G  72% /
+listening 5549x: 
+/mnt/ssd entries:
+   total 445008
+   drwxr-xr-x 161 arm  arm     131072 Dec 21 11:44 .
+   drwxrwxr-x  11 root root      4096 Oct  2  2025 ..
+   drwx------   6 arm  arm       4096 Dec  7 12:39 afldb
+   drwxrwxr-x   6 arm  arm       4096 Nov  9 06:41 afldb-339-cand-20261109T1940Z
+   drwxrwxr-x   7 arm  arm       4096 Nov  8 11:04 afldb-339-qual-20261108T000250Z
+   drwxrwxr-x   6 arm  arm       4096 Nov  8 11:05 afldb-339-qual-20261108T000603Z
+   drwx------   2 arm  arm       4096 Nov 22 15:12 afldb-a2-stampsrc-ZNdOxy
+   drwx------  18 arm  arm       4096 Nov 23 16:11 afldb-a2-stamptest-3XYVAy
+   drwx------  18 arm  arm       4096 Nov 22 15:12 afldb-a2-stamptest-9xrn7H
+   drwx------  18 arm  arm       4096 Nov 22 16:54 afldb-a2-stamptest-AgmQbo
+   drwx------  18 arm  arm       4096 Nov 23 10:45 afldb-a2-stamptest-BfMaOH
+   drwx------  18 arm  arm       4096 Nov 22 16:54 afldb-a2-stamptest-GOlzqX
+   drwx------  18 arm  arm       4096 Nov 22 17:04 afldb-a2-stamptest-OCnSon
+   drwx------  18 arm  arm       4096 Nov 23 16:58 afldb-a2-stamptest-OcUBCA
+   drwx------  18 arm  arm       4096 Nov 23 16:43 afldb-a2-stamptest-kTBmQr
+   drwx------  18 arm  arm       4096 Nov 22 17:34 afldb-a2-stamptest-ko0GEj
+   drwx------  18 arm  arm       4096 Nov 22 17:34 afldb-a2-stamptest-p0sVpS
+   drwx------  18 arm  arm       4096 Nov 22 15:12 afldb-a2-stamptest-rHIiLL
+   drwx------  18 arm  arm       4096 Nov 22 17:04 afldb-a2-stamptest-xnmDvh
+   drwx------   5 arm  arm       4096 Nov 22 17:04 afldb-astra-review-jZGZpp
+   drwx------   3 arm  arm       4096 Nov 18 13:44 afldb-b1a0-20261118T021817Z
+   drwx------   5 arm  arm       4096 Nov 18 13:44 afldb-b1a0-verify-afldb-prod-20261118-133119-pg
+   drwx------   5 arm  arm       4096 Nov 16 09:11 afldb-b1a0-verify-rehearsal-bad-afldb-prod-20261104t021037z-pg
+   drwx------   5 arm  arm       4096 Nov 16 09:10 afldb-b1a0-verify-rehearsal-good-afldb-prod-20261104t021037z-pg
+   drwx------   5 arm  arm       4096 Nov 16 09:12 afldb-b1a0-verify-rehearsal2-bad-afldb-prod-20261104t021037z-pg
+   drwx------   5 arm  arm       4096 Nov 16 09:11 afldb-b1a0-verify-rehearsal2-good-afldb-prod-20261104t021037z-pg
+   drwxrwxr-x   7 arm  arm       4096 Nov  9 18:23 afldb-b2b5-cand-20261109T0717Z
+   drwx------   8 arm  arm       4096 Nov 22 04:12 afldb-backlog-20261122-dev
+   drwx------  11 arm  arm       4096 Nov 22 03:08 afldb-backlog-20261122-dg
+   drwxrwxr-x  10 arm  arm       4096 Nov 22 03:36 afldb-backlog-20261122-q
+   drwx------   4 arm  arm       4096 Nov 22 04:49 afldb-backlog-20261122b-332
+   drwx------  11 arm  arm       4096 Nov 22 04:42 afldb-backlog-20261122b-348
+   drwx------   6 arm  arm       4096 Nov 22 04:23 afldb-backlog-20261122b-363
+   drwxrwxr-x   4 arm  arm       4096 Nov 22 05:06 afldb-backlog-20261122b-closure
+   drwx------   2 arm  arm       4096 Nov 22 06:05 afldb-backlog-20261122c-348f
+   drwx------   2 arm  arm       4096 Nov 22 05:59 afldb-backlog-20261122c-373
+   drwx------   4 arm  arm       4096 Nov 22 06:05 afldb-backlog-20261122c-a2test
+   drwx------   2 arm  arm       4096 Nov 22 07:11 afldb-backlog-20261122d-348
+   drwx------   2 arm  arm       4096 Nov 22 07:19 afldb-backlog-20261122d-closure
+   drwx------   8 arm  arm       4096 Nov 22 07:08 afldb-backlog-20261122d-cron
+   drwx------   2 arm  arm       4096 Nov 22 06:54 afldb-backlog-20261122d-r6
+   drwx------   2 arm  arm       4096 Nov 22 08:30 afldb-backlog-20261122e-closure
+   drwx------   7 arm  arm       4096 Nov 22 07:47 afldb-backlog-20261122e-crontest
+   -rw-rw-r--   1 arm  arm       2436 Nov 22 07:47 afldb-backlog-20261122e-crontest.log
+   drwx------   4 arm  arm       4096 Nov 22 08:32 afldb-backlog-20261122e-orch
+   drwxrwxr-x  20 arm  arm       4096 Nov  8 21:31 afldb-brA-20261108T102607Z
+   drwxrwxr-x   6 arm  arm       4096 Nov 21 14:33 afldb-bv2026-20261121
+   lrwxrwxrwx   1 arm  arm         61 Nov  5 18:36 afldb-c4b-fix-qual-20261102T055414Z -> /mnt/ssd/afldb/workspaces/afldb-c4b-fix-qual-20261102T055414Z
+   -rw-rw-r--   1 arm  arm          0 Dec 10 17:43 afldb-claude-heavy.lock
+   drwxrwxr-x  14 arm  arm       4096 Nov  8 17:17 afldb-close-20261108T061620Z
+   drwxrwxr-x  14 arm  arm       4096 Nov  8 17:27 afldb-close-20261108T061620Z-i339
+   drwxrwxr-x   7 arm  arm       4096 Nov  8 18:21 afldb-close-20261108T061620Z-ops
+   drwxrwxr-x   5 arm  arm       4096 Nov  8 17:21 afldb-close-20261108T061620Z-pg
+   -rw-rw-r--   1 arm  arm  203440790 Nov  8 17:16 afldb-close-20261108T061620Z.tar.gz
+   drwxrwxr-x   8 arm  arm       4096 Nov 21 08:56 afldb-close-20261121
+   drwxrwxr-x   7 arm  arm       4096 Nov  8 21:46 afldb-close2-20261108T102607Z-ops
+   drwxrwxr-x   5 arm  arm       4096 Nov 19 10:47 afldb-d365w-20261119
+   drwxrwxr-x   6 arm  arm       4096 Nov 16 16:16 afldb-enh-20261116
+   drwxrwxr-x   7 arm  arm       4096 Nov 21 22:11 afldb-followup-20261121
+   lrwxrwxrwx   1 arm  arm         57 Nov  5 18:36 afldb-i316-J-int-20261023T2154Z -> /mnt/ssd/afldb/workspaces/afldb-i316-J-int-20261023T2154Z
+   lrwxrwxrwx   1 arm  arm         56 Nov  5 18:36 afldb-i316-rb-I-20261023T0905Z -> /mnt/ssd/afldb/workspaces/afldb-i316-rb-I-20261023T0905Z
+   lrwxrwxrwx   1 arm  arm         59 Nov  5 18:36 afldb-i316-rb-J2-20261024T034905Z -> /mnt/ssd/afldb/workspaces/afldb-i316-rb-J2-20261024T034905Z
+   drwxrwxr-x   5 arm  arm       4096 Nov  9 18:55 afldb-i336-pkg-r2-20261109T0753Z
+   drwx------   7 arm  arm       4096 Nov 12 12:07 afldb-i336-prod-20261112T010713Z
+   drwx------   7 arm  arm       4096 Nov 12 13:51 afldb-i336-prod-20261112T025043Z
+   drwx------  19 arm  arm       4096 Nov 11 13:29 afldb-i336-sim-20261111
+   drwxrwxr-x   3 arm  arm       4096 Nov 11 12:52 afldb-i336-simpack-20261111
+   drwx------   4 arm  arm       4096 Nov 11 13:53 afldb-i336-simtools-20261111
+   drwxrwxr-x   6 arm  arm       4096 Nov  9 07:20 afldb-i336rel-qual-20261108T201140Z
+   drwxrwxr-x   4 arm  arm       4096 Nov 11 13:12 afldb-i346-dev
+   drwxrwxr-x   9 arm  arm       4096 Nov 11 13:39 afldb-i346-w346-20261111
+   drwxrwxr-x   5 arm  arm       4096 Nov 11 13:20 afldb-i346-w346-20261111-pg
+   drwxrwxr-x   5 arm  arm       4096 Nov 11 12:58 afldb-i347-qual-20261111
+   drwx------   2 arm  arm       4096 Dec  7 20:02 afldb-i348-preload-20261207T090230Z
+   drwx------  11 arm  arm       4096 Nov 12 13:23 afldb-i349-20261112
+   drwxrwxr-x   7 arm  arm       4096 Nov 21 21:12 afldb-i363-20261121
+   drwxrwxr-x   6 arm  arm       4096 Nov 19 08:40 afldb-i366-20261118
+   drwxrwxr-x   7 arm  arm       4096 Nov 21 20:39 afldb-i371-20261121
+   drwx------   2 arm  arm       4096 Dec  7 22:00 afldb-i379-s4-pre-20261207T110016Z
+   drwx------  23 arm  arm       4096 Nov 23 05:06 afldb-independent-CxjCSwLn
+   drwx------   5 arm  arm       4096 Nov 22 17:35 afldb-independent-pg-ciOrJzgl
+   lrwxrwxrwx   1 arm  arm         52 Nov  5 18:36 afldb-issue333-o2-20261104 -> /mnt/ssd/afldb/workspaces/afldb-issue333-o2-20261104
+   drwxrwxr-x   4 arm  arm       4096 Nov  8 21:45 afldb-mr-20261108
+   drwxrwxr-x   4 arm  arm       4096 Nov 12 12:01 afldb-od6-qual-20261112T0059Z
+   drwx------   3 arm  arm      12288 Dec 21 03:10 afldb-offhost-prod
+   drwxrwxr-x   2 arm  arm       4096 Nov 22 15:06 afldb-offhost-prod-recovery-20261122
+   drwxrwxr-x  19 arm  arm       4096 Nov  8 21:46 afldb-pin336-20261108
+   drwx------   2 arm  arm       4096 Nov 22 02:53 afldb-post7r3-20261121T155248Z
+   drwxrwxr-x  13 arm  arm       4096 Nov 23 19:29 afldb-pushfix-20261123
+   drwxrwxr-x  10 arm  arm       4096 Nov 21 17:19 afldb-r7r3-20261121
+   drwxrwxr-x   5 arm  arm       4096 Nov  9 07:26 afldb-records-mr-20261108T202559Z
+   drwxrwxr-x   9 arm  arm       4096 Nov 19 13:26 afldb-rel7-20261119
+   drwxrwxr-x   6 arm  arm       4096 Nov 21 12:38 afldb-rel7r2-20261121
+   drwxrwxr-x   4 arm  arm       4096 Nov 14 13:45 afldb-rem-admin-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 13:45 afldb-rem-answers-20261114
+   drwxrwxr-x   8 arm  arm       4096 Nov 14 13:45 afldb-rem-auth-20261114
+   drwxrwxr-x   4 arm  arm       4096 Nov 14 13:45 afldb-rem-draftguru-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 13:45 afldb-rem-hostops-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 13:45 afldb-rem-int-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 13:45 afldb-rem-nl-20261114
+   drwxrwxr-x   4 arm  arm       4096 Nov 14 13:45 afldb-rem-perf-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 13:45 afldb-rem-pins-20261114
+   drwxrwxr-x   4 arm  arm       4096 Nov 14 13:45 afldb-rem-rollover-20261114
+   drwxrwxr-x   4 arm  arm       4096 Nov 14 13:46 afldb-rem-routes-20261114
+   drwxrwxr-x   4 arm  arm       4096 Nov 14 13:46 afldb-rem-tests-20261114
+   drwxrwxr-x   8 arm  arm       4096 Nov 14 17:10 afldb-rem2-admin-20261114
+   drwxrwxr-x   2 arm  arm       4096 Nov 14 16:00 afldb-rem2-base
+   drwxrwxr-x  16 arm  arm       4096 Nov 14 18:39 afldb-rem2-caddy357-20261114
+   drwxrwxr-x   4 arm  arm       4096 Nov 14 16:05 afldb-rem2-evidence-20261114
+   drwxrwxr-x   2 arm  arm       4096 Nov 14 15:55 afldb-rem2-fixtures-20261114
+   drwxrwxr-x   9 arm  arm       4096 Nov 14 19:42 afldb-rem2-int-20261114
+   drwxrwxr-x   7 arm  arm       4096 Nov 14 16:14 afldb-rem2-lint364-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 16:18 afldb-rem2-ops-20261114
+   drwxrwxr-x   9 arm  arm       4096 Nov 14 17:20 afldb-rem2-public-20261114
+   drwxrwxr-x   6 arm  arm       4096 Nov 14 18:41 afldb-rem2-tests363-20261114
+   drwxrwxr-x   3 arm  arm       4096 Nov 14 21:26 afldb-rem3-base
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 02:50 afldb-rem3-closure-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 02:47 afldb-rem3-closure-20261114-pg
+   drwxrwxr-x   6 arm  arm       4096 Nov 14 21:49 afldb-rem3-integ-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 21:17 afldb-rem3-integ-20261114-pg
+   drwxrwxr-x   7 arm  arm       4096 Nov 15 01:07 afldb-rem3-integb-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 22:33 afldb-rem3-integb-20261114-pg
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 01:17 afldb-rem3-qual-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 01:16 afldb-rem3-qual-20261114-pg
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 21:30 afldb-rem3-rebuild-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 21:16 afldb-rem3-rebuild-20261114-pg
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 21:49 afldb-rem3-stateb-20261114
+   drwxrwxr-x   5 arm  arm       4096 Nov 14 21:14 afldb-rem3-stateb-20261114-pg
+   drwxrwxr-x   2 arm  arm       4096 Nov 15 17:39 afldb-rem4-base
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 06:12 afldb-rem4-baseline-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 06:10 afldb-rem4-baseline-20261115-pg
+   drwxrwxr-x   7 arm  arm       4096 Nov 15 08:49 afldb-rem4-brownlow-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 06:07 afldb-rem4-brownlow-20261115-pg
+   drwxrwxr-x   7 arm  arm       4096 Nov 15 17:53 afldb-rem4-closure-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 17:46 afldb-rem4-closure-20261115-pg
+   drwxrwxr-x   6 arm  arm       4096 Nov 15 08:53 afldb-rem4-clubcmp-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 06:07 afldb-rem4-clubcmp-20261115-pg
+   drwxrwxr-x   4 arm  arm       4096 Nov 15 08:07 afldb-rem4-coleman276-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 06:09 afldb-rem4-coleman276-20261115-pg
+   drwxrwxr-x   4 arm  arm       4096 Nov 15 08:42 afldb-rem4-evidence-20261115
+   drwxrwxr-x   6 arm  arm       4096 Nov 15 17:36 afldb-rem4-fixloop-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 16:58 afldb-rem4-fixloop-20261115-pg
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 10:34 afldb-rem4-fixup-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 10:10 afldb-rem4-fixup-20261115-pg
+   drwxrwxr-x   6 arm  arm       4096 Nov 15 06:34 afldb-rem4-gates-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 06:09 afldb-rem4-gates-20261115-pg
+   drwxrwxr-x   6 arm  arm       4096 Nov 15 09:48 afldb-rem4-leaks-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 08:45 afldb-rem4-leaks-20261115-pg
+   drwxrwxr-x  10 arm  arm       4096 Nov 15 16:30 afldb-rem4-qual-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 12:46 afldb-rem4-qual-20261115-pg
+   drwxrwxr-x   6 arm  arm       4096 Nov 15 09:46 afldb-rem4-rbfail-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 08:11 afldb-rem4-rbfail-20261115-pg
+   drwxrwxr-x  10 arm  arm       4096 Nov 15 10:13 afldb-rem4-shared-20261115
+   drwxrwxr-x   5 arm  arm       4096 Nov 15 07:35 afldb-rem4-shared-20261115-pg
+   drwxrwxr-x   4 arm  arm       4096 Nov 15 20:52 afldb-rem5-t2-20261115
+   drwx------   6 arm  arm       4096 Nov 16 09:11 afldb-rem6r-b1a-20261116
+   drwxrwxr-x   7 arm  arm       4096 Nov 14 06:39 afldb-review-20261114T0640Z
+   drwx------  18 arm  arm       4096 Nov 22 23:02 afldb-review-base-VVNeq3RU
+   drwx------   2 arm  arm       4096 Dec  4 12:10 afldb-usb-staging-20261204T011012Z
+   lrwxrwxrwx   1 arm  arm         58 Nov  5 18:36 afldb-v2-blockb-20261101T232629Z -> /mnt/ssd/afldb/workspaces/afldb-v2-blockb-20261101T232629Z
+   lrwxrwxrwx   1 arm  arm         58 Nov  5 18:36 afldb-v2-blockb-20261101T233017Z -> /mnt/ssd/afldb/workspaces/afldb-v2-blockb-20261101T233017Z
+   lrwxrwxrwx   1 arm  arm         58 Nov  5 18:36 afldb-v2-blockb-20261101T235531Z -> /mnt/ssd/afldb/workspaces/afldb-v2-blockb-20261101T235531Z
+   lrwxrwxrwx   1 arm  arm         63 Nov  5 18:36 afldb-v2-blockb-prod-20261102T024241Z -> /mnt/ssd/afldb/workspaces/afldb-v2-blockb-prod-20261102T024241Z
+   lrwxrwxrwx   1 arm  arm         58 Nov  5 18:36 afldb-v2-blockm-20261101T225607Z -> /mnt/ssd/afldb/workspaces/afldb-v2-blockm-20261101T225607Z
+   lrwxrwxrwx   1 arm  arm         58 Nov  5 18:36 afldb-v2-blockm-20261101T230500Z -> /mnt/ssd/afldb/workspaces/afldb-v2-blockm-20261101T230500Z
+   lrwxrwxrwx   1 arm  arm         58 Nov  5 18:36 afldb-v2-blockm-20261101T231338Z -> /mnt/ssd/afldb/workspaces/afldb-v2-blockm-20261101T231338Z
+   lrwxrwxrwx   1 arm  arm         53 Nov  5 18:36 afldb-v2-coach2026-20261104 -> /mnt/ssd/afldb/workspaces/afldb-v2-coach2026-20261104
+   lrwxrwxrwx   1 arm  arm         55 Nov  5 18:37 afldb-v2-gap029-prod-20261103 -> /mnt/ssd/afldb/workspaces/afldb-v2-gap029-prod-20261103
+   lrwxrwxrwx   1 arm  arm         55 Nov  5 18:37 afldb-v2-gap029-sim-20261103a -> /mnt/ssd/afldb/workspaces/afldb-v2-gap029-sim-20261103a
+   lrwxrwxrwx   1 arm  arm         59 Nov  5 18:36 afldb-v2-gap029h-20261103T044914Z -> /mnt/ssd/afldb/workspaces/afldb-v2-gap029h-20261103T044914Z
+   lrwxrwxrwx   1 arm  arm         59 Nov  5 18:37 afldb-v2-gap029l-20261101T204205Z -> /mnt/ssd/afldb/workspaces/afldb-v2-gap029l-20261101T204205Z
+   lrwxrwxrwx   1 arm  arm         56 Nov  5 18:37 afldb-v2-qual-20261101T095239Z -> /mnt/ssd/afldb/workspaces/afldb-v2-qual-20261101T095239Z
+   lrwxrwxrwx   1 arm  arm         56 Nov  5 18:37 afldb-v2-qual-20261101T103404Z -> /mnt/ssd/afldb/workspaces/afldb-v2-qual-20261101T103404Z
+   drwxrwxr-x  16 arm  arm       4096 Nov  8 12:02 afldb-verify-20261108T002136Z
+   drwxrwxr-x   5 arm  arm       4096 Nov  8 11:45 afldb-verify-20261108T002136Z-pg
+   drwxrwxr-x   5 arm  arm       4096 Nov  8 21:32 afldb-w339-20261108T102607Z
+   drwxrwxr-x   5 arm  arm       4096 Nov  8 21:34 afldb-w339r2-20261108T102607Z
+   drwxr-xr-x  13 arm  arm       4096 Sep 11  2025 arm
+   drwxr-xr-x  12 arm  arm      12288 Dec 11 14:58 complete
+   drwx------   3 arm  arm       4096 Nov  3 18:42 gap029-prod-in
+   drwx------   4 arm  arm       4096 Nov  3 18:22 gap029-sim-in
+   -rw-rw-r--   1 arm  arm        161 Nov 12 13:23 i349-qual.out
+   -rw-rw-r--   1 arm  arm       2684 Nov 12 13:16 i349-qual.sh
+   drwxr-xr-x   4 arm  arm     278528 Dec 20 00:44 incomplete
+   -rw-rw-r--   1 arm  arm  251119291 Nov 12 13:16 issue349.bundle
+   drwx------   2 arm  arm      16384 Sep 10  2025 lost+found
+   -rw-rw-r--   1 arm  arm        473 Nov  8 17:16 setup-ws.lf.sh
+afldb-i350* present: 
+dev venv python 3.12.3 psycopg 3.3.4
+DEV checkout HEAD=3d3b89fbe0e76187e4f11e1792a8700e7d078ceb lock=984b44221f8f7256
+checkouts with R's package-lock (984b44221f8f...) and node_modules:
+   MATCH /home/arm/projects/afldb
+   MATCH /mnt/ssd/afldb-brA-20261108T102607Z/
+   MATCH /mnt/ssd/afldb-close-20261108T061620Z-i339/
+   MATCH /mnt/ssd/afldb-close-20261108T061620Z/
+   MATCH /mnt/ssd/afldb-independent-CxjCSwLn/
+   MATCH /mnt/ssd/afldb-pin336-20261108/
+   MATCH /mnt/ssd/afldb-review-base-VVNeq3RU/
+   MATCH /mnt/ssd/afldb-verify-20261108T002136Z/
+   MATCH /mnt/ssd/afldb-b2b5-cand-20261109T0717Z/cand
+   MATCH /mnt/ssd/afldb-backlog-20261122-q/cand
+   MATCH /mnt/ssd/afldb-backlog-20261122b-363/cand
+   MATCH /mnt/ssd/afldb-bv2026-20261121/cand
+   MATCH /mnt/ssd/afldb-close-20261121/cand
+   MATCH /mnt/ssd/afldb-d365w-20261119/cand
+   MATCH /mnt/ssd/afldb-enh-20261116/cand
+   MATCH /mnt/ssd/afldb-followup-20261121/cand
+   MATCH /mnt/ssd/afldb-i336-prod-20261112T010713Z/cand
+   MATCH /mnt/ssd/afldb-i336-prod-20261112T025043Z/cand
+   MATCH /mnt/ssd/afldb-i336rel-qual-20261108T201140Z/cand
+   MATCH /mnt/ssd/afldb-i347-qual-20261111/cand
+   MATCH /mnt/ssd/afldb-i349-20261112/cand
+   MATCH /mnt/ssd/afldb-i363-20261121/cand
+   MATCH /mnt/ssd/afldb-i366-20261118/cand
+   MATCH /mnt/ssd/afldb-i371-20261121/cand
+   MATCH /mnt/ssd/afldb-issue333-o2-20261104/cand
+   MATCH /mnt/ssd/afldb-r7r3-20261121/cand
+   MATCH /mnt/ssd/afldb-rel7-20261119/cand
+   MATCH /mnt/ssd/afldb-rel7r2-20261121/cand
+   MATCH /mnt/ssd/afldb-rem2-admin-20261114/cand
+   MATCH /mnt/ssd/afldb-rem2-caddy357-20261114/cand
+   MATCH /mnt/ssd/afldb-rem2-int-20261114/cand
+   MATCH /mnt/ssd/afldb-rem2-lint364-20261114/cand
+   MATCH /mnt/ssd/afldb-rem2-ops-20261114/cand
+   MATCH /mnt/ssd/afldb-rem2-public-20261114/cand
+   MATCH /mnt/ssd/afldb-rem2-tests363-20261114/cand
+   MATCH /mnt/ssd/afldb-rem3-closure-20261114/cand
+   MATCH /mnt/ssd/afldb-rem3-integ-20261114/cand
+   MATCH /mnt/ssd/afldb-rem3-integb-20261114/cand
+   MATCH /mnt/ssd/afldb-rem3-qual-20261114/cand
+   MATCH /mnt/ssd/afldb-rem3-rebuild-20261114/cand
+   MATCH /mnt/ssd/afldb-rem3-stateb-20261114/cand
+   MATCH /mnt/ssd/afldb-rem4-baseline-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-brownlow-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-closure-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-clubcmp-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-coleman276-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-fixloop-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-fixup-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-gates-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-leaks-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-qual-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-rbfail-20261115/cand
+   MATCH /mnt/ssd/afldb-rem4-shared-20261115/cand
+   MATCH /mnt/ssd/afldb-rem5-t2-20261115/cand
+   MATCH /mnt/ssd/afldb-review-20261114T0640Z/cand
+   MATCH /mnt/ssd/afldb-v2-blockb-20261101T232629Z/cand
+   MATCH /mnt/ssd/afldb-v2-blockb-20261101T233017Z/cand
+   MATCH /mnt/ssd/afldb-v2-blockb-20261101T235531Z/cand
+   MATCH /mnt/ssd/afldb-v2-blockm-20261101T225607Z/cand
+   MATCH /mnt/ssd/afldb-v2-blockm-20261101T230500Z/cand
+   MATCH /mnt/ssd/afldb-v2-blockm-20261101T231338Z/cand
+   MATCH /mnt/ssd/afldb-v2-gap029-prod-20261103/cand
+   MATCH /mnt/ssd/afldb-v2-gap029h-20261103T044914Z/cand
+   MATCH /mnt/ssd/afldb-v2-gap029l-20261101T204205Z/cand
+   MATCH /home/arm/afldb-i316-apply-876dadbfa024-20261024T001117Z/
+git can reach origin: git@github.com-afldb-deploy:stuv1983/afldb.git
+R present in DEV clone: commit
+settle-check.log: 692 lines; last: 2026-12-21T01:17:01Z rc=0 AFLDB_SETTLE_STATUS OK
+crontab -l (arm, values masked):
+   17 * * * * AFLDB_ALARM_CMD=<v> /bin/sh /home/arm/afldb-ops/afldb-settle-check.sh
+   10 3 * * * AFLDB_ALARM_CMD=<v> /bin/sh /home/arm/afldb-ops/afldb-offhost-pull-daily.sh
+   47 * * * * AFLDB_ALARM_CMD=<v> /bin/sh /home/arm/afldb-ops/afldb-disk-check.sh
+off-host pulled dumps (newest 3):
+/mnt/ssd/afldb-offhost-prod/afldb_prod-20261221-022501.dump
+/mnt/ssd/afldb-offhost-prod/afldb_prod-20261220-022101.dump
+/tmp/afldb-352-pw-BhYZTA/out4/afldb_prod-20261221-060618.dump
+/tmp/afldb-352-pw-BhYZTA/out1/afldb_prod-20261221-060618.dump
+/tmp/afldb-352-pw-BhYZTA/out2/afldb_prod-20261221-060618.dump
+services: afldb=active pg=active

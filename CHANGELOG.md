@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### 2027 season opening: 23 Dec sitting prepared (ISSUE-350, 332) (21 December 2026; records only; DEV restore workspace built; one read-only production session; nothing written to production)
+
+- **Restore workspace:** `/mnt/ssd/afldb-i350-20261223/rw` on streamanator, built at the serving revision `7d92042f` from the R tarball (sha256 `176a6df1…`) that goes to production on 23 Dec. Pins, tooling and 569 unit tests verified. A restore of the authorised off-host copy of the 21 Dec production backup passed. The shared DEV database and DEV services were not touched.
+- **Read-only production preflight (one session):** `7d92042f` serving (STATUS PASS), ledger 118, OID 66668 / system identifier 7674454702926115004, 2027 NOT_OPEN with the 18 contract ids, no I350 run, 39 G free, beta gate on. New fact: the serving checkout is at `17822b29`; G0 and step 9 are unaffected.
+- **Runbook revision 3** (`issues/open/AFLDB-ISSUE-350.md`): GO to commence the sitting; the apply stays gated on G0b and O-11. The workstation runner route is available again (node 26 on the workstation) and is recommended; the route is the owner's choice. New read-only scripts for the fresh G0 liveness reading and for G0c. G0b: approved subject to confirming the recorded alarm receipts; not signed. Record: `docs/v2/evidence/issue350-preparation-20261221/README.md`.
+
 ### 2027 season opening moved to Wed 23 Dec 2026; release-readiness defect and two new issues recorded (ISSUE-350, 332, 351, 410, 411) (21 December 2026; records only; nothing run on production or deployed)
 
 - **Opening schedule:** the owner amended D-350-1 to an attended production opening on Wed 23 Dec 2026 from 11:00 AEDT. The owner superseded the 8 Dec "do not open 2027 early" direction for ISSUE-350, retained D-350-R and acknowledged O-350-T. Execution approval (O-11) is still outstanding. `issues/open/AFLDB-ISSUE-350.md` revision 2 replaces the February timeline. It adds an owner execution checklist (§14) and the risks that could stop the sitting (§15), and records that the production-host route is needed because the workstation has no Node.
