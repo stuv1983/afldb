@@ -51,3 +51,16 @@ manifest), (3) afl_api player identities for the 188 voters (no tracked bridge s
    (`FIXTURE_PREREQUISITE_PIN` label/manifest, possibly built records and refused ids; labels in S5, B1, B2, docs and the
    preflight withheld line; re-confirm the 12 provider-false flags). Not covered by the 22 Dec section 7.
 3. Neither: the 7 cases stay declared blocked; the 6 clean cases run.
+
+## Implemented and measured (S9b, 22 Dec 2026, streamanator, Node 22.23.2, clones of the clean base)
+- Both suites: whole-suite declared skip off their dedicated name (`[runs in the dedicated Brownlow step on <name>; …]`);
+  every existing guard still throws on the dedicated name. Blocked cases are `it.runIf(AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT)`
+  with the `[blocked: … AFLDB-ISSUE-413]` prefix, bodies unchanged. Archive ids resolved from `external_identities` by
+  durable identity (exactly one each; twelve distinct). T2 computes its own raw-vote baseline. Hardening: the raw-vote
+  fingerprint coalesces the empty staging segment (it was NULL on an empty staging table, so "unchanged" could pass
+  vacuously) and T2 asserts a 32-hex baseline. The policy suite refuses a clone not in the pre-correction state.
+- `tools/dev/prepare-brownlow-clean-clone.ts` on `afldb_v2_brownlow_policy_final_test`: rows<=2025 320,861, reset
+  320,861, rows>2025 0 changed (re-checks live that no trigger, view or other FK derives from `match_id`).
+- production-correction: **5 passed, 3 blocked** (S1 150 s, S2 317 s with 9,522 repairs, S4 107 s, S6 201 s, S8 362 s;
+  1,140 s). eligibility-2025: **1 passed (T2, 137 s), 2 blocked**. Non-dedicated name: 11 skipped, 0 failed.
+- All clones dropped; the base was used only as a template.

@@ -238,7 +238,7 @@ IR run afldb_v2_brownlow_tristate_twelve_test -- node node_modules/vitest/vitest
 
 `prepare-brownlow-clean-clone.ts` resets the derived `brownlow_round_votes.match_id` to NULL for seasons up to 2025 on
 that clone only (the pre-correction state the backfill cases exercise; the classifier reproduces the current mapping for
-every row), never creating a row. Use a fresh pair of clones per run (receipts are append-only). Cases that need the
+every row), never creating a row. Use a fresh pair of clones per run (receipts are append-only; the policy clone refuses a second run) and drop them afterwards with `IR drop-db <name> --acknowledge-destroy <name>`. The policy suite takes about 19 minutes on streamanator. Expected on the clean base: production-correction 5 passed, 3 blocked; eligibility 1 passed, 2 blocked. Cases that need the
 owner-withheld 2025 AFL API data are declared `[blocked: …]` (per-case table:
 `issues/open/AFLDB-ISSUE-412-evidence/final-r2/BROWNLOW-S9-DISPOSITION.md`; owner options in AFLDB-ISSUE-413).
 

@@ -1,9 +1,28 @@
 /** BP-2025-ELIGIBILITY-v1 against the authentic 2025 snapshot and the twelve approved rulings.
  *
- * Dedicated disposable archive clone ONLY (the same discipline as v2-brownlow-production-correction.test.ts): it refuses to
- * run anywhere but the named marked isolated database, which must be a fresh clone of the 2025 template with migrations
- * 116 and 117 installed separately. The rulings are applied here, in the labelled isolated copy, through the guarded
- * correction runner with a SYNTHETIC approval; nothing here is, or can be mistaken for, production authority.
+ * Dedicated disposable clone ONLY (the same discipline as v2-brownlow-production-correction.test.ts): it refuses to
+ * run anywhere but the named marked isolated database, with migrations 116 and 117 installed. The rulings are applied
+ * here, in the labelled isolated copy, through the guarded correction runner with a SYNTHETIC approval; nothing here
+ * is, or can be mistaken for, production authority.
+ *
+ * AFLDB-ISSUE-412 round 2 (owner decision of 2026-12-22): the retained 2025 Brownlow template and every copy of the
+ * 2025 AFL API acquisition of 2026-10-20 are owner-withheld ISSUE-331 derivatives; this suite is NOT to be cloned from,
+ * restored from or fed by them. The clean seeded base (migrations 116/117 included) holds all twelve durable identities
+ * and their 2025 season totals (14,7,6,5,4,3,3,3,2,2,2,1), but under DIFFERENT numeric player ids than the original
+ * hard-coded table, and it holds no `staging.afl_api_brownlow_vote` rows, so no provider `eligible` flag.
+ *
+ * DEDICATED-DATABASE GATE. The whole suite is a declared skip (title names the dedicated step) on any database but the
+ * one named below, read from the DSN the way tests/integration/settle-afl-api.test.ts reads it for OD-5 (per-file mode
+ * redirects the DSN to an `afldb_v2_pf_*_test` copy). ON the dedicated name every guard below still throws. A skip is
+ * never a pass; the suite must still refuse to run anywhere but its dedicated clone.
+ *
+ * PER-CASE STATUS. TWELVE is resolved in `beforeAll` from each player's durable `afltables:players/X/Name.html`
+ * identity (exactly one player per identity), so the ids are the clone's own, never hard-coded. Case 2 (apply the twelve
+ * rulings, raw votes untouched) runs on the clean clone and now computes its own raw-vote baseline instead of relying on
+ * case 1. Cases 1 and 3 need the provider flags (188 entries, 12 false) and are BLOCKED on an owner decision
+ * (AFLDB-ISSUE-413, round 2 R2-003); they run only when AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT names an owner-authorised
+ * root, and their bodies and assertions are unchanged. Synthetic provider rows must never be used to meet these
+ * historical-parity pins.
  */
 import './guard';
 
@@ -18,9 +37,18 @@ import { determineBrownlowSeasonForAdmin, type BrownlowDeterminationView, type O
 import type { AdminUser } from '@/lib/auth/session';
 import { loadSeasonRegistry } from '@/lib/seasons/sealed-seasons';
 
+import { databaseOf } from '../../tools/db/rebuild-test';
+
 vi.mock('@/lib/auth/session', () => ({ audit: vi.fn(async () => undefined), requireCapability: vi.fn() }));
 
 const DB = 'afldb_v2_brownlow_tristate_twelve_test';
+// Declared skip, never a file-level failure; the name is read from the DSN as the OD-5 gate in settle-afl-api.test.ts does.
+const DEDICATED_ACTIVE = databaseOf(process.env.AFLDB_TEST_DATABASE_URL as string) === DB;
+const DEDICATED_STEP = `[runs in the dedicated Brownlow step on ${DB}; docs/testing.md]`;
+// Cases 1 and 3 need the provider eligible flags of the owner-withheld 2025 AFL API Brownlow snapshot (AFLDB-ISSUE-413).
+const OWNER_INPUT = Boolean(process.env.AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT);
+const BLOCKED = '[blocked: owner-withheld 2025 AFL API Brownlow snapshot and afl_api identities; AFLDB-ISSUE-413] ';
+const blockedTitle = (title: string) => (OWNER_INPUT ? title : `${BLOCKED}${title}`);
 const sql = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
 const executor = postgresExecutor(sql);
 const revision = 'a'.repeat(40); // synthetic approval; NEVER a production execution authority
@@ -34,21 +62,32 @@ const approval = (p: CorrectionPlan): CorrectionApproval => ({ planDigest: p.dig
 const plan = async (request: CorrectionRequest) => planBrownlowCorrection(executor, request,
   { target, backup: { ...backup, baselineDigest: await correctionBaseline(executor) }, ...context() });
 
-/** The twelve approved 2025 rulings (docs/v2/brownlow-eligibility-ruling-2026-10-20.md): archive id, durable identity, citation. */
-const TWELVE: Array<[number, string, string]> = [
-  [12446, 'T/Toby_Greene', 'https://www.afl.com.au/news/1427225'],
-  [12869, 'T/Tristan_Xerri', 'https://www.afl.com.au/news/1365899'],
-  [13246, 'Z/Zac_Bailey', 'https://www.afl.com.au/news/1365899'],
-  [11386, 'R/Rory_Laird', 'https://www.afl.com.au/news/1388249'],
-  [11625, 'S/Sam_Durham', 'https://www.afl.com.au/news/1354977'],
-  [3191, 'D/Dan_Houston', 'https://www.afl.com.au/news/1305410'],
-  [4006, 'D/Dylan_Shiel', 'https://www.afl.com.au/news/1388249'],
-  [10252, 'P/Patrick_Voss', 'https://www.afl.com.au/news/1300516'],
-  [8798, 'L/Liam_Baker', 'https://www.afl.com.au/news/1403587'],
-  [10130, 'O/Ollie_Wines', 'https://www.afl.com.au/news/1396382'],
-  [11831, 'S/Shannon_Neale', 'https://www.afl.com.au/news/1398164'],
-  [6737, 'J/James_Peatling', 'https://www.afl.com.au/news/1305410'],
+/** The twelve approved 2025 rulings (docs/v2/brownlow-eligibility-ruling-2026-10-20.md): durable identity path and citation. */
+const TWELVE_RULINGS: Array<[string, string]> = [
+  ['T/Toby_Greene', 'https://www.afl.com.au/news/1427225'],
+  ['T/Tristan_Xerri', 'https://www.afl.com.au/news/1365899'],
+  ['Z/Zac_Bailey', 'https://www.afl.com.au/news/1365899'],
+  ['R/Rory_Laird', 'https://www.afl.com.au/news/1388249'],
+  ['S/Sam_Durham', 'https://www.afl.com.au/news/1354977'],
+  ['D/Dan_Houston', 'https://www.afl.com.au/news/1305410'],
+  ['D/Dylan_Shiel', 'https://www.afl.com.au/news/1388249'],
+  ['P/Patrick_Voss', 'https://www.afl.com.au/news/1300516'],
+  ['L/Liam_Baker', 'https://www.afl.com.au/news/1403587'],
+  ['O/Ollie_Wines', 'https://www.afl.com.au/news/1396382'],
+  ['S/Shannon_Neale', 'https://www.afl.com.au/news/1398164'],
+  ['J/James_Peatling', 'https://www.afl.com.au/news/1305410'],
 ];
+/** [archive id, identity path, citation]: the archive-local ids are resolved from the durable identity in `beforeAll`. */
+let TWELVE: Array<[number, string, string]> = [];
+
+/** The one player carrying an AFL Tables profile identity (`players/<path>.html`), the way resolvePlayerIdentity reads it. */
+async function archivePlayerId(path: string): Promise<number> {
+  const rows = await sql`SELECT DISTINCT e.player_id::int AS id FROM external_identities e JOIN sources s ON s.id = e.source_id
+    WHERE s.key = 'afltables' AND e.match_method = 'afltables_profile_url' AND e.status IN ('unique', 'resolved')
+      AND e.player_id IS NOT NULL AND e.external_id = ${`players/${path}.html`}`;
+  expect(rows, `exactly one player must carry afltables:players/${path}.html`).toHaveLength(1);
+  return rows[0].id as number;
+}
 
 const admin: AdminUser = { id: 1, email: 'rehearsal@example.invalid', role: 'super_admin', canManageAdmins: true, mustChangePassword: false };
 const deps = (): Partial<OperationsDeps> => ({
@@ -63,9 +102,9 @@ const rawVotes = async () => (await sql`SELECT md5(
   (SELECT string_agg(r::text, '|' ORDER BY r.id) FROM brownlow_round_votes r) || '#'
   || (SELECT string_agg((to_jsonb(b) - 'is_winner' - 'is_ineligible' - 'eligible_rank')::text, '|' ORDER BY b.season, b.player_id)
         FROM brownlow_season_votes b WHERE b.season = 2025) || '#'
-  || (SELECT string_agg(v::text, '|' ORDER BY v.provider_match_id, v.provider_player_id) FROM staging.afl_api_brownlow_vote v)) AS hash`)[0].hash as string;
+  || coalesce((SELECT string_agg(v::text, '|' ORDER BY v.provider_match_id, v.provider_player_id) FROM staging.afl_api_brownlow_vote v), '')) AS hash`)[0].hash as string;
 
-beforeAll(async () => {
+const beforeAllDedicated = () => beforeAll(async () => {
   if (process.env.AFLDB_V2_ISOLATED_PG !== '1') throw new Error('Marked isolated launcher required');
   const [row] = await sql`SELECT current_database() AS database, current_user AS "user", c.system_identifier::text AS "systemIdentifier",
     d.oid::text AS "databaseOid", current_setting('cluster_name') AS "clusterName", shobj_description(d.oid,'pg_database') AS "databaseComment"
@@ -78,15 +117,19 @@ beforeAll(async () => {
   await sql`SELECT 1 FROM brownlow_correction_receipts LIMIT 1`;
   await sql`SELECT 1 FROM information_schema.columns WHERE table_schema = 'staging' AND table_name = 'afl_api_brownlow_vote'
     AND column_name = 'eligible' AND is_nullable = 'YES'`.then((rows) => { if (rows.length !== 1) throw new Error('migration 117 not installed'); });
+  TWELVE = [];
+  for (const [path, citation] of TWELVE_RULINGS) TWELVE.push([await archivePlayerId(path), path, citation]);
+  expect(new Set(TWELVE.map(([id]) => id)).size).toBe(12);
 });
 afterAll(async () => { await sql.end({ timeout: 5 }); });
 
-describe.sequential('authentic 2025 snapshot and the twelve approved rulings (labelled isolated copy)', () => {
+(DEDICATED_ACTIVE ? describe.sequential : describe.skip)(`${DEDICATED_ACTIVE ? '' : `${DEDICATED_STEP} `}authentic 2025 snapshot and the twelve approved rulings (labelled isolated copy)`, () => {
+  beforeAllDedicated();
+
   let winnersBefore: number[] = [];
   let rawBefore = '';
 
-  it('before any ruling: explicit provider flags are read with provenance; the twelve provider-ineligible players disagree with their unevaluated stored rows and stay unresolved', async () => {
-    rawBefore = await rawVotes();
+  it.runIf(OWNER_INPUT)(blockedTitle('before any ruling: explicit provider flags are read with provenance; the twelve provider-ineligible players disagree with their unevaluated stored rows and stay unresolved'), async () => {
     const view = await determine2025();
     const leaderboard = view.determination.rawLeaderboard;
     expect(leaderboard).toHaveLength(188);
@@ -97,7 +140,7 @@ describe.sequential('authentic 2025 snapshot and the twelve approved rulings (la
     // No unknown is invented: every player has an explicit provider value; the twelve provider-false players are unresolved.
     expect(states.get('missing') ?? 0).toBe(0);
     expect(view.determination.unresolvedPlayers.map((p) => p.playerId).sort((a, b) => a - b)).toEqual(TWELVE.map(([id]) => id).sort((a, b) => a - b));
-    expect(leaderboard.find((e) => e.playerId === 12446)?.eligibility.detail.providerProvenance).toMatchObject({ source: 'afl_api' });
+    expect(leaderboard.find((e) => e.playerId === TWELVE[0][0])?.eligibility.detail.providerProvenance).toMatchObject({ source: 'afl_api' });
     // None of the twelve is the leader, so the winner is determined even while the twelve are unresolved.
     expect(view.determination.status).toBe('determined');
     expect(view.determination.rankingDeterminate).toBe(false);
@@ -107,6 +150,9 @@ describe.sequential('authentic 2025 snapshot and the twelve approved rulings (la
   }, 120_000);
 
   it('applies the twelve approved rulings through the guarded runner (all or nothing, replayable) without touching a raw vote', async () => {
+    // Own raw-vote baseline (never inherited from the blocked provider-flag case): the rulings must change no raw vote.
+    rawBefore = await rawVotes();
+    expect(rawBefore).toMatch(/^[0-9a-f]{32}$/);
     const [actor] = await sql`INSERT INTO auth_users (email, role) VALUES ('brownlow-twelve-synthetic@example.invalid', 'super_admin') RETURNING id`;
     const rulings = TWELVE.map(([playerId, path, citation]) => ({
       playerId, identity: `afltables:players/${path}.html`, verdict: 'ineligible' as const, citation,
@@ -121,7 +167,7 @@ describe.sequential('authentic 2025 snapshot and the twelve approved rulings (la
     expect(await rawVotes()).toBe(rawBefore);
   }, 300_000);
 
-  it('after the rulings: audited decisions take precedence, every rank is determinate, the winner is unchanged and the published flags agree', async () => {
+  it.runIf(OWNER_INPUT)(blockedTitle('after the rulings: audited decisions take precedence, every rank is determinate, the winner is unchanged and the published flags agree'), async () => {
     const view = await determine2025();
     expect(view.determination.status).toBe('determined');
     expect(view.determination.rankingDeterminate).toBe(true);
