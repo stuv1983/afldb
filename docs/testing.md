@@ -155,6 +155,93 @@ The rebuild took 574 s on streamanator (21 Dec 2026). Success ends `AFLDB-FINAL-
 validation failure is a finding: never edit a pin, contract or expected value to get past it. Rebuild the template
 whenever a commit touches `src/db/migrations`, `tools/db`, `tools/migration`, `tools/rebuild` or `data/`.
 
+### Tier P overlay (Gridley G-a and G-b)
+
+`tests/integration/gridley-corpus.test.ts` G-a ("has no probed dataset gap") and G-b ("conforms to the bounded
+approved-deferral policy") need the tier P overlay: 64 curated GAP-029 match-event labels and 8 reviewed Rookie
+selections (ISSUE-363, `docs/v2/isolated-rebuild.md` section 7). Build it once per base, on its own copy:
+
+```bash
+# from $W/src, same exports and IR() as above; the target name must be afldb_v2_rb_<x>_overlay_test (the tool refuses others)
+IR create-db afldb_v2_rb_<label>p_overlay_test --template afldb_v2_<label>base_test
+IR run afldb_v2_rb_<label>p_overlay_test -- node --conditions=react-server --import tsx \
+  tools/v2/rebuild-tier-p.ts --template-name afldb_v2_<label>base_test --out $W/tierp            # dry run: refusals and plan
+IR run afldb_v2_rb_<label>p_overlay_test -- node --conditions=react-server --import tsx \
+  tools/v2/rebuild-tier-p.ts --template-name afldb_v2_<label>base_test --out $W/tierp --apply    # then ANALYZE as above
+```
+
+The apply prints `tier P built on <db>: report <out>/tier-p-report.json; content fingerprint <sha256>`; two builds from one
+base give the same digest. There is no repair path: on a failure drop the copy and rebuild it. Vitest never runs on the
+overlay itself, only on a further copy (the dedicated step below). `npm run test:preflight -- --expect-base tier-p` is
+READY only on a seeded base carrying the overlay's exact signature (64 active `matches/match_event` overrides by the
+GAP-029 applier actor, 8 active `draft_picks/selection` overrides by the tier P actor, 64 labelled matches) and BLOCKED,
+naming this section, otherwise. Under `--expect-base seeded` it prints an INFO line saying whether the overlay is there.
+
+### Dedicated steps (`tools/dev/run-dedicated-suite.sh`)
+
+Some cases are valid only on a database whose NAME or DATA TIER the per-file pass cannot give them. In the per-file pass
+they are declared skips whose title names the step (a skip is never a pass: reconcile each against its dedicated run,
+section 9). `bash tools/dev/run-dedicated-suite.sh <base-db> <copy-db> [--keep] -- <test files>` (checkout root, Linux,
+`AFLDB_V2_PG_*` exported) makes `<copy-db>` from the base with `isolated-pg create-db --template`, runs vitest on it in
+shared mode inside `isolated-pg run` (every DSN supplied by isolated-pg, none on a command line) and drops the copy unless
+`--keep`. It refuses names that are not `afldb_v2_*_test`, a copy equal to the base, `afldb_test`/`afldb_dev`/
+`afldb_prod` or any name containing `prod`, an existing copy and option arguments. `AFLDB_DRAFTGURU_BRIDGE`,
+`AFLDB_POPULATED_REHEARSAL_STATE`, `AFLDB_PYTHON` and `AFLDB_REBUILD_CAPTURE_ROOT` pass through.
+
+| Step | Command | Expect |
+|---|---|---|
+| OD-5 | `run-dedicated-suite.sh afldb_v2_<label>base_test afldb_v2_rb_<label>od5_test -- tests/integration/settle-afl-api.test.ts` | whole file passes (74) |
+| Gridley tier P | `run-dedicated-suite.sh afldb_v2_rb_<label>p_overlay_test afldb_v2_<label>gc_test -- tests/integration/gridley-corpus.test.ts` | all pass |
+| Brownlow pending, populated | `AFLDB_POPULATED_REHEARSAL_STATE=1 run-dedicated-suite.sh afldb_v2_<label>base_test afldb_v2_<label>bpop_test -- tests/integration/brownlow-pending-populated.test.ts` | 4/4 |
+
+**Why OD-5 needs an rb name.** The case "OD-5 reinstate (rolled back, no rebuild)" calls `setRebuildMarker` and
+`reinstateAndReplay`, which call `assertRebuildTargetName` (`tools/db/rebuild-test.ts`): an allowlist that admits
+`afldb_test` and, only inside an isolated run, `afldb_v2_rb_*_test`. A per-file copy (`afldb_v2_pf_*_test`) is refused by
+design, and neither the allowlist nor the per-file prefix policy is widened (`AFLDB_TEST_PER_FILE_DB_PREFIX` is never
+set). In the per-file pass that one case is skipped with the title suffix `[runs in the dedicated OD-5 step: needs an
+afldb_v2_rb_*_test copy; docs/testing.md]`. The rb-named object is a disposable COPY of the seeded base; the rebuilt
+template itself is still never a test target.
+
+### ISSUE-265 Phase B (`settle-promotion-deadlock`, 11 tests)
+
+The Windows window runner (`D:\tmp\issue265\Invoke-Issue265PhaseB.ps1`) is retired and gone. The supported runner is
+`tools/dev/run-issue265-phase-b.sh` (Linux, PostgreSQL 16 binaries, **Node 22 first on PATH**: the host's default Node 18
+fails at vitest start, psycopg in the checkout `.venv`):
+
+```bash
+PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH tools/dev/run-issue265-phase-b.sh \
+  --workspace /mnt/ssd/afldb-<id>-phaseb-<UTCstamp> --port <free port> [--checkout <dir>] [--remove]
+```
+
+It creates its own private loopback cluster with a database named `afldb_test` and never touches the shared one. It
+refuses ports 5432, 55432, privileged and listening ports, an existing workspace, a checkout holding a `.env`, and any
+inherited DSN or `PG*`/`AFLDB_*` variable (scrubbed environment). It runs migrations and privileges only, loads the one
+committed reference group the suite's preflight needs (`load_reference_data.py --groups sources`, as `afldb_import`, for
+the `afltables` source row), proves on the owner, import and auth sessions that data directory, port and run tag are its
+own, arms the suite, requires exactly 11 passed and clean harness evidence (14/14 retained batches, no residue, equal
+fingerprints), stops the cluster and proves the port free. `--remove` deletes the cluster by literal path. It is a
+Linux private-cluster run, not the original window run on the shared database; it proves the settle/promotion gate
+behaviour, not anything about a shared database's contents. Measured 22 Dec 2026: 11/11 in 338 s.
+
+### Brownlow dedicated clones
+
+The two suites run only on their dedicated clones, made from the clean seeded base (never from the refused 2025
+template). In the per-file pass they are whole-suite declared skips naming this step:
+
+```bash
+IR create-db afldb_v2_brownlow_policy_final_test --template afldb_v2_<label>base_test
+IR run afldb_v2_brownlow_policy_final_test -- node --import tsx tools/dev/prepare-brownlow-clean-clone.ts
+IR run afldb_v2_brownlow_policy_final_test -- node node_modules/vitest/vitest.mjs run tests/integration/v2-brownlow-production-correction.test.ts
+IR create-db afldb_v2_brownlow_tristate_twelve_test --template afldb_v2_<label>base_test
+IR run afldb_v2_brownlow_tristate_twelve_test -- node node_modules/vitest/vitest.mjs run tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts
+```
+
+`prepare-brownlow-clean-clone.ts` resets the derived `brownlow_round_votes.match_id` to NULL for seasons up to 2025 on
+that clone only (the pre-correction state the backfill cases exercise; the classifier reproduces the current mapping for
+every row), never creating a row. Use a fresh pair of clones per run (receipts are append-only). Cases that need the
+owner-withheld 2025 AFL API data are declared `[blocked: …]` (per-case table:
+`issues/open/AFLDB-ISSUE-412-evidence/final-r2/BROWNLOW-S9-DISPOSITION.md`; owner options in AFLDB-ISSUE-413).
+
 ### Database safety checks
 
 - `isolated-pg run` proves the listener belongs to this data directory's postmaster before any credential is used, then

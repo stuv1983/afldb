@@ -1041,3 +1041,111 @@ describe('Gridley compatibility adjudication (AFLDB-ISSUE-225 §19, D4-D6, D10, 
     }).category).toBe('adjudicated key disagreement');
   });
 });
+
+// ---------------------------------------------------------------------------
+// AFLDB-ISSUE-412 round 2 (S7, plan R2-005/R2-006). N7 of tests/integration/gridley-corpus.test.ts asserts that the strict
+// finding set EQUALS the tracked ISSUE-373 accepted residual (118 findings over 113 cells, the Gridley player in the key).
+// The comparison is pure and pinned DB-free here; the strictCorpusParity pins above are untouched.
+// ---------------------------------------------------------------------------
+import {
+  ACCEPTED_RESIDUAL_CELLS, ACCEPTED_RESIDUAL_CSV, ACCEPTED_RESIDUAL_FINDINGS, ACCEPTED_RESIDUAL_SHA256, compareAcceptedResidual,
+  loadAcceptedResidual, parseAcceptedResidual, residualFindingKey, type ResidualFinding,
+} from './gridley-accepted-residual';
+
+describe('Gridley G-c accepted residual equality (AFLDB-ISSUE-373, ISSUE-412 R2-006)', () => {
+  const accepted = loadAcceptedResidual();
+  /** The 118 accepted findings as the corpus test would produce them (axis strings as describeAxis renders them). */
+  const reproduce = (): ResidualFinding[] => accepted.keys.map((key) => {
+    const [board, cell, row, col, category, blocking, player] = JSON.parse(key) as [number, string, string, string, string, string, string];
+    const special = category === 'unsupported' ? 'unsupported' : 'has_brother({})';
+    const axis = (id: string) => (id === blocking ? special : 'played_for_club({"club":"X"})');
+    return { board, cell, row, col, category, rowAxis: axis(row), colAxis: axis(col),
+      ...(player ? { siblingEvidence: { gridleyPlayerId: Number(player.slice(1)) } } : {}) };
+  });
+  const csvText = () => readFileSync(join(__dirname, '..', ACCEPTED_RESIDUAL_CSV), 'utf8');
+  const lyons562 = (f: ResidualFinding[]) => f.findIndex((x) => x.board === 562 && x.cell === '2-1');
+
+  it('the tracked list is the pinned 118 findings over 113 cells and is only read', () => {
+    expect(accepted).toMatchObject({ findings: ACCEPTED_RESIDUAL_FINDINGS, distinctCells: ACCEPTED_RESIDUAL_CELLS, sha256: ACCEPTED_RESIDUAL_SHA256 });
+    expect([ACCEPTED_RESIDUAL_FINDINGS, ACCEPTED_RESIDUAL_CELLS]).toEqual([118, 113]);
+    expect(new Set(accepted.keys).size).toBe(118);
+    expect(accepted.keys.filter((k) => JSON.parse(k)[4] === 'unsupported')).toHaveLength(78);
+    expect(accepted.keys.filter((k) => JSON.parse(k)[4] === 'criterion disagreement')).toHaveLength(40);
+    // A Windows checkout may hold CRLF: the hash is taken over the LF form.
+    expect(parseAcceptedResidual(csvText().replace(/\n/g, '\r\n')).keys).toEqual(accepted.keys);
+  });
+
+  it('the exact accepted findings pass, in any order', () => {
+    const result = compareAcceptedResidual(reproduce().reverse(), accepted);
+    expect(result).toMatchObject({ findings: 118, distinctCells: 113, added: [], removed: [], passed: true });
+  });
+
+  it('an added finding fails', () => {
+    const f = reproduce();
+    f.push({ board: 1, cell: '0-0', row: 'x', col: 'y', category: 'incorrect known answer', rowAxis: 'a({})', colAxis: 'b({})' });
+    const r = compareAcceptedResidual(f, accepted);
+    expect(r.passed).toBe(false);
+    expect(r.added).toHaveLength(1);
+    expect(r.removed).toEqual([]);
+  });
+
+  it('a removed finding fails', () => {
+    const f = reproduce();
+    f.splice(0, 1);
+    const r = compareAcceptedResidual(f, accepted);
+    expect(r.passed).toBe(false);
+    expect(r.removed).toHaveLength(1);
+    expect(r.added).toEqual([]);
+  });
+
+  it('a player-swapped finding fails, on a one-player cell and as a third player on a two-player cell', () => {
+    const swapped = reproduce();
+    swapped[lyons562(swapped)] = { ...swapped[lyons562(swapped)], siblingEvidence: { gridleyPlayerId: 3989 } };
+    const a = compareAcceptedResidual(swapped, accepted);
+    expect([a.passed, a.added.length, a.removed.length]).toEqual([false, 1, 1]);
+    // Board 920 cell 2-2 holds Lyons and Webster; a different third player replacing Webster must not hide behind the cell.
+    const two = reproduce();
+    const i = two.findIndex((x) => x.board === 920 && x.cell === '2-2' && x.siblingEvidence?.gridleyPlayerId === 3989);
+    expect(i).toBeGreaterThanOrEqual(0);
+    two[i] = { ...two[i], siblingEvidence: { gridleyPlayerId: 9999 } };
+    const b = compareAcceptedResidual(two, accepted);
+    expect([b.passed, b.added.length, b.removed.length]).toEqual([false, 1, 1]);
+    // A disagreement that lost its player evidence matches nothing.
+    const bare = reproduce();
+    delete bare[lyons562(bare)].siblingEvidence;
+    expect(compareAcceptedResidual(bare, accepted).passed).toBe(false);
+  });
+
+  it('a duplicate cannot collapse the count', () => {
+    const dup = reproduce();
+    dup.push({ ...dup[0] });
+    const a = compareAcceptedResidual(dup, accepted);
+    expect([a.passed, a.findings, a.added.length, a.removed.length]).toEqual([false, 119, 1, 0]);
+    // Same total (118) but one finding replaced by a copy of another: still fails, both ways.
+    const twice = reproduce();
+    twice[1] = { ...twice[0] };
+    const b = compareAcceptedResidual(twice, accepted);
+    expect([b.passed, b.findings, b.added.length, b.removed.length]).toEqual([false, 118, 1, 1]);
+  });
+
+  it('a changed category or blocking criterion is a different finding', () => {
+    const cat = reproduce();
+    cat[0] = { ...cat[0], category: 'dataset gap' };
+    expect(compareAcceptedResidual(cat, accepted).passed).toBe(false);
+    const blocking = reproduce();
+    const u = blocking.findIndex((x) => x.category === 'unsupported');
+    blocking[u] = { ...blocking[u], rowAxis: 'played_for_club({})', colAxis: 'played_for_club({})' };
+    expect(residualFindingKey(blocking[u])).not.toBe(residualFindingKey(reproduce()[u]));
+    expect(compareAcceptedResidual(blocking, accepted).passed).toBe(false);
+  });
+
+  it('the tracked list is hash-pinned: an altered list or header is refused, never silently accepted', () => {
+    const text = csvText();
+    expect(() => parseAcceptedResidual(text.replace('Jarryd Lyons (g3746)', 'Jarryd Lyons (g3747)'))).toThrow(/stale or altered/);
+    expect(() => parseAcceptedResidual(text.split('\n').slice(0, -2).join('\n') + '\n')).toThrow(/stale or altered/);
+    // A consistent re-pin of an edited list is still caught by the 118/113 shape check.
+    const edited = text.split('\n').filter((_, n) => n !== 1).join('\n');
+    const sha = createHash('sha256').update(edited).digest('hex');
+    expect(() => parseAcceptedResidual(edited, sha)).toThrow(/117 findings/);
+  });
+});
