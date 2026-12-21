@@ -1,0 +1,13 @@
+2026-12-21T03:25:32Z phase apply-early; node v26.13.1; runner checkout HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0
+2026-12-21T03:25:32Z [E apply BEFORE the approval window opens (expect wrapper STOP before the apply lock; nothing written; same run re-runnable)] node --import tsx tools/v2/gap029-stage.ts apply --run-dir D:\tmp\i350-n26sim-20261221\runs\I350-20261221T032150Z
+== apply I350 (I350-20261221T032150Z): wrapper gates (nothing is written by them) 2026-12-21T03:25:32Z
+MANIFEST VERIFY PASS stage I350 revision 7d92042fd11010eaa20966e2f49ae7a93e286568 plan 54edb9ea87aa1f4aa893389869e44aa4f8f4ca7360e7226287a723a39ab5dea0 class SIMULATION
+CAPTURE CHECK PASS stage I350 class SIMULATION profile sim dump afldb_prod-20261221T032150Z.dump bytes 29911705 sha256 4c73a828f5b672c3f9ebf279ee20f1728c2ce5c34d05dcd0f16c4dc3ac198aa2 captured 2026-12-21T03:21:51.051846Z ledger 118
+APPROVAL CHECK FAIL: the approval window has not opened
+STOP: approval check failed
+2026-12-21T03:25:33Z [E apply BEFORE the approval window opens (expect wrapper STOP before the apply lock; nothing written; same run re-runnable)] exit=6
+2026-12-21T03:25:33Z [E2 state (expect BASELINE)] node --import tsx tools/v2/gap029-stage.ts state --run-dir D:\tmp\i350-n26sim-20261221\runs\I350-20261221T032150Z
+STATE BASELINE (the plan has not been applied)
+[tool log /mnt/ssd/afldb-i350-n26sim-20261221/sim/ops/7d92042f/runs/I350-20261221T032150Z/logs/state-3.log exit 0]
+2026-12-21T03:25:35Z [E2 state (expect BASELINE)] exit=0
+2026-12-21T03:25:35Z end apply-early; runner checkout HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0

@@ -1,0 +1,18 @@
+2026-12-21T03:13:29Z phase localneg; node v26.13.1; runner checkout HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0
+2026-12-21T03:13:29Z [L1 wrong --tar-sha256 (expect local refusal, no connection)] node --import tsx tools/v2/gap029-stage.ts prepare --stage I350 --rev 7d92042fd11010eaa20966e2f49ae7a93e286568 --tar D:\tmp\i350-20261223\pack-7d92042f\cand.tar.gz --tar-sha256 0000000000000000000000000000000000000000000000000000000000000000 --private-root D:\tmp\i350-n26sim-20261221\runs-L1 --restore-workspace /mnt/ssd/afldb-i350-n26sim-20261221/sim/rw --restore-host dev
+GAP-029 stage runner refused: the local tarball does not hash to --tar-sha256
+2026-12-21T03:13:30Z [L1 wrong --tar-sha256 (expect local refusal, no connection)] exit=1
+2026-12-21T03:13:30Z [L1b unknown stage (expect refusal)] node --import tsx tools/v2/gap029-stage.ts prepare --stage I999 --rev 7d92042fd11010eaa20966e2f49ae7a93e286568 --tar D:\tmp\i350-20261223\pack-7d92042f\cand.tar.gz --tar-sha256 176a6df1ab34dbd308d321060456498e2c1487e5e0f7c314e4dc9c66148d3fbc --private-root D:\tmp\i350-n26sim-20261221\runs-L1 --restore-workspace /mnt/ssd/afldb-i350-n26sim-20261221/sim/rw
+GAP-029 stage runner refused: --stage must be S1..S4
+2026-12-21T03:13:30Z [L1b unknown stage (expect refusal)] exit=1
+2026-12-21T03:13:30Z [L2 production profile, recorder ssh/scp (expect the exact production command lines, then refusal: capture output has no RUN)] node --import tsx tools/v2/gap029-stage.ts prepare --stage I350 --rev 7d92042fd11010eaa20966e2f49ae7a93e286568 --tar D:\tmp\i350-n26sim-20261221\recorder-dummy.tar.gz --tar-sha256 9965c0b48b31db56a959141b1bec87c02466102c20381548f795a2b2bc30292c --private-root D:\tmp\i350-n26sim-20261221\runs-L2 --restore-workspace /mnt/ssd/afldb-i350-20261223/rw --restore-host dev
+
+##### 2026-12-21T03:13:30.588Z 1 upload the pinned checkout to afldb-NOCONTACT-recorder (private staging directory /home/arm/ops/gap029-stages/7d92042f/in) and bootstrap
+-o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=6 afldb-NOCONTACT-recorder umask 077; mkdir -p -m 700 /home/arm/ops/gap029-stages/7d92042f/in && cat > /home/arm/ops/gap029-stages/7d92042f/in/cand.tar.gz
+-o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=6 afldb-NOCONTACT-recorder cd /home/arm/ops/gap029-stages/7d92042f && [ "$(sha256sum in/cand.tar.gz | cut -d' ' -f1)" = 9965c0b48b31db56a959141b1bec87c02466102c20381548f795a2b2bc30292c ] && { [ -d cand ] || tar xzf in/cand.tar.gz -C /home/arm/ops/gap029-stages/7d92042f; } && bash /home/arm/ops/gap029-stages/7d92042f/cand/tools/v2/gap029-ops/prod-stage.sh prep 7d92042fd11010eaa20966e2f49ae7a93e286568 9965c0b48b31db56a959141b1bec87c02466102c20381548f795a2b2bc30292c
+
+##### 2026-12-21T03:13:30.614Z 2 I350: capture on afldb-NOCONTACT-recorder (preflight, actor check, ONE fresh backup, target identity)
+-o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=6 afldb-NOCONTACT-recorder bash /home/arm/ops/gap029-stages/7d92042f/cand/tools/v2/gap029-ops/prod-stage.sh capture 7d92042fd11010eaa20966e2f49ae7a93e286568 I350
+GAP-029 stage runner refused: capture output has no RUN
+2026-12-21T03:13:30Z [L2 production profile, recorder ssh/scp (expect the exact production command lines, then refusal: capture output has no RUN)] exit=1
+2026-12-21T03:13:30Z end localneg; runner checkout HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0

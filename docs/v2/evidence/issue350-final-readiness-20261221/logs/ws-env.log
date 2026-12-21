@@ -1,0 +1,6 @@
+2026-12-21T03:13:29Z phase env; node v26.13.1; runner checkout HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0
+2026-12-21T03:13:29Z node v26.13.1 at C:\Program Files\nodejs\node.exe; npm-free: runner uses node built-ins + tsx 4.23.12
+2026-12-21T03:13:29Z   production profile production GENUINE_PRODUCTION sha256 9bee98b5b071694100a867d14008b9316652f93894568a5db01fd0833baa8170 SSH_HOST afldb OPS_ROOT /home/arm/ops/gap029-stages BACKUP_ROOT /home/arm/backups/afldb ledger 118 118_fixtures_unconfirmed_participants.sql
+2026-12-21T03:13:29Z   simulation profile sim SIMULATION sha256 9d2e3054aef44ae0034c723df6f720bbb41d2117d32e7baa292b43d1bc7155d9 SSH_HOST dev
+2026-12-21T03:13:29Z   stages S1,S2,S3,S4,I336,I350 isStage(I350) true
+2026-12-21T03:13:29Z end env; runner checkout HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0

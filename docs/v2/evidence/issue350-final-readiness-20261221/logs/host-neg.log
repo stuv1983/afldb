@@ -1,0 +1,28 @@
+sim cluster: 127.0.0.1|55494|/mnt/ssd/afldb-i350-n26sim-20261221/sim/pg-sim/data
+run=I350-20261221T032150Z
+2026-12-21T03:25:45Z N5 wrong revision (no pinned checkout for it)
+STOP: no pinned checkout at /mnt/ssd/afldb-i350-n26sim-20261221/sim/ops/09acd432/cand: run prep first
+N5 exit=20
+2026-12-21T03:25:45Z N6 stage/run mismatch (an I350 run named under I336)
+STOP: run I350-20261221T032150Z is not a I336 run
+N6 exit=2
+2026-12-21T03:25:45Z N8 a second plan on the same run (expect refusal: a re-plan needs a new capture)
+== plan I350 (I350-20261221T032150Z): inputs 2026-12-21T03:25:45Z
+STOP: a plan already exists for this run; a re-plan needs a new capture (never overwritten)
+N8 exit=3
+actor.txt
+approval.json
+approval-statement-20261221T032436768Z.txt
+approval-statement-20261221T032447972Z.txt
+approval-statement-20261221T032459575Z.txt
+approval-statement-20261221T032520603Z.txt
+backup.json
+logs
+manifest.json
+plan.json
+plan-out-1.json
+restore-evidence.json
+state-out-1.json
+state-out-2.json
+state-out-3.json
+target.json
