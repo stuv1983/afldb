@@ -1,0 +1,48 @@
+2026-12-21T00:00:50Z pack R from the clean R checkout (runner pack: shallow fetch into a fresh repository)
+PACKED revision 7d92042fd11010eaa20966e2f49ae7a93e286568 tar /mnt/ssd/afldb-i350-20261221/pack/pack-7d92042f/cand.tar.gz sha256 950167e38b4d61979a099c0a8c7ceb642f968f391ed005075e1ceea4618de577 tracked 10280
+2026-12-21T00:01:24Z sim-setup (from R's own tools)
+2026-12-21T00:01:24Z extract the pinned checkout twice: the simulated production checkout and the restore workspace
+2026-12-21T00:01:33Z initialise and start the simulated production cluster on port 55494
+The files belonging to this database system will be owned by user "arm".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /mnt/ssd/afldb-i350-20261221/sim/pg-sim/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Australia/Melbourne
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+init: cluster initialised
+pg_ctl: server is running (PID: 53684)
+/usr/lib/postgresql/16/bin/postgres "-D" "/mnt/ssd/afldb-i350-20261221/sim/pg-sim/data"
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+LISTEN 0      600        127.0.0.1:55494      0.0.0.0:*    
+2026-12-21T00:01:41Z create afldb_simprod (owner afldb_owner) as the cluster superuser and restore the retained dump with the production role names
+pg_restore exit=0 stderr_lines=0
+2026-12-21T00:01:47Z initialise the restore-host cluster root (/mnt/ssd/afldb-i350-20261221/sim/rw/pg-root, port 55493) with the five roles; the restore script starts and stops it
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+waiting for server to shut down.... done
+server stopped
+2026-12-21T00:01:54Z generate the credential file and the SIMULATION profile from the live simulated cluster
+sim profile written: db=afldb_simprod oid=16390 system=7721540714686325096 cluster=afldb_v2_isolated ledger=118/118_fixtures_unconfirmed_participants.sql ext=pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+SIM_READY /mnt/ssd/afldb-i350-20261221/sim
+OUTPUT profile.sim.env 7bb39b8870f61586d6fb04bbf57f1dde53411213984790c4709394725fc619da
+sim cluster: 127.0.0.1|55494|/mnt/ssd/afldb-i350-20261221/sim/pg-sim/data
+seasons n=130 max=2026
+season2027 absent
+clubs last_season2027=0 current=18
+orgs last_season2027=0
+identity2027 resolved=0
+import_batches n=126 i350=0
+ledger=118 last=118_fixtures_unconfirmed_participants.sql
+identity db=afldb_simprod oid=16390 sysid=7721540714686325096
+TAR /mnt/ssd/afldb-i350-20261221/pack/pack-7d92042f/cand.tar.gz 950167e38b4d61979a099c0a8c7ceb642f968f391ed005075e1ceea4618de577

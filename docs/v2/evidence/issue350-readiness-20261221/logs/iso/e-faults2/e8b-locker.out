@@ -1,0 +1,6 @@
+isolated-pg: afldb_v2_i350_e8b_test verified (cluster afldb_v2_isolated, 127.0.0.1:61721); running bash
+ pg_sleep 
+----------
+ 
+(1 row)
+

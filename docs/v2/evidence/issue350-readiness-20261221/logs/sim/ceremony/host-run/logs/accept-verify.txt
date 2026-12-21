@@ -1,0 +1,2 @@
+Read-only verification: state OPEN; 0 problems; audit batch present: true
+[tool log /mnt/ssd/afldb-i350-20261221/sim/ops/7d92042f/runs/I350-20261221T000226Z/logs/verify-1.log exit 0]

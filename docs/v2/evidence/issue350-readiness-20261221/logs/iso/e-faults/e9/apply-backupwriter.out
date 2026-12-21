@@ -1,0 +1,3 @@
+OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+REFUSED BEFORE MUTATION: a check failed before the first write statement; nothing was written.
+detail: permission denied for table seasons

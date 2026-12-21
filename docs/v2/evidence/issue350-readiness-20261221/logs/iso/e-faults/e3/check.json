@@ -1,0 +1,28 @@
+{
+  "verdict": "REFUSED",
+  "exitCode": 11,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_v2_i350_e3_test",
+    "oid": "20131",
+    "sysid": "7721536115706733956",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "change",
+  "openIdentities": 18,
+  "clubsToChange": 17,
+  "orgsToChange": 17,
+  "problems": [
+    "identity Western Bulldogs: last_season is 2025, expected 2026 (to open) or 2027 (already open)"
+  ],
+  "maxYear": 2026,
+  "identityResolvedForYear": 0,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "f6fdc707245b8ea45a6b3b41a1d4949925a0c063fece96d7c0277c7e25f98dfe",
+  "importBatches": {
+    "n": 126,
+    "maxId": 133
+  }
+}

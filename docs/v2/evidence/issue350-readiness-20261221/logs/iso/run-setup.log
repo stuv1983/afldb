@@ -1,0 +1,17 @@
+copying node_modules (lockfile 984b44221f8f = DEV checkout 984b44221f8f)
+src HEAD 7d92042fd11010eaa20966e2f49ae7a93e286568 clean=0; alt HEAD 3d3b89fbe0e76187e4f11e1792a8700e7d078ceb clean=0
+dump afldb_prod-20261221-022501.dump sidecar 508595f55c632ffda07e130ac36887518d17c822b49844c33db51b7c2411da45 computed 508595f55c632ffda07e130ac36887518d17c822b49844c33db51b7c2411da45 bytes 30048770
+--- pins at R (sha256, LF as committed)
+26e7c5e6580e30040a64feee293e2e5daed8b51706db87308f1348aa9ff6aeea  tools/v2/issue350-season-open-production.ts
+5ebd2ef85fd61634c70fd317ffabb69f2ff48ae4323dcd397919400e14452bc8  tools/v2/season-opening-check.ts
+a6fe9e428c50b9a40d525dc8e94e688805e2b2ad3f88a060561c3bba08a65d0d  src/lib/rollover/season-opening.ts
+9a42b41bbeffa9b73dec9d8b1d34cc164194cc29ed2319e2512dab971522fe55  tools/v2/gap029-common.ts
+1368e9b100788fd67d2f378830445df424591368536c22473b11add62be629b0  data/reference/seasons.json
+9aaa8d4688206d03b0960bd03dcda199a642c5f7343570cc8bc2d439f5674f32  data/reference/clubs.json
+f8ff92fe8601983c3055b804f2e75589b486661df167e2ddf3d5dc45747fcde8  tools/v2/gap029-ops/prod-stage.sh
+9bee98b5b071694100a867d14008b9316652f93894568a5db01fd0833baa8170  tools/v2/gap029-ops/profile.production.env
+796864852885d9fd0e58c2d160e407276b771a739487f1f2296280fb68e6ca08  tools/maintenance/revalidate-season.ts
+3f3fe8ee8a4da5fea30f24e8320df0f62271e8202d055f90c7661d114705c984  src/lib/acquisition/settle-afl-api.ts
+cb1abeceb057618712489fd4947063704432a904250cd9e3f2fb94afc1f5b2a0  data/reference/source-families.json
+131541c13452be8304f17ffe1769403ae2f1885fbafb82cace87e893a552b31d  data/reference/afl-api-identities.json
+R8 pins: season-opening-check 5ebd2ef8..., prod-stage.sh f8ff92fe..., profile 9bee98b5..., revalidate-season 79686485...

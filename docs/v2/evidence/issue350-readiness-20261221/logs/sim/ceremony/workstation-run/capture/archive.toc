@@ -1,0 +1,1344 @@
+;
+; Archive created at 2026-12-21 11:02:26 AEDT
+;     dbname: afldb_simprod
+;     TOC Entries: 1333
+;     Compression: gzip
+;     Dump Version: 1.15-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+;     Dumped by pg_dump version: 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+;
+;
+; Selected TOC Entries:
+;
+7; 2615 16479 SCHEMA - afldb_meta afldb_owner
+9; 2615 16480 SCHEMA - aflw afldb_owner
+5633; 0 0 ACL - SCHEMA aflw afldb_owner
+10; 2615 2200 SCHEMA - public afldb_owner
+5634; 0 0 ACL - SCHEMA public afldb_owner
+8; 2615 16481 SCHEMA - staging afldb_owner
+5635; 0 0 ACL - SCHEMA staging afldb_owner
+11; 2615 16482 SCHEMA - staging_aflw afldb_owner
+5636; 0 0 ACL - SCHEMA staging_aflw afldb_owner
+2; 3079 16391 EXTENSION - pg_trgm 
+5637; 0 0 COMMENT - EXTENSION pg_trgm 
+3; 3079 16472 EXTENSION - unaccent 
+5638; 0 0 COMMENT - EXTENSION unaccent 
+1082; 1247 16484 TYPE public after_siren_effect afldb_owner
+1085; 1247 16492 TYPE public after_siren_result afldb_owner
+1088; 1247 16500 TYPE public after_siren_score afldb_owner
+1091; 1247 16508 TYPE public after_siren_siren afldb_owner
+1094; 1247 16516 TYPE public club_succession afldb_owner
+1097; 1247 16528 TYPE public coverage_status afldb_owner
+1100; 1247 16540 TYPE public import_status afldb_owner
+1103; 1247 16550 TYPE public issue_severity afldb_owner
+1106; 1247 16558 TYPE public link_status afldb_owner
+1109; 1247 16570 TYPE public match_result afldb_owner
+1112; 1247 16578 TYPE public organization_relation afldb_owner
+1115; 1247 16586 TYPE public player_achievement_type afldb_owner
+1118; 1247 16590 TYPE public relationship_type afldb_owner
+1121; 1247 16608 TYPE public round_type afldb_owner
+1124; 1247 16624 TYPE public season_status afldb_owner
+1127; 1247 16630 TYPE public submission_status afldb_owner
+1130; 1247 16644 TYPE public value_confidence afldb_owner
+441; 1255 16653 FUNCTION afldb_meta grant_app_read(text) afldb_owner
+454; 1255 16654 FUNCTION afldb_meta grant_import_write(text) afldb_owner
+455; 1255 16655 FUNCTION afldb_meta owned_sequences(text) afldb_owner
+456; 1255 16656 FUNCTION afldb_meta revoke_app_read(text) afldb_owner
+457; 1255 16657 FUNCTION afldb_meta revoke_import_write(text) afldb_owner
+458; 1255 16658 FUNCTION aflw venue_slug(text) afldb_owner
+459; 1255 16659 FUNCTION public add_provenance_columns(regclass) afldb_owner
+460; 1255 16660 FUNCTION public afldb_identity_for_season(integer, smallint) afldb_owner
+461; 1255 16661 FUNCTION public afldb_normalise_name(text) afldb_owner
+221; 1259 16662 TABLE public clubs afldb_owner
+5639; 0 0 ACL public TABLE clubs afldb_owner
+442; 1255 16670 FUNCTION public afldb_season_list_clubs(smallint) afldb_owner
+464; 1255 16671 FUNCTION public assert_viable_super_admin_actor(integer) afldb_owner
+5640; 0 0 ACL public FUNCTION assert_viable_super_admin_actor(p_actor_id integer) afldb_owner
+462; 1255 16672 FUNCTION public match_coaches_club_in_match() afldb_owner
+465; 1255 16673 FUNCTION public nl_search_telemetry_clear() afldb_owner
+5641; 0 0 ACL public FUNCTION nl_search_telemetry_clear() afldb_owner
+463; 1255 16675 FUNCTION public refuse_brownlow_receipt_mutation() afldb_owner
+222; 1259 16676 TABLE afldb_meta app_readable_tables afldb_owner
+223; 1259 16682 TABLE afldb_meta import_writable_tables afldb_owner
+224; 1259 16688 TABLE afldb_meta schema_migrations afldb_owner
+225; 1259 16694 TABLE staging_aflw ladders afldb_owner
+5642; 0 0 ACL staging_aflw TABLE ladders afldb_owner
+226; 1259 16700 TABLE staging_aflw seasons afldb_owner
+5643; 0 0 ACL staging_aflw TABLE seasons afldb_owner
+227; 1259 16705 VIEW aflw clubs afldb_owner
+5644; 0 0 ACL aflw TABLE clubs afldb_owner
+228; 1259 16710 TABLE staging_aflw matches afldb_owner
+5645; 0 0 ACL staging_aflw TABLE matches afldb_owner
+229; 1259 16718 VIEW aflw matches afldb_owner
+5646; 0 0 ACL aflw TABLE matches afldb_owner
+230; 1259 16723 VIEW aflw club_totals afldb_owner
+5647; 0 0 ACL aflw TABLE club_totals afldb_owner
+231; 1259 16728 TABLE staging_aflw fixtures afldb_owner
+5648; 0 0 ACL staging_aflw TABLE fixtures afldb_owner
+232; 1259 16738 VIEW aflw fixtures afldb_owner
+5649; 0 0 ACL aflw TABLE fixtures afldb_owner
+233; 1259 16743 VIEW aflw ladders afldb_owner
+5650; 0 0 ACL aflw TABLE ladders afldb_owner
+234; 1259 16748 TABLE staging_aflw player_match_stats afldb_owner
+5651; 0 0 ACL staging_aflw TABLE player_match_stats afldb_owner
+235; 1259 16755 VIEW aflw player_match_stats afldb_owner
+5652; 0 0 ACL aflw TABLE player_match_stats afldb_owner
+236; 1259 16760 VIEW aflw player_careers afldb_owner
+5653; 0 0 ACL aflw TABLE player_careers afldb_owner
+237; 1259 16765 VIEW aflw player_seasons afldb_owner
+5654; 0 0 ACL aflw TABLE player_seasons afldb_owner
+238; 1259 16770 VIEW aflw players afldb_owner
+5655; 0 0 ACL aflw TABLE players afldb_owner
+239; 1259 16775 TABLE staging_aflw scoring_events afldb_owner
+5656; 0 0 ACL staging_aflw TABLE scoring_events afldb_owner
+240; 1259 16785 VIEW aflw scoring_events afldb_owner
+5657; 0 0 ACL aflw TABLE scoring_events afldb_owner
+241; 1259 16790 TABLE staging_aflw player_seasons afldb_owner
+5658; 0 0 ACL staging_aflw TABLE player_seasons afldb_owner
+242; 1259 16795 VIEW aflw seasons afldb_owner
+5659; 0 0 ACL aflw TABLE seasons afldb_owner
+243; 1259 16800 VIEW aflw venues afldb_owner
+5660; 0 0 ACL aflw TABLE venues afldb_owner
+244; 1259 16805 TABLE public admin_invites afldb_owner
+5661; 0 0 ACL public TABLE admin_invites afldb_owner
+245; 1259 16813 SEQUENCE public admin_invites_id_seq afldb_owner
+5662; 0 0 ACL public SEQUENCE admin_invites_id_seq afldb_owner
+246; 1259 16814 TABLE public afl_api_identity_adjudications afldb_owner
+5663; 0 0 ACL public TABLE afl_api_identity_adjudications afldb_owner
+247; 1259 16830 SEQUENCE public afl_api_identity_adjudications_id_seq afldb_owner
+5664; 0 0 ACL public SEQUENCE afl_api_identity_adjudications_id_seq afldb_owner
+248; 1259 16831 TABLE public after_siren_kicks afldb_owner
+5665; 0 0 ACL public TABLE after_siren_kicks afldb_owner
+249; 1259 16850 SEQUENCE public after_siren_kicks_id_seq afldb_owner
+5666; 0 0 ACL public SEQUENCE after_siren_kicks_id_seq afldb_owner
+250; 1259 16851 TABLE public app_health_events afldb_owner
+5667; 0 0 ACL public TABLE app_health_events afldb_owner
+251; 1259 16862 SEQUENCE public app_health_events_id_seq afldb_owner
+5668; 0 0 ACL public SEQUENCE app_health_events_id_seq afldb_owner
+252; 1259 16863 TABLE public auth_audit_log afldb_owner
+5669; 0 0 ACL public TABLE auth_audit_log afldb_owner
+253; 1259 16870 SEQUENCE public auth_audit_log_id_seq afldb_owner
+5670; 0 0 ACL public SEQUENCE auth_audit_log_id_seq afldb_owner
+254; 1259 16871 TABLE public auth_sessions afldb_owner
+5671; 0 0 ACL public TABLE auth_sessions afldb_owner
+255; 1259 16877 SEQUENCE public auth_sessions_id_seq afldb_owner
+5672; 0 0 ACL public SEQUENCE auth_sessions_id_seq afldb_owner
+256; 1259 16878 TABLE public auth_users afldb_owner
+5673; 0 0 ACL public TABLE auth_users afldb_owner
+257; 1259 16887 SEQUENCE public auth_users_id_seq afldb_owner
+5674; 0 0 ACL public SEQUENCE auth_users_id_seq afldb_owner
+258; 1259 16888 TABLE public award_nominations afldb_owner
+5675; 0 0 ACL public TABLE award_nominations afldb_owner
+259; 1259 16895 SEQUENCE public award_nominations_id_seq afldb_owner
+5676; 0 0 ACL public SEQUENCE award_nominations_id_seq afldb_owner
+260; 1259 16896 TABLE public award_proposal_decisions afldb_owner
+5677; 0 0 ACL public TABLE award_proposal_decisions afldb_owner
+261; 1259 16907 SEQUENCE public award_proposal_decisions_id_seq afldb_owner
+5678; 0 0 ACL public SEQUENCE award_proposal_decisions_id_seq afldb_owner
+262; 1259 16908 TABLE public award_proposals afldb_owner
+5679; 0 0 ACL public TABLE award_proposals afldb_owner
+5680; 0 0 ACL public COLUMN award_proposals.status afldb_owner
+5681; 0 0 ACL public COLUMN award_proposals.validation_result afldb_owner
+5682; 0 0 ACL public COLUMN award_proposals.validated_at afldb_owner
+5683; 0 0 ACL public COLUMN award_proposals.approved_entity_key afldb_owner
+5684; 0 0 ACL public COLUMN award_proposals.approved_at afldb_owner
+5685; 0 0 ACL public COLUMN award_proposals.updated_at afldb_owner
+263; 1259 16938 SEQUENCE public award_proposals_id_seq afldb_owner
+5686; 0 0 ACL public SEQUENCE award_proposals_id_seq afldb_owner
+264; 1259 16939 TABLE public award_winners afldb_owner
+5687; 0 0 ACL public TABLE award_winners afldb_owner
+265; 1259 16952 SEQUENCE public award_winners_id_seq afldb_owner
+5688; 0 0 ACL public SEQUENCE award_winners_id_seq afldb_owner
+266; 1259 16953 TABLE public awards afldb_owner
+5689; 0 0 ACL public TABLE awards afldb_owner
+267; 1259 16959 SEQUENCE public awards_id_seq afldb_owner
+5690; 0 0 ACL public SEQUENCE awards_id_seq afldb_owner
+268; 1259 16960 TABLE public beta_access_codes afldb_owner
+5691; 0 0 ACL public TABLE beta_access_codes afldb_owner
+269; 1259 16969 SEQUENCE public beta_access_codes_id_seq afldb_owner
+5692; 0 0 ACL public SEQUENCE beta_access_codes_id_seq afldb_owner
+270; 1259 16970 TABLE public beta_allowed_emails afldb_owner
+5693; 0 0 ACL public TABLE beta_allowed_emails afldb_owner
+271; 1259 16976 SEQUENCE public beta_allowed_emails_id_seq afldb_owner
+5694; 0 0 ACL public SEQUENCE beta_allowed_emails_id_seq afldb_owner
+272; 1259 16977 TABLE public beta_join_requests afldb_owner
+5695; 0 0 ACL public TABLE beta_join_requests afldb_owner
+273; 1259 16985 SEQUENCE public beta_join_requests_id_seq afldb_owner
+5696; 0 0 ACL public SEQUENCE beta_join_requests_id_seq afldb_owner
+274; 1259 16986 TABLE public beta_login_tokens afldb_owner
+5697; 0 0 ACL public TABLE beta_login_tokens afldb_owner
+275; 1259 16992 SEQUENCE public beta_login_tokens_id_seq afldb_owner
+5698; 0 0 ACL public SEQUENCE beta_login_tokens_id_seq afldb_owner
+276; 1259 16993 TABLE public brownlow_correction_receipts afldb_owner
+277; 1259 17003 TABLE public brownlow_eligibility_decisions afldb_owner
+5699; 0 0 ACL public TABLE brownlow_eligibility_decisions afldb_owner
+278; 1259 17018 SEQUENCE public brownlow_eligibility_decisions_id_seq afldb_owner
+5700; 0 0 ACL public SEQUENCE brownlow_eligibility_decisions_id_seq afldb_owner
+279; 1259 17019 TABLE public brownlow_round_votes afldb_owner
+5701; 0 0 ACL public TABLE brownlow_round_votes afldb_owner
+280; 1259 17026 SEQUENCE public brownlow_round_votes_id_seq afldb_owner
+5702; 0 0 ACL public SEQUENCE brownlow_round_votes_id_seq afldb_owner
+281; 1259 17027 TABLE public brownlow_season_authority afldb_owner
+5703; 0 0 ACL public TABLE brownlow_season_authority afldb_owner
+282; 1259 17034 TABLE public brownlow_season_votes afldb_owner
+5704; 0 0 ACL public TABLE brownlow_season_votes afldb_owner
+283; 1259 17043 SEQUENCE public brownlow_season_votes_id_seq afldb_owner
+5705; 0 0 ACL public SEQUENCE brownlow_season_votes_id_seq afldb_owner
+284; 1259 17044 TABLE public brownlow_vote_entry_state afldb_owner
+5706; 0 0 ACL public TABLE brownlow_vote_entry_state afldb_owner
+285; 1259 17058 TABLE public canonical_applications afldb_owner
+5707; 0 0 ACL public TABLE canonical_applications afldb_owner
+286; 1259 17071 SEQUENCE public canonical_applications_id_seq afldb_owner
+5708; 0 0 ACL public SEQUENCE canonical_applications_id_seq afldb_owner
+287; 1259 17072 TABLE public captaincies afldb_owner
+5709; 0 0 ACL public TABLE captaincies afldb_owner
+288; 1259 17078 SEQUENCE public captaincies_id_seq afldb_owner
+5710; 0 0 ACL public SEQUENCE captaincies_id_seq afldb_owner
+289; 1259 17079 TABLE public club_aliases afldb_owner
+5711; 0 0 ACL public TABLE club_aliases afldb_owner
+290; 1259 17086 SEQUENCE public club_aliases_id_seq afldb_owner
+5712; 0 0 ACL public SEQUENCE club_aliases_id_seq afldb_owner
+291; 1259 17087 TABLE public club_leadership afldb_owner
+5713; 0 0 ACL public TABLE club_leadership afldb_owner
+292; 1259 17101 SEQUENCE public club_leadership_id_seq afldb_owner
+5714; 0 0 ACL public SEQUENCE club_leadership_id_seq afldb_owner
+293; 1259 17102 TABLE public club_organization_relations afldb_owner
+5715; 0 0 ACL public TABLE club_organization_relations afldb_owner
+294; 1259 17109 TABLE public club_organizations afldb_owner
+5716; 0 0 ACL public TABLE club_organizations afldb_owner
+295; 1259 17115 SEQUENCE public club_organizations_id_seq afldb_owner
+5717; 0 0 ACL public SEQUENCE club_organizations_id_seq afldb_owner
+296; 1259 17116 TABLE public club_seasons afldb_owner
+5718; 0 0 ACL public TABLE club_seasons afldb_owner
+297; 1259 17122 SEQUENCE public club_seasons_id_seq afldb_owner
+5719; 0 0 ACL public SEQUENCE club_seasons_id_seq afldb_owner
+298; 1259 17123 SEQUENCE public clubs_id_seq afldb_owner
+5720; 0 0 ACL public SEQUENCE clubs_id_seq afldb_owner
+299; 1259 17124 TABLE public coaches afldb_owner
+5721; 0 0 ACL public TABLE coaches afldb_owner
+300; 1259 17134 SEQUENCE public coaches_id_seq afldb_owner
+5722; 0 0 ACL public SEQUENCE coaches_id_seq afldb_owner
+301; 1259 17135 TABLE public data_edits afldb_owner
+5723; 0 0 ACL public TABLE data_edits afldb_owner
+302; 1259 17144 SEQUENCE public data_edits_id_seq afldb_owner
+5724; 0 0 ACL public SEQUENCE data_edits_id_seq afldb_owner
+303; 1259 17145 TABLE public data_issues afldb_owner
+5725; 0 0 ACL public TABLE data_issues afldb_owner
+304; 1259 17152 SEQUENCE public data_issues_id_seq afldb_owner
+5726; 0 0 ACL public SEQUENCE data_issues_id_seq afldb_owner
+305; 1259 17153 TABLE public data_overrides afldb_owner
+5727; 0 0 ACL public TABLE data_overrides afldb_owner
+5728; 0 0 ACL public COLUMN data_overrides.entity_type afldb_owner
+5729; 0 0 ACL public COLUMN data_overrides.entity_key afldb_owner
+5730; 0 0 ACL public COLUMN data_overrides.field_group afldb_owner
+5731; 0 0 ACL public COLUMN data_overrides.override_values afldb_owner
+5732; 0 0 ACL public COLUMN data_overrides.is_active afldb_owner
+5733; 0 0 ACL public COLUMN data_overrides.admin_user_id afldb_owner
+5734; 0 0 ACL public COLUMN data_overrides.updated_at afldb_owner
+306; 1259 17162 SEQUENCE public data_overrides_id_seq afldb_owner
+5735; 0 0 ACL public SEQUENCE data_overrides_id_seq afldb_owner
+307; 1259 17163 TABLE public data_submission_rows afldb_owner
+5736; 0 0 ACL public TABLE data_submission_rows afldb_owner
+308; 1259 17169 TABLE public data_submissions afldb_owner
+5737; 0 0 ACL public TABLE data_submissions afldb_owner
+5738; 0 0 ACL public COLUMN data_submissions.status afldb_owner
+5739; 0 0 ACL public COLUMN data_submissions.promoted_at afldb_owner
+5740; 0 0 ACL public COLUMN data_submissions.import_batch_id afldb_owner
+5741; 0 0 ACL public COLUMN data_submissions.error afldb_owner
+309; 1259 17176 SEQUENCE public data_submissions_id_seq afldb_owner
+5742; 0 0 ACL public SEQUENCE data_submissions_id_seq afldb_owner
+310; 1259 17177 TABLE public derived_award_projections afldb_owner
+5743; 0 0 ACL public TABLE derived_award_projections afldb_owner
+311; 1259 17190 SEQUENCE public derived_award_projections_id_seq afldb_owner
+5744; 0 0 ACL public SEQUENCE derived_award_projections_id_seq afldb_owner
+312; 1259 17191 TABLE public derived_award_results afldb_owner
+5745; 0 0 ACL public TABLE derived_award_results afldb_owner
+313; 1259 17208 SEQUENCE public derived_award_results_id_seq afldb_owner
+5746; 0 0 ACL public SEQUENCE derived_award_results_id_seq afldb_owner
+314; 1259 17209 TABLE public derived_rebuilds afldb_owner
+5747; 0 0 ACL public TABLE derived_rebuilds afldb_owner
+315; 1259 17216 SEQUENCE public derived_rebuilds_id_seq afldb_owner
+5748; 0 0 ACL public SEQUENCE derived_rebuilds_id_seq afldb_owner
+316; 1259 17217 TABLE public draft_persons afldb_owner
+5749; 0 0 ACL public TABLE draft_persons afldb_owner
+317; 1259 17226 SEQUENCE public draft_persons_id_seq afldb_owner
+5750; 0 0 ACL public SEQUENCE draft_persons_id_seq afldb_owner
+318; 1259 17227 TABLE public draft_picks afldb_owner
+5751; 0 0 ACL public TABLE draft_picks afldb_owner
+319; 1259 17234 SEQUENCE public draft_picks_id_seq afldb_owner
+5752; 0 0 ACL public SEQUENCE draft_picks_id_seq afldb_owner
+320; 1259 17235 TABLE public external_grid_axes afldb_owner
+5753; 0 0 ACL public TABLE external_grid_axes afldb_owner
+321; 1259 17244 SEQUENCE public external_grid_axes_id_seq afldb_owner
+5754; 0 0 ACL public SEQUENCE external_grid_axes_id_seq afldb_owner
+322; 1259 17245 TABLE public external_grid_sources afldb_owner
+5755; 0 0 ACL public TABLE external_grid_sources afldb_owner
+323; 1259 17252 SEQUENCE public external_grid_sources_id_seq afldb_owner
+324; 1259 17253 TABLE public external_grids afldb_owner
+5756; 0 0 ACL public TABLE external_grids afldb_owner
+5757; 0 0 ACL public COLUMN external_grids.is_current afldb_owner
+325; 1259 17266 SEQUENCE public external_grids_id_seq afldb_owner
+5758; 0 0 ACL public SEQUENCE external_grids_id_seq afldb_owner
+326; 1259 17267 TABLE public external_identities afldb_owner
+5759; 0 0 ACL public TABLE external_identities afldb_owner
+327; 1259 17273 SEQUENCE public external_identities_id_seq afldb_owner
+5760; 0 0 ACL public SEQUENCE external_identities_id_seq afldb_owner
+328; 1259 17274 TABLE public father_son_selections afldb_owner
+5761; 0 0 ACL public TABLE father_son_selections afldb_owner
+329; 1259 17281 SEQUENCE public father_son_selections_id_seq afldb_owner
+5762; 0 0 ACL public SEQUENCE father_son_selections_id_seq afldb_owner
+330; 1259 17282 TABLE public fixtures afldb_owner
+5763; 0 0 ACL public TABLE fixtures afldb_owner
+331; 1259 17302 SEQUENCE public fixtures_id_seq afldb_owner
+5764; 0 0 ACL public SEQUENCE fixtures_id_seq afldb_owner
+332; 1259 17303 TABLE public hall_of_fame afldb_owner
+5765; 0 0 ACL public TABLE hall_of_fame afldb_owner
+333; 1259 17313 SEQUENCE public hall_of_fame_id_seq afldb_owner
+5766; 0 0 ACL public SEQUENCE hall_of_fame_id_seq afldb_owner
+334; 1259 17314 TABLE public honour_team_members afldb_owner
+5767; 0 0 ACL public TABLE honour_team_members afldb_owner
+335; 1259 17324 SEQUENCE public honour_team_members_id_seq afldb_owner
+5768; 0 0 ACL public SEQUENCE honour_team_members_id_seq afldb_owner
+336; 1259 17325 TABLE public import_batches afldb_owner
+5769; 0 0 ACL public TABLE import_batches afldb_owner
+337; 1259 17336 SEQUENCE public import_batches_id_seq afldb_owner
+5770; 0 0 ACL public SEQUENCE import_batches_id_seq afldb_owner
+338; 1259 17337 TABLE public import_rejections afldb_owner
+5771; 0 0 ACL public TABLE import_rejections afldb_owner
+339; 1259 17343 SEQUENCE public import_rejections_id_seq afldb_owner
+5772; 0 0 ACL public SEQUENCE import_rejections_id_seq afldb_owner
+340; 1259 17344 TABLE public match_coaches afldb_owner
+5773; 0 0 ACL public TABLE match_coaches afldb_owner
+341; 1259 17349 TABLE public match_period_scores afldb_owner
+5774; 0 0 ACL public TABLE match_period_scores afldb_owner
+342; 1259 17358 TABLE public matches afldb_owner
+5775; 0 0 ACL public TABLE matches afldb_owner
+343; 1259 17376 SEQUENCE public matches_id_seq afldb_owner
+5776; 0 0 ACL public SEQUENCE matches_id_seq afldb_owner
+344; 1259 17377 TABLE public nl_search_feedback afldb_owner
+5777; 0 0 ACL public TABLE nl_search_feedback afldb_owner
+345; 1259 17386 SEQUENCE public nl_search_feedback_id_seq afldb_owner
+5778; 0 0 ACL public SEQUENCE nl_search_feedback_id_seq afldb_owner
+346; 1259 17387 TABLE public nl_search_log afldb_owner
+5779; 0 0 ACL public TABLE nl_search_log afldb_owner
+347; 1259 17404 SEQUENCE public nl_search_log_id_seq afldb_owner
+5780; 0 0 ACL public SEQUENCE nl_search_log_id_seq afldb_owner
+348; 1259 17405 TABLE public nl_search_review afldb_owner
+5781; 0 0 ACL public TABLE nl_search_review afldb_owner
+349; 1259 17414 SEQUENCE public nl_search_review_id_seq afldb_owner
+5782; 0 0 ACL public SEQUENCE nl_search_review_id_seq afldb_owner
+350; 1259 17415 TABLE public player_achievements afldb_owner
+5783; 0 0 ACL public TABLE player_achievements afldb_owner
+351; 1259 17433 SEQUENCE public player_achievements_id_seq afldb_owner
+5784; 0 0 ACL public SEQUENCE player_achievements_id_seq afldb_owner
+352; 1259 17434 TABLE public player_birth_evidence afldb_owner
+5785; 0 0 ACL public TABLE player_birth_evidence afldb_owner
+353; 1259 17443 SEQUENCE public player_birth_evidence_id_seq afldb_owner
+5786; 0 0 ACL public SEQUENCE player_birth_evidence_id_seq afldb_owner
+354; 1259 17444 TABLE public player_career_stats afldb_owner
+5787; 0 0 ACL public TABLE player_career_stats afldb_owner
+355; 1259 17464 TABLE public player_club_season_stats afldb_owner
+5788; 0 0 ACL public TABLE player_club_season_stats afldb_owner
+356; 1259 17476 TABLE public player_clubs afldb_owner
+5789; 0 0 ACL public TABLE player_clubs afldb_owner
+357; 1259 17480 TABLE public player_height_evidence afldb_owner
+5790; 0 0 ACL public TABLE player_height_evidence afldb_owner
+358; 1259 17489 SEQUENCE public player_height_evidence_id_seq afldb_owner
+5791; 0 0 ACL public SEQUENCE player_height_evidence_id_seq afldb_owner
+359; 1259 17490 TABLE public player_link_match_candidates afldb_owner
+5792; 0 0 ACL public TABLE player_link_match_candidates afldb_owner
+360; 1259 17510 SEQUENCE public player_link_match_candidates_id_seq afldb_owner
+5793; 0 0 ACL public SEQUENCE player_link_match_candidates_id_seq afldb_owner
+361; 1259 17511 TABLE public player_link_resolutions afldb_owner
+5794; 0 0 ACL public TABLE player_link_resolutions afldb_owner
+362; 1259 17524 SEQUENCE public player_link_resolutions_id_seq afldb_owner
+5795; 0 0 ACL public SEQUENCE player_link_resolutions_id_seq afldb_owner
+363; 1259 17525 TABLE public player_link_suggestions afldb_owner
+5796; 0 0 ACL public TABLE player_link_suggestions afldb_owner
+5797; 0 0 ACL public COLUMN player_link_suggestions.status afldb_owner
+5798; 0 0 ACL public COLUMN player_link_suggestions.resolved_by afldb_owner
+5799; 0 0 ACL public COLUMN player_link_suggestions.resolved_at afldb_owner
+364; 1259 17537 SEQUENCE public player_link_suggestions_id_seq afldb_owner
+5800; 0 0 ACL public SEQUENCE player_link_suggestions_id_seq afldb_owner
+365; 1259 17538 TABLE public player_match_period_stats afldb_owner
+5801; 0 0 ACL public TABLE player_match_period_stats afldb_owner
+366; 1259 17541 SEQUENCE public player_match_period_stats_id_seq afldb_owner
+367; 1259 17542 TABLE public player_match_stats afldb_owner
+5802; 0 0 ACL public TABLE player_match_stats afldb_owner
+368; 1259 17548 SEQUENCE public player_match_stats_id_seq afldb_owner
+5803; 0 0 ACL public SEQUENCE player_match_stats_id_seq afldb_owner
+369; 1259 17549 TABLE public player_name_aliases afldb_owner
+5804; 0 0 ACL public TABLE player_name_aliases afldb_owner
+370; 1259 17555 SEQUENCE public player_name_aliases_id_seq afldb_owner
+5805; 0 0 ACL public SEQUENCE player_name_aliases_id_seq afldb_owner
+371; 1259 17556 TABLE public player_relationships afldb_owner
+5806; 0 0 ACL public TABLE player_relationships afldb_owner
+372; 1259 17561 SEQUENCE public player_relationships_id_seq afldb_owner
+5807; 0 0 ACL public SEQUENCE player_relationships_id_seq afldb_owner
+373; 1259 17562 TABLE public player_season_stats afldb_owner
+5808; 0 0 ACL public TABLE player_season_stats afldb_owner
+374; 1259 17577 TABLE public players afldb_owner
+5809; 0 0 ACL public TABLE players afldb_owner
+375; 1259 17587 SEQUENCE public players_id_seq afldb_owner
+5810; 0 0 ACL public SEQUENCE players_id_seq afldb_owner
+376; 1259 17588 TABLE public promotion_candidates afldb_owner
+5811; 0 0 ACL public TABLE promotion_candidates afldb_owner
+5812; 0 0 ACL public COLUMN promotion_candidates.status afldb_owner
+5813; 0 0 ACL public COLUMN promotion_candidates.resolved_at afldb_owner
+5814; 0 0 ACL public COLUMN promotion_candidates.resolved_decision_id afldb_owner
+377; 1259 17604 SEQUENCE public promotion_candidates_id_seq afldb_owner
+5815; 0 0 ACL public SEQUENCE promotion_candidates_id_seq afldb_owner
+378; 1259 17605 TABLE public promotion_decisions afldb_owner
+5816; 0 0 ACL public TABLE promotion_decisions afldb_owner
+379; 1259 17616 SEQUENCE public promotion_decisions_id_seq afldb_owner
+5817; 0 0 ACL public SEQUENCE promotion_decisions_id_seq afldb_owner
+380; 1259 17617 TABLE public season_list_members afldb_owner
+5818; 0 0 ACL public TABLE season_list_members afldb_owner
+381; 1259 17627 SEQUENCE public season_list_members_id_seq afldb_owner
+5819; 0 0 ACL public SEQUENCE season_list_members_id_seq afldb_owner
+382; 1259 17628 TABLE public seasons afldb_owner
+5820; 0 0 ACL public TABLE seasons afldb_owner
+383; 1259 17638 TABLE public site_media afldb_owner
+5821; 0 0 ACL public TABLE site_media afldb_owner
+384; 1259 17649 TABLE public site_settings afldb_owner
+5822; 0 0 ACL public TABLE site_settings afldb_owner
+385; 1259 17655 TABLE public sources afldb_owner
+5823; 0 0 ACL public TABLE sources afldb_owner
+386; 1259 17662 SEQUENCE public sources_id_seq afldb_owner
+5824; 0 0 ACL public SEQUENCE sources_id_seq afldb_owner
+387; 1259 17663 TABLE public stat_availability afldb_owner
+5825; 0 0 ACL public TABLE stat_availability afldb_owner
+388; 1259 17668 TABLE public stat_definitions afldb_owner
+5826; 0 0 ACL public TABLE stat_definitions afldb_owner
+389; 1259 17676 TABLE public venue_aliases afldb_owner
+5827; 0 0 ACL public TABLE venue_aliases afldb_owner
+390; 1259 17681 SEQUENCE public venue_aliases_id_seq afldb_owner
+5828; 0 0 ACL public SEQUENCE venue_aliases_id_seq afldb_owner
+391; 1259 17682 TABLE public venues afldb_owner
+5829; 0 0 ACL public TABLE venues afldb_owner
+392; 1259 17688 SEQUENCE public venues_id_seq afldb_owner
+5830; 0 0 ACL public SEQUENCE venues_id_seq afldb_owner
+393; 1259 17689 TABLE staging afl_api_brownlow_vote afldb_owner
+5831; 0 0 ACL staging TABLE afl_api_brownlow_vote afldb_owner
+394; 1259 17700 TABLE staging afl_api_lineup afldb_owner
+5832; 0 0 ACL staging TABLE afl_api_lineup afldb_owner
+395; 1259 17712 TABLE staging afl_api_match afldb_owner
+5833; 0 0 ACL staging TABLE afl_api_match afldb_owner
+396; 1259 17731 TABLE staging afl_api_player_match afldb_owner
+5834; 0 0 ACL staging TABLE afl_api_player_match afldb_owner
+397; 1259 17742 TABLE staging afltables_match afldb_owner
+5835; 0 0 ACL staging TABLE afltables_match afldb_owner
+398; 1259 17759 TABLE staging afltables_player_match afldb_owner
+5836; 0 0 ACL staging TABLE afltables_player_match afldb_owner
+399; 1259 17768 TABLE staging external_current_matches afldb_owner
+5837; 0 0 ACL staging TABLE external_current_matches afldb_owner
+400; 1259 17778 TABLE staging source_payloads afldb_owner
+5838; 0 0 ACL staging TABLE source_payloads afldb_owner
+401; 1259 17786 TABLE staging source_record_versions afldb_owner
+5839; 0 0 ACL staging TABLE source_record_versions afldb_owner
+402; 1259 17794 TABLE staging source_records afldb_owner
+5840; 0 0 ACL staging TABLE source_records afldb_owner
+403; 1259 17801 TABLE staging team_seasons afldb_owner
+5841; 0 0 ACL staging TABLE team_seasons afldb_owner
+404; 1259 17807 TABLE staging_aflw issues afldb_owner
+5842; 0 0 ACL staging_aflw TABLE issues afldb_owner
+405; 1259 17812 SEQUENCE staging_aflw issues_id_seq afldb_owner
+5843; 0 0 ACL staging_aflw SEQUENCE issues_id_seq afldb_owner
+5455; 0 16676 TABLE DATA afldb_meta app_readable_tables afldb_owner
+5456; 0 16682 TABLE DATA afldb_meta import_writable_tables afldb_owner
+5457; 0 16688 TABLE DATA afldb_meta schema_migrations afldb_owner
+5465; 0 16805 TABLE DATA public admin_invites afldb_owner
+5467; 0 16814 TABLE DATA public afl_api_identity_adjudications afldb_owner
+5469; 0 16831 TABLE DATA public after_siren_kicks afldb_owner
+5471; 0 16851 TABLE DATA public app_health_events afldb_owner
+5473; 0 16863 TABLE DATA public auth_audit_log afldb_owner
+5475; 0 16871 TABLE DATA public auth_sessions afldb_owner
+5477; 0 16878 TABLE DATA public auth_users afldb_owner
+5479; 0 16888 TABLE DATA public award_nominations afldb_owner
+5481; 0 16896 TABLE DATA public award_proposal_decisions afldb_owner
+5483; 0 16908 TABLE DATA public award_proposals afldb_owner
+5485; 0 16939 TABLE DATA public award_winners afldb_owner
+5487; 0 16953 TABLE DATA public awards afldb_owner
+5489; 0 16960 TABLE DATA public beta_access_codes afldb_owner
+5491; 0 16970 TABLE DATA public beta_allowed_emails afldb_owner
+5493; 0 16977 TABLE DATA public beta_join_requests afldb_owner
+5495; 0 16986 TABLE DATA public beta_login_tokens afldb_owner
+5497; 0 16993 TABLE DATA public brownlow_correction_receipts afldb_owner
+5498; 0 17003 TABLE DATA public brownlow_eligibility_decisions afldb_owner
+5500; 0 17019 TABLE DATA public brownlow_round_votes afldb_owner
+5502; 0 17027 TABLE DATA public brownlow_season_authority afldb_owner
+5503; 0 17034 TABLE DATA public brownlow_season_votes afldb_owner
+5505; 0 17044 TABLE DATA public brownlow_vote_entry_state afldb_owner
+5506; 0 17058 TABLE DATA public canonical_applications afldb_owner
+5508; 0 17072 TABLE DATA public captaincies afldb_owner
+5510; 0 17079 TABLE DATA public club_aliases afldb_owner
+5512; 0 17087 TABLE DATA public club_leadership afldb_owner
+5514; 0 17102 TABLE DATA public club_organization_relations afldb_owner
+5515; 0 17109 TABLE DATA public club_organizations afldb_owner
+5517; 0 17116 TABLE DATA public club_seasons afldb_owner
+5454; 0 16662 TABLE DATA public clubs afldb_owner
+5520; 0 17124 TABLE DATA public coaches afldb_owner
+5522; 0 17135 TABLE DATA public data_edits afldb_owner
+5524; 0 17145 TABLE DATA public data_issues afldb_owner
+5526; 0 17153 TABLE DATA public data_overrides afldb_owner
+5528; 0 17163 TABLE DATA public data_submission_rows afldb_owner
+5529; 0 17169 TABLE DATA public data_submissions afldb_owner
+5531; 0 17177 TABLE DATA public derived_award_projections afldb_owner
+5533; 0 17191 TABLE DATA public derived_award_results afldb_owner
+5535; 0 17209 TABLE DATA public derived_rebuilds afldb_owner
+5537; 0 17217 TABLE DATA public draft_persons afldb_owner
+5539; 0 17227 TABLE DATA public draft_picks afldb_owner
+5541; 0 17235 TABLE DATA public external_grid_axes afldb_owner
+5543; 0 17245 TABLE DATA public external_grid_sources afldb_owner
+5545; 0 17253 TABLE DATA public external_grids afldb_owner
+5547; 0 17267 TABLE DATA public external_identities afldb_owner
+5549; 0 17274 TABLE DATA public father_son_selections afldb_owner
+5551; 0 17282 TABLE DATA public fixtures afldb_owner
+5553; 0 17303 TABLE DATA public hall_of_fame afldb_owner
+5555; 0 17314 TABLE DATA public honour_team_members afldb_owner
+5557; 0 17325 TABLE DATA public import_batches afldb_owner
+5559; 0 17337 TABLE DATA public import_rejections afldb_owner
+5561; 0 17344 TABLE DATA public match_coaches afldb_owner
+5562; 0 17349 TABLE DATA public match_period_scores afldb_owner
+5563; 0 17358 TABLE DATA public matches afldb_owner
+5565; 0 17377 TABLE DATA public nl_search_feedback afldb_owner
+5567; 0 17387 TABLE DATA public nl_search_log afldb_owner
+5569; 0 17405 TABLE DATA public nl_search_review afldb_owner
+5571; 0 17415 TABLE DATA public player_achievements afldb_owner
+5573; 0 17434 TABLE DATA public player_birth_evidence afldb_owner
+5575; 0 17444 TABLE DATA public player_career_stats afldb_owner
+5576; 0 17464 TABLE DATA public player_club_season_stats afldb_owner
+5577; 0 17476 TABLE DATA public player_clubs afldb_owner
+5578; 0 17480 TABLE DATA public player_height_evidence afldb_owner
+5580; 0 17490 TABLE DATA public player_link_match_candidates afldb_owner
+5582; 0 17511 TABLE DATA public player_link_resolutions afldb_owner
+5584; 0 17525 TABLE DATA public player_link_suggestions afldb_owner
+5586; 0 17538 TABLE DATA public player_match_period_stats afldb_owner
+5588; 0 17542 TABLE DATA public player_match_stats afldb_owner
+5590; 0 17549 TABLE DATA public player_name_aliases afldb_owner
+5592; 0 17556 TABLE DATA public player_relationships afldb_owner
+5594; 0 17562 TABLE DATA public player_season_stats afldb_owner
+5595; 0 17577 TABLE DATA public players afldb_owner
+5597; 0 17588 TABLE DATA public promotion_candidates afldb_owner
+5599; 0 17605 TABLE DATA public promotion_decisions afldb_owner
+5601; 0 17617 TABLE DATA public season_list_members afldb_owner
+5603; 0 17628 TABLE DATA public seasons afldb_owner
+5604; 0 17638 TABLE DATA public site_media afldb_owner
+5605; 0 17649 TABLE DATA public site_settings afldb_owner
+5606; 0 17655 TABLE DATA public sources afldb_owner
+5608; 0 17663 TABLE DATA public stat_availability afldb_owner
+5609; 0 17668 TABLE DATA public stat_definitions afldb_owner
+5610; 0 17676 TABLE DATA public venue_aliases afldb_owner
+5612; 0 17682 TABLE DATA public venues afldb_owner
+5614; 0 17689 TABLE DATA staging afl_api_brownlow_vote afldb_owner
+5615; 0 17700 TABLE DATA staging afl_api_lineup afldb_owner
+5616; 0 17712 TABLE DATA staging afl_api_match afldb_owner
+5617; 0 17731 TABLE DATA staging afl_api_player_match afldb_owner
+5618; 0 17742 TABLE DATA staging afltables_match afldb_owner
+5619; 0 17759 TABLE DATA staging afltables_player_match afldb_owner
+5620; 0 17768 TABLE DATA staging external_current_matches afldb_owner
+5621; 0 17778 TABLE DATA staging source_payloads afldb_owner
+5622; 0 17786 TABLE DATA staging source_record_versions afldb_owner
+5623; 0 17794 TABLE DATA staging source_records afldb_owner
+5624; 0 17801 TABLE DATA staging team_seasons afldb_owner
+5461; 0 16728 TABLE DATA staging_aflw fixtures afldb_owner
+5625; 0 17807 TABLE DATA staging_aflw issues afldb_owner
+5458; 0 16694 TABLE DATA staging_aflw ladders afldb_owner
+5460; 0 16710 TABLE DATA staging_aflw matches afldb_owner
+5462; 0 16748 TABLE DATA staging_aflw player_match_stats afldb_owner
+5464; 0 16790 TABLE DATA staging_aflw player_seasons afldb_owner
+5463; 0 16775 TABLE DATA staging_aflw scoring_events afldb_owner
+5459; 0 16700 TABLE DATA staging_aflw seasons afldb_owner
+5844; 0 0 SEQUENCE SET public admin_invites_id_seq afldb_owner
+5845; 0 0 SEQUENCE SET public afl_api_identity_adjudications_id_seq afldb_owner
+5846; 0 0 SEQUENCE SET public after_siren_kicks_id_seq afldb_owner
+5847; 0 0 SEQUENCE SET public app_health_events_id_seq afldb_owner
+5848; 0 0 SEQUENCE SET public auth_audit_log_id_seq afldb_owner
+5849; 0 0 SEQUENCE SET public auth_sessions_id_seq afldb_owner
+5850; 0 0 SEQUENCE SET public auth_users_id_seq afldb_owner
+5851; 0 0 SEQUENCE SET public award_nominations_id_seq afldb_owner
+5852; 0 0 SEQUENCE SET public award_proposal_decisions_id_seq afldb_owner
+5853; 0 0 SEQUENCE SET public award_proposals_id_seq afldb_owner
+5854; 0 0 SEQUENCE SET public award_winners_id_seq afldb_owner
+5855; 0 0 SEQUENCE SET public awards_id_seq afldb_owner
+5856; 0 0 SEQUENCE SET public beta_access_codes_id_seq afldb_owner
+5857; 0 0 SEQUENCE SET public beta_allowed_emails_id_seq afldb_owner
+5858; 0 0 SEQUENCE SET public beta_join_requests_id_seq afldb_owner
+5859; 0 0 SEQUENCE SET public beta_login_tokens_id_seq afldb_owner
+5860; 0 0 SEQUENCE SET public brownlow_eligibility_decisions_id_seq afldb_owner
+5861; 0 0 SEQUENCE SET public brownlow_round_votes_id_seq afldb_owner
+5862; 0 0 SEQUENCE SET public brownlow_season_votes_id_seq afldb_owner
+5863; 0 0 SEQUENCE SET public canonical_applications_id_seq afldb_owner
+5864; 0 0 SEQUENCE SET public captaincies_id_seq afldb_owner
+5865; 0 0 SEQUENCE SET public club_aliases_id_seq afldb_owner
+5866; 0 0 SEQUENCE SET public club_leadership_id_seq afldb_owner
+5867; 0 0 SEQUENCE SET public club_organizations_id_seq afldb_owner
+5868; 0 0 SEQUENCE SET public club_seasons_id_seq afldb_owner
+5869; 0 0 SEQUENCE SET public clubs_id_seq afldb_owner
+5870; 0 0 SEQUENCE SET public coaches_id_seq afldb_owner
+5871; 0 0 SEQUENCE SET public data_edits_id_seq afldb_owner
+5872; 0 0 SEQUENCE SET public data_issues_id_seq afldb_owner
+5873; 0 0 SEQUENCE SET public data_overrides_id_seq afldb_owner
+5874; 0 0 SEQUENCE SET public data_submissions_id_seq afldb_owner
+5875; 0 0 SEQUENCE SET public derived_award_projections_id_seq afldb_owner
+5876; 0 0 SEQUENCE SET public derived_award_results_id_seq afldb_owner
+5877; 0 0 SEQUENCE SET public derived_rebuilds_id_seq afldb_owner
+5878; 0 0 SEQUENCE SET public draft_persons_id_seq afldb_owner
+5879; 0 0 SEQUENCE SET public draft_picks_id_seq afldb_owner
+5880; 0 0 SEQUENCE SET public external_grid_axes_id_seq afldb_owner
+5881; 0 0 SEQUENCE SET public external_grid_sources_id_seq afldb_owner
+5882; 0 0 SEQUENCE SET public external_grids_id_seq afldb_owner
+5883; 0 0 SEQUENCE SET public external_identities_id_seq afldb_owner
+5884; 0 0 SEQUENCE SET public father_son_selections_id_seq afldb_owner
+5885; 0 0 SEQUENCE SET public fixtures_id_seq afldb_owner
+5886; 0 0 SEQUENCE SET public hall_of_fame_id_seq afldb_owner
+5887; 0 0 SEQUENCE SET public honour_team_members_id_seq afldb_owner
+5888; 0 0 SEQUENCE SET public import_batches_id_seq afldb_owner
+5889; 0 0 SEQUENCE SET public import_rejections_id_seq afldb_owner
+5890; 0 0 SEQUENCE SET public matches_id_seq afldb_owner
+5891; 0 0 SEQUENCE SET public nl_search_feedback_id_seq afldb_owner
+5892; 0 0 SEQUENCE SET public nl_search_log_id_seq afldb_owner
+5893; 0 0 SEQUENCE SET public nl_search_review_id_seq afldb_owner
+5894; 0 0 SEQUENCE SET public player_achievements_id_seq afldb_owner
+5895; 0 0 SEQUENCE SET public player_birth_evidence_id_seq afldb_owner
+5896; 0 0 SEQUENCE SET public player_height_evidence_id_seq afldb_owner
+5897; 0 0 SEQUENCE SET public player_link_match_candidates_id_seq afldb_owner
+5898; 0 0 SEQUENCE SET public player_link_resolutions_id_seq afldb_owner
+5899; 0 0 SEQUENCE SET public player_link_suggestions_id_seq afldb_owner
+5900; 0 0 SEQUENCE SET public player_match_period_stats_id_seq afldb_owner
+5901; 0 0 SEQUENCE SET public player_match_stats_id_seq afldb_owner
+5902; 0 0 SEQUENCE SET public player_name_aliases_id_seq afldb_owner
+5903; 0 0 SEQUENCE SET public player_relationships_id_seq afldb_owner
+5904; 0 0 SEQUENCE SET public players_id_seq afldb_owner
+5905; 0 0 SEQUENCE SET public promotion_candidates_id_seq afldb_owner
+5906; 0 0 SEQUENCE SET public promotion_decisions_id_seq afldb_owner
+5907; 0 0 SEQUENCE SET public season_list_members_id_seq afldb_owner
+5908; 0 0 SEQUENCE SET public sources_id_seq afldb_owner
+5909; 0 0 SEQUENCE SET public venue_aliases_id_seq afldb_owner
+5910; 0 0 SEQUENCE SET public venues_id_seq afldb_owner
+5911; 0 0 SEQUENCE SET staging_aflw issues_id_seq afldb_owner
+4425; 2606 19286 CONSTRAINT afldb_meta app_readable_tables app_readable_tables_pkey afldb_owner
+4427; 2606 19314 CONSTRAINT afldb_meta import_writable_tables import_writable_tables_pkey afldb_owner
+4429; 2606 18734 CONSTRAINT afldb_meta schema_migrations schema_migrations_pkey afldb_owner
+4451; 2606 19389 CONSTRAINT public admin_invites admin_invites_pkey afldb_owner
+4453; 2606 19393 CONSTRAINT public admin_invites admin_invites_token_hash_key afldb_owner
+4457; 2606 19751 CONSTRAINT public afl_api_identity_adjudications afl_api_identity_adjudications_pkey afldb_owner
+4463; 2606 18671 CONSTRAINT public after_siren_kicks after_siren_kicks_pkey afldb_owner
+4465; 2606 18680 CONSTRAINT public after_siren_kicks after_siren_kicks_source_uq afldb_owner
+4472; 2606 18876 CONSTRAINT public app_health_events app_health_events_pkey afldb_owner
+4477; 2606 18706 CONSTRAINT public auth_audit_log auth_audit_log_pkey afldb_owner
+4481; 2606 18794 CONSTRAINT public auth_sessions auth_sessions_pkey afldb_owner
+4483; 2606 18803 CONSTRAINT public auth_sessions auth_sessions_token_hash_key afldb_owner
+4486; 2606 19192 CONSTRAINT public auth_users auth_users_email_key afldb_owner
+4488; 2606 19194 CONSTRAINT public auth_users auth_users_pkey afldb_owner
+4491; 2606 18477 CONSTRAINT public award_nominations award_nominations_pkey afldb_owner
+4493; 2606 18484 CONSTRAINT public award_nominations award_nominations_source_uq afldb_owner
+4500; 2606 20236 CONSTRAINT public award_proposal_decisions award_proposal_decisions_pkey afldb_owner
+4504; 2606 20240 CONSTRAINT public award_proposals award_proposals_pkey afldb_owner
+4506; 2606 20249 CONSTRAINT public award_proposals award_proposals_proposal_revision_uq afldb_owner
+4513; 2606 18420 CONSTRAINT public award_winners award_winners_pkey afldb_owner
+4515; 2606 18428 CONSTRAINT public award_winners award_winners_source_uq afldb_owner
+4522; 2606 18826 CONSTRAINT public awards awards_pkey afldb_owner
+4524; 2606 18851 CONSTRAINT public awards awards_slug_key afldb_owner
+4526; 2606 19359 CONSTRAINT public beta_access_codes beta_access_codes_code_hash_key afldb_owner
+4528; 2606 19363 CONSTRAINT public beta_access_codes beta_access_codes_pkey afldb_owner
+4531; 2606 19521 CONSTRAINT public beta_allowed_emails beta_allowed_emails_email_key afldb_owner
+4533; 2606 19524 CONSTRAINT public beta_allowed_emails beta_allowed_emails_pkey afldb_owner
+4537; 2606 19761 CONSTRAINT public beta_join_requests beta_join_requests_pkey afldb_owner
+4543; 2606 19451 CONSTRAINT public beta_login_tokens beta_login_tokens_pkey afldb_owner
+4545; 2606 19462 CONSTRAINT public beta_login_tokens beta_login_tokens_token_hash_key afldb_owner
+4548; 2606 18765 CONSTRAINT public brownlow_correction_receipts brownlow_correction_receipts_pkey afldb_owner
+4550; 2606 18822 CONSTRAINT public brownlow_eligibility_decisions brownlow_eligibility_decisions_pkey afldb_owner
+4552; 2606 18828 CONSTRAINT public brownlow_eligibility_decisions brownlow_eligibility_decisions_target_uq afldb_owner
+4558; 2606 17923 CONSTRAINT public brownlow_round_votes brownlow_round_uq afldb_owner
+4560; 2606 17965 CONSTRAINT public brownlow_round_votes brownlow_round_votes_pkey afldb_owner
+4565; 2606 19569 CONSTRAINT public brownlow_season_authority brownlow_season_authority_pkey afldb_owner
+4569; 2606 18345 CONSTRAINT public brownlow_season_votes brownlow_season_uq afldb_owner
+4571; 2606 18354 CONSTRAINT public brownlow_season_votes brownlow_season_votes_pkey afldb_owner
+4576; 2606 19621 CONSTRAINT public brownlow_vote_entry_state brownlow_vote_entry_state_pkey afldb_owner
+4585; 2606 18199 CONSTRAINT public canonical_applications canonical_applications_pkey afldb_owner
+4590; 2606 18452 CONSTRAINT public captaincies captaincies_natural_uq afldb_owner
+4592; 2606 18458 CONSTRAINT public captaincies captaincies_pkey afldb_owner
+4594; 2606 18461 CONSTRAINT public captaincies captaincies_source_uq afldb_owner
+4598; 2606 19324 CONSTRAINT public club_aliases club_aliases_pkey afldb_owner
+4600; 2606 19326 CONSTRAINT public club_aliases club_aliases_uq afldb_owner
+4603; 2606 19834 CONSTRAINT public club_leadership club_leadership_appointment_key_key afldb_owner
+4605; 2606 19843 CONSTRAINT public club_leadership club_leadership_pkey afldb_owner
+4607; 2606 19853 CONSTRAINT public club_leadership club_leadership_source_record_uq afldb_owner
+4614; 2606 19446 CONSTRAINT public club_organization_relations club_organization_relations_pkey afldb_owner
+4616; 2606 19357 CONSTRAINT public club_organizations club_organizations_name_key afldb_owner
+4618; 2606 19361 CONSTRAINT public club_organizations club_organizations_pkey afldb_owner
+4620; 2606 19365 CONSTRAINT public club_organizations club_organizations_slug_key afldb_owner
+4622; 2606 18499 CONSTRAINT public club_seasons club_seasons_pkey afldb_owner
+4624; 2606 18505 CONSTRAINT public club_seasons club_seasons_uq afldb_owner
+4413; 2606 18889 CONSTRAINT public clubs clubs_legacy_club_hist_key afldb_owner
+4415; 2606 18895 CONSTRAINT public clubs clubs_name_key afldb_owner
+4417; 2606 18898 CONSTRAINT public clubs clubs_pkey afldb_owner
+4419; 2606 19818 CONSTRAINT public clubs clubs_slug_key afldb_owner
+4628; 2606 18563 CONSTRAINT public coaches coaches_afltables_coach_path_key afldb_owner
+4630; 2606 18569 CONSTRAINT public coaches coaches_name_key_key afldb_owner
+4632; 2606 18579 CONSTRAINT public coaches coaches_pkey afldb_owner
+4635; 2606 18542 CONSTRAINT public data_edits data_edits_pkey afldb_owner
+4639; 2606 18805 CONSTRAINT public data_issues data_issues_pkey afldb_owner
+4644; 2606 18644 CONSTRAINT public data_overrides data_overrides_pkey afldb_owner
+4646; 2606 18649 CONSTRAINT public data_overrides data_overrides_uq afldb_owner
+4650; 2606 19836 CONSTRAINT public data_submission_rows data_submission_rows_pkey afldb_owner
+4652; 2606 19880 CONSTRAINT public data_submissions data_submissions_pkey afldb_owner
+4658; 2606 20290 CONSTRAINT public derived_award_projections derived_award_projections_pkey afldb_owner
+4663; 2606 20238 CONSTRAINT public derived_award_results derived_award_results_pkey afldb_owner
+4665; 2606 20247 CONSTRAINT public derived_award_results derived_award_results_target_uq afldb_owner
+4671; 2606 19328 CONSTRAINT public derived_rebuilds derived_rebuilds_pkey afldb_owner
+4673; 2606 18392 CONSTRAINT public draft_persons draft_persons_pkey afldb_owner
+4675; 2606 18404 CONSTRAINT public draft_persons draft_persons_source_id_dg_person_id_key afldb_owner
+4681; 2606 18196 CONSTRAINT public draft_picks draft_picks_pkey afldb_owner
+4689; 2606 19894 CONSTRAINT public external_grid_axes external_grid_axes_grid_id_orientation_position_key afldb_owner
+4691; 2606 19904 CONSTRAINT public external_grid_axes external_grid_axes_pkey afldb_owner
+4695; 2606 19391 CONSTRAINT public external_grid_sources external_grid_sources_code_key afldb_owner
+4697; 2606 19395 CONSTRAINT public external_grid_sources external_grid_sources_ingest_source_id_key afldb_owner
+4699; 2606 19404 CONSTRAINT public external_grid_sources external_grid_sources_pkey afldb_owner
+4701; 2606 19922 CONSTRAINT public external_grids external_grids_pkey afldb_owner
+4703; 2606 19928 CONSTRAINT public external_grids external_grids_source_id_provenance_board_number_revision_key afldb_owner
+4710; 2606 18241 CONSTRAINT public external_identities external_identities_pkey afldb_owner
+4712; 2606 18255 CONSTRAINT public external_identities external_identities_uq afldb_owner
+4716; 2606 18708 CONSTRAINT public father_son_selections father_son_selections_pair_uq afldb_owner
+4718; 2606 18733 CONSTRAINT public father_son_selections father_son_selections_pkey afldb_owner
+4720; 2606 18741 CONSTRAINT public father_son_selections father_son_selections_source_uq afldb_owner
+4724; 2606 18669 CONSTRAINT public fixtures fixtures_fixture_key_key afldb_owner
+4726; 2606 18673 CONSTRAINT public fixtures fixtures_pkey afldb_owner
+4728; 2606 18682 CONSTRAINT public fixtures fixtures_source_record_uq afldb_owner
+4737; 2606 18611 CONSTRAINT public hall_of_fame hall_of_fame_pkey afldb_owner
+4742; 2606 18808 CONSTRAINT public honour_team_members honour_team_members_pkey afldb_owner
+4747; 2606 18627 CONSTRAINT public import_batches import_batches_pkey afldb_owner
+4751; 2606 18520 CONSTRAINT public import_rejections import_rejections_pkey afldb_owner
+4755; 2606 18311 CONSTRAINT public match_coaches match_coaches_pkey afldb_owner
+4757; 2606 18108 CONSTRAINT public match_period_scores match_period_scores_pkey afldb_owner
+4768; 2606 18147 CONSTRAINT public matches matches_legacy_match_id_key afldb_owner
+4770; 2606 18149 CONSTRAINT public matches matches_match_key_key afldb_owner
+4772; 2606 18151 CONSTRAINT public matches matches_pkey afldb_owner
+4776; 2606 19930 CONSTRAINT public nl_search_feedback nl_search_feedback_client_ref_key afldb_owner
+4778; 2606 19947 CONSTRAINT public nl_search_feedback nl_search_feedback_pkey afldb_owner
+4787; 2606 18768 CONSTRAINT public nl_search_log nl_search_log_pkey afldb_owner
+4792; 2606 19959 CONSTRAINT public nl_search_review nl_search_review_pkey afldb_owner
+4794; 2606 19964 CONSTRAINT public nl_search_review nl_search_review_search_log_id_key afldb_owner
+4801; 2606 18633 CONSTRAINT public player_achievements player_achievements_pkey afldb_owner
+4803; 2606 18642 CONSTRAINT public player_achievements player_achievements_source_uq afldb_owner
+4806; 2606 18258 CONSTRAINT public player_birth_evidence player_birth_evidence_pkey afldb_owner
+4808; 2606 18265 CONSTRAINT public player_birth_evidence player_birth_evidence_uq afldb_owner
+4818; 2606 18176 CONSTRAINT public player_career_stats player_career_stats_pkey afldb_owner
+4826; 2606 18376 CONSTRAINT public player_clubs player_clubs_pkey afldb_owner
+4829; 2606 18312 CONSTRAINT public player_height_evidence player_height_evidence_pkey afldb_owner
+4831; 2606 18324 CONSTRAINT public player_height_evidence player_height_evidence_uq afldb_owner
+4837; 2606 18475 CONSTRAINT public player_link_match_candidates player_link_match_candidates_pkey afldb_owner
+4844; 2606 20002 CONSTRAINT public player_link_resolutions player_link_resolutions_pkey afldb_owner
+4849; 2606 20012 CONSTRAINT public player_link_suggestions player_link_suggestions_pkey afldb_owner
+4854; 2606 20021 CONSTRAINT public player_match_period_stats player_match_period_stats_pkey afldb_owner
+4866; 2606 18088 CONSTRAINT public player_match_stats player_match_stats_pkey afldb_owner
+4872; 2606 18407 CONSTRAINT public player_name_aliases player_name_aliases_pkey afldb_owner
+4874; 2606 18417 CONSTRAINT public player_name_aliases player_name_aliases_uq afldb_owner
+4880; 2606 18513 CONSTRAINT public player_relationships player_relationships_pkey afldb_owner
+4882; 2606 18516 CONSTRAINT public player_relationships player_relationships_source_uq afldb_owner
+4823; 2606 18096 CONSTRAINT public player_club_season_stats player_season_stats_pkey afldb_owner
+4887; 2606 18058 CONSTRAINT public player_season_stats player_season_stats_pkey1 afldb_owner
+4899; 2606 18135 CONSTRAINT public players players_legacy_player_id_key afldb_owner
+4901; 2606 18139 CONSTRAINT public players players_pkey afldb_owner
+4839; 2606 18482 CONSTRAINT public player_link_match_candidates plmc_entity_rank_uq afldb_owner
+4856; 2606 20028 CONSTRAINT public player_match_period_stats pmps_player_match_period_uq afldb_owner
+4868; 2606 18104 CONSTRAINT public player_match_stats pms_player_match_uq afldb_owner
+4907; 2606 20076 CONSTRAINT public promotion_candidates promotion_candidates_pkey afldb_owner
+4912; 2606 20050 CONSTRAINT public promotion_decisions promotion_decisions_pkey afldb_owner
+4919; 2606 20099 CONSTRAINT public season_list_members season_list_members_one_club_ck afldb_owner
+4921; 2606 20113 CONSTRAINT public season_list_members season_list_members_pkey afldb_owner
+4923; 2606 18874 CONSTRAINT public seasons seasons_pkey afldb_owner
+4926; 2606 18440 CONSTRAINT public site_media site_media_pkey afldb_owner
+4929; 2606 18771 CONSTRAINT public site_settings site_settings_pkey afldb_owner
+4931; 2606 18824 CONSTRAINT public sources sources_key_key afldb_owner
+4933; 2606 18830 CONSTRAINT public sources sources_pkey afldb_owner
+4936; 2606 18640 CONSTRAINT public stat_availability stat_availability_pkey afldb_owner
+4938; 2606 19294 CONSTRAINT public stat_definitions stat_definitions_pkey afldb_owner
+4941; 2606 19292 CONSTRAINT public venue_aliases venue_aliases_pkey afldb_owner
+4943; 2606 19296 CONSTRAINT public venue_aliases venue_aliases_uq afldb_owner
+4946; 2606 19196 CONSTRAINT public venues venues_canonical_name_key afldb_owner
+4948; 2606 19203 CONSTRAINT public venues venues_legacy_name_key afldb_owner
+4950; 2606 19210 CONSTRAINT public venues venues_pkey afldb_owner
+4952; 2606 19266 CONSTRAINT public venues venues_slug_key afldb_owner
+4954; 2606 18730 CONSTRAINT staging afl_api_brownlow_vote afl_api_brownlow_vote_pkey afldb_owner
+4961; 2606 20132 CONSTRAINT staging afl_api_lineup afl_api_lineup_pkey afldb_owner
+4970; 2606 20202 CONSTRAINT staging afl_api_match afl_api_match_pkey afldb_owner
+4977; 2606 18246 CONSTRAINT staging afl_api_player_match afl_api_player_match_grain_uq afldb_owner
+4979; 2606 18267 CONSTRAINT staging afl_api_player_match afl_api_player_match_pkey afldb_owner
+4987; 2606 18591 CONSTRAINT staging afltables_match afltables_match_pkey afldb_owner
+4994; 2606 18300 CONSTRAINT staging afltables_player_match afltables_player_match_grain_uq afldb_owner
+4996; 2606 18307 CONSTRAINT staging afltables_player_match afltables_player_match_pkey afldb_owner
+5003; 2606 20191 CONSTRAINT staging external_current_matches external_current_matches_pkey afldb_owner
+5007; 2606 18081 CONSTRAINT staging source_payloads source_payloads_pkey afldb_owner
+5010; 2606 17827 CONSTRAINT staging source_record_versions source_record_versions_pkey afldb_owner
+5015; 2606 17939 CONSTRAINT staging source_records source_records_pkey afldb_owner
+5017; 2606 20220 CONSTRAINT staging team_seasons team_seasons_pkey afldb_owner
+4439; 2606 18540 CONSTRAINT staging_aflw fixtures fixtures_pkey afldb_owner
+5019; 2606 19479 CONSTRAINT staging_aflw issues issues_pkey afldb_owner
+4431; 2606 18792 CONSTRAINT staging_aflw ladders ladders_pkey afldb_owner
+4437; 2606 18521 CONSTRAINT staging_aflw matches matches_pkey afldb_owner
+4444; 2606 18110 CONSTRAINT staging_aflw player_match_stats player_match_stats_pkey afldb_owner
+4449; 2606 18387 CONSTRAINT staging_aflw player_seasons player_seasons_pkey afldb_owner
+4433; 2606 19417 CONSTRAINT staging_aflw seasons saflw_seasons_ordinal_uq afldb_owner
+4447; 2606 18402 CONSTRAINT staging_aflw scoring_events scoring_events_pkey afldb_owner
+4435; 2606 19423 CONSTRAINT staging_aflw seasons seasons_pkey afldb_owner
+4633; 1259 18608 INDEX public coaches_player_uq afldb_owner
+4676; 1259 18408 INDEX public draft_persons_source_uq afldb_owner
+4682; 1259 18197 INDEX public draft_picks_source_uq afldb_owner
+4735; 1259 18594 INDEX public hall_of_fame_active_name_uq afldb_owner
+4740; 1259 18798 INDEX public honour_team_linked_player_uq afldb_owner
+4743; 1259 18799 INDEX public honour_team_unlinked_name_uq afldb_owner
+4454; 1259 19400 INDEX public ix_admin_invites_email afldb_owner
+4455; 1259 19402 INDEX public ix_admin_invites_invited_by afldb_owner
+4458; 1259 19771 INDEX public ix_afl_api_identity_adjudications_admin_user_id afldb_owner
+4459; 1259 19779 INDEX public ix_afl_api_identity_adjudications_external_id afldb_owner
+4460; 1259 19781 INDEX public ix_afl_api_identity_adjudications_player_id afldb_owner
+4461; 1259 19786 INDEX public ix_afl_api_identity_adjudications_supersedes_id afldb_owner
+4466; 1259 18683 INDEX public ix_after_siren_kicks_club afldb_owner
+4467; 1259 18684 INDEX public ix_after_siren_kicks_effect afldb_owner
+4468; 1259 18685 INDEX public ix_after_siren_kicks_match afldb_owner
+4469; 1259 18686 INDEX public ix_after_siren_kicks_opponent afldb_owner
+4470; 1259 18687 INDEX public ix_after_siren_kicks_player afldb_owner
+4473; 1259 18882 INDEX public ix_app_health_events_at afldb_owner
+4474; 1259 18883 INDEX public ix_app_health_events_related_search afldb_owner
+4475; 1259 18884 INDEX public ix_app_health_events_type_at afldb_owner
+4478; 1259 18710 INDEX public ix_auth_audit_actor afldb_owner
+4479; 1259 18720 INDEX public ix_auth_audit_at afldb_owner
+4484; 1259 18806 INDEX public ix_auth_sessions_user afldb_owner
+4494; 1259 18488 INDEX public ix_award_nominations_club afldb_owner
+4495; 1259 18489 INDEX public ix_award_nominations_opponent afldb_owner
+4496; 1259 18495 INDEX public ix_award_nominations_player afldb_owner
+4497; 1259 18496 INDEX public ix_award_nominations_season afldb_owner
+4501; 1259 20250 INDEX public ix_award_proposal_decisions_admin_user_id afldb_owner
+4502; 1259 20255 INDEX public ix_award_proposal_decisions_proposal afldb_owner
+4507; 1259 20257 INDEX public ix_award_proposals_created_by afldb_owner
+4508; 1259 20258 INDEX public ix_award_proposals_status afldb_owner
+4509; 1259 20259 INDEX public ix_award_proposals_target afldb_owner
+4516; 1259 18441 INDEX public ix_award_winners_award afldb_owner
+4517; 1259 18442 INDEX public ix_award_winners_club afldb_owner
+4518; 1259 18443 INDEX public ix_award_winners_player afldb_owner
+4519; 1259 18444 INDEX public ix_award_winners_unlinked afldb_owner
+4529; 1259 19366 INDEX public ix_beta_access_codes_created_by afldb_owner
+4534; 1259 19530 INDEX public ix_beta_allowed_emails_added_by afldb_owner
+4538; 1259 19770 INDEX public ix_beta_join_requests_reviewed_by afldb_owner
+4539; 1259 19788 INDEX public ix_beta_join_requests_status afldb_owner
+4546; 1259 19464 INDEX public ix_beta_login_tokens_email afldb_owner
+4553; 1259 18836 INDEX public ix_brownlow_eligibility_decisions_decided_by afldb_owner
+4554; 1259 18842 INDEX public ix_brownlow_eligibility_decisions_target afldb_owner
+4572; 1259 18361 INDEX public ix_brownlow_player afldb_owner
+4561; 1259 17997 INDEX public ix_brownlow_round_player afldb_owner
+4573; 1259 18362 INDEX public ix_brownlow_season afldb_owner
+4574; 1259 18363 INDEX public ix_brownlow_winners afldb_owner
+4566; 1259 19580 INDEX public ix_bsa_published_by afldb_owner
+4567; 1259 19707 INDEX public ix_bsa_updated_by afldb_owner
+4577; 1259 19628 INDEX public ix_bves_created_by afldb_owner
+4578; 1259 19634 INDEX public ix_bves_finalised_by afldb_owner
+4579; 1259 19645 INDEX public ix_bves_one afldb_owner
+4580; 1259 19656 INDEX public ix_bves_season_status afldb_owner
+4581; 1259 19674 INDEX public ix_bves_three afldb_owner
+4582; 1259 19685 INDEX public ix_bves_two afldb_owner
+4583; 1259 19696 INDEX public ix_bves_updated_by afldb_owner
+4586; 1259 18202 INDEX public ix_canonical_applications_batch afldb_owner
+4587; 1259 18203 INDEX public ix_canonical_applications_source_version afldb_owner
+4588; 1259 18204 INDEX public ix_canonical_applications_target_applied afldb_owner
+4595; 1259 18472 INDEX public ix_captaincies_club afldb_owner
+4596; 1259 18473 INDEX public ix_captaincies_player afldb_owner
+4601; 1259 19329 INDEX public ix_club_aliases_trgm afldb_owner
+4608; 1259 19859 INDEX public ix_club_leadership_batch afldb_owner
+4609; 1259 19865 INDEX public ix_club_leadership_club_season afldb_owner
+4610; 1259 19866 INDEX public ix_club_leadership_player afldb_owner
+4611; 1259 19872 INDEX public ix_club_leadership_source afldb_owner
+4625; 1259 18514 INDEX public ix_club_seasons_club afldb_owner
+4626; 1259 18517 INDEX public ix_club_seasons_ladder afldb_owner
+4420; 1259 19820 INDEX public ix_clubs_current_identity afldb_owner
+4421; 1259 19825 INDEX public ix_clubs_is_current afldb_owner
+4422; 1259 19831 INDEX public ix_clubs_name_trgm afldb_owner
+4423; 1259 19832 INDEX public ix_clubs_organization afldb_owner
+4636; 1259 18543 INDEX public ix_data_edits_admin_user_id afldb_owner
+4637; 1259 18544 INDEX public ix_data_edits_target afldb_owner
+4640; 1259 18809 INDEX public ix_data_issues_open afldb_owner
+4647; 1259 18650 INDEX public ix_data_overrides_admin_user_id afldb_owner
+4648; 1259 18651 INDEX public ix_data_overrides_entity afldb_owner
+4653; 1259 19889 INDEX public ix_data_submissions_content afldb_owner
+4654; 1259 19890 INDEX public ix_data_submissions_reviewed_by afldb_owner
+4655; 1259 19891 INDEX public ix_data_submissions_status afldb_owner
+4656; 1259 19892 INDEX public ix_data_submissions_uploaded_by afldb_owner
+4659; 1259 20291 INDEX public ix_derived_award_projections_projected_by afldb_owner
+4660; 1259 20292 INDEX public ix_derived_award_projections_result afldb_owner
+4661; 1259 20293 INDEX public ix_derived_award_projections_target afldb_owner
+4666; 1259 20262 INDEX public ix_derived_award_results_published_by afldb_owner
+4667; 1259 20263 INDEX public ix_derived_award_results_target afldb_owner
+4683; 1259 18200 INDEX public ix_draft_club afldb_owner
+4677; 1259 18409 INDEX public ix_draft_persons_backlog afldb_owner
+4678; 1259 18415 INDEX public ix_draft_persons_name afldb_owner
+4679; 1259 18418 INDEX public ix_draft_persons_player afldb_owner
+4684; 1259 18201 INDEX public ix_draft_picks_person afldb_owner
+4685; 1259 18215 INDEX public ix_draft_player afldb_owner
+4686; 1259 18216 INDEX public ix_draft_unlinked afldb_owner
+4687; 1259 18217 INDEX public ix_draft_year afldb_owner
+4692; 1259 19912 INDEX public ix_external_grid_axes_key afldb_owner
+4693; 1259 19919 INDEX public ix_external_grid_axes_label afldb_owner
+4704; 1259 19931 INDEX public ix_external_grids_batch afldb_owner
+4705; 1259 19937 INDEX public ix_external_grids_date afldb_owner
+4706; 1259 19938 INDEX public ix_external_grids_sha afldb_owner
+4713; 1259 18268 INDEX public ix_external_identities_player afldb_owner
+4721; 1259 18745 INDEX public ix_father_son_child afldb_owner
+4722; 1259 18746 INDEX public ix_father_son_father afldb_owner
+4729; 1259 18688 INDEX public ix_fixtures_away afldb_owner
+4730; 1259 18689 INDEX public ix_fixtures_batch afldb_owner
+4731; 1259 18690 INDEX public ix_fixtures_home afldb_owner
+4732; 1259 18691 INDEX public ix_fixtures_season_round afldb_owner
+4733; 1259 18692 INDEX public ix_fixtures_source afldb_owner
+4734; 1259 18693 INDEX public ix_fixtures_venue afldb_owner
+4738; 1259 18619 INDEX public ix_hof_legend afldb_owner
+4739; 1259 18620 INDEX public ix_hof_player afldb_owner
+4744; 1259 18800 INDEX public ix_honour_team afldb_owner
+4745; 1259 18801 INDEX public ix_honour_team_player afldb_owner
+4748; 1259 19667 INDEX public ix_import_batches_source afldb_owner
+4749; 1259 19668 INDEX public ix_import_batches_status afldb_owner
+4752; 1259 18528 INDEX public ix_import_rejections_batch afldb_owner
+4753; 1259 18297 INDEX public ix_match_coaches_coach afldb_owner
+4758; 1259 18127 INDEX public ix_matches_attendance_unknown afldb_owner
+4759; 1259 18128 INDEX public ix_matches_away afldb_owner
+4760; 1259 18129 INDEX public ix_matches_date afldb_owner
+4761; 1259 18130 INDEX public ix_matches_finals afldb_owner
+4762; 1259 18131 INDEX public ix_matches_finals_series afldb_owner
+4763; 1259 18132 INDEX public ix_matches_home afldb_owner
+4764; 1259 18133 INDEX public ix_matches_season_round afldb_owner
+4765; 1259 18136 INDEX public ix_matches_venue afldb_owner
+4766; 1259 18137 INDEX public ix_matches_winner afldb_owner
+4773; 1259 19920 INDEX public ix_nl_search_feedback_created afldb_owner
+4774; 1259 19923 INDEX public ix_nl_search_feedback_verdict afldb_owner
+4779; 1259 18753 INDEX public ix_nl_search_log_at afldb_owner
+4780; 1259 18757 INDEX public ix_nl_search_log_failure_reason afldb_owner
+4781; 1259 18758 INDEX public ix_nl_search_log_outcome afldb_owner
+4782; 1259 18759 INDEX public ix_nl_search_log_parent_search_id afldb_owner
+4783; 1259 18760 INDEX public ix_nl_search_log_parser_version afldb_owner
+4784; 1259 18761 INDEX public ix_nl_search_log_plan_hash afldb_owner
+4785; 1259 18762 INDEX public ix_nl_search_log_session_id afldb_owner
+4789; 1259 19948 INDEX public ix_nl_search_review_reviewed_by afldb_owner
+4790; 1259 19949 INDEX public ix_nl_search_review_status afldb_owner
+4804; 1259 18256 INDEX public ix_pbe_player afldb_owner
+4809; 1259 18157 INDEX public ix_pcs_brownlow afldb_owner
+4810; 1259 18163 INDEX public ix_pcs_clubs afldb_owner
+4811; 1259 18164 INDEX public ix_pcs_debut afldb_owner
+4812; 1259 18165 INDEX public ix_pcs_finals afldb_owner
+4813; 1259 18166 INDEX public ix_pcs_games afldb_owner
+4814; 1259 18167 INDEX public ix_pcs_games_goals afldb_owner
+4815; 1259 18168 INDEX public ix_pcs_goals afldb_owner
+4816; 1259 18174 INDEX public ix_pcs_premierships afldb_owner
+4819; 1259 18083 INDEX public ix_pcss_club_season afldb_owner
+4820; 1259 18082 INDEX public ix_pcss_player afldb_owner
+4821; 1259 18084 INDEX public ix_pcss_season afldb_owner
+4827; 1259 18298 INDEX public ix_phe_player afldb_owner
+4795; 1259 18616 INDEX public ix_player_achievements_club afldb_owner
+4796; 1259 18621 INDEX public ix_player_achievements_match afldb_owner
+4797; 1259 18623 INDEX public ix_player_achievements_player afldb_owner
+4798; 1259 18624 INDEX public ix_player_achievements_season afldb_owner
+4799; 1259 18625 INDEX public ix_player_achievements_type afldb_owner
+4869; 1259 18373 INDEX public ix_player_aliases_trgm afldb_owner
+4824; 1259 18369 INDEX public ix_player_clubs_club afldb_owner
+4870; 1259 18374 INDEX public ix_player_name_aliases_search afldb_owner
+4888; 1259 18117 INDEX public ix_players_debut afldb_owner
+4889; 1259 18118 INDEX public ix_players_dob_disputed afldb_owner
+4890; 1259 18119 INDEX public ix_players_dob_evidence afldb_owner
+4891; 1259 18120 INDEX public ix_players_height_evidence_id afldb_owner
+4892; 1259 18121 INDEX public ix_players_search_name afldb_owner
+4893; 1259 18122 INDEX public ix_players_search_prefix afldb_owner
+4894; 1259 18123 INDEX public ix_players_search_rank afldb_owner
+4895; 1259 18124 INDEX public ix_players_search_trgm afldb_owner
+4896; 1259 18125 INDEX public ix_players_slug afldb_owner
+4897; 1259 18126 INDEX public ix_players_sort_name afldb_owner
+4832; 1259 18456 INDEX public ix_plmc_band afldb_owner
+4833; 1259 18459 INDEX public ix_plmc_bulk afldb_owner
+4834; 1259 18462 INDEX public ix_plmc_player afldb_owner
+4835; 1259 18463 INDEX public ix_plmc_target afldb_owner
+4840; 1259 19976 INDEX public ix_plr_admin_user_id afldb_owner
+4841; 1259 19977 INDEX public ix_plr_player_id afldb_owner
+4842; 1259 19983 INDEX public ix_plr_target afldb_owner
+4845; 1259 19984 INDEX public ix_pls_resolved_by afldb_owner
+4846; 1259 19997 INDEX public ix_pls_status afldb_owner
+4847; 1259 20005 INDEX public ix_pls_target afldb_owner
+4850; 1259 20009 INDEX public ix_pmps_club afldb_owner
+4851; 1259 20010 INDEX public ix_pmps_match afldb_owner
+4852; 1259 20013 INDEX public ix_pmps_player afldb_owner
+4857; 1259 18061 INDEX public ix_pms_brownlow afldb_owner
+4858; 1259 18073 INDEX public ix_pms_club afldb_owner
+4859; 1259 18074 INDEX public ix_pms_club_player afldb_owner
+4860; 1259 18075 INDEX public ix_pms_disposals afldb_owner
+4861; 1259 18076 INDEX public ix_pms_goals afldb_owner
+4862; 1259 18077 INDEX public ix_pms_match afldb_owner
+4863; 1259 18078 INDEX public ix_pms_player afldb_owner
+4864; 1259 18079 INDEX public ix_pms_player_club afldb_owner
+4902; 1259 20051 INDEX public ix_promotion_candidates_decision afldb_owner
+4903; 1259 20052 INDEX public ix_promotion_candidates_evidence afldb_owner
+4904; 1259 20053 INDEX public ix_promotion_candidates_queue afldb_owner
+4905; 1259 20059 INDEX public ix_promotion_candidates_target afldb_owner
+4909; 1259 20035 INDEX public ix_promotion_decisions_admin afldb_owner
+4910; 1259 20040 INDEX public ix_promotion_decisions_candidate afldb_owner
+4883; 1259 17996 INDEX public ix_pss_player afldb_owner
+4884; 1259 18044 INDEX public ix_pss_season afldb_owner
+4885; 1259 18047 INDEX public ix_pss_season_brownlow afldb_owner
+4875; 1259 18500 INDEX public ix_relationships_a afldb_owner
+4876; 1259 18501 INDEX public ix_relationships_b afldb_owner
+4877; 1259 18502 INDEX public ix_relationships_family afldb_owner
+4878; 1259 18503 INDEX public ix_relationships_type afldb_owner
+4924; 1259 18433 INDEX public ix_site_media_uploaded_by afldb_owner
+4927; 1259 18766 INDEX public ix_site_settings_updated_by afldb_owner
+4913; 1259 20074 INDEX public ix_slm_batch afldb_owner
+4914; 1259 20077 INDEX public ix_slm_club afldb_owner
+4915; 1259 20080 INDEX public ix_slm_player afldb_owner
+4916; 1259 20084 INDEX public ix_slm_season_club afldb_owner
+4917; 1259 20086 INDEX public ix_slm_source afldb_owner
+4934; 1259 18630 INDEX public ix_stat_availability_season afldb_owner
+4939; 1259 19287 INDEX public ix_venue_aliases_trgm afldb_owner
+4944; 1259 19190 INDEX public ix_venues_name_trgm afldb_owner
+4489; 1259 19255 INDEX public uq_auth_users_email_lower afldb_owner
+4498; 1259 18497 INDEX public uq_award_nominations_source afldb_owner
+4510; 1259 20260 INDEX public uq_award_proposals_live_revision afldb_owner
+4511; 1259 20261 INDEX public uq_award_proposals_revision_of afldb_owner
+4520; 1259 18450 INDEX public uq_award_winners_source afldb_owner
+4535; 1259 19536 INDEX public uq_beta_allowed_emails_lower afldb_owner
+4540; 1259 19794 INDEX public uq_beta_join_requests_pending_email afldb_owner
+4541; 1259 19795 INDEX public uq_beta_join_requests_pending_email_lower afldb_owner
+4555; 1259 18848 INDEX public uq_brownlow_eligibility_decisions_root afldb_owner
+4556; 1259 18849 INDEX public uq_brownlow_eligibility_decisions_supersedes afldb_owner
+4641; 1259 18810 INDEX public uq_data_issues_open_by_key afldb_owner
+4642; 1259 18811 INDEX public uq_data_issues_open_dob_per_player afldb_owner
+4668; 1259 20264 INDEX public uq_derived_award_results_root afldb_owner
+4669; 1259 20265 INDEX public uq_derived_award_results_supersedes afldb_owner
+4714; 1259 18274 INDEX public uq_external_identities_afl_api_player afldb_owner
+4562; 1259 18014 INDEX public ux_brownlow_round_votes_match_player afldb_owner
+4563; 1259 18027 INDEX public ux_brownlow_round_votes_match_value afldb_owner
+4612; 1259 19875 INDEX public ux_club_leadership_active_player afldb_owner
+4707; 1259 19944 INDEX public ux_external_grids_current_date afldb_owner
+4708; 1259 19945 INDEX public ux_external_grids_current_number afldb_owner
+4788; 1259 18763 INDEX public ux_nl_search_log_client_ref afldb_owner
+4908; 1259 20065 INDEX public ux_promotion_candidates_pending afldb_owner
+4955; 1259 18735 INDEX staging ix_afl_api_brownlow_vote_club afldb_owner
+4956; 1259 18736 INDEX staging ix_afl_api_brownlow_vote_match afldb_owner
+4957; 1259 18737 INDEX staging ix_afl_api_brownlow_vote_player afldb_owner
+4958; 1259 18738 INDEX staging ix_afl_api_brownlow_vote_season afldb_owner
+4959; 1259 18739 INDEX staging ix_afl_api_brownlow_vote_version afldb_owner
+4962; 1259 20142 INDEX staging ix_afl_api_lineup_batch afldb_owner
+4963; 1259 20150 INDEX staging ix_afl_api_lineup_club afldb_owner
+4964; 1259 20161 INDEX staging ix_afl_api_lineup_match afldb_owner
+4965; 1259 20173 INDEX staging ix_afl_api_lineup_player afldb_owner
+4966; 1259 20177 INDEX staging ix_afl_api_lineup_provider_match afldb_owner
+4967; 1259 20183 INDEX staging ix_afl_api_lineup_season afldb_owner
+4968; 1259 20184 INDEX staging ix_afl_api_lineup_version afldb_owner
+4971; 1259 20213 INDEX staging ix_afl_api_match_away_club afldb_owner
+4972; 1259 20215 INDEX staging ix_afl_api_match_home_club afldb_owner
+4973; 1259 20216 INDEX staging ix_afl_api_match_season afldb_owner
+4974; 1259 20217 INDEX staging ix_afl_api_match_venue afldb_owner
+4975; 1259 20218 INDEX staging ix_afl_api_match_version afldb_owner
+4980; 1259 18281 INDEX staging ix_afl_api_player_match_club afldb_owner
+4981; 1259 18282 INDEX staging ix_afl_api_player_match_key afldb_owner
+4982; 1259 18283 INDEX staging ix_afl_api_player_match_player afldb_owner
+4983; 1259 18289 INDEX staging ix_afl_api_player_match_provider_match afldb_owner
+4984; 1259 18290 INDEX staging ix_afl_api_player_match_season afldb_owner
+4985; 1259 18291 INDEX staging ix_afl_api_player_match_version afldb_owner
+4988; 1259 18593 INDEX staging ix_afltables_match_away_club afldb_owner
+4989; 1259 18600 INDEX staging ix_afltables_match_home_club afldb_owner
+4990; 1259 18601 INDEX staging ix_afltables_match_season afldb_owner
+4991; 1259 18602 INDEX staging ix_afltables_match_venue afldb_owner
+4992; 1259 18605 INDEX staging ix_afltables_match_version afldb_owner
+4997; 1259 18328 INDEX staging ix_afltables_player_match_club afldb_owner
+4998; 1259 18329 INDEX staging ix_afltables_player_match_key afldb_owner
+4999; 1259 18330 INDEX staging ix_afltables_player_match_player afldb_owner
+5000; 1259 18331 INDEX staging ix_afltables_player_match_season afldb_owner
+5001; 1259 18332 INDEX staging ix_afltables_player_match_version afldb_owner
+5004; 1259 20200 INDEX staging ix_external_current_matches_local afldb_owner
+5005; 1259 20208 INDEX staging ix_external_current_matches_season afldb_owner
+5008; 1259 17825 INDEX staging ix_source_record_versions_payload afldb_owner
+5012; 1259 17925 INDEX staging ix_source_records_absent afldb_owner
+5013; 1259 17927 INDEX staging ix_source_records_sweep afldb_owner
+5011; 1259 17843 INDEX staging ux_source_record_versions_open afldb_owner
+4445; 1259 18383 INDEX staging_aflw ix_saflw_events_match afldb_owner
+4440; 1259 18555 INDEX staging_aflw ix_saflw_fixtures_season afldb_owner
+4441; 1259 18105 INDEX staging_aflw ix_saflw_pms_player afldb_owner
+4442; 1259 18106 INDEX staging_aflw ix_saflw_pms_season afldb_owner
+5297; 2620 18769 TRIGGER public brownlow_correction_receipts brownlow_receipt_immutable afldb_owner
+5298; 2620 18322 TRIGGER public match_coaches match_coaches_club_in_match_trg afldb_owner
+5033; 2606 19378 FK CONSTRAINT public admin_invites admin_invites_invited_by_fkey afldb_owner
+5034; 2606 19763 FK CONSTRAINT public afl_api_identity_adjudications afl_api_identity_adjudications_admin_user_id_fkey afldb_owner
+5035; 2606 19739 FK CONSTRAINT public afl_api_identity_adjudications afl_api_identity_adjudications_player_id_fkey afldb_owner
+5036; 2606 19801 FK CONSTRAINT public afl_api_identity_adjudications afl_api_identity_adjudications_supersedes_id_fkey afldb_owner
+5037; 2606 19734 FK CONSTRAINT public after_siren_kicks after_siren_kicks_club_id_fkey afldb_owner
+5038; 2606 19679 FK CONSTRAINT public after_siren_kicks after_siren_kicks_import_batch_id_fkey afldb_owner
+5039; 2606 18663 FK CONSTRAINT public after_siren_kicks after_siren_kicks_match_id_fkey afldb_owner
+5040; 2606 19744 FK CONSTRAINT public after_siren_kicks after_siren_kicks_opponent_club_id_fkey afldb_owner
+5041; 2606 18652 FK CONSTRAINT public after_siren_kicks after_siren_kicks_player_id_fkey afldb_owner
+5042; 2606 19149 FK CONSTRAINT public after_siren_kicks after_siren_kicks_season_fkey afldb_owner
+5043; 2606 19124 FK CONSTRAINT public after_siren_kicks after_siren_kicks_source_id_fkey afldb_owner
+5044; 2606 18865 FK CONSTRAINT public app_health_events app_health_events_related_search_id_fkey afldb_owner
+5045; 2606 19225 FK CONSTRAINT public auth_audit_log auth_audit_log_actor_user_id_fkey afldb_owner
+5046; 2606 19236 FK CONSTRAINT public auth_sessions auth_sessions_user_id_fkey afldb_owner
+5047; 2606 18843 FK CONSTRAINT public award_nominations award_nominations_award_id_fkey afldb_owner
+5048; 2606 19662 FK CONSTRAINT public award_nominations award_nominations_club_id_fkey afldb_owner
+5049; 2606 19575 FK CONSTRAINT public award_nominations award_nominations_import_batch_id_fkey afldb_owner
+5050; 2606 19669 FK CONSTRAINT public award_nominations award_nominations_opponent_club_id_fkey afldb_owner
+5051; 2606 18464 FK CONSTRAINT public award_nominations award_nominations_player_id_fkey afldb_owner
+5052; 2606 19099 FK CONSTRAINT public award_nominations award_nominations_season_fkey afldb_owner
+5053; 2606 19059 FK CONSTRAINT public award_nominations award_nominations_source_id_fkey afldb_owner
+5054; 2606 20241 FK CONSTRAINT public award_proposal_decisions award_proposal_decisions_admin_user_id_fkey afldb_owner
+5055; 2606 20278 FK CONSTRAINT public award_proposal_decisions award_proposal_decisions_proposal_id_fkey afldb_owner
+5056; 2606 20230 FK CONSTRAINT public award_proposals award_proposals_created_by_fkey afldb_owner
+5057; 2606 20266 FK CONSTRAINT public award_proposals award_proposals_revision_of_id_fkey afldb_owner
+5058; 2606 18831 FK CONSTRAINT public award_winners award_winners_award_id_fkey afldb_owner
+5059; 2606 19639 FK CONSTRAINT public award_winners award_winners_club_id_fkey afldb_owner
+5060; 2606 19547 FK CONSTRAINT public award_winners award_winners_import_batch_id_fkey afldb_owner
+5061; 2606 18410 FK CONSTRAINT public award_winners award_winners_player_id_fkey afldb_owner
+5062; 2606 19079 FK CONSTRAINT public award_winners award_winners_season_fkey afldb_owner
+5063; 2606 19034 FK CONSTRAINT public award_winners award_winners_source_id_fkey afldb_owner
+5064; 2606 19789 FK CONSTRAINT public awards awards_club_id_fkey afldb_owner
+5065; 2606 19167 FK CONSTRAINT public awards awards_first_season_fkey afldb_owner
+5066; 2606 19172 FK CONSTRAINT public awards awards_last_season_fkey afldb_owner
+5067; 2606 19344 FK CONSTRAINT public beta_access_codes beta_access_codes_created_by_fkey afldb_owner
+5068; 2606 19511 FK CONSTRAINT public beta_allowed_emails beta_allowed_emails_added_by_fkey afldb_owner
+5069; 2606 19748 FK CONSTRAINT public beta_join_requests beta_join_requests_reviewed_by_fkey afldb_owner
+5070; 2606 19241 FK CONSTRAINT public brownlow_eligibility_decisions brownlow_eligibility_decisions_decided_by_fkey afldb_owner
+5071; 2606 18852 FK CONSTRAINT public brownlow_eligibility_decisions brownlow_eligibility_decisions_supersedes_fk afldb_owner
+5072; 2606 19044 FK CONSTRAINT public brownlow_round_votes brownlow_round_votes_import_batch_id_fkey afldb_owner
+5073; 2606 18152 FK CONSTRAINT public brownlow_round_votes brownlow_round_votes_match_id_fkey afldb_owner
+5074; 2606 18190 FK CONSTRAINT public brownlow_round_votes brownlow_round_votes_player_id_fkey afldb_owner
+5075; 2606 18924 FK CONSTRAINT public brownlow_round_votes brownlow_round_votes_season_fkey afldb_owner
+5076; 2606 18863 FK CONSTRAINT public brownlow_round_votes brownlow_round_votes_source_id_fkey afldb_owner
+5077; 2606 19553 FK CONSTRAINT public brownlow_season_authority brownlow_season_authority_published_by_fkey afldb_owner
+5078; 2606 19543 FK CONSTRAINT public brownlow_season_authority brownlow_season_authority_season_fkey afldb_owner
+5079; 2606 19558 FK CONSTRAINT public brownlow_season_authority brownlow_season_authority_updated_by_fkey afldb_owner
+5080; 2606 19591 FK CONSTRAINT public brownlow_season_votes brownlow_season_votes_club_id_fkey afldb_owner
+5081; 2606 19525 FK CONSTRAINT public brownlow_season_votes brownlow_season_votes_import_batch_id_fkey afldb_owner
+5082; 2606 18334 FK CONSTRAINT public brownlow_season_votes brownlow_season_votes_player_id_fkey afldb_owner
+5083; 2606 19063 FK CONSTRAINT public brownlow_season_votes brownlow_season_votes_season_fkey afldb_owner
+5084; 2606 18999 FK CONSTRAINT public brownlow_season_votes brownlow_season_votes_source_id_fkey afldb_owner
+5085; 2606 19581 FK CONSTRAINT public brownlow_vote_entry_state brownlow_vote_entry_state_created_by_fkey afldb_owner
+5086; 2606 19600 FK CONSTRAINT public brownlow_vote_entry_state brownlow_vote_entry_state_finalised_by_fkey afldb_owner
+5087; 2606 19538 FK CONSTRAINT public brownlow_vote_entry_state brownlow_vote_entry_state_match_id_fkey afldb_owner
+5088; 2606 19499 FK CONSTRAINT public brownlow_vote_entry_state brownlow_vote_entry_state_one_player_id_fkey afldb_owner
+5089; 2606 19570 FK CONSTRAINT public brownlow_vote_entry_state brownlow_vote_entry_state_season_fkey afldb_owner
+5090; 2606 19516 FK CONSTRAINT public brownlow_vote_entry_state brownlow_vote_entry_state_three_player_id_fkey afldb_owner
+5091; 2606 19531 FK CONSTRAINT public brownlow_vote_entry_state brownlow_vote_entry_state_two_player_id_fkey afldb_owner
+5092; 2606 19606 FK CONSTRAINT public brownlow_vote_entry_state brownlow_vote_entry_state_updated_by_fkey afldb_owner
+5093; 2606 19351 FK CONSTRAINT public canonical_applications canonical_applications_import_batch_id_fkey afldb_owner
+5094; 2606 18158 FK CONSTRAINT public canonical_applications canonical_applications_source_id_family_external_record_id_fkey afldb_owner
+5095; 2606 18934 FK CONSTRAINT public canonical_applications canonical_applications_source_id_fkey afldb_owner
+5096; 2606 19651 FK CONSTRAINT public captaincies captaincies_club_id_fkey afldb_owner
+5097; 2606 19563 FK CONSTRAINT public captaincies captaincies_import_batch_id_fkey afldb_owner
+5098; 2606 18434 FK CONSTRAINT public captaincies captaincies_player_id_fkey afldb_owner
+5099; 2606 19089 FK CONSTRAINT public captaincies captaincies_season_fkey afldb_owner
+5100; 2606 19054 FK CONSTRAINT public captaincies captaincies_source_id_fkey afldb_owner
+5101; 2606 19854 FK CONSTRAINT public club_aliases club_aliases_club_id_fkey afldb_owner
+5102; 2606 19315 FK CONSTRAINT public club_aliases club_aliases_source_id_fkey afldb_owner
+5103; 2606 19884 FK CONSTRAINT public club_leadership club_leadership_club_id_fkey afldb_owner
+5104; 2606 19826 FK CONSTRAINT public club_leadership club_leadership_import_batch_id_fkey afldb_owner
+5105; 2606 19819 FK CONSTRAINT public club_leadership club_leadership_player_id_fkey afldb_owner
+5106; 2606 20304 FK CONSTRAINT public club_leadership club_leadership_source_id_fkey afldb_owner
+5107; 2606 19418 FK CONSTRAINT public club_organization_relations club_organization_relations_effective_season_fkey afldb_owner
+5108; 2606 19425 FK CONSTRAINT public club_organization_relations club_organization_relations_from_organization_id_fkey afldb_owner
+5109; 2606 19435 FK CONSTRAINT public club_organization_relations club_organization_relations_to_organization_id_fkey afldb_owner
+5110; 2606 19336 FK CONSTRAINT public club_organizations club_organizations_first_season_fkey afldb_owner
+5111; 2606 19341 FK CONSTRAINT public club_organizations club_organizations_last_season_fkey afldb_owner
+5112; 2606 19675 FK CONSTRAINT public club_seasons club_seasons_club_id_fkey afldb_owner
+5113; 2606 19609 FK CONSTRAINT public club_seasons club_seasons_import_batch_id_fkey afldb_owner
+5114; 2606 19109 FK CONSTRAINT public club_seasons club_seasons_season_fkey afldb_owner
+5115; 2606 19074 FK CONSTRAINT public club_seasons club_seasons_source_id_fkey afldb_owner
+5020; 2606 19837 FK CONSTRAINT public clubs clubs_current_identity_id_fkey afldb_owner
+5021; 2606 19796 FK CONSTRAINT public clubs clubs_first_season_fkey afldb_owner
+5022; 2606 19806 FK CONSTRAINT public clubs clubs_last_season_fkey afldb_owner
+5023; 2606 19847 FK CONSTRAINT public clubs clubs_organization_id_fkey afldb_owner
+5116; 2606 19629 FK CONSTRAINT public coaches coaches_import_batch_id_fkey afldb_owner
+5117; 2606 18545 FK CONSTRAINT public coaches coaches_player_id_fkey afldb_owner
+5118; 2606 19084 FK CONSTRAINT public coaches coaches_source_id_fkey afldb_owner
+5119; 2606 19204 FK CONSTRAINT public data_edits data_edits_admin_user_id_fkey afldb_owner
+5120; 2606 19213 FK CONSTRAINT public data_overrides data_overrides_admin_user_id_fkey afldb_owner
+5121; 2606 19898 FK CONSTRAINT public data_submission_rows data_submission_rows_submission_id_fkey afldb_owner
+5122; 2606 19860 FK CONSTRAINT public data_submissions data_submissions_import_batch_id_fkey afldb_owner
+5123; 2606 19867 FK CONSTRAINT public data_submissions data_submissions_reviewed_by_fkey afldb_owner
+5124; 2606 19873 FK CONSTRAINT public data_submissions data_submissions_uploaded_by_fkey afldb_owner
+5125; 2606 20284 FK CONSTRAINT public derived_award_projections derived_award_projections_projected_by_fkey afldb_owner
+5126; 2606 20294 FK CONSTRAINT public derived_award_projections derived_award_projections_result_fk afldb_owner
+5127; 2606 20251 FK CONSTRAINT public derived_award_results derived_award_results_published_by_fkey afldb_owner
+5128; 2606 20274 FK CONSTRAINT public derived_award_results derived_award_results_supersedes_fk afldb_owner
+5129; 2606 18384 FK CONSTRAINT public draft_persons draft_persons_player_id_fkey afldb_owner
+5130; 2606 19029 FK CONSTRAINT public draft_persons draft_persons_source_id_fkey afldb_owner
+5131; 2606 18984 FK CONSTRAINT public draft_picks draft_picks_club_id_fkey afldb_owner
+5132; 2606 18396 FK CONSTRAINT public draft_picks draft_picks_draft_person_id_fkey afldb_owner
+5133; 2606 19396 FK CONSTRAINT public draft_picks draft_picks_import_batch_id_fkey afldb_owner
+5134; 2606 18205 FK CONSTRAINT public draft_picks draft_picks_player_id_fkey afldb_owner
+5135; 2606 18954 FK CONSTRAINT public draft_picks draft_picks_source_id_fkey afldb_owner
+5136; 2606 19950 FK CONSTRAINT public external_grid_axes external_grid_axes_grid_id_fkey afldb_owner
+5137; 2606 19383 FK CONSTRAINT public external_grid_sources external_grid_sources_ingest_source_id_fkey afldb_owner
+5138; 2606 19908 FK CONSTRAINT public external_grids external_grids_import_batch_id_fkey afldb_owner
+5139; 2606 19914 FK CONSTRAINT public external_grids external_grids_source_id_fkey afldb_owner
+5140; 2606 18232 FK CONSTRAINT public external_identities external_identities_player_id_fkey afldb_owner
+5141; 2606 18959 FK CONSTRAINT public external_identities external_identities_source_id_fkey afldb_owner
+5142; 2606 19782 FK CONSTRAINT public father_son_selections father_son_selections_club_id_fkey afldb_owner
+5143; 2606 18715 FK CONSTRAINT public father_son_selections father_son_selections_drafted_player_id_fkey afldb_owner
+5144; 2606 18724 FK CONSTRAINT public father_son_selections father_son_selections_father_player_id_fkey afldb_owner
+5145; 2606 19689 FK CONSTRAINT public father_son_selections father_son_selections_import_batch_id_fkey afldb_owner
+5146; 2606 19144 FK CONSTRAINT public father_son_selections father_son_selections_source_id_fkey afldb_owner
+5147; 2606 19756 FK CONSTRAINT public fixtures fixtures_away_club_id_fkey afldb_owner
+5148; 2606 19768 FK CONSTRAINT public fixtures fixtures_home_club_id_fkey afldb_owner
+5149; 2606 19697 FK CONSTRAINT public fixtures fixtures_import_batch_id_fkey afldb_owner
+5150; 2606 19134 FK CONSTRAINT public fixtures fixtures_source_id_fkey afldb_owner
+5151; 2606 19257 FK CONSTRAINT public fixtures fixtures_venue_id_fkey afldb_owner
+5152; 2606 19646 FK CONSTRAINT public hall_of_fame hall_of_fame_import_batch_id_fkey afldb_owner
+5153; 2606 18581 FK CONSTRAINT public hall_of_fame hall_of_fame_player_id_fkey afldb_owner
+5154; 2606 19104 FK CONSTRAINT public hall_of_fame hall_of_fame_source_id_fkey afldb_owner
+5155; 2606 19708 FK CONSTRAINT public honour_team_members honour_team_members_import_batch_id_fkey afldb_owner
+5156; 2606 18786 FK CONSTRAINT public honour_team_members honour_team_members_player_id_fkey afldb_owner
+5157; 2606 19154 FK CONSTRAINT public honour_team_members honour_team_members_source_id_fkey afldb_owner
+5158; 2606 20299 FK CONSTRAINT public import_batches import_batches_source_id_fkey afldb_owner
+5159; 2606 19623 FK CONSTRAINT public import_rejections import_rejections_import_batch_id_fkey afldb_owner
+5160; 2606 19014 FK CONSTRAINT public match_coaches match_coaches_club_id_fkey afldb_owner
+5161; 2606 18586 FK CONSTRAINT public match_coaches match_coaches_coach_id_fkey afldb_owner
+5162; 2606 19467 FK CONSTRAINT public match_coaches match_coaches_import_batch_id_fkey afldb_owner
+5163; 2606 18284 FK CONSTRAINT public match_coaches match_coaches_match_id_fkey afldb_owner
+5164; 2606 18979 FK CONSTRAINT public match_coaches match_coaches_source_id_fkey afldb_owner
+5165; 2606 18939 FK CONSTRAINT public match_period_scores match_period_scores_club_id_fkey afldb_owner
+5166; 2606 19301 FK CONSTRAINT public match_period_scores match_period_scores_import_batch_id_fkey afldb_owner
+5167; 2606 18227 FK CONSTRAINT public match_period_scores match_period_scores_match_id_fkey afldb_owner
+5168; 2606 18919 FK CONSTRAINT public match_period_scores match_period_scores_source_id_fkey afldb_owner
+5169; 2606 18944 FK CONSTRAINT public matches matches_attendance_source_id_fkey afldb_owner
+5170; 2606 18929 FK CONSTRAINT public matches matches_away_club_id_fkey afldb_owner
+5171; 2606 18964 FK CONSTRAINT public matches matches_home_club_id_fkey afldb_owner
+5172; 2606 19370 FK CONSTRAINT public matches matches_import_batch_id_fkey afldb_owner
+5173; 2606 19009 FK CONSTRAINT public matches matches_season_fkey afldb_owner
+5174; 2606 18949 FK CONSTRAINT public matches matches_source_id_fkey afldb_owner
+5175; 2606 19221 FK CONSTRAINT public matches matches_venue_id_fkey afldb_owner
+5176; 2606 18974 FK CONSTRAINT public matches matches_winner_club_id_fkey afldb_owner
+5177; 2606 18775 FK CONSTRAINT public nl_search_log nl_search_log_parent_search_id_fkey afldb_owner
+5178; 2606 19939 FK CONSTRAINT public nl_search_review nl_search_review_reviewed_by_fkey afldb_owner
+5179; 2606 19932 FK CONSTRAINT public nl_search_review nl_search_review_search_log_id_fkey afldb_owner
+5180; 2606 19726 FK CONSTRAINT public player_achievements player_achievements_club_id_fkey afldb_owner
+5181; 2606 19657 FK CONSTRAINT public player_achievements player_achievements_import_batch_id_fkey afldb_owner
+5182; 2606 18603 FK CONSTRAINT public player_achievements player_achievements_match_id_fkey afldb_owner
+5183; 2606 18595 FK CONSTRAINT public player_achievements player_achievements_player_id_fkey afldb_owner
+5184; 2606 19129 FK CONSTRAINT public player_achievements player_achievements_season_fkey afldb_owner
+5185; 2606 19114 FK CONSTRAINT public player_achievements player_achievements_source_id_fkey afldb_owner
+5186; 2606 19452 FK CONSTRAINT public player_birth_evidence player_birth_evidence_batch_id_fkey afldb_owner
+5187; 2606 18242 FK CONSTRAINT public player_birth_evidence player_birth_evidence_player_id_fkey afldb_owner
+5188; 2606 18969 FK CONSTRAINT public player_birth_evidence player_birth_evidence_source_id_fkey afldb_owner
+5189; 2606 18210 FK CONSTRAINT public player_career_stats player_career_stats_player_id_fkey afldb_owner
+5193; 2606 19616 FK CONSTRAINT public player_clubs player_clubs_club_id_fkey afldb_owner
+5194; 2606 18339 FK CONSTRAINT public player_clubs player_clubs_first_match_id_fkey afldb_owner
+5195; 2606 18356 FK CONSTRAINT public player_clubs player_clubs_last_match_id_fkey afldb_owner
+5196; 2606 18346 FK CONSTRAINT public player_clubs player_clubs_player_id_fkey afldb_owner
+5197; 2606 19506 FK CONSTRAINT public player_height_evidence player_height_evidence_batch_id_fkey afldb_owner
+5198; 2606 18301 FK CONSTRAINT public player_height_evidence player_height_evidence_player_id_fkey afldb_owner
+5199; 2606 18989 FK CONSTRAINT public player_height_evidence player_height_evidence_source_id_fkey afldb_owner
+5200; 2606 18445 FK CONSTRAINT public player_link_match_candidates player_link_match_candidates_player_id_fkey afldb_owner
+5201; 2606 19990 FK CONSTRAINT public player_link_resolutions player_link_resolutions_admin_user_id_fkey afldb_owner
+5202; 2606 19965 FK CONSTRAINT public player_link_resolutions player_link_resolutions_player_id_fkey afldb_owner
+5203; 2606 19970 FK CONSTRAINT public player_link_suggestions player_link_suggestions_resolved_by_fkey afldb_owner
+5204; 2606 20003 FK CONSTRAINT public player_match_period_stats player_match_period_stats_club_id_fkey afldb_owner
+5205; 2606 19993 FK CONSTRAINT public player_match_period_stats player_match_period_stats_import_batch_id_fkey afldb_owner
+5206; 2606 19985 FK CONSTRAINT public player_match_period_stats player_match_period_stats_match_id_fkey afldb_owner
+5207; 2606 19978 FK CONSTRAINT public player_match_period_stats player_match_period_stats_player_id_fkey afldb_owner
+5208; 2606 20309 FK CONSTRAINT public player_match_period_stats player_match_period_stats_source_id_fkey afldb_owner
+5209; 2606 19046 FK CONSTRAINT public player_match_stats player_match_stats_club_id_fkey afldb_owner
+5210; 2606 18634 FK CONSTRAINT public player_match_stats player_match_stats_import_batch_id_fkey afldb_owner
+5211; 2606 18182 FK CONSTRAINT public player_match_stats player_match_stats_match_id_fkey afldb_owner
+5212; 2606 18140 FK CONSTRAINT public player_match_stats player_match_stats_player_id_fkey afldb_owner
+5213; 2606 19586 FK CONSTRAINT public player_match_stats player_match_stats_source_id_fkey afldb_owner
+5214; 2606 18364 FK CONSTRAINT public player_name_aliases player_name_aliases_player_id_fkey afldb_owner
+5215; 2606 19019 FK CONSTRAINT public player_name_aliases player_name_aliases_source_id_fkey afldb_owner
+5216; 2606 19593 FK CONSTRAINT public player_relationships player_relationships_import_batch_id_fkey afldb_owner
+5217; 2606 18480 FK CONSTRAINT public player_relationships player_relationships_person_a_player_id_fkey afldb_owner
+5218; 2606 18490 FK CONSTRAINT public player_relationships player_relationships_person_b_player_id_fkey afldb_owner
+5219; 2606 19069 FK CONSTRAINT public player_relationships player_relationships_source_id_fkey afldb_owner
+5190; 2606 18909 FK CONSTRAINT public player_club_season_stats player_season_stats_club_id_fkey afldb_owner
+5191; 2606 18177 FK CONSTRAINT public player_club_season_stats player_season_stats_player_id_fkey afldb_owner
+5220; 2606 18169 FK CONSTRAINT public player_season_stats player_season_stats_player_id_fkey1 afldb_owner
+5221; 2606 18899 FK CONSTRAINT public player_season_stats player_season_stats_primary_club_id_fkey afldb_owner
+5192; 2606 18890 FK CONSTRAINT public player_club_season_stats player_season_stats_season_fkey afldb_owner
+5222; 2606 18877 FK CONSTRAINT public player_season_stats player_season_stats_season_fkey1 afldb_owner
+5223; 2606 18904 FK CONSTRAINT public players players_debut_season_fkey afldb_owner
+5224; 2606 18269 FK CONSTRAINT public players players_dob_evidence_id_fkey afldb_owner
+5225; 2606 18914 FK CONSTRAINT public players players_final_season_fkey afldb_owner
+5226; 2606 18317 FK CONSTRAINT public players players_height_evidence_id_fkey afldb_owner
+5227; 2606 20034 FK CONSTRAINT public promotion_candidates promotion_candidates_created_by_batch_id_fkey afldb_owner
+5228; 2606 20091 FK CONSTRAINT public promotion_candidates promotion_candidates_decision_fk afldb_owner
+5229; 2606 20041 FK CONSTRAINT public promotion_candidates promotion_candidates_season_fkey afldb_owner
+5230; 2606 20022 FK CONSTRAINT public promotion_candidates promotion_candidates_source_id_family_external_record_id_s_fkey afldb_owner
+5231; 2606 20314 FK CONSTRAINT public promotion_candidates promotion_candidates_source_id_fkey afldb_owner
+5232; 2606 20029 FK CONSTRAINT public promotion_decisions promotion_decisions_admin_user_id_fkey afldb_owner
+5233; 2606 20105 FK CONSTRAINT public promotion_decisions promotion_decisions_candidate_id_fkey afldb_owner
+5234; 2606 20066 FK CONSTRAINT public season_list_members season_list_members_club_id_fkey afldb_owner
+5235; 2606 20060 FK CONSTRAINT public season_list_members season_list_members_import_batch_id_fkey afldb_owner
+5236; 2606 20054 FK CONSTRAINT public season_list_members season_list_members_player_id_fkey afldb_owner
+5237; 2606 20319 FK CONSTRAINT public season_list_members season_list_members_source_id_fkey afldb_owner
+5238; 2606 19197 FK CONSTRAINT public site_media site_media_uploaded_by_fkey afldb_owner
+5239; 2606 19231 FK CONSTRAINT public site_settings site_settings_updated_by_fkey afldb_owner
+5240; 2606 19139 FK CONSTRAINT public stat_availability stat_availability_season_fkey afldb_owner
+5241; 2606 19297 FK CONSTRAINT public stat_availability stat_availability_stat_key_fkey afldb_owner
+5242; 2606 19270 FK CONSTRAINT public venue_aliases venue_aliases_source_id_fkey afldb_owner
+5243; 2606 19275 FK CONSTRAINT public venue_aliases venue_aliases_venue_id_fkey afldb_owner
+5244; 2606 19180 FK CONSTRAINT public venues venues_first_season_fkey afldb_owner
+5245; 2606 19185 FK CONSTRAINT public venues venues_last_season_fkey afldb_owner
+5246; 2606 19775 FK CONSTRAINT staging afl_api_brownlow_vote afl_api_brownlow_vote_club_id_fkey afldb_owner
+5247; 2606 18709 FK CONSTRAINT staging afl_api_brownlow_vote afl_api_brownlow_vote_match_id_fkey afldb_owner
+5248; 2606 18700 FK CONSTRAINT staging afl_api_brownlow_vote afl_api_brownlow_vote_player_id_fkey afldb_owner
+5249; 2606 19718 FK CONSTRAINT staging afl_api_brownlow_vote afl_api_brownlow_vote_projected_by_batch_id_fkey afldb_owner
+5250; 2606 19159 FK CONSTRAINT staging afl_api_brownlow_vote afl_api_brownlow_vote_season_fkey afldb_owner
+5251; 2606 18674 FK CONSTRAINT staging afl_api_brownlow_vote afl_api_brownlow_vote_source_id_family_external_record_id__fkey afldb_owner
+5252; 2606 20126 FK CONSTRAINT staging afl_api_lineup afl_api_lineup_club_id_fkey afldb_owner
+5253; 2606 20095 FK CONSTRAINT staging afl_api_lineup afl_api_lineup_match_id_fkey afldb_owner
+5254; 2606 20085 FK CONSTRAINT staging afl_api_lineup afl_api_lineup_player_id_fkey afldb_owner
+5255; 2606 20103 FK CONSTRAINT staging afl_api_lineup afl_api_lineup_projected_by_batch_id_fkey afldb_owner
+5256; 2606 20115 FK CONSTRAINT staging afl_api_lineup afl_api_lineup_season_fkey afldb_owner
+5257; 2606 20078 FK CONSTRAINT staging afl_api_lineup afl_api_lineup_source_id_family_external_record_id_version_fkey afldb_owner
+5258; 2606 20324 FK CONSTRAINT staging afl_api_match afl_api_match_attendance_source_id_fkey afldb_owner
+5259; 2606 20178 FK CONSTRAINT staging afl_api_match afl_api_match_away_club_id_fkey afldb_owner
+5260; 2606 20185 FK CONSTRAINT staging afl_api_match afl_api_match_home_club_id_fkey afldb_owner
+5261; 2606 20148 FK CONSTRAINT staging afl_api_match afl_api_match_projected_by_batch_id_fkey afldb_owner
+5262; 2606 20160 FK CONSTRAINT staging afl_api_match afl_api_match_season_fkey afldb_owner
+5263; 2606 20133 FK CONSTRAINT staging afl_api_match afl_api_match_source_id_family_external_record_id_version__fkey afldb_owner
+5264; 2606 20171 FK CONSTRAINT staging afl_api_match afl_api_match_venue_id_fkey afldb_owner
+5265; 2606 20192 FK CONSTRAINT staging afl_api_match afl_api_match_winner_club_id_fkey afldb_owner
+5266; 2606 18994 FK CONSTRAINT staging afl_api_player_match afl_api_player_match_club_id_fkey afldb_owner
+5267; 2606 18259 FK CONSTRAINT staging afl_api_player_match afl_api_player_match_player_id_fkey afldb_owner
+5268; 2606 19411 FK CONSTRAINT staging afl_api_player_match afl_api_player_match_projected_by_batch_id_fkey afldb_owner
+5269; 2606 19024 FK CONSTRAINT staging afl_api_player_match afl_api_player_match_season_fkey afldb_owner
+5270; 2606 18310 FK CONSTRAINT staging afl_api_player_match afl_api_player_match_source_id_family_external_record_id_v_fkey afldb_owner
+5271; 2606 19094 FK CONSTRAINT staging afltables_match afltables_match_attendance_source_id_fkey afldb_owner
+5272; 2606 19686 FK CONSTRAINT staging afltables_match afltables_match_away_club_id_fkey afldb_owner
+5273; 2606 19701 FK CONSTRAINT staging afltables_match afltables_match_home_club_id_fkey afldb_owner
+5274; 2606 19635 FK CONSTRAINT staging afltables_match afltables_match_projected_by_batch_id_fkey afldb_owner
+5275; 2606 19119 FK CONSTRAINT staging afltables_match afltables_match_season_fkey afldb_owner
+5276; 2606 18571 FK CONSTRAINT staging afltables_match afltables_match_source_id_family_external_record_id_versio_fkey afldb_owner
+5277; 2606 19250 FK CONSTRAINT staging afltables_match afltables_match_venue_id_fkey afldb_owner
+5278; 2606 19713 FK CONSTRAINT staging afltables_match afltables_match_winner_club_id_fkey afldb_owner
+5279; 2606 19004 FK CONSTRAINT staging afltables_player_match afltables_player_match_club_id_fkey afldb_owner
+5280; 2606 18292 FK CONSTRAINT staging afltables_player_match afltables_player_match_player_id_fkey afldb_owner
+5281; 2606 19440 FK CONSTRAINT staging afltables_player_match afltables_player_match_projected_by_batch_id_fkey afldb_owner
+5282; 2606 19039 FK CONSTRAINT staging afltables_player_match afltables_player_match_season_fkey afldb_owner
+5283; 2606 18244 FK CONSTRAINT staging afltables_player_match afltables_player_match_source_id_family_external_record_id_fkey afldb_owner
+5284; 2606 20155 FK CONSTRAINT staging external_current_matches external_current_matches_away_club_id_fkey afldb_owner
+5285; 2606 20166 FK CONSTRAINT staging external_current_matches external_current_matches_home_club_id_fkey afldb_owner
+5286; 2606 20134 FK CONSTRAINT staging external_current_matches external_current_matches_local_match_id_fkey afldb_owner
+5287; 2606 20144 FK CONSTRAINT staging external_current_matches external_current_matches_season_fkey afldb_owner
+5288; 2606 20329 FK CONSTRAINT staging external_current_matches external_current_matches_source_id_fkey afldb_owner
+5289; 2606 18837 FK CONSTRAINT staging source_payloads source_payloads_source_id_fkey afldb_owner
+5290; 2606 19211 FK CONSTRAINT staging source_record_versions source_record_versions_closed_by_batch_id_fkey afldb_owner
+5291; 2606 19246 FK CONSTRAINT staging source_record_versions source_record_versions_opened_by_batch_id_fkey afldb_owner
+5292; 2606 18087 FK CONSTRAINT staging source_record_versions source_record_versions_source_id_family_payload_hash_fkey afldb_owner
+5293; 2606 19280 FK CONSTRAINT staging source_records source_records_last_batch_id_fkey afldb_owner
+5294; 2606 17890 FK CONSTRAINT staging source_records source_records_source_id_family_external_record_id_current_fkey afldb_owner
+5295; 2606 20209 FK CONSTRAINT staging team_seasons team_seasons_club_id_fkey afldb_owner
+5296; 2606 20203 FK CONSTRAINT staging team_seasons team_seasons_season_fkey afldb_owner
+5027; 2606 19488 FK CONSTRAINT staging_aflw fixtures fixtures_season_key_fkey afldb_owner
+5024; 2606 19493 FK CONSTRAINT staging_aflw ladders ladders_season_key_fkey afldb_owner
+5025; 2606 18564 FK CONSTRAINT staging_aflw matches matches_match_key_fkey afldb_owner
+5026; 2606 19480 FK CONSTRAINT staging_aflw matches matches_season_key_fkey afldb_owner
+5028; 2606 18529 FK CONSTRAINT staging_aflw player_match_stats player_match_stats_match_key_fkey afldb_owner
+5029; 2606 19430 FK CONSTRAINT staging_aflw player_match_stats player_match_stats_season_key_fkey afldb_owner
+5032; 2606 19473 FK CONSTRAINT staging_aflw player_seasons player_seasons_season_key_fkey afldb_owner
+5030; 2606 18550 FK CONSTRAINT staging_aflw scoring_events scoring_events_match_key_fkey afldb_owner
+5031; 2606 19457 FK CONSTRAINT staging_aflw scoring_events scoring_events_season_key_fkey afldb_owner
+2694; 826 20334 DEFAULT ACL staging DEFAULT PRIVILEGES FOR TABLES afldb_owner

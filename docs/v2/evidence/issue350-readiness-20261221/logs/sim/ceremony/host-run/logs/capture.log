@@ -1,0 +1,51 @@
+== P0 host, tools, target directory (profile sim, evidence class SIMULATION) 2026-12-21T00:02:26Z
+host=streamanator user=arm kernel=6.8.0-155-generic boot_id=3e6683ee-0e52-4d6b-8718-717db34f741b
+pg_dump (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+pg_restore (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+== P1 writer and service state (read-only systemctl queries) 2026-12-21T00:02:26Z
+afldb-sim-writer-nonexistent.service active=inactive enabled=not-found
+afldb-sim-timer-nonexistent.timer active=inactive enabled=not-found
+afldb-sim-timer-nonexistent.timer next=
+no settle/migrate/dump process
+deployed_checkout=7d92042fd11010eaa20966e2f49ae7a93e286568 build_id=SIMULATION
+== P2 disk 2026-12-21T00:02:26Z
+backup_root_avail_bytes=474041073664
+== P3 credential channel (values never printed) 2026-12-21T00:02:26Z
+env_file_mode=600 arm:arm
+dsn_identity user=afldb_backup host=127.0.0.1 port=55494 database=afldb_simprod
+== P4 identity, ledger and inspection (each a single statement, so one snapshot, in a read-only session) 2026-12-21T00:02:26Z
+identity afldb_simprod	afldb_backup	16390	7721540714686325096	160016	127.0.0.1	55494	on	f	t	afldb_owner	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+extensions pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+ledger rows=118 last=118_fixtures_unconfirmed_participants.sql digest=573594e9365b642ec518c252b17de11d3a423872c53c3020ab525db5904aaf57
+inspect access_exclusive_relation_locks	0
+inspect visible_nonidle_sessions	0
+inspect staging_default_acl_entries	1
+inspect staged_brownlow_seasons	2025:621
+inspect public_base_tables	83
+== P5 capture: one full custom-format pg_dump (single MVCC snapshot; writers stay enabled) 2026-12-21T00:02:26Z
+CAPTURE_DIR=/mnt/ssd/afldb-i350-20261221/sim/backups/gap029-I350-20261221T000226Z
+pg_dump exit=0 start=2026-12-21T00:02:26.881588Z end=2026-12-21T00:02:35.527498Z stderr_bytes=0
+archive afldb_prod-20261221T000226Z.dump bytes=29911705 sha256=e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b toc_entries=1329
+== P6 post-capture drift checks 2026-12-21T00:02:35Z
+writers_before: afltables_service=inactive timer=not-found/inactive app=active
+writers_after:  afltables_service=inactive timer=not-found/inactive app=active
+== P7 sidecar (exclusive create; no credential) 2026-12-21T00:02:35Z
+== P8 manifest and result 2026-12-21T00:02:35Z
+e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b  afldb_prod-20261221T000226Z.dump
+d02b706ff1f34881e0de23a6d40ebcd0737309b898bcb8100b9b9ad601743869  afldb_prod-20261221T000226Z.provenance.json
+c1c64e90925fe42adac28ea43446848a445b8dd655dd5f8b7da21ff3ac9cb471  archive.toc
+573594e9365b642ec518c252b17de11d3a423872c53c3020ab525db5904aaf57  ledger-before.tsv
+573594e9365b642ec518c252b17de11d3a423872c53c3020ab525db5904aaf57  ledger-after.tsv
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  pg-dump.stderr
+total 29368
+drwx------ 2 arm arm     4096 Dec 21 11:02 .
+drwx------ 3 arm arm     4096 Dec 21 11:02 ..
+-rw------- 1 arm arm      535 Dec 21 11:02 SHA256SUMS
+-rw------- 1 arm arm 29911705 Dec 21 11:02 afldb_prod-20261221T000226Z.dump
+-rw------- 1 arm arm    20150 Dec 21 11:02 afldb_prod-20261221T000226Z.provenance.json
+-rw------- 1 arm arm   100180 Dec 21 11:02 archive.toc
+-rw------- 1 arm arm    11355 Dec 21 11:02 ledger-after.tsv
+-rw------- 1 arm arm    11355 Dec 21 11:02 ledger-before.tsv
+-rw------- 1 arm arm        0 Dec 21 11:02 pg-dump.stderr
+elapsed_seconds=9
+RESULT PASS stamp=20261221T000226Z archive_sha256=e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b bytes=29911705 toc=1329 staged_brownlow=2025:621 class=SIMULATION

@@ -1,0 +1,23 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-i350-20261221/src
+
+stdout | tests/integration/rem350-h.test.ts
+[ISSUE-275 state-b fixture] {"database":"afldb_v2_i350_night_test","role":"afldb_owner","season":2027,"namespace":"CD_M2027REM350","providerMatchId":"CD_M2027REM350N","matchKey":"2027|PF|2027-06-03|Hawthorn|Brisbane Lions","keepaliveMatchId":0,"keepaliveMatchKey":"CD_M2027REM350-keepalive","bridgedPlayerId":13366,"syntheticLegacyPlayerId":-275009350,"providerPlayerId":"CD_I2027275001","afltablesIdentity":"players/Z/Rem350-bridged-test.html","adminUserId":5,"actorEmail":"CD_I4080-stateb-2027-actor@example.invalid","note":"rem350 nightly-shaped settle rehearsal","snapshotLabel":"rem350-nightly-shaped","aflApiSourceId":6,"afltablesSourceId":10}
+
+stdout | tests/integration/rem350-h.test.ts > rem350 H: simulated 2027 Round 1 home-and-away result after the opening (real 2027 vocabulary), settled twice > H
+[rem350] H: {"units":1,"buildFailures":[],"applied":true,"rollbackReason":null,"halt":null,"canonicalApplyFailures":0,"canonicalRowsInserted":11,"canonicalRowsUpdated":0,"derivedRecomputeRuns":1,"completeness":"complete","completenessReasons":[],"informational":[],"snapshotMatches":1,"snapshotPlayerMatchRows":2,"unresolvedIdentityMatch":0,"unresolvedIdentityPlayer":0,"recordsDeferred":{},"dataIssuesOpened":0,"before":{"matches":0,"season_rows":1,"club_seasons":0,"other_matches":17056,"batches":127},"after":{"matches":1,"season_rows":1,"club_seasons":2,"other_matches":17056,"batches":128}}
+
+stdout | tests/integration/rem350-h.test.ts > rem350 H: simulated 2027 Round 1 home-and-away result after the opening (real 2027 vocabulary), settled twice > H
+[rem350] H-result: {"match":{"id":17275,"season":2027,"round_code":"1","round_type":"home_and_away","round_number":1,"is_final":false,"home_club_id":13,"away_club_id":3,"attendance":null,"home_identity_2027":13,"home_hist":"Hawthorn","away_hist":"Brisbane Lions"},"season":{"status":"in_progress","match_count":1,"club_count":2,"last_loaded_round":"1","first_match_date":"2027-06-03"},"clubSeasons":[{"club_id":3,"played":1,"wins":1,"losses":0,"premiership_points":4,"ladder_rank":1,"wooden_spoon":false},{"club_id":13,"played":1,"wins":0,"losses":1,"premiership_points":0,"ladder_rank":2,"wooden_spoon":false}],"playerRows":2,"nullVsZero":{"id":{"nulls":0,"zeros":0},"goals":{"nulls":0,"zeros":1},"kicks":{"nulls":0,"zeros":0},"marks":{"nulls":0,"zeros":0},"behinds":{"nulls":0,"zeros":1},"bounces":{"nulls":0,"zeros":2},"club_id":{"nulls":0,"zeros":0},"hitouts":{"nulls":0,"zeros":2},"tackles":{"nulls":0,"zeros":0},"clangers":{"nulls":0,"zeros":1},"match_id":{"nulls":0,"zeros":0},"rebounds":{"nulls":0,"zeros":1},"contested":{"nulls":0,"zeros":0},"disposals":{"nulls":0,"zeros":0},"frees_for":{"nulls":0,"zeros":1},"handballs":{"nulls":0,"zeros":0},"player_id":{"nulls":0,"zeros":0},"source_id":{"nulls":0,"zeros":0},"clearances":{"nulls":0,"zeros":2},"inside_50s":{"nulls":0,"zeros":1},"uncontested":{"nulls":0,"zeros":0},"goal_assists":{"nulls":0,"zeros":1},"frees_against":{"nulls":0,"zeros":2},"brownlow_votes":{"nulls":2,"zeros":0},"career_game_no":{"nulls":0,"zeros":0},"one_percenters":{"nulls":0,"zeros":1},"contested_marks":{"nulls":0,"zeros":1},"import_batch_id":{"nulls":0,"zeros":0},"marks_inside_50":{"nulls":0,"zeros":1}}}
+
+stdout | tests/integration/rem350-h.test.ts > rem350 H: simulated 2027 Round 1 home-and-away result after the opening (real 2027 vocabulary), settled twice > H
+[rem350] H2: {"units":1,"buildFailures":[],"applied":true,"rollbackReason":null,"halt":null,"canonicalApplyFailures":0,"canonicalRowsInserted":0,"canonicalRowsUpdated":0,"derivedRecomputeRuns":0,"completeness":"complete","completenessReasons":[],"informational":[],"snapshotMatches":1,"snapshotPlayerMatchRows":2,"unresolvedIdentityMatch":0,"unresolvedIdentityPlayer":0,"recordsDeferred":{},"dataIssuesOpened":0,"before":{"matches":1,"season_rows":1,"club_seasons":2,"other_matches":17056,"batches":128},"after":{"matches":1,"season_rows":1,"club_seasons":2,"other_matches":17056,"batches":129}}
+
+ ✓ tests/integration/rem350-h.test.ts (1 test) 939ms
+     ✓ H  555ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  10:58:37
+   Duration  2.88s (transform 1.20s, setup 247ms, import 1.33s, tests 939ms, environment 0ms)
+

@@ -4294,6 +4294,27 @@ describe('AFLDB-ISSUE-350 season opening: the production tool controls', () => {
     expect(SeasonOpenTool.approvalProblem({ ...rehearsal, digest: SeasonOpenTool.planDigest(rehearsal) }, null, ctx)).toBeNull();
   });
 
+  it('a plan, backup or approval from the Friday 19 Feb capture cannot execute the Tuesday 23 Feb opening (the binding run is same-day)', () => {
+    // AFLDB-ISSUE-350 readiness, 21 Dec 2026: plan, approval and backup each live at most 24 h (MAX_AGE_MS), so the 19 Feb run is a preview.
+    const fri = { capturedAt: '2027-02-18T23:30:00Z', restoredAt: '2027-02-19T00:10:00Z', createdAt: '2027-02-19T00:30:00Z' };
+    const tue = Date.parse('2027-02-23T00:00:00Z'); // 11:00 AEDT, the confirmed opening time
+    const friBody = { ...body, backup: { ...body.backup, capturedAt: fri.capturedAt, restoredAt: fri.restoredAt }, createdAt: fri.createdAt, expiresAt: '2027-02-20T00:30:00Z' };
+    const friPlan = { ...friBody, digest: SeasonOpenTool.planDigest(friBody) };
+    const friApproval = { ...approval, planDigest: friPlan.digest, approvedAt: '2027-02-19T01:00:00Z', expiresAt: '2027-02-20T00:00:00Z' };
+    expect(SeasonOpenTool.approvalProblem(friPlan, friApproval, { ...ctx, now: tue })).toBe('stale plan');
+    // Extending the Friday plan's expiry by hand breaks its digest...
+    expect(SeasonOpenTool.approvalProblem({ ...friPlan, expiresAt: '2027-02-24T00:30:00Z' }, { ...friApproval, expiresAt: '2027-02-23T06:00:00Z' }, { ...ctx, now: tue })).toMatch(/digest differs/);
+    // ...and a Tuesday plan cannot reuse the Friday backup either.
+    const reuse = { ...friBody, createdAt: '2027-02-22T23:00:00Z', expiresAt: '2027-02-23T23:00:00Z' };
+    const reusePlan = { ...reuse, digest: SeasonOpenTool.planDigest(reuse) };
+    expect(SeasonOpenTool.approvalProblem(reusePlan, { ...friApproval, planDigest: reusePlan.digest, approvedAt: '2027-02-22T23:30:00Z', expiresAt: '2027-02-23T02:00:00Z' }, { ...ctx, now: tue }))
+      .toBe('backup no longer fresh');
+    // A same-day Tuesday chain binds.
+    const sameDay = { ...body, backup: { ...body.backup, capturedAt: '2027-02-22T21:00:00Z', restoredAt: '2027-02-22T21:40:00Z' }, createdAt: '2027-02-22T22:00:00Z', expiresAt: '2027-02-23T22:00:00Z' };
+    const sameDayPlan = { ...sameDay, digest: SeasonOpenTool.planDigest(sameDay) };
+    expect(SeasonOpenTool.approvalProblem(sameDayPlan, { ...approval, planDigest: sameDayPlan.digest, approvedAt: '2027-02-22T23:00:00Z', expiresAt: '2027-02-23T02:00:00Z' }, { ...ctx, now: tue })).toBeNull();
+  });
+
   it('refuses hand-written backup evidence (stage I350 is machine-assembled and sealed)', () => {
     expect(SeasonOpenTool.backupProblem(plan.backup, target, { now: ctx.now, revision: ctx.revision }, {})).toMatch(/not machine-assembled/);
     expect(SeasonOpenTool.STAGE).toBe('I350');

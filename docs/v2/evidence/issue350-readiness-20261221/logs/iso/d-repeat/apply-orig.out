@@ -1,0 +1,3 @@
+OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+REFUSED BEFORE MUTATION: a check failed before the first write statement; nothing was written.
+detail: ISSUE-350 season opening refused: baseline drift; re-plan and obtain new execution approval

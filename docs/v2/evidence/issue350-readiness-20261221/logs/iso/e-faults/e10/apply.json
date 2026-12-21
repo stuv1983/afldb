@@ -1,0 +1,9 @@
+{
+  "outcome": "ROLLED_BACK",
+  "exitCode": 2,
+  "statement": "ROLLED BACK: the transaction did not commit; the database holds its pre-transaction state (sequence values consumed by the attempt are not returned).",
+  "problems": [],
+  "detail": "ISSUE-350 season opening refused: post-write verification failed; rolled back: clubs 1 is not exactly its planned content; clubs 3 is not exactly its planned content; clubs 4 is not exactly its planned content; clubs 5 is not exactly its planned content; clubs 6 is not exactly its planned content; clubs 9 is not exactly its planned content; clubs 10 is not exactly its planned content; clubs 11 is ",
+  "at": "2026-12-20T23:47:40.464Z",
+  "planDigest": "319b20a88470fb286ea923e102dfa5c52140e24822962c4e49fa9144ffe52afa"
+}

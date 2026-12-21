@@ -193,6 +193,24 @@ describe('stage-specific plan expectations', () => {
     expect(STAGES.I336.changes(plan('I336'))[0]).toMatch(/INSERT 35 draft_picks rows .* 31 new unmatched draft_persons rows/);
     expect(STATEMENT('I336')).toMatch(/D-336-2.*35 DraftGuru Pre-Draft rows.*actor auth_users\.id 1.*D-336-1/);
   });
+  it('I350 on Tue 23 Feb 2027: an approval made before 11:00 AEDT with a future start is refused until it opens; Friday-made plans cannot be approved for Tuesday', () => {
+    // AFLDB-ISSUE-350 readiness (21 Dec 2026): the binding run is same-day; 11:00 AEDT = 00:00Z.
+    const tue = plan('I350', { backup: { ...plan('I350').backup, capturedAt: '2027-02-22T20:45:00.000Z', restoredAt: '2027-02-22T21:20:00.000Z' }, expiresAt: '2027-02-23T21:40:00.000Z' });
+    const statement = STATEMENT('I350', tue);
+    const approvedAt = Date.parse('2027-02-22T23:00:00.000Z'); // 10:00 AEDT
+    const ok = buildApproval('I350', tue, { digest: DIGEST, statement, expiresAt: '2027-02-23T03:00:00Z', notBefore: '2027-02-23T00:00:00Z', now: approvedAt });
+    expect(ok.problems).toEqual([]);
+    expect(approvalProblems('I350', tue, ok.approval, Date.parse('2027-02-22T23:59:00.000Z')).join()).toMatch(/window has not opened/);
+    expect(approvalProblems('I350', tue, ok.approval, Date.parse('2027-02-23T00:02:00.000Z'))).toEqual([]);
+    // the backup cap: capture + 24 h - 20 min = 2027-02-23T20:25Z; one minute later is refused
+    expect(buildApproval('I350', tue, { digest: DIGEST, statement, expiresAt: '2027-02-23T20:26:00Z', now: approvedAt }).problems.join()).toMatch(/backup freshness limit/);
+    // a Friday 19 Feb plan approved for Tuesday outlives both the plan and the backup
+    const fri = plan('I350', { backup: { ...plan('I350').backup, capturedAt: '2027-02-18T23:30:00.000Z', restoredAt: '2027-02-19T00:10:00.000Z' }, expiresAt: '2027-02-20T00:30:00.000Z' });
+    const friProblems = buildApproval('I350', fri, { digest: DIGEST, statement: STATEMENT('I350', fri), expiresAt: '2027-02-23T03:00:00Z', notBefore: '2027-02-23T00:00:00Z', now: Date.parse('2027-02-19T01:00:00.000Z') }).problems.join();
+    expect(friProblems).toMatch(/outlive the plan/);
+    expect(friProblems).toMatch(/backup freshness limit/);
+  });
+
   it('I350 (AFLDB-ISSUE-350) needs a NOT_OPEN plan that binds the contract hashes and changes something', () => {
     expect(planProblems('I350', plan('I350', { state: 'OPEN' }), ctx).join()).toMatch(/not NOT_OPEN/);
     expect(planProblems('I350', plan('I350', { year: 'x' }), ctx).join()).toMatch(/no season year/);

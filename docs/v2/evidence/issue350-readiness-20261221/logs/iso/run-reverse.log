@@ -1,0 +1,18 @@
+reverse-opening.sql ids equal the plan changes: true
+##### reversal on the opened copy (no dependents)
+psql:/mnt/ssd/afldb-i350-20261221/src/docs/v2/evidence/remediation-20261114/rollover/reverse-opening.sql:50: NOTICE:  season 2027 opening reversed: 18 clubs, 18 organisations, 1 seasons row
+rc=0
+check-after-reverse rc=10
+  verdict NOT_OPEN exit 10 seasonRow change clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2026 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c problems []
+historical digest back to the pre-opening value
+##### reversal on the copy that holds a (simulated) 2027 match (expect refusal, nothing changed)
+psql:/mnt/ssd/afldb-i350-20261221/src/docs/v2/evidence/remediation-20261114/rollover/reverse-opening.sql:50: ERROR:  reversal refused: the 2027 seasons row is not the untouched opened row (0 matching)
+CONTEXT:  PL/pgSQL function inline_code_block line 14 at RAISE
+rc=3
+check-night-after-refusal rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 129 digest be53770f363df8b11e93f4862d9edee073ac479c59cd0c0cd700935e6fff1a32 problems []
+##### reversal after an applied zero-unit (off-season) nightly, F-N copy
+psql:/mnt/ssd/afldb-i350-20261221/src/docs/v2/evidence/remediation-20261114/rollover/reverse-opening.sql:50: NOTICE:  season 2027 opening reversed: 18 clubs, 18 organisations, 1 seasons row
+rc=0
+check-offs-after-reverse rc=10
+  verdict NOT_OPEN exit 10 seasonRow change clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2026 ledger 118_fixtures_unconfirmed_participants.sql batches 128 digest de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c problems []

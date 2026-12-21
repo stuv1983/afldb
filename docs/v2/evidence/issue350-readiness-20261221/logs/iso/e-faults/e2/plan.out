@@ -1,0 +1,1 @@
+ISSUE-350 season opening refused: the live state is not one the contract allows: season 2027 exists but differs from the tracked contract (live {"year":2027,"league":"AFL","status":"in_progress","notes":null}, expected {"year":2027,"league":"AFL","status":"in_progress","notes":"Season in progress at time of import."}); nothing is adopted or overwritten

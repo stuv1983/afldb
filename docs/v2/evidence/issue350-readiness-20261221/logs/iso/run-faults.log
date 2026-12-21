@@ -1,0 +1,157 @@
+
+##### E1 unexpected existing 2027 row (status complete) -> REFUSED, nothing written
+create-db: afldb_v2_i350_e1_test created from afldb_v2_i350_tpl_test and marked
+check rc=11
+  verdict REFUSED exit 11 seasonRow present clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest f0ce182b1e40953d168c486f9f440ec97364fa64bff95546e6a75b8512f25721 problems ["season 2027 exists but differs from the tracked contract (live {\"year\":2027,\"league\":\"AFL\",\"status\":\"complete\",\"notes\":null}, expected {\"year\":2027,\"league\":\"AFL\",\"status\":\"in_progress\",\"notes\":\"Season in progress at time of import.\"}); nothing is adopted or overwritten"]
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=1
+  plan| ISSUE-350 season opening refused: the live state is not one the contract allows: season 2027 exists but differs from the tracked contract (live {"year":2027,"league":"AFL","status":"complete","notes":null}, expected {"year":2027,"league":"AFL","status":"in_progress","notes":"Season in progress at time of import."}); nothing is adopted or overwritten
+batches: 126
+
+##### E2 incomplete opening: correct 2027 row present, clubs/orgs still 2026 -> NOT_OPEN, plan completes it
+create-db: afldb_v2_i350_e2_test created from afldb_v2_i350_tpl_test and marked
+check rc=11
+  verdict REFUSED exit 11 seasonRow present clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest 48421c0589c8b91e2d4c3e9f8359d23508f4b7bf6a02f784f1b767f3d29f8fb2 problems ["season 2027 exists but differs from the tracked contract (live {\"year\":2027,\"league\":\"AFL\",\"status\":\"in_progress\",\"notes\":null}, expected {\"year\":2027,\"league\":\"AFL\",\"status\":\"in_progress\",\"notes\":\"Season in progress at time of import.\"}); nothing is adopted or overwritten"]
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=1
+  plan| ISSUE-350 season opening refused: the live state is not one the contract allows: season 2027 exists but differs from the tracked contract (live {"year":2027,"league":"AFL","status":"in_progress","notes":null}, expected {"year":2027,"league":"AFL","status":"in_progress","notes":"Season in progress at time of import."}); nothing is adopted or overwritten
+(no record plan.json: the tool wrote none)
+apply rc=1
+  apply| ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+(no record apply.json: the tool wrote none)
+check-after rc=11
+  verdict REFUSED exit 11 seasonRow present clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest 48421c0589c8b91e2d4c3e9f8359d23508f4b7bf6a02f784f1b767f3d29f8fb2 problems ["season 2027 exists but differs from the tracked contract (live {\"year\":2027,\"league\":\"AFL\",\"status\":\"in_progress\",\"notes\":null}, expected {\"year\":2027,\"league\":\"AFL\",\"status\":\"in_progress\",\"notes\":\"Season in progress at time of import.\"}); nothing is adopted or overwritten"]
+
+##### E3 a current club holds last_season 2025 -> REFUSED
+create-db: afldb_v2_i350_e3_test created from afldb_v2_i350_tpl_test and marked
+check rc=11
+  verdict REFUSED exit 11 seasonRow change clubsToChange 17 orgsToChange 17 identityResolvedForYear 0 lists 18/18 maxYear 2026 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest f6fdc707245b8ea45a6b3b41a1d4949925a0c063fece96d7c0277c7e25f98dfe problems ["identity Western Bulldogs: last_season is 2025, expected 2026 (to open) or 2027 (already open)"]
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=1
+  plan| ISSUE-350 season opening refused: the live state is not one the contract allows: identity Western Bulldogs: last_season is 2025, expected 2026 (to open) or 2027 (already open)
+
+##### E4 conflicting club identity: a historical club marked current, and a current slug changed -> REFUSED
+create-db: afldb_v2_i350_e4_test created from afldb_v2_i350_tpl_test and marked
+check rc=11
+  verdict REFUSED exit 11 seasonRow change clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 19/19 maxYear 2026 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest 7608a6171f24013ae887ef639e7ab7a426169fd0bffcd7de00704decba772524 problems ["identity Adelaide: live slug adelaide-x differs from the register (adelaide)","the database's current clubs differ from the register: not open in clubs.json: Brisbane Bears"]
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=1
+  plan| ISSUE-350 season opening refused: the live state is not one the contract allows: identity Adelaide: live slug adelaide-x differs from the register (adelaide); the database's current clubs differ from the register: not open in clubs.json: Brisbane Bears
+
+##### E5 revision mismatch: plan at R, apply from a clean checkout at another revision -> refused before any write
+create-db: afldb_v2_i350_e5_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 2056acf8c090143ab9411c236920a5e50b12116c3a500e38214ac18e8df4d794; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply-alt rc=1
+  apply-alt| ISSUE-350 season opening refused: plan operation, revision or contract differs
+batches: 126
+check-after rc=10
+  verdict NOT_OPEN exit 10 seasonRow change clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2026 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c problems []
+
+##### E6 digest drift: a club row changes between plan and apply -> apply refuses (baseline drift), nothing written
+create-db: afldb_v2_i350_e6_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 0aa74178f06d8ac20203db19ff4141820c64700d400750011dc567b862841db9; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=1
+  apply| OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+  apply| REFUSED BEFORE MUTATION: a check failed before the first write statement; nothing was written.
+  apply| detail: ISSUE-350 season opening refused: baseline drift; re-plan and obtain new execution approval
+(no record apply.json: the tool wrote none)
+state rc=0
+  state| STATE OTHER (neither the plan baseline nor the planned result)
+batches: 126
+check-after rc=10
+  verdict NOT_OPEN exit 10 seasonRow change clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2026 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest aab5d88a2cd0b4067826f767f51dab0a49d688a2835cb659a903e2b600c082de problems []
+
+##### E7 source state changes between plan and apply: someone inserts the (correct) 2027 row -> apply refuses, re-plan completes it
+create-db: afldb_v2_i350_e7_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 03b9c38065cd26faa2e6c607b6bab6b17d9ff4b8caab7463034aa22153361f5f; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=1
+  apply| OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+  apply| REFUSED BEFORE MUTATION: a check failed before the first write statement; nothing was written.
+  apply| detail: ISSUE-350 season opening refused: baseline drift; re-plan and obtain new execution approval
+(no record apply.json: the tool wrote none)
+batches: 126
+replan rc=1
+  replan| ISSUE-350 season opening refused: the live state is not one the contract allows: season 2027 exists but differs from the tracked contract (live {"year":2027,"league":"AFL","status":"in_progress","notes":null}, expected {"year":2027,"league":"AFL","status":"in_progress","notes":"Season in progress at time of import."}); nothing is adopted or overwritten
+(no record replan.json: the tool wrote none)
+reapply rc=1
+  reapply| ISSUE-350 season opening refused or failed; inspect restricted evidence. No automatic retry.
+(no record reapply.json: the tool wrote none)
+check-after rc=11
+  verdict REFUSED exit 11 seasonRow present clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest 48421c0589c8b91e2d4c3e9f8359d23508f4b7bf6a02f784f1b767f3d29f8fb2 problems ["season 2027 exists but differs from the tracked contract (live {\"year\":2027,\"league\":\"AFL\",\"status\":\"in_progress\",\"notes\":null}, expected {\"year\":2027,\"league\":\"AFL\",\"status\":\"in_progress\",\"notes\":\"Season in progress at time of import.\"}); nothing is adopted or overwritten"]
+
+##### E8 interrupted apply: the apply process is killed while waiting on the table lock -> nothing written; state BASELINE; a new run then succeeds
+create-db: afldb_v2_i350_e8_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 4bf2f653d2bac0c332ccc02205e30f74b5ccc2108edba434a61b053b0610d19a; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply process waiting on the lock: pid=28621; lock waiters: 0
+apply record written: yes
+scripts/i350-iso.sh: line 19: 28621 Killed                  ( cd "$SRC" && node --import tsx tools/v2/isolated-pg.ts "$@" )
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+state rc=0
+  state| STATE PLANNED RESULT PRESENT (the season is open as contracted)
+batches: 127
+check-after rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest 803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb problems []
+plan-b rc=0
+  plan-b| Review plan ed574b29156a9b39d9b70d6ea48826be3556e78759292d27cd86445d3b171e9c; no writes (OPEN: season row present, 0 clubs and 0 organisations to update)
+apply-b rc=0
+  apply-b| OUTCOME NOTHING_WRITTEN (exit 0)
+  apply-b| NOTHING WRITTEN: every reviewed row was already present; the transaction made no change.
+outcome="NOTHING_WRITTEN"
+check-final rc=0
+  verdict OPEN exit 0 seasonRow present clubsToChange 0 orgsToChange 0 identityResolvedForYear 18 lists 18/18 maxYear 2027 ledger 118_fixtures_unconfirmed_participants.sql batches 127 digest 803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb problems []
+
+##### E9 incorrect database target: plan whose read DSN names another database; writer as the backup role
+create-db: afldb_v2_i350_e9_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan-wrongdb rc=1
+  plan-wrongdb| ISSUE-350 season opening refused: wrong target; no connection authorised
+plan rc=0
+  plan| Review plan f62a0842beb1e3893920ff8392da00329cb8397e9e097f13b734d51b1ffdc8b9; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply-wrongdb rc=1
+  apply-wrongdb| ISSUE-350 season opening refused: wrong target; no connection authorised
+apply-backupwriter rc=1
+  apply-backupwriter| OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+  apply-backupwriter| REFUSED BEFORE MUTATION: a check failed before the first write statement; nothing was written.
+  apply-backupwriter| detail: permission denied for table seasons
+(no record apply-backupwriter.json: the tool wrote none)
+G0 instrument with a wrong asserted identity (expect exit 2, no read):
+check-wrong-oid rc=2
+  (no json)
+  check-wrong-oid.err| database identity differs from the asserted identity; no further read
+batches: 126
+check-after rc=10
+  verdict NOT_OPEN exit 10 seasonRow change clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2026 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c problems []
+
+##### E10 post-write verification failure: a trigger changes another column during the UPDATE -> in-transaction proof fails, ROLLED_BACK
+create-db: afldb_v2_i350_e10_test created from afldb_v2_i350_tpl_test and marked
+describe rc=0
+  describe| Target identity written (read-only)
+plan rc=0
+  plan| Review plan 319b20a88470fb286ea923e102dfa5c52140e24822962c4e49fa9144ffe52afa; no writes (NOT_OPEN: season row to insert, 18 clubs and 18 organisations to update)
+apply rc=2
+  apply| OUTCOME ROLLED_BACK (exit 2)
+  apply| ROLLED BACK: the transaction did not commit; the database holds its pre-transaction state (sequence values consumed by the attempt are not returned).
+  apply| detail: ISSUE-350 season opening refused: post-write verification failed; rolled back: clubs 1 is not exactly its planned content; clubs 3 is not exactly its planned content; clubs 4 is not exactly its planned content; clubs 5 is not exactly its planned content; clubs 6 is not exactly its planned content; clubs 9 is not exactly its planned content; clubs 10 is not exactly its planned content; clubs 11 is 
+outcome="ROLLED_BACK"
+exitCode=2
+batches: 126
+check-after rc=10
+  verdict NOT_OPEN exit 10 seasonRow change clubsToChange 18 orgsToChange 18 identityResolvedForYear 0 lists 18/18 maxYear 2026 ledger 118_fixtures_unconfirmed_participants.sql batches 126 digest de1f574beadbd52ce6a1c02f37adc9754a126c859dfd335728c06447c5464a1c problems []

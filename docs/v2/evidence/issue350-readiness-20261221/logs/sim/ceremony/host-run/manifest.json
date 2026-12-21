@@ -1,0 +1,42 @@
+{
+  "format": "afldb.gap029.stage-run.1",
+  "stage": "I350",
+  "operation": "issue350-season-open",
+  "revision": "7d92042fd11010eaa20966e2f49ae7a93e286568",
+  "evidenceClass": "SIMULATION",
+  "profileName": "sim",
+  "profileSha256": "7bb39b8870f61586d6fb04bbf57f1dde53411213984790c4709394725fc619da",
+  "target": {
+    "host": "127.0.0.1",
+    "port": 55494,
+    "database": "afldb_simprod",
+    "user": "afldb_backup",
+    "systemIdentifier": "7721540714686325096",
+    "databaseOid": "16390",
+    "clusterName": "afldb_v2_isolated",
+    "databaseComment": null
+  },
+  "planDigest": "5d6676a43e53b78a8085eea4ba7893c7ab71b7bccff19203018cda18613babb8",
+  "planExpiresAt": "2026-12-22T00:03:03.719Z",
+  "backupCapturedAt": "2026-12-21T00:02:26.881Z",
+  "createdAt": "2026-12-21T00:03:04.724Z",
+  "captureDir": "/mnt/ssd/afldb-i350-20261221/sim/backups/gap029-I350-20261221T000226Z",
+  "dumpName": "afldb_prod-20261221T000226Z.dump",
+  "provenanceName": "afldb_prod-20261221T000226Z.provenance.json",
+  "files": {
+    "dump": "e039549912fd24673b218122ea1aa671868aef5ff721baa4b14c88c376b7529b",
+    "provenance": "d02b706ff1f34881e0de23a6d40ebcd0737309b898bcb8100b9b9ad601743869",
+    "target.json": "281b03f63d9368138b5eade4be4d7c23d3bd703231c4ff1212e6b2bc868f3c51",
+    "backup.json": "651275dab76be32cd0d643462126558248d39e04d3acb6b13f26009f107b1bbf",
+    "restore-evidence.json": "02689eac9fa34e17d30d09b0680f59cf97dbe35ad1c9767d0e22319bcc9af33b",
+    "plan.json": "728b28f674eb42982891c61e52d8d73ffb31b849cdcd102647f1f44f03f324c5"
+  },
+  "opsToolSha256": {
+    "tools/v2/gap029-ops.ts": "127aac5baa57246138339604947415bd94aca59d2a7f58f4bd240f589fc5c2ed",
+    "tools/v2/gap029-ops-lib.ts": "3c26358fc55d6aef1e8b80c581ce7794ad3bc5769619b11b25ad73d24d6ffd45",
+    "tools/v2/gap029-common.ts": "9a42b41bbeffa9b73dec9d8b1d34cc164194cc29ed2319e2512dab971522fe55",
+    "tools/v2/gap029-ops/prod-stage.sh": "f8ff92fe8601983c3055b804f2e75589b486661df167e2ddf3d5dc45747fcde8",
+    "tools/v2/gap029-ops/capture-prod-stage.sh": "5475c23cb45047c3a4ea0d5dc4023da3c42af3982838c9bd31c7a45ffd79b657",
+    "tools/v2/gap029-ops/restore-assemble-host.sh": "fb8b9e20648f1cd893847f42fdd1081e0d4d16d5eea8905e48d4536488582cdd"
+  }
+}

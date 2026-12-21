@@ -1,0 +1,1070 @@
+##### _aflw.txt closed -> open
+44,45c44,45
+< 2024
+< 23
+---
+> 2023
+> 11
+47,48c47,48
+< 17
+< 9
+---
+> 70
+> 4
+50,52c50
+< 24 Oct 2024
+< Euro-Yroke
+< v
+---
+> 22 Sept 2023
+53a52,53
+> v
+> Euro-Yroke
+56,57c56,57
+< 2021
+< 16
+---
+> 2025
+> 36
+59,60c59,60
+< 40
+< 3
+---
+> 49
+> 10
+62,64c62
+< 13 Feb 2021
+< North Melbourne
+< v
+---
+> 18 Oct 2025
+65a64,65
+> v
+> North Melbourne
+68,69c68,69
+< 2024
+< 39
+---
+> 2021
+> 35
+71,72c71,72
+< 9
+< GF
+---
+> 20
+> 8
+74c74
+< 30 Nov 2024
+---
+> 20 Mar 2021
+80,81c80,81
+< 2022 (Season 7)
+< 26
+---
+> 2023
+> 9
+83,84c83,84
+< 24
+< 2
+---
+> 50
+> QF
+86c86
+< 2 Sept 2022
+---
+> 12 Nov 2023
+92,93c92,93
+< 2017
+< 37
+---
+> 2020
+> 44
+95,96c95,96
+< 37
+< 7
+---
+> 15
+> SF
+98,100c98
+< 19 Mar 2017
+< Narrm
+< v
+---
+> 22 Mar 2020
+101a100,101
+> v
+> Narrm
+104,105c104,105
+< 2021
+< 43
+---
+> 2017
+> 32
+107,108c107,108
+< 15
+< 7
+---
+> 34
+> 6
+110c110
+< 13 Mar 2021
+---
+> 11 Mar 2017
+##### _aflw.txt closed -> night
+44,45c44,45
+< 2024
+< 23
+---
+> 2023
+> 11
+47,48c47,48
+< 17
+< 9
+---
+> 70
+> 4
+50,52c50
+< 24 Oct 2024
+< Euro-Yroke
+< v
+---
+> 22 Sept 2023
+53a52,53
+> v
+> Euro-Yroke
+56,57c56,57
+< 2021
+< 16
+---
+> 2025
+> 36
+59,60c59,60
+< 40
+< 3
+---
+> 49
+> 10
+62,64c62
+< 13 Feb 2021
+< North Melbourne
+< v
+---
+> 18 Oct 2025
+65a64,65
+> v
+> North Melbourne
+69c69
+< 39
+---
+> 34
+71,72c71,72
+< 9
+< GF
+---
+> 78
+> 1
+74c74
+< 30 Nov 2024
+---
+> 1 Sept 2024
+92,93c92,93
+< 2017
+< 37
+---
+> 2019
+> 43
+95,96c95,96
+< 37
+< 7
+---
+> 27
+> 6
+98,100c98
+< 19 Mar 2017
+< Narrm
+< v
+---
+> 10 Mar 2019
+101a100,101
+> v
+> Narrm
+104,105c104,105
+< 2021
+< 43
+---
+> 2022 (Season 6)
+> 29
+107,108c107,108
+< 15
+< 7
+---
+> 16
+> GF
+110c110
+< 13 Mar 2021
+---
+> 9 Apr 2022
+##### _clubs_hawthorn.txt closed -> night
+25c25
+< 102
+---
+> 103
+27c27
+< 2,065
+---
+> 2,066
+527c527
+< 985
+---
+> 986
+534c534
+< All 985 Hawthorn players, from the canonical player_clubs record
+---
+> All 986 Hawthorn players, from the canonical player_clubs record
+4362a4363,4366
+> Karl Amon (ISSUE-275 state-b fixture)
+> 2027
+> 1
+> 0
+6609a6614,6623
+> 2027
+> 1
+> 0
+> 1
+> 0
+> 122
+> 131
+> 93.1
+> 2
+> In progress
+##### _clubs.txt closed -> open
+23c23
+< 1991–2026
+---
+> 1991–2027
+27c27
+< 1997–2026
+---
+> 1997–2027
+31c31
+< 1897–2026
+---
+> 1897–2027
+35c35
+< 1897–2026
+---
+> 1897–2027
+39c39
+< 1897–2026
+---
+> 1897–2027
+43c43
+< 1995–2026
+---
+> 1995–2027
+47c47
+< 1897–2026
+---
+> 1897–2027
+51c51
+< 2011–2026
+---
+> 2011–2027
+55c55
+< 2012–2026
+---
+> 2012–2027
+59c59
+< 1925–2026
+---
+> 1925–2027
+63c63
+< 1897–2026
+---
+> 1897–2027
+67c67
+< 1925–2026
+---
+> 1925–2027
+71c71
+< 1997–2026
+---
+> 1997–2027
+75c75
+< 1908–2026
+---
+> 1908–2027
+79c79
+< 1897–2026
+---
+> 1897–2027
+83c83
+< 1982–2026
+---
+> 1982–2027
+87c87
+< 1987–2026
+---
+> 1987–2027
+91c91
+< 1997–2026
+---
+> 1997–2027
+##### _clubs.txt closed -> night
+23c23
+< 1991–2026
+---
+> 1991–2027
+27c27
+< 1997–2026
+---
+> 1997–2027
+31c31
+< 1897–2026
+---
+> 1897–2027
+35c35
+< 1897–2026
+---
+> 1897–2027
+39c39
+< 1897–2026
+---
+> 1897–2027
+43c43
+< 1995–2026
+---
+> 1995–2027
+47c47
+< 1897–2026
+---
+> 1897–2027
+51c51
+< 2011–2026
+---
+> 2011–2027
+55c55
+< 2012–2026
+---
+> 2012–2027
+59c59
+< 1925–2026
+---
+> 1925–2027
+63c63
+< 1897–2026
+---
+> 1897–2027
+67c67
+< 1925–2026
+---
+> 1925–2027
+71c71
+< 1997–2026
+---
+> 1997–2027
+75c75
+< 1908–2026
+---
+> 1908–2027
+79c79
+< 1897–2026
+---
+> 1897–2027
+83c83
+< 1982–2026
+---
+> 1982–2027
+87c87
+< 1987–2026
+---
+> 1987–2027
+91c91
+< 1997–2026
+---
+> 1997–2027
+##### _home.txt closed -> open
+20c20
+< 130
+---
+> 131
+33c33
+< 130
+---
+> 131
+39c39
+< 2026
+---
+> 2027
+42c42
+< 130
+---
+> 131
+50c50
+< 141
+---
+> 181
+52,53c52,53
+< 73
+< R9
+---
+> 67
+> R20
+55c55
+< 28 May 2006
+---
+> 15 Aug 1999
+62c62
+< 110
+---
+> 69
+64,65c64,65
+< 62
+< R5
+---
+> 44
+> R1
+67,69c67
+< 24 Apr 2004
+< Fremantle
+< v
+---
+> 31 Mar 2007
+70a69,70
+> v
+> Fremantle
+74c74
+< 76
+---
+> 91
+76,77c76,77
+< 105
+< R19
+---
+> 58
+> R13
+79,81c79
+< 22 July 2023
+< Brisbane Lions
+< v
+---
+> 1 July 2006
+82a81,82
+> v
+> Brisbane Lions
+86c86
+< 63
+---
+> 83
+88,89c88,89
+< 168
+< R20
+---
+> 104
+> R2
+91c91
+< 10 Aug 2014
+---
+> 3 Apr 2004
+98c98
+< 72
+---
+> 147
+100,101c100,101
+< 87
+< QF
+---
+> 69
+> R2
+103,105c103
+< 7 Sept 2013
+< Brisbane Lions
+< v
+---
+> 15 Mar 2025
+106a105,106
+> v
+> Brisbane Lions
+110c110
+< 93
+---
+> 56
+112,113c112,113
+< 62
+< R22
+---
+> 100
+> PF
+115c115
+< 1 Sept 2001
+---
+> 20 Sept 2003
+##### _home.txt closed -> night
+20c20
+< 130
+---
+> 131
+29c29
+< 13,365
+---
+> 13,367
+31c31
+< 17,056
+---
+> 17,057
+33c33
+< 130
+---
+> 131
+35c35
+< 695,499
+---
+> 695,501
+39c39
+< 2026
+---
+> 2027
+42c42
+< 130
+---
+> 131
+44c44
+< Brisbane Lions
+---
+> Hawthorn
+46,47c46,47
+< Fremantle
+< 38
+---
+> Brisbane Lions
+> 44
+49,50c49,50
+< 2026
+< 141
+---
+> 2027
+> 143
+52,53c52,53
+< 73
+< R9
+---
+> 85
+> R14
+55,56c55,56
+< 28 May 2006
+< Brisbane Lions
+---
+> 30 June 2013
+> Fremantle
+58,59c58,59
+< Hawthorn
+< 43
+---
+> Brisbane Lions
+> 38
+62c62
+< 110
+---
+> 87
+64,65c64,65
+< 62
+< R5
+---
+> 138
+> R20
+67,69c67
+< 24 Apr 2004
+< Fremantle
+< v
+---
+> 19 Aug 2001
+70a69,70
+> v
+> Fremantle
+74c74
+< 76
+---
+> 70
+76,77c76,77
+< 105
+< R19
+---
+> 70
+> R8
+79c79
+< 22 July 2023
+---
+> 18 May 2013
+86c86
+< 63
+---
+> 50
+88,89c88,89
+< 168
+< R20
+---
+> 98
+> R9
+91,93c91
+< 10 Aug 2014
+< Geelong
+< v
+---
+> 23 May 1998
+95,104d92
+< 49
+< meetings · last met
+< 2026
+< 72
+< –
+< 87
+< QF
+< ·
+< 7 Sept 2013
+< Brisbane Lions
+106,107c94,95
+< Sydney
+< 47
+---
+> Geelong
+> 49
+110c98
+< 93
+---
+> 105
+112,113c100,101
+< 62
+< R22
+---
+> 101
+> R1
+115c103
+< 1 Sept 2001
+---
+> 31 Mar 2012
+##### _search_q_most_20goals_202027.txt closed -> night
+20c20,21
+< No matching season found
+---
+> Second Player (rem350 H fixture) — 3 goals (2027)
+> Highest single season by goals.
+##### _seasons_2026.txt closed -> open
+32c32,33
+< Latest season
+---
+> 2027
+> →
+##### _seasons_2026.txt closed -> night
+32c32,33
+< Latest season
+---
+> 2027
+> →
+##### _seasons_2027.txt closed -> open
+1c1,79
+< Page not found | AFLDB
+\ No newline at end of file
+---
+> 2027 AFL Season — Ladder, Results & Finals | AFLDB
+> Skip to content
+> AFLDB
+> 1897 — Present
+> Players
+> Clubs
+> Seasons
+> Venues
+> Records
+> Coaches
+> Awards
+> Draft
+> AFLW
+> Switch to dark mode
+> Switch to light mode
+> AFLDB
+> /
+> Seasons
+> /
+> 2027 AFL
+> 2027
+> AFL
+> Season
+> —
+> matches ·
+> clubs
+> Season in progress.
+> Every figure on this page is provisional and current only as at
+> —
+> . No premier, wooden spoon or Brownlow Medal has been decided.
+> ←
+> 2026
+> Latest season
+> ⠿⠿
+> Matches
+> ⠿⠿
+> Ladder
+> Pos
+> ↑
+> Club
+> ↕
+> P
+> ↕
+> W
+> ↕
+> L
+> ↕
+> D
+> ↕
+> For
+> ↕
+> Agst
+> ↕
+> %
+> ↕
+> Pts
+> ↕
+> ⠿⠿
+> Leading goalkickers
+> Player
+> ↕
+> Club
+> ↕
+> Goals
+> ↓
+> Brownlow Medal
+> No votes recorded for
+> 2027
+> The season count for this year is not in AFLDB.
+> AFLDB — Australian Football statistics, 1897 to present. Data derived from publicly available sources including AFL Tables and Wikipedia.
+> About this data →
+> AFLDB is an independent hobby project, and is not affiliated with the AFL.
+> Contact:
+> admin@afldb.com
+> Home
+> Players
+> Clubs
+> Seasons
+> More
+\ No newline at end of file
+##### _seasons_2027.txt closed -> night
+1c1,205
+< Page not found | AFLDB
+\ No newline at end of file
+---
+> 2027 AFL Season — Ladder, Results & Finals | AFLDB
+> Skip to content
+> AFLDB
+> 1897 — Present
+> Players
+> Clubs
+> Seasons
+> Venues
+> Records
+> Coaches
+> Awards
+> Draft
+> AFLW
+> Switch to dark mode
+> Switch to light mode
+> AFLDB
+> /
+> Seasons
+> /
+> 2027 AFL
+> 2027
+> AFL
+> Season
+> 1
+> matches ·
+> 2
+> clubs
+> Season in progress.
+> Every figure on this page is provisional and current only as at
+> 3 June 2027
+> (round
+> 1
+> )
+> . No premier, wooden spoon or Brownlow Medal has been decided.
+> ←
+> 2026
+> Latest season
+> ⠿⠿
+> Matches
+> Ladder after Round 1
+> Pos
+> Club
+> P
+> W
+> L
+> D
+> For
+> Agst
+> %
+> Pts
+> 1
+> Brisbane Lions
+> 1
+> 1
+> 0
+> 0
+> 131
+> 122
+> 107.4
+> 4
+> 2
+> Hawthorn
+> 1
+> 0
+> 1
+> 0
+> 122
+> 131
+> 93.1
+> 0
+> Round 1
+> Date
+> Home
+> Score
+> Away
+> Venue
+> Crowd
+> 3 June 2027
+> Hawthorn
+> 122
+> –
+> 131
+> Brisbane Lions
+> Melbourne Cricket Ground
+> —
+> ⠿⠿
+> Ladder
+> Pos
+> ↑
+> Club
+> ↕
+> P
+> ↕
+> W
+> ↕
+> L
+> ↕
+> D
+> ↕
+> For
+> ↕
+> Agst
+> ↕
+> %
+> ↕
+> Pts
+> ↕
+> 1
+> Brisbane Lions
+> 1
+> 1
+> 0
+> 0
+> 131
+> 122
+> 107.4
+> 4
+> 2
+> Hawthorn
+> 1
+> 0
+> 1
+> 0
+> 122
+> 131
+> 93.1
+> 0
+> ⠿⠿
+> Leading goalkickers
+> Player
+> ↕
+> Club
+> ↕
+> Goals
+> ↓
+> Second Player (rem350 H fixture)
+> Brisbane Lions
+> 3
+> Karl Amon (ISSUE-275 state-b fixture)
+> Hawthorn
+> 0
+> Brownlow Medal
+> No votes recorded for
+> 2027
+> The season count for this year is not in AFLDB.
+> Top 5 Marks
+> Player
+> Club
+> Marks
+> Second Player (rem350 H fixture)
+> Brisbane Lions
+> 4
+> Karl Amon (ISSUE-275 state-b fixture)
+> Hawthorn
+> 3
+> Top 5 Kicks
+> Player
+> Club
+> Kicks
+> Karl Amon (ISSUE-275 state-b fixture)
+> Hawthorn
+> 9
+> Second Player (rem350 H fixture)
+> Brisbane Lions
+> 6
+> Top 5 Handballs
+> Player
+> Club
+> Handballs
+> Second Player (rem350 H fixture)
+> Brisbane Lions
+> 3
+> Karl Amon (ISSUE-275 state-b fixture)
+> Hawthorn
+> 2
+> Top 5 Disposals
+> Player
+> Club
+> Disposals
+> Karl Amon (ISSUE-275 state-b fixture)
+> Hawthorn
+> 11
+> Second Player (rem350 H fixture)
+> Brisbane Lions
+> 9
+> Top 5 Tackles
+> Player
+> Club
+> Tackles
+> Karl Amon (ISSUE-275 state-b fixture)
+> Hawthorn
+> 3
+> Second Player (rem350 H fixture)
+> Brisbane Lions
+> 1
+> AFLDB — Australian Football statistics, 1897 to present. Data derived from publicly available sources including AFL Tables and Wikipedia.
+> About this data →
+> AFLDB is an independent hobby project, and is not affiliated with the AFL.
+> Contact:
+> admin@afldb.com
+> Home
+> Players
+> Clubs
+> Seasons
+> More
+\ No newline at end of file
+##### _seasons.txt closed -> open
+17c17
+< 130
+---
+> 131
+20c20
+< 130 matching
+---
+> 131 matching
+74a75,80
+> 2027
+> AFL
+> —
+> —
+> —
+> In progress
+##### _seasons.txt closed -> night
+17c17
+< 130
+---
+> 131
+20c20
+< 130 matching
+---
+> 131 matching
+74a75,80
+> 2027
+> AFL
+> —
+> 1
+> 2
+> In progress
+##### seasons_2027 open (full visible text)
+2027 AFL Season — Ladder, Results & Finals | AFLDB
+Skip to content
+AFLDB
+1897 — Present
+Players
+Clubs
+Seasons
+Venues
+Records
+Coaches
+Awards
+Draft
+AFLW
+Switch to dark mode
+Switch to light mode
+AFLDB
+/
+Seasons
+/
+2027 AFL
+2027
+AFL
+Season
+—
+matches ·
+clubs
+Season in progress.
+Every figure on this page is provisional and current only as at
+—
+. No premier, wooden spoon or Brownlow Medal has been decided.
+←
+2026
+Latest season
+⠿⠿
+Matches
+⠿⠿
+Ladder
+Pos
+↑
+Club
+↕
+P
+↕
+W
+↕
+L
+↕
+D
+↕
+For
+↕
+Agst
+↕
+%
+↕
+Pts
+↕
+⠿⠿
+Leading goalkickers
+Player
+↕
+Club
+↕
+Goals
+↓
+Brownlow Medal
+No votes recorded for
+2027
+The season count for this year is not in AFLDB.
+AFLDB — Australian Football statistics, 1897 to present. Data derived from publicly available sources including AFL Tables and Wikipedia.
+About this data →
+AFLDB is an independent hobby project, and is not affiliated with the AFL.
+Contact:
+admin@afldb.com
+Home
+Players
+Clubs
+Seasons
+More

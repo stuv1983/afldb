@@ -1,0 +1,4 @@
+# 2026-12-21T00:03:24.594Z I350 apply #1: tsx tools/v2/issue350-season-open-production.ts apply (arguments are file paths only; no connection string is logged)
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the transaction committed and an independent read-only check of the committed state passed.
+# exit 0
