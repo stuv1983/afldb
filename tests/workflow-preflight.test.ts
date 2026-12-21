@@ -57,6 +57,8 @@ import {
   platformFinding,
   pythonFinding,
   REQUIRED_SOURCE_SNAPSHOTS,
+  WITHHELD_SOURCE_INPUTS,
+  withheldInputFindings,
   retiredPythonEnvFinding,
   SEED_COUNTS_SQL,
   seedTierFinding,
@@ -461,6 +463,16 @@ describe('AFLDB-ISSUE-412 test-environment preflight (--mode test)', () => {
     expect(all.every((f) => f.status === 'FAIL')).toBe(true);
     expect(all.map((f) => f.label)).toContain('source snapshot data/sources/draftguru/full-history-20260826 is missing');
     expect(snapshotFindings(() => true).every((f) => f.status === 'PASS')).toBe(true);
+  });
+
+  it('keeps owner-withheld inputs out of the required inventory: absent passes, present warns (ISSUE-412 round 2)', () => {
+    const withheld = WITHHELD_SOURCE_INPUTS.map((w) => w.path);
+    expect(withheld).toContain('data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218');
+    expect(REQUIRED_SOURCE_SNAPSHOTS.some((r) => withheld.includes(r.path))).toBe(false);
+    expect(withheldInputFindings(() => false).every((f) => f.status === 'PASS')).toBe(true);
+    const present = withheldInputFindings(() => true);
+    expect(present.every((f) => f.status === 'WARN')).toBe(true);
+    expect(present[0].details.join(' ')).toMatch(/not authorised/);
   });
 
   it('classifies schema-only, seeded and partial bases and judges them against the expected tier', () => {

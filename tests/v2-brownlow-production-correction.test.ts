@@ -115,15 +115,20 @@ describe('Brownlow fixture-identity prerequisite (stage B0)', () => {
     mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'manifest.json'), '{"season":2025}');
     expect(() => loadFixturePrerequisite(root, FIXTURE_PREREQUISITE_PIN.label)).toThrow(/differs from the pinned bytes/);
   });
-  // AFLDB-ISSUE-412: the retained snapshot is a required git-ignored source snapshot, staged in the checkout
-  // (docs/testing.md "Source snapshots"). AFLDB_B0_RETAINED_ROOT may still name another root holding it. Absent, the
-  // two tests below FAIL naming the path; they no longer skip.
-  const retainedRoot = process.env.AFLDB_B0_RETAINED_ROOT ?? join(__dirname, '..');
+  // AFLDB-ISSUE-412 round 2 (owner decision of 2026-12-22): every known copy of this 2025 AFL API snapshot descends
+  // from the ISSUE-331 quarantined store, and the owner withheld those derivatives. The two tests below are therefore
+  // an EXPLICIT opt-in: they run only when AFLDB_B0_RETAINED_ROOT names an owner-authorised root, with no checkout
+  // default, so a routine run never reads, hashes or copies a withheld copy. Otherwise they are declared skips counted
+  // as BLOCKED (never as passed; docs/testing.md "Skip reconciliation"). With the root set, absence still FAILS.
+  // This is a deliberate exception to round 1's skip-to-failure conversion.
+  const retainedRoot = process.env.AFLDB_B0_RETAINED_ROOT ?? '';
+  const b0Authorised = retainedRoot !== '';
+  const B0_BLOCKED = '[blocked: owner-withheld 2025 AFL API snapshot; set AFLDB_B0_RETAINED_ROOT to an authorised root] ';
   const requireRetained = (label: string): void => requireSourceSnapshot(
     join(retainedRoot, 'data', 'sources', 'afl_api', 'fixtures', label),
     'AFL API 2025 fixture snapshot, the Brownlow stage B0 prerequisite (data/sources/afl_api/fixtures)',
   );
-  it('loads the retained authentic snapshot: 212 records, four finals refusals, stable digest', async () => {
+  it.runIf(b0Authorised)(`${b0Authorised ? '' : B0_BLOCKED}loads the retained authentic snapshot: 212 records, four finals refusals, stable digest`, async () => {
     const { loadFixturePrerequisite, FIXTURE_PREREQUISITE_PIN } = await import('../tools/v2/brownlow-fixture-prerequisite');
     requireRetained(FIXTURE_PREREQUISITE_PIN.label);
     const a = loadFixturePrerequisite(retainedRoot, FIXTURE_PREREQUISITE_PIN.label);
@@ -133,7 +138,7 @@ describe('Brownlow fixture-identity prerequisite (stage B0)', () => {
     expect(a.observation.recordsDigest).toBe(b.observation.recordsDigest);
     expect(a.observation.manifestSha256).toBe(FIXTURE_PREREQUISITE_PIN.manifestSha256);
   });
-  it('refuses a single changed byte in a retained fixture file', async () => {
+  it.runIf(b0Authorised)(`${b0Authorised ? '' : B0_BLOCKED}refuses a single changed byte in a retained fixture file`, async () => {
     const { loadFixturePrerequisite, FIXTURE_PREREQUISITE_PIN } = await import('../tools/v2/brownlow-fixture-prerequisite');
     requireRetained(FIXTURE_PREREQUISITE_PIN.label);
     const { cpSync, mkdtempSync, readFileSync, writeFileSync, chmodSync } = await import('node:fs');

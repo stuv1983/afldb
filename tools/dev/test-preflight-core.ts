@@ -59,10 +59,19 @@ export const REQUIRED_SOURCE_SNAPSHOTS: readonly SourceSnapshot[] = [
       + 'tools/rebuild/afltables/afltables-contract.json coaches raw_bundle; docs/v2/isolated-rebuild.md section 6)',
     readBy: ['tests/coach-reconciliation.test.ts'],
   },
+];
+
+/**
+ * AFLDB-ISSUE-412 round 2: inputs the owner has WITHHELD (22 Dec 2026). Every known copy of the 2025 AFL API
+ * acquisition of 2026-10-20 descends from the ISSUE-331 quarantined store, and the owner refused those derivatives.
+ * The tests that read them are an explicit opt-in (title-named "[blocked: ...]" skips, counted as blocked, never as
+ * passed); the preflight reports absence as expected and presence in the checkout as a warning.
+ */
+export const WITHHELD_SOURCE_INPUTS: readonly SourceSnapshot[] = [
   {
     path: 'data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218',
     provenance: 'AFL API 2025 fixture snapshot, the Brownlow stage B0 prerequisite (manifest sha256 pinned in '
-      + 'tools/v2/brownlow-fixture-prerequisite.ts FIXTURE_PREREQUISITE_PIN)',
+      + 'tools/v2/brownlow-fixture-prerequisite.ts FIXTURE_PREREQUISITE_PIN); withheld by owner decision of 2026-12-22',
     readBy: ['tests/v2-brownlow-production-correction.test.ts'],
   },
 ];
@@ -138,6 +147,20 @@ export function snapshotFindings(exists: (relativePath: string) => boolean): Pre
         'Stage it read-only as docs/testing.md "Source snapshots" describes.',
       ],
     }));
+}
+
+export function withheldInputFindings(exists: (relativePath: string) => boolean): PreflightFinding[] {
+  return WITHHELD_SOURCE_INPUTS.map((s) => (exists(s.path)
+    ? {
+      status: 'WARN' as const,
+      label: `withheld input ${s.path} is present in the checkout`,
+      details: [
+        `${s.provenance}.`,
+        'The owner has not authorised these bytes (AFLDB-ISSUE-412 round 2). Remove the copy from the checkout; the'
+        + ' tests that read it run only when AFLDB_B0_RETAINED_ROOT is set explicitly.',
+      ],
+    }
+    : { status: 'PASS' as const, label: `withheld input ${s.path} absent (expected; its tests are declared blocked)`, details: [] }));
 }
 
 export function platformFinding(platform: string): PreflightFinding {

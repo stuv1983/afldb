@@ -39,6 +39,7 @@ import {
   retiredPythonEnvFinding,
   seedTierFinding,
   snapshotFindings,
+  withheldInputFindings,
   testDsnProblems,
   type ExpectedBase,
   type SeedCounts,
@@ -253,6 +254,9 @@ async function checkTestEnvironment(report: Report, expectBase: ExpectedBase): P
   if (retired) report.add(retired.status, retired.label, retired.details);
 
   for (const finding of snapshotFindings((path) => existsSync(join(PROJECT_ROOT, path)))) {
+    report.add(finding.status, finding.label, finding.details);
+  }
+  for (const finding of withheldInputFindings((path) => existsSync(join(PROJECT_ROOT, path)))) {
     report.add(finding.status, finding.label, finding.details);
   }
 
