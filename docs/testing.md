@@ -96,7 +96,9 @@ The integration seed (section 4) needs more: fitzRoy `c2-2026-final-core-v1` (13
 `tools/rebuild/*/*-contract.json`, `data/records/first-kick-goal.source.json`; the rebuild re-verifies every hash.
 
 **Where the bytes are (streamanator, verified 21 Dec 2026).** Copy them read-only into the new checkout with `cp -a`;
-never write to, move or delete the sources:
+never write to, move or delete the sources. Copy the **named directories and files only**, never a whole
+`data/sources` tree from another workspace, and nothing under `data/sources/afl_api/fixtures` (the owner-withheld 2025
+AFL API snapshot lives there in older workspaces; see "Withheld inputs" above):
 
 - `/mnt/ssd/afldb-rem3-rebuild-20261114/cand/data/sources/` and `.../cand/data/records/first-kick-goal.csv`: every
   integration-seed input (copies hash-verified in remediation run 3, `docs/v2/evidence/remediation-20261114/run3/rebuild/`).
@@ -254,7 +256,9 @@ owner-withheld 2025 AFL API data are declared `[blocked: …]` (per-case table:
 - `npm run test:preflight` refuses a non-`*_test` or `afldb_dev`/`afldb_prod` DSN before connecting, and reads the live
   `current_database()` inside a read-only session.
 - Never run vitest against the rebuilt template itself: its `afldb_v2_rb_*` name is the gate that opens the
-  destructive dedicated-clone suites. Run against a copy with a non-`rb` name.
+  destructive dedicated-clone suites. Run against a copy with a non-`rb` name. The one exception is the OD-5 dedicated
+  step (section 4, "Dedicated steps"): a disposable `afldb_v2_rb_<label>od5_test` COPY of the seeded base, running only
+  `settle-afl-api`, dropped afterwards.
 
 ## 5. Commands
 
@@ -296,8 +300,8 @@ The four integration failures on the seeded base are known and explained:
 
 Three files refuse that base by design:
 - `v2-coleman-publication`;
-- the two dedicated Brownlow suites, which need clones of the retained 2025 Brownlow template (AFLDB-ISSUE-412 record
-  section 10: an owner decision).
+- the two dedicated Brownlow suites, which are whole-suite declared skips on any name but their own and run in the
+  "Brownlow dedicated clones" step from clones of the seeded base (never from the retained 2025 template).
 
 Any other failure is a finding. With every prerequisite present, every skip has a declared reason (record section 10).
 Without psycopg, each Python-backed file fails one named prerequisite test while its gated blocks skip; run

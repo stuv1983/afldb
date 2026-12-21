@@ -741,8 +741,10 @@ describe('import_external_grids.py — a legacy-schema archive rebuilt from the 
 // ---------------------------------------------------------------------------
 
 describe('the rescued Gridley archive', () => {
-  const legacyPath = process.env.AFLDB_LEGACY_SQLITE ?? 'D:/dev/sports_data_lab/data/afl/afl.db';
-  const available = existsSync(legacyPath);
+  // AFLDB-ISSUE-412 round 2 (F2-001): opt-in only. There is no default path into another project; the reproducible
+  // reconstruction from the tracked corpus above carries the coverage when the variable is unset.
+  const legacyPath = process.env.AFLDB_LEGACY_SQLITE ?? '';
+  const available = legacyPath !== '' && existsSync(legacyPath);
 
   // AFLDB-ISSUE-412: the archive is the legacy sports_data_lab SQLite database, outside this repository and not a
   // git-ignored snapshot of it, so it is a declared optional input: the skip names it in the title.
@@ -770,8 +772,8 @@ describe('the rescued Gridley archive', () => {
     // Explicit, not silent: the archive is a 537 MB operator-supplied artefact
     // that is never committed, so CI skips this and says why.
     console.warn(
-      `[AFLDB-ISSUE-118] legacy archive not present at ${legacyPath}; `
-      + 'the 1,123-board validation was skipped. Set AFLDB_LEGACY_SQLITE to run it.',
+      `[AFLDB-ISSUE-118] legacy archive ${legacyPath === '' ? 'not configured (AFLDB_LEGACY_SQLITE unset)' : `not present at ${legacyPath}`}; `
+      + 'the real-archive validation was skipped; the tracked-corpus reconstruction above still ran.',
     );
   }
 });

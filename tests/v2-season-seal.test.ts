@@ -710,6 +710,9 @@ describe('the season-bearing writer inventory (V2-GAP-006, application level onl
     'tools/v2/gap029-rookie-selections-rehearsal.mts': 'offline',
     'tools/v2/gap006-review-visual.mts': 'offline',
     'tools/v2/rollback-populate.ts': 'offline',
+    // AFLDB-ISSUE-412 round 2: resets the derived brownlow_round_votes.match_id on the one dedicated isolated clone
+    // (afldb_v2_brownlow_policy_final_test, AFLDB_V2_ISOLATED_PG=1 and guard.ts checks); test preparation only.
+    'tools/dev/prepare-brownlow-clean-clone.ts': 'offline',
   };
   const TABLES = [
     'matches', 'player_match_stats', 'player_match_period_stats', 'match_period_scores', 'draft_picks',
