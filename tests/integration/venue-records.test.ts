@@ -120,6 +120,9 @@ async function seedCrowdVenue(): Promise<CrowdVenue> {
   };
 }
 
+// AFLDB-ISSUE-412: on a schema-only database these lookups found nothing and the tests died on "reading 'venueId'".
+const NEEDS_SEEDED_BASE = 'no matches with a venue: venue-records needs the seeded integration base (docs/testing.md "Bases")';
+
 async function busiestVenueId(): Promise<number> {
   const [row] = await sql<{ venueId: number }[]>`
     SELECT venue_id AS "venueId"
@@ -129,6 +132,7 @@ async function busiestVenueId(): Promise<number> {
      ORDER BY count(*) DESC, venue_id
      LIMIT 1
   `;
+  if (!row) throw new Error(NEEDS_SEEDED_BASE);
   return row.venueId;
 }
 
@@ -142,6 +146,7 @@ async function smallVenueId(): Promise<number> {
      ORDER BY count(*), venue_id
      LIMIT 1
   `;
+  if (!row) throw new Error(NEEDS_SEEDED_BASE);
   return row.venueId;
 }
 

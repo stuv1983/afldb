@@ -1067,7 +1067,9 @@ afterAll(async () => {
  * The gate
  * ================================================================== */
 
-describe('AFLDB-ISSUE-099 settle — the transaction against PostgreSQL', () => {
+// AFLDB-ISSUE-412: the cases below are ordered steps of one scenario on shared state (apply, rerun, A -> B -> A, ...),
+// so the order is part of the test. `shuffle: false` keeps it under --sequence.shuffle; the file order may still shuffle.
+describe('AFLDB-ISSUE-099 settle — the transaction against PostgreSQL', { shuffle: false }, () => {
   it('is pointed at a _test database and starts from a clean namespace', async () => {
     const [{ database }] = await sql<{ database: string }[]>`
       SELECT current_database() AS database
@@ -2644,7 +2646,8 @@ async function cleanup122(client: postgres.Sql): Promise<void> {
   if (s6BatchProblem !== null) throw new Error(s6BatchProblem);
 }
 
-describe('AFLDB-ISSUE-122 S5 — the canonical applier', () => {
+// AFLDB-ISSUE-412: ordered scenario steps, as for ISSUE-099 above.
+describe('AFLDB-ISSUE-122 S5 — the canonical applier', { shuffle: false }, () => {
   beforeAll(async () => {
     await cleanup122(sql);
 
