@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### 2027 season opening moved to Wed 23 Dec 2026; release-readiness defect and two new issues recorded (ISSUE-350, 332, 351, 410, 411) (21 December 2026; records only; nothing run on production or deployed)
+
+- **Opening schedule:** the owner amended D-350-1 to an attended production opening on Wed 23 Dec 2026 from 11:00 AEDT. The owner superseded the 8 Dec "do not open 2027 early" direction for ISSUE-350, retained D-350-R and acknowledged O-350-T. Execution approval (O-11) is still outstanding. `issues/open/AFLDB-ISSUE-350.md` revision 2 replaces the February timeline. It adds an owner execution checklist (§14) and the risks that could stop the sitting (§15), and records that the production-host route is needed because the workstation has no Node.
+- **ISSUE-332 G0b:** the statement for signature is refreshed to 689 of 693 hourly runs OK (to 21 Dec 00:17Z; only gap the ISSUE-387 outage), verified read-only. It is unsigned, and the earlier statements are preserved.
+- **ISSUE-351:** recorded a release-readiness defect. Migration 119 (in CAND5 and `main`) does not match the GAP-029 production profile's ledger pin of 118, so every wrapper stage would refuse after the successor release. Remediation R1 and a regression-test proposal are planned, not implemented.
+- **New issues:** ISSUE-410 (the AFL player profile closes current players' career spans at the 1 Jan calendar rollover) and ISSUE-411 (public fixtures enhancement, scope only).
+
 ### 2027 season opening: February readiness packet and corrected opening timing (ISSUE-350) (21 December 2026; records and one regression test; nothing run on production or deployed)
 
 - **Opening runbook:** `issues/open/AFLDB-ISSUE-350.md` is the February packet: the timeline, preconditions, commands, the expected writes and digests, drift and existing-state handling, the outcome table, recovery and monitoring. It separates verified rehearsal evidence, known facts, February-only values, owner decisions and the execution approval.
