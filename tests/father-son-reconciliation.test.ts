@@ -93,6 +93,13 @@ const ablettJr = geelong(2, 'Gary Ablett', 2002, 357, 'players/G/Gary_Ablett1.ht
 const nathan = geelong(3, 'Nathan Ablett', 2005, 34, 'players/N/Nathan_Ablett.html');
 const roster = [ablettSr, ablettJr, nathan];
 
+// AFLDB-ISSUE-412: name the prerequisite once, so a missing psycopg reads as environment and not as a regression
+// (the tests below then fail with the child's traceback).
+it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+  const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
+  expect(probe.status, `${python} cannot import psycopg; see docs/testing.md section 2. ${probe.stderr ?? probe.error ?? ''}`).toBe(0);
+});
+
 describe('father_son.py name normalisation', () => {
   it('strips the listed marker, punctuation, middle initials and the generational suffix', () => {
     expect(names(['Gary Ablett, Sr.', 'Gary Ablett, Jr.', 'Maurice Rioli, Snr.', 'Alwyn Davey Jr.', 'Jesse W. Smith', 'Tom Liberatore^', 'John Kennedy Jr.', "Ernie Hug, Sr."])).toEqual({

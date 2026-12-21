@@ -32,6 +32,13 @@ const manifestJson = resolve(root, 'data/brownlow/season-votes.manifest.json');
 const identityCsv = resolve(root, 'data/brownlow/player-identity.csv');
 const python = resolveTestPython(root); // ISSUE-363 TST-6: AFLDB_PYTHON, then PYTHON, .venv, system
 
+// AFLDB-ISSUE-412: name the prerequisite once, so a missing psycopg reads as environment and not as a regression
+// (the tests below then fail with the child's traceback).
+it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+  const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
+  expect(probe.status, `${python} cannot import psycopg; see docs/testing.md section 2. ${probe.stderr ?? probe.error ?? ''}`).toBe(0);
+});
+
 describe('Brownlow readiness is an explicit decision, independent of football completion', () => {
   const cases = [
     { name: 'completed, pending, absent votes', football: 'complete', coverage: 'pending', votes: false, published: false, status: 'pending', rows: 0 },

@@ -47,6 +47,13 @@ print(json.dumps(out))
   return JSON.parse(result.stdout) as Result[];
 }
 
+// AFLDB-ISSUE-412: name the prerequisite once, so a missing psycopg reads as environment and not as a regression
+// (the tests below then fail with the child's traceback).
+it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+  const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
+  expect(probe.status, `${python} cannot import psycopg; see docs/testing.md section 2. ${probe.stderr ?? probe.error ?? ''}`).toBe(0);
+});
+
 describe('enrich_heights reconciliation', () => {
   const U = (n: string) => `https://afltables.com/afl/stats/players/X/${n}.html`;
 

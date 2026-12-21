@@ -116,6 +116,13 @@ const kevin = cand(4, 'Kevin Ablett', 1980, 22, 1958, { hawthorn: 22 }, 'players
 const roster = [gary, garyJr, geoff, kevin];
 const M = (id: number, name: string, extra: Partial<Member> = {}): Member => ({ id: key(id), name, ...extra });
 
+// AFLDB-ISSUE-412: name the prerequisite once, so a missing psycopg reads as environment and not as a regression
+// (the tests below then fail with the child's traceback).
+it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+  const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
+  expect(probe.status, `${python} cannot import psycopg; see docs/testing.md section 2. ${probe.stderr ?? probe.error ?? ''}`).toBe(0);
+});
+
 describe('family_siblings.py helpers', () => {
   it('splits listed clubs on the export\'s separators, maps organisation spellings, and reads the title birth year', () => {
     const h = helpers();
