@@ -24,8 +24,10 @@ named, its `*_test` identity, migration parity and base tier (schema-only, seede
 | Python | **3.12** with psycopg 3.3.4 in an in-tree `.venv` | `tools/rebuild/python-runtime.requirements.txt` |
 | PostgreSQL | 16 (`/usr/lib/postgresql/16/bin` on streamanator) for the isolated cluster | `tools/v2/isolated-pg.ts` |
 
-Node 26 is known to fail one rehearsal-resolution test in `tests/db-test-rebuild.test.ts` (AFLDB-ISSUE-413). The
-preflight warns on any major other than 22.
+Node 26 (the Windows workstation) fails one rehearsal-resolution test in `tests/db-test-rebuild.test.ts`
+("loads the runner-style CommonJS TypeScript path": `Cannot find module 'bound'`); it passes on Node 22 and fails on
+Linux Node 26 too, so it is a runtime-version difference in a tool bound to Node 22, not a platform one
+(AFLDB-ISSUE-412 record). The preflight warns on any major other than 22.
 
 ## 2. Python
 
@@ -47,7 +49,9 @@ Linux cp312 x86_64 only: on Windows point `AFLDB_PYTHON` at an interpreter of yo
 
 Without psycopg, about 80 DB-free tests fail (`after-siren-normalisation`, `brownlow-season-artefact`,
 `father-son-reconciliation`, `sibling-reconciliation`, `height-reconciliation`, `reference-data`,
-`coach-reconciliation`) and every importer-spawning integration test fails or skips.
+`coach-reconciliation`), and so do the explicit interpreter checks in `club-list-sources`, `current-season-import`,
+`draftguru-import`, `draftguru-acquisition`, `fitzroy-core-import` and `reference-data` (they used to skip). Every
+importer-spawning integration test fails too.
 
 ## 3. Source snapshots
 
@@ -58,9 +62,10 @@ Some DB-free suites read git-ignored snapshots under `data/sources/`. They are n
 | Path | Read by | Provenance |
 |---|---|---|
 | `data/sources/afltables/fitzroy_core/full-history-20260902` (131 files) | `fitzroy-core-import` | fitzRoy core, accepted 2026-09-02; manifest `docs/rebuild-manifests/afltables_fitzroy_core/full-history-20260902.json` |
-| `data/sources/draftguru/annual-html-20260826` (raw/years + derived parsed/, http/) | `draftguru-acquisition` | DraftGuru Stage A; raw pages pinned by `docs/rebuild-manifests/draftguru/annual-html-20260826.json` |
-| `data/sources/draftguru/person-html-20260826` (sample.json, raw/persons) | `draftguru-acquisition` | DraftGuru frozen Stage B1 sample; `docs/rebuild-manifests/draftguru/person-html-20260826.json` |
+| `data/sources/draftguru/annual-html-20260826` (raw/years + derived parsed/, http/) | `draftguru-acquisition`, `draftguru-import` | DraftGuru Stage A; raw pages pinned by `docs/rebuild-manifests/draftguru/annual-html-20260826.json` |
+| `data/sources/draftguru/person-html-20260826` (247 files: sample.json, input/, raw/persons, http/, parsed/) | `draftguru-acquisition` | DraftGuru frozen Stage B1 sample; every file pinned in `issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/fixture-inputs.json` |
 | `data/sources/draftguru/full-history-20260826` (42 CSV) | `draftguru-acquisition` | DraftGuru browser-export CSV corpus, a non-importable parity oracle |
+| `data/sources/afltables/coaches/coaches-20260905/coaches-20260905-raw.tar` | `coach-reconciliation` | AFL Tables coaches raw bundle (387 members), owner-retained RB-1 input; pinned in `tools/rebuild/afltables/afltables-contract.json` |
 
 These are snapshot-contract tests: they pin counts and bytes of the accepted real snapshots, so synthetic fixtures would
 not test the same thing. Their logic is also covered by synthetic fixtures elsewhere in the same files.
@@ -76,7 +81,10 @@ never write to, move or delete the sources:
 
 - `/mnt/ssd/afldb-rem3-rebuild-20261114/cand/data/sources/` and `.../cand/data/records/first-kick-goal.csv`: every
   integration-seed input (copies hash-verified in remediation run 3, `docs/v2/evidence/remediation-20261114/run3/rebuild/`).
-- `/mnt/ssd/afldb-rem3-qual-20261114/cand/data/sources/`: `full-history-20260902`, `person-html-20260826`.
+- `/mnt/ssd/afldb-rem3-qual-20261114/cand/data/sources/`: `full-history-20260902`. Its `person-html-20260826` is
+  incomplete (sample.json and input/ only); the complete 247-file copy, equal to every pin, is in
+  `/mnt/ssd/afldb-close-20261108T061620Z/data/sources/draftguru/person-html-20260826` (also
+  `/mnt/ssd/afldb-verify-20261108T002136Z`).
 - `/mnt/ssd/afldb-backlog-20261122-dg/src/data/sources/draftguru/full-history-20260826`.
 - The owner-retained RB-1 package holds the C2 pair and the coaches tar
   (`docs/v2/isolated-rebuild.md` section 6). It is read-only and never cleaned.

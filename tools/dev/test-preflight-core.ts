@@ -39,12 +39,12 @@ export const REQUIRED_SOURCE_SNAPSHOTS: readonly SourceSnapshot[] = [
     path: 'data/sources/draftguru/annual-html-20260826',
     provenance: 'DraftGuru Stage A annual pages (raw/years pinned by '
       + 'docs/rebuild-manifests/draftguru/annual-html-20260826.json; parsed/rows.jsonl is derived)',
-    readBy: ['tests/draftguru-acquisition.test.ts'],
+    readBy: ['tests/draftguru-acquisition.test.ts', 'tests/draftguru-import.test.ts'],
   },
   {
-    path: 'data/sources/draftguru/person-html-20260826',
-    provenance: 'DraftGuru frozen Stage B1 person sample (sample.json, raw/persons; '
-      + 'docs/rebuild-manifests/draftguru/person-html-20260826.json)',
+    path: 'data/sources/draftguru/person-html-20260826/raw/persons',
+    provenance: 'DraftGuru frozen Stage B1 person sample, 247 files incl. sample.json and 120 raw pages (each pinned '
+      + 'in issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/fixture-inputs.json)',
     readBy: ['tests/draftguru-acquisition.test.ts'],
   },
   {
@@ -52,6 +52,12 @@ export const REQUIRED_SOURCE_SNAPSHOTS: readonly SourceSnapshot[] = [
     provenance: 'DraftGuru frozen browser-export CSV corpus, a non-importable parity oracle '
       + '(DraftGuru contract csv_artifact; 42 CSV files)',
     readBy: ['tests/draftguru-acquisition.test.ts'],
+  },
+  {
+    path: 'data/sources/afltables/coaches/coaches-20260905/coaches-20260905-raw.tar',
+    provenance: 'AFL Tables coaches raw bundle (387 members), an owner-retained RB-1 input (pinned by '
+      + 'tools/rebuild/afltables/afltables-contract.json coaches raw_bundle; docs/v2/isolated-rebuild.md section 6)',
+    readBy: ['tests/coach-reconciliation.test.ts'],
   },
 ];
 
