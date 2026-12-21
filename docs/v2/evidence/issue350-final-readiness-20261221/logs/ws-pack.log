@@ -1,0 +1,8 @@
+2026-12-21T03:13:39Z phase pack; node v26.13.1; runner checkout HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0
+2026-12-21T03:13:39Z [K1 pack R under node 26 into a fresh folder (the prepared tarball is NOT replaced)] node --import tsx tools/v2/gap029-stage.ts pack --rev 7d92042fd11010eaa20966e2f49ae7a93e286568 --out-dir D:\tmp\i350-n26sim-20261221\pack
+PACKED revision 7d92042fd11010eaa20966e2f49ae7a93e286568 tar D:\tmp\i350-n26sim-20261221\pack\pack-7d92042f\cand.tar.gz sha256 97230cf4d4e630cc12d205bef3e746190534a5ede64b23a2b0839757f69b6b6d tracked 10280
+2026-12-21T03:14:53Z [K1 pack R under node 26 into a fresh folder (the prepared tarball is NOT replaced)] exit=0
+2026-12-21T03:14:53Z fresh pack: HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 tree=e5ec22a51855b0a482bb93db04512310d0a5789a status_lines=0
+2026-12-21T03:14:53Z prepared runner checkout tree=e5ec22a51855b0a482bb93db04512310d0a5789a
+2026-12-21T03:14:54Z prepared tarball sha256 176a6df1ab34dbd308d321060456498e2c1487e5e0f7c314e4dc9c66148d3fbc (expect 176a6df1ab34dbd308d321060456498e2c1487e5e0f7c314e4dc9c66148d3fbc)
+2026-12-21T03:14:54Z end pack; runner checkout HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0

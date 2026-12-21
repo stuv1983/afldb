@@ -1,0 +1,52 @@
+sim cluster: 127.0.0.1|55494|/mnt/ssd/afldb-i350-n26sim-20261221/sim/pg-sim/data
+asserting afldb_simprod oid=16390 sysid=7721589739875860316
+{
+  "verdict": "OPEN",
+  "exitCode": 0,
+  "season": 2027,
+  "identity": {
+    "database": "afldb_simprod",
+    "oid": "16390",
+    "sysid": "7721589739875860316",
+    "user": "afldb_backup",
+    "ledger": "118_fixtures_unconfirmed_participants.sql"
+  },
+  "seasonRow": "present",
+  "openIdentities": 18,
+  "clubsToChange": 0,
+  "orgsToChange": 0,
+  "problems": [],
+  "maxYear": 2027,
+  "identityResolvedForYear": 18,
+  "listPrevious": 18,
+  "listYear": 18,
+  "surfaceDigest": "803bd8362789dcca4308e53c2e9ff6b617eb9c2064ad904feaccb36e808808fb",
+  "importBatches": {
+    "n": 127,
+    "maxId": 134
+  }
+}
+G0 exit=0
+sim cluster: 127.0.0.1|55494|/mnt/ssd/afldb-i350-n26sim-20261221/sim/pg-sim/data
+seasons n=131 max=2027
+season2027 2027/AFL/in_progress/Season in progress at time of import.
+clubs last_season2027=18 current=18
+orgs last_season2027=18
+import_batches n=127 i350=1
+ledger=118 last=118_fixtures_unconfirmed_participants.sql
+identity db=afldb_simprod oid=16390 sysid=7721589739875860316
+waiting for server to shut down.... done
+server stopped
+simulated production cluster stopped
+retained (contains restored production data, mode 700): /mnt/ssd/afldb-i350-n26sim-20261221/sim
+port 55493 closed
+port 55494 closed
+afldb.service active MainPID=4010875
+postgresql@16-main.service active MainPID=271346
+prepared tarball sha256 176a6df1ab34dbd308d321060456498e2c1487e5e0f7c314e4dc9c66148d3fbc
+prepared top-level listing sha256 76c90124c502f9a3d34907c0a55c072e784f0c193649bd1b2a2dfc4be7a09a9a  -
+prepared rw/cand HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0
+prepared cluster: stopped (no postmaster.pid)
+prepared pg-root listing sha256 9aea6058ba1df4b3e3afdb141217b340695fe9df2de20ca0d374e70bd54d839b  -
+afldb.service active MainPID=4010875
+postgresql@16-main.service active MainPID=271346

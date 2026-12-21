@@ -15,6 +15,12 @@ commit.
 
 ## [Unreleased]
 
+### 2027 season opening: final readiness for the 23 Dec sitting; G0b signed (ISSUE-350, 332) (21 December 2026; records and an isolated simulation only; production not contacted)
+
+- **G0b (ISSUE-332) met through the automated monitoring route:** the owner confirmed both deliberate test alarm receipts (22 Nov and 10 Dec 2026) and signed the complete G0b statement. The fresh liveness reading at G0 stays required; G0, G0c and G1–G7 remain outstanding.
+- **Runner route:** the owner selected the workstation runner as primary, with the production-host route as the documented contingency. The runner ran end to end under the workstation's node 26 from the prepared checkout, over real Windows OpenSSH, against a simulated production host on streamanator. That covered prepare, approval with a future window, the early-apply refusal, apply, accept, G0 and the refusal cases. No compatibility problem; the prepared tarball, checkout and restore workspace are unchanged.
+- **Runbook revision 4** (`issues/open/AFLDB-ISSUE-350.md`): READY, GO to commence on the workstation route; the apply stays gated on O-11. New §16 maps every sitting step to its revision: the production checkout sits at `17822b29` after the deferred 24 Nov release, while `7d92042f` serves, and no unreviewed difference affects the opening, verification, refresh or recovery. It also reconciles the 7 Dec (UTC) and 8 Dec (AEDT) outage dates as one event. Record: `docs/v2/evidence/issue350-final-readiness-20261221/README.md`.
+
 ### 2027 season opening: 23 Dec sitting prepared (ISSUE-350, 332) (21 December 2026; records only; DEV restore workspace built; one read-only production session; nothing written to production)
 
 - **Restore workspace:** `/mnt/ssd/afldb-i350-20261223/rw` on streamanator, built at the serving revision `7d92042f` from the R tarball (sha256 `176a6df1…`) that goes to production on 23 Dec. Pins, tooling and 569 unit tests verified. A restore of the authorised off-host copy of the 21 Dec production backup passed. The shared DEV database and DEV services were not touched.

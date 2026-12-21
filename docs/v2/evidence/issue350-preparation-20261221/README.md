@@ -34,7 +34,7 @@ The statement is [issue350-early-opening-20261221/README.md](../issue350-early-o
 
 **Status: not signed.** The signature is recorded only after the owner confirms these two receipts. The fresh liveness reading at
 G0 stays required. G0, G0c and G1–G7 stay open. The liveness method was re-run read-only today for information
-(`outputs/workstation-runner.txt`, end): 691 of 695 to 02:17Z, every present run OK, the same four 7 Dec outage runs missing. It
+(`outputs/workstation-runner.txt`, end): 691 of 695 to 02:17Z, every present run OK, the same four outage runs missing (7 Dec 16:17–19:17Z = 8 Dec 03:17–06:17 AEDT; one event, see [final readiness](../issue350-final-readiness-20261221/README.md) §5). It
 does not alter the statement.
 
 ## 2. Production read-only preflight (one session, 2026-12-21T02:11:20Z–02:11:23Z)

@@ -1,0 +1,10 @@
+2026-12-21T03:31:41Z phase post; node v26.13.1; runner checkout HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0
+2026-12-21T03:31:41Z [Q1 second apply of the accepted stage (expect refusal)] node --import tsx tools/v2/gap029-stage.ts apply --run-dir D:\tmp\i350-n26sim-20261221\runs\I350-20261221T032150Z
+== apply I350 (I350-20261221T032150Z): wrapper gates (nothing is written by them) 2026-12-21T03:31:42Z
+STOP: I350 is already accepted; no further plan, approval or apply for it
+2026-12-21T03:31:42Z [Q1 second apply of the accepted stage (expect refusal)] exit=21
+2026-12-21T03:31:42Z [Q2 state after (planned result present)] node --import tsx tools/v2/gap029-stage.ts state --run-dir D:\tmp\i350-n26sim-20261221\runs\I350-20261221T032150Z
+STATE PLANNED RESULT PRESENT (the season is open as contracted)
+[tool log /mnt/ssd/afldb-i350-n26sim-20261221/sim/ops/7d92042f/runs/I350-20261221T032150Z/logs/state-7.log exit 0]
+2026-12-21T03:31:43Z [Q2 state after (planned result present)] exit=0
+2026-12-21T03:31:43Z end post; runner checkout HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0

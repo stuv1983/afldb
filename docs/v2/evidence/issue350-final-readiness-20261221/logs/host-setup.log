@@ -1,0 +1,79 @@
+DEV services BEFORE:
+afldb.service active MainPID=4010875
+postgresql@16-main.service active MainPID=271346
+2026-12-21T03:11:27Z S1 source checkout from the prepared tarball (read only), for sim-setup.sh at R
+2026-12-21T03:11:36Z S2 dependencies: own copy of the DEV checkout's node_modules (lockfile equality first; DEV read only)
+release: NODE_MODULES OK (427 installed packages match the lock)
+2026-12-21T03:11:39Z S3 sim-setup.sh at R (simulated production cluster on 55494 from the 21 Dec off-host dump; restore workspace sim/rw on 55493)
+2026-12-21T03:11:39Z extract the pinned checkout twice: the simulated production checkout and the restore workspace
+2026-12-21T03:11:48Z initialise and start the simulated production cluster on port 55494
+The files belonging to this database system will be owned by user "arm".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /mnt/ssd/afldb-i350-n26sim-20261221/sim/pg-sim/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Australia/Melbourne
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+init: cluster initialised
+pg_ctl: server is running (PID: 261999)
+/usr/lib/postgresql/16/bin/postgres "-D" "/mnt/ssd/afldb-i350-n26sim-20261221/sim/pg-sim/data"
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+LISTEN 0      600        127.0.0.1:55494      0.0.0.0:*    
+2026-12-21T03:11:55Z create afldb_simprod (owner afldb_owner) as the cluster superuser and restore the retained dump with the production role names
+pg_restore exit=0 stderr_lines=0
+2026-12-21T03:12:05Z initialise the restore-host cluster root (/mnt/ssd/afldb-i350-n26sim-20261221/sim/rw/pg-root, port 55493) with the five roles; the restore script starts and stops it
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+waiting for server to shut down.... done
+server stopped
+2026-12-21T03:12:12Z generate the credential file and the SIMULATION profile from the live simulated cluster
+sim profile written: db=afldb_simprod oid=16390 system=7721589739875860316 cluster=afldb_v2_isolated ledger=118/118_fixtures_unconfirmed_participants.sql ext=pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+SIM_READY /mnt/ssd/afldb-i350-n26sim-20261221/sim
+OUTPUT profile.sim.env 9d2e3054aef44ae0034c723df6f720bbb41d2117d32e7baa292b43d1bc7155d9
+sim cluster: 127.0.0.1|55494|/mnt/ssd/afldb-i350-n26sim-20261221/sim/pg-sim/data
+seasons n=130 max=2026
+season2027 absent
+clubs last_season2027=0 current=18
+orgs last_season2027=0
+import_batches n=126 i350=0
+ledger=118 last=118_fixtures_unconfirmed_participants.sql
+identity db=afldb_simprod oid=16390 sysid=7721589739875860316
+profile.sim.env:
+PROFILE_NAME="sim"
+EVIDENCE_CLASS="SIMULATION"
+EXPECT_HOST="streamanator"
+EXPECT_USER="arm"
+PROD_CHECKOUT="/mnt/ssd/afldb-i350-n26sim-20261221/sim/prodco"
+OPS_ROOT="/mnt/ssd/afldb-i350-n26sim-20261221/sim/ops"
+BACKUP_ROOT="/mnt/ssd/afldb-i350-n26sim-20261221/sim/backups"
+PGBIN="/usr/lib/postgresql/16/bin"
+NODE="/home/arm/.nvm/versions/node/v22.23.2/bin/node"
+PYTHON="/home/arm/projects/afldb/.venv/bin/python"
+EXPECT_SYSID="7721589739875860316"
+EXPECT_OID="16390"
+EXPECT_CLUSTER="afldb_v2_isolated"
+EXPECT_DB="afldb_simprod"
+EXPECT_DB_HOST="127.0.0.1"
+EXPECT_DB_PORT="55494"
+EXPECT_LEDGER_ROWS="118"
+EXPECT_LEDGER_LAST="118_fixtures_unconfirmed_participants.sql"
+EXPECT_EXT="pg_trgm=1.6 plpgsql=1.0 unaccent=1.1"
+EXPECT_DB_OWNER="afldb_owner"
+WRITER_UNITS="afldb-sim-writer-nonexistent.service"
+ALL_UNITS="afldb-sim-writer-nonexistent.service afldb-sim-timer-nonexistent.timer"
+TIMER_UNIT="afldb-sim-timer-nonexistent.timer"
+SSH_HOST="dev"
+DEV services AFTER:
+afldb.service active MainPID=4010875
+postgresql@16-main.service active MainPID=271346
+DEV services unchanged

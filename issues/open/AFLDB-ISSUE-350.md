@@ -1,4 +1,14 @@
-# AFLDB-ISSUE-350: readiness packet and opening runbook (revision 3: Wed 23 Dec 2026 sitting, preparation done)
+# AFLDB-ISSUE-350: readiness packet and opening runbook (revision 4: Wed 23 Dec 2026 sitting, final readiness)
+
+**Revision 4, 21 Dec 2026 (evening; [final readiness record](../../docs/v2/evidence/issue350-final-readiness-20261221/README.md)).
+Not an execution approval.** **G0b is signed and MET** through the automated monitoring route: the owner confirmed both alarm receipts
+and signed the statement on 21 Dec. The fresh liveness reading at G0 stays required. **The owner selected the workstation runner as the
+primary route**, with the production-host route kept as a documented contingency. The runner was then exercised end to end under the
+workstation's node 26 in an isolated simulation: prepare, approval with a future `--not-before`, early-apply refusal, apply, accept and
+G0, plus the refusal cases. It found no compatibility problem. The serving checkout at `17822b29` against the serving revision `7d92042f`
+is explained and mapped step by step (§16). The 7/8 Dec outage dates are one event (UTC against AEDT; §16). O-11 is not given. Revision 4
+changes the header, §0, §4 row 2a, §5, §13, §14 part A, §15 and adds §16. The tooling, contract, writes and failure handling are
+unchanged.
 
 **Revision 3, 21 Dec 2026 (afternoon; preparation results, [record](../../docs/v2/evidence/issue350-preparation-20261221/README.md)).
 Not an execution approval.** Under the owner's 21 Dec authorisation: the streamanator restore workspace is ready at R
@@ -27,6 +37,12 @@ Nothing in this preparation contacted production, opened 2027 on the shared DEV 
 anything. Every database write below happened on disposable copies of the verified off-host production dump of 21 Dec 2026.
 
 ## 0. Verdict
+
+**Revision 4 (21 Dec, final): READY. GO to commence the 23 Dec sitting at 07:30 AEDT on the workstation runner route.** Every §14 part
+A item is done: G0b is signed, the route is chosen, the tarball, workspace and access are ready, and no release has been promoted (re-check
+at 07:30). **The apply stays gated** on the owner's separate O-11 approval of the actual plan digest, revision, backup, database state and
+write set at the sitting, and on none of the §4 and §15 STOP conditions being present on the day. Outstanding limitations:
+[final readiness record](../../docs/v2/evidence/issue350-final-readiness-20261221/README.md) §6.
 
 **Revision 3 (21 Dec, after preparation): GO to commence the 23 Dec sitting at 07:30 AEDT, subject to the conditions below; the
 apply stays gated.** Every preparation-only item in §14 part A is done except two owner acts: confirming the G0b alarm receipts (then
@@ -137,13 +153,17 @@ Revision 1 timeline (superseded): preview Fri 19 Feb, binding Tue 23 Feb 2027, G
    release-readiness defect with a remediation plan
    ([record](../../docs/v2/evidence/issue350-early-opening-20261221/ISSUE-351-M119-LEDGER-MISMATCH.md)). Opening at 23 Dec
    does not fix it, and the opening must not wait for it.
-2a. **Runner route (revision 3; the owner chooses before the sitting):**
-   - **Workstation runner (recommended):** `gap029-stage.ts` from `D:\tmp\i350-20261223\runner\cand` (a clean checkout at R
+2a. **Runner route (revision 4: the owner SELECTED the workstation runner as primary on 21 Dec; production-host route = documented
+   contingency):**
+   - **Workstation runner (PRIMARY):** `gap029-stage.ts` from `D:\tmp\i350-20261223\runner\cand` (a clean checkout at R
      extracted from the same tarball). This is the route of the genuine S1–S4 (3 Nov) and I336 (12 Nov) production runs: every file
      that crosses a host is hash-verified on both sides and connections are paced. On 21 Dec the workstation had node v26.13.1; the
      runner packed the tarball, loaded the production profile and stage I350, passed its unit tests (125 passed, 27 POSIX-only
-     skipped), and Windows OpenSSH with the agent reached both `afldb` and `dev`. Residual: not run end to end under node 26.
-   - **Production-host route (fallback):** `prod-stage.sh` phases by hand on the production host (procedure 01 §5), with the capture
+     skipped), and Windows OpenSSH with the agent reached both `afldb` and `dev`. *Revision 4:* run end to end under node 26 from this
+     very checkout against a simulated production host on streamanator over real Windows OpenSSH: PREPARATION COMPLETE, a future
+     `--not-before` approval, the early apply refused, then COMMITTED_VERIFIED, accept and G0 OPEN, and every refusal case as expected
+     ([record](../../docs/v2/evidence/issue350-final-readiness-20261221/README.md) §3). No compatibility problem.
+   - **Production-host route (CONTINGENCY, owner's decision on the day):** `prod-stage.sh` phases by hand on the production host (procedure 01 §5), with the capture
      directory and `target.json` copied to streamanator and `backup.json`/`restore-evidence.json` back by hand, checking every sha256
      on both sides as the runner does.
    - Revision 2 chose the production-host route because the workstation had no Node; that no longer holds. streamanator still has no
@@ -181,6 +201,9 @@ node --import tsx tools/v2/gap029-stage.ts accept  --run-dir <RUN>
 is one step; run them in order and stop at any failure (§10):
 
 ```
+# -1. revision 4: a fresh PowerShell window; no simulation variable may be set (the 21 Dec simulation set them only in child processes)
+Get-ChildItem Env:GAP029* ; node -v ; cd D:\tmp\i350-20261223\runner\cand ; git rev-parse HEAD ; git status --porcelain
+#    expect: no GAP029_* variable except the optional GAP029_SSH_GAP_MS; v26.13.1; 7d92042fd11010eaa20966e2f49ae7a93e286568; no status lines. Anything else: STOP
 # 0. ~07:30, one connection: confirm R is still what production serves (no --expect, so status writes nothing)
 C:\Windows\System32\OpenSSH\ssh.exe -o BatchMode=yes afldb "cd /home/arm/projects/afldb && env PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:/usr/bin:/bin node deploy/release.mjs status"
 #    expect: current 7d92042fd110-XWruOm_9nLCSMY8nGPqYU, revision 7d92042fd11010eaa20966e2f49ae7a93e286568, STATUS PASS. Anything else: STOP (§15)
@@ -315,7 +338,9 @@ whether the row goes (and the DELETE is removed or kept by an explicit decision)
   read-only production session at 2026-12-21T02:11Z read the state in [record](../../docs/v2/evidence/issue350-preparation-20261221/README.md)
   §2. It is an observation, not the binding capture; every value is re-read on 23 Dec.)
 - Revision 3: the workstation runner under node 26 has not run `prepare` end to end. The sealed-evidence assembly was not re-run in
-  the new restore workspace (it needs a genuine capture directory); only its restore step was tested there.
+  the new restore workspace (it needs a genuine capture directory); only its restore step was tested there. *Revision 4: the first
+  point is closed: the runner ran end to end under node 26 against a simulated production host, sealed assembly included, in a separate
+  simulation workspace. The prepared 23 Dec workspace was deliberately left untouched, so its own assembly first runs on 23 Dec.*
 
 ## 14. Owner execution checklist (revision 2, Wed 23 Dec 2026)
 
@@ -324,13 +349,15 @@ the 21 Dec column in §7 is only the reference to compare against. A box that ca
 
 **A. Before the sitting (by Tue 22 Dec)** (revision 3: state at 21 Dec, [record](../../docs/v2/evidence/issue350-preparation-20261221/README.md))
 
-- [ ] **G0b:** sign the refreshed statement ([decision record](../../docs/v2/evidence/issue350-early-opening-20261221/README.md) §2), or
+- [x] **G0b:** sign the refreshed statement ([decision record](../../docs/v2/evidence/issue350-early-opening-20261221/README.md) §2), or
       record the written R8 §3 row 1 decision to open with G0b only partly met. *21 Dec: the owner approved the statement unaltered,
       subject to confirming the recorded alarm receipts (22 Nov and 10 Dec, record §1). The signature is recorded only after that
-      confirmation. OPEN.*
-- [ ] **Route:** the owner chooses the workstation runner (recommended) or the production-host route (§4 row 2a). *Tarball of R
+      confirmation. OPEN.* *Revision 4: the owner confirmed both receipts and signed on 21 Dec 2026; G0b MET (automated route)
+      ([record](../../docs/v2/evidence/issue350-final-readiness-20261221/README.md) §1). DONE; the fresh liveness reading at G0 stays (part G).*
+- [x] **Route:** the owner chooses the workstation runner (recommended) or the production-host route (§4 row 2a). *Tarball of R
       ready: `D:\tmp\i350-20261223\pack-7d92042f\cand.tar.gz`, sha256 `176a6df1ab34dbd308d321060456498e2c1487e5e0f7c314e4dc9c66148d3fbc`
-      (same bytes on streamanator). Route choice OPEN.*
+      (same bytes on streamanator). Route choice OPEN.* *Revision 4: the workstation runner SELECTED as primary (production-host route
+      = contingency); verified end to end under node 26 in simulation (record §3). DONE.*
 - [x] **Restore workspace:** *done 21 Dec: `/mnt/ssd/afldb-i350-20261223/rw` at R, port 55493; disk 456 G free; PostgreSQL 16.16;
       restore test passed (record §3).*
 - [x] **Access:** *done 21 Dec: one production session (Windows OpenSSH, agent key; host key = known_hosts) and the streamanator
@@ -408,8 +435,8 @@ the 21 Dec column in §7 is only the reference to compare against. A box that ca
 
 | Risk | Effect | Mitigation |
 |---|---|---|
-| G0b neither signed nor replaced by the written R8 §3 row 1 decision | the R8 precondition fails: no apply | sign the statement or record the decision before the sitting |
-| No runner route chosen (revision 3: the workstation has node 26 again; streamanator still has no `afldb` alias) | cannot start | the owner chooses the workstation runner or the production-host route before the sitting (§4 row 2a) |
+| G0b neither signed nor replaced by the written R8 §3 row 1 decision | the R8 precondition fails: no apply | sign the statement or record the decision before the sitting. *Revision 4: CLEARED, signed 21 Dec* |
+| No runner route chosen (revision 3: the workstation has node 26 again; streamanator still has no `afldb` alias) | cannot start | the owner chooses the workstation runner or the production-host route before the sitting (§4 row 2a). *Revision 4: CLEARED, workstation runner selected; node 26 verified end to end in simulation* |
 | Workstation runner fails under node 26 mid-`prepare` | that run stops; the runner says what it left behind and retries nothing | not improvised: a STOP before the apply lock writes nothing to the database; a new attempt needs a new capture (§10), on the production-host route if the owner so decides |
 | Restore workspace at R missing on streamanator | `plan` refuses without sealed restore evidence | revision 3: ready at `/mnt/ssd/afldb-i350-20261223/rw` (retained until G0c); a different R on the day needs a new workspace and review: STOP |
 | A release promoted, or ledger ≠ 118 | `preflight` / capture refuse (ISSUE-351 mismatch) | no release before the apply; a different ledger is a STOP |
@@ -420,3 +447,31 @@ the 21 Dec column in §7 is only the reference to compare against. A box that ca
 | Backup freshness runs out (approval limit capture + 23 h 40 min; apply needs > 20 min left) | apply refuses | the whole sequence in one morning |
 | Owner unavailable for the full sitting or for G0c on 24 Dec | cannot approve / G0c unread | the owner confirms availability; G0c can be read later on 24 Dec from the logs |
 | Live production state unread since 21 Dec | unknown drift | the plan shows it; §8 decides |
+
+## 16. Revision map and outage dates (revision 4)
+
+**Why the checkout and the serving revision differ.** At the 24 Nov release sitting, P2 fast-forwarded the production checkout
+`/home/arm/projects/afldb` to `17822b29`. P4 then refused at the 11:30 cutoff, before any gate or link change, so the release was DEFERRED
+and `current` stayed `7d92042fd110-XWruOm_9nLCSMY8nGPqYU`
+([SITTING-20261124.md](../../docs/v2/evidence/release-17822b29-20261124/SITTING-20261124.md) :192-204). The service runs the release tree, not the
+checkout. `7d92042f` is an ancestor of `17822b29` (57 commits behind).
+
+| Sitting step | Bytes run | Relation to R = `7d92042f` |
+|---|---|---|
+| §5 step 0 `deploy/release.mjs status` | serving checkout (`17822b29`) | file byte-identical to R |
+| Runner, `check-capture`, `check-target` | `D:\tmp\i350-20261223\runner\cand` | R |
+| `prep` … `accept` (every wrapper phase and stage tool) | `/home/arm/ops/gap029-stages/7d92042f/cand` from tarball `176a6df1…` | R; uses only `.env`, `node_modules` (package files must equal R's, `prep` checks) and `.venv` from the checkout; the capture's `deployed_checkout_revision` will read `17822b29` and is informational only (no consumer) |
+| Restore assembly | streamanator `rw/cand` | R |
+| G0 `season-opening-check.ts` | serving checkout | import closure byte-identical to R |
+| Step 9 `revalidate-season.ts` | serving checkout | differs: opt-in `--checkout-env` (not passed); optional `playerPaths` (not sent, body stays `{"season":2027}`); a reply without a worker id from a multi-worker cluster now counts as a failure, which R's route never sends (R's `server-cluster.mjs` sets `AFLDB_WORKER_ID`). Expected unchanged: exit 0, "2/2 worker(s)" |
+| Recovery `reverse-opening.sql` | either copy | byte-identical at both |
+| G0c nightly (settle shell, CLI and library) | serving checkout | byte-identical to R (its post-load revalidation is the `17822b29` client above, as on every nightly since 25 Nov) |
+| Application | release tree `7d92042fd110-…` | R |
+
+No other difference between the revisions is run by the sitting. Conclusion: every step uses its intended revision, and no unreviewed
+difference affects the opening, verification, refresh or recovery. Details:
+[final readiness record](../../docs/v2/evidence/issue350-final-readiness-20261221/README.md) §4.
+
+**Outage dates.** The "7 Dec" and "8 Dec" references are one streamanator outage: 7 Dec 15:38Z–19:48Z = 8 Dec 02:38–06:48 AEDT
+(UTC+11). The four missing hourly runs are 7 Dec 16:17Z–19:17Z = 8 Dec 03:17–06:17 AEDT. Every count since (375/379, 689/693, 691/695) shows
+those four and no other gap (record §5).
