@@ -580,6 +580,27 @@ describe('ISSUE-316 ladder-season-scope', () => {
           expect(() => assertQualifiedNode(v), v).not.toThrow(/Rehearsal resolution refused/);
         }
       });
+      it('AFLDB-ISSUE-414: only the ISSUE-316 rehearsal launch installs the guard; no other workflow depends on it', () => {
+        // The Node 22 restriction is retained (owner, 22 Dec 2026). This pins its blast radius: the guard file is named
+        // only by rehearsal-package.mjs (resolutionLaunch, the package inventory and the listener probe), and
+        // resolutionLaunch is called only by itself (launchRehearsal) and tools/db/rebuild-test.ts rehearsal mode. A new
+        // dependant (for example an I350/GAP-029 runner, which runs on a Node 26 workstation) fails this test, so the
+        // Node 22 restriction is re-examined before it can silently gate that workflow.
+        const files = (d: string, out: string[] = []): string[] => {
+          for (const e of readdirSync(d, { withFileTypes: true })) {
+            if (e.name === 'node_modules' || e.name === '.next') continue;
+            const p = join(d, e.name);
+            if (e.isDirectory()) files(p, out);
+            else if (/\.(ts|tsx|mts|mjs|cjs|js|py|sh)$/.test(e.name) && !e.name.endsWith('.d.mts')) out.push(p);
+          }
+          return out;
+        };
+        const rel = (p: string) => p.slice(process.cwd().length + 1).split('\\').join('/');
+        const all = ['src', 'tools', 'deploy', 'packages'].filter((d) => existsSync(d)).flatMap((d) => files(join(process.cwd(), d)));
+        const naming = (re: RegExp) => all.filter((p) => re.test(readFileSync(p, 'utf8'))).map(rel).sort();
+        expect(naming(/rehearsal-resolution-guard/)).toEqual(['tools/v2/rehearsal-package.mjs']);
+        expect(naming(/\bresolutionLaunch\(/)).toEqual(['tools/db/rebuild-test.ts', 'tools/v2/rehearsal-package.mjs']);
+      });
       it.skipIf(qualified)('[requires a non-22 Node: the qualified major has nothing to refuse] the real interpreter refuses to install the guard before the entry runs', () => {
         const f = realFixture('mjs');
         const result = f.run(`import { writeFileSync } from 'node:fs'; writeFileSync(${JSON.stringify(f.sentinel)}, 'BAD'); console.log('application');`);
