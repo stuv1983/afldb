@@ -63,6 +63,12 @@ export const BROWNLOW_2025_REHEARSAL_FIXTURE_CONTRACT = Object.freeze({
   scopeKey: 'season=2025',
   builtRecords: 212,
   refusedProviderMatchIds: Object.freeze(['CD_M20250142501', 'CD_M20250142502', 'CD_M20250142503', 'CD_M20250142504']),
+  /**
+   * The records digest of the governed stage B0 plan over the 2026-10-20 bytes (recorded 2 Nov 2026 in
+   * docs/v2/evidence/block-b-package-20261102/linux-rehearsal/stage-b0/plan-summary.txt:31). The digest covers the built
+   * records, not the manifest, so an identical re-acquisition reproduces it; a provider change to any 2025 fixture fails.
+   */
+  historicalRecordsDigest: 'd6bbe18465b02915627defde6db6a42849de80fbfedb5822d9fd2c980c9e671f',
 });
 
 /** The env var naming the rehearsal source root (a directory holding data/sources/afl_api/<kind>/<label>). */

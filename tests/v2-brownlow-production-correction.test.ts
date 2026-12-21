@@ -148,7 +148,7 @@ describe('Brownlow fixture-identity prerequisite (stage B0)', () => {
   });
   it.runIf(b0Ready)(`${b0Ready ? '' : B0_BLOCKED}loads the re-pinned 2025 snapshot through the governed loader: 212 records, four finals refusals, stable digest`, async () => {
     const { loadFixturePrerequisite, FIXTURE_PREREQUISITE_PIN } = await import('../tools/v2/brownlow-fixture-prerequisite');
-    const { rehearsalFixturePin } = await import('../tools/dev/brownlow-2025-rehearsal-pin');
+    const { rehearsalFixturePin, BROWNLOW_2025_REHEARSAL_FIXTURE_CONTRACT } = await import('../tools/dev/brownlow-2025-rehearsal-pin');
     const pin = rehearsalFixturePin();
     requireRehearsal(pin.label);
     const a = loadFixturePrerequisite(rehearsalRoot, pin.label, pin);
@@ -156,6 +156,8 @@ describe('Brownlow fixture-identity prerequisite (stage B0)', () => {
     expect(a.records).toHaveLength(212);
     expect(a.observation.refusedProviderMatchIds).toEqual([...FIXTURE_PREREQUISITE_PIN.refusedProviderMatchIds]);
     expect(a.observation.recordsDigest).toBe(b.observation.recordsDigest);
+    // Record-level equality with the 2026-10-20 bytes the production stage B0 plan covered (recorded 2 Nov 2026).
+    expect(a.observation.recordsDigest).toBe(BROWNLOW_2025_REHEARSAL_FIXTURE_CONTRACT.historicalRecordsDigest);
     expect(a.observation.manifestSha256).toBe(pin.manifestSha256);
     expect(a.pin).toBe(pin);
   });

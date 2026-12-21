@@ -56,7 +56,7 @@ import { importAflApiBridge, type LoadedBridgeArtefact } from '../migration/impo
 import { applyFixturePrerequisite, loadFixturePrerequisite } from '../v2/brownlow-fixture-prerequisite';
 
 import {
-  BROWNLOW_2025_REHEARSAL_PINS, rehearsalFixturePin, verifyPinnedSnapshot, WITHHELD_2025_LABELS,
+  BROWNLOW_2025_REHEARSAL_FIXTURE_CONTRACT, BROWNLOW_2025_REHEARSAL_PINS, rehearsalFixturePin, verifyPinnedSnapshot, WITHHELD_2025_LABELS,
 } from './brownlow-2025-rehearsal-pin';
 
 export const DEDICATED_DATABASES = Object.freeze(['afldb_v2_brownlow_policy_final_test', 'afldb_v2_brownlow_tristate_twelve_test']);
@@ -109,6 +109,9 @@ async function main(argv: string[]): Promise<void> {
   verifyPinnedSnapshot(root, pins.matches);
   verifyPinnedSnapshot(root, pins.brownlow);
   const fixtures = loadFixturePrerequisite(root, pins.fixtures.label, rehearsalFixturePin());
+  if (fixtures.observation.recordsDigest !== BROWNLOW_2025_REHEARSAL_FIXTURE_CONTRACT.historicalRecordsDigest) {
+    refuse(`the fixture records digest ${fixtures.observation.recordsDigest} differs from the historical stage B0 digest; the provider data changed`);
+  }
   const registry = parseSourceFamilyRegistry(JSON.parse(readFileSync(join(root, 'data', 'reference', 'source-families.json'), 'utf8')));
   const identities = parseAflApiIdentities(JSON.parse(readFileSync(join(root, 'data', 'reference', 'afl-api-identities.json'), 'utf8')));
   const brownlow = loadBrownlowSnapshot(root, pins.brownlow.label, registry);

@@ -1,0 +1,150 @@
+{
+  "database": "afldb_v2_brownlow_tristate_twelve_test",
+  "root": "/mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222",
+  "pins": {
+    "fixtures": {
+      "kind": "fixtures",
+      "label": "afl-api-2025-2026-12-21-214621",
+      "manifestSha256": "8d80770f019984b287ded94a015ce8b0755bc43ccceb995549021ba6cad43505",
+      "files": 217
+    },
+    "matches": {
+      "kind": "matches",
+      "label": "afl-api-2025-2026-12-21-214622",
+      "manifestSha256": "4a3b38e51e37024261ad53d6bb8f621c87df6d931c21da9ac1d5307c720ed4a9",
+      "files": 649
+    },
+    "brownlow": {
+      "kind": "brownlow",
+      "label": "afl-api-brownlow-2025-2026-12-21-214811",
+      "manifestSha256": "d075dce5ec4216a760ba1c48b32b4070a2810de1b3e512ed4ee7cbfdd3b714ab",
+      "files": 2
+    }
+  },
+  "fixtures": {
+    "observation": {
+      "stage": "fixture-identities-2025",
+      "label": "afl-api-2025-2026-12-21-214621",
+      "season": 2025,
+      "manifestSha256": "8d80770f019984b287ded94a015ce8b0755bc43ccceb995549021ba6cad43505",
+      "builtRecords": 212,
+      "refusedProviderMatchIds": [
+        "CD_M20250142501",
+        "CD_M20250142502",
+        "CD_M20250142503",
+        "CD_M20250142504"
+      ],
+      "recordsDigest": "d6bbe18465b02915627defde6db6a42849de80fbfedb5822d9fd2c980c9e671f"
+    },
+    "result": {
+      "stage": "fixture-identities-2025",
+      "batchId": "28",
+      "observationsSeen": 212,
+      "versionsAppended": 212,
+      "observationsUnchanged": 0
+    }
+  },
+  "identities": {
+    "evidenceCounters": {
+      "matchesEvaluated": 212,
+      "snapshotPlayerMatchRows": 9752,
+      "snapshotDistinctProviderPlayers": 668,
+      "canonicalMatchesResolved": 210,
+      "canonicalMatchesUnresolved": 2,
+      "canonicalPmsRowsRead": 9660,
+      "providersLinked": 667,
+      "providersUnresolved": 1,
+      "providersContradictory": 0,
+      "playerMatchRowsCoveredByLinkedProviders": 9740,
+      "playerMatchRowsUncovered": 12,
+      "duplicateCanonicalJumperKeys": 0,
+      "matchesRefusedDuplicateJumperKey": 0,
+      "nonstandardCanonicalJumpers": 0,
+      "absentCanonicalJumpers": 0,
+      "allZeroSingleMatchWithheld": 0
+    },
+    "linkedRows": 667,
+    "artefactSha256": "e29fb5bad179203d0b2391a26cb5a5b22749a3b2e13b8c71c5d134eb8a0c3559",
+    "report": {
+      "mode": "apply",
+      "artefact": {
+        "path": "(in-memory evidence for afldb_v2_brownlow_tristate_twelve_test)",
+        "sha256": "e29fb5bad179203d0b2391a26cb5a5b22749a3b2e13b8c71c5d134eb8a0c3559",
+        "evidenceClass": "afl_api_stat_vector_season",
+        "linkedRows": 667
+      },
+      "outcome": "COMMITTED",
+      "linked": 667,
+      "alreadyLinked": 0,
+      "alreadyLinkedHuman": 0,
+      "contradictionsWithheld": [],
+      "playerCollisionsWithheld": [],
+      "findingsRecorded": 0,
+      "findingsAlreadyOpen": 0,
+      "hintMismatches": [],
+      "stops": [],
+      "importBatchId": "29"
+    }
+  },
+  "brownlow": {
+    "applied": true,
+    "halt": null,
+    "counters": {
+      "observationsSeen": 207,
+      "payloadsCreated": 207,
+      "payloadsReused": 0,
+      "versionsAppended": 207,
+      "observationsUnchanged": 0,
+      "observationsCorrected": 0,
+      "observationsHistoryOnly": 0,
+      "observationsMarkedAbsent": 0,
+      "observationsReappeared": 0,
+      "absenceSweepSkipped": 0,
+      "projectionRowsWritten": 0,
+      "venueUnmapped": 0,
+      "unresolvedIdentityPlayer": 0,
+      "unresolvedIdentityClub": 0,
+      "unresolvedIdentityMatch": 0,
+      "foreignOwnedCollision": 0,
+      "corroboratedForeignOwned": 0,
+      "sourceDisagreement": 0,
+      "manualAuthorityRefusals": 0,
+      "candidatesCreated": 0,
+      "candidatesRefreshed": 0,
+      "candidatesMootLeftPending": 0,
+      "dataIssuesOpened": 0,
+      "dataIssuesRefreshed": 0,
+      "dataIssuesResolved": 0,
+      "canonicalRowsInserted": 0,
+      "canonicalRowsUpdated": 0,
+      "canonicalApplicationsLogged": 0,
+      "canonicalApplyFailures": 0,
+      "canonicalApplyRefusals": 0,
+      "attendanceEnrichmentsApplied": 0,
+      "recordsDeferred": {},
+      "derivedRecomputeRuns": 0,
+      "derivedRecomputePlayers": 0,
+      "voteSetsSeen": 207,
+      "voteSetsPlanned": 207,
+      "voteSetsWouldAutoApply": 207,
+      "voteSetsRefused": {},
+      "voteSetsApplyFailed": 0,
+      "voteSetsNoOp": 0,
+      "voteSetsRescheduledRound": 2,
+      "staleRecipientsDemoted": 0,
+      "coverageRecomputeRuns": 0,
+      "leaderboardPlayersCompared": 188,
+      "leaderboardMismatches": 0,
+      "leaderboardObservationsSeen": 188,
+      "leaderboardVersionsAppended": 188,
+      "leaderboardObservationsUnchanged": 0,
+      "leaderboardMarkedAbsent": 0
+    }
+  },
+  "staged": {
+    "sets": 207,
+    "positive": 621,
+    "players": 188,
+    "unresolved": 0
+  }
+}

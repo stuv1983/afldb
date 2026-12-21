@@ -1,0 +1,40 @@
+{
+  "contract_version": 1,
+  "source_key": "afl_api",
+  "acquisition_kind": "afl_api_brownlow_snapshot",
+  "label": "afl-api-brownlow-2025-2026-12-21-214811",
+  "season": 2025,
+  "season_provider_id": "CD_S2025014",
+  "acquisition_tool": "acquire-afl-api-brownlow.ts",
+  "acquisition_started_at": "2026-12-21T21:48:11.062Z",
+  "request_parameters": {
+    "season_provider_id": "CD_S2025014"
+  },
+  "acquired_at": "2026-12-21T21:48:11.733Z",
+  "files": [
+    {
+      "file": "01-brownlow-season.raw.json",
+      "sha256": "f860e0a637913891181afc2c93c85a77152f618c7c36416e215e1f6955dd4717",
+      "http_status": 200,
+      "etag": "W/\"cf092aaf9f66237fc8c1643eeb635b80\"",
+      "cache_control": "max-age=3",
+      "retrieved_at": "2026-12-21T21:48:11.661Z",
+      "request": {
+        "method": "GET",
+        "url": "https://api.afl.com.au/cfs/afl/bfawards/season/CD_S2025014"
+      }
+    },
+    {
+      "file": "02-brownlow-leaderboard.raw.json",
+      "sha256": "cce0428d0436500f3b3b0169b6c2aa47cc2638bf09924aa87f3c39b86eaec3a3",
+      "http_status": 200,
+      "etag": "W/\"34bbad4f89d23f878907936b8b9ac228\"",
+      "cache_control": "max-age=3",
+      "retrieved_at": "2026-12-21T21:48:11.720Z",
+      "request": {
+        "method": "GET",
+        "url": "https://api.afl.com.au/cfs/afl/bfawards/leaderboard/season/CD_S2025014"
+      }
+    }
+  ]
+}

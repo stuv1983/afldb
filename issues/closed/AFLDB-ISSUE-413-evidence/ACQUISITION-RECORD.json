@@ -1,0 +1,63 @@
+{
+  "season": 2025,
+  "started_utc": "2026-12-21T21:46:21.784Z",
+  "finished_utc": "2026-12-21T21:48:11.738Z",
+  "node": "v22.23.2",
+  "snapshots": [
+    {
+      "kind": "fixtures",
+      "label": "afl-api-2025-2026-12-21-214621",
+      "season": 2025,
+      "acquisition_kind": "afl_api_fixture_snapshot",
+      "manifest_sha256": "8d80770f019984b287ded94a015ce8b0755bc43ccceb995549021ba6cad43505",
+      "files": 217,
+      "http_statuses": [
+        200,
+        null
+      ],
+      "retrieved_first": "2026-12-21T21:46:21.968Z",
+      "retrieved_last": "2026-12-21T21:46:21.968Z",
+      "request_url_patterns": [
+        "",
+        "https://aflapi.afl.com.au/afl/v2/matches?competitionId=1&compSeasonId=73&pageSize=1000"
+      ]
+    },
+    {
+      "kind": "matches",
+      "label": "afl-api-2025-2026-12-21-214622",
+      "season": 2025,
+      "acquisition_kind": "afl_api_match_snapshot",
+      "manifest_sha256": "4a3b38e51e37024261ad53d6bb8f621c87df6d931c21da9ac1d5307c720ed4a9",
+      "files": 649,
+      "http_statuses": [
+        200,
+        null
+      ],
+      "retrieved_first": "2026-12-21T21:46:22.317Z",
+      "retrieved_last": "2026-12-21T21:48:10.758Z",
+      "request_url_patterns": [
+        "",
+        "https://aflapi.afl.com.au/afl/v2/matches?competitionId=1&compSeasonId=73&pageSize=1000",
+        "https://api.afl.com.au/cfs/afl/matchRoster/full/CD_M{match}",
+        "https://api.afl.com.au/cfs/afl/playerStats/match/CD_M{match}"
+      ]
+    },
+    {
+      "kind": "brownlow",
+      "label": "afl-api-brownlow-2025-2026-12-21-214811",
+      "season": 2025,
+      "acquisition_kind": "afl_api_brownlow_snapshot",
+      "manifest_sha256": "d075dce5ec4216a760ba1c48b32b4070a2810de1b3e512ed4ee7cbfdd3b714ab",
+      "files": 2,
+      "http_statuses": [
+        200
+      ],
+      "retrieved_first": "2026-12-21T21:48:11.661Z",
+      "retrieved_last": "2026-12-21T21:48:11.720Z",
+      "request_url_patterns": [
+        "https://api.afl.com.au/cfs/afl/bfawards/leaderboard/season/CD_S2025014",
+        "https://api.afl.com.au/cfs/afl/bfawards/season/CD_S2025014"
+      ]
+    }
+  ]
+}
