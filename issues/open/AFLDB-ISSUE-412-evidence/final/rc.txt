@@ -1,0 +1,24 @@
+a-bare-novenv-nosrc rc=1
+c-src-venv-src rc=1
+b-bare-venv-nosrc rc=1
+final-nodb rc=1
+final-coleman rc=0 elapsed_s=6
+final-od5 rc=0 elapsed_s=46
+final-lifecycle rc=1 elapsed_s=3
+final-lifecycle rc=1 elapsed_s=15
+final-lifecycle rc=2 elapsed_s=1
+final-receipts rc=0 elapsed_s=4
+final-lock rc=1 elapsed_s=2
+final-lifecycle rc=0 elapsed_s=24
+final-lock rc=0
+tier P rc=0
+final-gridley-tierp rc=1 elapsed_s=354
+final-seeded-pf rc=1 elapsed_s=2989
+final2-nodb rc=0
+final-seeded-sh rc=1 elapsed_s=2722
+final3-changed-pf rc=1 elapsed_s=97
+a2-bare-novenv-nosrc-head rc=1
+a3-bare-novenv-nosrc-final rc=1
+final3-nodb rc=0
+a4-bare-novenv-nosrc-final rc=1
+final4-nodb rc=0

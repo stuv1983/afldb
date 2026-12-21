@@ -46,7 +46,7 @@ It builds on ISSUE-363 (resolved 22 Nov) and does not reopen it or ISSUE-388.
 
 ## 2. Results
 
-Filled in as each step closes; see the sections below.
+Summary in section 10 (before/after, skip ledger, blockers). Sections 3 to 9 hold each step's evidence.
 
 ## 3. Baseline at `faef8899` (S3, Linux)
 
@@ -203,7 +203,7 @@ must be set" (99) or "DATABASE_URL is not set" (2), so none of their tests ran.
 
 The worker saw `settle-afltables` skip 68 tests at one revision and pass them at the other, and one `venue-records`
 test fail and then pass. Both ran on a schema-only database. Every run below used its own fresh copy
-(`logs/iso-rc.txt` on the host).
+([final/iso-rc.txt](AFLDB-ISSUE-412-evidence/final/iso-rc.txt)).
 
 | Run | Result |
 |---|---|
@@ -226,7 +226,7 @@ test fail and then pass. Both ran on a schema-only database. Every run below use
   - The worker's base and head runs differ in exactly this way: in the head run the seven `settle-afl-api*` files came
     before `settle-afltables`.
   - A walk over the other 23 files that ran before it in the worker's head run left 0 clubs after each
-    (`evidence/iso-E-walk.txt` on the host).
+    ([final/iso-E-walk.txt](AFLDB-ISSUE-412-evidence/final/iso-E-walk.txt)).
   - **Fix:** the restoring steps of `afterAll` run inside `try`. A `finally` removes the two clubs, their
     `club_seasons` and their organisations by the suite's own keys, then closes the connection. The snapshot-identity
     assertion is unchanged.
@@ -256,7 +256,7 @@ test fail and then pass. Both ran on a schema-only database. Every run below use
 
 ## 9. Test preflight and scripts (S9)
 
-- **`npm run test:preflight`** (`tsx tools/dev/preflight.ts --mode test [--expect-base seeded|schema]`) prints
+- **`npm run test:preflight`** (`tsx tools/dev/preflight.ts --mode test [--expect-base seeded|schema-only|any]`) prints
   READY/BLOCKED. It checks:
   - the Node major (22 expected; 26 warns);
   - the platform (Linux is authoritative);
@@ -271,3 +271,101 @@ test fail and then pass. Both ran on a schema-only database. Every run below use
   - `test:unit` = `vitest run --exclude "tests/integration/**"`.
   - `test:integration` = `tests/integration/` plus the two DB-backed files outside it (F-008).
   - `npm test` is unchanged.
+
+## 10. Final validation (S10)
+
+The branch head is `d1a4eb7a (code; later commits are records only)`; the run summaries, return codes, fingerprints, residue audits and preflight
+outputs are in [final/](AFLDB-ISSUE-412-evidence/final/) (`final.sha256`); raw logs stayed on the host and were deleted
+with the workspace (section 11). Linux: streamanator, Node v22.23.2, Python 3.12.3 with psycopg 3.3.4. No DSN was ever
+on a command line.
+
+**DB-free (`vitest run --exclude "tests/integration/**"`, 220 files):**
+
+| Run | Passed | Failed | Skipped | Runner errors | Note |
+|---|---|---|---|---|---|
+| Before: worker, Linux, `b5974982` (full run, no DB) | 14,225 | 86 | 52 | 0 | 110 files failed: 101 integration files at load, 9 environment |
+| Before: `faef8899`, cell (a), no `.venv`, no sources | 14,339 | 86 | 41 | 1 file-level | the same failing-id set as the worker |
+| **After: `d1a4eb7a`, `.venv` and the six snapshots staged** | **14,506** | **0** | **21** | **0** | every skip declared (below) |
+| After: `d1a4eb7a`, no `.venv`, no sources | 14,346 | 121 | 32 | 1 file-level | every failure names its prerequisite (below); full run, so 101 integration files also fail at load |
+| Before: worker, Windows, `b5974982` | 14,037 | 92 | 233 | 1 unhandled error | |
+| After: Windows (Node 26, no psycopg, no snapshots), `d1a4eb7a` | 14,157 | 122 | 209 | 0 (1 file-level: `coach-reconciliation`, naming psycopg) | Windows is not authoritative; all failures are the missing interpreter or snapshots, plus the Node 26 one |
+
+**The DB-free skip ledger after the fix (21):**
+- 20 are DB-backed blocks in two files outside `tests/integration/`. Each skip title says so:
+  - `special-records-replay-parity`, 19 tests;
+  - the `fitzroy-core-import` alias reference, 1 test.
+  - Both run in the integration run: see below.
+- 1 is `external-grids-import`'s legacy archive test, which needs `AFLDB_LEGACY_SQLITE`. The archive is outside the
+  repository and is named in the title.
+
+**Without `.venv` and sources, the failures are prerequisites, and each says so:**
+- `Required git-ignored source snapshot is missing: <path>`.
+- `<python> cannot import psycopg; see docs/testing.md section 2`. Every Python-backed suite has one such test, and
+  `coach-reconciliation` names the remedy in its file-level error.
+- `AFLDB_TEST_DATABASE_URL must be set` (99 integration files) or `DATABASE_URL is not set` (2).
+
+**Test preflight on Linux** (`isolated-pg run <db> -- … preflight.ts --mode test`): on the seeded copy with
+`--expect-base seeded`, READY (0 blockers; Node 22, Linux, `.venv` psycopg, six snapshots, migration parity 119/119,
+tier seeded). On a schema-only copy with `--expect-base seeded`, BLOCKED ("schema-only (expected seeded)"). With
+`--expect-base schema-only`, READY. No DSN in any output.
+
+**Integration:**
+
+| Run | Base | Files | Passed | Failed | Skipped | File-level |
+|---|---|---|---|---|---|---|
+| Before: worker, `b5974982`, shared | schema-only | 102 | 2,151 | 473 | 1,099 | 76 files failing (69 in setup) |
+| **After: per-file, `f1b2bd2e`** | seeded and bridged | 104 | **3,772** | **4** | **90** | 3 (below) |
+| After: shared mode, the same files | seeded and bridged | 104 | 3,772 | 4 | 90 | 3 (identical) |
+| After: the three files changed since, per-file, `77ad6951` | seeded and bridged | 3 | 173 | 1 (OD-5, as above) | 0 | 0 |
+| After: suites on their own bases | section 7 | 6 | Coleman 28, OD-5 74, lifecycle 17, receipts 7, lock 1, Gridley 1,212 | Gridley G-c 1 | 0 | 0 |
+
+- **The four failures, all explained, none a regression:**
+  - `gridley-corpus` 3 on the base: G-a and G-b need tier P, and pass there. G-c fails on every base (known,
+    ISSUE-118).
+  - `settle-afl-api` OD-5, 1: the block needs an `afldb_v2_rb_*_test` name, and passes 74/74 on one.
+- **The three file-level refusals, all by design:**
+  - `v2-coleman-publication` refuses a base that already holds Coleman 2001 rows. It passes 28/28 on schema-only (D4).
+  - The two dedicated Brownlow suites are blocked (see below).
+- **The integration skip ledger (90):**
+
+  | Tests | File | Reason |
+  |---|---|---|
+  | 28 | Coleman | refusal on the seeded base; ran on its own base |
+  | 17 | lifecycle | opt-in, destructive; ran on its own base |
+  | 7 | receipts | needs its ISSUE-322 base; ran there |
+  | 1 | match lock | needs its own import DSN; ran |
+  | 11 | `settle-promotion-deadlock` | Phase B, Windows window runner; **blocked** |
+  | 4 | `brownlow-pending-populated` | C2 rehearsal; **blocked** |
+  | 8 + 3 | the two Brownlow suites | **blocked** |
+  | 7 | `release-gates` | `it.skip`, pre-existing: ISSUE-108 is waiting on Stage B3 |
+  | 1 each | the two Gridley oracles | opt-in reports |
+  | 1 | `special-records-lifecycle` | the complement case, which runs only without the restricted importer |
+  | 1 | `data-editor` (5) D-257-9 | a runtime skip with a logged reason: no collision-free continuity rule in the seeded base |
+
+- **Shared versus per-file:** shared mode left content changes in seven tables. Examples:
+  - `import_batches` +56;
+  - one `auth_users` row, the fixture admin of `special-records-replay-parity`, which upserts it and never deletes it;
+  - content-only changes in `club_seasons`, `seasons`, `draft_picks`, `data_issues` and `player_achievements`.
+
+  Per-file mode is the recommended mode (`docs/testing.md`). Recorded, LOW.
+- **Template and base after every run:** the template is `08d7b41a…` and the bridged base is `ccb12288…`, both
+  unchanged.
+
+**Genuine regressions found: none.** Every change from before to after is either an environment prerequisite now
+provided, or one of the test defects fixed in sections 4 to 8.
+
+**Remaining blockers (exact missing inputs):**
+- `tests/integration/v2-brownlow-production-correction.test.ts` (8) and
+  `tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts` (3): the dedicated Brownlow package clone and the
+  2025 twelve-ruling clone. Their template derives from the quarantined ISSUE-331 store, and CLAUDE.md forbids
+  restoring it.
+- `tests/integration/settle-promotion-deadlock.test.ts` Phase B (11): the dedicated Windows `afldb_test` window
+  runner, which is not a disposable database.
+- `tests/integration/brownlow-pending-populated.test.ts` (4): a C2 rehearsal database.
+- `tests/external-grids-import.test.ts` (1): `AFLDB_LEGACY_SQLITE` (`D:/dev/sports_data_lab/data/afl/afl.db`, absent
+  on the workstation).
+
+**Remaining infrastructure defects:**
+- LOW: Node 26 only, `db-test-rebuild` "runner-style CommonJS" (`Cannot find module 'bound'`).
+- LOW: shared-mode content drift (above).
+- LOW: `import_batches` residue.

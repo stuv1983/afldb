@@ -173,9 +173,23 @@ Per-file mode gives each file its own copy, so it removes the cross-file leak cl
 Measured on streamanator (Node 22.23.2, Python 3.12.3 + psycopg 3.3.4, snapshots staged) for AFLDB-ISSUE-412;
 the record is `issues/open/AFLDB-ISSUE-412.md` (moved to `issues/closed/` on resolution).
 
-<!-- RESULTS-TABLE: filled from the ISSUE-412 final validation -->
+| Run | Expected |
+|---|---|
+| `npm run test:unit`, `.venv` and the six snapshots staged | 220 files, 14,506 passed, **0 failed**, 21 skipped: 20 DB-backed blocks in `special-records-replay-parity` and `fitzroy-core-import` (they run in the integration run), and 1 legacy-archive test that needs `AFLDB_LEGACY_SQLITE` |
+| The integration list, per-file, on a copy of the seeded base | 104 files, 3,772 passed, 4 failed, 90 skipped |
+| `v2-coleman-publication` on schema-only | 28/28 |
+| `settle-afl-api` on an `afldb_v2_rb_*_test` copy of the seeded base | 74/74 |
+| `gridley-corpus` on a copy of the tier P overlay | 1,212/1,213 |
 
-Every skipped test has a declared reason; the record lists them.
+The four integration failures on the seeded base are known and explained:
+- three in `gridley-corpus`: G-a and G-b need tier P; G-c fails everywhere (ISSUE-118);
+- one OD-5 case in `settle-afl-api`, which needs an `rb` name.
+
+Three files refuse that base by design:
+- `v2-coleman-publication`;
+- the two dedicated Brownlow suites, which have no buildable base (AFLDB-ISSUE-412).
+
+Any other failure is a finding. Every skip has a declared reason, and the record's section 10 lists them.
 
 ## 7. Windows
 

@@ -1,0 +1,4 @@
+files 220 | tests passed 14506 failed 0 skipped 21 todo 0 | file-level failures 0 (integration 0) | numTotalTests 14527 success true
+failed tests by file: {}
+skipped by file: {"tests/external-grids-import.test.ts":1,"tests/fitzroy-core-import.test.ts":1,"tests/special-records-replay-parity.test.ts":19}
+integration file-level reasons: {}

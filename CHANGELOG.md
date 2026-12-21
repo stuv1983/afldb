@@ -29,7 +29,7 @@ commit.
   - The P10 historical-scenarios test gets a 300 s budget on win32 only.
   - No production code changed.
 - **New commands:**
-  - `npm run test:preflight` (`preflight --mode test [--expect-base seeded|schema]`), which prints READY or BLOCKED.
+  - `npm run test:preflight` (`preflight --mode test [--expect-base seeded|schema-only|any]`), which prints READY or BLOCKED.
   - `npm run test:unit` and `npm run test:integration`.
   - `npm test` is unchanged.
 - **Docs:**

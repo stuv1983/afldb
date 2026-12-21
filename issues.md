@@ -108,6 +108,7 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-409 | DEV lacks the ISSUE-333 O1 2026 coach assignments (environment divergence) | Low | DEV data | Open 21 Dec (proposal only; nothing written) | Owner decides: a DEV-capable variant of the reviewed O1 writer (436 rows), a refresh, or accept the divergence |
 | AFLDB-ISSUE-410 | Player profile career span closes at the calendar-year rollover (AFL); no authoritative active/retired signal | Low | Frontend / player data | Open 21 Dec (investigated; not implemented) | Owner confirms the rule (data-derived reference season + 2027 list membership, neutral when unknown); then implement in one shared helper with the rollover regression cases |
 | AFLDB-ISSUE-411 | Public AFL fixture experience from stored fixture data (enhancement) | Low | Frontend / fixtures (enhancement) | Open 21 Dec (scope and acceptance proposed; not implemented) | Owner approves scope and decides the open questions (timezone source, refresh cadence, placement); then a design-complete implementation (all four designs) |
+| AFLDB-ISSUE-412 | Test infrastructure and regression reliability | Medium | Testing / tooling | Open 21 Dec; fix merged (Python convergence, prerequisites fail instead of skip, cross-file leak and ordered scenarios fixed, test preflight, seeded-base recipe; DB-free Linux 14,506/0/21, integration per-file 3,772/4/90, all explained); 4 suites blocked on prerequisites that cannot be created here | Owner decides the blocked prerequisites (dedicated Brownlow clones, Windows window runner, C2 rehearsal DB, legacy SQLite); then run them per `docs/testing.md` and resolve |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
 
@@ -57488,3 +57489,34 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
 - **Acceptance criteria (proposed):** every stored 2027 fixture appears exactly once in its round; counts per round equal the table; unconfirmed, label, TBC-venue, cancelled and void rows render as specified; no fabricated time, venue or opponent; a fixture whose match exists links to it and never shows both as upcoming; club panel lists only that club's future scheduled fixtures in date order; route coverage and parity tests pass for all four designs; keyboard and screen-reader table semantics; NULL never rendered as 0 or "12:00 am"; an admin amendment or settle refresh is visible after revalidation.
 - **Open owner questions:** timezone source (persist the provider `venue.timezone`, which needs a migration, or derive from `venues.state`); fixture refresh cadence (none today); placement in navigation; whether to show the snapshot date ("Fixture as published …").
 - **Next:** owner approves the scope and answers the questions; not to be implemented in the ISSUE-350 preparation.
+
+## AFLDB-ISSUE-412 — Test infrastructure and regression reliability: environment failures indistinguishable from defects
+
+**Open · Medium · Testing / tooling · opened 21 December 2026 (owner request after the ISSUE-388 P6 final validation worker `ab7f5459`). The fix is merged; the issue stays open for the suites whose prerequisites cannot be created here. [Runbook and record](issues/open/AFLDB-ISSUE-412.md).**
+
+- **Problem:** the P6 worker's full runs could not separate defects from environment. On Linux at `b5974982`, the DB-free files gave 86 failures and 41 skips, and 101 integration files failed at load. Its two schema-only DB runs differed by 68 `settle-afltables` tests and 1 `venue-records` test. On Windows, one failure was reported as an "unhandled error". Owner request: [verbatim](issues/open/AFLDB-ISSUE-412-evidence/plan/OWNER-REQUEST.md). Plan rev 1 was reviewed PASS-WITH-MED; rev 2 applies every MED.
+- **Not application regressions:** the worker's failing-id set and the `faef8899` baseline cell (no `.venv`, no sources) are identical (188 ids each). Every failure was environment, or one of the test defects below.
+- **Root causes and fixes** (tests, tooling and docs only; no production code changed):
+  - **Python:** there were five resolution idioms. Every Python-backed test now uses `resolveTestPython` (`AFLDB_PYTHON`, then `PYTHON`, then `.venv`, then the system interpreter). `AFLDB_TEST_PYTHON` is retired. The hashed `python-runtime.requirements.txt` builds the in-tree `.venv`. A missing interpreter or psycopg fails, naming the remedy.
+  - **Source snapshots:** skips, early returns and one vacuous pass became explicit failures (`tests/source-snapshots.ts`). Six required snapshots are inventoried in `tools/dev/test-preflight-core.ts`. The rem3 copy of the DraftGuru person sample was incomplete; the complete 247-file copy was found and verified (247/247 pins).
+  - **Cross-file leak:** `settle-afl-api` committed two fixture clubs before its precondition check. Its `afterAll` threw before deleting them, so on a schema-only base the clubs leaked into later files. That is the worker's 68-test difference, reproduced and fixed with an unconditional `finally`.
+  - **Ordered scenarios:** two `settle-afltables` blocks failed under the full shuffle (28). Each now declares `{ shuffle: false }`.
+  - **Vacuous test:** `venue-records` returned early when no pair was found. It now asserts, and names the seeded base.
+  - **Masked failure:** `db-test-rebuild` passed raw child stderr as the assertion message. Vitest parsed it as a stack, and `convert-source-map` threw on a tsx bundle. The output is now quoted. The underlying failure is Node 26 only (`Cannot find module 'bound'`) and passes on Node 22: LOW, recorded.
+  - **Windows:** `prune-not-found` (4) and the `b1a-successor-lib` R1 block (3) are declared `[requires Linux: …]`. P10 (112 s under Git Bash) gets 300 s on win32 only.
+- **Added:**
+  - `npm run test:preflight` (READY/BLOCKED: Node, platform, Python and psycopg, snapshots, a `*_test` DSN, seed tier read-only), with 10 unit tests;
+  - `test:unit` and `test:integration`;
+  - `docs/testing.md`, including the recipe for the seeded base.
+- **Seeded base:** tier S rebuild at `faef8899` passed (91 checks, 574 s), then the DraftGuru bridge was imported into a copy, then `ANALYZE`. The template fingerprint `08d7b41a…` was unchanged after every run.
+- **Validation:** see the record's section 10 (before/after table and skip ledger). In summary:
+  - DB-free Linux: 14,506 passed, 0 failed, 21 skipped, all declared (before: 86 failed, 41 skipped at `faef8899` with no `.venv` or sources). Without `.venv` and sources, every failure now names its prerequisite. On Windows there are 0 unhandled errors (before: 1).
+  - Integration, seeded, per-file: 3,772 passed, 4 failed, 90 skipped (104 files). All four failures are explained: G-a, G-b and G-c on the base (G-a and G-b pass on tier P), and OD-5 off an `rb` name (74/74 on its rb copy).
+  - Shared mode gave the same counts.
+  - Every dedicated-base suite passed on its own base, except the blocked ones.
+- **Blocked (exact prerequisites missing; why this stays open):**
+  - `v2-brownlow-production-correction` (8) and `v2-brownlow-eligibility-2025-rehearsal` (3): their dedicated Brownlow clones derive from the quarantined ISSUE-331 store.
+  - `settle-promotion-deadlock` Phase B (11): needs the dedicated Windows `afldb_test` window runner.
+  - `brownlow-pending-populated` (4): needs a C2 rehearsal database.
+  - `external-grids-import` archive test (1): needs `AFLDB_LEGACY_SQLITE`, the legacy sports_data_lab SQLite file outside the repository.
+- **Next:** the owner decides how, or whether, to provide the four blocked prerequisites. Then run those suites per `docs/testing.md` and resolve.
