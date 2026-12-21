@@ -444,3 +444,83 @@ The returns are kept verbatim in [returns/](AFLDB-ISSUE-412-evidence/returns/).
     logs, returns, Windows run logs).
   - The worktree `D:\dev\afldb-issue-412` stays until PR #90 is merged and the owner disposes of it.
 - No background process, agent or database is left running.
+
+## 13. Round 2 (22 Dec 2026): the PR #90 residuals, without historical environments
+
+Owner request: [verbatim](AFLDB-ISSUE-412-evidence/plan/OWNER-REQUEST-r2.md). Plan
+[PLAN-r2.md](AFLDB-ISSUE-412-evidence/plan/PLAN-r2.md); launch review PASS-WITH-MED (13 MED applied as rev 2, rulings
+R2-001..R2-013, [return](AFLDB-ISSUE-412-evidence/plan/02-reviewer-plan-review-r2.md)). Branch `claude/issue-412-r2` from
+`origin/main` `7eb4be3d`; worktree `D:\dev\afldb-issue-412b`. Linux: a fresh streamanator workspace
+(`/mnt/ssd/afldb-i412r2-20261221T1751Z`, own cluster on port 55741, Node 22.23.2, Python 3.12.3 + psycopg in a `.venv`);
+tier S rebuild `afldb_v2_rb_i412r2_test` rc 0 in 504 s, "AFLDB-FINAL-VALIDATION PASSED: 91 checks"; bridged and
+analysed base `afldb_v2_i412r2base_test`; tier P overlay `afldb_v2_rb_i412r2p_overlay_test` (fingerprint `053847e5…2b58`).
+No production, DEV application, `afldb_dev` or shared `afldb_test` contact; no ISSUE-331 material or ISSUE-350 workspace
+touched; the withheld 014218 snapshot was absent from every checkout (checked before each run).
+
+### 13.1 Outcomes by owner section
+
+| § | Outcome | Evidence |
+|---|---|---|
+| 1 Brownlow | Template dependency removed. The 2025 AFL API snapshot is withheld (ISSUE-331 lineage), so it is no longer required: preflight reports it absent-as-expected. 6 of the 13 Brownlow cases run on clones of the clean seeded base (production-correction 5/5 runnable, eligibility 1/1; `tools/dev/prepare-brownlow-clean-clone.ts` resets the derived `match_id` on that clone); 7 are declared `[blocked: … AFLDB-ISSUE-413]` (5 integration, B1/B2 DB-free). No synthetic data stands in for a historical parity case. | [BROWNLOW-S9-DISPOSITION.md](AFLDB-ISSUE-412-evidence/final-r2/BROWNLOW-S9-DISPOSITION.md); new AFLDB-ISSUE-413 |
+| 2 Gridley | G-a/G-b: tier P documented and detected (`--expect-base tier-p`, READY/BLOCKED; INFO line under `seeded`). G-c: obsolete test assumption; N7 asserts equality with the accepted ISSUE-373 residual (supersedes decision 7's "N7 unchanged", dated addenda on 118 and 373). Per-file on a tier P copy: 0 failures. OD-5: declared prerequisite plus a dedicated `rb`-named copy step; allowlist, `_test` and per-file prefix policy unchanged. | [GRIDLEY-GC-S7.md](AFLDB-ISSUE-412-evidence/final-r2/GRIDLEY-GC-S7.md); `docs/testing.md` §4 |
+| 3 Phase B | 11/11 on a private Linux PG16 cluster (`tools/dev/run-issue265-phase-b.sh`, 338 s); runner proves its own cluster on three sessions before arming; cluster stopped, port free, workspace removed. Deviation (accepted, review F2-007): it loads the committed `sources` reference group the preflight needs. | [phase-b/](AFLDB-ISSUE-412-evidence/final-r2/phase-b/) |
+| 4 Legacy archive | A legacy-schema archive is rebuilt from the tracked Gridley corpus and reproduces the 1,123 boards, 6,738/788 and the date range (4 tests). The real archive is opt-in only, with no default path into another project (F2-001). Real archive data is not needed. | `tests/external-grids-import.test.ts` |
+| 5 Node / Windows | Node 22 is the only supported runtime. Node 26's CJS translator bypasses the guard's resolve hooks (a `.node` addon path was fail-open, S2-F1 HIGH); the guard now refuses non-22 majors (fix plan Candidate A; D1-N); requalification is AFLDB-ISSUE-414. The 122 Windows failures: 101 psycopg, 20 snapshots, 1 Node 26, 1 tzdata (0 Linux-only, 0 genuine). Final Windows run with prerequisites: 0 failed. | [plan/03](AFLDB-ISSUE-412-evidence/plan/03-reviewer-fixplan-node26-guard.md); [WINDOWS-122-BREAKDOWN.md](AFLDB-ISSUE-412-evidence/final-r2/WINDOWS-122-BREAKDOWN.md) |
+| 6 Skips | Every skip reconciled: why, prerequisite, where it runs, legitimate or eliminable. | `docs/testing.md` §9 |
+| 8 Validation | Below. | `final-r2/` |
+
+### 13.2 Totals (Linux, Node 22.23.2; PR #90 for comparison)
+
+| Run | Head | Files | Passed | Failed | Skipped | Blocked (in skipped) | Unexecuted |
+|---|---|---|---|---|---|---|---|
+| PR #90 DB-free | `d1a4eb7a` | 220 | 14,506 | 0 | 21 | 0 | 0 |
+| **DB-free** | `65037a99` | 220 | **14,528** | **0** | **24** | 2 | 0 |
+| PR #90 integration, per-file, seeded | `f1b2bd2e` | 104 | 3,772 | 4 | 90 | 11 | 0 |
+| Integration, per-file, seeded (run 1) | `6f6ec98c` | 104 | 3,783 | 3 | 91 | 11 | 0 |
+| **Integration, per-file, seeded, shuffled (run 2)** | `5a4405bb` | 104 | INTEG2 | | | 5 | 0 |
+| **Integration, per-file, tier P copy** | `5a4405bb` | 104 | **3,810** | **0** | **91** | 5 | 0 |
+| OD-5 step (`rb` copy) / same file on a non-`rb` copy | `65037a99` | 1 | 74 / 73 | 0 | 0 / 1 | 0 | 0 |
+| Coleman (schema-only copy) | `65037a99` | 1 | 28 | 0 | 0 | 0 | 0 |
+| Brownlow pending, populated | `65037a99` | 1 | 4 | 0 | 0 | 0 | 0 |
+| Brownlow dedicated clones | `6213f6f9` + S9b | 2 | 6 | 0 | 5 | 5 | 0 |
+| Phase B (private cluster) | `76c452c4` + S8b | 1 | 11 | 0 | 0 | 0 | 0 |
+| Gridley on a tier P copy (dedicated) | `f3ed9f2b` + S7 | 1 | 1,221 | 0 | 0 | 0 | 0 |
+| Windows DB-free (Node 26, venv, snapshots) | `1c7bc2c2` | 220 | 14,325 | 0 | 227 | 2 | 0 |
+
+- **Unexecuted** = tests in files that did not load: none. `v2-coleman-publication` refuses the seeded base in its
+  `beforeAll` (by design, D4); its 28 tests are counted skipped there and pass on schema-only.
+- **Differences from PR #90, all explained.** DB-free: +25 tests added in round 2 (external-grids 4, gridley-compat 8,
+  workflow-preflight 9, db-test-rebuild 4); skips +3 (B1/B2 now blocked, one non-22 inverse test). Integration: +11 tests
+  added by PR #90's own commits after `f1b2bd2e` (`git diff f1b2bd2e 7eb4be3d`: 11 `it(` lines, 0 removed); +24 at the
+  final head because `gridley-corpus` and the two Gridley oracles import `tests/gridley-compat.test.ts` (8 pure tests
+  each); OD-5 moved from a failure to a declared dedicated-step skip; the Brownlow suites moved from file-level refusals
+  to declared skips.
+- **Failures:** the only integration failures at the final head are G-a, G-b and N7 on a base without tier P, which is by
+  design (they need the overlay; on a tier P copy all pass). DB-free and Windows: 0.
+- **Isolation and reproducibility:** run 1 and run 2 (shuffled, seed 412022) on independent copies give INTEG2CMP; per-file
+  databases of fully skipped files are reaped at run end by the ledger (designed); 0 `afldb_v2_pf_*` remained after the
+  last run. The base and overlay were only ever templates. The tier S rebuild passed the same 91 checks as PR #90.
+- **Preflight matrix** ([preflight/](AFLDB-ISSUE-412-evidence/final-r2/preflight/)): READY on the complete environment
+  (DB-free, seeded, tier-p) with the 014218 snapshot absent; BLOCKED for a seeded base expecting tier P, a schema-only base
+  expecting seeded, a checkout with no venv and no snapshots (each missing snapshot named), and a Python without psycopg;
+  schema-only expecting schema-only READY. No DSN in any output.
+
+### 13.3 Reviews and findings
+
+- Final independent review: PASS-WITH-MED, no CRIT/HIGH ([04-reviewer-final-review-r2.md](AFLDB-ISSUE-412-evidence/plan/04-reviewer-final-review-r2.md)).
+  F2-001 (legacy default path) fixed; F2-002 (stale docs safety text) fixed; F2-003: the ISSUE-350 runner routes run from
+  checkouts extracted from tarball `176a6df1…` at the pinned revision R (`issues/open/AFLDB-ISSUE-350.md` lines 171-172
+  and 476), not from `main`, and the guard is installed only through `resolutionLaunch` (rebuild/rehearsal packaging,
+  review F2-003), so merging the Node-major refusal cannot reach them (the workstation route runs Node 26 from that frozen checkout, and its stage tool does not install the guard).
+  LOW F2-004..F2-006 recorded (reconcile dedicated steps on counts, not rc; HUP handling; tier P exact-64 signature,
+  fail-closed). INFO F2-007..F2-010 noted.
+- Found by the final Windows run and fixed: `tests/v2-season-seal.test.ts`'s writer inventory flagged the new clone-prep
+  tool (it writes `brownlow_round_votes`); classified `offline`.
+- Workers: S2-F4 (a worker ran `git checkout` on one file to revert its own instrumentation; disclosed, tree verified);
+  F-S9b-1 LOW (vacuous NULL fingerprint) fixed.
+
+### 13.4 Closure
+
+AFLDB-ISSUE-412 **RESOLVED 22 Dec 2026**: every PR #90 residual is closed or re-homed. The Brownlow cases that need the
+withheld 2025 data are AFLDB-ISSUE-413 (owner decision); guard requalification before any move off Node 22 is
+AFLDB-ISSUE-414. ISSUE-118 and ISSUE-373 stay resolved (dated addenda).

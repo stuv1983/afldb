@@ -242,7 +242,7 @@ IR run afldb_v2_brownlow_tristate_twelve_test -- node node_modules/vitest/vitest
 that clone only (the pre-correction state the backfill cases exercise; the classifier reproduces the current mapping for
 every row), never creating a row. Use a fresh pair of clones per run (receipts are append-only; the policy clone refuses a second run) and drop them afterwards with `IR drop-db <name> --acknowledge-destroy <name>`. The policy suite takes about 19 minutes on streamanator. Expected on the clean base: production-correction 5 passed, 3 blocked; eligibility 1 passed, 2 blocked. Cases that need the
 owner-withheld 2025 AFL API data are declared `[blocked: …]` (per-case table:
-`issues/open/AFLDB-ISSUE-412-evidence/final-r2/BROWNLOW-S9-DISPOSITION.md`; owner options in AFLDB-ISSUE-413).
+`issues/closed/AFLDB-ISSUE-412-evidence/final-r2/BROWNLOW-S9-DISPOSITION.md`; owner options in AFLDB-ISSUE-413).
 
 ### Database safety checks
 
@@ -283,27 +283,30 @@ Per-file mode gives each file its own copy, so it removes the cross-file leak cl
 
 ## 6. Expected results
 
-Measured on streamanator (Node 22.23.2, Python 3.12.3 + psycopg 3.3.4, snapshots staged) for AFLDB-ISSUE-412;
-the record is `issues/open/AFLDB-ISSUE-412.md` (moved to `issues/closed/` on resolution).
+Measured on streamanator (Node 22.23.2, Python 3.12.3 + psycopg, snapshots staged, the 2025 AFL API snapshot absent) for
+AFLDB-ISSUE-412 round 2, 22 Dec 2026; the record is `issues/closed/AFLDB-ISSUE-412.md` section 13.
 
 | Run | Expected |
 |---|---|
-| `npm run test:unit`, `.venv` and the six snapshots staged | 220 files, 14,506 passed, **0 failed**, 21 skipped: 20 DB-backed blocks in `special-records-replay-parity` and `fitzroy-core-import` (they run in the integration run), and 1 legacy-archive test that needs `AFLDB_LEGACY_SQLITE` |
-| The integration list, per-file, on a copy of the seeded base | 104 files, 3,772 passed, 4 failed, 90 skipped |
-| `v2-coleman-publication` on schema-only | 28/28 |
-| `settle-afl-api` on an `afldb_v2_rb_*_test` copy of the seeded base | 74/74 |
-| `gridley-corpus` on a copy of the tier P overlay | 1,212/1,213 |
+| `npm run test:unit`, `.venv` and the six snapshots staged | 220 files, 14,528 passed, **0 failed**, 24 skipped (section 9) |
+| The integration list, per-file, on a copy of the seeded base | 104 files, 3,807 passed, 3 failed (G-a, G-b, N7: tier P absent), 91 skipped |
+| The integration list, per-file, on a copy of the tier P overlay | 104 files, 3,810 passed, **0 failed**, 91 skipped |
+| OD-5 step: `settle-afl-api` on an `afldb_v2_rb_*_test` copy | 74/74 (on a non-`rb` copy: 73 passed, 1 skipped) |
+| `v2-coleman-publication` on a schema-only copy | 28/28 |
+| `brownlow-pending-populated` with `AFLDB_POPULATED_REHEARSAL_STATE=1` | 4/4 |
+| `gridley-corpus` on a copy of the tier P overlay | 1,221/1,221 (1,213 + the 8 `gridley-compat` tests it imports) |
+| Brownlow dedicated clones | production-correction 5 passed, 3 blocked; eligibility 1 passed, 2 blocked |
+| ISSUE-265 Phase B runner | 11/11 |
 
-The four integration failures on the seeded base are known and explained:
-- three in `gridley-corpus`: G-a and G-b need tier P; G-c fails everywhere (ISSUE-118);
-- one OD-5 case in `settle-afl-api`, which needs an `rb` name.
+`gridley-corpus` and the two Gridley oracles import `tests/gridley-compat.test.ts`, so its 8 pure N7-equality tests run
+in each of them too. The three `gridley-corpus` failures on a seeded base without tier P are by design; any other failure
+is a finding. Reconcile a dedicated step on its counts, never on its exit code alone: a run on the wrong database name
+skips its cases and exits 0.
 
-Three files refuse that base by design:
-- `v2-coleman-publication`;
-- the two dedicated Brownlow suites, which are whole-suite declared skips on any name but their own and run in the
-  "Brownlow dedicated clones" step from clones of the seeded base (never from the retained 2025 template).
-
-Any other failure is a finding. With every prerequisite present, every skip has a declared reason (record section 10).
+On the seeded base `v2-coleman-publication` refuses in its `beforeAll` (by design; it runs on schema-only), and the two
+dedicated Brownlow suites are whole-suite declared skips on any name but their own (they run in the "Brownlow dedicated
+clones" step from clones of the seeded base, never from the retained 2025 template). With every prerequisite present,
+every skip has a declared reason (section 9).
 Without psycopg, each Python-backed file fails one named prerequisite test while its gated blocks skip; run
 `npm run test:preflight` first.
 
@@ -316,6 +319,12 @@ Not authoritative. Known differences, all declared in the tests:
   by title.
 - The `b1a-successor-lib` P10 historical-scenarios test gets a 300 s budget on Windows only (Git Bash spawns slowly).
 - Python-backed suites need `AFLDB_PYTHON` pointing at your own interpreter with psycopg (section 2).
+- On Node 26 the 16 guard-spawning `db-test-rebuild` cases are `[requires Node 22: …]` and the inverse refusal test runs
+  (section 1).
+- Measured 22 Dec 2026 (Node 26.13.1, an isolated venv with psycopg and tzdata, the snapshots copied by name): 220 files,
+  14,325 passed, 0 failed, 227 skipped. The 122 failures of PR #90's Windows run were 101 missing psycopg, 20 missing
+  snapshots, 1 Node 26 and 1 missing tzdata; none was a Linux-only test or a defect
+  (`issues/closed/AFLDB-ISSUE-412-evidence/final-r2/WINDOWS-122-BREAKDOWN.md`).
 
 ## 8. Cleanup
 
@@ -327,3 +336,39 @@ rm -rf "${W:?}" "${W:?}-pg"               # by literal path, after the evidence 
 
 Never use a glob near another issue's workspace, never `pkill -f`, and never `pgrep -af` or `ps aux` while a cluster
 runs (the arguments can carry credentials).
+
+## 9. Skip reconciliation
+
+A skip is never a pass. Every skip on Linux Node 22 with every prerequisite present is listed here with where it runs
+instead. Blocked = needs an owner input that is not available; it is counted as blocked, never as passed.
+
+**DB-free (`npm run test:unit`), 24 skips:**
+
+| Tests | File | Why | Runs elsewhere? |
+|---|---|---|---|
+| 19 | `special-records-replay-parity` | DB-backed blocks | yes: the integration list includes the file |
+| 1 | `fitzroy-core-import` alias reference | DB-backed block | yes: the integration list includes the file |
+| 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
+| 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
+| 2 | `v2-brownlow-production-correction` B1, B2 | **blocked**: owner-withheld 2025 AFL API snapshot | no (AFLDB-ISSUE-413) |
+
+**Integration, per-file on a copy of the seeded base, 91 skips:**
+
+| Tests | File | Why | Runs elsewhere? |
+|---|---|---|---|
+| 28 | `v2-coleman-publication` | refuses a base that holds Coleman 2001 rows (by design) | yes: schema-only base, 28/28 |
+| 17 | `isolated-populated-lifecycle` | opt-in, destructive | yes: its own base |
+| 7 | `db-promotion-receipts` | needs its ISSUE-322 base | yes: there |
+| 1 | `import-role-match-lock` | needs its own import DSN | yes: its own run |
+| 4 | `brownlow-pending-populated` | opt-in `AFLDB_POPULATED_REHEARSAL_STATE` | yes: dedicated step, 4/4 |
+| 1 | `settle-afl-api` OD-5 | needs an `afldb_v2_rb_*_test` name (allowlist) | yes: dedicated OD-5 step, 74/74 |
+| 11 | `settle-promotion-deadlock` Phase B | needs a private cluster named `afldb_test` | yes: `run-issue265-phase-b.sh`, 11/11 |
+| 8 + 3 | the two Brownlow suites | dedicated clone names only | 6 run in the Brownlow step; 5 are **blocked** (AFLDB-ISSUE-413) |
+| 7 | `release-gates` | `it.skip`, pre-existing: ISSUE-108 waits on Stage B3 | no; legitimate, tracked there |
+| 1 + 1 | `gridley-aa-oracle`, `gridley-height-oracle` | opt-in coverage reports, no assertions on the corpus | on demand |
+| 1 | `special-records-lifecycle` | the complement case, valid only without the restricted importer | no; legitimate by construction |
+| 1 | `data-editor` (5) D-257-9 | runtime skip with a logged reason: no collision-free continuity rule in the seeded base | no; needs such a fixture (LOW) |
+
+So with every dedicated step run, the only tests that never execute on Linux are the 7 blocked Brownlow cases
+(AFLDB-ISSUE-413), the 7 `release-gates` cases (ISSUE-108), the complement case, the D-257-9 runtime skip, the two
+opt-in oracles and the real-archive variant. On Windows, more are declared (section 7).

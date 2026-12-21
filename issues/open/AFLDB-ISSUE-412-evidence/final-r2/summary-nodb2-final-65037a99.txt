@@ -1,0 +1,7 @@
+rc=0 secs=780
+files 220 | passed 14528 failed 0 skipped 24 | total 14552 | file-level 0 | success true
+SKIP 1 tests/db-test-rebuild.test.ts :: [requires a non-22 Node: the qualified major has nothing to refuse] the real interpreter refuses to install th
+SKIP 1 tests/external-grids-import.test.ts :: [requires AFLDB_LEGACY_SQLITE: the legacy sports_data_lab archive, outside this repository] validates all 1,12
+SKIP 1 tests/fitzroy-core-import.test.ts :: loads through external identity into player_name_aliases: normalised, idempotent, preserving, fail-closed (rol
+SKIP 19 tests/special-records-replay-parity.test.ts :: proves its target before mutating it | drives both adapters from one corpus, over both tables | lifecycle on a present row applies the decision — identically in both adapters
+SKIP 2 tests/v2-brownlow-production-correction.test.ts :: [blocked: owner-withheld 2025 AFL API snapshot; set AFLDB_B0_RETAINED_ROOT to an authorised root] loads the re | [blocked: owner-withheld 2025 AFL API snapshot; set AFLDB_B0_RETAINED_ROOT to an authorised root] refuses a si

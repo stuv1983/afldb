@@ -15,6 +15,17 @@ commit.
 
 ## [Unreleased]
 
+### Test infrastructure round 2: no historical-environment dependencies, dedicated steps, Gridley N7 equality, Node 22 guard (ISSUE-412, 413, 414) (22 December 2026; tests, tooling and docs only; no application behaviour change)
+
+- **Withheld inputs:** the 2025 AFL API Brownlow snapshot (`afl-api-*-2026-10-20-014218`, an ISSUE-331 derivative the owner withheld) is no longer a required snapshot. Its two DB-free tests (B1, B2) and five Brownlow rehearsal cases are declared `[blocked: … AFLDB-ISSUE-413]` and run only when an owner-authorised root is named. `npm run test:preflight` reports the snapshot's absence as expected and warns if it is present.
+- **Brownlow rehearsals from the clean seeded base:** the two dedicated suites no longer need the retained 2025 template. Six cases run on clones of the seeded base (new `tools/dev/prepare-brownlow-clean-clone.ts` resets the derived `brownlow_round_votes.match_id` on that clone only); archive ids resolve by durable identity; the "raw votes unchanged" fingerprint can no longer pass vacuously on an empty staging table. Off their dedicated names both suites are whole-suite declared skips.
+- **Gridley:** `gridley-corpus` N7 now asserts the strict finding set equals the accepted ISSUE-373 residual (118 findings over 113 cells, keyed with the Gridley player, CSV hash-pinned) instead of failing on every base (supersedes ISSUE-373 decision 7's "N7 unchanged"). `npm run test:preflight -- --expect-base tier-p` detects the tier P overlay G-a and G-b need.
+- **OD-5:** the `settle-afl-api` OD-5 case is a declared prerequisite in the per-file pass and runs in a dedicated step on an `afldb_v2_rb_*_test` copy (new `tools/dev/run-dedicated-suite.sh`); the rebuild-target allowlist and `_test` checks are unchanged.
+- **ISSUE-265 Phase B:** new `tools/dev/run-issue265-phase-b.sh` runs `settle-promotion-deadlock` Phase B on its own private Linux PostgreSQL 16 cluster (11/11); the Windows window runner is retired.
+- **Legacy archive:** `external-grids-import` rebuilds a legacy-schema archive from the tracked Gridley corpus and reproduces the 1,123-board, 6,738/788 contract; the real sports_data_lab archive is opt-in only (`AFLDB_LEGACY_SQLITE`, no default path).
+- **Node:** the rehearsal resolution guard refuses any Node major but 22 (Node 26's CJS translator bypasses its resolve hooks); Node 22 is the only supported runtime and requalification is AFLDB-ISSUE-414.
+- **Docs:** `docs/testing.md` adds tier P, dedicated steps, Phase B, Brownlow clones, withheld inputs, the Windows notes and a skip reconciliation. Record: `issues/closed/AFLDB-ISSUE-412.md`.
+
 ### Test infrastructure: one Python resolution, absent prerequisites fail instead of skip, a test preflight, and a seeded-base recipe (ISSUE-412) (21 December 2026; tests, tooling and docs only; no application behaviour changed; nothing deployed)
 
 - **Python:** every Python-backed test resolves its interpreter through `tests/python-interpreter.ts`. The order is `AFLDB_PYTHON`, then `PYTHON`, then the in-tree `.venv`, then the system interpreter. `AFLDB_TEST_PYTHON` is retired. The `.venv` is built from the existing hashed `tools/rebuild/python-runtime.requirements.txt` (`docs/testing.md` section 2). A missing interpreter or psycopg now fails with a message naming the remedy, instead of skipping. Each Python-backed file, ten integration files included, has one named prerequisite test.
@@ -35,7 +46,7 @@ commit.
 - **Docs:**
   - New: `docs/testing.md`. It covers runtimes, Python, snapshots, building the seeded base, safety checks, commands and expected results.
   - `docs/v2/isolated-rebuild.md` sections 3 and 5 are marked historical.
-  - Record: `issues/open/AFLDB-ISSUE-412.md`.
+  - Record: `issues/closed/AFLDB-ISSUE-412.md`.
 
 ### 2027 season opened on production (ISSUE-350, 332) (21 December 2026; production data change)
 
