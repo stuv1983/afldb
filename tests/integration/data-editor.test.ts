@@ -415,6 +415,15 @@ afterAll(async () => {
   }
 }, 120_000);
 
+
+// AFLDB-ISSUE-412: the Python-backed blocks below are gated on psycopg. Name the prerequisite in one failing test, so
+// its absence reads as environment and never as a silent skip.
+const dataEditorPython = resolveTestPython(process.cwd());
+it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+  const probe = spawnSync(dataEditorPython, ['-c', 'import psycopg'], { encoding: 'utf8' });
+  expect(probe.status, `${dataEditorPython} cannot import psycopg; see docs/testing.md section 2. ${probe.stderr ?? probe.error ?? ''}`).toBe(0);
+});
+
 describe('Data Editor - Match Sheet Delta Tests', () => {
   // F-S10-01 / F-S10-02: a synthetic fixture, and the schema state is DETERMINED before the
   // save (playerMatchStatsAuthorityStorable), never inferred from a failed save.

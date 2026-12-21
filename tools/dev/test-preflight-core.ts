@@ -194,15 +194,14 @@ SELECT (SELECT count(*) FROM clubs)::int AS clubs,
 
 /**
  * Seeded means every reference class the integration suites read is populated (the tier S rebuild,
- * docs/testing.md). All empty is a migrated schema-only base. Anything else is partial: a leaked
- * fixture or an interrupted seed, which is neither base.
+ * docs/testing.md). Every count zero is a migrated schema-only base (migrations seed none of these rows:
+ * measured on the AFLDB-ISSUE-412 schema-only base). Anything else is partial: a leaked fixture (for example
+ * the two ISSUE-228 clubs that settle-afl-api once left behind) or an interrupted seed, which is neither base.
  */
 export function classifySeedTier(counts: SeedCounts): TestBaseTier {
   const values = Object.values(counts);
   if (values.every((n) => n > 0)) return 'seeded';
-  // A migrated schema-only database may carry migration-seeded reference rows (sources, organisations,
-  // clubs) but has no seasons, players or matches.
-  if (counts.seasons === 0 && counts.players === 0 && counts.matches === 0) return 'schema-only';
+  if (values.every((n) => n === 0)) return 'schema-only';
   return 'partial';
 }
 

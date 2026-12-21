@@ -188,9 +188,9 @@ must be set" (99) or "DATABASE_URL is not set" (2), so none of their tests ran.
 | `db-promotion-receipts` (7) | the ISSUE-322 recipe (`afldb_v2_i322_base_test` plus its three template copies) | 7/7 |
 | `import-role-match-lock` (1) | an rb copy of the seeded base, with its own import DSN set inside the child | 1/1 |
 | `gridley-corpus` (1,213) | a copy of the tier P overlay (`tools/v2/rebuild-tier-p.ts`, rc 0) | 1,212/1,213; the one failure is G-c (known, ISSUE-118) |
-| `v2-brownlow-production-correction`, `v2-brownlow-eligibility-2025-rehearsal` | dedicated Brownlow clones | **blocked**: their template derives from the quarantined ISSUE-331 WSL store (CLAUDE.md "Quarantined local stores") |
+| `v2-brownlow-production-correction`, `v2-brownlow-eligibility-2025-rehearsal` | clones of the retained 2025 Brownlow template | **not run: owner decision** (section 10, remaining blockers) |
 | `settle-promotion-deadlock` Phase B (11) | the dedicated Windows `afldb_test` window runner | **blocked**: not a disposable database |
-| `brownlow-pending-populated` (4) | a C2 rehearsal database | **blocked**: no such database may be created here |
+| `brownlow-pending-populated` (4) | a fresh copy of the seeded C2 base with `AFLDB_POPULATED_REHEARSAL_STATE=1` | 4/4; the copy's fingerprint afterwards equals the base (`ccb12288…`) (review F-104) |
 
 - **The first two lifecycle attempts were refused correctly:**
   - On the seeded base: "the target must be a fresh migrated database".
@@ -286,9 +286,9 @@ on a command line.
 | Before: worker, Linux, `b5974982` (full run, no DB) | 14,225 | 86 | 52 | 0 | 110 files failed: 101 integration files at load, 9 environment |
 | Before: `faef8899`, cell (a), no `.venv`, no sources | 14,339 | 86 | 41 | 1 file-level | the same failing-id set as the worker |
 | **After: `d1a4eb7a`, `.venv` and the six snapshots staged** | **14,506** | **0** | **21** | **0** | every skip declared (below) |
-| After: `d1a4eb7a`, no `.venv`, no sources | 14,346 | 121 | 32 | 1 file-level | every failure names its prerequisite (below); full run, so 101 integration files also fail at load |
+| After: `d1a4eb7a`, no `.venv`, no sources | 14,346 | 121 | 21 | 1 file-level | every failure names its prerequisite (below). Counted like cell (a): the full run's 32 skips include 11 in an integration file |
 | Before: worker, Windows, `b5974982` | 14,037 | 92 | 233 | 1 unhandled error | |
-| After: Windows (Node 26, no psycopg, no snapshots), `d1a4eb7a` | 14,157 | 122 | 209 | 0 (1 file-level: `coach-reconciliation`, naming psycopg) | Windows is not authoritative; all failures are the missing interpreter or snapshots, plus the Node 26 one |
+| After: Windows (Node 26, no psycopg, no snapshots), `d1a4eb7a` | 14,157 | 122 | 209 | 0 (1 file-level: `coach-reconciliation`, naming psycopg) | Windows is not authoritative; all failures are the missing interpreter or snapshots, plus the Node 26 one ([summary](AFLDB-ISSUE-412-evidence/final/summary-windows-final2-nodb.txt)) |
 
 **The DB-free skip ledger after the fix (21):**
 - 20 are DB-backed blocks in two files outside `tests/integration/`. Each skip title says so:
@@ -317,7 +317,7 @@ tier seeded). On a schema-only copy with `--expect-base seeded`, BLOCKED ("schem
 | **After: per-file, `f1b2bd2e`** | seeded and bridged | 104 | **3,772** | **4** | **90** | 3 (below) |
 | After: shared mode, the same files | seeded and bridged | 104 | 3,772 | 4 | 90 | 3 (identical) |
 | After: the three files changed since, per-file, `77ad6951` | seeded and bridged | 3 | 173 | 1 (OD-5, as above) | 0 | 0 |
-| After: suites on their own bases | section 7 | 6 | Coleman 28, OD-5 74, lifecycle 17, receipts 7, lock 1, Gridley 1,212 | Gridley G-c 1 | 0 | 0 |
+| After: suites on their own bases | section 7 | 7 | Coleman 28, OD-5 74, lifecycle 17, receipts 7, lock 1, Brownlow pending 4, Gridley 1,212 | Gridley G-c 1 | 0 | 0 |
 
 - **The four failures, all explained, none a regression:**
   - `gridley-corpus` 3 on the base: G-a and G-b need tier P, and pass there. G-c fails on every base (known,
@@ -325,7 +325,7 @@ tier seeded). On a schema-only copy with `--expect-base seeded`, BLOCKED ("schem
   - `settle-afl-api` OD-5, 1: the block needs an `afldb_v2_rb_*_test` name, and passes 74/74 on one.
 - **The three file-level refusals, all by design:**
   - `v2-coleman-publication` refuses a base that already holds Coleman 2001 rows. It passes 28/28 on schema-only (D4).
-  - The two dedicated Brownlow suites are blocked (see below).
+  - The two dedicated Brownlow suites await an owner decision (see below).
 - **The integration skip ledger (90):**
 
   | Tests | File | Reason |
@@ -335,8 +335,8 @@ tier seeded). On a schema-only copy with `--expect-base seeded`, BLOCKED ("schem
   | 7 | receipts | needs its ISSUE-322 base; ran there |
   | 1 | match lock | needs its own import DSN; ran |
   | 11 | `settle-promotion-deadlock` | Phase B, Windows window runner; **blocked** |
-  | 4 | `brownlow-pending-populated` | C2 rehearsal; **blocked** |
-  | 8 + 3 | the two Brownlow suites | **blocked** |
+  | 4 | `brownlow-pending-populated` | opt-in flag; ran 4/4 on its own copy |
+  | 8 + 3 | the two Brownlow suites | **owner decision** (below) |
   | 7 | `release-gates` | `it.skip`, pre-existing: ISSUE-108 is waiting on Stage B3 |
   | 1 each | the two Gridley oracles | opt-in reports |
   | 1 | `special-records-lifecycle` | the complement case, which runs only without the restricted importer |
@@ -356,12 +356,22 @@ provided, or one of the test defects fixed in sections 4 to 8.
 
 **Remaining blockers (exact missing inputs):**
 - `tests/integration/v2-brownlow-production-correction.test.ts` (8) and
-  `tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts` (3): the dedicated Brownlow package clone and the
-  2025 twelve-ruling clone. Their template derives from the quarantined ISSUE-331 store, and CLAUDE.md forbids
-  restoring it.
+  `tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts` (3) need clones of the retained 2025 Brownlow
+  template.
+  - **The inputs are present.** `/home/arm/afldb-v2-brownlowverify-20261028/xfer/` holds
+    `afldb_v2_rb_brownlow2025_test.dump`, `fixture-root.tar` and `acquisition-014218.tar`. Its `SHA256SUMS` verified OK,
+    read-only, on 21 Dec, and the values equal the 1 Nov pins (`docs/v2/gap006-release-readiness-2026-11-01.md`).
+  - **Provenance:** exported on 28 Oct from a copy of the WSL store `AFLDB-V2-Rehearsal-20261020`
+    (`docs/v2/linux-verification-2026-10-28.md` section 10). It is documented as non-production. ISSUE-331 has since
+    quarantined and unregistered that store.
+  - **Earlier use:** the clones were restored from these files under specific owner authority on 28 Oct, 1 Nov and
+    14 Nov (8/8 and 3/3).
+  - **Why not run here:** this run's brief excluded them because they derive from the ISSUE-331 store.
+  - **The gate is an owner decision:** authorise their use for disposable test clones (the documented recipe, on a
+    fresh isolated cluster), or not.
+  - Review F-103 corrected the earlier wording ("no buildable base").
 - `tests/integration/settle-promotion-deadlock.test.ts` Phase B (11): the dedicated Windows `afldb_test` window
   runner, which is not a disposable database.
-- `tests/integration/brownlow-pending-populated.test.ts` (4): a C2 rehearsal database.
 - `tests/external-grids-import.test.ts` (1): `AFLDB_LEGACY_SQLITE` (`D:/dev/sports_data_lab/data/afl/afl.db`, absent
   on the workstation).
 

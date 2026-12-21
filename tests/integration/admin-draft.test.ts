@@ -88,6 +88,13 @@ const SOURCE_URL = `https://www.draftguru.com.au/players/${MARKER.toLowerCase()}
 
 const python = resolveTestPython(root);
 
+// AFLDB-ISSUE-412: the Python-backed blocks below are gated on psycopg. Name the prerequisite in one failing test, so
+// its absence reads as environment and never as a silent skip.
+it('AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)', () => {
+  const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
+  expect(probe.status, `${python} cannot import psycopg; see docs/testing.md section 2. ${probe.stderr ?? probe.error ?? ''}`).toBe(0);
+});
+
 function hasPsycopg(): boolean {
   const probe = spawnSync(python, ['-c', 'import psycopg'], { encoding: 'utf8' });
   return !probe.error && probe.status === 0;

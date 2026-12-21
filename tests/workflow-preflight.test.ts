@@ -464,12 +464,15 @@ describe('AFLDB-ISSUE-412 test-environment preflight (--mode test)', () => {
   });
 
   it('classifies schema-only, seeded and partial bases and judges them against the expected tier', () => {
-    const empty = { clubs: 0, organizations: 0, afltables_source: 1, seasons: 0, players: 0, matches: 0, draft_picks: 0, award_winners: 0 };
+    const empty = { clubs: 0, organizations: 0, afltables_source: 0, seasons: 0, players: 0, matches: 0, draft_picks: 0, award_winners: 0 };
     const seeded = { clubs: 24, organizations: 21, afltables_source: 1, seasons: 130, players: 13000, matches: 16000, draft_picks: 6810, award_winners: 4000 };
     const leaked = { ...empty, clubs: 2, seasons: 1, matches: 1 };
     expect(classifySeedTier(empty)).toBe('schema-only');
     expect(classifySeedTier(seeded)).toBe('seeded');
     expect(classifySeedTier(leaked)).toBe('partial');
+    // AFLDB-ISSUE-412 review F-101: a schema-only base holding only leaked fixture clubs is partial, never schema-only.
+    expect(classifySeedTier({ ...empty, clubs: 2, organizations: 2 })).toBe('partial');
+    expect(classifySeedTier({ ...empty, afltables_source: 1 })).toBe('partial');
     expect(seedTierFinding('seeded', seeded, 'seeded').status).toBe('PASS');
     expect(seedTierFinding('schema-only', empty, 'seeded').status).toBe('FAIL');
     expect(seedTierFinding('schema-only', empty, 'any').status).toBe('WARN');

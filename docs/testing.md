@@ -106,7 +106,7 @@ Integration tests issue real writes. They run only against a database whose name
 |---|---|---|
 | **Seeded (tier S)** | `tools/db/rebuild-test.ts --target isolated` from the source snapshots (30 stages, 91 checks), plus the DraftGuru bridge child imported and `ANALYZE` | the integration suite as a whole |
 | **Schema-only** | `create-db` + `db:migrate:test` + `db:privileges:test` | only suites designed for it (for example `v2-coleman-publication`); about 76 integration files fail on it for missing clubs, sources or players |
-| Dedicated clones | named clones some suites require (`settle-afl-api` OD-5 `afldb_v2_rb_*_test`, `isolated-populated-lifecycle`, the v2 Brownlow rehearsals) | those suites only; see section 6 |
+| Dedicated clones | named clones some suites require (`settle-afl-api` OD-5 `afldb_v2_rb_*_test`, `isolated-populated-lifecycle`, `brownlow-pending-populated` with `AFLDB_POPULATED_REHEARSAL_STATE=1` on a copy of the seeded base, the v2 Brownlow rehearsals) | those suites only; see section 6 |
 
 A migrated empty database is **not** a valid integration environment. `npm run test:preflight -- --expect-base seeded`
 refuses one.
@@ -131,7 +131,8 @@ IR run afldb_v2_rb_<label>_test -- $AFLDB_PYTHON tools/rebuild/draftguru/export_
 IR create-db afldb_v2_<label>base_test --template afldb_v2_rb_<label>_test
 IR run afldb_v2_<label>base_test -- $AFLDB_PYTHON tools/rebuild/draftguru/import_draftguru.py \
   --label annual-html-20260826 --bridge $W/bridge/child.json
-IR run afldb_v2_<label>base_test -- node <a script that runs ANALYZE>   # club-comparison ceilings need it
+IR run afldb_v2_<label>base_test -- node -e "const s=require('postgres')(process.env.AFLDB_TEST_DATABASE_URL,{max:1});s.unsafe('ANALYZE').then(()=>s.end())"
+# ANALYZE: the club-comparison ceilings need fresh statistics. The DSN is read from the environment inside the child.
 ```
 
 The rebuild took 574 s on streamanator (21 Dec 2026). Success ends `AFLDB-FINAL-VALIDATION PASSED: 91 checks`. A PRECHECK or
@@ -161,9 +162,14 @@ whenever a commit touches `src/db/migrations`, `tools/db`, `tools/migration`, `t
 | Integration suite | `npx tsx tools/v2/isolated-pg.ts run <copy-of-base> -- env AFLDB_TEST_PER_FILE_DB=all AFLDB_TEST_PER_FILE_ADMIN_USER=afldb_v2_super AFLDB_TEST_PER_FILE_ADMIN_PASSWORD_FILE=$AFLDB_V2_PG_ROOT/secrets/superuser.pw AFLDB_DRAFTGURU_BRIDGE=$W/bridge/child.json node node_modules/vitest/vitest.mjs run tests/integration/ tests/fitzroy-core-import.test.ts tests/special-records-replay-parity.test.ts` |
 | Everything | `npm test` (unchanged: every file; integration files fail at load without a database) |
 
-`npm run test:integration` is the same file list for an environment that already exports the DSNs. The two extra
-files outside `tests/integration/` hold DB-backed blocks (`fitzroy-core-import` alias reference,
-`special-records-replay-parity`) that skip without a test database.
+`npm run test:integration` is the same file list without `isolated-pg run`. The two extra files outside
+`tests/integration/` hold DB-backed blocks (`fitzroy-core-import` alias reference, `special-records-replay-parity`)
+that skip without a test database.
+
+**Both scripts honour `.env`** (`tests/setup.ts` loads it in every worker). `test:unit` is DB-free only when
+`AFLDB_TEST_DATABASE_URL` is unset in the shell **and** in `.env`; otherwise its 20 DB-backed tests write to whatever
+`.env` names. `test:integration` outside `isolated-pg run` is shared mode against that same database. Never leave a
+shared `afldb_test` in `.env` when running either.
 
 `fileParallelism` is off in `vitest.config.mts` (ISSUE-108): in shared mode every file writes the one database.
 Per-file mode gives each file its own copy, so it removes the cross-file leak class.
@@ -187,9 +193,12 @@ The four integration failures on the seeded base are known and explained:
 
 Three files refuse that base by design:
 - `v2-coleman-publication`;
-- the two dedicated Brownlow suites, which have no buildable base (AFLDB-ISSUE-412).
+- the two dedicated Brownlow suites, which need clones of the retained 2025 Brownlow template (AFLDB-ISSUE-412 record
+  section 10: an owner decision).
 
-Any other failure is a finding. Every skip has a declared reason, and the record's section 10 lists them.
+Any other failure is a finding. With every prerequisite present, every skip has a declared reason (record section 10).
+Without psycopg, each Python-backed file fails one named prerequisite test while its gated blocks skip; run
+`npm run test:preflight` first.
 
 ## 7. Windows
 
@@ -205,8 +214,8 @@ Not authoritative. Known differences, all declared in the tests:
 
 ```bash
 npx tsx tools/v2/isolated-pg.ts stop      # waits for the postmaster; a big database can need more than 60 s
-ss -ltn | grep ":$AFLDB_V2_PG_PORT "      # must print nothing
-rm -rf "$W" "$W-pg"                       # by literal path, after the evidence you need is copied out
+ss -ltn | grep ":${AFLDB_V2_PG_PORT:?} "   # must print nothing
+rm -rf "${W:?}" "${W:?}-pg"               # by literal path, after the evidence you need is copied out
 ```
 
 Never use a glob near another issue's workspace, never `pkill -f`, and never `pgrep -af` or `ps aux` while a cluster
