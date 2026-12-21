@@ -478,7 +478,7 @@ touched; the withheld 014218 snapshot was absent from every checkout (checked be
 | PR #90 integration, per-file, seeded | `f1b2bd2e` | 104 | 3,772 | 4 | 90 | 11 | 0 |
 | Integration, per-file, seeded (run 1, before S7/S9b) | `6f6ec98c` | 104 | 3,783 | 3 | 91 | 11 | 0 (3 file-level refusals, below) |
 | Integration, per-file, seeded, FULL shuffle (run 2, seed 412022) | `5a4405bb` | 104 | 3,706 | 104 | 91 | 5 | 0 |
-| **Integration, per-file, seeded, FILE shuffle (run 3, seed 412023)** | `65037a99` | 104 | INTEG3 | | | 5 | 0 |
+| **Integration, per-file, seeded, FILE shuffle (run 3, seed 412023)** | `65037a99` | 104 | **3,807** | **3** | **91** | 5 | 0 |
 | **Integration, per-file, tier P copy** | `5a4405bb` | 104 | **3,810** | **0** | **91** | 5 | 0 |
 | OD-5 step (`rb` copy) / same file on a non-`rb` copy | `65037a99` | 1 | 74 / 73 | 0 | 0 / 1 | 0 | 0 |
 | Coleman (schema-only copy) | `65037a99` | 1 | 28 | 0 | 0 | 0 | 0 |
@@ -502,7 +502,9 @@ touched; the withheld 014218 snapshot was absent from every checkout (checked be
 - **Failures:** the only integration failures at the final head are G-a, G-b and N7 on a base without tier P, which is by
   design (they need the overlay; on a tier P copy all pass). DB-free and Windows: 0.
 - **Isolation and reproducibility:** run 3 (files in shuffled order, seed 412023) against run 1 (default order) on
-  independent copies: INTEG3CMP. Run 2 used Vitest's FULL shuffle (`--sequence.shuffle`, which also reorders tests inside a
+  independent copies: identical status for every one of the 3,865 tests the two runs share (0 differences); the 36
+  tests only in run 3 are the round-2 additions and retitled cases. Against the tier P copy the only differences are G-a,
+  G-b and N7 (by design). Run 2 used Vitest's FULL shuffle (`--sequence.shuffle`, which also reorders tests inside a
   file): 101 failures beyond the three by-design Gridley ones, in 18 files whose `describe` blocks are ordered scenarios
   (admin-fixtures 19, admin-brownlow 16, admin-season-lists 15, v2-brownlow-eligibility 9, admin-draft 8, …; full list in
   `summary-integ2-seeded-fullshuffle-5a4405bb.txt`). That is intra-file test order, not cross-file isolation: every
