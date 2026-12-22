@@ -198,7 +198,8 @@ def reconcile_register_conflicts(
         cur.execute(
             """SELECT entity_id, details FROM data_issues
                 WHERE entity_type = 'player' AND issue_type = 'dob_conflict'
-                  AND resolved_at IS NOT NULL"""
+                  AND resolved_at IS NOT NULL
+                  AND NOT coalesce(details ? 'reopened', false)"""  # AFLDB-ISSUE-419/421 audited reopen
         )
         resolved_rows = cur.fetchall()
     r_full, r_register_partial = _expand_resolved_fingerprints(resolved_rows)

@@ -68,6 +68,7 @@ promoted by accident.
 | `site_media` | admin | yes | reinstate | Uploaded images. Not in the original issue list — found in the schema. |
 | `data_edits` | data editor | yes | reinstate (**dev: historical-only**) | Append-only audit of human canonical edits. `table_name` + `row_id` is a row id in `players`/`matches`/`coaches`/`draft_picks`, not a FK → **lineage-bound** (§7.4c). Withheld as a recorded gap on a DEV promotion (§7.4d). |
 | `data_overrides` | data editor | yes | reinstate **+ replay** | Human overrides reloads replay; the rebuild never saw them (§8). Replay covers `players`, `matches`, `draft_picks`, `coaches`, `match_coaches`; the `coaches`, `players` and `draft_picks` replays re-create whole admin-created rows, not just field patches (§8). |
+| `data_issue_adjudications` | player discrepancies | yes | reinstate **+ replay** | Human acceptances and audited reopens of player discrepancies (AFLDB-ISSUE-419/421). `data_issues` itself is rebuilt (import-writable), so its rebuilt writers file every discrepancy open again; this ledger names its subject by stable identity plus the adjudicated evidence (no lineage column), and the replay re-applies each standing acceptance whose evidence is unchanged (§8). |
 | `data_submissions` | uploads | yes | reinstate | `import_batch_id` may dangle → probed (§7.4). |
 | `data_submission_rows` | uploads | yes | reinstate | After `data_submissions`. |
 | `player_link_suggestions` | player links | yes | reinstate | Reader suggestions; `target_id` is deliberately not a FK. |
@@ -1505,6 +1506,38 @@ generator, with the hyphenated `afldb_*_pre_rebuild_20260906-112500` shape pinne
    TS
    npx tsx verify-afl-api-adjudications.ts && rm verify-afl-api-adjudications.ts
    ```
+
+   **AFLDB-ISSUE-421: replay the discrepancy adjudications, the same window, AFTER the `players`
+   replay.** `data_issues` is import-writable, so the candidate holds the rebuilt copy, whose
+   writers filed every player discrepancy open again. `data_issue_adjudications` (migration 120)
+   is reinstated in every environment (no `historicalOnly` entry, no lineage column: it names its
+   subject by stable identity and carries the adjudicated evidence by value), and this replay puts
+   each standing acceptance back. It runs after `players` because a replayed date of birth is part
+   of the birth-date evidence. Dry run first, then apply, as the import role:
+
+   ```bash
+   cd ~/projects/afldb && node --import tsx tools/migration/replay_data_issue_adjudications.ts \
+     --json ~/backups/afldb/promotion-adjudication-replay-dry-$STAMP.json
+   node --import tsx tools/migration/replay_data_issue_adjudications.ts --apply \
+     --json ~/backups/afldb/promotion-adjudication-replay-$STAMP.json
+   ```
+
+   For each subject the LATEST decision decides. A `reopened` head applies nothing. An `accepted`
+   head resolves the subject's open row **only** when it presents the accepted evidence for the
+   same stable subject: the same `draftguru-person:<player_url>` key and reported games for a
+   person still in the backlog; or, for a birth date, the one player the stored
+   `afltables:`/`manual_admin_edit:` identity resolves to, every open assertion (pass key, source
+   record, asserted date, date at detection) among the accepted ones, and the same stored date.
+   The resolved row gets the original reason and administrator (`details.acceptance`, with the
+   ledger id and a `replayed` marker); `dob_disputed` is recomputed for that player. Nothing
+   else is written: no `data_issues` row is inserted or deleted, and no `data_edits` or
+   `auth_audit_log` row is added (the decision was audited when it was made). Record the summary
+   line. `evidence_changed` (the source moved on: the row stays open for a new decision, the
+   earlier acceptance stays in the ledger as history), `no_open_issue`, `unresolved_identity` and
+   `ambiguous_identity` subjects are listed by ledger id and left open, never guessed. The replay
+   is idempotent: a second run reports `already_applied` and writes nothing. Skip it and every
+   accepted discrepancy shows open again, and `players.dob_disputed` is set again for every
+   accepted birth date, with nothing reporting the loss (the AFLDB-ISSUE-421 defect).
 
    Neither special-record branch depends on another: an override payload for one of these rows
    carries the raw name fields only — every link (`player_id`, `club_id`, `match_id`) and every

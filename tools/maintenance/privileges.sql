@@ -379,6 +379,19 @@ BEGIN
     GRANT USAGE ON SEQUENCE afl_api_identity_adjudications_id_seq TO afldb_import;
   END IF;
 
+  -- Migration 120 (AFLDB-ISSUE-421): the discrepancy adjudication ledger.
+  -- An AFLDB-ISSUE-419 acceptance or reopen writes its ledger row in the
+  -- same afldb_import transaction as the data_issues row it decides, and
+  -- the post-promotion replay reads it. SELECT, INSERT and sequence USAGE
+  -- only -- append-only from afldb_import's side, and deliberately NOT
+  -- registered in import_writable_tables, whose loop above would grant
+  -- full DML (and a promotion would then keep the rebuilt, empty copy).
+  -- The revoke loop strips these each run; re-grant them here.
+  IF to_regclass('public.data_issue_adjudications') IS NOT NULL THEN
+    GRANT SELECT, INSERT ON data_issue_adjudications TO afldb_import;
+    GRANT USAGE ON SEQUENCE data_issue_adjudications_id_seq TO afldb_import;
+  END IF;
+
   -- Migration 111 (AFLDB V2 Stage 4, curated awards): the proposal table and
   -- its decision ledger. A status transition writes its ledger row in the
   -- same afldb_import transaction as the status change, and an approval

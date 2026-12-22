@@ -200,8 +200,11 @@ def reconcile_disagreement_issues(cur, fresh: dict[int, list[dict]]) -> dict[str
     the whole snapshot, so its key is re-derived for every player each run; nothing outside ``disputed_by.<PASS_KEY>``
     is ever changed.
     """
+    # AFLDB-ISSUE-419/421: a resolved row an administrator REOPENED (``details.reopened``, the audited reversal) is no
+    # longer an adjudication; its assertions are open again in the row the reopen filed.
     cur.execute("""SELECT entity_id, details FROM data_issues
-                    WHERE entity_type = 'player' AND issue_type = %s AND resolved_at IS NOT NULL""", (ISSUE_TYPE,))
+                    WHERE entity_type = 'player' AND issue_type = %s AND resolved_at IS NOT NULL
+                      AND NOT coalesce(details ? 'reopened', false)""", (ISSUE_TYPE,))
     adjudicated: dict[int, set[tuple]] = defaultdict(set)
     for entity_id, details in cur.fetchall():
         for a in ((details or {}).get("disputed_by") or {}).get(PASS_KEY) or []:
