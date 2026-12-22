@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module'; import { readFileSync, writeFileSync } from 'node:fs';
+const postgres = createRequire(process.cwd() + '/')('postgres');
+const sql = postgres(process.env.AFLDB_OWNER_DATABASE_URL, { max: 1, onnotice: () => {} });
+const res = await sql.unsafe(readFileSync(process.argv[2], 'utf8'));
+for (const r of res) if (r && r.length) console.log(JSON.stringify(r));
+const pages = JSON.parse(res.at(-1)[0].slugs);
+const [a] = await sql`SELECT p.slug FROM aflw.players p JOIN aflw.player_careers c ON c.player_slug = p.slug ORDER BY c.final_season_ordinal DESC NULLS LAST, c.games DESC, p.slug LIMIT 1`;
+if (a) pages['aflw-profile'] = '/aflw/players/' + encodeURIComponent(a.slug); else console.log('NO AFLW PLAYER in this base');
+const [s] = await sql`SELECT max(season)::int AS r FROM matches`;
+pages['home'] = '/'; pages['season'] = '/seasons/' + s.r;
+writeFileSync(process.argv[3], JSON.stringify(pages, null, 2));
+console.log(JSON.stringify(pages));
+await sql.end();

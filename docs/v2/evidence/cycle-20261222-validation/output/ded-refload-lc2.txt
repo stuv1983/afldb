@@ -1,0 +1,16 @@
+isolated-pg: afldb_v2_rb_c1222flc2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running sh
+AFLDB reference data load
+  data:   /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/data/reference
+  target: afldb_import@127.0.0.1:55540/afldb_v2_rb_c1222flc2_test
+
+  [sources] source registry (upsert by key)
+    sources                                   14
+  [seasons] season range, league eras, status
+    seasons                                  131  (1897-2027; 1 in progress)
+  [clubs] club identities, aliases, organizations, relations
+    clubs                                     24  (18 current)
+    club_aliases                              48
+    club_organizations                        21  (3 relations)
+  [coverage] stat definitions and historical stat coverage
+    stat_definitions                          24
+    stat_availability                      3,120  (1159 season/stat pairs recorded)

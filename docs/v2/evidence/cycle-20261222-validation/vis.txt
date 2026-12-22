@@ -1,0 +1,14 @@
+build clone 7b129a549fa63c2bf7a9b50faf13ae48f946d155 2026-12-22T03:33:36Z
+build npm ci rc=0 2026-12-22T03:33:56Z
+create vis rc=0 2026-12-22T03:33:59Z
+prep rc=0 2026-12-22T03:34:00Z
+build classic rc=0 269s record={"design":"classic","source":"env","readAt":"2026-12-22T03:34:01.977Z"} 2026-12-22T03:38:29Z
+capture classic rc=0 2026-12-22T03:38:48Z
+build footy-record rc=0 295s record={"design":"footy-record","source":"env","readAt":"2026-12-22T03:38:54.763Z"} 2026-12-22T03:43:48Z
+capture footy-record rc=0 2026-12-22T03:44:07Z
+build stats-desk rc=0 275s record={"design":"stats-desk","source":"env","readAt":"2026-12-22T03:44:13.966Z"} 2026-12-22T03:48:47Z
+capture stats-desk rc=0 2026-12-22T03:49:08Z
+build club-archive rc=0 255s record={"design":"club-archive","source":"env","readAt":"2026-12-22T03:49:14.463Z"} 2026-12-22T03:53:28Z
+capture club-archive rc=0 2026-12-22T03:53:50Z
+drop vis rc=0 2026-12-22T03:53:54Z
+VIS DONE 2026-12-22T03:53:54Z

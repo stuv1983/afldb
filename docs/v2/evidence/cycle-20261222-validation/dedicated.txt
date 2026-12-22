@@ -1,0 +1,109 @@
+== start 2026-12-22T03:33:23Z
+od5 rc=0 59s 2026-12-22T03:34:22Z
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_rb_c1222fod5_test
+    dedicated-suite-verify: passed 74, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_rb_c1222fod5_test
+bpop rc=0 6s 2026-12-22T03:34:28Z
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_c1222fbpop_test
+    dedicated-suite-verify: passed 4, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_c1222fbpop_test
+bpolicy-2025 rc=0 2259s 2026-12-22T04:12:07Z
+    run-dedicated-suite: prepare on afldb_v2_brownlow_policy_final_test: node --import tsx tools/dev/prepare-brownlow-clean-clone.ts
+    run-dedicated-suite: prepare on afldb_v2_brownlow_policy_final_test: node --conditions=react-server --import tsx tools/dev/prepare-brownlow-2025-rehearsal.ts --root /mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_policy_final_test
+    dedicated-suite-verify: passed 8, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_brownlow_policy_final_test
+belig-2025 rc=0 161s 2026-12-22T04:14:48Z
+    run-dedicated-suite: prepare on afldb_v2_brownlow_tristate_twelve_test: node --conditions=react-server --import tsx tools/dev/prepare-brownlow-2025-rehearsal.ts --root /mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_tristate_twelve_test
+    dedicated-suite-verify: passed 3, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_brownlow_tristate_twelve_test
+gridley rc=0 376s 2026-12-22T04:21:04Z
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_c1222fgc_test
+    dedicated-suite-verify: passed 1223, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_c1222fgc_test
+coleman-schema rc=0 9s 2026-12-22T04:21:13Z
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_c1222fcoleman_test
+    dedicated-suite-verify: passed 28, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_c1222fcoleman_test
+coleman-populated-neg rc=1 7s 2026-12-22T04:21:20Z
+    run-dedicated-suite: vitest exit code 1 on afldb_v2_c1222fcolpop_test
+    dedicated-suite-verify: passed 0, failed 0, skipped 28, todo 0
+    dedicated-suite-verify: FAIL: file failed outside any test (load error or hook failure): /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/tests/integration/v2-coleman-publication.test.ts: refusing to run: 1 Coleman 2001 row(s) already exist that this suite did not create
+    dedicated-suite-verify: FAIL: every test in the file was skipped (wrong target or missing prerequisite?): /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/tests/integration/v2-coleman-publication.test.ts
+    dedicated-suite-verify: FAIL: zero tests executed
+    dedicated-suite-verify: FAIL: 0 passed, fewer than the expected floor 28
+    dedicated-suite-verify: FAIL: undeclared skip: first publication (SYNTHETIC, PostgreSQL) inserts the winner in the loader's exact format, with the ledger row, the provenance row and the audit row
+    dedicated-suite-verify: FAIL: undeclared skip: first publication (SYNTHETIC, PostgreSQL) the preview reports the same effect without writing anything
+    dedicated-suite-verify: FAIL: undeclared skip: first publication (SYNTHETIC, PostgreSQL) refuses to run outside the publisher's native transaction (projection_unavailable)
+    dedicated-suite-verify: FAIL: undeclared skip: rerunning a publication cannot duplicate winners (SYNTHETIC, PostgreSQL) a rerun leaves every table's row count unchanged and every winner retained, untouched
+    dedicated-suite-verify: FAIL: undeclared skip: rerunning a publication cannot duplicate winners (SYNTHETIC, PostgreSQL) joint winners: a four-way tie is four rows, inserted once, retained on every rerun
+    dedicated-suite-verify: FAIL: undeclared skip: rerunning a publication cannot duplicate winners (SYNTHETIC, PostgreSQL) the unique key backs it: a second row with the same (source, key) is impossible
+    dedicated-suite-verify: FAIL: undeclared skip: finals statistics are excluded (SYNTHETIC, PostgreSQL) finals goals that would change the leader are ignored
+    dedicated-suite-verify: FAIL: undeclared skip: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) an unsettled attestation
+    dedicated-suite-verify: FAIL: undeclared skip: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) an unsealed (in-progress) season
+    dedicated-suite-verify: FAIL: undeclared skip: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) incomplete rounds (a club with no goal rows in a home-and-away match)
+    dedicated-suite-verify: FAIL: undeclared skip: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) a NULL goal is "not recorded", never zero
+    dedicated-suite-verify: FAIL: undeclared skip: a refusal or failure mid-projection rolls the ledger back too (SYNTHETIC, PostgreSQL) a foreign manual Coleman row refuses with foreign_winner_rows and writes NOTHING (ledger row absent)
+    dedicated-suite-verify: FAIL: undeclared skip: a refusal or failure mid-projection rolls the ledger back too (SYNTHETIC, PostgreSQL) a port that fails AFTER inserting leaves no ledger, projection, winner or audit row
+    dedicated-suite-verify: FAIL: undeclared skip: a refusal or failure mid-projection rolls the ledger back too (SYNTHETIC, PostgreSQL) a missing award definition refuses with award_definition_missing and writes nothing
+    dedicated-suite-verify: FAIL: undeclared skip: a sealed season whose stored rows already equal the derivation (SYNTHETIC, PostgreSQL) records provenance only: the winner row is untouched, including updated_at
+    dedicated-suite-verify: FAIL: undeclared skip: a corrected goal fact is an audited correction (SYNTHETIC, PostgreSQL) the same winner with a corrected total: superseded ledger row, the row is UPDATED (note), one audit row
+    dedicated-suite-verify: FAIL: undeclared skip: a corrected goal fact is an audited correction (SYNTHETIC, PostgreSQL) a different winner: the old winner is VOIDED with a reason, the new winners are INSERTED, all audited; the unique key survives
+    dedicated-suite-verify: FAIL: undeclared skip: a corrected goal fact is an audited correction (SYNTHETIC, PostgreSQL) a derived key that is stored as a VOID row is refused (derived_row_voided); the others are not touched
+    dedicated-suite-verify: FAIL: undeclared skip: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) a data_overrides row on a row publication would change -> admin_override_present, nothing written
+    dedicated-suite-verify: FAIL: undeclared skip: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) an override on a row that would stay as it is is NOT a conflict (retained)
+    dedicated-suite-verify: FAIL: undeclared skip: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) a human player-link decision on the row counts as an override
+    dedicated-suite-verify: FAIL: undeclared skip: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) a row an administrator voided (derived_row_voided)
+    dedicated-suite-verify: FAIL: undeclared skip: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) a legacy (draftguru) Coleman row of the season is foreign and is never adopted or voided
+    dedicated-suite-verify: FAIL: undeclared skip: the public award queries return the published rows (SYNTHETIC, PostgreSQL) getAwardSeason / getAwardWinners / getAwardSeasons / listAwards read the projection
+    dedicated-suite-verify: FAIL: undeclared skip: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) the offline guard rejects invalid launcher ports and non-loopback targets before database reads
+    dedicated-suite-verify: FAIL: undeclared skip: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) the offline guard holds canonical season locks across import-batch commits and releases them on close
+    dedicated-suite-verify: FAIL: undeclared skip: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) after a canonical publication the offline loader refuses and preserves every tuple
+    dedicated-suite-verify: FAIL: undeclared skip: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) a loader-written season is what the projection retains (no row of either writer is rewritten by the other)
+    dedicated-suite-verify: NOT VERIFIED
+create-mlock rc=0 2s 2026-12-22T04:21:22Z
+match-lock rc=0 2s 2026-12-22T04:21:24Z
+verify-match-lock rc=0 0s 2026-12-22T04:21:24Z
+    dedicated-suite-verify: passed 1, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+drop-mlock rc=0 1s 2026-12-22T04:21:25Z
+create-i322 rc=0 1s 2026-12-22T04:21:26Z
+migrate-i322 rc=0 3s 2026-12-22T04:21:29Z
+priv-i322 rc=0 1s 2026-12-22T04:21:30Z
+create-i322-nonempty rc=0 1s 2026-12-22T04:21:31Z
+create-i322-live rc=0 0s 2026-12-22T04:21:31Z
+create-i322-cand rc=0 1s 2026-12-22T04:21:32Z
+receipts rc=0 4s 2026-12-22T04:21:36Z
+verify-receipts rc=0 0s 2026-12-22T04:21:36Z
+    dedicated-suite-verify: passed 7, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+create-lc rc=0 1s 2026-12-22T04:21:37Z
+migrate-lc rc=0 3s 2026-12-22T04:21:40Z
+priv-lc rc=0 1s 2026-12-22T04:21:41Z
+refload-lc rc=0 1s 2026-12-22T04:21:42Z
+lifecycle rc=1 16s 2026-12-22T04:21:58Z
+verify-lifecycle rc=1 0s 2026-12-22T04:21:58Z
+    dedicated-suite-verify: passed 3, failed 14, skipped 0, todo 0
+    dedicated-suite-verify: FAIL: 14 test(s) failed
+    dedicated-suite-verify: FAIL: 3 passed, fewer than the expected floor 17
+    dedicated-suite-verify: NOT VERIFIED
+list rc=0 0s 2026-12-22T04:21:58Z
+afldb_v2_c1222fbase_test	marked	369353231
+afldb_v2_c1222fschema_test	marked	17054743
+afldb_v2_i322_base_test	marked	16989207
+afldb_v2_i322_cand_test	marked	16948247
+afldb_v2_i322_live_test	marked	16964631
+afldb_v2_i322_nonempty_test	marked	16964631
+afldb_v2_rb_c1222f_test	marked	361823255
+afldb_v2_rb_c1222flc_test	unmarked	19823639
+afldb_v2_rb_c1222fp_overlay_test	marked	370252823
+postgres	unmarked	7773207
+status: 0
+== done 2026-12-22T04:21:58Z

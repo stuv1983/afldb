@@ -1,0 +1,213 @@
+create-db: afldb_v2_brownlow_tristate_twelve_test created from afldb_v2_c1222fbase_test and marked
+run-dedicated-suite: prepare on afldb_v2_brownlow_tristate_twelve_test: node --conditions=react-server --import tsx tools/dev/prepare-brownlow-2025-rehearsal.ts --root /mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222
+isolated-pg: afldb_v2_brownlow_tristate_twelve_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running node
+Bundle v2 'afl-api-2025-2026-12-21-214622' (season 2025): 212 match unit(s) built, 4 build failure(s).
+  BUILD FAILURE CD_M20250142501: Season 2025 round 25 ('FW1') mixes finals types and needs metadata.finals_match_label to contain one of: 'Qualifying', 'Elimination'. Observed label: none.
+  BUILD FAILURE CD_M20250142502: Season 2025 round 25 ('FW1') mixes finals types and needs metadata.finals_match_label to contain one of: 'Qualifying', 'Elimination'. Observed label: none.
+  BUILD FAILURE CD_M20250142503: Season 2025 round 25 ('FW1') mixes finals types and needs metadata.finals_match_label to contain one of: 'Qualifying', 'Elimination'. Observed label: none.
+  BUILD FAILURE CD_M20250142504: Season 2025 round 25 ('FW1') mixes finals types and needs metadata.finals_match_label to contain one of: 'Qualifying', 'Elimination'. Observed label: none.
+Snapshot manifest sha256: 4a3b38e51e37024261ad53d6bb8f621c87df6d931c21da9ac1d5307c720ed4a9
+Read-only session proven: current_database()='afldb_v2_brownlow_tristate_twelve_test', role='afldb_owner', transaction_read_only=on, default_transaction_read_only=on.
+
+SNAPSHOT_MATCHES                                     216
+SNAPSHOT_PLAYER_MATCH_ROWS                          9752
+SNAPSHOT_DISTINCT_PROVIDER_PLAYERS                   668
+
+BUNDLE_BUILD_FAILURES                                  4
+
+CANONICAL_MATCHES_RESOLVED                           210
+CANONICAL_MATCHES_UNRESOLVED                           2
+
+CANONICAL_PMS_ROWS_READ                             9660
+
+PROVIDERS_LINKED                                     667
+PROVIDERS_UNRESOLVED                                   1
+PROVIDERS_CONTRADICTORY                                0
+
+PLAYER_MATCH_ROWS_COVERED_BY_LINKED_PROVIDERS       9740
+PLAYER_MATCH_ROWS_UNCOVERED                           12
+
+DUPLICATE_CANONICAL_JUMPER_KEYS                        0
+NONSTANDARD_CANONICAL_JUMPERS                          0
+ALL_ZERO_SINGLE_MATCH_WITHHELD                         0
+
+UNRESOLVED CANONICAL MATCHES (2):
+  CD_M20250140308  no_canonical_match
+  CD_M20250142410  no_canonical_match
+
+UNRESOLVED PROVIDERS (1):
+  provider_id    observed_name                 rows  hits  reason
+  CD_I1023144    Robert Hansen Jr                12    12  surname_disagrees(observed="Hansen Jr", canonical="Hansen")
+
+CONTRADICTORY PROVIDERS (0):
+
+--validate-only: evidence computed and reported. No artefact was written.
+{
+  "database": "afldb_v2_brownlow_tristate_twelve_test",
+  "root": "/mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222",
+  "pins": {
+    "fixtures": {
+      "kind": "fixtures",
+      "label": "afl-api-2025-2026-12-21-214621",
+      "manifestSha256": "8d80770f019984b287ded94a015ce8b0755bc43ccceb995549021ba6cad43505",
+      "files": 217
+    },
+    "matches": {
+      "kind": "matches",
+      "label": "afl-api-2025-2026-12-21-214622",
+      "manifestSha256": "4a3b38e51e37024261ad53d6bb8f621c87df6d931c21da9ac1d5307c720ed4a9",
+      "files": 649
+    },
+    "brownlow": {
+      "kind": "brownlow",
+      "label": "afl-api-brownlow-2025-2026-12-21-214811",
+      "manifestSha256": "d075dce5ec4216a760ba1c48b32b4070a2810de1b3e512ed4ee7cbfdd3b714ab",
+      "files": 2
+    }
+  },
+  "fixtures": {
+    "observation": {
+      "stage": "fixture-identities-2025",
+      "label": "afl-api-2025-2026-12-21-214621",
+      "season": 2025,
+      "manifestSha256": "8d80770f019984b287ded94a015ce8b0755bc43ccceb995549021ba6cad43505",
+      "builtRecords": 212,
+      "refusedProviderMatchIds": [
+        "CD_M20250142501",
+        "CD_M20250142502",
+        "CD_M20250142503",
+        "CD_M20250142504"
+      ],
+      "recordsDigest": "d6bbe18465b02915627defde6db6a42849de80fbfedb5822d9fd2c980c9e671f"
+    },
+    "result": {
+      "stage": "fixture-identities-2025",
+      "batchId": "28",
+      "observationsSeen": 212,
+      "versionsAppended": 212,
+      "observationsUnchanged": 0
+    }
+  },
+  "identities": {
+    "evidenceCounters": {
+      "matchesEvaluated": 212,
+      "snapshotPlayerMatchRows": 9752,
+      "snapshotDistinctProviderPlayers": 668,
+      "canonicalMatchesResolved": 210,
+      "canonicalMatchesUnresolved": 2,
+      "canonicalPmsRowsRead": 9660,
+      "providersLinked": 667,
+      "providersUnresolved": 1,
+      "providersContradictory": 0,
+      "playerMatchRowsCoveredByLinkedProviders": 9740,
+      "playerMatchRowsUncovered": 12,
+      "duplicateCanonicalJumperKeys": 0,
+      "matchesRefusedDuplicateJumperKey": 0,
+      "nonstandardCanonicalJumpers": 0,
+      "absentCanonicalJumpers": 0,
+      "allZeroSingleMatchWithheld": 0
+    },
+    "linkedRows": 667,
+    "artefactSha256": "fe687a19aada2ea1e8203d90bbffdb3d70760c19361d75bee4eaee636c9369a9",
+    "report": {
+      "mode": "apply",
+      "artefact": {
+        "path": "(in-memory evidence for afldb_v2_brownlow_tristate_twelve_test)",
+        "sha256": "fe687a19aada2ea1e8203d90bbffdb3d70760c19361d75bee4eaee636c9369a9",
+        "evidenceClass": "afl_api_stat_vector_season",
+        "linkedRows": 667
+      },
+      "outcome": "COMMITTED",
+      "linked": 667,
+      "alreadyLinked": 0,
+      "alreadyLinkedHuman": 0,
+      "contradictionsWithheld": [],
+      "playerCollisionsWithheld": [],
+      "findingsRecorded": 0,
+      "findingsAlreadyOpen": 0,
+      "hintMismatches": [],
+      "stops": [],
+      "importBatchId": "29"
+    }
+  },
+  "brownlow": {
+    "applied": true,
+    "halt": null,
+    "counters": {
+      "observationsSeen": 207,
+      "payloadsCreated": 207,
+      "payloadsReused": 0,
+      "versionsAppended": 207,
+      "observationsUnchanged": 0,
+      "observationsCorrected": 0,
+      "observationsHistoryOnly": 0,
+      "observationsMarkedAbsent": 0,
+      "observationsReappeared": 0,
+      "absenceSweepSkipped": 0,
+      "projectionRowsWritten": 0,
+      "venueUnmapped": 0,
+      "unresolvedIdentityPlayer": 0,
+      "unresolvedIdentityClub": 0,
+      "unresolvedIdentityMatch": 0,
+      "foreignOwnedCollision": 0,
+      "corroboratedForeignOwned": 0,
+      "sourceDisagreement": 0,
+      "manualAuthorityRefusals": 0,
+      "candidatesCreated": 0,
+      "candidatesRefreshed": 0,
+      "candidatesMootLeftPending": 0,
+      "dataIssuesOpened": 0,
+      "dataIssuesRefreshed": 0,
+      "dataIssuesResolved": 0,
+      "canonicalRowsInserted": 0,
+      "canonicalRowsUpdated": 0,
+      "canonicalApplicationsLogged": 0,
+      "canonicalApplyFailures": 0,
+      "canonicalApplyRefusals": 0,
+      "attendanceEnrichmentsApplied": 0,
+      "recordsDeferred": {},
+      "derivedRecomputeRuns": 0,
+      "derivedRecomputePlayers": 0,
+      "voteSetsSeen": 207,
+      "voteSetsPlanned": 207,
+      "voteSetsWouldAutoApply": 207,
+      "voteSetsRefused": {},
+      "voteSetsApplyFailed": 0,
+      "voteSetsNoOp": 0,
+      "voteSetsRescheduledRound": 2,
+      "staleRecipientsDemoted": 0,
+      "coverageRecomputeRuns": 0,
+      "leaderboardPlayersCompared": 188,
+      "leaderboardMismatches": 0,
+      "leaderboardObservationsSeen": 188,
+      "leaderboardVersionsAppended": 188,
+      "leaderboardObservationsUnchanged": 0,
+      "leaderboardMarkedAbsent": 0
+    }
+  },
+  "staged": {
+    "sets": 207,
+    "positive": 621,
+    "players": 188,
+    "unresolved": 0
+  }
+}
+isolated-pg: afldb_v2_brownlow_tristate_twelve_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+ ✓ tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts (3 tests) 145143ms
+     ✓ applies the twelve approved rulings through the guarded runner (all or nothing, replayable) without touching a raw vote  143954ms
+     ✓ after the rulings: audited decisions take precedence, every rank is determinate, the winner is unchanged and the published flags agree  956ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:12:19
+   Duration  147.66s (transform 1.69s, setup 186ms, import 1.93s, tests 145.14s, environment 0ms)
+
+JSON report written to /tmp/afldb-dedicated-JAygUH/vitest.json
+run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_tristate_twelve_test
+dedicated-suite-verify: passed 3, failed 0, skipped 0, todo 0
+dedicated-suite-verify: VERIFIED
+run-dedicated-suite: verified on afldb_v2_brownlow_tristate_twelve_test
+drop-db: afldb_v2_brownlow_tristate_twelve_test dropped

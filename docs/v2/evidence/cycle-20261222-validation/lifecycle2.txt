@@ -1,0 +1,10 @@
+== start 2026-12-22T04:24:07Z (recipe: fresh migrated rb database + load_reference_data.py, ALL groups)
+create-lc2 rc=0 0s 2026-12-22T04:24:07Z
+migrate-lc2 rc=0 3s 2026-12-22T04:24:10Z
+priv-lc2 rc=0 1s 2026-12-22T04:24:11Z
+refload-lc2 rc=0 1s 2026-12-22T04:24:12Z
+lifecycle2 rc=0 25s 2026-12-22T04:24:37Z
+verify-lifecycle2 rc=0 1s 2026-12-22T04:24:38Z
+    dedicated-suite-verify: passed 17, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+== done 2026-12-22T04:24:38Z

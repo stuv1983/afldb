@@ -1,0 +1,18 @@
+create-db: afldb_v2_c1222fbpop_test created from afldb_v2_c1222fbase_test and marked
+isolated-pg: afldb_v2_c1222fbpop_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+ ✓ tests/integration/brownlow-pending-populated.test.ts (4 tests) 611ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:34:25
+   Duration  1.67s (transform 479ms, setup 163ms, import 536ms, tests 611ms, environment 0ms)
+
+JSON report written to /tmp/afldb-dedicated-64YTVR/vitest.json
+run-dedicated-suite: vitest exit code 0 on afldb_v2_c1222fbpop_test
+dedicated-suite-verify: passed 4, failed 0, skipped 0, todo 0
+dedicated-suite-verify: VERIFIED
+run-dedicated-suite: verified on afldb_v2_c1222fbpop_test
+drop-db: afldb_v2_c1222fbpop_test dropped

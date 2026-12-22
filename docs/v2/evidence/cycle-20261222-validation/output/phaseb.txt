@@ -1,0 +1,81 @@
+run-issue265-phase-b: workspace=/mnt/ssd/afldb-c1222-final-phaseb-20261222T0318Z port=55541 tag=i265b-20261222T035610Z-86213237
+run-issue265-phase-b: checkout=/mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+run-issue265-phase-b: started 2026-12-22T03:56:10Z
+run-issue265-phase-b: private cluster up on 127.0.0.1:55541 (postmaster 2895783)
+run-issue265-phase-b: roles and database afldb_test created
+run-issue265-phase-b: db:migrate:test equivalent
+  applying 119_draftguru_gate_app_read.sql ... ok (2 ms)
+
+Applied 119 migration(s).
+run-issue265-phase-b: db:privileges:test equivalent
+run-issue265-phase-b: privileges reconciled
+run-issue265-phase-b: reference data: /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/.venv/bin/python tools/migration/load_reference_data.py --groups sources (as afldb_import)
+AFLDB reference data load
+  data:   /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/data/reference
+  target: afldb_import@127.0.0.1:55541/afldb_test
+
+  [sources] source registry (upsert by key)
+    sources                                   14
+run-issue265-phase-b: sources rows now present (groups loaded: sources):
+  1 wikipedia_first_kick_goal upstream_dataset
+  2 manual_admin_edit manual
+  3 wikipedia_22under22 scrape
+  4 squiggle_api upstream_dataset
+  5 kali_afl_stats upstream_dataset
+  6 afl_api upstream_dataset
+  7 gridley scrape
+  8 wikipedia_after_siren_kicks upstream_dataset
+  9 fitzroy_afldata upstream_dataset
+  10 afltables scrape
+  11 wikipedia scrape
+  13 draftguru scrape
+  14 footywire scrape
+  15 sports_data_lab derived
+run-issue265-phase-b: granting pg_read_all_settings to the three roles of THIS cluster for the proof only
+proof owner: db=afldb_test role=afldb_owner addr=127.0.0.1 port=55541 data_directory=/mnt/ssd/afldb-c1222-final-phaseb-20261222T0318Z/pgdata cluster_name=afldb-i265-phaseb-i265b-20261222T035610Z-86213237 tag=i265b-20261222T035610Z-86213237 -> ok
+proof import: db=afldb_test role=afldb_import addr=127.0.0.1 port=55541 data_directory=/mnt/ssd/afldb-c1222-final-phaseb-20261222T0318Z/pgdata cluster_name=afldb-i265-phaseb-i265b-20261222T035610Z-86213237 tag=i265b-20261222T035610Z-86213237 -> ok
+proof auth: db=afldb_test role=afldb_auth addr=127.0.0.1 port=55541 data_directory=/mnt/ssd/afldb-c1222-final-phaseb-20261222T0318Z/pgdata cluster_name=afldb-i265-phaseb-i265b-20261222T035610Z-86213237 tag=i265b-20261222T035610Z-86213237 -> ok
+proof: all three sessions are on this private cluster
+run-issue265-phase-b: pg_read_all_settings revoked again
+run-issue265-phase-b: armed at 1797911774597; running tests/integration/settle-promotion-deadlock.test.ts (about 10-12 minutes, B7 alone about 5.5)
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B1: AFL Tables · match_results · the promotion is refused at the gate while a settle holds it, and a retry succeeds 5378ms
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B2: AFL Tables · match_results · the promotion waits at the gate, then succeeds once the settle commits 249ms
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B3: AFL API · player_match_stats · the promotion waits at the gate, not on (p, M1); the M2 unit applies; a retry succeeds 5375ms
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B4: AFL API · F-265-1 · the attendance enrichment no longer loses the whole run; the promotion waits at the gate 272ms
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B6: a settle waits behind a promotion that is stuck after its hook, holding nothing, and then completes 1760ms
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B7: both settles give up at the gate after the full wait with a named error, write nothing, and their connections are reused 300721ms
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B8: two settles hold the shared gate at once, neither waits on the other, and a dry-run rollback releases it 509ms
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B9: promotions serialise on the gate: the second is refused while the first holds it, and succeeds once it commits 5306ms
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B10: acquireSettlePromotionGate restores both previous settings, holds the gate to commit and releases it after 20ms
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B11: a waiting promotion delays a later settle, and a waiting settle delays a later promotion 10524ms
+ ✓ tests/integration/settle-promotion-deadlock.test.ts > AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B5: match_attendance · refused at the gate with nothing written; its re-promotion locks the matches in ascending id 5325ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  14:56:15
+   Duration  337.94s (transform 928ms, setup 160ms, import 1000ms, tests 336.42s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-c1222-final-phaseb-20261222T0318Z/phase-b.json
+run-issue265-phase-b: vitest exit code 0
+result: files=1 total=11 passed=11 failed=0 skipped=0 todo=0
+  passed     5378 ms  B1: AFL Tables · match_results · the promotion is refused at the gate while a settle holds it, and a retry succeeds
+  passed      249 ms  B2: AFL Tables · match_results · the promotion waits at the gate, then succeeds once the settle commits
+  passed     5375 ms  B3: AFL API · player_match_stats · the promotion waits at the gate, not on (p, M1); the M2 unit applies; a retry succeeds
+  passed      272 ms  B4: AFL API · F-265-1 · the attendance enrichment no longer loses the whole run; the promotion waits at the gate
+  passed     1760 ms  B6: a settle waits behind a promotion that is stuck after its hook, holding nothing, and then completes
+  passed   300721 ms  B7: both settles give up at the gate after the full wait with a named error, write nothing, and their connections are reused
+  passed      509 ms  B8: two settles hold the shared gate at once, neither waits on the other, and a dry-run rollback releases it
+  passed     5306 ms  B9: promotions serialise on the gate: the second is refused while the first holds it, and succeeds once it commits
+  passed       20 ms  B10: acquireSettlePromotionGate restores both previous settings, holds the gate to commit and releases it after
+  passed    10524 ms  B11: a waiting promotion delays a later settle, and a waiting settle delays a later promotion
+  passed     5325 ms  B5: match_attendance · refused at the gate with nothing written; its re-promotion locks the matches in ascending id
+evidence: expectedTests=11 preflightPassed=true poisoned=null retainedBatches=14/14 residue={} fingerprintsEqual=true teardownProblems=0 partial=false
+RESULT: PASS 11/11, evidence clean
+run-issue265-phase-b: cluster stopped (postmaster 2895783 gone)
+run-issue265-phase-b: port 55541 is free
+run-issue265-phase-b: PASS (11/11, cluster stopped, port free)
+run-issue265-phase-b: removed the cluster directory, secrets, HOME and TMPDIR of this workspace
+run-issue265-phase-b: exit 0 at 2026-12-22T04:01:53Z

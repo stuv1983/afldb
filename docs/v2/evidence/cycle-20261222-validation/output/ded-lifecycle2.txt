@@ -1,0 +1,223 @@
+isolated-pg: afldb_v2_rb_c1222flc2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+    captured 4 adjudication row(s), 1 importer identity row(s) and 3 manual player registration(s)
+    file    : ../lc2-capture/afldb_v2_rb_c1222flc2_test/afl-api-identities.capture.json
+    sha256  : 183d95062fba857bad78491a318cc2a264e19ca04c44cce4d075f392c4633c56
+    payload : 67a3636ba8711e6951e4293ab378c2bc4db2b049cb7831a5274b3588f1f4ef6a
+    marker  : set
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55540/afldb_v2_rb_c1222flc2_test)
+  119 migration file(s), 0 already applied
+
+  applying 001_foundations.sql ... ok (36 ms)
+  applying 002_core_entities.sql ... ok (93 ms)
+  applying 003_matches.sql ... ok (37 ms)
+  applying 004_player_match_stats.sql ... ok (29 ms)
+  applying 005_brownlow_awards.sql ... ok (115 ms)
+  applying 006_draft_relationships.sql ... ok (81 ms)
+  applying 007_derived_stats.sql ... ok (63 ms)
+  applying 008_search.sql ... ok (19 ms)
+  applying 009_fix_name_normalisation.sql ... ok (13 ms)
+  applying 010_import_role_truncate.sql ... ok (8 ms)
+  applying 011_import_role_sequences.sql ... ok (6 ms)
+  applying 012_clubs_deferrable_identity.sql ... ok (8 ms)
+  applying 013_drop_season_premier_fk.sql ... ok (5 ms)
+  applying 014_staging_schema.sql ... ok (15 ms)
+  applying 015_brownlow_grain_and_coverage.sql ... ok (46 ms)
+  applying 016_brownlow_grain_availability.sql ... ok (13 ms)
+  applying 017_club_organizations.sql ... ok (38 ms)
+  applying 018_player_birth_evidence.sql ... ok (26 ms)
+  applying 019_draft_persons.sql ... ok (31 ms)
+  applying 020_attendance_provenance.sql ... ok (12 ms)
+  applying 021_club_organizations_reloadable.sql ... ok (11 ms)
+  applying 022_match_result_integrity.sql ... ok (9 ms)
+  applying 023_auth_submissions.sql ... ok (109 ms)
+  applying 024_beta_join_requests.sql ... ok (20 ms)
+  applying 025_staging_aflw.sql ... ok (93 ms)
+  applying 026_aflw_read_model.sql ... ok (42 ms)
+  applying 027_aflw_read_model_fixes.sql ... ok (16 ms)
+  applying 028_totp_replay_guard.sql ... ok (4 ms)
+  applying 029_admin_roles.sql ... ok (5 ms)
+  applying 030_admin_invites.sql ... ok (19 ms)
+  applying 031_afldb_app_read_only_fix.sql ... ok (6 ms)
+  applying 032_auth_reads_matches_venues.sql ... ok (4 ms)
+  applying 033_contributor_role.sql ... ok (6 ms)
+  applying 034_site_settings.sql ... ok (13 ms)
+  applying 035_early_access_answers.sql ... ok (4 ms)
+  applying 036_unlimited_access_codes.sql ... ok (5 ms)
+  applying 037_site_media.sql ... ok (15 ms)
+  applying 038_site_media_not_public.sql ... ok (4 ms)
+  applying 039_app_read_is_fail_closed.sql ... ok (27 ms)
+  applying 040_password_reset.sql ... ok (6 ms)
+  applying 041_fk_indexes_and_dead_indexes.sql ... ok (43 ms)
+  applying 042_awards_natural_keys.sql ... ok (18 ms)
+  applying 043_submission_content_lookup.sql ... ok (7 ms)
+  applying 044_schema_integrity.sql ... ok (45 ms)
+  applying 045_import_write_is_fail_closed.sql ... ok (57 ms)
+  applying 046_nl_search_log.sql ... ok (15 ms)
+  applying 047_nl_search_log_observability.sql ... ok (31 ms)
+  applying 048_nl_search_log_jsonb_repair.sql ... ok (6 ms)
+  applying 049_nl_search_feedback.sql ... ok (22 ms)
+  applying 050_nl_search_fk_indexes.sql ... ok (9 ms)
+  applying 051_nl_search_run_tag.sql ... ok (4 ms)
+  applying 052_app_health_events.sql ... ok (24 ms)
+  applying 053_player_achievements.sql ... ok (46 ms)
+  applying 054_fix_player_achievement_comments.sql ... ok (4 ms)
+  applying 055_nl_search_log_achievement_grain.sql ... ok (5 ms)
+  applying 056_player_link_review.sql ... ok (35 ms)
+  applying 057_data_edits.sql ... ok (18 ms)
+  applying 058_data_edits_editor_entities.sql ... ok (5 ms)
+  applying 059_honour_team_member_identity.sql ... ok (14 ms)
+  applying 060_wikipedia_22_under_22_source.sql ... ok (4 ms)
+  applying 061_award_winner_sort_order.sql ... ok (5 ms)
+  applying 062_player_match_period_stats.sql ... ok (25 ms)
+  applying 063_external_current_match_sources.sql ... ok (26 ms)
+  applying 064_matches_external_provenance.sql ... ok (10 ms)
+  applying 065_career_frees_derived.sql ... ok (9 ms)
+  applying 066_atomic_audit_import_grants.sql ... ok (5 ms)
+  applying 067_player_link_match_candidates.sql ... ok (31 ms)
+  applying 068_import_reads_link_resolutions.sql ... ok (4 ms)
+  applying 069_draft_source_identity.sql ... ok (16 ms)
+  applying 070_import_reads_link_suggestions.sql ... ok (4 ms)
+  applying 071_audit_link_fk_indexes.sql ... ok (11 ms)
+  applying 072_dob_conflict_ownership.sql ... ok (19 ms)
+  applying 073_data_overrides.sql ... ok (14 ms)
+  applying 074_source_observation_spine.sql ... ok (64 ms)
+  applying 075_data_overrides_fk_index.sql ... ok (4 ms)
+  applying 076_afltables_settle_projections.sql ... ok (47 ms)
+  applying 077_afl_api_lineups.sql ... ok (23 ms)
+  applying 078_data_overrides_admin_write.sql ... ok (3 ms)
+  applying 079_nl_search_log_head_to_head_grain.sql ... ok (2 ms)
+  applying 080_external_grids.sql ... ok (37 ms)
+  applying 081_nl_search_telemetry_clear.sql ... ok (4 ms)
+  applying 082_auth_audit_log_jsonb_repair.sql ... ok (3 ms)
+  applying 083_canonical_auto_apply.sql ... ok (22 ms)
+  applying 084_round_type_wildcard_final.sql ... ok (2 ms)
+  applying 085_matches_is_finals_series.sql ... ok (27 ms)
+  applying 086_player_height_evidence.sql ... ok (18 ms)
+  applying 087_coaches.sql ... ok (30 ms)
+  applying 088_father_son_link_checks.sql ... ok (6 ms)
+  applying 089_after_siren_kicks.sql ... ok (30 ms)
+  applying 090_players_height_evidence_fk_index.sql ... ok (5 ms)
+  applying 091_access_code_delete.sql ... ok (2 ms)
+  applying 092_nl_search_log_coach_record_grain.sql ... ok (3 ms)
+  applying 093_nl_search_log_after_siren_grain.sql ... ok (4 ms)
+  applying 094_brownlow_admin_workflow.sql ... ok (50 ms)
+  applying 095_coach_admin_overrides.sql ... ok (6 ms)
+  applying 096_season_list_members.sql ... ok (27 ms)
+  applying 097_fixtures.sql ... ok (37 ms)
+  applying 098_club_leadership.sql ... ok (35 ms)
+  applying 099_normalise_unicode_whitespace.sql ... ok (11 ms)
+  applying 100_nl_search_log_family_grain.sql ... ok (5 ms)
+  applying 101_awards_honours_lifecycle.sql ... ok (22 ms)
+  applying 102_special_records_lifecycle.sql ... ok (11 ms)
+  applying 103_afl_api_match_projections.sql ... ok (96 ms)
+  applying 104_afl_api_identity_adjudications.sql ... ok (26 ms)
+  applying 105_prod_actor_lifecycle_assertion.sql ... ok (7 ms)
+  applying 106_afl_api_identity_corrected_action.sql ... ok (7 ms)
+  applying 107_canonical_applications_delete_audit.sql ... ok (6 ms)
+  applying 108_import_reads_data_edits.sql ... ok (5 ms)
+  applying 109_import_reads_player_match_period_stats.sql ... ok (5 ms)
+  applying 110_match_sheet_player_match_stats_authority.sql ... ok (5 ms)
+  applying 111_curated_award_proposals.sql ... ok (57 ms)
+  applying 112_derived_award_results.sql ... ok (34 ms)
+  applying 113_brownlow_eligibility_decisions.sql ... ok (32 ms)
+  applying 114_award_projections_and_curated_revisions.sql ... ok (30 ms)
+  applying 115_adjudication_supersession_fk_index.sql ... ok (7 ms)
+  applying 116_brownlow_correction_receipts.sql ... ok (14 ms)
+  applying 117_brownlow_provider_eligibility_unknown.sql ... ok (5 ms)
+  applying 118_fixtures_unconfirmed_participants.sql ... ok (8 ms)
+  applying 119_draftguru_gate_app_read.sql ... ok (5 ms)
+
+Applied 119 migration(s).
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+psql:tools/maintenance/privileges.sql:200: NOTICE:  afldb_app: 57 public relations readable, 26 revoked
+psql:tools/maintenance/privileges.sql:510: NOTICE:  afldb_import: 47 registered tables writable, 36 relations revoked
+psql:tools/maintenance/privileges.sql:692: NOTICE:  afldb_auth: grants applied on 41 of 41 tables, 42 other relations revoked
+psql:tools/maintenance/privileges.sql:776: NOTICE:  nl_search_telemetry_clear(): PUBLIC revoked, afldb_auth EXECUTE granted
+psql:tools/maintenance/privileges.sql:845: NOTICE:  assert_viable_super_admin_actor(): PUBLIC revoked, afldb_import EXECUTE granted
+psql:tools/maintenance/privileges.sql:899: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+AFLDB reference data load
+  data:   /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/data/reference
+  target: afldb_import@127.0.0.1:55540/afldb_v2_rb_c1222flc2_test
+
+  [sources] source registry (upsert by key)
+    sources                                   14
+  [seasons] season range, league eras, status
+    seasons                                  131  (1897-2027; 1 in progress)
+  [clubs] club identities, aliases, organizations, relations
+    clubs                                     24  (18 current)
+    club_aliases                              48
+    club_organizations                        21  (3 relations)
+  [coverage] stat definitions and historical stat coverage
+    stat_definitions                          24
+    stat_availability                      3,120  (1159 season/stat pairs recorded)
+    REFUSED: The adjudication capture file does not match its own payload hash: it was altered after capture.
+    REFUSED: The adjudication capture file does not match its own payload hash: it was altered after capture.
+    REFUSED: The adjudication capture file does not match its own payload hash: it was altered after capture.
+    REFUSED: The rebuild marker does not match the pending capture file; refusing to reinstate. Nothing was written.
+    REFUSED: The rebuild marker does not match the pending capture file; refusing to reinstate. Nothing was written.
+    REFUSED: The rebuild marker does not match the pending capture file; refusing to reinstate. Nothing was written.
+    REFUSED: The rebuild marker (payload 67a3636ba871…, file 183d95062fba…, captured 2026-12-22T04:24:17.754Z) does not match the pending capture at /mnt/ssd/afldb-c1222-final-20261222T0318Z/lc2-capture/alt-forged/afldb_v2_rb_c1222flc2_test/afl-api-identities.capture.json (payload 6f2351dcc877…, file ba868c6093d3…). This is the wrong or a tampered capture; reconcile by hand.
+    REFUSED: The rebuild marker (payload 67a3636ba871…, file 183d95062fba…, captured 2026-12-22T04:24:17.754Z) does not match the pending capture at /mnt/ssd/afldb-c1222-final-20261222T0318Z/lc2-capture/alt-forged/afldb_v2_rb_c1222flc2_test/afl-api-identities.capture.json (payload 6f2351dcc877…, file ba868c6093d3…). This is the wrong or a tampered capture; reconcile by hand.
+    REFUSED: The adjudication capture was taken from 'afldb_v2_rb_other_test', not 'afldb_v2_rb_c1222flc2_test'. A capture is only ever reinstated into the database it came from.
+    REFUSED: A rebuild marker (payload 67a3636ba871…, file 183d95062fba…, captured 2026-12-22T04:24:17.754Z) is present on afldb_v2_rb_c1222flc2_test, but no pending capture file exists at /mnt/ssd/afldb-c1222-final-20261222T0318Z/lc2-capture/alt-no-pending/afldb_v2_rb_c1222flc2_test/afl-api-identities.capture.json. Never capturing live over this: point AFLDB_REBUILD_CAPTURE_ROOT at the location holding the pending capture, or resolve by hand.
+    REFUSED: A rebuild marker (payload 67a3636ba871…, file 183d95062fba…, captured 2026-12-22T04:24:17.754Z) is present on afldb_v2_rb_c1222flc2_test, but no pending capture file exists at /mnt/ssd/afldb-c1222-final-20261222T0318Z/lc2-capture/alt-no-pending/afldb_v2_rb_c1222flc2_test/afl-api-identities.capture.json. Never capturing live over this: point AFLDB_REBUILD_CAPTURE_ROOT at the location holding the pending capture, or resolve by hand.
+    REFUSED: A rebuild marker and a pending capture (4 ledger row(s), 1 importer row(s), 3 registration(s), 2026-12-22T04:24:17.754Z) exist, and the live database is empty (most likely reset by an earlier failed run). Re-run with --recover-afl-api-adjudications to reinstate from that capture.
+    REFUSED: The rebuild marker does not match the pending capture file; refusing to reinstate. Nothing was written.
+    REFUSED: The rebuild marker does not match the pending capture file; refusing to reinstate. Nothing was written.
+    REFUSED: The rebuild marker (payload aaaaaaaaaaaa…, file bbbbbbbbbbbb…, captured 2026-12-22T04:24:17.754Z) does not match the pending capture at /mnt/ssd/afldb-c1222-final-20261222T0318Z/lc2-capture/afldb_v2_rb_c1222flc2_test/afl-api-identities.capture.json (payload 67a3636ba871…, file 183d95062fba…). This is the wrong or a tampered capture; reconcile by hand.
+    REFUSED: The rebuild marker (payload aaaaaaaaaaaa…, file bbbbbbbbbbbb…, captured 2026-12-22T04:24:17.754Z) does not match the pending capture at /mnt/ssd/afldb-c1222-final-20261222T0318Z/lc2-capture/afldb_v2_rb_c1222flc2_test/afl-api-identities.capture.json (payload 67a3636ba871…, file 183d95062fba…). This is the wrong or a tampered capture; reconcile by hand.
+    registrations: 3 creation record(s) reinstated (2 to re-create, 1 to bind to a source-owned player)
+    actors       : 0 reused, 1 attribution-only created (captured role, disabled, no credentials)
+    marker       : kept (cleared only by the AFL API reinstate stage)
+AFLDB-ISSUE-245 manual registration replay
+  target: afldb_import@127.0.0.1:55540/afldb_v2_rb_c1222flc2_test
+  replayed replay_admin_overrides(players) over 3 creation record(s): committed
+    registrations: 3 replayed exactly (player, manual identity, AFL Tables identity, creation record)
+    importer: 1 inserted, 0 no-op
+    ledger  : reinstated 4 row(s) under their original ids; next id 5
+    actors  : 1 reused (0 with a different current role, left unchanged), 0 attribution-only created (captured role, disabled, no credentials)
+    replay  : 2 inserted, 0 no-op, 0 superseded (expected 0); bijection OK
+    marker  : cleared inside this transaction
+    capture : payload 67a3636ba8711e6951e4293ab378c2bc4db2b049cb7831a5274b3588f1f4ef6a, archived as ../lc2-capture/afldb_v2_rb_c1222flc2_test/afl-api-identities.20261222T042417754Z.67a3636ba871.reinstated.json
+    afl_api combined importer/human identity invariant: OK (no rebuild marker remains)
+    REFUSED: No pending adjudication capture in ../lc2-capture/afldb_v2_rb_c1222flc2_test: the capture stage did not run.
+    captured 4 adjudication row(s), 1 importer identity row(s) and 3 manual player registration(s)
+    file    : ../lc2-capture/alt-roundtrip/afldb_v2_rb_c1222flc2_test/afl-api-identities.capture.json
+    sha256  : c8cb66fdde75f961e3b0068f41bc1669fe3d3ce4d6aa2c54e776bc9e3f0d63a1
+    payload : 4a0ea03bc8e7e3a918ba7fbfe238b845303416032e4da3a6532a34581b522d55
+    marker  : set
+ ✓ tests/integration/isolated-populated-lifecycle.test.ts (17 tests) 21428ms
+     ✓ seeds a populated state through the product writers: 4 ledger rows, 1 importer row, 3 registrations  469ms
+     ✓ the real capture stage captures all three sections and sets the rebuild marker  825ms
+     ✓ the real RESET_SQL and the real migrations/privileges/reference stages leave an empty, renumber-ready database  4706ms
+       ✓ a capture whose payload was altered after capture is refused (payload hash)  1940ms
+       ✓ a self-consistent capture with a DIFFERENT payload is refused against the authentic marker  3362ms
+       ✓ a capture taken from another database is refused  626ms
+       ✓ a marker with NO pending capture file is never captured over (the lost-capture path)  1357ms
+       ✓ a plain capture over the authentic pending capture on an emptied database refuses without --recover  716ms
+       ✓ a CHANGED marker (another capture's digests) refuses every stage; the authentic marker then works again  2741ms
+       ✓ registrations-reinstate: 3 creation records back, 2 to re-create and 1 to bind to the baseline player  717ms
+       ✓ the production replay re-creates the players and binds the third to the source-owned one  327ms
+       ✓ registrations-verify: every registration is back under its token, path and creation record  701ms
+       ✓ reinstate: ledger under original ids, importer row and human identities replayed, marker cleared  739ms
+       ✓ bijection: the combined importer/human identity invariant holds  683ms
+       ✓ a second reinstate has no pending capture and refuses; a fresh capture reproduces the same durable sections  1355ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  15:24:13
+   Duration  23.97s (transform 1.58s, setup 173ms, import 2.00s, tests 21.43s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-c1222-final-20261222T0318Z/evidence/reports/lifecycle2.json

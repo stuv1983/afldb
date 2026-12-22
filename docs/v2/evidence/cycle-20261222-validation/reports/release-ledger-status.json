@@ -1,0 +1,18 @@
+{
+ "revision": "7b129a549fa63c2bf7a9b50faf13ae48f946d155",
+ "treeMigrations": 119,
+ "lastTree": "119_draftguru_gate_app_read.sql",
+ "status": "ok",
+ "problems": [],
+ "ledger": {
+  "rows": 119,
+  "last": "119_draftguru_gate_app_read.sql",
+  "namesDigest": "e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf",
+  "baseRows": 118,
+  "baseLast": "118_fixtures_unconfirmed_participants.sql",
+  "baseNamesDigest": "e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b",
+  "pending": [
+   "119_draftguru_gate_app_read.sql"
+  ]
+ }
+}

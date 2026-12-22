@@ -1,0 +1,5 @@
+isolated-pg: afldb_v2_rb_c1222fp_overlay_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running node
+tier P plan: labels=64 (ids changed from production: 3); rookie selections=8 (every player resolves exactly once)
+labels: 64 written and verified by the audited applier
+rookie selections: 8 written in one transaction
+tier P built on afldb_v2_rb_c1222fp_overlay_test: report /mnt/ssd/afldb-c1222-final-20261222T0318Z/tierp/tier-p-report.json; content fingerprint f7a52d566525e78775d9e7810eee72be70d3f1c603145f5219954818457551bb

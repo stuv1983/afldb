@@ -1,0 +1,1517 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+ ✓ tests/db-test-rebuild.test.ts (1178 tests | 1 skipped) 32933ms
+         ✓ refuses an unbound .node addon on the runner-style CommonJS TypeScript path before it is loaded  500ms
+         ✓ loads a real bound dependency through mjs and the actual tsx preload  426ms
+         ✓ loads a real bound dependency through cjs and the actual tsx preload  397ms
+         ✓ loads a real bound dependency through ts and the actual tsx preload  492ms
+         ✓ loads the runner-style CommonJS TypeScript path with real type transformation  497ms
+         ✓ refuses ancestor imports on the runner-style CommonJS TypeScript path  490ms
+         ✓ refuses resolvable ancestor dependency before sentinel execution via mjs  445ms
+         ✓ refuses resolvable ancestor dependency before sentinel execution via cjs  451ms
+         ✓ refuses resolvable ancestor dependency before sentinel execution via ts  543ms
+         ✓ rejects changed bound dependency bytes at module load via mjs  396ms
+         ✓ rejects changed bound dependency bytes at module load via cjs  398ms
+         ✓ rejects changed bound dependency bytes at module load via ts  501ms
+         ✓ uses the real TS loader for an inventoried workspace alias and transitive import  527ms
+         ✓ refuses an unbound workspace alias target before its code executes  516ms
+         ✓ loads a real hard-linked module only when the policy declares that exact link count  2813ms
+       ✓ resolves the isolated candidate to 1640 with all 2026 included and preserves full stage order  370ms
+         ✓ the ordinary and final checks still reject a pending marker, and the capture recheck still needs the resting one  359ms
+       ✓ the real checkout (its WHOLE node_modules tree is walked) agrees with a direct lstat of its own node_modules chain (a linked install refuses by design)  363ms
+         ✓ db:privileges (direct run): runs its work, refusing rather than skipping  1247ms
+         ✓ the ownership census CLI refuses before reading its evidence or launching psql  314ms
+         ✓ the reset proof CLI refuses before opening a session or launching psql  796ms
+         ✓ the convergence rehearsal refuses before connecting or seeding anything  1076ms
+     ✓ the provider/match namespace is absent from every tracked AFL API data file  979ms
+       ✓ owns a provider namespace, a profile path and a notes marker no tracked source carries  1894ms
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate with no player_match_stats record PASSes with zero counts and reads nothing new
+
+[PASS] data_overrides players replay predicted on the candidate (AFLDB-ISSUE-237 A4.2)
+       target data_overrides read from o; identities and CHECK columns from c
+       creation records replayable: 0 (present 0, bind 0, create 0); source-keyed corrections resolving: 0
+       players the merge UPDATE writes: 0 (candidate rows read by id: 0)
+       candidate manual identities no target creation record names: 0 (each a STOP)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate with no player_match_stats record PASSes with zero counts and reads nothing new
+
+[PASS] data_overrides match-keyed replay targets exist in the candidate (AFLDB-ISSUE-237 A4.3)
+       target data_overrides read from o; matches from c (max season 2025)
+       active matches / match_coaches overrides resolving to a candidate match: 0
+
+[PASS] data_overrides player_match_stats replay predicted on the candidate (AFLDB-ISSUE-257 A4.4)
+       target data_overrides read from o; matches, identities, clubs and rows from c
+       active player_match_stats records: 0 over 0 key(s); resolving with authority: 0 (durable additions 0, durable removals 0)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[PASS] data_overrides players replay predicted on the candidate (AFLDB-ISSUE-237 A4.2)
+       target data_overrides read from o; identities and CHECK columns from c
+       creation records replayable: 0 (present 0, bind 0, create 0); source-keyed corrections resolving: 0
+       players the merge UPDATE writes: 0 (candidate rows read by id: 0)
+       candidate manual identities no target creation record names: 0 (each a STOP)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[PASS] data_overrides match-keyed replay targets exist in the candidate (AFLDB-ISSUE-237 A4.3)
+       target data_overrides read from o; matches from c (max season 2025)
+       active matches / match_coaches overrides resolving to a candidate match: 0
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[PASS] data_overrides player_match_stats replay predicted on the candidate (AFLDB-ISSUE-257 A4.4)
+       target data_overrides read from o; matches, identities, clubs and rows from c
+       active player_match_stats records: 1 over 1 key(s); resolving with authority: 1 (durable additions 0, durable removals 0)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[PASS] data_overrides players replay predicted on the candidate (AFLDB-ISSUE-237 A4.2)
+       target data_overrides read from o; identities and CHECK columns from c
+       creation records replayable: 0 (present 0, bind 0, create 0); source-keyed corrections resolving: 0
+       players the merge UPDATE writes: 0 (candidate rows read by id: 0)
+       candidate manual identities no target creation record names: 0 (each a STOP)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[PASS] data_overrides match-keyed replay targets exist in the candidate (AFLDB-ISSUE-237 A4.3)
+       target data_overrides read from o; matches from c (max season 2025)
+       active matches / match_coaches overrides resolving to a candidate match: 0
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[FAIL] data_overrides player_match_stats replay predicted on the candidate (AFLDB-ISSUE-257 A4.4)
+       target data_overrides read from o; matches, identities, clubs and rows from c
+       active player_match_stats records: 1 over 1 key(s); resolving with authority: 0 (durable additions 0, durable removals 0)
+       STOP player_match_stats override 2025|1|2025-03-13|Richmond|Carlton|afltables:players/P/P_Player.html: field record has no player_match_stats row on the candidate and no durable addition behind it
+       A4.4: the post-swap player_match_stats replay would refuse (replay_admin_overrides raises, nothing commits). STOP before the swap; return the named records to source or repair them, never by name or players.id.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > live target with zero afl_api-owned matches: PASS
+
+[PASS] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : none
+       outside scope : none (in progress or later; reported, never blocked here)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > one afl_api-owned match in a completed season: FAIL, naming the season and its count
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 2025 (1)
+       outside scope : none (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 2025 (1). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > several completed seasons: every one named with its exact count; the in-progress season never
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 1990 (2), 2019 (5), 2025 (1)
+       outside scope : 2026 (40) (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 1990 (2), 2019 (5), 2025 (1). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > in-progress-only ownership is not blocked by this completed-season rule
+
+[PASS] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : none
+       outside scope : 2026 (207) (in progress or later; reported, never blocked here)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a census that cannot be taken never passes: no matches table, a damaged schema, the wrong database
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : none
+       outside scope : none (in progress or later; reported, never blocked here)
+       STOP target afldb_prod has no public.matches. A promotion target is an existing AFLDB database: an absent table is not evidence that nothing is owned, so the census cannot pass.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a census that cannot be taken never passes: no matches table, a damaged schema, the wrong database
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: public.matches exists but public.sources or matches.source_id does not, so the owner of its rows cannot be determined. A damaged schema never satisfies this census (AFLDB-ISSUE-233 D-233-3). Nothing has been changed.
+       STOP: the census could not be taken; this promotion does not proceed.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a census that cannot be taken never passes: no matches table, a damaged schema, the wrong database
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: public.matches exists but public.sources or matches.source_id does not, so the owner of its rows cannot be determined. A damaged schema never satisfies this census (AFLDB-ISSUE-233 D-233-3). Nothing has been changed.
+       STOP: the census could not be taken; this promotion does not proceed.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a census that cannot be taken never passes: no matches table, a damaged schema, the wrong database
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: the census read database 'afldb_test', not 'afldb_prod'.
+       STOP: the census could not be taken; this promotion does not proceed.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a source or candidate with zero cannot mask the live target: the gate reads only the target connection
+
+[PASS] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       candidate: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : none
+       outside scope : none (in progress or later; reported, never blocked here)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a source or candidate with zero cannot mask the live target: the gate reads only the target connection
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 2024 (3)
+       outside scope : none (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 2024 (3). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > late ownership appearing after an earlier phase is caught by the frozen pre-cutover, candidate and kept-database reads
+
+[PASS] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : none
+       outside scope : 2026 (12) (in progress or later; reported, never blocked here)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > late ownership appearing after an earlier phase is caught by the frozen pre-cutover, candidate and kept-database reads
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 2025 (1)
+       outside scope : 2026 (12) (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 2025 (1). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > late ownership appearing after an earlier phase is caught by the frozen pre-cutover, candidate and kept-database reads
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       live target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 2025 (1)
+       outside scope : 2026 (12) (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 2025 (1). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > late ownership appearing after an earlier phase is caught by the frozen pre-cutover, candidate and kept-database reads
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       kept afldb_prod_pre_rebuild_20261001: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 2025 (1)
+       outside scope : 2026 (12) (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod_pre_rebuild_20261001: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 2025 (1). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+ ✓ tests/db-promotion-check.test.ts (481 tests) 1527ms
+ ✓ tests/current-season-import.test.ts (361 tests) 1013ms
+ ✓ tests/nl-parser.test.ts (684 tests) 789ms
+ ✓ tests/site-design.test.ts (489 tests) 4080ms
+     ✓ P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design's bound query; the box chain at 360 leaves at least 4 px  371ms
+ ✓ tests/player-link-mutations.test.ts (187 tests) 469ms
+ ✓ tests/season-rollover.test.ts (418 tests) 2611ms
+ ✓ tests/afl-api-cutover.test.ts (477 tests) 46011ms
+     ✓ retired: refuses before fitzRoy is loaded  760ms
+     ✓ missing: refuses before fitzRoy is loaded  768ms
+     ✓ garbage: refuses before fitzRoy is loaded  758ms
+     ✓ unbounded: refuses before fitzRoy is loaded  764ms
+     ✓ beyond: an active switch behind the register refuses as out of bounds  770ms
+     ✓ active: passes the gate (then stops on the missing contract or package, offline)  788ms
+     ✓ active: passes the gate  499ms
+       ✓ acquire_core.R: 'integer 2026 bounds [2026]' -> 'active'  793ms
+       ✓ acquire_core.R: '2026.0 bounds [2026]' -> 'active'  774ms
+       ✓ acquire_core.R: '2.026e3 (an exponent form of 2026) bo…' -> 'active'  787ms
+       ✓ acquire_core.R: '2026.0 bounds [2026.0]' -> 'active'  775ms
+       ✓ acquire_core.R: '2027.0 bounds [2026]' -> 'active'  796ms
+       ✓ acquire_core.R: '2026.0 bounds an empty register' -> 'active'  783ms
+       ✓ acquire_core.R: '2026.0 with [2027] is out of bounds' -> 'out_of_bounds'  770ms
+       ✓ acquire_core.R: '2026.0 with [2027.0] is out of bounds' -> 'out_of_bounds'  778ms
+       ✓ acquire_core.R: '2026.0 with [2026, 2027.0] is out of …' -> 'out_of_bounds'  799ms
+       ✓ acquire_core.R: 'a fractional season in the register' -> 'out_of_bounds'  777ms
+       ✓ acquire_core.R: 'a boolean season in the register' -> 'out_of_bounds'  783ms
+       ✓ acquire_core.R: 'a string season in the register' -> 'out_of_bounds'  790ms
+       ✓ acquire_core.R: 'a null season in the register' -> 'out_of_bounds'  801ms
+       ✓ acquire_core.R: 'a non-finite season in the register (…' -> 'out_of_bounds'  794ms
+       ✓ acquire_core.R: 'a fractional last_season' -> 'retired'  772ms
+       ✓ acquire_core.R: 'a boolean last_season' -> 'retired'  764ms
+       ✓ acquire_core.R: 'a string last_season' -> 'retired'  761ms
+       ✓ acquire_core.R: 'a null last_season' -> 'retired'  777ms
+       ✓ acquire_core.R: 'a non-finite last_season (1e999)' -> 'retired'  771ms
+       ✓ acquire_core.R: 'a NaN last_season (not valid JSON)' -> 'retired'  765ms
+       ✓ acquire_core.R: 'an Infinity last_season (not valid JS…' -> 'retired'  757ms
+       ✓ acquire_core.R: 'a retired switch with 2026.0' -> 'retired'  775ms
+       ✓ acquire_core.R: 'a retired switch with 2026.0 and [202…' -> 'retired'  767ms
+       ✓ acquire_club_lists.R: 'integer 2026 bounds [2026]' -> 'active'  502ms
+       ✓ acquire_club_lists.R: '2026.0 bounds [2026]' -> 'active'  499ms
+       ✓ acquire_club_lists.R: '2.026e3 (an exponent form of 2026) bo…' -> 'active'  501ms
+       ✓ acquire_club_lists.R: '2026.0 bounds [2026.0]' -> 'active'  502ms
+       ✓ acquire_club_lists.R: '2027.0 bounds [2026]' -> 'active'  501ms
+       ✓ acquire_club_lists.R: '2026.0 bounds an empty register' -> 'active'  501ms
+         ✓ a fixture that ignores its token fails the teardown with its PID, run token and evidence directory, and nothing is deleted  310ms
+         ✓ several unresponsive processes share one bounded deadline, after every token has been written  411ms
+         ✓ a still-running owned handle that outlives the deadline is ended through the handle, never by PID  308ms
+       ✓ a watchdog that never publishes times out, is stopped, and leaves a stand-down marker  1614ms
+       ✓ the watchdog command runs through the tsx loader with no wrapper, so the spawned PID is the watchdog's own  313ms
+       ✓ over a real process: an abort ends it, confirmed by its exit, and the process is gone  407ms
+         ✓ over a real process: the tsx loader runs the script in the spawned PID itself, where the tsx CLI does not  615ms
+         ✓ over a real process: a descendant that keeps the inherited pipes open does not keep the parent alive once the result is produced  926ms
+         ✓ over a real process that ignores SIGTERM (POSIX): SIGKILL ends it after the grace  361ms
+           ✓ a real acquire process stopped by the deadline: HALT, the process gone, restored before the result, no settle  316ms
+stdout | tests/correct-afl-api-identity-cli.test.ts > AFLDB-ISSUE-238 stage-aware PRE-SWAP SAT-1 / CRV: exactly the declared pending-D15 providers may lack a resolved row (production contract correction found by the DEV rehearsal) > CRV (gateAflApiCorrectedReplayVerification) applies the shared contract, not a second rule > 21. resolved set == C_promotion while the exact linked set is pending D15 -> PASS
+
+[PASS] afl_api corrected identities — replay verification (CRV, §7.5)
+       1 C_promotion provider(s) verified on the candidate
+       CD_I (adjudication 2): identity resolved, replay batch as predicted, correction satisfied
+
+stdout | tests/correct-afl-api-identity-cli.test.ts > AFLDB-ISSUE-238 stage-aware PRE-SWAP SAT-1 / CRV: exactly the declared pending-D15 providers may lack a resolved row (production contract correction found by the DEV rehearsal) > CRV (gateAflApiCorrectedReplayVerification) applies the shared contract, not a second rule > the same world with nothing declared -> FAIL (24: undeclared missing linked provider)
+
+[FAIL] afl_api corrected identities — replay verification (CRV, §7.5)
+       1 C_promotion provider(s) verified on the candidate
+       STOP CD_I: Q2 STOP [SAT-1] identity_contradicts: extended bijection: {"kind":"bijection_mismatch","mismatch":{"kind":"ledger_without_row","externalId":"CD_J"}}
+
+stdout | tests/correct-afl-api-identity-cli.test.ts > AFLDB-ISSUE-238 stage-aware PRE-SWAP SAT-1 / CRV: exactly the declared pending-D15 providers may lack a resolved row (production contract correction found by the DEV rehearsal) > CRV (gateAflApiCorrectedReplayVerification) applies the shared contract, not a second rule > 22. a pending provider already resolved pre-swap -> FAIL
+
+[FAIL] afl_api corrected identities — replay verification (CRV, §7.5)
+       1 C_promotion provider(s) verified on the candidate
+       STOP CD_I: Q2 STOP [SAT-1] identity_contradicts: extended bijection: {"kind":"pending_d15_materialised_early","externalId":"CD_J"}
+
+stdout | tests/correct-afl-api-identity-cli.test.ts > AFLDB-ISSUE-238 stage-aware PRE-SWAP SAT-1 / CRV: exactly the declared pending-D15 providers may lack a resolved row (production contract correction found by the DEV rehearsal) > CRV (gateAflApiCorrectedReplayVerification) applies the shared contract, not a second rule > 23. the corrected provider absent -> FAIL, whatever is declared
+
+[FAIL] afl_api corrected identities — replay verification (CRV, §7.5)
+       1 C_promotion provider(s) verified on the candidate
+       STOP CD_I: no afl_api identity row exists after the replay
+       STOP CD_I: Q2 STOP [SAT-1] identity_contradicts: extended bijection: {"kind":"bijection_mismatch","mismatch":{"kind":"ledger_without_row","externalId":"CD_I"}}
+       STOP CD_I: Q2 STOP [SAT-1] identity_contradicts: the external identity or ledger chain is not resolved to P' with a valid chain
+
+ ✓ tests/correct-afl-api-identity-cli.test.ts (276 tests) 429ms
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-x0uzcA/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-8Qouvn/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-q5hvcE/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M2: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-hEIfFD/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-upVkr3/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-0ZRREc/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000-2
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-0ZRREc/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000-2/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000-2
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-LCFSwc/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000-2/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000 [--fixtures-only: season fixture feed only, no CFS/token, no playerStats/matchRoster]
+  season feed: 2 match(es); selected: 1
+  CD_M1: fixture acquired (--fixtures-only — no playerStats/matchRoster requested)
+  manifest: /tmp/afldb-issue-228-acquire-osbodU/data/sources/afl_api/fixtures/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000-2 [--fixtures-only: season fixture feed only, no CFS/token, no playerStats/matchRoster]
+  season feed: 2 match(es); selected: 1
+  CD_M1: fixture acquired (--fixtures-only — no playerStats/matchRoster requested)
+  manifest: /tmp/afldb-issue-228-acquire-osbodU/data/sources/afl_api/fixtures/afl-api-2026-2026-09-19-143000-2/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000 [--fixtures-only: season fixture feed only, no CFS/token, no playerStats/matchRoster]
+  season feed: 2 match(es); selected: 1
+  CD_M1: fixture acquired (--fixtures-only — no playerStats/matchRoster requested)
+  manifest: /tmp/afldb-issue-228-acquire-3SSwOG/data/sources/afl_api/fixtures/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000 [--fixtures-only: season fixture feed only, no CFS/token, no playerStats/matchRoster]
+  season feed: 2 match(es); selected: 1
+  CD_M2: fixture acquired (--fixtures-only — no playerStats/matchRoster requested)
+  manifest: /tmp/afldb-issue-228-acquire-KHR4uJ/data/sources/afl_api/fixtures/afl-api-2026-2026-09-19-143000/manifest.json
+ ✓ tests/afl-api-match.test.ts (247 tests) 813ms
+ ✓ tests/draftguru-acquisition.test.ts (169 tests) 24216ms
+     ✓ canonicalisation is idempotent and rejects trailing slashes and foreign hosts  398ms
+     ✓ refuses a residual input that is short, blank-padded, duplicated or foreign  329ms
+     ✓ completes with fetched + failed = 120 (failed > 0) and writes the manifest LAST  361ms
+     ✓ reuses terminal successes and terminal failures byte-for-byte on resume  347ms
+     ✓ maps every stored filename back to its exact player_url  359ms
+     ✓ rebuilds byte-identically from the accepted Stage A snapshot  354ms
+     ✓ aggregates a fully-fetched population snapshot without crashing (KeyError regression)  374ms
+     ✓ records Stage B3's own provenance in sample_basis, never Stage B1's residual_input  373ms
+     ✓ computes the O-3 crawl_failure_ceiling and failure_concentration fields for a real B3 run  374ms
+     ✓ every outcome, name-variant table, club-overlap gating, games/birth-year rules, deterministic audit selection, refusals and the no-network/no-database guarantee all hold on the real tool  522ms
+     ✓ pack validation, checkpoint/lock/finalisation, the event-club appearance relationship derivation, its acknowledgement gate, identity-verdict independence and checkpoint schema migration all hold on the real tool  1472ms
+     ✓ lineage hash chain, schema/partition, parent containment, the exact v1 -> v2 transition, fail-closed refusals and the read-only/no-database guarantee all hold on the real tool  406ms
+     ✓ frame derivation, salted ordering, disjointness, the child-validation gate, refusals and the output lifecycle all hold on the real tool  300ms
+     ✓ sample-order review, identity/deployment separation, failure surfacing, refusals, the output lifecycle, the operator-verdict link and the acceptance rule all hold on the real tools  1330ms
+     ✓ queue deduplication, navigation, filters, checkpoint/resume, verdict contract, evidence links, finalisation gating and deterministic rendering all hold on the real tool  403ms
+     ✓ DSN guard, read-only discipline, hash pins, classification refusals, verify checks and the no-artefact guarantee all hold on the real tool  5725ms
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+release: PROMOTED e95621f1d00b-MvUvDyMHIZ1QX9J9; previous 3eb79106bca5-6lpdoUim6cUcnZ8S. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+release: then: node deploy/release.mjs status --expect e95621f1d00b-MvUvDyMHIZ1QX9J9 --root /tmp/afldb-329-route-NxOybQ/afldb-releases
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+release: PROMOTED e95621f1d00b-MvUvDyMHIZ1QX9J9; previous 3eb79106bca5-6lpdoUim6cUcnZ8S. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT]: the restart is protected work of access hold 0123456789abcdef: afldb-phase4.sh use --hold-id 0123456789abcdef -- systemctl restart afldb (OWNER-PROCEDURE §A adm-use-restart; never a bare restart)
+release: then: node deploy/release.mjs status --expect e95621f1d00b-MvUvDyMHIZ1QX9J9 --root /tmp/afldb-329-route-NxOybQ/afldb-releases
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+
+ ✓ tests/deploy-release.test.ts (84 tests) 34869ms
+     ✓ request tracing logs a route class, never the raw URL: a synthetic path/query sentinel is absent from the trace  328ms
+     ✓ check-node-modules exits 1 on drift, 0 on a matching or unrecorded tree; the settle wrapper only warns  454ms
+     ✓ builds outside the checkout, validates, boots the candidate and promotes it  2906ms
+     ✓ a failing build leaves the serving release, its assets and the links untouched  1338ms
+     ✓ AFLDB-ISSUE-351: a production build of a revision whose profile does not expect its own migrations is refused before any workspace  399ms
+     ✓ a type error fails the build; off-host type-checking needs recorded evidence; nothing changes  1424ms
+     ✓ a build interrupted by SIGTERM is stopped with its whole process group; nothing changes  1314ms
+     ✓ a build interrupted by SIGHUP is stopped with its whole process group; nothing changes  1333ms
+     ✓ a SIGKILLed tool leaves an orphan only in its workspace; the next build reaps it  2593ms
+     ✓ the memory guard kills a build that drives MemAvailable below the floor; nothing changes  2078ms
+     ✓ promotes a second release, then rolls back to the retained one without building, even mid-build  7059ms
+     ✓ ISSUE-351: promote and rollback are attended; the host gate and the ledger check refuse before any link moves  1117ms
+     ✓ ISSUE-351: status --expect fails a restart that coincides with an apt run, and names the owner's way past it  1478ms
+     ✓ review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline  1301ms
+     ✓ verify fails a tampered release and tolerates the server's ISR output  370ms
+     ✓ adopt --from-manifest takes a settled regenerated ISR page live and refuses a changed code file  309ms
+     ✓ ISSUE-388: build records the design and refuses env-unready; a design change needs a witnessed `/` in the smoke and --accept-site-design at promote  4995ms
+     ✓ fails a public asset whose bytes are not the release's, and one that is missing  370ms
+       ✓ forwards --confirm-restart-invocation, before or after the positionals, and says so  573ms
+       ✓ without it, status --expect gets no confirmation (legacy forms, with and without the previous BUILD_ID)  374ms
+ ✓ tests/afl-api-ingestion-safety.test.ts (208 tests) 1771ms
+ ✓ tests/v2-admin-operations.test.ts (95 tests) 10713ms
+stderr | tests/auth.test.ts > the beta gate holds admin claims to the beta epoch (AFLDB-ISSUE-362 SEC-2) > still sets the admin cookie when AFLDB_BETA_EPOCH is malformed, below every valid epoch (review B-01)
+[auth] AFLDB_BETA_EPOCH must be an integer; got "epoch-2". Refusing to run rather than silently disable the beta kill switch. Admin claim minted below every valid epoch.
+
+ ✓ tests/auth.test.ts (224 tests) 956ms
+     ✓ round-trips and rejects a wrong password  424ms
+ ✓ tests/fitzroy-core-import.test.ts (118 tests | 1 skipped) 20677ms
+     ✓ refuses a malformed rule before any row is read  404ms
+     ✓ covers the four real 2025 players, retaining all 79 rows  7580ms
+     ✓ refuses malformed, surrogate-keyed, and duplicate entries  639ms
+stdout | tests/v2-shadow-parity.test.ts > owner migration separation: synthetic preservation policy > offline release CLI writes incomplete evidence explicitly and refuses overwrites
+{
+  "policy": "v2.migration-separation.1",
+  "backendFunctional": "INCOMPLETE",
+  "migrationCompatibility": "INCOMPLETE",
+  "migrationCompatibilityBasis": "NOT_ESTABLISHED",
+  "stagedBrownlowComparator": "INCOMPLETE",
+  "brownlowAlternative": {
+    "decision": "D-V2-BROWNLOW-ALT-1",
+    "status": "NOT_APPLIED",
+    "reasons": [
+      "No Brownlow alternative attestation supplied"
+    ],
+    "scope": {
+      "archiveSha256": "a583fc7d8d4376aa816253adf299a1325da7e65c994576b6b56bfa136ed11b04",
+      "migrationScope": {
+        "from": 110,
+        "to": 115
+      },
+      "seasons": 98
+    },
+    "notEstablished": "authentic AFL API vote, identity or leaderboard reconciliation"
+  },
+  "brownlowOperationalReconciliation": "OUTSTANDING: authentic provenance/checksum-verified completed-season API vote, identity and leaderboard reconciliation is still required before Brownlow operational/publication readiness",
+  "gridleyEvidence": "Retained 2026-10-20 at 12abe77f; not rerun by this offline report",
+  "strictGridley": {
+    "result": "FAIL",
+    "findings": 149
+  },
+  "adjudicationConformance": {
+    "result": "FAIL",
+    "approved": 99,
+    "unapproved": 50
+  },
+  "productionOperational": "INCOMPLETE",
+  "backendAcceptance": "INCOMPLETE",
+  "productionDecision": "NO-GO",
+  "preservation": {
+    "result": "INCOMPLETE",
+    "findings": [
+      "Required complete preservation snapshots missing or invalid"
+    ]
+  }
+}
+{
+  "policy": "v2.migration-separation.1",
+  "backendFunctional": "INCOMPLETE",
+  "migrationCompatibility": "INCOMPLETE",
+  "migrationCompatibilityBasis": "NOT_ESTABLISHED",
+  "stagedBrownlowComparator": "INCOMPLETE",
+  "brownlowAlternative": {
+    "decision": "D-V2-BROWNLOW-ALT-1",
+    "status": "NOT_APPLIED",
+    "reasons": [
+      "No Brownlow alternative attestation supplied"
+    ],
+    "scope": {
+      "archiveSha256": "a583fc7d8d4376aa816253adf299a1325da7e65c994576b6b56bfa136ed11b04",
+      "migrationScope": {
+        "from": 110,
+        "to": 115
+      },
+      "seasons": 98
+    },
+    "notEstablished": "authentic AFL API vote, identity or leaderboard reconciliation"
+  },
+  "brownlowOperationalReconciliation": "OUTSTANDING: authentic provenance/checksum-verified completed-season API vote, identity and leaderboard reconciliation is still required before Brownlow operational/publication readiness",
+  "gridleyEvidence": "Retained 2026-10-20 at 12abe77f; not rerun by this offline report",
+  "strictGridley": {
+    "result": "FAIL",
+    "findings": 149
+  },
+  "adjudicationConformance": {
+    "result": "FAIL",
+    "approved": 99,
+    "unapproved": 50
+  },
+  "productionOperational": "INCOMPLETE",
+  "backendAcceptance": "INCOMPLETE",
+  "productionDecision": "NO-GO",
+  "preservation": {
+    "result": "INCOMPLETE",
+    "findings": [
+      "Required complete preservation snapshots missing or invalid"
+    ]
+  }
+}
+
+stdout | tests/v2-shadow-parity.test.ts > owner migration separation: synthetic preservation policy > D-V2-BROWNLOW-ALT-1: scoped alternative to the unavailable staged Brownlow comparator > reaches PASS from the committed attestation through the offline CLI, and only with readable evidence
+{
+  "policy": "v2.migration-separation.1",
+  "backendFunctional": "PASS",
+  "migrationCompatibility": "PASS",
+  "migrationCompatibilityBasis": "APPROVED_BROWNLOW_ALTERNATIVE",
+  "stagedBrownlowComparator": "INCOMPLETE",
+  "brownlowAlternative": {
+    "decision": "D-V2-BROWNLOW-ALT-1",
+    "status": "APPLIED",
+    "reasons": [],
+    "scope": {
+      "archiveSha256": "a583fc7d8d4376aa816253adf299a1325da7e65c994576b6b56bfa136ed11b04",
+      "migrationScope": {
+        "from": 110,
+        "to": 115
+      },
+      "seasons": 98
+    },
+    "notEstablished": "authentic AFL API vote, identity or leaderboard reconciliation"
+  },
+  "brownlowOperationalReconciliation": "OUTSTANDING: authentic provenance/checksum-verified completed-season API vote, identity and leaderboard reconciliation is still required before Brownlow operational/publication readiness",
+  "gridleyEvidence": "Retained 2026-10-20 at 12abe77f; not rerun by this offline report",
+  "strictGridley": {
+    "result": "FAIL",
+    "findings": 149
+  },
+  "adjudicationConformance": {
+    "result": "FAIL",
+    "approved": 99,
+    "unapproved": 50
+  },
+  "productionOperational": "INCOMPLETE",
+  "backendAcceptance": "PASS",
+  "productionDecision": "NO-GO",
+  "preservation": {
+    "result": "PASS",
+    "findings": []
+  }
+}
+{
+  "policy": "v2.migration-separation.1",
+  "backendFunctional": "PASS",
+  "migrationCompatibility": "INCOMPLETE",
+  "migrationCompatibilityBasis": "NOT_ESTABLISHED",
+  "stagedBrownlowComparator": "INCOMPLETE",
+  "brownlowAlternative": {
+    "decision": "D-V2-BROWNLOW-ALT-1",
+    "status": "NOT_APPLIED",
+    "reasons": [
+      "rawVoteAuditPreservation: INCOMPLETE",
+      "storedReports: INCOMPLETE",
+      "integration: INCOMPLETE",
+      "unitReport: INCOMPLETE"
+    ],
+    "scope": {
+      "archiveSha256": "a583fc7d8d4376aa816253adf299a1325da7e65c994576b6b56bfa136ed11b04",
+      "migrationScope": {
+        "from": 110,
+        "to": 115
+      },
+      "seasons": 98
+    },
+    "notEstablished": "authentic AFL API vote, identity or leaderboard reconciliation"
+  },
+  "brownlowOperationalReconciliation": "OUTSTANDING: authentic provenance/checksum-verified completed-season API vote, identity and leaderboard reconciliation is still required before Brownlow operational/publication readiness",
+  "gridleyEvidence": "Retained 2026-10-20 at 12abe77f; not rerun by this offline report",
+  "strictGridley": {
+    "result": "FAIL",
+    "findings": 149
+  },
+  "adjudicationConformance": {
+    "result": "FAIL",
+    "approved": 99,
+    "unapproved": 50
+  },
+  "productionOperational": "INCOMPLETE",
+  "backendAcceptance": "INCOMPLETE",
+  "productionDecision": "NO-GO",
+  "preservation": {
+    "result": "PASS",
+    "findings": []
+  }
+}
+
+ ✓ tests/v2-shadow-parity.test.ts (201 tests) 4019ms
+     ✓ the real process: exit codes through `tsx`, and a coverage export that feeds a PASS compare  2795ms
+ ✓ tests/data-overrides-source-contract.test.ts (78 tests) 593ms
+ ✓ tests/ingest-datasets.test.ts (305 tests) 203ms
+ ✓ tests/afl-api-identity-correction.test.ts (141 tests) 114ms
+ ✓ tests/v2-admin-operations-ui.test.ts (101 tests) 725ms
+ ✓ tests/gridley-compat.test.ts (72 tests) 34338ms
+     ✓ carries a non-empty answer key for every one of the 10,287 cells  33503ms
+     ✓ maps every mapped occurrence to a complete axis on a real builder  332ms
+ ✓ tests/workflow-preflight.test.ts (92 tests) 17351ms
+     ✓ the real test preflight is BLOCKED on an unsupported major before anything else is probed (AFLDB-ISSUE-414)  947ms
+       ✓ runs the gate and reports it as a ratchet against recorded debt, not clean lint  302ms
+       ✓ refuses, with a named reason, when ESLint is not installed or prints no JSON  450ms
+       ✓ an entirely skipped suite exits 1 although vitest exits 0; the copy is still dropped  2272ms
+       ✓ a passing suite with a declared optional skip exits 0; an undeclared one exits 1; a failure keeps vitest's code  6388ms
+       ✓ refuses with exit 2 before creating anything: no expectation, a bad profile target, missing prerequisites  1661ms
+ ✓ tests/v2-curated-awards.test.ts (124 tests) 448ms
+ ✓ tests/reference-data.test.ts (72 tests) 6567ms
+     ✓ --print-plan validates the datasets and is deterministic  601ms
+     ✓ cascade guard behaves correctly (tests/python/reference_cascade_contract.py)  303ms
+     ✓ aflw_staging_contract.py exits 0 and prints its closing line  1217ms
+     ✓ brownlow_afl_api_season_rehearsal_contract.py exits 0 and prints its closing line  430ms
+     ✓ draftguru_bridge_v2_contract.py exits 0 and prints its closing line  1429ms
+     ✓ draftguru_child_validation_v3_contract.py exits 0 and prints its closing line  819ms
+     ✓ draftguru_population_scan_contract.py exits 0 and prints its closing line  526ms
+     ✓ issue333_o2_contract.py exits 0 and prints its closing line  516ms
+ ✓ tests/nl-plan.test.ts (224 tests) 113ms
+ ✓ tests/format.test.ts (163 tests) 783ms
+ ✓ tests/v2-curated-awards-pglite.test.ts (35 tests) 6971ms
+     ✓ the ledger CHECK admits exactly the transitions the TypeScript state machine allows  1442ms
+ ✓ tests/register-issue224-s9-dev-write-gate.test.ts (154 tests) 482ms
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --dry-run refuses before the settle DB path opens when disabled
+Bundle v2 'gate-test-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --apply refuses before the settle DB path opens when disabled
+Bundle v2 'gate-test-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --validate-only remains allowed while disabled and never opens the settle DB path
+Bundle v2 'gate-test-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+--validate-only: manifest, registry and bundle contract verified. No connection opened.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --report remains allowed while disabled (read-only diagnostics, §F)
+Bundle v2 'gate-test-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --dry-run reaches the settle DB path once enabled (gate permits progression)
+Bundle v2 'gate-test-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --apply reaches the settle DB path once enabled (gate permits progression)
+Bundle v2 'gate-test-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > fail-closed: the real disabled-by-unreadable-settings result still refuses --dry-run
+Bundle v2 'gate-test-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > fails real control preflight before the normal settle can touch its writer
+Bundle v2 'gate-test-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiFixturesSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --dry-run refuses before DB mutation when disabled
+Fixtures-only snapshot 'gate-test-fixtures-snapshot' (season 2026): 0 fixture(s) built, 0 build failure(s).
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiFixturesSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --apply refuses before DB mutation when disabled
+Fixtures-only snapshot 'gate-test-fixtures-snapshot' (season 2026): 0 fixture(s) built, 0 build failure(s).
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiFixturesSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > AFLDB-ISSUE-300: an unreadable control database is reported as a read failure, not a disabled switch
+Fixtures-only snapshot 'gate-test-fixtures-snapshot' (season 2026): 0 fixture(s) built, 0 build failure(s).
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiFixturesSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --validate-only remains allowed while disabled and never opens the settle DB path
+Fixtures-only snapshot 'gate-test-fixtures-snapshot' (season 2026): 0 fixture(s) built, 0 build failure(s).
+
+--validate-only: manifest, registry and fixture contract verified. No connection opened.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiFixturesSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --dry-run reaches the settle DB path once enabled (gate permits progression)
+Fixtures-only snapshot 'gate-test-fixtures-snapshot' (season 2026): 0 fixture(s) built, 0 build failure(s).
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiFixturesSettleCli — AFLDB-ISSUE-228 follow-up settle-CLI gate coverage > --apply reaches the settle DB path once enabled (gate permits progression)
+Fixtures-only snapshot 'gate-test-fixtures-snapshot' (season 2026): 0 fixture(s) built, 0 build failure(s).
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-228 follow-up two-key settle-CLI gate coverage > --dry-run refuses before DB mutation when deployment=false, admin=false
+Brownlow snapshot 'gate-test-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-228 follow-up two-key settle-CLI gate coverage > --dry-run refuses before DB mutation when deployment=true, admin=false
+Brownlow snapshot 'gate-test-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-228 follow-up two-key settle-CLI gate coverage > --dry-run refuses before DB mutation when deployment=false, admin=true
+Brownlow snapshot 'gate-test-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-228 follow-up two-key settle-CLI gate coverage > --apply refuses before DB mutation when both gates are off
+Brownlow snapshot 'gate-test-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-228 follow-up two-key settle-CLI gate coverage > --observe-only refuses before it can persist spine observations when both gates are off
+Brownlow snapshot 'gate-test-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-228 follow-up two-key settle-CLI gate coverage > --validate-only remains allowed regardless of gate state
+Brownlow snapshot 'gate-test-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+--validate-only: manifest, registry and record parse verified. No connection opened.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-228 follow-up two-key settle-CLI gate coverage > --dry-run reaches the settle DB path once BOTH gates are on (gate permits progression)
+Brownlow snapshot 'gate-test-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-228 follow-up two-key settle-CLI gate coverage > --apply reaches the settle DB path once BOTH gates are on (gate permits progression)
+Brownlow snapshot 'gate-test-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-228 follow-up two-key settle-CLI gate coverage > --observe-only reaches the settle DB path once BOTH gates are on (gate permits progression)
+Brownlow snapshot 'gate-test-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-228 follow-up two-key settle-CLI gate coverage > fails real control preflight before the Brownlow settle can touch its writer
+Brownlow snapshot 'gate-test-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > refuses before any write (apply) when a vote set is resolvable only via fixture identity and the flag is absent: [--apply --auto-apply]
+Brownlow snapshot 'f006-brownlow-snapshot' (season 2026): 3 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > refuses before any write (apply) when a vote set is resolvable only via fixture identity and the flag is absent: [--apply]
+Brownlow snapshot 'f006-brownlow-snapshot' (season 2026): 3 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > refuses before any write (dry-run) when a vote set is resolvable only via fixture identity and the flag is absent: [--dry-run --auto-apply]
+Brownlow snapshot 'f006-brownlow-snapshot' (season 2026): 3 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > refuses before any write (dry-run) when a vote set is resolvable only via fixture identity and the flag is absent: [--dry-run]
+Brownlow snapshot 'f006-brownlow-snapshot' (season 2026): 3 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > refuses before any write (dry-run) when a vote set is resolvable only via fixture identity and the flag is absent: [no mode flag]
+Brownlow snapshot 'f006-brownlow-snapshot' (season 2026): 3 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > an ordinary staged snapshot still starts without the flag: no unnecessary refusal, and the fallback is never consulted
+Brownlow snapshot 'f006-brownlow-snapshot' (season 2026): 2 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > vote sets that even the fixture path cannot resolve keep their ordinary per-set refusal: no flag-required refusal
+Brownlow snapshot 'f006-brownlow-snapshot' (season 2026): 1 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > --validate-only opens no connection and does not assess fixture identity
+Brownlow snapshot 'f006-brownlow-snapshot' (season 2026): 1 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+--validate-only: manifest, registry and record parse verified. No connection opened.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > does not weaken the completed-season backtest proof: a non-afldb_test database is refused for THAT reason, before fixture identity is assessed
+Brownlow snapshot 'f006-brownlow-snapshot' (season 2026): 1 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > the backtest authority does not bypass the identity requirement on afldb_test
+Brownlow snapshot 'f006-brownlow-snapshot' (season 2026): 1 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > runAflApiBrownlowSettleCli — AFLDB-ISSUE-244 I244-F006 fixture-identity contract > the backtest authority does not bypass the identity requirement on afldb_test
+
+COMPLETED-SEASON BROWNLOW BACKTEST
+database: afldb_v2_cli_test
+season-in-progress gate bypass authorised for this Brownlow run only
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api --dry-run refuses a sealed season before the DB path opens, with the ingestion gate ENABLED
+Bundle v2 'seal-match-snapshot' (season 2025): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2025014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api --apply refuses a sealed season before the DB path opens, with the ingestion gate ENABLED
+Bundle v2 'seal-match-snapshot' (season 2025): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2025014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api --apply --auto-apply refuses a sealed season before the DB path opens, with the ingestion gate ENABLED
+Bundle v2 'seal-match-snapshot' (season 2025): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2025014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api without the test-only controls refuses a sealed season before the real control preflight
+Bundle v2 'seal-match-snapshot' (season 2025): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2025014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api --validate-only on a sealed season still succeeds offline
+Bundle v2 'seal-match-snapshot' (season 2025): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2025014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+--validate-only: manifest, registry and bundle contract verified. No connection opened.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api --report stays allowed for a sealed season (read-only diagnostics reach the DB path)
+Bundle v2 'seal-match-snapshot' (season 2025): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2025014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api does not seal a season outside first..last (SYNTHETIC 2071): the existing path continues
+Bundle v2 'seal-match-snapshot' (season 2071): 0 match unit(s) built, 0 build failure(s).
+Season feed undeclared: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api-fixtures --dry-run refuses a sealed season before the DB path opens, with the ingestion gate ENABLED
+Fixtures-only snapshot 'seal-fixtures-snapshot' (season 2025): 0 fixture(s) built, 0 build failure(s).
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api-fixtures --apply refuses a sealed season before the DB path opens, with the ingestion gate ENABLED
+Fixtures-only snapshot 'seal-fixtures-snapshot' (season 2025): 0 fixture(s) built, 0 build failure(s).
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api-fixtures --validate-only on a sealed season still succeeds offline
+Fixtures-only snapshot 'seal-fixtures-snapshot' (season 2025): 0 fixture(s) built, 0 build failure(s).
+
+--validate-only: manifest, registry and fixture contract verified. No connection opened.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api-fixtures does not seal a season outside first..last (SYNTHETIC 2071)
+Fixtures-only snapshot 'seal-fixtures-snapshot' (season 2071): 0 fixture(s) built, 0 build failure(s).
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api-brownlow --dry-run refuses a sealed season before the DB path opens, with BOTH gates ENABLED
+Brownlow snapshot 'seal-brownlow-snapshot' (season 2025): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = COMPLETE.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api-brownlow --apply refuses a sealed season before the DB path opens, with BOTH gates ENABLED
+Brownlow snapshot 'seal-brownlow-snapshot' (season 2025): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = COMPLETE.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api-brownlow --observe-only refuses a sealed season before the DB path opens, with BOTH gates ENABLED
+Brownlow snapshot 'seal-brownlow-snapshot' (season 2025): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = COMPLETE.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api-brownlow --validate-only on a sealed season still succeeds offline
+Brownlow snapshot 'seal-brownlow-snapshot' (season 2025): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = COMPLETE.
+
+--validate-only: manifest, registry and record parse verified. No connection opened.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api-brownlow does not seal a season outside first..last (SYNTHETIC 2071)
+Brownlow snapshot 'seal-brownlow-snapshot' (season 2071): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = COMPLETE.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-006 — the seal on historical seasons at the three AFL API settle CLIs > settle-afl-api-brownlow --allow-completed-season-backtest keeps the afldb_test refusal reason for a sealed season
+Brownlow snapshot 'seal-brownlow-snapshot' (season 2025): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = COMPLETE.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-027 — settle-afl-api --report-out > refuses an existing file (never overwritten) before any connection opens or the settle runs
+Bundle v2 'gap027-snapshot' (season 2026): 1 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-027 — settle-afl-api --report-out > refuses a missing parent directory before any connection opens or the settle runs
+Bundle v2 'gap027-snapshot' (season 2026): 1 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-027 — settle-afl-api --report-out > refuses a path inside the acquired snapshots before any connection opens or the settle runs
+Bundle v2 'gap027-snapshot' (season 2026): 1 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > V2-GAP-027 — settle-afl-api --report-out > a sealed-season refusal still comes first and leaves no report file behind
+Bundle v2 'gap027-snapshot' (season 2025): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2025014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > AFLDB-ISSUE-316 — the tracked registry seals 2026 at all three AFL API settle CLIs after the rollover > settle-afl-api --dry-run refuses 2026 before the DB path opens, with ingestion ENABLED
+Bundle v2 'sealed-matches-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > AFLDB-ISSUE-316 — the tracked registry seals 2026 at all three AFL API settle CLIs after the rollover > settle-afl-api --apply refuses 2026 before the DB path opens, with ingestion ENABLED
+Bundle v2 'sealed-matches-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > AFLDB-ISSUE-316 — the tracked registry seals 2026 at all three AFL API settle CLIs after the rollover > settle-afl-api-fixtures --dry-run refuses 2026 before the DB path opens, with ingestion ENABLED
+Fixtures-only snapshot 'sealed-fixtures-snapshot' (season 2026): 0 fixture(s) built, 0 build failure(s).
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > AFLDB-ISSUE-316 — the tracked registry seals 2026 at all three AFL API settle CLIs after the rollover > settle-afl-api-fixtures --apply refuses 2026 before the DB path opens, with ingestion ENABLED
+Fixtures-only snapshot 'sealed-fixtures-snapshot' (season 2026): 0 fixture(s) built, 0 build failure(s).
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > AFLDB-ISSUE-316 — the tracked registry seals 2026 at all three AFL API settle CLIs after the rollover > settle-afl-api-brownlow --dry-run refuses 2026 before the DB path opens, with BOTH Brownlow gates on
+Brownlow snapshot 'sealed-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > AFLDB-ISSUE-316 — the tracked registry seals 2026 at all three AFL API settle CLIs after the rollover > settle-afl-api-brownlow --apply refuses 2026 before the DB path opens, with BOTH Brownlow gates on
+Brownlow snapshot 'sealed-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > AFLDB-ISSUE-316 — the tracked registry seals 2026 at all three AFL API settle CLIs after the rollover > settle-afl-api-brownlow --observe-only refuses 2026 before the DB path opens, with BOTH Brownlow gates on
+Brownlow snapshot 'sealed-brownlow-snapshot' (season 2026): 0 match vote-set(s), 0 leaderboard entr(y/ies), leaderboard status = IN_PROGRESS.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > AFLDB-ISSUE-316 — the tracked registry seals 2026 at all three AFL API settle CLIs after the rollover > settle-afl-api --validate-only on sealed 2026 still succeeds offline
+Bundle v2 'sealed-matches-snapshot' (season 2026): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2026014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+--validate-only: manifest, registry and bundle contract verified. No connection opened.
+
+stdout | tests/afl-api-settle-cli-gate.test.ts > AFLDB-ISSUE-316 — the tracked registry seals 2026 at all three AFL API settle CLIs after the rollover > 2027, the season in progress, is not sealed: settle-afl-api continues to its DB path
+Bundle v2 'sealed-matches-snapshot' (season 2027): 0 match unit(s) built, 0 build failure(s).
+Season feed CD_S2027014: 0 match(es), INCOMPLETE (season_feed_not_in_snapshot); statuses observed: none.
+  SEASON FEED season_feed_not_in_snapshot: The snapshot's manifest does not list 00-season-matches.json.
+
+ ✓ tests/afl-api-settle-cli-gate.test.ts (81 tests) 595ms
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > invalidates exactly the season page and its Brownlow page, as concrete paths
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > reports the worker identity the caller needs to prove coverage
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker 3 (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > reports a single-process server truthfully rather than guessing
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > takes the worker identity from process state, never from the request
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker 2 (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > refuses to believe a nonsensical worker count rather than reporting it
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > refuses to believe a nonsensical worker count rather than reporting it
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > refuses to believe a nonsensical worker count rather than reporting it
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > refuses to believe a nonsensical worker count rather than reporting it
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > refuses to believe a nonsensical worker count rather than reporting it
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves a loopback caller carrying the forwarding headers Next synthesises
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves every loopback form the deployment can emit
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves every loopback form the deployment can emit
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves every loopback form the deployment can emit
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves every loopback form the deployment can emit
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves every loopback form the deployment can emit
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > ignores x-forwarded-host, which is client input on every path
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > serves a request with no forwarding identity at all
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > charges only failed secret checks against the limiter
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > invalidates the old and the new winner's profile on this worker, deduplicated, after the season pages
+[revalidate-season] /seasons/2026 /brownlow/2026 /players/old-winner-11 /players/new-winner-12 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > stays season-only when playerPaths is absent or empty
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > stays season-only when playerPaths is absent or empty
+[revalidate-season] /seasons/2026 /brownlow/2026 invalidated on worker single (pid 2772872)
+
+stdout | tests/settle-season-revalidation.test.ts > POST /api/internal/revalidate-season > AFLDB-ISSUE-376: bounded, validated player-profile paths > accepts exactly the bound and refuses one more, invalidating nothing
+[revalidate-season] /seasons/2026 /brownlow/2026 /players/p-1 /players/p-2 /players/p-3 /players/p-4 /players/p-5 /players/p-6 invalidated on worker single (pid 2772872)
+
+ ✓ tests/settle-season-revalidation.test.ts (108 tests) 838ms
+     ✓ finds the calls it is guarding (the scan is not vacuous, and parses every call)  324ms
+ ✓ tests/admin-fixture-actions.test.ts (89 tests) 233ms
+ ✓ tests/match-sheet.test.ts (97 tests) 101ms
+ ✓ tests/nl-regression-corpus.test.ts (163 tests) 264ms
+ ✓ tests/nl-describe.test.ts (94 tests) 84ms
+ ✓ tests/nl-semantic-mapping.test.ts (178 tests) 314ms
+ ✓ tests/prune-not-found.test.ts (39 tests) 6098ms
+     ✓ --delete across several 500-entry chunks removes every listed entry, every file kind, and keeps the rest  2010ms
+ ✓ tests/v2-brownlow-reconciliation.test.ts (59 tests) 1727ms
+     ✓ the stored totals end at 2025, so no committed API season overlaps them (V2-GAP-010)  1375ms
+ ✓ tests/gap029-ops.test.ts (104 tests) 243ms
+ ✓ tests/v2-module-boundaries.test.ts (54 tests) 10572ms
+     ✓ src, tools, packages and deploy contain no boundary violation  1220ms
+     ✓ fires on forbidden imports  2538ms
+     ✓ the quarantined tool exists and the whole tree has no violation  809ms
+     ✓ every real edge is known and every known edge is real (tests/** excluded)  1555ms
+     ✓ the transitive closure of every public src/app and src/components file is clean  751ms
+     ✓ no file under src/ or packages/*/src/ imports tools/{migration,rebuild,records,aflw,email_intake}/ or legacy/  466ms
+     ✓ the CLI exits 1 with the refusal for a retired entry and for an unknown name  1440ms
+     ✓ no file under src/app/admin or src/app/api/admin imports the pipeline, datasets, the Squiggle/Kali libraries or startSettleRun  461ms
+     ✓ the AFL Tables settle CLI, run directly, refuses before .env or a connection (exit 1)  731ms
+ ✓ tests/v2-brownlow-eligibility.test.ts (65 tests) 227ms
+ ✓ tests/player-matching.test.ts (100 tests) 76ms
+ ✓ tests/gridley-acquisition.test.ts (45 tests) 29865ms
+     ✓ does not re-request a date it already holds  361ms
+     ✓ completes a capture a killed run left without its request record  547ms
+     ✓ keeps both captures when upstream content changes, and overwrites neither  558ms
+     ✓ reports a clean 404 as unavailable, and as a failure under --require-complete  392ms
+     ✓ retries a 5xx with backoff and succeeds when the source recovers  6183ms
+     ✓ refuses a well-formed response that is not the board it asked for  361ms
+     ✓ reports a transport failure as network_error without writing anything  14177ms
+     ✓ paces its requests  1378ms
+     ✓ validates a whole snapshot without a database and reports what it holds  340ms
+     ✓ preserves the criterion id, the title/subtitle split, the description and the type  338ms
+     ✓ reproduces the lossy legacy label exactly, because it is the only shared field  327ms
+     ✓ keeps the answer key and everything else the columns do not model  329ms
+     ✓ hashes the envelope by a recipe another language can reproduce  331ms
+     ✓ refuses a capture whose bytes no longer match its name  339ms
+     ✓ refuses a capture with no request record rather than inventing a fetch time  336ms
+     ✓ refuses a request record with no fetched_at  334ms
+     ✓ is a complete no-op on a re-run, and reports a revert instead of guessing  503ms
+     ✓ makes a changed capture a new revision and chains it inside one run  511ms
+ ✓ tests/v2-season-seal.test.ts (62 tests) 394ms
+ ✓ tests/afl-api-settle-plan.test.ts (55 tests) 192ms
+ ✓ tests/afl-api-player-evidence.test.ts (58 tests) 120ms
+ ✓ tests/deploy-web-unit.test.ts (46 tests) 4844ms
+     ✓ offhost-pull: binds each sidecar to its dump, refuses future stamps, and a flood cannot evict genuine copies (review A-03)  3169ms
+ ✓ tests/admin-current-season-settle.test.ts (58 tests) 111ms
+ ✓ tests/nl-ui-corpus.test.ts (51 tests) 550ms
+ ✓ tests/afl-api-adjudication-recovery.test.ts (26 tests) 174ms
+ ✓ tests/issue248-cleanup-dev-auth-fixtures.test.ts (138 tests) 140ms
+stderr | tests/v2-shadow-award-reports.test.ts > Brownlow capture > equals the operations-centre report for the same data and clock
+Operations centre: provider team identities unavailable Error: not attempted by the capture tool
+    at Object.loadProviderTeamIdentities (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/tests/v2-shadow-award-reports.test.ts:437:49)
+    at readProviderTeamIdentities (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/src/lib/admin/operations-centre.ts:1043:28)
+    at /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/src/lib/admin/operations-centre.ts:987:24
+    at runRead (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/src/lib/admin/operations-centre.ts:347:34)
+    at Module.reconcileBrownlowSeasonForAdmin (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/src/lib/admin/operations-centre.ts:976:10)
+    at /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/tests/v2-shadow-award-reports.test.ts:439:26
+    at file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ✓ tests/v2-shadow-award-reports.test.ts (59 tests) 6432ms
+ ✓ tests/dsn-policy.test.ts (73 tests) 111ms
+ ✓ tests/after-siren-normalisation.test.ts (32 tests) 18891ms
+     ✓ classifies each file by its name and derives scored / effect / result per table  347ms
+     ✓ keeps other-competition rows with their competition, supergoal notation and no premiership flag  1258ms
+     ✓ refuses a score that does not add up, a separator that disagrees with the margin, and a category that disagrees with the scores  4113ms
+     ✓ Shuey 2017: the [a] footnote is refused without an adjudication and is a goal to win after the extra-time siren with one  1269ms
+     ✓ King 1994: a miss in a 23-point win is refused until the end_of_regulation adjudication types it as a miss with no effect  952ms
+     ✓ an uncited row needs a citation adjudication, and a score that does not add up needs a score_arithmetic one; both are recorded, neither may be stale  2214ms
+     ✓ strips the repeat marker from the name, refuses the same event in two files, and orders deterministically  629ms
+     ✓ keys on season, round and both club organisations, and takes the clubs from the match  319ms
+     ✓ reads the kicker first whichever side of the fixture the club was on  314ms
+     ✓ separates a drawn final from its replay on the source's own points  311ms
+     ✓ retries one round higher only in a season shaped by an Opening Round  623ms
+     ✓ leaves match_id NULL for a season this database does not carry, and says so  308ms
+     ✓ leaves match_id NULL for another competition without ever looking for one  309ms
+     ✓ refuses a season it carries whose fixture it cannot find  313ms
+     ✓ refuses a fixture whose score disagrees with the source's  310ms
+     ✓ refuses a club name that is not exactly one organisation  313ms
+     ✓ links the one player of that name in the match for the kicker club  309ms
+     ✓ never reaches across to the opponent, and leaves the source spelling when nobody matches  311ms
+     ✓ leaves same-name team-mates ambiguous rather than picking one  307ms
+     ✓ separates same-name candidates by a generational suffix, and records that it did  615ms
+     ✓ confirms a goal against the kicker's own scoring line  307ms
+     ✓ treats an unrecorded statistic as unknown, never as zero  310ms
+     ✓ refuses a recorded zero, which contradicts the source  311ms
+     ✓ checks nothing for a kick that scored nothing  309ms
+     ✓ refuses a header that is not the tracked shape  309ms
+     ✓ refuses a duplicated event key  313ms
+     ✓ refuses an unknown enum value  310ms
+     ✓ refuses a premiership row of another competition  312ms
+     ✓ accepts the tracked artefact through load --validate-only, and its provenance agrees  333ms
+     ✓ writes only columns migration 089 declares  319ms
+ ✓ tests/afl-api-player-bridge-import.test.ts (36 tests) 168ms
+stderr | tests/external-grids-import.test.ts
+[AFLDB-ISSUE-118] legacy archive not configured (AFLDB_LEGACY_SQLITE unset); the real-archive validation was skipped; the tracked-corpus reconstruction above still ran.
+
+ ✓ tests/external-grids-import.test.ts (51 tests | 1 skipped) 4735ms
+     ✓ validates all 1,123 boards without a single rejection, reproducing the archive’s own figures  306ms
+     ✓ leaves the rebuilt archive byte-identical and rejects the whole corpus when one row is corrupted  405ms
+ ✓ tests/coach-reconciliation.test.ts (39 tests) 27884ms
+     ✓ links a player/coach ONLY through the page profile path, and leaves a coach-only person unlinked with no player  381ms
+     ✓ never binds an ambiguous name: the page profile decides which Ron Barassi, and a same-name player is no substitute for a profile  952ms
+     ✓ folds a renumbered profile through the contract continuity rule, and refuses two pages on one player  626ms
+     ✓ applies a tracked profile-link correction by exact page and href, exactly once, and refuses a rule that no longer matches  1270ms
+     ✓ keeps an unparseable or absent birth date as null without affecting identity  319ms
+     ✓ yields one string per (match, club), keys the match exactly as the fitzRoy import does, and keeps a blank cell as a gap  313ms
+     ✓ refuses two coach strings for one (match, club), and a club that is not in the match  642ms
+     ✓ maps every string to a coach page by exact index name, and refuses any other string  684ms
+     ✓ the recovered bundle replays to the tracked parsed files and the manifest (525ae887…, ec4959a4…)  22431ms
+ ✓ tests/brownlow-season-artefact.test.ts (45 tests) 25699ms
+     ✓ is unique and deterministically ordered on (season, profile path)  407ms
+     ✓ gives each bootstrap player exactly one profile path  340ms
+     ✓ passes the loader's own offline validation through its CLI  1456ms
+     ✓ passes the AFL API Brownlow season artefact contract (builder + D-233-2 loader)  17428ms
+     ✓ refuses a tampered artefact (hash mismatch) through the same CLI  1437ms
+     ✓ applies all five adjudications when the row names the exact recovery path  322ms
+     ✓ carries an unadjudicated mismatched recovery path through unchanged (no correction)  320ms
+     ✓ fails hard when an override names a recovery path the export does not carry  311ms
+     ✓ fails hard when an override names a legacy player the export lacks  304ms
+     ✓ refuses a gap-fill row (no recovery path) for a player the export already bridges  304ms
+     ✓ rejects each original recovery path and resolves each adjudicated path  302ms
+     ✓ agrees on the real tracked contract, and folds Jack Ross to players/J/Jack_Ross.html  398ms
+     ✓ agrees on a synthetic contract where continuing_url sorts after renumbered_url  323ms
+     ✓ both sides refuse a contract with a duplicated renumbered_url  322ms
+     ✓ both sides refuse a contract with a chain  321ms
+     ✓ both sides refuse a contract with a broken career-game continuity  319ms
+     ✓ both sides refuse a contract with a non-normalised path  317ms
+ ✓ tests/v2-coleman-projection.test.ts (48 tests) 97ms
+ ✓ tests/v2-coleman.test.ts (45 tests) 88ms
+ ✓ tests/draftguru-import.test.ts (55 tests) 31714ms
+     ✓ rolls back on failure and commits data + status once (scripted connection)  388ms
+     ✓ write set, no-Stage-A, child partition, preconditions, authority, CLI, atomicity and the gate's link-only plan/verify all hold on the real tools  544ms
+     ✓ validates the whole input set without a database  5090ms
+     ✓ accepts a well-formed synthetic bridge dataset  5112ms
+     ✓ refuses a bridge that binds one AFL Tables identity to two persons  4951ms
+     ✓ refuses a bridge whose identity is not the canonical profile form  4947ms
+     ✓ refuses a bridge keyed on a non-canonical player_url  4959ms
+     ✓ the pinned input passes, altered input is refused, unpinned labels are unchanged  5304ms
+ ✓ tests/brownlow-entry.test.ts (95 tests) 62ms
+ ✓ tests/v2-fixture-contract.test.ts (80 tests) 656ms
+ ✓ tests/awards-admin.test.ts (41 tests) 80ms
+ ✓ tests/afl-api-brownlow.test.ts (58 tests) 62ms
+ ✓ tests/sibling-reconciliation.test.ts (13 tests) 11253ms
+     ✓ splits listed clubs on the export's separators, maps organisation spellings, and reads the title birth year  326ms
+     ✓ labels what the source evidences: brothers, twin brothers, sisters, else the export's label  305ms
+     ✓ resolves by name, suffix and listed club; orders each pair deterministically with roles travelling  308ms
+     ✓ a same-name pair narrows by the listed club, then by the title birth year only when every candidate is dated  924ms
+     ✓ listed clubs all outside the VFL/AFL are unlinked whatever the name matches; no candidate is unmatched  624ms
+     ✓ an adjudication decides an ambiguous member, must be needed, and an explicit unlinked one is honoured  1233ms
+     ✓ a supplement adds an explicitly evidenced pair the export lacks; a stale or non-identity supplement refuses  926ms
+     ✓ two people who both resolve to canonical players are brothers whatever the export called them; the men's competition decides  931ms
+     ✓ refuses a self-pair, merges a family listed twice into one pair, and refuses two unlinked namesake pairs  916ms
+     ✓ accepts a well-formed artefact and measures it  306ms
+     ✓ refuses a status that disagrees with its profile, a duplicate or unordered pair, a self-pair, a repeated key and an unevidenced brothers label  3662ms
+     ✓ the tracked artefact validates offline, its adjudications are exactly the eight recorded, its supplements are the fourteen evidenced pairs, and its reconciliation counts hold  502ms
+ ✓ tests/admin-draft-actions.test.ts (60 tests) 94ms
+stderr | tests/site-design-parity.test.ts > Classic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1) > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > Classic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1) > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > Classic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1) > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+ ✓ tests/site-design-parity.test.ts (1340 tests) 31413ms
+     ✓ player-profile / full  523ms
+     ✓ club-hub / western-bulldogs-current  352ms
+     ✓ club-archive: the rendered profile is byte-identical across the calendar boundaries (2026 player, pre-season)  352ms
+ ✓ tests/behind-holder.test.ts (34 tests) 1817ms
+ ✓ tests/afl-api-lineup.test.ts (46 tests) 2149ms
+     ✓ 'acquire_lineups.R': a non-empty existing --out-dir is refused and left exactly as it was  833ms
+     ✓ 'acquire_rosters.R': a non-empty existing --out-dir is refused and left exactly as it was  1235ms
+ ✓ tests/v2-coleman-publication-pglite.test.ts (23 tests) 2469ms
+ ✓ tests/nl-stress-corpus.test.ts (65 tests) 36ms
+ ✓ tests/b1a-successor-lib.test.ts (32 tests) 33969ms
+       ✓ all 64 samples and all three controls good: PASS, exit 0, the cookie never printed  3556ms
+       ✓ anonymous request not redirected (200), with all 64 player samples good: FAIL, exit 1  3538ms
+       ✓ anonymous redirect with another status (302), with all 64 player samples good: FAIL, exit 1  2793ms
+       ✓ anonymous 307 to the wrong return path, with all 64 player samples good: FAIL, exit 1  2218ms
+       ✓ anonymous 307 without a Location, with all 64 player samples good: FAIL, exit 1  1662ms
+       ✓ anonymous 307 to a page other than the gate, with all 64 player samples good: FAIL, exit 1  1524ms
+       ✓ season page HTTP 500, with all 64 player samples good: FAIL, exit 1  1537ms
+       ✓ season page without the no-votes text, with all 64 player samples good: FAIL, exit 1  1578ms
+       ✓ Brownlow page 200, with all 64 player samples good: FAIL, exit 1  1553ms
+       ✓ one bad player sample with good controls: FAIL, exit 1  1503ms
+       ✓ the historical scenarios: stale or interim text after, HTTP 500, baseline with the old text, new text at baseline, too few eligible players  7588ms
+       ✓ mixed page, baseline: "No medal" with the interim pending label: every sample bad, FAIL, exit 1  1521ms
+       ✓ mixed page, baseline: "No medal" with the D-365-W pending label: every sample bad, FAIL, exit 1  1511ms
+       ✓ mixed page, after: the D-365-W label and tooltip with the interim wording: every sample bad, FAIL, exit 1  1574ms
+ ✓ tests/nl-stress-v2.test.ts (58 tests) 67ms
+ ✓ tests/special-records-admin.test.ts (43 tests) 57ms
+ ✓ tests/issue246-retire-issue109-fixture.test.ts (88 tests) 61ms
+ ✓ tests/v2-shadow-capture.test.ts (82 tests) 82ms
+ ✓ tests/beta-verify.test.ts (40 tests) 95ms
+ ✓ tests/afl-api-player-bridge-cli.test.ts (28 tests) 112ms
+ ✓ tests/v2-historical-manifest.test.ts (38 tests) 64ms
+ ✓ tests/submission-review-actions.test.ts (42 tests) 58ms
+ ✓ tests/site-settings.test.ts (50 tests) 53ms
+ ✓ tests/nl-issue-204-corpus-fix.test.ts (34 tests) 2697ms
+     ✓ leaves every non-target row byte-identical at the parsed field level  515ms
+ ✓ tests/club-comparison-view.test.ts (35 tests) 265ms
+ ✓ tests/first-kick-goal-source.test.ts (23 tests) 494ms
+ ✓ tests/seo.test.ts (30 tests) 591ms
+     ✓ answers an id that does not fit int4 with not-found, on every id route  398ms
+ ✓ tests/player-matching-describe.test.ts (38 tests) 30ms
+ ✓ tests/named-medals-source.test.ts (44 tests) 3682ms
+ ✓ tests/nl-audit-acceptance.test.ts (10 tests) 204ms
+ ✓ tests/awards-replace-panel.test.ts (25 tests) 70ms
+ ✓ tests/club-best-and-fairest-source.test.ts (38 tests) 3055ms
+ ✓ tests/admin-upload-route.test.ts (36 tests) 139ms
+ ✓ tests/v2-acquisition-pipeline.test.ts (24 tests) 838ms
+ ✓ tests/admin-audit-viewer.test.ts (33 tests) 57ms
+ ✓ tests/all-australian-source.test.ts (40 tests) 2992ms
+ ✓ tests/match-backtest-compare.test.ts (32 tests) 42ms
+ ✓ tests/v2-brownlow-legacy-ownership-adoption.test.ts (21 tests) 4377ms
+ ✓ tests/admin-lifecycle-actions.test.ts (35 tests) 87ms
+ ✓ tests/coleman-derivation.test.ts (42 tests) 1158ms
+ ✓ tests/v2-coleman-publication.test.ts (32 tests) 66ms
+ ✓ tests/coach-profile-route.test.ts (18 tests) 621ms
+ ✓ tests/catalogue-lookups.test.ts (25 tests) 48ms
+ ✓ tests/admin-season-list-actions.test.ts (28 tests) 43ms
+ ✓ tests/site-content.test.ts (48 tests) 76ms
+ ✓ tests/player-links-page.test.ts (22 tests) 369ms
+ ✓ tests/query-builder-spec.test.ts (24 tests) 70ms
+ ✓ tests/v2-reconciliation-report.test.ts (17 tests) 218ms
+ ✓ tests/father-son-reconciliation.test.ts (12 tests) 8306ms
+     ✓ resolves son and father by name, era window and club lineage, with the suffix rule deciding same-name pairs  302ms
+     ✓ a son with 0 listed games and no candidate is a non-player; one with games needs an adjudication  583ms
+     ✓ a father with a state-league or administrator annotation and no candidate is unlinked; a plain games figure needs an adjudication  875ms
+     ✓ a father who matches by name and era but never played for the club's lineage refuses without an adjudication, and an explicit unlinked adjudication is honoured  874ms
+     ✓ the Brisbane Lions lineage admits Fitzroy and Bears games; no other organisation borrows  584ms
+     ✓ refuses an ambiguous son, a stale adjudication, an unused adjudication and a repeated pair  1180ms
+     ✓ accepts a well-formed artefact and measures it  300ms
+     ✓ refuses a status that disagrees with its profile, a duplicate key, a repeated pair, a pre-draft pick and a bad competition  2409ms
+     ✓ the tracked artefact validates offline through the loader, and its adjudications are exactly the seven recorded  323ms
+ ↓ tests/special-records-replay-parity.test.ts (19 tests | 19 skipped)
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-Mc6MZR/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800-2
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-Mc6MZR/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800-2/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800-2
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-MnbQhQ/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800-2/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-LjKTjB/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-y4MYuG/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800-2
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-awNifl/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+ ✓ tests/afl-api-brownlow-acquire.test.ts (11 tests) 104ms
+ ✓ tests/v2-brownlow-round-vote-match-backfill.test.ts (16 tests) 3193ms
+ ✓ tests/v2-coverage-registry.test.ts (25 tests) 97ms
+ ✓ tests/under-22-importer.test.ts (13 tests) 1475ms
+     ✓ makes every destructive awards reload restore the independent team data  736ms
+ ✓ tests/gap029-rookie-selections.test.ts (16 tests) 48ms
+ ✓ tests/nl-issue-199-corpus-fix.test.ts (28 tests) 2633ms
+     ✓ changes exactly the audited 173 rows and leaves everything else untouched  313ms
+     ✓ leaves every non-target row byte-identical at the parsed field level  680ms
+ ✓ tests/fitzroy-acquisition.test.ts (23 tests) 35ms
+ ✓ tests/nl-issue-205-corpus-fix.test.ts (15 tests) 2517ms
+     ✓ leaves every non-target row (filler and unrelated decline siblings) byte-identical  691ms
+ ✓ tests/query-intent.test.ts (47 tests) 51ms
+ ✓ tests/gap029-assembly.test.ts (35 tests) 128ms
+ ✓ tests/admin-match-mutations.test.ts (17 tests) 132ms
+ ✓ tests/v2-shadow-target.test.ts (72 tests) 58ms
+ ✓ tests/rising-star-source.test.ts (33 tests) 3080ms
+     ✓ every stat_line in the canonical file is an integer-valued object keyed within STAT_KEYS  449ms
+ ✓ tests/nl-issue-200-audit-cluster.test.ts (16 tests) 257ms
+ ✓ tests/nl-issue-200-audit-extract.test.ts (21 tests) 97ms
+ ✓ tests/import-role-lock-fixture.test.ts (13 tests) 28ms
+ ✓ tests/admin-brownlow-actions.test.ts (38 tests) 83ms
+ ✓ tests/hall-of-fame-source.test.ts (26 tests) 2109ms
+ ✓ tests/admin-settings-actions.test.ts (17 tests) 79ms
+ ✓ tests/v2-brownlow-production-correction.test.ts (24 tests) 434ms
+ ✓ tests/captaincies-source.test.ts (23 tests) 1800ms
+ ✓ tests/afl-api-lineup-migration.test.ts (22 tests) 38ms
+ ✓ tests/afl-api-match-migration.test.ts (25 tests) 49ms
+ ✓ tests/coach-career-record.test.ts (20 tests) 199ms
+ ✓ tests/v2-isolated-test-target.test.ts (27 tests) 49ms
+ ✓ tests/club-comparison.test.ts (28 tests) 43ms
+ ✓ tests/afl-api-lineup-store.test.ts (16 tests) 33ms
+ ✓ tests/home-records.test.ts (23 tests) 106ms
+ ✓ tests/brownlow-vote-form-data.test.ts (15 tests) 49ms
+ ✓ tests/brownlow-focus-restore.test.ts (29 tests) 20ms
+ ✓ tests/coach-head-to-head-view.test.ts (16 tests) 241ms
+ ✓ tests/player-identity-source.test.ts (21 tests) 1244ms
+ ✓ tests/grid-solver-spec.test.ts (26 tests) 62ms
+ ✓ tests/afl-api-rounds.test.ts (8 tests) 40ms
+ ✓ tests/gap029-outcome.test.ts (20 tests) 399ms
+     ✓ tests/python/gap029_common_contract.py passes (writer exit codes are never trusted; the probe decides; committed states are never called rolled back)  361ms
+ ✓ tests/special-records-public-filter-contract.test.ts (10 tests) 50ms
+ ✓ tests/height-reconciliation.test.ts (15 tests) 4011ms
+     ✓ maps on club + games + goals + exact season set + the source name  314ms
+     ✓ folds the renamed clubs into the register club, and refuses an unknown one  606ms
+     ✓ fails closed when the facts fit but the name is spelled differently  306ms
+     ✓ separates two same-name players at one club by their facts, and refuses when it cannot  618ms
+     ✓ is unmatched when a game count differs (a current player without the in-season rows)  310ms
+     ✓ rejects differing goals with otherwise identical facts/name, including literal blank register Goals  305ms
+     ✓ keeps multiple named candidates ambiguous even if a jumper favors one  307ms
+     ✓ keeps disjoint nonempty jumpers informational for an otherwise mapped identity  312ms
+     ✓ never merges split raw URLs to satisfy a combined games/goals/season-set claim  329ms
+     ✓ keeps an unknown or implausible height as null without affecting identity  307ms
+ ✓ tests/honours-lifecycle-public-contract.test.ts (11 tests) 30ms
+ ✓ tests/v2-acquisition-replay.test.ts (13 tests) 140ms
+ ✓ tests/admin-access-actions.test.ts (13 tests) 55ms
+ ✓ tests/honour-teams-source.test.ts (22 tests) 1816ms
+ ✓ tests/like.test.ts (21 tests) 72ms
+ ✓ tests/admin-awards-hall-of-fame-years.test.ts (42 tests) 63ms
+ ✓ tests/unit/qualifying-matches-gate.test.ts (40 tests) 46ms
+ ✓ tests/coach-comparison-career.test.ts (17 tests) 349ms
+ ✓ tests/rising-star-winners-source.test.ts (27 tests) 3221ms
+ ✓ tests/player-family-card.test.ts (18 tests) 55ms
+ ✓ tests/coaches.test.ts (16 tests) 161ms
+ ✓ tests/nl-finals-without-premiership-corpus-fix.test.ts (10 tests) 1791ms
+     ✓ leaves every non-target row byte-identical  671ms
+     ✓ refuses a target whose before-state is not the audited answer/value/tie  305ms
+ ✓ tests/v2-gap029-label-checks.test.ts (30 tests) 33ms
+ ✓ tests/admin-club-leadership-actions.test.ts (15 tests) 22ms
+ ✓ tests/award-definitions-source.test.ts (24 tests) 1641ms
+ ✓ tests/nl-issue-201-corpus-fix.test.ts (17 tests) 1778ms
+     ✓ leaves every non-target row byte-identical at the parsed field level  672ms
+ ✓ tests/club-records-sections.test.ts (14 tests) 111ms
+ ✓ tests/nl-feedback.test.ts (42 tests) 62ms
+ ✓ tests/admin-coach-actions.test.ts (25 tests) 27ms
+ ✓ tests/nl-search-log.test.ts (16 tests) 36ms
+ ✓ tests/venue-records-sections.test.ts (12 tests) 110ms
+ ✓ tests/email-intake-route.test.ts (7 tests) 33ms
+ ✓ tests/afl-api-c7-observation.test.ts (38 tests) 32ms
+ ✓ tests/finals-semantics-contract.test.ts (10 tests) 28ms
+ ✓ tests/grid-solver-timeout.test.ts (11 tests) 25ms
+ ✓ tests/admin-nl-search-actions.test.ts (11 tests) 52ms
+ ✓ tests/executable-statements.test.ts (14 tests) 122ms
+ ✓ tests/special-records-identity.test.ts (15 tests) 116ms
+ ✓ tests/match-spec.test.ts (24 tests) 26ms
+ ✓ tests/player-coaching-career.test.ts (12 tests) 130ms
+ ✓ tests/family-records-surfaces.test.ts (7 tests) 243ms
+ ✓ tests/table-filters.test.ts (23 tests) 23ms
+ ✓ tests/club-list-sources.test.ts (9 tests) 1243ms
+       ✓ a missing expected file fails closed under --require-complete  314ms
+       ✓ a file missing a required header fails closed before any write  303ms
+       ✓ a nonexistent source directory fails closed  310ms
+ ✓ tests/under-22-source.test.ts (12 tests) 1086ms
+ ✓ tests/early-access-questions.test.ts (19 tests) 27ms
+ ✓ tests/brownlow-provider-team-club-map.test.ts (18 tests) 40ms
+ ✓ tests/draft-linkage-invariants.test.ts (8 tests) 16ms
+ ✓ tests/issue333-coach-row-selector.test.ts (12 tests) 87ms
+ ✓ tests/edit-spec.test.ts (12 tests) 25ms
+ ✓ tests/audit-link-fk-indexes.test.ts (5 tests) 18ms
+ ✓ tests/club-premierships.test.ts (9 tests) 107ms
+ ✓ tests/afl-api-ingestion-control.test.ts (10 tests) 31ms
+ ✓ tests/club-coach-records.test.ts (8 tests) 92ms
+ ✓ tests/gap029-captaincy-additions.test.ts (5 tests) 19ms
+ ✓ tests/migration-checksum.test.ts (12 tests) 18ms
+ ✓ tests/audit-afl-api-brownlow-canonical-equality.test.ts (2 tests) 11ms
+ ✓ tests/nl-player-career-metric-guard.test.ts (31 tests) 37ms
+ ✓ tests/match-lineup-editor.test.ts (5 tests) 16ms
+ ✓ tests/csv.test.ts (18 tests) 17ms
+ ✓ tests/player-after-siren-events.test.ts (9 tests) 46ms
+stderr | tests/search-rate-limit.test.ts > runNlSearchWithRateLimit > fails open if IP resolution or the limiter throws
+[search] rate limiter unavailable; failing open Error: headers unavailable
+    at /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/tests/search-rate-limit.test.ts:76:39
+    at file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64
+
+stderr | tests/search-rate-limit.test.ts > runNlSearchWithRateLimit > fails open if the limiter check itself throws
+[search] rate limiter unavailable; failing open Error: limiter unavailable
+    at Object.<anonymous> (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/tests/search-rate-limit.test.ts:90:13)
+    at Object.Mock [as check] (file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/@vitest/spy/dist/index.js:332:34)
+    at RateLimiter.check (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/tests/search-rate-limit.test.ts:18:20)
+    at Module.runNlSearchWithRateLimit (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/src/app/search/rate-limit.ts:17:25)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/tests/search-rate-limit.test.ts:94:20
+
+ ✓ tests/search-rate-limit.test.ts (6 tests) 26ms
+ ✓ tests/advanced-spec.test.ts (13 tests) 20ms
+ ✓ tests/player-compare.test.ts (8 tests) 14ms
+ ✓ tests/health-event-route.test.ts (3 tests) 25ms
+ ✓ tests/playwright-timeout-policy.test.ts (6 tests) 21ms
+ ✓ tests/coach-slug.test.ts (10 tests) 14ms
+ ✓ tests/expandable-table-frame.test.ts (3 tests) 30ms
+ ✓ tests/indexing.test.ts (4 tests) 11ms
+ ✓ tests/afl-api-adjudication-actions-contract.test.ts (4 tests) 10ms
+ ✓ tests/unit/NlAnswerSection.test.ts (3 tests) 62ms
+ ✓ tests/rate-limit.test.ts (6 tests) 27ms
+ ✓ tests/afl-api-page-table-wrap-contract.test.ts (4 tests) 9ms
+ ✓ tests/after-siren-format.test.ts (9 tests) 11ms
+ ✓ tests/award-stat-line.test.ts (7 tests) 14ms
+ ✓ tests/nl-head-to-head-describe.test.ts (2 tests) 37ms
+ ✓ tests/nl-answer-feedback-boundary.test.ts (2 tests) 42ms
+ ✓ tests/unit/sorting.test.ts (4 tests) 10ms
+ ✓ tests/import-role-parity.test.ts (4 tests) 12ms
+ ✓ tests/coach-comparison-url.test.ts (6 tests) 11ms
+stderr | tests/census-afl-api-brownlow-identities.test.ts
+ENOENT: no such file or directory, open '/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/data/sources/AFLWebsite/BrownlowSamples/brownlow-samples/2025/01-brownlow-season.raw.json'
+
+ ✓ tests/census-afl-api-brownlow-identities.test.ts (4 tests) 8ms
+ ✓ tests/aflw-match-outcome-guard.test.ts (2 tests) 11ms
+ ✓ tests/grid-solver-under22.test.ts (2 tests) 11ms
+ ✓ tests/nl-expanded-ui-corpus-generator.test.ts (2 tests) 24ms
+ ✓ tests/admin-match-input.test.ts (9 tests) 12ms
+
+ Test Files  219 passed | 1 skipped (220)
+      Tests  14624 passed | 22 skipped (14646)
+   Start at  14:27:24
+   Duration  780.33s (transform 22.84s, setup 12.85s, import 128.05s, tests 586.40s, environment 57ms)
+
+JSON report written to /mnt/ssd/afldb-c1222-final-20261222T0318Z/evidence/reports/unit-root.json

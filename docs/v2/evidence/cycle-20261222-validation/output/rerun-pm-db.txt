@@ -1,0 +1,2 @@
+create-db: afldb_v2_c1222fpm_test created from afldb_v2_rb_c1222fp_overlay_test and marked
+drop-db: afldb_v2_c1222fpm_test dropped

@@ -1,0 +1,332 @@
+[
+  {
+    "design": "club-archive",
+    "viewport": "desktop",
+    "category": "listed",
+    "path": "/players/scott-pendlebury-11797",
+    "http": 200,
+    "title": "Scott Pendlebury — AFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "2006–2026",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "Listed with Collingwood for 2027",
+        "kind": "listed"
+      }
+    ],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-desktop-listed.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "desktop",
+    "category": "status-not-recorded",
+    "path": "/players/patrick-dangerfield-10311",
+    "http": 200,
+    "title": "Patrick Dangerfield — AFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "2008–2026",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "2027 status not recorded",
+        "kind": "unknown"
+      }
+    ],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-desktop-status-not-recorded.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "desktop",
+    "category": "missed-season",
+    "path": "/players/travis-boak-12889",
+    "http": 200,
+    "title": "Travis Boak — AFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "2007–2025",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-desktop-missed-season.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "desktop",
+    "category": "historical",
+    "path": "/players/kevin-bartlett-8230",
+    "http": 200,
+    "title": "Kevin Bartlett — VFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "1965–1983",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-desktop-historical.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "desktop",
+    "category": "zero-game-listed",
+    "path": "/players/riley-onley-13365",
+    "http": 200,
+    "title": "Riley Onley — AFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "—",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "Listed with Adelaide for 2027",
+        "kind": "listed"
+      }
+    ],
+    "notice": "This player is listed with Adelaide for 2027 and has yet to make their senior VFL/AFL match debut.",
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-desktop-zero-game-listed.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "desktop",
+    "category": "zero-game-unlisted",
+    "path": "/players/fred-rodriguez-13364",
+    "http": 200,
+    "title": "Fred Rodriguez — AFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "—",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": "No senior VFL/AFL match is recorded for this player.",
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-desktop-zero-game-unlisted.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "desktop",
+    "category": "home",
+    "path": "/",
+    "http": 200,
+    "title": "AFL & VFL Statistics, Records and Match History | AFLDB",
+    "designAttr": "club-archive",
+    "years": [],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-desktop-home.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "desktop",
+    "category": "season",
+    "path": "/seasons/2026",
+    "http": 200,
+    "title": "2026 AFL Season — Ladder, Results & Finals | AFLDB",
+    "designAttr": "club-archive",
+    "years": [],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-desktop-season.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "mobile",
+    "category": "listed",
+    "path": "/players/scott-pendlebury-11797",
+    "http": 200,
+    "title": "Scott Pendlebury — AFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "2006–2026",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "Listed with Collingwood for 2027",
+        "kind": "listed"
+      }
+    ],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-mobile-listed.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "mobile",
+    "category": "status-not-recorded",
+    "path": "/players/patrick-dangerfield-10311",
+    "http": 200,
+    "title": "Patrick Dangerfield — AFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "2008–2026",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "2027 status not recorded",
+        "kind": "unknown"
+      }
+    ],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-mobile-status-not-recorded.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "mobile",
+    "category": "missed-season",
+    "path": "/players/travis-boak-12889",
+    "http": 200,
+    "title": "Travis Boak — AFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "2007–2025",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-mobile-missed-season.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "mobile",
+    "category": "historical",
+    "path": "/players/kevin-bartlett-8230",
+    "http": 200,
+    "title": "Kevin Bartlett — VFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "1965–1983",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-mobile-historical.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "mobile",
+    "category": "zero-game-listed",
+    "path": "/players/riley-onley-13365",
+    "http": 200,
+    "title": "Riley Onley — AFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "—",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "Listed with Adelaide for 2027",
+        "kind": "listed"
+      }
+    ],
+    "notice": "This player is listed with Adelaide for 2027 and has yet to make their senior VFL/AFL match debut.",
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-mobile-zero-game-listed.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "mobile",
+    "category": "zero-game-unlisted",
+    "path": "/players/fred-rodriguez-13364",
+    "http": 200,
+    "title": "Fred Rodriguez — AFL Stats, Games & Career Record | AFLDB",
+    "designAttr": "club-archive",
+    "years": [
+      {
+        "text": "—",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": "No senior VFL/AFL match is recorded for this player.",
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-mobile-zero-game-unlisted.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "mobile",
+    "category": "home",
+    "path": "/",
+    "http": 200,
+    "title": "AFL & VFL Statistics, Records and Match History | AFLDB",
+    "designAttr": "club-archive",
+    "years": [],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-mobile-home.png"
+  },
+  {
+    "design": "club-archive",
+    "viewport": "mobile",
+    "category": "season",
+    "path": "/seasons/2026",
+    "http": 200,
+    "title": "2026 AFL Season — Ladder, Results & Finals | AFLDB",
+    "designAttr": "club-archive",
+    "years": [],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "pageErrors": [],
+    "file": "club-archive-mobile-season.png"
+  }
+]

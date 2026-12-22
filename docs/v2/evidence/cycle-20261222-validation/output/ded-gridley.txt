@@ -1,0 +1,383 @@
+create-db: afldb_v2_c1222fgc_test created from afldb_v2_rb_c1222fp_overlay_test and marked
+isolated-pg: afldb_v2_c1222fgc_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+stdout | tests/integration/gridley-corpus.test.ts
+[gridley-corpus] known-answer adjudications (AFLDB-ISSUE-225):
+players/C/Cameron_Bruce.html captain/gridley_omits -> afldb 2498: current
+players/D/David_Swallow.html games250sameclub/gridley_lists -> afldb 3598: current
+players/D/Dylan_Shiel.html games100clubs2/gridley_lists -> afldb 4024: current
+
+stdout | tests/integration/gridley-corpus.test.ts > Gridley corpus -- criteria > names every dataset this database lacks, and nothing else is empty or unresolved
+[gridley-corpus] dataset gaps on this database: {"maxSeason":2026,"registerSeason":2026,"draftLinks":true,"matchEvents":true,"heights":true,"dobs":true,"coaches":true,"fatherSon":true,"siblings":true,"afterSiren":true}; gapped criteria: none
+
+stdout | tests/integration/gridley-corpus.test.ts > Gridley corpus -- criteria > leaves unsupported exactly the §23.36 accepted deferrals -- no more, no fewer
+[gridley-corpus] unsupported valid criteria: 7
+season2024player [14]: AFLDB models games played, not season lists: a listed player with no game is not represented
+intrulesplayer [5]: other-code (NFL) careers and International Rules representation are not modelled
+irish [2]: AFLDB has no birthplace, nationality or state-of-origin column
+recruitedByDodoro [2]: recruiters and list managers are not modelled
+nfl [1]: other-code (NFL) careers and International Rules representation are not modelled
+spoils5season [1]: spoils are not a recorded AFLDB statistic (one_percenters is a different measure)
+tasmanian [1]: AFLDB has no birthplace, nationality or state-of-origin column
+
+stdout | tests/integration/gridley-corpus.test.ts > Gridley corpus -- criteria > flags every criterion whose full eligible set takes over one second and fails any over four
+[gridley-corpus] criteria over 1 s: 3
+teammates-100 -> career_teammates_min({"x":"100"}): 2024 ms (3622 players)
+moreFFthanFAcareer -> career_stat_exceeds({"statA":"frees_for","statB":"frees_against"}): 2017 ms (2554 players)
+teammates-150 -> career_teammates_min({"x":"150"}): 2007 ms (1005 players)
+
+stdout | tests/integration/gridley-corpus.test.ts > Gridley corpus -- every cell through solveCellSummary > writes the run report and has no failing cells beyond the accepted ISSUE-373 residual
+[gridley-corpus] cells solved 10209/10287; findings {"time of board":23571,"adjudicated key disagreement":54,"unsupported":78,"list membership":1232,"external source disagreement":425,"adjudicated source conflict":63,"criterion disagreement":40}; cells over 1 s: 17
+[gridley-corpus]   time of board (23571): Gridley's answer key is frozen at the board's date and the player was still playing then; AFLDB answers for today
+[gridley-corpus]   list membership (1232): Gridley's club, decade, teammate, club-count, wooden-spoon, minor-premiership and coached-by criteria include players merely listed by a club that season (a trade-period move, the suspended 2016 Essendon players, a listed player who did not play a caretaker coach's one match); AFLDB models games played
+[gridley-corpus]   external source disagreement (425): a height cell where every independent source AFLDB holds (AFL API roster, Wikipedia infobox) sits on AFLDB's side of the bound and none on Gridley's (ISSUE-118 §23.19); or a premiership-captain cell where AFLDB's canonical captaincies record the player as one of several captains of the premier club that season who all played and won the Grand Final, and Gridley's key names one premiership captain per flag (ISSUE-118 §23.23); or a National Draft pick-range cell where Gridley lists a linked player whose only trusted-linked pick inside the range is a non-national selection, named in the finding (AFLDB-ISSUE-222 §11.19.12 D1). AFLDB's answer is source-backed; the definitions differ
+[gridley-corpus]   adjudicated source conflict (63): a height source conflict the operator has reviewed against every source AFLDB holds and decided in a tracked record (data/players/height-adjudications.csv, ISSUE-118 §23.26): AFL Tables is retained under the §23.19 precedence policy and the competing values are named; the record applies only while the canonical height and the competing evidence are exactly those it was decided on
+[gridley-corpus]   adjudicated key disagreement (54): an operator-adjudicated difference from Gridley's answer key (AFLDB-ISSUE-225 §19, D4-D6), one of two mechanisms named in each finding: (a) the teammates semantic contract -- Gridley lists, AFLDB omits, career_teammates_min is the only lacking axis and the career reaches 2001: Gridley counts list co-members after 2000, AFLDB counts players who played for the same club in the same season, and AFLDB's played-teammate count is in the detail; or (b) a tracked known-answer adjudication (data/players/gridley-known-answer-adjudications.csv) keyed by AFL Tables profile, applying only on its criterion and direction, only while the AFLDB fact it was decided on is exactly what the database holds (otherwise the cell stays `incorrect known answer`, marked STALE), and for a self-inconsistent key only where AFLDB satisfies the other criterion and Gridley's own frozen key lists the player under that criterion elsewhere in the corpus (D10)
+[gridley-corpus]   unsupported (78): the criterion needs data AFLDB does not hold (src/search/gridley-compat.ts names it) -- acquisition required [FAILS: acceptance is zero]
+
+ ✓ tests/integration/gridley-corpus.test.ts (1223 tests) 281417ms
+     ✓ carries a non-empty answer key for every one of the 10,287 cells  34657ms
+     ✓ maps every mapped occurrence to a complete axis on a real builder  343ms
+     ✓ board #45  431ms
+     ✓ board #51  362ms
+     ✓ board #60  306ms
+     ✓ board #64  366ms
+     ✓ board #66  541ms
+     ✓ board #71  359ms
+     ✓ board #77  305ms
+     ✓ board #94  1928ms
+     ✓ board #105  343ms
+     ✓ board #111  336ms
+     ✓ board #129  301ms
+     ✓ board #130  301ms
+     ✓ board #135  354ms
+     ✓ board #138  361ms
+     ✓ board #154  302ms
+     ✓ board #155  355ms
+     ✓ board #161  417ms
+     ✓ board #162  355ms
+     ✓ board #166  434ms
+     ✓ board #172  371ms
+     ✓ board #179  319ms
+     ✓ board #180  310ms
+     ✓ board #181  438ms
+     ✓ board #183  436ms
+     ✓ board #184  301ms
+     ✓ board #186  419ms
+     ✓ board #189  331ms
+     ✓ board #192  603ms
+     ✓ board #201  529ms
+     ✓ board #202  304ms
+     ✓ board #206  350ms
+     ✓ board #213  549ms
+     ✓ board #215  301ms
+     ✓ board #216  460ms
+     ✓ board #218  353ms
+     ✓ board #221  646ms
+     ✓ board #224  455ms
+     ✓ board #227  448ms
+     ✓ board #232  314ms
+     ✓ board #236  517ms
+     ✓ board #238  741ms
+     ✓ board #239  338ms
+     ✓ board #240  425ms
+     ✓ board #244  595ms
+     ✓ board #246  440ms
+     ✓ board #252  374ms
+     ✓ board #257  446ms
+     ✓ board #259  348ms
+     ✓ board #262  439ms
+     ✓ board #264  331ms
+     ✓ board #268  345ms
+     ✓ board #269  305ms
+     ✓ board #272  317ms
+     ✓ board #274  339ms
+     ✓ board #276  504ms
+     ✓ board #277  328ms
+     ✓ board #278  307ms
+     ✓ board #280  309ms
+     ✓ board #283  446ms
+     ✓ board #285  312ms
+     ✓ board #287  343ms
+     ✓ board #288  304ms
+     ✓ board #289  307ms
+     ✓ board #296  717ms
+     ✓ board #297  364ms
+     ✓ board #298  422ms
+     ✓ board #303  385ms
+     ✓ board #304  303ms
+     ✓ board #308  452ms
+     ✓ board #309  335ms
+     ✓ board #310  344ms
+     ✓ board #313  356ms
+     ✓ board #322  321ms
+     ✓ board #323  412ms
+     ✓ board #326  395ms
+     ✓ board #327  338ms
+     ✓ board #332  548ms
+     ✓ board #333  307ms
+     ✓ board #334  359ms
+     ✓ board #335  330ms
+     ✓ board #337  306ms
+     ✓ board #338  328ms
+     ✓ board #340  307ms
+     ✓ board #341  311ms
+     ✓ board #342  310ms
+     ✓ board #345  381ms
+     ✓ board #346  580ms
+     ✓ board #347  595ms
+     ✓ board #356  539ms
+     ✓ board #364  304ms
+     ✓ board #366  338ms
+     ✓ board #374  378ms
+     ✓ board #380  599ms
+     ✓ board #381  303ms
+     ✓ board #385  344ms
+     ✓ board #388  341ms
+     ✓ board #389  302ms
+     ✓ board #393  337ms
+     ✓ board #394  312ms
+     ✓ board #403  326ms
+     ✓ board #406  629ms
+     ✓ board #414  324ms
+     ✓ board #416  382ms
+     ✓ board #421  307ms
+     ✓ board #423  377ms
+     ✓ board #424  568ms
+     ✓ board #429  337ms
+     ✓ board #452  669ms
+     ✓ board #454  310ms
+     ✓ board #459  888ms
+     ✓ board #468  339ms
+     ✓ board #472  394ms
+     ✓ board #478  309ms
+     ✓ board #486  742ms
+     ✓ board #489  348ms
+     ✓ board #490  363ms
+     ✓ board #492  570ms
+     ✓ board #494  317ms
+     ✓ board #498  615ms
+     ✓ board #508  338ms
+     ✓ board #512  371ms
+     ✓ board #514  301ms
+     ✓ board #517  412ms
+     ✓ board #520  300ms
+     ✓ board #524  338ms
+     ✓ board #531  389ms
+     ✓ board #532  303ms
+     ✓ board #543  559ms
+     ✓ board #549  440ms
+     ✓ board #550  312ms
+     ✓ board #551  429ms
+     ✓ board #554  306ms
+     ✓ board #561  376ms
+     ✓ board #563  877ms
+     ✓ board #567  301ms
+     ✓ board #568  826ms
+     ✓ board #570  364ms
+     ✓ board #571  442ms
+     ✓ board #572  342ms
+     ✓ board #574  302ms
+     ✓ board #575  318ms
+     ✓ board #578  334ms
+     ✓ board #580  340ms
+     ✓ board #581  326ms
+     ✓ board #583  313ms
+     ✓ board #588  577ms
+     ✓ board #591  342ms
+     ✓ board #592  432ms
+     ✓ board #595  388ms
+     ✓ board #597  305ms
+     ✓ board #598  425ms
+     ✓ board #600  310ms
+     ✓ board #603  372ms
+     ✓ board #605  318ms
+     ✓ board #606  347ms
+     ✓ board #609  359ms
+     ✓ board #610  401ms
+     ✓ board #621  350ms
+     ✓ board #624  300ms
+     ✓ board #628  557ms
+     ✓ board #631  353ms
+     ✓ board #632  303ms
+     ✓ board #640  343ms
+     ✓ board #641  306ms
+     ✓ board #642  312ms
+     ✓ board #643  531ms
+     ✓ board #650  334ms
+     ✓ board #653  320ms
+     ✓ board #654  644ms
+     ✓ board #657  306ms
+     ✓ board #663  567ms
+     ✓ board #665  347ms
+     ✓ board #669  329ms
+     ✓ board #671  516ms
+     ✓ board #673  310ms
+     ✓ board #674  549ms
+     ✓ board #680  317ms
+     ✓ board #687  328ms
+     ✓ board #688  392ms
+     ✓ board #693  303ms
+     ✓ board #696  316ms
+     ✓ board #699  324ms
+     ✓ board #701  300ms
+     ✓ board #702  344ms
+     ✓ board #703  362ms
+     ✓ board #704  549ms
+     ✓ board #707  318ms
+     ✓ board #709  505ms
+     ✓ board #710  337ms
+     ✓ board #713  373ms
+     ✓ board #715  578ms
+     ✓ board #717  323ms
+     ✓ board #718  333ms
+     ✓ board #720  639ms
+     ✓ board #721  541ms
+     ✓ board #725  325ms
+     ✓ board #726  408ms
+     ✓ board #731  596ms
+     ✓ board #733  582ms
+     ✓ board #742  310ms
+     ✓ board #744  395ms
+     ✓ board #748  331ms
+     ✓ board #749  635ms
+     ✓ board #756  461ms
+     ✓ board #758  349ms
+     ✓ board #760  395ms
+     ✓ board #767  375ms
+     ✓ board #770  839ms
+     ✓ board #772  521ms
+     ✓ board #775  341ms
+     ✓ board #776  310ms
+     ✓ board #780  537ms
+     ✓ board #788  388ms
+     ✓ board #792  325ms
+     ✓ board #799  339ms
+     ✓ board #800  607ms
+     ✓ board #803  340ms
+     ✓ board #809  311ms
+     ✓ board #810  346ms
+     ✓ board #814  420ms
+     ✓ board #817  537ms
+     ✓ board #820  585ms
+     ✓ board #822  345ms
+     ✓ board #826  434ms
+     ✓ board #827  375ms
+     ✓ board #836  602ms
+     ✓ board #841  303ms
+     ✓ board #843  818ms
+     ✓ board #848  307ms
+     ✓ board #855  400ms
+     ✓ board #856  318ms
+     ✓ board #858  343ms
+     ✓ board #859  326ms
+     ✓ board #860  318ms
+     ✓ board #867  300ms
+     ✓ board #868  350ms
+     ✓ board #879  337ms
+     ✓ board #882  302ms
+     ✓ board #887  404ms
+     ✓ board #890  319ms
+     ✓ board #900  308ms
+     ✓ board #901  426ms
+     ✓ board #904  306ms
+     ✓ board #905  504ms
+     ✓ board #908  566ms
+     ✓ board #909  446ms
+     ✓ board #913  343ms
+     ✓ board #914  382ms
+     ✓ board #922  542ms
+     ✓ board #925  336ms
+     ✓ board #930  566ms
+     ✓ board #931  664ms
+     ✓ board #933  305ms
+     ✓ board #934  336ms
+     ✓ board #935  303ms
+     ✓ board #937  349ms
+     ✓ board #938  316ms
+     ✓ board #943  342ms
+     ✓ board #945  329ms
+     ✓ board #947  307ms
+     ✓ board #948  364ms
+     ✓ board #952  516ms
+     ✓ board #954  371ms
+     ✓ board #957  311ms
+     ✓ board #958  318ms
+     ✓ board #961  871ms
+     ✓ board #963  331ms
+     ✓ board #971  335ms
+     ✓ board #972  317ms
+     ✓ board #974  303ms
+     ✓ board #981  572ms
+     ✓ board #982  389ms
+     ✓ board #991  626ms
+     ✓ board #993  2002ms
+     ✓ board #996  335ms
+     ✓ board #997  303ms
+     ✓ board #1001  358ms
+     ✓ board #1004  615ms
+     ✓ board #1005  411ms
+     ✓ board #1010  787ms
+     ✓ board #1013  363ms
+     ✓ board #1018  330ms
+     ✓ board #1024  2088ms
+     ✓ board #1025  374ms
+     ✓ board #1026  2038ms
+     ✓ board #1028  300ms
+     ✓ board #1036  807ms
+     ✓ board #1037  340ms
+     ✓ board #1038  324ms
+     ✓ board #1040  334ms
+     ✓ board #1041  487ms
+     ✓ board #1042  344ms
+     ✓ board #1051  552ms
+     ✓ board #1056  308ms
+     ✓ board #1057  423ms
+     ✓ board #1060  536ms
+     ✓ board #1061  331ms
+     ✓ board #1062  878ms
+     ✓ board #1063  311ms
+     ✓ board #1065  340ms
+     ✓ board #1066  381ms
+     ✓ board #1067  330ms
+     ✓ board #1073  552ms
+     ✓ board #1074  340ms
+     ✓ board #1079  357ms
+     ✓ board #1080  378ms
+     ✓ board #1083  392ms
+     ✓ board #1084  525ms
+     ✓ board #1090  319ms
+     ✓ board #1092  404ms
+     ✓ board #1093  548ms
+     ✓ board #1094  587ms
+     ✓ board #1098  547ms
+     ✓ board #1100  304ms
+     ✓ board #1101  838ms
+     ✓ board #1105  301ms
+     ✓ board #1106  626ms
+     ✓ board #1108  505ms
+     ✓ board #1110  320ms
+     ✓ board #1113  303ms
+     ✓ board #1114  409ms
+     ✓ board #1117  537ms
+     ✓ board #1125  335ms
+     ✓ board #1132  566ms
+     ✓ board #1133  314ms
+     ✓ board #1137  339ms
+     ✓ board #1139  321ms
+     ✓ board #1141  560ms
+     ✓ board #1142  332ms
+
+ Test Files  1 passed (1)
+      Tests  1223 passed (1223)
+   Start at  15:14:53
+   Duration  369.58s (transform 536ms, setup 156ms, import 87.61s, tests 281.42s, environment 0ms)
+
+JSON report written to /tmp/afldb-dedicated-FTdorD/vitest.json
+run-dedicated-suite: vitest exit code 0 on afldb_v2_c1222fgc_test
+dedicated-suite-verify: passed 1223, failed 0, skipped 0, todo 0
+dedicated-suite-verify: VERIFIED
+run-dedicated-suite: verified on afldb_v2_c1222fgc_test
+drop-db: afldb_v2_c1222fgc_test dropped

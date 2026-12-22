@@ -1,0 +1,12 @@
+isolated-pg: afldb_v2_rb_c1222f_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/.venv/bin/python
+{
+  "counts": {
+    "bridges": 3562,
+    "parent_bridges": 3562,
+    "withheld": 1495
+  },
+  "mode": "resolve-against",
+  "out": "/mnt/ssd/afldb-c1222-final-20261222T0318Z/bridge/child.json",
+  "sha256": "afaa7c19f096ea120041ed9c444ae99e03505ba33e86921e3951176f92b3aae2",
+  "target": "isolated"
+}
