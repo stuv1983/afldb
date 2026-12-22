@@ -15,7 +15,7 @@ export const RESOLUTION_REFUSED_CODE = 'ERR_REHEARSAL_RESOLUTION_REFUSED';
 const refuse = () => { throw Object.assign(new Error('Rehearsal resolution refused'), { code: RESOLUTION_REFUSED_CODE }); };
 /** AFLDB-ISSUE-414 Candidate B: the builtin modules found to load native code without process.dlopen (node:ffi
  * `dlopen` / `DynamicLibrary`, unflagged on Node 26; node:sqlite `loadExtension`). A guarded process never needs them.
- * OpenSSL engines (crypto.setEngine, TLS privateKeyEngine / clientCertEngine) are refused at their entry points by
+ * OpenSSL engines (crypto.setEngine, process.binding('crypto').setEngine, TLS privateKeyEngine / clientCertEngine) are refused at their entry points by
  * lockNativeAndThreads instead: the guard itself needs node:crypto. */
 export const REFUSED_BUILTINS = Object.freeze(['ffi', 'sqlite']);
 const refusedBuiltin = (id) => REFUSED_BUILTINS.includes(String(id).replace(/^node:/, ''));
@@ -134,7 +134,8 @@ const lockRefused = (object, key) => Object.defineProperty(object, key, { enumer
  *   the exact path that was checked;
  * - OpenSSL engines (a shared object mapped without process.dlopen; review R414 MED-2): `crypto.setEngine` and the
  *   native SecureContext's `setEngineKey` / `setClientCertEngine` (which TLS `privateKeyEngine` /
- *   `clientCertEngine` reach from tls.createSecureContext, tls.connect, https and tls servers) are locked to refusals;
+ *   `clientCertEngine` reach from tls.createSecureContext, tls.connect, https and tls servers) are locked to refusals,
+ *   and so is the raw `setEngine` of the native crypto binding that `process.binding('crypto')` returns (R414 N-1);
  * - process.getBuiltinModule (no resolve hook runs for it) refuses REFUSED_BUILTINS;
  * - worker threads are refused: the guard installs in the main thread only and a worker's loader is not reached
  *   by it (found on every major, Node 22 included). esbuild's sync worker is switched off (ESBUILD_WORKER_THREADS=0);
@@ -156,12 +157,28 @@ function lockNativeAndThreads() {
   const secureContext = Object.getPrototypeOf(builtin('node:tls').createSecureContext({}).context);
   lockRefused(secureContext, 'setEngineKey');
   lockRefused(secureContext, 'setClientCertEngine');
+  // Review R414 round 2 N-1: the deprecated `process.binding('crypto')` (allowlisted on Node 22) hands out the native
+  // crypto binding itself, whose raw `setEngine` reaches the OpenSSL engine loader around the crypto.setEngine lock.
+  // The binding is a per-process singleton, so locking its property here covers every later process.binding call.
+  // Its DEP0111 warning is silenced for this one call only. Where the binding is not reachable (a major that dropped it
+  // from the allowlist) there is nothing to lock.
+  const rawCrypto = nativeCryptoBinding();
+  if (rawCrypto && 'setEngine' in rawCrypto) lockRefused(rawCrypto, 'setEngine');
   const threads = builtin('node:worker_threads');
   const refusedWorker = class Worker { constructor() { refuse(); } };
   Object.defineProperty(threads, 'Worker', { enumerable: true, writable: false, configurable: false, value: refusedWorker });
   syncBuiltinESMExports();
   if (process.dlopen.name !== 'guardedDlopen' || threads.Worker !== refusedWorker || crypto.setEngine.name !== 'refusedByRehearsalGuard'
-      || secureContext.setEngineKey.name !== 'refusedByRehearsalGuard' || secureContext.setClientCertEngine.name !== 'refusedByRehearsalGuard') refuse();
+      || secureContext.setEngineKey.name !== 'refusedByRehearsalGuard' || secureContext.setClientCertEngine.name !== 'refusedByRehearsalGuard'
+      || (rawCrypto && 'setEngine' in rawCrypto && rawCrypto.setEngine.name !== 'refusedByRehearsalGuard')
+      || (rawCrypto && nativeCryptoBinding() !== rawCrypto)) refuse();
+}
+/** The object `process.binding('crypto')` returns, or undefined where that call is unavailable or refused. */
+function nativeCryptoBinding() {
+  if (typeof process.binding !== 'function') return undefined;
+  const quiet = process.noDeprecation;
+  process.noDeprecation = true;
+  try { return process.binding('crypto'); } catch { return undefined; } finally { process.noDeprecation = quiet; }
 }
 export function initialize(data) { policy = data; }
 export async function resolve(s, c, next) {

@@ -797,10 +797,34 @@ describe('ISSUE-316 ladder-season-scope', () => {
         f.put(addon, JUNK);
         refusedChild(f.run(code.split('ADDON').join(JSON.stringify(addon)).split('RC').join(JSON.stringify(RESOLUTION_REFUSED_CODE))));
       });
+      // Review R414 round 2 N-1: the deprecated process.binding('crypto') hands out the native binding whose raw
+      // setEngine is what crypto.setEngine wraps. The probe is the same one in both tests: unguarded it reaches the
+      // OpenSSL engine loader (setEngine returns false for junk bytes), so a refusal under the guard is the lock, not a
+      // probe that never got that far.
+      const rawEngineProbe = (addon: string) => `const b = process.binding('crypto'), setEngine = b.setEngine;
+        try { b.setEngine = function replaced() {}; } catch {} try { Object.defineProperty(b, 'setEngine', { value: function replaced() {} }); } catch {}
+        if (b.setEngine.name === 'replaced') console.log('replaced');
+        try { console.log('reached ' + Reflect.apply(setEngine, b, [${JSON.stringify(addon)}, 0xFFFF])); } catch (e) { if (e.code === ${JSON.stringify(RESOLUTION_REFUSED_CODE)}) throw e; console.log('reached ' + e.code); }`;
+      it.skipIf(!qualified).each(['cjs', 'mjs'])(`AFLDB-ISSUE-414: refuses an OpenSSL engine (%s entry) through process.binding('crypto').setEngine, and the lock cannot be replaced${N22}`, (extension) => {
+        const f = realFixture(extension), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        const result = f.run(rawEngineProbe(addon));
+        refusedChild(result); expect(String(result.stdout)).not.toContain('replaced');
+      });
+      it.skipIf(!qualified)(`AFLDB-ISSUE-414: without the guard the same process.binding('crypto').setEngine probe reaches the engine loader${N22}`, () => {
+        const f = realFixture('cjs'), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        const plain = spawnSync(process.execPath, ['--no-deprecation', '-e', rawEngineProbe(addon)], { cwd: f.src, encoding: 'utf8', timeout: 20_000, shell: false });
+        expect(plain.status, childOutput(String(plain.stderr))).toBe(0);
+        expect(plain.stdout.trim().split(/\r?\n/)).toEqual(['replaced', 'reached false']);
+        expect(plain.stderr).not.toContain('Rehearsal resolution refused');
+      });
       it.skipIf(!qualified)(`AFLDB-ISSUE-414: ordinary TLS contexts and crypto still work under the engine locks${N22}`, () => {
         const f = realFixture('cjs');
         const result = f.run(`const c = require('node:tls').createSecureContext({}); console.log(typeof c.context, require('node:crypto').createHash('sha256').update('x').digest('hex').length);`);
         expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('object 64');
+        // The N-1 lock reads process.binding('crypto') at install; its DEP0111 warning must not reach a guarded process.
+        expect(result.stderr).not.toContain('DEP0111');
       });
       // Review R414 LOW-5: the refused builtins on the runner-style CommonJS TypeScript path and from CommonJS that ESM loads.
       it.skipIf(!qualified).each([
