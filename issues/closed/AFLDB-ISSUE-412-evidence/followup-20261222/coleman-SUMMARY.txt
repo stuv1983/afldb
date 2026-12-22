@@ -1,0 +1,10 @@
+coleman rc=0
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_i412fcoleman_test
+    dedicated-suite-verify: passed 28, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_i412fcoleman_test
+afldb_v2_i412fbase_test	marked	369474583
+afldb_v2_rb_i412f_test	marked	361831447
+afldb_v2_rb_i412fp_overlay_test	marked	370195479
+postgres	unmarked	7781399
+== done 2026-12-22T01:06:33Z

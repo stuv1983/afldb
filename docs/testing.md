@@ -334,22 +334,26 @@ under it declares `{ shuffle: false }` (as `settle-afltables` does).
 
 ## 6. Expected results
 
-Measured on streamanator (Node 22.23.2, Python 3.12.3 + psycopg, snapshots staged, the 2025 AFL API snapshot absent) for
-AFLDB-ISSUE-412 round 2, 22 Dec 2026; the record is `issues/closed/AFLDB-ISSUE-412.md` section 13.
+Measured on streamanator (Node 22.23.2, Python 3.12.3 + psycopg, snapshots staged, the withheld 2025 AFL API snapshot
+absent) for the AFLDB-ISSUE-412 follow-up, 22 Dec 2026 (round 2 figures in `issues/closed/AFLDB-ISSUE-412.md` section 13;
+this run in `issues/closed/AFLDB-ISSUE-412-evidence/followup-20261222/`).
 
 | Run | Expected |
 |---|---|
-| `npm run test:unit`, `.venv` and the six snapshots staged | 220 files, 14,528 passed, **0 failed**, 24 skipped (section 9) |
+| `npm run test:unit`, `.venv` and the six snapshots staged, `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` set | 220 files, 14,543 passed, **0 failed**, 22 skipped (section 9) |
+| the same without the source root (B1, B2 declared blocked) | 220 files, 14,541 passed, **0 failed**, 24 skipped |
 | The integration list, per-file, on a copy of the seeded base | 104 files, 3,807 passed, 3 failed (G-a, G-b, N7: tier P absent), 91 skipped |
-| The integration list, per-file, on a copy of the tier P overlay | 104 files, 3,810 passed, **0 failed**, 91 skipped |
+| The integration list, per-file, on a copy of the tier P overlay | 104 files, 3,816 passed, **0 failed**, 91 skipped; vitest exits 1 for the one by-design `v2-coleman-publication` refusal below. Identical per test with files shuffled |
 | OD-5 step: `settle-afl-api` on an `afldb_v2_rb_*_test` copy | 74/74 (on a non-`rb` copy: 73 passed, 1 skipped) |
 | `v2-coleman-publication` on a schema-only copy | 28/28 |
 | `brownlow-pending-populated` with `AFLDB_POPULATED_REHEARSAL_STATE=1` | 4/4 |
-| `gridley-corpus` on a copy of the tier P overlay | 1,221/1,221 (1,213 + the 8 `gridley-compat` tests it imports) |
-| Brownlow dedicated clones | production-correction 5 passed, 3 blocked; eligibility 1 passed, 2 blocked |
+| `gridley-corpus` on a copy of the tier P overlay (`--profile gridley-tierp`) | 1,223/1,223 (1,213 + the 10 `gridley-compat` tests it imports) |
+| Brownlow dedicated clones with the source root (`-2025` profiles) | production-correction 8/8; eligibility 3/3 |
+| Brownlow dedicated clones without it | production-correction 5 passed, 3 blocked; eligibility 1 passed, 2 blocked |
+| `isolated-populated-lifecycle`, `db-promotion-receipts`, `import-role-match-lock` on their own bases | 17/17, 7/7, 1/1 |
 | ISSUE-265 Phase B runner | 11/11 |
 
-`gridley-corpus` and the two Gridley oracles import `tests/gridley-compat.test.ts`, so its 8 pure N7-equality tests run
+`gridley-corpus` and the two Gridley oracles import `tests/gridley-compat.test.ts`, so its 10 pure N7-equality tests run
 in each of them too. The three `gridley-corpus` failures on a seeded base without tier P are by design; any other failure
 is a finding. Reconcile a dedicated step on its counts, never on its exit code alone: a run on the wrong database name
 skips its cases and exits 0.

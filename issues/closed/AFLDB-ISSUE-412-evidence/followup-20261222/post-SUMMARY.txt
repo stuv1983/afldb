@@ -1,0 +1,15 @@
+== start 2026-12-22T00:59:42Z head 23aa8aa0
+focused rc=0 passed 1837 failed 0 skipped 1
+strict-eligibility-noroot rc=2 (want 2)
+    dedicated-suite-verify: refused: profile brownlow-eligibility-2025: AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT must be set (this strict profile never accepts the blocked skips)
+strict-eligibility rc=0 (want 0)
+    run-dedicated-suite: prepare on afldb_v2_brownlow_tristate_twelve_test: node --conditions=react-server --import tsx tools/dev/prepare-brownlow-2025-rehearsal.ts --root /mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_tristate_twelve_test
+    dedicated-suite-verify: passed 3, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_brownlow_tristate_twelve_test
+afldb_v2_i412fbase_test	marked	369474583
+afldb_v2_rb_i412f_test	marked	361831447
+afldb_v2_rb_i412fp_overlay_test	marked	370195479
+postgres	unmarked	7781399
+== done 2026-12-22T01:06:16Z
