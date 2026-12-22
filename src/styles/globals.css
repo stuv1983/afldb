@@ -1571,9 +1571,16 @@ label {
    the header, the rail scrolls itself and focus scrolling reveals each link inside it. Only where the rail is sticky:
    at 900px and narrower it is a static disclosure above the page (see that band below), which this must not clip; and
    nothing outside `src/app/admin/` renders `.admin-nav`. The scroll padding is for Firefox, which does not scroll a
-   focused element that is already partly visible: without it a link straddling the rail's edge kept focus half clipped. */
+   focused element that is already partly visible: without it a link straddling the rail's edge kept focus half clipped.
+   A scroll container clips its padding box (and `overflow-y: auto` makes `overflow-x` auto too), so the rail also makes
+   room for what its links draw outside themselves: inline, their 0.5rem overhang (`.admin-nav-group a`) plus the 4px
+   focus ring, which is where the current page's accent bar sits; on the block axis, the ring. The negative margins give
+   that room back, so the controls stay where they were (once stuck, the content sits one 0.25rem lower). */
 @media (min-width: 901px) {
-  .admin-nav { max-height: calc(100vh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 3rem; }
+  .admin-nav {
+    max-height: calc(100vh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 3rem;
+    padding-left: 0.75rem; margin-left: -0.75rem; padding-block: 0.25rem; margin-top: -0.25rem;
+  }
 }
 
 .admin-nav-head {

@@ -4334,7 +4334,10 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(rail.filter((r) => r.media === '(max-width: 900px)').map((r) => r.decls.position)).toEqual(['static']);
     // The bound: one rule, exactly the complementary (sticky) band, so the static disclosure is never clipped; the space
     // under the header; scrolling itself; padded so Firefox (which leaves a partly visible focused element where it is)
-    // scrolls a link straddling the rail's edge fully into the rail.
+    // scrolls a link straddling the rail's edge fully into the rail. A scroll container clips its padding box, so it also
+    // carries room for what its links draw outside themselves (review R2-D1): inline, the links' 0.5rem overhang plus the
+    // 4px focus ring, where the current page's accent bar sits; on the block axis, the ring. The negative margins give that
+    // room back, so the rail's controls stay where they were.
     const bounded = globals.filter((r) => 'max-height' in r.decls && /admin/.test(r.selector));
     expect(bounded).toEqual([{
       selector: '.admin-nav',
@@ -4344,8 +4347,14 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
         'overflow-y': 'auto',
         'overscroll-behavior': 'contain',
         'scroll-padding-block': '3rem',
+        'padding-left': '0.75rem',
+        'margin-left': '-0.75rem',
+        'padding-block': '0.25rem',
+        'margin-top': '-0.25rem',
       },
     }]);
+    // The links' overhang the inline room is sized for: if it changes, the room above has to change with it.
+    expect(globals.filter((r) => r.selector === '.admin-nav-group a').map((r) => [r.decls['margin-left'], r.decls.padding])).toEqual([['-0.5rem', '0.3rem 0.5rem']]);
     // Admin-scoped: every globals selector naming the rail is an `.admin-*` selector, and no design, theme or layout
     // stylesheet mentions it, so public pages and the three designs' own chrome are untouched.
     const naming = globals.filter((r) => /admin-nav/.test(r.selector));
