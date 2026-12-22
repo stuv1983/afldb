@@ -1,0 +1,23 @@
+== ui-legacy 2026-12-22T14:28:10Z head 763e29474957c0e360ce8ec98e449fa0a04a594b node v22.23.2
+drop-db: afldb_v2_e419ui_test dropped
+ul-copy rc=0 2s 2026-12-22T14:28:13Z
+ul-seed rc=0 1s 2026-12-22T14:28:14Z
+ul-legacy rc=0 1s 2026-12-22T14:28:15Z
+legacy: player 1 issue 3528
+ul-build rc=0 553s 2026-12-22T14:37:28Z
+BUILD_ID wibo1AB57cvgDEdNUy2yb
+health 200
+ul-cap rc=1 3s 2026-12-22T14:37:33Z
+2026-12-22T14:37:33.542Z legacy legacy 1440px: row present 2, forms 1, no-assertion note 1
+2026-12-22T14:37:33.572Z legacy console errors 0; aborted off-host requests 0
+2026-12-22T14:37:33.601Z legacy FAILED locator.scrollIntoViewIfNeeded: Error: strict mode violation: locator('tbody').filter({ hasText: 'player 1' }) resolved to 2 elements: /     1) <tbody>…</tbody> aka getByRole('rowgroup').filter({ hasText: 'Roan Steeleplayer 111132002-' }) /     2) <tbody>…</tbody> aka getByRole('rowgroup').filter({ hasText: 'Aaron Blackplayer 11990-11-' })
+3620 free
+== ui-legacy done 2026-12-22T14:37:45Z
+== ui-legacy-cap 2026-12-22T14:41:41Z BUILD_ID wibo1AB57cvgDEdNUy2yb
+health 200
+ul-cap2 rc=0 4s 2026-12-22T14:41:48Z
+2026-12-22T14:41:46.521Z legacy legacy 1440px: no-assertion rows 1, forms in it 0, names player 1 true, forms on page 7, notes on page 1
+2026-12-22T14:41:47.634Z legacy legacy 390px: no-assertion rows 1, forms in it 0, names player 1 true, forms on page 7, notes on page 1
+2026-12-22T14:41:48.075Z legacy console errors 0; aborted off-host requests 0
+3620 free
+== ui-legacy-cap done 2026-12-22T14:42:00Z

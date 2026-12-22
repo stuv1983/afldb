@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ClubCrowdRecords } from '@/components/ClubCrowdRecords';
 import { ClubLeadership } from '@/components/ClubLeadership';
 import { JsonLd } from '@/components/JsonLd';
+import { ClubArchiveClubFixtures } from '@/components/site-design/club-archive/pages/ClubFixtures';
 import { buildEras, EraBlock } from '@/components/site-design/club-archive/pages/club-eras';
 import {
   BestAndFairestList,
@@ -74,6 +75,7 @@ export async function ClubArchiveClubHub({
   brownlowMedallists,
   honours,
   currentLeadership,
+  upcomingFixtures,
   clubSchema,
   breadcrumbs,
 }: ClubHubDesignProps) {
@@ -209,6 +211,8 @@ export async function ClubArchiveClubHub({
             <ClubLeadership leadership={currentLeadership} />
           </div>
         )}
+
+        {upcomingFixtures && <ClubArchiveClubFixtures panel={upcomingFixtures} clubName={club.name} />}
 
         {premierships.length > 0 && (
           <CaSection id="ca-premierships" title="Premierships">

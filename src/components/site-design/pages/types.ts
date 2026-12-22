@@ -70,6 +70,7 @@ import type {
 } from '@/db/queries/players';
 import type { CoachOpponentSelection } from '@/lib/coach-opponent-history';
 import type { DraftView } from '@/lib/draft-categories';
+import type { ClubUpcomingPanel } from '@/lib/fixtures/public';
 import type { HomeRecordDefinition } from '@/lib/home-records';
 import type { PlayerCareerStatus } from '@/lib/player-career-status';
 import type { SiteDesign } from '@/lib/site-design-names';
@@ -284,6 +285,8 @@ export type SeasonYearDesignProps = WithDesign & {
   /** The adjacent seasons, or null at either end of the record. */
   prev: number | null;
   next: number | null;
+  /** AFLDB-ISSUE-411: the season's fixture page and its non-void fixture count, or null when none is recorded. */
+  fixtures: { href: string; count: number } | null;
   breadcrumbs: Crumb[];
 };
 
@@ -328,6 +331,8 @@ export type ClubHubDesignProps = WithDesign & {
   honours: Loaded<typeof getClubHonours>;
   /** Null unless `showsCurrentLeadership`. */
   currentLeadership: ClubCurrentLeadership | null;
+  /** AFLDB-ISSUE-411: null unless `showsCurrentLeadership` and the club has at least one upcoming fixture. */
+  upcomingFixtures: ClubUpcomingPanel | null;
   /** The `SportsTeam` JSON-LD object Classic builds inside its JSX, built by the page's design branch from the same inputs. */
   clubSchema: object;
   breadcrumbs: Crumb[];

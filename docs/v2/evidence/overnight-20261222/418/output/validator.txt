@@ -1,0 +1,37 @@
+AFLDB-ISSUE-095 ladder witness validation - c2-2026-final-ladder-v1
+
+1. witness binding
+  PASS  the contract classifies ladder as a validation witness
+  PASS  ladder is NOT a required full-history core dataset
+  PASS  the manifest is the label the contract accepts
+  PASS  the tracked manifest matches its accepted sha256
+
+2. manifest shape
+  PASS  manifest is an acquisition, not a probe
+  PASS  manifest requests the ladder dataset only
+  PASS  manifest lists exactly 130 ladder files
+  PASS  manifest row counts total 1640
+
+3. raw artefacts (bytes, schema, per-season structure)
+  PASS  every manifest sha256 matches the file on disk
+  PASS  every file row count matches the manifest
+  PASS  every file carries the exact eight-column contract
+  PASS  no zero-row season
+  PASS  every row's Season matches its file's season
+  PASS  Team is non-empty everywhere
+  PASS  Team is unique within every season
+  PASS  Ladder.Position is complete and unique within every season
+  PASS  the witness's Percentage agrees with its own Score.For/Score.Against
+  PASS  covers exactly 1897-2026
+  PASS  no duplicate season file
+  PASS  total rows = 1640
+  PASS  no season later than the accepted last season is present
+  PASS  no duplicate (label, season) pair
+
+4. historical identity resolution
+  PASS  all 1640 label-season pairs resolve
+  PASS  every resolution lands inside that identity's own era
+  PASS  no season maps two labels onto one club identity
+  PASS  resolved (club identity, season) pairs are unique
+
+All checks passed.

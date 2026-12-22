@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CaSection } from '@/components/site-design/club-archive/pages/parts';
+import { SeasonFixtureLink } from '@/components/site-design/primitives/fixture-columns';
 import { CaPageHead, Disclosure, Notice } from '@/components/site-design/club-archive/pages/p3-parts';
 import {
   AllAustralianList,
@@ -62,6 +63,7 @@ export function ClubArchiveSeasonYear({
   roundVotesByRound,
   prev,
   next,
+  fixtures,
   breadcrumbs,
 }: SeasonYearDesignProps) {
   const tops = { topMarks, topKicks, topHandballs, topDisposals, topTackles };
@@ -95,6 +97,8 @@ export function ClubArchiveSeasonYear({
           No premier, wooden spoon or Brownlow Medal has been decided.
         </Notice>
       )}
+
+      {fixtures && <SeasonFixtureLink year={season.year} fixtures={fixtures} />}
 
       <nav className="ds-ca-year-nav" aria-label="Adjacent seasons">
         {prev ? (

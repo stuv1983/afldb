@@ -1,0 +1,11 @@
+isolated-pg: afldb_v2_c417r2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55650); running npx
+
+Running 5 tests using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (1.0s)
+  ✓  2 [site-design-save] › tests/admin-nav/site-design-save.spec.ts:122:7 › ISSUE-417 site design save and settings save › a save shows the stored selection; an unchanged second save and a double click cannot revert it (1.8s)
+  ✓  3 [site-design-save] › tests/admin-nav/site-design-save.spec.ts:169:7 › ISSUE-417 site design save and settings save › a stale tab is refused, writes nothing and switches to the stored selection (1.7s)
+  ✓  4 [site-design-save] › tests/admin-nav/site-design-save.spec.ts:201:7 › ISSUE-417 site design save and settings save › a settings save after another tab changed the design shows the stored design (key remount, review A-L2) (2.6s)
+  ✓  5 [site-design-save] › tests/admin-nav/site-design-save.spec.ts:248:7 › ISSUE-417 site design save and settings save › settings save: an unchanged save writes and audits nothing; one change writes one key (2.2s)
+
+  5 passed (11.8s)

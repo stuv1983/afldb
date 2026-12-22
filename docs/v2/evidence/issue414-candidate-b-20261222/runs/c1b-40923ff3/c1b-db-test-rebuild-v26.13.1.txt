@@ -1,0 +1,17 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/G/src
+
+ ✓ tests/db-test-rebuild.test.ts (1202 tests | 39 skipped) 19206ms
+       ✓ resolves the isolated candidate to 1640 with all 2026 included and preserves full stage order  397ms
+       ✓ refuses drift before ladder-witness without its next-stage effect  317ms
+         ✓ the ordinary and final checks still reject a pending marker, and the capture recheck still needs the resting one  418ms
+       ✓ the real checkout (its WHOLE node_modules tree is walked) agrees with a direct lstat of its own node_modules chain (a linked install refuses by design)  474ms
+         ✓ db:privileges (direct run): runs its work, refusing rather than skipping  860ms
+         ✓ the reset proof CLI refuses before opening a session or launching psql  550ms
+         ✓ the convergence rehearsal refuses before connecting or seeding anything  661ms
+
+ Test Files  1 passed (1)
+      Tests  1163 passed | 39 skipped (1202)
+   Start at  23:06:09
+   Duration  22.71s (transform 2.27s, setup 172ms, import 2.91s, tests 19.21s, environment 0ms)
+

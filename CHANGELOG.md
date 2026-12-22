@@ -15,6 +15,40 @@ commit.
 
 ## [Unreleased]
 
+### Public season fixtures page and club upcoming fixtures (ISSUE-411) (23 December 2026)
+
+- Public AFL fixtures (AFLDB-ISSUE-411): `/seasons/[year]/fixtures` lists a season's stored fixture by round with date, venue-local time, venue and status (to be confirmed, cancelled with reason, played with a link to the match); season pages link to it and current clubs show their next six upcoming fixtures. All four site designs. A cancellation shows its reason only when an administrator wrote it; provider cancellations read "Cancelled" or "Abandoned". Admin fixture edits revalidate these pages on every worker (where the revalidation secret is configured); the AFL API settles still post nothing (D-232-3), so a club page's upcoming panel can be up to 24 h stale. The Caddy path-shape allow-list admits `/seasons/<year>/fixtures` (install and reload Caddy with the release).
+
+### Player discrepancies: review and accept without SQL (ISSUE-419) (23 December 2026)
+
+- **New admin page** `/admin/player-links/discrepancies` (super admin). It lists:
+  - DraftGuru people reported with senior games but linked to no player;
+  - confirmed-unlinked identities;
+  - birth-date disagreements with their source evidence, status and proposed resolution.
+- **Acceptance:** an administrator can accept a discrepancy with a required reason. The acceptance is audited (the issue row, the activity log, and for birth dates the data-edit log). The importers keep it on an unchanged re-run and reopen it when the source evidence changes.
+- **What it never does:** acceptance never links or creates a player and never changes a stored birth date.
+- No schema change. Not in CAND-M; DEV and production gain it with a later release.
+
+### Ladder label contract bounded to its measured span (ISSUE-418) (23 December 2026)
+
+- Tests (AFLDB-ISSUE-418): the ladder label contract check compares its fixed 1897-2025 measurement exactly only over
+  that span and validates every season, including 2026 and later, against a universe derived from the season range and
+  the club lineage; it now runs in the DB-free suite (`fitzroy-acquisition`), so a staged witness no longer reports a
+  false failure and a missing, duplicated, renamed or new club still fails. Without the witness bytes its
+  acquired-witness case is reported as skipped, not passed.
+
+### Admin site design form shows the stored selection (ISSUE-417) (23 December 2026)
+
+- Admin settings (AFLDB-ISSUE-417): after saving the site design, the form now shows the saved selection, so a second
+  click can no longer re-save the previous design; saving the selection already stored is a no-op, and a save from a
+  stale tab is refused and shows the current selection. The main settings save writes and audits only the settings that
+  actually change (`settings.saved` records `changed`); an unchanged save writes nothing.
+
+### Rehearsal resolution guard hardened (ISSUE-414 Candidate B) (23 December 2026)
+
+- On every Node major, Node 22 included, the rehearsal-only resolution guard now applies its bound-root and inventory rule to `Module._resolveFilename` (the resolver Node 24+'s CommonJS translator uses), checks every native addon handed to `process.dlopen` or `Module._extensions['.node']` on the exact path it checked, and refuses `node:ffi`, `node:sqlite`, OpenSSL engines (`crypto.setEngine`, TLS engine options) and worker threads. Refusals carry `ERR_REHEARSAL_RESOLUTION_REFUSED`.
+- In a guarded process esbuild's synchronous transforms run in a child process instead of a worker thread. Closes the Node 24/26 bypass and three gaps that also existed on Node 22. The qualified Node majors are unchanged (22 only).
+
 ### Player profiles: career years from data, never the calendar (ISSUE-410) (22 December 2026)
 
 - The AFL player profile no longer decides "still playing" from the wall clock. Previously every player whose last match was in 2026 would have switched from "2018–" to "2018–2026" at 2027-01-01T00:00Z (11:00 AEDT), in all four designs.

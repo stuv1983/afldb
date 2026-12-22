@@ -1,0 +1,54 @@
+{
+  "design": "footy-record",
+  "base": "http://127.0.0.1:3610",
+  "views": [
+    {
+      "width": 390,
+      "scheme": "light",
+      "status": 200,
+      "scrolledBoxes": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "siteDesign": "footy-record",
+      "noHorizontalScroll": true
+    },
+    {
+      "width": 1440,
+      "scheme": "light",
+      "status": 200,
+      "scrolledBoxes": 0,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "siteDesign": "footy-record",
+      "noHorizontalScroll": true
+    },
+    {
+      "width": 390,
+      "scheme": "dark",
+      "status": 200,
+      "scrolledBoxes": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "siteDesign": "footy-record",
+      "noHorizontalScroll": true
+    },
+    {
+      "width": 1440,
+      "scheme": "dark",
+      "status": 200,
+      "scrolledBoxes": 0,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "siteDesign": "footy-record",
+      "noHorizontalScroll": true
+    }
+  ],
+  "content": {
+    "adminReasonShown": true,
+    "cancelledWords": 2,
+    "abandonedShown": true,
+    "providerTextInBody": false,
+    "providerTextInHtml": false,
+    "resultRecorded": 0
+  }
+}

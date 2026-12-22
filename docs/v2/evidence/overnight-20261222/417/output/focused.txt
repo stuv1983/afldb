@@ -1,0 +1,17 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-overnight-20261222/C/417/src[39m
+
+ [32m✓[39m tests/site-design.test.ts [2m([22m[2m489 tests[22m[2m)[22m[33m 4256[2mms[22m[39m
+     [33m[2m✓[22m[39m P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design's bound query; the box chain at 360 leaves at least 4 px [33m 382[2mms[22m[39m
+[90mstderr[2m | tests/auth.test.ts[2m > [22m[2mthe beta gate holds admin claims to the beta epoch (AFLDB-ISSUE-362 SEC-2)[2m > [22m[2mstill sets the admin cookie when AFLDB_BETA_EPOCH is malformed, below every valid epoch (review B-01)
+[22m[39m[auth] AFLDB_BETA_EPOCH must be an integer; got "epoch-2". Refusing to run rather than silently disable the beta kill switch. Admin claim minted below every valid epoch.
+
+ [32m✓[39m tests/auth.test.ts [2m([22m[2m224 tests[22m[2m)[22m[33m 966[2mms[22m[39m
+     [33m[2m✓[22m[39m round-trips and rejects a wrong password [33m 421[2mms[22m[39m
+ [32m✓[39m tests/admin-settings-actions.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 154[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m750 passed[39m[22m[90m (750)[39m
+[2m   Start at [22m 23:01:12
+[2m   Duration [22m 8.82s[2m (transform 1.64s, setup 294ms, import 2.24s, tests 5.37s, environment 1ms)[22m
+
