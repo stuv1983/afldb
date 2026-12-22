@@ -110,6 +110,7 @@ cannot `sudo`, so the restart (row 9) and a rollback restart (row R) are the own
 | 19:35 | Claude | row 4 raw-head baseline |
 | 19:40 | Claude | row 5 P2 (`"$PREP" <HOLD_ID>`) → `P2 RESULT PASS`, HEAD = CAND-M |
 | 19:43 | owner/Claude [WS] | row 5w W1–W4 (pack, upload, `prep`, `ledger … base`) → `LEDGER_OK want=base` |
+| 19:54 | Claude [WS] | review RA r2 N-2 (not a packet row; read-only), **after row 5w and before row 5a**: `$S 'free -m; df -h /home/arm/afldb-releases'`. MemAvailable below 2,400 MB or release-root free disk below 10 GB (OD-14): **STOP before 5a**, so migration 119 is not applied; nothing written; release the hold. This is the last exit before 119; the build re-checks its own floors (`deploy/release.mjs`:77-78, :1634-1638) only at row 6 |
 | 19:55 | Claude | row 5a A1 backup → `M119 RESULT BACKUP PASS`; A2 apply → `M119 RESULT PASS ledger 118 -> 119 …` |
 | 20:05 | Claude | row 5b `ledger … candidate` → `LEDGER_OK want=candidate` |
 | 20:07 | Claude | second disk read, **record only** (`df -h /home/arm/afldb-releases`) for the sitting record |
