@@ -18,8 +18,10 @@ import { notFoundMetadata, pageMetadata } from '@/lib/seo';
 import { getEffectiveSiteDesign } from '@/lib/site-design';
 
 /**
- * AFLDB-ISSUE-411: a season's AFL fixture, from the stored `fixtures` table. ISR like the season page; a settle or
- * an admin fixture amendment revalidates it (`/api/internal/revalidate-season`, `/admin/fixtures/revalidate`).
+ * AFLDB-ISSUE-411: a season's AFL fixture, from the stored `fixtures` table. ISR like the season page (1 h). An AFL
+ * Tables results settle or an admin fixture amendment revalidates it on every worker where `AFLDB_REVALIDATE_*` is
+ * configured (`/api/internal/revalidate-season`, `/admin/fixtures/revalidate`); the AFL API settles, the fixture
+ * settle included, post nothing (D-232-3), so their changes appear within the ISR window.
  * Round navigation is by anchor (`#round-1`, `#round-gf`), so the page reads no search parameter and stays cacheable.
  */
 export const revalidate = 3600;

@@ -27,20 +27,16 @@ const PUBLIC_FIXTURE_COLUMNS = `
   f.away_club_id AS "awayClubId", ac.slug AS "awayClubSlug", ac.name AS "awayClubName",
   f.away_placeholder AS "awayPlaceholder",
   f.status AS status, f.status_reason AS "statusReason", f.confirmation AS confirmation,
-  pl."exactCount", pl."exactMatchId", pl."swappedCount", pl."swappedMatchId",
-  rr."roundResultCount"`;
+  src.key AS "sourceKey",
+  pl."exactCount", pl."exactMatchId", pl."swappedCount", pl."swappedMatchId"`;
 
 const PUBLIC_FIXTURE_FROM = `
   FROM fixtures f
   LEFT JOIN clubs hc ON hc.id = f.home_club_id
   LEFT JOIN clubs ac ON ac.id = f.away_club_id
   LEFT JOIN venues v ON v.id = f.venue_id
-  ${PLAYED_RESOLUTION_LATERAL}
-  LEFT JOIN LATERAL (
-    SELECT count(*)::int AS "roundResultCount"
-      FROM matches m
-     WHERE m.season = f.season AND m.round_code = f.round_code
-  ) rr ON true`;
+  LEFT JOIN sources src ON src.id = f.source_id
+  ${PLAYED_RESOLUTION_LATERAL}`;
 
 const PUBLIC_FIXTURE_ORDER = `
   ORDER BY f.season, f.round_number NULLS LAST, f.round_code,

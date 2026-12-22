@@ -1572,22 +1572,52 @@ curl -s -X POST http://127.0.0.1:3100/api/internal/revalidate-season   -H "x-afl
 ```
 
 **What the secret authorises.** One thing: asking the site to re-render a
-season's two pages, `/seasons/<year>` and `/brownlow/<year>`. The body carries
-an integer year and nothing else — the paths are composed server-side — so
+season's pages, `/seasons/<year>`, `/brownlow/<year>` and (AFLDB-ISSUE-411)
+`/seasons/<year>/fixtures`, together with the club route pattern
+`/clubs/[slug]`, which expires every club page so the upcoming-fixtures panel
+follows the schedule. The body carries an integer year and nothing else — the
+paths are composed server-side and the club pattern is a fixed literal — so
 there is no arbitrary path, pattern, layout or tag to purge. Unconfigured, it
 answers 503. The Super Admin Brownlow publish action posts the same route, so
 a publication reaches every worker's copy of `/brownlow/<year>`
 (`AFLDB-ISSUE-371`); `/admin/awards/revalidate` (the follow-up of every awards
 and Coleman publication) posts it for each season its paths name (at most
 three per request), so the season page shows a new award on every worker
-(`AFLDB-ISSUE-372`). Award-season pages (`/awards/<slug>/<season>`) have no
+(`AFLDB-ISSUE-372`); `/admin/fixtures/revalidate` (the follow-up of every
+admin fixture edit) posts it for each season its fixture paths name (at most
+two per request), so an amended schedule reaches every worker's fixture page
+and club panels (`AFLDB-ISSUE-411`). Award-season pages (`/awards/<slug>/<season>`) have no
 `generateStaticParams`, render dynamically and are never cached, so they need
 no invalidation. Without this configuration only the worker that served the
 action or follow-up is invalidated: other workers keep the old season page,
 and a cached `/seasons/<year>` or `/brownlow/<year>` 404 on another worker can
 regenerate as a 200 page with the "Page not found" title and `noindex` for up
-to one ISR window (1 h). The nightly AFL API settle still posts nothing
-(D-232-3).
+to one ISR window (1 h). The AFL API settles, the nightly AFL API settle and
+the fixture-schedule settle (`settle-afl-api-fixture-schedule.ts`) alike,
+still post nothing (D-232-3): a schedule change or a result they write reaches
+other workers' fixture pages within the 1 h ISR window, and the club pages'
+upcoming-fixtures panels only within the club pages' 24 h window, unless an
+operator runs the attended CLI above for the season. Without this configuration
+the same 24 h bound applies to admin fixture edits on every worker but the one
+that answered.
+
+**Deploying the fixture route (AFLDB-ISSUE-411).** The edge refuses any
+`/seasons/...` path outside its allowlist (`@afldb_bad_season` answers a plain
+404), and `/seasons/<yyyy>/fixtures` is admitted only by the updated
+`deploy/Caddyfile.production` (DEV: `deploy/Caddyfile`). A release carrying
+ISSUE-411 must install that Caddyfile and reload Caddy with, or before, the
+application; until then the new page and the season page's fixture link reach
+the edge's 404:
+
+```bash
+sudo cp ~/projects/afldb/deploy/Caddyfile.production /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+```
+
+`caddy validate` must pass before the reload. Verify with
+`curl -s -o /dev/null -w '%{http_code}\n' https://<host>/seasons/2027/fixtures`
+(200; 404 means the old Caddyfile is still loaded).
 
 **Why the internet cannot reach it.** The route serves a request only when its
 forwarded client address resolves to loopback, and that value is trustworthy
@@ -1694,7 +1724,8 @@ It does not wait for or depend on `afldb-settle-afl-api.timer`, and uses no
 systemd ordering. Steps 1–2 read the
 AFL API current-season ingestion switch too, so the Brownlow chain needs that
 switch enabled as well as its own two gates; with it off the unit fails visibly
-at step 1. Automatic `revalidateSeason()` is not wired (D-232-3).
+at step 1. Automatic `revalidateSeason()` is not wired (D-232-3); the AFL API
+fixture-schedule settle posts none either (AFLDB-ISSUE-411 keeps D-232-3).
 
 **Brownlow timer policy and the count window.** On DEV the timer is permanently
 enabled once installed (AFLDB-ISSUE-232 E1). **On PROD, AFLDB-ISSUE-316 supersedes

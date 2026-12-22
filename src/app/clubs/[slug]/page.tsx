@@ -151,7 +151,10 @@ export default async function ClubPage({
     getClubBrownlowMedallists(club.id),
     getClubHonours(club.id),
     showsCurrentLeadership ? getClubCurrentLeadership(club.id) : Promise.resolve(null),
-    // AFLDB-ISSUE-411: only the continuing, current identity carries an upcoming-fixtures panel.
+    // AFLDB-ISSUE-411: only the continuing, current identity carries an upcoming-fixtures panel. It is as fresh as this
+  // page's 24 h ISR window: only the season fan-out (an AFL Tables results settle, or an admin fixture edit, with
+  // AFLDB_REVALIDATE_* configured) expires it sooner. A result or schedule change from an AFL API settle (D-232-3:
+  // they post nothing) can leave a played or moved fixture in the panel for up to 24 h.
     showsCurrentLeadership ? getClubFixtures(club.id, Number(todayUtc.slice(0, 4))) : Promise.resolve([]),
   ]);
 

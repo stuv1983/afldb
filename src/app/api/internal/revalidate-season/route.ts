@@ -103,8 +103,9 @@ function workerIdentity(): { workerId: string | null; workerCount: number } {
  * The public pages a season's year names, and the only paths this route can
  * ever invalidate: the season page, the season's Brownlow count page
  * (AFLDB-ISSUE-371 — a publication changes it, and every worker holds its
- * own copy) and, since AFLDB-ISSUE-411, the season's fixture page (a settle
- * turns a fixture into a played match; a fixture write changes the schedule).
+ * own copy) and, since AFLDB-ISSUE-411, the season's fixture page (an AFL
+ * Tables results settle turns a fixture into a played match; an admin fixture
+ * edit changes the schedule. The AFL API settles post nothing, D-232-3).
  * All three are composed from the integer; nothing else is reachable.
  */
 function seasonRevalidationPaths(season: number): string[] {

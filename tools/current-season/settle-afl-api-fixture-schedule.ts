@@ -53,12 +53,6 @@ import {
   type AflApiIngestionPreflight,
 } from '../../src/lib/acquisition/afl-api-ingestion-safety';
 import { AFL_API_SEASON_FEED_FILE } from '../../src/lib/acquisition/afl-api-season-enumeration';
-import {
-  readRevalidateConfig,
-  renderRevalidateOutcome,
-  revalidateSeason,
-  type RevalidateOutcome,
-} from '../../src/lib/acquisition/season-revalidation';
 import { aflApiSnapshotManifestSha256 } from '../../src/lib/acquisition/afl-api-snapshot';
 import { SETTING_KEYS } from '../../src/lib/site-settings';
 import { loadEnv } from './load-env';
@@ -169,38 +163,7 @@ export type FixtureScheduleCliDeps = {
   /** Test-only stand-in for `proveAflApiIngestionPreflight` (AFLDB-ISSUE-343); production always uses the real proof. */
   ingestionPreflight?: (writerSql: postgres.Sql) => Promise<AflApiIngestionPreflight>;
   mintFixtureKey?: () => string;
-  /** Test-only stand-in for the post-apply season revalidation (AFLDB-ISSUE-411). */
-  revalidate?: (season: number) => Promise<RevalidateOutcome>;
-  env?: Record<string, string | undefined>;
 };
-
-/**
- * AFLDB-ISSUE-411: an applied fixture settle changed the public fixture page and the club pages' upcoming-fixture
- * panels, so it posts the existing cross-worker season revalidation (AFLDB-ISSUE-134), exactly as the results settle
- * does. Only after the transaction committed (`applied`); never for a dry run, a refusal or no change. Never fails the
- * settle: the data is committed either way, and a host without `AFLDB_REVALIDATE_*` keeps the ISR window.
- */
-async function revalidateAfterApply(
-  deps: FixtureScheduleCliDeps, season: number, log: (line: string) => void,
-): Promise<RevalidateOutcome | null> {
-  let outcome: RevalidateOutcome;
-  try {
-    if (deps.revalidate) {
-      outcome = await deps.revalidate(season);
-    } else {
-      const config = readRevalidateConfig(deps.env ?? process.env);
-      if (!config) return null;
-      outcome = await revalidateSeason(config, season);
-    }
-  } catch (error) {
-    outcome = {
-      ok: false, season, path: null, workersReached: [], workerCount: 0, attempts: 0,
-      failures: [error instanceof Error ? error.message : String(error)],
-    };
-  }
-  for (const line of renderRevalidateOutcome(outcome)) log(line);
-  return outcome;
-}
 
 function refuseUnlessCurrentSeasonEnabled(controls: AflApiIngestionControls): void {
   if (controls.currentSeasonEnabled) return;
@@ -255,7 +218,6 @@ export async function runFixtureScheduleCli(
     for (const line of describeOutcome(outcome)) log(line);
     if (outcome.status === 'dry_run') log('Dry run: every write executed against real constraints, then rolled back.');
     if (outcome.status === 'refused') throw new Error('Fixture settle refused; nothing was written.');
-    if (outcome.status === 'applied') await revalidateAfterApply(deps, stage.season, log);
     return { stage, outcome };
   } finally {
     if (ownsClient) await sql.end({ timeout: 5 });

@@ -15,10 +15,11 @@ import { prerender } from 'react-dom/static';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PublicFixtureRow } from '@/lib/fixtures/public';
+import { transitionReason } from '@/lib/acquisition/afl-api-fixture-writer';
 import {
   CLUB_PANEL_LIMIT, DATE_TBC, LOCAL_TIME, TIME_TBC, VENUE_TBC,
   clubUpcomingPanel, fixtureState, formatFixtureDate, formatFixtureTime, formatRecordedDate, groupFixtureRounds,
-  roundAnchor, selectClubUpcoming, toFixtureView, venueTimeZone, zoneAbbreviation,
+  publicStatusReason, roundAnchor, selectClubUpcoming, toFixtureView, venueTimeZone, zoneAbbreviation,
 } from '@/lib/fixtures/public';
 
 import { clean, closest, findAll, parseHtml, textOf, type HNode } from './site-design-parity/html';
@@ -83,10 +84,18 @@ function row(over: Partial<PublicFixtureRow> = {}): PublicFixtureRow {
     exactMatchId: null,
     swappedCount: 0,
     swappedMatchId: null,
-    roundResultCount: 0,
+    sourceKey: 'manual_admin_edit',
     ...over,
   };
 }
+
+/** The real strings the AFL API fixture writer stores (`afl-api-fixture-writer.ts` `transitionReason`). */
+const PROVIDER_CANCELLED = transitionReason({
+  kind: 'cancelled', providerId: 'CD_M20270140101', providerStatus: 'CANCELLED', season: 2027, homeClubHist: 'x', awayClubHist: 'y',
+})!;
+const PROVIDER_ABANDONED = transitionReason({
+  kind: 'abandoned', providerId: 'CD_M20270140102', providerStatus: 'ABANDONED', season: 2027, homeClubHist: 'x', awayClubHist: 'y',
+})!;
 
 /** Every edge case the issue names, across H&A rounds and finals. */
 function edgeCaseSeason(): PublicFixtureRow[] {
@@ -111,11 +120,14 @@ function edgeCaseSeason(): PublicFixtureRow[] {
       roundCode: 'GF', roundNumber: null, roundType: 'grand_final', matchDate: '2027-09-25', matchTime: '14:30',
       homeClubId: null, homeClubSlug: null, homeClubName: null, homePlaceholder: 'Winner of PF1',
       awayClubId: null, awayClubSlug: null, awayClubName: null, awayPlaceholder: 'Winner of PF2',
-      confirmation: 'unconfirmed', roundResultCount: 1,
+      confirmation: 'unconfirmed',
     }),
     row({ roundCode: 'EF', roundNumber: null, roundType: 'elimination_final', matchDate: '2027-09-03' }),
     row({ venueState: 'VIC', matchDate: '2027-03-12', matchTime: '19:40' }),
     row({ venueState: 'QLD', venueSlug: 'gabba', venueName: 'Gabba', matchDate: '2027-03-12', matchTime: '19:40' }),
+    // AFLDB-ISSUE-411 review M-1: provider cancellations carry the writer's own provenance reason.
+    row({ roundCode: '2', roundNumber: 2, status: 'cancelled', sourceKey: 'afl_api', statusReason: PROVIDER_CANCELLED }),
+    row({ roundCode: '2', roundNumber: 2, status: 'cancelled', sourceKey: 'afl_api', statusReason: PROVIDER_ABANDONED }),
   ];
 }
 
@@ -195,13 +207,47 @@ describe('fixture model: states (played only by the §18 resolution)', () => {
     expect(toFixtureView(row({ swappedCount: 1, swappedMatchId: 78 }))).toMatchObject({ state: 'played', resultHref: '/matches/78' });
   });
 
-  it('an ambiguous resolution, or a label in a round that has results, is "result recorded" and links to the season', () => {
+  it('"result recorded" only when THIS fixture has more than one result of its own (ambiguous), linking the season', () => {
     expect(toFixtureView(row({ exactCount: 1, exactMatchId: 1, swappedCount: 1, swappedMatchId: 2 })))
       .toMatchObject({ state: 'result-recorded', resultHref: '/seasons/2027' });
+    // A label fixture in a round that has other results is still just unconfirmed (review L-1): results elsewhere in
+    // the round are not this fixture's.
     const label = row({ homeClubId: null, homeClubSlug: null, homeClubName: null, homePlaceholder: 'Winner of QF1',
       confirmation: 'unconfirmed' });
-    expect(fixtureState({ ...label, roundResultCount: 0 }).state).toBe('unconfirmed');
-    expect(fixtureState({ ...label, roundResultCount: 2 }).state).toBe('result-recorded');
+    expect(fixtureState(label).state).toBe('unconfirmed');
+    expect(toFixtureView(label)).toMatchObject({ statusText: 'To be confirmed', resultHref: null });
+  });
+
+  it('precedence: its own single result > cancelled > ambiguous result > unconfirmed > scheduled (review L-1)', () => {
+    const cancelled = { status: 'cancelled' as const, statusReason: 'Venue unavailable' };
+    expect(fixtureState(row({ ...cancelled, exactCount: 1, exactMatchId: 5, swappedCount: 1, swappedMatchId: 6 })).state)
+      .toBe('cancelled');
+    expect(fixtureState(row({ ...cancelled, confirmation: 'unconfirmed', matchDate: null, matchTime: null })).state)
+      .toBe('cancelled');
+    expect(fixtureState(row({ ...cancelled, homeClubId: null, homeClubSlug: null, homeClubName: null,
+      homePlaceholder: 'Winner of SF1', confirmation: 'unconfirmed' })).state).toBe('cancelled');
+    // The result is the authority: a cancelled row whose own game was later played (D-289-1) links its match.
+    expect(toFixtureView(row({ ...cancelled, exactCount: 1, exactMatchId: 5 })))
+      .toMatchObject({ state: 'played', resultHref: '/matches/5', statusDetail: null });
+  });
+
+  it('never publishes the provider writer\'s reason; an administrator\'s reason is shown (review M-1)', () => {
+    expect(PROVIDER_CANCELLED).toBe('AFL API status CANCELLED (provider match CD_M20270140101)');
+    expect(PROVIDER_ABANDONED).toBe('abandoned: AFL API status ABANDONED (provider match CD_M20270140102)');
+    const provider = toFixtureView(row({ status: 'cancelled', sourceKey: 'afl_api', statusReason: PROVIDER_CANCELLED }));
+    expect([provider.statusText, provider.statusDetail]).toEqual(['Cancelled', null]);
+    const abandoned = toFixtureView(row({ status: 'cancelled', sourceKey: 'afl_api', statusReason: PROVIDER_ABANDONED }));
+    expect([abandoned.statusText, abandoned.statusDetail]).toEqual(['Abandoned', null]);
+    // Provider wording is withheld even on a manual row, and any reason on a provider row is withheld.
+    for (const reason of [PROVIDER_CANCELLED, PROVIDER_ABANDONED, 'see provider match CD_M1']) {
+      expect(publicStatusReason({ status: 'cancelled', sourceKey: 'manual_admin_edit', statusReason: reason }), reason).toBeNull();
+    }
+    expect(publicStatusReason({ status: 'cancelled', sourceKey: 'afl_api', statusReason: 'Venue unavailable' })).toBeNull();
+    expect(publicStatusReason({ status: 'cancelled', sourceKey: null, statusReason: 'Venue unavailable' })).toBeNull();
+    expect(publicStatusReason({ status: 'cancelled', sourceKey: 'manual_admin_edit', statusReason: '  Venue unavailable ' }))
+      .toBe('Venue unavailable');
+    expect(publicStatusReason({ status: 'scheduled', sourceKey: 'manual_admin_edit', statusReason: 'x' })).toBeNull();
+    expect(publicStatusReason({ status: 'void', sourceKey: 'manual_admin_edit', statusReason: 'Entered in error' })).toBeNull();
   });
 
   it('keeps a provider label verbatim and never turns it into a club', () => {
@@ -356,7 +402,12 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
     expect(cells['fx-007'].status).toBe('Played: Match result');
     expect(cells['fx-009'].status).toBe('Result recorded: Season results');
     expect(cells['fx-011']).toMatchObject({ home: '1st (not yet decided)', away: '4th (not yet decided)' });
-    expect(cells['fx-012'].status).toBe('Result recorded: Season results');
+    // The GF still carries labels: unconfirmed, never "result recorded" from other rounds' results (review L-1).
+    expect(cells['fx-012'].status).toBe('To be confirmed');
+    // Provider cancellations: the word only, never the writer's provenance (review M-1).
+    expect(cells['fx-016'].status).toBe('Cancelled');
+    expect(cells['fx-017'].status).toBe('Abandoned');
+    expect(text).not.toMatch(/AFL API|provider match|CD_M/);
     expect(cells['fx-014'].time).toBe('7:40 pm AEDT');
     expect(cells['fx-015'].time).toBe('7:40 pm AEST');
     expect(cells['fx-001'].time).toBe('7:40 pm local time');
@@ -404,7 +455,7 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
     it(`${design}: a season with fixtures but no seasons row yet still has its fixture page, without a season link`, async () => {
       mockState.season = null;
       // No seasons row means no matches row (matches.season references seasons), so nothing has a result.
-      mockState.rows = edgeCaseSeason().filter((r) => r.exactCount + r.swappedCount + r.roundResultCount === 0);
+      mockState.rows = edgeCaseSeason().filter((r) => r.exactCount + r.swappedCount === 0);
       const root = await renderFixturesPage(design);
       expect(h1Of(root)).toEqual(['2027 AFL Fixture']);
       expect(findAll(root, (n) => n.tag === 'a' && n.attrs.href === '/seasons/2027')).toEqual([]);
@@ -505,9 +556,9 @@ describe('revalidation tied to fixture writes', () => {
     expect(source).not.toMatch(/\brevalidatePath\(/);
   });
 
-  it('the applied fixture settle posts the season revalidation, only after apply', () => {
+  it('the AFL API fixture settle posts no season revalidation (owner decision D-232-3; review M-2)', () => {
     const source = readFileSync('tools/current-season/settle-afl-api-fixture-schedule.ts', 'utf8');
-    expect(source).toContain("if (outcome.status === 'applied') await revalidateAfterApply(deps, stage.season, log);");
+    expect(source).not.toMatch(/revalidateSeason|readRevalidateConfig|season-revalidation/);
   });
 });
 

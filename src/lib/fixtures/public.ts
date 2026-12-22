@@ -50,24 +50,28 @@ export type PublicFixtureRow = {
   awayPlaceholder: string | null;
   status: FixtureStatus;
   statusReason: string | null;
+  /** `sources.key` of the row's writer: `manual_admin_edit` for an administrator's fixture, `afl_api` for the provider's. */
+  sourceKey: string | null;
   confirmation: 'confirmed' | 'unconfirmed';
   /** The §18 counts (`PLAYED_RESOLUTION_LATERAL`). */
   exactCount: number;
   exactMatchId: number | null;
   swappedCount: number;
   swappedMatchId: number | null;
-  /** `matches` rows for the same season and `round_code`, whatever the clubs (the label fallback, below). */
-  roundResultCount: number;
 };
 
 /**
  * - `scheduled`: planned and confirmed.
  * - `unconfirmed`: planned, the provider has not confirmed its details (migration 118). Still a scheduled fixture.
- * - `cancelled`: a real scheduled event that did not happen (reason shown).
+ * - `cancelled`: a real scheduled event that did not happen. A reason is shown only when an administrator wrote it
+ *   (see {@link publicStatusReason}); a provider cancellation reads "Cancelled" or "Abandoned" alone.
  * - `played`: exactly one `matches` row is this fixture (§18); links to it.
- * - `result-recorded`: results exist that this fixture cannot be bound to by identity: an ambiguous resolution, or a
- *   participant still a provider label in a round that has results (a final whose label was never refreshed). It
- *   links to the season's results and is never upcoming; no single match is guessed.
+ * - `result-recorded`: THIS fixture's own season, round and club pair has more than one result (an ambiguous §18
+ *   resolution). It links to the season's results and is never upcoming; no single match is guessed. Results elsewhere
+ *   in the round never make a fixture "recorded" (AFLDB-ISSUE-411 review L-1).
+ *
+ * Precedence: played (its own single result; the result is the authority, even over a stored cancellation) >
+ * cancelled > result-recorded > unconfirmed > scheduled.
  */
 export type FixtureState = 'scheduled' | 'unconfirmed' | 'cancelled' | 'played' | 'result-recorded';
 
@@ -99,7 +103,7 @@ export type FixtureView = {
   venue: { name: string; href: string | null } | null;
   state: FixtureState;
   statusText: string;
-  /** The cancellation reason, verbatim; null otherwise. */
+  /** An administrator's cancellation reason ({@link publicStatusReason}); null otherwise. */
   statusDetail: string | null;
   /** `/matches/<id>` (played) or `/seasons/<year>` (result recorded); null otherwise. */
   resultHref: string | null;
@@ -285,10 +289,8 @@ export function fixtureState(row: PublicFixtureRow): { state: FixtureState; matc
   if ((resolution.state === 'played' || resolution.state === 'played_home_away_differs') && resolution.matchId !== null) {
     return { state: 'played', matchId: resolution.matchId };
   }
-  if (resolution.state === 'ambiguous') return { state: 'result-recorded', matchId: null };
-  const hasLabel = row.homeClubId === null || row.awayClubId === null;
-  if (hasLabel && row.roundResultCount > 0) return { state: 'result-recorded', matchId: null };
   if (row.status === 'cancelled') return { state: 'cancelled', matchId: null };
+  if (resolution.state === 'ambiguous') return { state: 'result-recorded', matchId: null };
   if (row.confirmation === 'unconfirmed') return { state: 'unconfirmed', matchId: null };
   return { state: 'scheduled', matchId: null };
 }
@@ -300,6 +302,37 @@ const STATUS_TEXT: Record<FixtureState, string> = {
   played: 'Played',
   'result-recorded': 'Result recorded',
 };
+
+/** The only writer whose cancellation reason is public text: an administrator's fixture (`admin-fixtures.ts`). */
+export const PUBLIC_REASON_SOURCE_KEY = 'manual_admin_edit';
+
+/**
+ * Provenance the AFL API fixture writer puts in `status_reason` (`afl-api-fixture-writer.ts` `transitionReason`:
+ * "AFL API status CANCELLED (provider match CD_M...)", "abandoned: AFL API status ABANDONED (provider match ...)"). It is
+ * an audit string, never public text, whatever row it is found on.
+ */
+const PROVIDER_REASON = /AFL API status|provider match/i;
+
+/** The writer's marker for an abandoned match (`status` stays `cancelled`; the schema has no abandoned state). */
+const ABANDONED_PREFIX = /^\s*abandoned:/i;
+
+/**
+ * AFLDB-ISSUE-411 review M-1: the cancellation reason a public page may print, or null. Only a reason an
+ * administrator wrote on an administrator's fixture is shown; a provider row's reason, and anything carrying the
+ * provider's provenance wording or the abandoned marker, is withheld.
+ */
+export function publicStatusReason(row: Pick<PublicFixtureRow, 'status' | 'statusReason' | 'sourceKey'>): string | null {
+  if (row.status !== 'cancelled' || row.sourceKey !== PUBLIC_REASON_SOURCE_KEY) return null;
+  const reason = (row.statusReason ?? '').trim();
+  if (reason === '' || PROVIDER_REASON.test(reason) || ABANDONED_PREFIX.test(reason)) return null;
+  return reason;
+}
+
+/** "Abandoned" for a cancellation the provider writer marked abandoned, else the state's word. */
+function statusWord(state: FixtureState, row: PublicFixtureRow): string {
+  if (state === 'cancelled' && ABANDONED_PREFIX.test(row.statusReason ?? '')) return 'Abandoned';
+  return STATUS_TEXT[state];
+}
 
 export function toFixtureView(row: PublicFixtureRow): FixtureView {
   const { state, matchId } = fixtureState(row);
@@ -323,8 +356,8 @@ export function toFixtureView(row: PublicFixtureRow): FixtureView {
       ? null
       : { name: row.venueName, href: row.venueSlug === null ? null : venuePath(row.venueSlug) },
     state,
-    statusText: STATUS_TEXT[state],
-    statusDetail: state === 'cancelled' ? (row.statusReason?.trim() || null) : null,
+    statusText: statusWord(state, row),
+    statusDetail: state === 'cancelled' ? publicStatusReason(row) : null,
     resultHref: state === 'played' && matchId !== null ? matchPath(matchId) : state === 'result-recorded' ? seasonPath(row.season) : null,
     resultLabel: state === 'played' ? 'Match result' : state === 'result-recorded' ? 'Season results' : null,
   };
