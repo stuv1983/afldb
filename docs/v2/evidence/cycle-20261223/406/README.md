@@ -37,6 +37,19 @@ ID: **G-1** (Firefox 390: the fixed public `.tab-bar` covers focused admin contr
 - **Not in scope:** the Firefox residual on public Classic pages (ISSUE-406 residual 2, owner decision); WebKit/Safari
   (reported separately below if measured); real touch hardware and assistive technology.
 
+- **Amendment A1 (23 Dec, written before the second change, after the first after-measurement):** the first fix
+  (`eea1ca11`) also enabled the existing centre rule (`pastFixedBars`) for the admin shell. On Firefox 390
+  `/admin/audit`, Firefox makes the audit table's `.table-wrap` a tab stop; once the table is taller than the viewport,
+  the centre rule clamps its centre to the viewport bottom, hits the tab bar and scrolls the page about 1,300 px to show
+  the table's last rows instead of its first (measured: base top 417.7 px, scrollY 0; fix top -910.3 px, scrollY 1,328;
+  `tools/audit-geom.cjs`). That is a regression against criterion 3. Change: the admin scope drops the centre rule
+  (`pastFixedBars: false`), so a tall region gets the browser's own focus scroll, as before. The edge rule takes over
+  the centre rule's job for boxes no taller than half the viewport: each edge is checked 1 px inside the part of the
+  box that is in the viewport, so a short control that runs past the viewport bottom under the tab bar is still
+  cleared. The design and Classic `/players` scopes are unchanged. Viewports, engines, screens, states and pass
+  criteria 1-5 are unchanged. Criteria 2 and 3 are judged on a build with this change, with `/admin/audit`'s
+  first-row step checked explicitly at 390 in Firefox: the region's top stays where the base build leaves it.
+
 ## 1. Reproduction (before; isolated build of `8aaf8be0`, 23 Dec 2026)
 
 Build: `next build` (Classic, `AFLDB_SITE_DESIGN=classic`) of `8aaf8be0` on streamanator against a private seeded
@@ -70,3 +83,49 @@ grid plus the focus-rect centre at every step), port range changed only (`tools/
 ## 2. Change
 
 See the declaration above; the code and tests are in the commit after this one.
+
+## 3. Other ISSUE-406 residuals measured in this cycle (no code change)
+
+### 3a. Widths never probed by Tab (320, 430, 720, 1024), public Classic, base `8aaf8be0`
+
+Same 17 routes and 30-step forward and Shift+Tab walks as the ISSUE-406 validation (`o-val-probe.cjs`, a copy of
+`docs/v2/evidence/issue-404-406-20261220/validation/tools/val-probe.cjs` with the port range changed and two opt-in
+flags added for 3b), light scheme, consent declined.
+
+| Engine | Width | Steps | Wholly covered | Partly covered by page chrome | Partly off-screen (sideways tables) |
+|---|---|---|---|---|---|
+| Chromium 151 | 320 / 430 / 720 / 1024 | 844 / 844 / 871 / 871 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 7 / 7 / 4 / 0 |
+| Firefox 153 | 320 / 430 / 720 / 1024 | 1,020 each | 0 / 0 / 0 / 0 | 19 / 17 / 10 / 9 | 18 / 11 / 16 / 5 |
+
+- The ISSUE-406 acceptance (no wholly covered step) holds at all four widths in both engines.
+- Firefox's partly covered steps are the known residual 2 mechanism (an element already inside the raw viewport is
+  not scrolled): forward under the fixed tab bar at 320/430 (25-50% hidden, for example `/draft` year cards,
+  `/records` cards, the season "Ladder after Round 3" control), Shift+Tab under the sticky header at every width (for
+  example `/draft` and `/records` cards at top 0-36 px). This adds width coverage to the owner's Firefox decision; it is
+  not a new defect.
+- Chromium's "partly off-screen" steps are sideways-scrolling tables and tile rows on public pages (for example
+  `/clubs/western-bulldogs` venue links at 430, `/players/<id>` draft-table sort headers at 320 and 720): the G-2
+  mechanism (a control left partly scrolled out of its scroller) on public Classic pages. Not changed here: a public
+  Classic change needs the owner's approval as a Classic change (ISSUE-406 next-step wording). Recorded for the owner
+  in the ledger proposal.
+
+### 3b. WebKit (residual 1): Playwright WebKit 26.5 on the Windows workstation
+
+WebKit still cannot launch on streamanator (no root for its libraries), so the workstation ran Playwright 1.62.1's
+WebKit 26.5 build (browsers in a private `PLAYWRIGHT_BROWSERS_PATH`) against the same isolated streamanator build
+through an SSH tunnel to 127.0.0.1:3663. This is WebKit, not Safari: no macOS/iOS, no real touch, no Safari UI.
+
+- **Plain Tab:** WebKit, like Safari by default, does not put links in the Tab order (only form controls and buttons):
+  17 routes at 390, 408 steps, 0 covered. `Alt+Tab` (Safari's Option+Tab) did not change that in this build.
+- **Focus walk** (`--focus-walk 1`: each step calls `element.focus()` on the next focusable element in document order,
+  which runs the engine's own focus scroll, so every link is reached as with Safari's "Press Tab to highlight each
+  item"): public Classic, 17 routes, 30 steps per direction: **360: 848 steps, 0 covered; 390: 848, 0; 1440: 884, 0.**
+- **Positive control:** the same 390 walk with the root `scroll-padding` removed by an injected stylesheet
+  (`html, html:has(.site-header), html:has(.tab-bar) { scroll-padding: 0 !important }`): **84 steps covered by chrome
+  (42 wholly, 42 partly)**. So WebKit honours the ISSUE-406 root `scroll-padding` for focus scrolling and the probe sees
+  the cover when it is absent.
+- **Admin pages, WebKit, focus walk, base:** 390: 942 steps, 0 wholly, 9 partly covered by the fixed tab bar, 3 of them
+  with the centre covered (form fields and textareas on `/admin/settings` and others: WebKit reveals a text field's
+  caret, not the whole field); 1440: 0 covered. After-figures in section 4.
+
+Results: `results/wk-*.json`; probes `tools/o-val-probe.cjs`, `tools/o-probe.cjs`.
