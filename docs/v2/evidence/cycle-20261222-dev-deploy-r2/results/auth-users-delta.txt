@@ -1,0 +1,1 @@
+auth_users change since the 05:29Z dump (column names only, kit au.sh): id 4 changed columns: totp_last_step (owner sign-in for the Classic selection)
