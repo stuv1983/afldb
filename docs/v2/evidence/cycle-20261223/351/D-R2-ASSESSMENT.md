@@ -21,7 +21,7 @@ release **Wed 30 Dec 2026 19:30 AEDT**, fallback **Thu 31 Dec 2026**, subject to
 2. **Recommendation: confirm the overnight Option 2, made more precise.** Use a new VPS in a **new account at a provider other than
    production's (DigitalOcean)**, in an Australian region (Melbourne preferred, §4). Give it local disk only, attach no volume,
    protect the account with MFA held only by the owner, and qualify it unchanged by QUALIFY-OFFHOST §2–§4. Estimated cost: **AUD
-   5.39 to 9.30 a month** (§5). **Do not add** an immutable object-storage copy to the 30/31 Dec path. Add it **after row N closes**
+   5.39 to 7.75 a month** at BinaryLane or Vultr (§5; DigitalOcean, production's provider, would be AUD 9.30). **Do not add** an immutable object-storage copy to the 30/31 Dec path. Add it **after row N closes**
    (D+1), as an ISSUE-352 recovery improvement outside Q1–Q5: S3 Object Lock in compliance mode, in Sydney or Melbourne, written
    from M with put-only credentials, for under AUD 0.20 a month at today's sizes (§5). I do not recommend option 4 or option 5.
 3. **Timeline.** Nothing in the endpoint choice makes Wed 30 more achievable than the overnight pack said. Wed 30 is achievable
@@ -213,7 +213,7 @@ Examples: append-only or restricted-shell SFTP, borg or restic append-only, rsyn
   - The administrative credential is separate, held by the owner.
   - Client-side encryption (borg/restic) protects confidentiality off-site. It also adds a key that must be kept offline: lose
     it and every copy is lost.
-  - BorgBase itself describes its "append-only" as delayed deletion (search result, §8).
+  - BorgBase's own side calls its "append-only" mode, more accurately, "delayed deletion" (an operator comment on LowEndTalk found by search; §9).
 - **As the G0 endpoint: FAIL by construction.** A hosted restricted account has no root for the owner, so the R8 owner checks
   (Q5) cannot run. The verifier cannot be installed (Q6). There is no root cron or root journal to give the dispatch, completion
   and receipt evidence, and nothing can re-hash the copy as root (Q7, §3). If the "restricted endpoint" is instead a VPS that
@@ -242,7 +242,7 @@ qualified by Sat 26 or Mon 28, so it is not assessed further.
 PASS = satisfiable as written. COND = satisfiable only with the stated condition, which the owner attests in the qualification
 record. FAIL = cannot be satisfied as written.
 
-| Criterion | 1. New VPS, production's DO account | 1. New VPS, new account | 2. New VPS, separate provider account | 3. Immutable object store as M | 4. Restricted endpoint as M | 5. HomePi | 5. Workstation |
+| Criterion | 1. New VPS, production's DO account | 1/2. New VPS, separate account at DigitalOcean | 2. New VPS, separate account at another provider | 3. Immutable object store as M | 4. Restricted endpoint as M | 5. HomePi | 5. Workstation |
 |---|---|---|---|---|---|---|---|
 | Q1 not on streamanator; hypervisor credentials never held by streamanator | **COND**: needs an attestation no record supports (F2 covers SSH keys only) | PASS (credentials created now on the workstation) | PASS | FAIL (no machine M to examine) | COND (provider host; but see Q5–Q7) | FAIL (no recorded facts) | FAIL (host conditions) |
 | Q2 only local devices for every mount; copy directory on one | COND: no attached volume, no network mount | COND: same | COND: same | FAIL (no local copy directory; a mount is network storage) | COND (provider storage); FAIL as the fixed copy directory | FAIL (no facts) | FAIL |
@@ -276,7 +276,7 @@ in mid-December). AUD figures from USD are this conversion, rounded, and exclude
 | 4 (addition) | rsync.net: US$0.015/GB-month, **800 GB minimum order** | US$12.00 | **AUD 18.60** | **none** (Fremont, Denver, Zurich, Hong Kong) | https://www.rsync.net/pricing.html ; https://rsync.net/products/locations.html |
 | 4 (addition) | BorgBase: "from US$2.50/month", 10 GB free; append-only mode | from US$2.50 | **from AUD 3.88** | **none** (EU, US) | https://www.borgbase.com/ (homepage; the pricing page returned 404; aggregator figures disagree) |
 
-Recommended combination: **AUD 5.39–9.30 a month for M**, plus under AUD 0.20 a month for an S3 Object Lock copy added after the
+Recommended combination: **AUD 5.39–7.75 a month for M** (BinaryLane or Vultr; GST and regional price to be confirmed in the console), plus under AUD 0.20 a month for an S3 Object Lock copy added after the
 release. Every price is a list price that can change, and none was confirmed in a provider console.
 
 ## 6. Recovery process and who holds which credentials
@@ -379,7 +379,7 @@ Web pages read 23 Dec 2026, by fetch or search:
 - https://costgoat.com/pricing/amazon-s3
 - https://www.rsync.net/pricing.html
 - https://rsync.net/products/locations.html
-- https://www.borgbase.com/
+- https://www.borgbase.com/ (and a LowEndTalk operator comment returned by a web search for "BorgBase pricing append-only"; the exact comment URL was not pinned, so treat the "delayed deletion" wording as unverified)
 - https://valebyte.com/en/vps/australia/?page=3
 - https://frontdeskreview.com/software/vps-hosting/vultr.md
 - https://exchangerate.guru/usd/aud/

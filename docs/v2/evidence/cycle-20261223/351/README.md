@@ -20,7 +20,7 @@ Key findings:
 1. Only a host the owner administers with root can be the G0 endpoint. Object-lock storage and restricted storage endpoints fail
    Q5–Q7 by construction. They are additions, not alternatives.
 2. Option 2 is confirmed, refined: a new account at a provider other than DigitalOcean, a Melbourne region, local disk only. It
-   costs about AUD 5.39–9.30 a month.
+   costs about AUD 5.39–7.75 a month (BinaryLane or Vultr).
 3. Wed 30 stays achievable only with zero slips; Mon 28 evening is the last day for C2 + C3.
 4. No CAND-M production path needs migration 119's grants. The new exposure is mainly `player_link_resolutions.note` (curator
    free text).
