@@ -44,7 +44,7 @@
 import './guard';
 
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -1901,7 +1901,8 @@ describe('gate: every loaded season states its as-at date', () => {
     // The raw bytes: one byte changed in a temporary copy of the 2026 file fails its manifest hash.
     const tmp = mkdtempSync(join(tmpdir(), 'afldb-i416-witness-'));
     try {
-      for (const f of witness.files) copyFileSync(join(witness.dir, f.filename), join(tmp, f.filename));
+      // Fresh files, not copies: the staged source bytes are read-only, and copyFileSync would carry that mode.
+      for (const f of witness.files) writeFileSync(join(tmp, f.filename), readFileSync(join(witness.dir, f.filename)));
       const target = join(tmp, 'ladder_2026.csv');
       writeFileSync(target, `${readFileSync(target, 'utf8')}\n`);
       expect(ladderWitnessByteViolations(witness, tmp)).toEqual(['ladder_2026.csv: sha256 differs from the tracked manifest']);

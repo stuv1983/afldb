@@ -1215,9 +1215,10 @@ import enrich_birth_dates_afltables as m
 import psycopg
 
 def player(cur, tag, dob):
-    cur.execute("""INSERT INTO players (display_name, sort_name, search_name, slug, dob)
-                   VALUES (%s, %s, afldb_normalise_name(%s), %s, %s) RETURNING id""",
-                (f"I416 Fixture {tag}", f"Fixture, I416 {tag}", f"I416 Fixture {tag}", f"i416-dob-fixture-{tag}", dob))
+    cur.execute("""INSERT INTO players (display_name, sort_name, search_name, slug, dob, dob_confidence)
+                   VALUES (%s, %s, afldb_normalise_name(%s), %s, %s,
+                           CASE WHEN %s::date IS NULL THEN 'unknown' ELSE 'sourced' END::value_confidence) RETURNING id""",
+                (f"I416 Fixture {tag}", f"Fixture, I416 {tag}", f"I416 Fixture {tag}", f"i416-dob-fixture-{tag}", dob, dob))
     return cur.fetchone()[0]
 
 def state(cur, pid):
