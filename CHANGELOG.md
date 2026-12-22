@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### Search suggestions, design menus, admin side navigation and first-kick-goal links (ISSUE-407, 420, 406, 384) (23 December 2026)
+
+- ISSUE-407: the search box's suggestions list no longer opens on its own on `/search?q=` pages and closes when keyboard focus leaves the box, so it never covers the focused control (all designs); Escape closes it without clearing the field, and Down reopens it.
+- ISSUE-384 (B2-006): linking a first-kick-goal row in `/admin/player-links` takes the season's Opening Round from the declared round table, so a 2027 row linked during rounds 1-2 gets its match instead of none.
+- ISSUE-406: on admin pages wider than 900 px the side navigation is bounded under the header and scrolls itself, so keyboard focus on its links stays in view (it was taller than a laptop viewport).
+- ISSUE-420: Club Archive's section trail follows the Grid Solver audience; the Footy Record, Stats Desk and Club Archive menus close when keyboard focus leaves them (and on an outside click, after the click has reached its target), keeping the newly focused control in view.
+
 ### Public season fixtures page and club upcoming fixtures (ISSUE-411) (23 December 2026)
 
 - Public AFL fixtures (AFLDB-ISSUE-411): `/seasons/[year]/fixtures` lists a season's stored fixture by round with date, venue-local time, venue and status (to be confirmed, cancelled with reason, played with a link to the match); season pages link to it and current clubs show their next six upcoming fixtures. All four site designs. A cancellation shows its reason only when an administrator wrote it; provider cancellations read "Cancelled" or "Abandoned". Admin fixture edits revalidate these pages on every worker (where the revalidation secret is configured); the AFL API settles still post nothing (D-232-3), so a club page's upcoming panel can be up to 24 h stale. The Caddy path-shape allow-list admits `/seasons/<year>/fixtures` (install and reload Caddy with the release).

@@ -10,3 +10,7 @@ directory; the material relied on by the repository records is committed here.
 | `review/B1`, `B2`, `B3` | The three independent CAND-M release reviews (tooling/migrations/matrix; application; site designs): `REVIEW.md` and coverage `MATRIX.csv`. |
 | `review/RA` | Independent review of the ISSUE-351 release pack: round 1 (`REVIEW.md`, ACCEPT-WITH-FIXES) and round 2 (`REVIEW-R2.md`, ACCEPT). |
 | `351/` | ISSUE-351 release preparation pack (checklist, D-R2 options, release pack, schedule, owner decisions). |
+| `V/` | Stream V: clean CAND-M `3439bb3f` validation (RETURN, VALIDATION, trimmed logs and reports, lifecycle 45/45). Sitting condition 4. |
+| `review/RC`, `RD`, `RE`, `RF`, `R414` | Independent reviews of the overnight implementations: RC ISSUE-417/418, RD ISSUE-411, RE ISSUE-419, RF ISSUE-407/384/420/406 (rounds 1-3), R414 ISSUE-414 Candidate B (rounds 1-2). |
+| `384/`, `406/`, `407/`, `411/`, `417/`, `418/`, `419/`, `420/` | Per-issue implementation evidence, merged with each PR (#100-#109). |
+| `MORNING-REPORT.md` | The coordinator's consolidated owner report for the cycle (24 sections, owner action checklist first). |
