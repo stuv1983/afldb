@@ -1,7 +1,8 @@
 // components | club-archive "Upcoming fixtures" panel of the club page (AFLDB-ISSUE-411)
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 import { CaSection } from '@/components/site-design/club-archive/pages/parts';
-import { HookedTable } from '@/components/site-design/club-archive/pages/p3-parts';
+// P6Table, not HookedTable: a fixture holds no statistic, so no 'not rec.' key.
+import { P6Table } from '@/components/site-design/club-archive/pages/p6-parts';
 import type { ClubUpcomingFixturesProps } from '@/components/site-design/pages/types-fixtures';
 import { ClubFixtureSeasonLinks, clubFixtureColumns } from '@/components/site-design/primitives/fixture-columns';
 import { clubPanelCountText } from '@/lib/fixtures/public';
@@ -12,7 +13,7 @@ const COLUMNS = clubFixtureColumns('ds-ca-muted');
 export function ClubArchiveClubFixtures({ panel, clubName }: ClubUpcomingFixturesProps) {
   return (
     <CaSection id="ca-upcoming-fixtures" title="Upcoming fixtures" note={clubPanelCountText(panel)}>
-      <HookedTable
+      <P6Table
         id="club-upcoming-fixtures"
         ariaLabel={`${clubName} upcoming fixtures`}
         columns={COLUMNS}

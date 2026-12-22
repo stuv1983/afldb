@@ -385,6 +385,8 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
       const text = clean(textOf(root));
       expect(text).toContain('Fixture as recorded 1 Nov 2026');
       expect(text).not.toMatch(/12:00 am|undefined|NaN/);
+      // A fixture holds no statistic: no design prints a 'not recorded' glyph key.
+      expect(text).not.toContain('means not recorded');
     });
 
     it(`${design}: the empty state keeps the h1 and the way back to the season`, async () => {
@@ -459,6 +461,7 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
       expect(d.cells).toEqual(c.cells);
       expect(hrefsOf(root, '/seasons/')).toEqual(['/seasons/2027/fixtures']);
       expect(findAll(root, (n) => n.tag === 'h2').map((n) => clean(textOf(n)))).toEqual(['Upcoming fixtures']);
+      expect(clean(textOf(root))).not.toContain('means not recorded');
     });
   }
 });

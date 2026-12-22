@@ -4,7 +4,9 @@ import Link from 'next/link';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CaSection } from '@/components/site-design/club-archive/pages/parts';
-import { CaPageHead, EmptyState, HookedTable, Notice } from '@/components/site-design/club-archive/pages/p3-parts';
+import { CaPageHead, EmptyState, Notice } from '@/components/site-design/club-archive/pages/p3-parts';
+// P6Table, not HookedTable: a fixture holds no statistic, so the 'not rec.' key HookedTable always prints is omitted.
+import { P6Table } from '@/components/site-design/club-archive/pages/p6-parts';
 import type { SeasonFixturesDesignProps } from '@/components/site-design/pages/types-fixtures';
 import { FixtureRoundNav, fixtureColumns } from '@/components/site-design/primitives/fixture-columns';
 import { FIXTURE_NOTE, fixtureCountText } from '@/lib/fixtures/public';
@@ -48,7 +50,7 @@ export function ClubArchiveSeasonFixtures({
           {rounds.map((round) => (
             <div key={round.anchor} id={round.anchor} className="ds-fx-anchored">
             <CaSection id={`ca-${round.anchor}`} title={round.label} note={fixtureCountText(round.fixtures.length)}>
-              <HookedTable
+              <P6Table
                 id={`fixtures-${round.anchor}`}
                 ariaLabel={`${season.year} ${round.label} fixture`}
                 columns={COLUMNS}
