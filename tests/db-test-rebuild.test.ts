@@ -8,7 +8,7 @@ import { delimiter, isAbsolute, join } from 'node:path';
 import * as nativeFs from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { inventoryEntries, strictJson, verifyRehearsalPackage, launchRehearsal, resolutionLaunch, assertRehearsalResolution, guardedListenerTool, pythonStartupLandmarks, nativePolicyText, assertLauncherNativeImage, assertQualifiedLauncherNode, LAUNCHER_QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-package.mjs';
-import { assertNativeEnforcement, assertQualifiedNode, QUALIFIED_NODE_MAJORS, REFUSED_BUILTINS, RESOLUTION_REFUSED_CODE } from '../tools/v2/rehearsal-resolution-guard.mjs';
+import { assertNativeEnforcement, assertQualifiedNode, nativeCryptoBinding, QUALIFIED_NODE_MAJORS, REFUSED_BUILTINS, RESOLUTION_REFUSED_CODE } from '../tools/v2/rehearsal-resolution-guard.mjs';
 import { EXPECTED_NODE_MAJOR } from '../tools/dev/test-preflight-core';
 
 import {
@@ -579,6 +579,29 @@ describe('ISSUE-316 ladder-season-scope', () => {
           expect(() => assertQualifiedNode(v), v).toThrow(/^Rehearsal runtime refused: Node .* is not a qualified major \(22\)$/);
           expect(() => assertQualifiedNode(v), v).not.toThrow(/Rehearsal resolution refused/);
         }
+      });
+      // Review RT LOW-3: the N-1 lock fails closed. Only a missing process.binding or the permission model's
+      // ERR_ACCESS_DENIED (no code can reach the binding then) skip the lock; anything else refuses the install.
+      it('AFLDB-ISSUE-414: the native crypto binding lookup fails closed unless the binding is genuinely unreachable', () => {
+        const refused = (bind: unknown, publicSetEngine: boolean) => {
+          let error: unknown;
+          try { nativeCryptoBinding(bind, publicSetEngine); } catch (e) { error = e; }
+          return (error as { code?: string } | undefined)?.code;
+        };
+        const binding = { setEngine() { return false; } };
+        expect(nativeCryptoBinding(() => binding, true)).toBe(binding);
+        expect(nativeCryptoBinding(undefined, true)).toBeUndefined();
+        expect(nativeCryptoBinding(() => { throw Object.assign(new Error('denied'), { code: 'ERR_ACCESS_DENIED' }); }, true)).toBeUndefined();
+        expect(nativeCryptoBinding(() => ({}), false)).toBeUndefined();
+        expect(refused(() => { throw Object.assign(new Error('no such module'), { code: 'ERR_INVALID_MODULE' }); }, true)).toBe(RESOLUTION_REFUSED_CODE);
+        expect(refused(() => { throw new Error('anything else'); }, false)).toBe(RESOLUTION_REFUSED_CODE);
+        expect(refused(() => undefined, true)).toBe(RESOLUTION_REFUSED_CODE);
+        expect(refused(() => ({}), true)).toBe(RESOLUTION_REFUSED_CODE);
+        expect(refused(() => Object.create({ setEngine() {} }), true)).toBe(RESOLUTION_REFUSED_CODE);
+        expect(refused(() => ({ setEngine: 'not a function' }), true)).toBe(RESOLUTION_REFUSED_CODE);
+        const before = process.noDeprecation;
+        refused(() => { throw new Error('x'); }, true);
+        expect(process.noDeprecation).toBe(before);
       });
       it('AFLDB-ISSUE-414: the external launcher qualifies exactly the guard\'s major and refuses every other version', () => {
         // Two lists by design (the launcher module must load where the guard cannot link), pinned equal here.
