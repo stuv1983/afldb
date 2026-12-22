@@ -26,7 +26,7 @@ after the cutoff, latest rollback start end − 15 min, rows 5w/5a/5b add about 
 | C6 | Qualification record (template), second reader, pin commit `QREV` | owner + reviewer | C5 |
 | C7 | Production Phase 4 (4.0–4.6) | owner, attended, production root | C1, C2; any day before D |
 | C8 | Dated revision for D (seven literals; wrapper release rule D and D+1 at `afldb-verify-call.sh`:394; `build-sums.sh`; new `P_VERIFY` at OWNER-PROCEDURE:115/188; new `SREV4` and manifest in RUNBOOK §0; harness reruns incl. phase4 `op-p4-clock` with a 119-state fixture) | Claude, on owner instruction | C1 (date); best combined with C6 in one head |
-| C9 | Release review of `a21eeb05..3439bb3f` (Stream B tonight) accepted by the owner, or the owner's written crediting decision (RUNBOOK §5 item 8a) | owner | Stream B result |
+| C9 | Release review (RUNBOOK §5 item 8a): **DONE 23 Dec**, the consolidated independent review covering `7d92042f..3439bb3f` (READY-WITH-CONDITIONS, 0 CRIT/HIGH/MED; `D:\tmp\overnight-20261222\coord\CANDM-REVIEW-CONSOLIDATED.md`). Left: the owner's acceptance of the 119 grant (OD-12) and the free-disk floor (OD-14), any day before C11; Stream V's clean run (condition 4) | owner | — |
 | C10 | Astra's review of: the re-pin `bb6bcb24` (item 8b), the dated revision, and the pin (one combined head recommended) | Astra (external) | C6, C8 |
 | C11 | `APPROVAL-<D>.md` (exact §6 text), merge by merge commit, move `afldb-gate-reviewed` to the new `main`, owner clone at it | owner | C9, C10 |
 | C12 | Sitting D: D's 03:10 receipt; owner 4.4/4.5 afresh; G0 + accept; rows 2–15 | owner + Claude | all above, C7 |
@@ -76,6 +76,7 @@ the 30 Dec 03:10 pull at M completed (check M's pull log END rc=0 and RECEIPT fo
 | 20:13 | owner/Claude [WS] | row 5w W1–W4 (pack, upload, `prep`, `ledger … base`) → `LEDGER_OK want=base`; avoid 20:16–20:18 |
 | 20:25 | Claude | row 5a A1 backup → `M119 RESULT BACKUP PASS`; A2 apply → `M119 RESULT PASS ledger 118 -> 119 …` |
 | 20:35 | Claude | row 5b `ledger … candidate` → `LEDGER_OK want=candidate` |
+| 20:37 | Claude | review condition 2 (not a packet row; read-only): `$S 'df -h /home/arm/afldb-releases /tmp'`; STOP for the owner below the OD-14 floor (proposed about 2 GB; the build tree reaches about 638 MB) |
 | 20:38 | Claude | row 6 P3 → `PASS the build's site design resolves to classic (source db)…`, `P3 build finished`, `LOG …` (build takes minutes) |
 | ~20:50 | Claude | row 7 P3b → `P3b RESULT BUILD PASS 3439bb3f3c5e-…` (siteDesign classic/db, migrationHead 119, ledger ok) |
 | ≤ 21:00 cutoff | Claude, owner present | row 8 P4 → `P4 RESULT PROMOTED` |

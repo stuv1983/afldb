@@ -47,6 +47,11 @@ restart during the window is what the access hold and P4's host gate exist to ca
 - **Reversibility:** none provided, by design: additive, no down path. `7d92042f` reads neither table, so an application rollback
   runs on 119 (lifecycle-proven: `../../issue351-candm-repin-20261222/README.md`:72-75). A manual reversal (revoke + delete the
   two registry rows + delete the ledger row) is not prepared and not recommended.
+- **Owner acceptance needed (review B1-003, condition 3):** the grant gives **production** `afldb_app` read access to curator
+  decisions (`player_link_resolutions`) and overrides (`data_overrides`), although only the DEV bridge gate needs it (migration
+  header :5-18). The review finds it additive, idempotent, lock-free and rehearsed on a production dump, and the header records that
+  neither table holds names or e-mail (:22-25). The §6 approval names the migration but does not record this acceptance, so the owner
+  records it separately (OWNER-DECISIONS OD-12).
 
 ## 4. Rollback (row R) and schema-ahead conditions
 
@@ -82,6 +87,26 @@ raw-head check (8 fresh connections each to `/brownlow/2026` and `/seasons/2026`
 four ticks, S9 public smoke, the owner's browser verdict, the owner's journal check, then row N. Rollback triggers and non-triggers:
 historical RUNBOOK §6:527-541 (P5 check 4 and an ISSUE-367 live-control failure are not triggers by themselves).
 
+### 6a. Independent release review (RUNBOOK §5 item 8a): satisfied, with five sitting conditions
+
+`D:\tmp\overnight-20261222\coord\CANDM-REVIEW-CONSOLIDATED.md` (coordinator, 23 Dec; three Fable reviewers B1 tooling/deploy/
+migrations/tests, B2 application, B3 site designs; read-only): **READY-WITH-CONDITIONS, 0 CRIT, 0 HIGH, 0 MED, 11 LOW, 21 INFO; no
+release blocker; no finding needs a replacement candidate.** It reviewed the full release delta from production's serving
+`7d92042f` (8,191 files; 724 code-side), which contains the `a21eeb05..3439bb3f` delta that item 8a names ("692" reconciled: 697
+code-side files less five root tracking files), so item 8a is satisfied. Astra's review of the re-pin (item 8b) is separate and
+still owed. Conditions, each carried into the sitting:
+1. Classic proof chain, no `--accept-site-design` (§7);
+2. **free disk on the production release root read before the build** (B1-005: the build tree grows 423 MB → 638 MB): not a packet
+   row; proposed read-only step before row 6: `$S 'df -h /home/arm/afldb-releases /tmp'`, STOP for the owner if less than about
+   2 GB is free (threshold proposed here, owner to confirm), result in the sitting record;
+3. owner acceptance of the 119 `afldb_app` grant (§3; OD-12);
+4. Stream V's clean run closes the lifecycle `q-unit` row (B1-004) with a per-test report;
+5. watch the first scheduled settle after the release (§12).
+Records-only LOWs (B1-001, B1-002), the not-applicable B2-002, and design-only B3-001/B3-002 (ISSUE-420, only if a non-Classic
+design goes live) do not affect this release. B2-006 (Player Links first-kick-goal `match_id` NULL) is to be fixed on `main` with
+384 A-01, outside CAND-M. Note: the review's scope line gives CAND-M's tree as `f270a540`; `f270a540` is the PR #94 head commit whose
+tree CAND-M shares, and the tree object is `2a75e8b5` (§1).
+
 ## 7. Classic preservation (how it is kept, and what stops a non-Classic bake)
 
 - The serving `7d92042f` has no site-design code: `git grep frontend_design 7d92042f -- src tools` finds nothing, so the production
@@ -94,6 +119,15 @@ historical RUNBOOK §6:527-541 (P5 check 4 and an ISSUE-367 live-control failure
   `resolve-site-design.ts --check` prints exactly `{"design":"classic","source":"db"}` (before building); P3b requires `release.json`
   `siteDesign` classic/db; `release.mjs promote` refuses any design change without `--accept-site-design`
   (`evaluatePromoteDesign`, :1048-1062), which no row passes; an unready design is refused outright (:1070-1072).
+- **Independent review condition 1** (`D:\tmp\overnight-20261222\coord\CANDM-REVIEW-CONSOLIDATED.md`, "Conditions for the sitting"):
+  the sitting record must show the whole chain: resolver `classic` before the build, `site design baked: classic (source db)`,
+  `release.json` classic, no `AFLDB_SITE_DESIGN` in `.env` (P1's count), promote's `site design unchanged: classic`, and
+  `--accept-site-design` not passed. The review notes all three non-Classic designs are READY at CAND-M, so readiness does not keep
+  the release Classic; the promote gate, the stored selection and the absent env variable do.
+- **Optional B2-001** (the review's LOW): build with `AFLDB_SITE_DESIGN=classic` (source `env`) to remove the database and shell as
+  inputs. It conflicts with the packet as reviewed: P1 STOPs on any `AFLDB_SITE_DESIGN` line, and P3/P3b require source `db`, so it
+  needs a new `SREV4` and Astra's review. Recommendation (coordinator and this stream): **do not change the packet this late**;
+  condition 1 already proves Classic (OWNER-DECISIONS OD-13).
 - After the release the production admin can **select** a design (ISSUE-405 point 1); the selection takes effect only at a later
   build, and ISSUE-417 (the form re-saves a stale selection) is in CAND-M. Post-release monitoring (§12) checks the stored value.
 
@@ -142,8 +176,11 @@ trigger. A refusal never undoes an earlier row (§4a). Never improvise on the ni
 `release.mjs status` (current = `3439bb3f3c5e-…`, `NRestarts`), `/api/health`, the 02:20 backup and 03:10 pull on D+1 (row N), the
 settle runs (04:30 AFL Tables, 05:00 AFL API) and ISR prune completing, the weekly restore verification (Wed 03:30), journal error
 count, and `SELECT value FROM site_settings WHERE key = 'site.frontend_design'` (expected no row or `classic`; a non-Classic value
-would make the next release's P3 STOP). Note D-R4: the profile's release base moves to 119 only by a records commit after
-acceptance (RUNBOOK §5 item 11).
+would make the next release's P3 STOP). **Review condition 5 (B1-006):** watch the first scheduled settle after the release
+(04:30 AFL Tables and 05:00 AFL API on D+1): `systemctl status` / journal of `afldb-settle-afltables.service` and
+`afldb-settle-afl-api.service` exit 0 and the settle status OK (the comment at `deploy/afldb-settle-afltables.sh`:112 is stale after the
+`AFLDB_SKIP_DOTENV=1` change; no functional effect found). Note D-R4: the profile's release base moves to 119 only by a records commit
+after acceptance (RUNBOOK §5 item 11).
 
 ## 13. Day-after acceptance (D+1)
 

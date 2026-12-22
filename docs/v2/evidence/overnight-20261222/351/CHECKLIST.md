@@ -18,8 +18,14 @@ read (`D:\tmp\overnight-20261222\coord\PROD-LEDGER.md`, 22 Dec 22:27 AEDT).
 | A6 | Independent review 2 of the re-pin: PASS-WITH-MED, MED fixed | DONE | repin README §10 |
 | A7 | `TC_EVIDENCE` names CAND-M | DONE (tonight) | `r1-p3-build.sh`:129 |
 | A8 | Verify packet `P_VERIFY` `f0b2da80…` = OWNER-PROCEDURE's pin | DONE (tonight) | RELEASE-PACK §1 |
-| A9 | Independent release review of `a21eeb05..3439bb3f` (RUNBOOK §5 item 8a) | BLOCKER · OWNER | Stream B is reviewing tonight (coordinator holds the result); the owner decides whether it is the 8a review or credits the per-issue reviews in writing |
-| A10 | Astra's review of the re-pin `bb6bcb24` (item 8b), the dated revision, and the qualification pin | BLOCKER | external; one combined head recommended (SCHEDULE C10) |
+| A9 | Independent release review of `a21eeb05..3439bb3f` (RUNBOOK §5 item 8a) | DONE (23 Dec) | Satisfied by the consolidated independent CAND-M review `D:\tmp\overnight-20261222\coord\CANDM-REVIEW-CONSOLIDATED.md` (three Fable reviewers, B1/B2/B3): **READY-WITH-CONDITIONS, 0 CRIT, 0 HIGH, 0 MED, 11 LOW, 21 INFO**. It covered the larger, true release delta `7d92042f..3439bb3f` (8,191 files; 724 code-side by the "692" rule; "692" reconciled: 697 code-side files in `a21eeb05..3439bb3f` less five root tracking files). Its five sitting conditions are A16–A20. Astra's 8b review (A10) is separate and still owed |
+| A16 | Review condition 1 (Classic proof chain): `resolve-site-design.ts --check` prints classic before the build; build log `site design baked: classic (source db)`; `release.json` records classic; no `AFLDB_SITE_DESIGN` in production `.env`; promote logs `site design unchanged: classic`; `--accept-site-design` NOT passed | SCHED (sitting) | already enforced by P1 (count), P3 (resolver STOP), P3b (`siteDesign` classic/db) and row 8 (no row passes the flag); the sitting record copies the promote line (RELEASE-PACK §7) |
+| A17 | Review condition 2 (B1-005): read free disk on the production release root before the build (the `git archive` build tree grows 423 MB → 638 MB) | SCHED · PROD (sitting) | not a packet row today: run `df -h /home/arm/afldb-releases` (read-only) before row 6 and STOP if under the OD-14 floor (proposed about 2 GB); record it in the sitting record |
+| A18 | Review condition 3 (B1-003): owner acceptance of migration 119's production `afldb_app` SELECT on `player_link_resolutions` and `data_overrides` | BLOCKER · OWNER | OWNER-DECISIONS OD-12; the §6 statement names the migration but does not record this acceptance |
+| A19 | Review condition 4 (B1-004): Stream V's clean run closes the lifecycle `q-unit` row with a per-test report | SCHED (Stream V, tonight) | code-identical `7b129a54` passed 14,624/0/22 (review); Stream V's result is the closure evidence |
+| A20 | Review condition 5 (B1-006): watch the first scheduled settle after the release (stale comment at `deploy/afldb-settle-afltables.sh`:112 after the `AFLDB_SKIP_DOTENV=1` change; no functional effect found) | SCHED (D+1 04:30/05:00) | RELEASE-PACK §12 |
+| A21 | Optional B2-001: build production with `AFLDB_SITE_DESIGN=classic` (source `env`) | OWNER (optional) | OWNER-DECISIONS OD-13; recommendation: **do not change the packet this late** (needs a new `SREV4`: P1 STOPs on any `AFLDB_SITE_DESIGN` line, P3 and P3b require source `db`) |
+| A10 | Astra's review of the re-pin `bb6bcb24` (item 8b), the dated revision, and the qualification pin | BLOCKER | external; one combined head recommended (SCHEDULE C10); not replaced by the consolidated review (A9) |
 | A11 | Dated revision (seven literals, wrapper release rule, `P_VERIFY`, `SREV4`, harness reruns) | BLOCKER · OWNER (D-R3) | SCHEDULE §5 checklist; prepared after the date is chosen |
 | A12 | `APPROVAL-<D>.md`, merge commit, tag move (tag peels to `0ace82f6` today, `main` is `4c39faa9`: §0a STOPs) | BLOCKER · OWNER | RUNBOOK §5 item 5, §6 |
 | A13 | Stale PINS.md lines (`:176` TC_EVIDENCE names CAND5; `:177` dated-core text) | IMPL (not done: packet bytes are not changed by this stream) | fix in the dated revision (RELEASE-PACK §14) |
@@ -71,7 +77,7 @@ read (`D:\tmp\overnight-20261222\coord\PROD-LEDGER.md`, 22 Dec 22:27 AEDT).
 
 | # | Item | Class | Evidence / next action |
 |---|---|---|---|
-| E1 | Sitting D: rows 0–15 | BLOCKER until A9–A12, B4–B6, C3–C6 | SCHEDULE §4 |
+| E1 | Sitting D: rows 0–15 | BLOCKER until A10–A12, A18, B4–B6, C3–C6 | SCHEDULE §4 |
 | E2 | Row N on D+1 | SCHED | RUNBOOK row N |
 | E3 | D-R4 records commit (release base 118 → 119, pending empty) after acceptance | OWNER (decided) · SCHED | RUNBOOK §5 item 11 |
 | E4 | Post-release monitoring incl. `site.frontend_design` | SCHED | RELEASE-PACK §12 |
