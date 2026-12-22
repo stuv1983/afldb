@@ -49,6 +49,10 @@ function games(value: number | null): string {
   return value === null ? 'not recorded' : formatNumber(value);
 }
 
+function gamesLabel(value: number | null): string {
+  return value === null ? 'games not recorded' : `${formatNumber(value)} ${value === 1 ? 'game' : 'games'}`;
+}
+
 /**
  * `/admin/player-links/discrepancies` (AFLDB-ISSUE-419): the player discrepancies AFLDB-ISSUE-416
  * round 2 records, reviewed and accepted without operator SQL.
@@ -145,20 +149,20 @@ export default async function PlayerDiscrepanciesPage(
                   <th scope="col">Reported</th>
                   <th scope="col">Draft picks</th>
                   <th scope="col">Status</th>
-                  <th scope="col">Proposed resolution</th>
-                  <th scope="col">Decision</th>
                 </tr>
               </thead>
-              <tbody>
-                {backlog.rows.map((row) => (
-                  <tr key={row.draftPersonId}>
+              {/* One tbody per person: the facts row, then a full-width proposed resolution and decision row, so the
+                  form is never pushed off-screen by the evidence columns. */}
+              {backlog.rows.map((row) => (
+                <tbody key={row.draftPersonId}>
+                  <tr>
                     <td>
                       {row.displayName}
                       <div className="muted mono" style={{ fontSize: '0.75rem' }}>{row.playerUrl}</div>
                       {row.confirmedUnlinked && <span className="badge">confirmed unlinked</span>}
                     </td>
                     <td className="nowrap">
-                      {games(row.reportedGames)} games
+                      {gamesLabel(row.reportedGames)}
                       <div className="muted" style={{ fontSize: '0.75rem' }}>{games(row.reportedGoals)} goals</div>
                       {row.openIssue && row.openIssue.recordedGames !== row.reportedGames && (
                         <div className="badge badge-warn">issue recorded {games(row.openIssue.recordedGames)}</div>
@@ -180,16 +184,19 @@ export default async function PlayerDiscrepanciesPage(
                       )}
                       <div className="muted">{row.issueRows} issue row(s) in history</div>
                     </td>
-                    <td style={{ fontSize: '0.8rem', maxWidth: '18rem' }}>{proposedBacklog(row)}</td>
-                    <td>
+                  </tr>
+                  <tr>
+                    <td colSpan={4} style={{ fontSize: '0.8rem', paddingTop: 0 }}>
+                      <div><strong>Proposed resolution:</strong> {proposedBacklog(row)}</div>
                       {row.status === 'open' && row.openIssue && row.reportedGames !== null
                         && row.openIssue.recordedGames === row.reportedGames
-                        ? <AcceptForm kind="backlog" issueId={row.openIssue.id} reportedGames={row.reportedGames} />
-                        : <span className="muted">—</span>}
+                        && <div style={{ maxWidth: '40rem', marginTop: '0.4rem' }}>
+                          <AcceptForm kind="backlog" issueId={row.openIssue.id} reportedGames={row.reportedGames} />
+                        </div>}
                     </td>
                   </tr>
-                ))}
-              </tbody>
+                </tbody>
+              ))}
             </table>
           </div>
         )}
@@ -285,13 +292,9 @@ function BirthDateSection({ dob, dobFilter, href }: {
                 <th scope="col">Stored date</th>
                 <th scope="col">Assertions (source, snapshot, evidence type, asserted vs existing)</th>
                 <th scope="col">Recorded evidence</th>
-                <th scope="col">Status and proposed resolution</th>
-                <th scope="col">Decision</th>
               </tr>
             </thead>
-            <tbody>
-              {dob.rows.map((row) => <DobRow key={row.issueId} row={row} />)}
-            </tbody>
+            {dob.rows.map((row) => <DobRow key={row.issueId} row={row} />)}
           </table>
         </div>
       )}
@@ -302,65 +305,69 @@ function BirthDateSection({ dob, dobFilter, href }: {
 function DobRow({ row }: { row: DobDiscrepancyRow }) {
   const drifted = row.assertions.some((a) => a.existingAtDetection !== null && a.existingAtDetection !== row.storedDob);
   return (
-    <tr>
-      <td>
-        {row.playerSlug ? <Link href={playerPath(row.playerSlug, row.playerId)}>{row.playerName}</Link> : row.playerName}
-        <div className="muted" style={{ fontSize: '0.75rem' }}>player {row.playerId}</div>
-      </td>
-      <td className="nowrap">
-        {row.storedDob ?? 'not recorded'}
-        <div className="muted" style={{ fontSize: '0.75rem' }}>
-          {row.dobConfidence ?? ''}{row.dobDisputed ? ' · disputed' : ''}
-        </div>
-      </td>
-      <td style={{ fontSize: '0.8rem' }}>
-        {row.assertions.length === 0 ? <span className="muted">no assertion recorded</span> : (
-          <ul style={{ margin: 0, paddingLeft: '1rem' }}>
-            {row.assertions.map((a, i) => (
-              <li key={i}>
-                <strong>{a.asserted ?? '?'}</strong> vs existing {a.existingAtDetection ?? 'none'}
-                <div className="muted">
-                  {[a.passKey, a.source, a.snapshot && `snapshot ${a.snapshot}`, a.evidenceType].filter(Boolean).join(' · ')}
-                </div>
-                {a.externalId && <div className="muted mono" style={{ fontSize: '0.7rem' }}>{a.externalId}</div>}
-              </li>
-            ))}
-          </ul>
-        )}
-      </td>
-      <td style={{ fontSize: '0.75rem' }}>
-        {row.evidence.length === 0 ? <span className="muted">none</span> : (
-          <ul style={{ margin: 0, paddingLeft: '1rem' }}>
-            {row.evidence.map((e, i) => (
-              <li key={i}>
-                {e.dob} · {e.source} {e.evidenceType}{e.occurrences > 1 ? ` ×${e.occurrences}` : ''}
-                {e.isStored ? ' (justifies the stored date)' : ''}
-                {e.notes && <span className="muted"> · {e.notes}</span>}
-              </li>
-            ))}
-          </ul>
-        )}
-      </td>
-      <td style={{ fontSize: '0.8rem', maxWidth: '18rem' }}>
-        {row.resolvedAt === null ? (
-          <>
-            <span className="badge badge-warn">Open</span> issue {row.issueId}, detected {formatDate(row.detectedAt)}
-            {drifted && <div className="badge badge-warn">the stored date moved since detection</div>}
-            <div>Proposed: accept with a reason, keeping {row.storedDob ?? 'no recorded date'}; the stored date is
-              never changed here.</div>
-          </>
-        ) : (
-          <>
-            <span className="badge">Accepted</span> {formatDate(row.resolvedAt)}
-            {row.acceptedBy !== null ? ` by admin ${row.acceptedBy}` : ''}: “{row.resolution}”
-          </>
-        )}
-      </td>
-      <td>
-        {row.resolvedAt === null
-          ? <AcceptForm kind="dob" issueId={row.issueId} evidenceToken={row.evidenceToken} />
-          : <span className="muted">—</span>}
-      </td>
-    </tr>
+    <tbody>
+      <tr>
+        <td>
+          {row.playerSlug ? <Link href={playerPath(row.playerSlug, row.playerId)}>{row.playerName}</Link> : row.playerName}
+          <div className="muted" style={{ fontSize: '0.75rem' }}>player {row.playerId}</div>
+        </td>
+        <td className="nowrap">
+          {row.storedDob ?? 'not recorded'}
+          <div className="muted" style={{ fontSize: '0.75rem' }}>
+            {row.dobConfidence ?? ''}{row.dobDisputed ? ' · disputed' : ''}
+          </div>
+        </td>
+        <td style={{ fontSize: '0.8rem' }}>
+          {row.assertions.length === 0 ? <span className="muted">no assertion recorded</span> : (
+            <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+              {row.assertions.map((a, i) => (
+                <li key={i}>
+                  <strong>{a.asserted ?? '?'}</strong> vs existing {a.existingAtDetection ?? 'none'}
+                  <div className="muted">
+                    {[a.passKey, a.source, a.snapshot && `snapshot ${a.snapshot}`, a.evidenceType].filter(Boolean).join(' · ')}
+                  </div>
+                  {a.externalId && <div className="muted mono" style={{ fontSize: '0.7rem' }}>{a.externalId}</div>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </td>
+        <td style={{ fontSize: '0.75rem' }}>
+          {row.evidence.length === 0 ? <span className="muted">none</span> : (
+            <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+              {row.evidence.map((e, i) => (
+                <li key={i}>
+                  {e.dob} · {e.source} {e.evidenceType}{e.occurrences > 1 ? ` ×${e.occurrences}` : ''}
+                  {e.isStored ? ' (justifies the stored date)' : ''}
+                  {e.notes && <span className="muted"> · {e.notes}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </td>
+      </tr>
+      <tr>
+        <td colSpan={4} style={{ fontSize: '0.8rem', paddingTop: 0 }}>
+          {row.resolvedAt === null ? (
+            <>
+              <span className="badge badge-warn">Open</span> issue {row.issueId}, detected {formatDate(row.detectedAt)}
+              {drifted && <div className="badge badge-warn">the stored date moved since detection</div>}
+              <div>Proposed: accept with a reason, keeping {row.storedDob ?? 'no recorded date'}; the stored date is
+                never changed here.</div>
+            </>
+          ) : (
+            <>
+              <span className="badge">Accepted</span> {formatDate(row.resolvedAt)}
+              {row.acceptedBy !== null ? ` by admin ${row.acceptedBy}` : ''}: “{row.resolution}”
+            </>
+          )}
+          {row.resolvedAt === null && (
+            <div style={{ maxWidth: '40rem', marginTop: '0.4rem' }}>
+              <AcceptForm kind="dob" issueId={row.issueId} evidenceToken={row.evidenceToken} />
+            </div>
+          )}
+        </td>
+      </tr>
+    </tbody>
   );
 }
