@@ -25,6 +25,7 @@ commit.
 
   Nothing is ever labelled retired or delisted, and no date is invented.
 - One shared, pure rule (`src/lib/player-career-status.ts`) serves Classic, Footy Record, Stats Desk and Club Archive. The zero-game notice now states only what the data records. AFLW profiles are unchanged.
+- **On DEV (22 December 2026):** deployed as `210ebdc6e781-5U-E3z1ZQ8rxgktERSecF` (Classic) and accepted, 19/19 profiles plus AFLW; ISSUE-410 resolved on the owner's rule (list membership is the only source of "Listed with"). **Production does not have this yet**: it ships with the CAND-M release (ISSUE-351), which must be live before 2027-01-01T00:00Z.
 
 ### Release tooling: exact migration-ledger contract for migration 119 (ISSUE-351) (22 December 2026)
 

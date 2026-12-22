@@ -1,0 +1,64 @@
+2026-12-22T06:25:34Z
+host streamanator
+checkout dev-v2-main 210ebdc6e7813d421fb902a7c4127571bb49e282
+current -> /home/arm/afldb-releases/releases/210ebdc6e781-5U-E3z1ZQ8rxgktERSecF; BUILD_ID 5U-E3z1ZQ8rxgktERSecF; release.json {"schema":"afldb-release/1","id":"210ebdc6e781-5U-E3z1ZQ8rxgktERSecF","revision":"210ebdc6e7813d421fb902a7c4127571bb49e282","buildId":"5U-E3z1ZQ8rxgktERSecF","afldbEnv":"development","createdBy":"build","migrationHead":"119_draftguru_gate_app_read.sql","migrationLedger":{"status":"ok","rows":119,"last":"119_draftguru_gate_app_read.sql","namesDigest":"e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf","baseRows":118,"baseLast":"118_fixtures_unconfirmed_participants.sql","baseNamesDigest":"e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b","pending":["119_draftguru_gate_app_read.sql"],"problems":[]},"siteDesign":{"design":"classic","source":"env"},"createdAt":"2026-12-22T06:24:56.497Z","host":"streamanator","node":"v22.23.2","build":{"heapMb":3072,"workers":1,"typecheck":"in-build","typecheckEvidence":null,"minAvailableMb":21972,"peakBuildRssMb":2316,"phases":{"npmci":{"seconds":14,"minAvailableMb":25161,"peakRssMb":896},"build":{"seconds":377,"minAvailableMb":21972,"peakRssMb":2316}},"memTotalMb":32018,"memAvailableAtStartMb":26682,"swapTotalMb":8191,"buildLogSha256":"df86a1b5850e5c273f20415bb8edde003dddee8fc0b522fc7cce10d3d3dd9e43"},"smoke":{"authenticated":true,"health":"ok","buildManifest":200,"css":"/_next/static/css/3f0eb6199974483d.css","pages":{"/":"200HIT"},"serverOutputWritten":[]},"manifest":{"sha256":"0f2ec2b0e5698c40e52abe406647e77067a82277093091d5f8ba0722a9dabd82","files":13055}}
+previous -> /home/arm/afldb-releases/releases/3d3b89fbe0e7-Q8qYIkKA_0Wq6fSlsaJt6
+expected revision 210ebdc6e7813d421fb902a7c4127571bb49e282: live checkout HEAD equals it: yes; release.json names it: yes
+MainPID=3103309 ExecMainStartTimestamp=Tue 2026-12-22 17:25:18 AEDT ActiveState=active SubState=running FragmentPath=/etc/systemd/system/afldb.service 
+service node: /home/arm/.nvm/versions/node/v22.23.2/bin/node deploy/server-cluster.mjs 
+service node version: v22.23.2
+health: {"status":"ok","database":"ok","latencyMs":2}
+      4 x-afldb-worker: 1 x-afldb-build: 5U-E3z1ZQ8rxgktERSecF 
+      4 x-afldb-worker: 2 x-afldb-build: 5U-E3z1ZQ8rxgktERSecF 
+      4 x-afldb-worker: 3 x-afldb-build: 5U-E3z1ZQ8rxgktERSecF 
+      4 x-afldb-worker: 4 x-afldb-build: 5U-E3z1ZQ8rxgktERSecF 
+afldb_dev|119|119_draftguru_gate_app_read.sql
+tree migrations at the live checkout: 119, last 119_draftguru_gate_app_read.sql
+tree migrations at the workspace clone: 119, last 119_draftguru_gate_app_read.sql
+source SITE_DESIGN_READINESS at the live checkout:
+36:export const SITE_DESIGN_READINESS: Record<SiteDesign, boolean> = {
+37-  classic: true,
+38-  'footy-record': true,
+39-  'stats-desk': true,
+40-  'club-archive': true,
+release.json siteDesign: {"design":"classic","source":"env"}
+site-design.build.json in release: 
+4|super_admin|f|1
+10|super_admin|f|0
+13|super_admin|f|0
+19|admin|f|0
+21|super_admin|t|0
+40|super_admin|t|0
+{"at":"2026-12-22T06:25:35.489Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2295,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-20T23:48:26.361Z","public":true}}
+players|13365|bd1136334ae389bf7ae1e177c83d50bd
+player_career_stats|13363|a7c0def02ceb693d1ed372d25c8de6b2
+seasons|130|3474235afba2ba3f070685f9c6f42c72
+season_list_members|4|858462dd4909dc29ed2f127627065540
+clubs|24|f7101f4cd744fa94f37124f6aa2c1b89
+matches|17056|670fc2cb8b9b73946f0a41603f808a70
+coaches|386|5f28179ef6765f963df401842e753739
+match_coaches|32045|995863c6b68740680c4cdc3ebd0887c2
+hall_of_fame|343|8b36e56c49ecb00d439aaef7505c218e
+data_overrides|147|2f3a95804b975799f3cbcdcccc1b4855
+data_edits|37|c44d4d50b4870352e99f73212fbad703
+player_link_resolutions|54|6eaa6ec20522b4a41d30a2e667508fb6
+auth_users|6|d7af8ce20457d8aa90892f0db69dd12e
+auth_sessions|152|36c7c5aa9ff5772acdf165ef0b096803
+admin_invites|2|c3d6e0ae45b882755dd302b906620355
+site_settings|18|0abf265dbf4c35c720483babf504411b
+afldb_meta.schema_migrations|119|b9215944c90c3f0969f44880b7eb3fd4
+aflw.players|960|a0e8032d896de75e9aad779fe7904f14
+aflw.player_careers|960|d74e352f0eb8db41d44bf5748873f1be
+player_match_stats|695499|count-only
+nl_search_log|2295|count-only
+app_health_events|73|count-only
+prerendered player routes: 500
+slug fred-bamford-4519 in prerender-manifest: 0
+ISR files: 4 under server/app/players; cache dirs: 0
+release: PASS /players/lachlan-keeffe-8368 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=classic cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS classic
+rc=0
+2026-12-22T06:25:39Z
+afldb-settle-afl-api: Tue 2026-12-22 05:06:30 AEDT inactive  next: Wed 2026-12-23 05:07:40 AEDT timer: active
+afldb-settle-afltables:  inactive  next:  timer: inactive
