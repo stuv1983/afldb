@@ -1,0 +1,18 @@
+a32fe0112187b53fb451a531087001b239ea708d db-test-rebuild v22.23.2 exit=0  Tests 1217 passed | 1 skipped (1218)
+a32fe0112187b53fb451a531087001b239ea708d workflow-preflight v22.23.2 exit=0  Tests 92 passed (92)
+a32fe0112187b53fb451a531087001b239ea708d db-test-rebuild v24.24.0 exit=0  Tests 1163 passed | 55 skipped (1218)
+a32fe0112187b53fb451a531087001b239ea708d workflow-preflight v24.24.0 exit=0  Tests 92 passed (92)
+a32fe0112187b53fb451a531087001b239ea708d db-test-rebuild v26.13.1 exit=0  Tests 1163 passed | 55 skipped (1218)
+a32fe0112187b53fb451a531087001b239ea708d workflow-preflight v26.13.1 exit=0  Tests 92 passed (92)
+typecheck exit=0
+lint:gate exit=0 Lint gate (ratchet): 338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43 (existing debt, not clean lint). Lint gate: PASSED (ratchet; existing debt remains). 
+nowrap guardCJSResolution calls left: 0
+ tools/v2/rehearsal-resolution-guard.mjs | 2 --
+ 1 file changed, 2 deletions(-)
+NOWRAP db-test-rebuild v22.23.2 exit=1  Tests 5 failed | 1212 passed | 1 skipped (1218)
+         × AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses require.resolve of a resolvable ambient module 486ms
+         × AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses a direct Module._resolveFilename of an unbound addon 419ms
+         × AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses a direct Module._resolveFilename of the ambient module 435ms
+         × AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses require.resolve of a bound dependency whose bytes changed 434ms
+         × AFLDB-ISSUE-414: require.resolve finds a bound dependency through the bound search root only, and a refusal carries a stable code 423ms
+done

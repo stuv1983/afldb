@@ -1,0 +1,57 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/G/src
+
+ ✓ tests/db-test-rebuild.test.ts (1202 tests | 1 skipped) 43324ms
+         ✓ refuses an unbound .node addon on the runner-style CommonJS TypeScript path before it is loaded  470ms
+         ✓ AFLDB-ISSUE-414: the runner-style CommonJS TypeScript path refuses an unbound addon named without its extension  457ms
+         ✓ AFLDB-ISSUE-414: the runner-style CommonJS TypeScript path refuses a bound addon whose bytes changed after binding  463ms
+         ✓ AFLDB-ISSUE-414: the runner-style CommonJS TypeScript path refuses an unbound addon required by a bound relative module  465ms
+         ✓ AFLDB-ISSUE-414: the runner-style CommonJS TypeScript path refuses changed bytes of a bound bare dependency  468ms
+         ✓ AFLDB-ISSUE-414: refuses an unbound addon required by CommonJS that mjs loads (an ESM module importing a bound .cjs)  426ms
+         ✓ AFLDB-ISSUE-414: refuses an unbound addon required by CommonJS that ts loads (an ESM TypeScript module importing a bound .cts)  459ms
+         ✓ AFLDB-ISSUE-414: refuses an unbound file handed directly to process.dlopen  414ms
+         ✓ AFLDB-ISSUE-414: refuses an unbound file handed directly to Module._extensions['.node']  437ms
+         ✓ AFLDB-ISSUE-414: process.dlopen cannot be replaced to step around the native check  482ms
+         ✓ AFLDB-ISSUE-414: refuses a worker thread (its loader is beyond the guard) reached through mjs / a named ESM import  422ms
+         ✓ AFLDB-ISSUE-414: refuses a worker thread (its loader is beyond the guard) reached through mjs / an ESM namespace import  427ms
+         ✓ AFLDB-ISSUE-414: refuses a worker thread (its loader is beyond the guard) reached through cjs / require  429ms
+         ✓ AFLDB-ISSUE-414: refuses a worker thread (its loader is beyond the guard) reached through cjs / process.getBuiltinModule  422ms
+         ✓ AFLDB-ISSUE-414: refuses node:sqlite (native extensions without process.dlopen) through cjs / require('node:sqlite')  425ms
+         ✓ AFLDB-ISSUE-414: refuses node:sqlite (native extensions without process.dlopen) through cjs / process.getBuiltinModule('node:sqlite')  423ms
+         ✓ AFLDB-ISSUE-414: refuses node:sqlite (native extensions without process.dlopen) through mjs / import('node:sqlite')  435ms
+         ✓ AFLDB-ISSUE-414: refuses node:ffi (native code without process.dlopen; unflagged on Node 26) through cjs / require('node:ffi')  476ms
+         ✓ AFLDB-ISSUE-414: refuses node:ffi (native code without process.dlopen; unflagged on Node 26) through mjs / import('node:ffi')  454ms
+         ✓ AFLDB-ISSUE-414: refuses node:ffi (native code without process.dlopen; unflagged on Node 26) through cjs / process.getBuiltinModule('node:ffi')  435ms
+         ✓ AFLDB-ISSUE-414: still lets a bound .node addon on the runner-style CommonJS TypeScript path reach the native loader  481ms
+         ✓ AFLDB-ISSUE-414: still lets a bound .node addon from CommonJS reach the native loader  423ms
+         ✓ AFLDB-ISSUE-414: still lets a bound file handed directly to process.dlopen reach the native loader  427ms
+         ✓ AFLDB-ISSUE-414: still loads bound CommonJS from ESM, bound relative TypeScript and ordinary builtins  922ms
+         ✓ loads a real bound dependency through mjs and the actual tsx preload  436ms
+         ✓ loads a real bound dependency through cjs and the actual tsx preload  429ms
+         ✓ loads a real bound dependency through ts and the actual tsx preload  464ms
+         ✓ loads the runner-style CommonJS TypeScript path with real type transformation  468ms
+         ✓ refuses ancestor imports on the runner-style CommonJS TypeScript path  456ms
+         ✓ refuses resolvable ancestor dependency before sentinel execution via mjs  501ms
+         ✓ refuses resolvable ancestor dependency before sentinel execution via cjs  482ms
+         ✓ refuses resolvable ancestor dependency before sentinel execution via ts  500ms
+         ✓ rejects changed bound dependency bytes at module load via mjs  457ms
+         ✓ rejects changed bound dependency bytes at module load via cjs  431ms
+         ✓ rejects changed bound dependency bytes at module load via ts  459ms
+         ✓ uses the real TS loader for an inventoried workspace alias and transitive import  471ms
+         ✓ refuses an unbound workspace alias target before its code executes  471ms
+         ✓ loads a real hard-linked module only when the policy declares that exact link count  2979ms
+       ✓ resolves the isolated candidate to 1640 with all 2026 included and preserves full stage order  426ms
+       ✓ refuses drift before ladder-witness without its next-stage effect  309ms
+         ✓ a real capture swaps the comment for the marker and the capture-bound check passes before the reset  319ms
+         ✓ the ordinary and final checks still reject a pending marker, and the capture recheck still needs the resting one  390ms
+       ✓ the real checkout (its WHOLE node_modules tree is walked) agrees with a direct lstat of its own node_modules chain (a linked install refuses by design)  368ms
+         ✓ db:privileges (direct run): runs its work, refusing rather than skipping  1375ms
+         ✓ the ownership census CLI refuses before reading its evidence or launching psql  485ms
+         ✓ the reset proof CLI refuses before opening a session or launching psql  1204ms
+         ✓ the convergence rehearsal refuses before connecting or seeding anything  1469ms
+
+ Test Files  1 passed (1)
+      Tests  1201 passed | 1 skipped (1202)
+   Start at  23:08:47
+   Duration  47.41s (transform 2.83s, setup 206ms, import 3.43s, tests 43.32s, environment 0ms)
+

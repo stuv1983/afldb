@@ -1,0 +1,6 @@
+base nogate v22.23.2 exit=1
+base nogate v24.24.0 exit=1
+base nogate v26.13.1 exit=1
+base current v22.23.2 exit=1
+base current v24.24.0 exit=0
+base current v26.13.1 exit=0

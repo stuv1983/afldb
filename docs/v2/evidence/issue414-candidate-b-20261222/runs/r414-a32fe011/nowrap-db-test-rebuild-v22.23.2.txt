@@ -1,0 +1,1333 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/G/nowrap-src
+
+ ❯ tests/db-test-rebuild.test.ts (1218 tests | 5 failed | 1 skipped) 49319ms
+     ✓ resolves only the explicit reviewed predecessor tuple and keeps its census complete 6ms
+     ✓ resolves and plans the explicit predecessor contract without injecting an expectation 47ms
+     ✓ state C: resolves and plans the actual contract, the adopted c2-2026-successor, without injecting an expectation 59ms
+       ✓ state C: lets the adopted successor reach every stage of its real bound plan without rehearsal provenance 193ms
+       ✓ refuses with no binding at both boundaries, before any child or stage 47ms
+       ✓ refuses the rehearsal-only candidate profile and the candidate pair without provenance 53ms
+       ✓ refuses an unsupported tuple name at both boundaries 50ms
+       ✓ refuses a wrong core manifest fingerprint at both boundaries 49ms
+       ✓ refuses a wrong core artefact-set fingerprint at both boundaries 47ms
+       ✓ refuses a wrong witness manifest fingerprint at both boundaries 49ms
+       ✓ refuses a wrong witness label at both boundaries 49ms
+       ✓ refuses a wrong core label at both boundaries 45ms
+       ✓ refuses an altered pair row count at both boundaries 50ms
+       ✓ refuses an altered expected row count at both boundaries 47ms
+       ✓ refuses an altered season range at both boundaries 45ms
+       ✓ refuses an altered census scope at both boundaries 55ms
+       ✓ refuses a mismatched source label at both boundaries 48ms
+       ✓ refuses a partial source at both boundaries 48ms
+       ✓ refuses an extra pair field at both boundaries 48ms
+       ✓ refuses a preflight whose source is not the adopted binding's own 7ms
+       ✓ is not an adopted successor over a wrong core manifest pin in the register 10ms
+       ✓ is not an adopted successor over a wrong witness manifest pin in the contract 9ms
+       ✓ is not an adopted successor over core manifest bytes that do not hash to the tuple 9ms
+       ✓ is not an adopted successor over witness manifest bytes that do not hash to the tuple 9ms
+       ✓ is not an adopted successor over an unsupported expectation block 10ms
+       ✓ is not an adopted successor over a reopened 2026 10ms
+       ✓ is not an adopted successor over the explicit predecessor documents 11ms
+       ✓ refuses an altered, copied or retargeted plan even with the adopted binding 178ms
+       ✓ refuses a successor that claims rehearsal provenance, at resolution and at both boundaries 48ms
+       ✓ leaves the predecessor unable to borrow the exemption: its pair is no successor tuple 1ms
+     ✓ invariant: explicit predecessor plan reaches its first stage with predecessor documents 59ms
+     ✓ refuses an absent or invalid actual-contract block: undefined 2ms
+     ✓ refuses an absent or invalid actual-contract block: null 1ms
+     ✓ refuses an absent or invalid actual-contract block: undefined 1ms
+     ✓ refuses an absent or invalid actual-contract block: {} 1ms
+     ✓ refuses an absent or invalid actual-contract block: c2-2026-successor 1ms
+     ✓ refuses unsupported expected_rows undefined 1ms
+     ✓ refuses unsupported expected_rows 0 1ms
+     ✓ refuses unsupported expected_rows -1 1ms
+     ✓ refuses unsupported expected_rows 1.5 1ms
+     ✓ refuses unsupported expected_rows 1622 1ms
+     ✓ refuses unsupported expected_rows NaN 1ms
+     ✓ refuses unsupported expected_rows 9007199254740992 1ms
+     ✓ refuses unsupported expected_rows 1623 1ms
+     ✓ refuses unsupported expected_rows 1639 1ms
+     ✓ refuses unsupported expected_rows 1640 1ms
+     ✓ refuses unsupported expected_rows 1641 1ms
+     ✓ refuses missing or changed core_manifest_sha256 2ms
+     ✓ refuses missing or changed core_artefact_set_sha256 2ms
+     ✓ refuses missing or changed witness_manifest_sha256 2ms
+     ✓ refuses missing or changed core_snapshot_label 2ms
+     ✓ refuses missing or changed witness_snapshot_label 4ms
+     ✓ refuses missing or changed profile 2ms
+     ✓ refuses missing or changed evidence_ref 2ms
+     ✓ refuses inconsistent core-hash 1ms
+     ✓ refuses inconsistent set-hash 1ms
+     ✓ refuses inconsistent witness-hash 1ms
+     ✓ refuses inconsistent range 1ms
+     ✓ refuses inconsistent measured 1ms
+     ✓ refuses inconsistent witness-range 1ms
+     ✓ refuses inconsistent gap 1ms
+     ✓ refuses inconsistent reference 1ms
+     ✓ refuses zero/two accepted entries and acknowledged partial source 3ms
+     ✓ keeps football SQL independent of Brownlow and checks missing/unfinished years plus the decided latest GF 1ms
+     ✓ requires paired provenance options and never accepts skip/override flags 1ms
+         ✓ sets PATH to the bound cluster-client directory only, whatever the parent carried 2ms
+         ✓ supplies PATH even when the parent had none 0ms
+         ✓ is the only environment construction in the rehearsal spawn wrapper 2ms
+         ✓ the guard qualifies exactly the supported Node major 1ms
+         ✓ refuses every unqualified or unparseable Node version, and accepts 22.x 4ms
+         ✓ AFLDB-ISSUE-414: the external launcher qualifies exactly the guard's major and refuses every other version 4ms
+         ✓ AFLDB-ISSUE-414: the real launcher names an unqualified runtime before it reads the launch specification 84ms
+         ✓ AFLDB-ISSUE-414: only the ISSUE-316 rehearsal launch installs the guard; no other workflow depends on it 253ms
+         ↓ [requires a non-22 Node: the qualified major has nothing to refuse] the real interpreter refuses to install the guard before the entry runs
+         ✓ refuses an unbound .node addon on the runner-style CommonJS TypeScript path before it is loaded  470ms
+         ✓ AFLDB-ISSUE-414: the runner-style CommonJS TypeScript path refuses an unbound addon named without its extension  448ms
+         ✓ AFLDB-ISSUE-414: the runner-style CommonJS TypeScript path refuses a bound addon whose bytes changed after binding  451ms
+         ✓ AFLDB-ISSUE-414: the runner-style CommonJS TypeScript path refuses an unbound addon required by a bound relative module  458ms
+         ✓ AFLDB-ISSUE-414: the runner-style CommonJS TypeScript path refuses changed bytes of a bound bare dependency  458ms
+         ✓ AFLDB-ISSUE-414: refuses an unbound addon required by CommonJS that mjs loads (an ESM module importing a bound .cjs)  422ms
+         ✓ AFLDB-ISSUE-414: refuses an unbound addon required by CommonJS that ts loads (an ESM TypeScript module importing a bound .cts)  475ms
+         ✓ AFLDB-ISSUE-414: refuses an unbound file handed directly to process.dlopen  411ms
+         ✓ AFLDB-ISSUE-414: refuses an unbound file handed directly to Module._extensions['.node']  416ms
+         ✓ AFLDB-ISSUE-414: process.dlopen cannot be replaced to step around the native check  419ms
+         ✓ AFLDB-ISSUE-414: refuses a worker thread (its loader is beyond the guard) reached through mjs / a named ESM import  419ms
+         ✓ AFLDB-ISSUE-414: refuses a worker thread (its loader is beyond the guard) reached through mjs / an ESM namespace import  418ms
+         ✓ AFLDB-ISSUE-414: refuses a worker thread (its loader is beyond the guard) reached through cjs / require  423ms
+         ✓ AFLDB-ISSUE-414: refuses a worker thread (its loader is beyond the guard) reached through cjs / process.getBuiltinModule  420ms
+         ✓ AFLDB-ISSUE-414: refuses node:sqlite (native extensions without process.dlopen) through cjs / require('node:sqlite')  413ms
+         ✓ AFLDB-ISSUE-414: refuses node:sqlite (native extensions without process.dlopen) through cjs / process.getBuiltinModule('node:sqlite')  417ms
+         ✓ AFLDB-ISSUE-414: refuses node:sqlite (native extensions without process.dlopen) through mjs / import('node:sqlite')  417ms
+         ✓ AFLDB-ISSUE-414: refuses node:ffi (native code without process.dlopen; unflagged on Node 26) through cjs / require('node:ffi')  425ms
+         ✓ AFLDB-ISSUE-414: refuses node:ffi (native code without process.dlopen; unflagged on Node 26) through mjs / import('node:ffi')  437ms
+         ✓ AFLDB-ISSUE-414: refuses node:ffi (native code without process.dlopen; unflagged on Node 26) through cjs / process.getBuiltinModule('node:ffi')  418ms
+         ✓ AFLDB-ISSUE-414: still lets a bound .node addon on the runner-style CommonJS TypeScript path reach the native loader  458ms
+         ✓ AFLDB-ISSUE-414: still lets a bound .node addon from CommonJS reach the native loader  419ms
+         ✓ AFLDB-ISSUE-414: still lets a bound file handed directly to process.dlopen reach the native loader  422ms
+         ✓ AFLDB-ISSUE-414: still loads bound CommonJS from ESM, bound relative TypeScript and ordinary builtins  919ms
+         ✓ AFLDB-ISSUE-414: the guard refuses the builtin modules found to load native code without process.dlopen 1ms
+         × AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses require.resolve of a resolvable ambient module 486ms
+         × AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses a direct Module._resolveFilename of an unbound addon 419ms
+         × AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses a direct Module._resolveFilename of the ambient module 435ms
+         × AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses require.resolve of a bound dependency whose bytes changed 434ms
+         × AFLDB-ISSUE-414: require.resolve finds a bound dependency through the bound search root only, and a refusal carries a stable code 423ms
+         ✓ AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through crypto.setEngine through require  415ms
+         ✓ AFLDB-ISSUE-414: refuses an OpenSSL engine (mjs entry) through crypto.setEngine through a named ESM import  431ms
+         ✓ AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through crypto.setEngine through process.getBuiltinModule  430ms
+         ✓ AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through tls.createSecureContext privateKeyEngine  429ms
+         ✓ AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through tls.connect clientCertEngine  428ms
+         ✓ AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through https.request clientCertEngine  459ms
+         ✓ AFLDB-ISSUE-414: ordinary TLS contexts and crypto still work under the engine locks  427ms
+         ✓ AFLDB-ISSUE-414: refuses node:sqlite when the runner-style CommonJS TypeScript path requires node:sqlite  467ms
+         ✓ AFLDB-ISSUE-414: refuses node:sqlite when a bound .cjs that ESM imports requires node:sqlite  428ms
+         ✓ AFLDB-ISSUE-414: refuses node:ffi on the runner-style CommonJS TypeScript path, or finds no such builtin  464ms
+         ✓ AFLDB-ISSUE-414: process.dlopen refuses a non-canonical path to a bound addon  416ms
+         ✓ loads a real bound dependency through mjs and the actual tsx preload  432ms
+         ✓ loads a real bound dependency through cjs and the actual tsx preload  421ms
+         ✓ loads a real bound dependency through ts and the actual tsx preload  460ms
+         ✓ loads the runner-style CommonJS TypeScript path with real type transformation  462ms
+         ✓ refuses ancestor imports on the runner-style CommonJS TypeScript path  465ms
+         ✓ refuses resolvable ancestor dependency before sentinel execution via mjs  476ms
+         ✓ refuses resolvable ancestor dependency before sentinel execution via cjs  473ms
+         ✓ refuses resolvable ancestor dependency before sentinel execution via ts  499ms
+         ✓ rejects changed bound dependency bytes at module load via mjs  438ms
+         ✓ rejects changed bound dependency bytes at module load via cjs  434ms
+         ✓ rejects changed bound dependency bytes at module load via ts  462ms
+         ✓ guards the TS loader graph itself before unbound loader bytes execute 236ms
+         ✓ uses the real TS loader for an inventoried workspace alias and transitive import  509ms
+         ✓ refuses an unbound workspace alias target before its code executes  452ms
+         ✓ loads inventoried Python source and a separately bound dependency in isolated mode 116ms
+         ✓ refuses Python ambient bytes before sentinel code executes 116ms
+         ✓ refuses Python changed bytes before sentinel code executes 116ms
+         ✓ refuses a real ambient Python import even after sys.path injection 143ms
+         ✓ refuses a present startup zip before any module in it can run, where a bare interpreter would run it 92ms
+         ✓ refuses a dangling symlink named like the startup zip (exists() is false, lexists() is true) 24ms
+         ✓ leaves a startup path whose zip is absent, as Python lists it on Debian, working 129ms
+         ✓ checks every startup zip with the built-in file-system module before the guard imports os or anything path-based 5ms
+         ✓ loads a real hard-linked module only when the policy declares that exact link count  2972ms
+       ✓ resolves the isolated candidate to 1640 with all 2026 included and preserves full stage order  376ms
+       ✓ plans the candidate coaches stage with the mandatory raw replay (AFLDB-ISSUE-319) 54ms
+       ✓ refuses the coherent candidate on an ordinary target even with provenance, before verification 55ms
+       ✓ refuses drift before precheck without its next-stage effect 64ms
+       ✓ refuses drift before afl-api-ownership-census without its next-stage effect 82ms
+       ✓ refuses drift before afl-api-adjudications-capture without its next-stage effect 86ms
+       ✓ refuses drift before recreate without its next-stage effect 102ms
+       ✓ refuses drift before ladder-witness without its next-stage effect 284ms
+       ✓ refuses drift before fingerprints without its next-stage effect 294ms
+       ✓ checks before each genuine preflight child, and catches drift made during a child 76ms
+       ✓ cannot skip provenance, plan stages, scope SQL or the independent live target guard 270ms
+       ✓ package success cannot substitute for a refusing validator adapter 85ms
+       ✓ package success cannot substitute for a refusing census adapter 73ms
+       ✓ package success cannot substitute for a refusing live-marker adapter 58ms
+       ✓ refuses ordinary targets, unbound direct resolver calls, crossed pairs and mutable target facts 52ms
+       ✓ refuses candidate scope/pair contradiction reference-pending 51ms
+       ✓ refuses candidate scope/pair contradiction contract-exclusion 48ms
+       ✓ refuses candidate scope/pair contradiction core-last 51ms
+       ✓ refuses candidate scope/pair contradiction witness-last 69ms
+       ✓ refuses candidate scope/pair contradiction reference-bound 56ms
+       ✓ refuses candidate scope/pair contradiction cross-witness 52ms
+       ✓ refuses candidate scope/pair contradiction wrong-rows 56ms
+       ✓ cannot change fixed runner options through a direct preflight call 53ms
+       ✓ refuses terminal drift after final validation without claiming the reset was prevented 297ms
+         ✓ a real capture swaps the comment for the marker and the capture-bound check passes before the reset 299ms
+         ✓ refuses before the reset when the marker or the capture is wrong file digest in the marker 95ms
+         ✓ refuses before the reset when the marker or the capture is wrong payload digest in the marker 95ms
+         ✓ refuses before the reset when the marker or the capture is stale capture time in the marker 97ms
+         ✓ refuses before the reset when the marker or the capture is a well-formed marker of arbitrary digests 93ms
+         ✓ refuses before the reset when the marker or the capture is arbitrary JSON 93ms
+         ✓ refuses before the reset when the marker or the capture is a foreign comment 108ms
+         ✓ refuses before the reset when the marker or the capture is a pre-v3 marker 95ms
+         ✓ refuses before the reset when the marker or the capture is the resting comment (the capture marker never set) 93ms
+         ✓ refuses before the reset when the marker or the capture is no comment at all 93ms
+         ✓ refuses before the reset when the marker or the capture is capture file bytes altered after the stage 95ms
+         ✓ refuses before the reset when the marker or the capture is capture payload altered 96ms
+         ✓ refuses before the reset when the marker or the capture is capture file replaced by an unrelated valid capture 118ms
+         ✓ refuses before the reset when the marker or the capture is capture file taken from another database 94ms
+         ✓ refuses before the reset when the marker or the capture is capture file removed 95ms
+         ✓ a wrong cluster or connected database still refuses even with the genuine marker 189ms
+         ✓ only a binding the capture stage issued is accepted: not a boolean, a copied literal or another database 51ms
+         ✓ refuses to bind a capture that pre-existed, is not the one reported, or is not valid 54ms
+         ✓ fails the capture stage and never resets when it writes no capture file 87ms
+         ✓ fails the capture stage and never resets when it reports digests that are not the file's 88ms
+         ✓ fails the capture stage and never resets when it finds another run's capture already in place 88ms
+         ✓ the ordinary and final checks still reject a pending marker, and the capture recheck still needs the resting one  394ms
+       ✓ verifies and deeply freezes fixed synthetic bindings and launches only the reviewed route 18ms
+       ✓ refuses initial substitution of tools/db/rebuild-test.ts before any spawn 5ms
+       ✓ refuses initial substitution of tools/rebuild/fitzroy/fitzroy-contract.json before any spawn 4ms
+       ✓ refuses initial substitution of data/reference/seasons.json before any spawn 4ms
+       ✓ refuses initial substitution of data/synthetic-input.csv before any spawn 4ms
+       ✓ refuses initial substitution of ../REHEARSAL_BINDINGS.json before any spawn 4ms
+       ✓ refuses later change/add/remove of source/tools/db/rebuild-test.ts against the original pins 21ms
+       ✓ refuses later change/add/remove of source/data/reference/seasons.json against the original pins 20ms
+       ✓ refuses later change/add/remove of source/data/synthetic-input.csv against the original pins 22ms
+       ✓ refuses later change/add/remove of REHEARSAL_BINDINGS.json against the original pins 20ms
+       ✓ refuses drift of spec and refuses terminal success 7ms
+       ✓ refuses drift of runtime-record and refuses terminal success 9ms
+       ✓ refuses drift of actual-dependency and refuses terminal success 9ms
+       ✓ refuses drift of actual-node and refuses terminal success 9ms
+       ✓ refuses drift of launcher and refuses terminal success 10ms
+       ✓ rejects unsafe inventory name ../escape 1ms
+       ✓ rejects unsafe inventory name /absolute 0ms
+       ✓ rejects unsafe inventory name C:/drive 0ms
+       ✓ rejects unsafe inventory name //unc/share 0ms
+       ✓ rejects unsafe inventory name a\b 0ms
+       ✓ rejects unsafe inventory name a//b 0ms
+       ✓ rejects unsafe inventory name ./a 0ms
+       ✓ rejects unsafe inventory name a/../b 0ms
+       ✓ rejects unsafe inventory name ab 0ms
+       ✓ rejects linked/special path components (symlink) 7ms
+       ✓ rejects linked/special path components (hardlink) 8ms
+       ✓ rejects linked/special path components (special) 10ms
+       ✓ rejects linked/special path components (redirect) 7ms
+       ✓ rejects wrong/missing pins, duplicate keys, encoding, duplicate/case collisions and missing required closure 6ms
+       ✓ does not let mutable caller pins reset trust during launcher execution 7ms
+       ✓ hashes raw fixture bytes: a newline-only LF to CRLF change refuses 4ms
+       ✓ preserves an original failed child result when terminal provenance also refuses 12ms
+       ✓ refuses unbound/unsafe loader before spawn 5ms
+       ✓ refuses unbound/unsafe source before spawn 2ms
+       ✓ refuses unbound/unsafe purpose before spawn 2ms
+       ✓ refuses unbound/unsafe basis before spawn 2ms
+       ✓ refuses unbound/unsafe env before spawn 3ms
+       ✓ refuses unbound/unsafe manifest-member before spawn 4ms
+       ✓ refuses unbound/unsafe output-alias before spawn 5ms
+       ✓ refuses unbound/unsafe ancestor-link before spawn 2ms
+       ✓ rejects input/write overlap for capture_root, even with newly reviewed synthetic spec 5ms
+       ✓ rejects input/write overlap for output_root, even with newly reviewed synthetic spec 5ms
+       ✓ rejects input/write overlap for temp_root, even with newly reviewed synthetic spec 5ms
+       ✓ rejects input/write overlap for cluster_root, even with newly reviewed synthetic spec 6ms
+       ✓ binds actual target, pair, module, cwd and source without exposing credentials 28ms
+         ✓ verifies a version 2 record, binds the three executables by file and keeps version 1 exactly as it was 15ms
+           ✓ refuses version 1 carrying any version 2 field, version 2 missing one, and an unknown version 49ms
+           ✓ accepts a relative same-directory link and an absolute outside-root link without ever following either 37ms
+           ✓ refuses an unledgered link before any package import or child spawn 6ms
+           ✓ refuses a recorded link that is absent before any package import or child spawn 6ms
+           ✓ refuses a link retargeted to an absolute path before any package import or child spawn 6ms
+           ✓ refuses a link retargeted to a relative path before any package import or child spawn 6ms
+           ✓ refuses a link replaced by a regular file before any package import or child spawn 6ms
+           ✓ refuses a listed file replaced by a link before any package import or child spawn 5ms
+           ✓ refuses an unledgered directory link before any package import or child spawn 5ms
+           ✓ refuses a malformed ledger: duplicate entries 5ms
+           ✓ refuses a malformed ledger: unsorted entries 5ms
+           ✓ refuses a malformed ledger: a parent-directory path 5ms
+           ✓ refuses a malformed ledger: an absolute path 5ms
+           ✓ refuses a malformed ledger: a backslash path 5ms
+           ✓ refuses a malformed ledger: an empty path 5ms
+           ✓ refuses a malformed ledger: an empty link text 5ms
+           ✓ refuses a malformed ledger: a control character in link text 5ms
+           ✓ refuses a malformed ledger: non-ASCII link text 5ms
+           ✓ refuses a malformed ledger: over-long link text 7ms
+           ✓ refuses a malformed ledger: a case-fold collision 5ms
+           ✓ refuses a malformed ledger: an unknown entry field 5ms
+           ✓ refuses the same relative link in the package tree, whatever the ledger says 4ms
+           ✓ refuses a link retargeted between the first verification and terminal readback 13ms
+           ✓ refuses an import path that equals or lies beneath a ledgered link 11ms
+           ✓ accepts a zip that is provably absent and that python_stdlib lists 7ms
+           ✓ refuses a startup zip that is a regular file 5ms
+           ✓ refuses a startup zip that is a directory 5ms
+           ✓ refuses a startup zip that is a valid symlink 5ms
+           ✓ refuses a startup zip that is a dangling symlink (existsSync is false, lstat succeeds) 5ms
+           ✓ proves a dangling link is invisible to existsSync and is therefore decided by lstat alone 6ms
+           ✓ refuses anything but ENOENT as proof of absence 6ms
+           ✓ refuses a landmark missing from python_stdlib 5ms
+           ✓ refuses a zip in python_stdlib that is not declared absent 5ms
+           ✓ refuses a landmark that is not a zip 8ms
+           ✓ refuses a relative landmark 5ms
+           ✓ refuses a duplicate landmark 5ms
+           ✓ refuses a symlinked ancestor of the landmark 2ms
+             ✓ derives exactly the reviewed set for an interpreter at /usr/bin/python3.12 0ms
+             ✓ refuses a non-canonical or relative interpreter path 1ms
+             ✓ proves each one absent by lstat, and every one is declared 9ms
+             ✓ refuses pyvenv.cfg beside the interpreter as a regular file, and as a dangling link 11ms
+             ✓ refuses pyvenv.cfg in the interpreter's parent as a regular file, and as a dangling link 10ms
+             ✓ refuses pybuilddir.txt beside the interpreter as a regular file, and as a dangling link 11ms
+             ✓ refuses a ._pth named for the interpreter as a regular file, and as a dangling link 10ms
+             ✓ refuses a ._pth named for the interpreter stem as a regular file, and as a dangling link 10ms
+             ✓ refuses the build landmark in the interpreter directory as a regular file, and as a dangling link 11ms
+             ✓ refuses the build landmark in an ancestor as a regular file, and as a dangling link 13ms
+             ✓ refuses when any one derived landmark is not declared 66ms
+             ✓ refuses a declared landmark outside the reviewed set, even one that is genuinely absent 10ms
+             ✓ refuses when the deepest existing ancestor of an absent landmark is a link, or its state is unprovable 11ms
+             ✓ refuses a landmark that appears after the first verification, at terminal readback 14ms
+           ✓ refuses a zip that appears after the first verification, at terminal readback 11ms
+           ✓ never reads, lists or lstats the executables' parent directory or its siblings 8ms
+           ✓ refuses when python is a symlink (venv-style) 6ms
+           ✓ refuses when the listener is a symlink 6ms
+           ✓ refuses when node is a symlink 6ms
+           ✓ refuses when python is hard-linked 6ms
+           ✓ refuses when the listener is a special file 6ms
+           ✓ refuses when python has the setuid bit 6ms
+           ✓ refuses when the listener has the setgid bit 6ms
+           ✓ refuses when python bytes changed 6ms
+           ✓ refuses when the listener bytes changed 6ms
+           ✓ refuses when the parent directory is a link 5ms
+           ✓ refuses an executable that a tree root also owns, or whose parent is the child PATH directory 15ms
+           ✓ refuses node absent from the bound list 6ms
+           ✓ refuses an extra bound executable 6ms
+           ✓ refuses python and the listener naming one file 6ms
+           ✓ refuses an unknown executable field 6ms
+           ✓ refuses a malformed digest 6ms
+           ✓ keeps the venv interpreter, PATH-resolved names and package-tree copies out of the accepted set 11ms
+           ✓ accepts one declared group with complete membership, equal content, one inode and exact link counts 8ms
+           ✓ carries the counts into the pinned policy file the launcher writes 14ms
+           ✓ refuses a declared group with an unlisted third link (nlink above the group size) 5ms
+           ✓ refuses a declared group with nlink below the group size 5ms
+           ✓ refuses a declared group with differing content 6ms
+           ✓ refuses a declared group with different inodes 6ms
+           ✓ refuses a lone nlink-2 file that no group declares 5ms
+           ✓ refuses a malformed group with a member that is not a listed file of this root 8ms
+           ✓ refuses a malformed group with a member taken from another root 5ms
+           ✓ refuses a malformed group with one path repeated 5ms
+           ✓ refuses a malformed group with a single member 5ms
+           ✓ refuses a malformed group with nlink not equal to the member count 5ms
+           ✓ refuses a malformed group with an unknown field 5ms
+           ✓ refuses a path claimed by two groups and groups that are not in sorted order 8ms
+           ✓ refuses two groups on one inode 6ms
+           ✓ refuses the same pair in the package tree, which keeps the exact nlink === 1 rule 3ms
+           ✓ refuses a version 1 record, which has no group syntax, whose file has nlink 2 5ms
+           ✓ launches with PATH reduced to the cluster client directory and the bound listener supplied absolutely 13ms
+           ✓ leaves an ordinary process alone: no guard, no rehearsal environment, no verification 2ms
+           ✓ returns the bound absolute listener only after full verification reproduces the installed policy 12ms
+           ✓ also verifies a version 1 record, where the listener is a hashed tree member 9ms
+           ✓ treats an environment variable alone, or a launcher-set value without the installed preload, as no authority 29ms
+           ✓ refuses a bare name even with valid provenance 12ms
+           ✓ refuses another absolute file even with valid provenance 11ms
+           ✓ refuses a substituted listener executable: replaced bytes 11ms
+           ✓ refuses a substituted listener executable: a symlink in its place 11ms
+           ✓ refuses a substituted listener executable: a hard link 11ms
+           ✓ refuses a substituted listener executable: a setuid bit 11ms
+           ✓ verifies a version 3 record and derives the pinned auditor policy; version 2 carries none of it 18ms
+           ✓ launches every guarded child with the bound auditor, the derived policy file and its pin 27ms
+           ✓ refuses a version 2 record carrying a native closure 5ms
+           ✓ refuses a version 3 record without one 5ms
+           ✓ refuses an unknown closure field 7ms
+           ✓ refuses an unknown closure version 7ms
+           ✓ refuses an empty object list 7ms
+           ✓ refuses unsorted objects 7ms
+           ✓ refuses a repeated object 7ms
+           ✓ refuses a relative object path 7ms
+           ✓ refuses a malformed digest 7ms
+           ✓ refuses an unknown object field 9ms
+           ✓ refuses an executable missing from the closure 7ms
+           ✓ refuses the auditor missing from the closure 7ms
+           ✓ refuses the loader missing from the closure 7ms
+           ✓ refuses an auditor digest that is not the bound object 7ms
+           ✓ refuses an object digest that is not its bytes 7ms
+           ✓ refuses an ELF member of a bound root that the closure leaves out, or binds with other bytes 21ms
+           ✓ refuses before any spawn on substituted library bytes 7ms
+           ✓ refuses before any spawn on changed auditor bytes 7ms
+           ✓ refuses before any spawn on a symlinked object 7ms
+           ✓ refuses before any spawn on a hard-linked object 7ms
+           ✓ refuses before any spawn on a redirected object directory 7ms
+           ✓ refuses before any spawn on a setuid object 10ms
+           ✓ refuses a writable root over a bound object and drift of an object during the run 20ms
+           ✓ the verifying launcher refuses LD_PRELOAD in its own environment before any spawn 14ms
+           ✓ the verifying launcher refuses LD_LIBRARY_PATH in its own environment before any spawn 14ms
+           ✓ the verifying launcher refuses LD_AUDIT in its own environment before any spawn 14ms
+           ✓ the verifying launcher refuses LD_BIND_NOT in its own environment before any spawn 14ms
+             ✓ passes when every file-backed executable mapping is a bound object from its inode (anonymous, vDSO and data mappings are not files) 1ms
+             ✓ refuses an unbound library 1ms
+             ✓ refuses a bound path mapped from another inode 0ms
+             ✓ refuses a deleted (replaced) bound object 0ms
+             ✓ passes only when named, pinned, mapped from the bound inode and holding the bound bytes 1ms
+             ✓ refuses when LD_AUDIT absent 1ms
+             ✓ refuses when another auditor named 0ms
+             ✓ refuses when the policy pin differs 0ms
+             ✓ refuses when the auditor is not mapped 0ms
+             ✓ refuses when the mapping is another inode 0ms
+             ✓ refuses when the auditor bytes changed 0ms
+     ✓ refuses a database outside the explicit allowlist 1ms
+     ✓ refuses afldb_dev by name 0ms
+     ✓ refuses anything that looks like production 0ms
+     ✓ refuses a preserved pre-rebuild database 1ms
+     ✓ refuses when the import DSN names a different database 0ms
+     ✓ fails closed when no restricted test import credential exists 0ms
+     ✓ allows an owner substitution only under an explicit flag, and marks it 0ms
+     ✓ never inherits the development import DSN 0ms
+     ✓ requires the operator to name the database before destroying it 1ms
+     ✓ W1: the path reading alone accepts a dbname override that libpq would honour 1ms
+     ✓ refuses a dbname query parameter, naming the variable and never the DSN 1ms
+     ✓ refuses a dbname (percent-encoded keyword, which libpq decodes) query parameter, naming the variable and never the DSN 1ms
+     ✓ refuses a dbname (after another parameter) query parameter, naming the variable and never the DSN 1ms
+     ✓ refuses a dbname (upper case) query parameter, naming the variable and never the DSN 1ms
+     ✓ refuses a host query parameter, naming the variable and never the DSN 1ms
+     ✓ refuses a hostaddr query parameter, naming the variable and never the DSN 1ms
+     ✓ refuses a port query parameter, naming the variable and never the DSN 1ms
+     ✓ refuses a service query parameter, naming the variable and never the DSN 1ms
+     ✓ refuses a user query parameter, naming the variable and never the DSN 1ms
+     ✓ refuses a options query parameter, naming the variable and never the DSN 1ms
+     ✓ refuses the same parameters on the restricted import DSN, which the importers read through libpq 1ms
+     ✓ refuses a DSN whose libpq reading of the path could differ from databaseOf 2ms
+     ✓ turns an unparseable DSN into a refusal, not a raw TypeError, and never echoes it 1ms
+     ✓ keeps accepting the DSN forms the runner is run with (positive controls) 2ms
+     ✓ refuses a hand-built target before ANY stage runs, whoever built it 39ms
+       ✓ asserts database, current_user and session_user, and names the acknowledged target 1ms
+       ✓ refuses to build for a name outside the allowlist, so nothing is ever inlined unchecked 1ms
+       ✓ leads the reset and BOTH validation streams for each target 79ms
+       ✓ does not change RESET_SQL, which the rollback-only proof embeds verbatim 0ms
+       ✓ cannot drift from the proof: same owner role, and the proof database is a rebuild target 1ms
+     ✓ the reset proof refuses the same DSNs, before any session or psql 1ms
+     ✓ names every variable the PostgreSQL 16 docs list as choosing the server, database or role 1ms
+     ✓ withoutLibpqRouting copies: strips routing (any case), keeps the rest, never touches the parent 1ms
+     ✓ psqlConnection(pinned) drops PGHOSTADDR & co but still moves the DSN password into PGPASSWORD (ISSUE-313) 2ms
+     ✓ pinned psql starts with -X and keeps the shared flags; unpinned argv is unchanged 1ms
+     ✓ explicit URI host + inherited PGHOSTADDR: the psql child never sees PGHOSTADDR; process.env is left alone 3ms
+     ✓ the rebuild's real psql path (createCliDeps) is pinned for the reset AND the validation streams 3ms
+     ✓ rebuild stage children (Python / npm / tsx importers, which read libpq) get no routing variables either 1ms
+     ✓ the proof runs psql through the same pinned options as the rebuild (source pin) 3ms
+       ✓ refuses no host (empty authority) 1ms
+       ✓ refuses no host (userinfo only) 1ms
+       ✓ refuses omitted port 0ms
+       ✓ refuses empty port 0ms
+       ✓ refuses port 0 0ms
+       ✓ refuses port out of range 0ms
+       ✓ refuses percent-encoded host (a Unix-socket path to libpq) 0ms
+       ✓ still accepts a literal host (name, IPv4, IPv6) with an explicit port 1ms
+       ✓ the closed tsx table is derived from the argv builders: 5 steps + capture --recover + the two first-kick-goal argvs 2ms
+       ✓ npx tsx tools/migration/rebuild_afl_api_adjudications.ts capture runs as the approved node binary + the verified checkout cli.mjs 7ms
+       ✓ npx tsx tools/migration/rebuild_afl_api_adjudications.ts registrations-reinstate runs as the approved node binary + the verified checkout cli.mjs 4ms
+       ✓ npx tsx tools/migration/rebuild_afl_api_adjudications.ts registrations-verify runs as the approved node binary + the verified checkout cli.mjs 4ms
+       ✓ npx tsx tools/migration/rebuild_afl_api_adjudications.ts reinstate runs as the approved node binary + the verified checkout cli.mjs 3ms
+       ✓ npx tsx tools/migration/rebuild_afl_api_adjudications.ts bijection runs as the approved node binary + the verified checkout cli.mjs 3ms
+       ✓ npx tsx tools/migration/rebuild_afl_api_adjudications.ts capture --recover runs as the approved node binary + the verified checkout cli.mjs 4ms
+       ✓ npx tsx --conditions=react-server tools/records/import-first-kick-goal.ts --apply --provenance data/records/first-kick-goal.source.json --hold-out-unloaded-seasons runs as the approved node binary + the verified checkout cli.mjs 4ms
+       ✓ npx tsx --conditions=react-server tools/records/import-first-kick-goal.ts --validate-only --provenance data/records/first-kick-goal.source.json runs as the approved node binary + the verified checkout cli.mjs 3ms
+       ✓ npm run db:migrate:test runs as the approved node binary + the verified cli.mjs + its fixed argv 4ms
+       ✓ npm run db:privileges:test runs as the approved node binary + the verified cli.mjs + its fixed argv 3ms
+       ✓ psql and the planner's Python interpreter pass through unchanged (command, argv and the very options object) 2ms
+       ✓ every command the real predecessor plan issues is classified, and only npx/npm become node 79ms
+       ✓ npx tsx with an extra argument 3ms
+       ✓ npx tsx with a missing argument 2ms
+       ✓ npx tsx with the capture step swapped for another word 2ms
+       ✓ npx tsx with a different file 2ms
+       ✓ npx tsx with the argument order reversed 2ms
+       ✓ npx tsx -e 2ms
+       ✓ npx tsx --eval 2ms
+       ✓ npx tsx --import x before a permitted argv 2ms
+       ✓ npx tsx alone 2ms
+       ✓ npx --yes tsx 2ms
+       ✓ npx -p tsx 2ms
+       ✓ npx tsx@latest 2ms
+       ✓ npx ts-node 2ms
+       ✓ npx alone 2ms
+       ✓ npm run db:migrate:test -- 2ms
+       ✓ npm run db:migrate:test extra 2ms
+       ✓ npm run-script db:migrate:test 2ms
+       ✓ npm exec tsx 2ms
+       ✓ npm install 2ms
+       ✓ npm alone 2ms
+       ✓ npm run alone 2ms
+       ✓ npm run db:test:rebuild 2ms
+       ✓ npm run with a case-varied permitted name 2ms
+       ✓ npm run with a padded permitted name 2ms
+       ✓ npm run __proto__ (own-property lookup) 2ms
+       ✓ npm run constructor (own-property lookup) 2ms
+       ✓ npm run toString (own-property lookup) 2ms
+       ✓ npm run hasOwnProperty (own-property lookup) 2ms
+       ✓ node -e 2ms
+       ✓ node with the tsx cli.mjs 2ms
+       ✓ tsx 2ms
+       ✓ bash 2ms
+       ✓ sh 2ms
+       ✓ npx.cmd 2ms
+       ✓ npm.cmd 2ms
+       ✓ /usr/bin/npx 2ms
+       ✓ NPX 2ms
+       ✓ ./node_modules/.bin/tsx 2ms
+       ✓ the planner Python with -c 2ms
+       ✓ the planner Python with no script 2ms
+       ✓ non-string commands and arguments are refused, not coerced 1ms
+       ✓ the closed script table is exactly the two test scripts 0ms
+       ✓ REFUSES the ordinary CLI code_test_db pair (db:migrate:code-test / db:privileges:code-test): intentionally NOT authorised (AFLDB-ISSUE-324) 5ms
+       ✓ a broken entry point refuses the mapped command before it spawns, but never gates psql 4ms
+       ✓ accepts a complete, honest checkout layout and returns its cli.mjs 3ms
+       ✓ refuses when the working directory is not the checkout that contains this module 3ms
+       ✓ refuses node_modules that is a link (junction on Windows) to a directory OUTSIDE the checkout 3ms
+       ✓ refuses node_modules/tsx that is a link to a directory outside the checkout 3ms
+       ✓ refuses node_modules/tsx/dist that is a link to a directory outside tsx 3ms
+       ✓ refuses a link anywhere under dist, even one whose target stays inside the checkout 3ms
+       ✓ checks the REAL path, not only the logical one: a lying realpath outside the checkout refuses with every lstat clean 3ms
+       ✓ refuses a missing cli.mjs 2ms
+       ✓ refuses an installed tsx whose version differs from package-lock.json 3ms
+       ✓ refuses a package that is not named tsx 3ms
+       ✓ refuses an installed bin that is not dist/cli.mjs, and a lock bin that is not 4ms
+       ✓ refuses a lock with no node_modules/tsx entry 5ms
+       ✓ refuses an altered or missing fixed npm-script body 5ms
+       ✓ the real checkout (its WHOLE node_modules tree is walked) agrees with a direct lstat of its own node_modules chain (a linked install refuses by design)  383ms
+       ✓ the real ordinary plan for the afldb_test target is admissible, including capture --recover 79ms
+       ✓ a --target code_test_db ordinary plan is refused before any command or SQL runs, naming the stage 39ms
+       ✓ a stage with any unbound command is refused and named, before anything is destroyed 41ms
+       ✓ an entry-point failure is also reported as nothing destroyed 40ms
+       ✓ main() builds the ordinary spawn on the non-provenance branch and checks admissibility before --plan, preflight and the destructive acknowledgement (source pin) 1ms
+       ✓ the ordinary block precedes rehearsalSpawn and never rebuilds an environment or uses a shell 1ms
+       ✓ the closed table: exactly tsx's two esbuild native binaries, absolute policy-bound targets, one fixed digest 1ms
+       ✓ accepts the two exact links (fixed target, fixed real path, regular target, fixed sha256, lock versions) 6ms
+       ✓ accepts regular files at both paths: no exception is claimed (the normal install and Windows keep working) 5ms
+       ✓ accepts an npm .bin link whose real file is inside the checkout node_modules 5ms
+       ✓ refuses a link whose text is a relative form of the right target 5ms
+       ✓ refuses a link whose text is another absolute path 4ms
+       ✓ refuses the two table entries cross-wired (path A -> target B) 4ms
+       ✓ refuses when the fixed target itself resolves elsewhere (a link on the target chain) 5ms
+       ✓ refuses a missing target with its code, and a target that is not a regular file 6ms
+       ✓ refuses a target whose bytes differ from the fixed sha256 5ms
+       ✓ refuses an esbuild package whose installed version differs from package-lock.json 5ms
+       ✓ keys the exception by lexical path: a non-table path linked to a table target with the right hash refuses 5ms
+       ✓ refuses an extra link anywhere else, even one resolving inside the checkout 5ms
+       ✓ refuses a symlinked package directory (tsx's esbuild package linked to a shared install) 5ms
+       ✓ refuses a symlinked tsx file: package.json and dist/cli.mjs get no exception 5ms
+       ✓ refuses a .bin link resolving outside the checkout node_modules, or to a directory 5ms
+         ✓ admits an ordinary in-checkout .bin link (one relative hop) 5ms
+         ✓ admits a multi-hop chain entirely inside node_modules (.bin/a -> b -> ../tsx/dist/cli.mjs) 5ms
+         ✓ admits a nested package .bin link and an absolute hop naming a path under the real node_modules 6ms
+         ✓ refuses a chain that leaves and returns: an absolute first hop outside the checkout (final real path inside) 4ms
+         ✓ refuses a chain that leaves and returns: a .. excursion above node_modules that comes back in (final real path inside) 4ms
+         ✓ refuses a chain that leaves and returns: a second hop that leaves (final real path inside) 4ms
+         ✓ refuses an external final target (absolute link text) 4ms
+         ✓ refuses an external final target (relative link text) 4ms
+         ✓ still admits the two authorised esbuild external targets, alongside an in-checkout .bin chain 5ms
+         ✓ refuses any other external target: a .bin chain into an esbuild exception link gets no exception 5ms
+         ✓ refuses a link loop, a dangling hop with its code, and a chain through a regular file 7ms
+         ✓ refuses when the kernel answer (realpath) disagrees with the emulated chain 4ms
+         ✓ real symbolic links: an inside chain is admitted, a leave-and-return chain refuses (skipped only where file links cannot be created) 7ms
+         ✓ ordinarySpawn refuses ESBUILD_BINARY_PATH for npx, npm, psql and Python without spawning 3ms
+         ✓ ordinarySpawn refuses esbuild_binary_path for npx, npm, psql and Python without spawning 3ms
+         ✓ ordinarySpawn refuses NODE_OPTIONS for npx, npm, psql and Python without spawning 3ms
+         ✓ ordinarySpawn refuses node_options for npx, npm, psql and Python without spawning 3ms
+         ✓ ordinarySpawn refuses NODE_PATH for npx, npm, psql and Python without spawning 3ms
+         ✓ ordinarySpawn refuses node_path for npx, npm, psql and Python without spawning 3ms
+         ✓ ordinarySpawn refuses TSX_TSCONFIG_PATH for npx, npm, psql and Python without spawning 3ms
+         ✓ ordinarySpawn refuses tsx_tsconfig_path for npx, npm, psql and Python without spawning 3ms
+         ✓ assertOrdinaryStagesAdmissible refuses a forbidden key before anything is destroyed 42ms
+     ✓ asserts identity before the first statement that touches the target, the marker comment or the reset 1ms
+     ✓ does only SET LOCAL, DO blocks and the commit-trap temp table before the identity assertion 1ms
+     ✓ sets every session option with SET LOCAL (transaction-scoped), never a bare SET 1ms
+     ✓ performs no sequence operation: nothing that survives a rollback (nextval/setval/lastval/currval/ALTER SEQUENCE) 1ms
+     ✓ uses no construct that escapes the transaction (NOTIFY, advisory/large-object, COPY, dblink, terminate, DDL that cannot roll back) 3ms
+     ✓ every statement after the identity assertion either reads, or is the RESET_SQL constant, or the one transactional COMMENT 1ms
+     ✓ ends in the always-raise sentinel, with a server-side commit trap armed before the identity assertion 0ms
+     ✓ is run with ON_ERROR_STOP and --single-transaction on the shared pinned argv, so the first error ends it before the reset 0ms
+     ✓ allowlists exactly the two targets and still defaults to afldb_test 1ms
+     ✓ resolves an explicit afldb_test identically to the default 0ms
+     ✓ resolves code_test_db through its dedicated DSNs and never the test ones 0ms
+     ✓ requires the acknowledgement to name the selected database exactly 1ms
+     ✓ produces the same stage graph for both targets, differing only in the bound scripts 81ms
+     ✓ P-M point 1 (D11d) — recreate runs ONLY RESET_SQL, in place, for BOTH rebuild targets; RESET_SQL never drops/recreates the database object 195ms
+     ✓ refuses forbidden and unlisted targets by name, before reading any DSN 3ms
+     ✓ refuses a code-test DSN whose database is not code_test_db 2ms
+     ✓ fails closed when the code-test DSNs are missing, without borrowing the test ones 1ms
+     ✓ never infers the target from a DSN 1ms
+     ✓ parses --target and refuses a bare flag rather than defaulting 1ms
+     ✓ refuses through planStages too if a non-allowlisted name ever reached it 2ms
+     ✓ never leaks a DSN, host or credential in any refusal 3ms
+     ✓ resolves the accepted canonical baseline with no label at all 0ms
+     ✓ accepts exactly c2-2026-final-core-v1 from the REAL tracked register (AFLDB-ISSUE-316 D-316-1) 2ms
+     ✓ accepted exactly full-history-20260902 from the predecessor register 2ms
+     ✓ refuses the retired full-history-20260827 by label on the normal path 1ms
+     ✓ refuses the retired full-history-20260902 by label on the normal path 1ms
+     ✓ never selects trial-2024 on the normal path 2ms
+     ✓ refuses a non-accepted label rather than honouring it 0ms
+     ✓ refuses when nothing is accepted, and never falls back to a label 0ms
+     ✓ fails closed on more than one accepted baseline - no latest-label tiebreak 1ms
+     ✓ implements no implicit "latest label" selection anywhere 3ms
+     ✓ refuses an unknown selection policy instead of guessing 0ms
+     ✓ refuses when the accepted baseline has no tracked acquisition manifest 0ms
+     ✓ keeps partial core data available, but only as an explicit opt-in 0ms
+     ✓ refuses partial mode without a label rather than degrading the baseline 0ms
+     ✓ does not treat the acquisition manifest flags as the verdict 0ms
+     ✓ holds the accepted baseline to its bindings AND the artefact-level gates 1ms
+     ✓ still validates an acknowledged partial snapshot, without the full-history gate 0ms
+     ✓ runs the independent validator BEFORE any destructive stage 14ms
+     ✓ stops before destruction when fitzRoy validation fails 2ms
+     ✓ accepts exactly one baseline, and it is full-history-20260902 1ms
+     ✓ keeps full-history-20260827 as retired historical evidence 2ms
+     ✓ binds acceptance to the acquisition manifest bytes 0ms
+     ✓ binds acceptance to the raw artefact hash set 1ms
+     ✓ detects a modified raw artefact 2ms
+     ✓ detects a modified acquisition manifest 3ms
+     ✓ binds acceptance to the contract and adapter versions 1ms
+     ✓ records the validator verdict and the drift gates it must keep matching 1ms
+     ✓ records the accepted source corrections by contract version 1ms
+     ✓ cannot bypass --require-full-history by hand-editing the record 1ms
+     ✓ keeps both acquisition manifests inert and unchanged 1ms
+     ✓ depends on no legacy SQLite source 1ms
+     ✓ accepts exactly one baseline, c2-2026-final-core-v1, beside two retired ones 1ms
+     ✓ retired full-history-20260902 by its status alone and left full-history-20260827 untouched 1ms
+     ✓ binds the acceptance to the tracked manifest bytes and its artefact set 2ms
+     ✓ binds the completed range 1897-2026 to the tracked contract and its pinned versions 1ms
+     ✓ records the validator verdict, the drift gates and the corrections by contract rule id 1ms
+     ✓ never adjudicates its own completeness 1ms
+     ✓ measures identity coverage so the manifest records what the source supplied 0ms
+     ✓ writes the manifest last, after every artefact is hashed 0ms
+     ✓ refuses to overwrite an accepted immutable label 0ms
+     ✓ never touches the legacy database or PostgreSQL 1ms
+     ✓ derives the season boundary from tracked reference data 0ms
+     ✓ keeps the current season and AFLW out of this snapshot 0ms
+     ✓ treats a missing season as failure while no gap is approved 0ms
+     ✓ runs the §10 order exactly 0ms
+     ✓ adds only non-acquiring data stages beyond the four 0ms
+       ✓ binds the register to the accepted baseline and every supplement to the contract pin 2ms
+         ✓ baseline_only uses the same ordered stats inputs in both loaders, stages, preflight and strict final gates 79ms
+         ✓ supplemented_baseline uses the same ordered stats inputs in both loaders, stages, preflight and strict final gates 81ms
+         ✓ preserves legacy supplemented argv, order, manifest proofs and final expectations 8ms
+         ✓ refuses invalid shared bindings through every consumer: {} 9ms
+         ✓ refuses invalid shared bindings through every consumer: {"baseline_snapshot_label":""} 9ms
+         ✓ refuses invalid shared bindings through every consumer: {"baseline_snapshot_label":" "} 9ms
+         ✓ refuses invalid shared bindings through every consumer: {"baseline_snapshot_label":"another-baseline"} 9ms
+         ✓ refuses invalid shared bindings through every consumer: {} 10ms
+         ✓ refuses invalid shared bindings through every consumer: {"supplements":[{"snapshot_label":"contradictory","manifest":"docs/rebuild-manifests/afltables_fitzroy_core/issue129-t7-20260903.json","manifest_sha256":"9dfb2efa74a8cf62cbc6719c91cf0655301d50f43b65505891170cfbfd7c3984"}]} 8ms
+         ✓ refuses invalid shared bindings through every consumer: {} 8ms
+         ✓ refuses invalid shared bindings through every consumer: {"stats_input_mode":null} 9ms
+         ✓ refuses invalid shared bindings through every consumer: {"stats_input_mode":1} 8ms
+         ✓ refuses invalid shared bindings through every consumer: {"stats_input_mode":"unknown"} 9ms
+         ✓ refuses invalid shared bindings through every consumer: {"stats_input_mode":"supplemented_baseline"} 9ms
+         ✓ refuses invalid shared bindings through every consumer: {} 9ms
+         ✓ refuses implicit empty supplements and baseline-only use without a selected label 7ms
+         ✓ requires an explicit integer for players_with_height in either mode 22ms
+         ✓ requires an explicit integer for height_without_evidence in either mode 21ms
+         ✓ requires an explicit integer for height_conflicts_open in either mode 22ms
+         ✓ still proves every configured supplement: null 2ms
+         ✓ still proves every configured supplement: {} 2ms
+         ✓ still proves every configured supplement: {"snapshot_label":"x"} 2ms
+         ✓ still proves every configured supplement: {"snapshot_label":"x","manifest":"missing-manifest.json","manifest_sha256":"9dfb2efa74a8cf62cbc6719c91cf0655301d50f43b65505891170cfbfd7c3984"} 2ms
+         ✓ still proves every configured supplement: {"snapshot_label":"x","manifest":"docs/rebuild-manifests/afltables_fitzroy_core/issue129-t7-20260903.json","manifest_sha256":"0000000000000000000000000000000000000000000000000000000000000000"} 2ms
+         ✓ still proves every configured supplement: {"snapshot_label":"x","manifest":"docs/rebuild-manifests/afltables_fitzroy_core/issue129-t7-20260903.json","manifest_sha256":"invalid"} 2ms
+         ✓ baseline_only stops on baseline/register/stats, configured supplement, API, Wikipedia or coach-page preflight failure before reset 36ms
+         ✓ supplemented_baseline stops on baseline/register/stats, configured supplement, API, Wikipedia or coach-page preflight failure before reset 36ms
+       ✓ loads the AFL API roster the contract accepts, as evidence only 1ms
+       ✓ follows fitzroy (identities and match facts) and precedes everything that reads players 12ms
+       ✓ refuses a contract with no height pin, and a pin whose manifest does not hash to its binding 2ms
+       ✓ preflights both snapshots offline before the destructive stage and refuses on failure 36ms
+       ✓ gates the rebuilt heights on the pinned measurements 20ms
+       ✓ loads the club-list snapshot the AFL Tables contract accepts, and only that one 2ms
+       ✓ follows heights-wikipedia (the identities fitzroy registered are all it joins on) and precedes draftguru 0ms
+       ✓ refuses a contract with no pin, a tampered manifest hash, and a missing measured value 4ms
+       ✓ preflights the snapshot offline before the destructive stage and refuses on failure 22ms
+       ✓ gates the rebuilt dates on the contract pin: population, evidence link, coverage, conflicts, disagreements 20ms
+       ✓ loads the coach-page snapshot the AFL Tables contract accepts, beside the baseline and every pinned supplement 6ms
+       ✓ follows birth-dates (matches, clubs and the afltables identities are all it joins on) and precedes draftguru 0ms
+       ✓ refuses a contract with no pin, a tampered manifest hash, a moved manifest and a missing measured value 7ms
+       ✓ preflights the snapshot offline before the destructive stage and refuses on failure 26ms
+         ✓ exempts only the predecessor; every other or unknown profile requires the replay 1ms
+         ✓ carries the flag in the stage and the derived preflight argv 6ms
+         ✓ reads the exact raw_bundle pin and refuses a malformed one 16ms
+         ✓ requires the pin and the bundle file before any loader runs, and never for the predecessor 8ms
+         ✓ c2-2026-rehearsal-only: preflight replays raw through the loader and refuses, with nothing destroyed, on any failure 43ms
+         ✓ c2-2026-successor: preflight replays raw through the loader and refuses, with nothing destroyed, on any failure 45ms
+       ✓ gates the rebuilt coaching on the contract pin: people, proven links only, assignments, coverage shape 22ms
+       ✓ loads the tracked artefact through the loader's load subcommand, and derives the preflight argv from it 4ms
+       ✓ follows coaches (players and the afltables identities are all it joins on) and precedes draftguru 0ms
+       ✓ reads its gate values from the artefact itself and refuses a missing, headerless or self-contradicting one 3ms
+       ✓ preflights the tracked files and the loader's offline validation before the destructive stage 37ms
+       ✓ gates the rebuilt selections on the artefact: rows, proven links only, one relationship per selection 30ms
+       ✓ loads the tracked artefact through the loader's load subcommand, and derives the preflight argv from it 9ms
+       ✓ follows father-son (the same identities) and precedes draftguru 0ms
+       ✓ reads its gate values from the artefact itself and refuses a missing, headerless or self-contradicting one 11ms
+       ✓ preflights the tracked files and the loader's offline validation before the destructive stage 50ms
+       ✓ gates the rebuilt pairs on the artefact: rows, proven links only, brothers, no self or duplicate pair 38ms
+       ✓ loads the tracked artefact through the loader's load subcommand, and derives the preflight argv from it 3ms
+       ✓ runs a re-resolution reconcile as a validation stage right after the load 1ms
+       ✓ follows siblings (the same identities) and precedes draftguru 0ms
+       ✓ reads its gate values from the artefact itself and refuses a missing or headerless one 2ms
+       ✓ preflights the tracked files and the loader's offline validation before the destructive stage 38ms
+       ✓ gates the rebuilt events on the artefact: total, prem split, qualifying set, no duplicate, provenance present 22ms
+       ✓ is reachable: the graph carries exactly one first-kick-goal data stage 1ms
+       ✓ runs the ONE existing importer, --apply, bound to the tracked pin; the preflight is the same pin, --validate-only 1ms
+       ✓ runs after derived (its resolution inputs) and draftguru (the full player population), before FINAL VALIDATION 0ms
+       ✓ preflights the tracked pair and the pinned --validate-only before the destructive stage 50ms
+       ✓ gates the rebuilt rows on the tracked manifest: count, exact id set, no duplicate, provenance 29ms
+       ✓ AFLDB-ISSUE-381 D-381-2: gates only the ids not later than the accepted last season 39ms
+       ✓ derives expectations from the manifest, never a typed count, and refuses an unusable id set 1ms
+       ✓ runs after AWARDS & HONOURS and before DERIVED 0ms
+       ✓ is a data stage that runs the dedicated loader with no legacy source 1ms
+       ✓ preflights the tracked artefact, manifest and adjudication file offline 22ms
+       ✓ runs after DraftGuru and before DERIVED 0ms
+       ✓ runs every legacy-free manifest group and nothing else 1ms
+       ✓ runs only groups import_awards.py declares legacy-free 1ms
+       ✓ carries no legacy source in its own environment 0ms
+       ✓ runs after club_seasons is derived and before final validation 0ms
+       ✓ cross-checks against the label the tracked contract accepts 1ms
+       ✓ binds the witness to the canonical LF bytes of the tracked manifest 2ms
+       ✓ refuses rather than guessing when no witness is accepted 1ms
+       ✓ proves the witness offline BEFORE anything is destroyed 16ms
+       ✓ runs after the facts it derives from and before final validation 0ms
+       ✓ needs no legacy SQLite database 0ms
+       ✓ runs only the coleman group, never the legacy awards families 1ms
+     ✓ puts every preflight before the destructive stage 0ms
+     ✓ has exactly one fitzRoy phase and one DraftGuru phase 1ms
+     ✓ orders reference -> fitzRoy -> DraftGuru -> derived 0ms
+     ✓ wires the supported DraftGuru importer and never the retired one 2ms
+     ✓ gives every data stage the restricted test import DSN, and nothing else 1ms
+     ✓ applies the whole tracked migration set with no terminal number 1ms
+     ✓ carries no AFLDB_LEGACY_SQLITE anywhere in the plan 0ms
+     ✓ keeps the platform-local project default when nothing is set 0ms
+     ✓ prefers AFLDB_PYTHON when it is set 0ms
+     ✓ treats a blank or whitespace override as unset rather than as a path 0ms
+     ✓ never resolves by searching outside the repository 2ms
+       ✓ runs every planned Python stage under the one override 39ms
+       ✓ uses the override for both preflights and the witness validator 1ms
+     ✓ refuses with the selected path when that interpreter does not exist 6ms
+     ✓ accepts an ABSOLUTE override path, which is what an override always is 2ms
+     ✓ names AFLDB_PYTHON as the source when the override is the missing one 2ms
+     ✓ is a stage that does work, not an inert declaration 40ms
+     ✓ runs, and is reached only after every data stage 39ms
+     ✓ FAILS the rebuild when the database does not match 42ms
+     ✓ invariant: takes predecessor final-check values from its explicit register fixture 20ms
+     ✓ state C: takes its expected values from the tracked register, not from this file 22ms
+     ✓ gates the seasons the accepted baseline claims, and excludes anything later 21ms
+     ✓ binds the DraftGuru gates to the one expected-counts constant 20ms
+     ✓ refuses an unrecognised measured key rather than silently ignoring it 1ms
+       ✓ requires the derived ladder to exist at all 18ms
+       ✓ proves the historical identity rather than forcing it 19ms
+       ✓ awards no rank to an exact points-and-percentage tie 20ms
+       ✓ keeps a merger navigable without transferring history 19ms
+       ✓ excludes the current season by the accepted baseline, not a hard-coded year 19ms
+       ✓ renders every club_seasons gate into the executed stream 20ms
+       ✓ takes the span from the tracked contract, not from this file 56ms
+       ✓ refuses rather than guessing when the contract declares no span 1ms
+       ✓ requires every derived winner to be linked 19ms
+       ✓ catches a surviving legacy row before it becomes a duplicate family 35ms
+       ✓ rejects the surrogate-id key form the design ruled out 18ms
+       ✓ excludes the current season by the accepted baseline, not a hard-coded year 21ms
+       ✓ moves the span with the contract rather than pinning 1980 in code 0ms
+       ✓ renders every Coleman gate into the executed stream 19ms
+       ✓ gates every manifest family at its measured row count 178ms
+       ✓ AFLDB-ISSUE-381 D-381-2: expects the manifest rows not later than the accepted season 2ms
+       ✓ gates ROW counts, never link counts 1ms
+       ✓ refuses an honours row with no provenance 18ms
+       ✓ excludes the current season by the accepted baseline, not a hard-coded year 36ms
+       ✓ renders every awards gate into the executed stream 21ms
+       ✓ reads its expected values from the tracked manifest, never a literal 4ms
+       ✓ gates rows, total votes, winners and season count at the manifest values 108ms
+       ✓ refuses rows with foreign provenance or a non-profile key 37ms
+       ✓ excludes the current season by the accepted baseline, not a hard-coded year 19ms
+       ✓ refuses a missing or malformed manifest rather than gating nothing 1ms
+       ✓ never touches the round-vote table 2ms
+       ✓ renders every Brownlow season gate into the executed stream 21ms
+     ✓ refuses a baseline with no measured block rather than validating nothing 1ms
+     ✓ refuses a measured value that is not an integer 1ms
+     ✓ ends in a refusal, so a mismatch is a non-zero psql exit 0ms
+     ✓ is read-only: the stream can write nothing 20ms
+     ✓ never routes the validation stream through the destructive runner 37ms
+     ✓ relays the validation output on the SUCCESS path, not only on failure 0ms
+     ✓ carries no decorative, uncalled fingerprint export 1ms
+     ✓ accepts the accepted Stage A counts 0ms
+     ✓ refuses a wrong population before anything is destroyed 1ms
+     ✓ validates with no database and no legacy source 0ms
+     ✓ stops before destruction when a tracked input is missing 2ms
+     ✓ stops before destruction when importer validation fails 2ms
+     ✓ propagates --draftguru-label through to the preflight validator 11ms
+     ✓ gives the data stage the same label the preflight proved 47ms
+     ✓ makes preflight/data label equality contractual, for any label 141ms
+     ✓ keeps the default label correct, and identical on both sides, with no override 45ms
+     ✓ destroys nothing when the SELECTED snapshot fails validation 7ms
+     ✓ runs every stage once, in order, on success 1ms
+     ✓ migration failure prevents everything later 2ms
+     ✓ privilege failure prevents every data load 1ms
+     ✓ reference failure prevents fitzRoy 1ms
+     ✓ fitzRoy failure means DraftGuru never runs 1ms
+     ✓ DraftGuru failure means derived never runs 1ms
+     ✓ derived failure prevents the success report 1ms
+     ✓ never swallows a non-zero exit code 1ms
+     ✓ is a real clean slate, not a truncation 0ms
+     ✓ preserves extensions, as restore-test.sh does 0ms
+     ✓ guards EVERY drop loop with extension membership 1ms
+     ✓ excludes the internal pg_ schemas with a pattern that survives both escapings 0ms
+     ✓ drops every relation class the migrations can create 0ms
+     ✓ uses only transactionally reversible statements 1ms
+     ✓ actually sends the SQL to the server 1ms
+       ✓ builds the psql argv in exactly one place 1ms
+       ✓ keeps ON_ERROR_STOP and single-transaction on the one shared argv 1ms
+       ✓ hands the real rebuild and the proof byte-identical psql invocations 41ms
+       ✓ passes the exact SQL bytes through to psql stdin 1ms
+       ✓ tells psql to read that stdin, with `-f -` exactly once 1ms
+       ✓ passes the DSN as an OPTION, never as a positional operand 1ms
+       ✓ keeps the repository's other psql callers off the same hazard 1ms
+       ✓ resolves the privileges DSN in Node, so no shell can mis-target it 1ms
+       ✓ sets the migration target without a POSIX shell assignment 1ms
+       ✓ sends RESET_SQL down the psql path, never through postgres.js 5ms
+       ✓ embeds RESET_SQL verbatim rather than a re-worded copy 0ms
+       ✓ moves the password off the command line: userinfo password 2ms
+       ✓ moves the password off the command line: postgresql:// scheme 1ms
+       ✓ moves the password off the command line: other parameters kept verbatim, in order 2ms
+       ✓ moves the password off the command line: percent-encoded password 1ms
+       ✓ moves the password off the command line: literal "?" in the userinfo password, as libpq reads it 1ms
+       ✓ moves the password off the command line: percent-encoded user is left alone 1ms
+       ✓ moves the password off the command line: empty user 1ms
+       ✓ moves the password off the command line: an empty userinfo password: nothing to hide, string untouched 0ms
+       ✓ moves the password off the command line: an empty password query parameter: nothing to hide, string untouched 0ms
+       ✓ moves the password off the command line: a bare password keyword with no value: nothing to hide, string untouched 0ms
+       ✓ moves the password off the command line: password query parameter 1ms
+       ✓ moves the password off the command line: password query parameter amid others 1ms
+       ✓ moves the password off the command line: percent-encoded password keyword and value 1ms
+       ✓ moves the password off the command line: no password at all 0ms
+       ✓ moves the password off the command line: no userinfo 0ms
+       ✓ moves the password off the command line: a bare database name 0ms
+       ✓ moves the password off the command line: a key=value string without a password 0ms
+       ✓ never mutates the parent environment, and overrides an ambient PGPASSWORD for the child only 1ms
+       ✓ does not leave a differently-cased PGPASSWORD beside ours on Windows 0ms
+       ✓ refuses, before spawning anything: a password in the userinfo AND a query parameter 1ms
+       ✓ refuses, before spawning anything: two password query parameters 1ms
+       ✓ refuses, before spawning anything: an encoded duplicate keyword 1ms
+       ✓ refuses, before spawning anything: a secret beside an empty password query parameter 1ms
+       ✓ refuses, before spawning anything: a secret beside a bare password keyword 1ms
+       ✓ refuses, before spawning anything: a secret query parameter beside an empty userinfo password 1ms
+       ✓ refuses, before spawning anything: a secret query parameter beside an empty one 1ms
+       ✓ refuses, before spawning anything: a password query parameter with an extra "=" 1ms
+       ✓ refuses, before spawning anything: an sslpassword parameter 1ms
+       ✓ refuses, before spawning anything: an invalid percent-escape in the password 1ms
+       ✓ refuses, before spawning anything: non-UTF-8 percent-encoding in the password 1ms
+       ✓ refuses, before spawning anything: %00 in the userinfo password 1ms
+       ✓ refuses, before spawning anything: %00 in a password query parameter 1ms
+       ✓ refuses, before spawning anything: a key=value string with a password keyword 1ms
+       ✓ refuses, before spawning anything: a key=value string with spaces around "=" 1ms
+       ✓ refuses, before spawning anything: a key=value string with an sslpassword keyword 1ms
+       ✓ hands psql the password in the child environment and only there 1ms
+       ✓ carries the password on the probe too, so the whole path is proven with the real invocation 1ms
+       ✓ does not put the password in a launch-failure message either 1ms
+         ✓ passes the password-free DSN with -d and the password in PGPASSWORD, flag order unchanged 1ms
+         ✓ resolves each target from its own variable and returns psql's exit status 1ms
+         ✓ refuses an unmovable password with exit 1 and without launching psql or echoing it 1ms
+         ✓ keeps its existing refusals: unknown target, missing target name, unset variable 1ms
+         ✓ refuses a test or code-test DSN naming another database, before psql is launched 2ms
+         ✓ asserts code_test_db on the code-test session and leaves the dev invocation unchanged 1ms
+         ✓ derives the expected database by target and refuses everything else 1ms
+         ✓ compares the connected database exactly and builds an inlined assertion only for plain names 0ms
+         ✓ keeps the connection identity new URL() sees: postgresql://afldb_owner:<pw>@localhost:5432/afldb_test 1ms
+         ✓ keeps the connection identity new URL() sees: postgres://afldb_owner:<pw>@127.0.0.1:55432/afldb_test?sslmode=require 0ms
+         ✓ keeps the connection identity new URL() sees: postgresql://u:<pw>@db.example/afldb_test?application_name=a%20b&connect_timeout=5 0ms
+         ✓ keeps the connection identity new URL() sees: postgresql://u:<pw>@h:5432/afldb_test 1ms
+         ✓ keeps the connection identity new URL() sees: postgresql://some%40one:<pw>@h:5432/code_test_db 1ms
+         ✓ keeps the connection identity new URL() sees: postgresql://u:<pw>@h/afldb_test 0ms
+         ✓ keeps the connection identity new URL() sees: postgresql://u@h/afldb_test 0ms
+         ✓ accepts every DSN .env.example documents, with nothing but the password removed 4ms
+         ✓ moves a lone ?password= exactly as psql read it, and still refuses what postgres.js would read differently 0ms
+         ✓ executeRebuild: nothing runs, whoever built the target 41ms
+         ✓ resolveTarget refuses it for each rebuild target, naming that target's own variable 1ms
+         ✓ the PRIVILEGES stage reads the very variable resolveTarget checked, with no environment overlay 37ms
+         ✓ db:privileges (direct run): runs its work, refusing rather than skipping  1271ms
+         ✓ the ownership census CLI refuses before reading its evidence or launching psql  446ms
+         ✓ the reset proof CLI refuses before opening a session or launching psql  1175ms
+         ✓ the convergence rehearsal refuses before connecting or seeding anything  1431ms
+         ✓ the first-kick-goal rehearsal reaches psql only through resolveTarget and executeRebuild 1ms
+       ✓ is applied to the rebuild target before the destructive reset, and names the variable 1ms
+       ✓ leaves no tool building psql's -d from a raw DSN 33ms
+       ✓ reports a launch failure as a refusal, naming psql 1ms
+       ✓ refuses when psql runs but cannot reach the database 1ms
+       ✓ DETECTS a psql that exits 0 without executing its stdin 1ms
+       ✓ DETECTS a path where ON_ERROR_STOP is not in force 1ms
+       ✓ DETECTS diagnostics that never reach this process 1ms
+       ✓ accepts only a path that delivered stdin AND surfaced the error 1ms
+       ✓ probes through the reset's own argv, so the whole path is proven 1ms
+       ✓ fails closed BEFORE the reset when psql is unavailable 2ms
+       ✓ runs the probe only after the observation session has closed 1ms
+       ✓ holds NO postgres.js session open while psql runs 1ms
+       ✓ closes the pre-proof observation session before the reset stream 1ms
+       ✓ opens a FRESH session for the post-rollback fingerprint 1ms
+       ✓ closes the observation session even when a gate refuses 1ms
+       ✓ stops before psql is even probed when the server answers as another database 1ms
+       ✓ treats an in-stream identity refusal as a failed, rolled-back run that never reached the census or the abort 1ms
+       ✓ never carries a live connection handle across phases 1ms
+       ✓ does not exempt the harness from the exclusivity gate 1ms
+       ✓ leaves the exclusive-session SQL itself unchanged and fail-closed 0ms
+       ✓ always ends the stream in the rollback sentinel 1ms
+       ✓ never issues COMMIT, and never opens its own transaction 1ms
+       ✓ proves it is inside a transaction block before the first destructive statement 0ms
+       ✓ nothing between the trap and COMMIT can disarm it 1ms
+       ✓ arms a server-side commit trap BEFORE the reset 0ms
+       ✓ emits a delivery marker as the first thing it does 0ms
+       ✓ treats a ZERO psql exit as a FAILURE, and says which kind 2ms
+       ✓ redacts any connection string before relaying psql output 1ms
+       ✓ never discards what psql said 1ms
+       ✓ refuses a truncated stream that never reached the sentinel 1ms
+       ✓ reports a non-zero exit without the sentinel as a genuine failure 1ms
+       ✓ refuses when an assertion marker never appeared 6ms
+       ✓ accepts the deliberate abort as success 1ms
+       ✓ sets a throwaway COMMENT ON DATABASE and checks it back, inside the same transaction 0ms
+       ✓ proves the marker on a clean run with no pre-existing comment 1ms
+       ✓ proves the marker survives with a pre-existing comment restored exactly 1ms
+       ✓ refuses when the rollback does not restore the pre-existing comment 1ms
+       ✓ refuses when a comment appears after reset that was not there before 1ms
+       ✓ refuses when the stream reports marker_set without status=ok 1ms
+       ✓ refuses when the stream reports marker_after without status=ok 1ms
+       ✓ requires both marker_set and marker_after as proof markers 0ms
+       ✓ refuses a database that is not afldb_test 1ms
+       ✓ refuses afldb_dev by name 0ms
+       ✓ refuses anything that looks like production 1ms
+       ✓ refuses a name outside the rebuild allowlist 0ms
+       ✓ refuses the code_test_db rehearsal target 1ms
+       ✓ refuses a server answering a different database from the DSN 0ms
+       ✓ refuses a current_user that is not afldb_owner 0ms
+       ✓ refuses a session_user that is not afldb_owner 1ms
+       ✓ refuses a SUPERUSER current_user 1ms
+       ✓ refuses a SUPERUSER session_user 1ms
+       ✓ refuses a superuser outright rather than warning 0ms
+       ✓ re-asserts identity inside the psql transaction, before the reset 0ms
+       ✓ refuses to run while any other client session is connected 1ms
+       ✓ tolerates an autovacuum worker rather than failing at random 1ms
+       ✓ still refuses a client backend alongside an autovacuum worker 1ms
+       ✓ re-checks exclusivity inside the psql transaction too 0ms
+       ✓ bounds its own locking and idle time before touching anything 0ms
+       ✓ never terminates another session 0ms
+       ✓ refuses on a surviving application schema 1ms
+       ✓ refuses on a surviving table 1ms
+       ✓ refuses on a surviving view 1ms
+       ✓ refuses on a surviving sequence 1ms
+       ✓ refuses on a surviving foreign table 1ms
+       ✓ refuses on a surviving routine 1ms
+       ✓ refuses on a surviving type 1ms
+       ✓ refuses on surviving migration bookkeeping 1ms
+       ✓ refuses on a removed public schema 1ms
+       ✓ asserts the same census in SQL, so the stream aborts on its own 0ms
+       ✓ accepts a clean slate 1ms
+       ✓ is not defeated by a census value that is not an integer 1ms
+       ✓ compares against a snapshot taken inside the same transaction 0ms
+       ✓ survives the reset it checks, because temp objects live in pg_temp 0ms
+       ✓ does not hard-code which extensions must exist 0ms
+       ✓ requires the post-rollback fingerprint to match exactly 1ms
+       ✓ names the drifted section without printing any row 1ms
+       ✓ refuses if the psql transaction saw a different database from the fingerprint 1ms
+       ✓ has no stage graph and spawns nothing of its own 0ms
+       ✓ names no migration, privilege, importer or derived step 1ms
+       ✓ never references AFLDB_LEGACY_SQLITE 0ms
+       ✓ contains no TRUNCATE substitute anywhere on the proof path 0ms
+       ✓ does not require the fitzRoy accepted baseline 0ms
+       ✓ needs no import credential, so AFLDB-ISSUE-083 does not gate it 0ms
+       ✓ takes no options at all 0ms
+       ✓ emits no DSN and no password 1ms
+       ✓ reuses the rebuild's own target contract rather than a weaker copy 0ms
+     ✓ cannot reach any reset path 0ms
+     ✓ issues no DDL or DML of its own 2ms
+     ✓ puts the SERVER into read-only mode before it queries anything 0ms
+     ✓ computes the same digest the proof computes, from one implementation 1ms
+     ✓ reuses the rebuild target contract and refuses anything else 0ms
+     ✓ validates --expect and rejects anything else 1ms
+     ✓ emits no DSN and no password 0ms
+     ✓ is exposed as its own npm entry point 0ms
+       ✓ cannot reach a reset path, psql, a subprocess, or the .env file 1ms
+       ✓ sends only SELECT, SET and the read-only transaction envelope 8ms
+       ✓ uses a READ ONLY REPEATABLE READ transaction that is rolled back, never committed 1ms
+       ✓ turns the session read-only first, begins next, rolls back last, and checks both server settings 8ms
+       ✓ still rolls back when a statement fails, and returns no record 2ms
+       ✓ records identity, Tier 1, every definition section, every table, every sequence 3ms
+       ✓ is deterministic: the same observed state gives the same digests 2ms
+       ✓ digests a table from its qualified name, count and four summed limbs, independently reimplemented 1ms
+       ✓ builds the row digest as a count plus order-independent summed hashes over ONLY the table 1ms
+       ✓ reads a sequence with a plain SELECT, and takes its name from the server's own quoting 0ms
+       ✓ covers the sequence settings Tier 1 lacks: type, cache, cycle, owner column 1ms
+       ✓ covers each definition class the owner asked for, by catalog 1ms
+       ✓ never concatenates a "char" catalog column without an explicit ::text (static check) 2ms
+       ✓ refuses a table the role cannot read 1ms
+       ✓ refuses a table row level security may filter (an incomplete digest) 1ms
+       ✓ refuses when the digested tables disagree with the independent catalog count 1ms
+       ✓ refuses when the sequences read disagree with the catalog count or with Tier 1 1ms
+       ✓ refuses a malformed row-digest or sequence result 2ms
+       ✓ names the failing statement stage for any section, a table or a sequence 4ms
+       ✓ refuses a connection that is not afldb_test as afldb_owner 1ms
+       ✓ records an unpopulated materialized view as such instead of reading it 3ms
+       ✓ matches equal states and words it as unchanged observed state, not proof 3ms
+       ✓ sees a changed row digest, count, sequence position, definition, Tier 1 section, added table 13ms
+       ✓ flags a different server run (postmaster start, database oid, version, port) even with equal state 4ms
+       ✓ refuses an INCOMPLETE record, so two matching errors can never be a pass 1ms
+       ✓ refuses one failure beside one good record, garbage, a wrong schema, and a tampered file 3ms
+       ✓ writes hashes, counts, names and sequence values, with no DSN, password or connection string 1ms
+       ✓ masks any connection string and password in a recorded error, and bounds its length 1ms
+       ✓ carries the failure message of a scripted connection error without the credential 1ms
+       ✓ never overwrites existing evidence 1ms
+       ✓ takes exactly one mode and rejects anything else 2ms
+       ✓ reuses the rebuild target contract, takes the DSN from the environment only, and is its own npm entry point 1ms
+       ✓ computes Tier 1 from the one shared implementation, in the same snapshot 0ms
+     ✓ is exposed as the single npm entry point 0ms
+     ✓ exposes the reset proof as its own entry point, not a rebuild flag 0ms
+     ✓ is the only rebuild orchestrator in the repository 2ms
+     ✓ is named as canonical by active operator documentation 1ms
+     ✓ draftguruImportArgv appends --bridge only when one is supplied 0ms
+     ✓ draftguruValidateArgv carries the bridge through to --validate-only 0ms
+     ✓ planStages threads opts.draftguruBridge into the draftguru data stage 75ms
+     ✓ AFLDB-ISSUE-379 S2: a bridgeless draftguru stage says loudly that picks will be unlinked 79ms
+     ✓ runPreflight proves the bridge file exists before anything is destroyed 2ms
+     ✓ finalValidationChecks adds draft_persons_bridged only when draftguru.bridged is given 36ms
+     ✓ finalValidationSql reads bridged from the SAME deployment dataset the data stage imports 39ms
+     ✓ finalValidationSql refuses a bridge path that does not exist 3ms
+     ✓ finalValidationSql refuses a bridge file with no bridges[] array 2ms
+     ✓ captures after PRECHECK and immediately before the reset 1ms
+     ✓ never runs the reset unless the capture succeeded 2ms
+     ✓ reinstates only after every player-population stage, draftguru included — never straight after fitzroy 1ms
+     ✓ checks the bijection straight after the replay, as its own read-only validation stage 0ms
+     ✓ a failed reinstate/replay stops the bijection and every later stage 2ms
+     ✓ a failed bijection stops every later stage 2ms
+     ✓ binds every adjudication stage to the selected target's own DSNs, for both targets 114ms
+     ✓ refuses a DEV/PROD, mismatched or non-dedicated DSN inside the tool itself 2ms
+     ✓ names the new lifecycle stages in the plan, and --recover only ever reaches the capture 40ms
+     ✓ round-trips a non-empty combined capture through its hashed file, and refuses a tampered or foreign one 5ms
+     ✓ refuses a v2/ledger-only (ISSUE-235-era) capture file outright, never upgrading it (D10) 1ms
+     ✓ refuses a ledger that cannot be reinstated in id order 2ms
+     ✓ AFLDB-ISSUE-238 capture v3: CAPTURE_VERSION is 3 and a valid corrected row is captured, round-tripping its previous_player_identity and previous_state verbatim 2ms
+     ✓ AFLDB-ISSUE-238 capture v3: a v2 capture file is refused BY NAME by the rebuild pipeline, never upgraded 2ms
+     ✓ AFLDB-ISSUE-238 capture v3: a v2 (or v1) database marker is refused BY NAME, and left untouched 2ms
+     ✓ AFLDB-ISSUE-238 capture v3: malformed corrected rows and broken ledger contracts are refused 5ms
+     ✓ AFLDB-ISSUE-238 capture v3: previousPlayerIdentity participates in the payload hash, sameLedger and the read-back 3ms
+     ✓ AFLDB-ISSUE-238 capture v3: the reinstatement keeps previous_player_identity and previous_state VERBATIM and remaps only player_id (from player_identity, P′) 1ms
+     ✓ AFLDB-ISSUE-238 OD-S7-2 (pure): P and P′ must each resolve to exactly one, distinct, live player 1ms
+     ✓ AFLDB-ISSUE-238: the capture file's corrected set and target-human providers (pure), empty with no correction 1ms
+     ✓ AFLDB-ISSUE-238: an importer row for a corrected provider is refused before any statement (capture-file E_rebuild) 1ms
+     ✓ D13/D6: the importer section is structurally checked (duplicate provider/identity, unsupported method, shape) 17ms
+     ✓ reinstates the original ids, supersedes_id and audit fields, remapping ONLY player_id and admin_user_id 2ms
+     ✓ refuses the whole reinstatement on any identity that does not remap to exactly one player 2ms
+     ✓ proves the identity sequence hands out an id above the reinstated maximum 1ms
+     ✓ requires the read-back ledger to equal the plan byte-for-byte 1ms
+     ✓ treats an empty capture as valid — including one from before migration 104 1ms
+     ✓ D11c: never lets a re-run overwrite a capture an earlier failed run did not reinstate — no decision ever splits the sections 2ms
+     ✓ retires the pending capture only by archiving it, never by deleting it 2ms
+     ✓ pins the role contract to auth_users_role_check, and captures each actor role through the hashed file 8ms
+     ✓ refuses an invalid or inconsistent captured role — never converting it — before anything is written 3ms
+     ✓ plans one actor per case-insensitive email: reuse the existing account unchanged, else create with the captured role 2ms
+     ✓ writes an attribution-only actor with the captured role, NULL credentials and disabled_at — and never touches a reused one 2ms
+     ✓ recognises a committed-but-unarchived reinstatement, archives it and captures afresh — idempotently, with no re-insert 5ms
+     ✓ refuses already_reinstated_unverified — pending capture untouched — unless sequence, both replays and bijection all prove it 10ms
+     ✓ never replaces lost state with the rebuilt database's empty one 2ms
+     ✓ reinstate binds the captured jsonb/timestamptz text AS text, so PostgreSQL parses the captured bytes; the read-back stays exact 3ms
+     ✓ the reinstate stage itself refuses a ledger that is already populated, before any write 2ms
+     ✓ P-M point 4 (DB-free): the marker clear runs ONLY inside the Stage 18 transaction, after every other step, and a thrown failure before it never reaches it 3ms
+     ✓ P-M point 4 (DB-free, full Stage 18 execution): runs the REAL transaction body to completion — importer replay, ledger reinstatement, the D15 human replay with actualSupersedes = {}, parity/invariants and the marker clear, all against the SAME transaction handle — then a simulated commit failure restores the pre-transaction marker exactly, proven by a FRESH reader over the rolled-back store 15ms
+     ✓ AFLDB-ISSUE-238 Stage 21 (DB-free, full execution): (b) → (b′ write) → (c) D15 → (b′ verify) → (d) → (e) in ONE transaction; the corrected ledger row is reinstated verbatim and D15 reports it ALREADY_SATISFIED 9ms
+     ✓ AFLDB-ISSUE-238 zero-corrected parity: the real (b′) halves issue NO SQL, so Stage 21 runs the exact statement sequence it would with no (b′) at all, and reports the pre-ISSUE-238 shape 12ms
+     ✓ AFLDB-ISSUE-238: a (b′ write) or (b′ verify) failure aborts Stage 21 before the marker clear; the rollback restores the marker exactly 10ms
+     ✓ AFLDB-ISSUE-238: D15 returns ALREADY_SATISFIED for exactly the corrected set — a (b′) that wrote nothing STOPs (D15 never creates corrected authority), and a mismatched expected set refuses 13ms
+     ✓ AFLDB-ISSUE-238 Stage 22 (DB-free): SAT-1 PASSes for the corrected provider; a wrong or missing resolved row, or an orphan, FAILs; a remaining marker still FAILs; zero-corrected never runs SAT-1 24ms
+       ✓ class 3 (no provider row) with an empty closure and no STOP: PASS 1ms
+       ✓ class 1 (importer row at P) and class 2 (importer row at P′) STOP: the rebuild never updates in place 1ms
+       ✓ class 4 (DISAGREE), class 5 (COLLISION), UNEVALUABLE and a PREDICT STOP each STOP, naming the CPC code 1ms
+       ✓ any MOVE or DELETE STOPs: Pc still implicated (class 3 FAIL), or a non-empty closure reaching the gate 1ms
+       ✓ a plannerVersion other than the running one, or an existing identity row, STOPs 1ms
+     ✓ AFLDB-ISSUE-238 (b′) source contract: identity-only allow-list, no ledger/batch/canonical/finding write, no projection move or recompute, no catch; Stage 21 carries the C1 ordering reason 4ms
+     ✓ AFLDB-ISSUE-237 continuity: identity -> player still maps the continuing path uniquely, and the forward lookup of the folded player returns that continuing path 2ms
+     ✓ AFLDB-ISSUE-237 continuity: Stage 18 replays a folded player's continuing path and passes parity, the combined invariant and the bijection 6ms
+     ✓ AFLDB-ISSUE-237 continuity: a source that did NOT fold (continuing and renumbered on two players, two providers) replayed onto a folded target still refuses through parity 4ms
+     ✓ AFLDB-ISSUE-237 continuity: Stage 18 refuses a SPLIT target (continuing and renumbered on two players) — nothing written, marker kept, never a fallback to the continuing path alone 2ms
+     ✓ AFLDB-ISSUE-237 continuity: Stage 18 refuses a target missing either path, or holding either path on more than one player 7ms
+     ✓ AFLDB-ISSUE-237 continuity: an ordinary single-path identity still issues exactly ONE reverse lookup statement, with the identity itself as its only parameter 2ms
+     ✓ Stage 2 crash window A: a file-write failure leaves nothing for the caller to act on — the marker is never even attempted, so recreate cannot run 2ms
+     ✓ Stage 2 crash window B: a marker-set failure after a successful file write is safe to retry — the retry recognises recreate never ran and re-verifies, it never silently recaptures the untouched live state as a fresh baseline 0ms
+     ✓ Stage 2 crash window C: a valid pending file with no marker is exactly the D11c contract — no implicit recapture, --recover is required once the live database was actually reset, and a live state that neither matches nor is empty is never chosen automatically 1ms
+     ✓ Stage 2 crash window D: a marker with no pending file, or a marker whose pending file differs from it, is a hard refusal — even with --recover, never a recapture (previously untested: every existing decidePendingCapture case in this suite used markerPresent: false) 1ms
+     ✓ Stage 2 crash window D (tampered/foreign file, structural): the marker/pending hash mismatch is checked BEFORE decidePendingCapture is ever called, and refuses unconditionally — no --recover branch reaches it 1ms
+     ✓ parses exactly seed / verify --phase pre|post / teardown 1ms
+     ✓ runs on afldb_test only, and never substitutes the owner for the import role silently 2ms
+     ✓ owns only exact literals, outside every real provider id and the S6 namespace 1ms
+     ✓ writes the human state ONLY through the real link/revoke APIs, and the rebuild never runs the fixture 3ms
+     ✓ teardown and verify run under plain tsx: nothing they load reaches server-only (post-I18 teardown refusal, 2026-09-24) 48ms
+     ✓ refuses to seed unless the baseline player is exactly one clean, safely revocable player 1ms
+     ✓ the baseline is exactly linked / revoked (superseding the first link) / linked, and hash-bound 4ms
+     ✓ verify passes before the rebuild and after it, with the player and actor renumbered 2ms
+     ✓ verify post refuses every departure from the reinstate contract 6ms
+     ✓ finds the archived rebuild capture that holds the I18 ledger, proven by its own hash 3ms
+     ✓ keeps the baseline beside, never inside, the directory the rebuild capture stage owns 0ms
+     ✓ parseAflApiImporterRecoveryExport — round-trips a valid export, refuses a tampered one and a wrong sourceDumpSha256 3ms
+     ✓ D15 exact set: an EMPTY ledger still refuses a non-empty expected supersede set, writing nothing 2ms
+     ✓ target guard — refuses any database other than afldb_test, before any other query 1ms
+     ✓ marker guard — refuses when a rebuild marker is present on afldb_test (read with shobj_description, the rebuild's own strict reader), and on a foreign database comment 2ms
+     ✓ fail closed (OD-1) — an unresolvable captured identity rolls back everything, in validate-only mode 3ms
+     ✓ validate-only plans the exact write set and writes nothing; dry-run writes, proves R5 on the written state, and rolls its savepoint back — nothing is ever applied outside apply mode 10ms
+     ✓ existing non-identical row refusal — a live importer row the export does not reproduce identically refuses, with nothing continuing; the one-provider-per-player collision is the SAME pre-check, not a distinct path 4ms
+     ✓ full apply-mode success — the real control flow end to end (plan, INSERT, the R5 post-write parity re-read, the bijection re-check), asserting the exact final write set with no surrogate carry-through (D3) 5ms
+       ✓ (9) R4 refuses a SPLIT target in every mode, before any INSERT 7ms
+       ✓ R4 refuses a target missing the renumbered path, rather than falling back to the continuing path 2ms
+       ✓ R4 + R5 accept the FOLDED target (the real afldb_test shape): one INSERT onto the folded player, parity exact 4ms
+       ✓ (1) argv — exactly validate-only, dry-run and apply are accepted 2ms
+       ✓ (2) argv — unknown, bare, repeated or valueless flags and a missing required flag are refused 2ms
+       ✓ (3) target — a DSN naming anything but afldb_test is refused before connecting, and the live current_database() is re-proven in the transaction 24ms
+       ✓ (4) credential — the restricted import DSN is the contract; the owner DSN only with an explicit --allow-owner-import-dsn; a missing credential is refused; no DSN is ever echoed 2ms
+       ✓ (5) marker — a pending rebuild marker on afldb_test refuses every mode before any planning, with nothing written 27ms
+         ✓ binds to the exact R3 PASS evidence by default 1ms
+         ✓ accepts a well-formed, exactly-bound export and reports the R1 census and the file SHA256 13ms
+         ✓ refuses a relative path and a missing file 1ms
+         ✓ (6) refuses any file whose SHA256 is not the bound R3 PASS file — including a valid export 8ms
+         ✓ (7) refuses a wrong source dump SHA256 — on the command line and inside the export 12ms
+         ✓ (8) refuses a tampered payload (a row edited after hashing), a payload differing from the R3 PASS payload, and a foreign source database 31ms
+         ✓ (9) refuses a row-count mismatch (801 and 803 rows) 25ms
+         ✓ (10) refuses a method-census mismatch with the total still 802 13ms
+         ✓ (11) refuses a duplicate provider 12ms
+         ✓ (12) refuses a duplicate stable identity 12ms
+         ✓ refuses a malformed importer row the census does not see (candidate_count, external_url) 29ms
+       ✓ (13) validate-only — the real planner over all 802 rows in a READ ONLY transaction, no write, ROLLED BACK, and a fresh reader sees 0 importer rows 56ms
+       ✓ (14) dry-run — the apply path (802 INSERTs, R5 on the written state, invariant) then an unconditional ROLLBACK; a fresh reader sees 0 importer rows 80ms
+       ✓ (15) apply — COMMIT only after the INSERTs, the R5 re-read and the invariants; the committed rows carry the RESOLVED player ids; a post-commit fresh reader re-proves R5 and the invariant 139ms
+       ✓ (16) one unresolvable stable identity (of 802) refuses the WHOLE recovery in every mode: no INSERT, nothing left behind 119ms
+       ✓ (17) a SPLIT continuity target (the rule's two paths on different players) refuses all 802 rows in every mode 182ms
+       ✓ (18) an existing IDENTICAL importer row is idempotent: classified already-identical, never re-inserted or updated, and parity still exact 174ms
+       ✓ (19) an existing NON-identical importer row (same provider, different method / name / player) is a hard STOP, never an UPDATE 31ms
+       ✓ (20) a human resolved row on an export provider, or on the target player an export row needs, is a STOP: the human row is never overwritten or superseded 87ms
+       ✓ two export rows reverse-resolving to ONE target player are a per-player collision STOP already in validate-only 44ms
+       ✓ (21) an R5 parity mismatch on the written state rolls back ALL 802 apply writes 63ms
+       ✓ (22) a combined-invariant failure after the write rolls back ALL 802 apply writes 70ms
+       ✓ a pre-write invariant failure refuses before planning; a post-commit re-read failure is reported as COMMITTED, never as rolled back 82ms
+     ✓ AflApiRecoveryAbort is exported and distinct from AflApiReplayAbort 0ms
+       ✓ argv — export only, each of the three flags exactly once, no unknown flag 2ms
+       ✓ source DSN — missing variable refused; only the dedicated variable is read; a forbidden or different database named by the DSN is refused 2ms
+       ✓ forbidden source names — afldb_test, code_test_db, afldb_dev, afldb, and anything production-looking 2ms
+       ✓ live session — a forbidden live database, a live database differing from --source-database, a writable transaction, a writable default and a non-repeatable-read snapshot are each refused before any importer identity is read, with no file 8ms
+       ✓ dump SHA256 — exactly 64 hex characters and equal to the R1-proven hash; returned in R1's upper case 2ms
+       ✓ R1 row count — 801 and 803 importer rows are each refused, with no file 16ms
+       ✓ R1 distinctness — a duplicate provider and a duplicate stable identity are each refused 10ms
+       ✓ R1 method census — every individual method-count mismatch (total still 802) is refused, as is an unexpected method or a countsByMethod disagreeing with the rows 34ms
+       ✓ OD-1 still refuses through the library — an unresolved and an ambiguous forward identity each refuse the WHOLE export, with no file 7ms
+       ✓ continuity amendment — a folded player (exact tracked pair) exports its continuing path and the export passes; the same player with a non-exact pair still refuses the WHOLE export 25ms
+       ✓ output path — relative, non-.json, existing, inside this checkout and inside any Git checkout are refused; a fresh absolute path outside is accepted 3ms
+       ✓ success — read-only statements only, atomic write into a created parent, read-back through the parser, exact R1 census, file SHA256 of the bytes on disk, no temp file left 22ms
+       ✓ never overwrites — an export appearing at the path before the write is refused, left byte-identical, with no temp file 10ms
+     ✓ the CLI parser accepts exactly `recreate` and never an arbitrary stage name 43ms
+     ✓ is refused for afldb_test, whether named explicitly or reached by default 38ms
+     ✓ is refused for every target other than code_test_db, by name and by resolved database 2ms
+     ✓ cannot be combined with --recover-afl-api-adjudications 0ms
+     ✓ keeps the destructive acknowledgement and the capture root: both run, unconditionally, before execution 1ms
+     ✓ runs Stage 1, then Stage 2 (capture), then the real recreate — and stops there 40ms
+     ✓ never runs migrations or any later stage, so Stage 18 can neither clear the marker nor archive the capture 39ms
+     ✓ halts only after a SUCCESSFUL recreate: a failed capture never resets, a failed reset is a failure 41ms
+     ✓ refuses, before running anything, a plan that does not begin PRECHECK -> census -> capture -> recreate 42ms
+     ✓ leaves normal runs exactly as they were: same stage graph, same execution, same result 150ms
+     ✓ has a distinct exit code and tells the operator recovery is required, before any failure/success path 1ms
+     ✓ --recover is the only way out of the halted state; a normal rerun refuses and never captures empty 74ms
+     ✓ adopting leaves the pending file byte-for-byte, archives nothing and recaptures nothing 2ms
+     ✓ Stage 2 on the reset database reads an EMPTY importer section instead of failing (the --recover run) 2ms
+     ✓ Test A: a pre-ledger bootstrap database (afl_api source, 0 afl_api rows, no ledger table, no marker, no pending file) captures ledgerRows = [] and importerRows = [] as one valid combined capture, and the normal marker/file lifecycle proceeds 6ms
+     ✓ Test A (strictness kept): with no ledger table, an admin-resolved afl_api row still fails the bijection, and importer rows are still captured through the full D5/D7/D13 path 3ms
+     ✓ Test B: an EXISTING ledger table whose read fails is a hard failure — never an empty-ledger substitution — and nothing after the failed read runs 7ms
+     ✓ Test C: an existing ledger table is captured exactly as before, alongside the importer section 5ms
+     ✓ AFLDB-ISSUE-238 capture v3: a live corrected row is captured (P and P′ each one distinct live player), verbatim, and the capture reinstates as v3 4ms
+     ✓ AFLDB-ISSUE-238 OD-S7-2: P missing, P ambiguous, P′ missing, or P = P′ on the live database is a STOP before destruction 11ms
+     ✓ AFLDB-ISSUE-238 capture v3: a malformed live corrected row refuses immediately after the read, before any other before-destruction check; an importer row for a corrected provider refuses before destruction 6ms
+     ✓ AFLDB-ISSUE-237 continuity: Stage 2 captures a folded player (exact tracked pair) under the continuing path, and still refuses before destruction for any non-exact pair 5ms
+     ✓ parses exactly seed, verify --phase pre|post, teardown and residue 2ms
+     ✓ seed forward lookup binds player ids as int[] (a bare tx.array of numbers is text[]: integer = text) 1ms
+     ✓ is hard-pinned to code_test_db through its own variables, never another target's 2ms
+     ✓ owns an ISSUE-237 provider namespace that no real, S6 or I18 id can fall into 1ms
+     ✓ the provider/match namespace is absent from every tracked AFL API data file 38ms
+     ✓ chooses players by accepted AFL Tables identity only: no name lookup, no stored players.id 2ms
+     ✓ seed fails closed on a missing/ambiguous identity and on any state that would make E_rebuild non-empty 2ms
+     ✓ the baseline carries durable fields only, proves its own hash, and refuses the wrong shape 4ms
+     ✓ verify pre/post pass on the exact fixture state, including after every player is renumbered 2ms
+     ✓ verify post fails on every D5/D7/D13/D15 violation 4ms
+     ✓ an archived capture proves both sections travelled together — or it is not evidence 4ms
+     ✓ teardown owns only exact literals, never runs mid-lifecycle, and ends in the residue gate 1ms
+     ✓ is invoked through its own react-server package script 0ms
+     ✓ refuses every target other than exactly afldb_test, from the DSN path and again from the live session 5ms
+     ✓ refuses a missing or malformed DSN before connecting 1ms
+     ✓ refuses an invalid email, an invalid role, and malformed arguments; normalises the email as create-admin.ts does 3ms
+     ✓ creates one disabled, credential-free actor through the shared ISSUE-235 INSERT, reads it back, and commits 2ms
+     ✓ is idempotent: a second identical run is ALREADY_SUITABLE, writes 0, and returns the same id 1ms
+     ✓ returns an exactly suitable pre-existing actor unchanged (email matched case-insensitively) 1ms
+     ✓ STOPs, without modifying it, on an existing account that is enabled, credentialed, wrong-role or otherwise not identical 9ms
+     ✓ STOPs on duplicate/conflicting email state: two case-variant rows, or an open admin invite 1ms
+     ✓ refuses to INSERT through a role without the privilege, before writing 1ms
+     ✓ rolls the INSERT back when the post-write readback does not meet the exact contract 3ms
+     ✓ never populates a credential or auth-token field, and writes only through the shared ISSUE-235 helper 3ms
+     ✓ never prints the DSN or its password, on success or on any refusal 2ms
+     ✓ is invoked through its own package script 0ms
+     ✓ pins the fixed identity: super_admin, the agreed address, and the tool is not the afldb_test one 1ms
+     ✓ allows only afldb_dev or an afldb_i404_*_rehearsal database; production and afldb_test are refused before any connection 4ms
+     ✓ refuses a session that lands on another database (current_database()), before reading any row 2ms
+     ✓ refuses malformed arguments: --target required, no role or other flag, bad email 1ms
+     ✓ creates one disabled, credential-free super_admin through the shared ISSUE-235 INSERT, then reports "verified, unchanged" on a second run 2ms
+     ✓ never repurposes an existing row: every deviation STOPs and leaves the row exactly as it was 6ms
+     ✓ never prints the DSN or its password and is wired to its own package script; the afldb_test tool is untouched 2ms
+     ✓ stage ordering: capture -> reset -> fitzroy … -> registrations (reinstate, replay, verify) -> draftguru -> ISSUE-237/235 replay -> invariant 1ms
+     ✓ each registration stage has its own kind, argv and target-bound environment; the replay is the production Python function 3ms
+     ✓ a failed registration stage stops everything after it; the marker is only ever cleared by Stage 18 5ms
+     ✓ the final `players` gate counts the source's players only: a replay-created registration path is excluded, a bound one is not 22ms
+     ✓ the profile-path rule is the admin surface's own 1ms
+     ✓ 1. an empty registration capture is valid, and reinstating it issues no statement 3ms
+     ✓ 2/4/5/6/7/8. one registration round-trips: new players.id, same token, same AFL Tables path, same creation record bytes, recreated actor 9ms
+     ✓ 3. many registrations round-trip, with and without an AFL Tables path 3ms
+     ✓ 9. actors: a matching account is reused untouched; a conflicting (credentialed or not) role, a duplicate email or an open invite STOPS before any write 3ms
+     ✓ 10/11. a duplicate manual token, a token naming two players, or two registrations claiming one AFL Tables path refuses 3ms
+     ✓ 12. every unsupported or unreplayable shape refuses BEFORE the reset (Stage 2), nothing destroyed 7ms
+     ✓ 13. source-owned convergence: a registered player now in the accepted source is BOUND to the source player — no duplicate 2ms
+     ✓ 14. source identity disagreement refuses — before the reset, and again before any reinstatement write 4ms
+     ✓ 15. a crash BEFORE the reset leaves the capture reusable: the live original equals it, is verified read-only, archived and recaptured 2ms
+     ✓ 16. reset-before-replay: the database is empty, so --recover adopts the ORIGINAL capture and never recaptures the empty one 2ms
+     ✓ 17. committed-but-unarchived: every section already back (new surrogates) is recognised, verified and archived — never re-inserted 2ms
+     ✓ 18. a failure after the registration stages committed keeps the marker and the pending capture: --recover resets and replays from it 2ms
+     ✓ 18b. a crash between Stage 17 and the registration replay (records, no identities, marker set): only --recover adopts 3ms
+     ✓ 19/20. ISSUE-237 Stage 18 resolves the importer identity after the registration replay — and STOPs without it 3ms
+     ✓ 21. a 92-player ISSUE-224-shaped cohort round-trips, and all 92 AFL API providers resolve afterwards 26ms
+     ✓ 22. no players.id (or admin_user_id) is transported as durable identity 7ms
+       ✓ runs through its own react-server package script, on code_test_db only 0ms
+       ✓ owns a provider namespace, a profile path and a notes marker no tracked source carries 198ms
+       ✓ seeds through the REAL registration primitives, the importer row through the import role, and stores no players.id 2ms
+       ✓ the baseline carries durable fields only, proves its own hash, and refuses the wrong shape 3ms
+       ✓ verify pre/post pass on the exact fixture state, including after both players are renumbered 2ms
+       ✓ verify post fails on every lost, retargeted or rewritten piece of registration state 4ms
+       ✓ an archived capture is evidence only when it carries both registrations AND the importer row 3ms
+       ✓ teardown owns only exact literals, never runs mid-lifecycle, and ends in the residue gate 1ms
+     ✓ runs straight after PRECHECK, before the capture and the reset, as a read-only validate stage 75ms
+     ✓ is in every plan, whatever the options: there is no way to leave it out 182ms
+     ✓ has no override: no flag skips it, forces past it or allows ownership loss 4ms
+     ✓ judges the tracked rebuild scope: completed seasons only, the in-progress season excluded 2ms
+     ✓ never treats an in-progress season as completed, even if the documents disagree 1ms
+     ✓ counts only canonical matches owned by source afl_api, read-only, and writes nothing 2ms
+     ✓ no-schema census: only a database with NO matches table is schema_absent; a damaged one never passes 2ms
+     ✓ a refusing census stops the run before the capture and the reset: nothing spawned, nothing reset 37ms
+     ✓ a passing census leaves the rest of the run exactly as it was before the stage existed 40ms
+     ✓ the CLI reports a census refusal as a refusal of an untouched database, not a bad rebuild 2ms
+     ✓ names every affected season with its exact count; outside-scope seasons are reported only 3ms
+     ✓ finds none in today's repository, so the master-only stage, preflight and gates are unchanged 48ms
+     ✓ discovers exact pairs in ascending season order, by name, never by listing a directory 1ms
+     ✓ refuses half a pair before anything is destroyed 1ms
+     ✓ adds each loaded artefact to the Stage-9 expectations and pins its provenance to its seasons 1ms
+     ✓ refuses an artefact manifest that is not an afl_api single-season manifest 1ms
+     ✓ the preflight still proves the master, and the loader validates every artefact it binds 1ms
+     ✓ resolves only the acknowledged isolated database, inside an isolated run, over loopback DSNs 1ms
+     ✓ refuses outside an isolated run, without an acknowledgement, with an owner import DSN or a foreign name 2ms
+     ✓ refuses DSNs that do not name the acknowledged database on the isolated loopback port 2ms
+     ✓ admits an isolated name only inside an isolated run, and never changes the allowlisted targets 1ms
+     ✓ parses the live server facts strictly 1ms
+     ✓ proves the live server before ANY stage: a foreign cluster, a missing marker or no check runs nothing 153ms
+     ✓ the adjudication marker treats the isolated-pg comment as the resting state and restores it 1ms
+     ✓ refuses while the rollover journal exists and passes when it does not 1ms
+     ✓ pins exactly the four tracked loader inputs, and each pin equals the sha256 of its file 8ms
+     ✓ the sibling pin is the artefact whose pair count the rebuild expects (pin, provenance and CSV move together) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/db-test-rebuild.test.ts > ISSUE-316 ladder-season-scope > package-provenance > real interpreter resolution boundary (DB-free, retained C: fixtures) > AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses require.resolve of a resolvable ambient module
+ FAIL  tests/db-test-rebuild.test.ts > ISSUE-316 ladder-season-scope > package-provenance > real interpreter resolution boundary (DB-free, retained C: fixtures) > AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses a direct Module._resolveFilename of an unbound addon
+ FAIL  tests/db-test-rebuild.test.ts > ISSUE-316 ladder-season-scope > package-provenance > real interpreter resolution boundary (DB-free, retained C: fixtures) > AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses a direct Module._resolveFilename of the ambient module
+AssertionError: child| : expected +0 not to be +0 // Object.is equality
+ ❯ refusedChild tests/db-test-rebuild.test.ts:653:71
+    651|       const JUNK = Buffer.from('not a real native addon: junk bytes, n…
+    652|       const refusedChild = (result: ReturnType<typeof spawnSync>, sent…
+    653|         expect(result.status, childOutput(String(result.stderr))).not.…
+       |                                                                       ^
+    654|         expect(String(result.stderr)).toContain('Rehearsal resolution …
+    655|         expect(String(result.stdout)).not.toMatch(/\b(reached|loaded)\…
+ ❯ tests/db-test-rebuild.test.ts:779:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/db-test-rebuild.test.ts > ISSUE-316 ladder-season-scope > package-provenance > real interpreter resolution boundary (DB-free, retained C: fixtures) > AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses require.resolve of a bound dependency whose bytes changed
+AssertionError: expected 'node:internal/modules/cjs/loader:1430…' to contain 'Rehearsal resolution refused'
+
+- Expected
++ Received
+
+- Rehearsal resolution refused
++ node:internal/modules/cjs/loader:1430
++   const err = new Error(message);
++               ^
++
++ Error: Cannot find module 'bound'
++ Require stack:
++ - /mnt/ssd/afldb-overnight-20261222/G/tmp/issue316-resolution-i6t7Tw/case-oNeUgg/source/entry.cjs
++     at node:internal/modules/cjs/loader:1430:15
++     at j._resolveFilename (file:///mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C4vWVmug.mjs:2:17957)
++     at nextResolveSimple (/mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C557imBs.cjs:10:1006)
++     at /mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C557imBs.cjs:9:4959
++     at /mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C557imBs.cjs:9:4261
++     at resolveTsPaths (/mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C557imBs.cjs:10:759)
++     at Function._resolveFilename (/mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C557imBs.cjs:10:1199)
++     at Function.resolve (node:internal/modules/helpers:157:19)
++     at Object.<anonymous> (/mnt/ssd/afldb-overnight-20261222/G/tmp/issue316-resolution-i6t7Tw/case-oNeUgg/source/entry.cjs:1:34)
++     at Module._compile (node:internal/modules/cjs/loader:1781:14) {
++   code: 'MODULE_NOT_FOUND',
++   requireStack: [
++     '/mnt/ssd/afldb-overnight-20261222/G/tmp/issue316-resolution-i6t7Tw/case-oNeUgg/source/entry.cjs'
++   ]
++ }
++
++ Node.js v22.23.2
++
+
+ ❯ refusedChild tests/db-test-rebuild.test.ts:654:39
+    652|       const refusedChild = (result: ReturnType<typeof spawnSync>, sent…
+    653|         expect(result.status, childOutput(String(result.stderr))).not.…
+    654|         expect(String(result.stderr)).toContain('Rehearsal resolution …
+       |                                       ^
+    655|         expect(String(result.stdout)).not.toMatch(/\b(reached|loaded)\…
+    656|         if (sentinel) expect(existsSync(sentinel)).toBe(false);
+ ❯ tests/db-test-rebuild.test.ts:779:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/db-test-rebuild.test.ts > ISSUE-316 ladder-season-scope > package-provenance > real interpreter resolution boundary (DB-free, retained C: fixtures) > AFLDB-ISSUE-414: require.resolve finds a bound dependency through the bound search root only, and a refusal carries a stable code
+AssertionError: child| node:internal/modules/cjs/loader:1430
+child|   const err = new Error(message);
+child|               ^
+child| 
+child| Error: Cannot find module 'bound'
+child| Require stack:
+child| - /mnt/ssd/afldb-overnight-20261222/G/tmp/issue316-resolution-i6t7Tw/case-boTbLR/source/entry.cjs
+child|     at node:internal/modules/cjs/loader:1430:15
+child|     at j._resolveFilename (file:///mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C4vWVmug.mjs:2:17957)
+child|     at nextResolveSimple (/mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C557imBs.cjs:10:1006)
+child|     at /mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C557imBs.cjs:9:4959
+child|     at /mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C557imBs.cjs:9:4261
+child|     at resolveTsPaths (/mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C557imBs.cjs:10:759)
+child|     at Function._resolveFilename (/mnt/ssd/afldb-overnight-20261222/G/nowrap-src/node_modules/tsx/dist/register-C557imBs.cjs:10:1199)
+child|     at Function.resolve (node:internal/modules/helpers:157:19)
+child|     at Object.<anonymous> (/mnt/ssd/afldb-overnight-20261222/G/tmp/issue316-resolution-i6t7Tw/case-boTbLR/source/entry.cjs:1:21)
+child|     at Module._compile (node:internal/modules/cjs/loader:1781:14) {
+child|   code: 'MODULE_NOT_FOUND',
+child|   requireStack: [
+child|     '/mnt/ssd/afldb-overnight-20261222/G/tmp/issue316-resolution-i6t7Tw/case-boTbLR/source/entry.cjs'
+child|   ]
+child| }
+child| 
+child| Node.js v22.23.2
+child| : expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/db-test-rebuild.test.ts:784:59
+    782|         const f = realFixture('cjs');
+    783|         const result = f.run(`console.log(require.resolve('bound')); t…
+    784|         expect(result.status, childOutput(result.stderr)).toBe(0);
+       |                                                           ^
+    785|         expect(result.stdout.trim().split(/\r?\n/)).toEqual([f.depende…
+    786|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1212 passed | 1 skipped (1218)
+   Start at  00:46:04
+   Duration  53.16s (transform 2.61s, setup 194ms, import 3.21s, tests 49.32s, environment 0ms)
+
