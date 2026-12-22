@@ -619,6 +619,12 @@ describe('SearchBox suggestions list and focus (AFLDB-ISSUE-407)', () => {
     // A click on an option still keeps focus in the field (no blur before the choice).
     expect(source).toMatch(/onMouseDown=\{\(e\) => \{\s*e\.preventDefault\(\);\s*go\(s\);/);
   });
+
+  // CAND-M review RF A-1: the list scrolls past 20rem; a press on its scrollbar targets the <ul>, not an option.
+  it('a press anywhere in the scrolling list, its scrollbar included, keeps focus in the field', () => {
+    const source = readFileSync('src/components/SearchBox.tsx', 'utf8');
+    expect(source).toMatch(/role="listbox"[\s\S]*?maxHeight: '20rem',\s*overflowY: 'auto',\s*\}\}[\s\S]*?onMouseDown=\{\(event\) => event\.preventDefault\(\)\}\s*>/);
+  });
 });
 
 describe('SearchBox placeholder fit (ISSUE-396)', () => {

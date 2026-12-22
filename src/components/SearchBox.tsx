@@ -403,6 +403,10 @@ export function SearchBox({
             maxHeight: '20rem',
             overflowY: 'auto',
           }}
+          // A press anywhere in the list keeps focus in the field (CAND-M review RF A-1): the list scrolls past 20rem, and
+          // a press on its own scrollbar targets this element, not an option, so without this it blurred the field and
+          // the focus-out close shut the list mid-drag. An option's own handler still runs first and navigates.
+          onMouseDown={(event) => event.preventDefault()}
         >
           {suggestions.map((s, i) => (
             <li
