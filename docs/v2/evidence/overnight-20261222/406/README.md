@@ -68,6 +68,38 @@ and 1440 in both engines; 390 and 768 results unchanged; the public captures ide
 focus ring visible in the bottom-of-rail captures; the collapsed rail unchanged. Any failure is recorded as such, never
 described as passing.
 
+**Amendment 2 (review RF round 2, finding R2-D1, MED; declared 23 Dec ~04:20, committed BEFORE the rule changes).** The
+bounded rail clips its own padding box, and `overflow-y: auto` makes `overflow-x` compute to `auto` as well. The rail's
+links overhang it by `margin-left: -0.5rem`, so in `9f06194b` the left side of every focused link's ring (2 px outline + 2
+px offset) and the current page's accent bar (`box-shadow: inset 2px 0 0 var(--accent)`, drawn in the overhang) were
+clipped, both engines, 1024 and 1440, every admin page. The earlier evidence did not catch this, and section 3's "full
+focus ring" line for `9f06194b` was wrong (corrected there). A new probe metric measures the clipped side of the focused
+rail control's ring and whether the current page's accent is inside the rail's clip box. Measured on the `9f06194b`
+build, `/admin` and `/admin/settings`: left side clipped on 104 of 104 rail steps (up to 12 px) and the accent clipped on
+4 of 4 walks, in both engines; the ring's top was also clipped 4 px on the collapse toggle (the rail's first control) and its
+bottom 4 px on "Sign out" at the end of the rail. Before the change (base build): 0 left, 0 accent clipped. Two
+`--inject-css` trials on the same build: inline room only (`padding-left: 0.75rem; margin-left: -0.75rem`) cleared the left side and
+the accent but not the 4 px top and bottom clips. Inline plus block room cleared all of them. The only bottom clip left is
+"Sign out" at 1440, 1.3-1.8 px at page scroll 0, against the viewport bottom: this is review R2-D2's recorded overhang, not the rail's clip. So the rule becomes:
+
+```css
+@media (min-width: 901px) {
+  .admin-nav { max-height: calc(100vh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 3rem;
+    padding-left: 0.75rem; margin-left: -0.75rem; padding-block: 0.25rem; margin-top: -0.25rem; }
+}
+```
+
+0.75rem = the links' 0.5rem overhang + the 4 px ring; 0.25rem = the ring. The negative margins keep the rail where it was:
+the first control and the first link's text sit at the same x as before (30.7 px at 1024, 32 px at 1440), and at page scroll
+0 at the same y. One disclosed shift: once the rail sticks, its content sits 4 px lower than in `9f06194b` (first control at
+76 px instead of 72 px, 4 px under the 72 px header), because sticky `top` places the border box, and the padding is
+inside it. That gap is what keeps the toggle's top ring edge visible. Same viewports, screens and states as above.
+Additional pass criteria: for the focused rail controls on `/admin` and `/admin/settings` at 1024 and 1440 in both engines,
+0 steps with the left side of the ring clipped; the current page's accent bar inside the clip box on every walk; top and
+bottom ring clips only where the viewport bottom causes them (R2-D2); and Dashboard, Database health and Settings
+(current) captures that show the full four-sided ring and the accent bar, compared with the `b406-*` captures. All earlier
+criteria (off-screen 0, header-covered 0, 390/768 unchanged, public identical) are re-measured on the rebuild.
+
 ## 2. Change
 
 | Commit | What |
