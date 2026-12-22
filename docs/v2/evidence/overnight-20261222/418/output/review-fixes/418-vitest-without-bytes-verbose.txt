@@ -1,0 +1,34 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-overnight-20261222/C/418/src[39m
+
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition contract (tools/rebuild/fitzroy/fitzroy-contract.json)[2m > [22mpins an exact semver fitzRoy version with recorded evidence
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition contract (tools/rebuild/fitzroy/fitzroy-contract.json)[2m > [22mdeclares exactly the three canonical fact-bearing AFL Tables datasets
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition contract (tools/rebuild/fitzroy/fitzroy-contract.json)[2m > [22mcarries the ladder as a validation witness that can never become a fact source
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition contract (tools/rebuild/fitzroy/fitzroy-contract.json)[2m > [22mclassifies every field with a known status and never invents support
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition contract (tools/rebuild/fitzroy/fitzroy-contract.json)[2m > [22mcovers all Phase-2 required targets across the datasets
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition contract (tools/rebuild/fitzroy/fitzroy-contract.json)[2m > [22mrecords player_match_period_stats as MISSING rather than assumed
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition adapter (tools/rebuild/fitzroy/acquire_core.R)[2m > [22mattaches the fitzRoy package (dictionary_afltables regression, probe run 1)
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition adapter (tools/rebuild/fitzroy/acquire_core.R)[2m > [22mfails closed on a fitzRoy version mismatch with an explicit override
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition adapter (tools/rebuild/fitzroy/acquire_core.R)[2m > [22mproduces the §4 manifest provenance fields
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition adapter (tools/rebuild/fitzroy/acquire_core.R)[2m > [22mwrites checksums as validated plain 64-char lowercase hex strings
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition adapter (tools/rebuild/fitzroy/acquire_core.R)[2m > [22mtreats an existing manifest label as immutable
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition adapter (tools/rebuild/fitzroy/acquire_core.R)[2m > [22mpreserves not-recorded semantics (no coercion of absent values to 0)
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition adapter (tools/rebuild/fitzroy/acquire_core.R)[2m > [22mhas zero legacy/database dependency
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22min-season acquisition contract (AFLDB-ISSUE-099)[2m > [22mdeclares the third acquisition kind with its own contract version and adjudicator
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22min-season acquisition contract (AFLDB-ISSUE-099)[2m > [22macquires exactly one season, and only a season seasons.json declares in progress
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22min-season acquisition contract (AFLDB-ISSUE-099)[2m > [22mcarries only declared fact-bearing datasets and excludes the witness
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22min-season acquisition contract (AFLDB-ISSUE-099)[2m > [22mcan never satisfy full-history or the accepted-baseline register
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22min-season acquisition contract (AFLDB-ISSUE-099)[2m > [22mkeys in-season player identity on the profile url, with ID as enrichment only
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22min-season acquisition contract (AFLDB-ISSUE-099)[2m > [22mleaves the full-history contract untouched
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22min-season acquisition adapter (AFLDB-ISSUE-099)[2m > [22mis opt-in and acquires exactly one in-progress season
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22min-season acquisition adapter (AFLDB-ISSUE-099)[2m > [22mwrites the third acquisition kind and its own verdict authority
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22min-season acquisition adapter (AFLDB-ISSUE-099)[2m > [22mrecords the in-season observations and keeps the identity measurement
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22msnapshot layout[2m > [22mkeeps raw snapshots gitignored while manifests stay tracked
+ [32m✓[39m tests/fitzroy-acquisition.test.ts[2m > [22mladder label contract (tests/python/ladder_identity_contract.py, AFLDB-ISSUE-418)[2m > [22mpasses its bytes-free sections (1-7 and the derived universe, 5b)[33m 404[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mladder label contract (tests/python/ladder_identity_contract.py, AFLDB-ISSUE-418)[2m > [22m[blocked: witness bytes not staged] passes its acquired-witness section (8)
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[2m | [22m[33m24 skipped[39m[90m (25)[39m
+[2m   Start at [22m 00:52:54
+[2m   Duration [22m 1.13s[2m (transform 235ms, setup 243ms, import 72ms, tests 407ms, environment 0ms)[22m
+

@@ -92,3 +92,26 @@ refusing the corrupted clubs.json), which is a fail-closed exit 1. The real stag
 No effect on CAND-M (`3439bb3f`) qualification: the defect is a test expectation only, no qualification gate runs this
 script (it was run by hand in the ISSUE-416 r2 stream), and the rebuild's ladder-witness stage passes on the same bytes.
 CAND-M's own copy of the script still has the old exact check and would report this one failure if run with bytes staged.
+
+## Review fixes (stream RC review, 23 Dec 2026), commit `9902506d`
+
+Changes:
+
+- **B-M1.** The acquired-witness checks are now a separate `it.skipIf(!bytesPresent)` case. It shares one run of the
+  script with the bytes-free case. Without the witness bytes, that case is now reported as **skipped**, not passed.
+- **B-L2.** The four section 8 scenario strings are now matched with the `PASS  ` prefix.
+- **B-L1.** The `$scope` note now names the reviewed path for a post-2025 label: re-measure the source, then move the
+  section 2 pins in the same commit.
+
+Linux results (streamanator, Node v22.23.2, Python 3.12.3, rev `9902506d`). Run outputs are in
+`output/review-fixes/`.
+
+| Run | Result |
+|---|---|
+| Contract, bytes staged | exit 0, 132 PASS, 0 FAIL, 0 SKIP |
+| Contract, bytes not staged | exit 0, 126 PASS, 0 FAIL, 1 SKIP (declared) |
+| `vitest run tests/fitzroy-acquisition.test.ts` (heavy.sh), bytes staged | 25 passed, 0 failed, 0 skipped, exit 0 |
+| same, bytes not staged | 24 passed, 0 failed, **1 skipped**, exit 0 |
+
+In the verbose output, the skipped case shows as `[blocked: witness bytes not staged] passes its acquired-witness
+section (8)`. The witness bytes were restored after the run (130 entries).
