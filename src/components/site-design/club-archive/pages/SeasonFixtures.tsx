@@ -1,0 +1,67 @@
+// components | club-archive SeasonFixtures presentation: a season's recorded schedule by round
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+import Link from 'next/link';
+
+import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { CaSection } from '@/components/site-design/club-archive/pages/parts';
+import { CaPageHead, EmptyState, HookedTable, Notice } from '@/components/site-design/club-archive/pages/p3-parts';
+import type { SeasonFixturesDesignProps } from '@/components/site-design/pages/types-fixtures';
+import { FixtureRoundNav, fixtureColumns } from '@/components/site-design/primitives/fixture-columns';
+import { FIXTURE_NOTE, fixtureCountText } from '@/lib/fixtures/public';
+
+const COLUMNS = fixtureColumns('ds-ca-muted');
+
+/**
+ * `/seasons/[year]/fixtures` in Club Archive (AFLDB-ISSUE-411). Classic renders `Breadcrumbs` here, so the root carries
+ * no `data-ds-shell-trail`. The catalogue head (Classic's `h1` and counts), the standing note in the archive's voice,
+ * a round index, then one catalogue section per round. Every cell is the shared fixture view.
+ */
+export function ClubArchiveSeasonFixtures({
+  season, rounds, total, recorded, seasonHref, breadcrumbs,
+}: SeasonFixturesDesignProps) {
+  return (
+    <div className="ds-page" data-ds-page="season-fixtures">
+      <div className="ds-ca-crumbs">
+        <Breadcrumbs items={breadcrumbs} />
+      </div>
+
+      <CaPageHead
+        kicker={`Season ${season.year} · Fixture`}
+        title={`${season.year} ${season.league} Fixture`}
+        lede={(
+          <>
+            {fixtureCountText(total)} · {rounds.length} {rounds.length === 1 ? 'round' : 'rounds'}
+            {recorded ? <> · Fixture as recorded {recorded}</> : null}
+          </>
+        )}
+      />
+
+      {total === 0 ? (
+        <EmptyState title="No fixture recorded">
+          AFLDB holds no scheduled matches for {season.year}.{' '}
+          <Link href={seasonHref}>Back to the {season.year} season</Link>
+        </EmptyState>
+      ) : (
+        <>
+          <Notice>{FIXTURE_NOTE}</Notice>
+          <FixtureRoundNav rounds={rounds} className="ds-fx-rounds" />
+          {rounds.map((round) => (
+            <div key={round.anchor} id={round.anchor} className="ds-fx-anchored">
+            <CaSection id={`ca-${round.anchor}`} title={round.label} note={fixtureCountText(round.fixtures.length)}>
+              <HookedTable
+                id={`fixtures-${round.anchor}`}
+                ariaLabel={`${season.year} ${round.label} fixture`}
+                columns={COLUMNS}
+                rows={round.fixtures}
+                rowKey={(f) => f.key}
+              />
+            </CaSection>
+            </div>
+          ))}
+        </>
+      )}
+
+      <p className="ds-fx-back"><Link href={seasonHref}>← {season.year} season</Link></p>
+    </div>
+  );
+}

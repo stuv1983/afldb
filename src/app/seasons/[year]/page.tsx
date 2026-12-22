@@ -15,6 +15,7 @@ import {
   getNominationsBySeason,
   getSeasonBestAndFairest,
 } from '@/db/queries/awards';
+import { getSeasonFixtureCount } from '@/db/queries/fixtures';
 import { getSeasonMatches } from '@/db/queries/matches';
 import { getSeasonRoundLadder, getSeasonRoundVotes } from '@/db/queries/rounds';
 import type { RoundLadderRow, RoundVoteRow } from '@/db/queries/rounds';
@@ -27,6 +28,7 @@ import {
   getSeasonTopStats,
   listSeasons,
 } from '@/db/queries/seasons';
+import { fixtureCountText, fixturesPath } from '@/lib/fixtures/public';
 import {
   aflwPlayerPath,
   clubPath,
@@ -99,6 +101,7 @@ export default async function SeasonPage({
     allAustralianAward, risingStarAward,
     bestAndFairest, hallOfFame,
     topMarks, topKicks, topHandballs, topDisposals, topTackles,
+    fixtureCount,
   ] = await Promise.all([
     getSeasonLadder(parsed),
     getSeasonMatches(parsed),
@@ -116,6 +119,7 @@ export default async function SeasonPage({
     getSeasonTopStats(parsed, 'handballs'),
     getSeasonTopStats(parsed, 'disposals'),
     getSeasonTopStats(parsed, 'tackles'),
+    getSeasonFixtureCount(parsed),
   ]);
 
   const [allAustralianTeam, risingStarNominations] = await Promise.all([
@@ -123,6 +127,9 @@ export default async function SeasonPage({
     risingStarAward ? getNominationsBySeason(risingStarAward.id, parsed) : Promise.resolve([]),
   ]);
   const risingStarWinner = risingStarNominations.find((n) => n.isWinner) ?? null;
+
+  // AFLDB-ISSUE-411: the season's fixture page, linked only when a fixture is recorded for it.
+  const fixtures = fixtureCount > 0 ? { href: fixturesPath(parsed), count: fixtureCount } : null;
 
   const prev = parsed > bounds.min ? parsed - 1 : null;
   const next = parsed < bounds.max ? parsed + 1 : null;
@@ -170,6 +177,7 @@ export default async function SeasonPage({
       roundVotesByRound={roundVotesByRound}
       prev={prev}
       next={next}
+      fixtures={fixtures}
       breadcrumbs={[
         { label: 'Seasons', href: '/seasons' },
         { label: `${season.year} ${season.league}` },
@@ -828,6 +836,13 @@ export default async function SeasonPage({
           {formatDate(season.dataThroughDate)}
           {season.lastLoadedRound && <> (round {season.lastLoadedRound})</>}.
           No premier, wooden spoon or Brownlow Medal has been decided.
+        </p>
+      )}
+
+      {fixtures && (
+        <p className="section-note">
+          <Link href={fixtures.href}>{season.year} fixture</Link>
+          {' '}· {fixtureCountText(fixtures.count)} by round, with dates, venue-local times and venues
         </p>
       )}
 

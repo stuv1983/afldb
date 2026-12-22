@@ -1,0 +1,474 @@
+// lib | Public fixture presentation model: states, dates, times, zones, round grouping
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+import type { FixtureRoundType, FixtureStatus } from '@/lib/fixtures/spec';
+import { resolvePlayed } from '@/lib/fixtures/played';
+import { clubPath, formatRound, formatRoundShort, matchPath, seasonPath, venuePath } from '@/lib/format';
+
+/**
+ * AFLDB-ISSUE-411: the public AFL fixture, as every design presents it.
+ *
+ * One pure model (no SQL, no `server-only`, no request read) turns a stored `fixtures` row into the facts a page
+ * prints, so Classic and the three designs cannot disagree about what a fixture says: they differ only in layout.
+ *
+ * THE RULES (binding, from the issue record and the owner's overnight brief of 22 Dec 2026):
+ * - Nothing is invented. A NULL date is "Date TBC", a NULL time "TBC", a NULL venue "Venue TBC"; never a sentinel
+ *   date, never midnight, never 0.
+ * - A time is the stored venue-local HH:MM, shown as it was recorded with the venue. It is labelled with a zone
+ *   abbreviation ONLY when the venue's zone is established from stored data (`venues.state` of an Australian venue,
+ *   see {@link venueTimeZone}); otherwise "local time". It is never assumed to be Melbourne time and never converted
+ *   to the reader's zone.
+ * - A participant that is not yet a club is the provider's label verbatim ("Winner of QF1"); a label is never a club.
+ * - "Played" is the read-time resolution of AFLDB-ISSUE-162 §18 ({@link resolvePlayed}); a played fixture links to
+ *   its match and is never also upcoming. A fixture is never presented as played on any other evidence.
+ * - `void` is never shown (the reader excludes it). `cancelled` is shown with its reason. A postponed fixture is a
+ *   `scheduled` row with no date ("Date TBC"), exactly as stored.
+ */
+
+/** A fixture row as `src/db/queries/fixtures.ts` reads it (void already excluded). */
+export type PublicFixtureRow = {
+  fixtureKey: string;
+  season: number;
+  roundCode: string;
+  roundNumber: number | null;
+  roundType: FixtureRoundType;
+  /** `YYYY-MM-DD`, venue-local; NULL = TBC. */
+  matchDate: string | null;
+  /** Venue-local `HH:MM` as stored; NULL = TBC. */
+  matchTime: string | null;
+  venueSlug: string | null;
+  /** `venues.canonical_name` for a mapped venue, else the stored `venue_raw`; NULL = TBC. */
+  venueName: string | null;
+  venueState: string | null;
+  venueCountry: string | null;
+  homeClubId: number | null;
+  homeClubSlug: string | null;
+  homeClubName: string | null;
+  homePlaceholder: string | null;
+  awayClubId: number | null;
+  awayClubSlug: string | null;
+  awayClubName: string | null;
+  awayPlaceholder: string | null;
+  status: FixtureStatus;
+  statusReason: string | null;
+  confirmation: 'confirmed' | 'unconfirmed';
+  /** The §18 counts (`PLAYED_RESOLUTION_LATERAL`). */
+  exactCount: number;
+  exactMatchId: number | null;
+  swappedCount: number;
+  swappedMatchId: number | null;
+  /** `matches` rows for the same season and `round_code`, whatever the clubs (the label fallback, below). */
+  roundResultCount: number;
+};
+
+/**
+ * - `scheduled`: planned and confirmed.
+ * - `unconfirmed`: planned, the provider has not confirmed its details (migration 118). Still a scheduled fixture.
+ * - `cancelled`: a real scheduled event that did not happen (reason shown).
+ * - `played`: exactly one `matches` row is this fixture (§18); links to it.
+ * - `result-recorded`: results exist that this fixture cannot be bound to by identity: an ambiguous resolution, or a
+ *   participant still a provider label in a round that has results (a final whose label was never refreshed). It
+ *   links to the season's results and is never upcoming; no single match is guessed.
+ */
+export type FixtureState = 'scheduled' | 'unconfirmed' | 'cancelled' | 'played' | 'result-recorded';
+
+export type FixtureSide =
+  | { kind: 'club'; id: number; name: string; href: string }
+  | { kind: 'label'; label: string };
+
+export type FixtureView = {
+  key: string;
+  season: number;
+  roundCode: string;
+  roundLabel: string;
+  roundShort: string;
+  /** The round section's id on `/seasons/[year]/fixtures`. */
+  anchor: string;
+  /** `YYYY-MM-DD` for `<time dateTime>`, or null. */
+  date: string | null;
+  /** "Fri 5 Mar", or "Date TBC". */
+  dateText: string;
+  /** "Fri 5 Mar 2027", or "Date TBC". */
+  dateTextLong: string;
+  /** "7:40 pm", or "TBC" (a date with no time, or no date). */
+  timeText: string;
+  /** "AEDT" where the zone is established, "local time" otherwise; null when there is no time to qualify. */
+  zoneText: string | null;
+  home: FixtureSide;
+  away: FixtureSide;
+  /** Null = venue TBC. */
+  venue: { name: string; href: string | null } | null;
+  state: FixtureState;
+  statusText: string;
+  /** The cancellation reason, verbatim; null otherwise. */
+  statusDetail: string | null;
+  /** `/matches/<id>` (played) or `/seasons/<year>` (result recorded); null otherwise. */
+  resultHref: string | null;
+  resultLabel: string | null;
+};
+
+export type FixtureRoundGroup = {
+  roundCode: string;
+  label: string;
+  short: string;
+  anchor: string;
+  fixtures: FixtureView[];
+};
+
+/** Not-yet-known values, worded once. */
+export const DATE_TBC = 'Date TBC';
+export const TIME_TBC = 'TBC';
+export const VENUE_TBC = 'Venue TBC';
+export const LOCAL_TIME = 'local time';
+
+/** The page's standing note: what a fixture is, and what its times mean. Every presentation prints it verbatim. */
+export const FIXTURE_NOTE = 'The schedule as recorded in AFLDB. Each time is local to the venue and is labelled with '
+  + 'the venue’s time zone only where AFLDB records it. A fixture is a plan, not a result: nothing here counts in '
+  + 'ladders, records or statistics, and a match links to its result once it has been played.';
+
+export function fixturesPath(season: number): string {
+  return `${seasonPath(season)}/fixtures`;
+}
+
+export function roundAnchor(roundCode: string): string {
+  return `round-${roundCode.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+}
+
+// --- dates and times ------------------------------------------------------
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+function parseIsoDate(value: string | null): { y: number; m: number; d: number } | null {
+  if (value === null) return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  const y = Number(match[1]);
+  const m = Number(match[2]);
+  const d = Number(match[3]);
+  const probe = new Date(Date.UTC(y, m - 1, d));
+  if (probe.getUTCFullYear() !== y || probe.getUTCMonth() !== m - 1 || probe.getUTCDate() !== d) return null;
+  return { y, m, d };
+}
+
+/**
+ * A stored calendar date as the venue's own calendar states it: "Fri 5 Mar" (or with the year). The date is a
+ * calendar fact with no instant attached, so it is formatted from its parts, never through a time zone. NULL (or a
+ * value that is not a real date) is "Date TBC".
+ */
+export function formatFixtureDate(value: string | null, withYear = false): string {
+  const parts = parseIsoDate(value);
+  if (!parts) return DATE_TBC;
+  const weekday = WEEKDAYS[new Date(Date.UTC(parts.y, parts.m - 1, parts.d)).getUTCDay()];
+  const text = `${weekday} ${parts.d} ${MONTHS[parts.m - 1]}`;
+  return withYear ? `${text} ${parts.y}` : text;
+}
+
+function parseTime(value: string | null): { h: number; min: number } | null {
+  if (value === null) return null;
+  const match = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
+  if (!match) return null;
+  const h = Number(match[1]);
+  const min = Number(match[2]);
+  if (h > 23 || min > 59) return null;
+  return { h, min };
+}
+
+/**
+ * The stored venue-local `HH:MM` on a 12-hour clock: "7:40 pm". NULL is "TBC" (never "12:00 am"). A stored value
+ * that is not `HH:MM` is printed verbatim rather than reinterpreted.
+ */
+export function formatFixtureTime(value: string | null): string {
+  if (value === null || value.trim() === '') return TIME_TBC;
+  const parts = parseTime(value);
+  if (!parts) return value.trim();
+  const hour12 = parts.h % 12 === 0 ? 12 : parts.h % 12;
+  return `${hour12}:${String(parts.min).padStart(2, '0')} ${parts.h < 12 ? 'am' : 'pm'}`;
+}
+
+// --- zones ----------------------------------------------------------------
+
+type ZoneFamily = { zone: string; standard: [abbr: string, offset: string]; daylight?: [abbr: string, offset: string] };
+
+const EASTERN: Omit<ZoneFamily, 'zone'> = { standard: ['AEST', '+10:00'], daylight: ['AEDT', '+11:00'] };
+const CENTRAL: Omit<ZoneFamily, 'zone'> = { standard: ['ACST', '+09:30'], daylight: ['ACDT', '+10:30'] };
+
+/**
+ * Australian states and territories and their IANA zone. The only zone source AFLDB stores is `venues.state`
+ * (`venues` has no timezone column, and the provider's `venue.timezone` is not persisted), so a zone is established
+ * only for an Australian venue whose state is one of these. Every other venue, including any overseas venue and any
+ * venue with no recorded state, is "local time".
+ */
+const STATE_ZONES: Readonly<Record<string, ZoneFamily>> = (() => {
+  const families: [names: string[], family: ZoneFamily][] = [
+    [['VIC', 'VICTORIA'], { zone: 'Australia/Melbourne', ...EASTERN }],
+    [['NSW', 'NEW SOUTH WALES'], { zone: 'Australia/Sydney', ...EASTERN }],
+    [['ACT', 'AUSTRALIAN CAPITAL TERRITORY'], { zone: 'Australia/Sydney', ...EASTERN }],
+    [['TAS', 'TASMANIA'], { zone: 'Australia/Hobart', ...EASTERN }],
+    [['QLD', 'QUEENSLAND'], { zone: 'Australia/Brisbane', standard: ['AEST', '+10:00'] }],
+    [['SA', 'SOUTH AUSTRALIA'], { zone: 'Australia/Adelaide', ...CENTRAL }],
+    [['NT', 'NORTHERN TERRITORY'], { zone: 'Australia/Darwin', standard: ['ACST', '+09:30'] }],
+    [['WA', 'WESTERN AUSTRALIA'], { zone: 'Australia/Perth', standard: ['AWST', '+08:00'] }],
+  ];
+  const out: Record<string, ZoneFamily> = {};
+  for (const [names, family] of families) for (const name of names) out[name] = family;
+  return out;
+})();
+
+/** The IANA zone of a venue, or null when stored data does not establish it. */
+export function venueTimeZone(state: string | null, country: string | null): string | null {
+  return zoneFamily(state, country)?.zone ?? null;
+}
+
+function zoneFamily(state: string | null, country: string | null): ZoneFamily | null {
+  if (state === null || country === null) return null;
+  if (country.trim().toLowerCase() !== 'australia') return null;
+  return STATE_ZONES[state.trim().toUpperCase().replace(/\./g, '')] ?? null;
+}
+
+function offsetToMinutes(offset: string): number {
+  const match = /^([+-])(\d{2}):(\d{2})$/.exec(offset);
+  if (!match) return Number.NaN;
+  return (match[1] === '-' ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3]));
+}
+
+/** The zone's UTC offset at an instant (`+11:00`), or null when the runtime cannot say. */
+function offsetAt(zone: string, instant: Date): string | null {
+  try {
+    const part = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset' })
+      .formatToParts(instant)
+      .find((p) => p.type === 'timeZoneName')?.value;
+    const match = part ? /^GMT([+-]\d{2}:\d{2})$/.exec(part) : null;
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The abbreviation in force at the venue for a stored local date and time ("AEDT"), or null when the zone is not
+ * established or the runtime cannot confirm the offset. The local wall time is turned into an instant with the
+ * zone's standard offset and the zone's actual offset at that instant decides standard or daylight time; Australian
+ * changes happen at 2-3 am, so a match time is never inside the ambiguous hour. Null means "local time", never a guess.
+ */
+export function zoneAbbreviation(
+  state: string | null, country: string | null, date: string | null, time: string | null,
+): string | null {
+  const family = zoneFamily(state, country);
+  const day = parseIsoDate(date);
+  const clock = parseTime(time);
+  if (!family || !day || !clock) return null;
+  const standardMinutes = offsetToMinutes(family.standard[1]);
+  const instant = new Date(Date.UTC(day.y, day.m - 1, day.d, clock.h, clock.min) - standardMinutes * 60_000);
+  const actual = offsetAt(family.zone, instant);
+  if (actual === family.standard[1]) return family.standard[0];
+  if (family.daylight && actual === family.daylight[1]) return family.daylight[0];
+  return null;
+}
+
+// --- states and the view --------------------------------------------------
+
+function side(id: number | null, slug: string | null, name: string | null, placeholder: string | null): FixtureSide {
+  if (id !== null && slug !== null && name !== null) return { kind: 'club', id, name, href: clubPath(slug) };
+  // The participant CHECKs (migration 118) make a NULL club carry a non-blank label.
+  return { kind: 'label', label: (placeholder ?? '').trim() };
+}
+
+/** The state of one fixture, from its stored status and the read-time played resolution only. */
+export function fixtureState(row: PublicFixtureRow): { state: FixtureState; matchId: number | null } {
+  const resolution = resolvePlayed({
+    status: row.status,
+    exactCount: row.exactCount,
+    exactMatchId: row.exactMatchId,
+    swappedCount: row.swappedCount,
+    swappedMatchId: row.swappedMatchId,
+  });
+  if ((resolution.state === 'played' || resolution.state === 'played_home_away_differs') && resolution.matchId !== null) {
+    return { state: 'played', matchId: resolution.matchId };
+  }
+  if (resolution.state === 'ambiguous') return { state: 'result-recorded', matchId: null };
+  const hasLabel = row.homeClubId === null || row.awayClubId === null;
+  if (hasLabel && row.roundResultCount > 0) return { state: 'result-recorded', matchId: null };
+  if (row.status === 'cancelled') return { state: 'cancelled', matchId: null };
+  if (row.confirmation === 'unconfirmed') return { state: 'unconfirmed', matchId: null };
+  return { state: 'scheduled', matchId: null };
+}
+
+const STATUS_TEXT: Record<FixtureState, string> = {
+  scheduled: 'Scheduled',
+  unconfirmed: 'To be confirmed',
+  cancelled: 'Cancelled',
+  played: 'Played',
+  'result-recorded': 'Result recorded',
+};
+
+export function toFixtureView(row: PublicFixtureRow): FixtureView {
+  const { state, matchId } = fixtureState(row);
+  const hasTime = row.matchDate !== null && row.matchTime !== null && row.matchTime.trim() !== '';
+  const abbr = hasTime ? zoneAbbreviation(row.venueState, row.venueCountry, row.matchDate, row.matchTime) : null;
+  return {
+    key: row.fixtureKey,
+    season: row.season,
+    roundCode: row.roundCode,
+    roundLabel: formatRound(row.roundType, row.roundNumber),
+    roundShort: formatRoundShort(row.roundType, row.roundNumber),
+    anchor: roundAnchor(row.roundCode),
+    date: parseIsoDate(row.matchDate) ? row.matchDate : null,
+    dateText: formatFixtureDate(row.matchDate),
+    dateTextLong: formatFixtureDate(row.matchDate, true),
+    timeText: hasTime ? formatFixtureTime(row.matchTime) : TIME_TBC,
+    zoneText: hasTime ? (abbr ?? LOCAL_TIME) : null,
+    home: side(row.homeClubId, row.homeClubSlug, row.homeClubName, row.homePlaceholder),
+    away: side(row.awayClubId, row.awayClubSlug, row.awayClubName, row.awayPlaceholder),
+    venue: row.venueName === null || row.venueName.trim() === ''
+      ? null
+      : { name: row.venueName, href: row.venueSlug === null ? null : venuePath(row.venueSlug) },
+    state,
+    statusText: STATUS_TEXT[state],
+    statusDetail: state === 'cancelled' ? (row.statusReason?.trim() || null) : null,
+    resultHref: state === 'played' && matchId !== null ? matchPath(matchId) : state === 'result-recorded' ? seasonPath(row.season) : null,
+    resultLabel: state === 'played' ? 'Match result' : state === 'result-recorded' ? 'Season results' : null,
+  };
+}
+
+/** True for a fixture a reader should still expect to see played (scheduled or unconfirmed, not played). */
+export function isUpcomingState(state: FixtureState): boolean {
+  return state === 'scheduled' || state === 'unconfirmed';
+}
+
+// --- grouping and ordering ------------------------------------------------
+
+const FINALS_ORDER: readonly FixtureRoundType[] = [
+  'wildcard_final', 'qualifying_final', 'elimination_final', 'semi_final', 'preliminary_final', 'grand_final',
+];
+
+function roundRank(roundType: FixtureRoundType, roundNumber: number | null): number {
+  if (roundType === 'home_and_away') return roundNumber ?? 999;
+  return 1000 + FINALS_ORDER.indexOf(roundType);
+}
+
+/** Dated fixtures first by date then time (a TBC time last within its day), every undated fixture after them. */
+function compareWithinRound(a: PublicFixtureRow, b: PublicFixtureRow): number {
+  if (a.matchDate !== b.matchDate) {
+    if (a.matchDate === null) return 1;
+    if (b.matchDate === null) return -1;
+    return a.matchDate < b.matchDate ? -1 : 1;
+  }
+  const ta = parseTime(a.matchTime);
+  const tb = parseTime(b.matchTime);
+  if (ta && tb) return (ta.h * 60 + ta.min) - (tb.h * 60 + tb.min);
+  if (ta) return -1;
+  if (tb) return 1;
+  return 0;
+}
+
+/**
+ * Every fixture exactly once, grouped by its round (`round_code`), rounds in competition order (home-and-away by
+ * number, then the finals in series order), fixtures within a round dated first and TBC last. The input order breaks
+ * ties (the reader orders by id), so the output is deterministic.
+ */
+export function groupFixtureRounds(rows: readonly PublicFixtureRow[]): FixtureRoundGroup[] {
+  const byRound = new Map<string, { rank: number; rows: PublicFixtureRow[] }>();
+  for (const row of rows) {
+    const entry = byRound.get(row.roundCode) ?? { rank: roundRank(row.roundType, row.roundNumber), rows: [] };
+    entry.rows.push(row);
+    byRound.set(row.roundCode, entry);
+  }
+  return [...byRound.entries()]
+    .sort(([codeA, a], [codeB, b]) => a.rank - b.rank || (codeA < codeB ? -1 : codeA > codeB ? 1 : 0))
+    .map(([roundCode, entry]) => {
+      const sorted = entry.rows.map((row, index) => ({ row, index }))
+        .sort((x, y) => compareWithinRound(x.row, y.row) || x.index - y.index)
+        .map(({ row }) => toFixtureView(row));
+      const first = entry.rows[0];
+      return {
+        roundCode,
+        label: formatRound(first.roundType, first.roundNumber),
+        short: formatRoundShort(first.roundType, first.roundNumber),
+        anchor: roundAnchor(roundCode),
+        fixtures: sorted,
+      };
+    });
+}
+
+/** "9 fixtures" / "1 fixture". */
+export function fixtureCountText(count: number): string {
+  return `${count.toLocaleString('en-AU')} ${count === 1 ? 'fixture' : 'fixtures'}`;
+}
+
+// --- the club panel -------------------------------------------------------
+
+export type ClubUpcomingFixture = FixtureView & {
+  /** The other side, from the club's point of view. */
+  opponent: FixtureSide;
+  /** "Home" or "Away" as the fixture records it. */
+  homeOrAway: 'Home' | 'Away';
+};
+
+/**
+ * A club's upcoming fixtures: the rows naming the club, still `scheduled` or `unconfirmed` and not played (by the
+ * same §18 resolution), dated today or later, or undated in the current season or a later one. Ordered by date and
+ * time, undated last (by season, then round). `todayUtc` is the caller's `YYYY-MM-DD`; a UTC date is used so a
+ * fixture is never dropped before its venue-local day has ended anywhere in Australia (UTC is behind every
+ * Australian zone), at the cost of keeping it until the next UTC day.
+ */
+export function selectClubUpcoming(
+  rows: readonly PublicFixtureRow[], clubId: number, todayUtc: string,
+): ClubUpcomingFixture[] {
+  const todayYear = Number(todayUtc.slice(0, 4));
+  const kept = rows
+    .map((row, index) => ({ row, index }))
+    .filter(({ row }) => row.homeClubId === clubId || row.awayClubId === clubId)
+    .filter(({ row }) => isUpcomingState(fixtureState(row).state))
+    .filter(({ row }) => (row.matchDate === null ? row.season >= todayYear : row.matchDate >= todayUtc));
+  kept.sort((x, y) => {
+    const a = x.row;
+    const b = y.row;
+    if ((a.matchDate === null) !== (b.matchDate === null)) return a.matchDate === null ? 1 : -1;
+    if (a.matchDate === null && b.matchDate === null) {
+      return a.season - b.season || roundRank(a.roundType, a.roundNumber) - roundRank(b.roundType, b.roundNumber)
+        || x.index - y.index;
+    }
+    return compareWithinRound(a, b) || x.index - y.index;
+  });
+  return kept.map(({ row }) => {
+    const view = toFixtureView(row);
+    const isHome = row.homeClubId === clubId;
+    return { ...view, opponent: isHome ? view.away : view.home, homeOrAway: isHome ? 'Home' : 'Away' };
+  });
+}
+
+/** The most rows the club panel lists; the rest are one link away on the season fixture page. */
+export const CLUB_PANEL_LIMIT = 6;
+
+/** The club panel's data, as the club page hands it to Classic and every design. */
+export type ClubUpcomingPanel = {
+  fixtures: ClubUpcomingFixture[];
+  total: number;
+  /** Each season the upcoming fixtures belong to, with its fixture page. */
+  seasons: { season: number; href: string }[];
+};
+
+export function clubUpcomingPanel(rows: readonly PublicFixtureRow[], clubId: number, todayUtc: string): ClubUpcomingPanel {
+  const all = selectClubUpcoming(rows, clubId, todayUtc);
+  const seasons = [...new Set(all.map((f) => f.season))].sort((a, b) => a - b)
+    .map((season) => ({ season, href: fixturesPath(season) }));
+  return { fixtures: all.slice(0, CLUB_PANEL_LIMIT), total: all.length, seasons };
+}
+
+/** The display name of a side: the club's name, or the provider's label verbatim. */
+export function sideName(s: FixtureSide): string {
+  return s.kind === 'club' ? s.name : s.label;
+}
+
+/** "1 Nov 2026" for the UTC calendar date (`YYYY-MM-DD`) the reader derives from the stored timestamp, or null. */
+export function formatRecordedDate(value: string | null): string | null {
+  const parts = parseIsoDate(value);
+  return parts ? `${parts.d} ${MONTHS[parts.m - 1]} ${parts.y}` : null;
+}
+
+/** The club panel's count line: "3 fixtures", or "Next 6 of 23 fixtures" when the list is capped. */
+export function clubPanelCountText(panel: ClubUpcomingPanel): string {
+  return panel.total > panel.fixtures.length
+    ? `Next ${panel.fixtures.length} of ${panel.total} fixtures`
+    : fixtureCountText(panel.total);
+}
