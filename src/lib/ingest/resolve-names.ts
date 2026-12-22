@@ -2,6 +2,12 @@ import 'server-only';
 
 import type { Sql, TransactionSql } from 'postgres';
 
+import sourceFamiliesRaw from '../../../data/reference/source-families.json';
+import {
+  parseSourceFamilyRegistry,
+  type SourceFamilyRegistry,
+} from '../acquisition/source-families';
+
 /**
  * AFLDB-ISSUE-381: the two read-only name resolvers, moved verbatim out of
  * `src/lib/ingest/datasets.ts`, a V2 legacy runtime module
@@ -152,6 +158,56 @@ export function openingRoundVerdict(shape: SeasonRoundShape): 'opening-round' | 
   return 'undecided';
 }
 
+/**
+ * AFLDB-ISSUE-384 follow-up A-01 / B2-006: whether the season's DECLARED round
+ * table says it has an Opening Round. The declaration is
+ * `data/reference/source-families.json` `round_vocabularies.afl_api_<season>`,
+ * the per-season table the AFL API settle already translates every round
+ * through (`afl-api-rounds.ts`); it is fixed before the season is played, so
+ * it does not depend on how much of round 2 is loaded.
+ *
+ * - `true`: a home-and-away row with API round 0 maps to AFLDB round 1 (the
+ *   AFL numbers the Opening Round 0; AFLDB counts it as round 1): 2024-2026.
+ * - `false`: API round 1 maps to AFLDB round 1 and there is no API round 0
+ *   (2022, 2023, and 2027, declared from the first 2027 feed with no Opening
+ *   Round).
+ * - `null`: no declared table for the season, or one of neither shape. The
+ *   caller then falls back to the loaded-shape verdict.
+ */
+export function declaredOpeningRound(registry: SourceFamilyRegistry, season: number): boolean | null {
+  const vocabulary = registry.roundVocabularies.get(`afl_api_${season}`);
+  if (!vocabulary || vocabulary.shape !== 'declared' || vocabulary.season !== season) return null;
+  const homeAndAway = vocabulary.rounds.filter((row) => row.roundType === 'home_and_away');
+  const canonicalOf = (apiRound: number) => homeAndAway.find((row) => row.apiRoundNumber === apiRound)?.canonicalRoundNumber;
+  if (canonicalOf(0) === 1 && canonicalOf(1) === 2) return true;
+  if (canonicalOf(0) === undefined && canonicalOf(1) === 1) return false;
+  return null;
+}
+
+/**
+ * Combines the declaration with the loaded-shape verdict. The declaration
+ * decides whenever it exists; the loaded shape, once it can tell, must agree
+ * with it, and a contradiction derives nothing (`undecided`) rather than pick
+ * a game by either rule. With no declaration the loaded verdict stands, as
+ * before.
+ */
+export function seasonOpeningRound(
+  declared: boolean | null,
+  loaded: ReturnType<typeof openingRoundVerdict>,
+): ReturnType<typeof openingRoundVerdict> {
+  if (declared === null) return loaded;
+  const fromDeclaration = declared ? 'opening-round' : 'no-opening-round';
+  if (loaded === 'undecided' || loaded === fromDeclaration) return fromDeclaration;
+  return 'undecided';
+}
+
+let sourceFamilyRegistry: SourceFamilyRegistry | null = null;
+/** Parsed once, on first use, fail-closed (`parseSourceFamilyRegistry`). */
+function declaredRegistry(): SourceFamilyRegistry {
+  sourceFamilyRegistry ??= parseSourceFamilyRegistry(sourceFamiliesRaw);
+  return sourceFamilyRegistry;
+}
+
 export async function findMatchForRound(
   sql: ReadSql,
   playerId: number,
@@ -192,9 +248,11 @@ export async function findMatchForRound(
     return matchId === null ? null : { matchId, viaOpeningRoundOffset: true };
   };
 
-  // From 2024 the season's shape decides, and only once it can be told
-  // (A-01): an Opening Round means N+1 only; no Opening Round means the exact
-  // round only; an undecided shape derives nothing rather than a wrong game.
+  // From 2024 the season's shape decides (A-01): an Opening Round means N+1
+  // only; no Opening Round means the exact round only. The declared round
+  // table settles the shape before round 2 has loaded (B2-006); without one,
+  // the loaded shape decides once it can tell. An undecided or contradicted
+  // shape derives nothing rather than a wrong game.
   if (numeric && season >= OPENING_ROUND_FIRST_SEASON) {
     const [shape] = await sql<SeasonRoundShape[]>`
       SELECT count(*) FILTER (WHERE round_code = '1')::int AS "round1",
@@ -202,7 +260,10 @@ export async function findMatchForRound(
              count(*) FILTER (WHERE round_number > 2)::int AS "later"
         FROM matches WHERE season = ${season} AND NOT is_final
     `;
-    const verdict = openingRoundVerdict(shape ?? { round1: 0, round2: 0, later: 0 });
+    const verdict = seasonOpeningRound(
+      declaredOpeningRound(declaredRegistry(), season),
+      openingRoundVerdict(shape ?? { round1: 0, round2: 0, later: 0 }),
+    );
     if (verdict === 'opening-round') return shifted();
     if (verdict === 'undecided') return null;
     const exact = await gameInRound(round);

@@ -56,7 +56,14 @@ import {
   resolveLinkFromSuggestion,
 } from '@/db/queries/player-links';
 import { createPlayer, validateNewPlayerFacts } from '@/db/queries/players';
-import { openingRoundVerdict, type SeasonRoundShape } from '@/lib/ingest/resolve-names';
+import {
+  declaredOpeningRound,
+  openingRoundVerdict,
+  seasonOpeningRound,
+  type SeasonRoundShape,
+} from '@/lib/ingest/resolve-names';
+import sourceFamiliesRaw from '../data/reference/source-families.json';
+import { parseSourceFamilyRegistry } from '@/lib/acquisition/source-families';
 import type {
   AflApiCandidateIdentityRow,
   AflApiForwardIdentityResult,
@@ -564,6 +571,13 @@ describe('22Under22 award-winner resolution', () => {
     ]);
   });
 
+  /**
+   * A 2024+ season with no declared AFL API round table in data/reference/source-families.json, so
+   * the loaded round shape alone decides (the A-01 fallback). Far in the future so a later
+   * declaration cannot silently change what these cases exercise; pinned below.
+   */
+  const UNDECLARED_SEASON = 2099;
+
   /** A complete 2024+ season with an Opening Round: 5 short-round-1 games, a full round 2, later rounds. */
   const OPENING_ROUND_SEASON = { round1: 5, round2: 9, later: 189 };
 
@@ -640,10 +654,12 @@ describe('22Under22 award-winner resolution', () => {
   });
 
   it('derives no match while round 2 is partly loaded, instead of the Opening Round game (AFLDB-ISSUE-384 A-01)', async () => {
-    // A live 2027 season: the 5-game Opening Round is loaded, round 2 has 3 games so far, nothing later.
-    // The old test (round 1 < round 2) was false here, so the source's round 1 fell back to the exact
-    // round and took the player's Opening Round game (900). Undecided now: no match until a later round loads.
-    const { tx, seen } = firstKickLink(2027, '1', { 1: 900, 2: 901 }, false, { round1: 5, round2: 3, later: 0 });
+    // A live season with no declared round table (UNDECLARED_SEASON; 2027 was used here until B2-006,
+    // but 2027 is now declared with no Opening Round): the 5-game Opening Round is loaded, round 2 has
+    // 3 games so far, nothing later. The old test (round 1 < round 2) was false here, so the source's
+    // round 1 fell back to the exact round and took the player's Opening Round game (900). Undecided
+    // now: no match until a later round loads.
+    const { tx, seen } = firstKickLink(UNDECLARED_SEASON, '1', { 1: 900, 2: 901 }, false, { round1: 5, round2: 3, later: 0 });
     installImportClient(tx);
 
     await resolveLink({ targetTable: 'player_achievements', targetId: 340, playerId: 9, adminUserId: 5, note: 'x' });
@@ -652,8 +668,8 @@ describe('22Under22 award-winner resolution', () => {
     expect(seen.some((query) => query.text.startsWith('SELECT COALESCE('))).toBe(false);
   });
 
-  it('takes round 2 once round 2 outnumbers the Opening Round, even with nothing later loaded (A-01)', async () => {
-    const { tx, seen } = firstKickLink(2027, '1', { 1: 900, 2: 901 }, false, { round1: 5, round2: 9, later: 0 });
+  it('takes round 2 once round 2 outnumbers the Opening Round, even with nothing later loaded (A-01, undeclared season)', async () => {
+    const { tx, seen } = firstKickLink(UNDECLARED_SEASON, '1', { 1: 900, 2: 901 }, false, { round1: 5, round2: 9, later: 0 });
     installImportClient(tx);
 
     await resolveLink({ targetTable: 'player_achievements', targetId: 341, playerId: 9, adminUserId: 5, note: 'x' });
@@ -661,13 +677,55 @@ describe('22Under22 award-winner resolution', () => {
     expect(await linkedMatchId(seen)).toEqual([901, 341]);
   });
 
-  it('keeps the exact round in a 2024+ season with a full round 1 once a later round is loaded (A-01)', async () => {
-    const { tx, seen } = firstKickLink(2027, '1', { 1: 900, 2: 901 }, false, { round1: 9, round2: 9, later: 9 });
+  it('keeps the exact round in a 2024+ season with a full round 1 once a later round is loaded (A-01, undeclared season)', async () => {
+    const { tx, seen } = firstKickLink(UNDECLARED_SEASON, '1', { 1: 900, 2: 901 }, false, { round1: 9, round2: 9, later: 9 });
     installImportClient(tx);
 
     await resolveLink({ targetTable: 'player_achievements', targetId: 342, playerId: 9, adminUserId: 5, note: 'x' });
 
     expect(await linkedMatchId(seen)).toEqual([900, 342]);
+  });
+
+  it('takes the exact round in 2027 while round 2 is partly loaded: declared with no Opening Round (B2-006)', async () => {
+    // March 2027, round 1 complete (9 games), round 2 three games in, nothing later. The loaded shape
+    // cannot tell yet, so A-01 alone derived NULL; the declared 2027 table (no Opening Round) decides.
+    const { tx, seen } = firstKickLink(2027, '1', { 1: 900, 2: 901 }, false, { round1: 9, round2: 3, later: 0 });
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 343, playerId: 9, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([900, 343]);
+  });
+
+  it('takes the exact round in 2027 with only round 1 loaded (B2-006)', async () => {
+    const { tx, seen } = firstKickLink(2027, '1', { 1: 900 }, false, { round1: 9, round2: 0, later: 0 });
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 344, playerId: 9, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([900, 344]);
+  });
+
+  it('shifts to round 2 in a declared Opening Round season while round 2 is partly loaded (B2-006)', async () => {
+    // 2026 is declared with an Opening Round (API round 0 = AFLDB round 1). With round 2 only three
+    // games in, the loaded shape is undecided; the declaration still shifts, never the Opening Round game.
+    const { tx, seen } = firstKickLink(2026, '1', { 1: 900, 2: 901 }, false, { round1: 5, round2: 3, later: 0 });
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 345, playerId: 9, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([901, 345]);
+  });
+
+  it('derives no match when the loaded shape contradicts the declared table (B2-006)', async () => {
+    // 2026 is declared with an Opening Round, but the loaded rounds read none (round 1 as large as
+    // round 2, later rounds loaded). Neither rule is trusted: NULL, retried on the next reload.
+    const { tx, seen } = firstKickLink(2026, '1', { 1: 900, 2: 901 }, false, { round1: 9, round2: 9, later: 9 });
+    installImportClient(tx);
+
+    await resolveLink({ targetTable: 'player_achievements', targetId: 346, playerId: 9, adminUserId: 5, note: 'x' });
+
+    expect(await linkedMatchId(seen)).toEqual([null, 346]);
   });
 
   it('leaves match_id alone when it links a row of another table', async () => {
@@ -706,6 +764,50 @@ describe('openingRoundVerdict (AFLDB-ISSUE-384 follow-up A-01)', () => {
     expect(() => openingRoundVerdict({ round1: '5', round2: '10', later: '0' } as unknown as SeasonRoundShape)).toThrow(TypeError);
     expect(() => openingRoundVerdict({ round1: 5, round2: 9.5, later: 0 })).toThrow(TypeError);
     expect(() => openingRoundVerdict({ round1: -1, round2: 9, later: 0 })).toThrow(TypeError);
+  });
+});
+
+describe('declared Opening Round (AFLDB-ISSUE-384 A-01 / B2-006)', () => {
+  const registry = parseSourceFamilyRegistry(sourceFamiliesRaw);
+
+  it('reads each declared season from data/reference/source-families.json', () => {
+    expect(declaredOpeningRound(registry, 2022)).toBe(false);
+    expect(declaredOpeningRound(registry, 2023)).toBe(false);
+    expect(declaredOpeningRound(registry, 2024)).toBe(true);
+    expect(declaredOpeningRound(registry, 2025)).toBe(true);
+    expect(declaredOpeningRound(registry, 2026)).toBe(true);
+    expect(declaredOpeningRound(registry, 2027)).toBe(false);
+  });
+
+  it('is null for a season with no declared table (the resolver tests rely on 2099 being undeclared)', () => {
+    expect(declaredOpeningRound(registry, 2099)).toBeNull();
+    expect(declaredOpeningRound(registry, 1992)).toBeNull();
+  });
+
+  it('is null for a declared table of neither shape', () => {
+    const odd = {
+      ...registry,
+      roundVocabularies: new Map([['afl_api_2030', {
+        key: 'afl_api_2030', shape: 'declared' as const, description: 'x', mappingStatus: 'declared' as const,
+        season: 2030, evidence: ['x'],
+        rounds: [
+          { apiRoundNumber: 1, apiAbbreviation: 'Rd 1', apiName: 'Round 1', roundType: 'home_and_away' as const, canonicalRoundNumber: 3, finalsLabelRules: null },
+        ],
+      }]]),
+    };
+    expect(declaredOpeningRound(odd, 2030)).toBeNull();
+  });
+
+  it('lets the declaration decide, the loaded shape only confirm, and a contradiction derive nothing', () => {
+    expect(seasonOpeningRound(null, 'undecided')).toBe('undecided');
+    expect(seasonOpeningRound(null, 'opening-round')).toBe('opening-round');
+    expect(seasonOpeningRound(null, 'no-opening-round')).toBe('no-opening-round');
+    expect(seasonOpeningRound(true, 'undecided')).toBe('opening-round');
+    expect(seasonOpeningRound(true, 'opening-round')).toBe('opening-round');
+    expect(seasonOpeningRound(true, 'no-opening-round')).toBe('undecided');
+    expect(seasonOpeningRound(false, 'undecided')).toBe('no-opening-round');
+    expect(seasonOpeningRound(false, 'no-opening-round')).toBe('no-opening-round');
+    expect(seasonOpeningRound(false, 'opening-round')).toBe('undecided');
   });
 });
 
