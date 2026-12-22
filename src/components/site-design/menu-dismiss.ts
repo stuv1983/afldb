@@ -46,13 +46,31 @@ export function useCloseOnFocusAway(
   const revealRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!open) return undefined;
+    // Focus that a pointer press moves (a press on a link below the menu focuses it before the release) is left to the
+    // outside-click close: closing here would collapse an in-flow menu mid-click and lose the click (CAND-M review RF
+    // C-1). The press is over once its click has been dispatched; a key press also ends it, so the keyboard path that
+    // this hook exists for is never skipped.
+    let pressing = false;
+    const onPress = () => { pressing = true; };
+    const onPressEnd = () => { window.setTimeout(() => { pressing = false; }, 0); };
+    const onKey = () => { pressing = false; };
     const onFocusIn = (event: FocusEvent) => {
-      if (!focusMovedAway(inside.map((ref) => ref.current), event.target)) return;
+      if (pressing || !focusMovedAway(inside.map((ref) => ref.current), event.target)) return;
       revealRef.current = event.target instanceof HTMLElement ? event.target : null;
       close();
     };
+    document.addEventListener('pointerdown', onPress, true);
+    document.addEventListener('click', onPressEnd, true);
+    document.addEventListener('pointercancel', onPressEnd, true);
+    document.addEventListener('keydown', onKey, true);
     document.addEventListener('focusin', onFocusIn);
-    return () => document.removeEventListener('focusin', onFocusIn);
+    return () => {
+      document.removeEventListener('pointerdown', onPress, true);
+      document.removeEventListener('click', onPressEnd, true);
+      document.removeEventListener('pointercancel', onPressEnd, true);
+      document.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('focusin', onFocusIn);
+    };
   }, [open, inside, close]);
   useLayoutEffect(() => {
     if (open) return;
@@ -64,7 +82,15 @@ export function useCloseOnFocusAway(
   }, [open]);
 }
 
-/** While `open`, a pointer press outside the toggle and the panel closes the menu (focus is not moved). */
+/**
+ * While `open`, a click outside the toggle and the panel closes the menu (focus is not moved).
+ *
+ * On `click`, not `pointerdown` (CAND-M review RF C-1): the Club Archive drawer and the Footy Record phone menu sit in the
+ * page flow, so closing on the press collapsed them before the release and moved what was under the pointer -- a press
+ * on a link below the open menu then released on another element and the click (or, on touch, the tap) was lost or went
+ * elsewhere. A `click` is dispatched after the activation it belongs to has hit its target, so the link still activates
+ * and the menu closes after it.
+ */
 export function useCloseOnOutsidePress(
   open: boolean,
   inside: ReadonlyArray<RefObject<HTMLElement | null>>,
@@ -72,10 +98,10 @@ export function useCloseOnOutsidePress(
 ): void {
   useEffect(() => {
     if (!open) return undefined;
-    const onPointer = (event: PointerEvent) => {
+    const onClick = (event: MouseEvent) => {
       if (focusMovedAway(inside.map((ref) => ref.current), event.target)) close();
     };
-    document.addEventListener('pointerdown', onPointer);
-    return () => document.removeEventListener('pointerdown', onPointer);
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
   }, [open, inside, close]);
 }

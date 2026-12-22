@@ -3645,10 +3645,19 @@ describe('design menus: focus-away and outside-press dismissal (AFLDB-ISSUE-420,
     expect(fr).toMatch(/setMenuOpen\(false\);\s*menuButtonRef\.current\?\.focus\(\);/);
   });
 
-  it('the hooks listen on focusin and pointerdown only while open, and remove the listener', () => {
+  // CAND-M review RF C-1: the outside close listens on `click`, not `pointerdown`, so a press on a link below an open
+  // in-flow menu (Club Archive drawer, Footy Record phone menu) is not lost to the collapse moving the page mid-click.
+  it('the hooks listen on focusin and click (never pointerdown) only while open, and remove the listener', () => {
     const src = cfs.readFileSync('src/components/site-design/menu-dismiss.ts', 'utf8');
-    expect(src).toMatch(/if \(!open\) return undefined;\s*const onFocusIn[\s\S]*?addEventListener\('focusin', onFocusIn\);\s*return \(\) => document\.removeEventListener\('focusin', onFocusIn\);/);
-    expect(src).toMatch(/addEventListener\('pointerdown', onPointer\);\s*return \(\) => document\.removeEventListener\('pointerdown', onPointer\);/);
+    expect(src).toMatch(/if \(!open\) return undefined;[\s\S]*?const onFocusIn[\s\S]*?addEventListener\('focusin', onFocusIn\);\s*return \(\) => \{[\s\S]*?document\.removeEventListener\('focusin', onFocusIn\);\s*\};/);
+    expect(src).toMatch(/if \(!open\) return undefined;\s*const onClick = \(event: MouseEvent\)[\s\S]*?addEventListener\('click', onClick\);\s*return \(\) => document\.removeEventListener\('click', onClick\);/);
+    // No close is ever bound to a press: pointerdown only marks a press in progress (capture), so focus it moves is
+    // left to the click; the press ends at that click, at pointercancel, or at any key press.
+    expect(src).not.toMatch(/addEventListener\('(mousedown|touchstart)'/);
+    expect(src.match(/addEventListener\('pointerdown', ([A-Za-z]+)/g)).toEqual(["addEventListener('pointerdown', onPress"]);
+    expect(src).toMatch(/const onPress = \(\) => \{ pressing = true; \};/);
+    expect(src).toMatch(/if \(pressing \|\| !focusMovedAway\(/);
+    expect(src).toMatch(/const onKey = \(\) => \{ pressing = false; \};/);
   });
 
   // Measured on a loopback build (Club Archive, 390px, Chromium): Tab out of the in-flow Tools drawer closed it, and its
