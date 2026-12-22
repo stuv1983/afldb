@@ -68,9 +68,10 @@ LKH=$(sha256sum < "$NM/../package-lock.json" | cut -c1-64)
 for d in "$CO" "$PGT" "$BK" "$WS/pg" "$WS/dump"; do [ ! -e "$d" ] || { echo "STOP $d exists (fresh workspace required)"; exit 2; }; done
 echo "PRE dump $DUMP0 sha256 $DSHA ($DSZ bytes); node_modules $NM lock ${LKH} (hash printed in full); free $(df -BG --output=avail /mnt/ssd | tail -n 1 | tr -d ' ')"
 # --- the private clone from the shipped bundle (F-007: no read of the live DEV checkout)
-[ -f "$BUNDLE" ] && git bundle verify "$BUNDLE" > /dev/null 2>&1 || { echo "STOP $BUNDLE is absent or does not verify"; exit 2; }
+# (22 Dec run 1 fix: git 2.43 refuses `bundle verify` outside a repository, so the clone is initialised first and verifies the bundle)
+[ -f "$BUNDLE" ] && git init -q "$CO" && git -C "$CO" bundle verify "$BUNDLE" > /dev/null 2>&1 || { echo "STOP $BUNDLE is absent or does not verify"; exit 2; }
 echo "BUNDLE refs: $(git bundle list-heads "$BUNDLE" | sed 's/ refs\/heads\// /' | awk '{print $2"="substr($1,1,8)}' | tr '\n' ' '); sha256 $(sha256sum < "$BUNDLE" | cut -c1-64)"
-git init -q "$CO" && git -C "$CO" fetch -q --no-tags "$BUNDLE" refs/heads/main:refs/remotes/origin/main refs/heads/candm:refs/heads/candm \
+git -C "$CO" fetch -q --no-tags "$BUNDLE" refs/heads/main:refs/remotes/origin/main refs/heads/candm:refs/heads/candm \
   && [ "$(git -C "$CO" rev-parse refs/remotes/origin/main)" = "$T" ] && [ "$(git -C "$CO" rev-parse refs/heads/candm)" = "$CAND" ] && git -C "$CO" merge-base --is-ancestor "$CAND" "$T" \
   && [ "$(git -C "$CO" show "$T:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | sha256sum | cut -c1-64)" = "$(sha256sum < "$S/SHA256SUMS" | cut -c1-64)" ] \
   && git -C "$CO" checkout -q -b main "$CAND" && git -C "$CO" branch -q -D candm \
