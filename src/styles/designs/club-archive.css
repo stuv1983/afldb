@@ -3709,6 +3709,12 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     position: static;
     box-shadow: none;
   }
+
+  /* The match-list rule paints the pinned Home cell opaque (--bg-raised) so scrolled cells pass beneath it. Unpinned, it
+     takes the row's own background, so a hovered row is shaded across every cell (review RX LOW-2). */
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3)) tbody tr > [data-ds-col="home"] {
+    background: transparent;
+  }
 }
 
 .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-fx-anchored [data-ds-scroll] .ds-table td[data-ds-col="status"] {
