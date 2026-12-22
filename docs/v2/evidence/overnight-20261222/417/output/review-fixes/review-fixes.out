@@ -1,0 +1,27 @@
+host=streamanator node=v22.23.2 2026-12-23T00:42:52+11:00
+417 rev=68208d2171680f34dfded65c8e016377b43677ed
+417 focused exit=0
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m754 passed[39m[22m[90m (754)[39m
+417 typecheck exit=0
+Generating route types...
+✓ Types generated successfully
+417 lint:gate exit=0
+Lint gate (ratchet): 338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43 (existing debt, not clean lint).
+Lint gate: PASSED (ratchet; existing debt remains).
+418 rev=9902506d4312389a33c03a1665d0eee3fab4d40a
+418 contract with bytes exit=0 PASS=132 FAIL=0 SKIP=0
+418 vitest with bytes exit=0
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+418 contract without bytes exit=0 PASS=126 FAIL=0 SKIP=1
+418 vitest without bytes exit=0
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m24 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (25)[39m
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mfitzRoy acquisition contract (tools/rebuild/fitzroy/fitzroy-contract.json)[2m > [22mcarries the ladder as a validation witness that can never become a fact source
+ [32m✓[39m tests/fitzroy-acquisition.test.ts[2m > [22mladder label contract (tests/python/ladder_identity_contract.py, AFLDB-ISSUE-418)[2m > [22mpasses its bytes-free sections (1-7 and the derived universe, 5b)[33m 404[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/fitzroy-acquisition.test.ts[2m > [22mladder label contract (tests/python/ladder_identity_contract.py, AFLDB-ISSUE-418)[2m > [22m[blocked: witness bytes not staged] passes its acquired-witness section (8)
+bytes restored: 130 entries
+ [32m✓[39m tests/fitzroy-acquisition.test.ts[2m > [22mladder label contract (tests/python/ladder_identity_contract.py, AFLDB-ISSUE-418)[2m > [22mpasses its bytes-free sections (1-7 and the derived universe, 5b)[33m 652[2mms[22m[39m
+ [32m✓[39m tests/fitzroy-acquisition.test.ts[2m > [22mladder label contract (tests/python/ladder_identity_contract.py, AFLDB-ISSUE-418)[2m > [22m[blocked: witness bytes not staged] passes its acquired-witness section (8)[32m 2[2mms[22m[39m
+REVIEW-FIXES-DONE

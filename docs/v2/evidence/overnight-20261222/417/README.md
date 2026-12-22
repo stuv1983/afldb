@@ -89,3 +89,38 @@ Viewport: Desktop Chrome 1280x720. Element: the Site design section.
 - The full DB-free suite was not run on this branch.
 - The main settings form has no stale-tab guard. A stale tab can still re-save values another tab changed, but it no
   longer rewrites keys whose values match storage.
+
+## Review fixes (stream RC review, 23 Dec 2026), commit `68208d21`
+
+Each finding below was fixed. All results are from Linux, run on streamanator under Node v22.23.2 at rev `68208d21`.
+The run outputs are in `output/review-fixes/`.
+
+- **A-L1.** `saveSiteDesign` takes `pg_advisory_xact_lock` on a fixed key before it reads. Two concurrent first saves
+  (no row yet) are therefore serialised, and the second is judged against the first one's row.
+  - Tests: the lock comes first, then the read, then the write, all in one transaction. A first-ever save audits
+    `previous: null`. A simulated concurrent first save is refused with nothing written.
+- **A-L3.** The 15-key `FOR UPDATE` select now has `ORDER BY key`.
+- **A-L2.**
+  - The page keys `SiteDesignSettings` by the stored design.
+  - The three refusals that read nothing now echo the earlier answer's `selected`, but only if it names a design.
+  - Test: the earlier `selected` is kept through each refusal, and an invalid one is never echoed.
+- **A-L5 (part).** `site-design-signout` now also depends on `site-design-save` when the opt-in flag is set.
+
+Mutation checks on the workstation:
+
+| Mutation | Tests failed |
+|---|---|
+| Lock removed | 3 |
+| `ORDER BY` removed | 1 |
+| Earlier `selected` no longer echoed | 1 |
+
+Each mutation was restored afterwards, and all 41 tests passed again.
+
+| Run | Result |
+|---|---|
+| `vitest run tests/admin-settings-actions.test.ts tests/auth.test.ts tests/site-design.test.ts` (heavy.sh) | 3 files, 754 passed, 0 failed, 0 skipped, exit 0 |
+| `npm run typecheck` (heavy.sh) | exit 0 |
+| `npm run lint:gate` (heavy.sh) | exit 0, ratchet 338 in 43 unchanged |
+
+The browser check was not re-run at `68208d21`, because it needs another production build. The new checks are covered
+by the unit tests above.
