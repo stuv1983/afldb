@@ -1,0 +1,165 @@
+{
+  "backlogIssues": [
+    {
+      "id": "3524",
+      "issue_key": "draftguru-person:https://www.draftguru.com.au/players/aaron_bruce/1",
+      "open": false,
+      "resolution": "accepted: DraftGuru counts his VFA games; checked against the club history (ISSUE-419 UI fixture).",
+      "games": 7,
+      "acceptance": {
+        "reason": "DraftGuru counts his VFA games; checked against the club history (ISSUE-419 UI fixture).",
+        "version": 1,
+        "workflow": "AFLDB-ISSUE-419",
+        "admin_user_id": 1
+      }
+    },
+    {
+      "id": "3525",
+      "issue_key": "draftguru-person:https://www.draftguru.com.au/players/abe_davis/1",
+      "open": true,
+      "resolution": null,
+      "games": 1,
+      "acceptance": null
+    },
+    {
+      "id": "3526",
+      "issue_key": "draftguru-person:https://www.draftguru.com.au/players/aaron_kite/1",
+      "open": true,
+      "resolution": null,
+      "games": 3,
+      "acceptance": null
+    },
+    {
+      "id": "3527",
+      "issue_key": "draftguru-person:https://www.draftguru.com.au/players/aaron_nietschke/1",
+      "open": true,
+      "resolution": null,
+      "games": 12,
+      "acceptance": null
+    },
+    {
+      "id": "3531",
+      "issue_key": "draftguru-person:https://www.draftguru.com.au/players/aaron_bruce/1",
+      "open": true,
+      "resolution": null,
+      "games": 8,
+      "acceptance": null
+    }
+  ],
+  "dobIssues": [
+    {
+      "id": "1",
+      "player": 6356,
+      "open": false,
+      "resolution": "accepted: Club records and the stored evidence support the existing date (ISSUE-419 UI fixture).",
+      "acceptance": {
+        "reason": "Club records and the stored evidence support the existing date (ISSUE-419 UI fixture).",
+        "version": 1,
+        "workflow": "AFLDB-ISSUE-419",
+        "stored_dob": "1997-03-06",
+        "admin_user_id": 1
+      }
+    },
+    {
+      "id": "2",
+      "player": 11113,
+      "open": true,
+      "resolution": null,
+      "acceptance": null
+    }
+  ],
+  "players": [
+    {
+      "id": 6356,
+      "dob": "1997-03-06",
+      "dob_disputed": false
+    },
+    {
+      "id": 11113,
+      "dob": "2002-09-19",
+      "dob_disputed": true
+    }
+  ],
+  "dataEdits": [
+    {
+      "id": "1",
+      "table_name": "players",
+      "row_id": 6356,
+      "field_group": "dob_conflict_accepted",
+      "admin_user_id": 1,
+      "note": "Club records and the stored evidence support the existing date (ISSUE-419 UI fixture).",
+      "old_values": {
+        "dob": "1997-03-06",
+        "resolved": false,
+        "dob_disputed": true,
+        "data_issue_id": "1"
+      },
+      "new_values": {
+        "dob": "1997-03-06",
+        "resolved": true,
+        "resolution": "accepted: Club records and the stored evidence support the existing date (ISSUE-419 UI fixture).",
+        "dob_disputed": false,
+        "data_issue_id": "1"
+      }
+    }
+  ],
+  "audit": [
+    {
+      "id": "4",
+      "actor_user_id": 1,
+      "actor_label": "i419-ui-super@example.invalid",
+      "action": "data_issue.accepted",
+      "detail": {
+        "issueId": "3524",
+        "workflow": "AFLDB-ISSUE-419",
+        "issueType": "unlinked_player_with_games",
+        "resolution": "accepted: DraftGuru counts his VFA games; checked against the club history (ISSUE-419 UI fixture).",
+        "reportedGames": 7
+      }
+    },
+    {
+      "id": "5",
+      "actor_user_id": 1,
+      "actor_label": "i419-ui-super@example.invalid",
+      "action": "data_issue.accepted",
+      "detail": {
+        "issueId": "1",
+        "workflow": "AFLDB-ISSUE-419",
+        "issueType": "dob_conflict",
+        "dataEditId": "1",
+        "resolution": "accepted: Club records and the stored evidence support the existing date (ISSUE-419 UI fixture)."
+      }
+    }
+  ],
+  "persons": [
+    {
+      "id": 2,
+      "player_id": null,
+      "link_status": "unmatched",
+      "is_matching_backlog": true,
+      "reported_games": 8
+    },
+    {
+      "id": 15,
+      "player_id": null,
+      "link_status": "unmatched",
+      "is_matching_backlog": true,
+      "reported_games": 3
+    },
+    {
+      "id": 19,
+      "player_id": null,
+      "link_status": "unmatched",
+      "is_matching_backlog": true,
+      "reported_games": 12
+    },
+    {
+      "id": 25,
+      "player_id": null,
+      "link_status": "unmatched",
+      "is_matching_backlog": true,
+      "reported_games": 1
+    }
+  ],
+  "playerCount": 13365
+}

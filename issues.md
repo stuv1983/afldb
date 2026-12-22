@@ -125,6 +125,8 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-409 | DEV lacks the ISSUE-333 O1 2026 coach assignments (environment divergence) | Low | DEV data | Open 21 Dec (proposal only; nothing written) | Owner decides: a DEV-capable variant of the reviewed O1 writer (436 rows), a refresh, or accept the divergence |
 | AFLDB-ISSUE-411 | Public AFL fixture experience from stored fixture data (enhancement) | Low | Frontend / fixtures (enhancement) | Open 21 Dec (scope and acceptance proposed; not implemented) | Owner approves scope and decides the open questions (timezone source, refresh cadence, placement); then a design-complete implementation (all four designs) |
 | AFLDB-ISSUE-414 | Rehearsal resolution guard is qualified for Node 22 only | Low | Testing / tooling | Open; **23 Dec: Candidate B hardening merged (translator-path resolver, every native image, node:ffi/node:sqlite, OpenSSL engines, worker threads; reproducer 61/61 on 22); lists stay [22]; next: one end-to-end policy-v3 rehearsal on Node 22 (R414 MED-3); owner decides requalification `8c6ae2f1`.** 22 Dec: unsupported majors refused before work starts (test preflight, launcher CLI), `engines.node` 22.x; investigated 22 Dec: only the ISSUE-316 rehearsal launch uses it, no workflow needs Node 26, ISSUE-350 opening unaffected; restriction retained | Requalify (Candidate B) before any move off Node 22 |
+| AFLDB-ISSUE-419 | Player discrepancies need an administrative resolution path, not operator SQL | Medium | Admin / data quality | Implemented and merged 23 Dec (`/admin/player-links/discrepancies`: reviewed, audited acceptance; no migration); not deployed to DEV or production | DEV deploy; owner-run writers on DEV per `OWNER-PRECHECKS.md`; first acceptance of each kind; owner Q1-Q5; **no production acceptance until AFLDB-ISSUE-421** |
+| AFLDB-ISSUE-421 | `data_issues` resolutions are not carried across a rebuild and promotion | Medium | Data / promotion | Open 23 Dec (review RE MED-1; pre-existing; static finding) | Owner chooses carry-over (replay by key / live-authoritative / accept loss); read-only count of resolved `data_issues` on production before the next promotion |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
 
@@ -57906,3 +57908,65 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
   ladder-witness stage passes). CAND-M's frozen copy keeps the old exact check.
 - **Future seasons:** a 2027 successor witness passes without edits if 2027 holds the lineage's clubs under their
   reviewed labels; a new club (for example Tasmania) fails until `clubs.json` and the label contract are reviewed.
+
+## AFLDB-ISSUE-419 — Player discrepancies (ISSUE-416 round 2) need an administrative resolution path, not operator SQL
+
+**Open · Medium · Admin / data quality (DraftGuru backlog, birth dates) · opened 22 December 2026** (owner-approved overnight stream E; branch `claude/on-419`, not part of CAND-M; no migration)
+
+> **Caution: do not accept discrepancies on production until [AFLDB-ISSUE-421](#afldb-issue-421) is decided** (a rebuild and promotion replaces `data_issues`, reopening every acceptance without a report).
+
+- **Problem:** ISSUE-416 round 2 made two writers record player discrepancies as `data_issues`:
+  - `tools/rebuild/draftguru/backlog_issues.sql` records `unlinked_player_with_games`, keyed `draftguru-person:<player_url>`: a DraftGuru person reported with senior games and linked to no player;
+  - `tools/migration/enrich_birth_dates_afltables.py` records `dob_conflict` under pass key `afltables_club_list`: an AFL Tables club list asserts a different birth date.
+
+  Both writers honour an adjudication (OD-G6 rule 4; the birth-date fingerprint rule). The only way to record an adjudication was hand-written SQL against `data_issues`. That is unaudited, easy to get subtly wrong (a resolution the writer reads as its own, a missing `reported_games` match), and a production-safety risk.
+- **Implemented (branch `claude/on-419`):**
+  - **Page:** `/admin/player-links/discrepancies`, linked from Player links; `data.playerLinks`. It has three views:
+    - backlog people, with source-reported games and goals, draft picks, the latest DraftGuru snapshot, the current status (open / accepted / reopen pending / not recorded) and a proposed resolution;
+    - confirmed-unlinked identities, with the decision, the administrator, the note and the issue state;
+    - birth-date disagreements, with every assertion (source, snapshot, evidence type, asserted date against the stored date at detection), the `player_birth_evidence` rows and the drift since detection. Open and accepted views.
+  - **One mutation per kind: an acceptance with a required reason (10 to 1,000 characters).**
+    - It resolves exactly the one open row as `accepted: <reason>` and adds `details.acceptance` (version, workflow, administrator, reason; for birth dates also the stored date). It runs on the import role, in one transaction, with row locks.
+    - It refuses if the evidence changed since the page was rendered: the backlog games figure, or the birth-date evidence token. It also refuses a linked person and a row already resolved.
+    - Backlog acceptance needs `data.playerLinks`. Birth-date acceptance needs `data.dataEditor`, recomputes `players.dob_disputed` for that player (D5 rule) and writes a `data_edits` row on `players` (field group `dob_conflict_accepted`) in the same transaction.
+    - Both write an `auth_audit_log` activity row, `data_issue.accepted`.
+  - **Never:**
+    - no link, unlink, player creation or `player_link_resolutions` row;
+    - no write to `draft_persons`, `draft_picks` or `players.dob`;
+    - no "adopt the source date" action (Q1);
+    - no change to either writer.
+  - **Writer alignment (verified, not changed):**
+    - The backlog writer files nothing for an accepted person while `details.reported_games` is unchanged (rule 4), and opens a new issue when the games change (rule 5). The accepted row stays in the history.
+    - The birth-date stage never refiles an adjudicated `(external_id, asserted, existing_at_detection)` fingerprint, whatever the resolution text. It refiles when the asserted date, the source path or the stored date changes (R-03).
+  - **Owner prep:** `tools/rebuild/draftguru/issue419_discrepancy_prechecks.sql`. This read-only script holds the F-005 (unkeyed legacy backlog rows) and R-04 (legacy-key birth-date adjudications refiled once) pre-checks, a prediction block and the D5 invariant. It comes with the interpretation and the verification procedure for an approved first writer run.
+- **Validation:** Linux `streamanator`, Node 22.23.2, private cluster, seeded + bridged base. Exact counts, exit codes and revision: the stream E record, [docs/v2/evidence/overnight-20261222/419/RETURN.md](docs/v2/evidence/overnight-20261222/419/RETURN.md) (screenshots `ui-r2/`, `ui-legacy/`; owner pre-check guide `OWNER-PRECHECKS.md`).
+  - Tests: typecheck, lint gate and DB-free focused suites; integration suites `draftguru-import` (the real importer re-run after a committed acceptance, the real writer on changed games), `dob-enrichment-issues` (the real reconcile around a committed acceptance) and `release-gates` (87 cases: the new case admits an acceptance for both writers).
+  - Production-mode build plus Playwright captures with synthetic administrators in the private copy only.
+- **Independent review RE (`claude/on-419` @ `4321cbf1`, verdict MERGE, 0 CRIT/HIGH):** LOW-1 (the birth-date token now covers the stored date and the evidence shown, compared after both row locks), LOW-3 (5 s lock timeout and 30 s statement timeout on every acceptance, mapped to a retryable message) and LOW-4 (no form, and a server refusal, for a birth-date row with no recorded assertion) are fixed on the branch with tests, including a real concurrent date change and a real held lock. LOW-2 and MED-1 are recorded (Q4, Q3).
+- **Review round 2 and merge validation (23 Dec):** review RE round 2 **MERGE** (LOW-1/3/4 closed; new R2-L1: at 390 px the decision text and reason box sit behind the table scroll, recorded). The coordinator full-suite run on main + this branch found one failure, the V2-GAP-006 season-seal call-site inventory (58 vs 57: the new `recordDataEdit` call is correctly declared `players` / `{ kind: 'reference' }`); the count was raised per the test's declared procedure (`a10e2fc3`). Then full DB-free suite on the integration build `48b4ffa0` (main `921feecd` + ISSUE-419 `a10e2fc3` + ISSUE-411 `c9e85eda`; Linux Node 22.23.2, `.venv`, snapshots staged, no source root): 221 files, 14,746 passed / 0 failed / 24 skipped, exit 0; preflight, typecheck and lint:gate exit 0.
+- **Found and fixed during validation:**
+  - **Layout.** The six-column tables pushed the form off-screen at 1440 px. Each discrepancy now has a full-width decision row.
+  - **Read-model query.** The "open outside the backlog" count was planned as a quadratic nested-loop anti join on statistics left stale by a reload: 1.3-4.3 s at 3,516 people, past the app role's 5 s timeout. It is now derived without a join: 59-151 ms on stale statistics.
+- **Observation (ISSUE-416 writer, unchanged here):** `backlog_issues.sql` takes 7.6-9.1 s against 3,516 unbridged backlog people. That is harmless inside the importer (no statement timeout). Bridged DEV and production carry a small backlog. Worth knowing if the writer is ever run from an app-pool context.
+- **Owner questions:**
+  - **(Q1)** Offer an audited "adopt the source date" action? Not built; recommended no. Corrections stay in the Data Editor with its own evidence rules.
+  - **(Q2)** A manual "reopen" of an acceptance? Not built. Reopening is the writers' job, on material evidence change.
+  - **(Q3) CONFIRMED by independent review RE (MED-1, pre-existing):** acceptances live in `data_issues`, which has no promotion treatment (`tools/db/promotion-inventory.ts`), so a rebuild and promotion reopens every accepted discrepancy and leaves `data_edits`/`auth_audit_log` rows pointing at ids that no longer mean the same row. **Do not accept on production until the carry-over is decided**; tracked as a separate issue the coordinator opens (to be cross-referenced here).
+  - **(Q4) = review RE LOW-2, recorded, not changed:** a backlog acceptance's only transactional record is `details.acceptance` on the issue row; its `auth_audit_log` row is written after commit on the auth pool and a failure there is a warning (the existing player-links pattern). Closing it needs a migration admitting `data_issues` in the `data_edits` table-name CHECK. Is the current record sufficient?
+  - **(Q5)** `dob_internal_conflict` is not covered. Its writer has no acceptance rule.
+- **Next:**
+  1. Owner review and merge of `claude/on-419` (after the CAND-M production release; it changes no schema).
+  2. DEV deploy.
+  3. Owner-run writers on DEV per the pre-check procedure.
+  4. Accept a first discrepancy of each kind and re-run the writers unchanged.
+  5. Answer Q1 to Q5.
+  6. Then production, as part of a later release.
+
+## AFLDB-ISSUE-421 — `data_issues` resolutions are not carried across a rebuild and promotion (acceptances reopen silently)
+
+**Open · Medium · Data / promotion · opened 23 December 2026** (independent review RE of AFLDB-ISSUE-419, finding MED-1; pre-existing: the mechanism predates ISSUE-419 — ISSUE-090 D1, ISSUE-416 OD-G6 rule 4)
+
+- **Problem (static review, not reproduced end to end):** `tools/db/promotion-inventory.ts` has no `data_issues` entry, and its contract (lines 14-19) lets the rebuilt copy stand for import-writable tables. A rebuild and promotion therefore replaces `data_issues` with the rebuilt copy: every resolution — operator-SQL adjudications today, AFLDB-ISSUE-419 acceptances once that page is used — comes back open, `players.dob_disputed` is set again for accepted birth-date discrepancies, and nothing reports the loss. Reinstated `data_edits` and `auth_audit_log` rows that carry a `data_issue_id` would then point at nothing or at an unrelated row. The reviewer inferred the table's registry membership from the 045 seed and the writers running as `afldb_import`; the name was not seen typed in the registry.
+- **Exposure now:** no AFLDB-ISSUE-419 acceptance exists anywhere outside private test copies (the page is not deployed). Whether production holds operator-SQL resolutions of `data_issues` that a future promotion would lose has not been checked (production read not authorised overnight).
+- **Options (owner decides):** (a) replay resolutions by stable key (issue type + key) across promotion, with a promotion gate that counts resolved rows before and after (reviewer's recommendation); (b) classify `data_issues` as live-authoritative in the promotion inventory; (c) accept the loss and re-adjudicate after each promotion (not recommended).
+- **Next:** owner chooses (a)/(b)/(c); until then, no discrepancy acceptance on production (AFLDB-ISSUE-419 caution); before the next production promotion, a read-only count of resolved `data_issues` rows on the live database.

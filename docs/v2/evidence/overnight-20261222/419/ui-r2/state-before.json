@@ -1,0 +1,97 @@
+{
+  "backlogIssues": [
+    {
+      "id": "3524",
+      "issue_key": "draftguru-person:https://www.draftguru.com.au/players/aaron_bruce/1",
+      "open": true,
+      "resolution": null,
+      "games": 7,
+      "acceptance": null
+    },
+    {
+      "id": "3525",
+      "issue_key": "draftguru-person:https://www.draftguru.com.au/players/abe_davis/1",
+      "open": true,
+      "resolution": null,
+      "games": 1,
+      "acceptance": null
+    },
+    {
+      "id": "3526",
+      "issue_key": "draftguru-person:https://www.draftguru.com.au/players/aaron_kite/1",
+      "open": true,
+      "resolution": null,
+      "games": 3,
+      "acceptance": null
+    },
+    {
+      "id": "3527",
+      "issue_key": "draftguru-person:https://www.draftguru.com.au/players/aaron_nietschke/1",
+      "open": true,
+      "resolution": null,
+      "games": 12,
+      "acceptance": null
+    }
+  ],
+  "dobIssues": [
+    {
+      "id": "1",
+      "player": 6356,
+      "open": true,
+      "resolution": null,
+      "acceptance": null
+    },
+    {
+      "id": "2",
+      "player": 11113,
+      "open": true,
+      "resolution": null,
+      "acceptance": null
+    }
+  ],
+  "players": [
+    {
+      "id": 6356,
+      "dob": "1997-03-06",
+      "dob_disputed": true
+    },
+    {
+      "id": 11113,
+      "dob": "2002-09-19",
+      "dob_disputed": true
+    }
+  ],
+  "dataEdits": [],
+  "audit": [],
+  "persons": [
+    {
+      "id": 2,
+      "player_id": null,
+      "link_status": "unmatched",
+      "is_matching_backlog": true,
+      "reported_games": 7
+    },
+    {
+      "id": 15,
+      "player_id": null,
+      "link_status": "unmatched",
+      "is_matching_backlog": true,
+      "reported_games": 3
+    },
+    {
+      "id": 19,
+      "player_id": null,
+      "link_status": "unmatched",
+      "is_matching_backlog": true,
+      "reported_games": 12
+    },
+    {
+      "id": 25,
+      "player_id": null,
+      "link_status": "unmatched",
+      "is_matching_backlog": true,
+      "reported_games": 1
+    }
+  ],
+  "playerCount": 13365
+}
