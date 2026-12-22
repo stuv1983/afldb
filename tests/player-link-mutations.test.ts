@@ -56,6 +56,19 @@ import {
   resolveLinkFromSuggestion,
 } from '@/db/queries/player-links';
 import { createPlayer, validateNewPlayerFacts } from '@/db/queries/players';
+import {
+  acceptBacklogDiscrepancyAction,
+  acceptBirthDateDiscrepancyAction,
+} from '@/app/admin/player-links/discrepancies/actions';
+import {
+  ACCEPTANCE_PREFIX,
+  acceptBacklogDiscrepancy,
+  acceptBirthDateDiscrepancy,
+  isAcceptanceResolution,
+  validateAcceptanceReason,
+  WRITER_FIXED_RESOLUTIONS,
+  WRITER_LINK_RESOLUTION_PREFIX,
+} from '@/db/queries/player-discrepancies';
 import { openingRoundVerdict, type SeasonRoundShape } from '@/lib/ingest/resolve-names';
 import type {
   AflApiCandidateIdentityRow,
@@ -4207,5 +4220,196 @@ describe('submitPlayerLinkSuggestion: the anonymous public tip (AFLDB-ISSUE-363 
     mocks.requestIp.mockResolvedValue('198.51.100.250');
     expect(await submitPlayerLinkSuggestion({ status: 'idle' }, tip(valid))).toEqual({ status: 'thanks' });
     expect(inserts()).toHaveLength(13);
+  });
+});
+
+// AFLDB-ISSUE-419: accepting an ISSUE-416 round 2 discrepancy (src/db/queries/player-discrepancies.ts and the two
+// Server Actions of /admin/player-links/discrepancies). The integration suites run the real writers around the real
+// acceptance (draftguru-import, dob-enrichment-issues, release-gates); these pin the boundary and the write set.
+describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
+  const REASON = 'DraftGuru counts his VFA games; checked against the club history.';
+
+  it('requires a reason of 10 to 1,000 characters and normalises it', () => {
+    expect(validateAcceptanceReason('')).toMatchObject({ ok: false, error: expect.stringContaining('required') });
+    expect(validateAcceptanceReason('   \r\n ')).toMatchObject({ ok: false, error: expect.stringContaining('required') });
+    expect(validateAcceptanceReason(null)).toMatchObject({ ok: false });
+    expect(validateAcceptanceReason('too short')).toMatchObject({ ok: false, error: expect.stringContaining('at least 10') });
+    expect(validateAcceptanceReason('x'.repeat(1001))).toMatchObject({ ok: false, error: expect.stringContaining('1000') });
+    expect(validateAcceptanceReason('  line one\r\nline two  ')).toEqual({ ok: true, reason: 'line one\nline two' });
+  });
+
+  it("reads an acceptance exactly as the backlog writer does, and the writer's own strings are still its own", () => {
+    // Source contract: the writer (one statement, both importer paths) still treats these, and only these, as its own.
+    const writer = readFileSync(join(process.cwd(), 'tools', 'rebuild', 'draftguru', 'backlog_issues.sql'), 'utf8');
+    for (const fixed of WRITER_FIXED_RESOLUTIONS) expect(writer).toContain(`'${fixed}'`);
+    expect(writer).toContain(`NOT starts_with(latest.resolution, '${WRITER_LINK_RESOLUTION_PREFIX}')`);
+    expect(writer).toContain("btrim(latest.resolution) <> ''");
+    expect(writer).toContain("latest.details -> 'reported_games' = to_jsonb(b.reported_games)");
+    // An administrator acceptance always qualifies; nothing the writer or a link writes does.
+    expect(isAcceptanceResolution(`${ACCEPTANCE_PREFIX}${REASON}`)).toBe(true);
+    for (const fixed of WRITER_FIXED_RESOLUTIONS) expect(isAcceptanceResolution(fixed)).toBe(false);
+    expect(isAcceptanceResolution('linked to player 7 (bridge)')).toBe(false);
+    expect(isAcceptanceResolution('linked to player 7 by an administrator')).toBe(false);
+    expect(isAcceptanceResolution('  ')).toBe(false);
+    expect(isAcceptanceResolution(null)).toBe(false);
+    // The birth-date writer adjudicates by fingerprint on ANY resolved row: the acceptance must keep disputed_by.
+    const dob = readFileSync(join(process.cwd(), 'tools', 'migration', 'enrich_birth_dates_afltables.py'), 'utf8');
+    expect(dob).toContain("AND issue_type = %s AND resolved_at IS NOT NULL\"\"\", (ISSUE_TYPE,))");
+    expect(dob).toContain('return (a.get("external_id"), str(a.get("asserted")), str(a.get("existing_at_detection")))');
+  });
+
+  const backlogTx = (over: Partial<{ games: number | null; recorded: unknown; playerId: number | null; backlog: boolean; resolvedAt: string | null }> = {}) => {
+    const o = { games: 3, recorded: 3, playerId: null, backlog: true, resolvedAt: null, ...over };
+    return fakeTransaction((text) => {
+      if (text.startsWith('SELECT issue_key AS "issueKey"')) return [{ issueKey: 'draftguru-person:/players/x-1' }];
+      if (text.startsWith('SELECT id, player_id AS "playerId"')) return [{ id: 77, playerId: o.playerId, backlog: o.backlog, games: o.games }];
+      if (text.startsWith('SELECT resolved_at::text AS "resolvedAt"')) return [{ resolvedAt: o.resolvedAt, games: o.recorded, key: 'draftguru-person:/players/x-1' }];
+      if (text.startsWith('UPDATE data_issues')) return [{ id: '41' }];
+      return [];
+    });
+  };
+  const writes = (seen: SeenQuery[]) => seen.filter((q) => /^(UPDATE|INSERT|DELETE)/.test(q.text));
+
+  it('accepts a backlog issue by resolving only that data_issues row, locking the person first', async () => {
+    const { tx, seen } = backlogTx();
+    installImportClient(tx);
+    const result = await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 });
+    expect(result).toEqual({ ok: true, issueId: '41', resolution: `accepted: ${REASON}` });
+    expect(mocks.postgres).toHaveBeenCalledWith('postgres://import@example/afldb_test', expect.anything());
+    const person = seen.findIndex((q) => q.text.startsWith('SELECT id, player_id'));
+    const issue = seen.findIndex((q) => q.text.startsWith('SELECT resolved_at::text'));
+    expect(seen[person].text).toContain('FOR UPDATE');
+    expect(seen[issue].text).toContain('FOR UPDATE');
+    expect(person).toBeLessThan(issue);
+    // The one write: data_issues. Never draft_persons, draft_picks, player_link_resolutions, players or data_edits.
+    expect(writes(seen).map((q) => q.text.split(' ').slice(0, 2).join(' '))).toEqual(['UPDATE data_issues']);
+    const update = writes(seen)[0];
+    expect(update.values).toEqual([`accepted: ${REASON}`, 'AFLDB-ISSUE-419', 5, REASON, '41']);
+    expect(update.text).toContain('AND resolved_at IS NULL');
+    expect(update.text).not.toContain('reported_games');
+  });
+
+  it('refuses a backlog acceptance on stale or changed evidence, a linked person or a resolved row, writing nothing', async () => {
+    for (const [over, expected] of [
+      [{ games: 4 }, 'The evidence changed'],              // the source now reports another figure
+      [{ recorded: 4 }, 'The evidence changed'],           // the writer has not refreshed the issue yet
+      [{ games: null, recorded: null }, 'The evidence changed'],
+      [{ playerId: 12 }, 'no longer an unlinked backlog person'],
+      [{ backlog: false }, 'no longer an unlinked backlog person'],
+      [{ resolvedAt: '2026-12-22 10:00:00+00' }, 'already resolved'],
+    ] as const) {
+      const { tx, seen } = backlogTx(over);
+      installImportClient(tx);
+      const result = await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 });
+      expect(result).toMatchObject({ ok: false, error: expect.stringContaining(expected) });
+      expect(writes(seen)).toEqual([]);
+    }
+    // The administrator was shown another figure than the stored one.
+    const { tx, seen } = backlogTx();
+    installImportClient(tx);
+    expect(await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 2, reason: REASON, adminUserId: 5 }))
+      .toMatchObject({ ok: false, error: expect.stringContaining('The evidence changed') });
+    expect(writes(seen)).toEqual([]);
+  });
+
+  const dobTx = (over: Partial<{ resolvedAt: string | null; token: string; entityType: string }> = {}) => {
+    const o = { resolvedAt: null, token: 'a'.repeat(32), entityType: 'player', ...over };
+    return fakeTransaction((text) => {
+      if (text.startsWith('SELECT entity_id::int AS "playerId"')) return [{ playerId: 6356, resolvedAt: o.resolvedAt, token: o.token, entityType: o.entityType }];
+      if (text.startsWith('SELECT dob_disputed AS disputed')) return [{ disputed: true, dob: '1997-03-06' }];
+      if (text.startsWith('UPDATE players p')) return [{ disputed: false }];
+      return [];
+    });
+  };
+
+  it('accepts a birth-date issue: resolves it, recomputes dob_disputed, audits it in data_edits, never writes dob', async () => {
+    const { tx, seen } = dobTx();
+    installImportClient(tx);
+    const result = await acceptBirthDateDiscrepancy({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON, adminUserId: 5 });
+    expect(result).toEqual({ ok: true, issueId: '88', resolution: `accepted: ${REASON}`, dataEditId: '9001' });
+    const w = writes(seen);
+    expect(w.map((q) => q.text.split(' ').slice(0, 2).join(' '))).toEqual(['UPDATE data_issues', 'UPDATE players', 'INSERT INTO']);
+    expect(w[0].text).not.toContain('disputed_by');                 // the assertions stay exactly as recorded
+    expect(w[1].text).toContain('SET dob_disputed = EXISTS');
+    expect(w.some((q) => /\bSET dob\b|\bdob =/.test(q.text.replace('dob_disputed', '')))).toBe(false);
+    const audit = w[2];
+    expect(audit.text).toContain('INSERT INTO data_edits');
+    expect(audit.values.slice(0, 3)).toEqual(['players', 6356, 'dob_conflict_accepted']);
+    expect(audit.values[3]).toEqual({ json: { data_issue_id: '88', resolved: false, dob_disputed: true, dob: '1997-03-06' } });
+    expect(audit.values[4]).toEqual({ json: { data_issue_id: '88', resolved: true, resolution: `accepted: ${REASON}`, dob_disputed: false, dob: '1997-03-06' } });
+    expect(audit.values.slice(5)).toEqual([5, REASON]);
+  });
+
+  it('refuses a birth-date acceptance on a stale token, a resolved row or a non-player row, writing nothing', async () => {
+    for (const [over, expected] of [
+      [{ token: 'b'.repeat(32) }, 'The evidence changed'],
+      [{ resolvedAt: '2026-12-22 10:00:00+00' }, 'already resolved'],
+      [{ entityType: 'draft_person' }, 'Unknown issue'],
+    ] as const) {
+      const { tx, seen } = dobTx(over);
+      installImportClient(tx);
+      const result = await acceptBirthDateDiscrepancy({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON, adminUserId: 5 });
+      expect(result).toMatchObject({ ok: false, error: expect.stringContaining(expected) });
+      expect(writes(seen)).toEqual([]);
+    }
+  });
+
+  const form = (fields: Record<string, string>) => {
+    const f = new FormData();
+    for (const [k, v] of Object.entries(fields)) f.set(k, v);
+    return f;
+  };
+
+  it('checks each action\'s own capability on the server before anything else', async () => {
+    const refused = new Error('NEXT_REDIRECT');
+    mocks.requireCapability.mockRejectedValueOnce(refused);
+    await expect(acceptBacklogDiscrepancyAction({}, form({ issueId: '41', reportedGames: '3', reason: REASON })))
+      .rejects.toBe(refused);
+    expect(mocks.requireCapability).toHaveBeenLastCalledWith('data.playerLinks');
+    mocks.requireCapability.mockRejectedValueOnce(refused);
+    await expect(acceptBirthDateDiscrepancyAction({}, form({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON })))
+      .rejects.toBe(refused);
+    expect(mocks.requireCapability).toHaveBeenLastCalledWith('data.dataEditor');
+    expect(mocks.postgres).not.toHaveBeenCalled();
+    expect(mocks.audit).not.toHaveBeenCalled();
+  });
+
+  it('refuses a missing or short reason and a malformed form without opening a connection', async () => {
+    for (const fields of [
+      { issueId: '41', reportedGames: '3', reason: '' },
+      { issueId: '41', reportedGames: '3', reason: 'short' },
+      { issueId: '41', reportedGames: 'three', reason: REASON },
+      { issueId: '0', reportedGames: '3', reason: REASON },
+    ]) {
+      const result = await acceptBacklogDiscrepancyAction({}, form(fields));
+      expect(result.error).toBeTruthy();
+    }
+    for (const fields of [
+      { issueId: '88', evidenceToken: 'a'.repeat(32), reason: '' },
+      { issueId: '88', evidenceToken: 'not-a-token', reason: REASON },
+    ]) {
+      const result = await acceptBirthDateDiscrepancyAction({}, form(fields));
+      expect(result.error).toBeTruthy();
+    }
+    expect(mocks.postgres).not.toHaveBeenCalled();
+    expect(mocks.audit).not.toHaveBeenCalled();
+  });
+
+  it('writes the activity audit after a committed acceptance, and warns without failing when it cannot', async () => {
+    const { tx } = backlogTx();
+    installImportClient(tx);
+    const ok = await acceptBacklogDiscrepancyAction({}, form({ issueId: '41', reportedGames: '3', reason: REASON }));
+    expect(ok).toEqual({ message: expect.stringContaining('Accepted issue 41'), warning: undefined });
+    expect(mocks.audit).toHaveBeenCalledWith('data_issue.accepted', {
+      issueType: 'unlinked_player_with_games', issueId: '41', reportedGames: 3, resolution: `accepted: ${REASON}`,
+      workflow: 'AFLDB-ISSUE-419',
+    }, { userId: 5, label: 'admin@example.test' });
+
+    const second = dobTx();
+    installImportClient(second.tx);
+    mocks.audit.mockRejectedValueOnce(new Error('auth pool down'));
+    const warned = await acceptBirthDateDiscrepancyAction({}, form({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON }));
+    expect(warned.message).toContain('Accepted issue 88');
+    expect(warned.warning).toContain('activity audit failed');
   });
 });

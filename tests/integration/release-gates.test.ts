@@ -68,6 +68,7 @@ import {
 import { assertNoLeakedFixtureSeasons } from './leaked-fixtures';
 import { requireSourceSnapshot } from '../source-snapshots';
 import { runAdvancedSearch } from '@/db/queries/advanced-search';
+import { acceptBacklogDiscrepancyLocked, acceptBirthDateDiscrepancyLocked } from '@/db/queries/player-discrepancies';
 import { runMatchSearch } from '@/db/queries/match-search';
 import { parseAdvancedQuery } from '@/search/advanced-spec';
 import { parseMatchSearchQuery } from '@/search/match-spec';
@@ -1107,6 +1108,80 @@ describe('gate: draft links', () => {
       return backlogIssueViolations(q);
     });
     expect(violations).toEqual([expect.stringContaining('1 matching-backlog person(s) with no open unlinked_player_with_games issue')]);
+  });
+
+  // AFLDB-ISSUE-419: the acceptance an administrator records through /admin/player-links/discrepancies is exactly the
+  // shape both writers respect and every gate admits: the backlog gate after a real writer re-run, and the three
+  // birth-date gates, with the stored date retained.
+  it('admits an acceptance recorded through the admin path, for both writers (AFLDB-ISSUE-419)', async () => {
+    const ledger = readTrackedJson('data/reference/draftguru-link-decisions.json') as { decisions: { player_url: string; decision: string }[] };
+    const confirmed = ledger.decisions.filter((d) => d.decision === 'confirmed_unlinked').map((d) => d.player_url);
+    const result = await inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      const [admin] = await q<{ id: number }[]>`
+        INSERT INTO auth_users (email, role) VALUES ('i419-gates-fixture@example.invalid', 'super_admin')
+        ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role RETURNING id`;
+      const reason = 'Reviewed against the club history (release-gates fixture).';
+
+      // Backlog: the writer opens the issue, the administrator accepts it, the writer re-runs.
+      const [person] = await q<{ id: number; url: string }[]>`
+        SELECT id, player_url AS url FROM draft_persons
+         WHERE player_url = ANY(${confirmed}::text[]) AND player_id IS NULL ORDER BY player_url LIMIT 1`;
+      await q`UPDATE draft_persons SET reported_games = 3, is_matching_backlog = true WHERE id = ${person.id}`;
+      await runBacklogWriter(q);
+      const [open] = await q<{ id: string }[]>`
+        SELECT id::text AS id FROM data_issues WHERE issue_type = 'unlinked_player_with_games'
+           AND issue_key = ${`draftguru-person:${person.url}`} AND resolved_at IS NULL`;
+      const backlogAccepted = await acceptBacklogDiscrepancyLocked(tx, {
+        issueId: open.id, expectedReportedGames: 3, reason, adminUserId: admin.id,
+      });
+      const backlogRerun = await runBacklogWriter(q);
+      const backlogGate = await backlogIssueViolations(q);
+
+      // Birth date: a recorded disagreement on a player whose date is retained, accepted through the admin path.
+      const [p] = await q<{ id: number; dob: string }[]>`
+        SELECT id::int AS id, dob::text AS dob FROM players
+         WHERE dob IS NOT NULL AND dob_evidence_id IS NOT NULL AND NOT dob_disputed ORDER BY id LIMIT 1`;
+      const other = new Date(Date.parse(`${p.dob}T00:00:00Z`) + 400 * 86_400_000).toISOString().slice(0, 10);
+      await q`
+        INSERT INTO player_birth_evidence (player_id, source_id, external_id, dob, evidence_type)
+        VALUES (${p.id}, (SELECT id FROM sources WHERE key = 'afltables'), 'players/I/I419_Gates.html', ${other}::date,
+                'afltables_club_list')`;
+      const [issue] = await q<{ id: string }[]>`
+        INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description, details)
+        VALUES ('player', ${p.id}, 'dob_conflict', 'warning', 'release-gates rolled-back fixture',
+                ${JSON.stringify({ version: 2, resolution: 'manual review required', disputed_by: { afltables_club_list: [
+                  { source: 'afltables', evidence_type: 'afltables_club_list', snapshot: 'release-gates-fixture',
+                    external_id: 'players/I/I419_Gates.html', asserted: other, existing_at_detection: p.dob },
+                ] } })}::text::jsonb)
+        RETURNING id::text AS id`;
+      await q`UPDATE players SET dob_disputed = true WHERE id = ${p.id}`;
+      const only = [p.id];
+      const dobOpenGates = {
+        retained: await retainedBirthDateViolations(q, only), ...(await disputedDateViolations(q, only)),
+        unrecorded: await unrecordedDisagreementViolations(q, only),
+      };
+      const [{ token }] = await q<{ token: string }[]>`
+        SELECT md5(coalesce(details::text, '')) AS token FROM data_issues WHERE id = ${issue.id}::bigint`;
+      const dobAccepted = await acceptBirthDateDiscrepancyLocked(tx, {
+        issueId: issue.id, evidenceToken: token, reason, adminUserId: admin.id,
+      });
+      const dobGates = {
+        retained: await retainedBirthDateViolations(q, only), ...(await disputedDateViolations(q, only)),
+        unrecorded: await unrecordedDisagreementViolations(q, only),
+      };
+      const [stored] = await q<{ dob: string; disputed: boolean }[]>`
+        SELECT dob::text AS dob, dob_disputed AS disputed FROM players WHERE id = ${p.id}`;
+      return { backlogAccepted, backlogRerun, backlogGate, dobOpenGates, dobAccepted, dobGates, stored, dob: p.dob };
+    });
+    expect(result.backlogAccepted).toMatchObject({ ok: true });
+    expect(result.backlogRerun).toEqual({ opened: 0, refreshed: 0, resolved: 0, superseded: 0 });
+    expect(result.backlogGate).toEqual([]);
+    const clean = { retained: [], flagWithoutIssue: [], issueWithoutFlag: [], unrecorded: [] };
+    expect(result.dobOpenGates).toEqual(clean);
+    expect(result.dobAccepted).toMatchObject({ ok: true });
+    expect(result.dobGates).toEqual(clean);
+    expect(result.stored).toEqual({ dob: result.dob, disputed: false });
   });
 
   // Non-vacuity: each draft gate above is shown able to fail, and a correct backlog person is shown accepted.
