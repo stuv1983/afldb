@@ -1,0 +1,61 @@
+// Stream F, ISSUE-384 A-01/B2-006 completed-season identity check (evidence tooling: copied into the disposable t384
+// workspace only, never committed). Against the PRIVATE seeded base copy named in AFLDB_TEST_DATABASE_URL (asserted
+// *_test on 127.0.0.1:55690). Read-only (default_transaction_read_only), one connection. For EVERY linked first-kick-goal
+// row, all seasons: the base resolver (origin/main 4c39faa9, copied beside as resolve-names.base.ts) and the new
+// resolver must derive the same match, and both are compared with the stored match_id. Also prints the per-season
+// declared/loaded verdicts for 2022-2027.
+import postgres from 'postgres';
+import { expect, it } from 'vitest';
+
+import * as base from '@/lib/ingest/resolve-names.base';
+import * as cand from '@/lib/ingest/resolve-names';
+import sourceFamiliesRaw from '../data/reference/source-families.json';
+import { parseSourceFamilyRegistry } from '@/lib/acquisition/source-families';
+
+const dsn = process.env.AFLDB_TEST_DATABASE_URL ?? '';
+
+it('ISSUE-384 B2-006: new resolver equals the base resolver on every linked first-kick-goal row', async () => {
+  const u = new URL(dsn);
+  expect(u.hostname).toBe('127.0.0.1');
+  expect(u.port).toBe('55690');
+  expect(u.pathname).toMatch(/_test$/);
+  const sql = postgres(dsn, { max: 1 });
+  try {
+    await sql`SET default_transaction_read_only = on`;
+    const registry = parseSourceFamilyRegistry(sourceFamiliesRaw);
+    const seasons: Record<string, unknown> = {};
+    for (const season of [2022, 2023, 2024, 2025, 2026, 2027]) {
+      const [shape] = await sql<{ round1: number; round2: number; later: number }[]>`
+        SELECT count(*) FILTER (WHERE round_code = '1')::int AS "round1",
+               count(*) FILTER (WHERE round_code = '2')::int AS "round2",
+               count(*) FILTER (WHERE round_number > 2)::int AS "later"
+          FROM matches WHERE season = ${season} AND NOT is_final`;
+      const loaded = cand.openingRoundVerdict(shape);
+      const declared = cand.declaredOpeningRound(registry, season);
+      seasons[season] = { ...shape, loaded, declared, decided: cand.seasonOpeningRound(declared, loaded) };
+    }
+    console.log('SEASONS', JSON.stringify(seasons));
+    const rows = await sql<{ id: number; srid: string; playerId: number; season: number; roundRaw: string; matchId: number | null }[]>`
+      SELECT id, source_record_id AS srid, player_id AS "playerId", season, round_raw AS "roundRaw", match_id AS "matchId"
+        FROM player_achievements
+       WHERE achievement_type = 'first_kick_goal' AND player_id IS NOT NULL
+       ORDER BY id`;
+    const differ: unknown[] = [];
+    const vsStored: unknown[] = [];
+    const bySeason: Record<string, number> = {};
+    for (const row of rows) {
+      const b = await base.findMatchForRound(sql, row.playerId, row.season, row.roundRaw);
+      const c = await cand.findMatchForRound(sql, row.playerId, row.season, row.roundRaw);
+      bySeason[row.season >= 2024 ? String(row.season) : 'pre-2024'] = (bySeason[row.season >= 2024 ? String(row.season) : 'pre-2024'] ?? 0) + 1;
+      if ((b?.matchId ?? null) !== (c?.matchId ?? null) || (b?.viaOpeningRoundOffset ?? null) !== (c?.viaOpeningRoundOffset ?? null)) {
+        differ.push({ ...row, base: b, cand: c });
+      }
+      if ((c?.matchId ?? null) !== row.matchId) vsStored.push({ srid: row.srid, season: row.season, roundRaw: row.roundRaw, stored: row.matchId, derived: c?.matchId ?? null });
+    }
+    console.log('RESULT', JSON.stringify({ rows: rows.length, bySeason, differ, vsStoredCount: vsStored.length, vsStored: vsStored.slice(0, 20) }));
+    expect(rows.length).toBeGreaterThan(300);
+    expect(differ).toEqual([]);
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
+}, 600_000);

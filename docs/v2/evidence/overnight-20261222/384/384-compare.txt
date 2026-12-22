@@ -1,0 +1,20 @@
+node=v22.23.2 host=streamanator at=2026-12-22T23:08:20+11:00
+isolated-pg: afldb_v2_fint_test verified (cluster afldb_v2_isolated, 127.0.0.1:55690); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/F/t384/src
+
+stdout | tests/f384-compare.test.ts > ISSUE-384 B2-006: new resolver equals the base resolver on every linked first-kick-goal row
+SEASONS {"2022":{"round1":9,"round2":9,"later":180,"loaded":"no-opening-round","declared":false,"decided":"no-opening-round"},"2023":{"round1":9,"round2":9,"later":189,"loaded":"no-opening-round","declared":false,"decided":"no-opening-round"},"2024":{"round1":4,"round2":9,"later":194,"loaded":"opening-round","declared":true,"decided":"opening-round"},"2025":{"round1":4,"round2":9,"later":194,"loaded":"opening-round","declared":true,"decided":"opening-round"},"2026":{"round1":5,"round2":9,"later":193,"loaded":"opening-round","declared":true,"decided":"opening-round"},"2027":{"round1":0,"round2":0,"later":0,"loaded":"undecided","declared":false,"decided":"no-opening-round"}}
+
+stdout | tests/f384-compare.test.ts > ISSUE-384 B2-006: new resolver equals the base resolver on every linked first-kick-goal row
+RESULT {"rows":334,"bySeason":{"2024":3,"2025":11,"2026":4,"pre-2024":316},"differ":[],"vsStoredCount":0,"vsStored":[]}
+
+ ✓ tests/f384-compare.test.ts (1 test) 436ms
+   ✓ ISSUE-384 B2-006: new resolver equals the base resolver on every linked first-kick-goal row  434ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:08:21
+   Duration  1.14s (transform 221ms, setup 175ms, import 136ms, tests 436ms, environment 0ms)
+
+EXIT=0

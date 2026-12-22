@@ -1,0 +1,12 @@
+ws=t384 node=v22.23.2 host=streamanator at=2026-12-22T22:46:04+11:00
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/F/t384/src
+
+ ✓ tests/player-link-mutations.test.ts (195 tests) 569ms
+
+ Test Files  1 passed (1)
+      Tests  195 passed (195)
+   Start at  22:46:05
+   Duration  3.95s (transform 2.53s, setup 247ms, import 2.71s, tests 569ms, environment 0ms)
+
+EXIT=0

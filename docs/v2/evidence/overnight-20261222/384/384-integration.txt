@@ -1,0 +1,175 @@
+node=v22.23.2 host=streamanator at=2026-12-22T23:08:23+11:00
+isolated-pg: afldb_v2_fint_test verified (cluster afldb_v2_isolated, 127.0.0.1:55690); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/F/t384/src
+
+ ✓ tests/integration/awards-reload-links.test.ts (110 tests) 209878ms
+   ✓ AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)  326ms
+     ✓ imports the canonical Under 22 group as afldb_import (AFLDB-ISSUE-083)  62724ms
+     ✓ keeps a resolved Hall of Fame link, and its row id, across a reload  625ms
+     ✓ keeps a confirmed-unlinked decision pointing at the same row  701ms
+     ✓ keeps the admin's link when the source later names someone else, and says so  689ms
+     ✓ aborts rather than lose a decision when a name-keyed source row is renamed  1250ms
+     ✓ aborts on a renamed honour-team member for the same reason  1176ms
+     ✓ keeps an award-winner link across the full legacy awards reload  1265ms
+     ✓ reloads the full 113-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  589ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  1551ms
+     ✓ keeps the one explicit honour_team_members link decision (Ted Whitten) resolved across a reload  1037ms
+     ✓ leaves every unlinked observation unlinked, and unlinks no resolvable one  507ms
+     ✓ does not touch a manual_admin_edit honour_team_members row  504ms
+     ✓ does not change hall_of_fame, captaincies, award_winners or award_nominations row counts  530ms
+     ✓ reloads the full 343-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  550ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  1709ms
+     ✓ keeps all five explicit hall_of_fame link decisions resolved across a reload  3291ms
+     ✓ leaves every name-only observation unlinked  557ms
+     ✓ does not touch a manual_admin_edit hall_of_fame row  587ms
+     ✓ does not change honour_team_members, captaincies, award_winners or award_nominations row counts  608ms
+     ✓ reloads the full current manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  1641ms
+     ✓ re-resolves each era identity from the canonical club name, season-aware  1670ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  5285ms
+     ✓ keeps a resolved captaincy link stable across a reload  3488ms
+     ✓ leaves every wikipedia-owned captaincy linked (none dropped to unlinked)  1740ms
+     ✓ does not touch a manual_admin_edit captaincy row (AFLDB-ISSUE-085)  1770ms
+     ✓ fails closed when an incoming natural key is held by a foreign-owned row (AFLDB-ISSUE-085)  4640ms
+     ✓ does not change hall_of_fame, honour_team_members, award_winners or award_nominations row counts  2580ms
+     ✓ reloads the full 766-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  752ms
+     ✓ re-resolves each era identity from the canonical club name, season-aware  766ms
+     ✓ preserves the NULL club and NULL opponent rows exactly  798ms
+     ✓ round-trips a stat_line jsonb object byte-for-byte  866ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  2962ms
+     ✓ keeps a resolved nomination link stable across a reload  1901ms
+     ✓ drops a link only where the player_id cannot be resolved — never otherwise  918ms
+     ✓ does not touch a manual_admin_edit nomination row (AFLDB-ISSUE-080)  917ms
+     ✓ does not change hall_of_fame, honour_team_members, captaincies or award_winners row counts  908ms
+     ✓ reloads the full 1,244-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  1064ms
+     ✓ re-resolves each era identity from the source club string, season-aware  1073ms
+     ✓ keeps the 1984 club/state dual selections and the 2016 Josh Kennedy pair as distinct rows  1062ms
+     ✓ preserves the carried link state and any player_link_resolutions decision on this award (G5 shape)  2145ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  3263ms
+     ✓ drops a link only where the player_id cannot be resolved — never otherwise  1086ms
+     ✓ does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)  1121ms
+     ✓ does not change other award families or the other honours tables  1090ms
+     ✓ reloads the full 752-row manifest plus 20 definitions with AFLDB_LEGACY_SQLITE unset  804ms
+     ✓ re-resolves each era identity from the source club string, season-aware  834ms
+     ✓ every winner club_id round-trips from its source club string (0 mismatches)  823ms
+     ✓ keeps a tied season as two distinct winner rows  785ms
+     ✓ preserves carried link state and any player_link_resolutions decision (G5 shape)  1597ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  2150ms
+     ✓ drops a link only where the player_id cannot be resolved — never otherwise  710ms
+     ✓ does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)  708ms
+     ✓ does not change other award families or the other honours tables  690ms
+     ✓ reloads the full 979-row manifest plus 17 definitions with AFLDB_LEGACY_SQLITE unset  1151ms
+     ✓ re-resolves each era identity from the source club string, season-aware  1130ms
+     ✓ resolves a club_id for every row that carries a club string, NULL for the rest (680 / 299)  1152ms
+     ✓ keeps the 2003 Brownlow as three distinct winner rows, each with its votes tally  1158ms
+     ✓ carries the Brownlow votes tally on exactly those rows and nowhere else  1121ms
+     ✓ preserves carried link state and any player_link_resolutions decision (G5 shape)  2266ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  3386ms
+     ✓ drops a link only where the player_id cannot be resolved — never otherwise  1141ms
+     ✓ does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)  1151ms
+     ✓ does not change other award families or the other honours tables  1132ms
+     ✓ keeps admin-created honours rows across a reload, linked, decided or not  775ms
+     ✓ keeps foreign-owned award rows across manifest award reloads  2234ms
+     ✓ refuses the Hall of Fame reload when a foreign row occupies an incoming key  476ms
+     ✓ refuses an honour-team reload over a foreign unlinked row with an incoming unlinked name  476ms
+     ✓ refuses when a foreign unlinked row meets the same name incoming linked  488ms
+     ✓ refuses when a foreign linked row meets the same name incoming unlinked, creating no duplicate  465ms
+     ✓ refuses when a foreign row and the incoming row assert the same linked player  466ms
+     ✓ refuses the same linked player recorded under a different raw name (§4.4)  465ms
+     ✓ lets two distinct linked players share a display name in one team (AFLDB-ISSUE-025)  518ms
+     ✓ reloads idempotently: a second identical run changes nothing  1470ms
+     ✓ reproduces the persisted winner set with an independent oracle query (G2)  368ms
+     ✓ honours the declared span and the completed-season rule  325ms
+     ✓ is stable across three consecutive reloads (G8)  2063ms
+     ✓ refuses the whole load when a winner holds no durable identity  974ms
+     ✓ refuses rather than choosing when a winner holds two durable identities  973ms
+     ✓ refuses a normalised path containing the key separator, and does not sanitise it  979ms
+     ✓ loads that same winner once the identity contract is satisfied  1048ms
+stderr | tests/integration/data-editor.test.ts > Durable Match Sheet authority: rollback, replay and continuity (AFLDB-ISSUE-257 F-S9-03) > (5) D-257-9: a save records the folded continuing_url identity and the replay resolves it back
+[ISSUE-257 F-S9-03 / D-257-9] SKIPPED: no tracked profile_url_continuity rule is collision-free in afldb_test (every rule has a path already held by an external_identities row), so a synthetic player cannot hold a rule's two paths without ambiguity. No real row is used or mutated.
+
+ ✓ tests/integration/data-editor.test.ts (65 tests | 1 skipped) 54610ms
+   ✓ AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)  469ms
+     ✓ propagates kicks correctly  521ms
+     ✓ persists the match-sheet mutation and its data_edits audit together  510ms
+     ✓ rolls the statistical mutation back when the required audit cannot be written  421ms
+     ✓ commits the production match-sheet and migration-066 audit path as afldb_import  424ms
+     ✓ writes dob, birth year, height, weight and notes into the record, audits each, and the replay re-creates them  705ms
+     ✓ a cleared value is an explicit null in the record, and the replay clears it  688ms
+     ✓ the guard does not turn a record that was already unreplayable into a block on every edit  611ms
+     ✓ the guard agrees with the real replay about which records it refuses  1461ms
+     ✓ refuses a stale sheet whole, before any write (a settle must never become authority)  394ms
+     ✓ refuses a save whose token is missing  336ms
+     ✓ rolls the row change back when the player has no durable identity  360ms
+     ✓ commits the row change and its authority together, reusing an existing identity key  400ms
+     ✓ deleteMatch refuses while active Match Sheet authority exists, and deletes nothing  373ms
+     ✓ returns ordinary field authority to source: record withdrawn, row untouched  370ms
+     ✓ a manual addition still unowned is withdrawn and its row deleted  409ms
+     ✓ a manual addition a settling source has since owned is withdrawn and the row kept  385ms
+     ✓ F-S7-01: a manual addition now owned by fitzroy_afldata is withdrawn and the row kept  366ms
+     ✓ F-S7-01: a manual addition owned by an unsupported source refuses, writing nothing  361ms
+     ✓ a manual removal is withdrawn with no canonical write; the next settle restores the row  371ms
+     ✓ refuses removing a player who holds Brownlow votes; an unvoted player of the same match (published zero) is removable  487ms
+     ✓ refuses removing or re-clubbing a player whose only vote is a NULL-match_id round row of this season and round (review A-05); zero, unrecorded and other-round rows do not block  785ms
+     ✓ refuses removing a player named by the match's Brownlow vote entry, but not an unnamed player of that match  466ms
+     ✓ refuses removing the player of a first-kick-goal record (a suppressed one too), naming where to clear it  410ms
+     ✓ refuses removing the kicker of an after-the-siren record  365ms
+     ✓ refuses a club change of a player carrying a vote, allows it for a free player, and allows a stat-only edit of the voted player  533ms
+     ✓ Return to source refuses the row deletion of a manual addition that a Brownlow vote names, changing nothing  369ms
+     ✓ does not revive a retired override, keeps its values in the audit trail, and audits carried keys of an active one  418ms
+     ✓ an assignment made through the real coach mutation blocks deletion; match, assignment, override and audit unchanged  425ms
+     ✓ an override retired through the real clear mutation does not block; the inactive record is kept  519ms
+     ✓ a source-only assignment (no override) keeps the existing behaviour: deleted, cascading the assignment  457ms
+     ✓ overrides naming another match do not block, including keys a prefix pattern would catch  494ms
+     ✓ (1) rolls the row change AND the authority back when the authority write fails (post-110)  437ms
+     ✓ (2a) replay re-applies a field correction over a reset source value  680ms
+     ✓ (2b) replay recreates a durable addition the reload did not supply  680ms
+     ✓ (2c) replay deletes a reinserted row under a durable removal  732ms
+     ✓ (3a) an active key whose match_key is absent from matches refuses before any write  1121ms
+     ✓ (3b) an active key whose identity names no accepted external identity refuses before any write  1078ms
+       ✓ BASIC LOCK TIMEOUT (no deadlock): refused at its 5 s bound, rolled back whole, every lock released  5561ms
+       ✓ SETTLE/ADMIN DEADLOCK (settle stood in for by a test transaction, settle is the victim): the writer is refused at its bound and the settle recovers on a retry  7073ms
+       ✓ BASIC LOCK TIMEOUT (no deadlock): refused at its 5 s bound, rolled back whole, every lock released  5602ms
+       ✓ SETTLE/ADMIN DEADLOCK (settle stood in for by a test transaction, settle is the victim): the writer is refused at its bound and the settle recovers on a retry  7076ms
+       ✓ first attempt raises 40P01, a later attempt succeeds: the outer transaction commits and the failed attempt's writes are gone  359ms
+       ✓ 40P01 on every attempt: four attempts, the error propagates, and the whole outer transaction rolls back  327ms
+     ✓ ISSUE-267: a one-field score edit keeps every unchanged component, and both final-period rows equal the corrected totals  653ms
+     ✓ ISSUE-269: an attendance edit and a partial score edit on one match both survive, with derived totals and final periods  687ms
+     ✓ equal-authority overrides that disagree are refused before any write  531ms
+     ✓ identical overlapping values merge; an inactive override contributes nothing  579ms
+     ✓ a score component neither the source nor the override records is refused, never written as zero  528ms
+     ✓ a component the source lacks but another active group supplies is derived from the merge: the replay succeeds and census section 4 agrees  585ms
+ ✓ tests/integration/admin-special-records.test.ts (43 tests) 4116ms
+     ✓ createFirstKickGoal does not complete while the line-up row is locked FOR UPDATE, then succeeds  1546ms
+ ↓ tests/integration/first-kick-goal-reload-links.test.ts (23 tests | 23 skipped)
+ ✓ tests/integration/special-records-public-suppression.test.ts (23 tests) 2590ms
+     ✓ leaves every other target table untouched by the achievement filter  303ms
+ ✓ tests/integration/nl-answers-first-kick-goal.test.ts (20 tests) 716ms
+     ✓ W13 no unlinked row reaches an NL answer  395ms
+ ✓ tests/integration/special-records-lifecycle.test.ts (16 tests | 1 skipped) 615ms
+ ✓ tests/special-records-replay-parity.test.ts (19 tests) 6024ms
+     ✓ lifecycle on a present row applies the decision — identically in both adapters  390ms
+     ✓ lifecycle naming an absent row WARNS AND RETAINS — identically in both adapters  368ms
+     ✓ correction on a present row applies a DELTA, key presence being the semantics — identically in both adapters  358ms
+     ✓ correction naming an absent row FAILS CLOSED — identically in both adapters  336ms
+     ✓ record re-creates the manual row a destructive rebuild removed — identically in both adapters  372ms
+     ✓ record re-creates a VOIDED manual row and voids it again — identically in both adapters  360ms
+     ✓ a record payload whose player_identity does not resolve FAILS CLOSED — identically in both adapters  335ms
+     ✓ a record payload whose player_identity resolves restores the link — identically in both adapters  376ms
+     ✓ a record payload that cannot be reconstructed FAILS CLOSED — identically in both adapters  342ms
+     ✓ two applicable overrides resolving to one entity_key FAIL CLOSED — identically in both adapters  342ms
+     ✓ correction and lifecycle on one row are NOT a collision — identically in both adapters  367ms
+     ✓ an entity_key that is not '<source key>:<source_record_id>' FAILS CLOSED — identically in both adapters  327ms
+     ✓ an entity_key whose source key names no source FAILS CLOSED — identically in both adapters  337ms
+     ✓ an entity_key whose record id half is empty FAILS CLOSED — identically in both adapters  330ms
+     ✓ an unknown field_group FAILS CLOSED — identically in both adapters  342ms
+     ✓ a lifecycle payload carrying no valid status FAILS CLOSED — identically in both adapters  339ms
+     ✓ a void payload carrying no status_reason FAILS CLOSED — identically in both adapters  334ms
+
+ Test Files  7 passed | 1 skipped (8)
+      Tests  294 passed | 25 skipped (319)
+   Start at  23:08:24
+   Duration  300.55s (transform 2.13s, setup 15.19s, import 4.73s, tests 278.55s, environment 2ms)
+
+per-file databases: reaped afldb_v2_pf_20261222121303_3823533_6952a263_test (its file did not run its teardown)
+EXIT=0
