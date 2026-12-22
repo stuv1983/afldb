@@ -37,6 +37,8 @@ export type PreflightOptions = {
   /** --mode test only: the integration base tier the run needs (seeded | schema-only | tier-p | any; tier-p = seeded plus
    * the tier P overlay, AFLDB-ISSUE-412 round 2). */
   expectBase?: 'seeded' | 'schema-only' | 'tier-p' | 'any';
+  /** --mode test only (AFLDB-ISSUE-414): downgrade the unsupported-Node refusal to a non-authoritative WARN. */
+  allowUnsupportedNode?: boolean;
   help: boolean;
 };
 
@@ -86,6 +88,7 @@ export function parsePreflightArgs(argv: readonly string[]): PreflightOptions {
         i += 1;
         break;
       }
+      case '--allow-unsupported-node': options.allowUnsupportedNode = true; break;
       case '--help': case '-h': options.help = true; break;
       default: throw new Error(`Unknown argument: ${arg}`);
     }
@@ -101,6 +104,9 @@ export function parsePreflightArgs(argv: readonly string[]): PreflightOptions {
     throw new Error('--expect-role is not a plausible PostgreSQL role name.');
   }
   if (options.expectBase && options.mode !== 'test') throw new Error('--expect-base is only valid with --mode test.');
+  if (options.allowUnsupportedNode && options.mode !== 'test') {
+    throw new Error('--allow-unsupported-node is only valid with --mode test.');
+  }
   if (options.mode === 'test' && (options.dsnEnv || options.expectDatabase || options.expectRole || options.sshHost)) {
     throw new Error('--mode test reads AFLDB_TEST_DATABASE_URL itself; --dsn-env/--expect-database/--expect-role/--ssh-host are refused.');
   }

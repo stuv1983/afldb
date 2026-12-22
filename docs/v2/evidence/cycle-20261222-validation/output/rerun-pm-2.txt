@@ -1,0 +1,16 @@
+isolated-pg: afldb_v2_c1222fpm_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+ ✓ tests/integration/player-matching.test.ts (27 tests) 3487ms
+     ✓ recalls the true player for seeded confirmed links (mandatory, always runs)  302ms
+     ✓ recalls the true player for confirmed links (empirical corpus)  501ms
+     ✓ raises no contradiction from a club-text source, resolved or not  466ms
+     ✓ raises no contradiction against links AFLDB already confirmed (empirical corpus)  450ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  15:22:12
+   Duration  6.06s (transform 424ms, setup 1.73s, import 478ms, tests 3.49s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-c1222-final-20261222T0318Z/evidence/reports/rerun-player-matching-2.json

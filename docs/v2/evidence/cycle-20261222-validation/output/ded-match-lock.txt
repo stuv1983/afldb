@@ -1,0 +1,12 @@
+isolated-pg: afldb_v2_rb_c1222fmlock_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running sh
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+ ✓ tests/integration/import-role-match-lock.test.ts (1 test) 181ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:21:23
+   Duration  1.10s (transform 316ms, setup 226ms, import 310ms, tests 181ms, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-c1222-final-20261222T0318Z/evidence/reports/match-lock.json

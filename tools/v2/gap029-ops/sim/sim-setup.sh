@@ -51,7 +51,7 @@ say "initialise the restore-host cluster root ($SIM/rw/pg-root, port 55493) with
 ( export AFLDB_V2_PG_ROOT="$SIM/rw/pg-root" AFLDB_V2_PG_PORT=55493; cd "$SIM/rw/cand" && node --import tsx tools/v2/isolated-pg.ts init > /dev/null \
   && { ( node --import tsx tools/v2/isolated-pg.ts start > "$SIM/private/pg-restore-start.out" 2>&1 < /dev/null & ); sleep 5; node --import tsx tools/v2/isolated-pg.ts roles; node --import tsx tools/v2/isolated-pg.ts stop; } ) || exit 4
 
-say "generate the credential file and the SIMULATION profile from the live simulated cluster"
+say "generate the credential file and the SIMULATION profile from the live simulated cluster (ledger keys: the checkout's pinned production profile, AFLDB-ISSUE-351)"
 ( cd "$SIM/rw/cand" && SIM_ROLES="$AFLDB_V2_PG_ROOT/secrets/roles.json" SIM_PORT=$SIM_PORT SIM_DB=$SIM_DB SIM_ENV_OUT="$SIM/prodco/.env" SIM_PROFILE_OUT="$SIM/profile.sim.env" \
   SIM_ROOT="$SIM" SIM_PROD_CHECKOUT="$SIM/prodco" SIM_NODE="$HOME/.nvm/versions/node/v22.23.2/bin/node" SIM_PYTHON=/home/arm/projects/afldb/.venv/bin/python SIM_PGBIN=$PGBIN SIM_SSH_HOST=dev \
   node tools/v2/gap029-ops/sim/sim-env.mjs ) || exit 6

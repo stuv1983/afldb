@@ -21,7 +21,7 @@ import {
 } from '@/components/site-design/stats-desk/pages/PlayerProfileSections';
 import { PROFILE_MATCH_COLUMNS, SEASON_COLUMNS } from '@/components/site-design/stats-desk/pages/sd-columns';
 import { SdClubLink, SdCrumbs } from '@/components/site-design/stats-desk/pages/sd-parts';
-import { formatNumber, formatSpan, playerPath } from '@/lib/format';
+import { formatNumber, playerPath } from '@/lib/format';
 
 /**
  * Stats Desk player profile (AFLDB-ISSUE-388 P2, SPEC section 3): a research-tool page. The head carries the one
@@ -44,7 +44,7 @@ export function StatsDeskPlayerProfile({
   coachOrganizations,
   afterSirenEvents,
   lede,
-  stillPlaying,
+  careerStatus,
   partialDisposals,
   captaincyByClub,
   coachingCareerPath,
@@ -70,7 +70,13 @@ export function StatsDeskPlayerProfile({
               </span>
             ))}
             {clubs.length > 0 && ' · '}
-            {formatSpan(player.debutSeason, player.finalSeason, stillPlaying)}
+            <span data-career-years="">{careerStatus.years}</span>
+            {careerStatus.status && (
+              <>
+                {' · '}
+                <span data-career-status={careerStatus.status.kind}>{careerStatus.status.text}</span>
+              </>
+            )}
           </p>
         </div>
         <div className="ds-actions">
@@ -89,11 +95,7 @@ export function StatsDeskPlayerProfile({
         )}
       </p>
 
-      {player.games === 0 && (
-        <p className="ds-notice">
-          This player is currently listed or drafted and has yet to make their senior VFL/AFL match debut.
-        </p>
-      )}
+      {careerStatus.debutNote && <p className="ds-notice">{careerStatus.debutNote}</p>}
 
       <CareerStrip player={player} partialDisposals={partialDisposals} />
 

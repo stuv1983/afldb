@@ -1,0 +1,22 @@
+create-db: afldb_v2_c1222fcoleman_test created from afldb_v2_c1222fschema_test and marked
+isolated-pg: afldb_v2_c1222fcoleman_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+ ✓ tests/integration/v2-coleman-publication.test.ts (28 tests) 3815ms
+     ✓ the offline guard rejects invalid launcher ports and non-loopback targets before database reads  336ms
+     ✓ the offline guard holds canonical season locks across import-batch commits and releases them on close  612ms
+     ✓ after a canonical publication the offline loader refuses and preserves every tuple  489ms
+     ✓ a loader-written season is what the projection retains (no row of either writer is rewritten by the other)  485ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  15:21:06
+   Duration  5.83s (transform 950ms, setup 237ms, import 1.40s, tests 3.81s, environment 0ms)
+
+JSON report written to /tmp/afldb-dedicated-2E6oRO/vitest.json
+run-dedicated-suite: vitest exit code 0 on afldb_v2_c1222fcoleman_test
+dedicated-suite-verify: passed 28, failed 0, skipped 0, todo 0
+dedicated-suite-verify: VERIFIED
+run-dedicated-suite: verified on afldb_v2_c1222fcoleman_test
+drop-db: afldb_v2_c1222fcoleman_test dropped

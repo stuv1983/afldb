@@ -1,0 +1,21 @@
+isolated-pg: afldb_v2_i322_base_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+stdout | tests/integration/db-promotion-receipts.test.ts > AFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases > the REAL swapSql() renames production aside and promotes the candidate; every receipt digest is unchanged
+[ISSUE-322 superuser rename step: swap] SELECT pg_terminate_backend(pid) | ALTER DATABASE "afldb_v2_i322_live_test" RENAME TO "afldb_v2_i322_pre_test"; | ALTER DATABASE "afldb_v2_i322_cand_test" RENAME TO "afldb_v2_i322_live_test";
+
+stdout | tests/integration/db-promotion-receipts.test.ts > AFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases > the REAL rollbackSql() restores the original names; every receipt digest is unchanged and the roles are untouched
+[ISSUE-322 superuser rename step: rollback] SELECT pg_terminate_backend(pid) | ALTER DATABASE "afldb_v2_i322_live_test" RENAME TO "afldb_v2_i322_cand_test"; | ALTER DATABASE "afldb_v2_i322_pre_test" RENAME TO "afldb_v2_i322_live_test";
+
+ ✓ tests/integration/db-promotion-receipts.test.ts (7 tests) 1866ms
+     ✓ the generated LOCK holds the receipts table against another session until the transaction ends  534ms
+     ✓ "production" holds receipts and is dumped in full (pg_dump --format=custom) as the owner  345ms
+     ✓ an empty candidate passes the promotion transaction; the receipts trigger is untouched  478ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:21:33
+   Duration  3.24s (transform 714ms, setup 229ms, import 779ms, tests 1.87s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-c1222-final-20261222T0318Z/evidence/reports/receipts.json

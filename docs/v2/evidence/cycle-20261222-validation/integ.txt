@@ -1,0 +1,7 @@
+== start 2026-12-22T03:33:53Z
+create-intp rc=0 2s 2026-12-22T03:33:55Z
+preflight-tierp rc=0 2s 2026-12-22T03:33:57Z
+integ-tierp rc=1 2801s 2026-12-22T04:20:38Z
+drop-intp rc=0 1s 2026-12-22T04:20:39Z
+status: 0
+== done 2026-12-22T04:20:39Z

@@ -1,0 +1,1248 @@
+isolated-pg: afldb_v2_c1222fintq_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+ ✓ tests/integration/settle-afl-api.test.ts (74 tests | 1 skipped) 44465ms
+     ✓ §19: a new CONCLUDED match auto-applies match, period scores and the bridged player; the unbridged player is refused without blocking it  453ms
+     ✓ §19: an identical rerun is idempotent — no new canonical writes  628ms
+     ✓ §14: a provider-id hit whose season/clubs contradict the incoming record HALTs the whole run  668ms
+     ✓ §19.1: an afltables-owned match observed by afl_api with agreeing scores is corroborated, not written, ownership unchanged  380ms
+     ✓ §19.1 (AFLDB-ISSUE-293): a score disagreement with the owner opens a finding, and agreement restored closes it and is counted  403ms
+     ✓ §19.2: AFL Tables attendance enriches an afl_api-owned match without changing its ownership  730ms
+     ✓ I244-F001: a new afl_api-owned final updates club_seasons.finals_played and seasons metadata, gated on the write  888ms
+     ✓ I244-F001: a score correction to an afl_api-owned final recomputes club_seasons/seasons rather than accumulating them  509ms
+     ✓ I244-F001: a genuinely new afl_api-owned H&A match updates club_seasons W/L/points/percentage/ladder and seasons metadata  664ms
+     ✓ I244-F001: an H&A score correction that flips home_win to away_win replaces club_seasons W/L/points/percentage rather than accumulating them  557ms
+     ✓ I244-F003 §11.2: a provider venue CD_V absent from afl-api-identities.json.venues refuses auto-apply, counts venueProviderUnmapped and opens a data_issues finding  556ms
+     ✓ I244-F003 §11.3: a mapped legacy_name with no matching venues row refuses auto-apply and counts venueUnmapped, distinctly from a provider map miss  335ms
+     ✓ I244-F003 §11.4: correcting a provider venue mapping self-heals a previously-refused afl_api match on re-settle  471ms
+     ✓ I244-F004: require-complete-source refuses an incomplete apply before commit, while explicit partial apply and dry-run keep their contracts  851ms
+     ✓ I244-F008: a committed apply leaves a terminal batch that agrees with the run, its import_rejections and the canonical data; an identical replay is a terminal zero-change batch  701ms
+     ✓ I244-F008: a dry-run leaves no batch row at all, even though it ran the real finalising UPDATE  637ms
+     ✓ V2-GAP-027: the settle CLI writes a valid reconciliation report for a real dry-run and a real apply  447ms
+     ✓ I244-F008: a failure while finalising the batch rolls the whole run back — no batch, no canonical row, no spine row  399ms
+     ✓ a foreign-owned player row is refused with a durable machine-readable finding; a replay refreshes it in place; it self-heals when the row becomes applicable — canonical state and ownership untouched while refused  790ms
+     ✓ a refusal that no longer differs from canonical state is closed as moot; a finding a human resolved is never rewritten, and a persisting refusal opens exactly one fresh row  1341ms
+     ✓ keeps the corrected field, lets an unrelated field follow the source, and never changes ownership  1898ms
+     ✓ a provider date correction is withheld while non-identity corrections still apply; the finding is replay-safe, heals when the sides agree again, and never rewrites a human resolution  886ms
+     ✓ a correction whose proposed identity is already another match's is refused with both rows untouched; a round correction is withheld as one group; a supervised repair of the canonical row is recognised and heals the finding  2143ms
+     ✓ a DATE disagreement with a foreign-owned fixture refuses the INSERT durably; a replay refreshes the one finding; nothing dependent is written and the foreign row is byte-identical  1366ms
+     ✓ a ROUND disagreement (same date, a different round) refuses in exactly the same way  632ms
+     ✓ SELF-HEAL: once a supervised correction makes the renderings agree the record resolves normally, ownership is unchanged, the open finding closes, and a human resolution is never rewritten  632ms
+     ✓ NEGATIVE CONTROL: a genuine second meeting — round AND date both differ — is not blocked and inserts normally  1318ms
+     ✓ a fixture from a DIFFERENT SEASON never blocks the INSERT, even one that would otherwise be one day from the record  390ms
+     ✓ club ORIENTATION is exact: the same clubs with home and away swapped are a different fixture, not a candidate  366ms
+     ✓ MULTIPLE plausible fixtures (any owner, either component) refuse with every candidate listed and none chosen  399ms
+     ✓ APPLY-TIME RECHECK: a plausible fixture committed AFTER planning is still refused inside the savepoint — no match, period or player row, a durable finding naming the reason  450ms
+     ✓ exists, with predicate source_id = <afl_api id> AND player_id IS NOT NULL  515ms
+     ✓ P-M point 2 (D11d) — the database marker survives RESET_SQL, entirely inside one rolled-back transaction  451ms
+     ✓ I2 → I6 (revoke before I5) → re-link → I5 (re-settle) → I6 (revoke after I5) → I6c: one provider through the real settle, link, revoke and replay  915ms
+     ✓ I2 (D8 audit shape) — the linked and revoked audit rows store evidence and previous_state as jsonb OBJECTS, not JSON text  1009ms
+     ✓ I3 — atomicity: an audit INSERT refused by its CHECK after the identity INSERT leaves zero rows on both sides  446ms
+     ✓ I4/T2 (the brief's I3) — a second link of the same provider to the same player is refused as already linked; no duplicate row or audit  523ms
+     ✓ I4/T3 (the brief's I4) — a link of an already-linked provider to a DIFFERENT player is refused; no reassignment, no audit  511ms
+     ✓ I4/T4 — a link to a player who already holds another afl_api provider is refused, naming that provider  448ms
+     ✓ I4/T6 (the brief's I7) — a stale fingerprint is refused for link and for revoke after a real database change; nothing is written  1540ms
+     ✓ I4/T7 — a link to a player with no stable identity is refused; nothing is written  435ms
+     ✓ I4/T8 — every action on an anomalous (NULL-player) row is refused; the row is unchanged  532ms
+     ✓ I4/T9 — a surname disagreement is refused without the acknowledgement, and recorded when acknowledged  461ms
+     ✓ I6b (Brownlow, OD-2) — a human link used only by a Brownlow settle is refused as used through D10 (a) and (b), with no projection row  816ms
+     ✓ I6d (lock) — while another session holds a read of external_identities the revoke refuses on lock_timeout and writes nothing  2603ms
+     ✓ I6-LI (LINK_INDEPENDENT; the brief's I6d) — an afl_api player_height_evidence row does not block a revoke and survives it  512ms
+     ✓ I7 — link and revoke against the BRIDGED importer (unique) provider are refused; its status, player_id and match_method are unchanged  301ms
+     ✓ I16 (replay idempotence) — over a ledger written by the real link/revoke API, a first replay re-creates exactly the net-linked rows and a second is a pure no-op  1178ms
+     ✓ OD-5 recovery — a committed reinstatement whose capture was never archived is verified, archived and captured afresh; the database is not written  1128ms
+     ✓ OD-5 recovery — a missing human identity is refused as already_reinstated_unverified; the pending capture is left in place  1130ms
+     ✓ OD-5 recovery — a human identity with no ledger entry is refused; the pending capture is left in place  1094ms
+     ✓ OD-5 recovery — ledger drift is refused before any observation; the pending capture is left in place  1081ms
+ ✓ tests/integration/settle-afltables.test.ts (85 tests) 45323ms
+     ✓ keeps A -> B -> A as three ordered versions over two payloads  379ms
+     ✓ opens no Brownlow target for an unlinked player with an NA vote (D2)  339ms
+       ✓ rekeys in place when a numbered round is reclassified wildcard_final, rather than duplicating the fixture  309ms
+       ✓ names the numerically latest settle batch in the exception report, not the lexicographically latest  504ms
+       ✓ plans, applies and then finds nothing left to do  416ms
+       ✓ refuses rather than guessing when two retired rows could be the fixture  408ms
+       ✓ a corrected field survives the settle, on a retry and when the source moves  430ms
+       ✓ a durable removal stops the settle reinserting the row  416ms
+       ✓ a manual addition survives the settle, row and authority  372ms
+       ✓ after Return to source the next settle restores the source value  493ms
+       ✓ F-PR-03: a settle that now carries a manual addition neither adopts nor drops it  555ms
+       ✓ a settle rekey carries the Match Sheet authority to the new match key  314ms
+       ✓ repair-match-rekeys carries the Match Sheet authority to the live match key  749ms
+       ✓ R-01: a Match Sheet save cannot commit inside the settle rekey unit authority window  5554ms
+       ✓ ISSUE-274: a Data Editor score edit committed while a matches-only unit is in flight is not overwritten  325ms
+ ✓ tests/integration/awards-reload-links.test.ts (110 tests) 208671ms
+     ✓ imports the canonical Under 22 group as afldb_import (AFLDB-ISSUE-083)  60247ms
+     ✓ keeps a resolved Hall of Fame link, and its row id, across a reload  653ms
+     ✓ keeps a confirmed-unlinked decision pointing at the same row  650ms
+     ✓ keeps the admin's link when the source later names someone else, and says so  647ms
+     ✓ aborts rather than lose a decision when a name-keyed source row is renamed  1116ms
+     ✓ aborts on a renamed honour-team member for the same reason  1066ms
+     ✓ keeps an award-winner link across the full legacy awards reload  1128ms
+     ✓ reloads the full 113-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  619ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  1612ms
+     ✓ keeps the one explicit honour_team_members link decision (Ted Whitten) resolved across a reload  1073ms
+     ✓ leaves every unlinked observation unlinked, and unlinks no resolvable one  544ms
+     ✓ does not touch a manual_admin_edit honour_team_members row  553ms
+     ✓ does not change hall_of_fame, captaincies, award_winners or award_nominations row counts  544ms
+     ✓ reloads the full 343-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  579ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  1670ms
+     ✓ keeps all five explicit hall_of_fame link decisions resolved across a reload  3408ms
+     ✓ leaves every name-only observation unlinked  565ms
+     ✓ does not touch a manual_admin_edit hall_of_fame row  579ms
+     ✓ does not change honour_team_members, captaincies, award_winners or award_nominations row counts  584ms
+     ✓ reloads the full current manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  1599ms
+     ✓ re-resolves each era identity from the canonical club name, season-aware  1635ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  5174ms
+     ✓ keeps a resolved captaincy link stable across a reload  3425ms
+     ✓ leaves every wikipedia-owned captaincy linked (none dropped to unlinked)  1734ms
+     ✓ does not touch a manual_admin_edit captaincy row (AFLDB-ISSUE-085)  1750ms
+     ✓ fails closed when an incoming natural key is held by a foreign-owned row (AFLDB-ISSUE-085)  4591ms
+     ✓ does not change hall_of_fame, honour_team_members, award_winners or award_nominations row counts  2513ms
+     ✓ reloads the full 766-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  807ms
+     ✓ re-resolves each era identity from the canonical club name, season-aware  797ms
+     ✓ preserves the NULL club and NULL opponent rows exactly  856ms
+     ✓ round-trips a stat_line jsonb object byte-for-byte  903ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  2840ms
+     ✓ keeps a resolved nomination link stable across a reload  1891ms
+     ✓ drops a link only where the player_id cannot be resolved — never otherwise  947ms
+     ✓ does not touch a manual_admin_edit nomination row (AFLDB-ISSUE-080)  938ms
+     ✓ does not change hall_of_fame, honour_team_members, captaincies or award_winners row counts  962ms
+     ✓ reloads the full 1,244-row manifest as afldb_import with AFLDB_LEGACY_SQLITE unset  1151ms
+     ✓ re-resolves each era identity from the source club string, season-aware  1125ms
+     ✓ keeps the 1984 club/state dual selections and the 2016 Josh Kennedy pair as distinct rows  1124ms
+     ✓ preserves the carried link state and any player_link_resolutions decision on this award (G5 shape)  2222ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  3311ms
+     ✓ drops a link only where the player_id cannot be resolved — never otherwise  1131ms
+     ✓ does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)  1139ms
+     ✓ does not change other award families or the other honours tables  1115ms
+     ✓ reloads the full 752-row manifest plus 20 definitions with AFLDB_LEGACY_SQLITE unset  794ms
+     ✓ re-resolves each era identity from the source club string, season-aware  759ms
+     ✓ every winner club_id round-trips from its source club string (0 mismatches)  706ms
+     ✓ keeps a tied season as two distinct winner rows  740ms
+     ✓ preserves carried link state and any player_link_resolutions decision (G5 shape)  1435ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  2228ms
+     ✓ drops a link only where the player_id cannot be resolved — never otherwise  798ms
+     ✓ does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)  808ms
+     ✓ does not change other award families or the other honours tables  776ms
+     ✓ reloads the full 979-row manifest plus 17 definitions with AFLDB_LEGACY_SQLITE unset  1170ms
+     ✓ re-resolves each era identity from the source club string, season-aware  1151ms
+     ✓ resolves a club_id for every row that carries a club string, NULL for the rest (680 / 299)  1167ms
+     ✓ keeps the 2003 Brownlow as three distinct winner rows, each with its votes tally  1162ms
+     ✓ carries the Brownlow votes tally on exactly those rows and nowhere else  1169ms
+     ✓ preserves carried link state and any player_link_resolutions decision (G5 shape)  2339ms
+     ✓ is idempotent across three consecutive reloads with a byte-identical row-id fingerprint  3504ms
+     ✓ drops a link only where the player_id cannot be resolved — never otherwise  1173ms
+     ✓ does not touch a manual_admin_edit award_winners row (AFLDB-ISSUE-080)  1186ms
+     ✓ does not change other award families or the other honours tables  1216ms
+     ✓ keeps admin-created honours rows across a reload, linked, decided or not  861ms
+     ✓ keeps foreign-owned award rows across manifest award reloads  2391ms
+     ✓ refuses the Hall of Fame reload when a foreign row occupies an incoming key  480ms
+     ✓ refuses an honour-team reload over a foreign unlinked row with an incoming unlinked name  460ms
+     ✓ refuses when a foreign unlinked row meets the same name incoming linked  470ms
+     ✓ refuses when a foreign linked row meets the same name incoming unlinked, creating no duplicate  468ms
+     ✓ refuses when a foreign row and the incoming row assert the same linked player  461ms
+     ✓ refuses the same linked player recorded under a different raw name (§4.4)  461ms
+     ✓ lets two distinct linked players share a display name in one team (AFLDB-ISSUE-025)  518ms
+     ✓ reloads idempotently: a second identical run changes nothing  1576ms
+     ✓ reproduces the persisted winner set with an independent oracle query (G2)  349ms
+     ✓ honours the declared span and the completed-season rule  351ms
+     ✓ is stable across three consecutive reloads (G8)  2027ms
+     ✓ refuses the whole load when a winner holds no durable identity  1006ms
+     ✓ refuses rather than choosing when a winner holds two durable identities  1000ms
+     ✓ refuses a normalised path containing the key separator, and does not sanitise it  983ms
+     ✓ loads that same winner once the identity contract is satisfied  1074ms
+stderr | tests/integration/data-editor.test.ts > Durable Match Sheet authority: rollback, replay and continuity (AFLDB-ISSUE-257 F-S9-03) > (5) D-257-9: a save records the folded continuing_url identity and the replay resolves it back
+[ISSUE-257 F-S9-03 / D-257-9] SKIPPED: no tracked profile_url_continuity rule is collision-free in afldb_test (every rule has a path already held by an external_identities row), so a synthetic player cannot hold a rule's two paths without ambiguity. No real row is used or mutated.
+
+ ✓ tests/integration/data-editor.test.ts (65 tests | 1 skipped) 57235ms
+   ✓ AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips)  466ms
+     ✓ propagates kicks correctly  601ms
+     ✓ persists the match-sheet mutation and its data_edits audit together  590ms
+     ✓ rolls the statistical mutation back when the required audit cannot be written  431ms
+     ✓ commits the production match-sheet and migration-066 audit path as afldb_import  487ms
+     ✓ inserts and updates a durable override atomically as afldb_import  317ms
+     ✓ writes dob, birth year, height, weight and notes into the record, audits each, and the replay re-creates them  816ms
+     ✓ a cleared value is an explicit null in the record, and the replay clears it  775ms
+     ✓ the guard does not turn a record that was already unreplayable into a block on every edit  634ms
+     ✓ the guard agrees with the real replay about which records it refuses  1496ms
+     ✓ keys two edits of one group under one path, whatever the physical row order  321ms
+     ✓ refuses a stale sheet whole, before any write (a settle must never become authority)  403ms
+     ✓ refuses a save whose token is missing  344ms
+     ✓ rolls the row change back when the player has no durable identity  364ms
+     ✓ commits the row change and its authority together, reusing an existing identity key  411ms
+     ✓ deleteMatch refuses while active Match Sheet authority exists, and deletes nothing  376ms
+     ✓ returns ordinary field authority to source: record withdrawn, row untouched  378ms
+     ✓ a manual addition still unowned is withdrawn and its row deleted  458ms
+     ✓ a manual addition a settling source has since owned is withdrawn and the row kept  378ms
+     ✓ F-S7-01: a manual addition now owned by fitzroy_afldata is withdrawn and the row kept  423ms
+     ✓ F-S7-01: a manual addition owned by an unsupported source refuses, writing nothing  413ms
+     ✓ a manual removal is withdrawn with no canonical write; the next settle restores the row  424ms
+     ✓ refuses removing a player who holds Brownlow votes; an unvoted player of the same match (published zero) is removable  626ms
+     ✓ refuses removing or re-clubbing a player whose only vote is a NULL-match_id round row of this season and round (review A-05); zero, unrecorded and other-round rows do not block  873ms
+     ✓ refuses removing a player named by the match's Brownlow vote entry, but not an unnamed player of that match  555ms
+     ✓ refuses removing the player of a first-kick-goal record (a suppressed one too), naming where to clear it  486ms
+     ✓ refuses removing the kicker of an after-the-siren record  405ms
+     ✓ refuses a club change of a player carrying a vote, allows it for a free player, and allows a stat-only edit of the voted player  621ms
+     ✓ Return to source refuses the row deletion of a manual addition that a Brownlow vote names, changing nothing  386ms
+     ✓ does not revive a retired override, keeps its values in the audit trail, and audits carried keys of an active one  484ms
+     ✓ an assignment made through the real coach mutation blocks deletion; match, assignment, override and audit unchanged  466ms
+     ✓ an override retired through the real clear mutation does not block; the inactive record is kept  518ms
+     ✓ a source-only assignment (no override) keeps the existing behaviour: deleted, cascading the assignment  513ms
+     ✓ overrides naming another match do not block, including keys a prefix pattern would catch  568ms
+     ✓ (1) rolls the row change AND the authority back when the authority write fails (post-110)  451ms
+     ✓ (2a) replay re-applies a field correction over a reset source value  680ms
+     ✓ (2b) replay recreates a durable addition the reload did not supply  723ms
+     ✓ (2c) replay deletes a reinserted row under a durable removal  723ms
+     ✓ (3a) an active key whose match_key is absent from matches refuses before any write  1030ms
+     ✓ (3b) an active key whose identity names no accepted external identity refuses before any write  1050ms
+       ✓ BASIC LOCK TIMEOUT (no deadlock): refused at its 5 s bound, rolled back whole, every lock released  5697ms
+       ✓ SETTLE/ADMIN DEADLOCK (settle stood in for by a test transaction, settle is the victim): the writer is refused at its bound and the settle recovers on a retry  7214ms
+       ✓ BASIC LOCK TIMEOUT (no deadlock): refused at its 5 s bound, rolled back whole, every lock released  5654ms
+       ✓ SETTLE/ADMIN DEADLOCK (settle stood in for by a test transaction, settle is the victim): the writer is refused at its bound and the settle recovers on a retry  7206ms
+       ✓ first attempt raises 40P01, a later attempt succeeds: the outer transaction commits and the failed attempt's writes are gone  394ms
+       ✓ 40P01 on every attempt: four attempts, the error propagates, and the whole outer transaction rolls back  344ms
+     ✓ ISSUE-267: a one-field score edit keeps every unchanged component, and both final-period rows equal the corrected totals  658ms
+     ✓ ISSUE-269: an attendance edit and a partial score edit on one match both survive, with derived totals and final periods  687ms
+     ✓ equal-authority overrides that disagree are refused before any write  571ms
+     ✓ identical overlapping values merge; an inactive override contributes nothing  666ms
+     ✓ a score component neither the source nor the override records is refused, never written as zero  571ms
+     ✓ a component the source lacks but another active group supplies is derived from the merge: the replay succeeds and census section 4 agrees  655ms
+stdout | tests/integration/club-comparison.test.ts > club comparison: long rivalry performance
+┌─────────┬────────────────────────────────────┬──────────────────────────────────────┬──────┬────────┬───────────┬────────┐
+│ (index) │ group                              │ label                                │ runs │ min_ms │ median_ms │ max_ms │
+├─────────┼────────────────────────────────────┼──────────────────────────────────────┼──────┼────────┼───────────┼────────┤
+│ 0       │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadSummary'               │ 5    │ 6.2    │ 7.5       │ 11.1   │
+│ 1       │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadMeetings (page 1)'     │ 5    │ 22.5   │ 23.3      │ 25.9   │
+│ 2       │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadMeetings (finals)'     │ 5    │ 27     │ 28.4      │ 31.6   │
+│ 3       │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadVenueRecords'          │ 5    │ 11.7   │ 13        │ 13.4   │
+│ 4       │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadRecords'               │ 5    │ 8.4    │ 14.6      │ 17.3   │
+│ 5       │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadStreaks'               │ 5    │ 11.3   │ 12.3      │ 12.4   │
+│ 6       │ 'adelaide/brisbane-lions'          │ 'getCrossoverPlayers'                │ 5    │ 13.5   │ 14.3      │ 19.3   │
+│ 7       │ 'adelaide/brisbane-lions'          │ 'getCrossoverSummary'                │ 5    │ 15.4   │ 15.7      │ 19.2   │
+│ 8       │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadPlayerLeaders'         │ 5    │ 29.8   │ 35.8      │ 46.6   │
+│ 9       │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadBrownlow'              │ 5    │ 38.9   │ 59.4      │ 65.1   │
+│ 10      │ 'adelaide/brisbane-lions'          │ 'getClubBrownlowHistory (A)'         │ 5    │ 193    │ 194.1     │ 225.9  │
+│ 11      │ 'adelaide/brisbane-lions'          │ 'getClubBrownlowHistory (B)'         │ 5    │ 190.7  │ 193.1     │ 193.4  │
+│ 12      │ 'carlton/collingwood'              │ 'getHeadToHeadSummary'               │ 5    │ 8      │ 8.1       │ 16.5   │
+│ 13      │ 'carlton/collingwood'              │ 'getHeadToHeadMeetings (page 1)'     │ 5    │ 13.3   │ 14.8      │ 19     │
+│ 14      │ 'carlton/collingwood'              │ 'getHeadToHeadMeetings (finals)'     │ 5    │ 13.6   │ 13.7      │ 20.3   │
+│ 15      │ 'carlton/collingwood'              │ 'getHeadToHeadVenueRecords'          │ 5    │ 7.1    │ 7.6       │ 12.7   │
+│ 16      │ 'carlton/collingwood'              │ 'getHeadToHeadRecords'               │ 5    │ 9.7    │ 12        │ 14.7   │
+│ 17      │ 'carlton/collingwood'              │ 'getHeadToHeadStreaks'               │ 5    │ 7.5    │ 10.2      │ 17.6   │
+│ 18      │ 'carlton/collingwood'              │ 'getCrossoverPlayers'                │ 5    │ 10.8   │ 13.6      │ 17.9   │
+│ 19      │ 'carlton/collingwood'              │ 'getCrossoverSummary'                │ 5    │ 21.2   │ 23.2      │ 24.3   │
+│ 20      │ 'carlton/collingwood'              │ 'getHeadToHeadPlayerLeaders'         │ 5    │ 38.4   │ 40.3      │ 50.4   │
+│ 21      │ 'carlton/collingwood'              │ 'getHeadToHeadBrownlow'              │ 5    │ 70.5   │ 91.5      │ 107.3  │
+│ 22      │ 'carlton/collingwood'              │ 'getClubBrownlowHistory (A)'         │ 5    │ 195.2  │ 197.7     │ 201.4  │
+│ 23      │ 'carlton/collingwood'              │ 'getClubBrownlowHistory (B)'         │ 5    │ 196.8  │ 203.7     │ 212.7  │
+│ 24      │ 'adelaide 2026'                    │ 'getSeasonIdentity'                  │ 5    │ 2      │ 2         │ 2.3    │
+│ 25      │ 'adelaide 2026'                    │ 'getClubSeasonRecord'                │ 5    │ 0.8    │ 0.8       │ 0.8    │
+│ 26      │ 'adelaide 2026'                    │ 'getClubSeasonTeamMetrics'           │ 5    │ 4.3    │ 6.4       │ 7.3    │
+│ 27      │ 'adelaide 2026'                    │ 'getClubSeasonPlayerLeaders'         │ 5    │ 4      │ 5.1       │ 6      │
+│ 28      │ 'adelaide 2026'                    │ 'getClubSeasonBrownlowSummary'       │ 5    │ 3.3    │ 5.5       │ 6.8    │
+│ 29      │ 'adelaide 2026'                    │ 'getClubSeasonComparison (composed)' │ 5    │ 8.5    │ 8.8       │ 10.8   │
+│ 30      │ 'brisbane-lions 2026'              │ 'getSeasonIdentity'                  │ 5    │ 3.7    │ 3.7       │ 3.8    │
+│ 31      │ 'brisbane-lions 2026'              │ 'getClubSeasonRecord'                │ 5    │ 1.4    │ 1.5       │ 1.6    │
+│ 32      │ 'brisbane-lions 2026'              │ 'getClubSeasonTeamMetrics'           │ 5    │ 7.1    │ 7.8       │ 12.8   │
+│ 33      │ 'brisbane-lions 2026'              │ 'getClubSeasonPlayerLeaders'         │ 5    │ 4.6    │ 5.2       │ 5.6    │
+│ 34      │ 'brisbane-lions 2026'              │ 'getClubSeasonBrownlowSummary'       │ 5    │ 5.5    │ 5.9       │ 8      │
+│ 35      │ 'brisbane-lions 2026'              │ 'getClubSeasonComparison (composed)' │ 5    │ 9.5    │ 10.1      │ 15.4   │
+│ 36      │ 'max season 2027 (0 participants)' │ 'getMaximumComparisonSeason'         │ 5    │ 0.7    │ 1.3       │ 1.3    │
+│ 37      │ 'max season 2027 (0 participants)' │ 'getComparisonSeasons'               │ 5    │ 2.4    │ 2.8       │ 2.8    │
+│ 38      │ 'max season 2027 (0 participants)' │ 'getSeasonParticipants'              │ 5    │ 2.5    │ 3.7       │ 3.9    │
+│ 39      │ 'max season 2027 (0 participants)' │ 'getClubSeasonComparison (composed)' │ 5    │ 7.1    │ 9.3       │ 15.9   │
+│ 40      │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadByDecade'              │ 5    │ 12.2   │ 12.5      │ 12.6   │
+│ 41      │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadPeriodRecords'         │ 5    │ 10.6   │ 22.2      │ 25.1   │
+│ 42      │ 'adelaide/brisbane-lions'          │ 'getHeadToHeadPlayerAverages'        │ 5    │ 39.9   │ 53.1      │ 66.6   │
+│ 43      │ 'carlton/collingwood'              │ 'getHeadToHeadByDecade'              │ 5    │ 8.7    │ 13        │ 13.4   │
+│ 44      │ 'carlton/collingwood'              │ 'getHeadToHeadPeriodRecords'         │ 5    │ 30.5   │ 31.9      │ 55.1   │
+│ 45      │ 'carlton/collingwood'              │ 'getHeadToHeadPlayerAverages'        │ 5    │ 86     │ 90.3      │ 105.7  │
+│ 46      │ 'adelaide/brisbane-lions'          │ 'extended-rivalry parallel group'    │ 5    │ 37     │ 44.1      │ 47.8   │
+│ 47      │ 'carlton/collingwood'              │ 'extended-rivalry parallel group'    │ 5    │ 85.1   │ 96.2      │ 106.3  │
+│ 48      │ 'adelaide/brisbane-lions'          │ 'H2H parallel group'                 │ 5    │ 42.2   │ 42.5      │ 48.8   │
+│ 49      │ 'adelaide/brisbane-lions'          │ 'selected-season parallel group'     │ 5    │ 10.8   │ 11.3      │ 15.3   │
+│ 50      │ 'carlton/collingwood'              │ 'H2H parallel group'                 │ 5    │ 78     │ 80.7      │ 125.2  │
+│ 51      │ 'carlton/collingwood'              │ 'selected-season parallel group'     │ 5    │ 8.6    │ 13.5      │ 14.9   │
+│ 52      │ 'adelaide/brisbane-lions'          │ 'route-equivalent composed load'     │ 5    │ 285.6  │ 289       │ 292.4  │
+│ 53      │ 'carlton/collingwood'              │ 'route-equivalent composed load'     │ 5    │ 305.8  │ 316.9     │ 321.2  │
+└─────────┴────────────────────────────────────┴──────────────────────────────────────┴──────┴────────┴───────────┴────────┘
+
+ ✓ tests/integration/club-comparison.test.ts (70 tests) 23553ms
+     ✓ lists everyone who represented both organisations, agreeing with independent SQL  651ms
+     ✓ reports Ben Keays as Brisbane Lions first, then Adelaide, in both argument orders  656ms
+     ✓ treats Footscray and Western Bulldogs as one continuing organisation  645ms
+     ✓ summarises the first and most recent players to complete both representations  583ms
+     ✓ keeps every warm H2H query under the query ceiling for both rivalry scales  8855ms
+     ✓ keeps every warm selected-season query under the query ceiling  456ms
+     ✓ keeps every warm Stage 6 extended-rivalry query under the query ceiling  1560ms
+     ✓ keeps the parallel Stage 6 extended-rivalry group under the group ceiling  987ms
+     ✓ keeps each independent parallel query group under the group ceiling  1119ms
+     ✓ keeps the route-equivalent composed data load under the route ceiling  4239ms
+ ↓ tests/integration/settle-promotion-deadlock.test.ts (11 tests | 11 skipped)
+ ✓ tests/fitzroy-core-import.test.ts (118 tests) 21215ms
+     ✓ refuses a malformed rule before any row is read  406ms
+     ✓ covers the four real 2025 players, retaining all 79 rows  7627ms
+     ✓ refuses malformed, surrogate-keyed, and duplicate entries  646ms
+     ✓ loads through external identity into player_name_aliases: normalised, idempotent, preserving, fail-closed (rolled back)  347ms
+ ✓ tests/integration/release-gates.test.ts (82 tests | 3 skipped) 4600ms
+     ✓ 50-199 goals and zero Brownlow votes returns the cohort an independent oracle derives (261 through 2025)  367ms
+     ✓ detects a zero vote, a settled status and a published Brownlow on a season in progress  524ms
+ ✓ tests/integration/match-results-promotion.test.ts (46 tests) 45463ms
+     ✓ match_results: a silent column and a blank cell keep goals, behinds and attendance together  381ms
+     ✓ AFLDB-ISSUE-307: the promotion batch counts a new match as inserted and a re-promoted one as updated  403ms
+       ✓ the existing nonblank spellings still validate and promote to the figure Number() reads  323ms
+       ✓ refuses a differing protected value at validation, and admits identical or silent ones  373ms
+         ✓ characterises the cycle the shared lock order removes: an unordered match_results writer against the stats hook  1043ms
+         ✓ match_results queues behind the stats promotion at the gate, holding no match; both legacy writers finish  306ms
+         ✓ FOR SHARE blocks no reader; another promotion is refused at the gate meanwhile, and a retry succeeds  5188ms
+         ✓ blocks the Match Sheet save and Return to source until the promotion finishes  968ms
+         ✓ blocks any other UPDATE of the match row until the promotion finishes  368ms
+         ✓ blocks a rekey (carry plus key change) until the promotion finishes, then it carries the authority  402ms
+         ✓ blocks deleteMatch until the promotion finishes  484ms
+         ✓ bounds the wait at 5s with the retryable refusal, writes nothing, and a retry succeeds  5273ms
+         ✓ keeps the timeout transaction-local: restored after the hook, absent on the connection afterwards  5082ms
+           ✓ match_results: an ungated deadlock aborts exactly one participant; a refused promotion is atomic and retryable  1165ms
+           ✓ player_match_stats: an ungated deadlock aborts exactly one participant; a refused promotion is atomic and retryable  1163ms
+           ✓ an UNGATED cycle aborts exactly one participant atomically, whichever victim PostgreSQL selects  1222ms
+ ✓ tests/integration/settle-afl-api-brownlow.test.ts (21 tests) 14103ms
+     ✓ resolves and plans vote sets for TWO distinct matches once the match family has staged them (the operator's unknown_match -> voteSetsPlanned/voteSetsWouldAutoApply target), and creates no duplicate canonical match  570ms
+     ✓ auto-applies a complete 3/2/1 vote set to brownlow_round_votes atomically, and a replay is a no-op (the canonical write path itself — every prior case in this suite ran `observe-only`/`apply: false` and never reached applyAflApiBrownlowVoteSet at all)  324ms
+       ✓ AFLDB-ISSUE-244 I244-F007: a three-way permutation (A3 B2 C1 -> C3 A2 B1) succeeds — no single-row write order can — by releasing all three recipients before claiming any final value; none is a stale demotion  313ms
+     ✓ cleanup() self-heals a stale player_clubs pointer left by a crashed prior teardown (one that deleted player_match_stats but never reached the recompute/DELETE FROM matches that follows it — the exact partial state a reported failed run left behind). Runs last: it deletes matches p and q outright, which every test above this one depends on existing.  9598ms
+ ✓ tests/integration/admin-draft.test.ts (56 tests) 7197ms
+     ✓ re-creates the manual player and selection with the same tokens, and no twin  819ms
+     ✓ replays a corrected year and club onto the manual row  454ms
+     ✓ binds the token onto the path-player instead of creating a twin, after a debut  457ms
+     ✓ refuses to commit a replay whose durable record cannot be resolved  319ms
+     ✓ finds a manual player awaiting identity with the REAL candidate query, and refuses  748ms
+     ✓ draft_pick_key names a source row and a manual row, and skips a NULL-source one  372ms
+stderr | tests/integration/admin-brownlow.test.ts > the main season, administered in order > rolls the facts back when the required audit row cannot be written
+[admin-brownlow] Brownlow finalise on match #17060 failed: PostgresError: issue155 audit probe
+    at ErrorResponse (file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/postgres/src/connection.js:815:30)
+    at handle (file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/postgres/src/connection.js:489:6)
+    at Socket.data (file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/postgres/src/connection.js:324:9)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Socket.Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+    at cachedError (file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/postgres/src/query.js:170:23)
+    at new Query (file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/postgres/src/query.js:36:24)
+    at sql (file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/postgres/src/index.js:112:11)
+    at recordDataEdit (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/src/db/queries/audit-log.ts:156:42) {
+  severity_local: 'ERROR',
+  severity: 'ERROR',
+  code: 'P0001',
+  where: 'PL/pgSQL function issue155_audit_probe() line 1 at RAISE',
+  file: 'pl_exec.c',
+  line: '3913',
+  routine: 'exec_stmt_raise'
+}
+
+ ✓ tests/integration/admin-brownlow.test.ts (48 tests) 10944ms
+     ✓ attributes exactly one candidate, keeps NULL for none or several, and re-resolves on reload  357ms
+     ✓ refuses a publication without the administrator note: the generated default never satisfies the season seal (V2-GAP-006 review F-001)  440ms
+     ✓ publishes: manual rows, measured ranks and winners, derived totals in step  375ms
+     ✓ preserves the Brownlow mirror through a match-sheet save  542ms
+     ✓ reports each fixture season with the state it is actually in  1641ms
+     ✓ counts a drafted match whose source votes are complete, so the season reads complete  1863ms
+ ✓ tests/integration/admin-awards.test.ts (44 tests) 7223ms
+     ✓ an ORDINARY reload leaves the lifecycle alone and reverts a correction  1110ms
+     ✓ a DESTRUCTIVE rebuild re-creates a manual row from its record override  381ms
+     ✓ D-9: a missing CORRECTION target fails the reload closed  370ms
+     ✓ D-9: a missing LIFECYCLE target warns and RETAINS the override  383ms
+     ✓ re-creates a manual Hall of Fame row and a manual honour-team row  481ms
+     ✓ a VOIDED out-of-scope row no longer refuses the awards import  628ms
+     ✓ stops advertising a season and a team the sitemap can no longer fill (§4.5)  338ms
+stderr | tests/integration/settle-afl-api-issue276.test.ts
+[ISSUE-276] shared season 2026 derived rows had moved from the setup capture and were restored from it:
+  seasons.club_count: baseline null -> now 18
+  seasons.match_count: baseline null -> now 219
+  seasons.last_match_date: baseline null -> now "2026-09-26"
+  seasons.first_match_date: baseline null -> now "2026-03-05"
+  club_seasons (excluding id): baseline 18 row(s), now 18; differing club_id(s): 3, 13
+
+ ✓ tests/integration/settle-afl-api-issue276.test.ts (8 tests) 11343ms
+     ✓ a contradictory roster for a FRESH match writes the match but no period rows, and opens one finding; a repeat refreshes it in place; a corrected roster resolves it and writes the periods  710ms
+     ✓ a contradictory roster leaves EXISTING canonical period rows byte-identical: nothing is rewritten, deleted or ledgered  1362ms
+     ✓ an open finding is resolved only by positive evidence: missing score evidence, a deferred roster and a blocked match each leave it open  984ms
+     ✓ a finding opened before another source created the match is closed on the corroborated path by positive roster evidence, and only by it  1514ms
+     ✓ a contradictory roster for a FRESH match writes the match but no period rows, and opens one finding; a repeat refreshes it in place; a corrected roster resolves it and writes the periods  1520ms
+     ✓ a contradictory roster leaves EXISTING canonical period rows byte-identical: nothing is rewritten, deleted or ledgered  1150ms
+     ✓ an open finding is resolved only by positive evidence: missing score evidence, a deferred roster and a blocked match each leave it open  799ms
+     ✓ a finding opened before another source created the match is closed on the corroborated path by positive roster evidence, and only by it  1511ms
+ ✓ tests/integration/privileges.test.ts (44 tests) 267ms
+stdout | tests/integration/grid-solver.test.ts > grid solver correctness > after_siren_winner is exactly the linked, premiership-season, scoring, match-winning kickers
+[grid-solver] after_siren_kicks holds no unlinked premiership-season winner on this database; the unlinked exclusion is exercised by the truth set alone
+
+ ✓ tests/integration/grid-solver.test.ts (228 tests) 32716ms
+     ✓ solves a cell using "games_at_one_club_min" without throwing  322ms
+     ✓ solves a cell using "goals_at_multiple_clubs_min" without throwing  326ms
+     ✓ solves a cell using "games_at_multiple_clubs_min" without throwing  340ms
+     ✓ solves a cell using "one_club_player_incl_merged" without throwing  382ms
+     ✓ solves a cell using "clubs_played_min_incl_merged" without throwing  373ms
+     ✓ solves a cell using "games_at_one_club_min_incl_merged" without throwing  395ms
+     ✓ solves a cell using "games_at_multiple_clubs_min_incl_merged" without throwing  385ms
+     ✓ solves a cell using "goals_at_multiple_clubs_min_incl_merged" without throwing  372ms
+     ✓ solves a cell using "career_games_max" without throwing  959ms
+     ✓ solves a cell using "career_teammates_min" without throwing  2058ms
+     ✓ solves a cell using "single_game_stat_multi_club_min" without throwing  1556ms
+     ✓ solves a cell using "season_stat_avg_min" without throwing  371ms
+     ✓ solves a cell using "club_season_brownlow_leader" without throwing  572ms
+     ✓ solves a cell using "consecutive_wins_min" without throwing  565ms
+     ✓ solves a cell using "never_won_a_final" without throwing  580ms
+     ✓ solves the mapped ISSUE-076 won-final grid within the four-second safety margin  649ms
+     ✓ career_games_min(200) AND career_games_min(0) matches a hand-written equivalent count  647ms
+     ✓ career_stat_total_min on a live_only stat (clangers) matches a hand-written SUM  1618ms
+     ✓ no won_a_final player is also flagged never_won_a_final  519ms
+     ✓ solves the three ISSUE-103 finals-win cells under one second with an independent oracle  1355ms
+     ✓ club_season_stat_leader(clearances) is exactly the players with a recorded leading season  1487ms
+     ✓ club_season_stat_leader(rebounds) is exactly the players with a recorded leading season  1441ms
+     ✓ club_season_stat_leader(inside_50s) is exactly the players with a recorded leading season  1505ms
+     ✓ club_season_stat_leader(goal_assists) is exactly the players with a recorded leading season  1607ms
+     ✓ club_season_stat_leader_min_times(clearances, 5) counts only recorded leading seasons  1433ms
+     ✓ a player whose every season is unrecorded for the stat never led a club in it  978ms
+ ✓ tests/integration/draftguru-import.test.ts (32 tests) 1227956ms
+       ✓ imports the accepted Stage A population  37932ms
+       ✓ is idempotent over identical inputs  37984ms
+       ✓ does not touch an admin-created pick it does not own  37800ms
+       ✓ links a person through an admissible bridge  74167ms
+       ✓ halts and rolls back when a bridge contradicts an explicit decision  19916ms
+       ✓ is idempotent when the same bridge dataset is loaded twice  111851ms
+       ✓ halts and creates no replacement when a bridge names an unregistered afltables target  57399ms
+       ✓ export_person_bridge --resolve-against withholds an unregistered identity, and the filtered deployment dataset imports with 0 HALTs  74879ms
+       ✓ halts, creates no replacement player, and changes nothing  56491ms
+       ✓ leaves an admin-owned row sharing a source row's natural key untouched  36935ms
+       ✓ preserves an admin link across a source reload  75530ms
+       ✓ halts when one person carries contradictory decisions across two picks  57429ms
+       ✓ replays a durable admin override after a destructive DraftGuru reload  74285ms
+       ✓ replays a real selection_facts correction, and leaves every other source field alone  111493ms
+       ✓ leaves an administrator-created player and selection standing through a reload  37438ms
+       ✓ rolls back partial source mutations and records a failed batch  73466ms
+     ✓ an identity reload that carries the audited pick (NULL pick_number) unchanged is not refused  32523ms
+     ✓ refuses an audited pick the snapshot does not carry — normal run and --dry-run — and writes nothing  48492ms
+     ✓ a changed dg_person_id on an audited person is a refused rewrite (D-5)  16699ms
+     ✓ a reviewed reconciliation naming the exact keys and digest is the only way past; REPLACE_CLUB needs an owner ruling  65467ms
+     ✓ a column an active override covers is not an effect: the replay restores it (ISSUE-160)  47873ms
+     ✓ matches a reload key with a NULL component NULL-safely, as reload_keyed does  455ms
+ ✓ tests/integration/admin-fixtures.test.ts (47 tests) 8781ms
+     ✓ reinstates a cancelled fixture whose game was later played, and keeps every other lock (D-289-1)  356ms
+     ✓ locks a played fixture to notes-only edits  325ms
+     ✓ moves no played-match fact and no derived statistic  356ms
+     ✓ re-creates a scheduled, a cancelled and a void fixture identically  880ms
+     ✓ re-applies an edit made while the canonical row was absent  417ms
+     ✓ degrades an unresolvable VENUE and reports it, rather than stopping  375ms
+     ✓ FAILS CLOSED on an unresolvable club, and writes nothing at all  408ms
+     ✓ FAILS CLOSED on an invalid status and on a broken round  1072ms
+ ✓ tests/integration/admin-lifecycle.test.ts (50 tests) 6804ms
+     ✓ changes the role, revokes the sessions and writes one audit row, atomically  367ms
+     ✓ times out, writing nothing, while another transaction holds the issuer row  5050ms
+ ✓ tests/integration/admin-club-leadership.test.ts (43 tests) 8838ms
+     ✓ re-creates active, ended and void appointments, and is idempotent  875ms
+     ✓ replays without any season-list membership — history outlives the list  599ms
+     ✓ fails the whole batch closed when a payload cannot be resolved  2951ms
+     ✓ is unaffected by a display-name change — the payload carries no name  375ms
+ ✓ tests/integration/admin-special-records.test.ts (43 tests) 4614ms
+     ✓ createFirstKickGoal does not complete while the line-up row is locked FOR UPDATE, then succeeds  1565ms
+ ✓ tests/integration/database.test.ts (76 tests) 21386ms
+     ✓ sort=games asc: pages, totals and club names equal the legacy statement  975ms
+     ✓ sort=games desc: pages, totals and club names equal the legacy statement  945ms
+     ✓ sort=goals asc: pages, totals and club names equal the legacy statement  970ms
+     ✓ sort=goals desc: pages, totals and club names equal the legacy statement  919ms
+     ✓ sort=name asc: pages, totals and club names equal the legacy statement  1117ms
+     ✓ sort=name desc: pages, totals and club names equal the legacy statement  1118ms
+     ✓ sort=debut asc: pages, totals and club names equal the legacy statement  935ms
+     ✓ sort=debut desc: pages, totals and club names equal the legacy statement  937ms
+     ✓ sort=final_game asc: pages, totals and club names equal the legacy statement  957ms
+     ✓ sort=final_game desc: pages, totals and club names equal the legacy statement  955ms
+     ✓ sort=brownlow_votes asc: pages, totals and club names equal the legacy statement  954ms
+     ✓ sort=brownlow_votes desc: pages, totals and club names equal the legacy statement  903ms
+     ✓ sort=finals asc: pages, totals and club names equal the legacy statement  969ms
+     ✓ sort=finals desc: pages, totals and club names equal the legacy statement  979ms
+     ✓ sort=premierships asc: pages, totals and club names equal the legacy statement  1029ms
+     ✓ sort=premierships desc: pages, totals and club names equal the legacy statement  1043ms
+     ✓ reports on a server-enforced read-only session and changes nothing  424ms
+     ✓ refuses a DSN naming a non-test database before any connection or DDL  610ms
+     ✓ refuses when psql's own session lands on another database (libpq dbname= redirect), before any grant  442ms
+     ✓ still migrates and grants on the permitted disposable target  859ms
+     ✓ status and apply exit nonzero and leave the catalog unchanged  805ms
+stdout | tests/integration/gridley-corpus.test.ts
+[gridley-corpus] known-answer adjudications (AFLDB-ISSUE-225):
+players/C/Cameron_Bruce.html captain/gridley_omits -> afldb 2498: current
+players/D/David_Swallow.html games250sameclub/gridley_lists -> afldb 3598: current
+players/D/Dylan_Shiel.html games100clubs2/gridley_lists -> afldb 4024: current
+
+stdout | tests/integration/gridley-corpus.test.ts > Gridley corpus -- criteria > names every dataset this database lacks, and nothing else is empty or unresolved
+[gridley-corpus] dataset gaps on this database: {"maxSeason":2026,"registerSeason":2026,"draftLinks":true,"matchEvents":true,"heights":true,"dobs":true,"coaches":true,"fatherSon":true,"siblings":true,"afterSiren":true}; gapped criteria: none
+
+stdout | tests/integration/gridley-corpus.test.ts > Gridley corpus -- criteria > leaves unsupported exactly the §23.36 accepted deferrals -- no more, no fewer
+[gridley-corpus] unsupported valid criteria: 7
+season2024player [14]: AFLDB models games played, not season lists: a listed player with no game is not represented
+intrulesplayer [5]: other-code (NFL) careers and International Rules representation are not modelled
+irish [2]: AFLDB has no birthplace, nationality or state-of-origin column
+recruitedByDodoro [2]: recruiters and list managers are not modelled
+nfl [1]: other-code (NFL) careers and International Rules representation are not modelled
+spoils5season [1]: spoils are not a recorded AFLDB statistic (one_percenters is a different measure)
+tasmanian [1]: AFLDB has no birthplace, nationality or state-of-origin column
+
+stdout | tests/integration/gridley-corpus.test.ts > Gridley corpus -- criteria > flags every criterion whose full eligible set takes over one second and fails any over four
+[gridley-corpus] criteria over 1 s: 3
+teammates-100 -> career_teammates_min({"x":"100"}): 2017 ms (3622 players)
+teammates-150 -> career_teammates_min({"x":"150"}): 1993 ms (1005 players)
+moreFFthanFAcareer -> career_stat_exceeds({"statA":"frees_for","statB":"frees_against"}): 1899 ms (2554 players)
+
+stdout | tests/integration/gridley-corpus.test.ts > Gridley corpus -- every cell through solveCellSummary > writes the run report and has no failing cells beyond the accepted ISSUE-373 residual
+[gridley-corpus] cells solved 10209/10287; findings {"time of board":23571,"adjudicated key disagreement":54,"unsupported":78,"list membership":1232,"external source disagreement":425,"adjudicated source conflict":63,"criterion disagreement":40}; cells over 1 s: 15
+[gridley-corpus]   time of board (23571): Gridley's answer key is frozen at the board's date and the player was still playing then; AFLDB answers for today
+[gridley-corpus]   list membership (1232): Gridley's club, decade, teammate, club-count, wooden-spoon, minor-premiership and coached-by criteria include players merely listed by a club that season (a trade-period move, the suspended 2016 Essendon players, a listed player who did not play a caretaker coach's one match); AFLDB models games played
+[gridley-corpus]   external source disagreement (425): a height cell where every independent source AFLDB holds (AFL API roster, Wikipedia infobox) sits on AFLDB's side of the bound and none on Gridley's (ISSUE-118 §23.19); or a premiership-captain cell where AFLDB's canonical captaincies record the player as one of several captains of the premier club that season who all played and won the Grand Final, and Gridley's key names one premiership captain per flag (ISSUE-118 §23.23); or a National Draft pick-range cell where Gridley lists a linked player whose only trusted-linked pick inside the range is a non-national selection, named in the finding (AFLDB-ISSUE-222 §11.19.12 D1). AFLDB's answer is source-backed; the definitions differ
+[gridley-corpus]   adjudicated source conflict (63): a height source conflict the operator has reviewed against every source AFLDB holds and decided in a tracked record (data/players/height-adjudications.csv, ISSUE-118 §23.26): AFL Tables is retained under the §23.19 precedence policy and the competing values are named; the record applies only while the canonical height and the competing evidence are exactly those it was decided on
+[gridley-corpus]   adjudicated key disagreement (54): an operator-adjudicated difference from Gridley's answer key (AFLDB-ISSUE-225 §19, D4-D6), one of two mechanisms named in each finding: (a) the teammates semantic contract -- Gridley lists, AFLDB omits, career_teammates_min is the only lacking axis and the career reaches 2001: Gridley counts list co-members after 2000, AFLDB counts players who played for the same club in the same season, and AFLDB's played-teammate count is in the detail; or (b) a tracked known-answer adjudication (data/players/gridley-known-answer-adjudications.csv) keyed by AFL Tables profile, applying only on its criterion and direction, only while the AFLDB fact it was decided on is exactly what the database holds (otherwise the cell stays `incorrect known answer`, marked STALE), and for a self-inconsistent key only where AFLDB satisfies the other criterion and Gridley's own frozen key lists the player under that criterion elsewhere in the corpus (D10)
+[gridley-corpus]   unsupported (78): the criterion needs data AFLDB does not hold (src/search/gridley-compat.ts names it) -- acquisition required [FAILS: acceptance is zero]
+
+ ✓ tests/integration/gridley-corpus.test.ts (1223 tests) 282240ms
+     ✓ carries a non-empty answer key for every one of the 10,287 cells  35722ms
+     ✓ maps every mapped occurrence to a complete axis on a real builder  352ms
+     ✓ board #45  433ms
+     ✓ board #51  356ms
+     ✓ board #64  359ms
+     ✓ board #66  542ms
+     ✓ board #71  338ms
+     ✓ board #75  321ms
+     ✓ board #77  312ms
+     ✓ board #94  1951ms
+     ✓ board #105  371ms
+     ✓ board #111  331ms
+     ✓ board #129  312ms
+     ✓ board #135  330ms
+     ✓ board #155  375ms
+     ✓ board #160  311ms
+     ✓ board #161  420ms
+     ✓ board #162  330ms
+     ✓ board #166  452ms
+     ✓ board #172  392ms
+     ✓ board #180  301ms
+     ✓ board #181  452ms
+     ✓ board #183  438ms
+     ✓ board #186  422ms
+     ✓ board #189  310ms
+     ✓ board #192  607ms
+     ✓ board #201  544ms
+     ✓ board #202  305ms
+     ✓ board #206  552ms
+     ✓ board #213  533ms
+     ✓ board #215  380ms
+     ✓ board #216  537ms
+     ✓ board #218  357ms
+     ✓ board #221  642ms
+     ✓ board #224  420ms
+     ✓ board #227  407ms
+     ✓ board #229  323ms
+     ✓ board #232  304ms
+     ✓ board #236  331ms
+     ✓ board #238  740ms
+     ✓ board #239  303ms
+     ✓ board #240  423ms
+     ✓ board #244  604ms
+     ✓ board #246  451ms
+     ✓ board #252  334ms
+     ✓ board #257  452ms
+     ✓ board #259  334ms
+     ✓ board #260  306ms
+     ✓ board #262  414ms
+     ✓ board #268  331ms
+     ✓ board #272  349ms
+     ✓ board #274  333ms
+     ✓ board #276  494ms
+     ✓ board #277  313ms
+     ✓ board #278  327ms
+     ✓ board #280  304ms
+     ✓ board #283  437ms
+     ✓ board #285  310ms
+     ✓ board #287  314ms
+     ✓ board #296  733ms
+     ✓ board #297  363ms
+     ✓ board #298  414ms
+     ✓ board #303  339ms
+     ✓ board #308  437ms
+     ✓ board #309  338ms
+     ✓ board #310  344ms
+     ✓ board #313  355ms
+     ✓ board #315  303ms
+     ✓ board #322  305ms
+     ✓ board #323  382ms
+     ✓ board #326  382ms
+     ✓ board #327  308ms
+     ✓ board #332  544ms
+     ✓ board #333  318ms
+     ✓ board #334  333ms
+     ✓ board #335  305ms
+     ✓ board #337  329ms
+     ✓ board #340  315ms
+     ✓ board #341  307ms
+     ✓ board #342  302ms
+     ✓ board #345  305ms
+     ✓ board #346  560ms
+     ✓ board #347  590ms
+     ✓ board #364  311ms
+     ✓ board #366  319ms
+     ✓ board #374  353ms
+     ✓ board #380  830ms
+     ✓ board #381  302ms
+     ✓ board #383  317ms
+     ✓ board #385  343ms
+     ✓ board #388  335ms
+     ✓ board #389  325ms
+     ✓ board #393  335ms
+     ✓ board #394  332ms
+     ✓ board #403  328ms
+     ✓ board #406  576ms
+     ✓ board #414  319ms
+     ✓ board #416  342ms
+     ✓ board #423  356ms
+     ✓ board #424  555ms
+     ✓ board #429  362ms
+     ✓ board #451  301ms
+     ✓ board #452  642ms
+     ✓ board #459  872ms
+     ✓ board #472  355ms
+     ✓ board #478  311ms
+     ✓ board #486  741ms
+     ✓ board #488  308ms
+     ✓ board #489  362ms
+     ✓ board #490  308ms
+     ✓ board #492  604ms
+     ✓ board #494  326ms
+     ✓ board #498  593ms
+     ✓ board #512  359ms
+     ✓ board #517  414ms
+     ✓ board #520  316ms
+     ✓ board #521  301ms
+     ✓ board #524  305ms
+     ✓ board #531  308ms
+     ✓ board #532  530ms
+     ✓ board #543  559ms
+     ✓ board #548  302ms
+     ✓ board #549  637ms
+     ✓ board #550  319ms
+     ✓ board #551  438ms
+     ✓ board #554  301ms
+     ✓ board #561  367ms
+     ✓ board #563  655ms
+     ✓ board #568  804ms
+     ✓ board #570  342ms
+     ✓ board #571  420ms
+     ✓ board #572  369ms
+     ✓ board #574  311ms
+     ✓ board #575  302ms
+     ✓ board #577  313ms
+     ✓ board #578  306ms
+     ✓ board #583  307ms
+     ✓ board #588  533ms
+     ✓ board #591  328ms
+     ✓ board #592  476ms
+     ✓ board #595  366ms
+     ✓ board #597  325ms
+     ✓ board #598  428ms
+     ✓ board #603  306ms
+     ✓ board #606  306ms
+     ✓ board #609  307ms
+     ✓ board #610  338ms
+     ✓ board #621  548ms
+     ✓ board #625  305ms
+     ✓ board #628  545ms
+     ✓ board #629  302ms
+     ✓ board #631  349ms
+     ✓ board #632  304ms
+     ✓ board #640  336ms
+     ✓ board #642  309ms
+     ✓ board #643  538ms
+     ✓ board #650  334ms
+     ✓ board #654  636ms
+     ✓ board #657  313ms
+     ✓ board #663  555ms
+     ✓ board #665  342ms
+     ✓ board #669  494ms
+     ✓ board #671  472ms
+     ✓ board #674  534ms
+     ✓ board #687  314ms
+     ✓ board #688  369ms
+     ✓ board #693  305ms
+     ✓ board #696  304ms
+     ✓ board #702  354ms
+     ✓ board #703  334ms
+     ✓ board #704  555ms
+     ✓ board #707  330ms
+     ✓ board #709  526ms
+     ✓ board #710  359ms
+     ✓ board #713  383ms
+     ✓ board #715  558ms
+     ✓ board #717  307ms
+     ✓ board #718  335ms
+     ✓ board #720  624ms
+     ✓ board #721  537ms
+     ✓ board #725  312ms
+     ✓ board #726  384ms
+     ✓ board #727  333ms
+     ✓ board #731  615ms
+     ✓ board #733  602ms
+     ✓ board #742  311ms
+     ✓ board #744  363ms
+     ✓ board #748  325ms
+     ✓ board #749  543ms
+     ✓ board #751  302ms
+     ✓ board #756  479ms
+     ✓ board #758  316ms
+     ✓ board #760  344ms
+     ✓ board #767  347ms
+     ✓ board #770  883ms
+     ✓ board #772  508ms
+     ✓ board #775  347ms
+     ✓ board #776  306ms
+     ✓ board #780  543ms
+     ✓ board #786  310ms
+     ✓ board #788  415ms
+     ✓ board #792  319ms
+     ✓ board #799  337ms
+     ✓ board #800  606ms
+     ✓ board #803  310ms
+     ✓ board #814  414ms
+     ✓ board #817  512ms
+     ✓ board #820  601ms
+     ✓ board #822  337ms
+     ✓ board #826  438ms
+     ✓ board #827  348ms
+     ✓ board #836  594ms
+     ✓ board #838  306ms
+     ✓ board #841  327ms
+     ✓ board #843  806ms
+     ✓ board #848  304ms
+     ✓ board #852  304ms
+     ✓ board #855  408ms
+     ✓ board #856  341ms
+     ✓ board #858  360ms
+     ✓ board #860  314ms
+     ✓ board #868  330ms
+     ✓ board #879  336ms
+     ✓ board #887  378ms
+     ✓ board #890  317ms
+     ✓ board #895  302ms
+     ✓ board #900  305ms
+     ✓ board #901  418ms
+     ✓ board #905  355ms
+     ✓ board #908  753ms
+     ✓ board #909  414ms
+     ✓ board #913  320ms
+     ✓ board #914  338ms
+     ✓ board #922  537ms
+     ✓ board #925  302ms
+     ✓ board #930  550ms
+     ✓ board #931  584ms
+     ✓ board #934  316ms
+     ✓ board #937  323ms
+     ✓ board #938  300ms
+     ✓ board #945  316ms
+     ✓ board #948  309ms
+     ✓ board #952  518ms
+     ✓ board #954  393ms
+     ✓ board #961  838ms
+     ✓ board #963  320ms
+     ✓ board #971  362ms
+     ✓ board #972  316ms
+     ✓ board #974  301ms
+     ✓ board #981  561ms
+     ✓ board #982  381ms
+     ✓ board #991  575ms
+     ✓ board #993  1981ms
+     ✓ board #996  309ms
+     ✓ board #1004  617ms
+     ✓ board #1005  430ms
+     ✓ board #1010  799ms
+     ✓ board #1013  364ms
+     ✓ board #1016  320ms
+     ✓ board #1018  348ms
+     ✓ board #1024  2040ms
+     ✓ board #1025  336ms
+     ✓ board #1026  2046ms
+     ✓ board #1030  307ms
+     ✓ board #1036  788ms
+     ✓ board #1038  308ms
+     ✓ board #1040  336ms
+     ✓ board #1041  410ms
+     ✓ board #1042  340ms
+     ✓ board #1051  558ms
+     ✓ board #1056  302ms
+     ✓ board #1057  475ms
+     ✓ board #1060  543ms
+     ✓ board #1061  325ms
+     ✓ board #1062  861ms
+     ✓ board #1063  307ms
+     ✓ board #1065  334ms
+     ✓ board #1066  351ms
+     ✓ board #1067  318ms
+     ✓ board #1073  536ms
+     ✓ board #1074  363ms
+     ✓ board #1079  346ms
+     ✓ board #1080  339ms
+     ✓ board #1083  359ms
+     ✓ board #1084  517ms
+     ✓ board #1092  460ms
+     ✓ board #1093  582ms
+     ✓ board #1094  594ms
+     ✓ board #1098  572ms
+     ✓ board #1101  841ms
+     ✓ board #1106  618ms
+     ✓ board #1108  303ms
+     ✓ board #1110  306ms
+     ✓ board #1113  334ms
+     ✓ board #1114  410ms
+     ✓ board #1117  531ms
+     ✓ board #1120  445ms
+     ✓ board #1125  340ms
+     ✓ board #1132  522ms
+     ✓ board #1137  339ms
+     ✓ board #1141  531ms
+     ✓ board #1142  326ms
+stderr | tests/integration/v2-brownlow-eligibility.test.ts > every refusal writes NO row > a season registry that cannot be read fails closed before any SQL
+Operations centre: unexpected error Error: registry unavailable
+    at Object.loadRegistry (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/tests/integration/v2-brownlow-eligibility.test.ts:979:35)
+    at /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/src/lib/admin/operations-centre.ts:1226:26
+    at runMutation (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/src/lib/admin/operations-centre.ts:328:21)
+    at Module.recordBrownlowEligibilityForAdmin (/mnt/ssd/afldb-c1222-final-20261222T0318Z/src/src/lib/admin/operations-centre.ts:1207:10)
+    at /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/tests/integration/v2-brownlow-eligibility.test.ts:981:27
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///mnt/ssd/afldb-c1222-final-20261222T0318Z/src/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ✓ tests/integration/v2-brownlow-eligibility.test.ts (47 tests) 2892ms
+ ✓ tests/integration/first-kick-goal-reload-links.test.ts (23 tests) 78577ms
+     ✓ rekeys the legacy source_record_id in place, retry-safely  1646ms
+     ✓ keeps a resolved link, and the row id, across a reload  2450ms
+     ✓ keeps a confirmed-unlinked decision, with its audit target alive  2358ms
+     ✓ keeps the row id across a spelling correction (why 078 was reopened)  4793ms
+     ✓ keeps the row id across corrected club, round and season facts  4732ms
+     ✓ refuses a decided rename until that exact id is acknowledged  7649ms
+     ✓ allocates new ids only above max-ever-issued, and only when every active row maps  5900ms
+     ✓ retirement passes the same preflight as everything else  6720ms
+     ✓ a decided retirement is a decision loss, gated by --allow-link-loss alone  5158ms
+     ✓ leaves a first-kick-goal row owned by another source untouched  2456ms
+     ✓ rolls the early delete back when a later insert fails  4641ms
+     ✓ is idempotent: two further reloads change no row id  4719ms
+     ✓ runs the retirement preflight and accepted mutation as afldb_import (AFLDB-ISSUE-083)  2335ms
+       ✓ leaves the lifecycle columns alone on an ordinary reload (Layer 1)  2429ms
+       ✓ re-asserts a lifecycle decision the canonical row lost (Layer 2)  2092ms
+       ✓ re-creates a manual record row, and an ordinary reload leaves it alone  4426ms
+       ✓ WARNS AND RETAINS a lifecycle override whose row is absent, and proceeds  2102ms
+       ✓ REFUSES to retire a row carrying an active override, and writes nothing  1958ms
+       ✓ rolls the ENTIRE importer transaction back when the replay fails closed (gate G-5)  2252ms
+ ✓ tests/integration/dob-enrichment-issues.test.ts (29 tests) 21839ms
+       ✓ tests 1/2: rerunning is idempotent and the issue identity is stable  783ms
+       ✓ test 3: two club files retain distinct assertions for one player  380ms
+       ✓ test 6: an unprocessed file's scope is untouched by a partial run  729ms
+       ✓ test 7: an authoritative agreement removes the assertion  725ms
+       ✓ test 8: a present but unmatchable record is retained, not treated as cessation  719ms
+       ✓ test 9: a record deleted from a processed file is cleaned up  716ms
+       ✓ test 4: an existing register assertion survives a club-list run untouched  343ms
+       ✓ test 5: an existing club-list assertion survives a real register run untouched  433ms
+       ✓ test 24: a fixture-source run cannot touch the real afltables population  443ms
+       ✓ test 25: an empty asserted population is refused unconditionally (§4 check 1)  729ms
+       ✓ test 26: an over-threshold drop is refused, then permitted only with --acknowledge-population-drop (§4 check 2)  802ms
+       ✓ test 27: an equal-or-larger asserted population passes with no false positive (§11.5, recovery direction)  762ms
+       ✓ test 28: an external_identity_conflict is refiled, never duplicated (D4)  1448ms
+       ✓ test 10: an identical legacy-shape (B) resolved assertion is not refiled  367ms
+       ✓ test 11: an identical v2 resolved assertion is not refiled  363ms
+       ✓ test 12: a materially changed assertion (different asserted date) is filed as new  376ms
+       ✓ test 13: a changed baseline (players.dob moved) is filed as new  367ms
+       ✓ test 14: suppression is assertion-specific -- a resolved register conflict does not suppress a new club-list one  365ms
+       ✓ test 19: clears when no unresolved DOB issue remains  709ms
+       ✓ test 20: stays true when another unresolved DOB issue remains  695ms
+       ✓ test 21: becomes true when a new unresolved DOB issue appears  377ms
+ ✓ tests/integration/admin-season-lists.test.ts (43 tests) 3826ms
+     ✓ re-creates every membership a rebuild removed, with the same keys  338ms
+     ✓ is idempotent: a second replay changes nothing  334ms
+     ✓ will not resurrect a tombstoned membership, whoever planted the row  357ms
+     ✓ fails the WHOLE batch closed on an unresolvable record, writing nothing  319ms
+     ✓ refuses an unresolvable TOMBSTONE just as hard as a membership  321ms
+ ✓ tests/integration/nl-answers-relationships.test.ts (49 tests) 1375ms
+ ❯ tests/integration/v2-coleman-publication.test.ts (28 tests | 28 skipped) 591ms
+     ↓ inserts the winner in the loader's exact format, with the ledger row, the provenance row and the audit row
+     ↓ the preview reports the same effect without writing anything
+     ↓ refuses to run outside the publisher's native transaction (projection_unavailable)
+     ↓ a rerun leaves every table's row count unchanged and every winner retained, untouched
+     ↓ joint winners: a four-way tie is four rows, inserted once, retained on every rerun
+     ↓ the unique key backs it: a second row with the same (source, key) is impossible
+     ↓ finals goals that would change the leader are ignored
+     ↓ an unsettled attestation
+     ↓ an unsealed (in-progress) season
+     ↓ incomplete rounds (a club with no goal rows in a home-and-away match)
+     ↓ a NULL goal is "not recorded", never zero
+     ↓ a foreign manual Coleman row refuses with foreign_winner_rows and writes NOTHING (ledger row absent)
+     ↓ a port that fails AFTER inserting leaves no ledger, projection, winner or audit row
+     ↓ a missing award definition refuses with award_definition_missing and writes nothing
+     ↓ records provenance only: the winner row is untouched, including updated_at
+     ↓ the same winner with a corrected total: superseded ledger row, the row is UPDATED (note), one audit row
+     ↓ a different winner: the old winner is VOIDED with a reason, the new winners are INSERTED, all audited; the unique key survives
+     ↓ a derived key that is stored as a VOID row is refused (derived_row_voided); the others are not touched
+     ↓ a data_overrides row on a row publication would change -> admin_override_present, nothing written
+     ↓ an override on a row that would stay as it is is NOT a conflict (retained)
+     ↓ a human player-link decision on the row counts as an override
+     ↓ a row an administrator voided (derived_row_voided)
+     ↓ a legacy (draftguru) Coleman row of the season is foreign and is never adopted or voided
+     ↓ getAwardSeason / getAwardWinners / getAwardSeasons / listAwards read the projection
+     ↓ the offline guard rejects invalid launcher ports and non-loopback targets before database reads
+     ↓ the offline guard holds canonical season locks across import-batch commits and releases them on close
+     ↓ after a canonical publication the offline loader refuses and preserves every tuple
+     ↓ a loader-written season is what the projection retains (no row of either writer is rewritten by the other)
+ ✓ tests/integration/nl-semantic-mapping.test.ts (44 tests) 6133ms
+     ✓ ranks games played for the requested organization lineage rather than whole-career games  1563ms
+     ✓ an ordinary organization-backed answer works through the bare alias  1709ms
+ ✓ tests/integration/player-family-and-coaching.test.ts (35 tests) 1452ms
+ ✓ tests/integration/submission-promotion.test.ts (21 tests) 2956ms
+ ✓ tests/integration/nl-answers-team-club.test.ts (36 tests) 3566ms
+     ✓ derives H2 from final minus half-time, never by summing cumulative Q3 and Q4 checkpoints  385ms
+     ✓ derives Q3 as the three-quarter checkpoint minus half-time  390ms
+     ✓ derives half-time margin from cumulative checkpoints  336ms
+     ✓ applies "but won" against the final result, not only the checkpoint leader  305ms
+stdout | tests/integration/query-builder.test.ts > query builder compiler -- cost gate (ISSUE-115 T-C11) > cost: every reachable anchor x relationship pair as a bare related card, EXISTS and NOT EXISTS
+    12.0 ms  total=  13363  players x player.career EXISTS
+    10.6 ms  total=      2  players x player.career NOT EXISTS
+   255.9 ms  total=  13363  players x player.match_stats EXISTS
+    80.8 ms  total=      2  players x player.match_stats NOT EXISTS
+    13.4 ms  total=  13363  players x player.clubs EXISTS
+    11.9 ms  total=      2  players x player.clubs NOT EXISTS
+     8.0 ms  total=   3564  players x player.draft_picks EXISTS
+     7.4 ms  total=   9801  players x player.draft_picks NOT EXISTS
+     8.8 ms  total=    240  players x player.hall_of_fame EXISTS
+     6.5 ms  total=  13125  players x player.hall_of_fame NOT EXISTS
+    10.5 ms  total=    591  players x player.captaincies EXISTS
+     7.5 ms  total=  12774  players x player.captaincies NOT EXISTS
+    11.0 ms  total=   1094  players x player.awards EXISTS
+     9.9 ms  total=  12271  players x player.awards NOT EXISTS
+     2.6 ms  total=      0  players x player.link_candidates EXISTS
+     5.7 ms  total=  13365  players x player.link_candidates NOT EXISTS
+   262.0 ms  total=  13363  player_career_stats x player.match_stats EXISTS
+   109.0 ms  total=      0  player_career_stats x player.match_stats NOT EXISTS
+    20.8 ms  total=  13363  player_career_stats x player.clubs EXISTS
+    11.1 ms  total=      0  player_career_stats x player.clubs NOT EXISTS
+    15.7 ms  total=   3562  player_career_stats x player.draft_picks EXISTS
+    12.2 ms  total=   9801  player_career_stats x player.draft_picks NOT EXISTS
+     9.7 ms  total=    240  player_career_stats x player.hall_of_fame EXISTS
+    11.6 ms  total=  13123  player_career_stats x player.hall_of_fame NOT EXISTS
+    14.6 ms  total=    591  player_career_stats x player.captaincies EXISTS
+    12.5 ms  total=  12772  player_career_stats x player.captaincies NOT EXISTS
+    11.3 ms  total=   1094  player_career_stats x player.awards EXISTS
+    16.1 ms  total=  12269  player_career_stats x player.awards NOT EXISTS
+     2.2 ms  total=      0  player_career_stats x player.link_candidates EXISTS
+    10.7 ms  total=  13363  player_career_stats x player.link_candidates NOT EXISTS
+     2.8 ms  total=     24  clubs x club.club_seasons EXISTS
+     2.0 ms  total=      0  clubs x club.club_seasons NOT EXISTS
+     4.7 ms  total=     24  clubs x club.matches EXISTS
+     4.3 ms  total=      0  clubs x club.matches NOT EXISTS
+    93.1 ms  total=  17056  matches x match.player_stats EXISTS
+    77.6 ms  total=      0  matches x match.player_stats NOT EXISTS
+    45.6 ms  total=  17056  matches x match.clubs EXISTS
+    35.1 ms  total=      0  matches x match.clubs NOT EXISTS
+
+stdout | tests/integration/query-builder.test.ts > query builder compiler -- cost gate (ISSUE-115 T-C11) > cost: the player_match_stats-target shapes with a related condition, and the partial-index relationships
+     4.6 ms  total=  13365  players (anchor alone)
+    13.1 ms  total=  17056  matches (anchor alone)
+   160.7 ms  total= 695499  player_match_stats (anchor alone)
+    98.5 ms  total=    318  players x player.match_stats EXISTS goals>=8
+    15.4 ms  total=  13047  players x player.match_stats NOT EXISTS goals>=8
+    70.1 ms  total=    318  player_career_stats x player.match_stats EXISTS goals>=8
+    31.6 ms  total=  13045  player_career_stats x player.match_stats NOT EXISTS goals>=8
+   619.2 ms  total=      0  matches x match.player_stats EXISTS club_is_participant IS FALSE
+   552.1 ms  total=  17056  matches x match.player_stats NOT EXISTS club_is_participant IS FALSE
+    39.1 ms  total=   7437  matches x match.player_stats EXISTS disposals>=30
+    43.4 ms  total=   9619  matches x match.player_stats NOT EXISTS disposals>=30
+    10.9 ms  total=   9806  players x player.draft_picks NOT EXISTS link_status=unique
+    13.5 ms  total=  12797  players x player.captaincies NOT EXISTS link_status=unique
+
+stdout | tests/integration/query-builder.test.ts > query builder compiler -- cost gate (ISSUE-115 T-C11) > cost: QB_LIMITS.maxRelatedCards concurrent related cards over player_match_stats-target relationships
+   156.8 ms  total=   2462  players x 4 related player.match_stats cards
+   142.5 ms  total=      9  player_career_stats x 2 anchor cards + 4 related player.match_stats cards
+
+ ✓ tests/integration/query-builder.test.ts (27 tests) 6058ms
+     ✓ T-C4: "no such row" compiles as NOT EXISTS and equals an independent absence oracle  393ms
+     ✓ T-C10: the curated club_is_participant predicate under the Matches anchor equals an independent oracle  1633ms
+     ✓ cost: every reachable anchor x relationship pair as a bare related card, EXISTS and NOT EXISTS  1256ms
+     ✓ cost: the player_match_stats-target shapes with a related condition, and the partial-index relationships  1675ms
+     ✓ cost: QB_LIMITS.maxRelatedCards concurrent related cards over player_match_stats-target relationships  300ms
+stdout | tests/integration/settle-afl-api-state-b.test.ts
+[ISSUE-275 state-b fixture] {"database":"afldb_v2_pf_20261222050447_2981782_e0f7882c_test","role":"afldb_owner","season":2071,"namespace":"CD_M2071ISSUE275SB","providerMatchId":"CD_M2071ISSUE275SBN","matchKey":"2071|PF|2071-06-03|Hawthorn|Brisbane Lions","keepaliveMatchId":17057,"keepaliveMatchKey":"CD_M2071ISSUE275SB-keepalive","bridgedPlayerId":13369,"syntheticLegacyPlayerId":-275000001,"providerPlayerId":"CD_I2071275001","afltablesIdentity":"players/Z/Issue275-state-b-bridged-test.html","adminUserId":3,"actorEmail":"CD_I4080-stateb-2071-actor@example.invalid","note":"issue-275 state-b afl_api ownership test","snapshotLabel":"issue275-stateb-integration","aflApiSourceId":6,"afltablesSourceId":10}
+
+stdout | tests/integration/settle-afl-api-state-b.test.ts > AFLDB-ISSUE-257 §17.8 on a fixture season — Match Sheet authority over an afl_api-owned row survives a re-settle > keeps the corrected field, lets an unrelated field follow the source, and never changes ownership
+[ISSUE-275 state-b fixture] {"createdMatchId":17058,"createdMatchKey":"2071|PF|2071-06-03|Hawthorn|Brisbane Lions"}
+
+ ✓ tests/integration/settle-afl-api-state-b.test.ts (1 test) 1936ms
+     ✓ keeps the corrected field, lets an unrelated field follow the source, and never changes ownership  585ms
+ ✓ tests/integration/v2-curated-awards.test.ts (17 tests) 3602ms
+ ✓ tests/integration/observation-spine.test.ts (13 tests) 566ms
+ ✓ tests/integration/sealed-editor-guard.test.ts (21 tests) 3910ms
+     ✓ refuses a missing, blank, short and excessive note, and leaves no match and no audit row  393ms
+     ✓ refuses without a reason, leaving the match and the audit; deletes with a reason and audits it  407ms
+stdout | tests/integration/admin-coaches.test.ts
+{
+  severity_local: 'NOTICE',
+  severity: 'NOTICE',
+  code: '00000',
+  message: 'trigger "issue159_test_force_data_edits_failure_trg" for relation "data_edits" does not exist, skipping',
+  file: 'dropcmds.c',
+  line: '528',
+  routine: 'does_not_exist_skipping'
+}
+
+ ✓ tests/integration/admin-coaches.test.ts (18 tests) 1779ms
+ ✓ tests/integration/settle-afl-api-fixtures.test.ts (16 tests) 4115ms
+ ✓ tests/integration/match-admin-create.test.ts (10 tests) 1839ms
+     ✓ J. an admin-created match receives manual_admin_edit creation provenance, with a distinct token per match  308ms
+ ✓ tests/integration/player-matching.test.ts (27 tests) 3430ms
+     ✓ recalls the true player for seeded confirmed links (mandatory, always runs)  302ms
+     ✓ recalls the true player for confirmed links (empirical corpus)  498ms
+     ✓ raises no contradiction from a club-text source, resolved or not  464ms
+     ✓ raises no contradiction against links AFLDB already confirmed (empirical corpus)  450ms
+ ✓ tests/integration/special-records-public-suppression.test.ts (23 tests) 1728ms
+     ✓ leaves every other target table untouched by the achievement filter  346ms
+ ✓ tests/integration/match-admin-delete.test.ts (7 tests) 2248ms
+     ✓ AFLDB-ISSUE-181: refuses deletion, names the AFL API lineup dependency, and changes nothing  377ms
+ ✓ tests/integration/v2-fixture-writer.test.ts (29 tests) 8861ms
+     ✓ is idempotent: replaying the same snapshot changes nothing and opens no batch  387ms
+     ✓ dry-run executes the writes and keeps none of them  519ms
+     ✓ re-ingests after a destructive rebuild under the same provider identity and a new fixture_key (D-229-7)  307ms
+     ✓ cancelled (acknowledged), then reinstated by a later SCHEDULED observation  566ms
+     ✓ abandoned (acknowledged) records a cancelled fixture whose reason says abandoned  763ms
+     ✓ completed: a CONCLUDED observation of an owned fixture retains it untouched  522ms
+     ✓ resolves label participants to clubs and a venue in place when the provider confirms them  527ms
+     ✓ never regresses: a confirmed fixture observed again as PLACEHOLDER is refused and nothing changes  506ms
+ ✓ tests/integration/nl-answers-game-season.test.ts (24 tests) 5102ms
+     ✓ "most goals in a game" (unscoped) matches a hand-written MAX over player_match_stats  1185ms
+     ✓ "top 5 goals in a game" includes every hand-written top-5, with ties at the cutoff  1139ms
+     ✓ answers the review's exact opponent-scoped wording without discarding the opponent  379ms
+     ✓ a broad live_only season leaderboard pre-aggregates once instead of timing out  703ms
+ ✓ tests/integration/player-link-concurrency.test.ts (8 tests) 4088ms
+     ✓ I8 — two links for the same provider to different players, released together from the provider lock: one resolved row, one audit row, the other refused as stale  726ms
+     ✓ I9 — two providers linked to the same player, released together from the player lock: one wins, the other is refused as a collision; the index backs it up  827ms
+     ✓ I10 — an admin link racing a raw bridge-style INSERT of the same provider: exactly one row, and the admin side reports stale on 23505; loader-second fails closed on both unique constraints  806ms
+     ✓ I10 (revoke race; the brief's I10) — a revoke racing an in-flight consumer of the link waits for it, sees its committed use, and refuses: one serial order, no lost decision, no orphan ledger row  590ms
+stdout | tests/integration/club-comparison-route.test.ts > Stage 7 route budget > loads adelaide vs brisbane-lions inside the route budget
+[ISSUE-144 Stage 7] adelaide/brisbane-lions route state warm min/median/max = 316.1/367.0/392.6 ms
+
+stdout | tests/integration/club-comparison-route.test.ts > Stage 7 route budget > loads carlton vs collingwood inside the route budget
+[ISSUE-144 Stage 7] carlton/collingwood route state warm min/median/max = 313.7/340.8/391.3 ms
+
+ ✓ tests/integration/club-comparison-route.test.ts (31 tests) 14938ms
+     ✓ loads the comparison with dynamic defaults  403ms
+     ✓ keeps requested presentation order while canonicalising alphabetically  459ms
+     ✓ compares related but distinct organisations  1809ms
+     ✓ applies a valid match filter  385ms
+     ✓ falls back to all matches on an invalid filter, with a notice  771ms
+     ✓ normalises an invalid page to 1, with a notice  1576ms
+     ✓ preserves a page beyond the last one and reports honest totals  430ms
+     ✓ does not let the page change the head-to-head population  862ms
+     ✓ scopes rivalry records and match history to the chosen era, leaving everything else all-time  503ms
+     ✓ falls back to all time on an era outside this rivalry’s recorded history, with a notice  318ms
+     ✓ falls back to all time on an unparsable era, with a notice  358ms
+     ✓ loads adelaide vs brisbane-lions inside the route budget  2596ms
+     ✓ loads carlton vs collingwood inside the route budget  2365ms
+     ✓ loads at most the default number of comparisons at once and returns what a lone load returns  1635ms
+ ↓ tests/integration/isolated-populated-lifecycle.test.ts (17 tests | 17 skipped)
+ ✓ tests/integration/b1a-successor.test.ts (14 tests) 29500ms
+     ✓ COMMIT: a paused writer is live while an ordinary reader sees the original rows; recovery STOPs, then reports COMMITTED  2268ms
+     ✓ ROLLBACK: the same pause ending in an error is NOT-COMMITTED only after it is terminal  1909ms
+     ✓ a killed runner whose transaction is still open: the process listing is empty but recovery still STOPs  1975ms
+     ✓ unconfirmed live attempts STOP: the block still running before launch, and a launched runner not yet connected  1870ms
+     ✓ a failed probe, a wrong identity and a historical capture each STOP  1419ms
+     ✓ drift in H1 (another season) after a passing dry run: commit refuses before UPDATE and keeps the edit  1736ms
+     ✓ drift in H2 (2026, a column other than status) after a passing dry run: commit refuses before UPDATE and keeps the edit  1707ms
+     ✓ drift in H3 (any coverage row, count unchanged) after a passing dry run: commit refuses before UPDATE and keeps the edit  1683ms
+     ✓ drift in a captured input (one more 2026 round vote) after a passing dry run: commit refuses before UPDATE and keeps the edit  1741ms
+     ✓ missing, malformed or mismatched evidence is refused without a connection  1637ms
+     ✓ clean control: dry run, then exactly one committing UPDATE and an exact independent acceptance  2177ms
+     ✓ one round vote changed, row count unchanged: dry run and commit both refuse; repaired rows and the edit stay  2741ms
+     ✓ a decision row edited, status totals unchanged: dry run and commit both refuse; repaired rows and the edit stay  2783ms
+     ✓ unchanged fixture: the dry run rolls back, commit needs the separate approval, and the commit restores the BEFORE capture exactly  3024ms
+ ✓ tests/integration/settle-afl-api-brownlow-backtest.test.ts (6 tests) 2556ms
+ ✓ tests/integration/afl-api-lineup-store.test.ts (11 tests) 2772ms
+ ✓ tests/integration/nl-search-telemetry-clear.test.ts (9 tests) 348ms
+ ✓ tests/integration/settle-afl-api-brownlow-reschedule.test.ts (3 tests) 1948ms
+ ✓ tests/integration/nl-answers-cross-domain.test.ts (22 tests) 799ms
+ ↓ tests/integration/v2-brownlow-production-correction.test.ts (8 tests | 8 skipped)
+ ✓ tests/integration/nl-answers-after-siren.test.ts (20 tests) 1379ms
+ ✓ tests/integration/nl-answers-first-kick-goal.test.ts (20 tests) 766ms
+     ✓ W13 no unlinked row reaches an NL answer  377ms
+ ✓ tests/integration/coach-head-to-head.test.ts (15 tests) 1032ms
+ ✓ tests/integration/special-records-lifecycle.test.ts (16 tests | 1 skipped) 692ms
+ ✓ tests/integration/after-siren.test.ts (12 tests) 5760ms
+     ✓ leaves the lifecycle columns alone on an ordinary reload (Layer 1)  710ms
+     ✓ re-asserts a lifecycle decision the canonical row lost (Layer 2)  687ms
+     ✓ re-creates a manual record row, and the stale-row DELETE leaves it alone  1267ms
+     ✓ WARNS AND RETAINS a lifecycle override whose row is absent, and proceeds  585ms
+     ✓ REFUSES to delete a stale row carrying an active override, and writes nothing  555ms
+     ✓ leaves every row it did not create exactly as it found it (ISSUE-363 T363-3)  1438ms
+ ✓ tests/integration/nl-answers.test.ts (33 tests) 7131ms
+     ✓ "most all-australian selections without a premiership" matches a hand-written award_winners count  1726ms
+     ✓ renders club appearances under the Games column, not the whole-career total  1219ms
+     ✓ keeps the club filter in the SQL when a career predicate is present  1384ms
+     ✓ "most clangers" (a live_only stat) matches a hand-written SUM over player_match_stats  1877ms
+ ✓ tests/integration/brownlow-pending-projection.test.ts (17 tests) 3509ms
+ ✓ tests/integration/venue-records.test.ts (15 tests) 1514ms
+     ✓ busiest venue: boards are capped at 5, ranked, and deterministic  908ms
+ ✓ tests/integration/nl-answers-coaching.test.ts (23 tests) 2547ms
+     ✓ every plan row parses to a coaching plan that validates  313ms
+     ✓ every decline row declines, or refuses honestly at validation  1092ms
+ ✓ tests/integration/afl-api-c7-observation.test.ts (6 tests) 774ms
+     ✓ production-like state classifies NOT_OPEN, the write opens it, the proof holds, a second write is a no-op and a divergent row is refused  318ms
+ ↓ tests/integration/db-promotion-receipts.test.ts (7 tests | 7 skipped)
+ ✓ tests/special-records-replay-parity.test.ts (19 tests) 6095ms
+     ✓ lifecycle on a present row applies the decision — identically in both adapters  413ms
+     ✓ lifecycle naming an absent row WARNS AND RETAINS — identically in both adapters  389ms
+     ✓ correction on a present row applies a DELTA, key presence being the semantics — identically in both adapters  377ms
+     ✓ correction naming an absent row FAILS CLOSED — identically in both adapters  340ms
+     ✓ record re-creates the manual row a destructive rebuild removed — identically in both adapters  357ms
+     ✓ record re-creates a VOIDED manual row and voids it again — identically in both adapters  383ms
+     ✓ a record payload whose player_identity does not resolve FAILS CLOSED — identically in both adapters  343ms
+     ✓ a record payload whose player_identity resolves restores the link — identically in both adapters  383ms
+     ✓ a record payload that cannot be reconstructed FAILS CLOSED — identically in both adapters  341ms
+     ✓ two applicable overrides resolving to one entity_key FAIL CLOSED — identically in both adapters  330ms
+     ✓ correction and lifecycle on one row are NOT a collision — identically in both adapters  354ms
+     ✓ an entity_key that is not '<source key>:<source_record_id>' FAILS CLOSED — identically in both adapters  320ms
+     ✓ an entity_key whose source key names no source FAILS CLOSED — identically in both adapters  330ms
+     ✓ an entity_key whose record id half is empty FAILS CLOSED — identically in both adapters  332ms
+     ✓ an unknown field_group FAILS CLOSED — identically in both adapters  344ms
+     ✓ a lifecycle payload carrying no valid status FAILS CLOSED — identically in both adapters  344ms
+     ✓ a void payload carrying no status_reason FAILS CLOSED — identically in both adapters  346ms
+ ✓ tests/integration/join-request-approval.test.ts (9 tests) 1391ms
+ ✓ tests/integration/coach-comparison-route.test.ts (32 tests) 2246ms
+stdout | tests/integration/draft-linkage.test.ts > DraftGuru bridge on afldb_test — §6.1 reconciliation (read-only) > persons partition exactly as the child + ledger predict
+[draft-linkage] persons by status|method: [["resolved|draftguru_explicit_admin_decision",5],["unique|draftguru_person_page_afltables_bridge",3559],["unmatched|draftguru_explicit_admin_decision",1],["unmatched|",1492]]
+
+stdout | tests/integration/draft-linkage.test.ts > DraftGuru bridge on afldb_test — §6.1 reconciliation (read-only) > every pick inherits its person and the pick population is the manifest's
+[draft-linkage] picks 6810, linked 5213 (bridge 5208, human 5), capability 76.55%
+
+stdout | tests/integration/draft-linkage.test.ts > DraftGuru bridge on afldb_test — §6.1 reconciliation (read-only) > §6.1 pick level: bridge/human/unlinked per (year, kind) sums to the cell and is printed
+[draft-linkage] cells: 208; 1981/national 16/24, 1982/national 17/24, 1986/national 28/65, 1986/pre_draft 4/6, 1987/national 28/65, 1988/national 61/112, 1988/pre_draft 5/5, 1988/preseason 33/55, 1988/trade 8/10, 1989/midseason 18/44, 1989/national 58/119, 1989/pre_draft 10/12, 1989/preseason 37/55, 1989/trade 7/8, 1990/midseason 11/38, 1990/national 39/94, 1990/pre_draft 58/65, 1990/preseason 32/52, 1990/trade 25/26, 1991/midseason 24/47, 1991/national 42/85, 1991/pre_draft 1/2, 1991/preseason 34/48, 1991/trade 42/46, 1992/midseason 21/31, 1992/national 65/118, 1992/pre_draft 9/10, 1992/preseason 52/75, 1992/trade 28/28, 1993/national 49/65, 1993/pre_draft 6/6, 1993/preseason 34/38, 1993/trade 22/23, 1994/national 66/89, 1994/pre_draft 56/64, 1994/preseason 32/35, 1994/trade 32/34, 1995/national 58/76, 1995/pre_draft 25/27, 1995/preseason 17/22, 1995/trade 40/41, 1996/national 69/87, 1996/pre_draft 39/44, 1996/preseason 19/20, 1996/rookie 22/42, 1996/trade 38/42, 1997/national 69/83, 1997/preseason 8/9, 1997/rookie 23/51, 1997/trade 37/37, 1998/national 72/83, 1998/preseason 13/14, 1998/rookie 18/42, 1998/trade 26/26, 1999/national 73/87, 1999/preseason 15/15, 1999/rookie 25/55, 1999/trade 27/27, 2000/national 66/72, 2000/preseason 11/11, 2000/rookie 29/54, 2000/trade 33/33, 2001/national 58/68, 2001/preseason 5/5, 2001/rookie 27/54, 2001/trade 29/29, 2002/national 60/67, 2002/preseason 4/4, 2002/rookie 28/50, 2002/trade 24/25, 2003/national 58/68, 2003/preseason 10/11, 2003/rookie 20/46, 2003/trade 24/25, 2004/national 60/69, 2004/post_draft 1/1, 2004/preseason 7/7, 2004/rookie 24/47, 2004/trade 17/17, 2005/national 58/66, 2005/preseason 10/10, 2005/rookie 29/49, 2005/trade 13/13, 2006/national 73/79, 2006/preseason 8/8, 2006/rookie 29/50, 2006/trade 9/9, 2007/national 59/67, 2007/preseason 8/8, 2007/rookie 29/54, 2007/trade 20/20, 2008/national 70/79, 2008/preseason 6/6, 2008/rookie 31/62, 2008/trade 6/6, 2009/national 65/74, 2009/pre_draft 20/25, 2009/preseason 7/7, 2009/rookie 41/64, 2009/trade 23/23, 2010/national 71/79, 2010/pre_draft 30/33, 2010/preseason 6/6, 2010/rookie 30/60, 2010/trade 21/21, 2010/training_squad_selection 1/1, 2011/mini_draft 2/2, 2011/national 65/74, 2011/pre_draft 8/9, 2011/preseason 5/5, 2011/rookie 44/69, 2011/trade 28/28, 2012/free_agency 14/14, 2012/mini_draft 2/2, 2012/national 64/69, 2012/pre_draft 0/2, 2012/preseason 5/5, 2012/rookie 28/39, 2012/trade 29/29, 2013/free_agency 15/15, 2013/national 57/62, 2013/preseason 1/1, 2013/rookie 26/47, 2013/trade 28/28, 2014/free_agency 12/12, 2014/national 64/76, 2014/preseason 1/1, 2014/rookie 32/52, 2014/trade 24/24, 2015/free_agency 8/8, 2015/national 64/70, 2015/post_draft 10/10, 2015/rookie 31/48, 2015/trade 39/40, 2016/free_agency 7/7, 2016/national 69/77, 2016/post_draft 4/9, 2016/pre_draft 7/8, 2016/rookie 29/38, 2016/trade 33/34, 2017/free_agency 8/8, 2017/national 72/78, 2017/post_draft 6/7, 2017/pre_draft 1/5, 2017/preseason 1/1, 2017/rookie 18/26, 2017/trade 24/25, 2018/free_agency 10/10, 2018/midseason 8/13, 2018/national 61/78, 2018/post_draft 18/21, 2018/pre_draft 12/19, 2018/rookie 16/22, 2018/trade 39/39, 2019/free_agency 10/10, 2019/national 60/65, 2019/post_draft 9/17, 2019/pre_draft 0/4, 2019/preseason 2/2, 2019/rookie 8/17, 2019/trade 27/27, 2020/free_agency 9/9, 2020/midseason 16/22, 2020/national 53/59, 2020/post_draft 15/18, 2020/pre_draft 1/4, 2020/preseason 1/1, 2020/rookie 10/15, 2020/trade 26/26, 2021/free_agency 10/10, 2021/midseason 13/17, 2021/national 58/65, 2021/post_draft 12/17, 2021/pre_draft 1/2, 2021/preseason 1/1, 2021/rookie 12/13, 2021/trade 15/15, 2022/free_agency 7/7, 2022/midseason 9/13, 2022/national 46/59, 2022/post_draft 21/30, 2022/pre_draft 2/4, 2022/rookie 7/15, 2022/trade 31/31, 2023/free_agency 11/11, 2023/midseason 15/19, 2023/national 56/64, 2023/post_draft 10/14, 2023/pre_draft 2/5, 2023/preseason 1/1, 2023/rookie 8/11, 2023/trade 27/27, 2024/free_agency 10/10, 2024/midseason 17/18, 2024/national 52/71, 2024/post_draft 18/20, 2024/pre_draft 1/8, 2024/preseason 1/1, 2024/rookie 4/11, 2024/trade 21/21, 2025/free_agency 7/7, 2025/midseason 14/18, 2025/national 36/58, 2025/post_draft 18/24, 2025/pre_draft 0/1, 2025/preseason 1/1, 2025/rookie 4/6, 2025/trade 27/27
+
+stdout | tests/integration/draft-linkage.test.ts > DraftGuru bridge on afldb_test — §6.4 negative controls (read-only) > every admitted child bridge: the exact target is registered once, resolves to the stored player, and the person stores the bridge state (or the agreeing human state)
+[draft-linkage] decided persons inside bridges[]: 3 (ledger 3); players with more than one AFL Tables path: [{"player_id":2616,"paths":["players/C/Charlie_Cameron.html","players/C/Charlie_Cameron3.html"],"urls":["https://www.draftguru.com.au/players/charlie_cameron/4"],"target":"players/C/Charlie_Cameron3.html","explained":true,"rule_ids":["2025-charlie-cameron-renumbered-profile"]},{"player_id":6318,"paths":["players/J/Jack_Graham.html","players/J/Jack_Graham2.html"],"urls":["https://www.draftguru.com.au/players/jack_graham/3"],"target":"players/J/Jack_Graham2.html","explained":true,"rule_ids":["2025-jack-graham-renumbered-profile"]},{"player_id":6547,"paths":["players/J/Jack_Ross.html","players/J/Jack_Ross3.html"],"urls":["https://www.draftguru.com.au/players/jack_ross/3"],"target":"players/J/Jack_Ross3.html","explained":true,"rule_ids":["2025-jack-ross-renumbered-profile"]},{"player_id":6648,"paths":["players/J/Jack_Williams.html","players/J/Jack_Williams3.html"],"urls":["https://www.draftguru.com.au/players/jack_williams/8"],"target":"players/J/Jack_Williams3.html","explained":true,"rule_ids":["2025-jack-williams-renumbered-profile"]}]
+
+stdout | tests/integration/draft-linkage.test.ts > DraftGuru bridge on afldb_test — §6.4 negative controls (read-only) > trade and free-agency rows carry no pick number; Sam Chapman's outcome is printed, never asserted
+[draft-linkage] Sam Chapman (U5/§3.6): [{"url":"https://www.draftguru.com.au/players/sam_chapman/2","status":"unmatched","method":null,"player_id":null}]
+
+stdout | tests/integration/draft-linkage.test.ts > DraftGuru bridge on afldb_test — §6.4 negative controls (read-only) > §6.2: National Draft picks 1–10 coverage by year is stated for every draft
+[draft-linkage] top-10 national coverage: 1981 7/10, 1982 9/10, 1986 6/10, 1987 8/10, 1988 9/10, 1989 9/10, 1990 9/10, 1991 9/10, 1992 9/10, 1993 10/10, 1994 10/10, 1995 9/10, 1996 10/10, 1997 10/10, 1998 9/10, 1999 10/10, 2000 10/10, 2001 9/10, 2002 10/10, 2003 10/10, 2004 10/10, 2005 10/10, 2006 10/10, 2007 10/10, 2008 10/10, 2009 10/10, 2010 10/10, 2011 10/10, 2012 10/10, 2013 10/10, 2014 10/10, 2015 10/10, 2016 10/10, 2017 10/10, 2018 10/10, 2019 10/10, 2020 10/10, 2021 10/10, 2022 10/10, 2023 10/10, 2024 9/10, 2025 10/10
+
+stdout | tests/integration/draft-linkage.test.ts > Grid Solver draft criteria on the real linked population (read-only, production compiler) > the six draft builders each answer a non-empty set with sane bounds
+[draft-linkage] national top-10 399, pick 1 42, any-kind top-10 812, rookie 655, traded>=1 871, father-son 97, drafted 2001 90
+
+stdout | tests/integration/draft-linkage.test.ts > Grid Solver draft criteria on the real linked population (read-only, production compiler) > drafted_by_club answers for the club with the most linked national picks
+[draft-linkage] drafted_by_club(essendon) 237; never played there 21
+
+stdout | tests/integration/draft-linkage.test.ts > Grid Solver draft criteria on the real linked population (read-only, production compiler) > the ISSUE-221 "No data" square is gone: national top-10 × any career is a populated cell
+[draft-linkage] cell national top-10 x career>=0: eligible 399, emptyAxis null, top {"id":3302,"slug":"danny-roach","displayName":"Danny Roach","debutSeason":2001,"finalSeason":2001,"games":1}
+
+ ✓ tests/integration/draft-linkage.test.ts (11 tests) 694ms
+ ✓ tests/integration/brownlow-pending-coverage.test.ts (8 tests) 2864ms
+     ✓ no season is ever recomputed to not_applicable unless declared; season totals match the committed reference grid  1726ms
+ ✓ tests/integration/brownlow-season-attachment.test.ts (5 tests) 5606ms
+     ✓ plans exactly the stored set and refuses a season whose match set is incomplete  395ms
+     ✓ a dry run and a wrong digest write nothing; a committed attachment reverses exactly  2412ms
+     ✓ after attachment and the Super Admin publication, every view agrees; zeros stay zeros  1267ms
+ ↓ tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts (3 tests | 3 skipped)
+ ↓ tests/integration/brownlow-pending-populated.test.ts (4 tests | 4 skipped)
+ ↓ tests/integration/import-role-match-lock.test.ts (1 test | 1 skipped)
+ ✓ tests/integration/afl-api-ownership-census.test.ts (11 tests) 2848ms
+ ✓ tests/integration/fk-indexes.test.ts (3 tests) 293ms
+ ✓ tests/integration/admin-audit.test.ts (8 tests) 408ms
+ ✓ tests/integration/auth-audit-jsonb.test.ts (8 tests) 337ms
+ ✓ tests/integration/club-coach-records.test.ts (9 tests) 513ms
+ ✓ tests/integration/derived-rebuild-parity.test.ts (1 test) 41714ms
+     ✓ produces the same frees aggregates and the same zero-games career row, and invents none  41439ms
+ ✓ tests/integration/club-premierships.test.ts (9 tests) 288ms
+ ✓ tests/integration/club-honours.test.ts (11 tests) 346ms
+ ✓ tests/integration/datasets.test.ts (16 tests) 380ms
+ ✓ tests/integration/email-intake.test.ts (6 tests) 398ms
+ ✓ tests/integration/access-codes.test.ts (8 tests) 177ms
+ ✓ tests/integration/gridley-aa-oracle.test.ts (73 tests | 1 skipped) 35606ms
+     ✓ carries a non-empty answer key for every one of the 10,287 cells  34600ms
+     ✓ maps every mapped occurrence to a complete axis on a real builder  354ms
+ ✓ tests/integration/gridley-height-oracle.test.ts (73 tests | 1 skipped) 35524ms
+     ✓ carries a non-empty answer key for every one of the 10,287 cells  34534ms
+     ✓ maps every mapped occurrence to a complete axis on a real builder  349ms
+ ✓ tests/integration/club-match-records.test.ts (5 tests) 352ms
+ ✓ tests/integration/v2-afl-api-settle-findings.test.ts (2 tests) 278ms
+ ✓ tests/integration/admin-upload-route.test.ts (3 tests) 451ms
+ ✓ tests/integration/nl-answer-boundary.test.ts (4 tests) 1616ms
+     ✓ returns an NlAnswer and logs no_results for a valid supported plan with zero rows  685ms
+     ✓ leaves the same semantic family unchanged when rows exist  639ms
+ ✓ tests/integration/home-records.test.ts (7 tests) 919ms
+     ✓ derives coach count and percentage leaders from canonical match assignments  391ms
+ ✓ tests/integration/club-premiership-players.test.ts (6 tests) 494ms
+ ✓ tests/integration/club-crowd-records.test.ts (5 tests) 297ms
+ ✓ tests/integration/club-players.test.ts (5 tests) 500ms
+ ✓ tests/integration/nl-vocab.test.ts (5 tests) 162ms
+ ✓ tests/integration/club-comparison-view.test.ts (6 tests) 2807ms
+     ✓ renders every section of a real comparison  706ms
+     ✓ carries the match filter and page through the rendered pagination links  698ms
+     ✓ renders the era explorer and scopes rivalry records to the chosen era (Club Rivalry Explorer follow-up, FR-2)  593ms
+     ✓ surfaces an era outside the rivalry’s recorded history as a notice, not a crash  608ms
+ ✓ tests/integration/player-compare.test.ts (3 tests) 256ms
+stdout | tests/integration/grid-solver-investigation.test.ts > grid solver investigation > investigates Archie Roberts teammates
+Archie Roberts: Result(2) [
+  { id: 738, display_name: 'Archie Roberts' },
+  { id: 737, display_name: 'Archie Roberts' }
+]
+
+stdout | tests/integration/grid-solver-investigation.test.ts > grid solver investigation > investigates Archie Roberts teammates
+Same match teammates: 56
+
+stdout | tests/integration/grid-solver-investigation.test.ts > grid solver investigation > investigates Archie Roberts teammates
+Same club season teammates: 57
+
+stdout | tests/integration/grid-solver-investigation.test.ts > grid solver investigation > investigates Archie Roberts teammates
+Same club overlapping career teammates: 57
+
+stdout | tests/integration/grid-solver-investigation.test.ts > grid solver investigation > investigates Archie Roberts teammates
+Same match teammates with 30+ disposals count: 15
+
+stdout | tests/integration/grid-solver-investigation.test.ts > grid solver investigation > investigates Archie Roberts teammates
+Same club overlapping career teammates with 30+ disposals count: 16
+
+stdout | tests/integration/grid-solver-investigation.test.ts > grid solver investigation > investigates Archie Roberts teammates
+Same match teammates + played in 2020s: 56
+
+stdout | tests/integration/grid-solver-investigation.test.ts > grid solver investigation > investigates Archie Roberts teammates
+Same club overlapping career teammates + played in 2020s: 57
+
+ ✓ tests/integration/grid-solver-investigation.test.ts (1 test) 307ms
+ ✓ tests/integration/db-health.test.ts (5 tests) 555ms
+ ✓ tests/integration/player-honours.test.ts (3 tests) 223ms
+ ✓ tests/integration/import-role-parity.test.ts (2 tests) 189ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/v2-coleman-publication.test.ts [ tests/integration/v2-coleman-publication.test.ts ]
+Error: refusing to run: 1 Coleman 2001 row(s) already exist that this suite did not create
+ ❯ tests/integration/v2-coleman-publication.test.ts:326:29
+    324|   await seed();
+    325|   const [existing] = await owner<{ n: number }[]>`SELECT count(*)::int…
+    326|   if (existing.n > 0) throw new Error(`refusing to run: ${existing.n} …
+       |                             ^
+    327| }, 60_000);
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 96 passed | 7 skipped (104)
+      Tests  3826 passed | 2 expected fail | 87 skipped (3915)
+   Start at  15:24:53
+   Duration  2976.98s (transform 14.36s, setup 164.62s, import 295.05s, tests 2492.51s, environment 27ms)
+
+JSON report written to /mnt/ssd/afldb-c1222-final-20261222T0318Z/evidence/reports/integ2-tierp.json
+per-file databases: reaped afldb_v2_pf_20261222043129_2943605_750442bf_test (its file did not run its teardown)
+per-file databases: reaped afldb_v2_pf_20261222050615_2983803_7491fd7d_test (its file did not run its teardown)
+per-file databases: reaped afldb_v2_pf_20261222050707_2985700_d6f4fd2d_test (its file did not run its teardown)
+per-file databases: reaped afldb_v2_pf_20261222050756_2986771_392702e2_test (its file did not run its teardown)
+per-file databases: reaped afldb_v2_pf_20261222050829_2987524_78172db9_test (its file did not run its teardown)
+per-file databases: reaped afldb_v2_pf_20261222050831_2987569_0deb3b4a_test (its file did not run its teardown)
+per-file databases: reaped afldb_v2_pf_20261222050833_2987584_afccfd6b_test (its file did not run its teardown)

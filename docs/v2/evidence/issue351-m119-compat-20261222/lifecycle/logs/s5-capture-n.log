@@ -1,0 +1,69 @@
+LEDGER TREE PASS candidate 119/119_draftguru_gate_app_read.sql digest e8692e64e5224fef; release base 118/118_fixtures_unconfirmed_participants.sql; pending 119_draftguru_gate_app_read.sql
+== preflight I350: order gate 2026-12-22T02:05:30Z
+== preflight I350: exclusivity (read-only) 2026-12-22T02:05:30Z
+no conflicting writer, migration or dump process
+== preflight I350: live identity, ledger and extensions (read-only session) 2026-12-22T02:05:30Z
+live identity: db=afldb_simprod user=afldb_backup oid=16390 system=7721941087252094298 ledger=119/119_draftguru_gate_app_read.sql names_digest=e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+== preflight I350: actor auth_users.id 1 (migration-105 predicate by plain SELECTs; no function call) 2026-12-22T02:05:30Z
+actor1 (id, role, enabled, enrolled, non_fixture_email, owner_email_match): 1	super_admin	true	true	true	unchecked; enabled super_admin count: 1
+== capture I350: ONE fresh backup (capture-prod-stage.sh) 2026-12-22T02:05:30Z
+== P0 host, tools, target directory (profile sim, evidence class SIMULATION) 2026-12-22T02:05:30Z
+host=streamanator user=arm kernel=6.8.0-155-generic boot_id=3e6683ee-0e52-4d6b-8718-717db34f741b
+pg_dump (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+pg_restore (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+== P1 writer and service state (read-only systemctl queries) 2026-12-22T02:05:30Z
+afldb-sim-writer-nonexistent.service active=inactive enabled=not-found
+afldb-sim-timer-nonexistent.timer active=inactive enabled=not-found
+afldb-sim-timer-nonexistent.timer next=
+no settle/migrate/dump process
+deployed_checkout=a073cdd9612bd4a042b8b1ec065ab3742997f8b7 build_id=SIMULATION
+== P2 disk 2026-12-22T02:05:30Z
+backup_root_avail_bytes=463805366272
+== P3 credential channel (values never printed) 2026-12-22T02:05:30Z
+env_file_mode=600 arm:arm
+dsn_identity user=afldb_backup host=127.0.0.1 port=55520 database=afldb_simprod
+== P4 identity, ledger and inspection (each a single statement, so one snapshot, in a read-only session) 2026-12-22T02:05:30Z
+identity afldb_simprod	afldb_backup	16390	7721941087252094298	160016	127.0.0.1	55520	on	f	t	afldb_owner	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+extensions pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+ledger rows=119 last=119_draftguru_gate_app_read.sql digest=e60de93c7c3902b1241c75b58392c72e020f47e1d5c6bf9e544ff593be98694a names_digest=e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+inspect access_exclusive_relation_locks	0
+inspect visible_nonidle_sessions	0
+inspect staging_default_acl_entries	1
+inspect staged_brownlow_seasons	2025:621
+inspect public_base_tables	83
+== P5 capture: one full custom-format pg_dump (single MVCC snapshot; writers stay enabled) 2026-12-22T02:05:31Z
+CAPTURE_DIR=/mnt/ssd/afldb-c1222-351-life/backups-n/gap029-I350-20261222T020530Z
+pg_dump exit=0 start=2026-12-22T02:05:31.018567Z end=2026-12-22T02:05:38.305329Z stderr_bytes=0
+archive afldb_prod-20261222T020530Z.dump bytes=29912217 sha256=f05326ec22db3792cd280662929e7b3dad8d58984a24b6f8ce1004fa71cfb504 toc_entries=1329
+== P6 post-capture drift checks 2026-12-22T02:05:38Z
+writers_before: afltables_service=inactive timer=not-found/inactive app=active
+writers_after:  afltables_service=inactive timer=not-found/inactive app=active
+== P7 sidecar (exclusive create; no credential) 2026-12-22T02:05:38Z
+== P8 manifest and result 2026-12-22T02:05:38Z
+f05326ec22db3792cd280662929e7b3dad8d58984a24b6f8ce1004fa71cfb504  afldb_prod-20261222T020530Z.dump
+7e8d4a9d9dabb028c7dc9bb6952c4df2383daacc7c04430e58a3c15bfff149e6  afldb_prod-20261222T020530Z.provenance.json
+e9efffcb83cd119528bffdbf509f273c0cfc457489701446c51c446985f314ef  archive.toc
+e60de93c7c3902b1241c75b58392c72e020f47e1d5c6bf9e544ff593be98694a  ledger-before.tsv
+e60de93c7c3902b1241c75b58392c72e020f47e1d5c6bf9e544ff593be98694a  ledger-after.tsv
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  pg-dump.stderr
+total 29368
+drwx------ 2 arm arm     4096 Dec 22 13:05 .
+drwx------ 3 arm arm     4096 Dec 22 13:05 ..
+-rw------- 1 arm arm      535 Dec 22 13:05 SHA256SUMS
+-rw------- 1 arm arm 29912217 Dec 22 13:05 afldb_prod-20261222T020530Z.dump
+-rw------- 1 arm arm    20297 Dec 22 13:05 afldb_prod-20261222T020530Z.provenance.json
+-rw------- 1 arm arm   100180 Dec 22 13:05 archive.toc
+-rw------- 1 arm arm    11452 Dec 22 13:05 ledger-after.tsv
+-rw------- 1 arm arm    11452 Dec 22 13:05 ledger-before.tsv
+-rw------- 1 arm arm        0 Dec 22 13:05 pg-dump.stderr
+elapsed_seconds=8
+RESULT PASS stamp=20261222T020530Z archive_sha256=f05326ec22db3792cd280662929e7b3dad8d58984a24b6f8ce1004fa71cfb504 bytes=29912217 toc=1329 staged_brownlow=2025:621 class=SIMULATION
+== capture I350: independent check of the capture directory and target identity 2026-12-22T02:05:38Z
+CAPTURE CHECK PASS stage I350 class SIMULATION profile sim dump afldb_prod-20261222T020530Z.dump bytes 29912217 sha256 f05326ec22db3792cd280662929e7b3dad8d58984a24b6f8ce1004fa71cfb504 captured 2026-12-22T02:05:31.018567Z ledger 119
+TARGET CHECK PASS
+RUN=I350-20261222T020530Z
+RUN_DIR=/mnt/ssd/afldb-c1222-351-life/ops-n/a073cdd9/runs/I350-20261222T020530Z
+CAPTURE_DIR=/mnt/ssd/afldb-c1222-351-life/backups-n/gap029-I350-20261222T020530Z
+TARGET_SHA256=5a2888611584903988c8d4ef249f01711b93cfeb50d62bc0a2bbabfc234ea689
+CAPTURE_COMPLETE stage=I350 run=I350-20261222T020530Z class=SIMULATION
+== DONE capture 2026-12-22T02:05:39Z

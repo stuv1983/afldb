@@ -1,0 +1,8 @@
+s3-status-before	1	0	FAIL	ERROR: AFLDB_PROD_DATABASE_URL is not set (target 'prod').
+s3-migrate	1	0	FAIL	ERROR: AFLDB_PROD_DATABASE_URL is not set (target 'prod').
+s3-status-after	1	0	FAIL	ERROR: AFLDB_PROD_DATABASE_URL is not set (target 'prod').
+appselect|false|false
+s4-ledger-n-candidate-at-119	5	0	FAIL	STOP: the live migration ledger is not the profile's candidate ledger; nothing was changed
+s4-ledger-n-base-at-119	0	5	FAIL	LEDGER_OK want=base class=SIMULATION
+s4-preflight-n-at-119	5	0	FAIL	STOP: live identity, ledger or extensions differ from the expected production state (for the ledger, 'ledger a073cdd9612bd4a042b8b1ec065ab3742997f8b7 candidate' lists missing and unexpected migrations)
+s4-preflight-r0-at-119	0	5	FAIL	PREFLIGHT_OK stage=I350 class=SIMULATION

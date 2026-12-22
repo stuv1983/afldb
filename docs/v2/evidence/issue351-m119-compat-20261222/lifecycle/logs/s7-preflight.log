@@ -1,0 +1,7 @@
+LEDGER TREE PASS candidate 119/119_draftguru_gate_app_read.sql digest e8692e64e5224fef; release base 118/118_fixtures_unconfirmed_participants.sql; pending 119_draftguru_gate_app_read.sql
+== preflight I350: order gate 2026-12-22T02:11:07Z
+== preflight I350: exclusivity (read-only) 2026-12-22T02:11:07Z
+no conflicting writer, migration or dump process
+== preflight I350: live identity, ledger and extensions (read-only session) 2026-12-22T02:11:07Z
+live identity: db=afldb_simprod user=afldb_backup oid=16390 system=7721941087252094298 ledger=120/120_unexpected_synthetic.sql names_digest=c107411014363f11d0b602956334c0b2e4d29fa6d7601157b1efd5095c70cc71
+STOP: live identity, ledger or extensions differ from the expected production state (for the ledger, 'ledger a073cdd9612bd4a042b8b1ec065ab3742997f8b7 candidate' lists missing and unexpected migrations)

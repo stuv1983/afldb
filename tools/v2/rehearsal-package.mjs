@@ -592,6 +592,19 @@ export function assertLauncherNativeImage(verified, env = process.env, io = fs, 
   }
 }
 
+/** AFLDB-ISSUE-414: the launcher refuses an unqualified Node FIRST, before verifyRehearsalPackage hashes the package
+ * inventory, so an unsupported runtime is named before any expensive or stateful step. The child would be refused anyway
+ * by the resolution guard's preload (its own QUALIFIED_NODE_MAJORS, which must stay equal to this list; a test pins both
+ * to EXPECTED_NODE_MAJOR). Kept separate from the guard module, which needs `registerHooks` at link time.
+ * `version` is a test seam for this pure helper only; the CLI entry never passes it. */
+export const LAUNCHER_QUALIFIED_NODE_MAJORS = Object.freeze([22]);
+export function assertQualifiedLauncherNode(version = process.versions.node) {
+  const m = /^v?(\d+)\.\d+\.\d+/.exec(String(version));
+  if (!m || !LAUNCHER_QUALIFIED_NODE_MAJORS.includes(Number(m[1]))) {
+    throw new Error(`Rehearsal runtime refused: Node ${version} is not a qualified major (${LAUNCHER_QUALIFIED_NODE_MAJORS.join(', ')})`);
+  }
+}
+
 /** Fixed launcher; injection is an API test seam, never a CLI bypass. */
 export function launchRehearsal(request, spawn = spawnSync, io = fs, launcherEnv = process.env) {
   request = freezeBinding(structuredClone(request)); // Keep the original reviewed pins through terminal readback.
@@ -626,7 +639,10 @@ export function launchRehearsal(request, spawn = spawnSync, io = fs, launcherEnv
   return 0;
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try {
+  let runtime;
+  try { assertQualifiedLauncherNode(); } catch (error) { runtime = error; }
+  // AFLDB-ISSUE-414: named and refused before the launch specification is read or any package byte is hashed.
+  if (runtime) { process.stderr.write(`${runtime.message}\n`); process.exitCode = 2; } else try {
     if (process.execArgv.length || process.env.NODE_OPTIONS || process.env.NODE_PATH) refuse('unbound bootstrap options');
     const a = process.argv.slice(2);
     if (a.length !== 4 || a[0] !== '--launch-spec' || a[2] !== '--launch-spec-sha256') refuse('usage: --launch-spec <absolute-file> --launch-spec-sha256 <reviewed-digest>');

@@ -15,6 +15,9 @@
 import { createHash } from 'node:crypto';
 
 import { EXIT_CODE, MAX_AGE_MS, OUTCOMES, STATEMENT, canonJson, sameJson, type Outcome } from './gap029-common';
+// AFLDB-ISSUE-351 (migration 119): the production migration-ledger contract has ONE implementation, shared with the release tool.
+import { LEDGER_KEYS, candidateLedgerProblems, ledgerNamesDigest, liveLedgerProblems } from '../../deploy/release.mjs';
+export { LEDGER_KEYS, candidateLedgerProblems, ledgerNamesDigest, liveLedgerProblems };
 
 export const sha256Hex = (b: Buffer | string): string => createHash('sha256').update(b).digest('hex');
 const HEX64 = /^[0-9a-f]{64}$/;
@@ -160,7 +163,8 @@ export const STAGES: Readonly<Record<StageId, StageSpec>> = {
 /* ------------------------------------------------------------------------------------------------------------------------------------- */
 
 export const PROFILE_KEYS = ['PROFILE_NAME', 'EVIDENCE_CLASS', 'EXPECT_HOST', 'EXPECT_USER', 'PROD_CHECKOUT', 'OPS_ROOT', 'BACKUP_ROOT', 'PGBIN', 'NODE', 'PYTHON',
-  'EXPECT_SYSID', 'EXPECT_OID', 'EXPECT_CLUSTER', 'EXPECT_DB', 'EXPECT_DB_HOST', 'EXPECT_DB_PORT', 'EXPECT_LEDGER_ROWS', 'EXPECT_LEDGER_LAST', 'EXPECT_EXT', 'EXPECT_DB_OWNER',
+  'EXPECT_SYSID', 'EXPECT_OID', 'EXPECT_CLUSTER', 'EXPECT_DB', 'EXPECT_DB_HOST', 'EXPECT_DB_PORT', 'EXPECT_LEDGER_ROWS', 'EXPECT_LEDGER_LAST',
+  'EXPECT_LEDGER_NAMES_DIGEST', 'RELEASE_BASE_LEDGER_ROWS', 'RELEASE_BASE_LEDGER_LAST', 'RELEASE_BASE_LEDGER_NAMES_DIGEST', 'RELEASE_PENDING_MIGRATIONS', 'EXPECT_EXT', 'EXPECT_DB_OWNER',
   'WRITER_UNITS', 'ALL_UNITS', 'TIMER_UNIT', 'SSH_HOST'] as const;
 export type Profile = Record<(typeof PROFILE_KEYS)[number], string>;
 export const GENUINE = 'GENUINE_PRODUCTION';
@@ -244,8 +248,15 @@ export function captureProblems(stage: StageId, cap: CaptureFiles, profile: Prof
     const rows = before.toString('utf8').trimEnd().split('\n');
     if (rows.length !== Number(profile.EXPECT_LEDGER_ROWS)) p.push(`ledger has ${rows.length} rows, expected ${profile.EXPECT_LEDGER_ROWS}`);
     if (rows.at(-1)?.split('\t')[0] !== profile.EXPECT_LEDGER_LAST) p.push(`ledger ends ${String(rows.at(-1)?.split('\t')[0])}, expected ${profile.EXPECT_LEDGER_LAST}`);
+    // AFLDB-ISSUE-351: the exact ordered name list, so a missing, extra, renamed or reordered migration is refused even at the same count and head.
+    const names = rows.map((r) => r.split('\t')[0]);
+    const namesDigest = ledgerNamesDigest(names);
+    if (namesDigest !== profile.EXPECT_LEDGER_NAMES_DIGEST) p.push(`ledger names digest ${namesDigest} differs from the expected ${profile.EXPECT_LEDGER_NAMES_DIGEST} (a missing, extra or renamed migration)`);
     if (s.observed_ledger_digest !== sha256Hex(before)) p.push('sidecar ledger digest differs from ledger-before.tsv');
-    if (!Array.isArray(s.observed_ledger) || s.observed_ledger.length !== rows.length) p.push('sidecar ledger list differs from ledger-before.tsv');
+    if (!Array.isArray(s.observed_ledger) || s.observed_ledger.length !== rows.length
+      || rows.some((r, i) => { const [name, checksum] = r.split('\t'); return s.observed_ledger[i]?.name !== name || s.observed_ledger[i]?.checksum !== checksum; })) {
+      p.push('sidecar ledger list differs from ledger-before.tsv');
+    }
   }
   if (s.ledger_unchanged_across_capture !== true) p.push('sidecar does not record an unchanged ledger across the capture');
   const t = { start: Date.parse(s.captured_start_utc), end: Date.parse(s.captured_end_utc), lb: Date.parse(s.ledger_measured_before_utc), la: Date.parse(s.ledger_measured_after_utc) };

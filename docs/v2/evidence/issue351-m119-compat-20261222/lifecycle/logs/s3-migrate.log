@@ -1,0 +1,6 @@
+AFLDB migrations -> prod (afldb_owner@127.0.0.1:55520/afldb_simprod)
+  119 migration file(s), 118 already applied
+
+  applying 119_draftguru_gate_app_read.sql ... ok (7 ms)
+
+Applied 1 migration(s).

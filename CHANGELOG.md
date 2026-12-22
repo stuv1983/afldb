@@ -15,6 +15,35 @@ commit.
 
 ## [Unreleased]
 
+### Player profiles: career years from data, never the calendar (ISSUE-410) (22 December 2026)
+
+- The AFL player profile no longer decides "still playing" from the wall clock. Previously every player whose last match was in 2026 would have switched from "2018–" to "2018–2026" at 2027-01-01T00:00Z (11:00 AEDT), in all four designs.
+- Career years are now always the closed span of seasons with a recorded match. A separate status phrase comes only from data:
+  - "Listed with <club> for <season>", from verified `season_list_members`;
+  - "Played in <season> (season in progress)";
+  - the neutral "<season> status not recorded".
+
+  Nothing is ever labelled retired or delisted, and no date is invented.
+- One shared, pure rule (`src/lib/player-career-status.ts`) serves Classic, Footy Record, Stats Desk and Club Archive. The zero-game notice now states only what the data records. AFLW profiles are unchanged.
+
+### Release tooling: exact migration-ledger contract for migration 119 (ISSUE-351) (22 December 2026)
+
+- **Profile:** the GAP-029 production profile now pins the exact migration ledger its revision ships (rows, last name, names digest), and production's release base with the exact pending set.
+- **Release tool:** `release.mjs build`/`adopt` refuse a production revision whose profile and migrations disagree.
+- **Wrapper:** the GAP-029 wrapper refuses at prep and at every phase. It compares the live ledger exactly, names included, at preflight, capture and restore. The restore prefix override is removed.
+- **New command:** read-only `prod-stage.sh ledger <R> base|candidate`.
+- **Rollback:** `release.mjs rollback` with `--ledger-head` refuses a ledger head whose name differs at the same number, or one behind the target, whatever the acknowledgement.
+- **Candidate:** CAND5 `24a21815` is no longer a valid release candidate; the successor is the merge revision.
+
+### Release gates restored; unsupported Node refused (ISSUE-416, ISSUE-108, ISSUE-414) (22 December 2026)
+
+- **Release gates:** the seven release-gates cases skipped on legacy pins (ISSUE-108 addendum) are restored as invariants. Their expectations are derived from tracked inputs (DraftGuru bridge and ledger, Stage A manifest) and from the writers' rules (draft backlog, birth-date retention and disputes, season as-at state). Each has rolled-back negative and positive controls.
+- **Declared gaps (ISSUE-416):** two unmet requirements and one pin are title-tagged declared gaps awaiting owner decisions:
+  - there is no `unlinked_player_with_games` writer;
+  - the birth-date stage files no issue for a disagreement;
+  - the staging-ladder pin.
+- **Tooling (ISSUE-414):** `npm run test:preflight` and the rehearsal launcher refuse any Node major but 22 before work starts. The preflight override `--allow-unsupported-node` is non-authoritative. `package.json` declares `engines.node` `22.x`.
+
 ### 2027 season opening verified on the first nightly; ISSUE-350 resolved (ISSUE-350, 332) (22 December 2026; records only; two read-only checks, nothing written)
 
 - **G0c PASS:** the first scheduled AFL API settle after the 21 Dec opening (Tue 22 Dec 05:06 AEDT) succeeded and recorded a completed 2027 batch (136) with no `season_row_missing` HALT; the opened 2027 row and the 18 club identities are unchanged and the hourly settle check reads 714/718 OK. ISSUE-350 is resolved and its runbook moved to `issues/closed/`; ISSUE-332 records G0c MET and keeps G1–G7 ([record](docs/v2/evidence/issue350-g0c-20261222/README.md)).

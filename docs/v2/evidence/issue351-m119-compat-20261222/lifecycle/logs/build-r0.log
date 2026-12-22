@@ -1,0 +1,10 @@
+release: migration ledger: 118 migrations, last 118_fixtures_unconfirmed_participants.sql, names digest e3ffb49ed6c57416 (legacy profile: rows and last checked exactly; it predates the ledger contract)
+release: admission: MemAvailable 22199 MB of 32018 MB, swap 8191 MB, free disk 433.1 GB
+release: workspace /mnt/ssd/afldb-c1222-351-life/releases/builds/20261222T015959Z-7d92042fd110-1406d9
+release: npm ci: 14 s, min MemAvailable 21313 MB, peak RSS 934 MB
+release: build: 201 s, min MemAvailable 21372 MB, peak RSS 1749 MB
+release: site design baked: classic (source none)
+release: candidate 7d92042fd110-lZzWlR49hRENSVc-BmZE7 passed V1-V5; boot smoke on 127.0.0.1:55523
+release: smoke: health ok, _buildManifest.js 200, /_next/static/css/b99cbb581759dab0.css 200, pages {"/":"200 HIT","/seasons":"200","/seasons/2026":"200 HIT","/players":"200"} (beta claim)
+release: RELEASE READY 7d92042fd110-lZzWlR49hRENSVc-BmZE7 (13016 files, manifest 4a759b9e47a8…) at /mnt/ssd/afldb-c1222-351-life/releases/releases/7d92042fd110-lZzWlR49hRENSVc-BmZE7; site design classic (none)
+release: next: node deploy/release.mjs promote 7d92042fd110-lZzWlR49hRENSVc-BmZE7 --attended --root /mnt/ssd/afldb-c1222-351-life/releases

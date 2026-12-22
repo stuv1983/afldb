@@ -1,0 +1,179 @@
+{
+ "files": 639,
+ "fileResults": 104,
+ "passed": 3825,
+ "failed": 3,
+ "skipped": 87,
+ "todo": 0,
+ "total": 3915,
+ "failedFileCount": 2,
+ "success": false,
+ "failedFiles": [
+  "tests/integration/player-matching.test.ts",
+  "tests/integration/v2-coleman-publication.test.ts :: refusing to run: 1 Coleman 2001 row(s) already exist that this suite did not create"
+ ],
+ "failedTests": [
+  "tests/integration/player-matching.test.ts :: candidate blocking recalls the true player for confirmed links (empirical corpus)",
+  "tests/integration/player-matching.test.ts :: club lineage and club text against real clubs raises no contradiction from a club-text source, resolved or not",
+  "tests/integration/player-matching.test.ts :: assessment over real rows raises no contradiction against links AFLDB already confirmed (empirical corpus)"
+ ],
+ "skipsByFile": {
+  "tests/integration/brownlow-pending-populated.test.ts": {
+   "n": 4,
+   "titles": [
+    "baseline: every career total equals the sum of its ACCEPTED season votes (history and 2025 intact; 2026 contributes nothing)",
+    "plants three UNACCEPTED 2026 source votes on real 2026 players; no projection exposes them and no career total moves",
+    "CONTROL: explicit acceptance exposes exactly the planted rows and adds exactly their votes to the careers",
+    "withdrawing acceptance and removing the rows restores every whole-table fingerprint exactly"
+   ]
+  },
+  "tests/integration/data-editor.test.ts": {
+   "n": 1,
+   "titles": [
+    "(5) D-257-9: a save records the folded continuing_url identity and the replay resolves it back"
+   ]
+  },
+  "tests/integration/db-promotion-receipts.test.ts": {
+   "n": 7,
+   "titles": [
+    "a non-empty candidate refuses the whole promotion transaction; nothing is emptied",
+    "the generated LOCK holds the receipts table against another session until the transaction ends",
+    "\"production\" holds receipts and is dumped in full (pg_dump --format=custom) as the owner",
+    "an empty candidate passes the promotion transaction; the receipts trigger is untouched",
+    "reinstates the production receipts with the exact plan line under the live trigger; they compare equal",
+    "the REAL swapSql() renames production aside and promotes the candidate; every receipt digest is unchanged",
+    "the REAL rollbackSql() restores the original names; every receipt digest is unchanged and the roles are untouched"
+   ]
+  },
+  "tests/integration/gridley-aa-oracle.test.ts": {
+   "n": 1,
+   "titles": [
+    "compares AFLDB against Gridley answer keys"
+   ]
+  },
+  "tests/integration/gridley-height-oracle.test.ts": {
+   "n": 1,
+   "titles": [
+    "measures coverage and compares AFLDB against Gridley answer keys"
+   ]
+  },
+  "tests/integration/import-role-match-lock.test.ts": {
+   "n": 1,
+   "titles": [
+    "afldb_import takes FOR NO KEY UPDATE on exactly one test-owned matches row, which is free again after the rollback"
+   ]
+  },
+  "tests/integration/isolated-populated-lifecycle.test.ts": {
+   "n": 17,
+   "titles": [
+    "seeds a populated state through the product writers: 4 ledger rows, 1 importer row, 3 registrations",
+    "the real capture stage captures all three sections and sets the rebuild marker",
+    "the real RESET_SQL and the real migrations/privileges/reference stages leave an empty, renumber-ready database",
+    "re-seeds the stable identities as a stand-in for the tracked baseline, under DIFFERENT players.id",
+    "a capture whose payload was altered after capture is refused (payload hash)",
+    "a self-consistent capture with a DIFFERENT payload is refused against the authentic marker",
+    "a capture taken from another database is refused",
+    "a marker with NO pending capture file is never captured over (the lost-capture path)",
+    "a plain capture over the authentic pending capture on an emptied database refuses without --recover",
+    "a CHANGED marker (another capture's digests) refuses every stage; the authentic marker then works again",
+    "registrations-reinstate: 3 creation records back, 2 to re-create and 1 to bind to the baseline player",
+    "the production replay re-creates the players and binds the third to the source-owned one",
+    "registrations-verify: every registration is back under its token, path and creation record",
+    "reinstate: ledger under original ids, importer row and human identities replayed, marker cleared",
+    "bijection: the combined importer/human identity invariant holds",
+    "independently of the stage output, the round trip is exact by stable identity",
+    "a second reinstate has no pending capture and refuses; a fresh capture reproduces the same durable sections"
+   ]
+  },
+  "tests/integration/release-gates.test.ts": {
+   "n": 3,
+   "titles": [
+    "[tracked gap: no canonical writer files unlinked_player_with_games issues (AFLDB-ISSUE-090 §27.5); docs/testing.md section 9] records the ma",
+    "[tracked gap: the canonical birth-date stage reports a source disagreement but files no data issue (enrich_birth_dates_afltables.py); docs/t",
+    "[declared gap: no writer of staging.team_seasons since the legacy importer retired (the ladder is derived from canonical matches, AFLDB-ISSU"
+   ]
+  },
+  "tests/integration/settle-afl-api.test.ts": {
+   "n": 1,
+   "titles": [
+    "OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back byte-for-byte under its original ids, replays it"
+   ]
+  },
+  "tests/integration/settle-promotion-deadlock.test.ts": {
+   "n": 11,
+   "titles": [
+    "B1: AFL Tables · match_results · the promotion is refused at the gate while a settle holds it, and a retry succeeds",
+    "B2: AFL Tables · match_results · the promotion waits at the gate, then succeeds once the settle commits",
+    "B3: AFL API · player_match_stats · the promotion waits at the gate, not on (p, M1); the M2 unit applies; a retry succeeds",
+    "B4: AFL API · F-265-1 · the attendance enrichment no longer loses the whole run; the promotion waits at the gate",
+    "B6: a settle waits behind a promotion that is stuck after its hook, holding nothing, and then completes",
+    "B7: both settles give up at the gate after the full wait with a named error, write nothing, and their connections are reused",
+    "B8: two settles hold the shared gate at once, neither waits on the other, and a dry-run rollback releases it",
+    "B9: promotions serialise on the gate: the second is refused while the first holds it, and succeeds once it commits",
+    "B10: acquireSettlePromotionGate restores both previous settings, holds the gate to commit and releases it after",
+    "B11: a waiting promotion delays a later settle, and a waiting settle delays a later promotion",
+    "B5: match_attendance · refused at the gate with nothing written; its re-promotion locks the matches in ascending id"
+   ]
+  },
+  "tests/integration/special-records-lifecycle.test.ts": {
+   "n": 1,
+   "titles": [
+    "reports the restricted importer validation was skipped"
+   ]
+  },
+  "tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts": {
+   "n": 3,
+   "titles": [
+    "[blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT) and a prepared clone; AFLDB-ISSUE-413] b",
+    "applies the twelve approved rulings through the guarded runner (all or nothing, replayable) without touching a raw vote",
+    "[blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT) and a prepared clone; AFLDB-ISSUE-413] a"
+   ]
+  },
+  "tests/integration/v2-brownlow-production-correction.test.ts": {
+   "n": 8,
+   "titles": [
+    "plans read-only, refuses a wrong live target and pre-apply row drift",
+    "rolls a failed backfill back, then applies/replays/reverses preserving all vote values and provenance",
+    "[blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT) and a prepared clone; AFLDB-ISSUE-413] a",
+    "refuses premature issue resolution and unapproved or ambiguous eligibility",
+    "[blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT) and a prepared clone; AFLDB-ISSUE-413] r",
+    "rolls all eligibility decisions/publication back on partial failure, then records an approved subset through the audited service",
+    "[blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT) and a prepared clone; AFLDB-ISSUE-413] r",
+    "requires a fresh restored baseline and re-proves live identity before a historical-only correction"
+   ]
+  },
+  "tests/integration/v2-coleman-publication.test.ts": {
+   "n": 28,
+   "titles": [
+    "inserts the winner in the loader's exact format, with the ledger row, the provenance row and the audit row",
+    "the preview reports the same effect without writing anything",
+    "refuses to run outside the publisher's native transaction (projection_unavailable)",
+    "a rerun leaves every table's row count unchanged and every winner retained, untouched",
+    "joint winners: a four-way tie is four rows, inserted once, retained on every rerun",
+    "the unique key backs it: a second row with the same (source, key) is impossible",
+    "finals goals that would change the leader are ignored",
+    "an unsettled attestation",
+    "an unsealed (in-progress) season",
+    "incomplete rounds (a club with no goal rows in a home-and-away match)",
+    "a NULL goal is \"not recorded\", never zero",
+    "a foreign manual Coleman row refuses with foreign_winner_rows and writes NOTHING (ledger row absent)",
+    "a port that fails AFTER inserting leaves no ledger, projection, winner or audit row",
+    "a missing award definition refuses with award_definition_missing and writes nothing",
+    "records provenance only: the winner row is untouched, including updated_at",
+    "the same winner with a corrected total: superseded ledger row, the row is UPDATED (note), one audit row",
+    "a different winner: the old winner is VOIDED with a reason, the new winners are INSERTED, all audited; the unique key survives",
+    "a derived key that is stored as a VOID row is refused (derived_row_voided); the others are not touched",
+    "a data_overrides row on a row publication would change -> admin_override_present, nothing written",
+    "an override on a row that would stay as it is is NOT a conflict (retained)",
+    "a human player-link decision on the row counts as an override",
+    "a row an administrator voided (derived_row_voided)",
+    "a legacy (draftguru) Coleman row of the season is foreign and is never adopted or voided",
+    "getAwardSeason / getAwardWinners / getAwardSeasons / listAwards read the projection",
+    "the offline guard rejects invalid launcher ports and non-loopback targets before database reads",
+    "the offline guard holds canonical season locks across import-batch commits and releases them on close",
+    "after a canonical publication the offline loader refuses and preserves every tuple",
+    "a loader-written season is what the projection retains (no row of either writer is rewritten by the other)"
+   ]
+  }
+ }
+}

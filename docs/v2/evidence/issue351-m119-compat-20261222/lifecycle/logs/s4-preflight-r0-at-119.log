@@ -1,0 +1,6 @@
+== preflight I350: order gate 2026-12-22T02:05:24Z
+== preflight I350: exclusivity (read-only) 2026-12-22T02:05:24Z
+no conflicting writer, migration or dump process
+== preflight I350: live identity, ledger and extensions (read-only session) 2026-12-22T02:05:24Z
+live identity: db=afldb_simprod user=afldb_backup oid=16390 system=7721941087252094298 ledger=119/119_draftguru_gate_app_read.sql
+STOP: live identity, ledger or extensions differ from the expected production state

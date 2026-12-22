@@ -2,6 +2,9 @@
   "name": "afldb",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "description": "Public historical Australian Football (AFL/VFL) statistics database",
   "scripts": {
     "dev": "next dev --webpack -p 3100",

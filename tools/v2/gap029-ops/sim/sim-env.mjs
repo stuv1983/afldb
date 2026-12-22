@@ -1,13 +1,19 @@
 // SIMULATION ONLY. Writes the simulated production checkout's credential file (.env, mode 600) and the simulation profile from the LIVE simulated cluster,
 // so every identity the wrapper compares is read from the thing being simulated rather than typed. It never prints a credential.
+// AFLDB-ISSUE-351 (migration 119): the seven LEDGER keys are the exception. They are copied verbatim from this checkout's production profile (the reviewed
+// pin), never derived from the simulated database, so the simulation refuses exactly what production would (a ledger-118 copy at a revision that ships
+// 119 refuses until the simulated migration is applied). The live simulated ledger is printed for information only. Run from the checkout root.
 // Env (SIM_EPISODE optional: suffix of the ops/backups roots for a re-run on a reset database): SIM_ROLES (roles.json path), SIM_PORT, SIM_DB, SIM_ENV_OUT, SIM_PROFILE_OUT, SIM_ROOT, SIM_PROD_CHECKOUT, SIM_NODE, SIM_PYTHON, SIM_PGBIN, SIM_SSH_HOST.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import postgres from 'postgres';
+import { LEDGER_KEYS, parseLedgerProfile } from '../../../../deploy/release.mjs';
 
 const e = process.env;
 for (const k of ['SIM_ROLES', 'SIM_PORT', 'SIM_DB', 'SIM_ENV_OUT', 'SIM_PROFILE_OUT', 'SIM_ROOT', 'SIM_PROD_CHECKOUT', 'SIM_NODE', 'SIM_PYTHON', 'SIM_PGBIN', 'SIM_SSH_HOST']) if (!e[k]) throw new Error(`${k} required`);
 if (/^afldb_v2_.*_test$/.test(e.SIM_DB)) throw new Error('a simulated PRODUCTION database must not carry an isolated-test name (the stage tools refuse that in production mode)');
 const roles = JSON.parse(readFileSync(e.SIM_ROLES, 'utf8'));
+const pinned = parseLedgerProfile(readFileSync('tools/v2/gap029-ops/profile.production.env', 'utf8'));
+for (const k of LEDGER_KEYS) if (pinned.problems.length || !(k in pinned.values)) throw new Error(`the production profile has no usable ${k}`);
 const dsn = (role) => `postgres://${role}:${encodeURIComponent(roles[role])}@127.0.0.1:${e.SIM_PORT}/${e.SIM_DB}`;
 
 if (!existsSync(e.SIM_ENV_OUT)) writeFileSync(e.SIM_ENV_OUT, `AFLDB_BACKUP_DATABASE_URL=${dsn('afldb_backup')}\nAFLDB_IMPORT_DATABASE_URL=${dsn('afldb_import')}\nAFLDB_AUTH_DATABASE_URL=${dsn('afldb_auth')}\n`, { flag: 'wx', mode: 0o600 });
@@ -25,10 +31,11 @@ try {
     `PROD_CHECKOUT="${e.SIM_PROD_CHECKOUT}"`, `OPS_ROOT="${e.SIM_ROOT}/ops${e.SIM_EPISODE ?? ''}"`, `BACKUP_ROOT="${e.SIM_ROOT}/backups${e.SIM_EPISODE ?? ''}"`,
     `PGBIN="${e.SIM_PGBIN}"`, `NODE="${e.SIM_NODE}"`, `PYTHON="${e.SIM_PYTHON}"`,
     `EXPECT_SYSID="${id.sysid}"`, `EXPECT_OID="${id.oid}"`, `EXPECT_CLUSTER="${id.cluster}"`, `EXPECT_DB="${id.db}"`, 'EXPECT_DB_HOST="127.0.0.1"', `EXPECT_DB_PORT="${e.SIM_PORT}"`,
-    `EXPECT_LEDGER_ROWS="${ledger.length}"`, `EXPECT_LEDGER_LAST="${ledger[ledger.length - 1].name}"`, `EXPECT_EXT="${ext.ext}"`, `EXPECT_DB_OWNER="${id.owner}"`,
+    ...LEDGER_KEYS.map((k) => `${k}="${pinned.values[k]}"`), `EXPECT_EXT="${ext.ext}"`, `EXPECT_DB_OWNER="${id.owner}"`,
     'WRITER_UNITS="afldb-sim-writer-nonexistent.service"', 'ALL_UNITS="afldb-sim-writer-nonexistent.service afldb-sim-timer-nonexistent.timer"', 'TIMER_UNIT="afldb-sim-timer-nonexistent.timer"',
     `SSH_HOST="${e.SIM_SSH_HOST}"`, '',
   ];
   writeFileSync(e.SIM_PROFILE_OUT, lines.join('\n'), { flag: 'wx', mode: 0o600 });
-  console.log(`sim profile written: db=${id.db} oid=${id.oid} system=${id.sysid} cluster=${id.cluster} ledger=${ledger.length}/${ledger[ledger.length - 1].name} ext=${ext.ext}`);
+  console.log(`sim profile written: db=${id.db} oid=${id.oid} system=${id.sysid} cluster=${id.cluster} ext=${ext.ext}`);
+  console.log(`live simulated ledger ${ledger.length}/${ledger[ledger.length - 1].name} (information only); profile pins candidate ${pinned.values.EXPECT_LEDGER_ROWS}/${pinned.values.EXPECT_LEDGER_LAST}, release base ${pinned.values.RELEASE_BASE_LEDGER_ROWS}/${pinned.values.RELEASE_BASE_LEDGER_LAST}`);
 } finally { await sql.end({ timeout: 5 }); }

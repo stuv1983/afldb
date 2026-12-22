@@ -1,0 +1,10 @@
+afldb_v2_c1222fbase_test	marked	369353231
+afldb_v2_c1222fschema_test	marked	17054743
+afldb_v2_i322_base_test	marked	16989207
+afldb_v2_i322_cand_test	marked	16948247
+afldb_v2_i322_live_test	marked	16964631
+afldb_v2_i322_nonempty_test	marked	16964631
+afldb_v2_rb_c1222f_test	marked	361823255
+afldb_v2_rb_c1222flc_test	unmarked	19823639
+afldb_v2_rb_c1222fp_overlay_test	marked	370252823
+postgres	unmarked	7773207

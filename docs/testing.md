@@ -14,6 +14,7 @@ npm run test:preflight -- --expect-base seeded  # before a full integration run:
 It checks the Node major, `node_modules`, the Python that `tests/python-interpreter.ts` resolves and whether it imports
 psycopg, the retired `AFLDB_TEST_PYTHON`, the git-ignored source snapshots, the platform and, when a test database is
 named, its `*_test` identity, migration parity and base tier (schema-only, seeded or partial). Exit 1 means blocked.
+A Node major other than 22 is a blocker (section 1); `--allow-unsupported-node` turns it into a non-authoritative warning.
 
 ## 1. Runtimes
 
@@ -25,8 +26,22 @@ named, its `*_test` identity, migration parity and base tier (schema-only, seede
 | PostgreSQL | 16 (`/usr/lib/postgresql/16/bin` on streamanator) for the isolated cluster | `tools/v2/isolated-pg.ts` |
 
 **Node 22 is the only supported runtime** (`deploy/afldb.service`, `EXPECTED_NODE_MAJOR` in
-`tools/dev/test-preflight-core.ts`, the ISSUE-320 rehearsal runtime record that hash-binds v22.23.2). The preflight warns
-on any other major. Round 2 of AFLDB-ISSUE-412 found why Node 26 failed "loads the runner-style CommonJS TypeScript path"
+`tools/dev/test-preflight-core.ts`, `package.json` `engines` `22.x`, the ISSUE-320 rehearsal runtime record that
+hash-binds v22.23.2). `engines` is advisory: npm only warns on another major (no `engine-strict`), so an operator's
+tooling on the workstation's Node 26 (for example `gap029-stage.ts`) is not refused; npm mirrors the field into the
+`package-lock.json` root entry, and `tests/workflow-preflight.test.ts` pins every declaration to one major.
+
+Where an unsupported runtime is refused before work starts (AFLDB-ISSUE-414):
+
+| Entry | On a major other than 22 |
+|---|---|
+| `npm run test:preflight` | FAIL, BLOCKED, exit 1. `--allow-unsupported-node` (test mode only) makes it a WARN labelled not authoritative |
+| `npm run preflight -- --mode rebuild` | WARN only (the shared-database rebuild may be driven from a workstation on another major) |
+| rehearsal launcher `tools/v2/rehearsal-package.mjs` | "Rehearsal runtime refused: Node X is not a qualified major (22)", exit 2, before the launch specification is read or any package byte is hashed |
+| rehearsal resolution guard (preload of every guarded child) | the same refusal, before any hook is installed |
+| `deploy/release.mjs` | refuses unless it runs on the interpreter `deploy/afldb.service` pins (`--allow-node-mismatch` overrides) |
+
+Implementation, merge, read-only, promotion and deploy preflights do not check the major. Round 2 of AFLDB-ISSUE-412 found why Node 26 failed "loads the runner-style CommonJS TypeScript path"
 (`Cannot find module 'bound'`): on Node 26 a CommonJS entry whose source the guard's async loader hooks customise runs
 under Node's internal ESM-translator `require`, which bypasses the `module.registerHooks` resolve hook. The same path
 loaded an unbound `.node` addon without a JS refusal (fail-open). The rehearsal resolution guard
@@ -35,7 +50,8 @@ loaded an unbound `.node` addon without a JS refusal (fail-open). The rehearsal 
 `tests/db-test-rebuild.test.ts` "real interpreter resolution boundary" that spawn Node through the guard are declared
 skips titled `[requires Node 22: …]` (counted as skipped, never passed), and one inverse test runs only there and proves
 the refusal. On Node 22 nothing changes title; a new test proves an unbound `.node` addon is refused. Moving off Node 22
-needs the guard reworked and requalified first (tracked separately).
+needs the guard reworked and requalified first (AFLDB-ISSUE-414 Candidate B: hook the CommonJS translator path or add a
+loader-level resolve check, then add the major to both qualified lists with its own boundary tests).
 
 ## 2. Python
 
@@ -353,6 +369,14 @@ this run in `issues/closed/AFLDB-ISSUE-412-evidence/followup-20261222/`).
 | `isolated-populated-lifecycle`, `db-promotion-receipts`, `import-role-match-lock` on their own bases | 17/17, 7/7, 1/1 |
 | ISSUE-265 Phase B runner | 11/11 |
 
+`release-gates` alone, shared mode on a fresh copy of the seeded base (22 Dec 2026, the successor of the ISSUE-108 skips):
+79 passed, **0 failed**, 3 skipped (section 9). The restoration turns 6 skips into passes and adds 5 tests and 2
+declared-gap skips, so the two integration rows above become 3,818 / 3 / 87 (seeded) and 3,827 / 0 / 87 (tier P); those
+two rows are not re-measured here.
+The AFLDB-ISSUE-414 runtime tests add 5 DB-free tests (`db-test-rebuild` 2, `workflow-preflight` 3): without the source
+root the DB-free run measured 220 files, 14,546 passed, **0 failed**, 24 skipped (22 Dec 2026), so the row with the root
+becomes 14,548 / 0 / 22 (not re-measured).
+
 `gridley-corpus` and the two Gridley oracles import `tests/gridley-compat.test.ts`, so its 10 pure N7-equality tests run
 in each of them too. The three `gridley-corpus` failures on a seeded base without tier P are by design; any other failure
 is a finding. Reconcile a dedicated step on its counts, never on its exit code alone: a run on the wrong database name
@@ -376,6 +400,7 @@ Not authoritative. Known differences, all declared in the tests:
 - Python-backed suites need `AFLDB_PYTHON` pointing at your own interpreter with psycopg (section 2).
 - On Node 26 the 16 guard-spawning `db-test-rebuild` cases are `[requires Node 22: …]` and the inverse refusal test runs
   (section 1).
+- The test preflight blocks on Node 26; use `npm run test:preflight -- --allow-unsupported-node` for quick feedback.
 - Measured 22 Dec 2026 (Node 26.13.1, an isolated venv with psycopg and tzdata, the snapshots copied by name): 220 files,
   14,325 passed, 0 failed, 227 skipped. The 122 failing tests of PR #90's Windows run (plus one file-level failure) were 101 missing
   psycopg, 20 missing snapshots, 1 Node 26 and 1 missing tzdata; none was a Linux-only test or a defect
@@ -419,22 +444,30 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 1 | `settle-afl-api` OD-5 | needs an `afldb_v2_rb_*_test` name (allowlist) | yes: dedicated OD-5 step, 74/74 |
 | 11 | `settle-promotion-deadlock` Phase B | needs a private cluster named `afldb_test` | yes: `run-issue265-phase-b.sh`, 11/11 |
 | 8 + 3 | the two Brownlow suites | dedicated clone names only | yes: Brownlow profiles, 8/8 and 3/3 with the re-pinned source root (AFLDB-ISSUE-413) |
-| 7 | `release-gates` | `it.skip`, pre-existing: stale pins (ISSUE-108); see below | no; each is unreachable as pinned, tracked in ISSUE-108 |
+| 3 | `release-gates` | 2 title-tagged `[tracked gap: …]` skips that keep an unmet requirement whole, and the `[declared gap: …]` staging-ladder pin awaiting an owner decision; see below | no; each is a declared gap, reported by title in every run |
 | 1 + 1 | `gridley-aa-oracle`, `gridley-height-oracle` | opt-in coverage reports, no assertions on the corpus | on demand |
 | 1 | `special-records-lifecycle` | the complement case, valid only without the restricted importer | no; legitimate by construction |
 | 1 | `data-editor` (5) D-257-9 | runtime skip with a logged reason: no collision-free continuity rule in the seeded base | no; needs such a fixture (LOW) |
 
-**The 7 `release-gates` skips (reviewed 22 Dec 2026, AFLDB-ISSUE-108 addendum).** All seven are unconditional `it.skip`
-(lines 714, 757, 787, 997, 1009, 1360, 1375 of `tests/integration/release-gates.test.ts`): no environment makes them run,
-and isolation would not help. Each pins a value that canonical data can no longer reach, measured on a disposable copy of
-the seeded, bridged base (read-only transaction): DraftGuru linked 3,564 (pinned 3,459) and never-played 1,493 / backlog 0
-(pinned 1,498 / 100), the pins are legacy figures although Stage B3 is now in the seeded base; open
-`unlinked_player_with_games` 0 (pinned 100; no writer exists, a product gap owned by ISSUE-090 §27.5); `dob_disputed` 0
-and open `dob_conflict` 0 (pinned 2 / 2; canonical rebuild never sets them, the mechanism is covered by
-`dob-enrichment-issues`); 2026 `complete` (pinned in progress) and `staging.team_seasons` 0 rows (pinned 1; the only writer
-is the retired legacy importer). Re-arming #1 and #2 with values derived from the bridged base is a release-gate change for
-the owner; it is not done here, and no release coverage is removed.
+**The `release-gates` skips (restored 22 Dec 2026, successor of the seven AFLDB-ISSUE-108 skips).** Seven cases were
+unconditional `it.skip` on legacy pins no canonical base reaches (3,459 linked, 1,498 never played / 100 backlog, 100 open
+`unlinked_player_with_games`, 2 disputed dates / 2 open `dob_conflict`, 2026 in progress through 2026-08-09, one 2026 spoon
+in `staging.team_seasons`). Each protection is now an invariant whose expectation comes from tracked inputs or the
+writers' own rules, never from observed output, with rolled-back corruptions proving it can fail and a positive control
+proving it can pass:
 
-So with every dedicated step run and the re-pinned source root set, the only tests that never execute on Linux are the 7
-`release-gates` cases (ISSUE-108), the complement case, the D-257-9 runtime skip, the two opt-in oracles and the
+| Former skip | Now |
+|---|---|
+| 5,057 people, 3,459 linked | armed: exactly the linked SET of the bridge v3 parent plus the ledger (3,564), and the Stage A manifest's 5,057 people. BASELINE-PINNED to a bridged base |
+| 1,498 never played / 100 backlog | armed: the importer's backlog rule both ways, and never played + backlog = the 1,493 the reviewed inputs leave unlinked (no backlog size is asserted) |
+| 100 open `unlinked_player_with_games` | armed as a count equality with the backlog (red at the first backlog person), plus a `[tracked gap: …]` skip keeping the original requirement: no canonical writer exists (ISSUE-090 §27.5) |
+| 2 disputed, existing date retained | armed: wherever evidence disagrees with the stored date, the stored date is the earliest-observed one and its own evidence records it; every open `dob_conflict` names an assertion, the stored date is none of them and is still `existing_at_detection`. Non-vacuous on the seeded base (2 players) |
+| 2 open `dob_conflict` | armed both ways: `dob_disputed` ⇒ an open birth-date issue; an open issue ⇒ `dob_disputed` (BASELINE-PINNED: the D5 recompute is scoped). The original requirement, an issue for every disagreement, is a `[tracked gap: …]` skip: `enrich_birth_dates_afltables.py` reports a disagreement but files no issue, and the seeded base has two (`players/J/Jack_Hayes1.html`, `players/R/Roan_Steele.html`) |
+| 2026 in progress through 2026-08-09 | armed for every season with matches: `data_through_date` = its latest match, `last_loaded_round` set, `completed_at` = the as-at date when complete and NULL in progress (130 seasons on the seeded base); the provisional half stays on the 2065 fixture. Owner ratification requested |
+| one 2026 spoon in `staging.team_seasons` | a `[declared gap: …]` skip: the table has no writer since the legacy importer retired and the ladder is derived from canonical matches (ISSUE-095); the raw ladder source is the hash-pinned witness that `db-test-rebuild` "ladder witness cross-check (AFLDB-ISSUE-095 D7)" checks. Owner decision: retire or relocate (`docs/v2/evidence/release-gates-runtime-20261222/OWNER-DECISIONS.md`) |
+
+A `[tracked gap: …]` skip is never silent: its title names the missing writer and this section, so every run lists it.
+
+So with every dedicated step run and the re-pinned source root set, the only tests that never execute on Linux are the 3
+`release-gates` declared gaps (above), the complement case, the D-257-9 runtime skip, the two opt-in oracles and the
 real-archive variant. On Windows, more are declared (section 7).

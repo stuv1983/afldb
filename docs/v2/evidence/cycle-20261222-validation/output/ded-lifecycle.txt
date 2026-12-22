@@ -1,0 +1,458 @@
+isolated-pg: afldb_v2_rb_c1222flc_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-final-20261222T0318Z/src
+
+    captured 0 adjudication row(s), 0 importer identity row(s) and 0 manual player registration(s)
+    file    : ../lc-capture/afldb_v2_rb_c1222flc_test/afl-api-identities.capture.json
+    sha256  : 71dc279f3d11a76929dde1ae2cc8c4a2a3d0af7b7cb7c046c24ab849749afc78
+    payload : 12209bf88cce8996544dcbb498d52c82e96d976d18ccbfd768952297b4e716cc
+    marker  : set
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55540/afldb_v2_rb_c1222flc_test)
+  119 migration file(s), 0 already applied
+
+  applying 001_foundations.sql ... ok (54 ms)
+  applying 002_core_entities.sql ... ok (145 ms)
+  applying 003_matches.sql ... ok (49 ms)
+  applying 004_player_match_stats.sql ... ok (37 ms)
+  applying 005_brownlow_awards.sql ... ok (125 ms)
+  applying 006_draft_relationships.sql ... ok (70 ms)
+  applying 007_derived_stats.sql ... ok (41 ms)
+  applying 008_search.sql ... ok (10 ms)
+  applying 009_fix_name_normalisation.sql ... ok (7 ms)
+  applying 010_import_role_truncate.sql ... ok (4 ms)
+  applying 011_import_role_sequences.sql ... ok (3 ms)
+  applying 012_clubs_deferrable_identity.sql ... ok (4 ms)
+  applying 013_drop_season_premier_fk.sql ... ok (3 ms)
+  applying 014_staging_schema.sql ... ok (8 ms)
+  applying 015_brownlow_grain_and_coverage.sql ... ok (24 ms)
+  applying 016_brownlow_grain_availability.sql ... ok (6 ms)
+  applying 017_club_organizations.sql ... ok (24 ms)
+  applying 018_player_birth_evidence.sql ... ok (15 ms)
+  applying 019_draft_persons.sql ... ok (18 ms)
+  applying 020_attendance_provenance.sql ... ok (6 ms)
+  applying 021_club_organizations_reloadable.sql ... ok (4 ms)
+  applying 022_match_result_integrity.sql ... ok (5 ms)
+  applying 023_auth_submissions.sql ... ok (57 ms)
+  applying 024_beta_join_requests.sql ... ok (11 ms)
+  applying 025_staging_aflw.sql ... ok (47 ms)
+  applying 026_aflw_read_model.sql ... ok (26 ms)
+  applying 027_aflw_read_model_fixes.sql ... ok (10 ms)
+  applying 028_totp_replay_guard.sql ... ok (3 ms)
+  applying 029_admin_roles.sql ... ok (3 ms)
+  applying 030_admin_invites.sql ... ok (12 ms)
+  applying 031_afldb_app_read_only_fix.sql ... ok (3 ms)
+  applying 032_auth_reads_matches_venues.sql ... ok (2 ms)
+  applying 033_contributor_role.sql ... ok (3 ms)
+  applying 034_site_settings.sql ... ok (8 ms)
+  applying 035_early_access_answers.sql ... ok (3 ms)
+  applying 036_unlimited_access_codes.sql ... ok (2 ms)
+  applying 037_site_media.sql ... ok (8 ms)
+  applying 038_site_media_not_public.sql ... ok (3 ms)
+  applying 039_app_read_is_fail_closed.sql ... ok (14 ms)
+  applying 040_password_reset.sql ... ok (2 ms)
+  applying 041_fk_indexes_and_dead_indexes.sql ... ok (28 ms)
+  applying 042_awards_natural_keys.sql ... ok (9 ms)
+  applying 043_submission_content_lookup.sql ... ok (4 ms)
+  applying 044_schema_integrity.sql ... ok (25 ms)
+  applying 045_import_write_is_fail_closed.sql ... ok (41 ms)
+  applying 046_nl_search_log.sql ... ok (11 ms)
+  applying 047_nl_search_log_observability.sql ... ok (23 ms)
+  applying 048_nl_search_log_jsonb_repair.sql ... ok (5 ms)
+  applying 049_nl_search_feedback.sql ... ok (14 ms)
+  applying 050_nl_search_fk_indexes.sql ... ok (5 ms)
+  applying 051_nl_search_run_tag.sql ... ok (2 ms)
+  applying 052_app_health_events.sql ... ok (14 ms)
+  applying 053_player_achievements.sql ... ok (32 ms)
+  applying 054_fix_player_achievement_comments.sql ... ok (4 ms)
+  applying 055_nl_search_log_achievement_grain.sql ... ok (4 ms)
+  applying 056_player_link_review.sql ... ok (27 ms)
+  applying 057_data_edits.sql ... ok (15 ms)
+  applying 058_data_edits_editor_entities.sql ... ok (4 ms)
+  applying 059_honour_team_member_identity.sql ... ok (9 ms)
+  applying 060_wikipedia_22_under_22_source.sql ... ok (3 ms)
+  applying 061_award_winner_sort_order.sql ... ok (3 ms)
+  applying 062_player_match_period_stats.sql ... ok (21 ms)
+  applying 063_external_current_match_sources.sql ... ok (24 ms)
+  applying 064_matches_external_provenance.sql ... ok (9 ms)
+  applying 065_career_frees_derived.sql ... ok (8 ms)
+  applying 066_atomic_audit_import_grants.sql ... ok (5 ms)
+  applying 067_player_link_match_candidates.sql ... ok (31 ms)
+  applying 068_import_reads_link_resolutions.sql ... ok (4 ms)
+  applying 069_draft_source_identity.sql ... ok (13 ms)
+  applying 070_import_reads_link_suggestions.sql ... ok (4 ms)
+  applying 071_audit_link_fk_indexes.sql ... ok (12 ms)
+  applying 072_dob_conflict_ownership.sql ... ok (22 ms)
+  applying 073_data_overrides.sql ... ok (19 ms)
+  applying 074_source_observation_spine.sql ... ok (96 ms)
+  applying 075_data_overrides_fk_index.sql ... ok (7 ms)
+  applying 076_afltables_settle_projections.sql ... ok (77 ms)
+  applying 077_afl_api_lineups.sql ... ok (38 ms)
+  applying 078_data_overrides_admin_write.sql ... ok (6 ms)
+  applying 079_nl_search_log_head_to_head_grain.sql ... ok (5 ms)
+  applying 080_external_grids.sql ... ok (67 ms)
+  applying 081_nl_search_telemetry_clear.sql ... ok (3 ms)
+  applying 082_auth_audit_log_jsonb_repair.sql ... ok (4 ms)
+  applying 083_canonical_auto_apply.sql ... ok (23 ms)
+  applying 084_round_type_wildcard_final.sql ... ok (3 ms)
+  applying 085_matches_is_finals_series.sql ... ok (38 ms)
+  applying 086_player_height_evidence.sql ... ok (22 ms)
+  applying 087_coaches.sql ... ok (39 ms)
+  applying 088_father_son_link_checks.sql ... ok (9 ms)
+  applying 089_after_siren_kicks.sql ... ok (43 ms)
+  applying 090_players_height_evidence_fk_index.sql ... ok (7 ms)
+  applying 091_access_code_delete.sql ... ok (5 ms)
+  applying 092_nl_search_log_coach_record_grain.sql ... ok (5 ms)
+  applying 093_nl_search_log_after_siren_grain.sql ... ok (6 ms)
+  applying 094_brownlow_admin_workflow.sql ... ok (67 ms)
+  applying 095_coach_admin_overrides.sql ... ok (8 ms)
+  applying 096_season_list_members.sql ... ok (37 ms)
+  applying 097_fixtures.sql ... ok (44 ms)
+  applying 098_club_leadership.sql ... ok (40 ms)
+  applying 099_normalise_unicode_whitespace.sql ... ok (13 ms)
+  applying 100_nl_search_log_family_grain.sql ... ok (5 ms)
+  applying 101_awards_honours_lifecycle.sql ... ok (25 ms)
+  applying 102_special_records_lifecycle.sql ... ok (13 ms)
+  applying 103_afl_api_match_projections.sql ... ok (98 ms)
+  applying 104_afl_api_identity_adjudications.sql ... ok (26 ms)
+  applying 105_prod_actor_lifecycle_assertion.sql ... ok (6 ms)
+  applying 106_afl_api_identity_corrected_action.sql ... ok (7 ms)
+  applying 107_canonical_applications_delete_audit.sql ... ok (6 ms)
+  applying 108_import_reads_data_edits.sql ... ok (4 ms)
+  applying 109_import_reads_player_match_period_stats.sql ... ok (4 ms)
+  applying 110_match_sheet_player_match_stats_authority.sql ... ok (6 ms)
+  applying 111_curated_award_proposals.sql ... ok (54 ms)
+  applying 112_derived_award_results.sql ... ok (32 ms)
+  applying 113_brownlow_eligibility_decisions.sql ... ok (30 ms)
+  applying 114_award_projections_and_curated_revisions.sql ... ok (29 ms)
+  applying 115_adjudication_supersession_fk_index.sql ... ok (7 ms)
+  applying 116_brownlow_correction_receipts.sql ... ok (14 ms)
+  applying 117_brownlow_provider_eligibility_unknown.sql ... ok (5 ms)
+  applying 118_fixtures_unconfirmed_participants.sql ... ok (8 ms)
+  applying 119_draftguru_gate_app_read.sql ... ok (5 ms)
+
+Applied 119 migration(s).
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+psql:tools/maintenance/privileges.sql:200: NOTICE:  afldb_app: 57 public relations readable, 26 revoked
+psql:tools/maintenance/privileges.sql:510: NOTICE:  afldb_import: 47 registered tables writable, 36 relations revoked
+psql:tools/maintenance/privileges.sql:692: NOTICE:  afldb_auth: grants applied on 41 of 41 tables, 42 other relations revoked
+psql:tools/maintenance/privileges.sql:776: NOTICE:  nl_search_telemetry_clear(): PUBLIC revoked, afldb_auth EXECUTE granted
+psql:tools/maintenance/privileges.sql:845: NOTICE:  assert_viable_super_admin_actor(): PUBLIC revoked, afldb_import EXECUTE granted
+psql:tools/maintenance/privileges.sql:899: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+AFLDB reference data load
+  data:   /mnt/ssd/afldb-c1222-final-20261222T0318Z/src/data/reference
+  target: afldb_import@127.0.0.1:55540/afldb_v2_rb_c1222flc_test
+
+  [sources] source registry (upsert by key)
+    sources                                   14
+  [seasons] season range, league eras, status
+    seasons                                  131  (1897-2027; 1 in progress)
+  [clubs] club identities, aliases, organizations, relations
+    clubs                                     24  (18 current)
+    club_aliases                              48
+    club_organizations                        21  (3 relations)
+  [coverage] stat definitions and historical stat coverage
+    stat_definitions                          24
+    stat_availability                      3,120  (1159 season/stat pairs recorded)
+    REFUSED: A rebuild marker (payload 12209bf88cce…, file 71dc279f3d11…, captured 2026-12-22T04:21:46.760Z) is present on afldb_v2_rb_c1222flc_test, but no pending capture file exists at /mnt/ssd/afldb-c1222-final-20261222T0318Z/lc-capture/alt-no-pending/afldb_v2_rb_c1222flc_test/afl-api-identities.capture.json. Never capturing live over this: point AFLDB_REBUILD_CAPTURE_ROOT at the location holding the pending capture, or resolve by hand.
+    REFUSED: A rebuild marker (payload 12209bf88cce…, file 71dc279f3d11…, captured 2026-12-22T04:21:46.760Z) is present on afldb_v2_rb_c1222flc_test, but no pending capture file exists at /mnt/ssd/afldb-c1222-final-20261222T0318Z/lc-capture/alt-no-pending/afldb_v2_rb_c1222flc_test/afl-api-identities.capture.json. Never capturing live over this: point AFLDB_REBUILD_CAPTURE_ROOT at the location holding the pending capture, or resolve by hand.
+    REFUSED: A rebuild marker and a pending capture (0 ledger row(s), 0 importer row(s), 0 registration(s), 2026-12-22T04:21:46.760Z) exist, and the live database is empty (most likely reset by an earlier failed run). Re-run with --recover-afl-api-adjudications to reinstate from that capture.
+    registrations: 0 creation record(s) reinstated (0 to re-create, 0 to bind to a source-owned player)
+    actors       : 0 reused, 0 attribution-only created (captured role, disabled, no credentials)
+    marker       : kept (cleared only by the AFL API reinstate stage)
+AFLDB-ISSUE-245 manual registration replay
+  target: afldb_import@127.0.0.1:55540/afldb_v2_rb_c1222flc_test
+  replayed replay_admin_overrides(players) over 0 creation record(s): committed
+    registrations: 0 replayed exactly (player, manual identity, AFL Tables identity, creation record)
+    importer: 0 inserted, 0 no-op
+    ledger  : reinstated 0 row(s) under their original ids; next id 1
+    actors  : 0 reused (0 with a different current role, left unchanged), 0 attribution-only created (captured role, disabled, no credentials)
+    replay  : 0 inserted, 0 no-op, 0 superseded (expected 0); bijection OK
+    marker  : cleared inside this transaction
+    capture : payload 12209bf88cce8996544dcbb498d52c82e96d976d18ccbfd768952297b4e716cc, archived as ../lc-capture/afldb_v2_rb_c1222flc_test/afl-api-identities.20261222T042146760Z.12209bf88cce.reinstated.json
+    afl_api combined importer/human identity invariant: OK (no rebuild marker remains)
+    REFUSED: No pending adjudication capture in ../lc-capture/afldb_v2_rb_c1222flc_test: the capture stage did not run.
+    captured 0 adjudication row(s), 0 importer identity row(s) and 0 manual player registration(s)
+    file    : ../lc-capture/alt-roundtrip/afldb_v2_rb_c1222flc_test/afl-api-identities.capture.json
+    sha256  : 6a491fdc9eb3479568e57717cd758e476f5dc01817e2dd7cf58a418df0237d02
+    payload : 8e168710acff37e44272cc04f10f352a97879066cbfe3cd8a7ff635e94a36670
+    marker  : set
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts (17 tests | 14 failed) 11958ms
+     × seeds a populated state through the product writers: 4 ledger rows, 1 importer row, 3 registrations 56ms
+     × the real capture stage captures all three sections and sets the rebuild marker 746ms
+     × the real RESET_SQL and the real migrations/privileges/reference stages leave an empty, renumber-ready database 4533ms
+     ✓ re-seeds the stable identities as a stand-in for the tracked baseline, under DIFFERENT players.id 46ms
+       × a capture whose payload was altered after capture is refused (payload hash) 2ms
+       × a self-consistent capture with a DIFFERENT payload is refused against the authentic marker 2ms
+       × a capture taken from another database is refused 2ms
+       × a marker with NO pending capture file is never captured over (the lost-capture path) 1351ms
+       × a plain capture over the authentic pending capture on an emptied database refuses without --recover 698ms
+       × a CHANGED marker (another capture's digests) refuses every stage; the authentic marker then works again 1ms
+       × registrations-reinstate: 3 creation records back, 2 to re-create and 1 to bind to the baseline player 670ms
+       ✓ the production replay re-creates the players and binds the third to the source-owned one  312ms
+       × registrations-verify: every registration is back under its token, path and creation record 683ms
+       × reinstate: ledger under original ids, importer row and human identities replayed, marker cleared 704ms
+       ✓ bijection: the combined importer/human identity invariant holds  674ms
+       × independently of the stage output, the round trip is exact by stable identity 19ms
+       × a second reinstate has no pending capture and refuses; a fresh capture reproduces the same durable sections 1356ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > seeds a populated state through the product writers: 4 ledger rows, 1 importer row, 3 registrations
+PostgresError: insert or update on table "promotion_candidates" violates foreign key constraint "promotion_candidates_season_fkey"
+ ❯ ErrorResponse node_modules/postgres/src/connection.js:815:30
+ ❯ handle node_modules/postgres/src/connection.js:489:6
+ ❯ Socket.data node_modules/postgres/src/connection.js:324:9
+ ❯ cachedError node_modules/postgres/src/query.js:170:23
+ ❯ new Query node_modules/postgres/src/query.js:36:24
+ ❯ sql node_modules/postgres/src/index.js:112:11
+ ❯ seedS6PendingEvidence tests/integration/afl-api-adjudication-fixtures.ts:231:49
+    229|     },
+    230|   });
+    231|   const [candidate] = await db<{ id: number }[]>`
+       |                                                 ^
+    232|     INSERT INTO promotion_candidates
+    233|           (source_id, family, external_record_id, source_version_seq, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the real capture stage captures all three sections and sets the rebuild marker
+AssertionError: expected '    captured 0 adjudication row(s), 0…' to contain 'captured 4 adjudication row(s), 1 imp…'
+
+- Expected
++ Received
+
+- captured 4 adjudication row(s), 1 importer identity row(s) and 3 manual player registration(s)
++     captured 0 adjudication row(s), 0 importer identity row(s) and 0 manual player registration(s)
++     file    : ../lc-capture/afldb_v2_rb_c1222flc_test/afl-api-identities.capture.json
++     sha256  : 71dc279f3d11a76929dde1ae2cc8c4a2a3d0af7b7cb7c046c24ab849749afc78
++     payload : 12209bf88cce8996544dcbb498d52c82e96d976d18ccbfd768952297b4e716cc
++     marker  : set
++
+
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:236:24
+    234|     const res = stage('capture');
+    235|     expect(res.status, out(res)).toBe(0);
+    236|     expect(res.stdout).toContain(
+       |                        ^
+    237|       'captured 4 adjudication row(s), 1 importer identity row(s) and …
+    238|     S.captureBytes = readFileSync(S.capturePath);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the real RESET_SQL and the real migrations/privileges/reference stages leave an empty, renumber-ready database
+AssertionError: expected '{"format":"afldb.afl_api_identities.r…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ {"format":"afldb.afl_api_identities.rebuild_capture","version":3,"kind":"set","payloadSha256":"12209bf88cce8996544dcbb498d52c82e96d976d18ccbfd768952297b4e716cc","fileSha256":"71dc279f3d11a76929dde1ae2cc8c4a2a3d0af7b7cb7c046c24ab849749afc78","capturedAt":"2026-12-22T04:21:46.760Z"}
+
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:279:29
+    277|     expect(empty).toEqual({ players: 0, ledger: 0, aflApi: 0, manual: …
+    278|     // the marker and the capture file survive the reset byte for byte
+    279|     expect(await comment()).toBe(S.comment);
+       |                             ^
+    280|     expect(Buffer.compare(readFileSync(S.capturePath), S.captureBytes)…
+    281|   }, 600_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a capture whose payload was altered after capture is refused (payload hash)
+SyntaxError: Unexpected end of JSON input
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:306:29
+    304|   describe('wrong, changed or mismatched capture/marker state refuses …
+    305|     it('a capture whose payload was altered after capture is refused (…
+    306|       const tampered = JSON.parse(S.captureBytes.toString('utf8'));
+       |                             ^
+    307|       tampered.ledgerRows[0].note = `${tampered.ledgerRows[0].note} (a…
+    308|       const { root } = altRoot('tampered', `${JSON.stringify(tampered,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a self-consistent capture with a DIFFERENT payload is refused against the authentic marker
+TypeError: Cannot read properties of undefined (reading 'capturedAt')
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:319:45
+    317|     it('a self-consistent capture with a DIFFERENT payload is refused …
+    318|       const forged = adj.buildCombinedCapture({
+    319|         database: DB, capturedAt: S.capture.capturedAt, ledgerTablePre…
+       |                                             ^
+    320|         ledgerRows: S.capture.ledgerRows.slice(0, 3), importerRows: S.…
+    321|         registrations: S.capture.registrations,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a capture taken from another database is refused
+TypeError: Cannot read properties of undefined (reading 'capturedAt')
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:341:67
+    339|     it('a capture taken from another database is refused', async () =>…
+    340|       const other = adj.buildCombinedCapture({
+    341|         database: 'afldb_v2_rb_other_test', capturedAt: S.capture.capt…
+       |                                                                   ^
+    342|         ledgerRows: S.capture.ledgerRows, importerRows: S.capture.impo…
+    343|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a marker with NO pending capture file is never captured over (the lost-capture path)
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ expectAuthenticPendingState tests/integration/isolated-populated-lifecycle.test.ts:149:71
+    147| /** Everything a refused stage must leave exactly as the capture stage…
+    148| async function expectAuthenticPendingState(): Promise<void> {
+    149|   expect(Buffer.compare(readFileSync(S.capturePath), S.captureBytes)).…
+       |                                                                       ^
+    150|   expect(await comment()).toBe(S.comment);
+    151|   const live = await liveCapture();
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:360:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a plain capture over the authentic pending capture on an emptied database refuses without --recover
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ expectAuthenticPendingState tests/integration/isolated-populated-lifecycle.test.ts:149:71
+    147| /** Everything a refused stage must leave exactly as the capture stage…
+    148| async function expectAuthenticPendingState(): Promise<void> {
+    149|   expect(Buffer.compare(readFileSync(S.capturePath), S.captureBytes)).…
+       |                                                                       ^
+    150|   expect(await comment()).toBe(S.comment);
+    151|   const live = await liveCapture();
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:367:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a CHANGED marker (another capture's digests) refuses every stage; the authentic marker then works again
+TypeError: Cannot read properties of undefined (reading 'capturedAt')
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:372:89
+    370|     it('a CHANGED marker (another capture\'s digests) refuses every st…
+    371|       const changed = JSON.stringify({
+    372|         format: adj.CAPTURE_FORMAT, version: adj.CAPTURE_VERSION, capt…
+       |                                                                                         ^
+    373|         payloadSha256: 'a'.repeat(64), fileSha256: 'b'.repeat(64),
+    374|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > registrations-reinstate: 3 creation records back, 2 to re-create and 1 to bind to the baseline player
+AssertionError: expected '    registrations: 0 creation record(…' to contain '3 creation record(s) reinstated (2 to…'
+
+- Expected
++ Received
+
+- 3 creation record(s) reinstated (2 to re-create, 1 to bind to a source-owned player)
++     registrations: 0 creation record(s) reinstated (0 to re-create, 0 to bind to a source-owned player)
++     actors       : 0 reused, 0 attribution-only created (captured role, disabled, no credentials)
++     marker       : kept (cleared only by the AFL API reinstate stage)
++
+
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:401:26
+    399|       const res = stage('registrations-reinstate');
+    400|       expect(res.status, out(res)).toBe(0);
+    401|       expect(res.stdout).toContain('3 creation record(s) reinstated (2…
+       |                          ^
+    402|       expect(res.stdout).toContain('marker       : kept');
+    403|       expect(await comment()).toBe(S.comment);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > registrations-verify: every registration is back under its token, path and creation record
+TypeError: Cannot read properties of undefined (reading 'registrations')
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:417:33
+    415|       expect(res.status, out(res)).toBe(0);
+    416|       const now = await playersByIdentity();
+    417|       for (const r of S.capture.registrations) {
+       |                                 ^
+    418|         const byToken = await holders('manual_admin_edit', r.token);
+    419|         expect(byToken, r.token).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > reinstate: ledger under original ids, importer row and human identities replayed, marker cleared
+AssertionError: expected '    importer: 0 inserted, 0 no-op\n  …' to contain 'ledger  : reinstated 4 row(s) under t…'
+
+- Expected
++ Received
+
+- ledger  : reinstated 4 row(s) under their original ids
++     importer: 0 inserted, 0 no-op
++     ledger  : reinstated 0 row(s) under their original ids; next id 1
++     actors  : 0 reused (0 with a different current role, left unchanged), 0 attribution-only created (captured role, disabled, no credentials)
++     replay  : 0 inserted, 0 no-op, 0 superseded (expected 0); bijection OK
++     marker  : cleared inside this transaction
++     capture : payload 12209bf88cce8996544dcbb498d52c82e96d976d18ccbfd768952297b4e716cc, archived as ../lc-capture/afldb_v2_rb_c1222flc_test/afl-api-identities.20261222T042146760Z.12209bf88cce.reinstated.json
++
+
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:431:26
+    429|       const res = stage('reinstate');
+    430|       expect(res.status, out(res)).toBe(0);
+    431|       expect(res.stdout).toContain('ledger  : reinstated 4 row(s) unde…
+       |                          ^
+    432|       expect(res.stdout).toContain('marker  : cleared inside this tran…
+    433|       expect(await comment()).toBe(rb.restingDatabaseComment(DB));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > independently of the stage output, the round trip is exact by stable identity
+AssertionError: expected [] to deeply equal [ 'CD_I9992353161', …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "CD_I9992353161",
+-   "CD_I9992353163",
+-   "CD_I9992353164",
+- ]
++ []
+
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:458:38
+    456|       // afl_api identities: two human `resolved`, the revoked one abs…
+    457|       const byProvider = new Map(live.afl.map((r) => [r.externalId, r]…
+    458|       expect([...byProvider.keys()]).toEqual([
+       |                                      ^
+    459|         s6ProviderId(KEYS.humanA), s6ProviderId(KEYS.humanC), s6Provid…
+    460|       ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  tests/integration/isolated-populated-lifecycle.test.ts > AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > a second reinstate has no pending capture and refuses; a fresh capture reproduces the same durable sections
+TypeError: Cannot read properties of undefined (reading 'ledgerRows')
+ ❯ durable tests/integration/isolated-populated-lifecycle.test.ts:106:15
+    104| function durable(c: adj.CombinedCapture) {
+    105|   return {
+    106|     ledger: c.ledgerRows.map(withoutSurrogates),
+       |               ^
+    107|     importer: c.importerRows.map(withoutSurrogates),
+    108|     registrations: c.registrations.map((r) => reg.registrationTuple(r)…
+ ❯ tests/integration/isolated-populated-lifecycle.test.ts:482:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 3 passed (17)
+   Start at  15:21:43
+   Duration  14.34s (transform 1.50s, setup 233ms, import 1.77s, tests 11.96s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-c1222-final-20261222T0318Z/evidence/reports/lifecycle.json

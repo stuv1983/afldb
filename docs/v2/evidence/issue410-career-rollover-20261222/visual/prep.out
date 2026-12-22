@@ -1,0 +1,4 @@
+isolated-pg: afldb_v2_c410vis_test verified (cluster afldb_v2_isolated, 127.0.0.1:55510); running node
+[{"?column?":"ref 2026 status complete maxyear 2027"}]
+[{"?column?":"members 2"}]
+[{"slugs":"{ \"listed\" : \"scott-pendlebury-11797\", \"unknown\" : \"patrick-dangerfield-10311\", \"missed-season\" : \"travis-boak-12889\", \"historical\" : \"kevin-bartlett-8230\", \"zero-game-listed\" : \"riley-onley-13365\", \"zero-game-unlisted\" : \"fred-rodriguez-13364\" }"}]

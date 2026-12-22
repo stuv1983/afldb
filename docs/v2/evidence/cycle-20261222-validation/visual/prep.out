@@ -1,0 +1,7 @@
+isolated-pg: afldb_v2_c1222fvis_test verified (cluster afldb_v2_isolated, 127.0.0.1:55540); running node
+[{"info":"ref 2026 status complete maxyear 2027 maxyear_matches 0"}]
+[{"info":"members 2"}]
+[{"info":"aflw players 0"}]
+[{"slugs":"{ \"listed\" : \"/players/scott-pendlebury-11797\", \"status-not-recorded\" : \"/players/patrick-dangerfield-10311\", \"missed-season\" : \"/players/travis-boak-12889\", \"historical\" : \"/players/kevin-bartlett-8230\", \"zero-game-listed\" : \"/players/riley-onley-13365\", \"zero-game-unlisted\" : \"/players/fred-rodriguez-13364\" }"}]
+NO AFLW PLAYER in this base
+{"listed":"/players/scott-pendlebury-11797","status-not-recorded":"/players/patrick-dangerfield-10311","missed-season":"/players/travis-boak-12889","historical":"/players/kevin-bartlett-8230","zero-game-listed":"/players/riley-onley-13365","zero-game-unlisted":"/players/fred-rodriguez-13364","home":"/","season":"/seasons/2026"}

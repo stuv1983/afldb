@@ -82,18 +82,30 @@ export const WITHHELD_SOURCE_INPUTS: readonly SourceSnapshot[] = [
   },
 ];
 
-export function nodeVersionFinding(version: string): PreflightFinding {
-  const major = Number(/^v?(\d+)\./.exec(version)?.[1]);
+/**
+ * AFLDB-ISSUE-414: Node 22 is the only supported runtime, so an unsupported major is refused by default (FAIL,
+ * BLOCKED) before a long run starts. `allowUnsupported` is the explicit, non-authoritative opt-in
+ * (`--allow-unsupported-node`, test mode only) for quick feedback on another major, such as the Windows Node 26
+ * workstation (docs/testing.md section 7); it downgrades the refusal to a WARN and never makes the result authoritative.
+ */
+export function nodeVersionFinding(version: string, allowUnsupported = false): PreflightFinding {
+  const major = Number(/^v?(\d+)\.\d+\.\d+/.exec(version)?.[1]);
   if (major === EXPECTED_NODE_MAJOR) {
     return { status: 'PASS', label: `Node ${version} (major ${EXPECTED_NODE_MAJOR}, as the hosts run)`, details: [] };
   }
+  const why = `The DEV and production hosts run v22.23.2 (deploy/afldb.service); Node ${EXPECTED_NODE_MAJOR} is the only`
+    + ' supported runtime (AFLDB-ISSUE-414). On streamanator put $HOME/.nvm/versions/node/v22.23.2/bin first on PATH.';
+  if (allowUnsupported) {
+    return {
+      status: 'WARN',
+      label: `Node ${version} is not major ${EXPECTED_NODE_MAJOR} (allowed by --allow-unsupported-node: NOT authoritative)`,
+      details: [why, 'Results on this runtime are quick feedback only; the release result is Linux Node 22.'],
+    };
+  }
   return {
-    status: 'WARN',
-    label: `Node ${version} is not major ${EXPECTED_NODE_MAJOR}`,
-    details: [
-      `The DEV and production hosts run v22.23.2 (deploy/afldb.service). Results on another major are not the`
-      + ' authoritative Linux result; on streamanator put $HOME/.nvm/versions/node/v22.23.2/bin first on PATH.',
-    ],
+    status: 'FAIL',
+    label: `Node ${version} is not the supported major ${EXPECTED_NODE_MAJOR}: refused before the run`,
+    details: [why, 'For non-authoritative quick feedback on another major, pass --allow-unsupported-node.'],
   };
 }
 

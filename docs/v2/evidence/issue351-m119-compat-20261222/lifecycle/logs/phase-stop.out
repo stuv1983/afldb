@@ -1,0 +1,5 @@
+waiting for server to shut down.... done
+server stopped
+pg_ctl: PID file "/mnt/ssd/afldb-c1222-351-life/rw/pg-root/data/postmaster.pid" does not exist
+Is server running?
+no lifecycle listener on 55520-55529

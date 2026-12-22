@@ -1,0 +1,361 @@
+{
+  "writtenAt": "2026-12-22T04:01:53.144Z",
+  "phase": "B",
+  "expectedTests": 11,
+  "season": 2078,
+  "preflightPassed": true,
+  "poisoned": null,
+  "fixtureUser": {
+    "email": "issue-265-deadlock-fixture@afldb.test",
+    "preexisted": false
+  },
+  "sportsDataLabSource": {
+    "seededByThisRun": false
+  },
+  "retainedPromotionBatches": [
+    {
+      "submissionId": 1,
+      "batchId": "4",
+      "targetTable": "match_results"
+    },
+    {
+      "submissionId": 2,
+      "batchId": "6",
+      "targetTable": "match_results"
+    },
+    {
+      "submissionId": 3,
+      "batchId": "8",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 4,
+      "batchId": "11",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 5,
+      "batchId": "12",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 6,
+      "batchId": "14",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 7,
+      "batchId": "20",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 8,
+      "batchId": "21",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 9,
+      "batchId": "22",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 10,
+      "batchId": "23",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 11,
+      "batchId": "24",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 13,
+      "batchId": "27",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 14,
+      "batchId": "29",
+      "targetTable": "player_match_stats"
+    },
+    {
+      "submissionId": 15,
+      "batchId": "31",
+      "targetTable": "match_attendance"
+    }
+  ],
+  "settleBatchIds": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "7",
+    "10",
+    "13",
+    "15",
+    "16",
+    "17",
+    "18",
+    "25",
+    "26",
+    "28",
+    "30"
+  ],
+  "fixtureBatchIds": [
+    "9"
+  ],
+  "submissionIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "timings": {
+    "B1": {
+      "gateWaitSamples": 20,
+      "promotionElapsedMs": 5043
+    },
+    "B2": {
+      "promotionElapsedMs": 81,
+      "gateWaitServerMs": 52.419921875
+    },
+    "B3": {
+      "gateWaitSamples": 20,
+      "promotionElapsedMs": 5027
+    },
+    "B4": {},
+    "B6": {
+      "settleGateWaitObservedMs": 1519.66796875,
+      "settleElapsedMs": 1654
+    },
+    "B7": {
+      "tablesElapsedMs": 300013,
+      "apiElapsedMs": 300013,
+      "serverMsSinceTablesWait": 300351.48095703125,
+      "serverMsSinceApiWait": 300351.3591308594
+    },
+    "B8": {
+      "promotionElapsedMs": 31
+    },
+    "B9": {
+      "refusedElapsedMs": 5023,
+      "secondRunElapsedMs": 47
+    },
+    "B11": {
+      "promotionAElapsedMs": 5025,
+      "promotionBElapsedMs": 5024
+    },
+    "B5": {
+      "gateWaitSamples": 20,
+      "promotionElapsedMs": 5027
+    }
+  },
+  "outcomes": {
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B1: AFL Tables · match_results · the promotion is refused at the gate while a settle holds it, and a retry succeeds": {
+      "runs": [
+        {
+          "label": "B1 settle",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"3\",\"counters\":{\"snapshotMatches\":4,\"snapshotPlayerMatchRows\":0,\"snapshotRejections\":0,\"snapshotUnkeyedRejections\":0,\"observationsSeen\":4,\"payloadsCreated\":4,\"payloadsReused\":0,\"versionsAppended\":4,\"observationsUnchanged\":0,\"observationsCorrected\":4,\"observationsHistoryOnly\":4,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":4,\"venueUnmapped\":4,\"nullInCoveredStat\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityVenue\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"sourceDisag"
+        },
+        {
+          "label": "B1 promotion",
+          "state": "resolved: {\"ok\":false,\"error\":\"Promotion failed and was rolled back: Another operation (a Match Sheet save, a source settle or another promotion) is holding a match this file writes to. Nothing was promoted; promote this submission again in a moment.\"}"
+        },
+        {
+          "label": "B1 re-promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":2,\"batchId\":\"4\"}"
+        }
+      ],
+      "findings": []
+    },
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B2: AFL Tables · match_results · the promotion waits at the gate, then succeeds once the settle commits": {
+      "runs": [
+        {
+          "label": "B2 settle",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"5\",\"counters\":{\"snapshotMatches\":4,\"snapshotPlayerMatchRows\":0,\"snapshotRejections\":0,\"snapshotUnkeyedRejections\":0,\"observationsSeen\":4,\"payloadsCreated\":4,\"payloadsReused\":0,\"versionsAppended\":4,\"observationsUnchanged\":0,\"observationsCorrected\":4,\"observationsHistoryOnly\":4,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":4,\"venueUnmapped\":4,\"nullInCoveredStat\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityVenue\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"sourceDisag"
+        },
+        {
+          "label": "B2 promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":2,\"batchId\":\"6\"}"
+        }
+      ],
+      "findings": []
+    },
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B3: AFL API · player_match_stats · the promotion waits at the gate, not on (p, M1); the M2 unit applies; a retry succeeds": {
+      "runs": [
+        {
+          "label": "B3 settle",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"7\",\"counters\":{\"observationsSeen\":9,\"payloadsCreated\":3,\"payloadsReused\":0,\"versionsAppended\":3,\"observationsUnchanged\":6,\"observationsCorrected\":0,\"observationsHistoryOnly\":0,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":0,\"venueUnmapped\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"corroboratedForeignOwned\":0,\"sourceDisagreement\":0,\"manualAuthorityRefusals\":0,\"candidatesCreated\":0,\"candidatesRefreshed\":0,\"candidatesMootLeftPending\":0,\"dataIs"
+        },
+        {
+          "label": "B3 promotion",
+          "state": "resolved: {\"ok\":false,\"error\":\"Promotion failed and was rolled back: Another operation (a Match Sheet save, a source settle or another promotion) is holding a match this file writes to. Nothing was promoted; promote this submission again in a moment.\"}"
+        },
+        {
+          "label": "B3 re-promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":2,\"batchId\":\"8\"}"
+        }
+      ],
+      "findings": []
+    },
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B4: AFL API · F-265-1 · the attendance enrichment no longer loses the whole run; the promotion waits at the gate": {
+      "runs": [
+        {
+          "label": "B4 settle",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"10\",\"counters\":{\"observationsSeen\":6,\"payloadsCreated\":2,\"payloadsReused\":0,\"versionsAppended\":2,\"observationsUnchanged\":4,\"observationsCorrected\":0,\"observationsHistoryOnly\":0,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":0,\"venueUnmapped\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"corroboratedForeignOwned\":0,\"sourceDisagreement\":0,\"manualAuthorityRefusals\":0,\"candidatesCreated\":0,\"candidatesRefreshed\":0,\"candidatesMootLeftPending\":0,\"dataI"
+        },
+        {
+          "label": "B4 promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":1,\"batchId\":\"11\"}"
+        }
+      ],
+      "findings": []
+    },
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B6: a settle waits behind a promotion that is stuck after its hook, holding nothing, and then completes": {
+      "runs": [
+        {
+          "label": "B6 promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":1,\"batchId\":\"12\"}"
+        },
+        {
+          "label": "B6 settle",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"13\",\"counters\":{\"snapshotMatches\":4,\"snapshotPlayerMatchRows\":0,\"snapshotRejections\":0,\"snapshotUnkeyedRejections\":0,\"observationsSeen\":4,\"payloadsCreated\":4,\"payloadsReused\":0,\"versionsAppended\":4,\"observationsUnchanged\":0,\"observationsCorrected\":4,\"observationsHistoryOnly\":4,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":4,\"venueUnmapped\":4,\"nullInCoveredStat\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityVenue\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"sourceDisa"
+        }
+      ],
+      "findings": []
+    },
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B7: both settles give up at the gate after the full wait with a named error, write nothing, and their connections are reused": {
+      "runs": [
+        {
+          "label": "B7 promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":1,\"batchId\":\"14\"}"
+        },
+        {
+          "label": "B7 afltables settle",
+          "state": "rejected: The settle waited 300 s for a legacy CSV promotion to finish, wrote nothing, and was stopped. Re-run it once that promotion has finished."
+        },
+        {
+          "label": "B7 afl api settle",
+          "state": "rejected: The settle waited 300 s for a legacy CSV promotion to finish, wrote nothing, and was stopped. Re-run it once that promotion has finished."
+        }
+      ],
+      "findings": []
+    },
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B8: two settles hold the shared gate at once, neither waits on the other, and a dry-run rollback releases it": {
+      "runs": [
+        {
+          "label": "B8 afltables settle",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"17\",\"counters\":{\"snapshotMatches\":4,\"snapshotPlayerMatchRows\":0,\"snapshotRejections\":0,\"snapshotUnkeyedRejections\":0,\"observationsSeen\":4,\"payloadsCreated\":4,\"payloadsReused\":0,\"versionsAppended\":4,\"observationsUnchanged\":0,\"observationsCorrected\":4,\"observationsHistoryOnly\":4,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":4,\"venueUnmapped\":4,\"nullInCoveredStat\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityVenue\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"sourceDisa"
+        },
+        {
+          "label": "B8 afl api settle",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"18\",\"counters\":{\"observationsSeen\":6,\"payloadsCreated\":2,\"payloadsReused\":0,\"versionsAppended\":2,\"observationsUnchanged\":4,\"observationsCorrected\":0,\"observationsHistoryOnly\":0,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":0,\"venueUnmapped\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"corroboratedForeignOwned\":0,\"sourceDisagreement\":0,\"manualAuthorityRefusals\":0,\"candidatesCreated\":0,\"candidatesRefreshed\":0,\"candidatesMootLeftPending\":0,\"dataI"
+        },
+        {
+          "label": "B8 dry-run",
+          "state": "resolved: {\"applied\":false,\"batchId\":null,\"counters\":{\"snapshotMatches\":4,\"snapshotPlayerMatchRows\":0,\"snapshotRejections\":0,\"snapshotUnkeyedRejections\":0,\"observationsSeen\":4,\"payloadsCreated\":4,\"payloadsReused\":0,\"versionsAppended\":4,\"observationsUnchanged\":0,\"observationsCorrected\":4,\"observationsHistoryOnly\":4,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":4,\"venueUnmapped\":4,\"nullInCoveredStat\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityVenue\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"sourceDis"
+        },
+        {
+          "label": "B8 promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":1,\"batchId\":\"20\"}"
+        }
+      ],
+      "findings": []
+    },
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B9: promotions serialise on the gate: the second is refused while the first holds it, and succeeds once it commits": {
+      "runs": [
+        {
+          "label": "B9 P1 promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":1,\"batchId\":\"21\"}"
+        },
+        {
+          "label": "B9 P2",
+          "state": "resolved: {\"ok\":false,\"error\":\"Promotion failed and was rolled back: Another operation (a Match Sheet save, a source settle or another promotion) is holding a match this file writes to. Nothing was promoted; promote this submission again in a moment.\"}"
+        },
+        {
+          "label": "B9 P2 retry",
+          "state": "resolved: {\"ok\":true,\"applied\":1,\"batchId\":\"22\"}"
+        },
+        {
+          "label": "B9 P1b promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":1,\"batchId\":\"23\"}"
+        },
+        {
+          "label": "B9 P2b",
+          "state": "resolved: {\"ok\":true,\"applied\":1,\"batchId\":\"24\"}"
+        }
+      ],
+      "findings": []
+    },
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B10: acquireSettlePromotionGate restores both previous settings, holds the gate to commit and releases it after": {
+      "runs": [],
+      "findings": []
+    },
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B11: a waiting promotion delays a later settle, and a waiting settle delays a later promotion": {
+      "runs": [
+        {
+          "label": "B11a S1 settle",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"25\",\"counters\":{\"snapshotMatches\":4,\"snapshotPlayerMatchRows\":0,\"snapshotRejections\":0,\"snapshotUnkeyedRejections\":0,\"observationsSeen\":4,\"payloadsCreated\":4,\"payloadsReused\":0,\"versionsAppended\":4,\"observationsUnchanged\":0,\"observationsCorrected\":4,\"observationsHistoryOnly\":4,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":4,\"venueUnmapped\":4,\"nullInCoveredStat\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityVenue\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"sourceDisa"
+        },
+        {
+          "label": "B11a P",
+          "state": "resolved: {\"ok\":false,\"error\":\"Promotion failed and was rolled back: Another operation (a Match Sheet save, a source settle or another promotion) is holding a match this file writes to. Nothing was promoted; promote this submission again in a moment.\"}"
+        },
+        {
+          "label": "B11a S2",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"26\",\"counters\":{\"observationsSeen\":6,\"payloadsCreated\":2,\"payloadsReused\":0,\"versionsAppended\":2,\"observationsUnchanged\":4,\"observationsCorrected\":0,\"observationsHistoryOnly\":0,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":0,\"venueUnmapped\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"corroboratedForeignOwned\":0,\"sourceDisagreement\":0,\"manualAuthorityRefusals\":0,\"candidatesCreated\":0,\"candidatesRefreshed\":0,\"candidatesMootLeftPending\":0,\"dataI"
+        },
+        {
+          "label": "B11b P1 promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":1,\"batchId\":\"27\"}"
+        },
+        {
+          "label": "B11b S",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"28\",\"counters\":{\"snapshotMatches\":4,\"snapshotPlayerMatchRows\":0,\"snapshotRejections\":0,\"snapshotUnkeyedRejections\":0,\"observationsSeen\":4,\"payloadsCreated\":4,\"payloadsReused\":0,\"versionsAppended\":4,\"observationsUnchanged\":0,\"observationsCorrected\":4,\"observationsHistoryOnly\":4,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":4,\"venueUnmapped\":4,\"nullInCoveredStat\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityVenue\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"sourceDisa"
+        },
+        {
+          "label": "B11b P2",
+          "state": "resolved: {\"ok\":false,\"error\":\"Promotion failed and was rolled back: Another operation (a Match Sheet save, a source settle or another promotion) is holding a match this file writes to. Nothing was promoted; promote this submission again in a moment.\"}"
+        },
+        {
+          "label": "B11b P2 retry",
+          "state": "resolved: {\"ok\":true,\"applied\":1,\"batchId\":\"29\"}"
+        }
+      ],
+      "findings": []
+    },
+    "AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B5: match_attendance · refused at the gate with nothing written; its re-promotion locks the matches in ascending id": {
+      "runs": [
+        {
+          "label": "B5 settle",
+          "state": "resolved: {\"applied\":true,\"batchId\":\"30\",\"counters\":{\"observationsSeen\":6,\"payloadsCreated\":2,\"payloadsReused\":0,\"versionsAppended\":2,\"observationsUnchanged\":4,\"observationsCorrected\":0,\"observationsHistoryOnly\":0,\"observationsMarkedAbsent\":0,\"observationsReappeared\":0,\"absenceSweepSkipped\":0,\"projectionRowsWritten\":0,\"venueUnmapped\":0,\"unresolvedIdentityPlayer\":0,\"unresolvedIdentityClub\":0,\"unresolvedIdentityMatch\":0,\"foreignOwnedCollision\":0,\"corroboratedForeignOwned\":0,\"sourceDisagreement\":0,\"manualAuthorityRefusals\":0,\"candidatesCreated\":0,\"candidatesRefreshed\":0,\"candidatesMootLeftPending\":0,\"dataI"
+        },
+        {
+          "label": "B5 promotion",
+          "state": "resolved: {\"ok\":false,\"error\":\"Promotion failed and was rolled back: Another operation (a Match Sheet save, a source settle or another promotion) is holding a match this file writes to. Nothing was promoted; promote this submission again in a moment.\"}"
+        },
+        {
+          "label": "B5 re-promotion",
+          "state": "resolved: {\"ok\":true,\"applied\":2,\"batchId\":\"31\"}"
+        }
+      ],
+      "findings": []
+    }
+  },
+  "teardownProblems": [],
+  "residue": {},
+  "fingerprintsEqual": true,
+  "changedFingerprints": [],
+  "expectedRetainedBatches": 14
+}
