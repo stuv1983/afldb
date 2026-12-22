@@ -1249,11 +1249,18 @@ try:
         fd = fresh_for(d, None, {"players/I/I416_D.html": {date(1994, 5, 5)}, "players/I/I416_D2.html": {date(1994, 6, 6)}})
         fe = fresh_for(e, date(1993, 1, 1), {"players/I/I416_E.html": {date(1993, 1, 1)}})
         out["agreeing_player_asserts_nothing"] = fe == {}
+        # The stage always reconciles its WHOLE current set, so the base's own recorded disputes (two on the seeded base)
+        # are part of every fresh set here; otherwise they would be read as vanished and removed.
+        cur.execute("""SELECT entity_id, details -> 'disputed_by' -> %s FROM data_issues
+                        WHERE issue_type = 'dob_conflict' AND resolved_at IS NULL AND details -> 'disputed_by' ? %s""",
+                    (m.PASS_KEY, m.PASS_KEY))
+        base = {pid: list(assertions) for pid, assertions in cur.fetchall()}
+        out["base"] = len(base)
         # c: a person already adjudicated exactly this assertion (a resolved row): never refiled.
         cur.execute("""INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description, details, resolved_at, resolution)
                        VALUES ('player', %s, 'dob_conflict', 'warning', 'adjudicated fixture', %s::jsonb, now(), 'kept 1992-01-01')""",
                     (c, json.dumps({"version": 2, "disputed_by": {m.PASS_KEY: fc[c]}})))
-        fresh = {**fa, **fb, **fc, **fd}
+        fresh = {**base, **fa, **fb, **fc, **fd}
         out["first"] = {k: (sorted(v) if k == "affected" else v) for k, v in m.reconcile_disagreement_issues(cur, fresh).items()}
         out["a1"] = state(cur, a); out["c1"] = state(cur, c); out["d1"] = state(cur, d)
         out["second"] = {k: (sorted(v) if k == "affected" else v) for k, v in m.reconcile_disagreement_issues(cur, fresh).items()}
@@ -1263,11 +1270,11 @@ try:
                            '[{"source": "afltables", "external_id": "reg", "asserted": "1990-07-07", "existing_at_detection": "1990-01-01"}]')
                         WHERE entity_type = 'player' AND entity_id = %s AND issue_type = 'dob_conflict' AND resolved_at IS NULL""", (a,))
         # b's disagreement is gone from the source; a's stays.
-        fresh2 = {**fa, **fc, **fd}
+        fresh2 = {**base, **fa, **fc, **fd}
         out["third"] = {k: (sorted(v) if k == "affected" else v) for k, v in m.reconcile_disagreement_issues(cur, fresh2).items()}
         out["a3"] = state(cur, a); out["b3"] = state(cur, b)
         # a's own assertion vanishes while register remains: the row stays, without this stage's key.
-        out["fourth"] = {k: (sorted(v) if k == "affected" else v) for k, v in m.reconcile_disagreement_issues(cur, {**fc, **fd}).items()}
+        out["fourth"] = {k: (sorted(v) if k == "affected" else v) for k, v in m.reconcile_disagreement_issues(cur, {**base, **fc, **fd}).items()}
         out["a4"] = state(cur, a)
         out["ids"] = {"a": a, "b": b, "c": c, "d": d}
 finally:
@@ -1282,7 +1289,7 @@ print(json.dumps(out, sort_keys=True))
       const key = 'afltables_club_list';
       expect(out.agreeing_player_asserts_nothing).toBe(true);
       // First run: a, b, d filed; c (adjudicated) not refiled; dob_disputed recomputed for exactly those three.
-      expect(out.first).toMatchObject({ filed: 3, updated: 0, removed: 0, unchanged: 0 });
+      expect(out.first).toMatchObject({ filed: 3, updated: 0, removed: 0, unchanged: out.base });
       expect(out.first.affected).toEqual([a, b, d].sort((x: number, y: number) => x - y));
       expect(out.a1).toMatchObject({ open: 1, dob: '1990-01-01', disputed: true });
       expect(out.a1.details).toEqual({
@@ -1296,7 +1303,7 @@ print(json.dumps(out, sort_keys=True))
       expect(out.d1.details.disputed_by[key].map((x: { asserted: string; existing_at_detection: unknown }) => [x.asserted, x.existing_at_detection]))
         .toEqual([['1994-05-05', null], ['1994-06-06', null]]);
       // Re-run: nothing changes, no duplicate.
-      expect(out.second).toMatchObject({ filed: 0, updated: 0, removed: 0, unchanged: 3, affected: [] });
+      expect(out.second).toMatchObject({ filed: 0, updated: 0, removed: 0, unchanged: 3 + out.base, affected: [] });
       expect(out.a2).toEqual(out.a1);
       // b's dispute vanished: its row removed and the flag cleared; a keeps both passes' assertions.
       expect(out.third).toMatchObject({ filed: 0, removed: 1 });
