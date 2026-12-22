@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Stream F: CAND-M review RF A-1, suggestions-list press, before (cand-classic-v2) and after (cand-classic), both engines.
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F; export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+$F/build-serve.sh start cand-classic-v2 3633 >/dev/null; $F/build-serve.sh start cand-classic 3634 >/dev/null
+for p in sbbefore:3633 sbafter:3634; do t=${p%%:*}; port=${p#*:}; mkdir -p $F/shots/$t
+  for e in chromium firefox; do pw=""; [ "$e" = firefox ] && pw="PLAYWRIGHT_BROWSERS_PATH=$F/pw-browsers"
+    env $pw timeout 600 node $F/f-probe.cjs $F/base/src $port $F/results/$t-$e.json $t-$e --mode scrollbar --engine $e --widths 1440,390 --shots $F/shots/$t 2>&1 | tail -1
+  done; done
+$F/build-serve.sh stop 3633; $F/build-serve.sh stop 3634; echo RUNSB-DONE
