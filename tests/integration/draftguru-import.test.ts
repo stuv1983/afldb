@@ -570,6 +570,10 @@ describe.skipIf(!canRun)(
         SELECT id::text AS id, resolved_at IS NULL AS open, resolution, resolved_at::text AS "resolvedAt", details
           FROM data_issues WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
       const [before] = await identity();
+      // The person may already carry resolved rows from earlier cases in this file; they are history and must not move.
+      const prior = await issueRows();
+      expect(prior.filter((r) => r.open).map((r) => r.id)).toEqual([person.issueId]);
+      const history = prior.filter((r) => !r.open);
       const reason = 'Reviewed: DraftGuru counts games AFLDB does not record (AFLDB-ISSUE-419 fixture).';
       const [admin] = await sql<{ id: number }[]>`
         INSERT INTO auth_users (email, role) VALUES ('i419-backlog-fixture@example.invalid', 'super_admin')
@@ -583,10 +587,12 @@ describe.skipIf(!canRun)(
         // Refusals first: no reason, a figure the administrator was not shown. Nothing changes.
         expect(await accept({ reason: '  ' })).toMatchObject({ ok: false, error: expect.stringContaining('required') });
         expect(await accept({ expectedReportedGames: person.games + 1 })).toMatchObject({ ok: false });
-        expect((await issueRows()).map((r) => r.open)).toEqual([true]);
+        expect(await issueRows()).toEqual(prior);
 
         expect(await accept()).toEqual({ ok: true, issueId: person.issueId, resolution: `accepted: ${reason}` });
-        const [accepted] = await issueRows();
+        const afterAccept = await issueRows();
+        const accepted = afterAccept.find((r) => r.id === person.issueId)!;
+        expect(afterAccept).toEqual([...history, accepted]);
         expect(accepted).toMatchObject({ id: person.issueId, open: false, resolution: `accepted: ${reason}` });
         expect(accepted.details).toMatchObject({
           reported_games: person.games,
@@ -608,7 +614,7 @@ describe.skipIf(!canRun)(
         // The real importer, unchanged inputs: the acceptance stands, nothing is refiled, identity is untouched.
         const run = runImporter();
         expect(run.status, run.stdout + run.stderr).toBe(0);
-        expect(await issueRows()).toEqual([accepted]);
+        expect(await issueRows()).toEqual(afterAccept);
         expect((await identity())[0]).toEqual(before);
         expect(await pageRow('accepted')).toMatchObject(acceptedView);
 
@@ -631,8 +637,12 @@ describe.skipIf(!canRun)(
           if (!(error instanceof Rollback)) throw error;
         }
         expect(changed?.run).toEqual({ opened: 1, refreshed: 0, resolved: 0, superseded: 0 });
-        expect(changed?.rows).toEqual([{ open: false, resolution: `accepted: ${reason}` }, { open: true, resolution: null }]);
-        expect(await issueRows()).toEqual([accepted]);
+        expect(changed?.rows).toEqual([
+          ...history.map((r) => ({ open: false, resolution: r.resolution })),
+          { open: false, resolution: `accepted: ${reason}` },
+          { open: true, resolution: null },
+        ]);
+        expect(await issueRows()).toEqual(afterAccept);
       } finally {
         await importSql.end({ timeout: 5 });
         // The accepted row is this file's (afterAll deletes every backlog issue it opened); the admin is not.
