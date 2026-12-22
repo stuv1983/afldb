@@ -1,0 +1,23 @@
+== manifests
+predecessor ladder-20260828: 129 files listed, 0 sha256 mismatches; extraction 2026-08-28; requested {'from': 1897, 'to': 2025}; rows 1622
+successor c2-2026-final-ladder-v1: 130 files listed, 0 sha256 mismatches; extraction 2026-10-21; requested {'from': 1897, 'to': 2026}; rows 1640
+
+== (label, season) universes
+label contract: 1622 pairs, seasons 1897-2025, 20 labels
+predecessor bytes: 1622 pairs; == label contract: True
+successor bytes: 1640 pairs; only-successor vs contract: 18; only-contract: 0
+only-successor seasons: [2026]; labels: ['Adelaide', 'Brisbane Lions', 'Carlton', 'Collingwood', 'Essendon', 'Footscray', 'Fremantle', 'GWS', 'Geelong', 'Gold Coast', 'Hawthorn', 'Melbourne', 'North Melbourne', 'Port Adelaide', 'Richmond', 'St Kilda', 'Sydney', 'West Coast']
+successor restricted to 1897-2025 == label contract: True
+2026 label set == 2025 label set: True (18 labels)
+
+== 1897-2025 content, predecessor vs successor
+files byte-identical: 0 of 129
+files with CRLF: predecessor 129, successor 0
+files identical after line-ending normalisation: 129 of 129
+textual field differences: {}
+numeric value differences (|a-b|>1e-9): {}; examples []
+first 120 bytes 1897 predecessor: b'"Season","Team","Round.Number","Season.Points","Score.For","Score.Against","Percentage","Ladder.Position"\r\n1897,"Geelong'
+first 120 bytes 1897 successor:   b'"Season","Team","Round.Number","Season.Points","Score.For","Score.Against","Percentage","Ladder.Position"\n1897,"Geelong"'
+
+== per-season row counts, successor manifest vs label contract (1897-2025)
+mismatching seasons: []; 2026 manifest rows: 18

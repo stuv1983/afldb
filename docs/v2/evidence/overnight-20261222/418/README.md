@@ -7,7 +7,7 @@ Host streamanator, Node v22.23.2, Python 3.12.3 (in-tree `.venv`, psycopg 3.3.4)
 `/mnt/ssd/afldb-rem3-rebuild-20261114/cand/data/sources/afltables/fitzroy_core/c2-2026-final-ladder-v1` (130 files, every
 sha256 equal to the tracked manifest); the predecessor `ladder-20260828` bytes were read in place at
 `/mnt/ssd/afldb-close-20261108T061620Z/data/sources/afltables/fitzroy_core/ladder-20260828` (129 files, every sha256 equal).
-Nothing was written to either source. Logs in [`logs/`](logs/), scripts in [`scripts/`](scripts/).
+Nothing was written to either source. Logs in [`output/`](output/), scripts in [`scripts/`](scripts/).
 
 ## What each (label, season) pair means
 
@@ -21,7 +21,7 @@ A club that did not play has no row (wartime withdrawals 1916-1918, Geelong 1942
 
 `tools/rebuild/fitzroy/ladder-source-labels.json` records the exhaustive probe of 2026-08-28 (AFLDB-ISSUE-095 D5):
 1897-2025, 129 seasons, 20 labels, 1,622 pairs, stored as spans plus reviewed gaps. The predecessor witness
-`ladder-20260828` (requested 1897-2025, 1,622 rows) equals it exactly (`logs/evidence418.txt`).
+`ladder-20260828` (requested 1897-2025, 1,622 rows) equals it exactly (`output/evidence418.txt`).
 
 ## Current authoritative coverage and the 2026 effect
 
@@ -39,7 +39,7 @@ rollover re-pointed the accepted witness at the 2026 successor (nothing in the r
 contract test compared the fixed 1897-2025 measurement with the whole witness. On origin/main `4c39faa9`, with the bytes
 staged, `ladder_identity_contract.py` exits 1 with exactly one failure, "the tracked label contract matches the acquired
 witness exactly", only-acquired `('Adelaide', 2026), ('Brisbane Lions', 2026), ('Carlton', 2026) ...`
-(`logs/baseline-4c39faa9-with-bytes.txt`). Nothing ran the script automatically, so it was unseen.
+(`output/baseline-4c39faa9-with-bytes.txt`). Nothing ran the script automatically, so it was unseen.
 
 ## Future seasons
 
@@ -71,9 +71,9 @@ staged it requires section 8 to have run and passed. `ladder-source-labels.json`
 
 | Run | Result |
 |---|---|
-| Fixed contract, bytes present | exit 0; 132 PASS, 0 FAIL, 0 SKIP (`logs/fixed-with-bytes.txt`) |
-| Fixed contract, bytes absent | exit 0; 126 PASS, 0 FAIL, 1 SKIP (section 8, declared) (`logs/fixed-without-bytes.txt`) |
-| `validate_ladder_witness.py --label c2-2026-final-ladder-v1` | exit 0, all checks passed (`logs/validator.txt`) |
+| Fixed contract, bytes present | exit 0; 132 PASS, 0 FAIL, 0 SKIP (`output/fixed-with-bytes.txt`) |
+| Fixed contract, bytes absent | exit 0; 126 PASS, 0 FAIL, 1 SKIP (section 8, declared) (`output/fixed-without-bytes.txt`) |
+| `validate_ladder_witness.py --label c2-2026-final-ladder-v1` | exit 0, all checks passed (`output/validator.txt`) |
 | `vitest run tests/fitzroy-acquisition.test.ts`, bytes present / absent | 24 passed, 0 failed, 0 skipped, exit 0 each |
 | Baseline 4c39faa9 contract, bytes present | exit 1, the single failure above |
 
@@ -81,7 +81,7 @@ staged it requires section 8 to have run and passed. `ladder-source-labels.json`
 
 `scripts/corrupt418.py` copies a plain extract of the branch plus a copy of the bytes per case, corrupts the copy, and runs
 the fixed contract there; byte cases re-hash the copy's manifest and re-bind the copy's contract so the contract's own
-checks must catch them. Control exit 0; all 22 corrupted cases exit 1 (`logs/corruption-418.txt`). Cases the
+checks must catch them. Control exit 0; all 22 corrupted cases exit 1 (`output/corruption-418.txt`). Cases the
 pre-existing checks did NOT catch and only the new checks do: B07 2026 `Footscray` relabelled `Western Bulldogs`, B08
 2026 `North Melbourne` relabelled `Kangaroos` (the validator passes both), C08 a boundary that no longer matches
 `seasons.json`. C05 and C10 also end in a traceback after their FAIL lines (section 7's fixture or the real resolver

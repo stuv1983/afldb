@@ -1,0 +1,119 @@
+
+P00 pristine copy (control): exit=0, 0 FAIL
+
+B01 missing club in 2026 (Gold Coast row removed): exit=1, 4 FAIL
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 2026: manifest 17, derived 18
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 3 check(s): manifest row counts total 1640, Ladder.Position is complete and unique within every season, total rows = 1640
+    FAIL  every season after 2025 holds exactly the lineage's clubs under their reviewed labels — 1 problems, first: 2026: labels extra [], missing ['Gold Coast']
+    FAIL  the acquired rows total the derived universe — acquired 1639, derived 1640
+
+B02 duplicated club in 2026 (Carlton twice): exit=1, 4 FAIL
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 2026: manifest 19, derived 18
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 7 check(s): manifest row counts total 1640, Team is unique within every season, Ladder.Position is complete and unique within every season, total rows = 1640, no duplic
+    FAIL  no (label, season) pair is acquired twice — [('Carlton', 2026)]
+    FAIL  the acquired rows total the derived universe — acquired 1641, derived 1640
+
+B03 missing later season (ladder_2026.csv removed): exit=1, 5 FAIL
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 2026: manifest None, derived 18
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 4 check(s): manifest lists exactly 130 ladder files, manifest row counts total 1640, covers exactly 1897-2026, total rows = 1640
+    FAIL  the acquired seasons are exactly the accepted coverage, with no gap and nothing later — missing [2026], outside []
+    FAIL  every season after 2025 holds exactly the lineage's clubs under their reviewed labels — 1 problems, first: 2026: labels extra [], missing ['Adelaide', 'Brisbane Lions', 'Carlton', 'Collingwood', 'Essendon', 'Footscray', 
+    FAIL  the acquired rows total the derived universe — acquired 1622, derived 1640
+
+B04 unexpected season gap (ladder_1950.csv removed): exit=1, 5 FAIL
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 1950: manifest None, derived 12
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 4 check(s): manifest lists exactly 130 ladder files, manifest row counts total 1640, covers exactly 1897-2026, total rows = 1640
+    FAIL  the acquired seasons are exactly the accepted coverage, with no gap and nothing later — missing [1950], outside []
+    FAIL  the tracked label contract matches the acquired witness exactly over 1897-2025 — only-acquired=[] only-tracked=[('Carlton', 1950), ('Collingwood', 1950), ('Essendon', 1950)]
+    FAIL  the acquired rows total the derived universe — acquired 1628, derived 1640
+
+B05 new club label in 2026 (Gold Coast -> Tasmania): exit=1, 2 FAIL
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 1 check(s): all 1640 label-season pairs resolve
+    FAIL  every season after 2025 holds exactly the lineage's clubs under their reviewed labels — 1 problems, first: 2026: labels extra ['Tasmania'], missing ['Gold Coast']
+
+B06 invalid relationship in 2026 (Brisbane Lions -> Fitzroy): exit=1, 2 FAIL
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 1 check(s): all 1640 label-season pairs resolve
+    FAIL  every season after 2025 holds exactly the lineage's clubs under their reviewed labels — 1 problems, first: 2026: labels extra ['Fitzroy'], missing ['Brisbane Lions']
+
+B07 silent rename in 2026 (Footscray -> Western Bulldogs label): exit=1, 1 FAIL
+    FAIL  every season after 2025 holds exactly the lineage's clubs under their reviewed labels — 1 problems, first: 2026: labels extra ['Western Bulldogs'], missing ['Footscray']
+
+B08 nested-era label in 2026 (North Melbourne -> Kangaroos): exit=1, 1 FAIL
+    FAIL  every season after 2025 holds exactly the lineage's clubs under their reviewed labels — 1 problems, first: 2026: labels extra ['Kangaroos'], missing ['North Melbourne']
+
+B09 season beyond the accepted boundary (ladder_2027.csv added): exit=1, 4 FAIL
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 2027: manifest 18, derived None
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 5 check(s): manifest lists exactly 130 ladder files, manifest row counts total 1640, covers exactly 1897-2026, total rows = 1640, no season later than the accepted last
+    FAIL  the acquired seasons are exactly the accepted coverage, with no gap and nothing later — missing [], outside [2027]
+    FAIL  the acquired rows total the derived universe — acquired 1658, derived 1640
+
+B10 measured-span row missing (Carlton 1950 removed): exit=1, 4 FAIL
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 1950: manifest 11, derived 12
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 3 check(s): manifest row counts total 1640, Ladder.Position is complete and unique within every season, total rows = 1640
+    FAIL  the tracked label contract matches the acquired witness exactly over 1897-2025 — only-acquired=[] only-tracked=[('Carlton', 1950)]
+    FAIL  the acquired rows total the derived universe — acquired 1639, derived 1640
+
+B11 measured-span duplicate (Essendon 1950 twice): exit=1, 4 FAIL
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 1950: manifest 13, derived 12
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 7 check(s): manifest row counts total 1640, Team is unique within every season, Ladder.Position is complete and unique within every season, total rows = 1640, no duplic
+    FAIL  no (label, season) pair is acquired twice — [('Essendon', 1950)]
+    FAIL  the acquired rows total the derived universe — acquired 1641, derived 1640
+
+B12 measured-span wrong mapping (Sydney 1950 -> Kangaroos): exit=1, 2 FAIL
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 2 check(s): no season maps two labels onto one club identity, resolved (club identity, season) pairs are unique
+    FAIL  the tracked label contract matches the acquired witness exactly over 1897-2025 — only-acquired=[('Kangaroos', 1950)] only-tracked=[('Sydney', 1950)]
+
+C01 label contract: bogus absence (Carlton missing 1950): exit=1, 5 FAIL
+    FAIL  regenerates exactly 1,622 (label, season) pairs — got 1621
+    FAIL  the derived universe totals the accepted witness's declared rows (coverage club_season_rows = accepted_witness rows) — derived 1639, coverage 1640, accepted 1640
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 1950: manifest 12, derived 11
+    FAIL  the tracked label contract matches the acquired witness exactly over 1897-2025 — only-acquired=[('Carlton', 1950)] only-tracked=[]
+    FAIL  the acquired rows total the derived universe — acquired 1640, derived 1639
+
+C02 label contract: span stretched (Gold Coast last 2026): exit=1, 5 FAIL
+    FAIL  regenerates exactly 1,622 (label, season) pairs — got 1623
+    FAIL  no pair falls outside the declared span
+    FAIL  every declared season has at least one pair (no unexplained season gap)
+    FAIL  the tracked label contract matches the acquired witness exactly over 1897-2025 — only-acquired=[] only-tracked=[('Gold Coast', 2026)]
+    FAIL  the acquired rows total the derived universe — acquired 1640, derived 1640
+
+C03 label contract: University last 1915 (outside lineage): exit=1, 4 FAIL
+    FAIL  regenerates exactly 1,622 (label, season) pairs — got 1623
+    FAIL  all 1,622 pairs resolve — 1 failed, first: University 1915: MatchIdentityError: club string 'University' has no unambiguous identity for season 1915: era candidates []
+    FAIL  the tracked label contract matches the acquired witness exactly over 1897-2025 — only-acquired=[] only-tracked=[('University', 1915)]
+    FAIL  the acquired rows total the derived universe — acquired 1640, derived 1640
+
+C04 label contract: label dropped (GWS removed): exit=1, 7 FAIL
+    FAIL  regenerates exactly 1,622 (label, season) pairs — got 1608
+    FAIL  covers exactly 20 distinct labels
+    FAIL  over the measured span, lineage minus reviewed absences reproduces the label contract exactly — 14 seasons, first: 2012: lineage-only ['Greater Western Sydney'], contract-only []
+    FAIL  every identity the lineage expects after the measured span has a reviewed label — no reviewed label for ['Greater Western Sydney'] (a new club needs a reviewed contract change)
+    FAIL  the tracked label contract matches the acquired witness exactly over 1897-2025 — only-acquired=[('GWS', 2012), ('GWS', 2013), ('GWS', 2014)] only-tracked=[]
+    FAIL  every season after 2025 holds exactly the lineage's clubs under their reviewed labels — 1 problems, first: 2026: labels extra ['GWS'], missing []
+    FAIL  the acquired rows total the derived universe — acquired 1640, derived 1640
+
+C05 clubs.json: Gold Coast ends 2025: exit=1 (TRACEBACK), 2 FAIL
+    FAIL  the derived universe totals the accepted witness's declared rows (coverage club_season_rows = accepted_witness rows) — derived 1639, coverage 1640, accepted 1640
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 2026: manifest 18, derived 17
+
+C06 clubs.json: new identity Tasmania from 2026: exit=1, 5 FAIL
+    FAIL  the derived universe totals the accepted witness's declared rows (coverage club_season_rows = accepted_witness rows) — derived 1641, coverage 1640, accepted 1640
+    FAIL  every identity the lineage expects after the measured span has a reviewed label — no reviewed label for ['Tasmania'] (a new club needs a reviewed contract change)
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 2026: manifest 18, derived 19
+    FAIL  every season after 2025 holds exactly the lineage's clubs under their reviewed labels — 1 problems, first: 2026: resolved ['Tasmania'] differ from the lineage
+    FAIL  the acquired rows total the derived universe — acquired 1640, derived 1641
+
+C07 contract: coverage and accepted rows 1641: exit=1, 2 FAIL
+    FAIL  the derived universe totals the accepted witness's declared rows (coverage club_season_rows = accepted_witness rows) — derived 1640, coverage 1641, accepted 1641
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 2 check(s): manifest row counts total 1641, total rows = 1641
+
+C08 seasons.json: no in-progress season (boundary 2027): exit=1, 1 FAIL
+    FAIL  the witness coverage ends at the completed-season boundary (seasons.json last_season minus in-progress, = full_history last_season) — coverage 2026, seasons.json 2027, full_history 2026
+
+C09 manifest: 2026 row_count 17 (re-bound): exit=1, 2 FAIL
+    FAIL  the manifest's per-season row counts equal the derived universe in every season — 1 seasons, first: 2026: manifest 17, derived 18
+    FAIL  validate_ladder_witness.py passes offline — FAILED: 2 check(s): manifest row counts total 1640, every file row count matches the manifest
+
+C10 clubs.json: Kangaroos era removed (nested era lost): exit=1 (TRACEBACK), 0 FAIL
+
+SUMMARY control exit=0; corrupted cases 22, all exit non-zero: True; any traceback: True
