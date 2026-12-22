@@ -1,0 +1,23 @@
+/home/arm/afldb-releases/releases/3d3b89fbe0e7-Q8qYIkKA_0Wq6fSlsaJt6/.next/standalone/.next/prerender-manifest.json
+REFERENCE R=2026 status(R)=complete O=2027; seasons [{"year":2025,"status":"complete"},{"year":2026,"status":"complete"}]
+LISTS by season [{"season":2027,"n":4,"clubs":1}]; 2027 by club [{"name":"Adelaide","n":4}]
+RESULT {"pass":0,"fail":0,"na":0,"aflw":null}
+rc=0
+jordan-dawson-7826  178 2017 2026 [{"season":2027,"club":"Adelaide"}] => {"years":"2017–2026","status":"Listed with Adelaide for 2027","debutNote":null}
+rory-laird-11386  289 2013 2026 [{"season":2027,"club":"Adelaide"}] => {"years":"2013–2026","status":"Listed with Adelaide for 2027","debutNote":null}
+izak-rankine-6113  127 2020 2026 [{"season":2027,"club":"Adelaide"}] => {"years":"2020–2026","status":"Listed with Adelaide for 2027","debutNote":null}
+jake-soligo-6693  107 2022 2026 [{"season":2027,"club":"Adelaide"}] => {"years":"2022–2026","status":"Listed with Adelaide for 2027","debutNote":null}
+scott-pendlebury-11724  442 2006 2026 [] => {"years":"2006–2026","status":"2027 status not recorded","debutNote":null}
+steele-sidebottom-11982  375 2009 2026 [] => {"years":"2009–2026","status":"2027 status not recorded","debutNote":null}
+patrick-dangerfield-10244  379 2008 2026 [] => {"years":"2008–2026","status":"2027 status not recorded","debutNote":null}
+jack-darling-6219  342 2011 2026 [] => {"years":"2011–2026","status":"2027 status not recorded","debutNote":null}
+corey-wagner-3064  73 2016 2026 [] => {"years":"2016–2026","status":"2027 status not recorded","debutNote":null}
+lincoln-mccarthy-8817  159 2012 2026 [] => {"years":"2012–2026","status":"2027 status not recorded","debutNote":null}
+flynn-perez-4284  31 2020 2026 [] => {"years":"2020–2026","status":"2027 status not recorded","debutNote":null}
+jagga-smith-13290  25 2026 2026 [] => {"years":"2026","status":"2027 status not recorded","debutNote":null}
+michael-sellwood-13354  24 2026 2026 [] => {"years":"2026","status":"2027 status not recorded","debutNote":null}
+travis-boak-12808  387 2007 2025 [] => {"years":"2007–2025","status":null,"debutNote":null}
+todd-goldstein-12457  345 2008 2025 [] => {"years":"2008–2025","status":null,"debutNote":null}
+kevin-bartlett-8193  403 1965 1983 [] => {"years":"1965–1983","status":null,"debutNote":null}
+fred-rodriguez-13364  0 null null [] => {"years":"—","status":null,"debutNote":"No senior VFL/AFL match is recorded for this player."}
+riley-onley-13365  0 null null [] => {"years":"—","status":null,"debutNote":"No senior VFL/AFL match is recorded for this player."}

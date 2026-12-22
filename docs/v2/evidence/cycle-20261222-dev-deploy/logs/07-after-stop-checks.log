@@ -1,0 +1,39 @@
+prerendered player routes: 500
+2026-12-22T05:31:14Z
+host streamanator
+checkout dev-v2-main 3d3b89fbe0e76187e4f11e1792a8700e7d078ceb
+current -> /home/arm/afldb-releases/releases/3d3b89fbe0e7-Q8qYIkKA_0Wq6fSlsaJt6; BUILD_ID Q8qYIkKA_0Wq6fSlsaJt6; release.json {"schema":"afldb-release/1","id":"3d3b89fbe0e7-Q8qYIkKA_0Wq6fSlsaJt6","revision":"3d3b89fbe0e76187e4f11e1792a8700e7d078ceb","buildId":"Q8qYIkKA_0Wq6fSlsaJt6","afldbEnv":"development","createdBy":"build","migrationHead":"119_draftguru_gate_app_read.sql","siteDesign":{"design":"classic","source":"env"},"createdAt":"2026-12-20T20:21:47.897Z","host":"streamanator","node":"v22.23.2","build":{"heapMb":3072,"workers":1,"typecheck":"in-build","typecheckEvidence":null,"minAvailableMb":24676,"peakBuildRssMb":2320,"phases":{"npmci":{"seconds":14,"minAvailableMb":26268,"peakRssMb":898},"build":{"seconds":370,"minAvailableMb":24676,"peakRssMb":2320}},"memTotalMb":32018,"memAvailableAtStartMb":27726,"swapTotalMb":8191,"buildLogSha256":"780f4667c80266fe26e424149c9daa889c750dfd78be2bd9501d9b3586cd01f0"},"smoke":{"authenticated":true,"health":"ok","buildManifest":200,"css":"/_next/static/css/3f0eb6199974483d.css","pages":{"/":"200HIT"},"serverOutputWritten":[]},"manifest":{"sha256":"41e412aa07838c26113a44b71ae52df680cb4e5b330e8cf5728aedeee7dc7563","files":13055}}
+previous -> /home/arm/afldb-releases/releases/9393220a2dcb-zOcOl6HUXK-JwUDVaeBuv
+MainPID=4010875 ExecMainStartTimestamp=Mon 2026-12-21 07:22:10 AEDT ActiveState=active SubState=running FragmentPath=/etc/systemd/system/afldb.service 
+service node: /home/arm/.nvm/versions/node/v22.23.2/bin/node deploy/server-cluster.mjs 
+service node version: v22.23.2
+health: {"status":"ok","database":"ok","latencyMs":15}
+      4 x-afldb-worker: 1 x-afldb-build: Q8qYIkKA_0Wq6fSlsaJt6 
+      4 x-afldb-worker: 2 x-afldb-build: Q8qYIkKA_0Wq6fSlsaJt6 
+      4 x-afldb-worker: 3 x-afldb-build: Q8qYIkKA_0Wq6fSlsaJt6 
+      4 x-afldb-worker: 4 x-afldb-build: Q8qYIkKA_0Wq6fSlsaJt6 
+afldb_dev|119|119_draftguru_gate_app_read.sql
+tree migrations at the live checkout: 119, last 119_draftguru_gate_app_read.sql
+tree migrations at the workspace clone: 119, last 119_draftguru_gate_app_read.sql
+    "disabled": true,
+  "authUsers": 6,
+    "active": 0
+    "pass": true
+4|super_admin|f|0
+10|super_admin|f|0
+13|super_admin|f|0
+19|admin|f|0
+21|super_admin|t|0
+40|super_admin|t|0
+    "site.frontend_design": {
+      "stored": true,
+      "updatedAt": "2026-12-20T23:48:21.543Z",
+      "rawType": "string",
+      "value": "footy-record"
+{"at":"2026-12-22T05:31:15.650Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2295,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-20T23:48:26.361Z","public":true}}
+fp post-stop == fp pre
+2026-12-22T05:31:18Z
+afldb-settle-afl-api: Tue 2026-12-22 05:06:30 AEDT inactive  next: Wed 2026-12-23 05:07:40 AEDT timer: active
+afldb-settle-afltables:  inactive  next:  timer: inactive
+127.0.0.1:3100 users:(("node",pid=4010875,fd=25))
+chromium/playwright processes: 0

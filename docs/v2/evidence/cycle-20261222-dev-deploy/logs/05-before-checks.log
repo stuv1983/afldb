@@ -1,0 +1,155 @@
+copy equal: 11 files
+afldb_dev-20261222T052907Z.dump: OK
+live-counts.json: OK
+dump.json: OK
+BACKUP COPY /home/arm/backups/afldb-c1222-devdeploy-20261222T0527Z
+co/.env mode 600; equal to live: yes
+afldb_dev|119|119_draftguru_gate_app_read.sql
+tree migrations at the live checkout: 119, last 119_draftguru_gate_app_read.sql
+tree migrations at the workspace clone: 119, last 119_draftguru_gate_app_read.sql
+source SITE_DESIGN_READINESS at the live checkout:
+36:export const SITE_DESIGN_READINESS: Record<SiteDesign, boolean> = {
+37-  classic: true,
+38-  'footy-record': true,
+39-  'stats-desk': true,
+40-  'club-archive': true,
+release.json siteDesign: {"design":"classic","source":"env"}
+site-design.build.json in release: 
+{
+  "at": "2026-12-22T05:29:55.591Z",
+  "database": "afldb_dev",
+  "throwaway": true,
+  "user": {
+    "id": 21,
+    "role": "super_admin",
+    "disabled": true,
+    "disabledAt": "2026-12-19T01:22:02.381Z",
+    "mustChangePassword": false
+  },
+  "authUsers": 6,
+  "sessions": {
+    "total": 108,
+    "not_revoked": 0,
+    "active": 0
+  },
+  "audit": [
+    {
+      "action": "admin.login",
+      "n": 108
+    },
+    {
+      "action": "admin.logout",
+      "n": 13
+    },
+    {
+      "action": "settings.design_preview_ended",
+      "n": 39
+    },
+    {
+      "action": "settings.design_preview_started",
+      "n": 194
+    }
+  ],
+  "otherActiveSuperAdmins": 3,
+  "verdict": {
+    "expect": "after-deactivation",
+    "pass": true
+  }
+}
+4|super_admin|f|0
+10|super_admin|f|0
+13|super_admin|f|0
+19|admin|f|0
+21|super_admin|t|0
+40|super_admin|t|0
+{
+  "at": "2026-12-22T05:29:55.807Z",
+  "db": "afldb_dev",
+  "settings": {
+    "site.footer": {
+      "stored": false
+    },
+    "search.placeholders_afl": {
+      "stored": true,
+      "updatedAt": "2026-12-20T23:48:26.361Z",
+      "rawType": "string",
+      "value": [
+        "Search players, clubs, venues, seasons…",
+        "Try “Scott Pendlebury”, “Dustin Martin”, “Lance Franklin”…",
+        "Try “Carlton vs Collingwood 1970”, “Round 5 1989”…",
+        "Try “Most career goals”, “Brownlow Medal leaders”…",
+        "Try “Hall of Fame legends”, “1995 Grand Final”…",
+        "Ask “Who won the Brownlow in 2004?”…"
+      ]
+    },
+    "search.placeholders_aflw": {
+      "stored": true,
+      "updatedAt": "2026-12-20T23:48:26.361Z",
+      "rawType": "string",
+      "value": [
+        "Search AFLW players and clubs…",
+        "Try “Daisy Pearce”, “Erin Phillips”, “Monique Conti”…",
+        "Try “Adelaide Crows AFLW”, “Brisbane Lions AFLW”…",
+        "Try “Leading goalkickers”, “2024 AFLW Season”…",
+        "Try “Most disposals in AFLW”…"
+      ]
+    },
+    "search.placeholder_animation": {
+      "stored": true,
+      "updatedAt": "2026-12-20T23:48:26.361Z",
+      "rawType": "string",
+      "value": "typewriter"
+    },
+    "site.frontend_design": {
+      "stored": true,
+      "updatedAt": "2026-12-20T23:48:21.543Z",
+      "rawType": "string",
+      "value": "footy-record"
+    }
+  }
+}
+{"at":"2026-12-22T05:29:55.935Z","db":"afldb_dev","tag":"afldb-issue388-p6","tagged":0,"totalLog":2295,"totalHealth":73,"gridAudience":{"stored":"public","updatedAt":"2026-12-20T23:48:26.361Z","public":true}}
+players|13365|bd1136334ae389bf7ae1e177c83d50bd
+player_career_stats|13363|a7c0def02ceb693d1ed372d25c8de6b2
+seasons|130|3474235afba2ba3f070685f9c6f42c72
+season_list_members|4|858462dd4909dc29ed2f127627065540
+clubs|24|f7101f4cd744fa94f37124f6aa2c1b89
+matches|17056|670fc2cb8b9b73946f0a41603f808a70
+coaches|386|5f28179ef6765f963df401842e753739
+match_coaches|32045|995863c6b68740680c4cdc3ebd0887c2
+hall_of_fame|343|8b36e56c49ecb00d439aaef7505c218e
+data_overrides|147|2f3a95804b975799f3cbcdcccc1b4855
+data_edits|37|c44d4d50b4870352e99f73212fbad703
+player_link_resolutions|54|6eaa6ec20522b4a41d30a2e667508fb6
+auth_users|6|221e80b9c7811dd490e2d097c7927dba
+auth_sessions|151|d6bc3aed339f6133272f6f3b7a45116a
+admin_invites|2|c3d6e0ae45b882755dd302b906620355
+site_settings|18|a64e25e24038aaad6a0e87fd89b2ef41
+afldb_meta.schema_migrations|119|b9215944c90c3f0969f44880b7eb3fd4
+aflw.players|960|a0e8032d896de75e9aad779fe7904f14
+aflw.player_careers|960|d74e352f0eb8db41d44bf5748873f1be
+player_match_stats|695499|count-only
+nl_search_log|2295|count-only
+app_health_events|73|count-only
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/home/arm/afldb-releases/releases/3d3b89fbe0e7-Q8qYIkKA_0Wq6fSlsaJt6/.next/prerender-manifest.json'
+Require stack:
+- /home/arm/[eval]
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at [eval]:1:9
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/home/arm/[eval]' ]
+}
+
+Node.js v22.23.2
