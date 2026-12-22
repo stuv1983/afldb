@@ -10,6 +10,7 @@ import { sql } from '@/db/client';
 import { recordDataEdit } from '@/db/queries/audit-log';
 import { allOf, containsPattern, rangeConditions } from '@/db/queries/filters';
 import { EDITABLE_ENTITIES, validateFieldValue } from '@/lib/edit/spec';
+import type { CareerStatusInputs } from '@/lib/player-career-status';
 import type { FilterValues } from '@/search/table-filters';
 
 export type PlayerListRow = {
@@ -628,6 +629,49 @@ export async function getPlayerSeasons(playerId: number): Promise<PlayerSeasonRo
      WHERE s.player_id = ${playerId}
      ORDER BY s.season
   `;
+}
+
+/**
+ * What the profile's career status rule needs (AFLDB-ISSUE-410; the rule is
+ * `playerCareerStatus` in `src/lib/player-career-status.ts`).
+ *
+ * Every input is DATA, never a clock: the reference season is the latest season
+ * with a match on record (`matches` holds completed matches only) and never
+ * `max(seasons.year)`, which an opened, still-empty next season would move; its
+ * completeness is that season's own `seasons.status`; the list season is the
+ * latest season anyone is listed for, the same derivation as
+ * `currentListSeason()` (`admin-season-lists.ts`), which is admin-only code and
+ * not imported by a public page. `UNIQUE (season, player_id)` (migration 096)
+ * means at most one membership row matches.
+ */
+export async function getPlayerCareerStatusInputs(playerId: number): Promise<CareerStatusInputs> {
+  const [row] = await sql<{
+    referenceSeason: number | null;
+    referenceSeasonComplete: boolean;
+    listSeason: number | null;
+    listedClubName: string | null;
+    listedClubSlug: string | null;
+  }[]>`
+    WITH ref AS (SELECT max(season)::int AS season FROM matches),
+         lst AS (SELECT max(season)::int AS season FROM season_list_members)
+    SELECT ref.season AS "referenceSeason",
+           COALESCE(se.status = 'complete', false) AS "referenceSeasonComplete",
+           lst.season AS "listSeason",
+           cl.name AS "listedClubName", cl.slug AS "listedClubSlug"
+      FROM ref
+     CROSS JOIN lst
+      LEFT JOIN seasons se ON se.year = ref.season
+      LEFT JOIN season_list_members m ON m.season = lst.season AND m.player_id = ${playerId}
+      LEFT JOIN clubs cl ON cl.id = m.club_id
+  `;
+  return {
+    referenceSeason: row?.referenceSeason ?? null,
+    referenceSeasonComplete: row?.referenceSeasonComplete ?? false,
+    listSeason: row?.listSeason ?? null,
+    listedClub: row?.listedClubName && row.listedClubSlug
+      ? { clubName: row.listedClubName, clubSlug: row.listedClubSlug }
+      : null,
+  };
 }
 
 export type PlayerClubSeasonRow = {

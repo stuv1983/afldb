@@ -71,6 +71,7 @@ import type {
 import type { CoachOpponentSelection } from '@/lib/coach-opponent-history';
 import type { DraftView } from '@/lib/draft-categories';
 import type { HomeRecordDefinition } from '@/lib/home-records';
+import type { PlayerCareerStatus } from '@/lib/player-career-status';
 import type { SiteDesign } from '@/lib/site-design-names';
 import type { HomeSectionId, SearchAnimationType } from '@/lib/site-settings';
 import type { FilterField, FilterValues } from '@/search/table-filters';
@@ -174,7 +175,8 @@ export type PlayerProfileDesignProps = WithDesign & {
   afterSirenEvents: PlayerAfterSirenEvent[];
   /** The page's `careerSentence(player)`, computed in the page and passed as is. */
   lede: string;
-  stillPlaying: boolean;
+  /** Recorded playing years, playing status and the no-match notice: `playerCareerStatus` (AFLDB-ISSUE-410), computed in the page. */
+  careerStatus: PlayerCareerStatus;
   partialDisposals: boolean;
   /** Captaincies grouped by club slug. */
   captaincyByClub: Map<string, { name: string; seasons: number[] }>;
