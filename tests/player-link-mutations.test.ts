@@ -4423,9 +4423,14 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
     expect(update.text).toContain("'adjudication_id'");
     expect(update.text).toContain('AND resolved_at IS NULL');
     expect(update.text).not.toContain('reported_games');
-    // The head is read (and locked) before the ledger row is written.
-    expect(seen.findIndex((q) => q.text.startsWith('SELECT id::text AS id, decision, evidence'))).toBeLessThan(seen.indexOf(ledger));
-    expect(seen.find((q) => q.text.startsWith('SELECT id::text AS id, decision, evidence'))!.text).toContain('FOR UPDATE');
+    // The subject is locked, then its head read, before the ledger row is written. afldb_import has no UPDATE on the
+    // append-only ledger, so no row lock (SELECT ... FOR UPDATE needs UPDATE): a transaction advisory lock instead.
+    const lock = seen.findIndex((q) => q.text.startsWith('SELECT pg_advisory_xact_lock(hashtextextended('));
+    const head = seen.findIndex((q) => q.text.startsWith('SELECT id::text AS id, decision, evidence'));
+    expect(seen[lock].values).toEqual(['unlinked_player_with_games', 'draftguru-person:/players/x-1']);
+    expect(lock).toBeLessThan(head);
+    expect(head).toBeLessThan(seen.indexOf(ledger));
+    expect(seen[head].text).not.toContain('FOR UPDATE');
   });
 
   it('supersedes the previous decision for the same subject, and never writes the ledger when it refuses', async () => {

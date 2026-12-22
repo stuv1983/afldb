@@ -10,6 +10,7 @@ import {
   ACCEPTANCE_PREFIX,
   ACCEPTANCE_WORKFLOW,
   ADJUDICATION_HEAD_SQL,
+  ADJUDICATION_SUBJECT_LOCK_SQL,
   BACKLOG_ISSUE_KEY_PREFIX,
   BACKLOG_ISSUE_TYPE,
   DOB_ISSUE_TYPE,
@@ -685,6 +686,7 @@ async function appendAdjudication(tx: Tx, input: {
   /** reopened: the head the caller verified (it must still be the head). */
   expectHeadId?: string;
 }): Promise<{ id: string; supersedesId: string | null } | null> {
+  await tx.unsafe(ADJUDICATION_SUBJECT_LOCK_SQL, [input.issueType, input.subjectKey]);
   const [head] = await tx.unsafe<{ id: string; decision: string }[]>(ADJUDICATION_HEAD_SQL, [input.issueType, input.subjectKey]);
   if (input.expectHeadId !== undefined && head?.id !== input.expectHeadId) return null;
   const supersedesId = head?.id ?? null;
@@ -970,6 +972,7 @@ export async function reopenDiscrepancyLocked(tx: Tx, input: {
     if (open) return { ok: false, error: `Issue ${open.id} is already open for this player; decide that one instead. Nothing was changed.` };
   }
 
+  await tx.unsafe(ADJUDICATION_SUBJECT_LOCK_SQL, [input.issueType, subjectKey]);
   const [head] = await tx.unsafe<{ id: string; decision: string }[]>(ADJUDICATION_HEAD_SQL, [input.issueType, subjectKey]);
   if (!head || head.id !== row.adjudicationId || head.decision !== 'accepted') {
     return { ok: false, error: 'A later decision has been recorded for this discrepancy; reload the page. Nothing was changed.' };

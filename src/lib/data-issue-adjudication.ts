@@ -102,8 +102,17 @@ export const ADJUDICATION_HEAD_SQL = `
     FROM ${ADJUDICATION_LEDGER}
    WHERE issue_type = $1 AND subject_key = $2
    ORDER BY id DESC
-   LIMIT 1
-   FOR UPDATE`;
+   LIMIT 1`;
+
+/**
+ * Serialises decisions on ONE subject (`$1` issue type, `$2` subject key) for the rest of the transaction. The ledger
+ * is append-only, so afldb_import holds no UPDATE on it and cannot take a row lock (`SELECT ... FOR UPDATE` needs
+ * UPDATE): a transaction-scoped advisory lock on the subject is taken instead, before the head is read. The unique
+ * indexes of migration 120 (one first decision per subject, no decision superseded twice) still refuse a racing
+ * append that somehow bypassed it.
+ */
+export const ADJUDICATION_SUBJECT_LOCK_SQL =
+  `SELECT pg_advisory_xact_lock(hashtextextended('${ADJUDICATION_LEDGER}:' || $1 || ':' || $2, 421))::text AS locked`;
 
 /** The replay's per-subject outcome. */
 export type ReplayOutcome =
