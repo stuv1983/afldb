@@ -19,8 +19,11 @@ import { optionalText, parsePositiveInt, requiredText } from './validation';
  * 2), matching the coach/draft shape: assert the capability first, parse the
  * form, hand the decision to exactly one `src/db/queries/admin-season-lists.ts`
  * transaction (the ONE season-list mutation contract), audit a refusal worth
- * one, and return `revalidatePaths: []` always -- no public consumer of a
- * list exists yet (§10), so nothing here ever calls `revalidatePath`.
+ * one, and return `revalidatePaths: []` always, so nothing here ever calls
+ * `revalidatePath`. Since AFLDB-ISSUE-410 the public player profile reads a
+ * player's memberships for its career status line; after an add, remove or
+ * transfer that line refreshes on the profile's ISR window (3600 s), an
+ * accepted bound rather than a per-player revalidation.
  *
  * `requireCapability('data.seasonLists.edit')` is Super Admin only (§16):
  * every mutation here is a public-fact-in-waiting decision with no draft

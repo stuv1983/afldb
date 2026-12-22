@@ -22,10 +22,12 @@ import {
   getPlayerBrownlow,
   getPlayerClubs,
   getPlayerFamily,
+  getPlayerCareerStatusInputs,
   getPlayerMatches,
   getPlayerSeasons,
   listMostViewedPlayers,
 } from '@/db/queries/players';
+import { playerCareerStatus } from '@/lib/player-career-status';
 import {
   NOT_RECORDED,
   aflDbRoundAside,
@@ -131,7 +133,8 @@ function careerSentence(player: {
   finalSeason: number | null;
 }): string {
   if (player.games === 0) {
-    return `${player.displayName} has not yet appeared in a senior VFL/AFL match. Biography and draft history.`;
+    // Neutral (AFLDB-ISSUE-410): no senior match is on record, which says nothing about whether one is to come.
+    return `${player.displayName} has no senior VFL/AFL match on record. Biography and draft history.`;
   }
   const span = formatSpan(player.debutSeason, player.finalSeason);
   const league = leagueOf(player.finalSeason);
@@ -172,7 +175,9 @@ export default async function PlayerPage({
     permanentRedirect(playerPath(player.slug, player.id));
   }
 
-  const [clubs, seasons, brownlow, matches, honours, draftHistory, family, coachingCareer, afterSirenEvents] =
+  const [
+    clubs, seasons, brownlow, matches, honours, draftHistory, family, coachingCareer, afterSirenEvents, careerStatusInputs,
+  ] =
     await Promise.all([
       getPlayerClubs(player.id),
       getPlayerSeasons(player.id),
@@ -186,6 +191,7 @@ export default async function PlayerPage({
       getPlayerFamily(player.id),
       getPlayerCoachingCareer(player.id),
       getPlayerAfterSirenEvents(player.id),
+      getPlayerCareerStatusInputs(player.id),
     ]);
 
   // The Stage 1C opponent-history selector's option list (AFLDB-ISSUE-170
@@ -223,8 +229,8 @@ export default async function PlayerPage({
     return acc;
   }, new Map<string, { name: string; seasons: number[] }>());
 
-  const stillPlaying = player.finalSeason !== null && seasons.at(-1)?.season === player.finalSeason
-    && player.finalSeason >= new Date().getUTCFullYear();
+  // Recorded playing years and playing status, from data only (AFLDB-ISSUE-410): the one rule every design shows.
+  const careerStatus = playerCareerStatus(player, careerStatusInputs);
 
   // Disposals were not recorded before 1965, so the career figure is only
   // meaningful alongside the number of games in which it was recorded.
@@ -248,7 +254,7 @@ export default async function PlayerPage({
       coachOrganizations={coachOrganizations}
       afterSirenEvents={afterSirenEvents}
       lede={careerSentence(player)}
-      stillPlaying={stillPlaying}
+      careerStatus={careerStatus}
       partialDisposals={partialDisposals}
       captaincyByClub={captaincyByClub}
       coachingCareerPath={coachingCareerPath}
@@ -277,9 +283,9 @@ export default async function PlayerPage({
     label: 'Career',
     node: (
       <section className="section">
-        {player.games === 0 && (
+        {careerStatus.debutNote && (
           <p className="muted" style={{ margin: '0 0 1rem', padding: '0.6rem 0.75rem', background: 'var(--bg-subtle)', borderRadius: '6px' }}>
-            This player is currently listed or drafted and has yet to make their senior VFL/AFL match debut.
+            {careerStatus.debutNote}
           </p>
         )}
         <CollapsibleTable title="Career & Biography">
@@ -844,7 +850,13 @@ export default async function PlayerPage({
             </span>
           ))}
           {' · '}
-          {formatSpan(player.debutSeason, player.finalSeason, stillPlaying)}
+          <span data-career-years="">{careerStatus.years}</span>
+          {careerStatus.status && (
+            <>
+              {' · '}
+              <span data-career-status={careerStatus.status.kind}>{careerStatus.status.text}</span>
+            </>
+          )}
         </p>
         {/* The same sentence the meta description carries. A page whose
             entire body is figures gives a query nothing in prose to match,

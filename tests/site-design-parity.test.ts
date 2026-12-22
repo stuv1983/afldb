@@ -26,6 +26,7 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 
+import { registerCareerStatusCases } from './site-design-parity/career-status-cases';
 import { cases as clubArchive } from './site-design-parity/club-archive';
 import { cases as footyRecord } from './site-design-parity/footy-record';
 import {
@@ -117,6 +118,7 @@ vi.mock('@/db/queries/players', async (importActual) => {
     getPlayerBrownlow: async () => state.brownlow,
     getPlayerMatches: async () => state.matches,
     getPlayerFamily: async () => state.family,
+    getPlayerCareerStatusInputs: async () => state.careerStatusInputs,
     listMostViewedPlayers: async () => [],
   };
 });
@@ -461,6 +463,7 @@ registerP5HelperSelfTests();
 registerP5ClassicSelfTests();
 registerP6HelperSelfTests();
 registerP6ClassicSelfTests();
+registerCareerStatusCases(DESIGNS.map((d) => d.design));
 
 describe('P5 clientRef reader (F-S4a-06): only real input elements count', () => {
   const script = '<script>var f = document.querySelector(\'input[name="clientRef"]\');</script>';

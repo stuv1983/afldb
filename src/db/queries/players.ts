@@ -10,6 +10,7 @@ import { sql } from '@/db/client';
 import { recordDataEdit } from '@/db/queries/audit-log';
 import { allOf, containsPattern, rangeConditions } from '@/db/queries/filters';
 import { EDITABLE_ENTITIES, validateFieldValue } from '@/lib/edit/spec';
+import type { CareerStatusInputs, ListMembership } from '@/lib/player-career-status';
 import type { FilterValues } from '@/search/table-filters';
 
 export type PlayerListRow = {
@@ -628,6 +629,45 @@ export async function getPlayerSeasons(playerId: number): Promise<PlayerSeasonRo
      WHERE s.player_id = ${playerId}
      ORDER BY s.season
   `;
+}
+
+/**
+ * What the profile's career status rule needs (AFLDB-ISSUE-410; the rule is
+ * `playerCareerStatus` in `src/lib/player-career-status.ts`).
+ *
+ * Every input is DATA, never a clock: the reference season is the latest season
+ * with a match on record (`matches` holds completed matches only) and never
+ * `max(seasons.year)`, which an opened, still-empty next season would move; its
+ * completeness is that season's own `seasons.status`; the memberships are the
+ * player's own `season_list_members` rows at or after the reference season (an
+ * earlier list cannot speak to the open season), each judged on its own season
+ * by the rule, so a row entered early for a later season never hides one for
+ * the open season. `UNIQUE (season, player_id)` (migration 096) means at most
+ * one row per season; `ix_slm_player (player_id, season DESC)` serves the read.
+ */
+export async function getPlayerCareerStatusInputs(playerId: number): Promise<CareerStatusInputs> {
+  const [[reference], memberships] = await Promise.all([
+    sql<{ referenceSeason: number | null; referenceSeasonComplete: boolean }[]>`
+      WITH ref AS (SELECT max(season)::int AS season FROM matches)
+      SELECT ref.season AS "referenceSeason",
+             COALESCE(se.status = 'complete', false) AS "referenceSeasonComplete"
+        FROM ref
+        LEFT JOIN seasons se ON se.year = ref.season
+    `,
+    sql<ListMembership[]>`
+      SELECT m.season::int AS season, cl.name AS "clubName", cl.slug AS "clubSlug"
+        FROM season_list_members m
+        JOIN clubs cl ON cl.id = m.club_id
+       WHERE m.player_id = ${playerId}
+         AND m.season >= COALESCE((SELECT max(season) FROM matches), m.season)
+       ORDER BY m.season
+    `,
+  ]);
+  return {
+    referenceSeason: reference?.referenceSeason ?? null,
+    referenceSeasonComplete: reference?.referenceSeasonComplete ?? false,
+    memberships: [...memberships],
+  };
 }
 
 export type PlayerClubSeasonRow = {

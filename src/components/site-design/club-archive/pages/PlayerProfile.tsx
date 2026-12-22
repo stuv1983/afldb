@@ -78,7 +78,7 @@ export function ClubArchivePlayerProfile({
   coachOrganizations,
   afterSirenEvents,
   lede,
-  stillPlaying,
+  careerStatus,
   partialDisposals,
   captaincyByClub,
   coachingCareerPath,
@@ -96,7 +96,7 @@ export function ClubArchivePlayerProfile({
       <JsonLd data={playerSchema} />
 
       <header className="ds-ca-head">
-        <Kicker>Person · Player · {formatSpan(player.debutSeason, player.finalSeason, stillPlaying)}</Kicker>
+        <Kicker>Person · Player · {careerStatus.years}</Kicker>
         <h1>{player.displayName}</h1>
         <p className="ds-ca-clubline">
           {clubs.map((c, i) => (
@@ -108,7 +108,13 @@ export function ClubArchivePlayerProfile({
             </span>
           ))}
           {' · '}
-          {formatSpan(player.debutSeason, player.finalSeason, stillPlaying)}
+          <span data-career-years="">{careerStatus.years}</span>
+          {careerStatus.status && (
+            <>
+              {' · '}
+              <span data-career-status={careerStatus.status.kind}>{careerStatus.status.text}</span>
+            </>
+          )}
         </p>
         <p className="ds-ca-lede">{lede}</p>
         <p className="ds-ca-links">
@@ -195,11 +201,7 @@ export function ClubArchivePlayerProfile({
         )}
 
         <CaSection id="ca-career" title="Career & Biography">
-          {player.games === 0 && (
-            <p className="ds-ca-notice">
-              This player is currently listed or drafted and has yet to make their senior VFL/AFL match debut.
-            </p>
-          )}
+          {careerStatus.debutNote && <p className="ds-ca-notice">{careerStatus.debutNote}</p>}
           <dl className="ds-ca-facts">
             <Fact label="Date of birth" wide>
               {player.dob ? <span>{formatDate(player.dob)}</span> : <Absent />}

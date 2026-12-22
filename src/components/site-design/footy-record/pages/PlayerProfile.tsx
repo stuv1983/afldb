@@ -10,7 +10,7 @@ import { PlayerCoachingCareer } from '@/components/PlayerCoachingCareer';
 import { hasFamilyContent, PlayerFamilyCard } from '@/components/PlayerFamilyCard';
 import type { PlayerProfileDesignProps } from '@/components/site-design/pages/types';
 import { StatValue } from '@/components/site-design/primitives/StatValue';
-import { formatDate, formatNumber, formatSpan, playerPath } from '@/lib/format';
+import { formatDate, formatNumber, playerPath } from '@/lib/format';
 
 import { FR_GLYPH, FrClub } from './fr-parts';
 import { FrHonours } from './ProfileHonours';
@@ -81,7 +81,7 @@ export function FootyRecordPlayerProfile({
   coachOrganizations,
   afterSirenEvents,
   lede,
-  stillPlaying,
+  careerStatus,
   partialDisposals,
   captaincyByClub,
   coachingCareerPath,
@@ -118,7 +118,13 @@ export function FootyRecordPlayerProfile({
             </span>
           ))}
           {clubs.length > 0 && ' · '}
-          {formatSpan(player.debutSeason, player.finalSeason, stillPlaying)}
+          <span data-career-years="">{careerStatus.years}</span>
+          {careerStatus.status && (
+            <>
+              {' · '}
+              <span data-career-status={careerStatus.status.kind}>{careerStatus.status.text}</span>
+            </>
+          )}
         </p>
         <h1>{player.displayName}</h1>
         <p className="ds-fr-lede">{lede}</p>
@@ -187,12 +193,7 @@ export function FootyRecordPlayerProfile({
 
       <div className="ds-fr-pair">
         <Section id="career" title="Career & Biography">
-          {player.games === 0 && (
-            <p className="ds-fr-notice">
-              This player is currently listed or drafted and has yet to make their senior VFL/AFL
-              match debut.
-            </p>
-          )}
+          {careerStatus.debutNote && <p className="ds-fr-notice">{careerStatus.debutNote}</p>}
           <dl className="ds-fr-facts">
             <div>
               <dt>Date of birth</dt>

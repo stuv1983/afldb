@@ -50,6 +50,7 @@ import type {
   AflwPlayerListRow, AflwPlayerMatchRow, AflwPlayerProfile, AflwPlayerSeasonRow, AflwScoringEventRow, AflwSeasonSummary,
   AflwVaultMeeting, AflwVenueRow,
 } from '@/db/queries/aflw';
+import type { CareerStatusInputs } from '@/lib/player-career-status';
 import type { SiteDesign } from '@/lib/site-design-names';
 import type { SiteSettings } from '@/lib/site-settings';
 
@@ -76,6 +77,8 @@ export type ParityState = {
   coachingCareer: CoachCareer | null;
   coachOrganizations: ComparisonOrganization[];
   afterSirenEvents: PlayerAfterSirenEvent[];
+  /** What the mocked `getPlayerCareerStatusInputs` answers (AFLDB-ISSUE-410). */
+  careerStatusInputs: CareerStatusInputs;
   draftYears: number[];
   draftCounts: DraftCategoryCount[];
   draftRows: DraftPickRow[];
