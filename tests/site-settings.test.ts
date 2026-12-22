@@ -10,10 +10,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 import {
+  comboboxKey,
   fittingPlaceholders,
+  focusLeaves,
   placeholderMotion,
   prefersReducedMotion,
   subscribeReducedMotion,
+  suggestionsOpenAfterFetch,
 } from '@/components/SearchBox';
 
 import { DEFAULT_SITE_FOOTER } from '@/lib/site-content';
@@ -557,6 +560,64 @@ describe('SearchBox placeholder motion (ISSUE-403, reduced motion)', () => {
     expect(prefersReducedMotion()).toBe(false);
     unsubscribe();
     expect(listeners.size).toBe(0);
+  });
+});
+
+describe('SearchBox suggestions list and focus (AFLDB-ISSUE-407)', () => {
+  // A stand-in for the box element: `contains` answers for its own descendants only.
+  const field = { id: 'field' } as unknown as Node;
+  const submit = { id: 'submit' } as unknown as Node;
+  const elsewhere = { id: 'aflw-only-link' } as unknown as Node;
+  const box = { contains: (node: Node | null) => node === field || node === submit };
+
+  it('closes when focus leaves the box, and only then', () => {
+    expect(focusLeaves(box, elsewhere)).toBe(true); // Tab to "Search AFLW only": the F-V1 step
+    expect(focusLeaves(box, null)).toBe(true); // focus to the page body or another window
+    expect(focusLeaves(box, submit)).toBe(false); // Tab from the field to its own Search button
+    expect(focusLeaves(box, field)).toBe(false);
+    expect(focusLeaves(null, field)).toBe(true);
+  });
+
+  it('opens fetched suggestions only while focus is in the box, never on load from a ?q= value', () => {
+    expect(suggestionsOpenAfterFetch(5, false)).toBe(false); // /search?q=<term> render, nothing focused: the defect
+    expect(suggestionsOpenAfterFetch(5, true)).toBe(true); // the reader typing
+    expect(suggestionsOpenAfterFetch(0, true)).toBe(false);
+  });
+
+  it('moves through options with Down and Up, wrapping, and opens a closed list that has options', () => {
+    const open = (active: number) => ({ open: true, active });
+    expect(comboboxKey(open(-1), 'ArrowDown', 3)).toEqual({ state: open(0), handled: true, choose: null });
+    expect(comboboxKey(open(2), 'ArrowDown', 3).state).toEqual(open(0));
+    expect(comboboxKey(open(0), 'ArrowUp', 3).state).toEqual(open(2));
+    expect(comboboxKey(open(-1), 'ArrowUp', 3).state).toEqual(open(2));
+    expect(comboboxKey({ open: false, active: -1 }, 'ArrowDown', 3)).toEqual({ state: open(0), handled: true, choose: null });
+    expect(comboboxKey({ open: false, active: -1 }, 'ArrowUp', 3)).toEqual({ state: open(2), handled: true, choose: null });
+    // Nothing to show: keys pass through to the field.
+    expect(comboboxKey({ open: false, active: -1 }, 'ArrowDown', 0).handled).toBe(false);
+    expect(comboboxKey(open(-1), 'ArrowDown', 0).handled).toBe(false);
+  });
+
+  it('chooses the highlighted option on Enter, and lets Enter submit the form with none highlighted or the list closed', () => {
+    expect(comboboxKey({ open: true, active: 1 }, 'Enter', 3)).toEqual({ state: { open: true, active: 1 }, handled: true, choose: 1 });
+    expect(comboboxKey({ open: true, active: -1 }, 'Enter', 3).handled).toBe(false);
+    expect(comboboxKey({ open: false, active: -1 }, 'Enter', 3).handled).toBe(false);
+  });
+
+  it('closes on Escape (handled, so a search field does not also clear), and never handles Tab', () => {
+    expect(comboboxKey({ open: true, active: 1 }, 'Escape', 3)).toEqual({ state: { open: false, active: -1 }, handled: true, choose: null });
+    expect(comboboxKey({ open: false, active: -1 }, 'Escape', 3).handled).toBe(false);
+    expect(comboboxKey({ open: true, active: 1 }, 'Tab', 3).handled).toBe(false);
+  });
+
+  it('wires the rules into the component: focus-out closes, the fetch checks focus, activedescendant only while open', () => {
+    const source = readFileSync('src/components/SearchBox.tsx', 'utf8');
+    expect(source).toMatch(/onBlur=\{\(event\) => \{\s*if \(focusLeaves\(event\.currentTarget, event\.relatedTarget\)\) \{\s*setOpen\(false\);/);
+    expect(source).toMatch(/setOpen\(suggestionsOpenAfterFetch\(/);
+    expect(source).not.toMatch(/setOpen\(data\.results\.length > 0\)/);
+    expect(source).toContain('aria-activedescendant={open && active >= 0 ?');
+    expect(source).toContain('comboboxKey({ open, active }, event.key, suggestions.length)');
+    // A click on an option still keeps focus in the field (no blur before the choice).
+    expect(source).toMatch(/onMouseDown=\{\(e\) => \{\s*e\.preventDefault\(\);\s*go\(s\);/);
   });
 });
 
