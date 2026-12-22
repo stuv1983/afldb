@@ -142,6 +142,12 @@ D-411-7 (no settle fan-out) and D-411-8 (deploy doc) are corrected in place; D-4
 - **Deployment.** Caddy must be reloaded on DEV and production (an operator task) before the route is reachable
   behind the proxy. `docs/deployment.md` ("Deploying the fixture route") now carries the install, validate and reload
   commands and a curl check.
+- **Correction (23 Dec 2026).** The DEV half of "Deployment" above is wrong. The live DEV `/etc/caddy/Caddyfile`
+  (sha256 `bff32c85854903372a5b12ea3e1e708503f7ac0e4e851e8dd999cabaf5c9e702`, read-only inspection 23 Dec 2026) has no
+  `@afldb_bad_season` matcher and no path matcher, so DEV needs no Caddyfile install and no reload for this route. The
+  repository `deploy/Caddyfile` must not be installed on DEV for ISSUE-411, because it also carries the ISSUE-357/362
+  layers. The install and reload apply to production only. `docs/deployment.md` now says so; see
+  `docs/v2/evidence/cycle-20261223/411/DEV-CADDY-STEP.md`. This records a fact; no owner decision is recorded.
 - **Owner question.** None; this is an operator step in the release.
 
 ## D-411-9 Design coverage
