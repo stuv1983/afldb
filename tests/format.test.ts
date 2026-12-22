@@ -185,14 +185,14 @@ describe('formatSpan', () => {
  */
 describe('playerCareerStatus (AFLDB-ISSUE-410): recorded playing years apart from playing status', () => {
   /** Off-season, identical on 31 Dec 2026 and 1 Jan 2027: 2026 complete, the empty 2027 seasons row is never an input. */
-  const OFFSEASON: CareerStatusInputs = { referenceSeason: 2026, referenceSeasonComplete: true, listSeason: null, listedClub: null };
-  const club = (clubName: string) => ({ clubName, clubSlug: clubName.toLowerCase() });
+  const OFFSEASON: CareerStatusInputs = { referenceSeason: 2026, referenceSeasonComplete: true, memberships: [] };
+  const member = (season: number, clubName: string) => ({ season, clubName, clubSlug: clubName.toLowerCase() });
   /** The 2027 lists exist (incomplete, as on DEV: one club of 18); `listed` names the player's 2027 club, if any. */
   const lists2027 = (listed: string | null): CareerStatusInputs => ({
-    ...OFFSEASON, listSeason: 2027, listedClub: listed ? club(listed) : null,
+    ...OFFSEASON, memberships: listed ? [member(2027, listed)] : [],
   });
   /** The first 2027 match is on record: 2027 is the reference season and in progress. */
-  const IN_2027: CareerStatusInputs = { referenceSeason: 2027, referenceSeasonComplete: false, listSeason: null, listedClub: null };
+  const IN_2027: CareerStatusInputs = { referenceSeason: 2027, referenceSeasonComplete: false, memberships: [] };
   const career = (debutSeason: number | null, finalSeason: number | null, games = 100): PlayerCareerFacts => ({
     games, debutSeason, finalSeason,
   });
@@ -211,11 +211,13 @@ describe('playerCareerStatus (AFLDB-ISSUE-410): recorded playing years apart fro
     ['2025-last player missing from the 2027 lists: no statement', career(2007, 2025), lists2027(null), '2007–2025', null, null],
     ['first 2027 match loaded: played in 2027', career(2018, 2027), IN_2027, '2018–2027', 'Played in 2027 (season in progress)', 'in-season'],
     ['2027 under way, 2026 player yet to play in 2027, unlisted', career(2018, 2026), IN_2027, '2018–2026', '2027 status not recorded', 'unknown'],
-    ['2027 under way, listed but yet to play in 2027', career(2018, 2026), { ...IN_2027, listSeason: 2027, listedClub: club('Adelaide') }, '2018–2026', 'Listed with Adelaide for 2027', 'listed'],
+    ['2027 under way, listed but yet to play in 2027', career(2018, 2026), { ...IN_2027, memberships: [member(2027, 'Adelaide')] }, '2018–2026', 'Listed with Adelaide for 2027', 'listed'],
     ['2027 under way, last played 2025', career(2010, 2025), IN_2027, '2010–2025', null, null],
-    ['2027 complete, only 2027 lists: a past list does not establish 2028 status', career(2018, 2027), { referenceSeason: 2027, referenceSeasonComplete: true, listSeason: 2027, listedClub: club('Adelaide') }, '2018–2027', '2028 status not recorded', 'unknown'],
+    ['2027 complete, only 2027 lists: a past list does not establish 2028 status', career(2018, 2027), { referenceSeason: 2027, referenceSeasonComplete: true, memberships: [member(2027, 'Adelaide')] }, '2018–2027', '2028 status not recorded', 'unknown'],
+    ['reviewer F-001: listed for 2027 and 2028, off-season 2026: the open season list is named', career(2018, 2026), { ...OFFSEASON, memberships: [member(2027, 'Adelaide'), member(2028, 'Adelaide')] }, '2018–2026', 'Listed with Adelaide for 2027', 'listed'],
+    ['listed only for a later season (2028) while 2027 is open: that verified list is named', career(2018, 2026), { ...OFFSEASON, memberships: [member(2028, 'Geelong')] }, '2018–2026', 'Listed with Geelong for 2028', 'listed'],
     ['2026 in progress (before the 2026 Grand Final), 2026 player', career(2018, 2026), { ...OFFSEASON, referenceSeasonComplete: false }, '2018–2026', 'Played in 2026 (season in progress)', 'in-season'],
-    ['no match on record anywhere (empty database)', career(null, null, 0), { referenceSeason: null, referenceSeasonComplete: false, listSeason: null, listedClub: null }, NOT_RECORDED, null, null],
+    ['no match on record anywhere (empty database)', career(null, null, 0), { referenceSeason: null, referenceSeasonComplete: false, memberships: [member(2027, 'Adelaide')] }, NOT_RECORDED, null, null],
   ];
 
   it.each(CASES)('%s', (_name, player, inputs, years, text, kind) => {

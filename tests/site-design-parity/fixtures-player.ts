@@ -130,7 +130,7 @@ const FULL_HEADINGS = [
  * is the fixture's in-progress `THIS_YEAR` season and no list exists, so the full fixture reads "Played in <year>".
  */
 export const DEFAULT_CAREER_STATUS_INPUTS: CareerStatusInputs = {
-  referenceSeason: THIS_YEAR, referenceSeasonComplete: false, listSeason: null, listedClub: null,
+  referenceSeason: THIS_YEAR, referenceSeasonComplete: false, memberships: [],
 };
 
 function applyPlayerBase(over: Partial<typeof state>): void {

@@ -31,11 +31,13 @@ import { formatSpan } from '@/lib/format';
  *
  * Decision table (first matching row wins):
  *
- *   1. listed      the player holds a `season_list_members` row in the current
- *                  list season (`max(season)`, `currentListSeason()`), and that
- *                  season is at or after the open season -> "Listed with <club>
- *                  for <season>". Verified list membership is the only source
- *                  of a current status (ISSUE-161 §8).
+ *   1. listed      the player holds a `season_list_members` row for a season at
+ *                  or after the open season; the earliest such season is named
+ *                  -> "Listed with <club> for <season>". Verified list
+ *                  membership is the only source of a current status (ISSUE-161
+ *                  §8). Each membership is judged on its own season, so a row
+ *                  entered early for a later season never hides one for the
+ *                  open season.
  *   2. in-season   the reference season is in progress and the player has a
  *                  match in it -> "Played in <season> (season in progress)": a
  *                  fact about the record, worded so it stays true if the player
@@ -57,11 +59,11 @@ export type CareerStatusInputs = {
   referenceSeason: number | null;
   /** `seasons.status = 'complete'` for the reference season. */
   referenceSeasonComplete: boolean;
-  /** `max(season_list_members.season)`; null until the first membership exists. */
-  listSeason: number | null;
-  /** The player's club in `listSeason`, or null when they hold no membership there. */
-  listedClub: { clubName: string; clubSlug: string } | null;
+  /** The player's `season_list_members` rows for seasons at or after the reference season (at most one per season). */
+  memberships: ListMembership[];
 };
+
+export type ListMembership = { season: number; clubName: string; clubSlug: string };
 
 export type PlayerCareerStatusKind = 'listed' | 'in-season' | 'unknown';
 
@@ -91,10 +93,9 @@ export function playerCareerStatus(player: PlayerCareerFacts, inputs: CareerStat
   const years = formatSpan(player.debutSeason, player.finalSeason);
   const open = openSeason(inputs);
 
-  const listed = open !== null && inputs.listSeason !== null && inputs.listedClub !== null
-    && inputs.listSeason >= open
-    ? { club: inputs.listedClub.clubName, season: inputs.listSeason }
-    : null;
+  const current = open === null ? [] : inputs.memberships.filter((m) => m.season >= open);
+  const earliest = current.reduce<ListMembership | null>((a, m) => (a === null || m.season < a.season ? m : a), null);
+  const listed = earliest ? { club: earliest.clubName, season: earliest.season } : null;
 
   let status: PlayerCareerStatus['status'] = null;
   if (listed) {

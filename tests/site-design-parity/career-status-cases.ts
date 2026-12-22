@@ -22,8 +22,8 @@ import { state } from './state';
 
 type AnyDesign = 'classic' | PageDesign;
 
-const OFFSEASON_2026: CareerStatusInputs = { referenceSeason: 2026, referenceSeasonComplete: true, listSeason: null, listedClub: null };
-const ADELAIDE = { clubName: 'Adelaide', clubSlug: 'adelaide' };
+const OFFSEASON_2026: CareerStatusInputs = { referenceSeason: 2026, referenceSeasonComplete: true, memberships: [] };
+const ADELAIDE_2027 = { season: 2027, clubName: 'Adelaide', clubSlug: 'adelaide' };
 
 /** A profile fixture with the player's career facts and the career status inputs replaced. */
 function profileCase(key: string, base: Fixture, over: Partial<PlayerProfile>, inputs: CareerStatusInputs): Fixture {
@@ -43,17 +43,17 @@ type Expected = { years: string; status: [kind: string, text: string] | null; no
 const CASES: [Fixture, Expected][] = [
   [profileCase('preseason-2026-player', PLAYER_PROFILE_FULL, CAREER_2018_2026, OFFSEASON_2026),
     { years: '2018–2026', status: ['unknown', '2027 status not recorded'] }],
-  [profileCase('preseason-2027-row-open-listed', PLAYER_PROFILE_FULL, CAREER_2018_2026, { ...OFFSEASON_2026, listSeason: 2027, listedClub: ADELAIDE }),
+  [profileCase('preseason-2027-row-open-listed', PLAYER_PROFILE_FULL, CAREER_2018_2026, { ...OFFSEASON_2026, memberships: [ADELAIDE_2027] }),
     { years: '2018–2026', status: ['listed', 'Listed with Adelaide for 2027'] }],
-  [profileCase('preseason-unlisted-incomplete-lists', PLAYER_PROFILE_FULL, CAREER_2018_2026, { ...OFFSEASON_2026, listSeason: 2027 }),
+  [profileCase('preseason-unlisted-incomplete-lists', PLAYER_PROFILE_FULL, CAREER_2018_2026, { ...OFFSEASON_2026, memberships: [] }),
     { years: '2018–2026', status: ['unknown', '2027 status not recorded'] }],
-  [profileCase('first-2027-match', PLAYER_PROFILE_FULL, { debutSeason: 2018, finalSeason: 2027 }, { referenceSeason: 2027, referenceSeasonComplete: false, listSeason: null, listedClub: null }),
+  [profileCase('first-2027-match', PLAYER_PROFILE_FULL, { debutSeason: 2018, finalSeason: 2027 }, { referenceSeason: 2027, referenceSeasonComplete: false, memberships: [] }),
     { years: '2018–2027', status: ['in-season', 'Played in 2027 (season in progress)'] }],
   [profileCase('missed-2026', PLAYER_PROFILE_FULL, { debutSeason: 2007, finalSeason: 2025 }, OFFSEASON_2026),
     { years: '2007–2025', status: null }],
   [profileCase('historical', PLAYER_PROFILE_FULL, { debutSeason: 1965, finalSeason: 1983 }, OFFSEASON_2026),
     { years: '1965–1983', status: null }],
-  [profileCase('listed-awaiting-debut', PLAYER_PROFILE_ZERO, {}, { ...OFFSEASON_2026, listSeason: 2027, listedClub: ADELAIDE }),
+  [profileCase('listed-awaiting-debut', PLAYER_PROFILE_ZERO, {}, { ...OFFSEASON_2026, memberships: [ADELAIDE_2027] }),
     { years: '—', status: ['listed', 'Listed with Adelaide for 2027'], notice: 'This player is listed with Adelaide for 2027 and has yet to make their senior VFL/AFL match debut.' }],
   [profileCase('no-match-unlisted', PLAYER_PROFILE_ZERO, {}, OFFSEASON_2026),
     { years: '—', status: null, notice: 'No senior VFL/AFL match is recorded for this player.' }],

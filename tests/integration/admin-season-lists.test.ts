@@ -899,47 +899,63 @@ describe('derivations (§8)', () => {
 
   /**
    * AFLDB-ISSUE-410: the public profile's career status reads this table through `getPlayerCareerStatusInputs`
-   * (`src/db/queries/players.ts`, app role). Proved here because this suite owns real memberships in the current list
-   * season: the inputs are data (latest season with a match, never max(seasons.year); its own status; the player's
-   * membership in max(season_list_members.season)), and absence from an incomplete list stays neutral.
+   * (`src/db/queries/players.ts`). Proved here because this suite owns real memberships in two list seasons. The inputs
+   * are data: the latest season with a match (never max(seasons.year)), that season's own status, and the player's own
+   * memberships from the reference season on, each judged on its own season (reviewer F-001: a later list season never
+   * hides an earlier one). Absence from an incomplete list stays neutral. This file's `sql` runs as the test owner; the
+   * app role's read of season_list_members is the migration 096 grant, exercised by the production build's prerender.
    */
-  it('feeds the profile career status from data: reference season, its status, and the current list membership', async () => {
-    const [truth] = await admin<{ refSeason: number; refComplete: boolean; maxMatchlessYear: boolean }[]>`
-      SELECT (SELECT season::int FROM matches ORDER BY season DESC LIMIT 1) AS "refSeason",
-             (SELECT s.status = 'complete' FROM seasons s
-               WHERE s.year = (SELECT max(season) FROM matches)) AS "refComplete",
-             NOT EXISTS (SELECT 1 FROM matches WHERE season = ${maxYear}) AS "maxMatchlessYear"`;
+  it('feeds the profile career status from data: reference season, its status, and the player\'s own memberships', async () => {
+    const [truth] = await admin<{ refSeason: number; refComplete: boolean; refMatches: number; laterMatches: number; maxMatchlessYear: boolean }[]>`
+      WITH r AS (SELECT season::int AS season FROM matches ORDER BY season DESC LIMIT 1)
+      SELECT r.season AS "refSeason",
+             (SELECT s.status::text = 'complete' FROM seasons s WHERE s.year = r.season) AS "refComplete",
+             (SELECT count(*)::int FROM matches WHERE season = r.season) AS "refMatches",
+             (SELECT count(*)::int FROM matches WHERE season > r.season) AS "laterMatches",
+             NOT EXISTS (SELECT 1 FROM matches WHERE season = ${maxYear}) AS "maxMatchlessYear"
+        FROM r`;
+    expect(truth.refMatches).toBeGreaterThan(0);
+    expect(truth.laterMatches).toBe(0);
+    // The seeded base registers the opened, still-empty 2027 after the last played season (data/reference/seasons.json):
+    // the precondition that makes the next assertion bite. A base without it must say so here, not pass vacuously.
+    expect(truth.maxMatchlessYear, 'the seeded base has an empty trailing seasons row (2027, 0 matches)').toBe(true);
 
-    // A fixture player listed in the current list season, with the club the membership names.
+    // A fixture player listed in BOTH fixture list seasons (seasonA, and seasonB by copy-forward).
     const [member] = await admin<{ playerId: number; clubName: string; clubSlug: string }[]>`
-      SELECT m.player_id AS "playerId", c.name AS "clubName", c.slug AS "clubSlug"
-        FROM season_list_members m JOIN clubs c ON c.id = m.club_id
-       WHERE m.season = ${seasonB} AND m.player_id = ANY(${[...createdPlayerIds]}::int[])
-       ORDER BY m.player_id LIMIT 1`;
-    expect(member, 'a fixture membership in the current list season').toBeDefined();
+      SELECT a.player_id AS "playerId", c.name AS "clubName", c.slug AS "clubSlug"
+        FROM season_list_members a
+        JOIN season_list_members b ON b.player_id = a.player_id AND b.season = ${seasonB}
+        JOIN clubs c ON c.id = a.club_id
+       WHERE a.season = ${seasonA} AND a.player_id = ANY(${[...createdPlayerIds]}::int[])
+       ORDER BY a.player_id LIMIT 1`;
+    expect(member, 'a fixture player listed in both list seasons').toBeDefined();
+    const [bClub] = await admin<{ clubName: string; clubSlug: string }[]>`
+      SELECT c.name AS "clubName", c.slug AS "clubSlug" FROM season_list_members m JOIN clubs c ON c.id = m.club_id
+       WHERE m.season = ${seasonB} AND m.player_id = ${member.playerId}`;
 
     const listed = await getPlayerCareerStatusInputs(member.playerId);
     expect(listed).toEqual({
       referenceSeason: truth.refSeason,
       referenceSeasonComplete: truth.refComplete,
-      listSeason: seasonB,
-      listedClub: { clubName: member.clubName, clubSlug: member.clubSlug },
+      memberships: [
+        { season: seasonA, clubName: member.clubName, clubSlug: member.clubSlug },
+        { season: seasonB, clubName: bClub.clubName, clubSlug: bClub.clubSlug },
+      ],
     });
-    // The seeded base registers an opened, still-empty season after the last played one (2027 with 0 matches): the
-    // reference season must stay on the last PLAYED season, never move to max(seasons.year).
-    if (truth.maxMatchlessYear) expect(listed.referenceSeason).toBeLessThan(maxYear);
-    // A listed fixture player with no senior match: listed status and the listed debut notice, never "retired".
+    // Never max(seasons.year): the empty trailing season does not move the reference season.
+    expect(listed.referenceSeason).toBeLessThan(maxYear);
+    // The earliest membership at or after the open season is named, although a later list season exists (F-001).
     const listedOut = playerCareerStatus({ games: 0, debutSeason: null, finalSeason: null }, listed);
-    expect(listedOut.status).toEqual({ kind: 'listed', text: `Listed with ${member.clubName} for ${seasonB}` });
+    expect(listedOut.status).toEqual({ kind: 'listed', text: `Listed with ${member.clubName} for ${seasonA}` });
 
     // Never listed anywhere: no membership, the same data-derived seasons.
     const unlisted = await getPlayerCareerStatusInputs(identitylessPlayerId);
-    expect(unlisted).toEqual({ ...listed, listedClub: null });
+    expect(unlisted).toEqual({ ...listed, memberships: [] });
     expect(playerCareerStatus({ games: 0, debutSeason: null, finalSeason: null }, unlisted))
       .toEqual({ years: '—', status: null, debutNote: 'No senior VFL/AFL match is recorded for this player.' });
 
-    // A real player who played in the reference season and holds no membership in the (incomplete) current list
-    // season: neutral, neither active nor delisted.
+    // A real player who played in the reference season and holds no membership while lists exist (incomplete):
+    // neutral, neither active nor delisted.
     const [real] = await admin<{ id: number; games: number; debutSeason: number; finalSeason: number }[]>`
       SELECT c.player_id AS id, c.games, c.debut_season::int AS "debutSeason", c.final_season::int AS "finalSeason"
         FROM player_career_stats c
@@ -948,7 +964,7 @@ describe('derivations (§8)', () => {
        ORDER BY c.player_id LIMIT 1`;
     expect(real, 'a real player whose last season is the reference season').toBeDefined();
     const realInputs = await getPlayerCareerStatusInputs(real.id);
-    expect(realInputs.listedClub).toBeNull();
+    expect(realInputs.memberships).toEqual([]);
     const realOut = playerCareerStatus(real, realInputs);
     expect(realOut.years).toBe(real.debutSeason === real.finalSeason ? String(real.finalSeason) : `${real.debutSeason}–${real.finalSeason}`);
     expect(realOut.status).toEqual(truth.refComplete
