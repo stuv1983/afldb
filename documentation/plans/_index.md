@@ -7,6 +7,7 @@
 - REVIEW-issue388-p6-S6a-end-gate.md : End-gate review S6a for AFLDB-ISSUE-388 phase P6: code diff and S4v frames, one pass, verdict and fix plan
 - REVIEW-issue388-p6-R0-remediation.md : Launch review R0 of execution plan rev 41 section 16 for AFLDB-ISSUE-388 P6 remediation and ISSUE-398
 - PLAN-shared-fixes-20261219.md : Execution plan for the shared application fixes run of 19 December 2026
+- PLAN-release-gates-runtime-20261222.md : Execution plan for restoring seven skipped release gates and ISSUE-414 runtime improvements
 - PLAN-issue404-406-20261220.md : PLAN: ISSUE-404 and ISSUE-406 run, 20 December 2026
 - PLAN-issue388-site-designs-REVIEW.md : Launch plan review of AFLDB-ISSUE-388 admin-selectable site designs
 - PLAN-issue388-site-designs-REVIEW-r3.md : Independent re-review (r3) of the amended AFLDB-ISSUE-388 site designs plan, rev 3

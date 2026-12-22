@@ -1,0 +1,4 @@
+isolated-pg: afldb_v2_c1222g_shared_test verified (cluster afldb_v2_isolated, 127.0.0.1:55530); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src
+

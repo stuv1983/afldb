@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { delimiter, isAbsolute, join } from 'node:path';
 import * as nativeFs from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
-import { inventoryEntries, strictJson, verifyRehearsalPackage, launchRehearsal, resolutionLaunch, assertRehearsalResolution, guardedListenerTool, pythonStartupLandmarks, nativePolicyText, assertLauncherNativeImage } from '../tools/v2/rehearsal-package.mjs';
+import { inventoryEntries, strictJson, verifyRehearsalPackage, launchRehearsal, resolutionLaunch, assertRehearsalResolution, guardedListenerTool, pythonStartupLandmarks, nativePolicyText, assertLauncherNativeImage, assertQualifiedLauncherNode, LAUNCHER_QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-package.mjs';
 import { assertNativeEnforcement, assertQualifiedNode, QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-resolution-guard.mjs';
 import { EXPECTED_NODE_MAJOR } from '../tools/dev/test-preflight-core';
 
@@ -579,6 +579,35 @@ describe('ISSUE-316 ladder-season-scope', () => {
           expect(() => assertQualifiedNode(v), v).toThrow(/^Rehearsal runtime refused: Node .* is not a qualified major \(22\)$/);
           expect(() => assertQualifiedNode(v), v).not.toThrow(/Rehearsal resolution refused/);
         }
+      });
+      it('AFLDB-ISSUE-414: the external launcher qualifies exactly the guard\'s major and refuses every other version', () => {
+        // Two lists by design (the launcher module must load where the guard cannot link), pinned equal here.
+        expect([...LAUNCHER_QUALIFIED_NODE_MAJORS]).toEqual([...QUALIFIED_NODE_MAJORS]);
+        expect([...LAUNCHER_QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR]);
+        for (const v of ['22.23.2', '22.24.0', 'v22.0.0']) expect(() => assertQualifiedLauncherNode(v), v).not.toThrow();
+        for (const v of ['26.13.1', '24.24.0', '20.19.0', '21.7.3', '23.0.0', '220.0.0', '2.22.0', '', 'garbage']) {
+          expect(() => assertQualifiedLauncherNode(v), v).toThrow(/^Rehearsal runtime refused: Node .* is not a qualified major \(22\)$/);
+          expect(() => assertQualifiedLauncherNode(v), v).not.toThrow(/Rehearsal (resolution|package) refused/);
+        }
+      });
+      it('AFLDB-ISSUE-414: the real launcher names an unqualified runtime before it reads the launch specification', () => {
+        // Runs on every major and asserts what THIS runtime must do, so neither branch is a skip. A launch specification
+        // that does not exist distinguishes the two exits: the qualified runtime reaches verification and fails there
+        // with the generic refusal; an unqualified one is refused by name before the specification is touched.
+        const missing = join(base, `no-such-spec-${process.pid}.json`);
+        const result = spawnSync(process.execPath, [join(process.cwd(), 'tools/v2/rehearsal-package.mjs'),
+          '--launch-spec', missing, '--launch-spec-sha256', 'a'.repeat(64)], {
+          cwd: process.cwd(), encoding: 'utf8', timeout: 20_000, shell: false,
+          env: { NODE_ENV: process.env.NODE_ENV, PATH: process.env.PATH, SystemRoot: process.env.SystemRoot },
+        });
+        expect(result.status).toBe(2);
+        if (qualified) {
+          expect(result.stderr).toContain('Rehearsal launcher refused; no successful provenance result');
+          expect(result.stderr).not.toContain('Rehearsal runtime refused');
+        } else {
+          expect(result.stderr.trim()).toBe(`Rehearsal runtime refused: Node ${process.versions.node} is not a qualified major (22)`);
+        }
+        expect(existsSync(missing)).toBe(false);
       });
       it('AFLDB-ISSUE-414: only the ISSUE-316 rehearsal launch installs the guard; no other workflow depends on it', () => {
         // The Node 22 restriction is retained (owner, 22 Dec 2026). This pins its blast radius: the guard file is named

@@ -73,6 +73,8 @@ import {
   tierPFinding,
   type TierPSignal,
 } from '../tools/dev/test-preflight-core';
+import { LAUNCHER_QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-package.mjs';
+import { QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-resolution-guard.mjs';
 import { ACTOR_EMAIL, EVIDENCE_PATH, EXPECTED_ROOKIES } from '../tools/v2/rebuild-tier-p';
 import { runBootstrap } from '../tools/dev/bootstrap-worktree';
 import { runMergeReadiness } from '../tools/dev/merge-readiness';
@@ -447,13 +449,75 @@ describe('AFLDB-ISSUE-412 test-environment preflight (--mode test)', () => {
     expect(unparseable[0]).not.toContain('secret');
   });
 
-  it('warns on a Node major other than the hosts\' and on a non-Linux platform', () => {
+  it('refuses a Node major other than the hosts\' by default (AFLDB-ISSUE-414) and warns on a non-Linux platform', () => {
     expect(nodeVersionFinding('v22.23.2').status).toBe('PASS');
-    expect(nodeVersionFinding('v26.13.1')).toMatchObject({ status: 'WARN' });
+    expect(nodeVersionFinding('v22.24.0', true).status).toBe('PASS');
+    for (const v of ['v26.13.1', 'v24.24.0', 'v20.19.0', 'v23.0.0', 'v220.0.0', '', 'garbage']) {
+      const refused = nodeVersionFinding(v);
+      expect(refused.status, v).toBe('FAIL');
+      expect(refused.label, v).toContain('refused before the run');
+      expect(refused.details.join(' '), v).toContain('--allow-unsupported-node');
+      // The explicit opt-in is a labelled, non-authoritative warning, never a pass.
+      const allowed = nodeVersionFinding(v, true);
+      expect(allowed.status, v).toBe('WARN');
+      expect(allowed.label, v).toContain('NOT authoritative');
+    }
     expect(EXPECTED_NODE_MAJOR).toBe(22);
     expect(platformFinding('linux').status).toBe('PASS');
     expect(platformFinding('win32').status).toBe('WARN');
   });
+
+  it('declares one supported Node runtime everywhere it is stated (AFLDB-ISSUE-414)', () => {
+    const read = (p: string) => readFileSync(join(process.cwd(), p), 'utf8');
+    const pkg = JSON.parse(read('package.json')) as { engines?: { node?: string } };
+    const lockRoot = (JSON.parse(read('package-lock.json')) as { packages: Record<string, { engines?: unknown }> }).packages[''];
+    // engines is advisory (npm warns, no engine-strict): it documents the runtime without refusing an operator's
+    // tooling on another major. npm mirrors it into the lockfile root, so the two must agree or the next npm install
+    // would rewrite package-lock.json (and every lockfile_sha256 bound from it).
+    expect(pkg.engines).toEqual({ node: `${EXPECTED_NODE_MAJOR}.x` });
+    expect(lockRoot.engines).toEqual(pkg.engines);
+    expect([...QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR]);
+    expect([...LAUNCHER_QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR]);
+    const unit = /ExecStart=\S*\/node\/v(\d+)\.(\d+)\.(\d+)\/bin\/node /.exec(read('deploy/afldb.service'));
+    expect(unit, 'deploy/afldb.service pins an nvm Node').not.toBeNull();
+    const hostVersion = `v${unit![1]}.${unit![2]}.${unit![3]}`;
+    expect(Number(unit![1])).toBe(EXPECTED_NODE_MAJOR);
+    for (const wrapper of ['deploy/afldb-settle-afltables.sh', 'deploy/afldb-settle-afl-api.sh', 'deploy/afldb-settle-afl-api-brownlow.sh']) {
+      expect(read(wrapper), wrapper).toContain(`/.nvm/versions/node/${hostVersion}/bin/node`);
+    }
+    expect(read('docs/testing.md')).toContain(`**${EXPECTED_NODE_MAJOR}** (hosts: ${hostVersion} under nvm`);
+  });
+
+  it('accepts --allow-unsupported-node in test mode only (AFLDB-ISSUE-414)', () => {
+    expect(parsePreflightArgs(['--mode', 'test']).allowUnsupportedNode).toBeUndefined();
+    expect(defaultsFor(parsePreflightArgs(['--mode', 'test', '--allow-unsupported-node'])).allowUnsupportedNode).toBe(true);
+    for (const mode of ['implementation', 'merge', 'read-only', 'rebuild', 'deploy']) {
+      expect(() => parsePreflightArgs(['--mode', mode, '--allow-unsupported-node']), mode)
+        .toThrow(/only valid with --mode test/);
+    }
+  });
+
+  it('the real test preflight is BLOCKED on an unsupported major before anything else is probed (AFLDB-ISSUE-414)', () => {
+    // Runs on every major and asserts what THIS runtime must report: on Node 22 the Node line passes; on any other
+    // major it is the first line and a blocker, and the opt-in turns it into a labelled warning. The rest of the
+    // report depends on the checkout (snapshots, Python), so only the Node line and its effect are asserted.
+    const run = (extra: string[]) => spawnSync(process.execPath, ['--import', 'tsx', 'tools/dev/preflight.ts', '--mode', 'test', ...extra], {
+      cwd: process.cwd(), encoding: 'utf8', timeout: 120_000, shell: false,
+      env: { ...process.env, AFLDB_TEST_DATABASE_URL: '' },
+    });
+    const nodeLine = (out: string) => out.split(/\r?\n/).find((l) => /\bNode v?\d/.test(l)) ?? '';
+    const strict = run([]);
+    const lines = strict.stdout.split(/\r?\n/).filter((l) => /^(PASS|WARN|FAIL)\b/.test(l));
+    expect(lines[0], strict.stdout).toMatch(/\bNode v?\d/);
+    if (Number(process.versions.node.split('.')[0]) === EXPECTED_NODE_MAJOR) {
+      expect(nodeLine(strict.stdout)).toMatch(/^PASS\b/);
+    } else {
+      expect(nodeLine(strict.stdout)).toMatch(/^FAIL\b.*refused before the run/);
+      expect(strict.stdout).toContain('Test preflight result: BLOCKED');
+      expect(strict.status).toBe(1);
+      expect(nodeLine(run(['--allow-unsupported-node']).stdout)).toMatch(/^WARN\b.*NOT authoritative/);
+    }
+  }, 180_000);
 
   it('fails a Python that does not run or cannot import psycopg, with a platform-specific remedy', () => {
     expect(pythonFinding('/x/.venv/bin/python', { spawned: true, version: '3.12.3', psycopg: true }, 'linux').status).toBe('PASS');

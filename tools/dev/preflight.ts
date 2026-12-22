@@ -240,8 +240,9 @@ async function checkDatabase(
  * AFLDB_TEST_DATABASE_URL is set (environment, else .env, as tests/setup.ts reads it), the database identity,
  * migration parity and base tier inside a read-only session. No Git, lint, write or migration.
  */
-async function checkTestEnvironment(report: Report, expectBase: ExpectedBase): Promise<void> {
-  const node = nodeVersionFinding(process.version);
+async function checkTestEnvironment(report: Report, expectBase: ExpectedBase, allowUnsupportedNode: boolean): Promise<void> {
+  // AFLDB-ISSUE-414: first, so an unsupported runtime is named before anything else is probed.
+  const node = nodeVersionFinding(process.version, allowUnsupportedNode);
   report.add(node.status, node.label, node.details);
   const platform = platformFinding(process.platform);
   report.add(platform.status, platform.label, platform.details);
@@ -332,6 +333,8 @@ function usage(): void {
   --expect-role NAME                               optional exact PostgreSQL role
   --ssh-host HOST                                  require a read-only BatchMode SSH probe
   --expect-base seeded|schema-only|tier-p|any      --mode test only: integration base tier (default any); tier-p = seeded + overlay
+  --allow-unsupported-node                         --mode test only: a Node major other than 22 is a WARN, not a
+                                                   blocker (non-authoritative quick feedback; AFLDB-ISSUE-414)
 
 Promotion sides:
   source  a *_test database (default AFLDB_TEST_DATABASE_URL / afldb_test); migration parity required
@@ -346,6 +349,7 @@ cannot reach a verdict.
 --mode test (AFLDB-ISSUE-412; npm run test:preflight) checks the test environment only: Node major, the
 Python tests/python-interpreter.ts resolves and psycopg, the git-ignored source snapshots, the platform and, when
 AFLDB_TEST_DATABASE_URL is set, its *_test identity, migration parity and base tier. See docs/testing.md.
+A Node major other than 22 is refused (BLOCKED) unless --allow-unsupported-node is given (AFLDB-ISSUE-414).
 
 The command is read-only. It does not fetch refs, write plans, migrate, deploy, or mutate a database.`);
 }
@@ -369,7 +373,7 @@ async function main(): Promise<void> {
   console.log('No Git fetch, database write, migration, plan write, deploy, or service action will run.');
   if (options.mode === 'test') {
     console.log('');
-    await checkTestEnvironment(report, options.expectBase ?? 'any');
+    await checkTestEnvironment(report, options.expectBase ?? 'any', options.allowUnsupportedNode === true);
     console.log(`\nTest preflight result: ${report.failed ? 'BLOCKED' : 'READY'} `
       + `(${report.failed} blocker(s), ${report.warned} warning(s)).`);
     if (report.failed) process.exitCode = 1;
@@ -410,6 +414,13 @@ async function main(): Promise<void> {
   const needsEnvironment = ['rebuild', 'promotion', 'deploy'].includes(options.mode);
   report.add(existsSync(envPath) ? 'PASS' : (needsEnvironment ? 'FAIL' : 'WARN'), '.env file presence',
     existsSync(envPath) ? [] : ['Create the local untracked .env before rebuild/promotion/deploy work.']);
+
+  if (options.mode === 'rebuild') {
+    // AFLDB-ISSUE-414: reported, not refused. The rebuild tooling refuses nothing by major and an operator may drive
+    // the shared-database rebuild from a workstation on another major; Linux Node 22 is the authoritative runtime.
+    const node = nodeVersionFinding(process.version, true);
+    report.add(node.status, node.label, node.details);
+  }
 
   const msys = msysEnvironmentProblem(options.mode, process.env);
   report.add(msys ? 'FAIL' : 'PASS', 'Git Bash/MSYS path-conversion guard', msys ? [msys] : []);

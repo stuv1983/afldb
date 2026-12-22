@@ -1,0 +1,51 @@
+clean: corrupt exit 1, vitest exit 0, passed 79, failed 0, skipped 3
+unlink: corrupt exit 0, vitest exit 1, passed 75, failed 4, skipped 3
+  FAILED gate: draft links > resolves identity once per person across 5,057 people: exactly the reviewed bridge and ledger links
+  FAILED gate: draft links > separates genuine non-players from a real matching backlog
+  FAILED gate: draft links > detects an unlinked bridged person, a link outside the review, an unflagged player and an unrecorded backlog person
+  FAILED gate: draft links > accepts a correctly flagged, recorded backlog person (the gates are not always violating)
+    AssertionError: expected '1 person(s) the reviewed bridge or le…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:806:72 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected '1 unlinked person(s) whose source rep…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:844:87 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected [ Array(1) ] to deep equally contain StringContaining{…} /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:896:38 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected '1 person(s) the reviewed bridge or le…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:947:31 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+backlog: corrupt exit 0, vitest exit 1, passed 74, failed 5, skipped 3
+  FAILED gate: draft links > resolves identity once per person across 5,057 people: exactly the reviewed bridge and ledger links
+  FAILED gate: draft links > separates genuine non-players from a real matching backlog
+  FAILED gate: draft links > has exactly as many open unlinked_player_with_games issues as matching-backlog people
+  FAILED gate: draft links > detects an unlinked bridged person, a link outside the review, an unflagged player and an unrecorded backlog person
+  FAILED gate: draft links > accepts a correctly flagged, recorded backlog person (the gates are not always violating)
+    AssertionError: expected '1 person(s) the reviewed bridge or le…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:806:72 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected 'never played 1493 + backlog 1 is not …' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:844:87 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected '1 matching-backlog person(s) but 0 op…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:861:61 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected [ Array(1) ] to deep equally contain StringContaining{…} /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:896:38 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected '1 person(s) the reviewed bridge or le…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:947:31 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+extralink: corrupt exit 0, vitest exit 1, passed 75, failed 4, skipped 3
+  FAILED gate: draft links > resolves identity once per person across 5,057 people: exactly the reviewed bridge and ledger links
+  FAILED gate: draft links > separates genuine non-players from a real matching backlog
+  FAILED gate: draft links > detects an unlinked bridged person, a link outside the review, an unflagged player and an unrecorded backlog person
+  FAILED gate: draft links > accepts a correctly flagged, recorded backlog person (the gates are not always violating)
+    AssertionError: expected '1 person(s) linked outside the review…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:806:72 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected 'never played 1492 + backlog 0 is not …' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:844:87 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected [ Array(1) ] to deep equally contain StringContaining{…} /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:898:39 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected '1 person(s) linked outside the review…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:947:31 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+dobreplace: corrupt exit 0, vitest exit 1, passed 78, failed 1, skipped 3
+  FAILED gate: birth dates > retains the existing date wherever a source disagrees
+    AssertionError: expected 'player 6356 holds 1996-03-06, not the…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:1262:66 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+dobflag: corrupt exit 0, vitest exit 1, passed 77, failed 2, skipped 3
+  FAILED gate: birth dates > populates the canonical dates with no conflicts (13,255 historical, 13,347 on the accepted rebuild)
+  FAILED gate: birth dates > flags every disputed date with an open data issue
+    AssertionError: expected 1 to be +0 // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:1245:26 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected 'player 6356 is dob_disputed with no o…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:1266:78 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+dobissue: corrupt exit 0, vitest exit 1, passed 78, failed 1, skipped 3
+  FAILED gate: birth dates > marks every player with an open birth-date issue as disputed
+    AssertionError: expected 'player 6356 has an open birth-date is…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:1273:78 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+seasonthrough: corrupt exit 0, vitest exit 1, passed 77, failed 2, skipped 3
+  FAILED gate: every loaded season states its as-at date > records the as-at date, the latest round and completion consistently for every season with matches
+  FAILED gate: every loaded season states its as-at date > detects a stale as-at date, a missing round, an unstated completion and an open season claiming completion
+    AssertionError: expected 'season 2026: data_through_date 2026-0…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:1694:31 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected [ …(3) ] to deeply equal [ Array(1) ] /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:1715:8 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+seasoncompleted: corrupt exit 0, vitest exit 1, passed 77, failed 2, skipped 3
+  FAILED gate: every loaded season states its as-at date > records the as-at date, the latest round and completion consistently for every season with matches
+  FAILED gate: every loaded season states its as-at date > detects a stale as-at date, a missing round, an unstated completion and an open season claiming completion
+    AssertionError: expected 'season 2026 is complete but completed…' to be '' // Object.is equality /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:1694:31 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ] /     at /mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tests/integration/release-gates.test.ts:1715:8 /     at processTicksAndRejections (node:internal/process/task_queues:103:5)

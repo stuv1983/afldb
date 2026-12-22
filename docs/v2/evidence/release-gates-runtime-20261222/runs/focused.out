@@ -1,0 +1,85 @@
+== git
+af6c0c46 test(release-gates): restore the ISSUE-108 season as-at gate; declare the staging-ladder gap
+== node22 version
+v22.23.2
+== workflow-preflight (node22)
+exit 0
+== db-test-rebuild (node22)
+exit 0
+== lint:gate (node22)
+exit 0
+> afldb@0.1.0 lint:gate
+> tsx tools/dev/lint-gate.ts
+
+Lint gate (ratchet): 338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43 (existing debt, not clean lint).
+Lint gate: PASSED (ratchet; existing debt remains).
+== typecheck (node22)
+exit 0
+== test:preflight (node22, no test database)
+exit 0
+PASS Node v22.23.2 (major 22, as the hosts run)
+== launcher CLI (node22, missing spec)
+exit 2
+Rehearsal launcher refused; no successful provenance result
+== node 26.13.1 version
+v26.13.1
+== test:preflight (node 26.13.1, no test database)
+exit 1
+FAIL Node v26.13.1 is not the supported major 22: refused before the run
+Test preflight result: BLOCKED (1 blocker(s), 1 warning(s)).
+== test:preflight --allow-unsupported-node (node 26.13.1)
+exit 0
+WARN Node v26.13.1 is not major 22 (allowed by --allow-unsupported-node: NOT authoritative)
+== launcher CLI (node 26.13.1, missing spec)
+exit 2
+Rehearsal runtime refused: Node 26.13.1 is not a qualified major (22)
+== guard refusal (node 26.13.1)
+exit 1
+NOT REFUSED
+file:///mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tools/v2/rehearsal-resolution-guard.mjs:23
+    throw new Error(`Rehearsal runtime refused: Node ${version} is not a qualified major (${QUALIFIED_NODE_MAJORS.join(', ')})`);
+          ^
+
+Error: Rehearsal runtime refused: Node 26.13.1 is not a qualified major (22)
+    at assertQualifiedNode (file:///mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tools/v2/rehearsal-resolution-guard.mjs:23:11)
+    at Module.installResolutionGuard (file:///mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tools/v2/rehearsal-resolution-guard.mjs:90:3)
+    at file:///mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/[eval1]:1:75
+
+Node.js v26.13.1
+== workflow-preflight (node 26.13.1)
+exit 0
+== db-test-rebuild (node 26.13.1)
+exit 0
+== node 24.24.0 version
+v24.24.0
+== test:preflight (node 24.24.0, no test database)
+exit 1
+FAIL Node v24.24.0 is not the supported major 22: refused before the run
+Test preflight result: BLOCKED (1 blocker(s), 1 warning(s)).
+== test:preflight --allow-unsupported-node (node 24.24.0)
+exit 0
+WARN Node v24.24.0 is not major 22 (allowed by --allow-unsupported-node: NOT authoritative)
+== launcher CLI (node 24.24.0, missing spec)
+exit 2
+Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)
+== guard refusal (node 24.24.0)
+exit 1
+NOT REFUSED
+file:///mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tools/v2/rehearsal-resolution-guard.mjs:23
+    throw new Error(`Rehearsal runtime refused: Node ${version} is not a qualified major (${QUALIFIED_NODE_MAJORS.join(', ')})`);
+          ^
+
+Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)
+    at assertQualifiedNode (file:///mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tools/v2/rehearsal-resolution-guard.mjs:23:11)
+    at Module.installResolutionGuard (file:///mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/tools/v2/rehearsal-resolution-guard.mjs:90:3)
+    at file:///mnt/ssd/afldb-c1222-gates-20261222T0135Z/src/[eval1]:1:75
+
+Node.js v24.24.0
+== workflow-preflight (node 24.24.0)
+exit 0
+== db-test-rebuild (node 24.24.0)
+exit 0
+== package-lock stability (node22 npm, committed package.json)
+exit 0
+lock unchanged
+FOCUSED-DONE
