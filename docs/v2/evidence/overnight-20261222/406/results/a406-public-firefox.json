@@ -1,0 +1,55 @@
+{
+ "label": "a406-public-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3632",
+ "mode": "public",
+ "at": "2026-12-22T14:56:11.367Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/players",
+   "status": 200,
+   "sha256": "05337fb7635341551849ac8c26a4c6147687ea02cf7960d12396b279b0e07868",
+   "bytes": 280873,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 768,
+   "route": "/players",
+   "status": 200,
+   "sha256": "499e82fc6918458d2dec6e1d7142f4c7055de2479008842fb9dddf111c292d66",
+   "bytes": 429731,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1024,
+   "route": "/players",
+   "status": 200,
+   "sha256": "5f87b56048dcdeaf853230a175a385d25081a95fd428439b6c7e524bbb5af5fc",
+   "bytes": 452100,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1440,
+   "route": "/players",
+   "status": 200,
+   "sha256": "f335cffd9a03dee837746c07ce487a9835c272132a52eb7a76f7c049b4903732",
+   "bytes": 466612,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  }
+ ],
+ "errors": []
+}

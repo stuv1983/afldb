@@ -1,0 +1,12 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-overnight-20261222/F/w406/src[39m
+
+ [32m✓[39m tests/site-design.test.ts [2m([22m[2m490 tests[22m[2m)[22m[33m 4350[2mms[22m[39m
+     [33m[2m✓[22m[39m P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design's bound query; the box chain at 360 leaves at least 4 px [33m 374[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m490 passed[39m[22m[90m (490)[39m
+[2m   Start at [22m 01:10:47
+[2m   Duration [22m 6.28s[2m (transform 1.08s, setup 182ms, import 1.31s, tests 4.35s, environment 0ms)[22m
+
+EXIT=0

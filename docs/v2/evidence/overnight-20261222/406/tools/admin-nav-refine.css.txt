@@ -1,0 +1,4 @@
+/* Stream F experiment only (not applied): ISSUE-406 refinement candidate for Firefox partial clipping. */
+@media (min-width: 901px) {
+  .admin-nav { scroll-padding-block: 3rem; }
+}

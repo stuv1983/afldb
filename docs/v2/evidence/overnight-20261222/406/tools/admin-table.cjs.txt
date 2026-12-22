@@ -1,0 +1,13 @@
+// Stream F ISSUE-406: per run and width, totals over the 8 admin routes x 2 directions.
+// covered = steps with any sample point under another element (full or partial), split by what covered it;
+// offscreen = steps whose focus-rect centre was outside the viewport (exact counter).
+const path = require('path');
+for (const f of process.argv.slice(2)) {
+  const o = require(path.resolve(f)); const tot = {};
+  for (const r of o.rows) for (const d of ['fwd', 'rev']) {
+    const x = r[d]; if (!x) continue; const t = (tot[r.w] = tot[r.w] || { walks: 0, steps: 0, full: 0, partial: 0, centre: 0, off: 0, railOff: 0, railCovered: 0, railFull: 0, railClip: 0, railClipMax: 0, by: {} });
+    t.walks += 1; t.steps += x.steps; t.full += x.full; t.partial += x.partial; t.centre += x.centreCovered; t.off += x.offCentre || 0; t.railOff += x.railOff || 0; t.railCovered += x.railCovered || 0; t.railFull += x.railFull || 0; t.railClip += x.railClip || 0; t.railClipMax = Math.max(t.railClipMax, x.railClipMax || 0);
+    for (const b of x.bad) if (b.cov > 0) t.by[b.by] = (t.by[b.by] || 0) + 1;
+  }
+  for (const [w, t] of Object.entries(tot)) console.log(`${path.basename(f, '.json')} ${w}: walks ${t.walks} steps ${t.steps} full ${t.full} partial ${t.partial} centre-covered ${t.centre} offscreen-centre ${t.off} | RAIL: offscreen ${t.railOff}, covered ${t.railCovered} (wholly ${t.railFull}), partly clipped ${t.railClip} (max ${t.railClipMax}px) | covered-by ${JSON.stringify(t.by)}`);
+}

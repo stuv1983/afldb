@@ -1,0 +1,12 @@
+// Stream F: aggregate admin keyboard-focus coverage per engine/width/route/direction.
+const files = process.argv.slice(2);
+for (const f of files) {
+  const o = require(require('path').resolve(f));
+  console.log(`== ${f.split('/').pop()} ${o.engine || ''} ${o.version || ''}`);
+  for (const r of o.rows) for (const d of ['fwd', 'rev']) {
+    const x = r[d]; if (!x) continue;
+    const cov = x.bad.filter((b) => b.centre !== 'offscreen' && (b.cov > 0 || b.centre !== 'visible'));
+    const nOff = x.bad.filter((b) => b.centre === 'offscreen').length; const off = x.offCentre !== undefined ? x.offCentre : (nOff ? `${nOff}+(capped, older probe)` : 0);
+    console.log(` ${r.w} ${r.route} ${d}: steps ${x.steps} full ${x.full} partial ${x.partial} centreCovered ${x.centreCovered} offscreen ${off}` + (cov.length ? ` | ${cov.map((b) => `k${b.k} "${b.text.replace(/\s+/g, ' ')}" top ${b.top} vis ${b.vis} by ${b.by} centre ${b.centre}`).join('; ')}` : '') + (x.offTexts ? ` | off: ${x.offTexts.join(', ')}` : ''));
+  }
+}

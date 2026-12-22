@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Stream F: ISSUE-406 refinement experiment (scroll-padding-block on the rail, injected), Firefox, 1024 and 1440.
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F; export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+$F/build-serve.sh start w406-classic 3632 >/dev/null
+PLAYWRIGHT_BROWSERS_PATH=$F/pw-browsers timeout 3000 node $F/f-probe.cjs $F/base/src 3632 $F/results/refine406-firefox.json refine406-firefox --mode admin --engine firefox --widths 1024,1440 --steps 90 --admin-dir $F/admin-cred --geo-bad 1 --inject-css $F/admin-nav-refine.css --shots $F/shots/refine406 2>&1 | tail -1
+$F/build-serve.sh stop 3632; echo REFINE-DONE

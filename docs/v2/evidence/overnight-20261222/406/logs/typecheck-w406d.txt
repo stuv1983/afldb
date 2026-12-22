@@ -1,0 +1,10 @@
+v22.23.2
+3f562ced044552015f4825eecee5ba79f6b091b892cb8ec74aa01411c7c33268  tests/site-design.test.ts
+f396bd1b979e611bf03edd71723368bb76d811da66f9511f101de670db27f375  src/styles/globals.css
+
+> afldb@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+EXIT=0

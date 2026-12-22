@@ -67,3 +67,106 @@ criteria; everything in section 3 is re-measured on a rebuild with the amended r
 and 1440 in both engines; 390 and 768 results unchanged; the public captures identical; the focused rail link and its full
 focus ring visible in the bottom-of-rail captures; the collapsed rail unchanged. Any failure is recorded as such, never
 described as passing.
+
+## 2. Change
+
+| Commit | What |
+|---|---|
+| `5009694d` | docs: this declaration, before the change |
+| `f608128c` | fix: the bounded rail (`min-width: 641px`) + contract test in `tests/site-design.test.ts` |
+| `7bb2f713` | fix: band corrected to `min-width: 901px` (the contract test caught it; see Correction) |
+| `05ff44ca` | docs: the Amendment above, before the amended rule |
+| `6a36a3f8` | fix: `scroll-padding-block: 3rem` on the bounded rail; the bounded-rule test pins all four declarations |
+| `9f06194b` | test: the existing ISSUE-406 guard "no container scroll-padding" (written for pinned table columns, whose container padding re-scrolls every Tab) now admits exactly one container, `.admin-nav` in `(min-width: 901px)` with `scroll-padding-block` only; every other container, and the root rules, are pinned as before |
+
+**Contract-test change, called out.** `9f06194b` edits an existing assertion. It is not loosened to fit output: the old
+assertion forbade every non-root `scroll-padding`; the new one lists the only permitted one exactly (selector, media, the
+single property) and fails on any other. The rail has no pinned column, which is what the original guard protected.
+
+## 3. Results (streamanator, Node v22.23.2, Chromium 151.0.7922.34, Firefox 153.0)
+
+Builds: **before** = `out/base-classic` (`git archive 4c39faa9`, runtime-identical to `84662707`); **after v1** =
+`7bb2f713` (`out/w406-classic-v1`); **after v2** = `9f06194b` (CSS `6a36a3f8`; `out/w406-classic`). Isolated loopback
+production builds, private seeded cluster, synthetic super admin, consent declined, 800 px tall viewports. Admin walks: 8
+routes x Tab and Shift+Tab x 90 steps per width (`tools/run-406p.sh.txt`, `tools/f-probe.cjs.txt --mode admin`). "Rail"
+counts only steps whose focus is inside `.admin-nav`; "partly clipped" is a focused rail control whose border box extends
+past the rail's scrollport or the viewport (added during the run; the first before/after-v1 runs predate it, so their
+clip column is "not measured" and `clip406-*` re-ran 1024/1440 with it). Tables: `admin-table-406.txt`,
+`admin-table-406b.txt`.
+
+**1024 and 1440 (the sticky band), summed over 16 walks per width:**
+
+| Engine | Width | Rail focus off-screen (before → v1 → v2) | Rail focus under the header | Rail focus partly clipped | Any header-covered step (all content) |
+|---|---|---|---|---|---|
+| Chromium | 1024 | 54 → 0 → 0 | 0 → 0 → 0 | 61 (max 382 px) → 0 → 0 | 1 → 1 → 1 (`/admin/audit` `.table-wrap` on Shift+Tab, page content; plus 1 data-editor "Match sheet" partly hidden by its own container, not the header), identical in all three builds |
+| Chromium | 1440 | 53 → 0 → 0 | 0 → 0 → 0 | 60 (max 382 px) → 0 → 0 | 0 → 0 → 0 |
+| Firefox | 1024 | 53 → 0 → 0 | 6 (4 wholly) → 0 → 0 | 62 (max 382 px) → 24 (max 19 px) → 12 (max 18 px) | 6 → **1** → **0** |
+| Firefox | 1440 | 50 → 0 → 0 | 5 (3 wholly) → 0 → 0 | 61 (max 382 px) → 26 (max 23 px) → 22 (max 23 px) | 5 → 0 → 0 |
+
+- **After v1, Firefox 1024, not a pass:** `/admin/fixtures`, Tab, step 39: the 161 px `.table-wrap` stayed 25% under the
+  header (top -32 px, page at its maximum scroll 249 of a 1,049 px document); 3 of 3 repeats after, 0 of 3 before,
+  Chromium 0 (`results/rr406-*`, `results/gb406-*`, `shots/gb406-*`). Firefox leaves a partly visible focused element
+  where it is, and the shorter page (the rail no longer lengthens it) changed where the walk reached that wrap. Gone in
+  v2 (0 at both widths).
+- **After v2, what remains in Firefox (all rail, none under the header):** (a) Firefox makes every scrollable box a tab
+  stop, so the bounded rail itself takes one Tab and one Shift+Tab stop per walk; at page scroll 0 the rail starts 18
+  px (1024) / 23 px (1440) below its stuck position, so its own box extends that far past the viewport (1024: all 12
+  steps; 1440: 11 of the 22); (b) at 1440, at page scroll 0, "Sign out" at the rail's end is clipped 5 px by the viewport
+  bottom for the same reason (the other 11). Neither is covered by author content; both clear once the page scrolls 18-23 px.
+  Chromium does not make the rail a tab stop (it has focusable children) and shows 0.
+- **Non-rail page content, unchanged by the rule:** focusable `.table-wrap` scrollers taller than the view on
+  `/admin/audit`, `/admin/data-editor`, `/admin/player-links`, `/admin/admins` and a "Save settings" / table "Sign out"
+  button at the viewport bottom count as off-screen-centre in both builds (Chromium 1024: 2 → 2; Firefox 1024: 7 → 7,
+  1440: 1 → 1).
+
+**390 and 768 (rail static; rule does not apply):** the same-time before run (`b406c-*`) and after v2 (`a406b-*`) are
+identical route by route and direction by direction in both engines (Chromium 390 and 768: 1 header-covered, 2
+off-screen-centre each; Firefox 390: 1 wholly + 11 partly covered by the public `.tab-bar`, 6 off-screen; Firefox 768: 0
+covered, 5 off-screen, 8 steps on the static rail's "Sign out" clipped by at most 3 px at the viewport bottom). `.admin-nav` computes `max-height: none`,
+`overflow-y: visible` there (`rail` field). (`/admin` and `/admin/audit` grow by one audit row per probe login, so only
+same-time runs are compared row by row.)
+
+**Rail geometry (`/admin`, `rail` field):** before, sticky, 1,127 px tall, not scrollable; after, sticky, `max-height`
+728 px (= 800 - `--header-h` 72), scroll height 1,127; collapsed (one toggle press) 42 px tall in both. At 390 the toggle
+opens the static disclosure (921 px) identically before and after.
+
+**Public pages:** `/players` signed out at 390, 768, 1024, 1440 in both engines: full-page screenshots byte-identical
+before and after (sha256 in `results/b406-public-*`, `results/a406-public-*`, `results/a406b-public-*`; the after copies
+were dropped from `shots/` as identical); `.admin-nav` absent from the DOM; the only stylesheet rule giving `.admin-nav` a
+`max-height` is the bounded rule, as the contract test asserts.
+
+**Screenshots, viewed (`sheets/`):** `after-v2/rail-{chromium,firefox}-{1024,1440}.png` (`/admin/settings`, focused
+Database health and Sign out on Tab, Dashboard and Operations centre on Shift+Tab; before: Database health below the fold
+with no visible focus, Firefox Shift+Tab links under the header; after: the rail scrolls itself and each focused link
+shows with its focus ring, except the 5 px Sign out clip in Firefox 1440 described above), `after-v2/rail-*-390-768.png`
+(768 identical; at 390 the rail starts collapsed, so no rail-link captures), `after-v2/toggle-*.png` (collapsed/opened rail
+identical), `after-v1/` the same for v1; `shots/a406-admin-firefox-_admin_settings-1440-fwd-Sign_out.png` shows the v1
+Firefox clip that led to the Amendment.
+
+**Tests and gates (`logs/`; workspace = `git archive` of the branch head, file hashes checked):**
+
+| Run | Revision | Passed | Failed | Skipped | Exit |
+|---|---|---|---|---|---|
+| `vitest run tests/site-design.test.ts` with the new bounded-rail test, CSS of `84662707` | `f608128c` test | 489 | 1 | 0 | 1 (`unit-406-before.txt`) |
+| same, with the fix | `7bb2f713` | 490 | 0 | 0 | 0 (`unit-406-after.txt`) |
+| same, the amended bounded-rule test on the `7bb2f713` CSS | `6a36a3f8` test | 489 | 1 | 0 | 1 (`unit-406b-before.txt`) |
+| site-design, site-design-parity, site-settings at `6a36a3f8` (before the guard edit) | `6a36a3f8` | 1,879 | 1 (the existing ISSUE-406 container guard) | 0 | 1 (`unit-406b-after-guard-fail.txt`) |
+| same three files | `9f06194b` | 1,880 | 0 | 0 | 0 (`unit-406b-after.txt`) |
+| `npm run typecheck` (heavy.sh) | `7bb2f713` | - | - | - | 0 (`typecheck-w406.txt`) |
+| `npm run lint:gate` (heavy.sh; ratchet 338 in 43, at baseline) | `7bb2f713` | - | - | - | 0 (`lintgate-w406.txt`) |
+| `npm run typecheck` (heavy.sh) while my `next build` ran in the same workspace | `6a36a3f8` | - | - | - | **2, invalid** (TS6053: `.next/types` rewritten by the build; `typecheck-w406b.txt`) |
+| `npm run typecheck` (heavy.sh), test file at `9f06194b` | `9f06194b` | - | - | - | 0 (`typecheck-w406c.txt`, overlapped the build's last minutes) |
+| `npm run typecheck` (heavy.sh), no build running | `9f06194b` | - | - | - | 0 (`typecheck-w406d.txt`) |
+| `npm run lint:gate` (heavy.sh; 338 in 43, baseline) | `9f06194b` | - | - | - | 0 (`lintgate-w406c.txt`) |
+
+**Pass/fail against section 1:** off-screen rail focus 0 and header-covered 0 at 1024 and 1440 in both engines: **PASS
+for after v2** (after v1 failed Firefox 1024 by one header-covered step); 390 and 768 unchanged: **PASS**; public
+captures identical: **PASS**; focused rail link with its full focus ring in the bottom-of-rail captures: **PASS in
+Chromium; Firefox 1440 "Sign out" at page scroll 0 is clipped 5 px at the viewport bottom (ring bottom edge), recorded,
+not passed**; collapsed rail unchanged: **PASS**.
+
+## 4. Files
+
+`results/` raw probe JSON (`b406-*` before, `a406-*` after v1, `a406b-*` after v2, `b406c-*` same-time before at 390/768,
+`clip406-*` partial-clip re-runs, `rr406-*` and `gb406-*` the `/admin/fixtures` repeats, `refine406-*` the scroll-padding
+injection), `shots/`, `sheets/`, `logs/`, `tools/` (probe, drivers, summarisers, the injected candidate CSS, as run).

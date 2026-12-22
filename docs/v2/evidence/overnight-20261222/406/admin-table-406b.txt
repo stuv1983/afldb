@@ -1,0 +1,14 @@
+a406b-admin-chromium 390: walks 16 steps 926 full 1 partial 0 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1}
+a406b-admin-chromium 768: walks 16 steps 1156 full 1 partial 0 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1}
+a406b-admin-chromium 1024: walks 16 steps 1156 full 1 partial 1 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1,"nothing":1}
+a406b-admin-chromium 1440: walks 16 steps 1154 full 0 partial 0 centre-covered 0 offscreen-centre 0 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {}
+b406c-admin-chromium 390: walks 16 steps 926 full 1 partial 0 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1}
+b406c-admin-chromium 768: walks 16 steps 1156 full 1 partial 0 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1}
+a406b-admin-firefox 390: walks 16 steps 1440 full 1 partial 11 centre-covered 0 offscreen-centre 6 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"nav.tab-bar(fixed)":12}
+a406b-admin-firefox 768: walks 16 steps 1440 full 0 partial 0 centre-covered 0 offscreen-centre 5 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 8 (max 3px) | covered-by {}
+a406b-admin-firefox 1024: walks 16 steps 1440 full 0 partial 0 centre-covered 0 offscreen-centre 7 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 12 (max 18px) | covered-by {}
+a406b-admin-firefox 1440: walks 16 steps 1440 full 0 partial 0 centre-covered 0 offscreen-centre 1 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 22 (max 23px) | covered-by {}
+b406c-admin-firefox 390: walks 16 steps 1440 full 1 partial 11 centre-covered 0 offscreen-centre 6 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"nav.tab-bar(fixed)":12}
+b406c-admin-firefox 768: walks 16 steps 1440 full 0 partial 0 centre-covered 0 offscreen-centre 5 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 8 (max 3px) | covered-by {}
+refine406-firefox 1024: walks 16 steps 1440 full 0 partial 0 centre-covered 0 offscreen-centre 7 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 12 (max 18px) | covered-by {}
+refine406-firefox 1440: walks 16 steps 1440 full 0 partial 0 centre-covered 0 offscreen-centre 1 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 22 (max 23px) | covered-by {}
