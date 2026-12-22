@@ -1,0 +1,55 @@
+# blob at main 8aaf8be0 vs CAND-M 3439bb3f for every resolved reference (SAME / DIFFERS / ABSENT-AT-CANDM); generated 23 Dec 2026 by Stream R
+SAME 81b05c09e15b 81b05c09e15b deploy/afldb-settle-afl-api.service
+SAME 94e8664a5886 94e8664a5886 deploy/afldb-settle-afltables.service
+SAME 0e8c10b17181 0e8c10b17181 deploy/afldb-settle-afltables.sh
+SAME f5518391a825 f5518391a825 deploy/release.mjs
+SAME 9f89d84c124e 9f89d84c124e docs/v2/evidence/backlog-20261121/kits/afldb-offhost-pull-daily.sh
+SAME 8a31991083f9 8a31991083f9 docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/DESIGN.md
+SAME c67f211572b0 c67f211572b0 docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/backup/README.md
+SAME 3ed50a2e147f 3ed50a2e147f docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/afldb-verify-call.sh
+SAME 4176a9cd3dc4 4176a9cd3dc4 docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/build-sums.sh
+SAME 3b0a180086ac 3b0a180086ac docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/g0-core.sh
+SAME f8f33042509f f8f33042509f docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/install-verify.sh
+SAME b93f1491b409 b93f1491b409 docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/OWNER-PROCEDURE.md
+SAME 44394298ab65 44394298ab65 docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/accept/afldb-gate-accept.sh
+SAME 0f1be568cfc2 0f1be568cfc2 docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128/offhost/QUALIFY-OFFHOST.md
+SAME 22187ae7ec84 22187ae7ec84 docs/v2/evidence/closeout-20261208/RELEASE-DATA-STEPS-383-384.md
+SAME 66159ef6b062 66159ef6b062 docs/v2/evidence/d31612-release-execution-20261103/d2-20261103.log
+SAME 73aa8dc8d3bf 73aa8dc8d3bf docs/v2/evidence/gap006-live-acceptance-20261101/d2-build.prod.log
+SAME 7df6c57bc7b3 7df6c57bc7b3 docs/v2/evidence/issue334-335-release-execution-20261105/d2-v-20261105.log
+SAME ad7941960612 ad7941960612 docs/v2/evidence/issue336-337-340-345-release-execution-20261111/output/d2-and-gate-probe-20261111.txt
+ABSENT-AT-CANDM 825e7eb1c005  docs/v2/evidence/issue351-candm-repin-20261222/README.md
+ABSENT-AT-CANDM 86215796292e  docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/build-n.log
+SAME b83e1ad1861b b83e1ad1861b docs/v2/evidence/issue410-career-rollover-20261222/README.md
+SAME 8e7b6a732eee 8e7b6a732eee docs/v2/evidence/open-issues-pass-20261205/README.md
+ABSENT-AT-CANDM 6e2b14a54a99  docs/v2/evidence/overnight-20261222/351/CHECKLIST.md
+ABSENT-AT-CANDM e36b0d590d25  docs/v2/evidence/overnight-20261222/351/D-R2-OPTIONS.md
+ABSENT-AT-CANDM 3a06a65e1a86  docs/v2/evidence/overnight-20261222/351/OWNER-DECISIONS.md
+ABSENT-AT-CANDM 1de4317538a2  docs/v2/evidence/overnight-20261222/351/RELEASE-PACK.md
+ABSENT-AT-CANDM c53f4b314672  docs/v2/evidence/overnight-20261222/351/SCHEDULE.md
+ABSENT-AT-CANDM 70e758d9c22d  docs/v2/evidence/overnight-20261222/351/STREAMANATOR-INSPECT-20261222.txt
+ABSENT-AT-CANDM 9d68d1811eb7  docs/v2/evidence/overnight-20261222/coord/CANDM-REVIEW-CONSOLIDATED.md
+ABSENT-AT-CANDM ff521c236dd1  docs/v2/evidence/overnight-20261222/coord/PROD-LEDGER.md
+SAME b58b4e54b802 b58b4e54b802 docs/v2/evidence/owner-packet-20261208/README.md
+DIFFERS 0a5c2ba23cdf c8ed7dd1e93b docs/v2/evidence/release-18a018d6-successor-20261201/PINS.md
+DIFFERS 2e7d699f0e7a 607397cd4512 docs/v2/evidence/release-18a018d6-successor-20261201/RUNBOOK.md
+DIFFERS c2419984e4f6 f414f21d0c4e docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-m119-migrate.sh
+DIFFERS 987edbc05b73 eee20803cef2 docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p1-precheck.sh
+DIFFERS 84956992d4b6 6700732f3b1a docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p2-ff.sh
+DIFFERS 687efa816e08 2ae824245497 docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p3-build.sh
+DIFFERS 4344e5cae0fe 79a6afb48405 docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-p4-gate-promote.sh
+DIFFERS 2b74b95a0394 5212b7537093 docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rawhead.sh
+DIFFERS 4fe417d41db9 0bc4d8de6211 docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-ready.sh
+DIFFERS bfa10dbd2782 071c6a72e44b docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-rollback.sh
+SAME 3ba2112db5d2 3ba2112db5d2 package-lock.json
+SAME 475b170ba413 475b170ba413 package.json
+SAME e334fe8d239f e334fe8d239f src/db/authClient.ts
+SAME 02068b2a3e63 02068b2a3e63 src/db/migrations/118_fixtures_unconfirmed_participants.sql
+SAME ed61e7d8e046 ed61e7d8e046 src/db/migrations/119_draftguru_gate_app_read.sql
+SAME 063d89ad47d6 063d89ad47d6 src/lib/player-career-status.ts
+SAME 94e2ae394b59 94e2ae394b59 tools/build/resolve-site-design.ts
+SAME 2e89dc1f7546 2e89dc1f7546 tools/db/privileges.ts
+SAME 64294960fa23 64294960fa23 tools/maintenance/offhost-pull.sh
+SAME 72d80f4adae5 72d80f4adae5 tools/maintenance/scheduled-backup.sh
+SAME 3990c337899b 3990c337899b tools/records/import-first-kick-goal.ts
+SAME 2dda2dc86df7 2dda2dc86df7 tools/v2/gap029-ops/profile.production.env
