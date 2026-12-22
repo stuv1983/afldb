@@ -1,0 +1,10 @@
+// Stream F: contact sheet of screenshots (rows x 2 columns, labelled) rendered by the workspace's Playwright.
+// usage: node sheet.cjs <workspace-src> <out.png> <title> <colA-label> <colB-label> <rowLabel|fileA|fileB> ...
+const path = require('path'); const fs = require('fs');
+const [, , ws, out, title, la, lb, ...rows] = process.argv;
+const { chromium } = require(require.resolve('playwright', { paths: [ws] }));
+const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const cell = (f) => (fs.existsSync(f) ? `<img src="data:image/png;base64,${fs.readFileSync(f).toString('base64')}">` : `<div class="miss">missing: ${esc(path.basename(f))}</div>`);
+const html = `<!doctype html><meta charset="utf-8"><style>body{font:14px sans-serif;margin:10px;background:#fff}h1{font-size:16px}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px;vertical-align:top}img{width:640px;display:block}.miss{width:640px;color:#b00}</style>
+<h1>${esc(title)}</h1><table><tr><th></th><th>${esc(la)}</th><th>${esc(lb)}</th></tr>${rows.map((r) => { const [l, a, b] = r.split('|'); return `<tr><th>${esc(l)}</th><td>${cell(a)}</td><td>${cell(b)}</td></tr>`; }).join('')}</table>`;
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1500, height: 800 } }); await p.setContent(html, { waitUntil: 'load' }); await p.screenshot({ path: out, fullPage: true }); await b.close(); console.log('sheet', out); })();

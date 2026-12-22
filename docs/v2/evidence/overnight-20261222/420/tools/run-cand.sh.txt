@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Stream F: after-fix measurements on the candidate build (407 + 420 patches over 4c39faa9).
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F
+$F/measure.sh cand-classic 3631 search chromium,firefox
+$F/run-previews.sh cand-classic cand 3631
+echo CAND-DONE

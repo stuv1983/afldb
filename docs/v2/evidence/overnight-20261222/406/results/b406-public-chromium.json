@@ -1,0 +1,47 @@
+{
+ "label": "b406-public-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3630",
+ "mode": "public",
+ "at": "2026-12-22T14:36:53.416Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/players",
+   "status": 200,
+   "sha256": "3f6b3209f75b36135b1d844d871a1640fbcf1b11adb5bf8f966e9b6108769e86",
+   "bytes": 219557,
+   "adminNavRules": [],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 768,
+   "route": "/players",
+   "status": 200,
+   "sha256": "9c6bf7465b5bac22fe4652637c7ecf9639baad098079759a29fea9c058133738",
+   "bytes": 326441,
+   "adminNavRules": [],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1024,
+   "route": "/players",
+   "status": 200,
+   "sha256": "49defbc24ca1395d10c6a329fcf3a713d0dca7deebb3b1feffc3fbe836b76e16",
+   "bytes": 304346,
+   "adminNavRules": [],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1440,
+   "route": "/players",
+   "status": 200,
+   "sha256": "620927bb7f6b5dc5af40b0f1a84598d8708b581f27d4344fcd641568a67478ad",
+   "bytes": 315358,
+   "adminNavRules": [],
+   "adminNavInDom": 0
+  }
+ ],
+ "errors": []
+}

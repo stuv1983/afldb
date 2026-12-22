@@ -1,0 +1,67 @@
+{
+ "label": "sbafter-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3634",
+ "mode": "scrollbar",
+ "at": "2026-12-22T15:22:12.948Z",
+ "rows": [
+  {
+   "w": 1440,
+   "geo": {
+    "options": 8,
+    "scrollH": 357,
+    "clientH": 318,
+    "scrollbarW": 0,
+    "right": 802,
+    "top": 209,
+    "bottom": 529
+   },
+   "noScrollbar": "overlay scrollbar of 0px: no scrollbar to press in this engine",
+   "edge": {
+    "target": "ul[role=listbox]",
+    "borderLeft": "1px",
+    "at": [
+     162,
+     239
+    ],
+    "after": {
+     "open": true,
+     "focusInField": true,
+     "expanded": "true"
+    }
+   },
+   "option": "Rohan SmithFootscray, Western Bulldogs · 1992–2006",
+   "clickTo": "/players/rohan-smith-11297"
+  },
+  {
+   "w": 390,
+   "geo": {
+    "options": 8,
+    "scrollH": 501,
+    "clientH": 318,
+    "scrollbarW": 0,
+    "right": 374,
+    "top": 223,
+    "bottom": 543
+   },
+   "noScrollbar": "overlay scrollbar of 0px: no scrollbar to press in this engine",
+   "edge": {
+    "target": "ul[role=listbox]",
+    "borderLeft": "1px",
+    "at": [
+     16,
+     253
+    ],
+    "after": {
+     "open": true,
+     "focusInField": true,
+     "expanded": "true"
+    }
+   },
+   "option": "Rohan SmithFootscray, Western Bulldogs · 1992–2006",
+   "clickTo": "/players/rohan-smith-11297"
+  }
+ ],
+ "errors": []
+}

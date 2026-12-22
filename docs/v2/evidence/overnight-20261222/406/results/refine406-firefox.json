@@ -1,0 +1,1102 @@
+{
+ "label": "refine406-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3632",
+ "mode": "admin",
+ "at": "2026-12-22T15:45:08.250Z",
+ "rows": [
+  {
+   "w": 1024,
+   "route": "/admin",
+   "status": 200,
+   "at": "/admin",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/settings",
+   "status": 200,
+   "at": "/admin/settings",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 76,
+      "tag": "button",
+      "text": "Save settings",
+      "top": 780.7,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ],
+    "offCentre": 1,
+    "offTexts": [
+     "Save settings@302.7,780.7"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/player-links",
+   "status": 200,
+   "at": "/admin/player-links",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 59,
+      "tag": "div",
+      "text": "SOURCE RECORD\tSUGGESTED AFLDB ",
+      "top": 734.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ],
+    "offCentre": 1,
+    "offTexts": [
+     "SOURCE RECORD\tSUGGESTED AFLDB @302.7,734.8"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/audit",
+   "status": 200,
+   "at": "/admin/audit",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 42,
+      "tag": "div",
+      "text": "WHEN (UTC)\tACTION\tACTOR\tDETAIL",
+      "top": 434.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ],
+    "offCentre": 1,
+    "offTexts": [
+     "WHEN (UTC)\tACTION\tACTOR\tDETAIL@302.7,434.5"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 3,
+      "tag": "div",
+      "text": "WHEN (UTC)\tACTION\tACTOR\tDETAIL",
+      "top": -5762.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "offCentre": 1,
+    "offTexts": [
+     "WHEN (UTC)\tACTION\tACTOR\tDETAIL@302.7,-5762.5"
+    ],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/data-editor",
+   "status": 200,
+   "at": "/admin/data-editor",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 57,
+      "tag": "div",
+      "text": "ROUND\tDATE\tMATCH & SCORES\tVENU",
+      "top": 644.1,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ],
+    "offCentre": 1,
+    "offTexts": [
+     "ROUND\tDATE\tMATCH & SCORES\tVENU@302.7,644.1"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/fixtures",
+   "status": 200,
+   "at": "/admin/fixtures",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/nl-search",
+   "status": 200,
+   "at": "/admin/nl-search",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/admins",
+   "status": 200,
+   "at": "/admin/admins",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 40,
+      "tag": "div",
+      "text": "SIGNED IN\tEXPIRES\tIP\tDEVICE\t\n2",
+      "top": 316.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 73,
+      "tag": "button",
+      "text": "Sign out",
+      "top": 779.1,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ],
+    "offCentre": 2,
+    "offTexts": [
+     "SIGNED IN\tEXPIRES\tIP\tDEVICE\t\n2@302.7,316.5",
+     "Sign out@912.1,779.1"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin",
+   "status": 200,
+   "at": "/admin",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400",
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 95,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/settings",
+   "status": 200,
+   "at": "/admin/settings",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400",
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400",
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 95,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/player-links",
+   "status": 200,
+   "at": "/admin/player-links",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400",
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 95,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/audit",
+   "status": 200,
+   "at": "/admin/audit",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400",
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400",
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 95,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/data-editor",
+   "status": 200,
+   "at": "/admin/data-editor",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400",
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 95,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/fixtures",
+   "status": 200,
+   "at": "/admin/fixtures",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400",
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400",
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 95,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/nl-search",
+   "status": 200,
+   "at": "/admin/nl-search",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400",
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 95,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/admins",
+   "status": 200,
+   "at": "/admin/admins",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 47,
+      "tag": "button",
+      "text": "Sign out",
+      "top": 780.2,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400",
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400"
+    ],
+    "offCentre": 1,
+    "offTexts": [
+     "Sign out@1306.3,780.2"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 95,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  }
+ ],
+ "errors": [],
+ "login": "/admin"
+}

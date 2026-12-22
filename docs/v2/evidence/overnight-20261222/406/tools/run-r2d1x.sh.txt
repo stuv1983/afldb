@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Stream F: review R2-D1 experiment, focus-ring sides and accent bar on /admin and /admin/settings, 1024/1440, both engines.
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F; export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+$F/build-serve.sh start base-classic 3630 >/dev/null; $F/build-serve.sh start w406-classic 3632 >/dev/null
+for e in chromium firefox; do pw=""; [ "$e" = firefox ] && pw="PLAYWRIGHT_BROWSERS_PATH=$F/pw-browsers"
+  for v in b:3630: a2:3632: x:3632:--inject-css=$F/admin-nav-r2d1.css; do t=${v%%:*}; rest=${v#*:}; port=${rest%%:*}; inj=${rest#*:}; extra=""; [ -n "$inj" ] && extra="--inject-css ${inj#--inject-css=}"
+    env $pw timeout 1200 node $F/f-probe.cjs $F/base/src $port $F/results/r2d1x-$t-$e.json r2d1x-$t-$e --mode admin --engine $e --widths 1024,1440 --routes /admin,/admin/settings --steps 90 --admin-dir $F/admin-cred $extra 2>&1 | tail -1 &
+  done; wait; done
+$F/build-serve.sh stop 3630; $F/build-serve.sh stop 3632; echo R2D1X-DONE

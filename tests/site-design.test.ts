@@ -3572,7 +3572,8 @@ describe('ISSUE-399 retry, focus and beacon contract; ISSUE-401 global-error and
 describe('Club Archive section trail', () => {
   it('files /brownlow under Awards and leaves nav-claimed and unclaimed paths as before', async () => {
     const { sectionTrail } = await import('@/components/site-design/club-archive/nav');
-    const labels = (p: string) => sectionTrail(p).map((t) => `${t.href}${t.current ? '*' : ''}`);
+    const { toolNavFor } = await import('@/lib/site-nav-model');
+    const labels = (p: string) => sectionTrail(p, toolNavFor('public')).map((t) => `${t.href}${t.current ? '*' : ''}`);
     expect(labels('/brownlow')).toEqual(['/', '/awards']);
     expect(labels('/brownlow/2003')).toEqual(['/', '/awards']);
     expect(labels('/awards')).toEqual(['/', '/awards*']);
@@ -3584,7 +3585,8 @@ describe('Club Archive section trail', () => {
 
   it('P5 (F-S4a-02): files /match-search under Search and gives every P5 shell-trail root exactly one section', async () => {
     const { sectionTrail } = await import('@/components/site-design/club-archive/nav');
-    const labels = (p: string) => sectionTrail(p).map((t) => `${t.href}${t.current ? '*' : ''}`);
+    const { toolNavFor } = await import('@/lib/site-nav-model');
+    const labels = (p: string) => sectionTrail(p, toolNavFor('public')).map((t) => `${t.href}${t.current ? '*' : ''}`);
     expect(labels('/match-search')).toEqual(['/', '/search']);
     expect(labels('/match-searchx')).toEqual([]);
     expect(labels('/search')).toEqual(['/', '/search*']);
@@ -3592,6 +3594,93 @@ describe('Club Archive section trail', () => {
     expect(labels('/players')).toEqual(['/', '/players*']);
     expect(labels('/players/compare')).toEqual(['/', '/players/compare*']);
     expect(labels('/grid-solver')).toEqual(['/', '/grid-solver*']);
+  });
+
+  it('AFLDB-ISSUE-420 (B3-001): never names the Grid Solver when its audience is not public', async () => {
+    const { sectionTrail } = await import('@/components/site-design/club-archive/nav');
+    const { toolNavFor } = await import('@/lib/site-nav-model');
+    const omit = (p: string) => sectionTrail(p, toolNavFor('omit'));
+    // A not-found page under /grid-solver/ (or a staff user below the role, which calls notFound()).
+    expect(omit('/grid-solver')).toEqual([]);
+    expect(omit('/grid-solver/no-such-page')).toEqual([]);
+    expect(JSON.stringify(omit('/grid-solver/x'))).not.toMatch(/grid/i);
+    // The other tools and the primary sections are unchanged under 'omit'.
+    expect(omit('/search').map((t) => t.href)).toEqual(['/', '/search']);
+    expect(omit('/players/compare').map((t) => t.href)).toEqual(['/', '/players/compare']);
+    expect(omit('/players').map((t) => t.href)).toEqual(['/', '/players']);
+    // The shell gives the header and the trail the same filtered list, and the trail no longer reads TOOL_NAV.
+    const shell = cfs.readFileSync('src/components/site-design/club-archive/Shell.tsx', 'utf8');
+    expect(shell).toContain('const tools = toolNavFor(input.gridAudience);');
+    expect(shell).toContain('<ClubArchiveTrail tools={tools} />');
+    expect(cfs.readFileSync('src/components/site-design/club-archive/nav.ts', 'utf8')).not.toMatch(/import \{[^}]*\bTOOL_NAV\b[^}]*\}/);
+  });
+});
+
+// ---- Design menus close when keyboard focus leaves them (AFLDB-ISSUE-420, B3-002) ----
+describe('design menus: focus-away and outside-press dismissal (AFLDB-ISSUE-420, B3-002)', () => {
+  it('focusMovedAway: away only when a real target lies outside the toggle and the panel', async () => {
+    const { focusMovedAway } = await import('@/components/site-design/menu-dismiss');
+    const toggle = { id: 'toggle' } as unknown as Node;
+    const link = { id: 'panel-link' } as unknown as Node;
+    const behind = { id: 'page-link-behind-the-panel' } as unknown as Node;
+    const box = (...members: Node[]) => ({ contains: (node: Node | null) => members.includes(node as Node) });
+    const inside = [box(toggle), box(link)];
+    expect(focusMovedAway(inside, behind)).toBe(true); // Tab past the panel's last link: the B3-002 step
+    expect(focusMovedAway(inside, link)).toBe(false);
+    expect(focusMovedAway(inside, toggle)).toBe(false); // Shift+Tab from the first link back to the toggle
+    expect(focusMovedAway(inside, null)).toBe(false); // focus left the window: the menu stays as it was
+    expect(focusMovedAway([null, undefined], behind)).toBe(true); // nothing mounted claims it
+  });
+
+  it('wires the close into all three menus with the toggle and the panel as the inside set', () => {
+    const read = (p: string) => cfs.readFileSync(p, 'utf8');
+    const sd = read('src/components/site-design/stats-desk/BottomChrome.tsx');
+    expect(sd).toContain('useCloseOnFocusAway(open, inside, closeOnFocusAway);');
+    expect(sd).toMatch(/const inside = useMemo\(\(\) => \[panelRef, toggleRef\], \[\]\);/);
+    expect(sd).toContain('useOutsideToClose(open, inside, close);'); // unchanged
+    const ca = read('src/components/site-design/club-archive/Header.tsx');
+    expect(ca).toContain('const inside = useMemo(() => [toggleRef, panelRef], []);');
+    expect(ca).toContain('useCloseOnFocusAway(open, inside, closeDrawer);');
+    expect(ca).toContain('useCloseOnOutsidePress(open, inside, closeDrawer);');
+    expect(ca).toMatch(/<div ref=\{panelRef\} id=\{PANEL_ID\}[^>]*data-ds-panel="tools"/);
+    const fr = read('src/components/site-design/footy-record/FootyRecordHeader.tsx');
+    expect(fr).toContain('const menuInside = useMemo(() => [menuButtonRef, menuPanelRef], []);');
+    expect(fr).toContain('useCloseOnFocusAway(menuOpen, menuInside, closeMenu);');
+    expect(fr).toContain('useCloseOnOutsidePress(menuOpen, menuInside, closeMenu);');
+    expect(fr).toMatch(/ref=\{menuPanelRef\}\s+id=\{menuId\}\s+className="ds-fr-menu"/);
+    // Escape still closes each one and returns focus to its toggle (unchanged).
+    expect(sd).toContain('useEscapeToClose(open, close);');
+    expect(ca).toMatch(/event\.key !== 'Escape'\) return;\s*setOpenAt\(null\);\s*toggleRef\.current\?\.focus\(\);/);
+    expect(fr).toMatch(/setMenuOpen\(false\);\s*menuButtonRef\.current\?\.focus\(\);/);
+  });
+
+  // CAND-M review RF C-1: the outside close listens on `click`, not `pointerdown`, so a press on a link below an open
+  // in-flow menu (Club Archive drawer, Footy Record phone menu) is not lost to the collapse moving the page mid-click.
+  it('the hooks listen on focusin and click (never pointerdown) only while open, and remove the listener', () => {
+    const src = cfs.readFileSync('src/components/site-design/menu-dismiss.ts', 'utf8');
+    expect(src).toMatch(/if \(!open\) return undefined;[\s\S]*?const onFocusIn[\s\S]*?addEventListener\('focusin', onFocusIn\);\s*return \(\) => \{[\s\S]*?document\.removeEventListener\('focusin', onFocusIn\);\s*\};/);
+    expect(src).toMatch(/if \(!open\) return undefined;\s*const onClick = \(event: MouseEvent\)[\s\S]*?addEventListener\('click', onClick\);\s*return \(\) => document\.removeEventListener\('click', onClick\);/);
+    // No close is ever bound to a press: pointerdown only marks a press in progress (capture), so focus it moves is
+    // left to the click; the press ends at that click, at pointercancel, or at any key press.
+    expect(src).not.toMatch(/addEventListener\('(mousedown|touchstart)'/);
+    expect(src.match(/addEventListener\('pointerdown', ([A-Za-z]+)/g)).toEqual(["addEventListener('pointerdown', onPress"]);
+    expect(src).toMatch(/const onPress = \(\) => \{ pressing = true; \};/);
+    expect(src).toMatch(/if \(pressing \|\| !focusMovedAway\(/);
+    expect(src).toMatch(/const onKey = \(\) => \{ pressing = false; \};/);
+  });
+
+  // Measured on a loopback build (Club Archive, 390px, Chromium): Tab out of the in-flow Tools drawer closed it, and its
+  // collapse lifted the newly focused control 152-200px above the viewport. The close must reveal that control again.
+  it('reveals the element focus moved to once the closed menu is laid out (Club Archive drawer collapse)', async () => {
+    const { shouldRevealAfterClose } = await import('@/components/site-design/menu-dismiss');
+    const target = { isConnected: true };
+    expect(shouldRevealAfterClose(target, target)).toBe(true);
+    expect(shouldRevealAfterClose(target, { isConnected: true })).toBe(false); // focus moved on again: leave it
+    expect(shouldRevealAfterClose({ isConnected: false }, null)).toBe(false); // unmounted (navigation)
+    expect(shouldRevealAfterClose(null, null)).toBe(false);
+    const src = cfs.readFileSync('src/components/site-design/menu-dismiss.ts', 'utf8');
+    expect(src).toMatch(/revealRef\.current = event\.target instanceof HTMLElement \? event\.target : null;\s*close\(\);/);
+    expect(src).toMatch(/useLayoutEffect\(\(\) => \{\s*if \(open\) return;[\s\S]*?shouldRevealAfterClose\(element, document\.activeElement\)[\s\S]*?scrollIntoView\(\{ block: 'nearest', inline: 'nearest' \}\);[\s\S]*?\}, \[open\]\);/);
   });
 });
 
@@ -4320,9 +4409,13 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     ]);
     for (const r of bottom) expect(r.decls['scroll-padding-bottom']).toMatch(/^calc\((3\.3125rem|3\.5rem) \+ env\(safe-area-inset-bottom, 0px\)\)$/);
     // No other scroll-padding anywhere (a container's padding re-scrolls every Tab inside a pinned column, globals.css pinned-table note);
-    // the three designs and the frame carry none, and the block axis is the only one used.
-    expect(padded.every((r) => r.selector.startsWith('html:has('))).toBe(true);
-    expect([...new Set(padded.flatMap((r) => Object.keys(r.decls)).filter((p) => p.startsWith('scroll-padding')))].sort())
+    // the three designs and the frame carry none, and the block axis is the only one used. The one container exception is the
+    // admin rail (ISSUE-406 admin residual, its own test below): a bounded vertical list with no pinned column, padded on the
+    // block axis only, at the sticky widths only.
+    const containers = padded.filter((r) => !r.selector.startsWith('html:has('));
+    expect(containers.map((r) => [r.selector, r.media, Object.keys(r.decls).filter((p) => p.startsWith('scroll-padding'))]))
+      .toEqual([['.admin-nav', '(min-width: 901px)', ['scroll-padding-block']]]);
+    expect([...new Set(padded.filter((r) => r.selector.startsWith('html:has(')).flatMap((r) => Object.keys(r.decls)).filter((p) => p.startsWith('scroll-padding')))].sort())
       .toEqual(['scroll-padding-bottom', 'scroll-padding-top']);
     for (const file of ['frame', 'footy-record', 'stats-desk', 'club-archive']) {
       expect(sdRead(`src/styles/designs/${file}.css`), `${file}.css has no scroll-padding`).not.toMatch(/scroll-padding/);
@@ -4340,5 +4433,72 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     }
     // The pinned column's own convention is untouched (horizontal, per control, no container padding).
     expect(globals.some((r) => r.decls['scroll-margin-inline-start'] === '9.5rem')).toBe(true);
+  });
+
+  // Measured on a loopback build (1440x800, 8 admin routes, Tab and Shift+Tab): the 1,127px sticky rail put focus wholly
+  // below the viewport on 41 steps per engine, and in Firefox under the sticky header on 10. Bounding it removed both.
+  it('ISSUE-406 admin residual: the sticky admin rail is bounded under the header and scrolls itself, admin-scoped, sticky widths only', () => {
+    type Found = { selector: string; decls: Record<string, string>; media: string | null };
+    const rulesOf = (css: string): Found[] => {
+      const found: Found[] = [];
+      parseCss(css).walkRules((rule) => {
+        const decls: Record<string, string> = {};
+        rule.each((child) => { if (child.type === 'decl') decls[child.prop] = child.value; });
+        const parent = rule.parent;
+        const media = parent?.type === 'atrule' && (parent as AtRule).name.toLowerCase() === 'media' ? (parent as AtRule).params.replace(/\s+/g, ' ') : null;
+        for (const selector of rule.selectors.map((s) => s.trim().replace(/\s+/g, ' '))) found.push({ selector, decls, media });
+      });
+      return found;
+    };
+    const globals = rulesOf(sdRead('src/styles/globals.css'));
+    const rail = globals.filter((r) => r.selector === '.admin-nav');
+    // The rail is sticky under the header above 900px; at 900px and narrower it is a static disclosure above the page.
+    expect(rail.filter((r) => r.media === null).map((r) => [r.decls.position, r.decls.top])).toEqual([['sticky', 'var(--header-h)']]);
+    expect(rail.filter((r) => r.media === '(max-width: 900px)').map((r) => r.decls.position)).toEqual(['static']);
+    // The bound: one rule, exactly the complementary (sticky) band, so the static disclosure is never clipped; the space
+    // under the header; scrolling itself; padded so Firefox (which leaves a partly visible focused element where it is)
+    // scrolls a link straddling the rail's edge fully into the rail. A scroll container clips its padding box, so it also
+    // carries room for what its links draw outside themselves (review R2-D1): inline, the links' 0.5rem overhang plus the
+    // 4px focus ring, where the current page's accent bar sits; on the block axis, the ring. The negative margins give that
+    // room back, so the rail's controls stay where they were.
+    const bounded = globals.filter((r) => 'max-height' in r.decls && /admin/.test(r.selector));
+    expect(bounded).toEqual([{
+      selector: '.admin-nav',
+      media: '(min-width: 901px)',
+      decls: {
+        'max-height': 'calc(100vh - var(--header-h))',
+        'overflow-y': 'auto',
+        'overscroll-behavior': 'contain',
+        'scroll-padding-block': '3rem',
+        'padding-left': '0.75rem',
+        'margin-left': '-0.75rem',
+        'padding-block': '0.25rem',
+        'margin-top': '-0.25rem',
+      },
+    }]);
+    // The links' overhang the inline room is sized for: if it changes, the room above has to change with it.
+    expect(globals.filter((r) => r.selector === '.admin-nav-group a').map((r) => [r.decls['margin-left'], r.decls.padding])).toEqual([['-0.5rem', '0.3rem 0.5rem']]);
+    // Admin-scoped: every globals selector naming the rail is an `.admin-*` selector, and no design, theme or layout
+    // stylesheet mentions it, so public pages and the three designs' own chrome are untouched.
+    const naming = globals.filter((r) => /admin-nav/.test(r.selector));
+    expect(naming.length).toBeGreaterThan(0);
+    for (const r of naming) expect(r.selector, r.selector).toMatch(/^\.admin-(nav|shell)\b/);
+    for (const file of ['themes.css', 'layouts.css', 'designs/frame.css', 'designs/footy-record.css', 'designs/stats-desk.css', 'designs/club-archive.css']) {
+      expect(sdRead(`src/styles/${file}`), `${file} does not mention admin-nav`).not.toMatch(/admin-nav/);
+    }
+    // ...and the class is rendered only under src/app/admin/.
+    const renderers: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of bfs.readdirSync(dir, { withFileTypes: true })) {
+        const full = bpath.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(tsx?|jsx?)$/.test(entry.name) && /['"`]admin-nav\b/.test(bfs.readFileSync(full, 'utf8'))) {
+          renderers.push(bpath.relative(SD_ROOT, full).split(bpath.sep).join('/'));
+        }
+      }
+    };
+    walk(bpath.join(SD_ROOT, 'src'));
+    expect(renderers.length).toBeGreaterThan(0);
+    for (const file of renderers) expect(file).toMatch(/^src\/app\/admin\//);
   });
 });

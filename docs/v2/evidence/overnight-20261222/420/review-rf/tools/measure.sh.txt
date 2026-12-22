@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Stream F: serve one build on a loopback port and run the probe modes in Chromium and Firefox.
+# usage: measure.sh <build-name e.g. base-classic> <port 3630-3639> <mode,mode...> [engines]
+set -uo pipefail
+export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+F=/mnt/ssd/afldb-overnight-20261222/F
+b="$1"; port="$2"; modes="$3"; engines="${4:-chromium,firefox}"; preview="${5:-}"; tag="${6:-$b}"
+mkdir -p $F/results $F/shots/$tag
+$F/build-serve.sh start "$b" "$port" || exit 1
+for e in ${engines//,/ }; do
+  for m in ${modes//,/ }; do
+    extra=""; [ "$m" = admin ] && extra="--admin-dir $F/admin-cred"
+    [ -n "$preview" ] && extra="--admin-dir $F/admin-cred --preview $preview"
+    if [ "$e" = firefox ]; then export PLAYWRIGHT_BROWSERS_PATH=$F/pw-browsers; else unset PLAYWRIGHT_BROWSERS_PATH; fi
+    timeout 1500 node $F/f-probe.cjs $F/base/src "$port" $F/results/$tag-$m-$e.json "$tag-$m-$e" --mode "$m" --engine "$e" --shots $F/shots/$tag $extra 2>&1 | tail -2
+  done
+done
+$F/build-serve.sh stop "$port"
+echo "MEASURE-DONE $tag"

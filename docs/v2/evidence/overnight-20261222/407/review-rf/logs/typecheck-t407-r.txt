@@ -1,0 +1,8 @@
+v22.23.2
+
+> afldb@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+EXIT=0

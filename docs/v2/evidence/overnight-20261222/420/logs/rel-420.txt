@@ -1,0 +1,240 @@
+ws=t420 node=v22.23.2 host=streamanator at=2026-12-22T22:47:30+11:00
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/F/t420/src
+
+ ✓ tests/site-design.test.ts (493 tests) 4478ms
+     ✓ P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design's bound query; the box chain at 360 leaves at least 4 px  444ms
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+release: PROMOTED 699bfa508302-6PFQSHEeLhsCYu_t; previous 10cb2848a47c-QNSWezxJel3DBlb4. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+release: then: node deploy/release.mjs status --expect 699bfa508302-6PFQSHEeLhsCYu_t --root /tmp/afldb-329-route-CFPShZ/afldb-releases
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+release: PROMOTED 699bfa508302-6PFQSHEeLhsCYu_t; previous 10cb2848a47c-QNSWezxJel3DBlb4. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT]: the restart is protected work of access hold 0123456789abcdef: afldb-phase4.sh use --hold-id 0123456789abcdef -- systemctl restart afldb (OWNER-PROCEDURE §A adm-use-restart; never a bare restart)
+release: then: node deploy/release.mjs status --expect 699bfa508302-6PFQSHEeLhsCYu_t --root /tmp/afldb-329-route-CFPShZ/afldb-releases
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+
+ ✓ tests/deploy-release.test.ts (84 tests) 35873ms
+     ✓ request tracing logs a route class, never the raw URL: a synthetic path/query sentinel is absent from the trace  334ms
+     ✓ check-node-modules exits 1 on drift, 0 on a matching or unrecorded tree; the settle wrapper only warns  486ms
+     ✓ builds outside the checkout, validates, boots the candidate and promotes it  2954ms
+     ✓ a failing build leaves the serving release, its assets and the links untouched  1329ms
+     ✓ AFLDB-ISSUE-351: a production build of a revision whose profile does not expect its own migrations is refused before any workspace  418ms
+     ✓ a type error fails the build; off-host type-checking needs recorded evidence; nothing changes  1439ms
+     ✓ a build interrupted by SIGTERM is stopped with its whole process group; nothing changes  1337ms
+     ✓ a build interrupted by SIGHUP is stopped with its whole process group; nothing changes  1344ms
+     ✓ a SIGKILLed tool leaves an orphan only in its workspace; the next build reaps it  2712ms
+     ✓ the memory guard kills a build that drives MemAvailable below the floor; nothing changes  2059ms
+     ✓ promotes a second release, then rolls back to the retained one without building, even mid-build  7213ms
+     ✓ ISSUE-351: promote and rollback are attended; the host gate and the ledger check refuse before any link moves  1158ms
+     ✓ ISSUE-351: status --expect fails a restart that coincides with an apt run, and names the owner's way past it  1584ms
+     ✓ review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline  1370ms
+     ✓ verify fails a tampered release and tolerates the server's ISR output  403ms
+     ✓ adopt --from-manifest takes a settled regenerated ISR page live and refuses a changed code file  314ms
+     ✓ ISSUE-388: build records the design and refuses env-unready; a design change needs a witnessed `/` in the smoke and --accept-site-design at promote  5190ms
+     ✓ fails a public asset whose bytes are not the release's, and one that is missing  375ms
+       ✓ forwards --confirm-restart-invocation, before or after the positionals, and says so  579ms
+       ✓ without it, status --expect gets no confirmation (legacy forms, with and without the previous BUILD_ID)  385ms
+ ✓ tests/format.test.ts (163 tests) 804ms
+stderr | tests/site-design-parity.test.ts > Classic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1) > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > Classic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1) > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > Classic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1) > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > P5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > footy-record / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > stats-desk / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1) > club-archive / grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: footy-record > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: stats-desk > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / default-board
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / open-empty-axis
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+stderr | tests/site-design-parity.test.ts > design parity with Classic: club-archive > grid-solver / drill-down-timeout
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+ ✓ tests/site-design-parity.test.ts (1340 tests) 33243ms
+     ✓ player-profile / full  725ms
+     ✓ club-hub / western-bulldogs-current  394ms
+     ✓ grid-solver / default-board  301ms
+     ✓ players: the branch sortHrefs equal Classic's sortHref for each of the seven keys and both directions (S1a F-002)  464ms
+ ✓ tests/site-settings.test.ts (50 tests) 53ms
+
+ Test Files  5 passed (5)
+      Tests  2130 passed (2130)
+   Start at  22:47:30
+   Duration  79.65s (transform 6.63s, setup 403ms, import 3.36s, tests 74.45s, environment 1ms)
+
+EXIT=0

@@ -1,0 +1,416 @@
+v22.23.2
+
+> afldb@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/about/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/[...missing]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/access/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/admins/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/app-health/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/audit/entity/[table]/[rowId]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/audit/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/hall-of-fame/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/hall-of-fame/new/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/hall-of-fame/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/honour-teams/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/honour-teams/new/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/honour-teams/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/revalidate/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/winners/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/winners/new/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/awards/winners/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/brownlow/[season]/[round]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/brownlow/[season]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/brownlow/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/coaches/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/coaches/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/coaches/revalidate/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/content/asset/[...path]/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/content/media/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/content/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/content/preview/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/current-season/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/data-editor/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/db-health/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/draft/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/draft/new/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/draft/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/draft/revalidate/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/fixtures/[season]/[fixtureKey]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/fixtures/[season]/new/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/fixtures/[season]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/fixtures/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/grid-solver/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/invite/[token]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/login/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/nl-search/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/nl-search/export/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/nl-search/feedback/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/nl-search/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/operations/afl-api-refusals/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/operations/awards/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/operations/awards/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/operations/brownlow/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/operations/brownlow/revalidate/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/operations/coleman/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/operations/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/password/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/player-links/afl-api/[providerId]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/player-links/afl-api/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/player-links/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/player-links/revalidate/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/query-builder/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/records/after-the-siren/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/records/after-the-siren/new/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/records/after-the-siren/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/records/first-kick-goal/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/records/first-kick-goal/new/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/records/first-kick-goal/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/records/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/records/revalidate/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/season-lists/[season]/[club]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/season-lists/[season]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/season-lists/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/season-lists/revalidate/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/settings/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/submissions/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/upload/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/admin/upload/stage/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/advanced-search/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/aflw/clubs/[code]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/aflw/clubs/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/aflw/match-search/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/aflw/matches/[key]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/aflw/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/aflw/players/[slug]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/aflw/players/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/aflw/seasons/[key]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/aflw/seasons/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/aflw/venues/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/api/admin/email-intake/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/api/coaches/[id]/opponent-record/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/api/early-access/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/api/health-event/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/api/health/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/api/internal/revalidate-season/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/api/search/autocomplete/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/awards/[slug]/[season]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/awards/[slug]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/awards/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/beta/[...missing]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/beta/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/beta/verify/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/brownlow/[year]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/brownlow/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/clubs/[slug]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/clubs/compare/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/clubs/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/coaches/[slug]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/coaches/compare/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/coaches/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/draft/[year]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/draft/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/grid-solver/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/hall-of-fame/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/honour-teams/[slug]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/match-search/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/matches/[id]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/players/[slug]/matches/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/players/[slug]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/players/compare/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/players/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/privacy/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/records/[category]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/records/after-the-siren/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/records/coaches/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/records/family/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/records/father-son/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/records/first-kick-goal/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/records/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/search/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/search/qualifying-matches/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/seasons/[year]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/seasons/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/sitemap-index.xml/route.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/venues/[slug]/matches/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/venues/[slug]/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+error TS6053: File '/mnt/ssd/afldb-overnight-20261222/F/w406/src/.next/types/app/venues/page.ts' not found.
+  The file is in the program because:
+    Matched by include pattern '.next/types/**/*.ts' in '/mnt/ssd/afldb-overnight-20261222/F/w406/src/tsconfig.json'
+EXIT=2

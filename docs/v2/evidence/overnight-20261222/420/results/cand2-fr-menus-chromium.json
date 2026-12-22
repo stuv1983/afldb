@@ -1,0 +1,316 @@
+{
+ "label": "cand2-fr-menus-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3631",
+ "mode": "menus",
+ "at": "2026-12-22T13:56:19.162Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/",
+   "toggle": "menu",
+   "opened": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "tabOut": {
+    "k": 11,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "input",
+     "role": "",
+     "text": "_R_pdbH2_",
+     "top": 218.5,
+     "bottom": 268.5,
+     "left": 16,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "shiftBack": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "revOut": {
+    "k": 0,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "AFLDB",
+     "top": 115.3,
+     "bottom": 155.3,
+     "left": 16,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "escape": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "outsidePress": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false
+   }
+  },
+  {
+   "w": 390,
+   "route": "/players",
+   "toggle": "menu",
+   "opened": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "tabOut": {
+    "k": 11,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "input",
+     "role": "",
+     "text": "_R_pdbH2_",
+     "top": 218.5,
+     "bottom": 268.5,
+     "left": 16,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "shiftBack": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "revOut": {
+    "k": 0,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "AFLDB",
+     "top": 115.3,
+     "bottom": 155.3,
+     "left": 16,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "escape": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "outsidePress": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/",
+   "toggle": "more",
+   "opened": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "tabOut": {
+    "k": 4,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "input",
+     "role": "",
+     "text": "ds-fr-home-q",
+     "top": 660.6,
+     "bottom": 712.6,
+     "left": 162,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "shiftBack": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "revOut": {
+    "k": 0,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "RECORDS",
+     "top": 259.1,
+     "bottom": 314.1,
+     "left": 529.8,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "escape": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "outsidePress": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/players",
+   "toggle": "more",
+   "opened": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "tabOut": {
+    "k": 4,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "Compare two players →",
+     "top": 499.7,
+     "bottom": 517.7,
+     "left": 790,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "shiftBack": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "revOut": {
+    "k": 0,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "RECORDS",
+     "top": 259.1,
+     "bottom": 314.1,
+     "left": 529.8,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "escape": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "outsidePress": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false
+   }
+  }
+ ],
+ "errors": [],
+ "login": "/admin",
+ "preview": {
+  "banner": true,
+  "root": "footy-record"
+ }
+}

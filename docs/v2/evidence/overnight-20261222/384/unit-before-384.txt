@@ -1,0 +1,346 @@
+ws=b384 node=v22.23.2 host=streamanator at=2026-12-22T22:46:09+11:00
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/F/b384/src
+
+ ❯ tests/player-link-mutations.test.ts (195 tests | 8 failed) 590ms
+     ✓ fails closed when a draft pick has no durable person id 9ms
+     ✓ updates the exact draft person and every pick for that person, never a raw name 7ms
+     ✓ fails the whole link when the required resolution audit cannot be written (AFLDB-ISSUE-027) 2ms
+     ✓ does not insert a player when the locked target has gone stale 1ms
+     ✓ locks the unresolved target before creating and linking on the same transaction 3ms
+     ✓ uses AFLDB_IMPORT_DATABASE_URL and ignores form-supplied previousStatus 2ms
+     ✓ rejects duplicate stale confirmations without inserting anything 1ms
+     ✓ fails closed for a draft identity with contradictory sibling decisions 1ms
+     ✓ server action ignores form-supplied previousStatus and forwards only target details 34ms
+     ✓ surfaces unresolved award winners with searchable award context 3ms
+     ✓ AFLDB-ISSUE-382: every branch carries hiddenByDefault, and the draft rule is computed live from one pinned loosening 5ms
+     ✓ locks and resolves an unmatched 22Under22 award_winners row by numeric id 2ms
+     ✓ derives match_id when it links a first-kick-goal row, Opening Round offset included (AFLDB-ISSUE-384) 2ms
+     ✓ keeps the exact round before 2024, even in a season with a short round 1 (AFLDB-ISSUE-384) 1ms
+     ✓ sets match_id NULL when the linked player has no game in that round 2ms
+     ✓ derives no match while round 2 is partly loaded, instead of the Opening Round game (AFLDB-ISSUE-384 A-01) 1ms
+     ✓ takes round 2 once round 2 outnumbers the Opening Round, even with nothing later loaded (A-01, undeclared season) 1ms
+     ✓ keeps the exact round in a 2024+ season with a full round 1 once a later round is loaded (A-01, undeclared season) 2ms
+     × takes the exact round in 2027 while round 2 is partly loaded: declared with no Opening Round (B2-006) 36ms
+     × takes the exact round in 2027 with only round 1 loaded (B2-006) 3ms
+     × shifts to round 2 in a declared Opening Round season while round 2 is partly loaded (B2-006) 3ms
+     × derives no match when the loaded shape contradicts the declared table (B2-006) 2ms
+     ✓ leaves match_id alone when it links a row of another table 1ms
+     ✓ reads an Opening Round only while round 1 is shorter than round 2 1ms
+     ✓ is undecided while nothing after round 2 is loaded and round 2 does not outnumber round 1 1ms
+     ✓ reads no Opening Round once a later round is loaded and round 1 is not shorter 0ms
+     ✓ refuses counts that are not integers, such as int8 strings from postgres.js 1ms
+     × reads each declared season from data/reference/source-families.json 1ms
+     × is null for a season with no declared table (the resolver tests rely on 2099 being undeclared) 1ms
+     × is null for a declared table of neither shape 1ms
+     × lets the declaration decide, the loaded shape only confirm, and a contradiction derive nothing 1ms
+     ✓ refuses draft fields at the server-action boundary instead of dropping them 1ms
+     ✓ refuses every draft field, not only the year 2ms
+     ✓ mints a durable identity and record, and inserts no draft row 4ms
+     ✓ derives search_name, slug and sort_name in SQL, by the importer expressions 2ms
+     ✓ omits an absent optional field from the durable record, and keeps an explicit null 1ms
+     ✓ refuses to create a player it cannot attribute the durable record to 2ms
+     ✓ AFLDB-ISSUE-291: createPlayer refuses height below range before any INSERT 1ms
+     ✓ AFLDB-ISSUE-291: createPlayer refuses height above range before any INSERT 1ms
+     ✓ AFLDB-ISSUE-291: createPlayer refuses weight below range before any INSERT 1ms
+     ✓ AFLDB-ISSUE-291: createPlayer refuses weight above range before any INSERT 1ms
+     ✓ AFLDB-ISSUE-291: createPlayer refuses an unknown dob confidence before any INSERT 1ms
+     ✓ AFLDB-ISSUE-291: createPlayer refuses an impossible date before any INSERT 1ms
+     ✓ AFLDB-ISSUE-291: createPlayer refuses a malformed date before any INSERT 1ms
+     ✓ AFLDB-ISSUE-291: accepts facts on the range boundaries and blank optional facts 1ms
+     ✓ AFLDB-ISSUE-291: the Data Editor action returns the refusal as a typed error and audits nothing 1ms
+     ✓ AFLDB-ISSUE-291: create-and-link returns the refusal and writes no player or link 2ms
+     ✓ does not fall back to the read-only application connection 1ms
+     ✓ records the score the SERVER computed, not one supplied by a caller 2ms
+     ✓ rescores inside the transaction that holds the lock 4ms
+     ✓ refuses when the fresh score names a different player 1ms
+     ✓ refuses a contradicted candidate 1ms
+     ✓ refuses a bulk approval that is no longer bulk-eligible 1ms
+     ✓ refuses a row that stopped being unresolved while the page was open 1ms
+     ✓ refuses to run without the import role 0ms
+       ✓ approves a v1-cached row on the fresh v2 result and reports the staleness 1ms
+       ✓ says nothing when the cache and the running matcher agree 1ms
+       ✓ refuses a stale row whose fresh best is a different player 1ms
+       ✓ refuses a stale bulk row that is no longer bulk-eligible 1ms
+       ✓ takes the displayed version from the database, not from the form 2ms
+       ✓ flags a committed single approval for public revalidation without calling revalidatePath 1ms
+       ✓ does not flag a refused single approval 1ms
+       ✓ flags a bulk approval that committed a row, and not one that committed none 2ms
+       ✓ reports stale rows per row in the bulk summary 2ms
+       ✓ a later refusal does not abandon the batch: it revalidates and reports partial success 2ms
+       ✓ an earlier refusal does not stop the later target being linked 1ms
+       ✓ when every target is refused it returns the single-target error and revalidates nothing 1ms
+       ✓ an unmixed success keeps its original wording and has no warning 1ms
+       ✓ continues past a refused target, revalidates and reports partial success 1ms
+       ✓ when every target is refused it returns the single-target error and revalidates nothing 1ms
+       ✓ a rejected activity audit is reported as a warning after the commit, and the loop continues 2ms
+       ✓ a refusal after the player was created leaves the other targets linked and reports it 2ms
+       ✓ a refusal of the first target creates no player, so the action stops with its error 1ms
+       ✓ a rejected activity audit after the status change is a warning, not a thrown error 1ms
+       ✓ a successful audit leaves no warning 0ms
+       ✓ link: a rejected activity audit returns the committed success with the warning 14ms
+       ✓ revoke: a rejected activity audit returns the committed success with the warning 4ms
+       ✓ a successful audit leaves no warning, and a refused mutation writes no audit 3ms
+       ✓ no multi-target loop returns an error from inside the loop 1ms
+       ✓ every audit() after a committed mutation is guarded, in all four mutating actions and both AFL API actions 2ms
+       ✓ the components that render these actions show the warning 1ms
+     ✓ never reads a score, band or eligibility flag from the request 1ms
+     ✓ routes suggested and bulk approvals through the rescoring path 0ms
+     ✓ keeps revalidatePath out of the new actions 0ms
+     ✓ revalidates the public pages for an approval through a gated follow-up route (AFLDB-ISSUE-308) 2ms
+     ✓ the revalidate route revalidates the fixed public set after the capability check (AFLDB-ISSUE-308) 92ms
+     ✓ reports every skipped row instead of abandoning the batch 1ms
+     ✓ reads the displayed algorithm version from the cache, never from the request 0ms
+     ✓ gates every action behind the super-admin-only data.playerLinks capability 1ms
+     ✓ writes evidence through the driver json wrapper, not JSON.stringify 1ms
+     ✓ reads those columns tolerantly, so a stale cache degrades instead of throwing 0ms
+     ✓ lists one row per resolution entity, not per source row 0ms
+     ✓ withholds a disagreeing name group from bulk selection 0ms
+     ✓ reads evidence from the server-scored cache rather than recomputing it 1ms
+     ✓ derives staleness from the server-side cache version and shows it 1ms
+     ✓ warns in the drawer that a stale score is not what approval will use 1ms
+     ✓ explains a capped row rather than leaving the band unexplained 1ms
+     ✓ sends the drawer the criteria for every suggested row, not only bulk ones 1ms
+     ✓ keeps the stale warning alongside the criteria block 1ms
+     ✓ leaves scoring, bands and bulk eligibility to the server 1ms
+     ✓ fetches page-scoped detail set-wise, never per row 0ms
+     ✓ A1 — the fingerprint is deterministic, order-independent, and changes with any field 6ms
+     ✓ A2 — validation rejects a bad provider id, non-integer player id, an out-of-bounds note, and a missing ack 2ms
+     ✓ A3 — state classification covers U0, U1, L-I (every loader method incl. legacy manual), L-H, and X 1ms
+     ✓ A4 — refusal mapping covers T2-T9, T19 and T20 2ms
+     ✓ A9 — extractProviderClassification pulls a hit, a surname disagreement, and competitors from a fabricated engine result 1ms
+     ✓ A11 (R1, R2, R5) — the manifest proof fails closed, on fabricated catalogue/use data 4ms
+     ✓ A11: promotion_candidates.target_id is never read in the ledger checks 1ms
+     ✓ A11b — every REFERENCES players column in src/db/migrations/*.sql is classified, with the classes D10 declares 27ms
+     ✓ I17 live finding — public.player_club_season_stats.player_id is classified NOT_SOURCE_BEARING with no provenance column 2ms
+     ✓ AFL_API_IMPORTER_MATCH_METHODS is the loader's own allowed set (AFLDB-ISSUE-241: the .ts loader) 1ms
+     ✓ importerCaptureStructureProblems — D13 capture structure checks 2ms
+     ✓ planAflApiImporterReplay — every D9 row of the importer replay table 3ms
+     ✓ importerParityProblems — D13 exact parity between a capture and the live projection 2ms
+     ✓ D15 supersede (OD-2) — the ONE new transition in planAflApiAdjudicationReplay 3ms
+     ✓ aflApiAgrees — the six-condition agreement predicate: only all six together hold 1ms
+     ✓ E_rebuild — the shared check for Stage 2 and Stage 18 (D9 rebuild semantics) 1ms
+     ✓ capturedOverlapProviders — Stage 18's independent E_rebuild recheck over the capture file alone (conditions 1-5, no database) 1ms
+     ✓ E_promotion — G2.AGREE, the non-empty exact-set semantics (D9 promotion) 1ms
+     ✓ censusAflApiRows / classifyAflApiCensusRow — every D5 anomaly class 3ms
+     ✓ classifyAflApiG2 — AGREE, DISAGREE, COLLISION, UNSUPPORTED, manual-token FAIL, revoked INFO 2ms
+     ✓ classifyAflApiG3 production — hard loss FAILs for every method, no WARN grade exists 8ms
+     ✓ classifyAflApiG3 DEV — the narrow season-class regeneration exception, everything else as production 1ms
+     ✓ validateAflApiDevRegenerationClassification — a stale or wrong classification entry refuses 1ms
+     ✓ classifyAflApiDevRegenerationCensus — the mandatory post-re-acquisition verification 1ms
+     ✓ classifyAflApiG1 — census anomaly, resolved row, ledger row, unresolved identity, multi-row player, marker present 1ms
+     ✓ AFLDB-ISSUE-237 F-L4-3 — classifyAflApiG1 boundLedger: the reinstated TARGET ledger passes only when it is exactly the bound one 2ms
+     ✓ AFLDB-ISSUE-238 §9.1 — classifyAflApiG1 expectedResolvedExternalIds: default unchanged, resolved set must equal C_promotion exactly 1ms
+     ✓ AFLDB-ISSUE-237 F-L4-2 — classifyAflApiG2 grades an unresolvable/ambiguous ledger identity UNRESOLVED (refusing), never AGREE 1ms
+     ✓ AFLDB-ISSUE-237 F-L4-4 — state digests: stable fields only, order-independent, bigint-as-string safe 4ms
+     ✓ aflApiRebuildIdentityRefusalReason — D7's rebuild-only manual-token refusal 1ms
+       ✓ one path is unchanged; the exact pair resolves to continuing_url in either order 4ms
+       ✓ every non-exact multi-path case stays ambiguous 1ms
+       ✓ the continuing path is chosen by the rule, never by sort order 1ms
+       ✓ manual-admin semantics are unchanged, and an exact pair keeps AFL Tables precedence over a token 1ms
+       ✓ classifyAflApiForwardIdentityRows groups per player and reports a player with no row as no_identity 1ms
+       ✓ the real tracked contract parses, and each of its rules folds to that rule's own continuing_url 2ms
+       ✓ an unreadable, non-JSON or non-object contract fails closed 4ms
+       ✓ duplicate, self-mapping, chained or otherwise invalid rules refuse the WHOLE contract 5ms
+         ✓ (1) the exact pair folded onto one target player resolves, from either path of the rule 2ms
+         ✓ (2) continuing on player A and renumbered on player B is a split — STOP, never A alone 1ms
+         ✓ (3)/(4) a missing continuing or renumbered path — STOP 2ms
+         ✓ (5)/(6) an ambiguous continuing or renumbered path — STOP 1ms
+         ✓ (7) an identity no tracked rule names is unchanged: one -> it, none -> unresolvable, several -> ambiguous 2ms
+         ✓ (8) the exact SOURCE pair still normalises to continuing_url, and that identity round-trips to the folded target player 1ms
+         ✓ aflApiReverseIdentityPaths names exactly the identity plus both paths of each rule naming it 1ms
+         ✓ two rules sharing a continuing path must land on the same single player 1ms
+         ✓ every real tracked rule: folded target resolves, split target refuses 2ms
+         ✓ both replay planners STOP a contradicted identity with the shared wording, and G2 grades it CONTINUITY_CONTRADICTION 1ms
+     ✓ aflApiLedgerStructureProblems — accepts every legal shape; zero-corrected ledgers never trip it 1ms
+     ✓ aflApiLedgerStructureProblems — every malformed shape fails closed, and netLedgerRowsByExternalId throws (case 59) 2ms
+     ✓ D15 — a corrected provider is ALREADY_SATISFIED only when its resolved P′ row is present; everything else STOPs, nothing is ever written (cases 27, 62) 4ms
+     ✓ bijection and combined invariant — net CORRECTED is live human authority, never revoked 2ms
+     ✓ agreement and captured overlap — CORRECTED never agrees; any captured importer row for it is an overlap 1ms
+     ✓ G2 — a corrected entry is routed to CPC (neither AGREE nor revoked INFO): refuses unless CPC classified it 2ms
+     ✓ ledger digest — zero-corrected is byte-identical to the ISSUE-237 digest; corrected binds P and evidence (case 68, R238-S4-04) 3ms
+     ✓ admin revoke decision — T21 refuses a corrected provider after T6 and before T8/T20/T19 (case 32, R238-S4-07) 1ms
+     ✓ admin query source — the revoke reads the net ledger action under its locks and refuses T21 before the non-use proof; history carries the from-identity 2ms
+     ✓ S8 regression — admin-only detail reads use authSql while mutation reads stay on tx 1ms
+     ✓ S8 V3 regression — settled provider evidence uses current spine heads without weakening pending evidence 2ms
+     ✓ A5 — linkAflApiProvider: locks, re-reads, INSERT external_identities (resolved/afl_api_admin_adjudication), then the audit INSERT 1ms
+     ✓ I7 live finding — a link against an L-I/L-H row keeps its T2/T3 code even when the surname disagrees 1ms
+     ✓ A10 — revoke: advisory locks, transaction-local lock_timeout, LOCK TABLE ACCESS EXCLUSIVE, re-reads, then the proof queries; DELETE only after every proof count is 0 1ms
+     ✓ the revoke lock_timeout is set with set_config(…, true), never a parameterised SET 1ms
+     ✓ D8 — link and revoke pass the audit jsonb values as objects through tx.json(), never JSON.stringify text 1ms
+     ✓ 23505 and 55P03 are classified only after begin() has rolled back, never by a catch inside the transaction 2ms
+     ✓ proveNonUse fails closed on every one of R1/R2/R5's rules (source-level: it composes the pure evaluator, never a bespoke pass rule) 1ms
+     ✓ A12 — resolveAflApiPlayer runs on the settle's own write transaction in both consumers 3ms
+     ✓ owns exactly the ISSUE-235 fixture provider ids, never a real CD_I999xxx provider 3ms
+     ✓ matches no provider id in any tracked AFL API reference file 24ms
+     ✓ owns exactly the fixture match records, players and AFL Tables identities 2ms
+     ✓ teardown, the leftover gate and the isolation precondition read the one ownership definition 6ms
+     ✓ I14 stores an FK-valid but WRONG numeric player id with a DIFFERENT stable identity 8ms
+     ✓ I14 owns its actor and its teardown needs nothing from setup (a rebuilt afldb_test has zero auth_users) 5ms
+     ✓ two AFL Tables paths that no tracked continuity rule names are refused as T7, with no write 25ms
+     ✓ three AFL Tables paths and two manual tokens are each refused as T7 5ms
+     ✓ a player with no accepted identity is still T7 2ms
+     ✓ a tracked continuity pair stores the rule's continuing path whichever order the rows arrive in 7ms
+     ✓ a single AFL Tables path wins over a manual token, and one manual token alone is accepted 5ms
+     ✓ the revoke records an identity even when the player has since become ambiguous (player_identity is NOT NULL) 1ms
+     ✓ records a valid tip as one parameterised row, trimmed, and thanks the reader 2ms
+     ✓ stores NULL for an empty note, and caps the name at 120 and the note at 1000 characters 1ms
+     ✓ is anonymous: it reads no admin session and needs no capability 1ms
+     ✓ refuses a empty name before touching the limiter or the database 1ms
+     ✓ refuses a blank name before touching the limiter or the database 1ms
+     ✓ refuses a table outside the allowlist with the "could not be linked" message and writes nothing 1ms
+     ✓ refuses an injection attempt in the table name with the "could not be linked" message and writes nothing 1ms
+     ✓ refuses a missing table with the "could not be linked" message and writes nothing 0ms
+     ✓ refuses a zero id with the "could not be linked" message and writes nothing 1ms
+     ✓ refuses a negative id with the "could not be linked" message and writes nothing 1ms
+     ✓ refuses a fractional id with the "could not be linked" message and writes nothing 1ms
+     ✓ refuses a non-numeric id with the "could not be linked" message and writes nothing 1ms
+     ✓ refuses a missing id with the "could not be linked" message and writes nothing 0ms
+     ✓ still thanks the reader when storage fails, and logs the failure server-side 1ms
+     ✓ rate-limits per caller: tip 13 inside the window is refused and written nowhere; another caller is unaffected 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/player-link-mutations.test.ts > 22Under22 award-winner resolution > takes the exact round in 2027 while round 2 is partly loaded: declared with no Opening Round (B2-006)
+AssertionError: expected [ null, 343 ] to deeply equal [ 900, 343 ]
+
+- Expected
++ Received
+
+  [
+-   900,
++   null,
+    343,
+  ]
+
+ ❯ tests/player-link-mutations.test.ts:697:39
+    695|     await resolveLink({ targetTable: 'player_achievements', targetId: …
+    696|
+    697|     expect(await linkedMatchId(seen)).toEqual([900, 343]);
+       |                                       ^
+    698|   });
+    699|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/player-link-mutations.test.ts > 22Under22 award-winner resolution > takes the exact round in 2027 with only round 1 loaded (B2-006)
+AssertionError: expected [ null, 344 ] to deeply equal [ 900, 344 ]
+
+- Expected
++ Received
+
+  [
+-   900,
++   null,
+    344,
+  ]
+
+ ❯ tests/player-link-mutations.test.ts:706:39
+    704|     await resolveLink({ targetTable: 'player_achievements', targetId: …
+    705|
+    706|     expect(await linkedMatchId(seen)).toEqual([900, 344]);
+       |                                       ^
+    707|   });
+    708|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/player-link-mutations.test.ts > 22Under22 award-winner resolution > shifts to round 2 in a declared Opening Round season while round 2 is partly loaded (B2-006)
+AssertionError: expected [ null, 345 ] to deeply equal [ 901, 345 ]
+
+- Expected
++ Received
+
+  [
+-   901,
++   null,
+    345,
+  ]
+
+ ❯ tests/player-link-mutations.test.ts:717:39
+    715|     await resolveLink({ targetTable: 'player_achievements', targetId: …
+    716|
+    717|     expect(await linkedMatchId(seen)).toEqual([901, 345]);
+       |                                       ^
+    718|   });
+    719|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/player-link-mutations.test.ts > 22Under22 award-winner resolution > derives no match when the loaded shape contradicts the declared table (B2-006)
+AssertionError: expected [ 900, 346 ] to deeply equal [ null, 346 ]
+
+- Expected
++ Received
+
+  [
+-   null,
++   900,
+    346,
+  ]
+
+ ❯ tests/player-link-mutations.test.ts:728:39
+    726|     await resolveLink({ targetTable: 'player_achievements', targetId: …
+    727|
+    728|     expect(await linkedMatchId(seen)).toEqual([null, 346]);
+       |                                       ^
+    729|   });
+    730|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/player-link-mutations.test.ts > declared Opening Round (AFLDB-ISSUE-384 A-01 / B2-006) > reads each declared season from data/reference/source-families.json
+TypeError: declaredOpeningRound is not a function
+ ❯ tests/player-link-mutations.test.ts:774:12
+    772|
+    773|   it('reads each declared season from data/reference/source-families.j…
+    774|     expect(declaredOpeningRound(registry, 2022)).toBe(false);
+       |            ^
+    775|     expect(declaredOpeningRound(registry, 2023)).toBe(false);
+    776|     expect(declaredOpeningRound(registry, 2024)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/player-link-mutations.test.ts > declared Opening Round (AFLDB-ISSUE-384 A-01 / B2-006) > is null for a season with no declared table (the resolver tests rely on 2099 being undeclared)
+TypeError: declaredOpeningRound is not a function
+ ❯ tests/player-link-mutations.test.ts:783:12
+    781|
+    782|   it('is null for a season with no declared table (the resolver tests …
+    783|     expect(declaredOpeningRound(registry, 2099)).toBeNull();
+       |            ^
+    784|     expect(declaredOpeningRound(registry, 1992)).toBeNull();
+    785|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/player-link-mutations.test.ts > declared Opening Round (AFLDB-ISSUE-384 A-01 / B2-006) > is null for a declared table of neither shape
+TypeError: declaredOpeningRound is not a function
+ ❯ tests/player-link-mutations.test.ts:798:12
+    796|       }]]),
+    797|     };
+    798|     expect(declaredOpeningRound(odd, 2030)).toBeNull();
+       |            ^
+    799|   });
+    800|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/player-link-mutations.test.ts > declared Opening Round (AFLDB-ISSUE-384 A-01 / B2-006) > lets the declaration decide, the loaded shape only confirm, and a contradiction derive nothing
+TypeError: seasonOpeningRound is not a function
+ ❯ tests/player-link-mutations.test.ts:802:12
+    800|
+    801|   it('lets the declaration decide, the loaded shape only confirm, and …
+    802|     expect(seasonOpeningRound(null, 'undecided')).toBe('undecided');
+       |            ^
+    803|     expect(seasonOpeningRound(null, 'opening-round')).toBe('opening-ro…
+    804|     expect(seasonOpeningRound(null, 'no-opening-round')).toBe('no-open…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 187 passed (195)
+   Start at  22:46:10
+   Duration  3.71s (transform 2.24s, setup 270ms, import 2.43s, tests 590ms, environment 0ms)
+
+EXIT=1

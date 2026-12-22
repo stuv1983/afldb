@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Stream F: ISSUE-406 partial-clip measurement of focused rail links, before (base-classic) and after (w406-classic), 1024 and 1440.
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F; export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+t="$1"; b="$2"; port="$3"
+$F/build-serve.sh start "$b" "$port" >/dev/null
+for e in chromium firefox; do pw=""; [ "$e" = firefox ] && pw="PLAYWRIGHT_BROWSERS_PATH=$F/pw-browsers"
+  env $pw timeout 3000 node $F/f-probe.cjs $F/base/src $port $F/results/clip406-$t-$e.json clip406-$t-$e --mode admin --engine $e --widths 1024,1440 --steps 90 --admin-dir $F/admin-cred --geo-bad 1 --shots $F/shots/clip406 2>&1 | tail -1
+done
+$F/build-serve.sh stop "$port"; echo CLIP-DONE $t

@@ -1565,6 +1565,23 @@ label {
 /* No animation until the stored preference has been applied, so the first
    paint does not slide a rail nobody asked to move. */
 .admin-nav[data-ready='no'] { transition: none; }
+/* ISSUE-406 (WCAG 2.2 SC 2.4.11), admin residual: the sticky rail is taller than a laptop viewport (1,127px at 1440x800),
+   so its lower links took keyboard focus wholly below the fold -- a sticky box does not scroll into view -- and near the
+   end of a page its upper links rode up under the sticky `.site-header` (Firefox, Shift+Tab). Bounded to the space under
+   the header, the rail scrolls itself and focus scrolling reveals each link inside it. Only where the rail is sticky:
+   at 900px and narrower it is a static disclosure above the page (see that band below), which this must not clip; and
+   nothing outside `src/app/admin/` renders `.admin-nav`. The scroll padding is for Firefox, which does not scroll a
+   focused element that is already partly visible: without it a link straddling the rail's edge kept focus half clipped.
+   A scroll container clips its padding box (and `overflow-y: auto` makes `overflow-x` auto too), so the rail also makes
+   room for what its links draw outside themselves: inline, their 0.5rem overhang (`.admin-nav-group a`) plus the 4px
+   focus ring, which is where the current page's accent bar sits; on the block axis, the ring. The negative margins give
+   that room back, so the controls stay where they were (once stuck, the content sits one 0.25rem lower). */
+@media (min-width: 901px) {
+  .admin-nav {
+    max-height: calc(100vh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 3rem;
+    padding-left: 0.75rem; margin-left: -0.75rem; padding-block: 0.25rem; margin-top: -0.25rem;
+  }
+}
 
 .admin-nav-head {
   display: flex;

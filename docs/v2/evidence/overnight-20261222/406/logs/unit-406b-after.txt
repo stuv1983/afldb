@@ -1,0 +1,155 @@
+v22.23.2
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-overnight-20261222/F/w406/src[39m
+
+ [32m✓[39m tests/site-design.test.ts [2m([22m[2m490 tests[22m[2m)[22m[33m 4704[2mms[22m[39m
+     [33m[2m✓[22m[39m P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design's bound query; the box chain at 360 leaves at least 4 px [33m 416[2mms[22m[39m
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mClassic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1)[2m > [22m[2mgrid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mClassic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1)[2m > [22m[2mgrid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mClassic self-test: the Classic render reproduces each fixture's known null and zero sets (plan 12.1)[2m > [22m[2mgrid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mP4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic[2m > [22m[2mgrid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mP4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic[2m > [22m[2mgrid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mP4 Classic self-test: each fixture's declared texts, links, positional ids and JSON-LD are read back from Classic[2m > [22m[2mgrid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mP5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic[2m > [22m[2mgrid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mP5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic[2m > [22m[2mgrid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mP5 Classic self-test: each fixture's declared texts, states, NL subtree and form controls are read back from Classic[2m > [22m[2mgrid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mfooty-record / grid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mfooty-record / grid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mfooty-record / grid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mfooty-record / grid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mfooty-record / grid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mfooty-record / grid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mstats-desk / grid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mstats-desk / grid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mstats-desk / grid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mstats-desk / grid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mstats-desk / grid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mstats-desk / grid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mclub-archive / grid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mclub-archive / grid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mclub-archive / grid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mclub-archive / grid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mclub-archive / grid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign stub contract: one h1, the Classic JSON-LD in order, the page root (plan I-4, 12.1)[2m > [22m[2mclub-archive / grid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: footy-record[2m > [22m[2mgrid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: footy-record[2m > [22m[2mgrid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: footy-record[2m > [22m[2mgrid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: footy-record[2m > [22m[2mgrid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: footy-record[2m > [22m[2mgrid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: footy-record[2m > [22m[2mgrid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: stats-desk[2m > [22m[2mgrid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: stats-desk[2m > [22m[2mgrid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: stats-desk[2m > [22m[2mgrid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: stats-desk[2m > [22m[2mgrid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: stats-desk[2m > [22m[2mgrid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: stats-desk[2m > [22m[2mgrid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: club-archive[2m > [22m[2mgrid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: club-archive[2m > [22m[2mgrid-solver / default-board
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: club-archive[2m > [22m[2mgrid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: club-archive[2m > [22m[2mgrid-solver / open-empty-axis
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: club-archive[2m > [22m[2mgrid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+[90mstderr[2m | tests/site-design-parity.test.ts[2m > [22m[2mdesign parity with Classic: club-archive[2m > [22m[2mgrid-solver / drill-down-timeout
+[22m[39m[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+
+ [32m✓[39m tests/site-design-parity.test.ts [2m([22m[2m1340 tests[22m[2m)[22m[33m 38083[2mms[22m[39m
+     [33m[2m✓[22m[39m home / full [33m 399[2mms[22m[39m
+     [33m[2m✓[22m[39m player-profile / full [33m 939[2mms[22m[39m
+     [33m[2m✓[22m[39m club-hub / western-bulldogs-current [33m 430[2mms[22m[39m
+     [33m[2m✓[22m[39m search / no-query [33m 316[2mms[22m[39m
+     [33m[2m✓[22m[39m players: the branch sortHrefs equal Classic's sortHref for each of the seven keys and both directions (S1a F-002) [33m 569[2mms[22m[39m
+ [32m✓[39m tests/site-settings.test.ts [2m([22m[2m50 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m1880 passed[39m[22m[90m (1880)[39m
+[2m   Start at [22m 02:54:46
+[2m   Duration [22m 46.80s[2m (transform 6.62s, setup 321ms, import 2.57s, tests 42.85s, environment 1ms)[22m
+
+EXIT=0

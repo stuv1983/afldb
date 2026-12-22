@@ -1,0 +1,28 @@
+# ISSUE-406 admin walks, summed over 8 admin routes x (Tab, Shift+Tab), 90 steps each.
+# b406 = base-classic (84662707 runtime == 4c39faa9), a406 = w406-classic (7bb2f713). Runs b406/a406 predate the partial-clip
+# metric: their 'partly clipped 0' means NOT MEASURED. clip406-* re-ran 1024/1440 with it (rail figures differ slightly run to run
+# because /admin/audit and /admin carry live recent-activity rows).
+b406-admin-chromium 390: walks 16 steps 910 full 1 partial 0 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1}
+b406-admin-chromium 768: walks 16 steps 1156 full 1 partial 0 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1}
+b406-admin-chromium 1024: walks 16 steps 1156 full 1 partial 1 centre-covered 0 offscreen-centre 64 | RAIL: offscreen 62, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1,"nothing":1}
+b406-admin-chromium 1440: walks 16 steps 1154 full 0 partial 0 centre-covered 0 offscreen-centre 57 | RAIL: offscreen 57, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {}
+a406-admin-chromium 390: walks 16 steps 910 full 1 partial 0 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1}
+a406-admin-chromium 768: walks 16 steps 1156 full 1 partial 0 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1}
+a406-admin-chromium 1024: walks 16 steps 1156 full 1 partial 1 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1,"nothing":1}
+a406-admin-chromium 1440: walks 16 steps 1154 full 0 partial 0 centre-covered 0 offscreen-centre 0 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {}
+b406-admin-firefox 390: walks 16 steps 1440 full 1 partial 8 centre-covered 0 offscreen-centre 7 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"nav.tab-bar(fixed)":9}
+b406-admin-firefox 768: walks 16 steps 1440 full 0 partial 0 centre-covered 0 offscreen-centre 4 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {}
+b406-admin-firefox 1024: walks 16 steps 1440 full 4 partial 2 centre-covered 4 offscreen-centre 68 | RAIL: offscreen 61, covered 6 (wholly 4), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":5}
+b406-admin-firefox 1440: walks 16 steps 1440 full 4 partial 2 centre-covered 5 offscreen-centre 55 | RAIL: offscreen 54, covered 6 (wholly 4), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":5}
+a406-admin-firefox 390: walks 16 steps 1440 full 1 partial 8 centre-covered 0 offscreen-centre 7 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"nav.tab-bar(fixed)":9}
+a406-admin-firefox 768: walks 16 steps 1440 full 0 partial 0 centre-covered 0 offscreen-centre 4 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {}
+a406-admin-firefox 1024: walks 16 steps 1440 full 0 partial 1 centre-covered 1 offscreen-centre 7 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1}
+a406-admin-firefox 1440: walks 16 steps 1440 full 0 partial 0 centre-covered 0 offscreen-centre 1 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {}
+clip406-b-chromium 1024: walks 16 steps 1156 full 1 partial 1 centre-covered 0 offscreen-centre 56 | RAIL: offscreen 54, covered 0 (wholly 0), partly clipped 61 (max 382px) | covered-by {"header.site-header(sticky)":1,"nothing":1}
+clip406-b-chromium 1440: walks 16 steps 1154 full 0 partial 0 centre-covered 0 offscreen-centre 53 | RAIL: offscreen 53, covered 0 (wholly 0), partly clipped 60 (max 382px) | covered-by {}
+clip406-a-chromium 1024: walks 16 steps 1156 full 1 partial 1 centre-covered 0 offscreen-centre 2 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {"header.site-header(sticky)":1,"nothing":1}
+clip406-a-chromium 1440: walks 16 steps 1154 full 0 partial 0 centre-covered 0 offscreen-centre 0 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 0 (max 0px) | covered-by {}
+clip406-b-firefox 1024: walks 16 steps 1440 full 4 partial 2 centre-covered 4 offscreen-centre 60 | RAIL: offscreen 53, covered 6 (wholly 4), partly clipped 62 (max 382px) | covered-by {"header.site-header(sticky)":5}
+clip406-b-firefox 1440: walks 16 steps 1440 full 3 partial 2 centre-covered 4 offscreen-centre 51 | RAIL: offscreen 50, covered 5 (wholly 3), partly clipped 61 (max 382px) | covered-by {"header.site-header(sticky)":5}
+clip406-a-firefox 1024: walks 16 steps 1440 full 0 partial 1 centre-covered 1 offscreen-centre 7 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 24 (max 19px) | covered-by {"header.site-header(sticky)":1}
+clip406-a-firefox 1440: walks 16 steps 1440 full 0 partial 0 centre-covered 0 offscreen-centre 1 | RAIL: offscreen 0, covered 0 (wholly 0), partly clipped 26 (max 23px) | covered-by {}

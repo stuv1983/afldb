@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Stream F: the three non-Classic designs through the admin preview (Draft Mode) on one Classic build.
+# usage: run-previews.sh <build e.g. base-classic> <tag prefix e.g. base> [port]
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F; b="$1"; pre="$2"; port="${3:-3630}"
+$F/measure.sh "$b" "$port" search,menus chromium,firefox footy-record "$pre-fr"
+$F/measure.sh "$b" "$port" search,menus chromium,firefox stats-desk "$pre-sd"
+$F/measure.sh "$b" "$port" search,menus,trail chromium,firefox club-archive "$pre-ca"
+echo PREVIEWS-DONE

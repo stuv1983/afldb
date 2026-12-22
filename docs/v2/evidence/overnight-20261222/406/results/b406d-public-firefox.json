@@ -1,0 +1,29 @@
+{
+ "label": "b406d-public-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3630",
+ "mode": "public",
+ "at": "2026-12-22T17:08:09.590Z",
+ "rows": [
+  {
+   "w": 1024,
+   "route": "/players",
+   "status": 200,
+   "sha256": "5f87b56048dcdeaf853230a175a385d25081a95fd428439b6c7e524bbb5af5fc",
+   "bytes": 452100,
+   "adminNavRules": [],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1440,
+   "route": "/players",
+   "status": 200,
+   "sha256": "f335cffd9a03dee837746c07ce487a9835c272132a52eb7a76f7c049b4903732",
+   "bytes": 466612,
+   "adminNavRules": [],
+   "adminNavInDom": 0
+  }
+ ],
+ "errors": []
+}

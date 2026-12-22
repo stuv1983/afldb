@@ -1,0 +1,11 @@
+// Stream F ISSUE-407: one line per run/width for the /search?q= Tab walk and the combobox scenarios.
+const path = require('path');
+console.log('| run | width | open on load | Tab walk fwd: steps / wholly / partly / centre covered (listbox) | rev: same | typed, Tab x2: list open | Escape: open / value / activedescendant | Down after Escape | Enter after Down | option click |');
+console.log('|---|---|---|---|---|---|---|---|---|---|');
+for (const f of process.argv.slice(2)) {
+  const o = require(path.resolve(f));
+  for (const r of o.rows) {
+    const s = (x) => `${x.steps} / ${x.full} / ${x.partial} / ${x.centreCovered} (${x.listboxCovered})`;
+    console.log(`| ${path.basename(f, '.json')} | ${r.w} | ${r.onLoad.open ? 'open' : 'closed'} | ${s(r.fwd)} | ${s(r.rev)} | ${r.afterTab2 ? (r.afterTab2.open ? 'open' : 'closed') : '-'} | ${r.escape ? `${r.escape.open ? 'open' : 'closed'} / "${r.escape.value}" / ${r.escape.activedescendant ? "stale id" : "none"}` : '-'} | ${r.reopen ? (r.reopen.open ? 'reopens' : 'stays closed') : '-'} | ${r.enterTo || "-"} | ${r.click ? r.click.to : '-'} |`);
+  }
+}

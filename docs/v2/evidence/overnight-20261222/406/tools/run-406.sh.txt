@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Stream F ISSUE-406 admin rail: before (base-classic = 4c39faa9 runtime, identical to 84662707) or after (w406-classic).
+# usage: run-406.sh <build> <port> <tag>
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F; b="$1"; port="$2"; tag="$3"
+export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+$F/build-serve.sh start "$b" "$port" || exit 1
+mkdir -p $F/shots/$tag
+for e in chromium firefox; do
+  pw=""; [ "$e" = firefox ] && pw="PLAYWRIGHT_BROWSERS_PATH=$F/pw-browsers"
+  s=$(date +%s)
+  env $pw timeout 900 node $F/f-probe.cjs $F/base/src "$port" $F/results/$tag-public-$e.json "$tag-public-$e" --mode public --engine "$e" --widths 390,768,1024,1440 --routes /players --shots $F/shots/$tag 2>&1 | tail -2
+  env $pw timeout 3600 node $F/f-probe.cjs $F/base/src "$port" $F/results/$tag-admin-$e.json "$tag-admin-$e" --mode admin --engine "$e" --widths 390,768,1024,1440 --steps 90 --admin-dir $F/admin-cred --shots $F/shots/$tag --shot-texts "Dashboard,Operations centre,Database health,Change password,Sign out" --collapse-check 1 2>&1 | tail -2
+  echo "done $tag $e in $(( $(date +%s) - s ))s"
+done
+$F/build-serve.sh stop "$port"
+echo RUN406-DONE $tag
