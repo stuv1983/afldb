@@ -3688,3 +3688,30 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-fx-anchored {
   scroll-margin-top: 5rem;
 }
+
+/* AFLDB-ISSUE-411 review L-4 (cycle 23 Dec 2026). Below 999.98px the design's match-list rule pins Home at 5rem, beside a date
+   it expects to be pinned too; on the fixture page nothing pinned the date, so scrolled cells (the status) passed
+   through the gap and under Home. The date is pinned here as on the other match lists. The status is the one long
+   cell (an administrator's cancellation reason): it wraps rather than running past the table edge. */
+@media (max-width: 999.98px) {
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-fx-anchored [data-ds-scroll] .ds-table tbody tr > [data-ds-col="date"]:first-child,
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-fx-anchored [data-ds-scroll] .ds-table thead tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg-raised) padding-box;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-fx-anchored [data-ds-scroll] .ds-table thead tr > :first-child {
+    background: var(--bg-raised) padding-box;
+  }
+
+  .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-fx-anchored [data-ds-scroll] .ds-table tbody tr:hover > [data-ds-col="date"]:first-child {
+    background: var(--bg-hover) padding-box;
+  }
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-fx-anchored [data-ds-scroll] .ds-table td[data-ds-col="status"] {
+  min-width: 8rem;
+  white-space: normal;
+}

@@ -13,10 +13,18 @@ import { DATE_TBC, TIME_TBC, VENUE_TBC, type FixtureSide, type FixtureView } fro
  * not yet a club prints the provider's label verbatim, marked for assistive technology as not yet decided.
  */
 
+/**
+ * The label's wrapper is the containing block of its visually hidden note (`position: relative`). Without it the
+ * absolutely positioned note is laid out against the page, outside the table's own scroll region, and a label in a
+ * column beyond the viewport widened the whole page on a phone (AFLDB-ISSUE-411, cycle 23 Dec: 14 px of page scroll
+ * at 360 px on the 2027 fixture, whose finals carry labels).
+ */
+const LABEL_STYLE = { position: 'relative' } as const;
+
 export function FixtureSideName({ side, muted }: { side: FixtureSide; muted: string }) {
   if (side.kind === 'club') return <Link href={side.href}>{side.name}</Link>;
   return (
-    <span className={muted} data-fx-label="">
+    <span className={muted} data-fx-label="" style={LABEL_STYLE}>
       <i>{side.label}</i>
       <span className="visually-hidden"> (not yet decided)</span>
     </span>

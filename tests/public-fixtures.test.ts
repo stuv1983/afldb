@@ -257,6 +257,16 @@ describe('fixture model: states (played only by the §18 resolution)', () => {
     expect(view.home).toMatchObject({ kind: 'club', name: 'Carlton', href: '/clubs/carlton' });
   });
 
+  it('a label cell contains its visually hidden note, so a label never widens the page (cycle 23 Dec, 360 px)', async () => {
+    // The note is `position: absolute` (.visually-hidden). Its wrapper must be its containing block, or the note is
+    // laid out against the page, outside the table's scroll region (measured: 14 px of page scroll at 360 px).
+    const { FixtureSideName } = await import('@/components/fixtures/FixtureParts');
+    const { prelude } = await prerender(createElement(FixtureSideName, { side: { kind: 'label', label: 'Winner of QF1' }, muted: 'muted' }));
+    const html = await new Response(prelude).text();
+    expect(html).toContain('<span class="muted" data-fx-label="" style="position:relative"><i>Winner of QF1</i>'
+      + '<span class="visually-hidden"> (not yet decided)</span></span>');
+  });
+
   it('a venue held only as text is printed without a link; a NULL venue is TBC', () => {
     expect(toFixtureView(row({ venueSlug: null, venueName: 'Barossa Park' })).venue).toEqual({ name: 'Barossa Park', href: null });
     expect(toFixtureView(row({ venueSlug: 'mcg' })).venue).toEqual({ name: 'M.C.G.', href: '/venues/mcg' });
