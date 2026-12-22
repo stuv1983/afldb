@@ -10,6 +10,13 @@
 
 Open 18: 332, 351, 352, 357, 362, 367, 376, 383, 384, 405, 406, 407, 408, 409, 410, 411, 414, 416.
 
+**Merged as PR #94 (`3439bb3f`, CAND-M).**
+
+**The DEV deploy STOPPED at its before-checks; nothing was deployed** ([DEV deploy record](docs/v2/evidence/cycle-20261222-dev-deploy/README.md)). The stored `site.frontend_design` on `afldb_dev` is `footy-record`. It was selected by super_admin `auth_users.id 4` on 21 Dec at 10:48 AEDT, after the 21 Dec deploy. DEV still serves Classic (`3d3b89fbe0e7-Q8qYIkKA_0Wq6fSlsaJt6`, unchanged). A normal build would bake the stored design and make Footy Record live, which this run was not authorised to do; changing the stored value back was also outside its authority. An owner decision is needed:
+- **(A)** re-select Classic, then deploy;
+- **(B)** authorise Footy Record as DEV's live design.
+
+Backup `/home/arm/backups/afldb-c1222-devdeploy-20261222T0527Z` is restore-verified and kept. The fingerprints after the stop are identical to those before it.
 
 **22 December 2026, ISSUE-350 G0c** (branch `claude/issue-350-g0c`; [G0c record](docs/v2/evidence/issue350-g0c-20261222/README.md); two read-only commands, once each; nothing written anywhere). **G0c PASS; ISSUE-350 RESOLVED** (runbook moved to [issues/closed/AFLDB-ISSUE-350.md](issues/closed/AFLDB-ISSUE-350.md)); ISSUE-332 G0c MET (G1–G7 stay open). Residual `OWNER-BROWSER-350` VISUAL: UNVERIFIED. Open 17: 332, 351, 352, 357, 362, 367, 376, 383, 384, 405, 406, 407, 408, 409, 410, 411, 414.
 
@@ -116,7 +123,7 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-407 | Search suggestions list covers keyboard focus on `/search` results (all designs) | Low | Frontend / accessibility; search | Open 21 Dec (ISSUE-404/406 validation finding F-V1; pre-existing on base `e042beca`) | Investigate closing the header search listbox (or not overlapping) when focus leaves the search box; measure with the ISSUE-406 probe on a loopback build (a `/search?q=` render writes telemetry on DEV) |
 | AFLDB-ISSUE-408 | ISSUE-404 historical data corrections pending on production | Low | Data / production | Open 21 Dec; packets 00 (actor), 01 (Hall of Fame), 02 (coaches) written, rehearsed on stand-in copies, NOT executed | Owner approval and window; precondition: a production release containing the ISSUE-404 CSV (and the "not recorded" code) is live first; restore-verified backup; then the packets in order |
 | AFLDB-ISSUE-409 | DEV lacks the ISSUE-333 O1 2026 coach assignments (environment divergence) | Low | DEV data | Open 21 Dec (proposal only; nothing written) | Owner decides: a DEV-capable variant of the reviewed O1 writer (436 rows), a refresh, or accept the divergence |
-| AFLDB-ISSUE-410 | Player profile career span closes at the calendar-year rollover (AFL); no authoritative active/retired signal | Low | Frontend / player data | Implemented 22 Dec; awaiting DEV check | DEV checks per the record §8, then resolve |
+| AFLDB-ISSUE-410 | Player profile career span closes at the calendar-year rollover (AFL); no authoritative active/retired signal | Low | Frontend / player data | Implemented 22 Dec, merged PR #94 (`3439bb3f`); DEV deploy blocked on the stored design (ISSUE-405) | Owner design decision, then the DEV deploy and the DEV checks per the record §8, then resolve |
 | AFLDB-ISSUE-411 | Public AFL fixture experience from stored fixture data (enhancement) | Low | Frontend / fixtures (enhancement) | Open 21 Dec (scope and acceptance proposed; not implemented) | Owner approves scope and decides the open questions (timezone source, refresh cadence, placement); then a design-complete implementation (all four designs) |
 | AFLDB-ISSUE-414 | Rehearsal resolution guard is qualified for Node 22 only | Low | Testing / tooling | Open; 22 Dec: unsupported majors refused before work starts (test preflight, launcher CLI), `engines.node` 22.x; investigated 22 Dec: only the ISSUE-316 rehearsal launch uses it, no workflow needs Node 26, ISSUE-350 opening unaffected; restriction retained | Requalify (Candidate B) before any move off Node 22 |
 | AFLDB-ISSUE-416 | Seven release gates skipped on legacy pins (ISSUE-108 successor) | Medium | Testing / release gates | Open 22 Dec; the seven gates are restored as derived invariants; three declared gaps remain | Owner OD-G1 to OD-G4, and OD-G5 ratification ([decisions](docs/v2/evidence/release-gates-runtime-20261222/OWNER-DECISIONS.md)) |
@@ -57494,7 +57501,8 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
   - **C-06 comment and the obsolete `issues/open/AFLDB-ISSUE-388*` path comments: DONE** in commit `174588d5`, comment-only. `src/lib/site-design-coverage.ts` (lines 18-27) now says that since ISSUE-388 P6 (`c0696402`) all three designs are ready, Classic is the only live design, and activation is tracked by ISSUE-405; the five path comments (`src/lib/site-design-names.ts`, the three `src/styles/designs/*.css` headers, `tests/admin-nav/site-design-capture.spec.ts`, `tests/admin-nav/site-design-capture-p5-tables.ts`) cite `issues/closed/AFLDB-ISSUE-388*`; `src/lib/site-design-names.ts` differs from base by that one comment line and its readiness block is untouched. Checked at this record: no `issues/open/AFLDB-ISSUE-388` reference remains in `src/` or `tests/`. Design CSS comments change the design stylesheet bytes only; Classic is unaffected.
   - **C-07 API baseline: re-derived at this run's closure** (`regen-registry`, then `api-diff 40a24823`): 21 added, 0 removed, 1 changed, all reconciled to the run's disclosures (the `global-error.tsx` default, `NotFoundAflwLink`, five `SearchBox.tsx` exports, `aflw-club-label.ts`, `aflw-season-premier.ts`, `hall-of-fame-empty.ts`, `theme.ts` helpers; `scoringColumns` gains an optional `sides` parameter). The ten `PinnedFocusReveal` exports are already in the `40a24823` baseline, so they do not appear as new; the closure pass ran at `7f110386`, before `d3220d80`, which added `usePinnedFocusReveal`, `DESIGN_FOCUS_SCOPE`, `PLAYERS_PIN_FOCUS_SCOPE` and the `PlayersPinFocusReveal` component, so those are not in the 21 and need the re-run below. The `.phaneslight/registry/` slices are gitignored. Re-run done at the final head (closure, 20 Dec 2026): `api-diff` against `40a24823` 26 added, 0 removed, 2 changed, all reconciled (the five `d3220d80` additions and the defaulted `revealPinnedFocus` parameter included).
 - **Related, separate:** ISSUE-351 (production release path), ISSUE-399, 401 (error and not-found pages in every design), ISSUE-395, 396, 400, 403, 404 (shared Classic/design content and data).
-- **Next:** owner decides whether and when to authorise A1 on DEV. Nothing else is planned.
+- **22 Dec 2026 (observed by the cycle DEV deploy, read-only):** the stored `site.frontend_design` on `afldb_dev` is `footy-record`. Super_admin id 4 selected it on 21 Dec: classic to stats-desk at 10:46:55, then to footy-record at 10:48:21 AEDT (`liveBuilt: classic`), followed by a settings save at 10:48:26 that rewrote 15 more rows. DEV still serves Classic. The next normal DEV build would bake Footy Record, so the cycle deploy stopped ([record](docs/v2/evidence/cycle-20261222-dev-deploy/README.md)). The gate behaved as designed; no defect. **Owner:** (A) re-select Classic, or (B) authorise Footy Record live on DEV (an A1-like activation).
+- **Next:** the owner's choice above. Then decide whether and when to authorise A1 on DEV. Nothing else is planned.
 
 ## AFLDB-ISSUE-406 — Sticky site header and fixed mobile tab bar can cover keyboard focus (Classic, site-wide)
 
@@ -57579,7 +57587,15 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
   - full DB-free suite 14,610/0/24.
 - **Consolidated validation of the combined candidate:** [cycle record](docs/v2/evidence/cycle-20261222-validation/README.md). Four production builds (one per design). 64 captures at 1280x800 and 390x844 show identical status phrases in every design, and none contains "retired", "delisted" or "currently listed or drafted". The AFLW profile capture is BLOCKED because the seeded base has no AFLW data; check it on DEV.
 - **Owner question (22 Dec 2026; not blocking):** a player listed for 2027 who retires during 2027 keeps "Listed with <club> for 2027" until an admin removes the membership, through the existing audited DELETE. The rule treats a list row as a season-scoped statement of record. Owner to confirm this is acceptable, or ask for a follow-up; no data source for mid-season retirement exists.
-- **Next:** after the merge and the single DEV deploy, run the DEV checks in record §8 and check one AFLW profile, then resolve. The fix must be live before 2027-01-01T00:00Z to avoid the old flip.
+- **Merged** in PR #94 (`3439bb3f`, 22 Dec 2026).
+- **DEV deploy blocked (22 Dec 2026):** the DEV deploy stopped at its before-checks because the stored design is `footy-record`; see ISSUE-405 and the [DEV deploy record](docs/v2/evidence/cycle-20261222-dev-deploy/README.md). Expected values were derived read-only from `afldb_dev`, where R = 2026 is `complete`, so the open season is 2027, and there are 4 list rows, all for Adelaide 2027:
+  - Dawson, Laird, Rankine and Soligo: "Listed with Adelaide for 2027";
+  - Pendlebury, Sidebottom, Dangerfield, Darling, Wagner, McCarthy, Perez, Jagga Smith and Sellwood: "2027 status not recorded";
+  - Boak, Goldstein and Bartlett: no status;
+  - Rodriguez and Onley: "No senior VFL/AFL match is recorded for this player."
+
+  The check script is `kit/career.cjs`.
+- **Next:** the owner's design decision (ISSUE-405 note of 22 Dec), then the DEV deploy and the DEV checks in record §8 plus one AFLW profile, then resolve. The fix must be live before 2027-01-01T00:00Z to avoid the old flip.
 
 ## AFLDB-ISSUE-411 — Public AFL fixture experience from stored fixture data (enhancement)
 

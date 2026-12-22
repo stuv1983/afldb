@@ -3,8 +3,8 @@
 **Status: DRAFT, UNDATED, NOT REVIEWED, NOT APPROVED.** Prepared 22 Dec 2026 by the stream-351 orchestrator. It authorises
 nothing. No production contact was made in preparing it. Every literal marked `<…>` is filled in later, never guessed.
 
-**Candidate (CAND-M):** the merge revision of this work on `main` (filled in by the main session after merge):
-`<CAND-M: 40-hex merge commit on main, read with git rev-parse origin/main after the merge>`. Never a branch name.
+**Candidate (CAND-M):** the merge revision of this work on `main`:
+`3439bb3f3c5ebb369deb05b47315a0f8be7c8310`. This is the merge of PR #94, 22 Dec 2026, and its tree equals `f270a540`. Never a branch name. Recorded by the main session: at CAND-M `deploy/release.mjs` hashes to `06d79995…` (unchanged from the branch head), and `git diff --name-only 24a21815 3439bb3f -- src/db/migrations` is empty.
 
 ## 1. Why the candidate changes
 
