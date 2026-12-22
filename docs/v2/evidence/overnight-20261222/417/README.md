@@ -28,11 +28,11 @@ saved the old design again. That is the 22 Dec DEV sequence.
 
 | Run | Result |
 |---|---|
-| `vitest run tests/admin-settings-actions.test.ts tests/auth.test.ts tests/site-design.test.ts` | 3 files, 750 passed, 0 failed, 0 skipped, exit 0 (`logs/focused.log`) |
-| `npm run typecheck` | exit 0 (`logs/typecheck.log`) |
-| `npm run lint:gate` | exit 0; ratchet holds at 338 errors in 43 files, existing debt only (`logs/lint-gate.log`) |
+| `vitest run tests/admin-settings-actions.test.ts tests/auth.test.ts tests/site-design.test.ts` | 3 files, 750 passed, 0 failed, 0 skipped, exit 0 (`output/focused.txt`) |
+| `npm run typecheck` | exit 0 (`output/typecheck.txt`) |
+| `npm run lint:gate` | exit 0; ratchet holds at 338 errors in 43 files, existing debt only (`output/lint-gate.txt`) |
 | `npm run build` (heavy.sh), production mode, design record classic | exit 0 |
-| Playwright `site-design-save` (`tests/admin-nav/site-design-save.spec.ts`) | 4 passed (setup plus 3), exit 0 (`logs/e2e.log`) |
+| Playwright `site-design-save` (`tests/admin-nav/site-design-save.spec.ts`) | 4 passed (setup plus 3), exit 0 (`output/e2e.txt`) |
 
 Workstation mutation checks: each of the following was applied on its own, run against the 37-test suite, then
 restored, after which 37 of 37 pass.
