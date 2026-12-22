@@ -598,7 +598,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
         const result = spawnSync(process.execPath, [join(process.cwd(), 'tools/v2/rehearsal-package.mjs'),
           '--launch-spec', missing, '--launch-spec-sha256', 'a'.repeat(64)], {
           cwd: process.cwd(), encoding: 'utf8', timeout: 20_000, shell: false,
-          env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot },
+          env: { NODE_ENV: process.env.NODE_ENV, PATH: process.env.PATH, SystemRoot: process.env.SystemRoot },
         });
         expect(result.status).toBe(2);
         if (qualified) {
