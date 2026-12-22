@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { prerender } from 'react-dom/static';
@@ -52,6 +55,12 @@ import {
   playerPath,
   shouldShowUnmatched,
 } from '@/lib/format';
+import {
+  openSeason,
+  playerCareerStatus,
+  type CareerStatusInputs,
+  type PlayerCareerFacts,
+} from '@/lib/player-career-status';
 import { COMPARE_TRAY_STORAGE_KEY, parseCompareTray } from '@/lib/site-nav-model';
 import {
   isOversizedCanonicalId,
@@ -165,6 +174,116 @@ describe('formatSpan', () => {
 
   it('reports an unknown span as not recorded', () => {
     expect(formatSpan(null, null)).toBe(NOT_RECORDED);
+  });
+});
+
+/**
+ * AFLDB-ISSUE-410. The profile's career span used to close at 2027-01-01T00:00Z because the rule read the wall clock.
+ * The rule is now pure data: the reference season (latest season with a match on record, never max(seasons.year)), its
+ * completeness, and verified 2027+ list membership. No case below changes the system clock except the boundary block,
+ * which fakes `Date` only to prove the output does not depend on it.
+ */
+describe('playerCareerStatus (AFLDB-ISSUE-410): recorded playing years apart from playing status', () => {
+  /** Off-season, identical on 31 Dec 2026 and 1 Jan 2027: 2026 complete, the empty 2027 seasons row is never an input. */
+  const OFFSEASON: CareerStatusInputs = { referenceSeason: 2026, referenceSeasonComplete: true, listSeason: null, listedClub: null };
+  const club = (clubName: string) => ({ clubName, clubSlug: clubName.toLowerCase() });
+  /** The 2027 lists exist (incomplete, as on DEV: one club of 18); `listed` names the player's 2027 club, if any. */
+  const lists2027 = (listed: string | null): CareerStatusInputs => ({
+    ...OFFSEASON, listSeason: 2027, listedClub: listed ? club(listed) : null,
+  });
+  /** The first 2027 match is on record: 2027 is the reference season and in progress. */
+  const IN_2027: CareerStatusInputs = { referenceSeason: 2027, referenceSeasonComplete: false, listSeason: null, listedClub: null };
+  const career = (debutSeason: number | null, finalSeason: number | null, games = 100): PlayerCareerFacts => ({
+    games, debutSeason, finalSeason,
+  });
+  const NEUTRAL_DEBUT = 'No senior VFL/AFL match is recorded for this player.';
+
+  const CASES: [string, PlayerCareerFacts, CareerStatusInputs, string, string | null, string | null][] = [
+    // [case, player, inputs, years, status text (null = no statement), status kind]
+    ['2026 player, pre-season, no lists: neutral, not ended, not active', career(2018, 2026), OFFSEASON, '2018–2026', '2027 status not recorded', 'unknown'],
+    ['debut-2026 single season, pre-season', career(2026, 2026, 25), OFFSEASON, '2026', '2027 status not recorded', 'unknown'],
+    ['last played 2025 (missed all of 2026): recorded years only', career(2007, 2025), OFFSEASON, '2007–2025', null, null],
+    ['historical player', career(1965, 1983, 403), OFFSEASON, '1965–1983', null, null],
+    ['2026 player listed for 2027', career(2018, 2026), lists2027('Adelaide'), '2018–2026', 'Listed with Adelaide for 2027', 'listed'],
+    ['club transfer: the 2027 membership names the new club', career(2008, 2026), lists2027('Geelong'), '2008–2026', 'Listed with Geelong for 2027', 'listed'],
+    ['returning after an absence (last played 2024) and listed for 2027', career(2015, 2024), lists2027('Carlton'), '2015–2024', 'Listed with Carlton for 2027', 'listed'],
+    ['2026 player missing from incomplete 2027 lists: never read as delisted', career(2018, 2026), lists2027(null), '2018–2026', '2027 status not recorded', 'unknown'],
+    ['2025-last player missing from the 2027 lists: no statement', career(2007, 2025), lists2027(null), '2007–2025', null, null],
+    ['first 2027 match loaded: played in 2027', career(2018, 2027), IN_2027, '2018–2027', 'Played in 2027 (season in progress)', 'in-season'],
+    ['2027 under way, 2026 player yet to play in 2027, unlisted', career(2018, 2026), IN_2027, '2018–2026', '2027 status not recorded', 'unknown'],
+    ['2027 under way, listed but yet to play in 2027', career(2018, 2026), { ...IN_2027, listSeason: 2027, listedClub: club('Adelaide') }, '2018–2026', 'Listed with Adelaide for 2027', 'listed'],
+    ['2027 under way, last played 2025', career(2010, 2025), IN_2027, '2010–2025', null, null],
+    ['2027 complete, only 2027 lists: a past list does not establish 2028 status', career(2018, 2027), { referenceSeason: 2027, referenceSeasonComplete: true, listSeason: 2027, listedClub: club('Adelaide') }, '2018–2027', '2028 status not recorded', 'unknown'],
+    ['2026 in progress (before the 2026 Grand Final), 2026 player', career(2018, 2026), { ...OFFSEASON, referenceSeasonComplete: false }, '2018–2026', 'Played in 2026 (season in progress)', 'in-season'],
+    ['no match on record anywhere (empty database)', career(null, null, 0), { referenceSeason: null, referenceSeasonComplete: false, listSeason: null, listedClub: null }, NOT_RECORDED, null, null],
+  ];
+
+  it.each(CASES)('%s', (_name, player, inputs, years, text, kind) => {
+    const out = playerCareerStatus(player, inputs);
+    expect(out.years).toBe(years);
+    expect(out.status?.text ?? null).toBe(text);
+    expect(out.status?.kind ?? null).toBe(kind);
+    expect(out.debutNote).toBe(player.games > 0 ? null : NEUTRAL_DEBUT);
+  });
+
+  it('keeps the span closed in every case: recorded years never claim an ongoing career', () => {
+    for (const [, player, inputs] of CASES) expect(playerCareerStatus(player, inputs).years).not.toMatch(/–$/);
+  });
+
+  it('a listed player awaiting debut: listed status and a listed debut notice', () => {
+    const out = playerCareerStatus(career(null, null, 0), lists2027('Adelaide'));
+    expect(out).toEqual({
+      years: NOT_RECORDED,
+      status: { kind: 'listed', text: 'Listed with Adelaide for 2027' },
+      debutNote: 'This player is listed with Adelaide for 2027 and has yet to make their senior VFL/AFL match debut.',
+    });
+  });
+
+  it('a player with no senior match and no membership: neutral notice, no status, no "currently listed or drafted" claim', () => {
+    for (const inputs of [OFFSEASON, lists2027(null), IN_2027]) {
+      expect(playerCareerStatus(career(null, null, 0), inputs)).toEqual({ years: NOT_RECORDED, status: null, debutNote: NEUTRAL_DEBUT });
+    }
+  });
+
+  it('never words a status as retired or delisted, and never shows a date it does not hold', () => {
+    const texts = [...CASES.map(([, p, i]) => playerCareerStatus(p, i)), playerCareerStatus(career(null, null, 0), OFFSEASON)]
+      .flatMap((o) => [o.years, o.status?.text ?? '', o.debutNote ?? '']);
+    for (const text of texts) expect(text).not.toMatch(/retir|delist|ended|former|inactive/i);
+  });
+
+  it('derives the open season from the reference season and its completeness only', () => {
+    expect(openSeason({ referenceSeason: 2026, referenceSeasonComplete: true })).toBe(2027);
+    expect(openSeason({ referenceSeason: 2027, referenceSeasonComplete: false })).toBe(2027);
+    expect(openSeason({ referenceSeason: null, referenceSeasonComplete: false })).toBeNull();
+  });
+
+  describe('calendar boundaries: identical output whatever the clock says', () => {
+    afterEach(() => { vi.useRealTimers(); });
+    const INSTANTS = [
+      '2026-12-31T12:59:59Z', // 31 Dec 23:59:59 AEDT
+      '2026-12-31T13:00:00Z', // 1 Jan 2027 00:00 AEDT (Australian calendar flip)
+      '2026-12-31T23:59:59Z', // 31 Dec 2026 UTC, last second
+      '2027-01-01T00:00:00Z', // 1 Jan 2027 UTC = 11:00 AEDT: the old rule's flip
+      '2027-02-15T00:00:00Z', // pre-season, 2027 opened with 0 matches
+      '2027-07-01T00:00:00Z', // mid-year
+    ];
+
+    it('gives every case the same years, status and notice at each instant', () => {
+      const baseline = CASES.map(([, p, i]) => playerCareerStatus(p, i));
+      for (const instant of INSTANTS) {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date(instant));
+        expect(CASES.map(([, p, i]) => playerCareerStatus(p, i)), instant).toEqual(baseline);
+        vi.useRealTimers();
+      }
+    });
+
+    it('reads no clock at all (source guard, comments stripped)', () => {
+      const src = readFileSync(join(process.cwd(), 'src/lib/player-career-status.ts'), 'utf8')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1');
+      expect(src).not.toMatch(/\bDate\b|performance\.now|process\.hrtime|getFullYear|getUTCFullYear/);
+    });
   });
 });
 

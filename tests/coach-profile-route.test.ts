@@ -99,6 +99,9 @@ vi.mock('@/db/queries/players', () => ({
   getPlayerBrownlow: async () => [],
   getPlayerMatches: async () => ({ rows: [], total: 0 }),
   getPlayerFamily: async () => ({ relationships: [], fatherSonAsSon: [], fatherSonAsFather: [] }),
+  getPlayerCareerStatusInputs: async () => ({
+    referenceSeason: 2026, referenceSeasonComplete: true, listSeason: null, listedClub: null,
+  }),
   listMostViewedPlayers: async () => [],
 }));
 

@@ -2,6 +2,7 @@
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 import type { CoachCareer } from '@/db/queries/coaches';
 import type { PlayerMatchRow, PlayerProfile, PlayerSeasonRow } from '@/db/queries/players';
+import type { CareerStatusInputs } from '@/lib/player-career-status';
 import { DEFAULT_SITE_SETTINGS } from '@/lib/site-settings';
 
 import type { Cell, Fixture } from './model';
@@ -124,10 +125,19 @@ const FULL_HEADINGS = [
   'Match log', 'Family', 'Coaching Career', 'After-the-siren',
 ];
 
+/**
+ * The career status inputs a profile fixture renders with unless it sets its own (AFLDB-ISSUE-410): the reference season
+ * is the fixture's in-progress `THIS_YEAR` season and no list exists, so the full fixture reads "Played in <year>".
+ */
+export const DEFAULT_CAREER_STATUS_INPUTS: CareerStatusInputs = {
+  referenceSeason: THIS_YEAR, referenceSeasonComplete: false, listSeason: null, listedClub: null,
+};
+
 function applyPlayerBase(over: Partial<typeof state>): void {
   Object.assign(state, {
     settings: DEFAULT_SITE_SETTINGS,
     coachOrganizations: [{ id: 7, name: 'Carlton', slug: 'carlton', firstSeason: 1897, lastSeason: null, isActive: true }],
+    careerStatusInputs: DEFAULT_CAREER_STATUS_INPUTS,
     ...over,
   });
 }
