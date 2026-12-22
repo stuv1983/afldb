@@ -373,6 +373,9 @@ this run in `issues/closed/AFLDB-ISSUE-412-evidence/followup-20261222/`).
 79 passed, **0 failed**, 3 skipped (section 9). The restoration turns 6 skips into passes and adds 5 tests and 2
 declared-gap skips, so the two integration rows above become 3,818 / 3 / 87 (seeded) and 3,827 / 0 / 87 (tier P); those
 two rows are not re-measured here.
+The AFLDB-ISSUE-414 runtime tests add 5 DB-free tests (`db-test-rebuild` 2, `workflow-preflight` 3): without the source
+root the DB-free run measured 220 files, 14,546 passed, **0 failed**, 24 skipped (22 Dec 2026), so the row with the root
+becomes 14,548 / 0 / 22 (not re-measured).
 
 `gridley-corpus` and the two Gridley oracles import `tests/gridley-compat.test.ts`, so its 10 pure N7-equality tests run
 in each of them too. The three `gridley-corpus` failures on a seeded base without tier P are by design; any other failure
