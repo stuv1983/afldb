@@ -729,10 +729,10 @@ describe('ISSUE-316 ladder-season-scope', () => {
         const f = realFixture(extension), addon = join(f.src, 'addon.node');
         f.put(addon, JUNK);
         const result = f.run(code(addon));
-        // Asserts what THIS runtime must do, never a skip: where node:ffi exists (Node 26) the guard refuses it; where
-        // it does not (Node 22, 24) the builtin is absent and nothing is reached.
-        if (isBuiltin('node:ffi')) refusedChild(result);
-        else if (/getBuiltinModule/.test(_name)) { expect(result.status).toBe(3); expect(String(result.stdout).trim()).toBe('absent'); }
+        // Asserts what THIS runtime must do, never a skip: where node:ffi exists (Node 26) the guard refuses it on every
+        // path; process.getBuiltinModule refuses the id on every runtime. Where node:ffi does not exist (Node 22, 24),
+        // require and import find no such builtin and nothing is reached.
+        if (isBuiltin('node:ffi') || /getBuiltinModule/.test(_name)) refusedChild(result);
         else {
           expect(result.status).not.toBe(0); expect(String(result.stdout)).not.toMatch(/\breached\b/);
           expect(String(result.stderr)).toMatch(/ERR_UNKNOWN_BUILTIN_MODULE|No such built-in module|Rehearsal resolution refused/);
