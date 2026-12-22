@@ -2,7 +2,7 @@
 
 Stream R, cycle 23 Dec 2026. **Analysis only.** No host was contacted for this document (not production, not streamanator, not
 HomePi). Nothing was provisioned, purchased, registered or configured. No verifier, bundle, pin or packet byte changed. Prices are
-public list prices read on **23 Dec 2026**; they are estimates for the owner, not quotes.
+public prices read on **23 Dec 2026** (BinaryLane, DigitalOcean and AWS from the providers' pages; Vultr from third-party listings, §5); they are estimates for the owner, not quotes.
 
 Builds on (does not repeat): `../../overnight-20261222/351/D-R2-OPTIONS.md` (streamanator facts F1–F8, controls C1–C9, Options 1,
 2 and 3A, owner-operated steps §7), `SCHEDULE.md` §3.1 (the one cut-off table) and review RA (ACCEPT). Option numbers in this file
@@ -20,8 +20,11 @@ release **Wed 30 Dec 2026 19:30 AEDT**, fallback **Thu 31 Dec 2026**, subject to
    from the records.
 2. **Recommendation: confirm the overnight Option 2, made more precise.** Use a new VPS in a **new account at a provider other than
    production's (DigitalOcean)**, in an Australian region (Melbourne preferred, §4). Give it local disk only, attach no volume,
-   protect the account with MFA held only by the owner, and qualify it unchanged by QUALIFY-OFFHOST §2–§4. Estimated cost: **AUD
-   5.39 to 7.75 a month** at BinaryLane or Vultr (§5; DigitalOcean, production's provider, would be AUD 9.30). **Do not add** an immutable object-storage copy to the 30/31 Dec path. Add it **after row N closes**
+   protect the account with MFA held only by the owner, and qualify it unchanged by QUALIFY-OFFHOST §2–§4. **It passes subject to the
+   Q2 condition:** the provider must document the plan's disk as host-local storage, not network block storage. In-guest `findmnt`
+   and `lsblk` cannot tell the two apart, and this is **unverified for BinaryLane and Vultr** (§9). Estimated cost: **about AUD
+   5.39 to 8.53 a month including GST** at BinaryLane or Vultr (§5; DigitalOcean, production's provider, would be about AUD 10.23
+   including GST). **Do not add** an immutable object-storage copy to the 30/31 Dec path. Add it **after row N closes**
    (D+1), as an ISSUE-352 recovery improvement outside Q1–Q5: S3 Object Lock in compliance mode, in Sydney or Melbourne, written
    from M with put-only credentials, for under AUD 0.20 a month at today's sizes (§5). I do not recommend option 4 or option 5.
 3. **Timeline.** Nothing in the endpoint choice makes Wed 30 more achievable than the overnight pack said. Wed 30 is achievable
@@ -230,7 +233,8 @@ Reasoned from the records only. No host was contacted.
 | HomePi | "outside this project" (`blockers.md`:13; closeout 4 Dec §6; 5 Dec decision table; owner packet kinds: "not HomePi"). No record of its administration, storage, keys, or whether streamanator (same household network) has a route in | **FAIL on the records.** Q1–Q5 cannot be attested from any recorded fact, and the owner excluded it. Using it would need the owner to reverse that ruling and gather Q1–Q5 evidence first. Not assessable before 1 Jan |
 | the owner's workstation | Windows; the GAP-029 runner (overnight repin README §7) | **FAIL.** It is not Debian/Ubuntu cron with `/usr/bin/python3.12` (5 Dec host conditions), and it is the `[WS]` trust root that makes every candidate and gate call. Making it the endpoint as well would collapse the separation G0 relies on |
 | the USB SSD `/mnt/backup` | permanently mounted on streamanator (F4) | **FAIL.** It is not a host, it is online media of streamanator, and it is refused with streamanator |
-| production, streamanator | refused by the wrapper (`DENY_RE`, `afldb-verify-call.sh`:94, :169 at `main`) | **FAIL** (unchanged) |
+| streamanator | refused by the wrapper (`DENY_RE` matches streamanator and 10.0.40.100 only, `afldb-verify-call.sh`:94, :169 at `main`) | **FAIL** (unchanged) |
+| production | it is the host being backed up, so it is not off-host (not a `DENY_RE` refusal) | **FAIL** (unchanged) |
 
 A **new** small physical machine (owner-packet kind (a)) could meet Q1–Q5. But it means a holiday purchase (a decision this
 stream cannot make), it sits on the same premises and LAN as streamanator, and Q4 needs LAN-level filtering to prove
@@ -245,7 +249,7 @@ record. FAIL = cannot be satisfied as written.
 | Criterion | 1. New VPS, production's DO account | 1/2. New VPS, separate account at DigitalOcean | 2. New VPS, separate account at another provider | 3. Immutable object store as M | 4. Restricted endpoint as M | 5. HomePi | 5. Workstation |
 |---|---|---|---|---|---|---|---|
 | Q1 not on streamanator; hypervisor credentials never held by streamanator | **COND**: needs an attestation no record supports (F2 covers SSH keys only) | PASS (credentials created now on the workstation) | PASS | FAIL (no machine M to examine) | COND (provider host; but see Q5–Q7) | FAIL (no recorded facts) | FAIL (host conditions) |
-| Q2 only local devices for every mount; copy directory on one | COND: no attached volume, no network mount | COND: same | COND: same | FAIL (no local copy directory; a mount is network storage) | COND (provider storage); FAIL as the fixed copy directory | FAIL (no facts) | FAIL |
+| Q2 only local devices for every mount; copy directory on one | COND: no attached volume, no network mount, and the provider documents the plan's disk as host-local (not network block storage); unverified for BinaryLane and Vultr (§9) | COND: same | COND: same | FAIL (no local copy directory; a mount is network storage) | COND (provider storage); FAIL as the fixed copy directory | FAIL (no facts) | FAIL |
 | Q3 every key and password created on the workstation or M | PASS (procedure) | PASS | PASS | COND (bucket credentials) | COND | FAIL (no facts) | FAIL |
 | Q4 no administrative route from streamanator; firewall allows the workstation only | COND: firewall plus no streamanator key; account-level route not excluded | PASS (procedure) | PASS | PASS (no host) | COND (the writer must not be streamanator) | FAIL (same LAN; nothing recorded) | FAIL |
 | Q5 local pull account `arm` not root-equivalent; R8 owner checks PASS | PASS (procedure) | PASS | PASS | **FAIL** (no account; checks cannot run) | **FAIL** (no root; checks cannot run) | FAIL | FAIL |
@@ -253,14 +257,14 @@ record. FAIL = cannot be satisfied as written.
 | Q7 scheduled 03:10 pull evidence (root cron dispatch, END rc=0, RECEIVED, RECEIPT, root re-hash) | PASS after the first night | PASS | PASS | FAIL | FAIL | FAIL | FAIL |
 | *Extra (not Q): production-account compromise cannot reach the copy* | no | yes | yes | yes | yes | — | — |
 | *Extra: provider-wide failure independent of production* | no | no | yes | depends on provider | yes | — | — |
-| **Verdict as the G0 endpoint** | **COND, not recommended** | **PASS** | **PASS (recommended)** | **FAIL** | **FAIL** | **FAIL** | **FAIL** |
+| **Verdict as the G0 endpoint** | **COND, not recommended** | **PASS subject to the Q2 condition** | **PASS subject to the Q2 condition (recommended)** | **FAIL** | **FAIL** | **FAIL** | **FAIL** |
 | **As an addition to M** | — | — | — | **recommended after row N** | not recommended | — | — |
 
 Region note for option 2: DigitalOcean's only Australian datacentre is Sydney (SYD1). The records do not say which region
 production is in. **Melbourne** for M therefore guarantees a different city if production is in SYD1, and costs nothing extra.
 M's time zone is `Australia/Melbourne` in any case.
 
-## 5. Estimated monthly operating cost (public list prices read 23 Dec 2026)
+## 5. Estimated monthly operating cost (public prices read 23 Dec 2026; Vultr from third-party listings)
 
 Conversion: **1 USD = 1.55 AUD** (exchangerate.guru reference rate dated 16 Dec 2026, read 23 Dec; AUD/USD traded about 0.64–0.65
 in mid-December). AUD figures from USD are this conversion, rounded, and exclude GST unless stated.
@@ -268,15 +272,15 @@ in mid-December). AUD figures from USD are this conversion, rounded, and exclude
 | Option | Provider / plan | List price | AUD / month | AU region | Source (read 23 Dec 2026) |
 |---|---|---|---|---|---|
 | 2 | BinaryLane standard VPS, 1 vCPU, 1 GB, 20 GB NVMe, 1,000 GB transfer | AUD 4.90 ex GST | **AUD 5.39 incl. GST** | Sydney (NextDC S1), Melbourne (M2), Brisbane, Perth, Adelaide | https://www.binarylane.com.au/vps-hosting |
-| 2 | Vultr Cloud Compute (regular), 1 vCPU, 1 GB, 25 GB SSD, 1 TB | US$5.00 | **AUD 7.75** | Sydney, Melbourne | third-party listing checked 3 Nov 2026 (https://valebyte.com/en/vps/australia/?page=3) and June 2026 (https://frontdeskreview.com/software/vps-hosting/vultr.md). Vultr's own https://www.vultr.com/pricing/ returned HTTP 403 to the fetch, and Vultr says regional prices can differ: **confirm in the console** |
-| 1 or 2 | DigitalOcean Basic Droplet, 1 vCPU, 1 GiB, 25 GiB SSD, 1,000 GiB | US$6.00 | **AUD 9.30** | Sydney (SYD1) only | https://www.digitalocean.com/pricing/droplets ; https://docs.digitalocean.com/products/droplets/details/availability/ |
+| 2 | Vultr Cloud Compute (regular), 1 vCPU, 1 GB, 25 GB SSD, 1 TB | US$5.00 | **AUD 7.75 ex GST; about AUD 8.53 incl. GST** | Sydney, Melbourne | third-party listing checked 3 Nov 2026 (https://valebyte.com/en/vps/australia/?page=3) and June 2026 (https://frontdeskreview.com/software/vps-hosting/vultr.md). Vultr's own https://www.vultr.com/pricing/ returned HTTP 403 to the fetch, and Vultr says regional prices can differ: **confirm in the console** |
+| 1 or 2 | DigitalOcean Basic Droplet, 1 vCPU, 1 GiB, 25 GiB SSD, 1,000 GiB | US$6.00 | **AUD 9.30 ex GST; about AUD 10.23 incl. GST** | Sydney (SYD1) only | https://www.digitalocean.com/pricing/droplets ; https://docs.digitalocean.com/products/droplets/details/availability/ |
 | 3 (addition) | AWS S3 Standard, Sydney, 2.88 GB at the ceiling × US$0.025/GB-month + ≈ 40 PUTs | ≈ US$0.07 | **< AUD 0.20** | Sydney, Melbourne | rate from https://costgoat.com/pricing/amazon-s3 (a third-party page that uses AWS price-list data); AWS's own https://aws.amazon.com/s3/pricing/ did not show regional rates in the fetched text: **confirm in the AWS calculator**. Egress for one 30 MB restore costs cents |
 | 3 (addition) | Wasabi pay-as-you-go: US$7.99/TB-month, **1 TB minimum**, 90-day minimum storage duration | US$7.99 | **AUD 12.38** | Sydney | https://wasabi.com/pricing ; region https://wasabi.com/industry/anz-cloud-storage (Object Lock availability in Sydney not confirmed by the pages read) |
 | 3 (addition) | Backblaze B2: US$6.95/TB-month, first 10 GB free | US$0 at this size | **AUD 0** | **none** (data offshore) | https://www.backblaze.com/cloud-storage/pricing |
 | 4 (addition) | rsync.net: US$0.015/GB-month, **800 GB minimum order** | US$12.00 | **AUD 18.60** | **none** (Fremont, Denver, Zurich, Hong Kong) | https://www.rsync.net/pricing.html ; https://rsync.net/products/locations.html |
 | 4 (addition) | BorgBase: "from US$2.50/month", 10 GB free; append-only mode | from US$2.50 | **from AUD 3.88** | **none** (EU, US) | https://www.borgbase.com/ (homepage; the pricing page returned 404; aggregator figures disagree) |
 
-Recommended combination: **AUD 5.39–7.75 a month for M** (BinaryLane or Vultr; GST and regional price to be confirmed in the console), plus under AUD 0.20 a month for an S3 Object Lock copy added after the
+Recommended combination: **about AUD 5.39–8.53 a month for M, including GST** (AUD 4.90–7.75 ex GST; BinaryLane or Vultr; the Vultr regional price to be confirmed in the console), plus under AUD 0.20 a month for an S3 Object Lock copy added after the
 release. Every price is a list price that can change, and none was confirmed in a provider console.
 
 ## 6. Recovery process and who holds which credentials
@@ -339,7 +343,10 @@ The chain (overnight SCHEDULE §2) is unchanged. The endpoint choice changes onl
 **Confirm Option 2, refined (assessed option 2).**
 - **Where:** a new VPS in a **new account at a provider other than DigitalOcean**. BinaryLane (Australian, AUD billing, Melbourne)
   and Vultr (Melbourne) both fit. Choose a **Melbourne** region.
-- **Plan:** at least 1 GB RAM and 20 GB disk. No attached volume, no network mount, no API token.
+- **Plan:** at least 1 GB RAM and 20 GB disk. No attached volume, no network mount, no API token. **Q2 condition:** the provider
+  documents the plan's disk as host-local storage (not network block storage). This is unverified for BinaryLane and Vultr (§9) and
+  must be confirmed before choosing the plan. If the provider does not document it, record the gap in the qualification record
+  for the owner and the second reader; do not treat Q2 as met.
 - **Account and access:** owner-only MFA. SSH admitted from the workstation address only.
 - **Qualification:** unchanged by QUALIFY-OFFHOST §2–§4, with the provider's own description of the VM's storage recorded in the
   qualification record for the second reader.
@@ -384,6 +391,6 @@ Web pages read 23 Dec 2026, by fetch or search:
 - https://frontdeskreview.com/software/vps-hosting/vultr.md
 - https://exchangerate.guru/usd/aud/
 
-The Vultr and BinaryLane pricing pages and the BorgBase pricing page refused the fetch (403/404). Third-party figures are marked
+Vultr's pricing page (403) and BorgBase's pricing page (404) refused the fetch; BinaryLane's `vps-hosting` page was read. Third-party figures are marked
 as such in §5. Nothing here was confirmed in a provider console. Activation time, the storage implementation behind each
 provider's virtual disk, and Object Lock availability in Wasabi Sydney are **unverified**.

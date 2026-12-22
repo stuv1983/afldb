@@ -43,7 +43,7 @@ D-R2), **OD-n** is another owner decision, and **—** is neither.
 | 11 | `candidate-version`, `candidate-g0 <that date>`, each exit 3 COMPLETE, on that Melbourne day after the pull (C5) | Sun 27 | Tue 29 | — | E |
 | 12 | Qualification record, second reader, owner's pin commit `QREV` (C6) | Mon 28 | Tue 29 | — | E |
 | 13 | OD-2 date and the fallback form chosen (C1) | Sun 27 morning (C8 starts Sun 27); **recommended today** | Mon 28 morning | already chosen with W30 (stacked variant) | OD-2 |
-| 14 | This cycle's PRs (and every other pending PR) merged to `main` **before** C8 branches | Mon 28 morning | Tue 29 morning | (as W30) | coordinator and owner merges |
+| 14 | This cycle's PRs (and every other pending PR) merged to `main` **before** C8 branches | Sun 27 morning (before C8 branches; a later merge means rebasing C8; hard limit the tag move, Wed 30 15:00) | Mon 28 morning (same logic; hard limit the tag move) | (as W30) | coordinator and owner merges |
 | 15 | OD-7 (`TREE_APP` self-pin) and OD-7a (RUNBOOK item 10 met by DEV Classic) recorded | Mon 28 | Tue 29 | (as W30) | OD-7, OD-7a |
 | 16 | Dated revision: seven literals, wrapper rule `^(2026-12-30\|2026-12-31)$`, `build-sums.sh`, new `P_VERIFY`, `SREV4`, manifest, harness reruns on streamanator; plus the Thu 31 variant stacked on it with rule `^(2026-12-31\|2027-01-01)$` and its own `P_VERIFY` (C8) | Mon 28 | Tue 29 | prepared with W30 on Mon 28 | OD-2; pin part needs E |
 | 17 | Astra: the dated diff(s) and the pin (C10 part 2); first-pass PASS assumed | Tue 29 | Wed 30 | Tue 29 (both commits) | OD-6; E (pin) |

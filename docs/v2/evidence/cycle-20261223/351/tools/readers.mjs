@@ -1,5 +1,6 @@
-// For each read of data_overrides / player_link_resolutions in src/ at a revision, print the
+// For each same-line FROM/JOIN read of data_overrides / player_link_resolutions in src/ at a revision, print the
 // enclosing function header and the tagged-template executor that runs the query.
+// Limitation: a table name passed through an identifier helper or split across lines is not matched (review RR L-6).
 // usage: node readers.mjs <repo> <rev>
 import { execFileSync } from 'node:child_process';
 
