@@ -12,14 +12,17 @@ const COLUMNS = clubFixtureColumns('ds-muted');
 export function StatsDeskClubFixtures({ panel, clubName }: ClubUpcomingFixturesProps) {
   return (
     <P5Block anchor="upcoming-fixtures" title="Upcoming fixtures">
-      <SdTable
-        columns={COLUMNS}
-        rows={panel.fixtures}
-        rowKey={(f) => f.key}
-        ariaLabel={`${clubName} upcoming fixtures`}
-        tableName="club-upcoming-fixtures"
-        caption={clubPanelCountText(panel)}
-      />
+      {/* `ds-fx-panel`: the hook for the panel's own CSS (the date keeps one line on a phone; stats-desk.css, ISSUE-411 block) */}
+      <div className="ds-fx-panel">
+        <SdTable
+          columns={COLUMNS}
+          rows={panel.fixtures}
+          rowKey={(f) => f.key}
+          ariaLabel={`${clubName} upcoming fixtures`}
+          tableName="club-upcoming-fixtures"
+          caption={clubPanelCountText(panel)}
+        />
+      </div>
       <p className="ds-fx-back"><ClubFixtureSeasonLinks seasons={panel.seasons} /></p>
     </P5Block>
   );

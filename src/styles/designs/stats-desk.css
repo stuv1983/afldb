@@ -3748,12 +3748,21 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   scroll-margin-top: 5rem;
 }
 
-/* AFLDB-ISSUE-411 review L-4 (cycle 23 Dec 2026). At 1599.98px and narrower the design's match-list rule pins Home at 5rem,
-   beside a date it pins on the other match lists; the fixture page's date is not pinned, so scrolled cells (the status)
-   passed under Home through the gap. On the fixture round tables Home scrolls with its row, so nothing overlaps (the
-   selectors repeat the match-list rule's shape to outrank it). The status is the one long cell (an administrator's
-   cancellation reason): it wraps rather than running past the table edge. */
+/* AFLDB-ISSUE-411 review L-4 (cycle 23 Dec 2026). At 1599.98px and narrower the design's match-list rule keeps a match row's
+   date and home team in view: the date in a fixed 5rem column, Home pinned beside it at 5rem. The fixture page's date is
+   not pinned, so scrolled cells (the status) passed under Home through the gap. On the fixture round tables nothing is
+   pinned: the date takes its natural width on one line and Home scrolls with its row (the selectors repeat the match-list
+   rule's shape to outrank it). The status is the one long cell (an administrator's cancellation reason): it wraps
+   rather than running past the table edge. */
 @media (max-width: 1599.98px) {
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3)) tbody tr > [data-ds-col="date"],
+  .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3)) thead tr > :nth-child(1) {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    white-space: nowrap;
+  }
+
   .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3)) tbody tr > [data-ds-col="home"],
   .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table:has(tbody tr > [data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3)) thead tr > :nth-child(3) {
     position: static;
@@ -3764,4 +3773,11 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
 .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page .ds-fx-anchored [data-ds-scroll] .ds-table td[data-ds-col="status"] {
   min-width: 8rem;
   white-space: normal;
+}
+
+/* AFLDB-ISSUE-411 (cycle 23 Dec 2026): the club page's "Upcoming fixtures" panel. Its date is the row's pinned first cell,
+   which wraps between words on a phone (ISSUE-394, written for names); at 390px a date stood on four lines
+   ("Sat / 20 / Mar / 2027"). The date keeps one line (the selector outranks that rule; it is not a pin, O-1). */
+.site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"] .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table tbody tr > td[data-ds-col="date"]:nth-child(1) {
+  white-space: nowrap;
 }
