@@ -1,0 +1,246 @@
+// Stream F (overnight 22-23 Dec 2026) keyboard-focus probe for ISSUE-407, ISSUE-420 (B3-001/B3-002) and ISSUE-406 admin.
+// Loopback builds on streamanator ONLY (ports 3630-3639), private cluster DB. Adapted from the ISSUE-406 W-A11Y probe
+// (docs/v2/evidence/issue-404-406-20261220/validation/tools/val-probe.cjs): same coverage grid, plus an explicit
+// elementFromPoint at the focus-rect centre, and listbox/menu state per step.
+// usage: node f-probe.cjs <repo-with-playwright> <port> <out.json> <label> --mode search|menus|trail|admin
+//        [--widths 390,1440] [--engine chromium|firefox] [--steps 30] [--shots dir] [--term "Marcus Bontempelli"]
+//        [--admin-dir <dir holding email, password, totp 0600 files>]
+'use strict';
+const fs = require('node:fs'); const path = require('node:path'); const crypto = require('node:crypto'); const { createRequire } = require('node:module');
+const argv = process.argv.slice(2); const [repo, port, outFile, label] = argv;
+const flag = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
+if (!/^363\d$/.test(String(port))) { console.error('REFUSE port (stream F range 3630-3639)'); process.exit(4); }
+const url = `http://127.0.0.1:${port}`;
+const rq = createRequire(path.join(repo, 'package.json'));
+const widths = flag('--widths', '390,1440').split(',').map(Number);
+const STEPS = Number(flag('--steps', '30')); const MODE = flag('--mode', 'search'); const SHOTS = flag('--shots');
+const engine = flag('--engine', 'chromium'); const TERM = flag('--term', 'Marcus Bontempelli'); const TYPE = flag('--type', 'Bontemp');
+
+function LIB() {
+  const R = (n) => Math.round(n * 10) / 10;
+  const nm = (e) => (e ? `${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]}` : 'nothing');
+  const listboxOf = (e) => (e && e.closest ? e.closest('[role=listbox]') : null);
+  const state = () => {
+    const a = document.activeElement; if (!a || a === document.body || a === document.documentElement) return { none: true };
+    const rects = a.getClientRects(); const r = rects.length ? rects[0] : a.getBoundingClientRect(); if (!r.width || !r.height) return { none: true, hidden: true };
+    const cell = a.closest('th,td'); let vis = 0; let off = 0; let cov = 0; let byListbox = 0; const by = {}; const N = 6; const M = 4;
+    const mine = (h) => h && (a === h || a.contains(h) || h.contains(a) || (cell && h.closest('th,td') === cell));
+    for (let i = 0; i < N; i += 1) for (let j = 0; j < M; j += 1) {
+      const x = r.left + ((i + 0.5) / N) * r.width; const y = r.top + ((j + 0.5) / M) * r.height;
+      if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) { off += 1; continue; }
+      const h = document.elementFromPoint(x, y);
+      if (mine(h)) { vis += 1; continue; }
+      cov += 1; if (listboxOf(h)) byListbox += 1;
+      let n = h; let name = nm(h);
+      for (; n && n !== document.documentElement; n = n.parentElement) { const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') { name = `${nm(n)}(${p})`; break; } }
+      if (listboxOf(h)) name = 'listbox';
+      by[name] = (by[name] || 0) + 1;
+    }
+    // The brief's check: elementFromPoint at the centre of the focus rect.
+    const cx = r.left + r.width / 2; const cy = r.top + r.height / 2;
+    const inView = cx >= 0 && cy >= 0 && cx < innerWidth && cy < innerHeight;
+    const ch = inView ? document.elementFromPoint(cx, cy) : null;
+    const centre = !inView ? 'offscreen' : (mine(ch) ? 'visible' : (listboxOf(ch) ? 'listbox' : `covered:${nm(ch)}`));
+    const tot = N * M; const topBy = Object.entries(by).sort((p, q) => q[1] - p[1])[0];
+    const lbs = [...document.querySelectorAll('[role=listbox]')].filter((l) => l.getClientRects().length);
+    return {
+      tag: a.tagName.toLowerCase(), role: a.getAttribute('role') || '', text: (a.innerText || a.getAttribute('aria-label') || a.id || a.value || '').trim().slice(0, 30),
+      top: R(r.top), bottom: R(r.bottom), left: R(r.left), visFrac: R(vis / tot * 100) / 100, covFrac: R(cov / tot * 100) / 100,
+      offFrac: R(off / tot * 100) / 100, byListbox, by: topBy ? topBy[0] : '', centre, y: R(scrollY), listboxOpen: lbs.length,
+    };
+  };
+  const listbox = () => {
+    const input = document.querySelector('input[role=combobox]');
+    const lbs = [...document.querySelectorAll('[role=listbox]')].filter((l) => l.getClientRects().length);
+    return { open: lbs.length, expanded: input ? input.getAttribute('aria-expanded') : null, activedescendant: input ? input.getAttribute('aria-activedescendant') : null, value: input ? input.value : null, focused: document.activeElement === input, options: lbs[0] ? lbs[0].querySelectorAll('[role=option]').length : 0 };
+  };
+  const frames = () => new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(res, 60))));
+  return { state, listbox, frames, R };
+}
+const LIBSRC = `window.__a = (${LIB.toString()})(); 0`;
+
+function totp(secret) {
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; const clean = secret.toUpperCase().replace(/[^A-Z2-7]/g, '');
+  const bytes = []; let bits = 0; let value = 0;
+  for (const c of clean) { value = (value << 5) | A.indexOf(c); bits += 5; if (bits >= 8) { bytes.push((value >>> (bits - 8)) & 0xff); bits -= 8; } }
+  const msg = Buffer.alloc(8); msg.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000)));
+  const d = crypto.createHmac('sha1', Buffer.from(bytes)).update(msg).digest(); const o = d[d.length - 1] & 0x0f;
+  return String((d.readUInt32BE(o) & 0x7fffffff) % 1000000).padStart(6, '0');
+}
+
+(async () => {
+  const { chromium, firefox } = rq('@playwright/test'); const eng = { chromium, firefox }[engine];
+  const browser = await eng.launch();
+  const out = { label, engine, version: browser.version(), url, mode: MODE, at: new Date().toISOString(), rows: [], errors: [] };
+  let storageState;
+  const PREVIEW = flag('--preview');
+  if (MODE === 'admin' || PREVIEW) {
+    const dir = flag('--admin-dir'); const email = fs.readFileSync(path.join(dir, 'email'), 'utf8').trim();
+    const password = fs.readFileSync(path.join(dir, 'password'), 'utf8').trim(); const secret = fs.readFileSync(path.join(dir, 'totp'), 'utf8').trim();
+    // A TOTP code is accepted once per 30 s step (RFC 6238 replay rule): wait for a step no earlier run has used.
+    // Concurrent runs claim a step each with an exclusive create, so no two logins share a code.
+    const claims = path.join(dir, 'steps'); fs.mkdirSync(claims, { recursive: true, mode: 0o700 });
+    let step = Math.floor(Date.now() / 30000) + 1;
+    for (;; step += 1) { try { fs.closeSync(fs.openSync(path.join(claims, String(step)), 'wx', 0o600)); break; } catch (e) { if (e.code !== 'EEXIST') throw e; } }
+    const wait = step * 30000 + 1500 - Date.now(); if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }); await ctx.addCookies([{ name: 'afldb_consent', value: 'declined', url }]); const page = await ctx.newPage();
+    await page.goto(`${url}/admin/login`, { waitUntil: 'load' });
+    await page.fill('input[name=email]', email); await page.fill('input[name=password]', password); await page.fill('input[name=totp]', totp(secret));
+    await Promise.all([page.waitForURL((u) => !/\/admin\/login/.test(String(u)), { timeout: 30000 }), page.locator('form button[type=submit]').first().click()]);
+    out.login = page.url().replace(url, '');
+    if (PREVIEW) {
+      // AFLDB-ISSUE-388 preview: the signed-in admin starts a Draft Mode preview of PREVIEW (loopback HTTP is allowed).
+      await page.goto(`${url}/admin/settings`, { waitUntil: 'load' });
+      await page.locator(`[data-preview-start="${PREVIEW}"]`).click();
+      await page.waitForTimeout(2500);
+      await page.goto(`${url}/`, { waitUntil: 'load' });
+      out.preview = await page.evaluate(() => { const r = document.querySelector('.site-design.ds-root, [data-site-design]'); return { banner: !!document.querySelector('.preview-banner'), root: r ? (r.getAttribute('data-site-design') || r.className).slice(0, 60) : null }; });
+    }
+    storageState = await ctx.storageState(); await ctx.close();
+  }
+  // As the ISSUE-406 probe: the consent banner is declined up front (it is a fixed bottom bar until answered).
+  const consent = [{ name: 'afldb_consent', value: 'declined', url }];
+  // --inject-css <file>: an EXPERIMENT only -- adds a candidate stylesheet to every page to test a proposed CSS fix
+  // without a rebuild. Results so produced are labelled by the run name; they are not a measurement of shipped code.
+  const INJECT = flag('--inject-css') ? fs.readFileSync(flag('--inject-css'), 'utf8') : null;
+  const mkCtx = async (w) => { const c = await browser.newContext({ viewport: { width: w, height: 800 }, deviceScaleFactor: 1, ...(storageState ? { storageState } : {}) }); await c.addCookies(consent);
+    if (INJECT) await c.addInitScript({ content: `document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.setAttribute('data-f-inject', ''); s.textContent = ${JSON.stringify(INJECT)}; document.head.appendChild(s); });` });
+    return c; };
+  const goto = async (page, p) => { const resp = await page.goto(url + p, { waitUntil: 'load' }); await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => { out.idleTimeouts = (out.idleTimeouts || 0) + 1; }); await page.evaluate(LIBSRC); await page.evaluate(() => document.fonts.ready.then(() => true)); await page.waitForTimeout(900); return resp; };
+  const settle = (page) => page.evaluate(() => window.__a.frames());
+  const shot = async (page, name) => { if (!SHOTS) return; fs.mkdirSync(SHOTS, { recursive: true }); fs.writeFileSync(path.join(SHOTS, `${label}-${name}.png`), await page.screenshot({ animations: 'disabled' })); };
+  const focusables = () => [...document.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter((x) => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length && !x.closest('[hidden]') && getComputedStyle(x).visibility !== 'hidden');
+
+  // A forward or reverse Tab walk; every step records the coverage verdict.
+  const walk = async (page, key, name, p, w) => {
+    await page.evaluate(() => { window.scrollTo(0, 0); if (document.activeElement) document.activeElement.blur(); });
+    const rec = { steps: 0, full: 0, partial: 0, centreCovered: 0, listboxCovered: 0, listboxOpenSteps: 0, bad: [] }; let first = null; let shotDone = false;
+    for (let k = 0; k < STEPS; k += 1) {
+      if (key === 'Shift+Tab' && k === 0) { await page.evaluate(`(${focusables.toString()})().slice(-1)[0]?.focus()`); } else await page.keyboard.press(key);
+      await settle(page); const s = await page.evaluate(() => window.__a.state());
+      if (s.none) { if (k === 0) continue; break; }
+      const id = `${s.tag}|${s.text}|${s.left}`; if (first === null) first = id; else if (id === first && k > 2) break;
+      rec.steps += 1; if (s.listboxOpen) rec.listboxOpenSteps += 1;
+      const full = s.visFrac === 0 && s.offFrac < 1; const part = !full && s.covFrac > 0;
+      if (full) rec.full += 1; else if (part) rec.partial += 1;
+      if (s.centre !== 'visible' && s.centre !== 'offscreen') rec.centreCovered += 1;
+      if (s.byListbox > 0) rec.listboxCovered += 1;
+      if (s.centre === 'offscreen') { rec.offCentre = (rec.offCentre || 0) + 1; (rec.offTexts = rec.offTexts || []).length < 12 && rec.offTexts.push(`${s.text}@${s.left},${s.top}`); }
+      if ((full || part || s.centre !== 'visible') && rec.bad.length < 6) rec.bad.push({ k, tag: s.tag, text: s.text, top: s.top, vis: s.visFrac, cov: s.covFrac, by: s.by, centre: s.centre });
+      if ((s.byListbox > 0 || full) && !shotDone) { shotDone = true; await shot(page, `${p.replace(/[^a-z0-9]+/gi, '_')}-${w}-${name}-covered`); }
+    }
+    return rec;
+  };
+
+  const t0 = Date.now();
+  for (const w of widths) {
+    if (MODE === 'search') {
+      const p = `/search?q=${encodeURIComponent(TERM)}`;
+      let ctx = await mkCtx(w); let page = await ctx.newPage(); page.setDefaultNavigationTimeout(120000);
+      const row = { w, path: p };
+      try {
+        await goto(page, p); row.onLoad = await page.evaluate(() => window.__a.listbox()); await shot(page, `search-${w}-onload`);
+        row.fwd = await walk(page, 'Tab', 'fwd', p, w);
+        await goto(page, p); row.rev = await walk(page, 'Shift+Tab', 'rev', p, w);
+        // Typing scenario: the reader types, the list opens, then Tab moves on.
+        await goto(page, p); const input = page.locator('main input[role=combobox], input[role=combobox]').first();
+        await input.click(); await input.fill(''); await input.pressSequentially(TYPE, { delay: 40 });
+        await page.waitForSelector('[role=listbox]', { state: 'visible', timeout: 6000 }).catch(() => {});
+        row.typed = await page.evaluate(() => window.__a.listbox()); await shot(page, `search-${w}-typed-open`);
+        await page.keyboard.press('Tab'); await settle(page);
+        row.afterTab = { ...(await page.evaluate(() => window.__a.listbox())), focus: await page.evaluate(() => window.__a.state()) }; await shot(page, `search-${w}-typed-tab`);
+        // A second Tab leaves the box (the first lands on the box's own Search button).
+        await page.keyboard.press('Tab'); await settle(page);
+        row.afterTab2 = { ...(await page.evaluate(() => window.__a.listbox())), focus: await page.evaluate(() => window.__a.state()) }; await shot(page, `search-${w}-typed-tab2`);
+        // Arrow keys, aria-activedescendant, Escape (closes, keeps the text), Down reopens, Enter chooses.
+        await input.focus(); await input.fill(''); await input.pressSequentially(TYPE, { delay: 40 });
+        await page.waitForSelector('[role=listbox]', { state: 'visible', timeout: 6000 }).catch(() => {});
+        await page.keyboard.press('ArrowDown'); await settle(page); row.down1 = await page.evaluate(() => window.__a.listbox());
+        await page.keyboard.press('ArrowDown'); await settle(page); row.down2 = await page.evaluate(() => window.__a.listbox());
+        await page.keyboard.press('Escape'); await settle(page); row.escape = await page.evaluate(() => window.__a.listbox());
+        await page.keyboard.press('ArrowDown'); await settle(page); row.reopen = await page.evaluate(() => window.__a.listbox());
+        const before = page.url();
+        await page.keyboard.press('Enter'); await page.waitForURL((u) => String(u) !== before, { timeout: 15000 }).catch(() => {});
+        row.enterTo = page.url().replace(url, '');
+        // Pointer: a click on the first suggestion still navigates (no blur-before-click loss).
+        await goto(page, p); await input.click(); await input.fill(''); await input.pressSequentially(TYPE, { delay: 40 });
+        await page.waitForSelector('[role=listbox] [role=option]', { state: 'visible', timeout: 6000 }).catch(() => {});
+        const optText = await page.locator('[role=listbox] [role=option]').first().innerText().catch(() => null);
+        const before2 = page.url();
+        await page.locator('[role=listbox] [role=option]').first().click({ timeout: 5000 }).catch((e) => { row.clickError = String(e).slice(0, 100); });
+        await page.waitForURL((u) => String(u) !== before2, { timeout: 15000 }).catch(() => {});
+        row.click = { option: optText ? optText.replace(/\s+/g, ' ').slice(0, 60) : null, to: page.url().replace(url, '') };
+      } catch (e) { out.errors.push({ w, error: String(e).slice(0, 200) }); }
+      out.rows.push(row); await ctx.close();
+    } else if (MODE === 'menus') {
+      for (const route of (flag('--routes', '/,/players')).split(',')) {
+        const ctx = await mkCtx(w); const page = await ctx.newPage(); page.setDefaultNavigationTimeout(120000);
+        try {
+          await goto(page, route);
+          const toggles = await page.evaluate(() => [...document.querySelectorAll('[data-ds-toggle]')].filter((b) => b.getClientRects().length && getComputedStyle(b).visibility !== 'hidden').map((b) => b.getAttribute('data-ds-toggle')));
+          for (const t of toggles) {
+            const row = { w, route, toggle: t };
+            const panelState = () => page.evaluate((t) => { const b = document.querySelector(`[data-ds-toggle="${t}"]`); const id = b.getAttribute('aria-controls'); const panel = id ? document.getElementById(id) : null; return { expanded: b.getAttribute('aria-expanded'), panelVisible: !!(panel && !panel.hidden && panel.getClientRects().length), focusInside: !!(panel && panel.contains(document.activeElement)), activeIsToggle: document.activeElement === b }; }, t);
+            // Forward: open from the keyboard, Tab until focus leaves toggle + panel.
+            await goto(page, route); await page.focus(`[data-ds-toggle="${t}"]`); await page.keyboard.press('Enter'); await settle(page);
+            row.opened = await panelState(); await shot(page, `menu-${t}-${w}${route.replace(/\//g, '_')}-open`);
+            let k = 0; let left = null;
+            for (; k < 60; k += 1) {
+              await page.keyboard.press('Tab'); await settle(page);
+              const s = await page.evaluate((t) => { const b = document.querySelector(`[data-ds-toggle="${t}"]`); const panel = document.getElementById(b.getAttribute('aria-controls')); const a = document.activeElement; return { outside: !(panel && panel.contains(a)) && a !== b }; }, t);
+              if (s.outside) { left = { k, ...(await panelState()), focus: await page.evaluate(() => window.__a.state()) }; break; }
+            }
+            row.tabOut = left; await shot(page, `menu-${t}-${w}${route.replace(/\//g, '_')}-tabout`);
+            // Shift+Tab from inside back to the toggle keeps it open.
+            await goto(page, route); await page.focus(`[data-ds-toggle="${t}"]`); await page.keyboard.press('Enter'); await settle(page);
+            const st0 = await panelState(); if (!st0.focusInside) { await page.keyboard.press('Tab'); await settle(page); }
+            await page.keyboard.press('Shift+Tab'); await settle(page); row.shiftBack = await panelState();
+            // Reverse out: Shift+Tab on past the toggle into the page (the path to content behind a fixed panel).
+            let rk = 0; row.revOut = null;
+            for (; rk < 12; rk += 1) {
+              await page.keyboard.press('Shift+Tab'); await settle(page);
+              const o = await page.evaluate((t) => { const b = document.querySelector(`[data-ds-toggle="${t}"]`); const panel = document.getElementById(b.getAttribute('aria-controls')); const a = document.activeElement; return !(panel && panel.contains(a)) && a !== b && a !== document.body; }, t);
+              if (o) { row.revOut = { k: rk, ...(await panelState()), focus: await page.evaluate(() => window.__a.state()) }; await shot(page, `menu-${t}-${w}${route.replace(/\//g, '_')}-revout`); break; }
+            }
+            // Escape closes and returns focus to the toggle.
+            await page.focus(`[data-ds-toggle="${t}"]`); if ((await panelState()).expanded !== 'true') { await page.keyboard.press('Enter'); await settle(page); }
+            await page.keyboard.press('Escape'); await settle(page); row.escape = await panelState();
+            // Outside press closes.
+            await page.focus(`[data-ds-toggle="${t}"]`); await page.keyboard.press('Enter'); await settle(page);
+            const pt = await page.evaluate((t) => { const b = document.querySelector(`[data-ds-toggle="${t}"]`); const panel = document.getElementById(b.getAttribute('aria-controls')); for (const y of [innerHeight * 0.5, innerHeight * 0.3, innerHeight * 0.7, 20]) for (const x of [innerWidth * 0.5, 10, innerWidth - 10]) { const h = document.elementFromPoint(x, y); if (h && !(panel && panel.contains(h)) && !b.contains(h) && !h.closest('a,button,input,select,textarea,summary,label')) return { x, y }; } return null; }, t);
+            if (pt) { await page.mouse.click(pt.x, pt.y); await settle(page); row.outsidePress = await panelState(); } else row.outsidePress = 'no-point';
+            out.rows.push(row);
+          }
+          if (toggles.length === 0) out.rows.push({ w, route, toggle: null });
+        } catch (e) { out.errors.push({ w, route, error: String(e).slice(0, 200) }); }
+        await ctx.close();
+      }
+    } else if (MODE === 'trail') {
+      for (const route of (flag('--routes', '/grid-solver,/grid-solver/no-such-page-420,/players/compare,/search')).split(',')) {
+        const ctx = await mkCtx(w); const page = await ctx.newPage();
+        try {
+          const resp = await goto(page, route);
+          const trail = await page.evaluate(() => { const n = document.querySelector('[data-ds-trail]'); return n ? n.innerText.replace(/\s+/g, ' ').trim() : null; });
+          const grid = await page.evaluate(() => [...document.querySelectorAll('a[href^="/grid-solver"]')].filter((a) => a.getClientRects().length).map((a) => a.closest('[data-ds-trail]') ? 'trail' : (a.closest('header') ? 'header' : 'other')));
+          out.rows.push({ w, route, status: resp ? resp.status() : 0, trail, gridLinks: grid });
+          await shot(page, `trail-${w}${route.replace(/\//g, '_')}`);
+        } catch (e) { out.errors.push({ w, route, error: String(e).slice(0, 200) }); }
+        await ctx.close();
+      }
+    } else if (MODE === 'admin') {
+      for (const route of (flag('--routes', '/admin,/admin/settings,/admin/player-links,/admin/audit,/admin/data-editor,/admin/fixtures,/admin/nl-search,/admin/admins')).split(',')) {
+        const ctx = await mkCtx(w); const page = await ctx.newPage(); page.setDefaultNavigationTimeout(120000);
+        try {
+          const resp = await goto(page, route); const row = { w, route, status: resp ? resp.status() : 0, at: page.url().replace(url, '') };
+          row.chrome = await page.evaluate(() => [...document.querySelectorAll('.site-header, .admin-nav, .mobile-tab-bar, [class*=tab-bar]')].map((e) => ({ n: `${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]}`, pos: getComputedStyle(e).position, top: Math.round(e.getBoundingClientRect().top), h: Math.round(e.getBoundingClientRect().height) })));
+          row.fwd = await walk(page, 'Tab', 'fwd', route, w);
+          await goto(page, route); row.rev = await walk(page, 'Shift+Tab', 'rev', route, w);
+          out.rows.push(row);
+        } catch (e) { out.errors.push({ w, route, error: String(e).slice(0, 200) }); }
+        await ctx.close();
+      }
+    }
+  }
+  await browser.close();
+  fs.writeFileSync(outFile, JSON.stringify(out, null, 1)); console.log(`done ${label} rows ${out.rows.length} errors ${out.errors.length} in ${Math.round((Date.now() - t0) / 1000)}s`);
+})().catch((e) => { console.error(e); process.exit(1); });

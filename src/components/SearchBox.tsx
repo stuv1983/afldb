@@ -78,6 +78,56 @@ function sameStrings(a: string[], b: string[]): boolean {
 }
 
 /**
+ * AFLDB-ISSUE-407: whether a focus move to `next` (a `focusout`/`blur` event's `relatedTarget`) leaves `container`.
+ * `null` (focus went to the page body, another window, or nowhere) counts as leaving. The suggestions are options, not
+ * focus targets (an option's `mousedown` is prevented, so a click keeps focus in the field), so focus inside the box is
+ * only ever the field or its submit button.
+ */
+export function focusLeaves(container: { contains(node: Node | null): boolean } | null, next: EventTarget | null): boolean {
+  return !(container && next && container.contains(next as Node));
+}
+
+/**
+ * AFLDB-ISSUE-407: whether fetched suggestions are shown. Only while focus is in the search box: a field pre-filled from
+ * the URL (`/search?q=`) fetched and opened its list on load before, unasked, and the open list then covered the
+ * controls the reader tabbed to next. A fetch that lands after focus has left shows nothing either.
+ */
+export function suggestionsOpenAfterFetch(resultCount: number, focusWithin: boolean): boolean {
+  return resultCount > 0 && focusWithin;
+}
+
+export type ComboboxState = { open: boolean; active: number };
+
+/**
+ * AFLDB-ISSUE-407: the combobox's keyboard behaviour (WAI-ARIA APG combobox, list autocomplete), pure. `count` is the
+ * number of suggestions held. Returns the next state, whether the key was handled (the caller prevents the default), and
+ * the option to choose, if any. Down/Up move through the options, wrapping, and open a closed list that has options;
+ * Enter chooses the highlighted option (with none highlighted it is not handled, so the form submits); Escape closes an
+ * open list and is handled, so a `type=search` field does not also clear itself. Tab is never handled: focus moves on
+ * and the focus-out rule closes the list.
+ */
+export function comboboxKey(
+  state: ComboboxState,
+  key: string,
+  count: number,
+): { state: ComboboxState; handled: boolean; choose: number | null } {
+  const unhandled = { state, handled: false, choose: null };
+  if (count <= 0) return unhandled;
+  if (!state.open) {
+    if (key === 'ArrowDown') return { state: { open: true, active: 0 }, handled: true, choose: null };
+    if (key === 'ArrowUp') return { state: { open: true, active: count - 1 }, handled: true, choose: null };
+    return unhandled;
+  }
+  if (key === 'ArrowDown') return { state: { open: true, active: (state.active + 1) % count }, handled: true, choose: null };
+  if (key === 'ArrowUp') {
+    return { state: { open: true, active: state.active <= 0 ? count - 1 : state.active - 1 }, handled: true, choose: null };
+  }
+  if (key === 'Enter' && state.active >= 0 && state.active < count) return { state, handled: true, choose: state.active };
+  if (key === 'Escape') return { state: { open: false, active: -1 }, handled: true, choose: null };
+  return unhandled;
+}
+
+/**
  * Global search with keyboard-accessible autocomplete and dynamic animated placeholders (see changeLog.md).
  *
  * Requests are debounced and require a minimum query length, so typing
@@ -252,7 +302,11 @@ export function SearchBox({
         if (!res.ok) return;
         const data = (await res.json()) as { results: Suggestion[] };
         setSuggestions(data.results);
-        setOpen(data.results.length > 0);
+        // ISSUE-407: open only while the reader is in the box (never on load from a `?q=` value).
+        setOpen(suggestionsOpenAfterFetch(
+          data.results.length,
+          typeof document !== 'undefined' && Boolean(boxRef.current?.contains(document.activeElement)),
+        ));
         setActive(-1);
       } catch {
         // Aborted or offline: leave the previous suggestions in place.
@@ -272,27 +326,34 @@ export function SearchBox({
 
   function go(suggestion: Suggestion) {
     setOpen(false);
+    setActive(-1);
     router.push(searchResultHref(suggestion));
   }
 
   function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    if (!open || suggestions.length === 0) return;
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      setActive((i) => (i + 1) % suggestions.length);
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      setActive((i) => (i <= 0 ? suggestions.length - 1 : i - 1));
-    } else if (event.key === 'Enter' && active >= 0) {
-      event.preventDefault();
-      go(suggestions[active]);
-    } else if (event.key === 'Escape') {
-      setOpen(false);
+    const result = comboboxKey({ open, active }, event.key, suggestions.length);
+    if (!result.handled) return;
+    event.preventDefault();
+    if (result.choose !== null) {
+      go(suggestions[result.choose]);
+      return;
     }
+    setOpen(result.state.open);
+    setActive(result.state.active);
   }
 
   return (
-    <div ref={boxRef} style={{ position: 'relative' }}>
+    <div
+      ref={boxRef}
+      style={{ position: 'relative' }}
+      // ISSUE-407: close the list when keyboard (or any) focus leaves the box, so it never covers the next control.
+      onBlur={(event) => {
+        if (focusLeaves(event.currentTarget, event.relatedTarget)) {
+          setOpen(false);
+          setActive(-1);
+        }
+      }}
+    >
       <form className="search-form search-box-form" action="/search" role="search">
         <label htmlFor={`${listId}-input`} className="visually-hidden">
           {scope === 'aflw' ? 'Search AFLW' : 'Search AFL history'}
@@ -312,7 +373,7 @@ export function SearchBox({
           aria-expanded={open}
           aria-controls={listId}
           aria-autocomplete="list"
-          aria-activedescendant={active >= 0 ? `${listId}-opt-${active}` : undefined}
+          aria-activedescendant={open && active >= 0 ? `${listId}-opt-${active}` : undefined}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           onChange={(e) => setQuery(e.target.value)}
@@ -342,6 +403,10 @@ export function SearchBox({
             maxHeight: '20rem',
             overflowY: 'auto',
           }}
+          // A press anywhere in the list keeps focus in the field (CAND-M review RF A-1): the list scrolls past 20rem, and
+          // a press on its own scrollbar targets this element, not an option, so without this it blurred the field and
+          // the focus-out close shut the list mid-drag. An option's own handler still runs first and navigates.
+          onMouseDown={(event) => event.preventDefault()}
         >
           {suggestions.map((s, i) => (
             <li

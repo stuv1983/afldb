@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Stream F isolated production builds and loopback servers (private cluster 55690, app ports 3630-3639 only).
+#   build-serve.sh build <ws> <design...>     # next build per design under the heavy semaphore; standalone kept in F/out/<ws>-<design>
+#   build-serve.sh start <ws>-<design> <port> # loopback server (1 worker) on 127.0.0.1:<port>, DB afldb_v2_fapp_test
+#   build-serve.sh stop <port>
+set -uo pipefail
+export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+unset NODE_OPTIONS NODE_PATH
+export NEXT_TELEMETRY_DISABLED=1 AFLDB_BUILD_WORKERS=4
+F=/mnt/ssd/afldb-overnight-20261222/F; H=/mnt/ssd/afldb-overnight-20261222/heavy.sh
+export AFLDB_V2_PG_ROOT=$F/base-pg AFLDB_V2_PG_PORT=55690 AFLDB_V2_PG_BIN=/usr/lib/postgresql/16/bin
+DB=afldb_v2_fapp_test
+mkdir -p $F/out $F/logs
+[ -f $F/session.secret ] || { (umask 077; head -c 36 /dev/urandom | od -An -tx1 | tr -d ' \n' > $F/session.secret); }
+export AFLDB_SESSION_SECRET="$(cat $F/session.secret)" AFLDB_ENV=development AFLDB_BETA_GATE=off AFLDB_BETA_EPOCH=1
+IRB="node --import tsx $F/base/src/tools/v2/isolated-pg.ts"
+case "${1:?}" in
+  build)
+    ws="$2"; shift 2
+    for d in "$@"; do
+      out=$F/out/$ws-$d; [ -e "$out" ] && { echo "skip $ws-$d exists"; continue; }
+      cd $F/$ws/src; rm -rf .next site-design.build.json
+      export AFLDB_SITE_DESIGN="$d" AFLDB_BASE_URL=http://127.0.0.1:3630
+      echo "build $ws $d start $(date -Is)"
+      $H F:build-$ws-$d -- bash -c "cd $F/$ws/src && $IRB run $DB -- npm run build > $F/logs/build-$ws-$d.log 2>&1"; rc=$?
+      echo "build $ws $d end $(date -Is) rc=$rc $(tr -d '\n ' < site-design.build.json 2>/dev/null)"
+      [ $rc = 0 ] || { tail -30 $F/logs/build-$ws-$d.log; exit 1; }
+      mkdir -p "$out"; cp -a .next/standalone "$out/standalone"; cp site-design.build.json .next/BUILD_ID "$out/"
+    done
+    echo BUILD-DONE ;;
+  start)
+    name="$2"; port="$3"; case "$port" in 363[0-9]) ;; *) echo "REFUSE port"; exit 4;; esac
+    if ss -ltnH "sport = :$port" | grep -q .; then echo "REFUSE port in use"; exit 4; fi
+    S=$F/out/$name/standalone; [ -d "$S" ] || { echo "no build $name"; exit 4; }
+    cd "$S"
+    export NODE_ENV=production HOSTNAME=127.0.0.1 PORT="$port" AFLDB_WORKERS=1 AFLDB_POOL_MAX=3 AFLDB_BASE_URL=http://127.0.0.1:$port
+    setsid nohup bash -c "cd $F/base/src && exec $IRB run $DB -- bash -c 'cd $S && exec node server.js'" > $F/logs/server-$port.log 2>&1 < /dev/null &
+    echo $! > $F/logs/server-$port.pid
+    code=000; for i in $(seq 1 90); do code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port/api/health" || true); [ "$code" = 200 ] && break; sleep 1; done
+    echo "server $name port $port pgid $(cat $F/logs/server-$port.pid) health $code" ;;
+  stop)
+    port="$2"; p=$(cat $F/logs/server-$port.pid 2>/dev/null || true)
+    if [ -n "$p" ]; then kill -TERM -- "-$p" 2>/dev/null || kill "$p" 2>/dev/null; echo "stopped pgid $p"; fi
+    sleep 2; rm -f $F/logs/server-$port.pid; ss -ltnH "sport = :$port" | head -2 ;;
+esac
