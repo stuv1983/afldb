@@ -6,17 +6,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { sectionTrail } from '@/components/site-design/club-archive/nav';
+import type { NavItem } from '@/lib/site-nav-model';
 
 /**
  * Section-level trail (AFLDB-ISSUE-388 plan I-6, R5-388-08): "Home > section".
  * Plain markup, no JSON-LD (the pages' own breadcrumb data stays equal to
  * Classic's). It is NOT named "Breadcrumb": pages keep that landmark name, so
  * a page that renders its own trail sits below this one until its phase.
- * Renders nothing on `/` or on a path no nav item claims.
+ * Renders nothing on `/` or on a path no nav item claims. `tools` is the
+ * audience-filtered tool list (AFLDB-ISSUE-420, B3-001).
  */
-export function ClubArchiveTrail() {
+export function ClubArchiveTrail({ tools }: { tools: NavItem[] }) {
   const pathname = usePathname() ?? '/';
-  const trail = sectionTrail(pathname);
+  const trail = sectionTrail(pathname, tools);
   if (trail.length === 0) return null;
 
   return (

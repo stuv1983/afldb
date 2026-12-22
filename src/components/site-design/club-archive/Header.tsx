@@ -4,10 +4,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 
 import { archiveNav, type ArchiveNavItem } from '@/components/site-design/club-archive/nav';
 import { SearchPageHeaderSearch } from '@/components/site-design/header-search-scope';
+import { useCloseOnFocusAway, useCloseOnOutsidePress } from '@/components/site-design/menu-dismiss';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { inAflw, isCurrentSection, type NavItem } from '@/lib/site-nav-model';
 
@@ -41,6 +42,12 @@ export function ClubArchiveHeader({ tools }: { tools: NavItem[] }) {
   }
   const open = openAt === pathname;
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  // AFLDB-ISSUE-420 (B3-002): keyboard focus leaving the toggle and the drawer, or a press outside them, closes it.
+  const inside = useMemo(() => [toggleRef, panelRef], []);
+  const closeDrawer = useCallback(() => setOpenAt(null), []);
+  useCloseOnFocusAway(open, inside, closeDrawer);
+  useCloseOnOutsidePress(open, inside, closeDrawer);
   const items = archiveNav(pathname);
 
   useEffect(() => {
@@ -116,7 +123,7 @@ export function ClubArchiveHeader({ tools }: { tools: NavItem[] }) {
         </div>
       </div>
 
-      <div id={PANEL_ID} className="ds-ca-panel" data-ds-panel="tools" hidden={!open} onClick={closeOnLink}>
+      <div ref={panelRef} id={PANEL_ID} className="ds-ca-panel" data-ds-panel="tools" hidden={!open} onClick={closeOnLink}>
         <div className="ds-ca-panel-inner">
           <nav className="ds-ca-drawer-archive" aria-label="Archive menu" data-ds-nav="primary">
             <p className="ds-ca-label">Archive</p>

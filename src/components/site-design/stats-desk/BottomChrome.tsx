@@ -12,6 +12,7 @@ import {
   useEscapeToClose,
   useOutsideToClose,
 } from '@/components/site-design/stats-desk/sd-nav';
+import { useCloseOnFocusAway } from '@/components/site-design/menu-dismiss';
 import { AFLW_QUICK_TABS, QUICK_TABS, inAflw, isCurrentSection, type NavItem } from '@/lib/site-nav-model';
 
 const MORE_ID = 'ds-sd-more';
@@ -47,7 +48,8 @@ function tabIcon(label: string): ReactNode {
  * a More button. `[data-ds-panel="more"]` lists the FULL primary set (the same
  * groups as the desktop rail) and every tool, so nothing reachable on a desktop is
  * missing on a phone. Both are fixed to the viewport inside the wrapper (no portal).
- * Escape closes the panel and returns focus to More; so does a press outside it. A
+ * Escape closes the panel and returns focus to More; a press outside it, or keyboard
+ * focus moving outside it and More (AFLDB-ISSUE-420), closes it in place. A
  * tap on a link inside it closes it (even when the pathname does not change), and so
  * does any navigation. At 761px and wider the CSS hides all of it.
  */
@@ -70,6 +72,9 @@ export function BottomChrome({ tools }: { tools: NavItem[] }) {
   const inside = useMemo(() => [panelRef, toggleRef], []);
   useEscapeToClose(open, close);
   useOutsideToClose(open, inside, close);
+  // AFLDB-ISSUE-420 (B3-002): Tab past the panel's last link closes it, so focus never sits behind the fixed panel.
+  const closeOnFocusAway = useCallback(() => close(false), [close]);
+  useCloseOnFocusAway(open, inside, closeOnFocusAway);
 
   // Taken to the panel on open, so a keyboard or screen-reader user is not left
   // on the bar behind it.

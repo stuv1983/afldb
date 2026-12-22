@@ -20,13 +20,15 @@ import '@/styles/designs/club-archive.css';
  * (placed by the frame), footer; all are siblings of `<main>`, none inside it.
  */
 export function ClubArchiveShell(input: ShellInput): ShellParts {
+  // One audience-filtered tool list for the header and the trail (AFLDB-ISSUE-420, B3-001).
+  const tools = toolNavFor(input.gridAudience);
   return {
     before: (
       <>
         <a className="skip-link ds-skip-link" href="#main">Skip to content</a>
         {input.banner}
-        <ClubArchiveHeader tools={toolNavFor(input.gridAudience)} />
-        <ClubArchiveTrail />
+        <ClubArchiveHeader tools={tools} />
+        <ClubArchiveTrail tools={tools} />
       </>
     ),
     after: (
