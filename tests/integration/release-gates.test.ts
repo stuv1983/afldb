@@ -35,6 +35,11 @@
  *     2026 debutants carry no birth date. They will go stale when the next
  *     baseline is accepted (a season added to the fitzRoy core, or a club-list
  *     snapshot newer than club-lists-20260905). Each says so where it is pinned.
+ *
+ * 22 Dec 2026 (successor of the seven AFLDB-ISSUE-108 skips): the draft-link and birth-date gates that were skipped on
+ * legacy pins are restored as invariants with expectations derived from tracked inputs or the writers' own rules, each
+ * with rolled-back corruptions proving it can fail. A requirement the canonical pipeline still does not meet stays a
+ * title-tagged `[tracked gap: …]` skip that keeps the original assertion (docs/testing.md section 9), never a silent one.
  */
 import './guard';
 
@@ -663,6 +668,92 @@ describe('gate: club organizations and identities', () => {
 // ---------------------------------------------------------------------
 // IMMUTABLE — draft links
 // ---------------------------------------------------------------------
+// Restored 22 Dec 2026 (successor of the AFLDB-ISSUE-108 skips). Three gates here were unconditional skips pinned to a
+// legacy matcher's figures (3,459 linked, 1,498 never played, 100 backlog, 100 open issues) that canonical data cannot
+// reach. Their protections are restored with expectations DERIVED FROM THE TRACKED, REVIEWED IMPORT INPUTS, never from
+// the observed output:
+//   people   = the Stage A manifest's distinct_player_url_count (5,057);
+//   linked   = (bridge v3 parent bridges[] ∪ ledger `linked`) \ ledger `confirmed_unlinked`
+//              (3,562 bridged + the 2 ledger links outside the bridge = 3,564; the other 3 are inside it);
+//   unlinked = people − linked, split by the importer's own rule: backlog ⇔ unlinked and the source reports senior
+//              games (import_draftguru.py; migration 019 draft_persons_backlog_ck).
+// BASELINE-PINNED: they hold on the seeded base, which imports the Stage B3 bridge (docs/testing.md section 4). An
+// unbridged base, or one bridged with a child that withholds parent mappings, fails them by design, and the message
+// says which. The parent, not AFLDB_DRAFTGURU_BRIDGE, is the oracle: that child is exported from the database under
+// test, so it would be circular. Each is shown able to fail by a rolled-back corruption below.
+type DraftExpectation = { people: number; linked: ReadonlySet<string> };
+
+function expectedDraftLinks(): DraftExpectation {
+  const manifest = readTrackedJson('docs/rebuild-manifests/draftguru/annual-html-20260826.json') as { distinct_player_url_count: number };
+  const bridge = readTrackedJson('data/reference/draftguru-person-bridge-20260918-v3.json') as { bridges: { player_url: string }[] };
+  const ledger = readTrackedJson('data/reference/draftguru-link-decisions.json') as {
+    decisions: { player_url: string; decision: string }[];
+  };
+  const linked = new Set(bridge.bridges.map((b) => b.player_url));
+  for (const d of ledger.decisions) {
+    if (d.decision === 'linked') linked.add(d.player_url);
+    else if (d.decision === 'confirmed_unlinked') linked.delete(d.player_url);
+    else throw new Error(`unknown DraftGuru ledger decision '${d.decision}' for ${d.player_url}`);
+  }
+  return { people: manifest.distinct_player_url_count, linked };
+}
+
+const sample = (values: readonly (string | number)[]) => values.slice(0, 3).join(', ') + (values.length > 3 ? ', …' : '');
+
+/** Identity resolved once per person, and exactly the reviewed links. Empty means it holds. */
+async function draftIdentityViolations(q: Q, expected: DraftExpectation): Promise<string[]> {
+  const rows = await q<{ url: string; linked: boolean; draftguru: boolean }[]>`
+    SELECT dp.player_url AS url, dp.player_id IS NOT NULL AS linked, s.key = 'draftguru' AS draftguru
+      FROM draft_persons dp JOIN sources s ON s.id = dp.source_id
+  `;
+  const out: string[] = [];
+  if (rows.length !== expected.people) {
+    out.push(`${rows.length} draft persons, not the ${expected.people} the Stage A manifest records`);
+  }
+  const linked = new Set(rows.filter((r) => r.draftguru && r.linked).map((r) => r.url));
+  const missing = [...expected.linked].filter((u) => !linked.has(u)).sort();
+  const extra = [...linked].filter((u) => !expected.linked.has(u)).sort();
+  if (missing.length) {
+    out.push(`${missing.length} person(s) the reviewed bridge or ledger links are unlinked (an unbridged base, or a bridge `
+      + `child withholding parent mappings): ${sample(missing)}`);
+  }
+  if (extra.length) out.push(`${extra.length} person(s) linked outside the reviewed bridge and ledger: ${sample(extra)}`);
+  return out;
+}
+
+/** Genuine non-players kept apart from a real matching backlog. Empty means it holds. */
+async function backlogPartitionViolations(q: Q, expected: DraftExpectation): Promise<string[]> {
+  const [r] = await q<{ people: number; linked: number; backlog: number; neverPlayed: number; unflagged: number }[]>`
+    SELECT count(*)::int AS people, count(player_id)::int AS linked,
+           count(*) FILTER (WHERE is_matching_backlog)::int AS backlog,
+           count(*) FILTER (WHERE player_id IS NULL AND NOT is_matching_backlog)::int AS "neverPlayed",
+           count(*) FILTER (WHERE player_id IS NULL AND coalesce(reported_games, 0) > 0
+                              AND NOT is_matching_backlog)::int AS unflagged
+      FROM draft_persons
+  `;
+  const out: string[] = [];
+  // The completeness half of the backlog rule; the soundness half is `never flags a linked or non-playing person`.
+  if (r.unflagged > 0) out.push(`${r.unflagged} unlinked person(s) whose source reports senior games are not in the matching backlog`);
+  if (r.linked + r.neverPlayed + r.backlog !== r.people) {
+    out.push(`linked ${r.linked} + never played ${r.neverPlayed} + backlog ${r.backlog} is not the ${r.people} people`);
+  }
+  const unlinked = expected.people - expected.linked.size;
+  if (r.neverPlayed + r.backlog !== unlinked) {
+    out.push(`never played ${r.neverPlayed} + backlog ${r.backlog} is not the ${unlinked} people the reviewed bridge and ledger leave unlinked`);
+  }
+  return out;
+}
+
+/** Exactly one open unlinked_player_with_games issue per matching-backlog person, by count. Empty means it holds. */
+async function backlogIssueViolations(q: Q): Promise<string[]> {
+  const [r] = await q<{ backlog: number; issues: number }[]>`
+    SELECT (SELECT count(*)::int FROM draft_persons WHERE is_matching_backlog) AS backlog,
+           (SELECT count(*)::int FROM data_issues
+             WHERE issue_type = 'unlinked_player_with_games' AND resolved_at IS NULL) AS issues
+  `;
+  return r.backlog === r.issues ? [] : [`${r.backlog} matching-backlog person(s) but ${r.issues} open unlinked_player_with_games issue(s)`];
+}
+
 describe('gate: draft links', () => {
   // These counts are only meaningful over a quiescent draft dataset, and
   // draftguru-import.test.ts deliberately links real draft people to
@@ -705,19 +796,14 @@ describe('gate: draft links', () => {
     expect(row.people).toBe(5_057);
   });
 
-  // AFLDB-ISSUE-108: the 3,459-person link count required DraftGuru Stage B3
-  // (person-page -> AFL Tables identity bridge), which is optional and absent from
-  // the canonical default rebuild ("unbridged persons stay unmatched",
-  // docs/deployment.md §6a); without it 5 are linked via the seeded decision
-  // ledger. Skipped rather than re-pinned to 5 — 5 is the no-B3 floor, not a
-  // timeless invariant. Re-enable when Stage B3 is part of the standard rebuild.
-  it.skip('resolves identity once per person across 5,057 people', async () => {
-    const [row] = await sql<{ people: number; linked: number }[]>`
-      SELECT count(*)::int AS people, count(player_id)::int AS linked
-        FROM draft_persons
-    `;
-    expect(row.people).toBe(5_057);
-    expect(row.linked).toBe(3_459);
+  // History: pinned 3,459 linked (a legacy matcher's count) and skipped by AFLDB-ISSUE-108 while Stage B3 was absent
+  // from the rebuild. Stage B3 is now in the seeded base; the expectation is the reviewed link SET (see above).
+  it('resolves identity once per person across 5,057 people: exactly the reviewed bridge and ledger links', async () => {
+    const expected = expectedDraftLinks();
+    // Both from tracked inputs alone (no database read), so a changed input is caught here, not absorbed.
+    expect(expected.people).toBe(5_057);
+    expect(expected.linked.size).toBe(3_564);
+    expect((await draftIdentityViolations(sql, expected)).join(' | ')).toBe('');
   });
 
   it('propagates a person link to every row of that person', async () => {
@@ -750,25 +836,12 @@ describe('gate: draft links', () => {
     `).rejects.toThrow();
   });
 
-  // AFLDB-ISSUE-108: 1,498 never-played / 100 backlog were measured with 3,459
-  // persons linked (DraftGuru Stage B3). Without B3 in the canonical rebuild almost
-  // every played person is unlinked, so the backlog is not 100. Skipped, not
-  // re-pinned; re-enable with Stage B3.
-  it.skip('separates genuine non-players from a real matching backlog', async () => {
-    const [row] = await sql<{
-      backlog: number; neverPlayed: number;
-    }[]>`
-      SELECT count(*) FILTER (WHERE is_matching_backlog)::int AS backlog,
-             count(*) FILTER (WHERE player_id IS NULL
-                                AND NOT is_matching_backlog)::int AS "neverPlayed"
-        FROM draft_persons
-    `;
-    // 1,498 people were drafted and never played a senior game. Having
-    // no AFLDB player is the CORRECT outcome, not a defect to fix.
-    expect(row.neverPlayed).toBe(1_498);
-    // 100 people did play but are unlinked: 85 'unmatched' plus 15
-    // 'implausible'. This is the backlog worth working.
-    expect(row.backlog).toBe(100);
+  // History: pinned 1,498 never played / 100 backlog (the legacy matcher's split) and skipped by AFLDB-ISSUE-108. A
+  // drafted person who never played a senior game correctly has no AFLDB player; one who played and is unlinked is
+  // the backlog worth working. The requirement is the separation, so it is asserted as the importer's rule in both
+  // directions plus the partition of the reviewed unlinked population; the backlog SIZE is not a requirement.
+  it('separates genuine non-players from a real matching backlog', async () => {
+    expect((await backlogPartitionViolations(sql, expectedDraftLinks())).join(' | ')).toBe('');
   });
 
   it('never flags a linked or non-playing person as backlog', async () => {
@@ -780,16 +853,98 @@ describe('gate: draft links', () => {
     expect(row.n).toBe(0);
   });
 
-  // AFLDB-ISSUE-108: no canonical pipeline stage writes 'unlinked_player_with_games'
-  // data_issues (AFLDB-ISSUE-090 §27.5 — "no writer at all for
-  // unlinked_player_with_games backlog issues"), so this count is 0 after a clean
-  // rebuild. Skipped until that writer exists; paired with the backlog gate above.
-  it.skip('records the backlog as open data issues', async () => {
-    const [row] = await sql<{ n: number }[]>`
-      SELECT count(*)::int AS n FROM data_issues
-       WHERE issue_type = 'unlinked_player_with_games' AND resolved_at IS NULL
+  // History: pinned 100 open issues (= the legacy backlog) and skipped by AFLDB-ISSUE-108. The pairing is kept as a
+  // count equality (no writer exists to fix an issue shape to key a set on). It holds today only because the bridged
+  // base has no backlog: no canonical stage files unlinked_player_with_games (AFLDB-ISSUE-090 §27.5), so it turns red
+  // at the first backlog person. The missing writer itself is the declared gap right after it.
+  it('has exactly as many open unlinked_player_with_games issues as matching-backlog people', async () => {
+    expect((await backlogIssueViolations(sql)).join(' | ')).toBe('');
+  });
+
+  it.skip('[tracked gap: no canonical writer files unlinked_player_with_games issues (AFLDB-ISSUE-090 §27.5); '
+    + 'docs/testing.md section 9] records the matching backlog as open data issues', async () => {
+    // The original requirement, kept whole: it runs once a writer exists and a backlog is recorded by it.
+    const [row] = await sql<{ backlog: number; issues: number }[]>`
+      SELECT (SELECT count(*)::int FROM draft_persons WHERE is_matching_backlog) AS backlog,
+             (SELECT count(*)::int FROM data_issues
+               WHERE issue_type = 'unlinked_player_with_games' AND resolved_at IS NULL) AS issues
     `;
-    expect(row.n).toBe(100);
+    expect(row.backlog).toBeGreaterThan(0);
+    expect(row.issues).toBe(row.backlog);
+  });
+
+  // Non-vacuity: each draft gate above is shown able to fail, and a correct backlog person is shown accepted.
+  it('detects an unlinked bridged person, a link outside the review, an unflagged player and an unrecorded backlog person', async () => {
+    const expected = expectedDraftLinks();
+    const [played] = await sql<{ url: string }[]>`
+      SELECT player_url AS url FROM draft_persons
+       WHERE player_id IS NOT NULL AND coalesce(reported_games, 0) > 0 AND player_url = ANY(${[...expected.linked]}::text[])
+       ORDER BY player_url LIMIT 1
+    `;
+    expect(played, 'a reviewed, linked person who played').toBeDefined();
+    const unlinkedBridged = await inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      await q`UPDATE draft_persons SET player_id = NULL, link_status = 'unmatched' WHERE player_url = ${played.url}`;
+      const before = {
+        identity: await draftIdentityViolations(q, expected),
+        partition: await backlogPartitionViolations(q, expected),
+      };
+      // Flagging him as backlog satisfies the backlog rule, but not the reviewed partition or the issue count.
+      await q`UPDATE draft_persons SET is_matching_backlog = true WHERE player_url = ${played.url}`;
+      return { ...before, flaggedPartition: await backlogPartitionViolations(q, expected), issues: await backlogIssueViolations(q) };
+    });
+    expect(unlinkedBridged.identity).toContainEqual(expect.stringContaining('1 person(s) the reviewed bridge or ledger links are unlinked'));
+    expect(unlinkedBridged.partition).toContainEqual(expect.stringContaining('1 unlinked person(s) whose source reports senior games'));
+    expect(unlinkedBridged.partition).toContainEqual(expect.stringContaining('people the reviewed bridge and ledger leave unlinked'));
+    expect(unlinkedBridged.flaggedPartition).toEqual([expect.stringContaining('people the reviewed bridge and ledger leave unlinked')]);
+    expect(unlinkedBridged.issues).toEqual(['1 matching-backlog person(s) but 0 open unlinked_player_with_games issue(s)']);
+
+    const outsideReview = await inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      const [person] = await q<{ id: number }[]>`
+        SELECT id FROM draft_persons WHERE player_id IS NULL AND NOT (player_url = ANY(${[...expected.linked]}::text[]))
+         ORDER BY player_url LIMIT 1
+      `;
+      const [player] = await q<{ id: number }[]>`
+        SELECT id FROM players WHERE id NOT IN (SELECT player_id FROM draft_persons WHERE player_id IS NOT NULL)
+         ORDER BY id LIMIT 1
+      `;
+      await q`UPDATE draft_persons SET player_id = ${player.id}, link_status = 'resolved' WHERE id = ${person.id}`;
+      return draftIdentityViolations(q, expected);
+    });
+    expect(outsideReview).toEqual([expect.stringContaining('1 person(s) linked outside the reviewed bridge and ledger')]);
+
+    const strayIssue = await inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      await q`
+        INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description)
+        VALUES ('draft_person', NULL, 'unlinked_player_with_games', 'warning', 'release-gates rolled-back fixture')
+      `;
+      return backlogIssueViolations(q);
+    });
+    expect(strayIssue).toEqual(['0 matching-backlog person(s) but 1 open unlinked_player_with_games issue(s)']);
+  });
+
+  it('accepts a correctly flagged, recorded backlog person (the gates are not always violating)', async () => {
+    const expected = expectedDraftLinks();
+    const found = await inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      // An unlinked person the source now reports as having played: backlog, and recorded as such.
+      const [person] = await q<{ id: number }[]>`
+        SELECT id FROM draft_persons WHERE player_id IS NULL AND coalesce(reported_games, 0) = 0 ORDER BY player_url LIMIT 1
+      `;
+      await q`UPDATE draft_persons SET reported_games = 3, is_matching_backlog = true WHERE id = ${person.id}`;
+      await q`
+        INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description)
+        VALUES ('draft_person', ${person.id}, 'unlinked_player_with_games', 'warning', 'release-gates rolled-back fixture')
+      `;
+      return [
+        ...await draftIdentityViolations(q, expected),
+        ...await backlogPartitionViolations(q, expected),
+        ...await backlogIssueViolations(q),
+      ];
+    });
+    expect(found.join(' | ')).toBe('');
   });
 
   it('does not stack duplicate issues when a pass is re-run', async () => {
@@ -960,6 +1115,108 @@ describe('gate: absence is never zero', () => {
 const REPO_ROOT = join(__dirname, '..', '..');
 const readTrackedJson = (path: string) => JSON.parse(readFileSync(join(REPO_ROOT, path), 'utf8'));
 
+const DOB_ISSUE_TYPES = ['dob_conflict', 'dob_internal_conflict'];
+
+/**
+ * Where a source disagrees, the date already held is retained (the writers never overwrite an existing date; only a
+ * person adjudicates). Two grains. Evidence: a player whose evidence disagrees with the stored date holds the date of
+ * the EARLIEST-observed evidence (the existing one when the disagreeing source arrived) and its own justifying evidence
+ * records that date; a player with a resolved (adjudicated) birth-date issue is exempt. Issue: every open dob_conflict
+ * names at least one assertion, the stored date is none of the asserted dates, and it is still the date the issue
+ * recorded as existing at detection. `only` scopes the check to fixture players. Empty means it holds.
+ */
+async function retainedBirthDateViolations(q: Q, only: readonly number[] | null = null): Promise<string[]> {
+  const evidence = await q<{ id: number; dob: string; first: string; own: string | null }[]>`
+    WITH disagreeing AS (
+      SELECT DISTINCT p.id FROM players p JOIN player_birth_evidence e ON e.player_id = p.id
+       WHERE p.dob IS NOT NULL AND e.dob <> p.dob
+         AND (${only}::int[] IS NULL OR p.id = ANY(${only}::int[]))
+    ), earliest AS (
+      SELECT DISTINCT ON (e.player_id) e.player_id, e.dob FROM player_birth_evidence e
+        JOIN disagreeing d ON d.id = e.player_id
+       ORDER BY e.player_id, e.observed_at, e.id
+    )
+    SELECT p.id::int AS id, p.dob::text AS dob, f.dob::text AS first, own.dob::text AS own
+      FROM players p JOIN earliest f ON f.player_id = p.id
+      LEFT JOIN player_birth_evidence own ON own.id = p.dob_evidence_id
+     WHERE (f.dob <> p.dob OR own.dob IS DISTINCT FROM p.dob)
+       AND NOT EXISTS (SELECT 1 FROM data_issues d
+                        WHERE d.entity_type = 'player' AND d.entity_id = p.id
+                          AND d.issue_type = ANY(${DOB_ISSUE_TYPES}::text[]) AND d.resolved_at IS NOT NULL)
+     ORDER BY p.id
+  `;
+  const out = evidence.map((r) => (r.first !== r.dob
+    ? `player ${r.id} holds ${r.dob}, not the existing ${r.first}`
+    : `player ${r.id} holds ${r.dob}, but its justifying evidence records ${r.own ?? 'nothing'}`));
+  const issues = await q<{ issue: number; player: number; dob: string | null; asserted: string | null; existing: string | null }[]>`
+    SELECT d.id::int AS issue, d.entity_id::int AS player, p.dob::text AS dob,
+           a.item->>'asserted' AS asserted, a.item->>'existing_at_detection' AS existing
+      FROM data_issues d
+      LEFT JOIN players p ON p.id = d.entity_id
+      LEFT JOIN LATERAL jsonb_array_elements(
+             coalesce(d.details->'disputed_by'->'club_list', '[]'::jsonb)
+             || coalesce(d.details->'disputed_by'->'register', '[]'::jsonb)) AS a(item) ON true
+     WHERE d.entity_type = 'player' AND d.issue_type = 'dob_conflict' AND d.resolved_at IS NULL
+       AND (${only}::int[] IS NULL OR d.entity_id = ANY(${only}::int[]))
+     ORDER BY d.id
+  `;
+  const byIssue = new Map<number, (typeof issues)[number][]>();
+  for (const r of issues) byIssue.set(r.issue, [...(byIssue.get(r.issue) ?? []), r]);
+  for (const [issue, rows] of byIssue) {
+    const player = rows[0].player;
+    const assertions = rows.filter((r) => r.asserted !== null);
+    if (!assertions.length) out.push(`open dob_conflict ${issue} (player ${player}) names no disputing assertion`);
+    for (const a of assertions) {
+      if (a.asserted === a.dob) out.push(`open dob_conflict ${issue}: player ${player} adopted the disputing date ${a.asserted} without adjudication`);
+      if (a.existing !== null && a.existing !== 'None' && a.existing !== a.dob) {
+        out.push(`open dob_conflict ${issue}: player ${player}'s date changed since detection (${a.existing} -> ${a.dob ?? 'none'}) without adjudication`);
+      }
+    }
+  }
+  return out;
+}
+
+/** dob_disputed against the open birth-date issues, each direction reported on its own. Empty means it holds. */
+async function disputedDateViolations(q: Q, only: readonly number[] | null = null):
+  Promise<{ flagWithoutIssue: string[]; issueWithoutFlag: string[] }> {
+  const rows = await q<{ id: number; flagged: boolean; open: boolean }[]>`
+    WITH open_issue AS (
+      SELECT DISTINCT entity_id FROM data_issues
+       WHERE entity_type = 'player' AND issue_type = ANY(${DOB_ISSUE_TYPES}::text[]) AND resolved_at IS NULL
+    )
+    SELECT p.id::int AS id, p.dob_disputed AS flagged, (o.entity_id IS NOT NULL) AS open
+      FROM players p LEFT JOIN open_issue o ON o.entity_id = p.id
+     WHERE (p.dob_disputed OR o.entity_id IS NOT NULL)
+       AND (${only}::int[] IS NULL OR p.id = ANY(${only}::int[]))
+     ORDER BY p.id
+  `;
+  return {
+    flagWithoutIssue: rows.filter((r) => r.flagged && !r.open).map((r) => `player ${r.id} is dob_disputed with no open birth-date issue`),
+    issueWithoutFlag: rows.filter((r) => !r.flagged && r.open).map((r) => `player ${r.id} has an open birth-date issue but is not dob_disputed`),
+  };
+}
+
+/** Every date a source disagrees with (evidence that differs from the stored date, or evidence dates that differ from
+ * each other) has a birth-date data issue, open or resolved. Empty means it holds. */
+async function unrecordedDisagreementViolations(q: Q, only: readonly number[] | null = null): Promise<string[]> {
+  const rows = await q<{ id: number; dob: string | null; dates: string[]; profile: string | null }[]>`
+    SELECT p.id::int AS id, p.dob::text AS dob, array_agg(DISTINCT e.dob::text ORDER BY e.dob::text) AS dates,
+           (SELECT x.external_id FROM external_identities x
+             WHERE x.player_id = p.id AND x.match_method = 'afltables_profile_url'
+             ORDER BY x.external_id LIMIT 1) AS profile
+      FROM players p JOIN player_birth_evidence e ON e.player_id = p.id
+     WHERE (${only}::int[] IS NULL OR p.id = ANY(${only}::int[]))
+     GROUP BY p.id
+    HAVING (count(DISTINCT e.dob) > 1 OR bool_or(p.dob IS NOT NULL AND e.dob <> p.dob))
+       AND NOT EXISTS (SELECT 1 FROM data_issues d
+                        WHERE d.entity_type = 'player' AND d.entity_id = p.id
+                          AND d.issue_type = ANY(${DOB_ISSUE_TYPES}::text[]))
+     ORDER BY p.id
+  `;
+  return rows.map((r) => `player ${r.id} (${r.profile ?? 'no AFL Tables profile'}): stored ${r.dob ?? 'none'}, `
+    + `sources say ${r.dates.join(', ')}, and no birth-date data issue records it`);
+}
+
 describe('gate: birth dates', () => {
   it('populates the canonical dates with no conflicts (13,255 historical, 13,347 on the accepted rebuild)', async () => {
     const [row] = await sql<{
@@ -994,24 +1251,97 @@ describe('gate: birth dates', () => {
     expect(row.withDob).toBe(13_347);
   });
 
-  it.skip('retains the existing date wherever a source disagrees', async () => {
-    const rows = await sql<{ id: number; dob: string; register: string }[]>`
-      SELECT p.id, p.dob::text, e.dob::text AS register
-        FROM players p JOIN player_birth_evidence e ON e.player_id = p.id
-       WHERE p.dob_disputed ORDER BY p.id
-    `;
-    expect(rows).toHaveLength(2);
-    // The register is not automatically preferred: a disagreement is
-    // adjudicated by a person, not by import order.
-    for (const row of rows) expect(row.dob).not.toBe(row.register);
+  // Restored 22 Dec 2026 (successor of the AFLDB-ISSUE-108 skips). These two pinned the legacy DOB passes' 2 disputed
+  // players and 2 open dob_conflict issues; the canonical rebuild sets neither (the armed `disputed` 0 above). The
+  // requirements are restated over the real tables as invariants of the writers (enrich_birth_dates*.py: an existing
+  // date is never overwritten; payload v2 records each assertion's `asserted` and `existing_at_detection`; the D5
+  // recompute sets dob_disputed from the open issues) and over the evidence table, which is an independent oracle:
+  // on the seeded base two players (players/J/Jack_Hayes1.html, players/R/Roan_Steele.html) carry a club-list date
+  // that disagrees with their stored fitzRoy date, so the retention gate is not vacuous there.
+  it('retains the existing date wherever a source disagrees', async () => {
+    expect((await retainedBirthDateViolations(sql)).join(' | ')).toBe('');
   });
 
-  it.skip('opens a data issue for every disputed date', async () => {
-    const [row] = await sql<{ n: number }[]>`
-      SELECT count(*)::int AS n FROM data_issues
-       WHERE issue_type = 'dob_conflict' AND resolved_at IS NULL
+  it('flags every disputed date with an open data issue', async () => {
+    expect((await disputedDateViolations(sql)).flagWithoutIssue.join(' | ')).toBe('');
+  });
+
+  // BASELINE-PINNED (ISSUE-363 convention): the D5 recompute touches only the players a run reconciled, and migration
+  // 072 check 11 reports (does not repair) a disagreement outside that population, so a snapshot-descended base may
+  // carry one. On the seeded base no birth-date issue exists at all.
+  it('marks every player with an open birth-date issue as disputed', async () => {
+    expect((await disputedDateViolations(sql)).issueWithoutFlag.join(' | ')).toBe('');
+  });
+
+  it.skip('[tracked gap: the canonical birth-date stage reports a source disagreement but files no data issue '
+    + '(enrich_birth_dates_afltables.py); docs/testing.md section 9] opens a data issue for every disputed date', async () => {
+    // The original requirement, kept whole; on the seeded base it names the two players above.
+    expect((await unrecordedDisagreementViolations(sql)).join(' | ')).toBe('');
+  });
+
+  // Non-vacuity: every birth-date gate is shown able to fail, and a correctly recorded dispute is shown accepted.
+  it('detects a replaced date, an adopted or drifted assertion, a flag without an issue, an issue without a flag and an unrecorded disagreement', async () => {
+    const [p] = await sql<{ id: number; dob: string }[]>`
+      SELECT id::int AS id, dob::text AS dob FROM players
+       WHERE dob IS NOT NULL AND dob_evidence_id IS NOT NULL AND NOT dob_disputed ORDER BY id LIMIT 1
     `;
-    expect(row.n).toBe(2);
+    const other = new Date(Date.parse(`${p.dob}T00:00:00Z`) + 400 * 86_400_000).toISOString().slice(0, 10);
+    // Scoped to the fixture player: the seeded base already carries two unrecorded disagreements (the gap above).
+    const only = [p.id];
+    const all = (q: Q) => Promise.all([
+      retainedBirthDateViolations(q, only), disputedDateViolations(q, only), unrecordedDisagreementViolations(q, only),
+    ])
+      .then(([retained, disputed, unrecorded]) => ({ retained, ...disputed, unrecorded }));
+    const scenario = (work: (q: Q) => Promise<unknown>) => inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      await work(q);
+      return all(q);
+    });
+    const evidence = (q: Q, dob: string) => q`
+      INSERT INTO player_birth_evidence (player_id, source_id, external_id, dob, evidence_type)
+      VALUES (${p.id}, (SELECT id FROM sources WHERE key = 'afltables'), 'CD_I4020-dob', ${dob}::date, 'afltables_club_list')
+    `;
+    const issue = (q: Q, asserted: string, existing: string | null) => q`
+      INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description, details)
+      VALUES ('player', ${p.id}, 'dob_conflict', 'warning', 'release-gates rolled-back fixture',
+              ${JSON.stringify({ version: 2, resolution: 'manual review required', disputed_by: { club_list: [
+                { source: 'afltables', club: 'cd-i4020', external_id: 'CD_I4020-dob', asserted, existing_at_detection: existing },
+              ] } })}::text::jsonb)
+    `;
+
+    // A disagreeing source that nobody recorded: retained, but unrecorded.
+    const unrecorded = await scenario((q) => evidence(q, other));
+    expect(unrecorded.retained).toEqual([]);
+    expect(unrecorded.unrecorded).toEqual([expect.stringContaining(`player ${p.id} `)]);
+
+    // The disagreeing source overwrote the existing date.
+    const replaced = await scenario(async (q) => {
+      await evidence(q, other);
+      await q`UPDATE players SET dob = ${other}::date WHERE id = ${p.id}`;
+    });
+    expect(replaced.retained).toContainEqual(expect.stringContaining(`player ${p.id} holds ${other}, not the existing ${p.dob}`));
+
+    // Flag and issue out of step, each way.
+    const flagOnly = await scenario((q) => q`UPDATE players SET dob_disputed = true WHERE id = ${p.id}`);
+    expect(flagOnly.flagWithoutIssue).toEqual([expect.stringContaining(`player ${p.id}`)]);
+    const issueOnly = await scenario(async (q) => { await evidence(q, other); await issue(q, other, p.dob); });
+    expect(issueOnly.issueWithoutFlag).toEqual([expect.stringContaining(`player ${p.id}`)]);
+    expect(issueOnly.unrecorded).toEqual([]);
+    expect(issueOnly.retained).toEqual([]);
+
+    // An open issue whose disputing date became the stored one, or whose stored date moved since detection.
+    const adopted = await scenario(async (q) => { await issue(q, p.dob, p.dob); await q`UPDATE players SET dob_disputed = true WHERE id = ${p.id}`; });
+    expect(adopted.retained).toContainEqual(expect.stringContaining('adopted the disputing date'));
+    const drifted = await scenario(async (q) => { await issue(q, other, '1850-01-01'); await q`UPDATE players SET dob_disputed = true WHERE id = ${p.id}`; });
+    expect(drifted.retained).toContainEqual(expect.stringContaining('changed since detection'));
+
+    // Accepted: the disagreement is evidenced, recorded as an open issue and flagged, and the existing date is held.
+    const recorded = await scenario(async (q) => {
+      await evidence(q, other);
+      await issue(q, other, p.dob);
+      await q`UPDATE players SET dob_disputed = true WHERE id = ${p.id}`;
+    });
+    expect(recorded).toEqual({ retained: [], flagWithoutIssue: [], issueWithoutFlag: [], unrecorded: [] });
   });
 
   it('keeps the evidence behind every recovered date (14,110 historical, 14,294 on the accepted rebuild)', async () => {

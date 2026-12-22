@@ -9,9 +9,9 @@ import postgres from 'postgres';
  *   draftguru-import.test.ts    links real draft people to fixture players
  *                               and reloads the draft repeatedly, for over
  *                               two minutes.
- *   release-gates.test.ts       asserts the exact number of draft people
- *                               the source resolves (5,057 people, 3,459
- *                               linked, 1,498 never played).
+ *   release-gates.test.ts       asserts the exact draft people the source
+ *                               resolves (5,057 people, exactly the reviewed
+ *                               bridge and ledger links, the backlog split).
  *
  * Run concurrently, the gate counts the fixture links and fails on numbers
  * that are correct for the moment it read them. Neither assertion is wrong,
