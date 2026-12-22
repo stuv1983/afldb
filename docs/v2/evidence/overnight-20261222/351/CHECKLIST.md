@@ -20,17 +20,19 @@ read (`D:\tmp\overnight-20261222\coord\PROD-LEDGER.md`, 22 Dec 22:27 AEDT).
 | A8 | Verify packet `P_VERIFY` `f0b2da80…` = OWNER-PROCEDURE's pin | DONE (tonight) | RELEASE-PACK §1 |
 | A9 | Independent release review of `a21eeb05..3439bb3f` (RUNBOOK §5 item 8a) | DONE (23 Dec) | Satisfied by the consolidated independent CAND-M review `D:\tmp\overnight-20261222\coord\CANDM-REVIEW-CONSOLIDATED.md` (three Fable reviewers, B1/B2/B3): **READY-WITH-CONDITIONS, 0 CRIT, 0 HIGH, 0 MED, 11 LOW, 21 INFO**. It covered the larger, true release delta `7d92042f..3439bb3f` (8,191 files; 724 code-side by the "692" rule; "692" reconciled: 697 code-side files in `a21eeb05..3439bb3f` less five root tracking files). Its five sitting conditions are A16–A20. Astra's 8b review (A10) is separate and still owed |
 | A16 | Review condition 1 (Classic proof chain): `resolve-site-design.ts --check` prints classic before the build; build log `site design baked: classic (source db)`; `release.json` records classic; no `AFLDB_SITE_DESIGN` in production `.env`; promote logs `site design unchanged: classic`; `--accept-site-design` NOT passed | SCHED (sitting) | already enforced by P1 (count), P3 (resolver STOP), P3b (`siteDesign` classic/db) and row 8 (no row passes the flag); the sitting record copies the promote line (RELEASE-PACK §7) |
-| A17 | Review condition 2 (B1-005): read free disk on the production release root before the build (the `git archive` build tree grows 423 MB → 638 MB) | SCHED · PROD (sitting) | not a packet row today: run `df -h /home/arm/afldb-releases` (read-only) before row 6 and STOP if under the OD-14 floor (proposed about 2 GB); record it in the sitting record |
+| A17 | Review condition 2 (B1-005): read free disk on the production release root before the build (the `git archive` build tree grows 423 MB → 638 MB) | SCHED · PROD (sitting; owner reading on a day before) | not a packet row today: read-only `df -h /home/arm/afldb-releases /home/arm/backups /tmp; free -m` **before P1** (SCHEDULE §4, 19:20); below the OD-14 floor (proposed 10 GB free, 2,400 MB MemAvailable: CAND-M's build itself refuses below 6 GB and 2,100 MB, after row 5a) STOP before P2; a second read before row 6 for the record; an owner read-only reading on a day before the sitting; all in the sitting record |
 | A18 | Review condition 3 (B1-003): owner acceptance of migration 119's production `afldb_app` SELECT on `player_link_resolutions` and `data_overrides` | BLOCKER · OWNER | OWNER-DECISIONS OD-12; the §6 statement names the migration but does not record this acceptance |
-| A19 | Review condition 4 (B1-004): Stream V's clean run closes the lifecycle `q-unit` row with a per-test report | SCHED (Stream V, tonight) | code-identical `7b129a54` passed 14,624/0/22 (review); Stream V's result is the closure evidence |
+| A19 | Review condition 4 (B1-004): Stream V's clean run closes the lifecycle `q-unit` row with a per-test report | BLOCKER until Stream V reports · SCHED | code-identical `7b129a54` passed 14,624/0/22 (review); Stream V's result is the closure evidence (its return was empty when review RA ran) |
 | A20 | Review condition 5 (B1-006): watch the first scheduled settle after the release (stale comment at `deploy/afldb-settle-afltables.sh`:112 after the `AFLDB_SKIP_DOTENV=1` change; no functional effect found) | SCHED (D+1 04:30/05:00) | RELEASE-PACK §12 |
 | A21 | Optional B2-001: build production with `AFLDB_SITE_DESIGN=classic` (source `env`) | OWNER (optional) | OWNER-DECISIONS OD-13; recommendation: **do not change the packet this late** (needs a new `SREV4`: P1 STOPs on any `AFLDB_SITE_DESIGN` line, P3 and P3b require source `db`) |
-| A10 | Astra's review of the re-pin `bb6bcb24` (item 8b), the dated revision, and the qualification pin | BLOCKER | external; one combined head recommended (SCHEDULE C10); not replaced by the consolidated review (A9) |
+| A10 | Astra's review of the re-pin `bb6bcb24` (item 8b), the dated revision (both commits: Wed 30 and the stacked Thu 31 variant), and the qualification pin | BLOCKER | external; **8b to start Wed 23 Dec on `bb6bcb24`**, the dated diff and pin on the SCHEDULE §3.1 "Astra" day (OWNER-DECISIONS OD-6); not replaced by the consolidated review (A9) |
 | A11 | Dated revision (seven literals, wrapper release rule, `P_VERIFY`, `SREV4`, harness reruns) | BLOCKER · OWNER (D-R3) | SCHEDULE §5 checklist; prepared after the date is chosen |
 | A12 | `APPROVAL-<D>.md`, merge commit, tag move (tag peels to `0ace82f6` today, `main` is `4c39faa9`: §0a STOPs) | BLOCKER · OWNER | RUNBOOK §5 item 5, §6 |
+| A12a | `main` frozen from the tag move until row N closes on D+1 (the overnight merges and other pending PRs land before the tag move; the coordinator holds every other PR) | OWNER (OD-15) | SCHEDULE C11; any commit on `main` makes `ws-accept` answer `failed=authority` |
 | A13 | Stale PINS.md lines (`:176` TC_EVIDENCE names CAND5; `:177` dated-core text) | IMPL (not done: packet bytes are not changed by this stream) | fix in the dated revision (RELEASE-PACK §14) |
 | A14 | Mechanical D-R5 guard (wrapper reads `current/release.json` `migrationHead`) | OWNER (optional; new candidate) | repin README §6:118-119; recommendation: not before 1 Jan |
 | A15 | `TREE_APP_DEV` re-pin from DEV vs `TREE_APP_CAND` self-pin | OWNER (with the dated revision) | repin README §11 |
+| A15a | RUNBOOK §5 item 10 (DEV Classic evidence) met by the owner's recorded decision; items 10 and 12 texts stale | OWNER | OWNER-DECISIONS OD-7a; RELEASE-PACK §14 |
 
 ## B. Production state and production work
 
@@ -39,9 +41,10 @@ read (`D:\tmp\overnight-20261222\coord\PROD-LEDGER.md`, 22 Dec 22:27 AEDT).
 | B1 | Serving `7d92042fd110-XWruOm_9nLCSMY8nGPqYU`; `release.json` `migrationHead` = 118 (item 12 / G-011) | DONE (coordinator, tonight) | PROD-LEDGER.md; P1 re-reads |
 | B2 | DB identity (oid 66668, sysid 7674454702926115004, 16/main) and live ledger 118, digest `e3ffb49e…` | DONE (coordinator, tonight) | PROD-LEDGER.md |
 | B3 | `previous` link, checkout HEAD/cleanliness, `.env` holds `AFLDB_OWNER_DATABASE_URL` once and no `AFLDB_SITE_DESIGN` | PROD | P1 on the day (not read tonight) |
-| B4 | OWNER-PROCEDURE Phase 0 (production root console; root may be locked: :472-480) | BLOCKER · PROD | owner; any outage choice is the owner's |
-| B5 | Phases 1–3 (admin account, owner checks, sealed backup + verifier `--role prod`, published pull source) | BLOCKER · PROD | owner, attended |
-| B6 | **Phase 4** (removes production `arm`'s sudo; G0 acceptance requires its PASS: `afldb-gate-accept.sh`:196-205) | BLOCKER · OWNER · PROD | owner approval then 4.0–4.6; missing from the 22 Dec schedule (D-R2-OPTIONS §1) |
+| B4 | OWNER-PROCEDURE Phase 0 (production root console; UNKNOWN whether it works; root may be locked: :472-480) | BLOCKER · PROD · OWNER | owner; the first schedule risk (SCHEDULE C2). If root is locked, routes (i)/(ii) reboot production: in substance the R6 reboot ISSUE-351 holds NO-GO; no recommendation to reboot (OWNER-DECISIONS OD-4: preconditions for an ungated reboot, or no release before 1 Jan) |
+| B5 | Phases 1–3 (admin account, owner checks, sealed backup + verifier `--role prod`, published pull source) | BLOCKER · PROD | owner, attended; complete by the SCHEDULE §3.1 date (Mon 28 evening at the latest) |
+| B5a | E1 pull source switched with Phase 3 (streamanator key's forced command → `rrsync -ro /var/lib/afldb-backup/published`, same owner session); first post-switch night verified (END rc=0 and a new dump on streamanator); owner read-only check of what probes backup freshness between Phase 3 and P2 (SCHEDULE C2a) | BLOCKER · PROD | SCHEDULE C2; D-R2-OPTIONS F6, §7.1. Without it production has no nightly off-host copy from the Phase 3 night until M's first night |
+| B6 | **Phase 4** (removes production `arm`'s sudo; G0 acceptance requires its PASS: `afldb-gate-accept.sh`:196-205) | BLOCKER · OWNER · PROD | owner approval then 4.0–4.6 by the SCHEDULE §3.1 "Phase 4 by" day; missing from the 22 Dec schedule (D-R2-OPTIONS §1). After it, row 9 and row R restarts are the owner's [ADM-ROOT] steps |
 | B7 | Production firewall admits SSH from the new endpoint's address | PROD · OWNER | not readable by this stream |
 | B8 | ISSUE-351's own host policy (R1, D-HO-1/4/6) and R6 reboot | out of scope of this release | ISSUE-351 stays open after the release for them |
 
@@ -77,7 +80,7 @@ read (`D:\tmp\overnight-20261222\coord\PROD-LEDGER.md`, 22 Dec 22:27 AEDT).
 
 | # | Item | Class | Evidence / next action |
 |---|---|---|---|
-| E1 | Sitting D: rows 0–15 | BLOCKER until A10–A12, A18, B4–B6, C3–C6 | SCHEDULE §4 |
+| E1 | Sitting D: rows 0–15 | BLOCKER until A10–A12, A12a, A15a, A18, A19, B4–B6 (incl. B5a), C3–C6 | SCHEDULE §4 |
 | E2 | Row N on D+1 | SCHED | RUNBOOK row N |
 | E3 | D-R4 records commit (release base 118 → 119, pending empty) after acceptance | OWNER (decided) · SCHED | RUNBOOK §5 item 11 |
 | E4 | Post-release monitoring incl. `site.frontend_design` | SCHED | RELEASE-PACK §12 |

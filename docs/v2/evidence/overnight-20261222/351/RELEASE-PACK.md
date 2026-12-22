@@ -49,9 +49,12 @@ restart during the window is what the access hold and P4's host gate exist to ca
   two registry rows + delete the ledger row) is not prepared and not recommended.
 - **Owner acceptance needed (review B1-003, condition 3):** the grant gives **production** `afldb_app` read access to curator
   decisions (`player_link_resolutions`) and overrides (`data_overrides`), although only the DEV bridge gate needs it (migration
-  header :5-18). The review finds it additive, idempotent, lock-free and rehearsed on a production dump, and the header records that
-  neither table holds names or e-mail (:22-25). The §6 approval names the migration but does not record this acceptance, so the owner
-  records it separately (OWNER-DECISIONS OD-12).
+  header :5-18). The review finds it additive, idempotent, lock-free and rehearsed on a production dump. What it exposes (header
+  :22-25): `admin_user_id` is an integer id (no name or e-mail column); `note` is curator free text and `data_overrides` holds
+  curator-entered values, so the public application's role can then read whatever curators typed there. The production admin reads
+  both tables through its own roles (`afldb_import`, `afldb_auth`: `src/db/authClient.ts`:15-21), which 119 does not change; `afldb_app` cannot read them on production today,
+  so no working public path depends on them (every CAND-M caller was not traced). The §6 approval names the migration but does not
+  record this acceptance, so the owner records it separately (OWNER-DECISIONS OD-12).
 
 ## 4. Rollback (row R) and schema-ahead conditions
 
@@ -67,12 +70,20 @@ restart during the window is what the access hold and P4's host gate exist to ca
   (`../../issue351-candm-repin-20261222/README.md` §6:112-119).
 - The production checkout stays at CAND-M after a rollback; the nightly backup units run the checkout's `scheduled-backup.sh`, so
   row N is required (RUNBOOK §4a:294).
-- Latest rollback start: window end − 15 min (procedure, not enforced).
+- Latest rollback start: window end − 15 min (procedure, not enforced). Row R's restart ("after the owner's bare restart", RUNBOOK row R)
+  is the **owner's** [ADM-ROOT] step (`systemctl restart afldb`): after Phase 4 production `arm` has no sudo, so the owner keeps an admin
+  root session open until the window ends (SCHEDULE §4).
 
 ## 5. Backup and recovery
 
 - **Before the sitting:** the nightly 02:20 backup and the 03:10 off-host pull of the sitting day; G0 requires D's own qualifying
-  receipt at a qualified endpoint (D-R2-OPTIONS.md).
+  receipt at a qualified endpoint (D-R2-OPTIONS.md). **From the night production Phase 3 is installed, the 02:20 unit publishes only
+  to `/var/lib/afldb-backup/published`** (`../../backlog-20261121/r6-20261125/review-fixes-r7-20261128/DESIGN.md` §2, `backup/README.md` §5 step 5); streamanator's existing E1 pull keeps a nightly copy
+  only if its forced command is switched to that directory in the same owner session (SCHEDULE C2; CHECKLIST B5a). Without the switch
+  `/home/arm/backups/afldb-scheduled` receives only the weekly verify dump.
+- **Wed 03:30 weekly restore verification:** a failure leaves a FAILED marker in `/home/arm/backups/afldb-scheduled/.state` that G0
+  reads (`../../backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/bundle/g0-core.sh`:42-45); the owner checks it read-only on the sitting morning when D is a Wednesday or later in
+  that week (SCHEDULE §4).
 - **In the sitting:** row 5a's A1 backup (about 30 MB) directly under `/home/arm/backups`, verified (checksum, `pg_restore --list`)
   and at most 60 minutes old when A2 runs.
 - **Recovery of the database (only if 119 or later steps damaged data; not expected, 119 is grants only):** restore the A1 dump
@@ -97,8 +108,11 @@ code-side files less five root tracking files), so item 8a is satisfied. Astra's
 still owed. Conditions, each carried into the sitting:
 1. Classic proof chain, no `--accept-site-design` (§7);
 2. **free disk on the production release root read before the build** (B1-005: the build tree grows 423 MB → 638 MB): not a packet
-   row; proposed read-only step before row 6: `$S 'df -h /home/arm/afldb-releases /tmp'`, STOP for the owner if less than about
-   2 GB is free (threshold proposed here, owner to confirm), result in the sitting record;
+   row; read-only step **before P1** (SCHEDULE §4, 19:20): `$S 'df -h /home/arm/afldb-releases /home/arm/backups /tmp; free -m'`,
+   STOP before P2 below the OD-14 floor (proposed 10 GB free on the release root's filesystem and 2,400 MB MemAvailable, because
+   CAND-M's `release.mjs build` itself refuses below 6 GB free and 2,100 MB MemAvailable, `deploy/release.mjs`:77-78, :1628-1638,
+   and that refusal would come after row 5a); a second read before row 6 for the record only; an owner read-only reading on a day
+   before the sitting so the floor is not first tested on the night; results in the sitting record;
 3. owner acceptance of the 119 `afldb_app` grant (§3; OD-12);
 4. Stream V's clean run closes the lifecycle `q-unit` row (B1-004) with a per-test report;
 5. watch the first scheduled settle after the release (§12).
@@ -208,3 +222,5 @@ obligation discharged; ISSUE-351 stays open for its host policy (R1/R6, D-HO-1/4
 | PINS §1 row 5 "endpoint PENDING" | `PINS.md`:66 | owner D-R2 |
 | `previous` = `c8d4202a4cb3-…` | RUNBOOK header, PINS §4 | recorded 24 Nov; **not** re-read tonight; P1 re-reads |
 | Pull scripts installed on any endpoint = reviewed r10 bytes | QUALIFY-OFFHOST §3 table | streamanator today runs r9 `2ebac1c0`/`a3775aea` (D-R2-OPTIONS F5); a new endpoint installs `fd81ca85`/`d9544e26` (CAND-M and `main`) |
+| RUNBOOK §5 item 10 "DEV has not served CAND-M … an owner decision; no row checks it" (and :390: item 10 met "by the owner's recorded decision either way") | `RUNBOOK.md`:356-359, :390 | **stale text** (LOW): DEV serves CAND-M's application tree as Classic (`210ebdc6e781-5U-E3z1ZQ8rxgktERSecF`, repin README §11); the owner records it (OWNER-DECISIONS OD-7a); correct in the dated revision |
+| RUNBOOK §5 item 12 "nobody has read it on production" | `RUNBOOK.md`:368-375 | **stale text** (LOW): read 22 Dec 22:27 AEDT by the coordinator (`migrationHead` = `118_…`, §2); correct in the dated revision |

@@ -169,3 +169,21 @@ Wed 2026-12-23 02:04:20 AEDT      3h 37min Tue 2026-12-22 02:04:47 AEDT       20
 Wed 2026-12-23 03:00:00 AEDT      4h 33min Tue 2026-12-22 03:00:04 AEDT       19h ago apt-auto-reboot-if-required.timer   apt-auto-reboot-if-required.service
 Wed 2026-12-23 03:16:54 AEDT      4h 50min Mon 2026-12-21 03:16:54 AEDT 1 day 19h ago apt-auto-upgrade.timer              apt-auto-upgrade.service
 == DONE
+== addendum 2026-12-22T22:53:51+11:00 (review RA L-2; read-only: sha256sum, grep -c, wc -l, tail on arm's own files)
+$ cd /home/arm/afldb-ops && sha256sum afldb-offhost-pull-daily.sh offhost-pull.sh
+2ebac1c09b07e6b3bc1e060d7645efdbb1c2c7f169b5cfafd4e7f77508716e24  afldb-offhost-pull-daily.sh
+a3775aea879b1d9ce05d0e96482e66d24c69deb62cf38e8fc0407c0d2653dc2b  offhost-pull.sh
+$ grep -c RECEI afldb-offhost-pull-daily.sh offhost-pull.sh
+afldb-offhost-pull-daily.sh:0
+offhost-pull.sh:0
+$ tally of state/offhost-pull.log (712 lines)
+BEGIN 28 | END 28 | lines starting "OUTPUT run=" 95 | lines containing VERIFIED 547 | RECEIVED 0 | RECEIPT 0
+$ last BEGIN/END pair
+2026-12-21T16:10:02Z BEGIN run=2026-12-21T16:10:02Z-1632963 cron_pid=1632938 lineage=1632963:sh:1797869401,1632950:sh:1797869401,1632938:cron:1797869401,1877:cron:1796918506
+2026-12-21T16:10:10Z END run=2026-12-21T16:10:02Z-1632963 rc=0
+$ first VERIFIED line (trimmed)
+2026-11-23T16:10:04Z VERIFIED run=2026-11-23T16:10:01Z-1788395 dump=afldb_prod-20261122-150327.dump sha256=8ae743622e27687c7866d309eca0b1a3ef7b343707c65c26fce7a…
+Git: 2ebac1c0 = docs/v2/evidence/backlog-20261121/kits/afldb-offhost-pull-daily.sh at 88be90f0 (its line 4: "The production key line
+confines this key to `rrsync -ro /home/arm/backups/afldb-scheduled`, so the source path is "/""); a3775aea = tools/maintenance/offhost-pull.sh
+at 8ba00067. Reviewed r10 bytes at CAND-M and main: fd81ca85… / d9544e26….
+== END addendum
