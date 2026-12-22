@@ -1,7 +1,7 @@
 // AFLDB-ISSUE-411 Stream D, review RD M-1: turn two already-seeded synthetic round-4 rows (seed.mjs, g=6 and g=7)
 // into PROVIDER cancellations carrying the AFL API writer's own reason strings, so the screenshots show what a
 // provider cancellation looks like publicly. Disposable private database only.
-// Run as (cwd = the checkout): IR run <db> -- node --import tsx <this file>
+// Run as (cwd = the checkout): IR run <db> -- node --import tsx <this file> (.mts: top-level await needs ESM)
 import postgres from 'postgres';
 
 import { transitionReason } from '@/lib/acquisition/afl-api-fixture-writer';

@@ -49,7 +49,8 @@ File names are `<design>__<view>__<width>__<scheme>.png`. The views are:
 - `db.sh` builds the private cluster, the seeded base and its copies.
 - `seed.mjs` is the synthetic seed; it refuses any database not named `afldb_v2_d411*_test`.
 - `integ.sh` and `checks.sh` are the integration and DB-free checks.
-- `build-shots.sh` and `shots.mjs` are the builds and captures.
+- `build-shots.sh` and `shots.mjs` are the builds and captures; `seed-review.mts`, `build-shots-review.sh` and
+  `shots-review.mjs` are the review RD recapture (below).
 
 ## Results
 
@@ -90,3 +91,29 @@ Loopback HTTP status per build:
 - **Synthetic season row.** The synthetic `seasons` row for 2027 carries no match metadata, so `/seasons/2027` reads
   "— matches". That is seed data, not this change.
 
+
+## Review RD recapture (23 Dec 2026): provider cancellations and the status cell
+
+After review RD (M-1 provider reasons never public; L-1 status precedence) only the views those fixes change were
+recaptured, in `screens-review/` (32 PNG + 4 `<design>__review-checks.json`). Same private database, plus
+`scripts/seed-review.mts`: round 4's 7th and 8th rows became **provider** cancellations (`sources.key` `afl_api`)
+carrying the AFL API writer's own strings from `transitionReason()`:
+"AFL API status CANCELLED (provider match CD_M20270140406)" and
+"abandoned: AFL API status ABANDONED (provider match CD_M20270140407)". The administrator's cancellation (row 4,
+"Venue unavailable (synthetic test row)") is unchanged. Builds at `bad69f7a` (code as at `2e3695f9`), one per design,
+through `heavy.sh` (`scripts/build-shots-review.sh`, `scripts/shots-review.mjs`).
+
+- **Views:** `<design>__review-round-4__<390|1440>__<light|dark>.png` (the viewport at round 4) and
+  `<design>__review-round-4-status__…png` (the round-4 section with its table scrolled to the right edge, so the
+  Status column is in view).
+- **Result, all four designs, 4/4 builds rc 0, 16/16 views HTTP 200, 0 horizontal page scroll:**
+  - the administrator's row reads "Cancelled (Venue unavailable (synthetic test row))";
+  - the provider rows read "Cancelled" and "Abandoned" alone;
+  - neither the page text nor the served HTML (including the RSC payload) contains "AFL API status", "provider match"
+    or the provider id;
+  - no "Result recorded" anywhere on the page.
+- **Seen in these captures (LOW, recorded as review L-4, not fixed):** at 390 px the Classic table shows Date, Time and
+  Home only (Away, Venue and Status behind the table scroll). In Footy Record, Stats Desk and Club Archive the
+  design's existing pinned Home column (the generic "date first, home pinned" match-table rule) stays in place when the
+  table is scrolled to its end, so it covers the start of a long status cell at 390 px; the cell is readable at
+  intermediate scroll positions.
