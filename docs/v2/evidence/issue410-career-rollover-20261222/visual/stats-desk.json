@@ -1,0 +1,236 @@
+[
+  {
+    "design": "stats-desk",
+    "viewport": "desktop",
+    "category": "listed",
+    "slug": "scott-pendlebury-11797",
+    "http": 200,
+    "years": [
+      {
+        "text": "2006–2026",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "Listed with Collingwood for 2027",
+        "kind": "listed"
+      }
+    ],
+    "notice": null,
+    "forbidden": false,
+    "file": "stats-desk-desktop-listed.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "desktop",
+    "category": "unknown",
+    "slug": "patrick-dangerfield-10311",
+    "http": 200,
+    "years": [
+      {
+        "text": "2008–2026",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "2027 status not recorded",
+        "kind": "unknown"
+      }
+    ],
+    "notice": null,
+    "forbidden": false,
+    "file": "stats-desk-desktop-unknown.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "desktop",
+    "category": "missed-season",
+    "slug": "travis-boak-12889",
+    "http": 200,
+    "years": [
+      {
+        "text": "2007–2025",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "file": "stats-desk-desktop-missed-season.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "desktop",
+    "category": "historical",
+    "slug": "kevin-bartlett-8230",
+    "http": 200,
+    "years": [
+      {
+        "text": "1965–1983",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "file": "stats-desk-desktop-historical.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "desktop",
+    "category": "zero-game-listed",
+    "slug": "riley-onley-13365",
+    "http": 200,
+    "years": [
+      {
+        "text": "—",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "Listed with Adelaide for 2027",
+        "kind": "listed"
+      }
+    ],
+    "notice": "This player is listed with Adelaide for 2027 and has yet to make their senior VFL/AFL match debut.",
+    "forbidden": false,
+    "file": "stats-desk-desktop-zero-game-listed.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "desktop",
+    "category": "zero-game-unlisted",
+    "slug": "fred-rodriguez-13364",
+    "http": 200,
+    "years": [
+      {
+        "text": "—",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": "No senior VFL/AFL match is recorded for this player.",
+    "forbidden": false,
+    "file": "stats-desk-desktop-zero-game-unlisted.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "mobile",
+    "category": "listed",
+    "slug": "scott-pendlebury-11797",
+    "http": 200,
+    "years": [
+      {
+        "text": "2006–2026",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "Listed with Collingwood for 2027",
+        "kind": "listed"
+      }
+    ],
+    "notice": null,
+    "forbidden": false,
+    "file": "stats-desk-mobile-listed.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "mobile",
+    "category": "unknown",
+    "slug": "patrick-dangerfield-10311",
+    "http": 200,
+    "years": [
+      {
+        "text": "2008–2026",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "2027 status not recorded",
+        "kind": "unknown"
+      }
+    ],
+    "notice": null,
+    "forbidden": false,
+    "file": "stats-desk-mobile-unknown.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "mobile",
+    "category": "missed-season",
+    "slug": "travis-boak-12889",
+    "http": 200,
+    "years": [
+      {
+        "text": "2007–2025",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "file": "stats-desk-mobile-missed-season.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "mobile",
+    "category": "historical",
+    "slug": "kevin-bartlett-8230",
+    "http": 200,
+    "years": [
+      {
+        "text": "1965–1983",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": null,
+    "forbidden": false,
+    "file": "stats-desk-mobile-historical.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "mobile",
+    "category": "zero-game-listed",
+    "slug": "riley-onley-13365",
+    "http": 200,
+    "years": [
+      {
+        "text": "—",
+        "kind": null
+      }
+    ],
+    "status": [
+      {
+        "text": "Listed with Adelaide for 2027",
+        "kind": "listed"
+      }
+    ],
+    "notice": "This player is listed with Adelaide for 2027 and has yet to make their senior VFL/AFL match debut.",
+    "forbidden": false,
+    "file": "stats-desk-mobile-zero-game-listed.png"
+  },
+  {
+    "design": "stats-desk",
+    "viewport": "mobile",
+    "category": "zero-game-unlisted",
+    "slug": "fred-rodriguez-13364",
+    "http": 200,
+    "years": [
+      {
+        "text": "—",
+        "kind": null
+      }
+    ],
+    "status": [],
+    "notice": "No senior VFL/AFL match is recorded for this player.",
+    "forbidden": false,
+    "file": "stats-desk-mobile-zero-game-unlisted.png"
+  }
+]
