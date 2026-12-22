@@ -20,6 +20,7 @@ import {
   ClubRecords,
   type ClubContext,
 } from '@/components/site-design/stats-desk/pages/sd-club-parts';
+import { StatsDeskClubFixtures } from '@/components/site-design/stats-desk/pages/ClubFixtures';
 import { SdStrip } from '@/components/site-design/stats-desk/pages/sd-p3-parts';
 import { SdCrumbs } from '@/components/site-design/stats-desk/pages/sd-parts';
 import { SeasonHistory } from '@/components/site-design/stats-desk/pages/sd-club-history';
@@ -61,6 +62,7 @@ export async function StatsDeskClubHub({
   brownlowMedallists,
   honours,
   currentLeadership,
+  upcomingFixtures,
   clubSchema,
   breadcrumbs,
 }: ClubHubDesignProps) {
@@ -164,6 +166,12 @@ export async function StatsDeskClubHub({
       {currentLeadership && (
         <div className="ds-reused">
           <ClubLeadership leadership={currentLeadership} />
+        </div>
+      )}
+
+      {upcomingFixtures && (
+        <div className="ds-board">
+          <StatsDeskClubFixtures panel={upcomingFixtures} clubName={club.name} />
         </div>
       )}
 

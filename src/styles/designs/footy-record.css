@@ -3704,3 +3704,56 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
+
+
+/* ==========================================================================
+   AFLDB-ISSUE-411 fixture pages: /seasons/[year]/fixtures, the club page's upcoming-fixtures panel and the season
+   page's fixture link. Every rule uses a ds-fx- class (the shared fixture parts); none restyles the shell or another
+   page. Footy Record: a ruled round index in the record's serif, square tabs. No motion, so nothing to reduce.
+   ========================================================================== */
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fx-rounds {
+  margin: 0.75rem 0 1.25rem;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fx-rounds ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fx-rounds a {
+  display: inline-block;
+  min-width: 2.75rem;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  font-family: var(--font-serif);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fx-rounds a:hover {
+  background: var(--bg-subtle);
+  border-color: var(--accent);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fx-rounds a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fx-back {
+  margin: 1rem 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-page .ds-fx-anchored {
+  scroll-margin-top: 5rem;
+}

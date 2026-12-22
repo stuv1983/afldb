@@ -64,6 +64,16 @@ vi.mock('@/db/client', async () => {
 });
 vi.mock('@/db/authClient', () => ({ authSql: vi.fn() }));
 
+// AFLDB-ISSUE-411: the season page counts its fixtures and the club page reads the club's fixtures. These fixtures carry
+// none, so the fixture link and the upcoming-fixtures panel are absent on both sides; the fixture route and panel have
+// their own parity suite (`tests/public-fixtures.test.ts`).
+vi.mock('@/db/queries/fixtures', () => ({
+  getSeasonFixtureCount: async () => 0,
+  getClubFixtures: async () => [],
+  getSeasonFixtures: async () => ({ rows: [], recordedOn: null }),
+  listFixtureSeasons: async () => [],
+}));
+
 vi.mock('@/db/queries/site-settings', async () => {
   const { state } = await import('./site-design-parity/state');
   return { getSiteSettings: async () => state.settings };

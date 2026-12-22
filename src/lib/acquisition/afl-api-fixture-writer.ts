@@ -139,7 +139,8 @@ function differences(before: FixtureState, after: FixtureState): Record<string, 
   return changes;
 }
 
-function transitionReason(transition: AflApiFixtureTransition): string | null {
+/** The `status_reason` the writer stores for a provider transition (exported for the AFLDB-ISSUE-411 public-reason tests). */
+export function transitionReason(transition: AflApiFixtureTransition): string | null {
   if (transition.kind === 'cancelled') return `AFL API status ${transition.providerStatus} (provider match ${transition.providerId})`;
   if (transition.kind === 'abandoned') return `abandoned: AFL API status ${transition.providerStatus} (provider match ${transition.providerId})`;
   return null;

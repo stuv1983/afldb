@@ -1,0 +1,72 @@
+// components | The fixture cell contents every presentation shares (Classic and the three designs)
+// Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
+import Link from 'next/link';
+
+import { DATE_TBC, TIME_TBC, VENUE_TBC, type FixtureSide, type FixtureView } from '@/lib/fixtures/public';
+
+/**
+ * AFLDB-ISSUE-411. The words and links of a fixture cell, stated once so Classic, Footy Record, Stats Desk and Club
+ * Archive print the same facts: a design chooses only the muted class its own stylesheet styles (`muted`,
+ * `ds-fr-muted`, `ds-muted`, `ds-ca-muted`) and the table or list around these. No query, no request read.
+ *
+ * Unknown values are words ("Date TBC", "TBC", "Venue TBC"), never a blank, a 0 or a midnight. A participant that is
+ * not yet a club prints the provider's label verbatim, marked for assistive technology as not yet decided.
+ */
+
+export function FixtureSideName({ side, muted }: { side: FixtureSide; muted: string }) {
+  if (side.kind === 'club') return <Link href={side.href}>{side.name}</Link>;
+  return (
+    <span className={muted} data-fx-label="">
+      <i>{side.label}</i>
+      <span className="visually-hidden"> (not yet decided)</span>
+    </span>
+  );
+}
+
+export function FixtureDate({ view, muted, long = false }: { view: FixtureView; muted: string; long?: boolean }) {
+  if (view.date === null) return <span className={muted}>{DATE_TBC}</span>;
+  return <time dateTime={view.date}>{long ? view.dateTextLong : view.dateText}</time>;
+}
+
+/** "7:40 pm local time" / "7:40 pm AEDT"; "TBC" with no time. The zone words are never dropped. */
+export function FixtureTime({ view, muted }: { view: FixtureView; muted: string }) {
+  if (view.zoneText === null) return <span className={muted}>{TIME_TBC}</span>;
+  return (
+    <>
+      {view.timeText} <span className={muted}>{view.zoneText}</span>
+    </>
+  );
+}
+
+export function FixtureVenue({ view, muted }: { view: FixtureView; muted: string }) {
+  if (view.venue === null) return <span className={muted}>{VENUE_TBC}</span>;
+  return view.venue.href ? <Link href={view.venue.href}>{view.venue.name}</Link> : <>{view.venue.name}</>;
+}
+
+/**
+ * The fixture's state in words, then its link: a played fixture links to its match; a result recorded but not bound
+ * to this fixture links to the season's results; a cancellation carries its reason.
+ */
+export function FixtureStatus({ view, muted }: { view: FixtureView; muted: string }) {
+  return (
+    <span data-fx-state={view.state}>
+      {view.resultHref ? (
+        <>
+          {view.statusText}: <Link href={view.resultHref}>{view.resultLabel}</Link>
+        </>
+      ) : (
+        view.statusText
+      )}
+      {view.statusDetail ? <span className={muted}> ({view.statusDetail})</span> : null}
+    </span>
+  );
+}
+
+/** "Home v Away" in one line, each side linked or labelled. */
+export function FixtureMatchup({ view, muted }: { view: FixtureView; muted: string }) {
+  return (
+    <>
+      <FixtureSideName side={view.home} muted={muted} /> v <FixtureSideName side={view.away} muted={muted} />
+    </>
+  );
+}

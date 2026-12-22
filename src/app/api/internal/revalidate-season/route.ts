@@ -13,6 +13,7 @@ import {
   REVALIDATE_SECRET_ENV,
   REVALIDATE_SECRET_HEADER,
 } from '@/lib/acquisition/season-revalidation';
+import { fixturesPath } from '@/lib/fixtures/public';
 import { seasonPath } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -44,8 +45,9 @@ export const dynamic = 'force-dynamic';
  * `/brownlow/<year>` — so there is no input — not a path, not a
  * pattern, not a tag, not a layout flag — by which this route can be turned
  * into a general-purpose cache purge. The blast radius of the shared secret
- * leaking is "someone can make a season's two pages re-render", which is the
- * smallest it can be made without giving up the feature. Since
+ * leaking is "someone can make a season's pages (and, since AFLDB-ISSUE-411,
+ * its fixture page and the club pages' upcoming-fixture panels) re-render",
+ * which is the smallest it can be made without giving up the feature. Since
  * AFLDB-ISSUE-372 the awards revalidation follow-up posts here too, for the
  * seasons an award publication changes; the award-season pages themselves
  * need nothing (`/awards/[slug]/[season]` has no `generateStaticParams`, so
@@ -99,13 +101,19 @@ function workerIdentity(): { workerId: string | null; workerCount: number } {
 
 /**
  * The public pages a season's year names, and the only paths this route can
- * ever invalidate: the season page, and the season's Brownlow count page
+ * ever invalidate: the season page, the season's Brownlow count page
  * (AFLDB-ISSUE-371 — a publication changes it, and every worker holds its
- * own copy). Both are composed from the integer; nothing else is reachable.
+ * own copy) and, since AFLDB-ISSUE-411, the season's fixture page (an AFL
+ * Tables results settle turns a fixture into a played match; an admin fixture
+ * edit changes the schedule. The AFL API settles post nothing, D-232-3).
+ * All three are composed from the integer; nothing else is reachable.
  */
 function seasonRevalidationPaths(season: number): string[] {
-  return [seasonPath(season), `/brownlow/${season}`];
+  return [seasonPath(season), `/brownlow/${season}`, fixturesPath(season)];
 }
+
+/** The club route pattern this route also expires (AFLDB-ISSUE-411), echoed in the reply. */
+const CLUB_PAGES_PATTERN = '/clubs/[slug]';
 
 function timingSafeStringEqual(a: string, b: string): boolean {
   const bufA = Buffer.from(a);
@@ -215,15 +223,21 @@ export async function POST(request: Request) {
   const paths = seasonRevalidationPaths(body.season);
   for (const one of paths) revalidatePath(one);
   for (const one of playerPaths) revalidatePath(one);
+  // AFLDB-ISSUE-411: every club page carries an "Upcoming fixtures" panel, and the
+  // settle that plays a fixture (or a fixture write that moves one) changes it
+  // for the two clubs involved. The route takes no club input, so it expires
+  // the whole club route pattern (a fixed literal, never caller input); each
+  // page is re-rendered lazily on its next visit.
+  revalidatePath('/clubs/[slug]', 'page');
 
   const { workerId, workerCount } = workerIdentity();
   console.log(
-    `[revalidate-season] ${[...paths, ...playerPaths].join(' ')} invalidated on worker `
+    `[revalidate-season] ${[...paths, ...playerPaths, CLUB_PAGES_PATTERN].join(' ')} invalidated on worker `
     + `${workerId ?? 'single'} (pid ${process.pid})`,
   );
 
   return NextResponse.json(
-    { ok: true, path, paths, playerPaths, workerId, workerCount },
+    { ok: true, path, paths, playerPaths, clubPages: CLUB_PAGES_PATTERN, workerId, workerCount },
     { headers: { 'Cache-Control': 'no-store' } },
   );
 }

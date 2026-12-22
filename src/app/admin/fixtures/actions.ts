@@ -17,6 +17,7 @@ import {
   type FixtureRoundType,
 } from '@/db/queries/admin-fixtures';
 import { audit, requireCapability } from '@/lib/auth/session';
+import { fixturesPath } from '@/lib/fixtures/public';
 
 import type { FixtureActionState, RoundBatchActionState } from './submit-helper';
 import { optionalText, parseInteger, parsePositiveInt, requiredText } from './validation';
@@ -26,9 +27,13 @@ import { optionalText, parseInteger, parsePositiveInt, requiredText } from './va
  * matching the season-list / draft / coach shape: assert the capability
  * first, parse the form, hand the decision to exactly one
  * `src/db/queries/admin-fixtures.ts` transaction (the ONE fixture mutation
- * contract), audit a refusal worth one, and return `revalidatePaths: []`
- * always -- no public consumer of a fixture exists yet (§22, D-7), so
- * nothing here ever calls `revalidatePath`.
+ * contract), audit a refusal worth one, and return the public paths the
+ * committed change affects. Since AFLDB-ISSUE-411 a fixture has a public
+ * consumer (`/seasons/[year]/fixtures` and the club pages' upcoming-fixture
+ * panels), so every committed schedule change returns its season's fixture
+ * path and the browser posts it to `/admin/fixtures/revalidate` (never
+ * `revalidatePath` here, the S-6 rule); a preview, a refusal and a notes
+ * edit return none.
  *
  * `requireCapability('data.fixtures.edit')` is Super Admin only (§23): every
  * mutation here is a public-fact-in-waiting decision with no draft stage,
@@ -107,7 +112,7 @@ export async function createFixtureAction(
     console.error('Failed to log administrative audit for fixture creation', error);
   }
 
-  return { ok: true, message: 'Fixture created.', revalidatePaths: [] };
+  return { ok: true, message: 'Fixture created.', revalidatePaths: [fixturesPath(season)] };
 }
 
 // --- round batch (§14, D-4) --------------------------------------------------
@@ -218,7 +223,7 @@ export async function submitFixtureBatchAction(
     message: result.dryRun
       ? `Preview: ${result.rows.length} fixture${result.rows.length === 1 ? '' : 's'} would be created. Nothing has been written yet.`
       : `Created ${result.created} fixture${result.created === 1 ? '' : 's'}.`,
-    revalidatePaths: [],
+    revalidatePaths: result.dryRun ? [] : [fixturesPath(season)],
   };
 }
 
@@ -255,7 +260,7 @@ export async function rescheduleFixtureAction(
   } catch (error) {
     console.error('Failed to log administrative audit for fixture reschedule', error);
   }
-  return { ok: true, message: 'Rescheduled.', revalidatePaths: [] };
+  return { ok: true, message: 'Rescheduled.', revalidatePaths: [fixturesPath(result.season)] };
 }
 
 export async function changeFixtureVenueAction(
@@ -291,7 +296,7 @@ export async function changeFixtureVenueAction(
   } catch (error) {
     console.error('Failed to log administrative audit for fixture venue change', error);
   }
-  return { ok: true, message: 'Venue updated.', revalidatePaths: [] };
+  return { ok: true, message: 'Venue updated.', revalidatePaths: [fixturesPath(result.season)] };
 }
 
 export async function changeFixtureRoundAction(
@@ -326,7 +331,7 @@ export async function changeFixtureRoundAction(
   } catch (error) {
     console.error('Failed to log administrative audit for fixture round change', error);
   }
-  return { ok: true, message: 'Round updated. Duplicate and collision checks were re-run for the new round.', revalidatePaths: [] };
+  return { ok: true, message: 'Round updated. Duplicate and collision checks were re-run for the new round.', revalidatePaths: [fixturesPath(result.season)] };
 }
 
 export async function changeFixtureClubsAction(
@@ -360,7 +365,7 @@ export async function changeFixtureClubsAction(
   } catch (error) {
     console.error('Failed to log administrative audit for fixture club change', error);
   }
-  return { ok: true, message: 'Clubs updated.', revalidatePaths: [] };
+  return { ok: true, message: 'Clubs updated.', revalidatePaths: [fixturesPath(result.season)] };
 }
 
 export async function updateFixtureNotesAction(
@@ -390,6 +395,7 @@ export async function updateFixtureNotesAction(
   } catch (error) {
     console.error('Failed to log administrative audit for fixture notes update', error);
   }
+  // Notes are an administrator's annotation and no public page prints them, so nothing public changed.
   return { ok: true, message: 'Notes saved.', revalidatePaths: [] };
 }
 
@@ -422,7 +428,7 @@ export async function cancelFixtureAction(
   } catch (error) {
     console.error('Failed to log administrative audit for fixture cancellation', error);
   }
-  return { ok: true, message: 'Cancelled.', revalidatePaths: [] };
+  return { ok: true, message: 'Cancelled.', revalidatePaths: [fixturesPath(result.season)] };
 }
 
 export async function reinstateFixtureAction(
@@ -452,7 +458,7 @@ export async function reinstateFixtureAction(
   } catch (error) {
     console.error('Failed to log administrative audit for fixture reinstatement', error);
   }
-  return { ok: true, message: 'Reinstated. Collision checks were re-run.', revalidatePaths: [] };
+  return { ok: true, message: 'Reinstated. Collision checks were re-run.', revalidatePaths: [fixturesPath(result.season)] };
 }
 
 export async function voidFixtureAction(
@@ -482,5 +488,5 @@ export async function voidFixtureAction(
   } catch (error) {
     console.error('Failed to log administrative audit for fixture void', error);
   }
-  return { ok: true, message: 'Voided.', revalidatePaths: [] };
+  return { ok: true, message: 'Voided.', revalidatePaths: [fixturesPath(result.season)] };
 }

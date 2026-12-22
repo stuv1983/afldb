@@ -3,6 +3,7 @@
 import Link from 'next/link';
 
 import type { SeasonYearDesignProps } from '@/components/site-design/pages/types';
+import { SeasonFixtureLink } from '@/components/site-design/primitives/fixture-columns';
 import { SdSection } from '@/components/site-design/stats-desk/pages/sd-p3-parts';
 import { SdCrumbs } from '@/components/site-design/stats-desk/pages/sd-parts';
 import {
@@ -41,6 +42,7 @@ export function StatsDeskSeasonYear({
   roundVotesByRound,
   prev,
   next,
+  fixtures,
   breadcrumbs,
 }: SeasonYearDesignProps) {
   const hasSeasonAwards = allAustralianTeam.length > 0 || bestAndFairest.length > 0
@@ -71,6 +73,8 @@ export function StatsDeskSeasonYear({
           No premier, wooden spoon or Brownlow Medal has been decided.
         </p>
       )}
+
+      {fixtures && <SeasonFixtureLink year={season.year} fixtures={fixtures} />}
 
       <nav className="ds-year-nav" aria-label="Adjacent seasons">
         {prev ? (

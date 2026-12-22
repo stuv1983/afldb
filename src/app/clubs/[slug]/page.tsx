@@ -10,6 +10,7 @@ import { ClubLeadership } from '@/components/ClubLeadership';
 import { ClubMatchRecords } from '@/components/ClubMatchRecords';
 import { ClubPlayers } from '@/components/ClubPlayers';
 import { ClubPremierships } from '@/components/ClubPremierships';
+import { ClubUpcomingFixtures } from '@/components/ClubUpcomingFixtures';
 import { ClubPremiershipPlayers } from '@/components/ClubPremiershipPlayers';
 import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { JsonLd } from '@/components/JsonLd';
@@ -41,6 +42,8 @@ import {
   listClubs,
 } from '@/db/queries/clubs';
 import { getClubCoachRecords } from '@/db/queries/coaches';
+import { getClubFixtures } from '@/db/queries/fixtures';
+import { clubUpcomingPanel } from '@/lib/fixtures/public';
 import {
   awardPath,
   clubPath,
@@ -120,11 +123,15 @@ export default async function ClubPage({
   // history table but never carries a "current" statement.
   const showsCurrentLeadership = isContinuing && club.isCurrent;
 
+  // AFLDB-ISSUE-411: "upcoming" is judged against the UTC calendar date, which is never ahead of any Australian
+  // venue's own date (see selectClubUpcoming), so a fixture is not dropped before its day has ended.
+  const todayUtc = new Date().toISOString().slice(0, 10);
+
   const [
     totals, eraTotals, seasons, leaders, goalkickers, lineage, relations,
     bestAndFairest, captains, coachRecords, premierships,
     matchRecords, crowdRecords, clubPlayers, premiershipPlayers,
-    brownlowMedallists, honours, currentLeadership,
+    brownlowMedallists, honours, currentLeadership, clubFixtures,
   ] = await Promise.all([
     getClubTotals(club.id),
     getClubEraTotals(club.id),
@@ -144,7 +151,15 @@ export default async function ClubPage({
     getClubBrownlowMedallists(club.id),
     getClubHonours(club.id),
     showsCurrentLeadership ? getClubCurrentLeadership(club.id) : Promise.resolve(null),
+    // AFLDB-ISSUE-411: only the continuing, current identity carries an upcoming-fixtures panel. It is as fresh as this
+  // page's 24 h ISR window: only the season fan-out (an AFL Tables results settle, or an admin fixture edit, with
+  // AFLDB_REVALIDATE_* configured) expires it sooner. A result or schedule change from an AFL API settle (D-232-3:
+  // they post nothing) can leave a played or moved fixture in the panel for up to 24 h.
+    showsCurrentLeadership ? getClubFixtures(club.id, Number(todayUtc.slice(0, 4))) : Promise.resolve([]),
   ]);
+
+  const fixturePanel = clubUpcomingPanel(clubFixtures, club.id, todayUtc);
+  const upcomingFixtures = fixturePanel.total > 0 ? fixturePanel : null;
 
   const winRate = totals.played > 0
     ? ((totals.wins + totals.draws * 0.5) / totals.played) * 100
@@ -185,6 +200,7 @@ export default async function ClubPage({
       brownlowMedallists={brownlowMedallists}
       honours={honours}
       currentLeadership={currentLeadership}
+      upcomingFixtures={upcomingFixtures}
       clubSchema={clubSchema({
         name: club.name,
         path: clubPath(club.slug),
@@ -732,6 +748,8 @@ export default async function ClubPage({
       </div>
 
       {currentLeadership && <ClubLeadership leadership={currentLeadership} />}
+
+      {upcomingFixtures && <ClubUpcomingFixtures panel={upcomingFixtures} clubName={club.name} />}
 
       <ReorderableSections storageKey={`/clubs/${club.slug}`} sections={sections} />
     </>

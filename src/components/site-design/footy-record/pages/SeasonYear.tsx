@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import type { SeasonYearDesignProps } from '@/components/site-design/pages/types';
+import { SeasonFixtureLink } from '@/components/site-design/primitives/fixture-columns';
 import { clubPath, formatDate, formatNumber, seasonPath } from '@/lib/format';
 
 import { FrFold, sortedBy } from './fr-p3-parts';
@@ -46,6 +47,7 @@ export function FootyRecordSeasonYear({
   roundVotesByRound,
   prev,
   next,
+  fixtures,
   breadcrumbs,
 }: SeasonYearDesignProps) {
   const topFives = [
@@ -91,6 +93,8 @@ export function FootyRecordSeasonYear({
           )}
         </nav>
       </header>
+
+      {fixtures && <SeasonFixtureLink year={season.year} fixtures={fixtures} />}
 
       {season.status === 'in_progress' && (
         <p className="ds-fr-notice">

@@ -486,7 +486,9 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
       '/seasons', '/seasons/[year]', '/clubs', '/clubs/[slug]', '/clubs/compare',
       '/venues', '/venues/[slug]', '/coaches', '/coaches/[slug]', '/coaches/compare',
     ];
-    const converted = [...P2, ...P3];
+    // AFLDB-ISSUE-411: the fixture route lands with all three designs in one change.
+    const ISSUE411 = ['/seasons/[year]/fixtures'];
+    const converted = [...P2, ...P3, ...ISSUE411];
     // P4: each design's fourteen routes join the manifest when that design lands (P4 plan section 7, Manifest row).
     const P4 = [
       '/records', '/records/[category]', '/records/after-the-siren', '/records/coaches', '/records/family', '/records/father-son',
@@ -2669,7 +2671,9 @@ const P6_PAGES = [
   'src/app/about/page.tsx',
   'src/app/privacy/page.tsx',
 ] as const;
-const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES, ...P4_PAGES, ...P5_PAGES, ...P6_PAGES];
+// AFLDB-ISSUE-411: the public fixture route (one branch, the P3 shape: data, guard, branch, Classic).
+const FIXTURE_PAGES = ['src/app/seasons/[year]/fixtures/page.tsx'] as const;
+const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES, ...P4_PAGES, ...P5_PAGES, ...P6_PAGES, ...FIXTURE_PAGES];
 // `/players/compare` is the one page with three branches (P5-I-4 option b, plan 15.4).
 const COMPARE_PAGE = 'src/app/players/compare/page.tsx';
 // The eight P5 routes by design name: each has `pages/<Name>Design.tsx`, a presentation per design, a page id and its page.
@@ -2832,6 +2836,8 @@ const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
   'src/app/honour-teams/[slug]/page.tsx',
   // P5: the match page is ISR and has no query state
   'src/app/matches/[id]/page.tsx',
+  // AFLDB-ISSUE-411: the ISR fixture page navigates rounds by anchor, never by a query parameter
+  'src/app/seasons/[year]/fixtures/page.tsx',
   // P6: the ISR front page, the AFLW match page (params only) and the two static pages
   'src/app/aflw/page.tsx',
   'src/app/aflw/matches/[key]/page.tsx',
@@ -2869,12 +2875,13 @@ function branchRanges(src: string): { start: number; end: number }[] {
 }
 
 describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5, P5 plan 15.4)', () => {
-  it('covers the five P2, the ten P3, the fourteen P4, the eight P5 and the twelve P6 pages', () => {
-    expect(BRANCH_PAGES).toHaveLength(49);
+  it('covers the five P2, the ten P3, the fourteen P4, the eight P5, the twelve P6 pages and the ISSUE-411 fixture page', () => {
+    expect(BRANCH_PAGES).toHaveLength(50);
+    expect(FIXTURE_PAGES).toHaveLength(1);
     expect(P4_PAGES).toHaveLength(14);
     expect(P5_PAGES).toHaveLength(8);
     expect(P6_PAGES).toHaveLength(12);
-    expect(new Set(BRANCH_PAGES).size).toBe(49);
+    expect(new Set(BRANCH_PAGES).size).toBe(50);
     for (const rel of [...NO_GUARD_PAGES, ...NO_SEARCH_PARAMS_PAGES]) expect(BRANCH_PAGES).toContain(rel);
     expect(Object.keys(P5_ORDER).sort()).toEqual([...P5_PAGES].sort());
     expect(Object.keys(P6_ORDER).sort()).toEqual([...P6_PAGES].sort());
@@ -3039,8 +3046,10 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
       'AwardsIndex', 'Award', 'AwardSeason', 'BrownlowIndex', 'BrownlowYear', 'HallOfFame', 'HonourTeam',
       ...P5_DESIGN_ROUTES,
       ...P6_DESIGN_ROUTES,
+      // AFLDB-ISSUE-411
+      'SeasonFixtures',
     ];
-    expect(dispatched).toHaveLength(44);
+    expect(dispatched).toHaveLength(45);
     expect(files).toContain('src/components/site-design/pages/types-p5.ts');
     expect(files).toContain('src/components/site-design/pages/types-p6.ts');
     for (const route of dispatched) {
@@ -3679,16 +3688,28 @@ const P6_PAGE_IDS: readonly string[] = [
 ];
 const P6_ID_ATTRIBUTE = new RegExp(`\\[\\s*data-ds-page\\s*[~|^$*]?=\\s*["']?(?:${P6_PAGE_IDS.join('|')})["']?\\s*\\]`);
 
-/** The rule selectors of a stylesheet before and after the first comment matching `banner`, in document order. */
-function p6SplitRules(css: string, banner: RegExp): { seen: boolean; before: string[]; after: string[] } {
+/**
+ * The banner of the AFLDB-ISSUE-411 fixture block, which follows the P6 block in each design stylesheet. Its rules are
+ * held to their own scoping test below, so the P6 `after` bucket ends where it begins.
+ */
+const ISSUE411_BANNER = /AFLDB-ISSUE-411 fixture pages/;
+
+/**
+ * The rule selectors of a stylesheet before and after the first comment matching `banner`, in document order. `after`
+ * stops at the ISSUE-411 banner (`later` holds what follows it), so a later block is never judged as P6.
+ */
+function p6SplitRules(css: string, banner: RegExp): { seen: boolean; before: string[]; after: string[]; later: string[] } {
   let seen = false;
+  let ended = false;
   const before: string[] = [];
   const after: string[] = [];
+  const later: string[] = [];
   parseCss(css).walk((node) => {
     if (node.type === 'comment' && banner.test(node.text)) seen = true;
-    if (node.type === 'rule') for (const selector of node.selectors) (seen ? after : before).push(sdNorm(selector));
+    if (node.type === 'comment' && seen && ISSUE411_BANNER.test(node.text)) ended = true;
+    if (node.type === 'rule') for (const selector of node.selectors) (ended ? later : seen ? after : before).push(sdNorm(selector));
   });
-  return { seen, before, after };
+  return { seen, before, after, later };
 }
 
 /** The text inside every `:has( ... )` of a stylesheet (balanced parentheses). */
@@ -3744,6 +3765,19 @@ describe('P6 stylesheet scoping (R22-388-12)', () => {
     // The checker itself: a P6 id inside :has() is found, the body form is not.
     expect(hasArguments('.a:has(> [data-ds-page="aflw-home"]) { }').join('|')).toMatch(P6_ID_ATTRIBUTE);
     expect(hasArguments(`body:has(> ${sdPrefix('stats-desk')}) { }`).join('|')).not.toMatch(P6_ID_ATTRIBUTE);
+  });
+
+  it('every design stylesheet carries the ISSUE-411 block after its P6 block, and only ds-fx- rules follow it', () => {
+    for (const [design, banner] of Object.entries(P6_BANNERS)) {
+      const { seen, before, after, later } = p6SplitRules(sdCss(design as SdFile), banner);
+      expect(seen, design).toBe(true);
+      expect(later.length, `${design}: ISSUE-411 rules`).toBeGreaterThan(0);
+      for (const selector of later) expect(selector, `${design}: ${selector}`).toContain('ds-fx-');
+      for (const selector of [...before, ...after]) expect(selector, `${design}: pre-411 rule uses ds-fx-`).not.toContain('ds-fx-');
+    }
+    for (const file of ['frame', ...SD_DESIGNS] as SdFile[]) {
+      for (const argument of hasArguments(sdCss(file))) expect(argument, `${file}: :has(${argument})`).not.toContain('ds-fx-');
+    }
   });
 
   it('the checker refuses a pre-P6 rule that names a P6 page id', () => {
