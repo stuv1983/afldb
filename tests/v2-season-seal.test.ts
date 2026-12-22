@@ -492,7 +492,7 @@ describe('every audited editor mutation declares its seasons (V2-GAP-006 E1 inve
         expect(block, `${file}: ${block.slice(0, 80)}`).toMatch(/\bseal:\s*(\{ kind: '|(input|entity)\.table)/);
       }
     }
-    expect(total).toBe(57); // the inventory at 2026-10-31 (55) + ISSUE-370's attachment apply and reverse (2); a new call site must be declared AND raise this
+    expect(total).toBe(58); // the inventory at 2026-10-31 (55) + ISSUE-370's attachment apply and reverse (2) + ISSUE-419's birth-date acceptance (1: `player-discrepancies.ts`, `players` with `{ kind: 'reference' }`, as the Data Editor players edit); a new call site must be declared AND raise this
   });
 
   it("never passes { kind: 'reference' } for a table the manifest treats as season-bearing", () => {
