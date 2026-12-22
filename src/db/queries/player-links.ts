@@ -459,8 +459,6 @@ async function applyLockedLink(
        WHERE p.id = ${draftPersonId}
          AND d.issue_type = 'unlinked_player_with_games'
          AND d.resolved_at IS NULL
-         AND d.entity_type = 'draft_person'
-         AND d.entity_id = p.id
          AND d.issue_key = 'draftguru-person:' || p.player_url
     `;
     // Identity is person-grained. Every pick for this exact durable person

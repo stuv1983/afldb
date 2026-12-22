@@ -329,7 +329,13 @@ for name, kwargs in [("spoon moved to another club", dict(spoon={other_slug})),
     spoon_bad, _ = comparison(**kwargs)
     check(f"the spoon check fails: {name}",
           any("wooden spoon" in f for f in spoon_bad), str(spoon_bad))
-check("no spoon on a season in progress is accepted", "wooden spoon" not in " ".join(comparison(spoon=set(), status="in_progress")[0]))
+in_progress_bad = comparison(spoon=set(), status="in_progress")[0]
+check("no spoon on a season in progress is accepted by the per-season comparison",
+      "the ladder of record's wooden spoon" not in " ".join(in_progress_bad), str(in_progress_bad))
+check("a witness with no complete season fails the non-vacuity check (AFLDB-ISSUE-416 R-06)",
+      any("at least one complete season" in f for f in in_progress_bad), str(in_progress_bad))
+check("a witness with a complete season passes the non-vacuity check",
+      not any("at least one complete season" in f for f in bad), str(bad))
 check("PASS explicitly requires raw H&A-plus-WF reconstruction",
       "PASS  2026 H&A-plus-WF reconstruction" in output)
 check("every club is printed in the raw-versus-policy diagnostic",

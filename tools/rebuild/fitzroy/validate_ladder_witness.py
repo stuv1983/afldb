@@ -518,6 +518,7 @@ def compare_to_database(resolved: dict[tuple[int, str], dict], rep: Report) -> N
     # untied, none otherwise (rebuild_derived.py awards no spoon on a tie or to a season still in progress).
     spoon_diffs: list[str] = []
     spoons = 0
+    expected_spoons = 0
     for season in sorted({key[0] for key in resolved}):
         keys = [key for key in resolved if key[0] == season]
         complete = any(db[key][8] == "complete" for key in keys if key in db)
@@ -525,6 +526,7 @@ def compare_to_database(resolved: dict[tuple[int, str], dict], rep: Report) -> N
         expected_spoon = {key[1] for key in last} if complete and len(last) == 1 else set()
         actual_spoon = {key[1] for key in keys if key in db and db[key][7]}
         spoons += len(actual_spoon)
+        expected_spoons += len(expected_spoon)
         if expected_spoon != actual_spoon:
             spoon_diffs.append(f"{season}: club_seasons wooden_spoon {sorted(actual_spoon)}, "
                                f"witness last place {sorted(expected_spoon)}")
@@ -532,6 +534,9 @@ def compare_to_database(resolved: dict[tuple[int, str], dict], rep: Report) -> N
               not spoon_diffs, f"{len(spoon_diffs)} season(s) differ")
     for d in spoon_diffs[:20]:
         print(f"        {d}")
+    # Never vacuous: a witness whose every season read as in progress (or tied) would compare nothing.
+    rep.check("the witness places a wooden spoon in at least one complete season",
+              expected_spoons > 0, f"{expected_spoons} expected spoons")
 
 
 def main() -> int:

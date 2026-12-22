@@ -236,7 +236,8 @@ def reconcile_disagreement_issues(cur, fresh: dict[int, list[dict]]) -> dict[str
         if mine:
             disputed_by[PASS_KEY] = mine
         if not any(disputed_by.values()):
-            if issue_id is not None:
+            # Only a row this pass contributed to is removed; a row with no assertions of its own is left as it is.
+            if issue_id is not None and previous:
                 cur.execute("DELETE FROM data_issues WHERE id = %s", (issue_id,))
                 counts["removed"] += 1
                 affected.add(pid)
