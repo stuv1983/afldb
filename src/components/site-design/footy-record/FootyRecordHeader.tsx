@@ -5,10 +5,11 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { SearchPageHeaderSearch } from '@/components/site-design/header-search-scope';
+import { useCloseOnFocusAway, useCloseOnOutsidePress } from '@/components/site-design/menu-dismiss';
 import { inAflw, isCurrentSection } from '@/lib/site-nav-model';
 
 export type HeaderLink = { href: string; label: string };
@@ -60,6 +61,12 @@ export function FootyRecordHeader({ primary, barCount, aflw, tools, puzzleHrefs 
   const moreId = useId();
   const searchId = useId();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
+  // AFLDB-ISSUE-420 (B3-002): keyboard focus leaving the phone menu's button and panel, or a press outside them, closes it.
+  const menuInside = useMemo(() => [menuButtonRef, menuPanelRef], []);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useCloseOnFocusAway(menuOpen, menuInside, closeMenu);
+  useCloseOnOutsidePress(menuOpen, menuInside, closeMenu);
   const moreButtonRef = useRef<HTMLButtonElement>(null);
   const moreWrapRef = useRef<HTMLLIElement>(null);
 
@@ -145,6 +152,7 @@ export function FootyRecordHeader({ primary, barCount, aflw, tools, puzzleHrefs 
         </button>
 
         <div
+          ref={menuPanelRef}
           id={menuId}
           className="ds-fr-menu"
           data-ds-panel="menu"

@@ -1,0 +1,94 @@
+{
+ "label": "cand2-ca-trail-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3631",
+ "mode": "trail",
+ "at": "2026-12-22T14:02:13.323Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/grid-solver",
+   "status": 200,
+   "trail": null,
+   "gridLinks": [
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other"
+   ]
+  },
+  {
+   "w": 390,
+   "route": "/grid-solver/no-such-page-420",
+   "status": 404,
+   "trail": null,
+   "gridLinks": []
+  },
+  {
+   "w": 390,
+   "route": "/players/compare",
+   "status": 200,
+   "trail": "HOME ›COMPARE",
+   "gridLinks": []
+  },
+  {
+   "w": 390,
+   "route": "/search",
+   "status": 200,
+   "trail": "HOME ›SEARCH",
+   "gridLinks": []
+  },
+  {
+   "w": 1440,
+   "route": "/grid-solver",
+   "status": 200,
+   "trail": null,
+   "gridLinks": [
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other"
+   ]
+  },
+  {
+   "w": 1440,
+   "route": "/grid-solver/no-such-page-420",
+   "status": 404,
+   "trail": null,
+   "gridLinks": []
+  },
+  {
+   "w": 1440,
+   "route": "/players/compare",
+   "status": 200,
+   "trail": "HOME ›COMPARE",
+   "gridLinks": []
+  },
+  {
+   "w": 1440,
+   "route": "/search",
+   "status": 200,
+   "trail": "HOME ›SEARCH",
+   "gridLinks": []
+  }
+ ],
+ "errors": [],
+ "login": "/admin",
+ "preview": {
+  "banner": true,
+  "root": "club-archive"
+ }
+}

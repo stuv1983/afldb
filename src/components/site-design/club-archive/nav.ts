@@ -4,7 +4,6 @@
 import {
   AFLW_PRIMARY_NAV,
   PRIMARY_NAV,
-  TOOL_NAV,
   designNavLabel,
   inAflw,
   isCurrentSection,
@@ -63,15 +62,20 @@ function filedPath(pathname: string): string {
  * nav item claims (not-found, About, ...). Under `/aflw` the trail is
  * "Home > AFLW [> section]". The page's own breadcrumbs, where it has them,
  * stay inside `<main>`.
+ *
+ * AFLDB-ISSUE-420 (B3-001): `tools` is the audience-filtered tool list the
+ * shell already gives the header (`toolNavFor(input.gridAudience)`), never the
+ * unfiltered `TOOL_NAV`. With the Grid Solver audience not public, a not-found
+ * page under `/grid-solver/` used to read "Home > Grid Solver" here.
  */
-export function sectionTrail(pathname: string): TrailItem[] {
+export function sectionTrail(pathname: string, tools: readonly NavItem[]): TrailItem[] {
   if (pathname === '/') return [];
 
   const aflw = inAflw(pathname);
   const candidates: NavItem[] = [
     ...PRIMARY_NAV.map((item) => ({ href: item.href, label: designNavLabel(DESIGN, item) })),
     ...AFLW_PRIMARY_NAV.filter((item) => item.href !== '/').map((item) => ({ href: item.href, label: designNavLabel(DESIGN, item) })),
-    ...TOOL_NAV.map(({ href, label }) => ({ href, label })),
+    ...tools.map(({ href, label }) => ({ href, label })),
   ];
 
   // The longest matching href wins (`/players/compare` over `/players`).

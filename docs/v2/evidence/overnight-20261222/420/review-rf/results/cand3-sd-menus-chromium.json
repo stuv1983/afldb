@@ -1,0 +1,150 @@
+{
+ "label": "cand3-sd-menus-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3631",
+ "mode": "menus",
+ "at": "2026-12-22T15:18:53.488Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/",
+   "toggle": "more",
+   "opened": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": true,
+    "activeIsToggle": false
+   },
+   "tabOut": {
+    "k": 12,
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "none": true
+    }
+   },
+   "shiftBack": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "revOut": {
+    "k": 0,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "Seasons",
+     "top": 745,
+     "bottom": 800,
+     "left": 234,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "escape": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "outsidePress": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false
+   }
+  },
+  {
+   "w": 390,
+   "route": "/players",
+   "toggle": "more",
+   "opened": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": true,
+    "activeIsToggle": false
+   },
+   "tabOut": {
+    "k": 12,
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "none": true
+    }
+   },
+   "shiftBack": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "revOut": {
+    "k": 0,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "Seasons",
+     "top": 745,
+     "bottom": 800,
+     "left": 234,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "escape": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "outsidePress": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/",
+   "toggle": null
+  },
+  {
+   "w": 1440,
+   "route": "/players",
+   "toggle": null
+  }
+ ],
+ "errors": [],
+ "login": "/admin",
+ "preview": {
+  "banner": true,
+  "root": "stats-desk"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "label": "c1before-click-fr-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3631",
+ "mode": "menuclick",
+ "at": "2026-12-22T14:21:55.298Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/",
+   "input": "mouse",
+   "toggle": "menu",
+   "target": {
+    "href": "/search?q=Michael+Tuck",
+    "text": "Michael Tuck",
+    "x": 56,
+    "y": 703.421875,
+    "panelBottom": 150,
+    "panelHeight": 699,
+    "scrolled": 717
+   },
+   "landed": "/search?q=Michael+Tuck",
+   "navigated": true,
+   "toTarget": true
+  },
+  {
+   "w": 390,
+   "route": "/",
+   "input": "touch",
+   "toggle": "menu",
+   "target": {
+    "href": "/search?q=Michael+Tuck",
+    "text": "Michael Tuck",
+    "x": 56,
+    "y": 703.421875,
+    "panelBottom": 150,
+    "panelHeight": 699,
+    "scrolled": 717
+   },
+   "landed": "/search?q=Michael+Tuck",
+   "navigated": true,
+   "toTarget": true
+  }
+ ],
+ "errors": [],
+ "login": "/admin",
+ "preview": {
+  "banner": true,
+  "root": "footy-record"
+ }
+}

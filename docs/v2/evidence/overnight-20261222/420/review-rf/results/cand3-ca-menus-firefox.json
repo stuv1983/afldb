@@ -1,0 +1,316 @@
+{
+ "label": "cand3-ca-menus-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3631",
+ "mode": "menus",
+ "at": "2026-12-22T15:21:43.125Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/",
+   "toggle": "tools",
+   "opened": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "tabOut": {
+    "k": 11,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "input",
+     "role": "",
+     "text": "ds-ca-home-q",
+     "top": -0.1,
+     "bottom": 47.9,
+     "left": 16,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 486,
+     "listboxOpen": 0
+    }
+   },
+   "shiftBack": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "revOut": {
+    "k": 0,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "button",
+     "role": "",
+     "text": "Switch to dark mode",
+     "top": 76.1,
+     "bottom": 120.1,
+     "left": 207.5,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "escape": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "outsidePress": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false
+   }
+  },
+  {
+   "w": 390,
+   "route": "/players",
+   "toggle": "tools",
+   "opened": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "tabOut": {
+    "k": 11,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "HOME",
+     "top": 2.6,
+     "bottom": 15.6,
+     "left": 16,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 236,
+     "listboxOpen": 0
+    }
+   },
+   "shiftBack": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "revOut": {
+    "k": 0,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "button",
+     "role": "",
+     "text": "Switch to dark mode",
+     "top": 76.1,
+     "bottom": 120.1,
+     "left": 207.5,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "escape": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "outsidePress": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/",
+   "toggle": "tools",
+   "opened": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "tabOut": {
+    "k": 2,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "Clubs",
+     "top": 127.2,
+     "bottom": 163.9,
+     "left": 162,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "shiftBack": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "revOut": {
+    "k": 0,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "button",
+     "role": "",
+     "text": "Switch to dark mode",
+     "top": 69.2,
+     "bottom": 113.2,
+     "left": 1133.9,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "escape": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "outsidePress": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/players",
+   "toggle": "tools",
+   "opened": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "tabOut": {
+    "k": 2,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "Clubs",
+     "top": 127.2,
+     "bottom": 163.9,
+     "left": 162,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "shiftBack": {
+    "expanded": "true",
+    "panelVisible": true,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "revOut": {
+    "k": 0,
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false,
+    "focus": {
+     "tag": "button",
+     "role": "",
+     "text": "Switch to dark mode",
+     "top": 69.2,
+     "bottom": 113.2,
+     "left": 1133.9,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "escape": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": true
+   },
+   "outsidePress": {
+    "expanded": "false",
+    "panelVisible": false,
+    "focusInside": false,
+    "activeIsToggle": false
+   }
+  }
+ ],
+ "errors": [],
+ "login": "/admin",
+ "preview": {
+  "banner": true,
+  "root": "club-archive"
+ }
+}

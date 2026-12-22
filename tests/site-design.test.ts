@@ -3572,7 +3572,8 @@ describe('ISSUE-399 retry, focus and beacon contract; ISSUE-401 global-error and
 describe('Club Archive section trail', () => {
   it('files /brownlow under Awards and leaves nav-claimed and unclaimed paths as before', async () => {
     const { sectionTrail } = await import('@/components/site-design/club-archive/nav');
-    const labels = (p: string) => sectionTrail(p).map((t) => `${t.href}${t.current ? '*' : ''}`);
+    const { toolNavFor } = await import('@/lib/site-nav-model');
+    const labels = (p: string) => sectionTrail(p, toolNavFor('public')).map((t) => `${t.href}${t.current ? '*' : ''}`);
     expect(labels('/brownlow')).toEqual(['/', '/awards']);
     expect(labels('/brownlow/2003')).toEqual(['/', '/awards']);
     expect(labels('/awards')).toEqual(['/', '/awards*']);
@@ -3584,7 +3585,8 @@ describe('Club Archive section trail', () => {
 
   it('P5 (F-S4a-02): files /match-search under Search and gives every P5 shell-trail root exactly one section', async () => {
     const { sectionTrail } = await import('@/components/site-design/club-archive/nav');
-    const labels = (p: string) => sectionTrail(p).map((t) => `${t.href}${t.current ? '*' : ''}`);
+    const { toolNavFor } = await import('@/lib/site-nav-model');
+    const labels = (p: string) => sectionTrail(p, toolNavFor('public')).map((t) => `${t.href}${t.current ? '*' : ''}`);
     expect(labels('/match-search')).toEqual(['/', '/search']);
     expect(labels('/match-searchx')).toEqual([]);
     expect(labels('/search')).toEqual(['/', '/search*']);
@@ -3592,6 +3594,93 @@ describe('Club Archive section trail', () => {
     expect(labels('/players')).toEqual(['/', '/players*']);
     expect(labels('/players/compare')).toEqual(['/', '/players/compare*']);
     expect(labels('/grid-solver')).toEqual(['/', '/grid-solver*']);
+  });
+
+  it('AFLDB-ISSUE-420 (B3-001): never names the Grid Solver when its audience is not public', async () => {
+    const { sectionTrail } = await import('@/components/site-design/club-archive/nav');
+    const { toolNavFor } = await import('@/lib/site-nav-model');
+    const omit = (p: string) => sectionTrail(p, toolNavFor('omit'));
+    // A not-found page under /grid-solver/ (or a staff user below the role, which calls notFound()).
+    expect(omit('/grid-solver')).toEqual([]);
+    expect(omit('/grid-solver/no-such-page')).toEqual([]);
+    expect(JSON.stringify(omit('/grid-solver/x'))).not.toMatch(/grid/i);
+    // The other tools and the primary sections are unchanged under 'omit'.
+    expect(omit('/search').map((t) => t.href)).toEqual(['/', '/search']);
+    expect(omit('/players/compare').map((t) => t.href)).toEqual(['/', '/players/compare']);
+    expect(omit('/players').map((t) => t.href)).toEqual(['/', '/players']);
+    // The shell gives the header and the trail the same filtered list, and the trail no longer reads TOOL_NAV.
+    const shell = cfs.readFileSync('src/components/site-design/club-archive/Shell.tsx', 'utf8');
+    expect(shell).toContain('const tools = toolNavFor(input.gridAudience);');
+    expect(shell).toContain('<ClubArchiveTrail tools={tools} />');
+    expect(cfs.readFileSync('src/components/site-design/club-archive/nav.ts', 'utf8')).not.toMatch(/import \{[^}]*\bTOOL_NAV\b[^}]*\}/);
+  });
+});
+
+// ---- Design menus close when keyboard focus leaves them (AFLDB-ISSUE-420, B3-002) ----
+describe('design menus: focus-away and outside-press dismissal (AFLDB-ISSUE-420, B3-002)', () => {
+  it('focusMovedAway: away only when a real target lies outside the toggle and the panel', async () => {
+    const { focusMovedAway } = await import('@/components/site-design/menu-dismiss');
+    const toggle = { id: 'toggle' } as unknown as Node;
+    const link = { id: 'panel-link' } as unknown as Node;
+    const behind = { id: 'page-link-behind-the-panel' } as unknown as Node;
+    const box = (...members: Node[]) => ({ contains: (node: Node | null) => members.includes(node as Node) });
+    const inside = [box(toggle), box(link)];
+    expect(focusMovedAway(inside, behind)).toBe(true); // Tab past the panel's last link: the B3-002 step
+    expect(focusMovedAway(inside, link)).toBe(false);
+    expect(focusMovedAway(inside, toggle)).toBe(false); // Shift+Tab from the first link back to the toggle
+    expect(focusMovedAway(inside, null)).toBe(false); // focus left the window: the menu stays as it was
+    expect(focusMovedAway([null, undefined], behind)).toBe(true); // nothing mounted claims it
+  });
+
+  it('wires the close into all three menus with the toggle and the panel as the inside set', () => {
+    const read = (p: string) => cfs.readFileSync(p, 'utf8');
+    const sd = read('src/components/site-design/stats-desk/BottomChrome.tsx');
+    expect(sd).toContain('useCloseOnFocusAway(open, inside, closeOnFocusAway);');
+    expect(sd).toMatch(/const inside = useMemo\(\(\) => \[panelRef, toggleRef\], \[\]\);/);
+    expect(sd).toContain('useOutsideToClose(open, inside, close);'); // unchanged
+    const ca = read('src/components/site-design/club-archive/Header.tsx');
+    expect(ca).toContain('const inside = useMemo(() => [toggleRef, panelRef], []);');
+    expect(ca).toContain('useCloseOnFocusAway(open, inside, closeDrawer);');
+    expect(ca).toContain('useCloseOnOutsidePress(open, inside, closeDrawer);');
+    expect(ca).toMatch(/<div ref=\{panelRef\} id=\{PANEL_ID\}[^>]*data-ds-panel="tools"/);
+    const fr = read('src/components/site-design/footy-record/FootyRecordHeader.tsx');
+    expect(fr).toContain('const menuInside = useMemo(() => [menuButtonRef, menuPanelRef], []);');
+    expect(fr).toContain('useCloseOnFocusAway(menuOpen, menuInside, closeMenu);');
+    expect(fr).toContain('useCloseOnOutsidePress(menuOpen, menuInside, closeMenu);');
+    expect(fr).toMatch(/ref=\{menuPanelRef\}\s+id=\{menuId\}\s+className="ds-fr-menu"/);
+    // Escape still closes each one and returns focus to its toggle (unchanged).
+    expect(sd).toContain('useEscapeToClose(open, close);');
+    expect(ca).toMatch(/event\.key !== 'Escape'\) return;\s*setOpenAt\(null\);\s*toggleRef\.current\?\.focus\(\);/);
+    expect(fr).toMatch(/setMenuOpen\(false\);\s*menuButtonRef\.current\?\.focus\(\);/);
+  });
+
+  // CAND-M review RF C-1: the outside close listens on `click`, not `pointerdown`, so a press on a link below an open
+  // in-flow menu (Club Archive drawer, Footy Record phone menu) is not lost to the collapse moving the page mid-click.
+  it('the hooks listen on focusin and click (never pointerdown) only while open, and remove the listener', () => {
+    const src = cfs.readFileSync('src/components/site-design/menu-dismiss.ts', 'utf8');
+    expect(src).toMatch(/if \(!open\) return undefined;[\s\S]*?const onFocusIn[\s\S]*?addEventListener\('focusin', onFocusIn\);\s*return \(\) => \{[\s\S]*?document\.removeEventListener\('focusin', onFocusIn\);\s*\};/);
+    expect(src).toMatch(/if \(!open\) return undefined;\s*const onClick = \(event: MouseEvent\)[\s\S]*?addEventListener\('click', onClick\);\s*return \(\) => document\.removeEventListener\('click', onClick\);/);
+    // No close is ever bound to a press: pointerdown only marks a press in progress (capture), so focus it moves is
+    // left to the click; the press ends at that click, at pointercancel, or at any key press.
+    expect(src).not.toMatch(/addEventListener\('(mousedown|touchstart)'/);
+    expect(src.match(/addEventListener\('pointerdown', ([A-Za-z]+)/g)).toEqual(["addEventListener('pointerdown', onPress"]);
+    expect(src).toMatch(/const onPress = \(\) => \{ pressing = true; \};/);
+    expect(src).toMatch(/if \(pressing \|\| !focusMovedAway\(/);
+    expect(src).toMatch(/const onKey = \(\) => \{ pressing = false; \};/);
+  });
+
+  // Measured on a loopback build (Club Archive, 390px, Chromium): Tab out of the in-flow Tools drawer closed it, and its
+  // collapse lifted the newly focused control 152-200px above the viewport. The close must reveal that control again.
+  it('reveals the element focus moved to once the closed menu is laid out (Club Archive drawer collapse)', async () => {
+    const { shouldRevealAfterClose } = await import('@/components/site-design/menu-dismiss');
+    const target = { isConnected: true };
+    expect(shouldRevealAfterClose(target, target)).toBe(true);
+    expect(shouldRevealAfterClose(target, { isConnected: true })).toBe(false); // focus moved on again: leave it
+    expect(shouldRevealAfterClose({ isConnected: false }, null)).toBe(false); // unmounted (navigation)
+    expect(shouldRevealAfterClose(null, null)).toBe(false);
+    const src = cfs.readFileSync('src/components/site-design/menu-dismiss.ts', 'utf8');
+    expect(src).toMatch(/revealRef\.current = event\.target instanceof HTMLElement \? event\.target : null;\s*close\(\);/);
+    expect(src).toMatch(/useLayoutEffect\(\(\) => \{\s*if \(open\) return;[\s\S]*?shouldRevealAfterClose\(element, document\.activeElement\)[\s\S]*?scrollIntoView\(\{ block: 'nearest', inline: 'nearest' \}\);[\s\S]*?\}, \[open\]\);/);
   });
 });
 
