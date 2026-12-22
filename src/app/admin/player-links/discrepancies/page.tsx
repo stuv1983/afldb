@@ -172,7 +172,7 @@ export default async function PlayerDiscrepanciesPage(
                       {row.picks.length === 0 ? '—' : row.picks.map((p) => [p.draftYear, p.draftKind, p.pickNumber !== null ? `#${p.pickNumber}` : null]
                         .filter((x) => x !== null).join(' ')).join('; ')}
                     </td>
-                    <td style={{ fontSize: '0.85rem' }}>
+                    <td className="wide" style={{ fontSize: '0.85rem' }}>
                       <span className={row.status === 'open' ? 'badge badge-warn' : 'badge'}>{BACKLOG_STATUS_LABELS[row.status]}</span>
                       {row.openIssue && <div className="muted">issue {row.openIssue.id}, detected {formatDate(row.openIssue.detectedAt)}</div>}
                       {row.latestResolved && (
@@ -186,7 +186,7 @@ export default async function PlayerDiscrepanciesPage(
                     </td>
                   </tr>
                   <tr>
-                    <td colSpan={4} style={{ fontSize: '0.8rem', paddingTop: 0 }}>
+                    <td colSpan={4} className="wide" style={{ fontSize: '0.8rem', paddingTop: 0 }}>
                       <div><strong>Proposed resolution:</strong> {proposedBacklog(row)}</div>
                       {row.status === 'open' && row.openIssue && row.reportedGames !== null
                         && row.openIssue.recordedGames === row.reportedGames
@@ -317,7 +317,7 @@ function DobRow({ row }: { row: DobDiscrepancyRow }) {
             {row.dobConfidence ?? ''}{row.dobDisputed ? ' · disputed' : ''}
           </div>
         </td>
-        <td style={{ fontSize: '0.8rem' }}>
+        <td className="wide" style={{ fontSize: '0.8rem' }}>
           {row.assertions.length === 0 ? <span className="muted">no assertion recorded</span> : (
             <ul style={{ margin: 0, paddingLeft: '1rem' }}>
               {row.assertions.map((a, i) => (
@@ -332,7 +332,7 @@ function DobRow({ row }: { row: DobDiscrepancyRow }) {
             </ul>
           )}
         </td>
-        <td style={{ fontSize: '0.75rem' }}>
+        <td className="wide" style={{ fontSize: '0.75rem' }}>
           {row.evidence.length === 0 ? <span className="muted">none</span> : (
             <ul style={{ margin: 0, paddingLeft: '1rem' }}>
               {row.evidence.map((e, i) => (
@@ -347,7 +347,7 @@ function DobRow({ row }: { row: DobDiscrepancyRow }) {
         </td>
       </tr>
       <tr>
-        <td colSpan={4} style={{ fontSize: '0.8rem', paddingTop: 0 }}>
+        <td colSpan={4} className="wide" style={{ fontSize: '0.8rem', paddingTop: 0 }}>
           {row.resolvedAt === null ? (
             <>
               <span className="badge badge-warn">Open</span> issue {row.issueId}, detected {formatDate(row.detectedAt)}
