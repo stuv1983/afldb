@@ -38,4 +38,18 @@ production execution approval. Record of the stream: [`../../../issue351-candm-r
 
 ## Runs at T
 
-See the table appended below (filled from the runs; nothing is claimed that is not in a log).
+T = `5ed511ae9fb84b9f69ad0091240b4a537e8a726e` (contains `SREV4`, RUNBOOK and PINS); T2 = `1f0d044f84fd4a25947431829436d183a4e7279c` =
+T plus one harness fix (`m119-host.sh` verified the bundle outside a repository, which git 2.43 refuses; run `candm-m119-1` stopped
+there before any cluster, output kept). The scripts and manifest are identical at T and T2.
+
+| Harness | At | Result | Baseline at `0da4fe66` (8 Dec) | Evidence |
+|---|---|---|---|---|
+| `rehearse-d4-run.sh` (streamanator) | T | **536 passed, 0 failed**; residue none (stage directories, workspaces, user units 0) | 474/0 | `../rehearsal/candm-d4-1-run.txt` |
+| `printed-check.sh` (workstation) | T | **74 passed, 0 failed** | — | `../printed/candm-pc-1-run.txt` |
+| `succ4-block-test.sh` (workstation) | T | **13 of 13** | 13/13 | `../succ4/candm-s4-1-run.txt` |
+| `m119/m119-run.sh` (streamanator; a copy of `afldb_prod-20261222-022645.dump`, sha256 `99270339…`) | T2 | **57 passed, 0 failed**; the names digest read from the real restored dump equals `e3ffb49e…` at 118 and `e8692e64…` at 119 and the git-derived digest; a renamed ledger row classifies as other at both states | 29/0 and 42/0 | `../m119/candm-m119-2-run.txt` |
+| `phase4/d4p4-run.sh` (streamanator containers, `--network none`) | T2 | **22 of 22 scenarios**; residue 0 containers, 0 images, 0 workspaces, build cache 0 | 22/22 | `../phase4/candm-p4-1-run.txt`, `-summary.txt` |
+
+Every disposable resource these runs created on streamanator was removed: the m119 workspace
+`/mnt/ssd/afldb/workspaces/repin-candm-m119-20261222T070250Z` (cluster stopped, no `postmaster.pid`, no process inside) by the
+orchestrator; the rehearse-d4 and d4p4 harnesses remove their own and prove it in their residue lines.

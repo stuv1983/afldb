@@ -113,9 +113,17 @@ done
 CANDM=3439bb3f3c5ebb369deb05b47315a0f8be7c8310; C5=0
 for r in 0 3 4 5 5a 6 7 8 10 11 12 13 14 R N; do row "$r" | grep -q '24a21815' && { C5=$((C5+1)); echo "  row $r prints a CAND5 literal"; }; done
 [ "$C5" = 0 ] && ok "no printed arm or check command (rows 0, 3-8, 5a, 10-14, R, N) carries the superseded CAND5 24a21815" || no "CAND5 literal in $C5 printed command cell(s)"
-W5=$(row 5w); B5=$(row 5b)
-grep -qF "prod-stage.sh prep $CANDM <cand.tar.gz sha256>" <<< "$W5" && grep -qF "prod-stage.sh ledger $CANDM base" <<< "$W5" && grep -qF "prod-stage.sh ledger $CANDM candidate" <<< "$B5" \
-  && ! grep -q '24a21815' <<< "$W5$B5" && ok "rows 5w and 5b exist (RUNBOOK-only): 'prod-stage.sh prep $CANDM <cand.tar.gz sha256>' then 'ledger ... base', and 'ledger ... candidate' (CAND-M named in full, no CAND5)" || no "rows 5w/5b: [$(tr '\n' ' ' <<< "$W5$B5" | cut -c1-300)]"
+W5=$(row 5w); B5=$(row 5b)   # review 2 (22 Dec): 5w prints the pack, upload, verified prep and a ledger WANT branch (G-001, G-005)
+grep -qF "gap029-stage.ts pack --rev $CANDM --out-dir <NEW_DIR>" <<< "$W5" && grep -qF "cat > /home/arm/ops/gap029-stages/${CANDM:0:8}/in/cand.tar.gz" <<< "$W5" \
+  && grep -qF "bash cand/tools/v2/gap029-ops/prod-stage.sh prep $CANDM <H>" <<< "$W5" && grep -qF "prod-stage.sh ledger $CANDM <WANT>" <<< "$W5" \
+  && grep -qF '`<WANT>` = `base` when P1 printed ledger 118 and `candidate` when P1 printed 119' <<< "$W5" \
+  && grep -qF "prod-stage.sh ledger $CANDM candidate" <<< "$B5" && ! grep -q '24a21815' <<< "$W5$B5" \
+  && ok "rows 5w and 5b exist (RUNBOOK-only): pack at CAND-M, upload to ${CANDM:0:8}/in, hash-checked prep, ledger <WANT> branched on P1 (base at 118, candidate on a re-sit), and 5b 'ledger ... candidate'; no CAND5" || no "rows 5w/5b: [$(tr '\n' ' ' <<< "$W5$B5" | cut -c1-300)]"
+rowpass() { awk -F' \\| ' -v r="$1" '$1 == "| " r { print $4; exit }' <<< "$RB"; }
+P6=$(git -C "$WT" show "$SREV4:$P/scripts/r1-p3-build.sh" | tr -d '\r')
+PT="PASS the build's site design resolves to classic (source db): the Classic bundle will be baked"
+grep -qF "$PT" <<< "$(rowpass 6)" && grep -qF "echo \"$PT\"" <<< "$P6" && ok "row 6's site-design PASS line is the text the staged r1-p3-build.sh prints (review 2 G-003)" || no "row 6 PASS text is not r1-p3-build.sh's"
+grep -qF 'go to row 5b, then row 6' <<< "$(rowpass 5a)" && ok "row 5a's ALREADY APPLIED path passes through row 5b (review 2 G-001)" || no "row 5a ALREADY APPLIED skips 5b"
 # CAND5 re-pin: row 5a, A1 backup and A2 apply (the cell holds both; take the two arm commands)
 AC=$(row 5a); A1=$(sed -n 's/^A1: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS); A2=$(sed -n 's/.* A2: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS)
 ACMD=("$A1" "$A2"); AARG=("backup 0123456789abcdef0123456789abcdef" "apply 0123456789abcdef0123456789abcdef /home/arm/backups/afldb-r1-m119-pre-20261208T000000Z")
