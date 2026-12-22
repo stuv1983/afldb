@@ -1,4 +1,4 @@
-// components | Client hooks keeping keyboard focus in scrolling tables (design root, Classic /players pin) clear of pinned cells
+// components | Client hooks keeping keyboard focus in scrolling tables (design root, Classic /players pin, admin shell) clear of pinned cells
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 'use client';
 
@@ -101,11 +101,40 @@ export function revealPastFixedBars(target: Element): void {
   if (delta !== 0) window.scrollBy(0, delta);
 }
 
-/** Where a keyboard-focus reveal listens (`within`), which scrolling region it moves, and whether it also clears fixed bars. */
+/**
+ * Scrolls the page so a fixed bar does not cover the focused element's top or bottom edge, where its centre may still
+ * show (AFLDB-ISSUE-406 G-1: Firefox does not scroll for a control already inside the raw viewport, so a button whose
+ * lower quarter sat under the 390 px tab bar kept its focus ring partly hidden). Checked at the horizontal centre, 1 px
+ * inside each edge. A box taller than half the viewport (a scroll region) is left to `revealPastFixedBars`.
+ */
+export function revealEdgesPastFixedBars(target: Element): void {
+  const box = target.getBoundingClientRect();
+  if (box.bottom - box.top > window.innerHeight / 2) return;
+  const x = Math.min(Math.max((box.left + box.right) / 2, 0), window.innerWidth - 1);
+  for (const y of [box.bottom - 1, box.top + 1]) {
+    if (y < 0 || y >= window.innerHeight) continue;
+    const hit = document.elementFromPoint(x, y);
+    if (!hit || target.contains(hit)) continue;
+    let bar: Element | null = hit;
+    while (bar && getComputedStyle(bar).position !== 'fixed') bar = bar.parentElement;
+    if (!bar || bar.contains(target)) continue;
+    const delta = fixedBarDelta(box, bar.getBoundingClientRect(), window.innerHeight);
+    if (delta !== 0) {
+      window.scrollBy(0, delta);
+      return;
+    }
+  }
+}
+
+/**
+ * Where a keyboard-focus reveal listens (`within`), which scrolling region it moves, whether it also clears fixed bars
+ * (tested at the element's centre), and whether it also clears them at the element's top and bottom edges.
+ */
 export interface PinnedFocusScope {
   readonly within: string;
   readonly region: string;
   readonly pastFixedBars: boolean;
+  readonly fixedBarEdges?: boolean;
 }
 
 /** The design root: the design table regions and the fixed bars (Stats Desk's bottom tab bar). */
@@ -115,13 +144,22 @@ export const DESIGN_FOCUS_SCOPE: PinnedFocusScope = { within: '.ds-root', region
 export const PLAYERS_PIN_FOCUS_SCOPE: PinnedFocusScope = { within: '.players-pin', region: '.players-pin', pastFixedBars: false };
 
 /**
+ * Classic's signed-in admin shell (AFLDB-ISSUE-406 G-1/G-2): its sideways-scrolling `.table-wrap` tables (no pinned
+ * cells, so the region's inner start is the limit) and the fixed public tab bar at 640 px and narrower, at the centre and
+ * at the edges.
+ */
+export const ADMIN_FOCUS_SCOPE: PinnedFocusScope = {
+  within: '.admin-shell', region: '.admin-shell .table-wrap', pastFixedBars: true, fixedBarEdges: true,
+};
+
+/**
  * The shared keyboard-focus listener: after the browser's own focus scroll (next animation frame) the scope's table
  * region, and for the designs the page, are scrolled just enough to clear pinned cells and fixed bars. Keyboard focus
  * only (`isKeyboardFocus`): nothing moves within a second of a pointer press, so a tap or click is never moved under the
  * pointer. Focus outside `scope.within` is ignored.
  */
 export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
-  const { within, region, pastFixedBars } = scope;
+  const { within, region, pastFixedBars, fixedBarEdges = false } = scope;
   useEffect(() => {
     let frame = 0;
     let lastPointer = Number.NEGATIVE_INFINITY;
@@ -137,6 +175,7 @@ export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
         if (document.activeElement !== target) return;
         revealPinnedFocus(target, region);
         if (pastFixedBars) revealPastFixedBars(target);
+        if (fixedBarEdges) revealEdgesPastFixedBars(target);
       });
     };
     document.addEventListener('pointerdown', onPointerDown, true);
@@ -146,7 +185,7 @@ export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('focusin', onFocusIn);
     };
-  }, [within, region, pastFixedBars]);
+  }, [within, region, pastFixedBars, fixedBarEdges]);
 }
 
 /**

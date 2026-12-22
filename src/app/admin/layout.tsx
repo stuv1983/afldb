@@ -2,6 +2,7 @@ import { draftMode } from 'next/headers';
 
 import { AdminNav } from '@/app/admin/AdminNav';
 import { adminNavFor } from '@/app/admin/nav-model';
+import { AdminFocusReveal } from '@/components/AdminFocusReveal';
 import { getAdminUser } from '@/lib/auth/session';
 
 /**
@@ -44,6 +45,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         fullLoadSignOut={draftModeOn}
       />
       <div className="admin-main">{children}</div>
+      {/* AFLDB-ISSUE-406 G-1/G-2: keyboard focus kept clear of the fixed tab bar and of table edges. Renders nothing. */}
+      <AdminFocusReveal />
     </div>
   );
 }

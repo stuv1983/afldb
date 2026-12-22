@@ -4130,6 +4130,7 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
 
 // ---- P6 F-002 (owner 19 Dec 2026): keyboard focus in a design table is kept clear of its pinned cells ----
 import {
+  ADMIN_FOCUS_SCOPE,
   DESIGN_FOCUS_SCOPE,
   PINNED_FOCUS_GAP,
   PINNED_FOCUS_REGION,
@@ -4140,10 +4141,12 @@ import {
   isKeyboardFocus,
   pinnedBandEnd,
   pinnedFocusDelta,
+  revealEdgesPastFixedBars,
   revealPastFixedBars,
   revealPinnedFocus,
 } from '@/components/site-design/primitives/PinnedFocusReveal';
 import { PlayersPinFocusReveal } from '@/components/PlayersPinFocusReveal';
+import { AdminFocusReveal } from '@/components/AdminFocusReveal';
 
 describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () => {
   const G = PINNED_FOCUS_GAP;
@@ -4351,6 +4354,114 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(source).not.toContain('PlayersPinFocusReveal');
     // pointer focus never moves the table: the keyboard test precedes the scheduled reveal
     expect(source.indexOf('isKeyboardFocus(target, performance.now() - lastPointer)')).toBeLessThan(source.indexOf('requestAnimationFrame(() =>'));
+  });
+
+  // ---- ISSUE-406 G-2 (cycle 23 Dec 2026): admin tables, keyboard focus never left scrolled out of its `.table-wrap` ----
+  it('ISSUE-406 G-2: the admin scope scrolls a `.table-wrap` back so a link left scrolled out to its left is in view, and leaves a clear link alone', () => {
+    withSticky(() => {
+      // `/admin/nl-search` at 390 px (Chromium 151, measured): Tab from the right-hand "Review" sort header onto the first
+      // row's question link left the wrap scrolled to its end and the link at x -107 (a sliver inside the 16 px inset).
+      const region = fakeRegion({ left: 16, right: 374 }, { width: 700, client: 358 });
+      const row = { children: [] as unknown[] };
+      const when = fakeCell({ left: -260, right: -130 }, false, row);
+      const question = fakeCell({ left: -130, right: 60 }, false, row);
+      row.children.push(when, question);
+      const link = (box: Box, c: unknown) => ({
+        getBoundingClientRect: () => box,
+        closest: (sel: string) => (sel === ADMIN_FOCUS_SCOPE.region ? region : sel === 'td, th' ? c : null),
+      });
+      revealPinnedFocus(link({ left: -107, right: 23 }, question) as never);
+      expect(region.scrollLeft, 'default (design) selector: nothing found on an admin page, no scroll').toBe(100);
+      revealPinnedFocus(link({ left: -107, right: 23 }, question) as never, ADMIN_FOCUS_SCOPE.region);
+      // no pinned cell: the limit is the region's inner start (16), so the link's start lands G px inside it
+      expect(region.scrollLeft).toBe(100 + (-107 - 16 - G));
+      revealPinnedFocus(link({ left: 40, right: 170 }, question) as never, ADMIN_FOCUS_SCOPE.region);
+      expect(region.scrollLeft, 'a link already in view does not move the table').toBe(100 + (-107 - 16 - G));
+    });
+  });
+
+  it('ISSUE-406 G-1: revealEdgesPastFixedBars clears a fixed bar over the top or bottom edge although the centre shows; not a tall region, a clear box or a box inside the bar', () => {
+    type Node = { fixed?: boolean; parentElement: Node | null; inside?: Node[]; box?: { top: number; bottom: number } };
+    const g = globalThis as Record<string, unknown>;
+    const saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle };
+    const scrolls: number[] = [];
+    const bottomBar: Node = { fixed: true, parentElement: null, box: { top: 744, bottom: 800 } };
+    const topBar: Node = { fixed: true, parentElement: null, box: { top: 0, bottom: 60 } };
+    const inBottom: Node = { parentElement: bottomBar };
+    const inTop: Node = { parentElement: topBar };
+    let bars: Node[] = [bottomBar];
+    let page: Node = { parentElement: null };
+    g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => scrolls.push(y) };
+    g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : 'static' })) as never;
+    const contains = (n: Node) => (other: Node) => other === n || (n.inside ?? []).includes(other);
+    for (const bar of [bottomBar, topBar]) Object.assign(bar, { getBoundingClientRect: () => bar.box, contains: contains(bar) });
+    const targetAt = (top: number, bottom: number) => {
+      const t = { getBoundingClientRect: () => ({ left: 280, right: 370, top, bottom }), contains: (o: unknown) => o === t || o === page };
+      return t;
+    };
+    // what lies at a viewport point: a bar over its band, otherwise the target's own content
+    g.document = { elementFromPoint: (_x: number, y: number) => {
+      if (bars.includes(bottomBar) && y >= 744) return inBottom;
+      if (bars.includes(topBar) && y < 60) return inTop;
+      return page;
+    } };
+    try {
+      // "Send test" on /admin/settings at 390 (Firefox 153, measured): top 712, bottom 758, the tab bar from 744 (here)
+      const sendTest = targetAt(712, 758);
+      revealPastFixedBars(sendTest as never);
+      expect(scrolls, 'the centre (735) shows, so the centre rule does nothing').toEqual([]);
+      revealEdgesPastFixedBars(sendTest as never);
+      expect(scrolls).toEqual([758 - 744 + G]);
+      // a top bar over the top edge scrolls up
+      bars = [topBar];
+      revealEdgesPastFixedBars(targetAt(40, 90) as never);
+      expect(scrolls).toEqual([758 - 744 + G, 40 - 60 - G]);
+      // no scroll: a clear box, a region taller than half the viewport, a box the bar itself holds
+      bars = [bottomBar];
+      revealEdgesPastFixedBars(targetAt(600, 640) as never);
+      revealEdgesPastFixedBars(targetAt(300, 760) as never);
+      const inBar = targetAt(750, 790);
+      bottomBar.inside = [inBar as never];
+      revealEdgesPastFixedBars(inBar as never);
+      expect(scrolls).toHaveLength(2);
+    } finally {
+      g.window = saved.window;
+      g.document = saved.document;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
+  });
+
+  it('ISSUE-406 G-1/G-2: the admin island is scoped to `.admin-shell` (tables and fixed bars), renders nothing and is mounted only by the signed-in admin layout', () => {
+    expect(ADMIN_FOCUS_SCOPE).toEqual({ within: '.admin-shell', region: '.admin-shell .table-wrap', pastFixedBars: true, fixedBarEdges: true });
+    // the designs and Classic /players keep their scopes: no edge test there
+    expect(DESIGN_FOCUS_SCOPE).not.toHaveProperty('fixedBarEdges');
+    expect(PLAYERS_PIN_FOCUS_SCOPE).not.toHaveProperty('fixedBarEdges');
+    const hook = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target\);/);
+    expect(sdRenderToStaticMarkup(createElement(AdminFocusReveal))).toBe('');
+    const layout = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/layout.tsx'), 'utf8');
+    expect(layout.match(/<AdminFocusReveal \/>/g)).toHaveLength(1);
+    // inside the signed-in shell: after the signed-out / temporary-password early return and the shell's opening tag
+    expect(layout.indexOf('<AdminFocusReveal />')).toBeGreaterThan(layout.indexOf('if (!admin || admin.mustChangePassword) return <>{children}</>;'));
+    expect(layout.indexOf('<AdminFocusReveal />')).toBeGreaterThan(layout.indexOf('<div className="admin-shell">'));
+    const island = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/AdminFocusReveal.tsx'), 'utf8');
+    expect(island).toContain("'use client'");
+    expect(island).toMatch(/export function AdminFocusReveal\(\) \{\s*usePinnedFocusReveal\(ADMIN_FOCUS_SCOPE\);/);
+    // never mounted anywhere else: not in the root frame, not on a public page, not in a design
+    const mounts: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of bfs.readdirSync(dir, { withFileTypes: true })) {
+        const full = bpath.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.tsx$/.test(entry.name) && bfs.readFileSync(full, 'utf8').includes('<AdminFocusReveal')) {
+          mounts.push(bpath.relative(bpath.resolve(__dirname, '..'), full).split(bpath.sep).join('/'));
+        }
+      }
+    };
+    walk(bpath.resolve(__dirname, '..', 'src'));
+    expect(mounts).toEqual(['src/app/admin/layout.tsx']);
   });
 
   it('F-502: a sort control keeps a visible focus ring although its inline `all: unset` resets outline (only outline is !important)', () => {
