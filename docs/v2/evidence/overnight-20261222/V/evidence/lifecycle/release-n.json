@@ -1,0 +1,70 @@
+{
+  "schema": "afldb-release/1",
+  "id": "3439bb3f3c5e-3yHXVY4qahV8noIaOIuDX",
+  "revision": "3439bb3f3c5ebb369deb05b47315a0f8be7c8310",
+  "buildId": "3yHXVY4qahV8noIaOIuDX",
+  "afldbEnv": "production",
+  "createdBy": "build",
+  "migrationHead": "119_draftguru_gate_app_read.sql",
+  "migrationLedger": {
+    "status": "ok",
+    "rows": 119,
+    "last": "119_draftguru_gate_app_read.sql",
+    "namesDigest": "e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf",
+    "baseRows": 118,
+    "baseLast": "118_fixtures_unconfirmed_participants.sql",
+    "baseNamesDigest": "e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b",
+    "pending": [
+      "119_draftguru_gate_app_read.sql"
+    ],
+    "problems": []
+  },
+  "siteDesign": {
+    "design": "classic",
+    "source": "db"
+  },
+  "createdAt": "2026-12-22T11:53:02.304Z",
+  "host": "streamanator",
+  "node": "v22.23.2",
+  "build": {
+    "heapMb": 3072,
+    "workers": 1,
+    "typecheck": "off-host",
+    "typecheckEvidence": "CAND-M typecheck in this lifecycle (srcN, Node 22.23.2; logs/q-typecheck.log exit 0)",
+    "minAvailableMb": 21186,
+    "peakBuildRssMb": 2332,
+    "phases": {
+      "npm ci": {
+        "seconds": 15,
+        "minAvailableMb": 21855,
+        "peakRssMb": 976
+      },
+      "build": {
+        "seconds": 226,
+        "minAvailableMb": 21186,
+        "peakRssMb": 2332
+      }
+    },
+    "memTotalMb": 32018,
+    "memAvailableAtStartMb": 23128,
+    "swapTotalMb": 8191,
+    "buildLogSha256": "ac8332526db8f0fb504223582e8f0aba8e49dad2aa7363ebe6eead71bd7797b9"
+  },
+  "smoke": {
+    "authenticated": true,
+    "health": "ok",
+    "buildManifest": 200,
+    "css": "/_next/static/css/3f0eb6199974483d.css",
+    "pages": {
+      "/": "200 HIT",
+      "/seasons": "200",
+      "/seasons/2026": "200 HIT",
+      "/players": "200"
+    },
+    "serverOutputWritten": []
+  },
+  "manifest": {
+    "sha256": "ec30284fb690be54ccd9a83cc9cf62d4df2b12411c7fd61724bcc03135d99786",
+    "files": 13062
+  }
+}

@@ -1,0 +1,32 @@
+== start 2026-12-22T11:31:19Z head 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 node v22.23.2
+init rc=0 2s 2026-12-22T11:31:21Z
+start rc=0 0s 2026-12-22T11:31:21Z
+roles rc=0 0s 2026-12-22T11:31:21Z
+create-rb rc=0 1s 2026-12-22T11:31:22Z
+rebuild-plan rc=0 2s 2026-12-22T11:31:24Z
+rebuild rc=0 530s 2026-12-22T11:40:14Z
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION PASSED: 91 checks
+bridge-export rc=0 1s 2026-12-22T11:40:15Z
+bridge child sha256 17971be24effd8f7b4b02b4ba2cb016d198ba5e3008af1b3da765b56cfc0e965
+create-base rc=0 2s 2026-12-22T11:40:17Z
+dg-import rc=0 39s 2026-12-22T11:40:56Z
+analyze-base rc=0 3s 2026-12-22T11:40:59Z
+status after base: 0
+BASE-READY
+create-ov rc=0 3s 2026-12-22T11:41:02Z
+tierp-dry rc=0 1s 2026-12-22T11:41:03Z
+tierp-apply rc=0 278s 2026-12-22T11:45:41Z
+tier P built on afldb_v2_rb_vcmp_overlay_test: report /mnt/ssd/afldb-overnight-20261222/V/tierp/tier-p-report.json; content fingerprint 5f05e1a3ce5b90ca2b33945ace9028e459ccb0dbf76a9f0bfffc55df911c7e6f
+analyze-ov rc=0 3s 2026-12-22T11:45:44Z
+OVERLAY-READY
+create-schema rc=0 0s 2026-12-22T11:45:44Z
+migrate-schema rc=0 3s 2026-12-22T11:45:47Z
+priv-schema rc=0 2s 2026-12-22T11:45:49Z
+SCHEMA-READY
+list rc=0 0s 2026-12-22T11:45:49Z
+afldb_v2_rb_vcm_test	marked	361806871
+afldb_v2_rb_vcmp_overlay_test	marked	370252823
+afldb_v2_vcmbase_test	marked	369523735
+afldb_v2_vcmschema_test	marked	16931863
+postgres	unmarked	7756823
+== done 2026-12-22T11:45:49Z

@@ -1,0 +1,11 @@
+== start 2026-12-22T11:31:34Z head 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 node v22.23.2 npm 10.9.8 python Python 3.12.3 .env:absent
+preflight rc=0 1s 2026-12-22T11:31:35Z
+preflight-root rc=0 3s 2026-12-22T11:31:38Z
+typecheck rc=0 139s 2026-12-22T11:33:57Z
+lintgate rc=0 119s 2026-12-22T11:35:56Z
+ledger-suites rc=0 34s 2026-12-22T11:36:30Z
+unit-root rc=0 1662s 2026-12-22T12:04:12Z
+unit-noroot rc=0 800s 2026-12-22T12:17:32Z
+ladder-contract rc=1 0s 2026-12-22T12:17:32Z
+status: 0
+== done 2026-12-22T12:17:32Z

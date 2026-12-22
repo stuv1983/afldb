@@ -127,6 +127,7 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-414 | Rehearsal resolution guard is qualified for Node 22 only | Low | Testing / tooling | Open; **23 Dec: Candidate B hardening merged (translator-path resolver, every native image, node:ffi/node:sqlite, OpenSSL engines, worker threads; reproducer 61/61 on 22); lists stay [22]; next: one end-to-end policy-v3 rehearsal on Node 22 (R414 MED-3); owner decides requalification `8c6ae2f1`.** 22 Dec: unsupported majors refused before work starts (test preflight, launcher CLI), `engines.node` 22.x; investigated 22 Dec: only the ISSUE-316 rehearsal launch uses it, no workflow needs Node 26, ISSUE-350 opening unaffected; restriction retained | Requalify (Candidate B) before any move off Node 22 |
 | AFLDB-ISSUE-419 | Player discrepancies need an administrative resolution path, not operator SQL | Medium | Admin / data quality | Implemented and merged 23 Dec (`/admin/player-links/discrepancies`: reviewed, audited acceptance; no migration); not deployed to DEV or production | DEV deploy; owner-run writers on DEV per `OWNER-PRECHECKS.md`; first acceptance of each kind; owner Q1-Q5; **no production acceptance until AFLDB-ISSUE-421** |
 | AFLDB-ISSUE-421 | `data_issues` resolutions are not carried across a rebuild and promotion | Medium | Data / promotion | Open 23 Dec (review RE MED-1; pre-existing; static finding) | Owner chooses carry-over (replay by key / live-authoritative / accept loss); read-only count of resolved `data_issues` on production before the next promotion |
+| AFLDB-ISSUE-422 | `club-comparison` warm-median query ceiling fails on a busy shared test host | Low | Testing / performance ceilings | Open 23 Dec (stream V; 262-292 ms vs 250 ms ceiling under host load; passes on a quiet host; not a code defect) | Owner picks: (a) document quiet-host rule in `docs/testing.md` (recommended), (b) calibrated ceiling, (c) opt-in perf block |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
 
@@ -55220,6 +55221,21 @@ Historical investigation and dated instructions below are retained for provenanc
 
 ## AFLDB-ISSUE-351 — Unattended upgrades restart the production app and PostgreSQL; promote/rollback leave an unattended-activation window
 
+- **Clean CAND-M validation (23 Dec 2026, overnight stream V).** CAND-M `3439bb3f` (tree `2a75e8b5`) validated on
+streamanator in a fresh, correctly provisioned workspace per `docs/testing.md` at CAND-M (Node v22.23.2, Python 3.12.3
+`.venv` with psycopg 3.3.4 from the hash-pinned requirements, the section 3 snapshots copied read-only by name, the
+ISSUE-413 root read-only, a private PostgreSQL 16 cluster). Results: DB-free 14,624 / 0 / 22 with the source root and
+14,622 / 0 / 24 without (220 files); integration per-file on a tier P copy 3,828 / 0 / 87 (exit 1 only for the by-design
+`v2-coleman-publication` refusal); seeded copy 3,824 / 4 / 87 (G-a, G-b, N7 by design without tier P, plus one
+`club-comparison` wall-clock ceiling under host load, see below); OD-5 74, Brownlow pending 4, Gridley tier P 1,223,
+Brownlow policy/eligibility strict 8 and 3 (and 5+3 blocked / 1+2 blocked without the root), Coleman schema-only 28,
+match-lock 1, receipts 7, populated lifecycle 17, all VERIFIED; release-gates 79 / 0 / 3; Phase B 11/11 clean; typecheck
+and lint gate exit 0; ledger suites 235/0. The 351 qualification's 119 DB-free failures are fully reconciled as
+environmental: all 119 pass here, and the 39 `coach-reconciliation` tests that had not even been collected (missing
+coaches tar) pass too (14,464 + 119 + 39 = 14,622). The 351 release/rollback lifecycle harness rerun at CAND-M on a
+private restore of the verified 22 Dec dump: 45 of 45 rows PASS (`RELEASE READY 3439bb3f3c5e-3yHXVY4qahV8noIaOIuDX`,
+classic (db), ledger status ok). The 22 Dec cycle validation's figures (run on `7b129a54`, which differs from CAND-M only
+in records: 194 evidence files plus the three ledgers) are reproduced exactly on CAND-M itself. No CAND-M defect found. Release review sitting condition 4 (clean validation) is satisfied. [evidence](docs/v2/evidence/overnight-20261222/V/VALIDATION.md).
 **23 Dec 2026 (overnight cycle, Stream A): release preparation, D-R2 options and provisional schedule; ISSUE-351 stays open** (branch `claude/on-351`, commits `0761fd5a`, `0ae9e48b`, `b1496fa2` and the coordinator commit applying review RA round-2 notes N-1/N-2 (ACCEPT); [record](docs/v2/evidence/overnight-20261222/351/README.md)). Records only; CAND-M `3439bb3f` and every packet byte unchanged; no production contact by the stream (production facts from the coordinator's read-only check, 22 Dec 22:27 AEDT).
 - **Production fact (RUNBOOK §5 item 12, review G-011): satisfied.** Serving `7d92042fd110-XWruOm_9nLCSMY8nGPqYU`; its `release.json` `migrationHead` = `118_fixtures_unconfirmed_participants.sql`; live ledger 118, names digest `e3ffb49e…` = the profile's release base; database identity matches the profile. P1 re-reads on the day.
 - **Identities re-derived from Git:** tree `2a75e8b5`, `release.mjs` `06d79995…`, migration 119 `506dc73e…`, ledger digests `e8692e64…` (119) and `e3ffb49e…` (118), packet manifest `f8a32c8b…` at `SREV4` `bb6bcb24` and on `main`, verify packet `P_VERIFY` `f0b2da80…` consistent. The review tag still peels to `0ace82f6` while `main` is `4c39faa9`, so §0a STOPs until the owner moves it after Astra's review.
@@ -57948,6 +57964,12 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
   ladder-witness stage passes). CAND-M's frozen copy keeps the old exact check.
 - **Future seasons:** a 2027 successor witness passes without edits if 2027 holds the lineage's clubs under their
   reviewed labels; a new club (for example Tasmania) fails until `clubs.json` and the label contract are reviewed.
+- **Re-observed on CAND-M (23 Dec 2026, stream V).** With the acquired ladder witness `c2-2026-final-ladder-v1` staged,
+`tests/python/ladder_identity_contract.py` reports 105 PASS / 1 FAIL: "the tracked label contract matches the acquired
+witness exactly — only-acquired=[('Adelaide', 2026), ('Brisbane Lions', 2026), ('Carlton', 2026)] only-tracked=[]"
+(the printed list is the first three). "regenerates exactly 1,622 (label, season) pairs" and
+"validate_ladder_witness.py passes offline" PASS; the seeded rebuild's 91 final-validation checks PASS. Not part of any
+vitest suite. Matches the recorded cause; not fixed here. The fix is on `main` (PR #102); CAND-M's frozen copy keeps the old exact check, so this result is expected there and changes nothing for the release.
 
 ## AFLDB-ISSUE-419 — Player discrepancies (ISSUE-416 round 2) need an administrative resolution path, not operator SQL
 
@@ -58010,3 +58032,24 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
 - **Exposure now:** no AFLDB-ISSUE-419 acceptance exists anywhere outside private test copies (the page is not deployed). Whether production holds operator-SQL resolutions of `data_issues` that a future promotion would lose has not been checked (production read not authorised overnight).
 - **Options (owner decides):** (a) replay resolutions by stable key (issue type + key) across promotion, with a promotion gate that counts resolved rows before and after (reviewer's recommendation); (b) classify `data_issues` as live-authoritative in the promotion inventory; (c) accept the loss and re-adjudicate after each promotion (not recommended).
 - **Next:** owner chooses (a)/(b)/(c); until then, no discrepancy acceptance on production (AFLDB-ISSUE-419 caution); before the next production promotion, a read-only count of resolved `data_issues` rows on the live database.
+
+## AFLDB-ISSUE-422 — `club-comparison` warm-median query ceiling fails on a busy shared test host
+
+**Open · Low · Testing / performance ceilings · opened 23 December 2026** (overnight stream V, clean CAND-M validation; not a CAND-M defect)
+
+- **Observed (23 Dec 2026, stream V, CAND-M on streamanator).** `tests/integration/club-comparison.test.ts` "keeps every
+warm H2H query under the query ceiling for both rivalry scales" asserts a 250 ms warm median
+(`PERF_QUERY_CEILING_MS`, line 2860; assertion line 3893). `getClubBrownlowHistory` measured 291.5 ms in a full seeded
+per-file run (load avg ~20), 271.4 and 268.7 ms alone on fresh seeded copies, and 262.2 ms (one of two runs) alone on a
+fresh tier P copy (load avg 12-14); it passed inside the full tier P run (200-232 ms). Quiet-host medians of the same code
+in the 22 Dec cycle: 194-217 ms. The other 69 tests of the file pass every time.
+**Cause (evidence-based, not a code defect):** the query's floor on streamanator is ~190-200 ms, leaving ~50 ms headroom;
+any co-tenant load (other streams' builds and rebuilds, Plex) pushes the median over. Same class as the cycle's run-1
+`player-matching` statement timeouts.
+**Impact:** a correct candidate can show 1 failure in an integration run on a loaded host; reviewers must re-run the
+file on a quiet host before reading it as a regression.
+**Options (owner decision; none implemented):** (a) document in `docs/testing.md` §6/§9 that wall-clock ceilings are only
+authoritative on a quiet host and must be re-run alone when the load average is high; (b) measure the ceiling relative to
+a calibration query on the same connection; (c) move the performance block behind an opt-in variable for shared-host
+runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release blocker.
+- **Next:** owner picks (a), (b) or (c); recommended (a) now. [evidence](docs/v2/evidence/overnight-20261222/V/VALIDATION.md).
