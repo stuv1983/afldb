@@ -1,0 +1,2 @@
+select 'round-' || lower(round_code) a, count(*)::int n, season from fixtures where status <> 'void' and season in (2026, 2027)
+group by season, round_code, round_type order by season, case round_type::text when 'home_and_away' then 0 when 'wildcard_final' then 1 when 'qualifying_final' then 2 when 'elimination_final' then 3 when 'semi_final' then 4 when 'preliminary_final' then 5 else 6 end, min(round_number)

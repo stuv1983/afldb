@@ -1,0 +1,21 @@
+{
+ "feedScheduled": 135,
+ "rendered": 223,
+ "matched": 135,
+ "mismatches": [],
+ "unmatchedFeed": [],
+ "zoneCases": {
+  "Australia/Sydney AEDT": 2,
+  "Australia/Perth AWST": 17,
+  "Australia/Melbourne AEDT": 13,
+  "Australia/Adelaide ACDT": 3,
+  "Australia/Brisbane AEST": 14,
+  "Australia/Canberra AEDT": 1,
+  "Australia/Melbourne AEST": 48,
+  "Australia/Adelaide ACST": 20,
+  "Australia/Sydney AEST": 10,
+  "Australia/Canberra AEST": 2,
+  "Australia/Darwin ACST": 2,
+  "Australia/Hobart AEST": 3
+ }
+}
