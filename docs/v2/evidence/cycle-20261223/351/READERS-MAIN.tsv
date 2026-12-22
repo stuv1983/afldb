@@ -1,0 +1,38 @@
+src/db/queries/admin-awards.ts:781	data_overrides	exec=importSql @777	fn=export async function readHonourOverrides( @774
+src/db/queries/admin-awards.ts:840	data_overrides	exec=tx @839	fn=async function refuseClaimedKey( @836
+src/db/queries/admin-club-leadership.ts:1514	data_overrides	exec=importSql @1511	fn=export async function readLeadershipOverrides( @1508
+src/db/queries/admin-coaches.ts:73	data_overrides	exec=tx @70	fn=export async function matchDeletionCoachOverrideRefusal( @67
+src/db/queries/admin-coaches.ts:116	data_overrides	exec=importSql @113	fn=export async function readCoachOverrides(afltablesCoachPath: string): Promise<CoachOverrideRow[]> { @111
+src/db/queries/admin-coaches.ts:125	data_overrides	exec=importSql @124	fn=async function readActiveCoachOverrideKeys(): Promise<Set<string>> { @123
+src/db/queries/admin-coaches.ts:151	data_overrides	exec=importSql @124	fn=export async function readAllActiveAssignmentOverrides(): Promise<AssignmentOverride[]> { @146
+src/db/queries/admin-coaches.ts:598	data_overrides	exec=tx @577	fn=export async function saveCoachMetadata(input: SaveCoachMetadataInput): Promise<MutationResult> { @555
+src/db/queries/admin-coaches.ts:862	data_overrides	exec=tx @857	fn=export async function clearCoachAssignment(input: { @847
+src/db/queries/admin-coaches.ts:910	data_overrides	exec=tx @903	fn=export async function retireCoachOverride(input: { @897
+src/db/queries/admin-draft.ts:772	data_overrides	exec=?	fn=export async function saveSourcePickFields( @678
+src/db/queries/admin-draft.ts:2062	data_overrides	exec=importSql @2059	fn=export async function readDraftOverrides(entityKey: string): Promise<DraftOverrideRow[]> { @2058
+src/db/queries/admin-draft.ts:2071	data_overrides	exec=importSql @2070	fn=export async function readActiveDraftOverrideKeys(): Promise<Set<string>> { @2069
+src/db/queries/admin-fixtures.ts:2350	data_overrides	exec=importSql @2347	fn=export async function readFixtureOverrides(fixtureKey: string): Promise<FixtureOverrideRow[]> { @2346
+src/db/queries/admin-season-lists.ts:1469	data_overrides	exec=importSql @1466	fn=export async function readSeasonListOverrides(entityKey: string): Promise<SeasonListOverrideRow[]> { @1465
+src/db/queries/admin-season-lists.ts:1478	data_overrides	exec=importSql @1477	fn=export async function readActiveSeasonListOverrideKeys(): Promise<Set<string>> { @1476
+src/db/queries/admin-special-records.ts:699	data_overrides	exec=tx @698	fn=async function refuseOverrideCollision(tx: Tx, input: { @693
+src/db/queries/admin-special-records.ts:728	data_overrides	exec=tx @727	fn=async function refuseClaimedKey( @724
+src/db/queries/coleman-award-winners.ts:192	data_overrides	exec=?	fn=async function loadProjectionState( @109
+src/db/queries/coleman-award-winners.ts:199	player_link_resolutions	exec=?	fn=async function loadProjectionState( @109
+src/db/queries/data-edits.ts:270	data_overrides	exec=?	fn=export async function saveEdit(input: { @169
+src/db/queries/match-sheet.ts:232	data_overrides	exec=?	fn=export async function saveMatchSheet(input: SaveMatchSheetInput): Promise<SaveMatchSheetResult> { @112
+src/db/queries/match-sheet.ts:420	data_overrides	exec=?	fn=async function loadMatchAuthority( @412
+src/db/queries/player-discrepancies.ts:305	player_link_resolutions	exec=?	fn=export async function listBacklogDiscrepancies( @208
+src/db/queries/player-discrepancies.ts:392	player_link_resolutions	exec=.unsafe @388	fn=export async function listConfirmedUnlinkedIdentities( @383
+src/db/queries/player-identity.ts:212	data_overrides	exec=?	fn=export async function syncManualIdentityNameRecord( @194
+src/db/queries/player-identity.ts:383	data_overrides	exec=?	fn=export async function planManualIdentityRecordSync( @366
+src/db/queries/player-links.ts:244	player_link_resolutions	exec=authSql @242	fn=export async function listConfirmedUnlinked(): Promise<Set<string>> { @241
+src/db/queries/player-links.ts:395	player_link_resolutions	exec=tx @392	fn=async function classifyLogicalDecision( @385
+src/db/queries/player-links.ts:421	player_link_resolutions	exec=tx @419	fn=async function classifyLogicalDecision( @385
+src/lib/acquisition/manual-authority.ts:556	data_overrides	exec=?	fn=export async function loadPlayerMatchStatsAuthority( @547
+src/lib/acquisition/manual-authority.ts:716	data_overrides	exec=sql @714	fn=export async function loadManualAuthority( @701
+src/lib/acquisition/match-rekey.ts:306	data_overrides	exec=?	fn=async function planPlayerMatchStatsCarry( @297
+src/lib/acquisition/match-rekey.ts:320	data_overrides	exec=?	fn=async function planPlayerMatchStatsCarry( @297
+src/lib/acquisition/match-rekey.ts:359	data_overrides	exec=sql @356	fn=export async function carryMatchOverrides( @350
+src/lib/acquisition/match-rekey.ts:372	data_overrides	exec=sql @370	fn=export async function carryMatchOverrides( @350
+src/lib/ingest/datasets.ts:475	data_overrides	exec=sql @473	fn=async function resolveMatch( @278
+src/lib/ingest/datasets.ts:861	data_overrides	exec=sql @859	fn=async function loadMatchResultsAuthority( @833
