@@ -642,6 +642,9 @@ describe.skipIf(!canRun)(
         try {
           await sql.begin(async (tx) => {
             await tx`UPDATE draft_persons SET reported_games = reported_games + 1 WHERE id = ${person.id}`;
+            // The writer runs inside the importer in production, with no app-pool statement timeout; with ~3,500
+            // unbridged backlog people it takes 7-9 s here (measured), past this pool's 5 s limit.
+            await tx.unsafe('SET LOCAL statement_timeout = 0');
             const [result] = await tx.unsafe(writer);
             const rows = await tx<{ open: boolean; resolution: string | null }[]>`
               SELECT resolved_at IS NULL AS open, resolution FROM data_issues
