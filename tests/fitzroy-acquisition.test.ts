@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { predecessorJson } from "./rollover-predecessor-fixture";
+import { resolveTestPython } from "./python-interpreter";
 
 // AFLDB-ISSUE-093 Phase 2 — fitzRoy core acquisition contract.
 // Static/fixture validation only: no network, no R execution, no PostgreSQL.
@@ -375,5 +377,61 @@ describe("snapshot layout", () => {
       "!/data/sources/afltables/coaches/*/",
       "!/data/sources/afltables/coaches/*/parsed/",
     ]);
+  });
+});
+
+/*
+ * AFLDB-ISSUE-418 — the ladder label contract and the witness universe derived from tracked inputs.
+ *
+ * tests/python/ladder_identity_contract.py was run by nothing automated, so its section 8 failure (the measured
+ * 1897-2025 label contract compared exactly with the 1897-2026 witness) went unseen. It now runs here on every
+ * DB-free run. Its bytes-free sections (1-7 and the derived universe, 5b) must pass on a bare checkout; its section 8
+ * runs only where the git-ignored witness bytes are staged, and then must pass too; without them that case is
+ * reported as skipped, never as passed. No database, no network.
+ */
+describe("ladder label contract (tests/python/ladder_identity_contract.py, AFLDB-ISSUE-418)", () => {
+  // One run of the script, shared by both cases. Section 8 needs the git-ignored witness bytes; where they are not
+  // staged its case is SKIPPED (blocked), never counted as passed.
+  const accepted = contract.datasets.ladder.accepted_witness.snapshot_label as string;
+  const bytesPresent = existsSync(path.join(root, "data/sources/afltables/fitzroy_core", accepted));
+  let run: { status: number | null; stdout: string; stderr: string } | undefined;
+  const result = () => {
+    if (!run) {
+      const r = spawnSync(resolveTestPython(root), ["tests/python/ladder_identity_contract.py"],
+        { cwd: root, encoding: "utf8" });
+      run = { status: r.status, stdout: r.stdout ?? "", stderr: `${r.stderr ?? ""}${r.error ? `\n${r.error}` : ""}` };
+    }
+    return run;
+  };
+
+  it("passes its bytes-free sections (1-7 and the derived universe, 5b)", () => {
+    const { status, stdout, stderr } = result();
+    expect(status, `${stdout}\n${stderr}`).toBe(0);
+    expect(stdout).toContain("All checks passed.");
+    expect(stdout).not.toMatch(/^\s+FAIL\s/m);
+    for (const scenario of [
+      "regenerates exactly 1,622 (label, season) pairs",
+      "over the measured span, lineage minus reviewed absences reproduces the label contract exactly",
+      "the derived universe totals the accepted witness's declared rows",
+      "the manifest's per-season row counts equal the derived universe in every season",
+      "every identity the lineage expects after the measured span has a reviewed label",
+    ]) {
+      expect(stdout).toContain(`PASS  ${scenario}`);
+    }
+    if (!bytesPresent) expect(stdout).toContain("SKIP  acquired bytes are not present");
+  });
+
+  it.skipIf(!bytesPresent)("[blocked: witness bytes not staged] passes its acquired-witness section (8)", () => {
+    const { status, stdout, stderr } = result();
+    expect(status, `${stdout}\n${stderr}`).toBe(0);
+    for (const scenario of [
+      "validate_ladder_witness.py passes offline",
+      "the tracked label contract matches the acquired witness exactly over 1897-2025",
+      "every season after 2025 holds exactly the lineage's clubs under their reviewed labels",
+      "the acquired rows total the derived universe",
+    ]) {
+      expect(stdout).toContain(`PASS  ${scenario}`);
+    }
+    expect(stdout).not.toContain("SKIP  acquired bytes are not present");
   });
 });

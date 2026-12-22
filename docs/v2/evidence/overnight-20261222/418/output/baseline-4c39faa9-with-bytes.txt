@@ -1,0 +1,132 @@
+
+1. dataset registration
+  PASS  KNOWN_DATASETS includes 'ladder'
+  PASS  contract declares a 'ladder' dataset
+  PASS  'ladder' is NOT a required full-history dataset
+  PASS  'ladder' is declared a validation witness
+  PASS  'ladder' provenance is recorded as locally computed
+
+2. source label universe
+  PASS  regenerates exactly 1,622 (label, season) pairs
+  PASS  covers exactly 20 distinct labels
+  PASS  no pair falls outside 1897-2025
+  PASS  'Kangaroos' is never emitted by the source
+
+3. rename and merger boundaries
+  PASS  'Sydney' + 1897 -> South Melbourne
+  PASS  'Sydney' + 1981 -> South Melbourne
+  PASS  'Sydney' + 1982 -> Sydney
+  PASS  'Sydney' + 2025 -> Sydney
+  PASS  'Footscray' + 1925 -> Footscray
+  PASS  'Footscray' + 1996 -> Footscray
+  PASS  'Footscray' + 1997 -> Western Bulldogs
+  PASS  'Footscray' + 2025 -> Western Bulldogs
+  PASS  'North Melbourne' + 1998 -> North Melbourne
+  PASS  'North Melbourne' + 1999 -> Kangaroos
+  PASS  'North Melbourne' + 2007 -> Kangaroos
+  PASS  'North Melbourne' + 2008 -> North Melbourne
+  PASS  'Brisbane Lions' + 1987 -> Brisbane Bears
+  PASS  'Brisbane Lions' + 1996 -> Brisbane Bears
+  PASS  'Brisbane Lions' + 1997 -> Brisbane Lions
+  PASS  'Brisbane Lions' + 2025 -> Brisbane Lions
+
+4. exhaustive resolution over the whole source universe
+  PASS  all 1,622 pairs resolve
+  PASS  every resolved value is a real club identity
+  PASS  every resolution lands inside that identity's own era
+  PASS  no season maps two labels onto one identity
+
+5. distinct organizations stay distinct
+  PASS  Fitzroy holds exactly its 100 seasons, 1897-1996
+  PASS  no Fitzroy row ever resolves to a Brisbane identity
+  PASS  Brisbane Bears holds exactly 1987-1996
+  PASS  Brisbane Lions starts in 1997
+  PASS  Kangaroos holds exactly 1999-2007
+  PASS  Footscray/Western Bulldogs partitions into 101 seasons with no overlap
+  PASS  South Melbourne/Sydney partitions into 128 seasons with no overlap
+  PASS  Kangaroos/North Melbourne partitions into 101 seasons with no overlap
+
+6. the ladder rule is load-bearing
+  PASS  the ladder-scoped North Melbourne rule exists
+  PASS  it covers exactly 1999-2007 and names Kangaroos
+  PASS  WITHOUT it, 'North Melbourne' + 2003 silently returns the WRONG identity
+  PASS  WITHOUT the Brisbane rule, the Bears era fails CLOSED rather than merging orgs
+
+7. strict wildcard reconciliation (local fixtures, mocked SELECTs)
+  PASS  all 18 rows reconcile, including all four WF clubs
+  PASS  the spoon check passes when the ladder of record's spoon is the witness's last place
+  PASS  the spoon check fails: spoon moved to another club
+  PASS  the spoon check fails: a second spoon
+  PASS  the spoon check fails: no spoon on a complete season
+  PASS  the spoon check fails: a spoon on a season still in progress
+  PASS  no spoon on a season in progress is accepted by the per-season comparison
+  PASS  a witness with no complete season fails the non-vacuity check (AFLDB-ISSUE-416 R-06)
+  PASS  a witness with a complete season passes the non-vacuity check
+  PASS  PASS explicitly requires raw H&A-plus-WF reconstruction
+  PASS  every club is printed in the raw-versus-policy diagnostic
+  PASS  Carlton/Collingwood swap 9/10 to 10/9
+  PASS  14 unaffected clubs retain all five raw fields
+  PASS  comparison never mutates witness rows
+  PASS  strict FAIL: missing canonical WF
+  PASS  strict FAIL: extra canonical WF
+  PASS  strict FAIL: missing source WF
+  PASS  strict FAIL: extra source WF
+  PASS  strict FAIL: both sides duplicating WF
+  PASS  strict FAIL: no canonical WF
+  PASS  strict FAIL: no source WF
+  PASS  strict FAIL: WF score mismatch
+  PASS  strict FAIL: WF date mismatch
+  PASS  strict FAIL: WF sides reversed
+  PASS  strict FAIL: WF not final
+  PASS  strict FAIL: WF labelled Finals upstream
+  PASS  strict FAIL: unrelated round misclassified regular
+  PASS  strict FAIL: unexplained H&A score drift
+  PASS  strict FAIL: WF winner contradicts scores
+  PASS  strict FAIL: whole-season exemption cannot pass raw derived table
+  PASS  strict FAIL: unaffected club raw witness season_points
+  PASS  strict FAIL: unaffected club raw witness score_for
+  PASS  strict FAIL: unaffected club raw witness score_against
+  PASS  strict FAIL: unaffected club raw witness percentage_stored
+  PASS  strict FAIL: unaffected club raw witness ladder_position
+  PASS  strict FAIL: unaffected club derived policy season_points
+  PASS  strict FAIL: unaffected club derived policy score_for
+  PASS  strict FAIL: unaffected club derived policy score_against
+  PASS  strict FAIL: unaffected club derived policy percentage_stored
+  PASS  strict FAIL: unaffected club derived policy ladder_position
+  PASS  strict FAIL: Melbourne policy season_points
+  PASS  strict FAIL: Melbourne policy score_for
+  PASS  strict FAIL: Melbourne policy score_against
+  PASS  strict FAIL: Melbourne policy percentage_stored
+  PASS  strict FAIL: Melbourne policy ladder_position
+  PASS  strict FAIL: Footscray policy season_points
+  PASS  strict FAIL: Footscray policy score_for
+  PASS  strict FAIL: Footscray policy score_against
+  PASS  strict FAIL: Footscray policy percentage_stored
+  PASS  strict FAIL: Footscray policy ladder_position
+  PASS  strict FAIL: Carlton policy season_points
+  PASS  strict FAIL: Carlton policy score_for
+  PASS  strict FAIL: Carlton policy score_against
+  PASS  strict FAIL: Carlton policy percentage_stored
+  PASS  strict FAIL: Carlton policy ladder_position
+  PASS  strict FAIL: Collingwood policy season_points
+  PASS  strict FAIL: Collingwood policy score_for
+  PASS  strict FAIL: Collingwood policy score_against
+  PASS  strict FAIL: Collingwood policy percentage_stored
+  PASS  strict FAIL: Collingwood policy ladder_position
+  PASS  missing derived club fails
+  PASS  extra derived club fails
+  PASS  ordinary season retains exact five-field comparison
+  PASS  ordinary season percentage mismatch fails without new tolerance
+  PASS  source loader resolves hash-bound WF with real club rules
+  PASS  source CSV byte drift refuses
+  PASS  source manifest byte drift refuses
+  PASS  source selection refuses zero/multiple/candidate accepted entries
+  PASS  source selection refuses zero/multiple/candidate accepted entries
+  PASS  source selection refuses zero/multiple/candidate accepted entries
+
+8. acquired witness
+  PASS  the contract accepts a ladder witness snapshot
+  PASS  validate_ladder_witness.py passes offline
+  FAIL  the tracked label contract matches the acquired witness exactly — only-acquired=[('Adelaide', 2026), ('Brisbane Lions', 2026), ('Carlton', 2026)] only-tracked=[]
+
+FAILED: the tracked label contract matches the acquired witness exactly

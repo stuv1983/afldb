@@ -138,7 +138,7 @@ These are snapshot-contract tests: they pin counts and bytes of the accepted rea
 not test the same thing. Their logic is also covered by synthetic fixtures elsewhere in the same files.
 
 The integration seed (section 4) needs more: fitzRoy `c2-2026-final-core-v1` (132 files) and the ladder witness
-`c2-2026-final-ladder-v1` (130; `release-gates` also reads it, AFLDB-ISSUE-416), AFL API `rosters-20260905` (15), AFL Tables `club-lists-20260905` (42), coaches
+`c2-2026-final-ladder-v1` (130; `release-gates` also reads it, AFLDB-ISSUE-416; when staged, `fitzroy-acquisition` runs the ladder label contract's acquired-witness section on it, AFLDB-ISSUE-418), AFL API `rosters-20260905` (15), AFL Tables `club-lists-20260905` (42), coaches
 `coaches-20260905` `raw/` (387) and `coaches-20260905-raw.tar`, DraftGuru `annual-html-20260826`, and
 `data/records/first-kick-goal.csv`. Pins: `data/reference/fitzroy-accepted-baselines.json`,
 `tools/rebuild/*/*-contract.json`, `data/records/first-kick-goal.source.json`; the rebuild re-verifies every hash.
