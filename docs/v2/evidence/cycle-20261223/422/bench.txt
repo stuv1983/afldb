@@ -1,0 +1,47 @@
+== bench 2026-12-22T20:38:00Z load 1.87 2.59 1.96
+create-db: afldb_v2_t422bench_test created from afldb_v2_t422base_test and marked
+-- accepted-row sets: v0 count, v1 count, v0 EXCEPT v1, v1 EXCEPT v0, raw rows
+16120|16120|0|0|16120
+on
+100000
+-- v0 EXPLAIN (ANALYZE, BUFFERS, TIMING OFF) summary
+ Aggregate  (cost=138433.24..138433.26 rows=1 width=16) (actual rows=1 loops=1)
+                                 ->  Nested Loop Anti Join  (cost=5.26..135030.12 rows=11718 width=12) (actual rows=16120 loops=1)
+                                       ->  Seq Scan on brownlow_season_votes  (cost=0.00..134277.50 rows=12090 width=12) (actual rows=16120 loops=1)
+                                             Filter: ((hashed SubPlan 2) OR (SubPlan 3))
+                                             SubPlan 2
+                                             SubPlan 3
+ Planning Time: 5.721 ms
+ JIT:
+   Functions: 91
+ Execution Time: 240.132 ms
+-- v0 result and 7 client timings
+      7 2341|35|0|0
+      1 Time: 194.975 ms
+      1 Time: 195.766 ms
+      1 Time: 195.885 ms
+      1 Time: 196.390 ms
+      1 Time: 199.236 ms
+      1 Time: 213.265 ms
+      1 Time: 232.829 ms
+-- v1 EXPLAIN (ANALYZE, BUFFERS, TIMING OFF) summary
+ Aggregate  (cost=3888.74..3888.76 rows=1 width=16) (actual rows=1 loops=1)
+                           ->  Hash Semi Join  (cost=1810.22..3621.97 rows=11690 width=14) (actual rows=16120 loops=1)
+                                             ->  Seq Scan on brownlow_season_votes  (cost=0.00..441.20 rows=16120 width=12) (actual rows=16120 loops=1)
+                                       ->  Nested Loop Anti Join  (cost=5.26..1126.03 rows=95 width=2) (actual rows=98 loops=1)
+                                                   Filter: ((hashed SubPlan 2) OR (SubPlan 3))
+                                                   SubPlan 2
+                                                   SubPlan 3
+ Planning Time: 5.608 ms
+ Execution Time: 40.752 ms
+-- v1 result and 7 client timings
+      7 2341|35|0|0
+      1 Time: 37.552 ms
+      1 Time: 37.560 ms
+      1 Time: 37.566 ms
+      1 Time: 37.621 ms
+      1 Time: 38.620 ms
+      1 Time: 41.568 ms
+      1 Time: 46.525 ms
+drop-db: afldb_v2_t422bench_test dropped
+== bench done 2026-12-22T20:38:04Z load 1.96 2.60 1.96

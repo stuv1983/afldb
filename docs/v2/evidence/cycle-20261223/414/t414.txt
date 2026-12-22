@@ -1,0 +1,18 @@
+== t414 start 2026-12-22T20:43:44Z head c1fb530c node v22.23.2 load 11.42 5.20 3.05
+dtr-current rc=0 59s 2026-12-22T20:44:43Z
+  passed=1220 failed=0 skipped=1 total=1221
+old guard in place: [ M tools/v2/rehearsal-resolution-guard.mjs]
+dtr-oldguard rc=1 59s 2026-12-22T20:45:42Z
+  passed=1218 failed=2 skipped=1 total=1221
+  FAILED: AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through process.binding('crypto').setEngine, and the lock cannot be replaced
+  FAILED: AFLDB-ISSUE-414: refuses an OpenSSL engine (mjs entry) through process.binding('crypto').setEngine, and the lock cannot be replaced
+restored: []
+wfp rc=0 20s 2026-12-22T20:46:02Z
+  passed=92 failed=0 skipped=0 total=92
+vectors rc=0 27s 2026-12-22T20:46:29Z
+N8   refuse PASS               exit=1    direct process.dlopen of an unbound file
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N9   refuse PASS               exit=1    Module._extensions['.node'] called directly on an unbound file
+       stdout="" stderr="Error: Rehearsal resolution refused"
+# summary pass=61/61 runtime-refused=0 gaps=none
+== t414 done 2026-12-22T20:46:29Z status []

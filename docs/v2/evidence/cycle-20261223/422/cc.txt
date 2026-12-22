@@ -1,0 +1,172 @@
+== q1 start 2026-12-22T20:33:12Z head 8aaf8be0 dirty=0 load 2.15 2.21 1.54 files tests/integration/club-comparison.test.ts
+create-q1 rc=0 2s 2026-12-22T20:33:14Z
+run-q1 rc=0 23s 2026-12-22T20:33:37Z
+  load after: 3.04 2.40 1.62
+  counts passed=70 failed=0 skipped=0 total=70 vitest-rc=0
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m196.2[39m  │ [33m200.5[39m     │ [33m200.8[39m  │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m197.6[39m  │ [33m200.7[39m     │ [33m203[39m    │
+│ 22      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m203.2[39m  │ [33m204.1[39m     │ [33m206.6[39m  │
+│ 23      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m165.5[39m  │ [33m203.5[39m     │ [33m209.6[39m  │
+drop-q1 rc=0 1s 2026-12-22T20:33:38Z
+== q2 start 2026-12-22T20:33:38Z head 8aaf8be0 dirty=0 load 3.04 2.40 1.62 files tests/integration/club-comparison.test.ts
+create-q2 rc=0 2s 2026-12-22T20:33:40Z
+run-q2 rc=0 23s 2026-12-22T20:34:03Z
+  load after: 4.69 2.83 1.78
+  counts passed=70 failed=0 skipped=0 total=70 vitest-rc=0
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m198.9[39m  │ [33m200.8[39m     │ [33m202.5[39m  │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m198.8[39m  │ [33m199.4[39m     │ [33m203.4[39m  │
+│ 22      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m197.5[39m  │ [33m216[39m       │ [33m228.5[39m  │
+│ 23      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m198[39m    │ [33m216.4[39m     │ [33m217.1[39m  │
+drop-q2 rc=0 1s 2026-12-22T20:34:04Z
+== q3 start 2026-12-22T20:34:04Z head 8aaf8be0 dirty=0 load 4.69 2.83 1.78 files tests/integration/club-comparison.test.ts
+create-q3 rc=0 2s 2026-12-22T20:34:06Z
+run-q3 rc=0 23s 2026-12-22T20:34:29Z
+  load after: 5.46 3.15 1.92
+  counts passed=70 failed=0 skipped=0 total=70 vitest-rc=0
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m199.2[39m  │ [33m200.5[39m     │ [33m209.2[39m  │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m196.7[39m  │ [33m208.2[39m     │ [33m233.6[39m  │
+│ 22      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m201.6[39m  │ [33m203.3[39m     │ [33m205.3[39m  │
+│ 23      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m200.8[39m  │ [33m204.6[39m     │ [33m230.3[39m  │
+drop-q3 rc=0 0s 2026-12-22T20:34:29Z
+== j1 start 2026-12-22T20:36:23Z head 8aaf8be0 dirty=0 load 2.55 2.83 1.95 settings [ALTER DATABASE DBNAME SET jit = off;] files tests/integration/club-comparison.test.ts
+create-j1 rc=0 2s 2026-12-22T20:36:25Z
+run-j1 rc=0 19s 2026-12-22T20:36:44Z
+  load after: 3.14 2.94 2.00
+  counts passed=70 failed=0 skipped=0 total=70 vitest-rc=0
+ ✓ tests/integration/club-comparison.test.ts > club comparison: long rivalry performance > keeps the route-equivalent composed data load under the route ceiling 2669ms
+│ 10      │ 'adelaide/brisbane-lions'          │ 'getClubBrownlowHistory (A)'         │ 5    │ 118.1  │ 118.2     │ 122.6  │
+│ 11      │ 'adelaide/brisbane-lions'          │ 'getClubBrownlowHistory (B)'         │ 5    │ 118    │ 122.3     │ 157.1  │
+│ 22      │ 'carlton/collingwood'              │ 'getClubBrownlowHistory (A)'         │ 5    │ 121.4  │ 122.8     │ 124    │
+│ 23      │ 'carlton/collingwood'              │ 'getClubBrownlowHistory (B)'         │ 5    │ 120.8  │ 122       │ 123.6  │
+│ 52      │ 'adelaide/brisbane-lions'          │ 'route-equivalent composed load'     │ 5    │ 158.6  │ 161.4     │ 166.6  │
+│ 53      │ 'carlton/collingwood'              │ 'route-equivalent composed load'     │ 5    │ 201.2  │ 205.2     │ 211.2  │
+drop-j1 rc=0 0s 2026-12-22T20:36:44Z
+== f1 start 2026-12-22T20:39:45Z head c1fb530c dirty=0 load 1.81 2.35 1.94 files tests/integration/club-comparison.test.ts
+create-f1 rc=0 2s 2026-12-22T20:39:47Z
+run-f1 rc=0 16s 2026-12-22T20:40:03Z
+  load after: 2.53 2.49 1.99
+  counts passed=71 failed=0 skipped=0 total=71 vitest-rc=0
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m37.7[39m   │ [33m38.6[39m      │ [33m66[39m     │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m37.5[39m   │ [33m38.2[39m      │ [33m42[39m     │
+│ 22      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m48.1[39m   │ [33m50.2[39m      │ [33m59.7[39m   │
+│ 23      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m48.1[39m   │ [33m49.7[39m      │ [33m52.7[39m   │
+drop-f1 rc=0 0s 2026-12-22T20:40:03Z
+== f2 start 2026-12-22T20:40:03Z head c1fb530c dirty=0 load 2.53 2.49 1.99 files tests/integration/club-comparison.test.ts
+create-f2 rc=0 2s 2026-12-22T20:40:05Z
+run-f2 rc=0 16s 2026-12-22T20:40:21Z
+  load after: 2.63 2.51 2.01
+  counts passed=71 failed=0 skipped=0 total=71 vitest-rc=0
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m38.3[39m   │ [33m42.6[39m      │ [33m68.1[39m   │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m38.3[39m   │ [33m40.1[39m      │ [33m44.6[39m   │
+│ 22      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m51.7[39m   │ [33m80.8[39m      │ [33m84.4[39m   │
+│ 23      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m47.6[39m   │ [33m62.6[39m      │ [33m80.6[39m   │
+drop-f2 rc=0 0s 2026-12-22T20:40:21Z
+== f3 start 2026-12-22T20:40:21Z head c1fb530c dirty=0 load 2.66 2.52 2.01 files tests/integration/club-comparison.test.ts
+create-f3 rc=0 2s 2026-12-22T20:40:23Z
+run-f3 rc=0 16s 2026-12-22T20:40:39Z
+  load after: 3.87 2.79 2.11
+  counts passed=71 failed=0 skipped=0 total=71 vitest-rc=0
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m36.6[39m   │ [33m41.8[39m      │ [33m62.9[39m   │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m37.2[39m   │ [33m40.5[39m      │ [33m65.9[39m   │
+│ 22      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m48.9[39m   │ [33m54.8[39m      │ [33m64.7[39m   │
+│ 23      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m48.1[39m   │ [33m50.5[39m      │ [33m69.9[39m   │
+drop-f3 rc=0 0s 2026-12-22T20:40:39Z
+== d1 start 2026-12-22T20:42:32Z head c1fb530c dirty=1 load 2.92 2.71 2.16 files tests/integration/club-comparison.test.ts
+create-d1 rc=0 2s 2026-12-22T20:42:34Z
+run-d1 rc=1 24s 2026-12-22T20:42:58Z
+  load after: 3.98 2.97 2.25
+  counts passed=70 failed=1 skipped=0 total=71 vitest-rc=1
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m199.9[39m  │ [33m204.9[39m     │ [33m217.4[39m  │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m197.4[39m  │ [33m203.3[39m     │ [33m205[39m    │
+│ 22      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m199.3[39m  │ [33m201.1[39m     │ [33m203.7[39m  │
+│ 23      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m203.7[39m  │ [33m205.3[39m     │ [33m231.6[39m  │
+[31m[1mAssertionError[22m: accepted reader planned at 135059.42 against jit_above_cost 100000: expected 135059.42 to be less than 100000[39m
+drop-d1 rc=0 0s 2026-12-22T20:42:58Z
+== s-old1 start 2026-12-22T20:43:28Z head c1fb530c dirty=1 load 11.22 4.82 2.89 files tests/integration/club-comparison.test.ts
+create-s-old1 rc=2 0s 2026-12-22T20:43:29Z
+== s-new1 start 2026-12-22T20:43:29Z head c1fb530c dirty=0 load 11.22 4.82 2.89 files tests/integration/club-comparison.test.ts
+create-s-new1 rc=2 1s 2026-12-22T20:43:30Z
+== s-old2 start 2026-12-22T20:43:30Z head c1fb530c dirty=1 load 11.22 4.82 2.89 files tests/integration/club-comparison.test.ts
+create-s-old2 rc=2 1s 2026-12-22T20:43:31Z
+== s-new2 start 2026-12-22T20:43:31Z head c1fb530c dirty=0 load 11.22 4.82 2.89 files tests/integration/club-comparison.test.ts
+create-s-new2 rc=2 0s 2026-12-22T20:43:31Z
+== s-new3 start 2026-12-22T20:43:31Z head c1fb530c dirty=0 load 12.40 5.17 3.02 files tests/integration/club-comparison.test.ts
+create-s-new3 rc=2 1s 2026-12-22T20:43:32Z
+== sold1 start 2026-12-22T20:47:19Z head c1fb530c dirty=1 load 14.23 7.38 4.23 files tests/integration/club-comparison.test.ts
+create-sold1 rc=0 3s 2026-12-22T20:47:22Z
+run-sold1 rc=1 34s 2026-12-22T20:47:56Z
+  load after: 20.81 9.74 5.13
+  counts passed=69 failed=2 skipped=0 total=71 vitest-rc=1
+[31m   → adelaide/brisbane-lions getClubBrownlowHistory (A) warm median 352.6 ms: expected 352.55163100000027 to be less than 250[39m
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m342.7[39m  │ [33m352.6[39m     │ [33m370.1[39m  │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m294.6[39m  │ [33m309.3[39m     │ [33m363.8[39m  │
+[31m[1mAssertionError[22m: accepted reader planned at 135059.42 against jit_above_cost 100000: expected 135059.42 to be less than 100000[39m
+[31m[1mAssertionError[22m: adelaide/brisbane-lions getClubBrownlowHistory (A) warm median 352.6 ms: expected 352.55163100000027 to be less than 250[39m
+    [90m3918|[39m           `${name} ${timing.label} warm median ${timing.median.toFixed…
+drop-sold1 rc=0 1s 2026-12-22T20:47:57Z
+== snew1 start 2026-12-22T20:47:57Z head c1fb530c dirty=0 load 21.62 10.09 5.27 files tests/integration/club-comparison.test.ts
+create-snew1 rc=0 3s 2026-12-22T20:48:00Z
+run-snew1 rc=0 30s 2026-12-22T20:48:30Z
+  load after: 23.71 11.67 5.95
+  counts passed=71 failed=0 skipped=0 total=71 vitest-rc=0
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m76.2[39m   │ [33m81.3[39m      │ [33m127.5[39m  │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m64.9[39m   │ [33m82.8[39m      │ [33m115.2[39m  │
+│ 22      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m90.2[39m   │ [33m110.3[39m     │ [33m124.1[39m  │
+│ 23      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m81.1[39m   │ [33m95.9[39m      │ [33m114.5[39m  │
+drop-snew1 rc=0 1s 2026-12-22T20:48:31Z
+== sold2 start 2026-12-22T20:48:31Z head c1fb530c dirty=1 load 23.71 11.67 5.95 files tests/integration/club-comparison.test.ts
+create-sold2 rc=0 2s 2026-12-22T20:48:33Z
+run-sold2 rc=1 34s 2026-12-22T20:49:07Z
+  load after: 24.98 13.48 6.80
+  counts passed=69 failed=2 skipped=0 total=71 vitest-rc=1
+[31m   → adelaide/brisbane-lions getClubBrownlowHistory (A) warm median 387.0 ms: expected 387.02991099999963 to be less than 250[39m
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m299.4[39m  │ [33m387[39m       │ [33m447.5[39m  │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m308.8[39m  │ [33m342.9[39m     │ [33m356.3[39m  │
+[31m[1mAssertionError[22m: accepted reader planned at 135059.42 against jit_above_cost 100000: expected 135059.42 to be less than 100000[39m
+[31m[1mAssertionError[22m: adelaide/brisbane-lions getClubBrownlowHistory (A) warm median 387.0 ms: expected 387.02991099999963 to be less than 250[39m
+    [90m3918|[39m           `${name} ${timing.label} warm median ${timing.median.toFixed…
+drop-sold2 rc=0 1s 2026-12-22T20:49:08Z
+== snew2 start 2026-12-22T20:49:08Z head c1fb530c dirty=0 load 24.98 13.48 6.80 files tests/integration/club-comparison.test.ts
+create-snew2 rc=0 2s 2026-12-22T20:49:10Z
+run-snew2 rc=0 29s 2026-12-22T20:49:39Z
+  load after: 26.00 14.80 7.45
+  counts passed=71 failed=0 skipped=0 total=71 vitest-rc=0
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m62.3[39m   │ [33m80.1[39m      │ [33m114.6[39m  │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m70.7[39m   │ [33m89.6[39m      │ [33m102.6[39m  │
+│ 22      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m85.4[39m   │ [33m94.6[39m      │ [33m127.7[39m  │
+│ 23      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m82.7[39m   │ [33m87.8[39m      │ [33m107.9[39m  │
+drop-snew2 rc=0 1s 2026-12-22T20:49:40Z
+== snew3 start 2026-12-22T20:49:40Z head c1fb530c dirty=0 load 26.00 14.80 7.45 files tests/integration/club-comparison.test.ts
+create-snew3 rc=0 3s 2026-12-22T20:49:43Z
+run-snew3 rc=0 31s 2026-12-22T20:50:14Z
+  load after: 29.66 16.91 8.43
+  counts passed=71 failed=0 skipped=0 total=71 vitest-rc=0
+│ 10      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m86.4[39m   │ [33m94.3[39m      │ [33m134.5[39m  │
+│ 11      │ [32m'adelaide/brisbane-lions'[39m          │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m75.6[39m   │ [33m84.4[39m      │ [33m102.2[39m  │
+│ 22      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (A)'[39m         │ [33m5[39m    │ [33m101.3[39m  │ [33m114[39m       │ [33m154.1[39m  │
+│ 23      │ [32m'carlton/collingwood'[39m              │ [32m'getClubBrownlowHistory (B)'[39m         │ [33m5[39m    │ [33m102.2[39m  │ [33m115.5[39m     │ [33m134.3[39m  │
+drop-snew3 rc=0 1s 2026-12-22T20:50:15Z
+== ssib start 2026-12-22T20:50:15Z head c1fb530c dirty=0 load 29.66 16.91 8.43 files tests/integration/club-comparison-route.test.ts tests/integration/grid-solver.test.ts tests/integration/query-builder.test.ts
+create-ssib rc=0 3s 2026-12-22T20:50:18Z
+run-ssib rc=0 81s 2026-12-22T20:51:39Z
+  load after: 29.33 19.82 10.19
+  counts passed=286 failed=0 skipped=0 total=286 vitest-rc=0
+drop-ssib rc=0 1s 2026-12-22T20:51:40Z
+== qsib start 2026-12-22T20:53:10Z head c1fb530c dirty=0 load 7.94 15.13 9.41 files tests/integration/club-comparison-route.test.ts tests/integration/grid-solver.test.ts tests/integration/query-builder.test.ts
+create-qsib rc=0 2s 2026-12-22T20:53:12Z
+run-qsib rc=0 45s 2026-12-22T20:53:57Z
+  load after: 5.25 13.27 9.08
+  counts passed=286 failed=0 skipped=0 total=286 vitest-rc=0
+drop-qsib rc=0 1s 2026-12-22T20:53:58Z
+== qbq start 2026-12-22T20:55:36Z head c1fb530c dirty=0 load 3.41 10.39 8.45 files tests/integration/query-builder.test.ts
+create-qbq rc=0 2s 2026-12-22T20:55:38Z
+run-qbq rc=0 9s 2026-12-22T20:55:47Z
+  load after: 4.79 10.34 8.46
+  counts passed=27 failed=0 skipped=0 total=27 vitest-rc=0
+drop-qbq rc=0 0s 2026-12-22T20:55:47Z
+== qbj start 2026-12-22T20:55:47Z head c1fb530c dirty=0 load 4.79 10.34 8.46 settings [ALTER DATABASE DBNAME SET jit = off;] files tests/integration/query-builder.test.ts
+create-qbj rc=0 2s 2026-12-22T20:55:49Z
+run-qbj rc=0 8s 2026-12-22T20:55:58Z
+  load after: 6.04 10.43 8.51
+  counts passed=27 failed=0 skipped=0 total=27 vitest-rc=0
+drop-qbj rc=0 1s 2026-12-22T20:55:59Z

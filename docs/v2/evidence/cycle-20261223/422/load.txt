@@ -1,0 +1,15 @@
+== load start 2026-12-22T20:42:32Z head c1fb530c nproc 24 load 2.92 2.71 2.16
+old reader in place:  M src/db/queries/brownlow-readiness.ts
+d1 rc=1
+restored: []
+stress started: 20 busy loops pids 703040 703041 703042 703043 703045 703047 703049 703051 703053 703055 703057 703059 703061 703063 703064 703066 703068 703070 703072 703074 2026-12-22T20:42:58Z
+load under stress: 11.22 4.82 2.89
+s-old1 rc=1
+s-new1 rc=1
+s-old2 rc=1
+s-new2 rc=1
+s-new3 rc=1
+load at end of stress: 12.40 5.17 3.02
+stress stopped 2026-12-22T20:43:32Z; remaining busy loops: 0
+final status: [] head c1fb530c
+== load done 2026-12-22T20:43:32Z

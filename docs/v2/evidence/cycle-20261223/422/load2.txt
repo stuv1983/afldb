@@ -1,0 +1,15 @@
+== load2 start 2026-12-22T20:46:34Z head c1fb530c nproc 24 load 3.99 4.77 3.27
+stress started: 22 busy loops pids 714758 714759 714760 714761 714762 714763 714765 714767 714769 714771 714773 714776 714778 714781 714783 714785 714789 714792 714793 714795 714798 714799 2026-12-22T20:46:34Z
+load under stress: 14.23 7.38 4.23
+sold1 rc=1
+snew1 rc=0
+sold2 rc=1
+snew2 rc=0
+snew3 rc=0
+ssib rc=0
+load at end of stress: 29.33 19.82 10.19
+stress stopped 2026-12-22T20:51:40Z; remaining busy loops: 0
+load before quiet siblings: 7.94 15.13 9.41
+qsib rc=0
+final status: [] head c1fb530c
+== load2 done 2026-12-22T20:53:58Z
