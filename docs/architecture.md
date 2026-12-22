@@ -42,7 +42,7 @@ AFLDB is a new, independent public historical AFL/VFL statistics database. It is
 | Role | **All meaningful testing happens here** | Editing and source audit only |
 | Project path | `/home/arm/projects/afldb` | working copy |
 | Hardware | 24 cores, 31 GB RAM, 114 GB free | — |
-| Node | 22.23.2 via nvm (user-local, no sudo) | 22.21.0 |
+| Node | 22.23.2 via nvm (user-local, no sudo); 22 is the only supported major ([testing.md](testing.md) §1) | 26.13.1 (verified 23 Dec 2026): not a supported runtime, quick feedback only; the test preflight and the rehearsal guard refuse it |
 | Python | 3.12.3 | 3.12.10 |
 | PostgreSQL | *pending install (requires sudo)* | not used |
 
