@@ -198,6 +198,53 @@ test.describe('ISSUE-417 site design save and settings save', () => {
     evidence.staleTab = { start, first, refusedSecond: second, auditRowsAdded: 2 };
   });
 
+  test('a settings save after another tab changed the design shows the stored design (key remount, review A-L2)', async ({ page, context }) => {
+    await page.goto('/admin/settings');
+    const start = (await shownSelection(page)).line!;
+    const ready = await designSection(page).locator('form').first()
+      .locator('input[name="design"]:not([disabled])').evaluateAll((inputs) => inputs.map((i) => (i as HTMLInputElement).value));
+    const [first, second] = ready.filter((value) => value !== start);
+    expect(second, 'two other ready designs').toBeTruthy();
+
+    // This tab saves one design: its answer carries `selected`, and nothing is revalidated.
+    await saveDesign(page, first);
+    await expect(designSection(page).locator('form').first().locator('p.notice').first()).toContainText('Saved as the design');
+    expect((await shownSelection(page)).line).toBe(first);
+
+    // Another tab, loaded afterwards, saves a different one.
+    const other = await context.newPage();
+    await other.goto('/admin/settings');
+    await saveDesign(other, second);
+    await expect(designSection(other).locator('form').first().locator('p.notice').first()).toContainText('Saved as the design');
+    expect(await storedDesign()).toBe(second);
+    await other.close();
+
+    // The first tab still shows its own answer until something revalidates the page.
+    expect((await shownSelection(page)).line).toBe(first);
+
+    // A settings save that changes something revalidates the page: the section, keyed by the stored design, starts
+    // again from the server's value rather than keeping the older answer's selection.
+    const theme = await page.locator('input[name="frontendTheme"]:checked').getAttribute('value');
+    const otherTheme = await page.locator(`input[name="frontendTheme"]:not([value="${theme}"])`).first().getAttribute('value');
+    await page.locator(`input[name="frontendTheme"][value="${otherTheme}"]`).check();
+    await page.getByRole('button', { name: 'Save settings' }).click();
+    await expect(settingsForm(page).locator('p.notice').first()).toContainText(/^Saved\./);
+    await expect.poll(async () => (await shownSelection(page)).line).toBe(second);
+    const afterRevalidate = await shownSelection(page);
+    expect(afterRevalidate).toEqual({ line: second, checked: second, expected: second });
+    await capture(page, '04-key-remount-after-settings-save');
+
+    // Restore: the starting design through the form (now posting the right `expected`), then the theme.
+    await saveDesign(page, start);
+    await expect(designSection(page).locator('form').first().locator('p.notice').first()).toContainText('Saved as the design');
+    expect(await storedDesign()).toBe(start);
+    await page.reload();
+    await page.locator(`input[name="frontendTheme"][value="${theme}"]`).check();
+    await page.getByRole('button', { name: 'Save settings' }).click();
+    await expect(settingsForm(page).locator('p.notice').first()).toHaveText('Saved. 1 setting was updated.');
+    evidence.keyRemount = { start, savedHere: first, savedElsewhere: second, afterRevalidate, themeFrom: theme, themeTo: otherTheme };
+  });
+
   test('settings save: an unchanged save writes and audits nothing; one change writes one key', async ({ page }) => {
     await page.goto('/admin/settings');
     const save = page.getByRole('button', { name: 'Save settings' });
