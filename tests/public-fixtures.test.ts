@@ -257,6 +257,16 @@ describe('fixture model: states (played only by the §18 resolution)', () => {
     expect(view.home).toMatchObject({ kind: 'club', name: 'Carlton', href: '/clubs/carlton' });
   });
 
+  it('a label cell contains its visually hidden note, so a label never widens the page (cycle 23 Dec, 360 px)', async () => {
+    // The note is `position: absolute` (.visually-hidden). Its wrapper must be its containing block, or the note is
+    // laid out against the page, outside the table's scroll region (measured: 14 px of page scroll at 360 px).
+    const { FixtureSideName } = await import('@/components/fixtures/FixtureParts');
+    const { prelude } = await prerender(createElement(FixtureSideName, { side: { kind: 'label', label: 'Winner of QF1' }, muted: 'muted' }));
+    const html = await new Response(prelude).text();
+    expect(html).toContain('<span class="muted" data-fx-label="" style="position:relative"><i>Winner of QF1</i>'
+      + '<span class="visually-hidden"> (not yet decided)</span></span>');
+  });
+
   it('a venue held only as text is printed without a link; a NULL venue is TBC', () => {
     expect(toFixtureView(row({ venueSlug: null, venueName: 'Barossa Park' })).venue).toEqual({ name: 'Barossa Park', href: null });
     expect(toFixtureView(row({ venueSlug: 'mcg' })).venue).toEqual({ name: 'M.C.G.', href: '/venues/mcg' });
@@ -449,6 +459,45 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
       expect(hrefsOf(root, '/seasons/2027')).toContain('/seasons/2027');
       expect(designCells(root, 'fixtures-').order).toEqual([]);
     });
+
+    // Cycle 23 Dec 2026, review L-4 (measured at 390 px on production builds): the match-list rule pinned Home beside an
+    // unpinned date, so scrolled cells (the status) passed under Home. Each round wrapper carries `ds-fx-anchored`, and
+    // inside it nothing is pinned: the date keeps one line at its natural width, Home scrolls with its row, and the
+    // status wraps. The selectors repeat the match-list rule's shape (date first, Home third) to outrank it.
+    it(`${design}: the round tables unpin Home, keep the date on one line and wrap the status (review L-4)`, async () => {
+      const root = await renderFixturesPage(design);
+      const anchors = groupFixtureRounds(mockState.rows as PublicFixtureRow[]).map((g) => g.anchor);
+      for (const anchor of anchors) {
+        const [wrapper] = findAll(root, (n) => n.attrs.id === anchor);
+        expect((wrapper.attrs.class ?? '').split(/\s+/), anchor).toContain('ds-fx-anchored');
+        // The shape the rule's :has() names: every body row has the date first and Home third.
+        for (const tr of findAll(wrapper, (n) => 'data-ds-row' in n.attrs)) {
+          const cols = tr.children.filter((c): c is HNode => typeof c !== 'string').map((c) => c.attrs['data-ds-col']);
+          expect(cols[0], anchor).toBe('date');
+          expect(cols[2], anchor).toBe('home');
+        }
+      }
+      const css = readFileSync(`src/styles/designs/${design}.css`, 'utf8').replace(/\r\n/g, '\n');
+      const prefix = `.site-design.ds-root.ds-${design}[data-site-design="${design}"]`;
+      const table = `${prefix} .ds-page[data-ds-page] .ds-fx-anchored [data-ds-scroll] .ds-table:has(tbody tr > `
+        + '[data-ds-col="date"]:first-child ~ [data-ds-col="home"]:nth-child(3))';
+      const breakpoint = design === 'stats-desk' ? '1599.98px' : '999.98px';
+      const start = css.indexOf(`@media (max-width: ${breakpoint}) {\n  ${table} tbody tr > [data-ds-col="date"],`);
+      expect(start, 'the L-4 media block').toBeGreaterThan(-1);
+      const block = css.slice(start, css.indexOf('\n}\n', start));
+      expect(block).toContain(`${table} tbody tr > [data-ds-col="date"],\n  ${table} thead tr > :nth-child(1) {\n`
+        + '    width: auto;\n    min-width: 0;\n    max-width: none;\n    white-space: nowrap;\n  }');
+      expect(block).toContain(`${table} tbody tr > [data-ds-col="home"],\n  ${table} thead tr > :nth-child(3) {\n`
+        + '    position: static;\n    box-shadow: none;\n  }');
+      expect(block).not.toContain('sticky');
+      expect(css).toContain(`${prefix} .ds-page .ds-fx-anchored [data-ds-scroll] .ds-table td[data-ds-col="status"] {\n`
+        + '  min-width: 8rem;\n  white-space: normal;\n}');
+      // Club Archive's pin painted Home opaque (--bg-raised) and the design has no hover rule for it, so a hovered row
+      // was shaded on every cell but Home (review RX LOW-2): unpinned, Home takes the row's background.
+      const homeBackground = `  ${table} tbody tr > [data-ds-col="home"] {\n    background: transparent;\n  }`;
+      if (design === 'club-archive') expect(block).toContain(homeBackground);
+      else expect(block).not.toContain('background');
+    });
   }
 
   for (const design of ['classic', ...DESIGNS]) {
@@ -513,6 +562,22 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
       expect(hrefsOf(root, '/seasons/')).toEqual(['/seasons/2027/fixtures']);
       expect(findAll(root, (n) => n.tag === 'h2').map((n) => clean(textOf(n)))).toEqual(['Upcoming fixtures']);
       expect(clean(textOf(root))).not.toContain('means not recorded');
+    });
+  }
+
+  // Cycle 23 Dec 2026, measured at 390 px on production builds: the ISSUE-394 phone rule wraps a pinned first cell
+  // between words, so the panel's date stood on four lines in Stats Desk and Club Archive. The panel carries a
+  // `ds-fx-panel` hook and each design keeps the date on one line inside it.
+  for (const design of ['stats-desk', 'club-archive'] as const) {
+    it(`${design}: the panel's date keeps one line (ds-fx-panel hook and its nowrap rule)`, async () => {
+      const root = await renderPanel(design);
+      const hook = findAll(root, (n) => (n.attrs.class ?? '').split(/\s+/).includes('ds-fx-panel'));
+      expect(hook).toHaveLength(1);
+      expect(findAll(hook[0], (n) => n.attrs['data-ds-col'] === 'date' && n.tag === 'td').length).toBe(3);
+      const css = readFileSync(`src/styles/designs/${design}.css`, 'utf8').replace(/\r\n/g, '\n');
+      const prefix = `.site-design.ds-root.ds-${design}[data-site-design="${design}"]`;
+      expect(css).toContain(`${prefix} .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table tbody tr > `
+        + 'td[data-ds-col="date"]:nth-child(1) {\n  white-space: nowrap;\n}');
     });
   }
 });

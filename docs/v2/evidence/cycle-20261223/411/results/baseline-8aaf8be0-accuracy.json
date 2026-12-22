@@ -1,0 +1,17 @@
+{
+ "feedScheduled": 135,
+ "rendered": 223,
+ "matched": 135,
+ "mismatches": [],
+ "unmatchedFeed": [],
+ "zoneCases": {
+  "Australia/Sydney": 12,
+  "Australia/Perth": 17,
+  "Australia/Melbourne": 61,
+  "Australia/Adelaide": 23,
+  "Australia/Brisbane": 14,
+  "Australia/Canberra": 3,
+  "Australia/Darwin": 2,
+  "Australia/Hobart": 3
+ }
+}

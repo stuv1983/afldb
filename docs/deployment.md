@@ -1601,13 +1601,24 @@ operator runs the attended CLI above for the season. Without this configuration
 the same 24 h bound applies to admin fixture edits on every worker but the one
 that answered.
 
-**Deploying the fixture route (AFLDB-ISSUE-411).** The edge refuses any
-`/seasons/...` path outside its allowlist (`@afldb_bad_season` answers a plain
-404), and `/seasons/<yyyy>/fixtures` is admitted only by the updated
-`deploy/Caddyfile.production` (DEV: `deploy/Caddyfile`). A release carrying
-ISSUE-411 must install that Caddyfile and reload Caddy with, or before, the
-application; until then the new page and the season page's fixture link reach
-the edge's 404:
+**Deploying the fixture route (AFLDB-ISSUE-411), production only.** The
+production edge refuses any `/seasons/...` path outside its allowlist
+(`@afldb_bad_season` answers a plain 404), and `/seasons/<yyyy>/fixtures` is
+admitted only by the updated `deploy/Caddyfile.production`. A production
+release carrying ISSUE-411 must install that Caddyfile and reload Caddy with,
+or before, the application; until then the new page and the season page's
+fixture link reach the edge's 404.
+
+DEV needs no Caddy step. Its live `/etc/caddy/Caddyfile` (sha256
+`bff32c85854903372a5b12ea3e1e708503f7ac0e4e851e8dd999cabaf5c9e702`, read
+23 Dec 2026) has no `@afldb_bad_season` matcher and no path matcher at all, so
+the route already reaches the application: no install, no reload. Do **not**
+install the repository `deploy/Caddyfile` on DEV for this route; it also
+carries the ISSUE-357 path-shape layer and the ISSUE-362 log filter, which
+DEV does not run. See
+`docs/v2/evidence/cycle-20261223/411/DEV-CADDY-STEP.md`.
+
+Production:
 
 ```bash
 sudo cp ~/projects/afldb/deploy/Caddyfile.production /etc/caddy/Caddyfile

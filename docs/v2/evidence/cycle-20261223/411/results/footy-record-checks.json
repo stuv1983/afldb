@@ -1,0 +1,300 @@
+{
+ "design": "footy-record",
+ "checks": [
+  {
+   "name": "2027 status 200",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "name": "2027 every round present with its non-void count",
+   "ok": true,
+   "detail": {
+    "got": {
+     "round-1": 9,
+     "round-2": 9,
+     "round-3": 9,
+     "round-4": 9,
+     "round-5": 9,
+     "round-6": 9,
+     "round-7": 9,
+     "round-8": 9,
+     "round-9": 9,
+     "round-10": 9,
+     "round-11": 9,
+     "round-12": 9,
+     "round-13": 9,
+     "round-14": 7,
+     "round-15": 7,
+     "round-16": 9,
+     "round-17": 9,
+     "round-18": 9,
+     "round-19": 9,
+     "round-20": 9,
+     "round-21": 9,
+     "round-22": 9,
+     "round-23": 9,
+     "round-24": 9,
+     "round-wf": 2,
+     "round-qf": 2,
+     "round-ef": 2,
+     "round-sf": 2,
+     "round-pf": 2,
+     "round-gf": 1
+    },
+    "exp": {
+     "round-1": 9,
+     "round-2": 9,
+     "round-3": 9,
+     "round-4": 9,
+     "round-5": 9,
+     "round-6": 9,
+     "round-7": 9,
+     "round-8": 9,
+     "round-9": 9,
+     "round-10": 9,
+     "round-11": 9,
+     "round-12": 9,
+     "round-13": 9,
+     "round-14": 7,
+     "round-15": 7,
+     "round-16": 9,
+     "round-17": 9,
+     "round-18": 9,
+     "round-19": 9,
+     "round-20": 9,
+     "round-21": 9,
+     "round-22": 9,
+     "round-23": 9,
+     "round-24": 9,
+     "round-wf": 2,
+     "round-qf": 2,
+     "round-ef": 2,
+     "round-sf": 2,
+     "round-pf": 2,
+     "round-gf": 1
+    }
+   }
+  },
+  {
+   "name": "2027 round index links",
+   "ok": true
+  },
+  {
+   "name": "2027 total rendered rows = non-void fixtures",
+   "ok": true
+  },
+  {
+   "name": "recorded date shown",
+   "ok": true,
+   "detail": "Fixture as recorded 22 Dec 2026"
+  },
+  {
+   "name": "local time label",
+   "ok": true
+  },
+  {
+   "name": "no midnight",
+   "ok": true
+  },
+  {
+   "name": "no provider audit text (page or HTML/RSC)",
+   "ok": true
+  },
+  {
+   "name": "void rows absent",
+   "ok": true
+  },
+  {
+   "name": "admin reason shown",
+   "ok": true
+  },
+  {
+   "name": "provider cancellation plain",
+   "ok": true,
+   "detail": {
+    "cancelled": 1,
+    "abandoned": 1
+   }
+  },
+  {
+   "name": "Date TBC / TBC / Venue TBC",
+   "ok": true
+  },
+  {
+   "name": "typed venue unlinked",
+   "ok": true
+  },
+  {
+   "name": "placeholder labels italic + hidden note",
+   "ok": true,
+   "detail": {
+    "labels": 22,
+    "good": 22
+   }
+  },
+  {
+   "name": "no played links in 2027",
+   "ok": true
+  },
+  {
+   "name": "to be confirmed present",
+   "ok": true
+  },
+  {
+   "name": "no Result recorded",
+   "ok": true
+  },
+  {
+   "name": "2026 rounds/counts",
+   "ok": true,
+   "detail": {
+    "got": {
+     "round-1": 5,
+     "round-2": 9,
+     "round-3": 7,
+     "round-4": 7,
+     "round-5": 8,
+     "round-6": 9,
+     "round-7": 9,
+     "round-8": 9,
+     "round-9": 9,
+     "round-10": 9,
+     "round-11": 9,
+     "round-12": 9,
+     "round-13": 8,
+     "round-14": 8,
+     "round-15": 7,
+     "round-16": 7,
+     "round-17": 7,
+     "round-18": 9,
+     "round-19": 9,
+     "round-20": 9,
+     "round-21": 9,
+     "round-22": 9,
+     "round-23": 9,
+     "round-24": 9,
+     "round-25": 9,
+     "round-wf": 2,
+     "round-qf": 2,
+     "round-ef": 2,
+     "round-sf": 2,
+     "round-pf": 2,
+     "round-gf": 1
+    },
+    "exp": {
+     "round-1": 5,
+     "round-2": 9,
+     "round-3": 7,
+     "round-4": 7,
+     "round-5": 8,
+     "round-6": 9,
+     "round-7": 9,
+     "round-8": 9,
+     "round-9": 9,
+     "round-10": 9,
+     "round-11": 9,
+     "round-12": 9,
+     "round-13": 8,
+     "round-14": 8,
+     "round-15": 7,
+     "round-16": 7,
+     "round-17": 7,
+     "round-18": 9,
+     "round-19": 9,
+     "round-20": 9,
+     "round-21": 9,
+     "round-22": 9,
+     "round-23": 9,
+     "round-24": 9,
+     "round-25": 9,
+     "round-wf": 2,
+     "round-qf": 2,
+     "round-ef": 2,
+     "round-sf": 2,
+     "round-pf": 2,
+     "round-gf": 1
+    }
+   }
+  },
+  {
+   "name": "2026 played links = matches, each once",
+   "ok": true,
+   "detail": {
+    "links": 218,
+    "distinct": 218,
+    "exp": 218
+   }
+  },
+  {
+   "name": "2026 postponed never-played row stays Scheduled, Date TBC",
+   "ok": true,
+   "detail": [
+    {
+     "round": "round-13",
+     "status": "Scheduled",
+     "link": false
+    }
+   ]
+  },
+  {
+   "name": "2025 empty state 200",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "name": "2099 404",
+   "ok": true,
+   "detail": 404
+  },
+  {
+   "name": "season page links its fixture",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "name": "2026 season page links its fixture",
+   "ok": true
+  },
+  {
+   "name": "2024 season page has no fixture link",
+   "ok": true
+  },
+  {
+   "name": "club panel present, <= 6 rows",
+   "ok": true,
+   "detail": 6
+  },
+  {
+   "name": "club panel count line",
+   "ok": true,
+   "detail": "Next 6 of 23 fixtures"
+  },
+  {
+   "name": "club panel links full fixture",
+   "ok": true
+  },
+  {
+   "name": "former identity has no panel",
+   "ok": true,
+   "detail": "fitzroy"
+  },
+  {
+   "name": "AFLW landing has no fixture link",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "name": "AFLW seasons index has no fixture link",
+   "ok": true,
+   "detail": 200
+  },
+  {
+   "name": "admin revalidate route refuses anonymous",
+   "ok": true,
+   "detail": 307
+  }
+ ],
+ "passed": 32,
+ "failed": []
+}

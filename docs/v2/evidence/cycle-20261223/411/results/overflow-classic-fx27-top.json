@@ -1,0 +1,87 @@
+{
+ "what": "Page-level horizontal overflow of /seasons/2027/fixtures (Classic), document.documentElement.scrollWidth vs clientWidth, measured by scripts/shots.mjs on production builds (streamanator, Chromium via Playwright 1.62.1). A viewport screenshot cannot show 14 px of overflow; these numbers are the evidence.",
+ "before": {
+  "revision": "8aaf8be0 (origin/main, before the label-wrapper fix)",
+  "source": "screens/before/classic__shots.json",
+  "views": [
+   {
+    "file": "classic__fx27-top__1440__light.png",
+    "width": 1440,
+    "scheme": "light",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "bodyScrollWidth": 1440,
+    "noHorizontalScroll": true
+   },
+   {
+    "file": "classic__fx27-top__390__light.png",
+    "width": 390,
+    "scheme": "light",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "bodyScrollWidth": 390,
+    "noHorizontalScroll": true
+   },
+   {
+    "file": "classic__fx27-top__360__light.png",
+    "width": 360,
+    "scheme": "light",
+    "scrollWidth": 374,
+    "clientWidth": 360,
+    "bodyScrollWidth": 360,
+    "noHorizontalScroll": false
+   },
+   {
+    "file": "classic__fx27-top__390__dark.png",
+    "width": 390,
+    "scheme": "dark",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "bodyScrollWidth": 390,
+    "noHorizontalScroll": true
+   }
+  ]
+ },
+ "after": {
+  "revision": "bf9240e7 (final code)",
+  "source": "screens/classic__shots.json",
+  "views": [
+   {
+    "file": "classic__fx27-top__1440__light.png",
+    "width": 1440,
+    "scheme": "light",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "bodyScrollWidth": 1440,
+    "noHorizontalScroll": true
+   },
+   {
+    "file": "classic__fx27-top__390__light.png",
+    "width": 390,
+    "scheme": "light",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "bodyScrollWidth": 390,
+    "noHorizontalScroll": true
+   },
+   {
+    "file": "classic__fx27-top__360__light.png",
+    "width": 360,
+    "scheme": "light",
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "bodyScrollWidth": 360,
+    "noHorizontalScroll": true
+   },
+   {
+    "file": "classic__fx27-top__390__dark.png",
+    "width": 390,
+    "scheme": "dark",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "bodyScrollWidth": 390,
+    "noHorizontalScroll": true
+   }
+  ]
+ }
+}
