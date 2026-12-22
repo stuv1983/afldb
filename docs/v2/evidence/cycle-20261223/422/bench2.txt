@@ -1,0 +1,12 @@
+== bench2 2026-12-22T21:20:26Z load 2.77 3.08 4.56
+create-db: afldb_v2_t422bench2_test created from afldb_v2_t422base_test and marked
+player-career v0 cost=262.35 jit=no best-of-3=0.534ms result-sha=03e55d9e1c623abd
+player-career v1 cost=310.13 jit=no best-of-3=0.573ms result-sha=03e55d9e1c623abd
+grid-winners v0 cost=1213.51 jit=no best-of-3=1.332ms result-sha=0433e993a3dbc505
+grid-winners v1 cost=1347.7 jit=no best-of-3=1.407ms result-sha=0433e993a3dbc505
+season-totals v0 cost=135623.76 jit=yes best-of-3=89.32ms result-sha=a5cf22cef0c88e72
+season-totals v1 cost=1803.7 jit=no best-of-3=8.017ms result-sha=a5cf22cef0c88e72
+career-leaders v0 cost=136313.03 jit=yes best-of-3=102.172ms result-sha=30e5ab7e1983a2ca
+career-leaders v1 cost=1955.79 jit=no best-of-3=10.393ms result-sha=30e5ab7e1983a2ca
+drop-db: afldb_v2_t422bench2_test dropped
+== bench2 done 2026-12-22T21:20:33Z load 3.19 3.16 4.57 (player 11166)

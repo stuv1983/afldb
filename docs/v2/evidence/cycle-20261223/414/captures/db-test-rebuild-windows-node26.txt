@@ -1,0 +1,8 @@
+Windows 11 workstation, node v26.13.1, branch head 78f6ee79 (non-authoritative)
+tests/db-test-rebuild.test.ts: passed 1160 failed 0 skipped 61 total 1221; vitest exit 0
+[requires Node 22] skips: 58
+other skips:
+  skipped refuses a dangling symlink named like the startup zip (exists() is false, lexists() is true)
+  skipped derives exactly the reviewed set for an interpreter at /usr/bin/python3.12
+  skipped real symbolic links: an inside chain is admitted, a leave-and-return chain refuses (skipped only where file links cannot be created)
+inverse refusal test: passed

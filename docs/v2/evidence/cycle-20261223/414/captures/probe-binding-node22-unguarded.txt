@@ -1,0 +1,18 @@
+node v22.23.2
+binding typeof setEngine function
+descriptor { writable: true, configurable: true, enumerable: true }
+same object twice true
+SecureContext proto shared true
+setEngine returned (no throw)
+setEngine return value false
+process.binding descriptor {"value":"binding","writable":true,"enumerable":true,"configurable":true}
+binding ok crypto
+binding ok tls_wrap
+binding ok fs
+binding ok buffer
+_linkedBinding crypto refused No such binding was linked: crypto
+(node:738493) [DEP0111] DeprecationWarning: Access to process.binding('crypto') is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:738493) [DEP0111] DeprecationWarning: Access to process.binding('crypto') is deprecated.
+(node:738493) [DEP0111] DeprecationWarning: Access to process.binding('crypto') is deprecated.
+exit=0

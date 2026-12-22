@@ -5,7 +5,7 @@ Owner position unchanged: Node 22 is the only qualified runtime. The requalifica
 
 ## 1. N-1: `process.binding('crypto').setEngine` (commit `df774186`)
 
-**Confirmed by execution** (`logs/probe-binding-node22-unguarded.txt`, Node v22.23.2, no guard): `process.binding('crypto')`
+**Confirmed by execution** (`captures/probe-binding-node22-unguarded.txt`, Node v22.23.2, no guard): `process.binding('crypto')`
 is allowed (DEP0111 warning only), returns the same object on every call, carries `setEngine` as a writable,
 configurable own property, shares the native `SecureContext` prototype the guard already locks, and
 `setEngine('/nonexistent/engine.so', 0xFFFF)` returns `false` (it reaches OpenSSL's engine loader). `process._linkedBinding('crypto')` is refused by Node.
@@ -13,8 +13,10 @@ configurable own property, shares the native `SecureContext` prototype the guard
 **Change** (`tools/v2/rehearsal-resolution-guard.mjs`, `lockNativeAndThreads`): at install the guard reads the binding
 once (with `process.noDeprecation` set for that one call, then restored, so no DEP0111 reaches a guarded process),
 locks its `setEngine` to the same non-writable, non-configurable refusal as `crypto.setEngine`, and the install-time
-self-check now also requires that lock and that `process.binding('crypto')` still returns the locked object. Where the
-binding is unavailable (a major that dropped it from the allowlist) there is nothing to lock. It is strictly additive:
+self-check now also requires that lock and that `process.binding('crypto')` still returns the locked object. After
+review RT LOW-3 the lookup fails closed: only a missing `process.binding` or the permission model's `ERR_ACCESS_DENIED`
+(no code can reach the binding then) leave nothing to lock; any other throw, a non-object, or a binding without its own
+function `setEngine` while `crypto.setEngine` exists refuses the install (pure-helper test in `db-test-rebuild`). It is strictly additive:
 no existing lock, rule or qualified major changed.
 
 **Tests** (`tests/db-test-rebuild.test.ts`, all `[requires Node 22]` off the qualified major):
@@ -24,7 +26,7 @@ no existing lock, rule or qualified major changed.
   refusal under the guard is the lock and not a probe that never got there;
 - the existing ordinary-TLS control also asserts that no `DEP0111` text reaches a guarded process.
 
-**Discrimination** (`t414.txt`, `logs/n1-test-results.txt`): with the guard of `8aaf8be0` put back in the checkout,
+**Discrimination** (`t414.txt`, `captures/n1-test-results.txt`): with the guard of `8aaf8be0` put back in the checkout,
 `db-test-rebuild` is 1,218 passed / **2 failed** / 1 skipped, the two failures being exactly the two new refusal
 tests; the control and the DEP0111 assertion pass under both guards. With the branch guard: **1,220 / 0 / 1**, exit 0.
 
@@ -35,8 +37,8 @@ tests; the control and the DEP0111 assertion pass under both guards. With the br
 | `tests/db-test-rebuild.test.ts` | 1,220 passed, 0 failed, 1 skipped (the inverse refusal test, `[requires a non-22 Node]`), exit 0 |
 | same with the `8aaf8be0` guard | 1,218 / 2 / 1, exit 1 (section 1) |
 | `tests/workflow-preflight.test.ts` | 92 / 0 / 0, exit 0 |
-| reproducer `docs/v2/evidence/issue414-candidate-b-20261222/guard-vectors.mjs` (current) | `pass=61/61 runtime-refused=0 gaps=none`, exit 0 (`logs/guard-vectors-current-node22.txt`) |
-| Windows 11, Node 26.13.1 (non-authoritative), `db-test-rebuild` | 1,160 / 0 / 61: 58 `[requires Node 22]` declared skips (was 55), 3 platform skips, inverse refusal test passed (`logs/db-test-rebuild-windows-node26.txt`) |
+| reproducer `docs/v2/evidence/issue414-candidate-b-20261222/guard-vectors.mjs` (current) | `pass=61/61 runtime-refused=0 gaps=none`, exit 0 (`captures/guard-vectors-current-node22.txt`) |
+| Windows 11, Node 26.13.1 (non-authoritative), `db-test-rebuild` | 1,160 / 0 / 61: 58 `[requires Node 22]` declared skips (was 55), 3 platform skips, inverse refusal test passed (`captures/db-test-rebuild-windows-node26.txt`) |
 
 ## 3. Documentation brought in line with the Node-22-only state (commits `df774186`, `78f6ee79`)
 

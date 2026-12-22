@@ -1,0 +1,97 @@
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=138433.24..138433.26 rows=1 width=16) (actual rows=1 loops=1)
+   Buffers: shared hit=48732
+   ->  Sort  (cost=138387.83..138390.22 rows=956 width=54) (actual rows=442 loops=1)
+         Sort Key: brownlow_season_votes.season
+         Sort Method: quicksort  Memory: 49kB
+         Buffers: shared hit=48732
+         ->  Hash Left Join  (cost=95.03..138340.50 rows=956 width=54) (actual rows=442 loops=1)
+               Hash Cond: (brownlow_season_votes.season = s.year)
+               Buffers: shared hit=48729
+               ->  Hash Left Join  (cost=8.24..138240.57 rows=956 width=22) (actual rows=442 loops=1)
+                     Hash Cond: (COALESCE(brownlow_season_votes.club_id, CASE WHEN (pss.club_count = 1) THEN pss.primary_club_id ELSE NULL::integer END) = c.id)
+                     Filter: ((c.organization_id = 1) OR (po.organization_id = 1))
+                     Rows Removed by Filter: 15678
+                     Buffers: shared hit=48698
+                     ->  Nested Loop Left Join  (cost=5.70..138204.78 rows=11718 width=18) (actual rows=16120 loops=1)
+                           Buffers: shared hit=48696
+                           ->  Nested Loop Left Join  (cost=5.56..137914.71 rows=11718 width=14) (actual rows=16120 loops=1)
+                                 Buffers: shared hit=48648
+                                 ->  Nested Loop Anti Join  (cost=5.26..135030.12 rows=11718 width=12) (actual rows=16120 loops=1)
+                                       Join Filter: (av.season = brownlow_season_votes.season)
+                                       Rows Removed by Join Filter: 499720
+                                       Buffers: shared hit=288
+                                       ->  Seq Scan on brownlow_season_votes  (cost=0.00..134277.50 rows=12090 width=12) (actual rows=16120 loops=1)
+                                             Filter: ((hashed SubPlan 2) OR (SubPlan 3))
+                                             Buffers: shared hit=284
+                                             SubPlan 2
+                                               ->  Bitmap Heap Scan on stat_availability av_1  (cost=5.27..27.22 rows=47 width=2) (actual rows=98 loops=1)
+                                                     Recheck Cond: (stat_key = 'brownlow_season_total'::text)
+                                                     Filter: (coverage = 'complete'::coverage_status)
+                                                     Rows Removed by Filter: 32
+                                                     Heap Blocks: exact=2
+                                                     Buffers: shared hit=4
+                                                     ->  Bitmap Index Scan on stat_availability_pkey  (cost=0.00..5.25 rows=130 width=0) (actual rows=130 loops=1)
+                                                           Index Cond: (stat_key = 'brownlow_season_total'::text)
+                                                           Buffers: shared hit=2
+                                             SubPlan 3
+                                               ->  Seq Scan on brownlow_season_authority ba  (cost=0.00..0.00 rows=1 width=0) (never executed)
+                                                     Filter: ((published_revision IS NOT NULL) AND (season = brownlow_season_votes.season))
+                                       ->  Materialize  (cost=5.26..27.23 rows=4 width=2) (actual rows=31 loops=16120)
+                                             Buffers: shared hit=4
+                                             ->  Bitmap Heap Scan on stat_availability av  (cost=5.26..27.21 rows=4 width=2) (actual rows=31 loops=1)
+                                                   Recheck Cond: (stat_key = 'brownlow_season_total'::text)
+                                                   Filter: (coverage = 'not_applicable'::coverage_status)
+                                                   Rows Removed by Filter: 99
+                                                   Heap Blocks: exact=2
+                                                   Buffers: shared hit=4
+                                                   ->  Bitmap Index Scan on stat_availability_pkey  (cost=0.00..5.25 rows=130 width=0) (actual rows=130 loops=1)
+                                                         Index Cond: (stat_key = 'brownlow_season_total'::text)
+                                                         Buffers: shared hit=2
+                                 ->  Memoize  (cost=0.30..0.62 rows=1 width=12) (actual rows=1 loops=16120)
+                                       Cache Key: brownlow_season_votes.player_id, brownlow_season_votes.season
+                                       Cache Mode: logical
+                                       Hits: 0  Misses: 16120  Evictions: 0  Overflows: 0  Memory Usage: 1827kB
+                                       Buffers: shared hit=48360
+                                       ->  Index Scan using ix_pss_player on player_season_stats pss  (cost=0.29..0.61 rows=1 width=12) (actual rows=1 loops=16120)
+                                             Index Cond: ((player_id = brownlow_season_votes.player_id) AND (season = brownlow_season_votes.season))
+                                             Buffers: shared hit=48360
+                           ->  Memoize  (cost=0.15..0.17 rows=1 width=8) (actual rows=1 loops=16120)
+                                 Cache Key: pss.primary_club_id
+                                 Cache Mode: logical
+                                 Hits: 16097  Misses: 23  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+                                 Buffers: shared hit=48
+                                 ->  Index Scan using clubs_pkey on clubs po  (cost=0.14..0.16 rows=1 width=8) (actual rows=1 loops=23)
+                                       Index Cond: (id = pss.primary_club_id)
+                                       Buffers: shared hit=47
+                     ->  Hash  (cost=2.24..2.24 rows=24 width=8) (actual rows=24 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=2
+                           ->  Seq Scan on clubs c  (cost=0.00..2.24 rows=24 width=8) (actual rows=24 loops=1)
+                                 Buffers: shared hit=2
+               ->  Hash  (cost=85.15..85.15 rows=131 width=34) (actual rows=131 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                     Buffers: shared hit=31
+                     ->  Hash Right Join  (cost=8.60..85.15 rows=131 width=34) (actual rows=131 loops=1)
+                           Hash Cond: ((sa.stat_key = k.stat_key) AND (sa.season = s.year))
+                           Buffers: shared hit=31
+                           ->  Seq Scan on stat_availability sa  (cost=0.00..51.20 rows=3120 width=17) (actual rows=3120 loops=1)
+                                 Buffers: shared hit=20
+                           ->  Hash  (cost=6.63..6.63 rows=131 width=34) (actual rows=131 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 16kB
+                                 Buffers: shared hit=4
+                                 ->  Nested Loop  (cost=0.00..6.63 rows=131 width=34) (actual rows=131 loops=1)
+                                       Buffers: shared hit=4
+                                       ->  Function Scan on unnest k  (cost=0.00..0.01 rows=1 width=32) (actual rows=1 loops=1)
+                                       ->  Seq Scan on seasons s  (cost=0.00..5.31 rows=131 width=2) (actual rows=131 loops=1)
+                                             Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=783
+ Planning Time: 5.721 ms
+ JIT:
+   Functions: 91
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+ Execution Time: 240.132 ms
+(93 rows)
+

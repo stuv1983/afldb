@@ -1,0 +1,20 @@
+dtr-current passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through crypto.setEngine through require
+dtr-current passed AFLDB-ISSUE-414: refuses an OpenSSL engine (mjs entry) through crypto.setEngine through a named ESM import
+dtr-current passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through crypto.setEngine through process.getBuiltinModule
+dtr-current passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through tls.createSecureContext privateKeyEngine
+dtr-current passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through tls.connect clientCertEngine
+dtr-current passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through https.request clientCertEngine
+dtr-current passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through process.binding('crypto').setEngine, and the lock cannot be replaced
+dtr-current passed AFLDB-ISSUE-414: refuses an OpenSSL engine (mjs entry) through process.binding('crypto').setEngine, and the lock cannot be replaced
+dtr-current passed AFLDB-ISSUE-414: without the guard the same process.binding('crypto').setEngine probe reaches the engine loader
+dtr-current passed AFLDB-ISSUE-414: ordinary TLS contexts and crypto still work under the engine locks
+dtr-oldguard passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through crypto.setEngine through require
+dtr-oldguard passed AFLDB-ISSUE-414: refuses an OpenSSL engine (mjs entry) through crypto.setEngine through a named ESM import
+dtr-oldguard passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through crypto.setEngine through process.getBuiltinModule
+dtr-oldguard passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through tls.createSecureContext privateKeyEngine
+dtr-oldguard passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through tls.connect clientCertEngine
+dtr-oldguard passed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through https.request clientCertEngine
+dtr-oldguard failed AFLDB-ISSUE-414: refuses an OpenSSL engine (cjs entry) through process.binding('crypto').setEngine, and the lock cannot be replaced
+dtr-oldguard failed AFLDB-ISSUE-414: refuses an OpenSSL engine (mjs entry) through process.binding('crypto').setEngine, and the lock cannot be replaced
+dtr-oldguard passed AFLDB-ISSUE-414: without the guard the same process.binding('crypto').setEngine probe reaches the engine loader
+dtr-oldguard passed AFLDB-ISSUE-414: ordinary TLS contexts and crypto still work under the engine locks
