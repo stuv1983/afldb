@@ -16,10 +16,22 @@ silently to the modern identity with no error at all. The existing repair for th
 is scoped `dataset: "results"`, so it does not fire for a ladder lookup.
 
 These checks run the REAL ClubResolver against the REAL contract and the REAL
-clubs.json, over every one of the 1,622 (label, season) pairs the source emits — not
-the four boundary examples. Test 6 is the regression proof: it rebuilds a resolver with
-the ladder rule removed and asserts the wrong answer comes back, so a future edit that
-drops or re-scopes the rule cannot pass quietly.
+clubs.json, over every one of the 1,622 (label, season) pairs the source emitted for
+1897-2025 when it was measured (2026-08-28) — not the four boundary examples. Test 6 is
+the regression proof: it rebuilds a resolver with the ladder rule removed and asserts the
+wrong answer comes back, so a future edit that drops or re-scopes the rule cannot pass
+quietly.
+
+AFLDB-ISSUE-418: the label contract (`ladder-source-labels.json`) is a MEASUREMENT of a
+fixed span, 1897-2025. The accepted witness grows by one season with every completed
+season (c2-2026-final-ladder-v1 added 2026). So the contract is compared EXACTLY only over
+its own declared span, and every season — the measured ones and every later one — is also
+checked against a universe DERIVED from tracked inputs alone (section 5b): the accepted
+season range (fitzroy-contract.json, seasons.json) x the club lineage (clubs.json) minus
+the reviewed absences the label contract records. Nothing is pinned to the witness's
+current size: a later season must hold exactly the clubs the lineage says traded then, each
+under a label the contract already reviewed, with no silent rename, gap, duplicate or new
+club. A new club or label is a reviewed change to the contract, never a pass.
 
 No database, no network, no importer execution.
 """
@@ -91,15 +103,27 @@ check("'ladder' provenance is recorded as locally computed",
 # ---------------------------------------------------------------------------
 # 2. The tracked label universe is the measured one
 # ---------------------------------------------------------------------------
-print("\n2. source label universe")
+print("\n2. source label universe (the measured span, 1897-2025)")
 all_pairs = pairs()
+LABEL_FIRST, LABEL_LAST = labels_doc["first_season"], labels_doc["last_season"]
+# The measured contract is a fixed historical record: its span and size are pinned, and a
+# later witness season never changes them (AFLDB-ISSUE-418; later seasons are section 5b/8).
+check("the label contract declares the measured span 1897-2025",
+      (LABEL_FIRST, LABEL_LAST) == (1897, 2025) and labels_doc["seasons_returned"] == 129,
+      f"got {LABEL_FIRST}-{LABEL_LAST}, {labels_doc['seasons_returned']} seasons")
 check("regenerates exactly 1,622 (label, season) pairs",
       len(all_pairs) == labels_doc["club_season_pairs"] == 1622,
       f"got {len(all_pairs)}")
+check("no (label, season) pair is declared twice",
+      len(set(all_pairs)) == len(all_pairs))
 check("covers exactly 20 distinct labels",
       len({label for label, _ in all_pairs}) == 20)
-check("no pair falls outside 1897-2025",
-      all(1897 <= s <= 2025 for _, s in all_pairs))
+check("no pair falls outside the declared span",
+      all(LABEL_FIRST <= s <= LABEL_LAST for _, s in all_pairs))
+check("every declared season has at least one pair (no unexplained season gap)",
+      {s for _, s in all_pairs} == set(range(LABEL_FIRST, LABEL_LAST + 1)))
+check("every reviewed absence lies inside its label's span",
+      all(row["first"] <= s <= row["last"] for row in labels_doc["labels"] for s in row["missing"]))
 check("'Kangaroos' is never emitted by the source",
       not any(label == "Kangaroos" for label, _ in all_pairs))
 
@@ -193,6 +217,125 @@ for org, members, total in [
     seasons = [s for (_, s), h in resolved.items() if h in members]
     check(f"{org} partitions into {total} seasons with no overlap",
           len(seasons) == len(set(seasons)) == total, f"got {len(seasons)}")
+
+# ---------------------------------------------------------------------------
+# 5b. The witness universe, DERIVED from tracked inputs (AFLDB-ISSUE-418)
+# ---------------------------------------------------------------------------
+# Nothing here reads acquired bytes or pins the witness's size. The expected set of club
+# identities for a season is the club lineage (clubs.json spans; a nested era such as
+# Kangaroos 1999-2007 inside North Melbourne 1925- displaces its container) minus the
+# reviewed absences the label contract records (the wartime withdrawals). The season range
+# is the accepted witness coverage, which must be the completed-season boundary. Over the
+# measured span this must reproduce the label contract exactly (an independent cross-check
+# of both documents); over the whole range it must reproduce the accepted witness's own
+# per-season row counts in its tracked, hash-bound manifest.
+print("\n5b. the witness universe derived from season range x club lineage")
+import hashlib  # noqa: E402
+
+seasons_doc = json.loads((ROOT / "data" / "reference" / "seasons.json").read_text(encoding="utf-8"))
+ladder_ds = contract["datasets"][DATASET]
+coverage = ladder_ds["coverage"]
+accepted_witness = ladder_ds.get("accepted_witness") or {}
+COV_FIRST, COV_LAST = coverage["first_season"], coverage["last_season"]
+completed_last = seasons_doc["last_season"]
+while completed_last in seasons_doc["in_progress_seasons"]:
+    completed_last -= 1
+check("the witness coverage starts where the label contract starts", COV_FIRST == LABEL_FIRST,
+      f"coverage {COV_FIRST}, labels {LABEL_FIRST}")
+check("the witness coverage ends at the completed-season boundary "
+      "(seasons.json last_season minus in-progress, = full_history last_season)",
+      COV_LAST == completed_last == contract["full_history"]["season_range"]["last_season"],
+      f"coverage {COV_LAST}, seasons.json {completed_last}, "
+      f"full_history {contract['full_history']['season_range']['last_season']}")
+check("the label contract claims no season the witness does not cover", LABEL_LAST <= COV_LAST,
+      f"labels end {LABEL_LAST}, coverage ends {COV_LAST}")
+
+IDENTITIES = {c["hist"]: c for c in clubs["identities"]}
+UNBOUNDED = 10 ** 6
+
+
+def span_of(hist: str) -> tuple[int, int]:
+    c = IDENTITIES[hist]
+    return c["first_season"], c["last_season"] if c["last_season"] is not None else UNBOUNDED
+
+
+def lineage_active(season: int) -> set[str]:
+    """The identities clubs.json says traded in `season`, nested eras displacing their container."""
+    active = {hist for hist in IDENTITIES if span_of(hist)[0] <= season <= span_of(hist)[1]}
+    for hist, c in IDENTITIES.items():
+        container = c["successor_hist"]
+        if hist in active and container in IDENTITIES:
+            (inner_first, inner_last), (outer_first, outer_last) = span_of(hist), span_of(container)
+            if outer_first <= inner_first and inner_last <= outer_last:
+                active.discard(container)
+    return active
+
+
+reviewed_absent: dict[int, set[str]] = {}
+for row in labels_doc["labels"]:
+    for s in row["missing"]:
+        reviewed_absent.setdefault(s, set()).add(r.resolve(row["label"], s, DATASET))
+
+
+def derived_identities(season: int) -> set[str]:
+    return lineage_active(season) - reviewed_absent.get(season, set())
+
+
+tracked_by_season: dict[int, set[str]] = {}
+for (label, s), hist in resolved.items():
+    tracked_by_season.setdefault(s, set()).add(hist)
+lineage_mismatch = [
+    f"{s}: lineage-only {sorted(derived_identities(s) - tracked_by_season.get(s, set()))}, "
+    f"contract-only {sorted(tracked_by_season.get(s, set()) - derived_identities(s))}"
+    for s in range(LABEL_FIRST, LABEL_LAST + 1)
+    if derived_identities(s) != tracked_by_season.get(s, set())
+]
+check("over the measured span, lineage minus reviewed absences reproduces the label contract exactly",
+      not lineage_mismatch, f"{len(lineage_mismatch)} seasons, first: "
+      f"{lineage_mismatch[0] if lineage_mismatch else ''}")
+
+derived_counts = {s: len(derived_identities(s)) for s in range(COV_FIRST, COV_LAST + 1)}
+derived_total = sum(derived_counts.values())
+check("the derived universe totals the accepted witness's declared rows "
+      "(coverage club_season_rows = accepted_witness rows)",
+      derived_total == coverage["club_season_rows"] == accepted_witness.get("rows"),
+      f"derived {derived_total}, coverage {coverage['club_season_rows']}, "
+      f"accepted {accepted_witness.get('rows')}")
+check("the derived universe has the witness's declared season count",
+      len(derived_counts) == coverage["seasons_returned"],
+      f"derived {len(derived_counts)}, declared {coverage['seasons_returned']}")
+
+later_seasons = range(LABEL_LAST + 1, COV_LAST + 1)
+# A season after the measured span may only carry labels the contract already reviewed:
+# exactly one per derived identity, the label the same identity carried in the last
+# measured season (fitzRoy emits one modernised label per organization).
+label_at_boundary = {hist: label for (label, s), hist in resolved.items() if s == LABEL_LAST}
+unlabelled = sorted({h for s in later_seasons for h in derived_identities(s)} - set(label_at_boundary))
+check("every identity the lineage expects after the measured span has a reviewed label",
+      not unlabelled, f"no reviewed label for {unlabelled} (a new club needs a reviewed contract change)")
+
+manifest_path = ROOT / str(accepted_witness.get("manifest", ""))
+manifest_ok = manifest_path.is_file() and (
+    hashlib.sha256(manifest_path.read_bytes()).hexdigest() == accepted_witness.get("manifest_sha256"))
+check("the accepted witness manifest is tracked and matches its bound sha256", manifest_ok,
+      str(manifest_path))
+manifest_counts: dict[int, int] = {}
+manifest_dupes: list[str] = []
+if manifest_ok:
+    for entry in json.loads(manifest_path.read_text(encoding="utf-8"))["files"]:
+        season = int(entry["filename"].removeprefix("ladder_").removesuffix(".csv"))
+        if season in manifest_counts:
+            manifest_dupes.append(entry["filename"])
+        manifest_counts[season] = int(entry["row_count"])
+count_mismatch = [
+    f"{s}: manifest {manifest_counts.get(s)}, derived {derived_counts.get(s)}"
+    for s in sorted(set(manifest_counts) | set(derived_counts))
+    if manifest_counts.get(s) != derived_counts.get(s)
+]
+check("the manifest lists each season once", manifest_ok and not manifest_dupes, str(manifest_dupes))
+check("the manifest's per-season row counts equal the derived universe in every season",
+      manifest_ok and not count_mismatch,
+      f"{len(count_mismatch)} seasons, first: {count_mismatch[0] if count_mismatch else ''}")
 
 # ---------------------------------------------------------------------------
 # 6. REGRESSION — without the ladder rule the Kangaroos era fails OPEN
@@ -481,19 +624,67 @@ else:
     check("validate_ladder_witness.py passes offline", proc.returncode == 0,
           (proc.stdout or "").strip().splitlines()[-1] if proc.stdout else proc.stderr)
 
-    # The tracked universe must equal the acquired one, exactly.
-    emitted: set[tuple[str, int]] = set()
+    # Read every acquired row's (label, season). A list, not a set, so a duplicated row is seen.
+    import csv as _csv
+    emitted_rows: list[tuple[str, int]] = []
     for path in sorted(snapshot.glob("ladder_*.csv")):
         season = int(path.stem.removeprefix("ladder_"))
-        import csv as _csv
         with path.open(newline="", encoding="utf-8") as fh:
             for row in _csv.DictReader(fh):
-                emitted.add((row["Team"].strip(), season))
+                emitted_rows.append(((row["Team"] or "").strip(), season))
+    emitted = set(emitted_rows)
+    emitted_seasons = {s for _, s in emitted_rows}
+    duplicated = sorted({pair for pair in emitted_rows if emitted_rows.count(pair) > 1})
+    check("no (label, season) pair is acquired twice", not duplicated, str(duplicated[:3]))
+    check("the acquired seasons are exactly the accepted coverage, with no gap and nothing later",
+          emitted_seasons == set(range(COV_FIRST, COV_LAST + 1)),
+          f"missing {sorted(set(range(COV_FIRST, COV_LAST + 1)) - emitted_seasons)[:5]}, "
+          f"outside {sorted(emitted_seasons - set(range(COV_FIRST, COV_LAST + 1)))[:5]}")
+
+    # (a) Over the label contract's own span the comparison stays EXACT, both directions.
     tracked = set(all_pairs)
-    check("the tracked label contract matches the acquired witness exactly",
-          emitted == tracked,
-          f"only-acquired={sorted(emitted - tracked)[:3]} "
-          f"only-tracked={sorted(tracked - emitted)[:3]}")
+    in_span = {pair for pair in emitted if LABEL_FIRST <= pair[1] <= LABEL_LAST}
+    check(f"the tracked label contract matches the acquired witness exactly over "
+          f"{LABEL_FIRST}-{LABEL_LAST}",
+          in_span == tracked,
+          f"only-acquired={sorted(in_span - tracked)[:3]} "
+          f"only-tracked={sorted(tracked - in_span)[:3]}")
+
+    # (b) Every later season against the derived universe: the same reviewed label for the
+    # same identity as in the last measured season, exactly the identities the lineage
+    # expects, each resolving through the REAL resolver inside its own era.
+    later_problems: list[str] = []
+    for s in later_seasons:
+        labels_s = sorted(label for label, season in emitted if season == s)
+        expected = derived_identities(s)
+        expected_labels = sorted(label_at_boundary[h] for h in expected if h in label_at_boundary)
+        if labels_s != expected_labels:
+            later_problems.append(f"{s}: labels extra {sorted(set(labels_s) - set(expected_labels))}, "
+                                  f"missing {sorted(set(expected_labels) - set(labels_s))}")
+            continue
+        got: dict[str, str] = {}
+        for label in labels_s:
+            try:
+                hist = r.resolve(label, s, DATASET)
+            except Exception as exc:                                  # noqa: BLE001
+                later_problems.append(f"{label} {s}: {type(exc).__name__}: {exc}")
+                continue
+            if not r._era_contains(hist, s):                          # noqa: SLF001
+                later_problems.append(f"{label} {s} -> {hist} outside its era")
+            if label_at_boundary.get(hist) != label:
+                later_problems.append(f"{label} {s} -> {hist}, which carried "
+                                      f"{label_at_boundary.get(hist)!r} in {LABEL_LAST}")
+            if hist in got:
+                later_problems.append(f"{s}: {got[hist]!r} and {label!r} both -> {hist}")
+            got[hist] = label
+        if set(got) != expected:
+            later_problems.append(f"{s}: resolved {sorted(set(got) ^ expected)} differ from the lineage")
+    check(f"every season after {LABEL_LAST} holds exactly the lineage's clubs under their reviewed labels",
+          not later_problems,
+          f"{len(later_problems)} problems, first: {later_problems[0] if later_problems else ''}")
+    check("the acquired rows total the derived universe",
+          len(emitted_rows) == derived_total == len(tracked) + sum(derived_counts[s] for s in later_seasons),
+          f"acquired {len(emitted_rows)}, derived {derived_total}")
 
 print(f"\n{'FAILED: ' + ', '.join(failures) if failures else 'All checks passed.'}")
 sys.exit(1 if failures else 0)

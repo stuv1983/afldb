@@ -1,5 +1,6 @@
 {
   "$comment": "AFLDB-ISSUE-095 D5 — the club labels the fitzRoy ladder witness emits, and when. MEASURED by the exhaustive read-only probe of fetch_ladder_afltables across every completed season 1897-2025 (run 2026-08-28): 129/129 seasons, 1,622 club-season rows, 20 distinct labels. Stored compactly as span plus explicit gaps so the exact 1,622 (label, season) pairs regenerate deterministically and every gap is a reviewed statement rather than an accident. This is a SOURCE contract, not club identity: the labels are modernised, one per organization, and only ClubResolver plus source_club_normalisation turn them into AFLDB's time-bounded identities.",
+  "$scope": "AFLDB-ISSUE-418: this is a fixed MEASUREMENT of 1897-2025 and is never extended by hand. The accepted witness grows with each completed season (c2-2026-final-ladder-v1 adds 2026); tests/python/ladder_identity_contract.py compares this file exactly only over its own span, and checks every later season against the universe it derives from fitzroy-contract.json, seasons.json and clubs.json (one label per lineage identity, the label that identity carried in last_season). A new club or label after 2025 fails there and needs a reviewed change here.",
   "source": "AFL Tables via fitzRoy 1.8.0 fetch_ladder_afltables",
   "measured_on": "2026-08-28",
   "first_season": 1897,
