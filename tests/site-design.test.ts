@@ -4390,7 +4390,7 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     const inBottom: Node = { parentElement: bottomBar };
     const inTop: Node = { parentElement: topBar };
     let bars: Node[] = [bottomBar];
-    let page: Node = { parentElement: null };
+    const page: Node = { parentElement: null };
     g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => scrolls.push(y) };
     g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : 'static' })) as never;
     const contains = (n: Node) => (other: Node) => other === n || (n.inside ?? []).includes(other);
