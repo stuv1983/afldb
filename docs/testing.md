@@ -370,8 +370,8 @@ this run in `issues/closed/AFLDB-ISSUE-412-evidence/followup-20261222/`).
 | ISSUE-265 Phase B runner | 11/11 |
 
 `release-gates` alone, shared mode on a fresh copy of the seeded base (22 Dec 2026, the successor of the ISSUE-108 skips):
-77 passed, **0 failed**, 4 skipped (section 9). The restoration turns 5 skips into passes and adds 4 tests and 2
-declared-gap skips, so the two integration rows above become 3,816 / 3 / 88 (seeded) and 3,825 / 0 / 88 (tier P); those
+79 passed, **0 failed**, 3 skipped (section 9). The restoration turns 6 skips into passes and adds 5 tests and 2
+declared-gap skips, so the two integration rows above become 3,818 / 3 / 87 (seeded) and 3,827 / 0 / 87 (tier P); those
 two rows are not re-measured here.
 
 `gridley-corpus` and the two Gridley oracles import `tests/gridley-compat.test.ts`, so its 10 pure N7-equality tests run
@@ -441,7 +441,7 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 1 | `settle-afl-api` OD-5 | needs an `afldb_v2_rb_*_test` name (allowlist) | yes: dedicated OD-5 step, 74/74 |
 | 11 | `settle-promotion-deadlock` Phase B | needs a private cluster named `afldb_test` | yes: `run-issue265-phase-b.sh`, 11/11 |
 | 8 + 3 | the two Brownlow suites | dedicated clone names only | yes: Brownlow profiles, 8/8 and 3/3 with the re-pinned source root (AFLDB-ISSUE-413) |
-| 4 | `release-gates` | 2 title-tagged `[tracked gap: …]` skips that keep an unmet requirement whole, and the 2 snapshot-pinned 2026 season pins (ISSUE-108); see below | no; each is a declared gap, reported by title in every run |
+| 3 | `release-gates` | 2 title-tagged `[tracked gap: …]` skips that keep an unmet requirement whole, and the `[declared gap: …]` staging-ladder pin awaiting an owner decision; see below | no; each is a declared gap, reported by title in every run |
 | 1 + 1 | `gridley-aa-oracle`, `gridley-height-oracle` | opt-in coverage reports, no assertions on the corpus | on demand |
 | 1 | `special-records-lifecycle` | the complement case, valid only without the restricted importer | no; legitimate by construction |
 | 1 | `data-editor` (5) D-257-9 | runtime skip with a logged reason: no collision-free continuity rule in the seeded base | no; needs such a fixture (LOW) |
@@ -460,10 +460,11 @@ proving it can pass:
 | 100 open `unlinked_player_with_games` | armed as a count equality with the backlog (red at the first backlog person), plus a `[tracked gap: …]` skip keeping the original requirement: no canonical writer exists (ISSUE-090 §27.5) |
 | 2 disputed, existing date retained | armed: wherever evidence disagrees with the stored date, the stored date is the earliest-observed one and its own evidence records it; every open `dob_conflict` names an assertion, the stored date is none of them and is still `existing_at_detection`. Non-vacuous on the seeded base (2 players) |
 | 2 open `dob_conflict` | armed both ways: `dob_disputed` ⇒ an open birth-date issue; an open issue ⇒ `dob_disputed` (BASELINE-PINNED: the D5 recompute is scoped). The original requirement, an issue for every disagreement, is a `[tracked gap: …]` skip: `enrich_birth_dates_afltables.py` reports a disagreement but files no issue, and the seeded base has two (`players/J/Jack_Hayes1.html`, `players/R/Roan_Steele.html`) |
-| 2026 in progress / spoon in staging | unchanged `it.skip` (snapshot pins); see the owner decision in `docs/v2/evidence/release-gates-runtime-20261222/` |
+| 2026 in progress through 2026-08-09 | armed for every season with matches: `data_through_date` = its latest match, `last_loaded_round` set, `completed_at` = the as-at date when complete and NULL in progress (130 seasons on the seeded base); the provisional half stays on the 2065 fixture. Owner ratification requested |
+| one 2026 spoon in `staging.team_seasons` | a `[declared gap: …]` skip: the table has no writer since the legacy importer retired and the ladder is derived from canonical matches (ISSUE-095); the raw ladder source is the hash-pinned witness that `db-test-rebuild` "ladder witness cross-check (AFLDB-ISSUE-095 D7)" checks. Owner decision: retire or relocate (`docs/v2/evidence/release-gates-runtime-20261222/OWNER-DECISIONS.md`) |
 
 A `[tracked gap: …]` skip is never silent: its title names the missing writer and this section, so every run lists it.
 
-So with every dedicated step run and the re-pinned source root set, the only tests that never execute on Linux are the 4
+So with every dedicated step run and the re-pinned source root set, the only tests that never execute on Linux are the 3
 `release-gates` declared gaps (above), the complement case, the D-257-9 runtime skip, the two opt-in oracles and the
 real-archive variant. On Windows, more are declared (section 7).

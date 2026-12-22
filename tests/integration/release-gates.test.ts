@@ -1683,26 +1683,54 @@ describe('gate: Match Search', () => {
 // computed by the code under test. The completed-season "no medal published yet" case is
 // not here: it belongs to the D-365-1 regression (ISSUE-365).
 //
-// The two skipped tests keep their original text: they assert current-season PIPELINE state
-// (seasons.data_through_date as loaded by the ISSUE-099 import, staging.team_seasons) that
-// no historical rebuild produces.
-describe('gate: 2026 is provisional (snapshot-pinned)', () => {
-  it.skip('marks the season in progress with an explicit as-at date', async () => {
-    const [row] = await sql<{
-      status: string; through: Date | null; round: string | null; completed: Date | null;
-    }[]>`
-      SELECT status, data_through_date AS through,
-             last_loaded_round AS round, completed_at AS completed
-        FROM seasons WHERE year = 2026
-    `;
-    expect(row.status).toBe('in_progress');
-    expect(row.completed).toBeNull();
-    // Re-pin this date when a newer snapshot is imported.
-    expect(row.through?.toISOString().slice(0, 10)).toBe('2026-08-09');
-    expect(row.round).not.toBeNull();
+// The two former skips of "2026 is provisional (snapshot-pinned)" (restored 22 Dec 2026, successor of the AFLDB-ISSUE-108
+// skips) asserted current-season PIPELINE state that no historical rebuild produces: the 2026 row of the ISSUE-099 import
+// in progress through 2026-08-09, and one wooden spoon in staging.team_seasons. The first one's requirement, "a season
+// states the date its data runs to, and claims completion only when complete", is restored below over the real table for
+// every season with matches (the provisional half is the 2065 fixture's, above); the second stays a declared gap.
+describe('gate: every loaded season states its as-at date', () => {
+  it('records the as-at date, the latest round and completion consistently for every season with matches', async () => {
+    const found = await seasonAsAtViolations(sql);
+    expect(found.join(' | ')).toBe('');
+    // Not vacuous: the seeded base holds 130 seasons with matches (1897-2026).
+    const [{ n }] = await sql<{ n: number }[]>`SELECT count(DISTINCT season)::int AS n FROM matches`;
+    expect(n).toBeGreaterThan(0);
   });
 
-  it.skip('preserves the raw ladder untouched in staging', async () => {
+  it('detects a stale as-at date, a missing round, an unstated completion and an open season claiming completion', async () => {
+    const [s] = await sql<{ year: number }[]>`
+      SELECT year::int AS year FROM seasons WHERE status = 'complete' AND year IN (SELECT season FROM matches)
+       ORDER BY year DESC LIMIT 1
+    `;
+    const corrupt = (work: (q: Q) => Promise<unknown>) => inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      await work(q);
+      return seasonAsAtViolations(q, s.year);
+    });
+    // A stale as-at date: its completion date then no longer matches either, and both are named.
+    expect(await corrupt((q) => q`UPDATE seasons SET data_through_date = data_through_date - 7 WHERE year = ${s.year}`))
+      .toEqual([expect.stringContaining(`season ${s.year}: data_through_date`),
+        expect.stringContaining(`season ${s.year} is complete but completed_at`)]);
+    expect(await corrupt((q) => q`UPDATE seasons SET last_loaded_round = NULL WHERE year = ${s.year}`))
+      .toEqual([`season ${s.year}: last_loaded_round is NULL`]);
+    expect(await corrupt((q) => q`UPDATE seasons SET completed_at = NULL WHERE year = ${s.year}`))
+      .toEqual([expect.stringContaining(`season ${s.year} is complete but completed_at is none`)]);
+    expect(await corrupt(async (q) => {
+      await q`UPDATE seasons SET status = 'complete' WHERE status = 'in_progress'`;
+      await q`UPDATE seasons SET status = 'in_progress' WHERE year = ${s.year}`;
+    })).toEqual([expect.stringContaining(`season ${s.year} is in progress but claims completion on`)]);
+    // Positive control on the provisional shape: the 2065 fixture, built by the production recompute, passes.
+    const provisional = await inRolledBackTransaction(async (tx) => {
+      await establishProvisionalSeason(tx, PROVISIONAL_SEASON);
+      return seasonAsAtViolations(tx as unknown as Q, PROVISIONAL_SEASON);
+    });
+    expect(provisional.join(' | ')).toBe('');
+  });
+
+  it.skip('[declared gap: no writer of staging.team_seasons since the legacy importer retired (the ladder is derived from '
+    + 'canonical matches, AFLDB-ISSUE-095); the raw ladder source is the hash-pinned witness checked by db-test-rebuild '
+    + '"ladder witness cross-check (AFLDB-ISSUE-095 D7)"; owner decision: retire or relocate; docs/testing.md section 9] '
+    + 'preserves the raw ladder untouched in staging', async () => {
     const [row] = await sql<{ n: number }[]>`
       SELECT count(*)::int AS n FROM staging.team_seasons
        WHERE season = 2026 AND wooden_spoon
@@ -1712,6 +1740,33 @@ describe('gate: 2026 is provisional (snapshot-pinned)', () => {
     expect(row.n).toBe(1);
   });
 });
+
+/**
+ * Every season with matches states its as-at date (data_through_date = its latest match date), its latest loaded round,
+ * and completion consistently (completed_at = the as-at date when complete, NULL while in progress). `only` scopes it to
+ * one season. Expectations come from the matches table, not from the derived columns under test. Empty means it holds.
+ */
+async function seasonAsAtViolations(q: Q, only: number | null = null): Promise<string[]> {
+  const rows = await q<{ year: number; status: string; through: string | null; round: string | null;
+    completed: string | null; last: string }[]>`
+    SELECT s.year::int AS year, s.status::text AS status, s.data_through_date::text AS through,
+           s.last_loaded_round AS round, s.completed_at::text AS completed, l.last::text AS last
+      FROM seasons s
+      JOIN (SELECT season, max(match_date) AS last FROM matches GROUP BY season) l ON l.season = s.year
+     WHERE ${only}::int IS NULL OR s.year = ${only}::int
+     ORDER BY s.year
+  `;
+  const out: string[] = [];
+  for (const r of rows) {
+    if (r.through !== r.last) out.push(`season ${r.year}: data_through_date ${r.through ?? 'none'}, but its latest match is ${r.last}`);
+    if (r.round === null) out.push(`season ${r.year}: last_loaded_round is NULL`);
+    if (r.status === 'complete' && r.completed !== r.through) {
+      out.push(`season ${r.year} is complete but completed_at is ${r.completed ?? 'none'}, not its as-at date ${r.through ?? 'none'}`);
+    }
+    if (r.status === 'in_progress' && r.completed !== null) out.push(`season ${r.year} is in progress but claims completion on ${r.completed}`);
+  }
+  return out;
+}
 
 /** Seasons allocated to this file (run 4 brief 3a): rolled back only. */
 const PROVISIONAL_SEASON = 2065;
