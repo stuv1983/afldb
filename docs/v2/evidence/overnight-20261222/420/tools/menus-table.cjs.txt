@@ -1,0 +1,15 @@
+// Stream F ISSUE-420 B3-002: one line per run/width/route for the design menus.
+const path = require('path');
+const st = (p) => (p ? (p.expanded === 'true' || p.panelVisible ? 'OPEN' : 'closed') : '-');
+const fc = (x) => (x && x.focus ? (x.focus.none ? 'focus left the document' : `focus "${String(x.focus.text).slice(0, 22)}" centre ${x.focus.centre}`) : '');
+console.log('| run | width | route | menu | Tab past last link | Shift+Tab out past toggle | outside press | Escape (focus to toggle) |');
+console.log('|---|---|---|---|---|---|---|---|');
+for (const f of process.argv.slice(2)) {
+  const o = require(path.resolve(f));
+  for (const r of o.rows) {
+    if (!r.toggle) { console.log(`| ${path.basename(f, '.json')} | ${r.w} | ${r.route} | none at this width | | | | |`); continue; }
+    const tab = r.tabOut ? `${st(r.tabOut)}; ${fc(r.tabOut)}` : 'focus stayed in the panel (12 Tabs)';
+    const rev = r.revOut ? `${st(r.revOut)}; ${fc(r.revOut)}` : '-';
+    console.log(`| ${path.basename(f, '.json')} | ${r.w} | ${r.route} | ${r.toggle} | ${tab} | ${rev} | ${(r.outsidePress === "no-point" ? "no free point" : st(r.outsidePress))} | ${st(r.escape)} (${r.escape && r.escape.activeIsToggle ? 'yes' : 'no'}) |`);
+  }
+}
