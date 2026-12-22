@@ -1,0 +1,538 @@
+v22.23.2
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-overnight-20261222/F/w406/src[39m
+
+ [31m❯[39m tests/site-design.test.ts [2m([22m[2m490 tests[22m[2m | [22m[31m1 failed[39m[2m | [22m[33m489 skipped[39m[2m)[22m[32m 83[2mms[22m[39m
+     [2m[90m↓[39m[22m Draft Mode off returns the built design and reads no cookie and no session
+     [2m[90m↓[39m[22m builtSiteDesign is classic when the build constant is undefined or not a design
+     [2m[90m↓[39m[22m Draft Mode on with a valid claim returns the preview design
+     [2m[90m↓[39m[22m a preview claim minted at the named epoch verifies without a minimum epoch
+     [2m[90m↓[39m[22m Draft Mode on falls back to the live design for every unauthorised or invalid claim
+     [2m[90m↓[39m[22m a session read that throws returns the live design, with Draft Mode still reported on
+     [2m[90m↓[39m[22m Next's control-flow errors are rethrown, never swallowed
+     [2m[90m↓[39m[22m round-trips "<adminId>:<design>" and parses strictly
+     [2m[90m↓[39m[22m kind isolation: a preview token never verifies as beta or admin, and vice versa
+     [2m[90m↓[39m[22m is secure over https or on a loopback host, and not on a plain-HTTP LAN or other host
+     [2m[90m↓[39m[22m previewBlockedReason is the message on an insecure origin, null on a secure one, and null under next dev
+     [2m[90m↓[39m[22m is true for /admin, /beta and anything beneath them on a segment boundary
+     [2m[90m↓[39m[22m is false for public paths, including look-alike prefixes
+     [2m[90m↓[39m[22m TOOL_NAV is Search, Compare, Grid Solver in that order, with only Grid Solver audience-gated
+     [2m[90m↓[39m[22m toolNavFor('public') includes Grid Solver; toolNavFor('omit') excludes it and keeps the rest in order
+     [2m[90m↓[39m[22m toolNavFor returns plain nav items (no audienceGated flag leaks to a shell)
+     [2m[90m↓[39m[22m maps the Club Archive and Stats Desk labels and leaves Footy Record unchanged
+     [2m[90m↓[39m[22m falls back to the item label for an unmapped href and always for Classic
+     [2m[90m↓[39m[22m every relabelled href is a destination in the nav model (PRIMARY_NAV, or the root in the AFLW list / quick tabs)
+     [2m[90m↓[39m[22m keys the tray on afldb-compare
+     [2m[90m↓[39m[22m builds a/b hrefs from two numeric ids, as numbers or canonical strings
+     [2m[90m↓[39m[22m a lone id gives a lone a (the compare page pre-fills the first picker); none gives null
+     [2m[90m↓[39m[22m dedupes and keeps at most the first two valid ids
+     [2m[90m↓[39m[22m refuses anything that is not a canonical positive int4 id
+     [2m[90m↓[39m[22m parseCompareTray reads a JSON array of canonical ids, at most two, and treats garbage as empty
+     [2m[90m↓[39m[22m is 'public' only when the stored grid audience is exactly public
+     [2m[90m↓[39m[22m is 'omit' for every other audience, an unknown value, and an absent row
+     [2m[90m↓[39m[22m is 'omit' when the settings read throws, including a permission error and a dead pool
+     [2m[90m↓[39m[22m does not read the session or cookies
+     [2m[90m↓[39m[22m lists exactly the public page.tsx routes found on disk
+     [2m[90m↓[39m[22m P2, P3, P4 and the P5 redirect-only route (ISSUE-388): converted routes list their landed designs, no other route lists any, and the readiness map is the reviewed one
+     [2m[90m↓[39m[22m every value holds only known, non-Classic designs
+     [2m[90m↓[39m[22m uncoveredRoutes returns a route that lacks the design, and none once it is covered
+     [2m[90m↓[39m[22m every non-Classic design marked ready has no uncovered routes
+     [2m[90m↓[39m[22m a ready stored value resolves from the database
+     [2m[90m↓[39m[22m an absent row resolves classic from the database
+     [2m[90m↓[39m[22m an explicit AFLDB_SITE_DESIGN wins and the database is not read
+     [2m[90m↓[39m[22m an empty AFLDB_SITE_DESIGN counts as unset
+     [2m[90m↓[39m[22m an unready design needs the unready switch, then resolves env-unready
+     [2m[90m↓[39m[22m an unready env design without the switch is refused (anything but "1" is not the switch)
+     [2m[90m↓[39m[22m the unready switch does not make a ready design env-unready
+     [2m[90m↓[39m[22m an unready STORED selection is refused, with or without the switch
+     [2m[90m↓[39m[22m a stored value that is not a known design fails, never falls back
+     [2m[90m↓[39m[22m an AFLDB_SITE_DESIGN that is not a known design is refused before any database read
+     [2m[90m↓[39m[22m a database read error fails as a refusal, never falls back to classic
+     [2m[90m↓[39m[22m decodes a single-encoded and a double-encoded stored value alike (ISSUE-393)
+     [2m[90m↓[39m[22m every design survives single and double encoding unchanged (ISSUE-393)
+     [2m[90m↓[39m[22m a double-encoded unready stored design is still refused as not ready (ISSUE-393)
+     [2m[90m↓[39m[22m an unknown stored design fails single- or double-encoded, and triple encoding is not unwrapped (ISSUE-393)
+     [2m[90m↓[39m[22m malformed stored text fails as a refusal, never falls back (ISSUE-393)
+     [2m[90m↓[39m[22m an absent row still resolves classic (ISSUE-393)
+     [2m[90m↓[39m[22m redactSecret removes every occurrence of the DSN and tolerates no secret
+     [2m[90m↓[39m[22m default mode writes the record and prints one summary line
+     [2m[90m↓[39m[22m --check writes nothing and prints exactly one line of JSON
+     [2m[90m↓[39m[22m a refusal exits non-zero, explains on stderr and writes nothing (both modes)
+     [2m[90m↓[39m[22m a write failure is a refusal, not a silent success
+     [2m[90m↓[39m[22m next.config.ts imports only node:, next and the dependency-free design-names leaf
+     [2m[90m↓[39m[22m the typegen process is recognised by its command token and the next binary only
+     [2m[90m↓[39m[22m a typecheck before the first build works: typegen takes the non-build path with no record
+     [2m[90m↓[39m[22m a direct next build with no record refuses, in the parent and in a worker
+     [2m[90m↓[39m[22m a build with the resolver record bakes that design and ignores AFLDB_SITE_DESIGN
+     [2m[90m↓[39m[22m a build refuses an unreadable record: bad JSON, no design, or an unknown design
+     [2m[90m↓[39m[22m reads the record from the project directory it is given
+     [2m[90m↓[39m[22m other phases (dev, server) use AFLDB_SITE_DESIGN if known, else classic, and never need a record
+     [2m[90m↓[39m[22m the default export is a phase function that keeps every existing option and adds env
+     [2m[90m↓[39m[22m frame.css obeys the scope grammar
+     [2m[90m↓[39m[22m footy-record.css obeys the scope grammar
+     [2m[90m↓[39m[22m stats-desk.css obeys the scope grammar
+     [2m[90m↓[39m[22m club-archive.css obeys the scope grammar
+     [2m[90m↓[39m[22m frame.css never compounds a ds-* page class onto the wrapper attribute selector (P2-F5)
+     [2m[90m↓[39m[22m footy-record.css never compounds a ds-* page class onto the wrapper attribute selector (P2-F5)
+     [2m[90m↓[39m[22m stats-desk.css never compounds a ds-* page class onto the wrapper attribute selector (P2-F5)
+     [2m[90m↓[39m[22m club-archive.css never compounds a ds-* page class onto the wrapper attribute selector (P2-F5)
+     [2m[90m↓[39m[22m the compounded-page-class check flags the P2-F5 pattern and spares wrapper-level classes
+     [2m[90m↓[39m[22m Footy Record releases the draft picks table from max-content and wraps "Drafted from" only at 1000 px and wider (P2-F11)
+     [2m[90m↓[39m[22m Footy Record releases every P3 `.ds-fr-fit` table only at 1000 px and wider (P3-I-9, P2-F11)
+     [2m[90m↓[39m[22m FIX-1 (C-012, V-FR-07 b): Footy Record releases the grid board from max-content below 1000 px, page-scoped and outside .ds-fr-fit
+     [2m[90m↓[39m[22m FIX-2 (C-012): Club Archive lets the grid board row question wrap below 900 px, page-scoped
+     [2m[90m↓[39m[22m FIX-3 (V-CA-02, V-VR-03): the footy-record P5 pinned-edge colour is at least 3:1 on every background, light and dark
+     [2m[90m↓[39m[22m FIX-3 (V-CA-02, V-VR-03): the club-archive P5 pinned-edge colour is at least 3:1 on every background, light and dark
+     [2m[90m↓[39m[22m FIX-5 (V-SD-06, V-VR-02): the Stats Desk P5 search placeholder sets var(--text-muted) at full opacity, outside any media query
+     [2m[90m↓[39m[22m FIX-4 (V-CA-04): the three compare sources carry the one Leader sentence on both tables, and it never says "dash"
+     [2m[90m↓[39m[22m O-1 (a): every sticky rule and every pinned-cell rule sits inside @media (max-width: 760px) and nowhere else (P6-only rules may also sit in the 761px-and-wider rung)
+     [2m[90m↓[39m[22m O-1 (b): every O-1 selector starts at the Stats Desk root and names only P5 data-ds-page ids, or only P6 ids
+     [2m[90m↓[39m[22m O-1 (c): a pinned cell is position: sticky, left: 0 and carries a z-index
+     [2m[90m↓[39m[22m O-1 (d): body cells, the hovered row and the head corner pin on an opaque token background, for the table family and the NL family
+     [2m[90m↓[39m[22m O-1 (e): the pinned edge is an inset negative-x token shadow, at least 3:1 on every background, light and dark
+     [2m[90m↓[39m[22m O-1 (f): a pinned cell wraps, with an explicit min-width equal to its width, never a max-width, and leaves the window the plan names at 360
+     [2m[90m↓[39m[22m O-1 (i) (F-S4v-sd-360-v03-1): an AFLW team sheet pins the player cell and its head (never the leading jumper number), in both rungs, and releases the jumper cell
+     [2m[90m↓[39m[22m F-S4v-sd-360-v04-1: the season-span cells of /aflw/venues (Seasons) and /aflw/players (Span) wrap inside their cell instead of running under the pinned cell
+     [2m[90m↓[39m[22m S6A-01: the Footy Record /privacy cookie table may shrink below max-content so its prose cells wrap
+     [2m[90m↓[39m[22m O-1 (g): the board column heads wrap with the square floor as their min-width, so a square column is W_s whatever the question
+     [2m[90m↓[39m[22m O-1 (g2) (F-M45-002, plan 15.13h): the board squares wrap at 760 px and narrower, so no square note widens a square column past W_s
+     [2m[90m↓[39m[22m O-1 (h) rewritten (Item N, plan 15.13c and 15.13f, R16-388-06 and -08): the NL answer tables pin their one td.wide at any index and the index-matched head (K = 1 and 3), no other :nth-child, no :first-child, overriding Classic's min-width: 12rem
+     [2m[90m↓[39m[22m N3 (R16-388-08): every NL answer table renders one td.wide per body row at index 1 or 3, its head sits at the same index, and no conditional, colSpan or rowSpan cell precedes either
+     [2m[90m↓[39m[22m N3 negative: the parser flags a conditional, a colSpan or a second td.wide before or beside the identity
+     [2m[90m↓[39m[22m Wrap hook (plan 15.13f): the one table with td.wide third is AfterSirenEventTable, its sixth head is "What happened" and its sixth body cell is the plain label cell
+     [2m[90m↓[39m[22m Wrap (plan 15.13f, F-I1-03): one rule wraps the after-siren "What happened" cell at 10rem, 760px and narrower, /search and .ds-p5-nl .table-wrap scoped, nothing else
+     [2m[90m↓[39m[22m P-floor (owner 12 px floor): every P5 /search ::placeholder rule that sets font-size gives at least 12 px, in every media query, in all three designs
+     [2m[90m↓[39m[22m P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design's bound query; the box chain at 360 leaves at least 4 px
+     [2m[90m↓[39m[22m CA letter-spacing (owner 13 Dec, Option 1): exactly one letter-spacing among the Club Archive P5 /search rules, -0.02em on ::placeholder only, inside (max-width: 549px); none in Stats Desk or Footy Record
+     [2m[90m↓[39m[22m F-M7-01: each design hides the clear button of its affected search field only while the placeholder shows, in one standalone rule beside the placeholder colour rule, under no media query
+     [2m[90m↓[39m[22m F-M7-01: no other stylesheet under src/ names the cancel button (design CSS plus the one scoped ISSUE-396 Classic rule)
+     [2m[90m↓[39m[22m F-M7-01 false pass: margin and fit are taken against the rendered text area, never the content box, and an unknown text area fails closed
+     [2m[90m↓[39m[22m footy-record.css gives every scroll region and card container position: relative (P2-F6)
+     [2m[90m↓[39m[22m stats-desk.css gives every scroll region and card container position: relative (P2-F6)
+     [2m[90m↓[39m[22m club-archive.css gives every scroll region and card container position: relative (P2-F6)
+     [2m[90m↓[39m[22m the scroll-region position check flags a region and a card without position: relative, and passes with it
+     [2m[90m↓[39m[22m accepts a well-formed fixture (so the negatives below fail for their own reason)
+     [2m[90m↓[39m[22m refuses a leaky selector list
+     [2m[90m↓[39m[22m refuses an unscoped selector
+     [2m[90m↓[39m[22m refuses a bare :root
+     [2m[90m↓[39m[22m refuses an html selector
+     [2m[90m↓[39m[22m refuses an @import
+     [2m[90m↓[39m[22m refuses an @font-face
+     [2m[90m↓[39m[22m refuses a non-ds keyframes name
+     [2m[90m↓[39m[22m refuses a non-allowlisted class
+     [2m[90m↓[39m[22m refuses a custom property in frame.css
+     [2m[90m↓[39m[22m refuses a theme anchor in frame.css
+     [2m[90m↓[39m[22m refuses the wrong design prefix in a design file
+     [2m[90m↓[39m[22m refuses a prefers-only anchor outside a prefers-color-scheme media rule
+     [2m[90m↓[39m[22m refuses nesting
+     [2m[90m↓[39m[22m refuses a sibling combinator after the prefix
+     [2m[90m↓[39m[22m refuses html inside the scoped part
+     [2m[90m↓[39m[22m refuses a prefix glued to an identifier
+     [2m[90m↓[39m[22m refuses another at-rule (@layer)
+     [2m[90m↓[39m[22m refuses .table-wrap outside a design page
+     [2m[90m↓[39m[22m refuses .table-wrap under a page class without its id attribute
+     [2m[90m↓[39m[22m refuses .wide on a page other than venue and search
+     [2m[90m↓[39m[22m refuses .breadcrumbs outside a design page
+     [2m[90m↓[39m[22m refuses .filter-errors outside a design page
+     [2m[90m↓[39m[22m refuses .empty outside the boundary form
+     [2m[90m↓[39m[22m refuses .empty-actions outside the boundary form
+     [2m[90m↓[39m[22m refuses .empty-reference outside the boundary form
+     [2m[90m↓[39m[22m refuses .mono outside the boundary form
+     [2m[90m↓[39m[22m refuses .btn-secondary outside the boundary form
+     [2m[90m↓[39m[22m accepts the boundary form for every design and the five boundary classes (R22-388-01)
+     [2m[90m↓[39m[22m each shell imports its own design css and the registry imports frame.css
+     [2m[90m↓[39m[22m design markup never uses a class a theme or layout preset restyles
+     [2m[90m↓[39m[22m the specificity calculator is right on the forms that matter
+     [2m[90m↓[39m[22m frame.css is at least 0,3,0 everywhere and body rules at least 0,3,1
+     [2m[90m↓[39m[22m footy-record.css is at least 0,4,0 everywhere and beats frame.css at the same anchor
+     [2m[90m↓[39m[22m stats-desk.css is at least 0,4,0 everywhere and beats frame.css at the same anchor
+     [2m[90m↓[39m[22m club-archive.css is at least 0,4,0 everywhere and beats frame.css at the same anchor
+     [2m[90m↓[39m[22m every frame rule that can reach a preset-styled element out-specifies the preset rule
+     [2m[90m↓[39m[22m finds the Classic token set (a floor, so a broken scan cannot pass vacuously)
+     [2m[90m↓[39m[22m footy-record declares every Classic token in its light rules (wrapper, body, consent banner)
+     [2m[90m↓[39m[22m stats-desk declares every Classic token in its light rules (wrapper, body, consent banner)
+     [2m[90m↓[39m[22m club-archive declares every Classic token in its light rules (wrapper, body, consent banner)
+     [2m[90m↓[39m[22m footy-record declares every Classic dark token on BOTH dark paths
+     [2m[90m↓[39m[22m stats-desk declares every Classic dark token on BOTH dark paths
+     [2m[90m↓[39m[22m club-archive declares every Classic dark token on BOTH dark paths
+     [2m[90m↓[39m[22m footy-record declares every --ds-* token that frame.css reads
+     [2m[90m↓[39m[22m stats-desk declares every --ds-* token that frame.css reads
+     [2m[90m↓[39m[22m club-archive declares every --ds-* token that frame.css reads
+     [2m[90m↓[39m[22m the completeness check can fail (a design missing --win is reported)
+     [2m[90m↓[39m[22m footy-record (no bottom bar) resets it to 0 outside any media query
+     [2m[90m↓[39m[22m club-archive (no bottom bar) resets it to 0 outside any media query
+     [2m[90m↓[39m[22m stats-desk puts it on its bottom tabs where they show
+     [2m[90m↓[39m[22m is imported by src/app/layout.tsx and by nothing under src/components (or anywhere else)
+     [2m[90m↓[39m[22m every font call is next/font/local, swap and preload: false, under its published family and --font-ds-* variable
+     [2m[90m↓[39m[22m imports only next/font/local (Classic is self-hosted too since ISSUE-391)
+     [2m[90m↓[39m[22m no design @font-face uses a Classic family name, so Classic text can never match a design face (F-001)
+     [2m[90m↓[39m[22m a family that shares a name with another call reuses that fallback face instead of emitting its own
+     [2m[90m↓[39m[22m every referenced font file exists and every file in the font folder matches the README SHA-256 list
+     [2m[90m↓[39m[22m is imported only by src/app/layout.tsx, which uses its class string and no Google font loader
+     [2m[90m↓[39m[22m declares one next/font/local call per family and Google subset, with Google's faces, preloads and fallback
+     [2m[90m↓[39m[22m builds the <html> class from EVERY call (none tree-shaken, review F-103) but keeps only the latin variables
+     [2m[90m↓[39m[22m ships the three fallback faces with next/font/google's metrics for these families
+     [2m[90m↓[39m[22m every referenced font file exists and every file in the folder matches the README SHA-256 list
+     [2m[90m↓[39m[22m covers the five P2, the ten P3, the fourteen P4, the eight P5 and the twelve P6 pages
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+       [2m[90m↓[39m[22m resolves the design exactly once and branches the expected number of times
+       [2m[90m↓[39m[22m branches after the last notFound/redirect/requireAudience and before the Classic return
+       [2m[90m↓[39m[22m uses site-design components only inside the conditional return
+       [2m[90m↓[39m[22m reads no cookie, header or Draft Mode beyond the pinned Classic reads, and no search parameter where the route has none
+     [2m[90m↓[39m[22m src/app/search/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render
+     [2m[90m↓[39m[22m src/app/search/qualifying-matches/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render
+     [2m[90m↓[39m[22m src/app/match-search/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render
+     [2m[90m↓[39m[22m src/app/players/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render
+     [2m[90m↓[39m[22m src/app/players/compare/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render
+     [2m[90m↓[39m[22m src/app/matches/[id]/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render
+     [2m[90m↓[39m[22m src/app/venues/[slug]/matches/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render
+     [2m[90m↓[39m[22m src/app/grid-solver/page.tsx: imports its dispatcher and the branch follows its last data call and gate, before the Classic render
+     [2m[90m↓[39m[22m /players/compare (option b): one resolver call, exactly three branches, each before its own Classic return
+     [2m[90m↓[39m[22m /search is pinned to one cookies( and one headers( read, and its search runs before the branch (E4, plan 15.4)
+     [2m[90m↓[39m[22m /advanced-search is redirect-only: no branch, no resolver, no design import, no JSX, byte-identical to 0c75e90b (P5-I-2)
+     [2m[90m↓[39m[22m every redirect-only route is listed in the manifest for every non-Classic design
+     [2m[90m↓[39m[22m /clubs/compare branches before the busy return, so the design handles both states (review 3.5)
+     [2m[90m↓[39m[22m refuses request-scoped reads in every design presentation module and the lineage helper
+     [2m[90m↓[39m[22m no P5 design module imports the data layer, the NL rate limiter, next/headers or the session (a type-only import of a row type is allowed)
+     [2m[90m↓[39m[22m every P5 presentation keeps its root: the ds-page, its page id, and a Club Archive shell trail only where Classic has no Breadcrumbs
+     [2m[90m↓[39m[22m src/app/aflw/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/aflw/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/aflw/clubs/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/aflw/clubs/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/aflw/clubs/[code]/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/aflw/clubs/[code]/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/aflw/match-search/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/aflw/match-search/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/aflw/matches/[key]/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/aflw/matches/[key]/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/aflw/players/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/aflw/players/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/aflw/players/[slug]/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/aflw/players/[slug]/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/aflw/seasons/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/aflw/seasons/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/aflw/seasons/[key]/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/aflw/seasons/[key]/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/aflw/venues/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/aflw/venues/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/about/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/about/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m src/app/privacy/page.tsx: imports its dispatcher and the branch follows its last data call and guard, before the Classic render
+     [2m[90m↓[39m[22m src/app/privacy/page.tsx: token counts are pinned (one resolver import and call, one dispatcher import and element, one design prop)
+     [2m[90m↓[39m[22m the twelve P6 routes are in the coverage manifest (they list their designs as each lands, not before)
+     [2m[90m↓[39m[22m the boundary files not-found.tsx and error.tsx (re-pinned by ISSUE-399/401, superseding P6-I-1): SHA-256 pinned, no branch, resolver or design import
+     [2m[90m↓[39m[22m every P6 module exists: types-p6, 12 dispatchers and 36 presentations (plus any `p6` helper)
+     [2m[90m↓[39m[22m no P6 AFLW module imports an AFL identity, path, colour or Brownlow helper, or anything from @/db/ (P6-I-4, R22-388-02)
+     [2m[90m↓[39m[22m the P6 prop contract names the AFLW query module for TYPES only and no AFL query module
+     [2m[90m↓[39m[22m every P6 presentation keeps its root: the ds-page, its page id (never `.empty`), and a Club Archive shell trail only where Classic has no Breadcrumbs (R7-388-11, R22-388-13)
+     [2m[90m↓[39m[22m no design page root is itself `.empty` (R22-388-01): the boundary `div.empty` is the direct child of main#main
+     [2m[90m↓[39m[22m the `ds-p6-` class prefix appears in no pre-P6 module (R22-388-12)
+     [2m[90m↓[39m[22m error.tsx renders its h1, both actions and the boundary wrapper
+     [2m[90m↓[39m[22m error.tsx prints the digest line when error.digest is set, and not otherwise
+     [2m[90m↓[39m[22m error.tsx never puts error.message (or the stack) in the markup
+     [2m[90m↓[39m[22m not-found.tsx renders its h1, its text and the .empty-actions link
+     [2m[90m↓[39m[22m error.tsx: "Try again" calls retry (re-fetch), never reset
+     [2m[90m↓[39m[22m error.tsx: one PAGE_CRASH beacon per render of an error, digest only for a server error
+     [2m[90m↓[39m[22m error.tsx: focus moves to the heading after a failed retry only when focus was lost, and never on a first render
+     [2m[90m↓[39m[22m global-error.tsx: "Try again" calls retry (re-fetch), never reset
+     [2m[90m↓[39m[22m global-error.tsx: one PAGE_CRASH beacon per render of an error, digest only for a server error
+     [2m[90m↓[39m[22m global-error.tsx: focus moves to the heading after a failed retry only when focus was lost, and never on a first render
+     [2m[90m↓[39m[22m error.tsx keeps its markup after the retry change: no tabindex, no new class
+     [2m[90m↓[39m[22m global-error.tsx renders its own html and body, the h1, both actions and the digest only
+     [2m[90m↓[39m[22m global-error.tsx re-applies the stored theme in its layout effect and imports no site module
+       [2m[90m↓[39m[22m ThemeToggle registers one layout effect that re-applies a stored dark theme
+       [2m[90m↓[39m[22m a stored light theme replaces a stale dark attribute; nothing stored leaves the attribute absent
+       [2m[90m↓[39m[22m a throwing localStorage (SecurityError) never throws and changes nothing
+       [2m[90m↓[39m[22m ThemeToggle markup is unchanged: both faces, no extra node
+     [2m[90m↓[39m[22m files /brownlow under Awards and leaves nav-claimed and unclaimed paths as before
+     [2m[90m↓[39m[22m P5 (F-S4a-02): files /match-search under Search and gives every P5 shell-trail root exactly one section
+     [2m[90m↓[39m[22m club-archive: every P4 selector is page-scoped or uses a P4-only class
+     [2m[90m↓[39m[22m stats-desk: every P4 selector is page-scoped or uses a P4-only class
+     [2m[90m↓[39m[22m footy-record: every P4 selector is page-scoped or uses a P4-only class
+     [2m[90m↓[39m[22m club-archive: every P5 selector is page-scoped or uses a P5-only class
+     [2m[90m↓[39m[22m stats-desk: every P5 selector is page-scoped or uses a P5-only class
+     [2m[90m↓[39m[22m footy-record: every P5 selector is page-scoped or uses a P5-only class
+     [2m[90m↓[39m[22m club-archive: P6 rules are page-scoped, ds-p6- or the boundary form; no pre-P6 rule names a P6 page id or the prefix
+     [2m[90m↓[39m[22m stats-desk: P6 rules are page-scoped, ds-p6- or the boundary form; no pre-P6 rule names a P6 page id or the prefix
+     [2m[90m↓[39m[22m footy-record: P6 rules are page-scoped, ds-p6- or the boundary form; no pre-P6 rule names a P6 page id or the prefix
+     [2m[90m↓[39m[22m no P6 page id appears inside :has() in any design stylesheet or frame.css (it would restyle the shell)
+     [2m[90m↓[39m[22m the checker refuses a pre-P6 rule that names a P6 page id
+     [2m[90m↓[39m[22m footy-record: the form outside AFLW routes is the one of before ISSUE-398, byte for byte
+     [2m[90m↓[39m[22m stats-desk: the form outside AFLW routes is the one of before ISSUE-398, byte for byte
+     [2m[90m↓[39m[22m club-archive: the form outside AFLW routes is the one of before ISSUE-398, byte for byte
+     [2m[90m↓[39m[22m footy-record: every AFLW route submits scope=aflw, and the AFLW nav is there with it
+     [2m[90m↓[39m[22m stats-desk: every AFLW route submits scope=aflw, and the AFLW nav is there with it
+     [2m[90m↓[39m[22m club-archive: every AFLW route submits scope=aflw, and the AFLW nav is there with it
+     [2m[90m↓[39m[22m footy-record: on /search the scope of the results is kept, by the rule of the page
+     [2m[90m↓[39m[22m stats-desk: on /search the scope of the results is kept, by the rule of the page
+     [2m[90m↓[39m[22m club-archive: on /search the scope of the results is kept, by the rule of the page
+     [2m[90m↓[39m[22m the scope module reads the query string once, without a Suspense boundary, and reaches nothing else
+     [2m[90m↓[39m[22m each header mounts it only when the pathname is /search
+     [2m[90m↓[39m[22m footy-record: the remediation rules name exactly the approved page ids and stand before the P6 pages
+     [2m[90m↓[39m[22m stats-desk: the remediation rules name exactly the approved page ids and stand before the P6 pages
+     [2m[90m↓[39m[22m club-archive: the remediation rules name exactly the approved page ids and stand before the P6 pages
+     [2m[90m↓[39m[22m R-1 footy-record: every selector starts at a design page root, names no P6 id, and the block stands before the P6 pages
+     [2m[90m↓[39m[22m R-1 stats-desk: every selector starts at a design page root, names no P6 id, and the block stands before the P6 pages
+     [2m[90m↓[39m[22m R-1 club-archive: every selector starts at a design page root, names no P6 id, and the block stands before the P6 pages
+     [2m[90m↓[39m[22m R-2 footy-record: nothing is hidden, cut or shrunk to pass: no type size under 14px, and none in em
+     [2m[90m↓[39m[22m R-2 stats-desk: nothing is hidden, cut or shrunk to pass: no type size under 14px, and none in em
+     [2m[90m↓[39m[22m R-2 club-archive: nothing is hidden, cut or shrunk to pass: no type size under 14px, and none in em
+     [2m[90m↓[39m[22m R-3 footy-record: every scrolling region of a design page carries the cue: two covers that move, two shades that stay
+     [2m[90m↓[39m[22m R-3 stats-desk: every scrolling region of a design page carries the cue: two covers that move, two shades that stay
+     [2m[90m↓[39m[22m R-3 club-archive: every scrolling region of a design page carries the cue: two covers that move, two shades that stay
+     [2m[90m↓[39m[22m R-4 footy-record: a pinned cell has an offset, a z-index, an opaque background and an edge that paints
+     [2m[90m↓[39m[22m R-4 stats-desk: a pinned cell has an offset, a z-index, an opaque background and an edge that paints
+     [2m[90m↓[39m[22m R-4 club-archive: a pinned cell has an offset, a z-index, an opaque background and an edge that paints
+     [2m[90m↓[39m[22m R-5: a link in a row header is underlined in Footy Record and Club Archive (Stats Desk underlines every table link already)
+     [2m[90m↓[39m[22m R-6 (ISSUE-394): no pinned cell of Club Archive is left with an outer line, which a collapsed table does not paint
+     [2m[90m↓[39m[22m R-7 footy-record: the name in the answer to a search question stays at every width, with the head over it, as the first or the third cell
+     [2m[90m↓[39m[22m R-7 stats-desk: the name in the answer to a search question stays at every width, with the head over it, as the first or the third cell
+     [2m[90m↓[39m[22m R-7 club-archive: the name in the answer to a search question stays at every width, with the head over it, as the first or the third cell
+     [2m[90m↓[39m[22m pinnedFocusDelta scrolls back from under a pinned cell, forward past the right edge, and not at all when clear
+     [2m[90m↓[39m[22m pinnedBandEnd: adjacent pinned cells form one band from the region start; a gap or a later cell ends it
+     [2m[90m↓[39m[22m fixedBarDelta clears a bottom bar (Stats Desk tab bar) or a top bar, and leaves a clear control alone
+     [2m[90m↓[39m[22m isKeyboardFocus: never within the pointer window; otherwise :focus-visible decides; an engine without it falls back to true
+     [2m[90m↓[39m[22m revealPastFixedBars scrolls past a covering fixed bar only: not when the hit is inside the target or the bar holds it
+     [2m[90m↓[39m[22m a box wider than the room keeps its start in view, and is never scrolled backwards for the right edge
+     [2m[90m↓[39m[22m revealPinnedFocus scrolls the region so a link under the pinned name cell clears it
+     [2m[90m↓[39m[22m revealPinnedFocus leaves a table that fits, a pinned cell and a clear link alone
+     [2m[90m↓[39m[22m renders nothing, and is mounted once, inside the design root only (never on Classic or staff pages)
+     [2m[90m↓[39m[22m F-501: the same reveal serves a `.players-pin` region (Classic), and stays a no-op for the design selector and for pinned or clear links
+     [2m[90m↓[39m[22m F-501: the Classic island is scoped to `.players-pin`, ignores fixed bars, renders nothing and is mounted only by the Classic /players branch
+     [2m[90m↓[39m[22m F-502: a sort control keeps a visible focus ring although its inline `all: unset` resets outline (only outline is !important)
+     [2m[90m↓[39m[22m ISSUE-406: Classic page chrome never covers keyboard focus: root block-axis scroll-padding, anchors reconciled, no container padding, no smooth scroll
+[31m     [31m×[31m ISSUE-406 admin residual: the sticky admin rail is bounded under the header and scrolls itself, admin-scoped, sticky widths only[39m[32m 78[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/site-design.test.ts[2m > [22mP6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)[2m > [22mISSUE-406 admin residual: the sticky admin rail is bounded under the header and scrolls itself, admin-scoped, sticky widths only
+[31m[1mAssertionError[22m: expected [ { selector: '.admin-nav', …(2) } ] to deeply equal [ { selector: '.admin-nav', …(2) } ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,15 +1,11 @@[39m
+[2m  [[22m
+[2m    {[22m
+[2m      "decls": {[22m
+[32m-       "margin-left": "-0.75rem",[39m
+[32m-       "margin-top": "-0.25rem",[39m
+[2m        "max-height": "calc(100vh - var(--header-h))",[22m
+[2m        "overflow-y": "auto",[22m
+[2m        "overscroll-behavior": "contain",[22m
+[32m-       "padding-block": "0.25rem",[39m
+[32m-       "padding-left": "0.75rem",[39m
+[2m        "scroll-padding-block": "3rem",[22m
+[2m      },[22m
+[2m      "media": "(min-width: 901px)",[22m
+[2m      "selector": ".admin-nav",[22m
+[2m    },[22m
+
+[36m [2m❯[22m tests/site-design.test.ts:[2m4342:21[22m[39m
+    [90m4340|[39m     // room back, so the rail's controls stay where they were.
+    [90m4341|[39m     const bounded = globals.filter((r) => 'max-height' in r.decls && /…
+    [90m4342|[39m     expect(bounded).toEqual([{
+    [90m   |[39m                     [31m^[39m
+    [90m4343|[39m       selector: '.admin-nav',
+    [90m4344|[39m       media: '(min-width: 901px)',
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m489 skipped[39m[90m (490)[39m
+[2m   Start at [22m 03:46:18
+[2m   Duration [22m 2.25s[2m (transform 1.08s, setup 197ms, import 1.44s, tests 83ms, environment 0ms)[22m
+
+EXIT=1

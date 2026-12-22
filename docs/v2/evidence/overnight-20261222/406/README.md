@@ -110,6 +110,9 @@ criteria (off-screen 0, header-covered 0, 390/768 unchanged, public identical) a
 | `05ff44ca` | docs: the Amendment above, before the amended rule |
 | `6a36a3f8` | fix: `scroll-padding-block: 3rem` on the bounded rail; the bounded-rule test pins all four declarations |
 | `9f06194b` | test: the existing ISSUE-406 guard "no container scroll-padding" (written for pinned table columns, whose container padding re-scrolls every Tab) now admits exactly one container, `.admin-nav` in `(min-width: 901px)` with `scroll-padding-block` only; every other container, and the root rules, are pinned as before |
+| `270a898e` | docs: evidence for after v2 |
+| `67212f16` | docs: Amendment 2 (review R2-D1), before the rule change |
+| `7d7216a4` | fix: inline and block room for the links' overhang and focus ring (`padding-left: 0.75rem; margin-left: -0.75rem; padding-block: 0.25rem; margin-top: -0.25rem`); the bounded-rule test pins all eight declarations and the `.admin-nav-group a` overhang they are sized for |
 
 **Contract-test change, called out.** `9f06194b` edits an existing assertion. It is not loosened to fit output: the old
 assertion forbade every non-root `scroll-padding`; the new one lists the only permitted one exactly (selector, media, the
@@ -118,15 +121,20 @@ single property) and fails on any other. The rail has no pinned column, which is
 ## 3. Results (streamanator, Node v22.23.2, Chromium 151.0.7922.34, Firefox 153.0)
 
 Builds: **before** = `out/base-classic` (`git archive 4c39faa9`, runtime-identical to `84662707`); **after v1** =
-`7bb2f713` (`out/w406-classic-v1`); **after v2** = `9f06194b` (CSS `6a36a3f8`; `out/w406-classic`). Isolated loopback
+`7bb2f713` (`out/w406-classic-v1`); **after v2** = `9f06194b` (CSS `6a36a3f8`; `out/w406-classic-v2`); **after v3** =
+`7d7216a4` (review R2-D1; `out/w406-classic`, built CSS checked to carry the eight declarations). Isolated loopback
 production builds, private seeded cluster, synthetic super admin, consent declined, 800 px tall viewports. Admin walks: 8
 routes x Tab and Shift+Tab x 90 steps per width (`tools/run-406p.sh.txt`, `tools/f-probe.cjs.txt --mode admin`). "Rail"
 counts only steps whose focus is inside `.admin-nav`; "partly clipped" is a focused rail control whose border box extends
 past the rail's scrollport or the viewport (added during the run; the first before/after-v1 runs predate it, so their
 clip column is "not measured" and `clip406-*` re-ran 1024/1440 with it). Tables: `admin-table-406.txt`,
-`admin-table-406b.txt`.
+`admin-table-406b.txt`, `admin-table-406c.txt` (after v3 `a406c-*` and a same-time before run `b406d-*` at 1024/1440),
+`admin-table-r2d1.txt` (the R2-D1 injection trials).
 
-**1024 and 1440 (the sticky band), summed over 16 walks per width:**
+**1024 and 1440 (the sticky band), summed over 16 walks per width.** After v3 is identical to after v2 in every column
+below (Chromium: the same counts; Firefox: rail focus partly clipped 12 (max 14 px) at 1024 and 11 (max 19 px) at 1440, all
+of them the rail element itself as Firefox's tab stop at page scroll 0; the 5 px "Sign out" clip at 1440 is gone), and its
+off-screen and header-covered counts are 0 in both engines at both widths:
 
 | Engine | Width | Rail focus off-screen (before → v1 → v2) | Rail focus under the header | Rail focus partly clipped | Any header-covered step (all content) |
 |---|---|---|---|---|---|
@@ -146,13 +154,34 @@ clip column is "not measured" and `clip406-*` re-ran 1024/1440 with it). Tables:
   steps; 1440: 11 of the 22); (b) at 1440, at page scroll 0, "Sign out" at the rail's end is clipped 5 px by the viewport
   bottom for the same reason (the other 11). Neither is covered by author content; both clear once the page scrolls 18-23 px.
   Chromium does not make the rail a tab stop (it has focusable children) and shows 0.
+- **Focus ring and current-page marker (review R2-D1; probe metric added for it: the sides of the focused rail
+  control's ring, outline + offset, outside the rail's clip box or the viewport, and whether the current page's link
+  starts inside the rail's clip box). Before and after v3: 8 routes, Tab and Shift+Tab, 312 rail steps and 16 walks per
+  width, summed. After v2 was measured with the metric on `/admin` and `/admin/settings` only (104 rail steps, 4 walks
+  per width; `r2d1x-a2-*`, the `9f06194b` build as built, no injection):**
+
+  | Engine | Width | Before (`b406d`) | After v2 (`9f06194b`, 2 routes) | After v3 (`a406c`) |
+  |---|---|---|---|---|
+  | Chromium | 1024 | left 0; accent clipped 0/16 walks | left **104 of 104** (max 12 px); accent clipped **4/4**; top 4 (toggle), bottom 4 (Sign out) | left **0**; accent **0/16**; top 0; bottom 0 |
+  | Chromium | 1440 | left 0; accent 0/16 | left **104/104**; accent **4/4**; top 4; bottom 2 | left **0**; accent **0/16**; top 0; bottom 10 (Sign out, max 1.8 px, page scroll 0, viewport bottom: R2-D2) |
+  | Firefox | 1024 | left 0; accent 0/16 | left **104/104**; accent **4/4**; top 4; bottom 4 | left **0**; accent **0/16**; top 0; bottom 0 |
+  | Firefox | 1440 | left 0; accent 0/16 | left **104/104**; accent **4/4**; top 4; bottom 3 | left **0**; accent **0/16**; top 0; bottom 11 (Sign out, max 1.3 px, page scroll 0, viewport bottom: R2-D2) |
+
+  Before, the bottom side counts (60-62 per width, max 386 px) are the links below the fold. Rail position (`railPos`,
+  `/admin`): the first control and the first link's text at x 30.7 px (1024) / 32 px (1440) in before, v2 and v3; at page
+  scroll 0 at the same y; once stuck at y 76 instead of 72 (the disclosed 0.25rem). The collapsed rail is 50 px tall
+  instead of 42 (the block padding), with its toggle where it was. At 768 (static rail, rule not applied) the ring of the
+  rail's last control is clipped up to 4 px (Chromium) / 7.3 px (Firefox) by the viewport bottom on 8 steps, as the rail
+  border box already was in after v2 (3 px); unchanged CSS there.
 - **Non-rail page content, unchanged by the rule:** focusable `.table-wrap` scrollers taller than the view on
   `/admin/audit`, `/admin/data-editor`, `/admin/player-links`, `/admin/admins` and a "Save settings" / table "Sign out"
   button at the viewport bottom count as off-screen-centre in both builds (Chromium 1024: 2 → 2; Firefox 1024: 7 → 7,
   1440: 1 → 1).
 
 **390 and 768 (rail static; rule does not apply):** the same-time before run (`b406c-*`) and after v2 (`a406b-*`) are
-identical route by route and direction by direction in both engines (Chromium 390 and 768: 1 header-covered, 2
+identical route by route and direction by direction in both engines; after v3 (`a406c-*`) is identical to after v2 route by
+route in Chromium, and in Firefox except `/admin/admins`, where each probe login adds a session row with its own "Sign out"
+button (page content; 390 fwd 5 vs 6 flagged steps, 768 fwd 2 vs 1) (Chromium 390 and 768: 1 header-covered, 2
 off-screen-centre each; Firefox 390: 1 wholly + 11 partly covered by the public `.tab-bar`, 6 off-screen; Firefox 768: 0
 covered, 5 off-screen, 8 steps on the static rail's "Sign out" clipped by at most 3 px at the viewport bottom). `.admin-nav` computes `max-height: none`,
 `overflow-y: visible` there (`rail` field). (`/admin` and `/admin/audit` grow by one audit row per probe login, so only
@@ -163,14 +192,21 @@ same-time runs are compared row by row.)
 opens the static disclosure (921 px) identically before and after.
 
 **Public pages:** `/players` signed out at 390, 768, 1024, 1440 in both engines: full-page screenshots byte-identical
-before and after (sha256 in `results/b406-public-*`, `results/a406-public-*`, `results/a406b-public-*`; the after copies
+before and after (sha256 in `results/b406-public-*`, `results/a406-public-*`, `results/a406b-public-*`,
+`results/a406c-public-*`, all eight after-v3 hashes equal to before; the after copies
 were dropped from `shots/` as identical); `.admin-nav` absent from the DOM; the only stylesheet rule giving `.admin-nav` a
 `max-height` is the bounded rule, as the contract test asserts.
 
-**Screenshots, viewed (`sheets/`):** `after-v2/rail-{chromium,firefox}-{1024,1440}.png` (`/admin/settings`, focused
+**Screenshots, viewed (`sheets/`):** `r2d1/r2-{chromium,firefox}-{1024,1440}-{rev-Dashboard,fwd-Database_health,rev-Operations_centre,fwd-Sign_out}.png`
+(the rail at 2x, before | after v2 | after v3, `/admin/settings`, where Settings is the current page): after v3 every
+focused link (Dashboard, Operations centre, Database health, Sign out) has its ring on all four sides and Settings has its
+accent bar, text column where it was before; after v2 the same captures show the ring without its left side, Sign out's
+ring also without its bottom, and Settings without its accent bar (review R2-D1). `after-v3/` = the before | after-v3
+set below for v3. `after-v2/rail-{chromium,firefox}-{1024,1440}.png` (`/admin/settings`, focused
 Database health and Sign out on Tab, Dashboard and Operations centre on Shift+Tab; before: Database health below the fold
-with no visible focus, Firefox Shift+Tab links under the header; after: the rail scrolls itself and each focused link
-shows with its focus ring, except the 5 px Sign out clip in Firefox 1440 described above), `after-v2/rail-*-390-768.png`
+with no visible focus, Firefox Shift+Tab links under the header; after v2: the rail scrolls itself and each focused link
+is in view. **Correction:** this paragraph earlier said each focused link "shows with its focus ring"; in after v2 the
+ring's left side is clipped and the current-page accent bar is missing in every capture (review R2-D1), fixed in v3), `after-v2/rail-*-390-768.png`
 (768 identical; at 390 the rail starts collapsed, so no rail-link captures), `after-v2/toggle-*.png` (collapsed/opened rail
 identical), `after-v1/` the same for v1; `shots/a406-admin-firefox-_admin_settings-1440-fwd-Sign_out.png` shows the v1
 Firefox clip that led to the Amendment.
@@ -190,15 +226,27 @@ Firefox clip that led to the Amendment.
 | `npm run typecheck` (heavy.sh), test file at `9f06194b` | `9f06194b` | - | - | - | 0 (`typecheck-w406c.txt`, overlapped the build's last minutes) |
 | `npm run typecheck` (heavy.sh), no build running | `9f06194b` | - | - | - | 0 (`typecheck-w406d.txt`) |
 | `npm run lint:gate` (heavy.sh; 338 in 43, baseline) | `9f06194b` | - | - | - | 0 (`lintgate-w406c.txt`) |
+| `vitest run tests/site-design.test.ts -t "ISSUE-406 admin residual"`, the R2-D1 test on the `9f06194b` CSS | `7d7216a4` test | 0 | 1 | 489 (`-t` filter, not run) | 1 (`unit-406c-before-css.txt`) |
+| site-design, site-design-parity, site-settings | `7d7216a4` | 1,880 | 0 | 0 | 0 (`unit-406c.txt`) |
+| `npm run typecheck` (heavy.sh), no build running | `7d7216a4` | - | - | - | 0 (`typecheck-w406e.txt`) |
+| `npm run lint:gate` (heavy.sh; 338 in 43, baseline) | `7d7216a4` | - | - | - | 0 (`lintgate-w406d.txt`) |
 
 **Pass/fail against section 1:** off-screen rail focus 0 and header-covered 0 at 1024 and 1440 in both engines: **PASS
 for after v2** (after v1 failed Firefox 1024 by one header-covered step); 390 and 768 unchanged: **PASS**; public
-captures identical: **PASS**; focused rail link with its full focus ring in the bottom-of-rail captures: **PASS in
-Chromium; Firefox 1440 "Sign out" at page scroll 0 is clipped 5 px at the viewport bottom (ring bottom edge), recorded,
-not passed**; collapsed rail unchanged: **PASS**.
+captures identical: **PASS**; focused rail link with its full focus ring in the bottom-of-rail captures: **FAIL for after
+v2 in both engines** (corrected: this line earlier read "PASS in Chromium"; the ring's left side was clipped on every rail
+link and the current-page accent bar was missing, review R2-D1), **PASS for after v3** (four-sided rings in the viewed
+captures; left side clipped on 0 rail steps, accent inside the clip box on 16 of 16 walks per width and engine; the only
+ring clip left is Sign out's bottom edge at page scroll 0 at 1440, 1.3-1.8 px, by the viewport bottom: review R2-D2,
+recorded, not passed); collapsed rail unchanged: **PASS** (v3: 8 px taller, toggle in place).
+
+**After v3 against Amendment 2's criteria:** left side 0, accent 16/16 walks inside, top/bottom ring clips only at the viewport
+bottom (R2-D2), off-screen 0 and header-covered 0 at 1024/1440 both engines, 390/768 unchanged (apart from the
+`/admin/admins` session rows), public byte-identical: **PASS**.
 
 ## 4. Files
 
 `results/` raw probe JSON (`b406-*` before, `a406-*` after v1, `a406b-*` after v2, `b406c-*` same-time before at 390/768,
-`clip406-*` partial-clip re-runs, `rr406-*` and `gb406-*` the `/admin/fixtures` repeats, `refine406-*` the scroll-padding
+`clip406-*` partial-clip re-runs, `a406c-*` after v3, `b406d-*` same-time before at 1024/1440 with the ring metric,
+`r2d1x-*`/`r2d1y-*` the R2-D1 injection trials (`b` before, `a2` after v2 as built, `x` inline room only, `xb` inline and block room), `rr406-*` and `gb406-*` the `/admin/fixtures` repeats, `refine406-*` the scroll-padding
 injection), `shots/`, `sheets/`, `logs/`, `tools/` (probe, drivers, summarisers, the injected candidate CSS, as run).

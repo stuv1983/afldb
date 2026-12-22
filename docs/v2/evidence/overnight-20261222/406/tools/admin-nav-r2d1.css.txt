@@ -1,0 +1,4 @@
+/* Stream F experiment only: review R2-D1 candidate, inline room for the links' -0.5rem overhang and their 4px focus ring. */
+@media (min-width: 901px) {
+  .admin-nav { padding-left: 0.75rem; margin-left: -0.75rem; }
+}

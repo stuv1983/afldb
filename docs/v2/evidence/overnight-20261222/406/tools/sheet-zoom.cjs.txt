@@ -1,0 +1,13 @@
+// Stream F: zoomed contact sheet (rows x N columns) of one crop of each screenshot, for edge-level detail (review R2-D1).
+// usage: node sheet-zoom.cjs <workspace-src> <out.png> <title> <crop x,y,w,h> <scale> <labels a;b;c> <rowLabel|fileA|fileB|fileC> ...
+const path = require('path'); const fs = require('fs');
+const [, , ws, out, title, crop, scaleS, labelsS, ...rows] = process.argv;
+const [cx, cy, cw, ch] = crop.split(',').map(Number); const sc = Number(scaleS); const labels = labelsS.split(';');
+const { chromium } = require(require.resolve('playwright', { paths: [ws] }));
+const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const cell = (f) => (fs.existsSync(f)
+  ? `<div class="crop" style="width:${cw * sc}px;height:${ch * sc}px"><img src="data:image/png;base64,${fs.readFileSync(f).toString('base64')}" style="transform:scale(${sc});transform-origin:0 0;left:${-cx * sc}px;top:${-cy * sc}px"></div><div class="fn">${esc(path.basename(f))}</div>`
+  : `<div class="miss">missing: ${esc(path.basename(f))}</div>`);
+const html = `<!doctype html><meta charset="utf-8"><style>body{font:13px sans-serif;margin:10px;background:#fff}h1{font-size:15px}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px;vertical-align:top}.crop{position:relative;overflow:hidden}.crop img{position:absolute;image-rendering:pixelated;max-width:none}.fn{font-size:10px;color:#555}.miss{color:#b00}</style>
+<h1>${esc(title)} (crop ${esc(crop)} at ${sc}x)</h1><table><tr><th></th>${labels.map((l) => `<th>${esc(l)}</th>`).join('')}</tr>${rows.map((r) => { const [l, ...fs2] = r.split('|'); return `<tr><th>${esc(l)}</th>${fs2.map((f) => `<td>${cell(f)}</td>`).join('')}</tr>`; }).join('')}</table>`;
+(async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 800 } }); await p.setContent(html, { waitUntil: 'load' }); await p.screenshot({ path: out, fullPage: true }); await b.close(); console.log('sheet', out); })();

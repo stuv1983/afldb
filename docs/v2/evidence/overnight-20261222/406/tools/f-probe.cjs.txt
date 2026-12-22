@@ -119,7 +119,13 @@ function totp(secret) {
   // A forward or reverse Tab walk; every step records the coverage verdict.
   const walk = async (page, key, name, p, w) => {
     await page.evaluate(() => { window.scrollTo(0, 0); if (document.activeElement) document.activeElement.blur(); });
-    const rec = { steps: 0, full: 0, partial: 0, centreCovered: 0, listboxCovered: 0, listboxOpenSteps: 0, bad: [] }; let first = null; let shotDone = false; const textShots = new Set();
+    const rec = { steps: 0, full: 0, partial: 0, centreCovered: 0, listboxCovered: 0, listboxOpenSteps: 0, bad: [] };
+    if (MODE === 'admin') rec.current = await page.evaluate(() => {
+      const a = document.querySelector('.admin-nav a[aria-current="page"]'); const rail = document.querySelector('.admin-nav'); if (!a || !rail) return null;
+      const r = a.getBoundingClientRect(); const rr = rail.getBoundingClientRect(); const rcs = getComputedStyle(rail); const clips = rcs.overflowX !== 'visible';
+      const padLeft = rr.left + (parseFloat(rcs.borderLeftWidth) || 0);
+      return { text: a.innerText.trim().slice(0, 24), linkLeft: Math.round(r.left * 10) / 10, railPadLeft: Math.round(padLeft * 10) / 10, clips, accentClipped: clips && r.left < padLeft - 0.5, shadow: getComputedStyle(a).boxShadow.slice(0, 60), textLeft: Math.round((r.left + parseFloat(getComputedStyle(a).paddingLeft)) * 10) / 10 };
+    }); let first = null; let shotDone = false; const textShots = new Set();
     for (let k = 0; k < STEPS; k += 1) {
       if (key === 'Shift+Tab' && k === 0) { await page.evaluate(`(${focusables.toString()})().slice(-1)[0]?.focus()`); } else await page.keyboard.press(key);
       await settle(page); const s = await page.evaluate(() => window.__a.state());
@@ -135,6 +141,22 @@ function totp(secret) {
         if (s.covFrac > 0) { rec.railCovered = (rec.railCovered || 0) + 1; if (s.visFrac === 0 && s.offFrac < 1) rec.railFull = (rec.railFull || 0) + 1; }
       }
       if (MODE === 'admin') {
+        // Review R2-D1: which sides of the focused rail control's focus ring (outline + offset) are clipped, by the rail's
+        // padding box when the rail clips (overflow not visible) or by the viewport, in px. The rail element itself excluded.
+        const rg = await page.evaluate(() => {
+          const el = document.activeElement; const rail = el && el.closest && el.closest('.admin-nav'); if (!rail || el === rail) return null;
+          const cs = getComputedStyle(el); const ow = cs.outlineStyle === 'none' ? 0 : parseFloat(cs.outlineWidth) || 0; const oo = parseFloat(cs.outlineOffset) || 0; const d = ow > 0 ? ow + oo : 0;
+          const r = el.getBoundingClientRect(); const ring = { l: r.left - d, r: r.right + d, t: r.top - d, b: r.bottom + d };
+          const rr = rail.getBoundingClientRect(); const rcs = getComputedStyle(rail); const clips = rcs.overflowX !== 'visible' || rcs.overflowY !== 'visible';
+          let box = { l: 0, r: innerWidth, t: 0, b: innerHeight };
+          if (clips) { const bl = parseFloat(rcs.borderLeftWidth) || 0, bt = parseFloat(rcs.borderTopWidth) || 0; box = { l: Math.max(box.l, rr.left + bl), r: Math.min(box.r, rr.left + bl + rail.clientWidth), t: Math.max(box.t, rr.top + bt), b: Math.min(box.b, rr.top + bt + rail.clientHeight) }; }
+          const c = { L: Math.max(0, Math.round((box.l - ring.l) * 10) / 10), R: Math.max(0, Math.round((ring.r - box.r) * 10) / 10), T: Math.max(0, Math.round((box.t - ring.t) * 10) / 10), B: Math.max(0, Math.round((ring.b - box.b) * 10) / 10) };
+          return { text: (el.innerText || el.getAttribute('aria-label') || '').trim().split('\n')[0].slice(0, 24), ring: d, clips, ...c };
+        });
+        if (rg) {
+          rec.ringSteps = (rec.ringSteps || 0) + 1; if (rg.ring > 0) rec.ringShown = (rec.ringShown || 0) + 1;
+          for (const k of ['L', 'R', 'T', 'B']) if (rg[k] > 0) { rec['ring' + k] = (rec['ring' + k] || 0) + 1; rec['ring' + k + 'max'] = Math.max(rec['ring' + k + 'max'] || 0, rg[k]); const key = 'ring' + k + 'Texts'; (rec[key] = rec[key] || []).length < 6 && !rec[key].includes(rg.text) && rec[key].push(rg.text); }
+        }
         // Partial clipping of a focused rail control (its border box outside the rail's scrollport or the viewport), in px.
         const g = await page.evaluate(() => {
           const el = document.activeElement; const rail = el && el.closest && el.closest('.admin-nav'); if (!rail) return null;
@@ -382,6 +404,16 @@ function totp(secret) {
           await goto(page, route); row.rev = await walk(page, 'Shift+Tab', 'rev', route, w);
           const rail = () => page.evaluate(() => { const n = document.querySelector('.admin-nav'); if (!n) return null; const cs = getComputedStyle(n); const r = n.getBoundingClientRect(); return { position: cs.position, maxHeight: cs.maxHeight, overflowY: cs.overflowY, top: Math.round(r.top), h: Math.round(r.height), scrollH: n.scrollHeight, collapsed: n.classList.contains('collapsed') }; });
           await goto(page, route); row.rail = await rail();
+          // Review R2-D1: where the rail's first control and first link sit (x, y) unstuck (scroll 0) and stuck (scrolled 400px).
+          row.railPos = await page.evaluate(async () => {
+            const rail = document.querySelector('.admin-nav'); if (!rail) return null;
+            const pos = () => { const t = rail.querySelector('button, a'); const l = rail.querySelector('.admin-nav-group a'); const rr = rail.getBoundingClientRect();
+              const f = (e) => (e ? [Math.round(e.getBoundingClientRect().left * 10) / 10, Math.round(e.getBoundingClientRect().top * 10) / 10] : null);
+              return { railBox: [Math.round(rr.left * 10) / 10, Math.round(rr.top * 10) / 10, Math.round(rr.right * 10) / 10], first: f(t), firstLink: f(l), firstLinkText: l ? l.getBoundingClientRect().left + parseFloat(getComputedStyle(l).paddingLeft) : null }; };
+            window.scrollTo(0, 0); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const top = pos();
+            window.scrollTo(0, 400); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const stuck = { ...pos(), scrollY: Math.round(scrollY) };
+            window.scrollTo(0, 0); return { top, stuck };
+          });
           if (flag('--collapse-check') && route === (flag('--routes', '/admin').split(',')[0])) {
             await page.locator('.admin-nav-toggle').click(); await settle(page); row.railCollapsed = await rail(); await shot(page, `${route.replace(/[^a-z0-9]+/gi, '_')}-${w}-collapsed`);
             await page.locator('.admin-nav-toggle').click(); await settle(page); row.railReopened = await rail();

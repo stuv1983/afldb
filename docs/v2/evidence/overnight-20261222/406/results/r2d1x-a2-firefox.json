@@ -1,0 +1,520 @@
+{
+ "label": "r2d1x-a2-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3632",
+ "mode": "admin",
+ "at": "2026-12-22T16:35:51.673Z",
+ "rows": [
+  {
+   "w": 1024,
+   "route": "/admin",
+   "status": 200,
+   "at": "/admin",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Dashboard",
+     "linkLeft": 22.7,
+     "railPadLeft": 30.7,
+     "clips": true,
+     "accentClipped": true,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 30.7
+    },
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ],
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringL": 26,
+    "ringLmax": 12,
+    "ringLTexts": [
+     "«",
+     "Dashboard",
+     "Operations centre",
+     "Data editor",
+     "Brownlow",
+     "Player links"
+    ],
+    "ringT": 1,
+    "ringTmax": 4,
+    "ringTTexts": [
+     "«"
+    ],
+    "ringB": 1,
+    "ringBmax": 4,
+    "ringBTexts": [
+     "Sign out"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Dashboard",
+     "linkLeft": 22.7,
+     "railPadLeft": 30.7,
+     "clips": true,
+     "accentClipped": true,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 30.7
+    },
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringL": 26,
+    "ringLmax": 12,
+    "ringLTexts": [
+     "Sign out",
+     "View site",
+     "Change password",
+     "Audit trail",
+     "Reader feedback",
+     "Search telemetry"
+    ],
+    "ringB": 1,
+    "ringBmax": 4,
+    "ringBTexts": [
+     "Sign out"
+    ],
+    "ringT": 1,
+    "ringTmax": 4,
+    "ringTTexts": [
+     "«"
+    ],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/settings",
+   "status": 200,
+   "at": "/admin/settings",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 76,
+      "tag": "button",
+      "text": "Save settings",
+      "top": 780.7,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "current": {
+     "text": "Settings",
+     "linkLeft": 22.7,
+     "railPadLeft": 30.7,
+     "clips": true,
+     "accentClipped": true,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 30.7
+    },
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ],
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringL": 26,
+    "ringLmax": 12,
+    "ringLTexts": [
+     "«",
+     "Dashboard",
+     "Operations centre",
+     "Data editor",
+     "Brownlow",
+     "Player links"
+    ],
+    "ringT": 1,
+    "ringTmax": 4,
+    "ringTTexts": [
+     "«"
+    ],
+    "ringB": 1,
+    "ringBmax": 4,
+    "ringBTexts": [
+     "Sign out"
+    ],
+    "offCentre": 1,
+    "offTexts": [
+     "Save settings@302.7,780.7"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Settings",
+     "linkLeft": 22.7,
+     "railPadLeft": 30.7,
+     "clips": true,
+     "accentClipped": true,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 30.7
+    },
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringL": 26,
+    "ringLmax": 12,
+    "ringLTexts": [
+     "Sign out",
+     "View site",
+     "Change password",
+     "Audit trail",
+     "Reader feedback",
+     "Search telemetry"
+    ],
+    "ringB": 1,
+    "ringBmax": 4,
+    "ringBTexts": [
+     "Sign out"
+    ],
+    "ringT": 1,
+    "ringTmax": 4,
+    "ringTTexts": [
+     "«"
+    ],
+    "railClip": 1,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin",
+   "status": 200,
+   "at": "/admin",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Dashboard",
+     "linkLeft": 24,
+     "railPadLeft": 32,
+     "clips": true,
+     "accentClipped": true,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 32
+    },
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400",
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400"
+    ],
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringL": 26,
+    "ringLmax": 12,
+    "ringLTexts": [
+     "«",
+     "Dashboard",
+     "Operations centre",
+     "Data editor",
+     "Brownlow",
+     "Player links"
+    ],
+    "ringT": 1,
+    "ringTmax": 4,
+    "ringTTexts": [
+     "«"
+    ],
+    "ringB": 1,
+    "ringBmax": 9.3,
+    "ringBTexts": [
+     "Sign out"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Dashboard",
+     "linkLeft": 24,
+     "railPadLeft": 32,
+     "clips": true,
+     "accentClipped": true,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 32
+    },
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringL": 26,
+    "ringLmax": 12,
+    "ringLTexts": [
+     "Sign out",
+     "View site",
+     "Change password",
+     "Audit trail",
+     "Reader feedback",
+     "Search telemetry"
+    ],
+    "ringT": 1,
+    "ringTmax": 4,
+    "ringTTexts": [
+     "«"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 95,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/settings",
+   "status": 200,
+   "at": "/admin/settings",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Settings",
+     "linkLeft": 24,
+     "railPadLeft": 32,
+     "clips": true,
+     "accentClipped": true,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 32
+    },
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400",
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400"
+    ],
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringL": 26,
+    "ringLmax": 12,
+    "ringLTexts": [
+     "«",
+     "Dashboard",
+     "Operations centre",
+     "Data editor",
+     "Brownlow",
+     "Player links"
+    ],
+    "ringT": 1,
+    "ringTmax": 4,
+    "ringTTexts": [
+     "«"
+    ],
+    "ringB": 1,
+    "ringBmax": 9.3,
+    "ringBTexts": [
+     "Sign out"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Settings",
+     "linkLeft": 24,
+     "railPadLeft": 32,
+     "clips": true,
+     "accentClipped": true,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 32
+    },
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringL": 26,
+    "ringLmax": 12,
+    "ringLTexts": [
+     "Sign out",
+     "View site",
+     "Change password",
+     "Audit trail",
+     "Reader feedback",
+     "Search telemetry"
+    ],
+    "ringB": 1,
+    "ringBmax": 9.3,
+    "ringBTexts": [
+     "Sign out"
+    ],
+    "railClip": 2,
+    "railClipMax": 23,
+    "railClipTexts": [
+     "Sign out:0/5px el 763-805 rail 95-823 st 400/400",
+     "«\nCollapse the admin menu\nADMI:0/23px el 95-823 rail 95-823 st 0/400"
+    ],
+    "ringT": 1,
+    "ringTmax": 4,
+    "ringTTexts": [
+     "«"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 95,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  }
+ ],
+ "errors": [],
+ "login": "/admin"
+}
