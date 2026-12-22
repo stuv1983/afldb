@@ -1,0 +1,39 @@
+ws=t384 node=v22.23.2 host=streamanator at=2026-12-22T22:46:49+11:00
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/F/t384/src
+
+ ✓ tests/player-link-mutations.test.ts (195 tests) 510ms
+ ✓ tests/reference-data.test.ts (72 tests) 7026ms
+     ✓ --print-plan validates the datasets and is deterministic  661ms
+     ✓ cascade guard behaves correctly (tests/python/reference_cascade_contract.py)  308ms
+     ✓ aflw_staging_contract.py exits 0 and prints its closing line  1136ms
+     ✓ brownlow_afl_api_season_rehearsal_contract.py exits 0 and prints its closing line  500ms
+     ✓ draftguru_bridge_v2_contract.py exits 0 and prints its closing line  1528ms
+     ✓ draftguru_child_validation_v3_contract.py exits 0 and prints its closing line  843ms
+     ✓ draftguru_population_scan_contract.py exits 0 and prints its closing line  556ms
+     ✓ issue333_o2_contract.py exits 0 and prints its closing line  630ms
+ ✓ tests/v2-module-boundaries.test.ts (54 tests) 11544ms
+     ✓ web layer: no @afldb/acquisition, by alias or by relative escape  326ms
+     ✓ src, tools, packages and deploy contain no boundary violation  1337ms
+     ✓ each package loads and exports what its index declares  510ms
+     ✓ fires on forbidden imports  2565ms
+     ✓ the quarantined tool exists and the whole tree has no violation  809ms
+     ✓ every real edge is known and every known edge is real (tests/** excluded)  1589ms
+     ✓ the transitive closure of every public src/app and src/components file is clean  790ms
+     ✓ no file under src/ or packages/*/src/ imports tools/{migration,rebuild,records,aflw,email_intake}/ or legacy/  496ms
+     ✓ the CLI exits 1 with the refusal for a retired entry and for an unknown name  1568ms
+     ✓ no file under src/app/admin or src/app/api/admin imports the pipeline, datasets, the Squiggle/Kali libraries or startSettleRun  503ms
+     ✓ the AFL Tables settle CLI, run directly, refuses before .env or a connection (exit 1)  816ms
+ ✓ tests/special-records-admin.test.ts (43 tests) 71ms
+ ✓ tests/first-kick-goal-source.test.ts (23 tests) 1182ms
+     ✓ needs an explicit --acknowledge code_test_db and an evidence directory  899ms
+ ✓ tests/player-links-page.test.ts (22 tests) 388ms
+ ✓ tests/afl-api-rounds.test.ts (8 tests) 40ms
+ ✓ tests/special-records-public-filter-contract.test.ts (10 tests) 51ms
+
+ Test Files  8 passed (8)
+      Tests  427 passed (427)
+   Start at  22:46:50
+   Duration  28.06s (transform 3.79s, setup 599ms, import 4.56s, tests 20.81s, environment 2ms)
+
+EXIT=0

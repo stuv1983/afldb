@@ -1,0 +1,32 @@
+ws=t384 node=v22.23.2 host=streamanator at=2026-12-22T23:16:01+11:00
+isolated-pg: afldb_v2_fint_test verified (cluster afldb_v2_isolated, 127.0.0.1:55690); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/F/t384/src
+
+ ✓ tests/integration/first-kick-goal-reload-links.test.ts (23 tests) 53421ms
+     ✓ rekeys the legacy source_record_id in place, retry-safely  1590ms
+     ✓ keeps a resolved link, and the row id, across a reload  1506ms
+     ✓ keeps a confirmed-unlinked decision, with its audit target alive  1473ms
+     ✓ keeps the row id across a spelling correction (why 078 was reopened)  3800ms
+     ✓ keeps the row id across corrected club, round and season facts  2868ms
+     ✓ refuses a decided rename until that exact id is acknowledged  5410ms
+     ✓ allocates new ids only above max-ever-issued, and only when every active row maps  4658ms
+     ✓ retirement passes the same preflight as everything else  4203ms
+     ✓ a decided retirement is a decision loss, gated by --allow-link-loss alone  4177ms
+     ✓ leaves a first-kick-goal row owned by another source untouched  1415ms
+     ✓ rolls the early delete back when a later insert fails  2865ms
+     ✓ is idempotent: two further reloads change no row id  2869ms
+     ✓ runs the retirement preflight and accepted mutation as afldb_import (AFLDB-ISSUE-083)  1443ms
+       ✓ leaves the lifecycle columns alone on an ordinary reload (Layer 1)  1446ms
+       ✓ re-asserts a lifecycle decision the canonical row lost (Layer 2)  1459ms
+       ✓ re-creates a manual record row, and an ordinary reload leaves it alone  2864ms
+       ✓ WARNS AND RETAINS a lifecycle override whose row is absent, and proceeds  1455ms
+       ✓ REFUSES to retire a row carrying an active override, and writes nothing  1241ms
+       ✓ rolls the ENTIRE importer transaction back when the replay fails closed (gate G-5)  1447ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  23:16:02
+   Duration  55.95s (transform 503ms, setup 1.60s, import 555ms, tests 53.42s, environment 0ms)
+
+EXIT=0
