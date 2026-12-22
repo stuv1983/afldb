@@ -34,7 +34,7 @@ export function FootyRecordSeasonFixtures({
       {total === 0 ? (
         <FrEmpty title="No fixture recorded">
           AFLDB holds no scheduled matches for {season.year}.{' '}
-          <Link href={seasonHref}>Back to the {season.year} season</Link>
+          {seasonHref && <Link href={seasonHref}>Back to the {season.year} season</Link>}
         </FrEmpty>
       ) : (
         <>
@@ -56,7 +56,7 @@ export function FootyRecordSeasonFixtures({
         </>
       )}
 
-      <p className="ds-fx-back"><Link href={seasonHref}>← {season.year} season</Link></p>
+      {seasonHref && <p className="ds-fx-back"><Link href={seasonHref}>← {season.year} season</Link></p>}
     </div>
   );
 }

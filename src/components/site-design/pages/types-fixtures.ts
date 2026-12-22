@@ -23,7 +23,8 @@ export type SeasonFixturesDesignProps = WithDesign & {
   /** "1 Nov 2026": the latest stored change to the listed fixtures, or null with none. */
   recorded: string | null;
   /** `/seasons/<year>`. */
-  seasonHref: string;
+  /** The season page, or null when the season has fixtures but no `seasons` row yet (no season page exists). */
+  seasonHref: string | null;
   breadcrumbs: Crumb[];
 };
 

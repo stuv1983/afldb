@@ -37,9 +37,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { year } = await params;
   const parsed = parseSeason(year);
-  const season = parsed ? await getSeason(parsed) : null;
+  const season = parsed ? await fixtureSeason(parsed) : null;
   if (!season) return notFoundMetadata('Season');
-  const { rows } = await getSeasonFixtures(season.year);
+  const { rows } = season;
   return pageMetadata({
     title: `${season.year} ${season.league} Fixture — Rounds, Dates, Times & Venues`,
     description:
@@ -48,6 +48,23 @@ export async function generateMetadata({
     path: fixturesPath(season.year),
     noindex: rows.length === 0,
   });
+}
+
+/**
+ * The season a fixture page is for. A fixture is intent about a season the register may not have reached yet
+ * (AFLDB-ISSUE-162 D-3: no `seasons` row is needed, or created, for a fixture), so a season with fixtures but no
+ * `seasons` row still has a fixture page (league AFL: the public `fixtures` table is AFL only), without a link to a
+ * season page that does not exist. A season with neither is not found.
+ */
+async function fixtureSeason(year: number) {
+  const [season, fixtures] = await Promise.all([getSeason(year), getSeasonFixtures(year)]);
+  if (!season && fixtures.rows.length === 0) return null;
+  return {
+    year,
+    league: season?.league ?? 'AFL',
+    seasonHref: season ? seasonPath(year) : null,
+    ...fixtures,
+  };
 }
 
 export default async function SeasonFixturesPage({
@@ -59,13 +76,12 @@ export default async function SeasonFixturesPage({
   const parsed = parseSeason(year);
   if (!parsed) notFound();
 
-  const season = await getSeason(parsed);
+  const season = await fixtureSeason(parsed);
   if (!season) notFound();
 
-  const { rows, recordedOn } = await getSeasonFixtures(season.year);
+  const { rows, recordedOn, seasonHref } = season;
   const rounds = groupFixtureRounds(rows);
   const recorded = formatRecordedDate(recordedOn);
-  const seasonHref = seasonPath(season.year);
 
   const design = await getEffectiveSiteDesign();
   if (design !== 'classic') return (
@@ -78,7 +94,7 @@ export default async function SeasonFixturesPage({
       seasonHref={seasonHref}
       breadcrumbs={[
         { label: 'Seasons', href: '/seasons' },
-        { label: `${season.year} ${season.league}`, href: seasonHref },
+        { label: `${season.year} ${season.league}`, href: seasonHref ?? undefined },
         { label: 'Fixture' },
       ]}
     />
@@ -88,7 +104,7 @@ export default async function SeasonFixturesPage({
     <>
       <Breadcrumbs items={[
         { label: 'Seasons', href: '/seasons' },
-        { label: `${season.year} ${season.league}`, href: seasonHref },
+        { label: `${season.year} ${season.league}`, href: seasonHref ?? undefined },
         { label: 'Fixture' },
       ]} />
 
@@ -105,7 +121,7 @@ export default async function SeasonFixturesPage({
           <h2>No fixture recorded</h2>
           <p>
             AFLDB holds no scheduled matches for {season.year}.{' '}
-            <Link href={seasonHref}>Back to the {season.year} season</Link>
+            {seasonHref && <Link href={seasonHref}>Back to the {season.year} season</Link>}
           </p>
         </div>
       ) : (
@@ -154,9 +170,11 @@ export default async function SeasonFixturesPage({
         </>
       )}
 
-      <nav className="season-nav" aria-label="Season">
-        <Link className="btn btn-secondary" href={seasonHref}>← {season.year} season</Link>
-      </nav>
+      {seasonHref && (
+        <nav className="season-nav" aria-label="Season">
+          <Link className="btn btn-secondary" href={seasonHref}>← {season.year} season</Link>
+        </nav>
+      )}
     </>
   );
 }

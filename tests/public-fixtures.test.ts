@@ -398,6 +398,19 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
     });
   }
 
+  for (const design of ['classic', ...DESIGNS]) {
+    it(`${design}: a season with fixtures but no seasons row yet still has its fixture page, without a season link`, async () => {
+      mockState.season = null;
+      // No seasons row means no matches row (matches.season references seasons), so nothing has a result.
+      mockState.rows = edgeCaseSeason().filter((r) => r.exactCount + r.swappedCount + r.roundResultCount === 0);
+      const root = await renderFixturesPage(design);
+      expect(h1Of(root)).toEqual(['2027 AFL Fixture']);
+      expect(findAll(root, (n) => n.tag === 'a' && n.attrs.href === '/seasons/2027')).toEqual([]);
+      const rows = design === 'classic' ? classicCells(root, 'round-').order : designCells(root, 'fixtures-').order;
+      expect(rows).toHaveLength((mockState.rows as PublicFixtureRow[]).length);
+    });
+  }
+
   it('Classic empty state, and an unknown season is notFound', async () => {
     mockState.rows = [];
     const root = await renderFixturesPage('classic');

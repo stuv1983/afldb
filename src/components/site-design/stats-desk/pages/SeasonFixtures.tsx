@@ -39,7 +39,7 @@ export function StatsDeskSeasonFixtures({
         {total === 0 ? (
           <SdEmpty title="No fixture recorded">
             AFLDB holds no scheduled matches for {season.year}.{' '}
-            <Link href={seasonHref}>Back to the {season.year} season</Link>
+            {seasonHref && <Link href={seasonHref}>Back to the {season.year} season</Link>}
           </SdEmpty>
         ) : (
           <>
@@ -61,7 +61,7 @@ export function StatsDeskSeasonFixtures({
             ))}
           </>
         )}
-        <p className="ds-fx-back"><Link href={seasonHref}>← {season.year} season</Link></p>
+        {seasonHref && <p className="ds-fx-back"><Link href={seasonHref}>← {season.year} season</Link></p>}
       </div>
     </div>
   );
