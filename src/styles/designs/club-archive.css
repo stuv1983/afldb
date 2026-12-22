@@ -3715,3 +3715,10 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   min-width: 8rem;
   white-space: normal;
 }
+
+/* AFLDB-ISSUE-411 (cycle 23 Dec 2026): the club page's "Upcoming fixtures" panel. Its date is the row's pinned first cell,
+   which wraps between words on a phone (ISSUE-394, written for names); at 390px a date stood on four lines
+   ("Sat / 20 / Mar / 2027"). The date keeps one line (the selector outranks that rule). */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table tbody tr > td[data-ds-col="date"]:nth-child(1) {
+  white-space: nowrap;
+}

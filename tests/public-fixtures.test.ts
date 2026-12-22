@@ -525,6 +525,22 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
       expect(clean(textOf(root))).not.toContain('means not recorded');
     });
   }
+
+  // Cycle 23 Dec 2026, measured at 390 px on production builds: the ISSUE-394 phone rule wraps a pinned first cell
+  // between words, so the panel's date stood on four lines in Stats Desk and Club Archive. The panel carries a
+  // `ds-fx-panel` hook and each design keeps the date on one line inside it.
+  for (const design of ['stats-desk', 'club-archive'] as const) {
+    it(`${design}: the panel's date keeps one line (ds-fx-panel hook and its nowrap rule)`, async () => {
+      const root = await renderPanel(design);
+      const hook = findAll(root, (n) => (n.attrs.class ?? '').split(/\s+/).includes('ds-fx-panel'));
+      expect(hook).toHaveLength(1);
+      expect(findAll(hook[0], (n) => n.attrs['data-ds-col'] === 'date' && n.tag === 'td').length).toBe(3);
+      const css = readFileSync(`src/styles/designs/${design}.css`, 'utf8').replace(/\r\n/g, '\n');
+      const prefix = `.site-design.ds-root.ds-${design}[data-site-design="${design}"]`;
+      expect(css).toContain(`${prefix} .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table tbody tr > `
+        + 'td[data-ds-col="date"]:nth-child(1) {\n  white-space: nowrap;\n}');
+    });
+  }
 });
 
 // ---- revalidation and the proxy allow-list ----------------------------------------------------------------------
