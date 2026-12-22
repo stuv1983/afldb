@@ -18,7 +18,13 @@ import { SETTING_KEYS } from '@/lib/site-settings';
 // hoisted above ordinary top-level declarations.
 const designPool = vi.hoisted(() => ({
   selects: [] as unknown[][],
+  selectTexts: [] as string[],
   upserts: [] as unknown[][],
+  locks: [] as unknown[][],
+  /** Every statement in order: 'lock', 'select' or 'upsert'. */
+  events: [] as string[],
+  /** Runs when an advisory lock is granted: a concurrent transaction that committed while this one waited. */
+  onLock: undefined as undefined | (() => void),
   store: new Map<string, unknown>(),
   transactions: 0,
 }));
@@ -33,7 +39,11 @@ function insertedRows(): { key: unknown; value: unknown }[] {
 
 function resetStore(rows: Record<string, unknown> = {}): void {
   designPool.selects.length = 0;
+  designPool.selectTexts.length = 0;
   designPool.upserts.length = 0;
+  designPool.locks.length = 0;
+  designPool.events.length = 0;
+  designPool.onLock = undefined;
   designPool.transactions = 0;
   designPool.store = new Map(Object.entries(rows));
 }
@@ -56,14 +66,23 @@ vi.mock('next/cache', () => ({
 vi.mock('@/db/authClient', () => {
   const tag = vi.fn(async (strings: TemplateStringsArray, ...values: unknown[]) => {
     const text = strings.join('?');
+    if (/pg_advisory_xact_lock/.test(text)) {
+      designPool.locks.push(values);
+      designPool.events.push('lock');
+      designPool.onLock?.();
+      return [{ pg_advisory_xact_lock: '' }];
+    }
     if (/^\s*SELECT/i.test(text)) {
       designPool.selects.push(values);
+      designPool.selectTexts.push(text);
+      designPool.events.push('select');
       const keys = Array.isArray(values[0]) ? values[0] as unknown[] : [values[0]];
       return keys
         .filter((key) => designPool.store.has(String(key)))
         .map((key) => ({ key: String(key), value: designPool.store.get(String(key)) }));
     }
     designPool.upserts.push(values);
+    designPool.events.push('upsert');
     designPool.store.set(String(values[0]), values[1]);
     return [];
   });
@@ -262,6 +281,8 @@ describe('saveSiteSettings', () => {
     expect(designPool.store).toEqual(before);
     // The current values were read under a row lock, for exactly the form's keys.
     expect(designPool.selects).toContainEqual([FORM_KEYS]);
+    // Locked in key order, so two concurrent saves cannot deadlock (review A-L3).
+    expect(designPool.selectTexts.join('\n')).toMatch(/WHERE key = ANY\(\?\) ORDER BY key FOR UPDATE/);
   });
 
   it('changing one setting writes and audits only that key; every other row keeps its exact stored bytes', async () => {
@@ -559,6 +580,64 @@ describe('saveSiteDesign (AFLDB-ISSUE-388)', () => {
     expect(result).toEqual({ message: DESIGN_SAVED_MESSAGE, selected: 'classic' });
     expect(designPool.upserts).toEqual([[SETTING_KEYS.frontendDesign, '"classic"', 1]]);
     expect(auditInTransaction).toHaveBeenCalledTimes(1);
+  });
+
+  it('serialises on a fixed advisory lock taken before the read, in the same transaction (review A-L1)', async () => {
+    designReadiness['footy-record'] = true;
+    resetStore({ [SETTING_KEYS.frontendDesign]: '"classic"' });
+
+    await saveSiteDesign({}, designForm('footy-record', 'classic'));
+
+    expect(designPool.transactions).toBe(1);
+    expect(designPool.events).toEqual(['lock', 'select', 'upsert']);
+    expect(designPool.locks).toEqual([['afldb:site_settings:site.frontend_design']]);
+  });
+
+  it('first-ever save (no row): writes, audits previous null, and the lock is still taken (review A-L1)', async () => {
+    designReadiness['footy-record'] = true;
+
+    const result = await saveSiteDesign({}, designForm('footy-record', 'classic'));
+
+    expect(result).toEqual({ message: DESIGN_SAVED_MESSAGE, selected: 'footy-record' });
+    expect(designPool.events).toEqual(['lock', 'select', 'upsert']);
+    expect(designPool.store.get(SETTING_KEYS.frontendDesign)).toBe('"footy-record"');
+    expect(auditInTransaction).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(auditInTransaction).mock.calls[0][2]).toMatchObject({ selected: 'footy-record', previous: null });
+  });
+
+  it('two first-ever saves at once: the second waits on the lock, reads the first one\'s row, and is refused (review A-L1)', async () => {
+    designReadiness['footy-record'] = true;
+    designReadiness['stats-desk'] = true;
+    // No row. This save waits on the lock while another administrator's first save (Stats Desk) commits; when the
+    // lock is granted that row exists. Both forms were rendered with no row, i.e. showing Classic.
+    designPool.onLock = () => {
+      designPool.store.set(SETTING_KEYS.frontendDesign, '"stats-desk"');
+    };
+
+    const result = await saveSiteDesign({}, designForm('footy-record', 'classic'));
+
+    expect(result.error).toMatch(/^The selection changed to Stats Desk after this page was loaded/);
+    expect(result.selected).toBe('stats-desk');
+    expect(designPool.upserts).toEqual([]);
+    expect(auditInTransaction).not.toHaveBeenCalled();
+    expect(designPool.store.get(SETTING_KEYS.frontendDesign)).toBe('"stats-desk"');
+  });
+
+  it('a refusal that reads nothing keeps the selection from the earlier answer, never an invalid one (review A-L2)', async () => {
+    const known: SiteDesignState = { message: DESIGN_SAVED_MESSAGE, selected: 'footy-record' };
+    expect(await saveSiteDesign(known, designForm('neon', 'footy-record')))
+      .toEqual({ error: 'Choose one of the listed designs.', selected: 'footy-record' });
+    expect(await saveSiteDesign(known, designForm('club-archive', 'footy-record')))
+      .toEqual({ error: 'That design is not ready to publish. It can only be previewed.', selected: 'footy-record' });
+    expect(await saveSiteDesign(known, designForm('classic', null)))
+      .toEqual({
+        error: 'This form is out of date. Reload the page, then choose the design again.',
+        selected: 'footy-record',
+      });
+    // The prior state comes from the client: a value that is not a design is never echoed.
+    expect(await saveSiteDesign({ selected: 'neon' as never }, designForm('neon', 'classic')))
+      .toEqual({ error: 'Choose one of the listed designs.' });
+    expect(designPool.events).toEqual([]);
   });
 
   it('the readiness gate is unchanged: an unready design is refused even when the form is current', async () => {

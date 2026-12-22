@@ -145,6 +145,8 @@ export default defineConfig({
         'capture-1440',
         'capture-834',
         'capture-390',
+        // Only present with the opt-in flag (AFLDB-ISSUE-417 review A-L5).
+        ...(process.env.AFLDB_E2E_ALLOW_DESIGN_SAVE === '1' ? ['site-design-save'] : []),
       ],
       use: {
         ...devices['Desktop Chrome'],

@@ -124,13 +124,14 @@ export async function saveSiteSettings(
   // AFLDB-ISSUE-417: only the keys whose value actually changes are written, and the audit row names exactly
   // those, so `updated_at`/`updated_by` mean "last changed" and an unchanged save leaves no trace. The current
   // rows are read under FOR UPDATE in the same transaction, so two concurrent saves cannot both judge a key
-  // unchanged against a value the other is replacing. A key with no row yet is written (the read path's
+  // unchanged against a value the other is replacing; the rows are locked in key order, so two concurrent saves
+  // cannot deadlock on each other (AFLDB-ISSUE-417 review A-L3). A key with no row yet is written (the read path's
   // default is not a stored value). The comparison is on decoded values (`fromStore`, which absorbs the
   // double-encoded rows of AFLDB-ISSUE-393), never on the stored bytes.
   const changed = await authSql.begin(async (tx) => {
     const keys = submitted.map(([key]) => key);
     const currentRows = await tx<{ key: string; value: unknown }[]>`
-      SELECT key, value FROM site_settings WHERE key = ANY(${keys}) FOR UPDATE
+      SELECT key, value FROM site_settings WHERE key = ANY(${keys}) ORDER BY key FOR UPDATE
     `;
     const stored = new Map(currentRows.map((row) => [row.key, fromStore(row.value)]));
     const changedKeys: string[] = [];
@@ -223,24 +224,33 @@ function canonicalJson(value: unknown): string {
 export type SiteDesignState = SettingsState & { selected?: SiteDesign };
 
 export async function saveSiteDesign(
-  _previous: SiteDesignState,
+  prior: SiteDesignState,
   formData: FormData,
 ): Promise<SiteDesignState> {
   const admin = await requireCapability('site.settings');
 
+  // A refusal that reads nothing keeps the selection the form already knew from an earlier answer, so the form
+  // does not fall back to the selection it was first rendered with (review A-L2). It comes back from the client,
+  // so it is only echoed for display, and only if it names a design.
+  const known = isSiteDesign(prior?.selected) ? { selected: prior.selected } : {};
   const design = formData.get('design');
   if (!isSiteDesign(design)) {
-    return { error: 'Choose one of the listed designs.' };
+    return { error: 'Choose one of the listed designs.', ...known };
   }
   if (!SITE_DESIGN_READINESS[design]) {
-    return { error: 'That design is not ready to publish. It can only be previewed.' };
+    return { error: 'That design is not ready to publish. It can only be previewed.', ...known };
   }
   const expected = formData.get('expected');
   if (!isSiteDesign(expected)) {
-    return { error: 'This form is out of date. Reload the page, then choose the design again.' };
+    return { error: 'This form is out of date. Reload the page, then choose the design again.', ...known };
   }
 
   return authSql.begin(async (tx): Promise<SiteDesignState> => {
+    // The row lock below protects an existing row only; before the first save there is no row to lock, and two
+    // concurrent first saves would both pass the stale guard. This transaction-scoped lock on a fixed key, taken
+    // before the read, serialises every design save, so the second reads the first's committed row and its audit
+    // `previous` is right (AFLDB-ISSUE-417 review A-L1).
+    await tx`SELECT pg_advisory_xact_lock(hashtextextended(${SITE_DESIGN_SAVE_LOCK}, 0))`;
     const previousRows = await tx<{ key: string; value: unknown }[]>`
       SELECT key, value FROM site_settings WHERE key = ${SETTING_KEYS.frontendDesign} FOR UPDATE
     `;
@@ -284,6 +294,9 @@ export async function saveSiteDesign(
     };
   });
 }
+
+/** The advisory-lock key every design save takes (a constant, not an export: this is a 'use server' file). */
+const SITE_DESIGN_SAVE_LOCK = 'afldb:site_settings:site.frontend_design';
 
 function siteDesignLabel(design: SiteDesign): string {
   return SITE_DESIGNS.find((option) => option.value === design)?.label ?? design;
