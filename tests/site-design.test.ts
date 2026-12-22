@@ -4307,4 +4307,55 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     // The pinned column's own convention is untouched (horizontal, per control, no container padding).
     expect(globals.some((r) => r.decls['scroll-margin-inline-start'] === '9.5rem')).toBe(true);
   });
+
+  // Measured on a loopback build (1440x800, 8 admin routes, Tab and Shift+Tab): the 1,127px sticky rail put focus wholly
+  // below the viewport on 41 steps per engine, and in Firefox under the sticky header on 10. Bounding it removed both.
+  it('ISSUE-406 admin residual: the sticky admin rail is bounded under the header and scrolls itself, admin-scoped, sticky widths only', () => {
+    type Found = { selector: string; decls: Record<string, string>; media: string | null };
+    const rulesOf = (css: string): Found[] => {
+      const found: Found[] = [];
+      parseCss(css).walkRules((rule) => {
+        const decls: Record<string, string> = {};
+        rule.each((child) => { if (child.type === 'decl') decls[child.prop] = child.value; });
+        const parent = rule.parent;
+        const media = parent?.type === 'atrule' && (parent as AtRule).name.toLowerCase() === 'media' ? (parent as AtRule).params.replace(/\s+/g, ' ') : null;
+        for (const selector of rule.selectors.map((s) => s.trim().replace(/\s+/g, ' '))) found.push({ selector, decls, media });
+      });
+      return found;
+    };
+    const globals = rulesOf(sdRead('src/styles/globals.css'));
+    const rail = globals.filter((r) => r.selector === '.admin-nav');
+    // The rail is sticky under the header everywhere but the 640px band, where it is static.
+    expect(rail.filter((r) => r.media === null).map((r) => [r.decls.position, r.decls.top])).toEqual([['sticky', 'var(--header-h)']]);
+    expect(rail.filter((r) => r.media === '(max-width: 640px)').map((r) => r.decls.position)).toEqual(['static']);
+    // The bound: one rule, exactly the complementary band, the space under the header, scrolling itself.
+    const bounded = globals.filter((r) => 'max-height' in r.decls && /admin/.test(r.selector));
+    expect(bounded).toEqual([{
+      selector: '.admin-nav',
+      media: '(min-width: 641px)',
+      decls: { 'max-height': 'calc(100vh - var(--header-h))', 'overflow-y': 'auto', 'overscroll-behavior': 'contain' },
+    }]);
+    // Admin-scoped: every globals selector naming the rail is an `.admin-*` selector, and no design, theme or layout
+    // stylesheet mentions it, so public pages and the three designs' own chrome are untouched.
+    const naming = globals.filter((r) => /admin-nav/.test(r.selector));
+    expect(naming.length).toBeGreaterThan(0);
+    for (const r of naming) expect(r.selector, r.selector).toMatch(/^\.admin-(nav|shell)\b/);
+    for (const file of ['themes.css', 'layouts.css', 'designs/frame.css', 'designs/footy-record.css', 'designs/stats-desk.css', 'designs/club-archive.css']) {
+      expect(sdRead(`src/styles/${file}`), `${file} does not mention admin-nav`).not.toMatch(/admin-nav/);
+    }
+    // ...and the class is rendered only under src/app/admin/.
+    const renderers: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of bfs.readdirSync(dir, { withFileTypes: true })) {
+        const full = bpath.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(tsx?|jsx?)$/.test(entry.name) && /['"`]admin-nav\b/.test(bfs.readFileSync(full, 'utf8'))) {
+          renderers.push(bpath.relative(SD_ROOT, full).split(bpath.sep).join('/'));
+        }
+      }
+    };
+    walk(bpath.join(SD_ROOT, 'src'));
+    expect(renderers.length).toBeGreaterThan(0);
+    for (const file of renderers) expect(file).toMatch(/^src\/app\/admin\//);
+  });
 });
