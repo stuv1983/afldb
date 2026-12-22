@@ -750,7 +750,8 @@ async function backlogPartitionViolations(q: Q, expected: DraftExpectation): Pro
  * The matching backlog recorded as open data issues, as a SET on the writer's identity (AFLDB-ISSUE-416, OD-G1; the
  * writer is tools/rebuild/draftguru/backlog_issues.sql, run by both import_draftguru.py write paths). Every backlog
  * person has exactly one open `unlinked_player_with_games` issue keyed `draftguru-person:<player_url>` on its own
- * draft_persons row, and every open issue of that type names a current backlog person. Empty means it holds.
+ * draft_persons row (or, owner decision OD-G6, a standing documented acceptance recorded against the games still
+ * reported), and every open issue of that type names a current backlog person. Empty means it holds.
  */
 async function backlogIssueViolations(q: Q): Promise<string[]> {
   const rows = await q<{ kind: string; key: string | null; n: number }[]>`
@@ -765,7 +766,7 @@ async function backlogIssueViolations(q: Q): Promise<string[]> {
       -- own resolutions, none of which is an acceptance) recorded against the games the source still reports.
       SELECT b.key FROM backlog b
         JOIN draft_persons dp ON dp.id = b.id
-       WHERE (SELECT r.resolution IS NOT NULL
+       WHERE (SELECT r.resolution IS NOT NULL AND btrim(r.resolution) <> ''
                      AND NOT starts_with(r.resolution, 'linked to player ')
                      AND r.resolution NOT IN ('no longer reported as having played a senior game',
                                               'no longer carried by the DraftGuru source',
@@ -942,7 +943,11 @@ describe('gate: draft links', () => {
         SELECT max(resolution) AS resolution, count(*) FILTER (WHERE resolved_at IS NULL)::int AS open
           FROM data_issues WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key}
       `;
-      return { unrecorded, first, afterFirst, issue, second, third, afterThird: await backlogIssueViolations(q), closed };
+      const afterThird = await backlogIssueViolations(q);
+      // A writer's own resolution is never an acceptance (OD-G6): unlinked again, he is refiled.
+      await q`UPDATE draft_persons SET player_id = NULL, link_status = 'unmatched', is_matching_backlog = true WHERE id = ${played.id}`;
+      const fourth = await runBacklogWriter(q);
+      return { unrecorded, first, afterFirst, issue, second, third, afterThird, closed, fourth, afterFourth: await backlogIssueViolations(q) };
     });
     expect(result.unrecorded).toEqual([expect.stringContaining('1 matching-backlog person(s) with no open unlinked_player_with_games issue')]);
     expect(result.first).toEqual({ opened: 1, refreshed: 0, resolved: 0, superseded: 0 });
@@ -953,6 +958,8 @@ describe('gate: draft links', () => {
     expect(result.third).toEqual({ opened: 0, refreshed: 0, resolved: 1, superseded: 0 });
     expect(result.afterThird).toEqual([]);
     expect(result.closed).toEqual({ resolution: `linked to player ${played.playerId} (${played.method})`, open: 0 });
+    expect(result.fourth).toEqual({ opened: 1, refreshed: 0, resolved: 0, superseded: 0 });
+    expect(result.afterFourth).toEqual([]);
   });
 
   it('files nothing for a confirmed never-played person and supersedes an unkeyed legacy issue (the real writer)', async () => {
@@ -1005,6 +1012,7 @@ describe('gate: draft links', () => {
         SELECT id, player_url AS url FROM draft_persons
          WHERE player_url = ANY(${confirmed}::text[]) AND player_id IS NULL ORDER BY player_url LIMIT 1
       `;
+      expect(person, 'an unlinked confirmed_unlinked person on the base').toBeDefined();
       const key = `draftguru-person:${person.url}`;
       const issues = async () => (await q<{ open: number; total: number }[]>`
         SELECT count(*) FILTER (WHERE resolved_at IS NULL)::int AS open, count(*)::int AS total
@@ -1038,7 +1046,26 @@ describe('gate: draft links', () => {
       const beforeChanged = await personRow();
       const changedRun = await runBacklogWriter(q);
       const changedState = { ...(await issues()), gate: await backlogIssueViolations(q), untouched: (await personRow()) === beforeChanged };
-      return { nullRun, nullState, opened, openedState, untouched, rerun, acceptedRun, acceptedState, changedRun, changedState };
+      // Back to the accepted figure while a row is open: an acceptance never closes an open row.
+      await q`UPDATE draft_persons SET reported_games = 3 WHERE id = ${person.id}`;
+      const revertRun = await runBacklogWriter(q);
+      const revertState = await issues();
+      // The writer's own "no longer reported" resolution is not an acceptance: games return, the issue is refiled.
+      await q`UPDATE draft_persons SET reported_games = 0, is_matching_backlog = false WHERE id = ${person.id}`;
+      const zeroRun = await runBacklogWriter(q);
+      await q`UPDATE draft_persons SET reported_games = 3, is_matching_backlog = true WHERE id = ${person.id}`;
+      const returnRun = await runBacklogWriter(q);
+      // Nor is an administrator's link resolution, nor a blank resolution.
+      const refused = [];
+      for (const resolution of ['linked to player 1 by an administrator', '   ']) {
+        await q`
+          UPDATE data_issues SET resolved_at = now(), resolution = ${resolution}
+           WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} AND resolved_at IS NULL
+        `;
+        refused.push({ gate: (await backlogIssueViolations(q)).length, run: await runBacklogWriter(q) });
+      }
+      return { nullRun, nullState, opened, openedState, untouched, rerun, acceptedRun, acceptedState, changedRun, changedState,
+        revertRun, revertState, zeroRun, returnRun, refused, finalState: await issues() };
     });
     const zero = { opened: 0, refreshed: 0, resolved: 0, superseded: 0 };
     expect(result.nullRun).toEqual(zero);
@@ -1051,6 +1078,12 @@ describe('gate: draft links', () => {
     expect(result.acceptedState).toEqual({ open: 0, total: 1, gate: [] });
     expect(result.changedRun).toEqual({ ...zero, opened: 1 });
     expect(result.changedState).toEqual({ open: 1, total: 2, gate: [], untouched: true });
+    expect(result.revertRun).toEqual({ ...zero, refreshed: 1 });
+    expect(result.revertState).toEqual({ open: 1, total: 2 });
+    expect(result.zeroRun).toEqual({ ...zero, resolved: 1 });
+    expect(result.returnRun).toEqual({ ...zero, opened: 1 });
+    expect(result.refused).toEqual([{ gate: 1, run: { ...zero, opened: 1 } }, { gate: 1, run: { ...zero, opened: 1 } }]);
+    expect(result.finalState).toEqual({ open: 1, total: 5 });
   });
 
   it('refuses an accepted resolution recorded against games the source no longer reports (OD-G6)', async () => {
@@ -1062,6 +1095,7 @@ describe('gate: draft links', () => {
         SELECT id, player_url AS url FROM draft_persons
          WHERE player_url = ANY(${confirmed}::text[]) AND player_id IS NULL ORDER BY player_url LIMIT 1
       `;
+      expect(person, 'an unlinked confirmed_unlinked person on the base').toBeDefined();
       await q`UPDATE draft_persons SET reported_games = 3, is_matching_backlog = true WHERE id = ${person.id}`;
       await runBacklogWriter(q);
       await q`

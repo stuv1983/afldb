@@ -13,7 +13,7 @@
 --   identity   issue_key = 'draftguru-person:' || player_url. player_url is the durable source key (dg_person_id is a
 --              per-load rank a reload can permute, migration 069). entity_type 'draft_person', entity_id = the durable
 --              draft_persons row id.
---   open       one open issue per backlog person. uq_data_issues_open_by_key (migration 076) makes a second open row
+--   open       one open issue per backlog person (unless an accepted resolution stands, below). uq_data_issues_open_by_key (migration 076) makes a second open row
 --              for the same person unrepresentable, and ON CONFLICT refreshes the existing one only when its
 --              entity_id, description or details differ, so a re-run changes nothing.
 --   resolve    an open keyed issue whose person is no longer backlog is resolved, never deleted, with the reason:
@@ -22,7 +22,7 @@
 --              superseded, so a legacy-descended database cannot carry two open rows for one person.
 --   accepted   (owner decision OD-G6, 22 Dec 2026) a documented, accepted data-quality resolution is respected: a
 --              backlog person with no open row whose LATEST resolved row for the key carries a non-writer resolution
---              (anything but the writer's fixed strings and the link resolutions, which all begin 'linked to player ')
+--              (not blank, and none of the writer's fixed strings or the link resolutions, which all begin 'linked to player ')
 --              and whose recorded reported_games equals the current one gets no new issue. The material evidence is
 --              reported_games, the figure the discrepancy is about; when it changes, a new issue is opened. An open
 --              row is never closed by an acceptance.
@@ -52,7 +52,7 @@ accepted AS (
                           WHERE r.issue_type = 'unlinked_player_with_games' AND r.issue_key = b.issue_key
                             AND r.resolved_at IS NOT NULL
                           ORDER BY r.resolved_at DESC, r.id DESC LIMIT 1) latest
-                  WHERE latest.resolution IS NOT NULL
+                  WHERE latest.resolution IS NOT NULL AND btrim(latest.resolution) <> ''
                     AND NOT starts_with(latest.resolution, 'linked to player ')
                     AND latest.resolution NOT IN ('no longer reported as having played a senior game',
                                                   'no longer carried by the DraftGuru source',
