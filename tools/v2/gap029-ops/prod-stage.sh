@@ -14,6 +14,12 @@
 #   bash prod-stage.sh report    R S RUN                      print (or, for an unrecorded apply, derive) the outcome
 #   bash prod-stage.sh state     R S RUN                      read-only classification of the live database against the plan
 #   bash prod-stage.sh accept    R S RUN                      read-only acceptance: outcome + state (+ S3/I336/I350 verify) -> accepted/S.json
+#   bash prod-stage.sh ledger    R base|candidate             read-only (AFLDB-ISSUE-351): the live identity, and the live migration ledger exactly the
+#                                                             profile's release-base ledger (before the release's migration) or candidate ledger (after it)
+#
+# AFLDB-ISSUE-351 (migration 119): prep and every phase first prove that the pinned checkout's src/db/migrations is exactly the profile's pinned ledger
+# (gap029-ops.ts check-ledger-tree); preflight compares the live rows, last name AND ordered-names digest with the pin. Nothing derives the expectation
+# from the checkout: the checkout is only checked against the reviewed profile.
 #
 # There is NO retry, NO rollback claim after a commit and NO restore in this script. Connection strings are read from <checkout>/.env into environment
 # variables of the child process only; they are never in argv and never printed. GAP029_PROFILE overrides the production profile (a simulation passes its own).
@@ -27,7 +33,7 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 PROFILE=${GAP029_PROFILE:-$HERE/profile.production.env}
 [ -r "$PROFILE" ] || stop "profile unreadable"
 if grep -qvE '^(#.*|[A-Z_]+="[^"$`\\]*"|)$' "$PROFILE"; then stop "profile contains a line that is not KEY=\"plain value\""; fi
-if grep -E '^[A-Z_]+=' "$PROFILE" | cut -d= -f1 | grep -qvxE 'PROFILE_NAME|EVIDENCE_CLASS|EXPECT_HOST|EXPECT_USER|PROD_CHECKOUT|OPS_ROOT|BACKUP_ROOT|PGBIN|NODE|PYTHON|EXPECT_SYSID|EXPECT_OID|EXPECT_CLUSTER|EXPECT_DB|EXPECT_DB_HOST|EXPECT_DB_PORT|EXPECT_LEDGER_ROWS|EXPECT_LEDGER_LAST|EXPECT_EXT|EXPECT_DB_OWNER|WRITER_UNITS|ALL_UNITS|TIMER_UNIT|SSH_HOST'; then
+if grep -E '^[A-Z_]+=' "$PROFILE" | cut -d= -f1 | grep -qvxE 'PROFILE_NAME|EVIDENCE_CLASS|EXPECT_HOST|EXPECT_USER|PROD_CHECKOUT|OPS_ROOT|BACKUP_ROOT|PGBIN|NODE|PYTHON|EXPECT_SYSID|EXPECT_OID|EXPECT_CLUSTER|EXPECT_DB|EXPECT_DB_HOST|EXPECT_DB_PORT|EXPECT_LEDGER_ROWS|EXPECT_LEDGER_LAST|EXPECT_LEDGER_NAMES_DIGEST|RELEASE_BASE_LEDGER_ROWS|RELEASE_BASE_LEDGER_LAST|RELEASE_BASE_LEDGER_NAMES_DIGEST|RELEASE_PENDING_MIGRATIONS|EXPECT_EXT|EXPECT_DB_OWNER|WRITER_UNITS|ALL_UNITS|TIMER_UNIT|SSH_HOST'; then
   stop "profile sets a key that is not in the profile grammar"; fi
 # shellcheck disable=SC1090
 . "$PROFILE"
@@ -59,7 +65,10 @@ need_checkout() {
   cd "$CAND" 2>/dev/null || stop "no pinned checkout at $CAND: run prep first"
   [ "$(git rev-parse HEAD)" = "$R" ] || stop "pinned checkout is not at $R"
   [ "$(git status --porcelain | wc -l)" = 0 ] || stop "pinned checkout is not clean"
+  ledger_tree
 }
+# AFLDB-ISSUE-351: the pinned checkout's migrations must be exactly the profile's pinned ledger (and its release base and pending set), or nothing runs.
+ledger_tree() { OPSCLI check-ledger-tree --profile "$PROFILE" || stop "the pinned checkout's migrations are not the profile's pinned ledger (candidate/profile incompatibility): nothing was run" 3; }
 # AFLDB-ISSUE-336: ONE stage grammar for both the stage and the run name. The run name is what
 # `capture` generates (RUN=$S-$STAMP, STAMP=%Y%m%dT%H%M%SZ), so it must admit every stage the
 # allowlist admits; before this, I336 was an accepted stage whose every run name was refused.
@@ -120,12 +129,14 @@ preflight_checks() {
   local IDV
   IDV=$(q -c "SELECT current_database(), current_user, (SELECT oid::text FROM pg_database WHERE datname=current_database()), (SELECT system_identifier::text FROM pg_control_system()),
      (SELECT count(*)::text FROM afldb_meta.schema_migrations), (SELECT max(name COLLATE \"C\") FROM afldb_meta.schema_migrations),
-     (SELECT string_agg(extname||'='||extversion, ' ' ORDER BY extname) FROM pg_extension)") || stop "identity query failed" 5
-  local V_DB V_USER V_OID V_SYSID V_LROWS V_LLAST V_EXT
-  IFS=$'\t' read -r V_DB V_USER V_OID V_SYSID V_LROWS V_LLAST V_EXT <<< "$IDV"
-  echo "live identity: db=$V_DB user=$V_USER oid=$V_OID system=$V_SYSID ledger=$V_LROWS/$V_LLAST"
+     (SELECT string_agg(extname||'='||extversion, ' ' ORDER BY extname) FROM pg_extension),
+     (SELECT encode(sha256(convert_to(coalesce(string_agg(name, E'\\n' ORDER BY name COLLATE \"C\") || E'\\n', ''), 'UTF8')), 'hex') FROM afldb_meta.schema_migrations)") || stop "identity query failed" 5
+  local V_DB V_USER V_OID V_SYSID V_LROWS V_LLAST V_EXT V_LDIG
+  IFS=$'\t' read -r V_DB V_USER V_OID V_SYSID V_LROWS V_LLAST V_EXT V_LDIG <<< "$IDV"
+  echo "live identity: db=$V_DB user=$V_USER oid=$V_OID system=$V_SYSID ledger=$V_LROWS/$V_LLAST names_digest=$V_LDIG"
   [ "$V_DB" = "$EXPECT_DB" ] && [ "$V_USER" = afldb_backup ] && [ "$V_OID" = "$EXPECT_OID" ] && [ "$V_SYSID" = "$EXPECT_SYSID" ] && [ "$V_LROWS" = "$EXPECT_LEDGER_ROWS" ] \
-    && [ "$V_LLAST" = "$EXPECT_LEDGER_LAST" ] && [ "$V_EXT" = "$EXPECT_EXT" ] || stop "live identity, ledger or extensions differ from the expected production state" 5
+    && [ "$V_LLAST" = "$EXPECT_LEDGER_LAST" ] && [ "$V_LDIG" = "$EXPECT_LEDGER_NAMES_DIGEST" ] && [ "$V_EXT" = "$EXPECT_EXT" ] \
+    || stop "live identity, ledger or extensions differ from the expected production state (for the ledger, 'ledger $R candidate' lists missing and unexpected migrations)" 5
   step "preflight $S: actor auth_users.id 1 (migration-105 predicate by plain SELECTs; no function call)"
   local OWN="${GAP029_OWNER_EMAIL:-}"
   if [ -n "$OWN" ] && ! [[ "$OWN" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+$ ]]; then stop "GAP029_OWNER_EMAIL is not a plain e-mail address" 2; fi
@@ -167,6 +178,7 @@ prep)
   echo "prod_checkout_unchanged: head=$(GIT_OPTIONAL_LOCKS=0 git -C "$PROD_CHECKOUT" rev-parse HEAD) status_lines=$(GIT_OPTIONAL_LOCKS=0 git -C "$PROD_CHECKOUT" status --porcelain | wc -l)"
   node --import tsx --conditions=react-server -e "import('./tools/v2/gap029-ops-lib.ts').then(m=>console.log('wrapper library loads; stages', Object.keys(m.STAGES).join(',')))" || stop "tsx cannot load the wrapper library" 3
   PYTHONDONTWRITEBYTECODE=1 "$PYTHON" -c 'import psycopg,sys;print("python", sys.version.split()[0], "psycopg", psycopg.__version__)' || stop "the stage python has no psycopg" 3
+  ledger_tree
   echo "profile=$PROFILE_NAME class=$EVIDENCE_CLASS profile_sha256=$(sha256sum "$PROFILE" | cut -d' ' -f1)"
   ;;
 
@@ -322,6 +334,23 @@ accept)
   OPSCLI accept-write --stage "$S" --run-dir "$RUNDIR" --accepted-dir "$OPS/accepted" || stop "could not record the acceptance" 24
   echo "ACCEPTED stage=$S run=$RUN"
   echo "ANALYZE is not run by this wrapper (no privilege grant is authorised); the stage tools and autovacuum own statistics."
+  ;;
+
+ledger)   # AFLDB-ISSUE-351: read-only; the release's pre-migration (base) and post-migration (candidate) proof
+  WANT=${3:-}; [[ "$WANT" =~ ^(base|candidate)$ ]] || stop "ledger needs base (before the release's migration) or candidate (after it)" 2
+  need_checkout
+  step "ledger $WANT: live identity (read-only session)"
+  creds AFLDB_BACKUP_DATABASE_URL afldb_backup || stop "afldb_backup credential not usable (value not printed)" 2
+  IDV=$(q -c "SELECT current_database(), current_user, (SELECT oid::text FROM pg_database WHERE datname=current_database()), (SELECT system_identifier::text FROM pg_control_system())") \
+    || { drop_dsns; stop "identity query failed" 5; }
+  IFS=$'\t' read -r V_DB V_USER V_OID V_SYSID <<< "$IDV"
+  echo "live identity: db=$V_DB user=$V_USER oid=$V_OID system=$V_SYSID"
+  [ "$V_DB" = "$EXPECT_DB" ] && [ "$V_USER" = afldb_backup ] && [ "$V_OID" = "$EXPECT_OID" ] && [ "$V_SYSID" = "$EXPECT_SYSID" ] || { drop_dsns; stop "live identity differs from the expected production identity" 5; }
+  step "ledger $WANT: the live migration ledger against the profile's $WANT ledger"
+  LIVE=$(q -c "SELECT name FROM afldb_meta.schema_migrations ORDER BY name COLLATE \"C\"") || { drop_dsns; stop "ledger query failed" 5; }
+  drop_dsns
+  printf '%s\n' "$LIVE" | OPSCLI ledger-check --profile "$PROFILE" --want "$WANT" || stop "the live migration ledger is not the profile's $WANT ledger; nothing was changed" 5
+  echo "LEDGER_OK want=$WANT class=$EVIDENCE_CLASS"
   ;;
 
 *) stop "unknown phase $PHASE" 2 ;;

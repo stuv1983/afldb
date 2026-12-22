@@ -1,0 +1,7 @@
+== prep: verify upload, extract, pin (idempotent) 2026-12-22T01:59:13Z
+pinned_checkout=/mnt/ssd/afldb-c1222-351-life/ops-r0/7d92042f/cand HEAD=7d92042fd11010eaa20966e2f49ae7a93e286568 tracked=10280 dirty=0 node=v22.23.2
+prod_checkout_unchanged: head=7d92042fd11010eaa20966e2f49ae7a93e286568 status_lines=0
+wrapper library loads; stages S1,S2,S3,S4,I336,I350
+python 3.12.3 psycopg 3.3.10
+profile=sim class=SIMULATION profile_sha256=b9e9b7de19fa3328a14514e7cc45a1c831884df01ece4023daf164f0724e4d15
+== DONE prep 2026-12-22T01:59:24Z

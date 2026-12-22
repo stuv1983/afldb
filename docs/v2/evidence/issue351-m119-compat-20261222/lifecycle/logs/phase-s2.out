@@ -1,0 +1,8 @@
+2026-12-22T01:59:24Z RUN s2-prep-n (want exit 0): bash /mnt/ssd/afldb-c1222-351-life/in/m119-life.sh prep a073cdd9612bd4a042b8b1ec065ab3742997f8b7
+s2-prep-n	0	0	PASS	LEDGER TREE PASS candidate 119/119_draftguru_gate_app_read.sql digest e8692e64e5224fef; release base 118/118_fixtures_unconfirmed_participants.sql; pending 119_draftguru_gate_app_read.sql
+2026-12-22T01:59:49Z RUN s2-preflight-n-at-118 (want exit 5): ps_ a073cdd9612bd4a042b8b1ec065ab3742997f8b7 preflight a073cdd9612bd4a042b8b1ec065ab3742997f8b7 I350
+s2-preflight-n-at-118	5	5	PASS	STOP: live identity, ledger or extensions differ from the expected production state (for the ledger, 'ledger a073cdd9612bd4a042b8b1ec065ab3742997f8b7 candidate' lists missing and unexpected migrations)
+2026-12-22T01:59:49Z RUN s2-ledger-n-base-at-118 (want exit 0): ps_ a073cdd9612bd4a042b8b1ec065ab3742997f8b7 ledger a073cdd9612bd4a042b8b1ec065ab3742997f8b7 base
+s2-ledger-n-base-at-118	0	0	PASS	LEDGER_OK want=base class=SIMULATION
+2026-12-22T01:59:50Z RUN s2-ledger-n-candidate-at-118 (want exit 5): ps_ a073cdd9612bd4a042b8b1ec065ab3742997f8b7 ledger a073cdd9612bd4a042b8b1ec065ab3742997f8b7 candidate
+s2-ledger-n-candidate-at-118	5	5	PASS	STOP: the live migration ledger is not the profile's candidate ledger; nothing was changed

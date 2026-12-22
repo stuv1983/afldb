@@ -37,6 +37,7 @@ import {
   restartInstruction,
   auditActivation,
   checkRollbackLedger,
+  ledgerNamesDigest,
   classifyDrift,
   cmdPromote,
   compareNodeModulesToLock,
@@ -505,8 +506,21 @@ describe('AFLDB-ISSUE-351 — the attended gate and the activation audit (pure)'
     expect(checkRollbackLedger({ targetHead: '117_x.sql', ledgerHead: '118_y.sql', accept: '118_y.sql' })).toMatchObject({ ok: true, status: 'accepted' });
     // The acknowledgement must name THIS ledger head; another value does not pass.
     expect(checkRollbackLedger({ targetHead: '117_x.sql', ledgerHead: '118_y.sql', accept: '117_x.sql' }).ok).toBe(false);
-    expect(checkRollbackLedger({ targetHead: '119_z.sql', ledgerHead: '118_y.sql', accept: undefined }).message).toMatch(/expects 1 migration\(s\) the database has not applied/);
-    expect(checkRollbackLedger({ targetHead: '117_x.sql', ledgerHead: 'garbage', accept: undefined })).toMatchObject({ ok: false, status: 'bad-input' });
+    // AFLDB-ISSUE-351 (migration 119): a database BEHIND the target is refused, and no acknowledgement passes it.
+    const behind = checkRollbackLedger({ targetHead: '119_z.sql', ledgerHead: '118_y.sql', accept: undefined });
+    expect(behind).toMatchObject({ ok: false, status: 'schema-behind' });
+    expect(behind.message).toMatch(/expects 1 migration\(s\) the database has not applied.*--accept-schema-ahead does not apply/);
+    expect(checkRollbackLedger({ targetHead: '119_z.sql', ledgerHead: '118_y.sql', accept: '118_y.sql' })).toMatchObject({ ok: false, status: 'schema-behind' });
+    // Names, not numbers alone: the same number under another name is a diverged schema; no acknowledgement passes it.
+    for (const accept of [undefined, '119_other.sql', '119_draftguru_gate_app_read.sql']) {
+      expect(checkRollbackLedger({ targetHead: '119_draftguru_gate_app_read.sql', ledgerHead: '119_other.sql', accept })).toMatchObject({ ok: false, status: 'name-mismatch' });
+    }
+    // The successor release's rollback (target built at 118, ledger 119): refused without, accepted only with, the exact ledger head.
+    const r119 = { targetHead: '118_fixtures_unconfirmed_participants.sql', ledgerHead: '119_draftguru_gate_app_read.sql' };
+    expect(checkRollbackLedger({ ...r119, accept: undefined })).toMatchObject({ ok: false, status: 'mismatch' });
+    expect(checkRollbackLedger({ ...r119, accept: '119_other.sql' })).toMatchObject({ ok: false, status: 'mismatch' });
+    expect(checkRollbackLedger({ ...r119, accept: '119_draftguru_gate_app_read.sql' })).toMatchObject({ ok: true, status: 'accepted' });
+    for (const head of ['garbage', '119_X.sql', '119-x.sql', '19_x.sql']) expect(checkRollbackLedger({ targetHead: '117_x.sql', ledgerHead: head, accept: undefined })).toMatchObject({ ok: false, status: 'bad-input' });
   });
 
   it('compares the installed tree with the lock: version, integrity, extraneous and missing, but not optional or omitted dev packages', () => {
@@ -1122,6 +1136,13 @@ describe.runIf(linux)('AFLDB-ISSUE-329 — route on Linux: failed builds never t
     return r.stdout.trim();
   };
 
+  const ledgerProfile = (names: string[], pending: string[]) => {
+    const base = names.slice(0, names.length - pending.length);
+    writeFileSync(join(checkout, 'tools', 'v2', 'gap029-ops', 'profile.production.env'), [
+      `EXPECT_LEDGER_ROWS="${names.length}"`, `EXPECT_LEDGER_LAST="${names.at(-1)}"`, `EXPECT_LEDGER_NAMES_DIGEST="${ledgerNamesDigest(names)}"`,
+      `RELEASE_BASE_LEDGER_ROWS="${base.length}"`, `RELEASE_BASE_LEDGER_LAST="${base.at(-1)}"`, `RELEASE_BASE_LEDGER_NAMES_DIGEST="${ledgerNamesDigest(base)}"`,
+      `RELEASE_PENDING_MIGRATIONS="${pending.join(' ')}"`, ''].join('\n'));
+  };
   const commit = (mode: string, color: string) => {
     writeFileSync(join(checkout, 'MODE'), `${mode}\n`);
     writeFileSync(join(checkout, 'COLOR'), `${color}\n`);
@@ -1252,6 +1273,9 @@ describe.runIf(linux)('AFLDB-ISSUE-329 — route on Linux: failed builds never t
     writeFileSync(join(checkout, '.env'), 'DATABASE_URL=postgres://fixture-app\nAFLDB_OWNER_DATABASE_URL=postgres://fixture-owner\nPORT=3100\n');
     mkdirSync(join(checkout, 'src', 'db', 'migrations'), { recursive: true });
     writeFileSync(join(checkout, 'src', 'db', 'migrations', '001_init.sql'), 'select 1;\n');
+    // AFLDB-ISSUE-351: every revision carries the production ledger contract (release.mjs build refuses a production build without it).
+    mkdirSync(join(checkout, 'tools', 'v2', 'gap029-ops'), { recursive: true });
+    ledgerProfile(['001_init.sql'], []);
     revs.good1 = commit('good', 'red');
     revs.fail = commit('fail', 'red');
     revs.hang = commit('hang', 'red');
@@ -1259,7 +1283,14 @@ describe.runIf(linux)('AFLDB-ISSUE-329 — route on Linux: failed builds never t
     revs.typefail = commit('typefail', 'red');
     // good2 carries one more migration than good1: its release records a newer migration head (ISSUE-351).
     writeFileSync(join(checkout, 'src', 'db', 'migrations', '002_more.sql'), 'select 2;\n');
+    ledgerProfile(['001_init.sql', '002_more.sql'], ['002_more.sql']);
     revs.good2 = commit('good', 'blue');
+    // A side revision that adds a migration without moving the profile: the CAND5 defect class. The checkout returns to good2.
+    git('checkout', '-q', '-b', 'i351-incompatible');
+    writeFileSync(join(checkout, 'src', 'db', 'migrations', '003_unpinned.sql'), 'select 3;\n');
+    revs.incompatible = commit('good', 'green');
+    git('checkout', '-q', '-');
+    expect(git('rev-parse', 'HEAD')).toBe(revs.good2);
     // Host-state fixtures for the attended gate (ISSUE-351): the gate never reads this machine's apt or systemd here.
     const hostState = (over: Record<string, unknown>) => JSON.stringify({
       aptActive: [], aptProcesses: [], nextAptUpgradeMs: Date.now() + 20 * 3_600_000,
@@ -1302,6 +1333,18 @@ describe.runIf(linux)('AFLDB-ISSUE-329 — route on Linux: failed builds never t
     expect(failures).toEqual([]);
     await assertIntact(ids[0], null);
   }, 120_000);
+
+  it('AFLDB-ISSUE-351: a production build of a revision whose profile does not expect its own migrations is refused before any workspace', async () => {
+    const before = readdirSync(join(root, 'builds')).length;
+    const run = await build(revs.incompatible).done;
+    expect(run.code).toBe(1);
+    expect(run.out).toMatch(/REFUSED: candidate\/profile ledger incompatibility at [0-9a-f]{12}: .*EXPECT_LEDGER_ROWS is 2, but the revision's migration count is 3/);
+    expect(run.out).toMatch(/nothing was built or recorded/);
+    expect(readdirSync(join(root, 'builds')).length).toBe(before);
+    await assertIntact(ids[0], null);
+    const info = JSON.parse(readFileSync(join(root, 'releases', ids[0], 'release.json'), 'utf8'));
+    expect(info.migrationLedger).toMatchObject({ status: 'ok', rows: 1, last: '001_init.sql', pending: [], problems: [] });
+  }, 60_000);
 
   it('a type error fails the build; off-host type-checking needs recorded evidence; nothing changes', async () => {
     const failures = await whileServing(async () => {
@@ -1456,6 +1499,16 @@ describe.runIf(linux)('AFLDB-ISSUE-329 — route on Linux: failed builds never t
     // ... and only an acknowledgement that names that ledger head passes.
     const wrongAck = await tool('rollback', '--to', ids[1], ...att(), '--ledger-head', '003_later.sql', '--accept-schema-ahead', '002_more.sql');
     expect(wrongAck.code).toBe(1);
+    same();
+    // AFLDB-ISSUE-351: names, not numbers. The same number under another name, or a database behind the target, is refused
+    // whatever acknowledgement is given; the links never move.
+    const diverged = await tool('rollback', '--to', ids[1], ...att(), '--ledger-head', '002_other.sql', '--accept-schema-ahead', '002_other.sql');
+    expect(diverged.code).toBe(1);
+    expect(diverged.out).toMatch(/share number 2 but not the name: the database and the target diverged; no acknowledgement accepts this/);
+    same();
+    const behind = await tool('rollback', '--to', ids[1], ...att(), '--ledger-head', '001_init.sql', '--accept-schema-ahead', '001_init.sql');
+    expect(behind.code).toBe(1);
+    expect(behind.out).toMatch(/the target expects 1 migration\(s\) the database has not applied .*--accept-schema-ahead does not apply/);
     same();
     const accepted = await tool('rollback', '--to', ids[1], ...att(), '--ledger-head', '003_later.sql', '--accept-schema-ahead', '003_later.sql');
     expect(accepted.code, accepted.out).toBe(0);

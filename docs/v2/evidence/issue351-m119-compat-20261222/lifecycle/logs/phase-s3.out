@@ -1,0 +1,13 @@
+registry-before|55|0
+appselect-before|false|false
+2026-12-22T02:05:21Z RUN s3-status-before (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222-351-life/srcN' && node --import tsx tools/db/migrate.ts --target prod --status
+s3-status-before	0	0	PASS	1 pending.
+  PENDING  119_draftguru_gate_app_read.sql
+1 pending.
+2026-12-22T02:05:22Z RUN s3-migrate (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222-351-life/srcN' && node --import tsx tools/db/migrate.ts --target prod
+s3-migrate	0	0	PASS	Applied 1 migration(s).
+2026-12-22T02:05:22Z RUN s3-status-after (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222-351-life/srcN' && node --import tsx tools/db/migrate.ts --target prod --status
+s3-status-after	0	0	PASS	0 pending.
+0 pending.
+registry-after|57|2
+appselect-after|true|true

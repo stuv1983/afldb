@@ -1,0 +1,3 @@
+release: warning: 7d92042fd110-lZzWlR49hRENSVc-BmZE7 has no recorded status PASS in events.log
+release: ledger: the ledger head 118_other.sql and the target's head 118_fixtures_unconfirmed_participants.sql share number 118 but not the name: the database and the target diverged; no acknowledgement accepts this (docs/deployment.md §3a)
+release: REFUSED: rollback: the ledger head 118_other.sql and the target's head 118_fixtures_unconfirmed_participants.sql share number 118 but not the name: the database and the target diverged; no acknowledgement accepts this (docs/deployment.md §3a)

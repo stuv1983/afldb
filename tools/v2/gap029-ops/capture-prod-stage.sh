@@ -6,7 +6,10 @@
 #   1. every environment constant (host, user, checkout, backup root, binaries, identity, ledger, extensions, unit lists) comes from a PROFILE file instead of
 #      being written inline. The profile is validated (KEY="plain value" lines only) before it is sourced; the production profile is the tracked default;
 #   2. the sidecar records `evidence_class` and `capture_profile`, so simulated evidence can never be mistaken for genuine production evidence;
-#   3. the script runs from the pinned checkout (not streamed), so its bytes are part of the pinned revision.
+#   3. the script runs from the pinned checkout (not streamed), so its bytes are part of the pinned revision;
+#   4. the I336 and I350 stages are admitted (AFLDB-ISSUE-336, AFLDB-ISSUE-350);
+#   5. AFLDB-ISSUE-351 (migration 119): the ledger is also compared with the profile's EXPECT_LEDGER_NAMES_DIGEST (the sha256 of the ordered migration
+#      names), so a missing, extra or renamed migration is refused even at the expected row count and last name.
 # No check was removed or weakened. Every identity is still compared with the LIVE database; a profile only changes what is expected.
 #
 # READ-ONLY database access as afldb_backup through the existing protected credential channel: AFLDB_BACKUP_DATABASE_URL in <checkout>/.env, parsed into
@@ -26,15 +29,15 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 PROFILE=${GAP029_PROFILE:-$HERE/profile.production.env}
 [ -r "$PROFILE" ] || stop "profile unreadable" 2
 if grep -qvE '^(#.*|[A-Z_]+="[^"$`\\]*"|)$' "$PROFILE"; then stop "profile contains a line that is not KEY=\"plain value\"" 2; fi
-if grep -E '^[A-Z_]+=' "$PROFILE" | cut -d= -f1 | grep -qvxE 'PROFILE_NAME|EVIDENCE_CLASS|EXPECT_HOST|EXPECT_USER|PROD_CHECKOUT|OPS_ROOT|BACKUP_ROOT|PGBIN|NODE|PYTHON|EXPECT_SYSID|EXPECT_OID|EXPECT_CLUSTER|EXPECT_DB|EXPECT_DB_HOST|EXPECT_DB_PORT|EXPECT_LEDGER_ROWS|EXPECT_LEDGER_LAST|EXPECT_EXT|EXPECT_DB_OWNER|WRITER_UNITS|ALL_UNITS|TIMER_UNIT|SSH_HOST'; then
+if grep -E '^[A-Z_]+=' "$PROFILE" | cut -d= -f1 | grep -qvxE 'PROFILE_NAME|EVIDENCE_CLASS|EXPECT_HOST|EXPECT_USER|PROD_CHECKOUT|OPS_ROOT|BACKUP_ROOT|PGBIN|NODE|PYTHON|EXPECT_SYSID|EXPECT_OID|EXPECT_CLUSTER|EXPECT_DB|EXPECT_DB_HOST|EXPECT_DB_PORT|EXPECT_LEDGER_ROWS|EXPECT_LEDGER_LAST|EXPECT_LEDGER_NAMES_DIGEST|RELEASE_BASE_LEDGER_ROWS|RELEASE_BASE_LEDGER_LAST|RELEASE_BASE_LEDGER_NAMES_DIGEST|RELEASE_PENDING_MIGRATIONS|EXPECT_EXT|EXPECT_DB_OWNER|WRITER_UNITS|ALL_UNITS|TIMER_UNIT|SSH_HOST'; then
   stop "profile sets a key that is not in the profile grammar" 2; fi
 # shellcheck disable=SC1090
 . "$PROFILE"
 if [ "$(hostname)" = afldb-prod ]; then [ "$PROFILE_NAME" = production ] && [ "$EVIDENCE_CLASS" = GENUINE_PRODUCTION ] || stop "only the production profile may run on the production host" 2; fi
 DECISION=GAP029-$STAGE-BACKUP-20261103
 R=$PROD_CHECKOUT
-EXPECT_LEDGER_ROWS=${EXPECT_LEDGER_ROWS:?}
-# The ledger DIGEST is recorded in the sidecar and compared before/after the capture; it is not asserted against a remembered value.
+EXPECT_LEDGER_ROWS=${EXPECT_LEDGER_ROWS:?}; EXPECT_LEDGER_NAMES_DIGEST=${EXPECT_LEDGER_NAMES_DIGEST:?}
+# The name+checksum ledger DIGEST is recorded in the sidecar and compared before/after the capture; the NAMES digest is asserted against the profile's pin.
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
 D=$BACKUP_ROOT/gap029-$STAGE-$STAMP
 NAME=afldb_prod-$STAMP.dump
@@ -115,9 +118,10 @@ ledger() { q -c "SELECT name, checksum FROM afldb_meta.schema_migrations ORDER B
 LEDGER_BEFORE_AT=$(date -u +%FT%T.%3NZ); LEDGER_BEFORE=$(ledger) || stop "ledger query failed" 5
 L_ROWS=$(printf '%s\n' "$LEDGER_BEFORE" | wc -l); L_LAST=$(printf '%s\n' "$LEDGER_BEFORE" | tail -1 | cut -f1)
 L_DIG=$(printf '%s\n' "$LEDGER_BEFORE" | sha256sum | cut -c1-64)
-echo "ledger rows=$L_ROWS last=$L_LAST digest=$L_DIG"
-[ "$L_ROWS" = "$EXPECT_LEDGER_ROWS" ] && [ "$L_LAST" = "$EXPECT_LEDGER_LAST" ] \
-  || stop "ledger differs from the reviewed $EXPECT_LEDGER_ROWS state ($EXPECT_LEDGER_LAST): review before any capture" 5
+L_NDIG=$(printf '%s\n' "$LEDGER_BEFORE" | cut -f1 | sha256sum | cut -c1-64)
+echo "ledger rows=$L_ROWS last=$L_LAST digest=$L_DIG names_digest=$L_NDIG"
+[ "$L_ROWS" = "$EXPECT_LEDGER_ROWS" ] && [ "$L_LAST" = "$EXPECT_LEDGER_LAST" ] && [ "$L_NDIG" = "$EXPECT_LEDGER_NAMES_DIGEST" ] \
+  || stop "ledger differs from the reviewed $EXPECT_LEDGER_ROWS state ($EXPECT_LEDGER_LAST, names digest ${EXPECT_LEDGER_NAMES_DIGEST:0:16}): review before any capture" 5
 INSPECT=$(q -c "SELECT 'access_exclusive_relation_locks', count(*)::text FROM pg_locks l JOIN pg_database d ON d.oid=l.database
  WHERE d.datname=current_database() AND l.locktype='relation' AND l.mode='AccessExclusiveLock'
 UNION ALL SELECT 'visible_nonidle_sessions', count(*)::text FROM pg_stat_activity

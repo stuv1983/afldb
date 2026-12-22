@@ -1,0 +1,10 @@
+2026-12-22T02:04:35Z RUN s3-status-before (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222-351-life/srcN' && node --import tsx tools/db/migrate.ts --target prod --status
+s3-status-before	1	0	FAIL	ERROR: AFLDB_PROD_DATABASE_URL is not set (target 'prod').
+2026-12-22T02:04:36Z RUN s3-migrate (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222-351-life/srcN' && node --import tsx tools/db/migrate.ts --target prod
+s3-migrate	1	0	FAIL	ERROR: AFLDB_PROD_DATABASE_URL is not set (target 'prod').
+2026-12-22T02:04:36Z RUN s3-status-after (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222-351-life/srcN' && node --import tsx tools/db/migrate.ts --target prod --status
+s3-status-after	1	0	FAIL	ERROR: AFLDB_PROD_DATABASE_URL is not set (target 'prod').
+ERROR:  column "table_name" does not exist
+LINE 1: ...registry|'||count(*)||'|'||count(*) FILTER (WHERE table_name...
+                                                             ^
+appselect|false|false

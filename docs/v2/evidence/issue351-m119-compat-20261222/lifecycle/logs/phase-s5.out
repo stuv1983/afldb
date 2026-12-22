@@ -1,0 +1,8 @@
+2026-12-22T02:05:30Z RUN s5-capture-n (want exit 0): ps_ a073cdd9612bd4a042b8b1ec065ab3742997f8b7 capture a073cdd9612bd4a042b8b1ec065ab3742997f8b7 I350
+s5-capture-n	0	0	PASS	CAPTURE_COMPLETE stage=I350 run=I350-20261222T020530Z class=SIMULATION
+RUN=I350-20261222T020530Z CAPDIR=/mnt/ssd/afldb-c1222-351-life/backups-n/gap029-I350-20261222T020530Z
+2026-12-22T02:05:39Z RUN s5-check-capture (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222-351-life/ops-n/a073cdd9/cand' && node --import tsx tools/v2/gap029-ops.ts check-capture --stage I350 --dir '/mnt/ssd/afldb-c1222-351-life/backups-n/gap029-I350-20261222T020530Z' --profile '/mnt/ssd/afldb-c1222-351-life/profile.sim-n.env'
+s5-check-capture	0	0	PASS	CAPTURE CHECK PASS stage I350 class SIMULATION profile sim dump afldb_prod-20261222T020530Z.dump bytes 29912217 sha256 f05326ec22db3792cd280662929e7b3dad8d58984a24b6f8ce1004fa71cfb504 captured 2026-12-22T02:05:31.018567Z ledger 119
+2026-12-22T02:05:46Z RUN s5-restore-assemble (want exit 0): env W=/mnt/ssd/afldb-c1222-351-life/rw R=a073cdd9612bd4a042b8b1ec065ab3742997f8b7 STAGE=I350 CAPDIR=/mnt/ssd/afldb-c1222-351-life/backups-n/gap029-I350-20261222T020530Z PROD_TARGET=/mnt/ssd/afldb-c1222-351-life/ops-n/a073cdd9/runs/I350-20261222T020530Z/target.json TAG=i351life PROFILE=/mnt/ssd/afldb-c1222-351-life/profile.sim-n.env PORT=55521 bash /mnt/ssd/afldb-c1222-351-life/rw/cand/tools/v2/gap029-ops/restore-assemble-host.sh
+s5-restore-assemble	0	0	PASS	ASSEMBLY_COMPLETE stage=I350 class=SIMULATION evidence_dir=/mnt/ssd/afldb-c1222-351-life/rw/evidence-private/i351life
+restored ledger byte-identical to ledger-before.tsv (e60de93c7c3902b1)

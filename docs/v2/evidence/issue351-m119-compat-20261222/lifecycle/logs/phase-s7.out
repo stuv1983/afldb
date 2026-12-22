@@ -1,0 +1,7 @@
+2026-12-22T02:11:07Z RUN s7-preflight (want exit 5): ps_ a073cdd9612bd4a042b8b1ec065ab3742997f8b7 preflight a073cdd9612bd4a042b8b1ec065ab3742997f8b7 I350
+s7-preflight	5	5	PASS	STOP: live identity, ledger or extensions differ from the expected production state (for the ledger, 'ledger a073cdd9612bd4a042b8b1ec065ab3742997f8b7 candidate' lists missing and unexpected migrations)
+2026-12-22T02:11:07Z RUN s7-ledger-candidate (want exit 5): ps_ a073cdd9612bd4a042b8b1ec065ab3742997f8b7 ledger a073cdd9612bd4a042b8b1ec065ab3742997f8b7 candidate
+s7-ledger-candidate	5	5	PASS	STOP: the live migration ledger is not the profile's candidate ledger; nothing was changed
+2026-12-22T02:11:08Z RUN s7-capture-direct (want exit 5): env GAP029_PROFILE=/mnt/ssd/afldb-c1222-351-life/profile.sim-n.env bash /mnt/ssd/afldb-c1222-351-life/ops-n/a073cdd9/cand/tools/v2/gap029-ops/capture-prod-stage.sh I350
+s7-capture-direct	5	5	PASS	STOP: ledger differs from the reviewed 119 state (119_draftguru_gate_app_read.sql, names digest e8692e64e5224fef): review before any capture
+s7 ledger restored byte-identical (all four columns)
