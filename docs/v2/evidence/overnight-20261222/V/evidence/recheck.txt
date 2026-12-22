@@ -1,0 +1,20 @@
+== start 2026-12-22T15:38:51Z load 11.69 13.45 15.32
+create-cc1 rc=0 3s 2026-12-22T15:38:54Z
+cc1 rc=1 26s 2026-12-22T15:39:20Z
+  load after cc1: 12.81 13.56 15.29
+drop-cc1 rc=0 0s 2026-12-22T15:39:20Z
+create-cc2 rc=0 2s 2026-12-22T15:39:22Z
+cc2 rc=1 25s 2026-12-22T15:39:47Z
+  load after cc2: 13.49 13.64 15.27
+drop-cc2 rc=0 0s 2026-12-22T15:39:47Z
+== done 2026-12-22T15:39:47Z
+== start BASE=afldb_v2_rb_vcmp_overlay_test TAG=ccp 2026-12-22T15:41:10Z load 12.15 13.19 14.97
+create-ccp1 rc=0 3s 2026-12-22T15:41:13Z
+ccp1 rc=0 28s 2026-12-22T15:41:41Z
+  load after ccp1: 13.22 13.33 14.96
+drop-ccp1 rc=0 0s 2026-12-22T15:41:41Z
+create-ccp2 rc=0 2s 2026-12-22T15:41:43Z
+ccp2 rc=1 29s 2026-12-22T15:42:12Z
+  load after ccp2: 14.03 13.48 14.95
+drop-ccp2 rc=0 0s 2026-12-22T15:42:12Z
+== done 2026-12-22T15:42:12Z

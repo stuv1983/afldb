@@ -1,0 +1,136 @@
+== start 2026-12-22T12:17:50Z head 3439bb3f3c5ebb369deb05b47315a0f8be7c8310
+create-intp rc=0 2s 2026-12-22T12:17:52Z
+preflight-tierp rc=0 1s 2026-12-22T12:17:53Z
+integ-tierp rc=1 3828s 2026-12-22T13:21:41Z
+drop-intp rc=0 1s 2026-12-22T13:21:42Z
+ded-od5 rc=0 51s 2026-12-22T13:22:33Z
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_rb_vcmod5_test
+    dedicated-suite-verify: passed 74, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_rb_vcmod5_test
+ded-bpop rc=0 8s 2026-12-22T13:22:41Z
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_vcmbpop_test
+    dedicated-suite-verify: passed 4, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_vcmbpop_test
+ded-gridley rc=0 392s 2026-12-22T13:29:13Z
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_vcmgc_test
+    dedicated-suite-verify: passed 1223, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_vcmgc_test
+ded-bpolicy-2025 rc=0 2308s 2026-12-22T14:07:41Z
+    run-dedicated-suite: prepare on afldb_v2_brownlow_policy_final_test: node --import tsx tools/dev/prepare-brownlow-clean-clone.ts
+    run-dedicated-suite: prepare on afldb_v2_brownlow_policy_final_test: node --conditions=react-server --import tsx tools/dev/prepare-brownlow-2025-rehearsal.ts --root /mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_policy_final_test
+    dedicated-suite-verify: passed 8, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_brownlow_policy_final_test
+ded-belig-2025 rc=0 167s 2026-12-22T14:10:28Z
+    run-dedicated-suite: prepare on afldb_v2_brownlow_tristate_twelve_test: node --conditions=react-server --import tsx tools/dev/prepare-brownlow-2025-rehearsal.ts --root /mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_tristate_twelve_test
+    dedicated-suite-verify: passed 3, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_brownlow_tristate_twelve_test
+ded-bpolicy-noroot rc=0 1181s 2026-12-22T14:30:09Z
+    run-dedicated-suite: prepare on afldb_v2_brownlow_policy_final_test: node --import tsx tools/dev/prepare-brownlow-clean-clone.ts
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_policy_final_test
+    dedicated-suite-verify: passed 5, failed 0, skipped 3 [3 declared (S3, S5, S7 need AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT (AFLDB-ISSUE-413))], todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_brownlow_policy_final_test
+ded-belig-noroot rc=0 159s 2026-12-22T14:32:48Z
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_tristate_twelve_test
+    dedicated-suite-verify: passed 1, failed 0, skipped 2 [2 declared (T1, T3 need AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT (AFLDB-ISSUE-413))], todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_brownlow_tristate_twelve_test
+ded-coleman-schema rc=0 9s 2026-12-22T14:32:57Z
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_vcmcoleman_test
+    dedicated-suite-verify: passed 28, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_vcmcoleman_test
+ded-coleman-populated-neg rc=1 7s 2026-12-22T14:33:04Z
+    run-dedicated-suite: vitest exit code 1 on afldb_v2_vcmcolpop_test
+    dedicated-suite-verify: passed 0, failed 0, skipped 28, todo 0
+    dedicated-suite-verify: FAIL: file failed outside any test (load error or hook failure): /mnt/ssd/afldb-overnight-20261222/V/src/tests/integration/v2-coleman-publication.test.ts: refusing to run: 1 Coleman 2001 row(s) already exist that this suite did not create
+    dedicated-suite-verify: FAIL: every test in the file was skipped (wrong target or missing prerequisite?): /mnt/ssd/afldb-overnight-20261222/V/src/tests/integration/v2-coleman-publication.test.ts
+    dedicated-suite-verify: FAIL: zero tests executed
+    dedicated-suite-verify: FAIL: 0 passed, fewer than the expected floor 28
+    dedicated-suite-verify: FAIL: undeclared skip: first publication (SYNTHETIC, PostgreSQL) inserts the winner in the loader's exact format, with the ledger row, the provenance row and the audit row
+    dedicated-suite-verify: FAIL: undeclared skip: first publication (SYNTHETIC, PostgreSQL) the preview reports the same effect without writing anything
+    dedicated-suite-verify: FAIL: undeclared skip: first publication (SYNTHETIC, PostgreSQL) refuses to run outside the publisher's native transaction (projection_unavailable)
+    dedicated-suite-verify: FAIL: undeclared skip: rerunning a publication cannot duplicate winners (SYNTHETIC, PostgreSQL) a rerun leaves every table's row count unchanged and every winner retained, untouched
+    dedicated-suite-verify: FAIL: undeclared skip: rerunning a publication cannot duplicate winners (SYNTHETIC, PostgreSQL) joint winners: a four-way tie is four rows, inserted once, retained on every rerun
+    dedicated-suite-verify: FAIL: undeclared skip: rerunning a publication cannot duplicate winners (SYNTHETIC, PostgreSQL) the unique key backs it: a second row with the same (source, key) is impossible
+    dedicated-suite-verify: FAIL: undeclared skip: finals statistics are excluded (SYNTHETIC, PostgreSQL) finals goals that would change the leader are ignored
+    dedicated-suite-verify: FAIL: undeclared skip: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) an unsettled attestation
+    dedicated-suite-verify: FAIL: undeclared skip: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) an unsealed (in-progress) season
+    dedicated-suite-verify: FAIL: undeclared skip: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) incomplete rounds (a club with no goal rows in a home-and-away match)
+    dedicated-suite-verify: FAIL: undeclared skip: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) a NULL goal is "not recorded", never zero
+    dedicated-suite-verify: FAIL: undeclared skip: a refusal or failure mid-projection rolls the ledger back too (SYNTHETIC, PostgreSQL) a foreign manual Coleman row refuses with foreign_winner_rows and writes NOTHING (ledger row absent)
+    dedicated-suite-verify: FAIL: undeclared skip: a refusal or failure mid-projection rolls the ledger back too (SYNTHETIC, PostgreSQL) a port that fails AFTER inserting leaves no ledger, projection, winner or audit row
+    dedicated-suite-verify: FAIL: undeclared skip: a refusal or failure mid-projection rolls the ledger back too (SYNTHETIC, PostgreSQL) a missing award definition refuses with award_definition_missing and writes nothing
+    dedicated-suite-verify: FAIL: undeclared skip: a sealed season whose stored rows already equal the derivation (SYNTHETIC, PostgreSQL) records provenance only: the winner row is untouched, including updated_at
+    dedicated-suite-verify: FAIL: undeclared skip: a corrected goal fact is an audited correction (SYNTHETIC, PostgreSQL) the same winner with a corrected total: superseded ledger row, the row is UPDATED (note), one audit row
+    dedicated-suite-verify: FAIL: undeclared skip: a corrected goal fact is an audited correction (SYNTHETIC, PostgreSQL) a different winner: the old winner is VOIDED with a reason, the new winners are INSERTED, all audited; the unique key survives
+    dedicated-suite-verify: FAIL: undeclared skip: a corrected goal fact is an audited correction (SYNTHETIC, PostgreSQL) a derived key that is stored as a VOID row is refused (derived_row_voided); the others are not touched
+    dedicated-suite-verify: FAIL: undeclared skip: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) a data_overrides row on a row publication would change -> admin_override_present, nothing written
+    dedicated-suite-verify: FAIL: undeclared skip: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) an override on a row that would stay as it is is NOT a conflict (retained)
+    dedicated-suite-verify: FAIL: undeclared skip: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) a human player-link decision on the row counts as an override
+    dedicated-suite-verify: FAIL: undeclared skip: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) a row an administrator voided (derived_row_voided)
+    dedicated-suite-verify: FAIL: undeclared skip: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) a legacy (draftguru) Coleman row of the season is foreign and is never adopted or voided
+    dedicated-suite-verify: FAIL: undeclared skip: the public award queries return the published rows (SYNTHETIC, PostgreSQL) getAwardSeason / getAwardWinners / getAwardSeasons / listAwards read the projection
+    dedicated-suite-verify: FAIL: undeclared skip: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) the offline guard rejects invalid launcher ports and non-loopback targets before database reads
+    dedicated-suite-verify: FAIL: undeclared skip: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) the offline guard holds canonical season locks across import-batch commits and releases them on close
+    dedicated-suite-verify: FAIL: undeclared skip: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) after a canonical publication the offline loader refuses and preserves every tuple
+    dedicated-suite-verify: FAIL: undeclared skip: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) a loader-written season is what the projection retains (no row of either writer is rewritten by the other)
+    dedicated-suite-verify: NOT VERIFIED
+create-mlock rc=0 2s 2026-12-22T14:33:06Z
+match-lock rc=0 2s 2026-12-22T14:33:08Z
+verify-match-lock rc=0 0s 2026-12-22T14:33:08Z
+    dedicated-suite-verify: passed 1, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+drop-mlock rc=0 1s 2026-12-22T14:33:09Z
+create-i322 rc=0 1s 2026-12-22T14:33:10Z
+migrate-i322 rc=0 3s 2026-12-22T14:33:13Z
+priv-i322 rc=0 1s 2026-12-22T14:33:14Z
+create-i322-nonempty rc=0 0s 2026-12-22T14:33:14Z
+create-i322-live rc=0 1s 2026-12-22T14:33:15Z
+create-i322-cand rc=0 1s 2026-12-22T14:33:16Z
+receipts rc=0 4s 2026-12-22T14:33:20Z
+verify-receipts rc=0 0s 2026-12-22T14:33:20Z
+    dedicated-suite-verify: passed 7, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+create-lc rc=0 1s 2026-12-22T14:33:21Z
+migrate-lc rc=0 3s 2026-12-22T14:33:24Z
+priv-lc rc=0 1s 2026-12-22T14:33:25Z
+refload-lc rc=0 1s 2026-12-22T14:33:26Z
+lifecycle rc=0 264s 2026-12-22T14:37:50Z
+verify-lifecycle rc=0 0s 2026-12-22T14:37:50Z
+    dedicated-suite-verify: passed 17, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+create-rg rc=0 2s 2026-12-22T14:37:52Z
+release-gates rc=0 5s 2026-12-22T14:37:57Z
+drop-rg rc=0 1s 2026-12-22T14:37:58Z
+create-ints rc=0 2s 2026-12-22T14:38:00Z
+preflight-seeded rc=0 2s 2026-12-22T14:38:02Z
+integ-seeded rc=1 3179s 2026-12-22T15:31:01Z
+drop-ints rc=0 1s 2026-12-22T15:31:02Z
+list rc=0 0s 2026-12-22T15:31:02Z
+afldb_v2_i322_base_test	marked	16964631
+afldb_v2_i322_cand_test	marked	16964631
+afldb_v2_i322_live_test	marked	16964631
+afldb_v2_i322_nonempty_test	marked	16964631
+afldb_v2_rb_vcm_test	marked	361660943
+afldb_v2_rb_vcmlc_test	marked	21208087
+afldb_v2_rb_vcmp_overlay_test	marked	370252823
+afldb_v2_vcmbase_test	marked	369523735
+afldb_v2_vcmschema_test	marked	16989207
+postgres	unmarked	7781399
+status: 0
+== MAIN-DONE 2026-12-22T15:31:03Z
+phaseb rc=0 346s 2026-12-22T15:36:49Z
+run-issue265-phase-b: cluster stopped (postmaster 194773 gone)
+run-issue265-phase-b: port 55631 is free
+run-issue265-phase-b: PASS (11/11, cluster stopped, port free)
+run-issue265-phase-b: removed the cluster directory, secrets, HOME and TMPDIR of this workspace
+run-issue265-phase-b: exit 0 at 2026-12-22T15:36:48Z
+== ALL-DONE 2026-12-22T15:36:49Z
