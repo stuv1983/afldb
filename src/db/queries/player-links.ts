@@ -448,6 +448,21 @@ async function applyLockedLink(
              is_matching_backlog = false
        WHERE id = ${draftPersonId}
     `;
+    // AFLDB-ISSUE-416 (OD-G1): the person has left the matching backlog, so the open issue that
+    // recorded it is resolved in the same transaction. The identity is the writer's own
+    // (tools/rebuild/draftguru/backlog_issues.sql): the durable source key and the durable row id.
+    await tx`
+      UPDATE data_issues d
+         SET resolved_at = now(),
+             resolution = ${`linked to player ${playerId} by an administrator`}
+        FROM draft_persons p
+       WHERE p.id = ${draftPersonId}
+         AND d.issue_type = 'unlinked_player_with_games'
+         AND d.resolved_at IS NULL
+         AND d.entity_type = 'draft_person'
+         AND d.entity_id = p.id
+         AND d.issue_key = 'draftguru-person:' || p.player_url
+    `;
     // Identity is person-grained. Every pick for this exact durable person
     // receives the same trusted link; displayed names never participate.
     await tx`

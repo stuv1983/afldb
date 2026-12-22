@@ -92,7 +92,13 @@ decides every person's link. The committed write set is exactly:
   * ``draft_persons``       player_id, link_status, match_method, confidence_notes,
                             is_matching_backlog;
   * ``draft_picks``         player_id, link_status_value, match_method, confidence_notes;
-  * ``external_identities`` player_id, status, match_method   (source ``draftguru`` only).
+  * ``external_identities`` player_id, status, match_method   (source ``draftguru`` only);
+  * ``data_issues``         ``unlinked_player_with_games`` only, through the ONE tracked statement
+                            ``backlog_issues.sql`` (AFLDB-ISSUE-416 OD-G1): opens, refreshes or
+                            resolves the issue that records each matching-backlog person. It is
+                            link-derived exactly as ``is_matching_backlog`` is, and it is not part of
+                            ``link_only_write_set()`` (that dict is the three link tables' SET
+                            clauses, which the bridge gate serialises); ``BACKLOG_ISSUE_WRITE`` names it.
 
 ``is_matching_backlog`` is in that set because migration 019's ``draft_persons_backlog_ck``
 makes it impossible to leave out: setting ``player_id`` on a person the row still flags as
@@ -212,8 +218,8 @@ IDENTITY_LINK_COLUMNS = ("player_id", "status", "match_method")
 IDENTITY_NOTES_PREFIX = "stage_a_snapshot="
 
 LINK_ONLY_DRY_RUN_MESSAGE = (
-    "DRY RUN (--link-only) — every linkage write was rolled back (draft_persons, draft_picks "
-    "and external_identities are unchanged, and no non-link column was named in any statement); "
+    "DRY RUN (--link-only) — every linkage write was rolled back (draft_persons, draft_picks, "
+    "external_identities and data_issues are unchanged, and no non-link column was named in any statement); "
     "the import_batches audit row for this run is retained with status 'failed' and error "
     "'DryRunComplete: '."
 )
@@ -226,9 +232,31 @@ LINK_ONLY_DRY_RUN_MESSAGE = (
 # against the scripted connection.
 DRY_RUN_MESSAGE = (
     "DRY RUN — every data write was rolled back (draft_persons, draft_picks, "
-    "external_identities and players are unchanged); the import_batches audit row for this run "
+    "external_identities, data_issues and players are unchanged); the import_batches audit row for this run "
     "is retained with status 'failed' and error 'DryRunComplete: '."
 )
+
+
+# --- AFLDB-ISSUE-416 OD-G1: the unlinked_player_with_games writer ---------------------------------
+# One parameter-free statement in a tracked file, so the importer and the release gates execute the same text
+# (tests/integration/release-gates.test.ts runs it in a rolled-back transaction). Both write paths call
+# sync_backlog_issues() inside the batch transaction, after every draft_persons write, so the issues always agree
+# with the committed is_matching_backlog flags and roll back with them.
+BACKLOG_ISSUES_SQL_PATH = TOOL_DIR / "backlog_issues.sql"
+BACKLOG_ISSUE_TYPE = "unlinked_player_with_games"
+# The one table and issue type the statement writes; the link-only contract pins it beside link_only_write_set().
+BACKLOG_ISSUE_WRITE = {"table": "data_issues", "issue_type": BACKLOG_ISSUE_TYPE}
+
+
+def backlog_issues_sql() -> str:
+    return BACKLOG_ISSUES_SQL_PATH.read_text(encoding="utf-8")
+
+
+def sync_backlog_issues(cur) -> dict[str, int]:
+    """Make the open unlinked_player_with_games issues agree with the matching backlog. Idempotent."""
+    cur.execute(backlog_issues_sql())
+    opened, refreshed, resolved, superseded = cur.fetchone()
+    return {"opened": opened, "refreshed": refreshed, "resolved": resolved, "superseded": superseded}
 
 
 class ImportFailure(RuntimeError):
@@ -1306,6 +1334,8 @@ def check_link_only_authority(persons: dict[str, dict], prepared: dict, stats: d
 # already-linked target is a genuine no-op rather than a silent rewrite. No temp table, no
 # COPY, no DELETE, no INSERT, no SET CONSTRAINTS: dg_person_id is never touched, so the
 # deferrable unique constraint the full reload needs is irrelevant here.
+# AFLDB-ISSUE-416: the one further statement of this path is backlog_issues.sql (sync_backlog_issues), which writes
+# data_issues alone (its INSERT and UPDATEs touch only unlinked_player_with_games rows) and no link table.
 
 PERSON_LINK_UPDATE_SQL = """
 UPDATE draft_persons AS t
@@ -1463,6 +1493,8 @@ def run_link_only_import(args, prepared: dict, rep) -> int:
 
             updated = write_link_columns(cur, persons, source_id)
             batch.records_updated = sum(updated.values())
+            # AFLDB-ISSUE-416 OD-G1: the backlog issues follow the link state just written.
+            backlog_issues = sync_backlog_issues(cur)
 
         # value(), not result(): both are strings, and Reporter.result() is the count column
         # (it renders with a thousands separator, which a string cannot carry).
@@ -1474,6 +1506,8 @@ def run_link_only_import(args, prepared: dict, rep) -> int:
             rep.result(f"authority: {name}", value)
         for table, count in updated.items():
             rep.result(f"rows updated: {table}", count)
+        for name, value in backlog_issues.items():
+            rep.result(f"backlog issues: {name}", value)
 
         if args.dry_run:
             raise DryRunComplete()
@@ -1703,12 +1737,19 @@ def run_import(args, prepared: dict, rep) -> int:
 
         replay_admin_overrides(pg, "draft_picks")
 
+        # AFLDB-ISSUE-416 OD-G1: after the last draft write (the override replay included), so the issues record the
+        # final backlog of this transaction.
+        with pg.cursor() as cur:
+            backlog_issues = sync_backlog_issues(cur)
+
         report_reload(rep, "draft_persons", person_stats)
         report_reload(rep, "draft_picks", pick_stats)
         rep.result("persons", len(persons))
         rep.result("picks", len(picks))
         for name, value in authority.items():
             rep.result(f"authority: {name}", value)
+        for name, value in backlog_issues.items():
+            rep.result(f"backlog issues: {name}", value)
 
         if args.dry_run:
             raise DryRunComplete()

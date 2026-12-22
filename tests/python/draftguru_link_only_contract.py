@@ -697,6 +697,8 @@ def responders(*, extra=None, live=None, linked=False, notes=None):
                r["reported_games"], r["reported_goals"], r["is_matching_backlog"])
               for r in person_rows.values()])),
         (r"SELECT player_url, draft_year, draft_kind FROM draft_picks", fake.rows(*PICK_KEYS)),
+        # AFLDB-ISSUE-416 OD-G1: the backlog-issue statement (opened, refreshed, resolved, superseded).
+        (r"WITH backlog AS", fake.rows((0, 0, 0, 0))),
         (r"UPDATE draft_persons", fake.rowcount(1)),
         (r"UPDATE draft_picks", fake.rowcount(2)),
         (r"UPDATE external_identities", fake.rowcount(1)),
@@ -723,10 +725,14 @@ def run_link_only(conn, *, dry_run=False, label=LABEL, prepared=None, rep=None):
 
 
 def is_data_write(text: str) -> bool:
-    head = " ".join(text.split()).upper()
+    # Leading SQL line comments carry no verb (backlog_issues.sql opens with its header).
+    body = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("--"))
+    head = " ".join(body.split()).upper()
     if head.startswith(("UPDATE IMPORT_BATCHES", "INSERT INTO IMPORT_BATCHES",
                         "INSERT INTO IMPORT_REJECTIONS")):
         return False
+    if head.startswith("WITH ") and any(f" {verb} " in f" {head} " for verb in ("INSERT", "UPDATE", "DELETE")):
+        return True          # AFLDB-ISSUE-416: a data-modifying CTE is a write, never a read
     return head.startswith(("UPDATE ", "INSERT ", "DELETE ", "COPY ", "CREATE ", "DROP ",
                             "TRUNCATE", "SET CONSTRAINTS", "ANALYZE "))
 
@@ -771,9 +777,24 @@ check("7.7 no rollback on the success path", conn.rollbacks == 0)
 data_statements = [" ".join(str(p).split()) for k, p, _ in conn.log
                    if k in ("execute", "copy") and is_data_write(str(p))]
 non_analyze = [s for s in data_statements if not s.upper().startswith("ANALYZE")]
-check("7.8 exactly three linkage statements are sent, one per table, all UPDATEs",
-      len(non_analyze) == 3 and all(s.upper().startswith("UPDATE ") for s in non_analyze),
+# AFLDB-ISSUE-416 OD-G1: the one further write is the tracked backlog-issue statement, sent verbatim, last.
+backlog_text = " ".join(imp.backlog_issues_sql().split())
+backlog_statements = [s for s in non_analyze if s == backlog_text]
+link_statements = [s for s in non_analyze if s != backlog_text]
+check("7.8 exactly three linkage statements are sent, one per table, all UPDATEs, then exactly one "
+      "backlog-issue statement whose text is the tracked backlog_issues.sql",
+      len(link_statements) == 3 and all(s.upper().startswith("UPDATE ") for s in link_statements)
+      and len(backlog_statements) == 1 and non_analyze[-1] == backlog_text,
       str([s[:44] for s in non_analyze]))
+check("7.8b the backlog-issue statement writes data_issues alone and only unlinked_player_with_games rows",
+      imp.BACKLOG_ISSUE_WRITE == {"table": "data_issues", "issue_type": "unlinked_player_with_games"}
+      and {t.lower() for t in __import__("re").findall(
+          r"\b(?:INSERT INTO|UPDATE)\s+([a-z_]+)", imp.backlog_issues_sql(), __import__("re").I)} - {"set"} == {"data_issues"}
+      and "issue_type = 'unlinked_player_with_games'" in imp.backlog_issues_sql())
+check("7.8c the backlog-issue statement is inside the single commit window, before 'completed'",
+      first_data <= conn.index_of("WITH backlog AS") < completed_idx
+      and not any(conn.index_of("WITH backlog AS") < c < completed_idx for c in commits))
+non_analyze = link_statements
 written_tables = sorted({s.split()[1].lower() for s in non_analyze})
 check("7.9 they write exactly draft_persons, draft_picks and external_identities -- no players, "
       "no data_overrides, no temp table, no other table",

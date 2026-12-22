@@ -24,11 +24,21 @@ read an untracked SQLite payload. This loader reads the manifest-pinned snapshot
     evidence_type ``afltables_club_list``, external_id = profile_path), including
     the ones it does not act on;
   * fills ``players.dob`` ONLY where it is NULL (``dob_confidence`` = sourced,
-    ``dob_evidence_id`` = the evidence row); an existing date is never overwritten,
-    and a disagreement is reported (``dob_disputed`` stays the ISSUE-072 mechanism's
-    to set through ``data_issues``, which this loader does not write);
+    ``dob_evidence_id`` = the evidence row); an existing date is never overwritten;
   * fails closed on the shape: a page path with two different dates, or a player
-    reached from two paths with different dates, is a conflict -- reported, not filled.
+    reached from two paths with different dates, is a conflict -- reported, not filled;
+  * records every disagreement for adjudication (AFLDB-ISSUE-416, owner decision OD-G2):
+    a club-list date that differs from the stored date, and every date of a page
+    conflict that differs from it, becomes an assertion in the player's ONE open
+    ``dob_conflict`` issue (migration 072's v2 payload and its one-open-row index), under
+    this stage's own pass key ``disputed_by.afltables_club_list``. Each assertion names
+    its source, evidence type, snapshot label, profile path, the asserted date and the
+    date held when it was first detected. Other passes' keys on the row are kept as they
+    are; an assertion identical to one a person already adjudicated (a resolved row) is
+    not refiled; a re-run rewrites nothing; an assertion that no longer holds is removed,
+    and the row with it when nothing else remains. ``dob_disputed`` is then recomputed
+    for exactly the players whose issue changed (the D5 rule). The stored date is never
+    touched by any of this.
 
 Blank DOB cells (a handful of pre-1930 players) are absent evidence, not a date.
 """
@@ -123,6 +133,139 @@ def continuity_rules() -> dict[str, str]:
     for rule in contract.get("profile_url_continuity", {}).get("rules", []):
         out[normalise_profile_url(rule["renumbered_url"])] = normalise_profile_url(rule["continuing_url"])
     return out
+
+
+# ---- AFLDB-ISSUE-416 (OD-G2): disagreements become dob_conflict assertions -----------------------------------
+# This stage's pass key in migration 072's v2 ``disputed_by`` map. Deliberately not ``club_list``: that key belongs to
+# the legacy enrich_birth_dates_from_club_lists.py, which owns it by club file (external_id ``club-list:<club>:...``).
+PASS_KEY = "afltables_club_list"
+ISSUE_TYPE = "dob_conflict"
+DOB_ISSUE_TYPES = ("dob_conflict", "dob_internal_conflict")
+
+
+def disagreement_assertions(label: str, player_dates: dict[int, set[date]], player_paths: dict[int, set[str]],
+                            dates_by_path: dict[str, set[date]], current: dict[int, date | None]) -> dict[int, list[dict]]:
+    """Every club-list date that disagrees with what the player holds, per player, deterministic.
+
+    A single-date player disagrees when it holds another date; a page-conflict player (two dates reach it) asserts each
+    of its dates that it does not hold. A player with no date and one list date is a fill, not a dispute.
+    """
+    out: dict[int, list[dict]] = {}
+    for pid in sorted(player_dates):
+        existing = current.get(pid)
+        if len(player_dates[pid]) == 1 and (existing is None or existing in player_dates[pid]):
+            continue
+        found = []
+        for path in sorted(player_paths[pid]):
+            for d in sorted(dates_by_path[path]):
+                if d != existing:
+                    found.append({
+                        "source": SOURCE_KEY, "evidence_type": EVIDENCE_TYPE, "snapshot": label,
+                        "external_id": path, "asserted": d.isoformat(),
+                        "existing_at_detection": existing.isoformat() if existing is not None else None,
+                    })
+        if found:
+            out[pid] = found
+    return out
+
+
+def _fingerprint(a: dict) -> tuple:
+    return (a.get("external_id"), str(a.get("asserted")), str(a.get("existing_at_detection")))
+
+
+def _payload(details: dict | None, disputed_by: dict) -> dict:
+    payload = dict(details or {})
+    payload["version"] = 2
+    payload["disputed_by"] = {k: sorted(v, key=lambda a: (str(a.get("external_id")), str(a.get("asserted"))))
+                              for k, v in sorted(disputed_by.items()) if v}
+    payload.setdefault("resolution", "manual review required")
+    return payload
+
+
+def _describe(existing: date | None, disputed_by: dict) -> str:
+    parts = [f"the AFL Tables all-time club list ({a['external_id']}, snapshot {a['snapshot']}) reports {a['asserted']}"
+             for a in disputed_by.get(PASS_KEY) or []]
+    others = sum(len(v) for k, v in disputed_by.items() if k != PASS_KEY)
+    if others:
+        parts.append(f"{others} assertion(s) recorded by other birth-date passes")
+    held = existing.isoformat() if existing is not None else "no recorded date"
+    return (f"Existing date of birth {held} disagrees with " + "; ".join(parts)
+            + ". The existing value has been retained pending adjudication.")
+
+
+def reconcile_disagreement_issues(cur, fresh: dict[int, list[dict]]) -> dict[str, object]:
+    """Make this stage's assertions in the open dob_conflict rows equal ``fresh``. Runs in the caller's transaction.
+
+    Returns counts plus ``affected``: the players whose birth-date issue changed, for the D5 recompute. The stage sees
+    the whole snapshot, so its key is re-derived for every player each run; nothing outside ``disputed_by.<PASS_KEY>``
+    is ever changed.
+    """
+    cur.execute("""SELECT entity_id, details FROM data_issues
+                    WHERE entity_type = 'player' AND issue_type = %s AND resolved_at IS NOT NULL""", (ISSUE_TYPE,))
+    adjudicated: dict[int, set[tuple]] = defaultdict(set)
+    for entity_id, details in cur.fetchall():
+        for a in ((details or {}).get("disputed_by") or {}).get(PASS_KEY) or []:
+            if isinstance(a, dict):
+                adjudicated[entity_id].add(_fingerprint(a))
+
+    cur.execute("""SELECT id, entity_id, details FROM data_issues
+                    WHERE entity_type = 'player' AND issue_type = %s AND resolved_at IS NULL
+                    ORDER BY id FOR UPDATE""", (ISSUE_TYPE,))
+    open_rows = {entity_id: (issue_id, details or {}) for issue_id, entity_id, details in cur.fetchall()}
+
+    touched = set(fresh) | {pid for pid, (_i, d) in open_rows.items() if (d.get("disputed_by") or {}).get(PASS_KEY)}
+    if not touched:
+        return {"filed": 0, "updated": 0, "removed": 0, "unchanged": 0, "affected": set()}
+    cur.execute("SELECT id, dob FROM players WHERE id = ANY(%s)", (sorted(touched),))
+    held = dict(cur.fetchall())
+
+    counts = {"filed": 0, "updated": 0, "removed": 0, "unchanged": 0}
+    affected: set[int] = set()
+    for pid in sorted(touched):
+        issue_id, details = open_rows.get(pid, (None, {}))
+        disputed_by = dict(details.get("disputed_by") or {})
+        previous = {(a.get("external_id"), str(a.get("asserted"))): a
+                    for a in disputed_by.get(PASS_KEY) or [] if isinstance(a, dict)}
+        mine = []
+        for a in fresh.get(pid, []):
+            if _fingerprint(a) in adjudicated.get(pid, set()):
+                continue                       # already adjudicated by a person: never refiled
+            # A still-present assertion keeps its first detection, so a later move of the stored date stays visible.
+            mine.append(previous.get((a["external_id"], a["asserted"]), a))
+        disputed_by.pop(PASS_KEY, None)
+        if mine:
+            disputed_by[PASS_KEY] = mine
+        if not any(disputed_by.values()):
+            if issue_id is not None:
+                cur.execute("DELETE FROM data_issues WHERE id = %s", (issue_id,))
+                counts["removed"] += 1
+                affected.add(pid)
+            continue
+        payload = _payload(details, disputed_by)
+        description = _describe(held.get(pid), payload["disputed_by"])
+        if issue_id is None:
+            cur.execute("""INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description, details)
+                           VALUES ('player', %s, %s, 'warning', %s, %s::jsonb)""",
+                        (pid, ISSUE_TYPE, description, json.dumps(payload, sort_keys=True)))
+            counts["filed"] += 1
+            affected.add(pid)
+        elif json.dumps(payload, sort_keys=True) != json.dumps(details, sort_keys=True):
+            cur.execute("UPDATE data_issues SET details = %s::jsonb, description = %s WHERE id = %s",
+                        (json.dumps(payload, sort_keys=True), description, issue_id))
+            counts["updated"] += 1
+            affected.add(pid)
+        else:
+            counts["unchanged"] += 1
+
+    if affected:
+        # D5 (migration 072 section 11): recompute dob_disputed for exactly the players whose issue changed.
+        cur.execute("""UPDATE players p
+                          SET dob_disputed = EXISTS (
+                                SELECT 1 FROM data_issues d
+                                 WHERE d.entity_type = 'player' AND d.entity_id = p.id
+                                   AND d.issue_type = ANY(%s) AND d.resolved_at IS NULL)
+                        WHERE p.id = ANY(%s)""", (list(DOB_ISSUE_TYPES), sorted(affected)))
+    return {**counts, "affected": affected}
 
 
 def main() -> int:
@@ -242,6 +385,10 @@ def main() -> int:
         for p in path_conflicts[:10]:
             print(f"    path conflict: {p} {sorted(str(x) for x in dates_by_path[p])}")
 
+    disputes = disagreement_assertions(args.label, player_dates, player_paths, dates_by_path, current)
+    print(f"  disagreements to record as dob_conflict ({PASS_KEY}): {len(disputes)} player(s), "
+          f"{sum(len(v) for v in disputes.values())} assertion(s)")
+
     if args.dry_run:
         print(f"  done (dry run) in {time.time() - t0:.1f}s")
         return 0
@@ -309,12 +456,17 @@ def main() -> int:
                 raise RuntimeError(f"{without_evidence} players carry a dob with no dob_evidence_id; refusing to commit")
             batch.rows_inserted = evidence_written
             batch.rows_updated = filled
+            # AFLDB-ISSUE-416 OD-G2: inside the same transaction, after the NULL-only fill (it never writes a date).
+            issues = reconcile_disagreement_issues(cur, disputes)
         pg.commit()
     write_seconds = time.time() - t_write
 
     with pg.cursor() as cur:
         cur.execute("SELECT count(*) FILTER (WHERE dob IS NOT NULL), count(*) FROM players")
         with_dob, total = cur.fetchone()
+    print(f"  dob_conflict ({PASS_KEY}): filed {issues['filed']}, updated {issues['updated']}, "
+          f"removed {issues['removed']}, unchanged {issues['unchanged']}; dob_disputed recomputed for "
+          f"{len(issues['affected'])} player(s)")
     print(f"  batch {batch.id}: evidence rows {evidence_written:,}, filled {filled:,} (write {write_seconds:.1f}s); "
           f"players with dob {with_dob:,} / {total:,}; done in {time.time() - t0:.1f}s")
     return 0
