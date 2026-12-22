@@ -108,6 +108,7 @@ all_pairs = pairs()
 LABEL_FIRST, LABEL_LAST = labels_doc["first_season"], labels_doc["last_season"]
 # The measured contract is a fixed historical record: its span and size are pinned, and a
 # later witness season never changes them (AFLDB-ISSUE-418; later seasons are section 5b/8).
+# They move only with a reviewed re-measurement of the source, in the same commit (see "$scope" in the file).
 check("the label contract declares the measured span 1897-2025",
       (LABEL_FIRST, LABEL_LAST) == (1897, 2025) and labels_doc["seasons_returned"] == 129,
       f"got {LABEL_FIRST}-{LABEL_LAST}, {labels_doc['seasons_returned']} seasons")
