@@ -1,0 +1,8 @@
+== prep: verify upload, extract, pin (idempotent) 2026-12-22T06:31:58Z
+pinned_checkout=/mnt/ssd/afldb-c1222b-351-candm/ops-n/3439bb3f/cand HEAD=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 tracked=18204 dirty=0 node=v22.23.2
+prod_checkout_unchanged: head=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 status_lines=0
+wrapper library loads; stages S1,S2,S3,S4,I336,I350
+python 3.12.3 psycopg 3.3.10
+LEDGER TREE PASS candidate 119/119_draftguru_gate_app_read.sql digest e8692e64e5224fef; release base 118/118_fixtures_unconfirmed_participants.sql; pending 119_draftguru_gate_app_read.sql
+profile=sim class=SIMULATION profile_sha256=7161798f272df748042e5c78cdd62b56f0d7dae60d7daeaddc244c52dba907ba
+== DONE prep 2026-12-22T06:32:15Z

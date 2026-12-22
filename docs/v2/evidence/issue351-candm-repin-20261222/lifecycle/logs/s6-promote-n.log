@@ -1,0 +1,7 @@
+release: site design: serving classic (none), candidate classic (db)
+release: site design unchanged: classic
+release: PROMOTED 3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2; previous 7d92042fd110-7tPsjbSofdnos5qIc_8xZ. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+release: then: node deploy/release.mjs status --expect 3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2 --root /mnt/ssd/afldb-c1222b-351-candm/releases
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart

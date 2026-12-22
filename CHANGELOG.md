@@ -25,6 +25,7 @@ commit.
 
   Nothing is ever labelled retired or delisted, and no date is invented.
 - One shared, pure rule (`src/lib/player-career-status.ts`) serves Classic, Footy Record, Stats Desk and Club Archive. The zero-game notice now states only what the data records. AFLW profiles are unchanged.
+- **On DEV (22 December 2026):** deployed as `210ebdc6e781-5U-E3z1ZQ8rxgktERSecF` (Classic) and accepted, 19/19 profiles plus AFLW; ISSUE-410 resolved on the owner's rule (list membership is the only source of "Listed with"). **Production does not have this yet**: it ships with the CAND-M release (ISSUE-351), which must be live before 2027-01-01T00:00Z.
 
 ### Release tooling: exact migration-ledger contract for migration 119 (ISSUE-351) (22 December 2026)
 
@@ -34,6 +35,7 @@ commit.
 - **New command:** read-only `prod-stage.sh ledger <R> base|candidate`.
 - **Rollback:** `release.mjs rollback` with `--ledger-head` refuses a ledger head whose name differs at the same number, or one behind the target, whatever the acknowledgement.
 - **Candidate:** CAND5 `24a21815` is no longer a valid release candidate; the successor is the merge revision.
+- **Release preparation (records only; run 2):** the attended successor packet is re-pinned to CAND-M `3439bb3f` (owner D-R1b) with new wrapper-ledger rows after P2 and after migration 119, a `release.json` site-design and ledger check, and rollback ledger verdicts; CAND-M qualified on Node 22 and rehearsed on a restored production dump. Not dated, approved or released ([record](docs/v2/evidence/issue351-candm-repin-20261222/README.md)).
 
 ### Release gates restored; unsupported Node refused (ISSUE-416, ISSUE-108, ISSUE-414) (22 December 2026)
 

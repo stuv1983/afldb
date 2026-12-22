@@ -563,3 +563,11 @@ Release and R6 stay **NO-GO**. Nothing was installed, and neither production nor
 Owner decision D-R1. `SREV4` `95cb6bb4980220eac8acb96ddd3c1df6d6e04a6e`, manifest `71bac8c48c6d13ae8cef99ac7f67800e01e1f35cac3644d057f5b5ccb6d74392`
 (14 members). Design decisions, the plan review, the m119 real-database rehearsal and the harness runs at the re-pinned revision:
 [repin-cand5-20261208/README.md](repin-cand5-20261208/README.md). The dated revision above is superseded for every future use.
+
+## CAND-M re-pin (22 December 2026): CAND 3439bb3f, UNDATED
+
+Owner decision D-R1b. `SREV4` `bb6bcb24807651aef1110429f5283f6c87b593a4`, manifest `f8a32c8b741904637df9d97d6716adeecc571c3ab0ccbc4b6709360f87bd2f36`
+(14 members). Runs: `rehearsal/candm-d4-1-run.txt` (536/0), `printed/candm-pc-1-run.txt` and `candm-pc-2-run.txt`, `succ4/candm-s4-1-run.txt`
+(13/13), `m119/candm-m119-1-run.txt` (stopped at the bundle check, harness fixed) and `candm-m119-2-run.txt` (57/0),
+`phase4/candm-p4-1-run.txt` and `-summary.txt` (22/22). Design decisions and the run table:
+[repin-candm-20261222/README.md](repin-candm-20261222/README.md). The CAND5 re-pin above is superseded for every future use.

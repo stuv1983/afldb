@@ -1,0 +1,205 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-c1222b-351-candm/scratch10[39m
+
+ [31m❯[39m tests/gap029-ops.test.ts [2m([22m[2m104 tests[22m[2m | [22m[31m4 failed[39m[2m | [22m[33m96 skipped[39m[2m)[22m[32m 68[2mms[22m[39m
+     [32m✓[39m parses cleanly and carries the reviewed production identity[32m 6[2mms[22m[39m
+[31m     [31m×[31m expects exactly the migration ledger this revision ships, and the release base without exactly the pending migrations (AFLDB-ISSUE-351, migration 119)[39m[32m 19[2mms[22m[39m
+[31m     [31m×[31m a future migration added without moving the profile is refused (simulated 120 in a scratch tree)[39m[32m 18[2mms[22m[39m
+[31m     [31m×[31m refuses a stray, renamed, gapped or repeated migration file, and a partial or legacy-shaped profile at 119[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m classifies a live ledger as exactly the base or the candidate ledger, listing missing and unexpected names otherwise[39m[32m 9[2mms[22m[39m
+     [32m✓[39m the four profile key lists agree (PROFILE_KEYS and the three shell allowlists) and carry every ledger key[32m 3[2mms[22m[39m
+     [32m✓[39m refuses code, repeats, unknown and missing keys[32m 2[2mms[22m[39m
+     [32m✓[39m every wrapper script validates the profile as plain KEY="value" lines before sourcing it[32m 1[2mms[22m[39m
+     [2m[90m↓[39m[22m accepts a correct, fresh capture
+     [2m[90m↓[39m[22m refuses another stage label, class, profile, host, oid, system id or port
+     [2m[90m↓[39m[22m refuses stale, future and out-of-order captures
+     [2m[90m↓[39m[22m refuses a dump, sidecar or listing that was altered after SHA256SUMS
+     [2m[90m↓[39m[22m refuses a non-empty pg_dump stderr, a partial archive, an extra file and a missing SHA256SUMS
+     [2m[90m↓[39m[22m refuses a ledger of another size, another last migration, or one that changed during the capture
+     [2m[90m↓[39m[22m refuses evidence from a different profile (a simulation is not production evidence, and the reverse)
+     [2m[90m↓[39m[22m parses SHA256SUMS strictly
+     [2m[90m↓[39m[22m accepts the production target and refuses any difference
+     [2m[90m↓[39m[22m accepts a correct production plan and describes the changes
+     [2m[90m↓[39m[22m refuses a rehearsal plan, another revision, another target, another dump, an expired plan, another operation
+     [2m[90m↓[39m[22m writes an approval only from the typed digest of THIS plan, with a statement that names it
+     [2m[90m↓[39m[22m refuses another stage's digest, a short or silent statement, a past expiry, and an approval that outlives the plan or the backup
+     [2m[90m↓[39m[22m the apply-time check refuses a missing, wrong-digest, wrong-stage, edited, future, expired or stale-backup approval
+     [2m[90m↓[39m[22m accepts a correct production plan and describes the changes
+     [2m[90m↓[39m[22m refuses a rehearsal plan, another revision, another target, another dump, an expired plan, another operation
+     [2m[90m↓[39m[22m writes an approval only from the typed digest of THIS plan, with a statement that names it
+     [2m[90m↓[39m[22m refuses another stage's digest, a short or silent statement, a past expiry, and an approval that outlives the plan or the backup
+     [2m[90m↓[39m[22m the apply-time check refuses a missing, wrong-digest, wrong-stage, edited, future, expired or stale-backup approval
+     [2m[90m↓[39m[22m accepts a correct production plan and describes the changes
+     [2m[90m↓[39m[22m refuses a rehearsal plan, another revision, another target, another dump, an expired plan, another operation
+     [2m[90m↓[39m[22m writes an approval only from the typed digest of THIS plan, with a statement that names it
+     [2m[90m↓[39m[22m refuses another stage's digest, a short or silent statement, a past expiry, and an approval that outlives the plan or the backup
+     [2m[90m↓[39m[22m the apply-time check refuses a missing, wrong-digest, wrong-stage, edited, future, expired or stale-backup approval
+     [2m[90m↓[39m[22m accepts a correct production plan and describes the changes
+     [2m[90m↓[39m[22m refuses a rehearsal plan, another revision, another target, another dump, an expired plan, another operation
+     [2m[90m↓[39m[22m writes an approval only from the typed digest of THIS plan, with a statement that names it
+     [2m[90m↓[39m[22m refuses another stage's digest, a short or silent statement, a past expiry, and an approval that outlives the plan or the backup
+     [2m[90m↓[39m[22m the apply-time check refuses a missing, wrong-digest, wrong-stage, edited, future, expired or stale-backup approval
+     [2m[90m↓[39m[22m accepts a correct production plan and describes the changes
+     [2m[90m↓[39m[22m refuses a rehearsal plan, another revision, another target, another dump, an expired plan, another operation
+     [2m[90m↓[39m[22m writes an approval only from the typed digest of THIS plan, with a statement that names it
+     [2m[90m↓[39m[22m refuses another stage's digest, a short or silent statement, a past expiry, and an approval that outlives the plan or the backup
+     [2m[90m↓[39m[22m the apply-time check refuses a missing, wrong-digest, wrong-stage, edited, future, expired or stale-backup approval
+     [2m[90m↓[39m[22m accepts a correct production plan and describes the changes
+     [2m[90m↓[39m[22m refuses a rehearsal plan, another revision, another target, another dump, an expired plan, another operation
+     [2m[90m↓[39m[22m writes an approval only from the typed digest of THIS plan, with a statement that names it
+     [2m[90m↓[39m[22m refuses another stage's digest, a short or silent statement, a past expiry, and an approval that outlives the plan or the backup
+     [2m[90m↓[39m[22m the apply-time check refuses a missing, wrong-digest, wrong-stage, edited, future, expired or stale-backup approval
+     [2m[90m↓[39m[22m S1 needs exactly seven rows to insert; S3 exactly eight under actor 1; S2 the pinned label and parent; S4 the pinned digest
+     [2m[90m↓[39m[22m I336 (AFLDB-ISSUE-336) needs the pinned evidence, actor 1, and exactly 35 rows to insert
+     [2m[90m↓[39m[22m I350 on Tue 23 Feb 2027: an approval made before 11:00 AEDT with a future start is refused until it opens; Friday-made plans cannot be approved for Tuesday
+     [2m[90m↓[39m[22m I350 (AFLDB-ISSUE-350) needs a NOT_OPEN plan that binds the contract hashes and changes something
+     [2m[90m↓[39m[22m statements name the stage decision, the digest, the revision and the recovery limit where it applies
+     [2m[90m↓[39m[22m lifts the real parsers and the capture derivation from the wrapper
+     [2m[90m↓[39m[22m accepts a capture-shaped I336 run for stage I336
+     [2m[90m↓[39m[22m accepts a capture-shaped I350 run for stage I350 (AFLDB-ISSUE-350)
+     [2m[90m↓[39m[22m still accepts S1 runs
+     [2m[90m↓[39m[22m still accepts S2 runs
+     [2m[90m↓[39m[22m still accepts S3 runs
+     [2m[90m↓[39m[22m still accepts S4 runs
+     [2m[90m↓[39m[22m refuses stage I336 with run S1-20261108T010203Z
+     [2m[90m↓[39m[22m refuses stage I350 with run I336-20261108T010203Z
+     [2m[90m↓[39m[22m refuses stage I350 with run I351-20261108T010203Z
+     [2m[90m↓[39m[22m refuses stage S1 with run I336-20261108T010203Z
+     [2m[90m↓[39m[22m refuses stage I336 with run I336-2026110T010203Z
+     [2m[90m↓[39m[22m refuses stage I336 with run I336-20261108T010203
+     [2m[90m↓[39m[22m refuses stage I336 with run I337-20261108T010203Z
+     [2m[90m↓[39m[22m refuses stage I336 with run XI336-20261108T010203Z
+     [2m[90m↓[39m[22m refuses stage I336 with run I336-20261108T010203Z/../../x
+     [2m[90m↓[39m[22m refuses stage S5 with run S5-20261108T010203Z
+     [2m[90m↓[39m[22m derives the restore TAG for S1 run S1-20261103T000000Z as the restore host accepts it
+     [2m[90m↓[39m[22m derives the restore TAG for S4 run S4-20261103T235959Z as the restore host accepts it
+     [2m[90m↓[39m[22m derives the restore TAG for I336 run I336-20261111T015440Z as the restore host accepts it
+     [2m[90m↓[39m[22m derives the restore TAG for I350 run I350-20261116T010203Z as the restore host accepts it
+     [2m[90m↓[39m[22m refuses a TAG for stage I336 from run S1-20261108T010203Z
+     [2m[90m↓[39m[22m refuses a TAG for stage S1 from run I336-20261108T010203Z
+     [2m[90m↓[39m[22m refuses a TAG for stage I336 from run I336-2026110T010203Z
+     [2m[90m↓[39m[22m refuses a TAG for stage I336 from run I336-20261108T010203Z/../x
+     [2m[90m↓[39m[22m the runner takes its restore TAG from restoreTag, not from fixed offsets
+     [2m[90m↓[39m[22m every run-taking command parses the stage first, then the run, before anything else
+     [2m[90m↓[39m[22m maps each reviewed outcome with a consistent state probe
+     [2m[90m↓[39m[22m treats every contradiction as undetermined and never as "rolled back"
+     [2m[90m↓[39m[22m committed outcomes say so, never offer a retry or an automatic restore, and an unavailable probe on a failure is only a note
+     [2m[90m↓[39m[22m passes when every bound file is byte-identical
+     [2m[90m↓[39m[22m refuses a changed, missing or unbound file, another revision, profile or class
+     [2m[90m↓[39m[22m S2 must also bind its child
+     [2m[90m↓[39m[22m accepts matching evidence and refuses mismatches
+     [2m[90m↓[39m[22m the production wrapper never restores, drops, retries or runs a mutating statement of its own
+     [2m[90m↓[39m[22m preflight pins actor 1 (enabled, enrolled, non-fixture Super Admin) and exactly one enabled Super Admin
+     [2m[90m↓[39m[22m the apply lock is taken exclusively BEFORE the detached run starts, and a second apply is refused
+     [2m[90m↓[39m[22m the apply gates run before the lock: approval present, manifest, capture, approval check, conflicts
+     [2m[90m↓[39m[22m capture and every later stage are ordered behind acceptance of the previous stage
+     [2m[90m↓[39m[22m credentials are only parsed into the environment: no connection string is echoed, passed in argv or written
+     [2m[90m↓[39m[22m the capture script is read-only: no migration, service, timer, pruning, restore or privilege action
+     [2m[90m↓[39m[22m AFLDB-ISSUE-351: the ledger is checked exactly at every enforcement point, with no prefix test and no environment override
+     [2m[90m↓[39m[22m the restore host script verifies the capture directory before restoring and only restores into the guarded disposable database
+     [2m[90m↓[39m[22m the host CLI never prints a connection string and launches tools with file-path arguments only
+     [2m[90m↓[39m[22m the evidence class is bound to the pinned production identity in both directions
+     [2m[90m↓[39m[22m approval times need an explicit zone
+     [2m[90m↓[39m[22m __apply refuses to run unless started by this run's apply phase, once
+     [2m[90m↓[39m[22m an unreadable outcome.json can never become exit 2 (ROLLED_BACK); a stage is applied once across runs and never after acceptance
+     [2m[90m↓[39m[22m a simulation profile can never drive the production host
+     [2m[90m↓[39m[22m pins both read-only and writer connections of the season-opening tool to UTC
+     [2m[90m↓[39m[22m every wrapper stage allowlist admits I350 and the assembler registers it
+     [2m[90m↓[39m[22m pins both read-only and writer connections to UTC
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/gap029-ops.test.ts[2m > [22mproduction profile[2m > [22mexpects exactly the migration ledger this revision ships, and the release base without exactly the pending migrations (AFLDB-ISSUE-351, migration 119)
+[31m[1mAssertionError[22m: expected 119 to be 120 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 120[39m
+[31m+ 119[39m
+
+[36m [2m❯[22m tests/gap029-ops.test.ts:[2m60:48[22m[39m
+    [90m 58|[39m     expect(TREE.every((f) => /^\d{3}_[a-z0-9_]+\.sql$/.test(f))).toBe(…
+    [90m 59|[39m     expect(TREE.map((f) => Number(f.slice(0, 3)))).toEqual(TREE.map((_…
+    [90m 60|[39m     [34mexpect[39m([33mNumber[39m([33mPROFILE[39m[33m.[39m[33mEXPECT_LEDGER_ROWS[39m))[33m.[39m[34mtoBe[39m([33mTREE[39m[33m.[39mlength)[33m;[39m
+    [90m   |[39m                                                [31m^[39m
+    [90m 61|[39m     [34mexpect[39m([33mPROFILE[39m[33m.[39m[33mEXPECT_LEDGER_LAST[39m)[33m.[39m[34mtoBe[39m([33mTREE[39m[33m.[39m[34mat[39m([33m-[39m[34m1[39m))[33m;[39m
+    [90m 62|[39m     expect(PROFILE.EXPECT_LEDGER_NAMES_DIGEST).toBe(ledgerNamesDigest(…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/gap029-ops.test.ts[2m > [22mproduction profile[2m > [22ma future migration added without moving the profile is refused (simulated 120 in a scratch tree)
+[31m[1mAssertionError[22m: expected 'migration 120_future_synthetic.sql is…' to match /EXPECT_LEDGER_ROWS is 119, but the re…/[39m
+
+[32m- Expected:[39m
+/EXPECT_LEDGER_ROWS is 119, but the revision's migration count is 120/
+
+[31m+ Received:[39m
+"migration 120_future_synthetic.sql is number 121 in order: numbering must run 001..N with no gap or repeat
+profile EXPECT_LEDGER_ROWS is 119, but the revision's migration count is 121
+profile EXPECT_LEDGER_LAST is 119_draftguru_gate_app_read.sql, but the revision's last migration is 120_future_synthetic.sql
+profile EXPECT_LEDGER_NAMES_DIGEST is e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf, but the digest of the revision's migration names is d16295fade94af482391cc06e5b7d2b90630241054418365a2853373f5c279ba
+RELEASE_PENDING_MIGRATIONS (119_draftguru_gate_app_read.sql) is not exactly the revision's last 1 migration(s) in order (120_future_synthetic.sql)
+profile RELEASE_BASE_LEDGER_ROWS is 118, but the revision's migration count without the pending ones is 120
+profile RELEASE_BASE_LEDGER_LAST is 118_fixtures_unconfirmed_participants.sql, but its last migration without the pending ones is 120_future_change.sql
+profile RELEASE_BASE_LEDGER_NAMES_DIGEST is e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b, but the digest of its migration names without the pending ones is e601876641bd11c1c527a4bcd26c9fe35a673fe9b39b6f2c1c0782e79c338284"
+
+[36m [2m❯[22m tests/gap029-ops.test.ts:[2m79:37[22m[39m
+    [90m 77|[39m       const names = readdirSync(join(scratch, 'm')).filter((f) => f.en…
+    [90m 78|[39m       const r = candidateLedgerProblems(read('tools/v2/gap029-ops/prof…
+    [90m 79|[39m       expect(r.problems.join('\n')).toMatch(/EXPECT_LEDGER_ROWS is 119…
+    [90m   |[39m                                     [31m^[39m
+    [90m 80|[39m       expect(r.problems.join('\n')).toMatch(/EXPECT_LEDGER_NAMES_DIGES…
+    [90m 81|[39m       expect(r.problems.join('\n')).toMatch(/RELEASE_PENDING_MIGRATION…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/gap029-ops.test.ts[2m > [22mproduction profile[2m > [22mrefuses a stray, renamed, gapped or repeated migration file, and a partial or legacy-shaped profile at 119
+[31m[1mAssertionError[22m: expected 'profile has no EXPECT_LEDGER_NAMES_DI…' to match /EXPECT_LEDGER_ROWS is 118, but the re…/[39m
+
+[32m- Expected:[39m
+/EXPECT_LEDGER_ROWS is 118, but the revision's migration count is 119/
+
+[31m+ Received:[39m
+"profile has no EXPECT_LEDGER_NAMES_DIGEST,profile has no RELEASE_BASE_LEDGER_ROWS,profile has no RELEASE_BASE_LEDGER_LAST,profile has no RELEASE_BASE_LEDGER_NAMES_DIGEST,profile has no RELEASE_PENDING_MIGRATIONS,the revision ships 120 migrations but its profile predates the ledger contract (AFLDB-ISSUE-351),profile EXPECT_LEDGER_ROWS is 118, but the revision's migration count is 120,profile EXPECT_LEDGER_LAST is 118_fixtures_unconfirmed_participants.sql, but the revision's last migration is 120_future_synthetic.sql"
+
+[36m [2m❯[22m tests/gap029-ops.test.ts:[2m103:65[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/gap029-ops.test.ts[2m > [22mproduction profile[2m > [22mclassifies a live ledger as exactly the base or the candidate ledger, listing missing and unexpected names otherwise
+[31m[1mAssertionError[22m: expected { problems: [ …(4) ], …(2) } to match object { problems: [], state: 'candidate' }
+(1 matching property omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "problems": [],[39m
+[32m-   "state": "candidate",[39m
+[31m+   "problems": [[39m
+[31m+     "live ledger has 120 rows, the profile's candidate ledger 119",[39m
+[31m+     "live ledger ends 120_future_synthetic.sql, the profile's candidate ledger 119_draftguru_gate_app_read.sql",[39m
+[31m+     "live ledger names digest 1e8a2b884d974757…, the profile's candidate ledger e8692e64e5224fef…",[39m
+[31m+     "the live ledger is neither the profile's base nor its candidate ledger",[39m
+[31m+   ],[39m
+[31m+   "state": "neither",[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/gap029-ops.test.ts:[2m109:63[22m[39m
+    [90m107|[39m     [35mconst[39m base [33m=[39m [33mTREE[39m[33m.[39m[34mslice[39m([34m0[39m[33m,[39m [34m118[39m)[33m;[39m
+    [90m108|[39m     expect(liveLedgerProblems(prof, TREE, base, 'base')).toMatchObject…
+    [90m109|[39m     expect(liveLedgerProblems(prof, TREE, TREE, 'candidate')).toMatchO…
+    [90m   |[39m                                                               [31m^[39m
+    [90m110|[39m     const notYet = liveLedgerProblems(prof, TREE, base, 'candidate').p…
+    [90m111|[39m     expect(notYet).toMatch(/missing from the live ledger: 119_draftgur…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[2m | [22m[33m96 skipped[39m[90m (104)[39m
+[2m   Start at [22m 17:42:27
+[2m   Duration [22m 1.09s[2m (transform 424ms, setup 182ms, import 397ms, tests 68ms, environment 0ms)[22m
+

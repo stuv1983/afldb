@@ -1,0 +1,13 @@
+== prep: verify upload, extract, pin (idempotent) 2026-12-22T06:43:18Z
+pinned_checkout=/mnt/ssd/afldb-c1222b-351-candm/ops-n/a20d1b86/cand HEAD=a20d1b86387af8356ba4ba5d2e8d71ca24b5c906 tracked=18205 dirty=0 node=v22.23.2
+prod_checkout_unchanged: head=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 status_lines=0
+wrapper library loads; stages S1,S2,S3,S4,I336,I350
+python 3.12.3 psycopg 3.3.10
+LEDGER TREE FAIL: profile EXPECT_LEDGER_ROWS is 119, but the revision's migration count is 120
+LEDGER TREE FAIL: profile EXPECT_LEDGER_LAST is 119_draftguru_gate_app_read.sql, but the revision's last migration is 120_future_synthetic.sql
+LEDGER TREE FAIL: profile EXPECT_LEDGER_NAMES_DIGEST is e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf, but the digest of the revision's migration names is 1e8a2b884d97475768a6219d71842c49eea5ea260e3861755a99f349d207d6ce
+LEDGER TREE FAIL: RELEASE_PENDING_MIGRATIONS (119_draftguru_gate_app_read.sql) is not exactly the revision's last 1 migration(s) in order (120_future_synthetic.sql)
+LEDGER TREE FAIL: profile RELEASE_BASE_LEDGER_ROWS is 118, but the revision's migration count without the pending ones is 119
+LEDGER TREE FAIL: profile RELEASE_BASE_LEDGER_LAST is 118_fixtures_unconfirmed_participants.sql, but its last migration without the pending ones is 119_draftguru_gate_app_read.sql
+LEDGER TREE FAIL: profile RELEASE_BASE_LEDGER_NAMES_DIGEST is e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b, but the digest of its migration names without the pending ones is e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+STOP: the pinned checkout's migrations are not the profile's pinned ledger (candidate/profile incompatibility): nothing was run

@@ -1,0 +1,15 @@
+co HEAD 210ebdc6e7813d421fb902a7c4127571bb49e282
+  origin/HEAD -> origin/main
+  origin/main
+npm ci rc=0
+co/.env present: no
+59bcb7103c7f01929d0930decddbdff5506e29942c8ec9d5edad2a1524f87926  /mnt/ssd/afldb-c1222-devdeploy-20261222T0613Z/kit/admin21-census.cjs
+9983d5fb003add7dc9856d4a2b6c9b61f66684e81eaada91d6619b3daa33d9e0  /mnt/ssd/afldb-c1222-devdeploy-20261222T0613Z/kit/c1222-dev.sh
+db1790985180632a4f1c1877187aebfb0ed94fad73845c7a6400dc6b51ffa130  /mnt/ssd/afldb-c1222-devdeploy-20261222T0613Z/kit/career.cjs
+1b7e29e2e798a78fe04c04dff16c7cb18f30d9deb8f61de8812884a158852c8f  /mnt/ssd/afldb-c1222-devdeploy-20261222T0613Z/kit/counts.mjs
+b76aee6e1542c3521e742d8e58b045afe323eaeb92b7c7e833f5c7a5fbed42c7  /mnt/ssd/afldb-c1222-devdeploy-20261222T0613Z/kit/dev-backup-verify.sh
+c3804f61fb53b477c6ea09cd417b8a65eeabcc5285f16aeac63af518446ede3e  /mnt/ssd/afldb-c1222-devdeploy-20261222T0613Z/kit/dump-dev.cjs
+4157b7ec32dffc5264a81670a46d27d67bf6b9601bd506b96f074ffc5eeb8bcd  /mnt/ssd/afldb-c1222-devdeploy-20261222T0613Z/kit/lib-telemetry.cjs
+b1b7fe41353670a6c6f199a4827d5d3c5586bf67b018b7e0377007b8d22ef66c  /mnt/ssd/afldb-c1222-devdeploy-20261222T0613Z/kit/restore.mjs
+0eb263c07475a08086fa2ecd1360ef15b4ee5f81de38f9df087eba8af74853d1  /mnt/ssd/afldb-c1222-devdeploy-20261222T0613Z/kit/search-log-count.cjs
+8483d2aac007b5a8664eea2d47007ee17469a565be3f4f041bb4d25b5c607c77  /mnt/ssd/afldb-c1222-devdeploy-20261222T0613Z/kit/settings-read.cjs

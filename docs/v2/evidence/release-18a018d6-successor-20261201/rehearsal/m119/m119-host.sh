@@ -24,32 +24,79 @@
 # prints ALREADY APPLIED; apply at 119 refuses; no DSN or password in the output. Review-fixes 8 Dec: B-02 (apply refuses a backup
 # directory outside the backup root, one whose file is not a <db>-*.dump, and one whose dump pg_restore cannot list); B-04 (the
 # runner's refusal is matched on the runner's own text); B-01 (section 5).
+# CAND-M RE-PIN (22 Dec 2026; owner decision D-R1b; the text above is history, kept; review F-006, F-007, F-009):
+#   * CAND is CAND-M 3439bb3f. The repository is no longer fetched from the live DEV checkout: m119-run.sh ships a git BUNDLE (refs main = <T> and candm = CAND-M)
+#     and `bash m119-host.sh <WS> <T>` clones THAT: the private clone has HEAD = main = CAND-M and refs/remotes/origin/main = <T> (the tested commit: it contains CAND-M, so
+#     origin/main "contains" CAND-M; its migrations are CAND-M's, so m119_inventory still finds no finding). <T>'s SHA256SUMS must equal the staged manifest. Nothing here reads
+#     /home/arm/projects/afldb, DEV's .env or the DEV database.
+#   * The DUMP is the newest verified OFF-HOST production dump /mnt/ssd/afldb-offhost-prod/afldb_prod-20261222-022645.dump (sha256 99270339...); its marker
+#     .verified-afldb_prod-20261222-022645.dump must exist beside it; the dump is COPIED into $WS/dump/ (cp; the original is only read, never modified) and the cluster is restored
+#     from the COPY, whose sha256 is checked again. The 22 Dec production state is the 118 state (the 22 Dec lifecycle's registry counts 55/0 hold on it).
+#   * node_modules: still the retained cand5-check tree (packages from lock 984b4422 = the packages production runs after P2); its lock hash is printed and compared with CAND-M's
+#     package-lock.json (b00efd0c): the two must hold the same 553 package entries apart from the root "engines" entry (checked here with node, not assumed).
+#   * F-009: every state read now carries the ledger NAMES digest ("namesdigest|..."), the wrapper's expression. Sections 1 and 3 assert it at the 118 state and at the 119 state
+#     on the REAL restored dump, against the pinned literals AND against an independent computation from CAND's migration directory (git ls-tree), and a mutant ledger (one
+#     name changed, same count and last name) must classify as 'other' (the new gate has teeth).
+#   * Workspace names say candm (repin-candm-m119-<UTC>, mode 700); every path this run creates is printed as a CREATED line; the workspace is left in place for the orchestrator to delete.
 set -uo pipefail; export LC_ALL=C
-WS=${1:?WS}; [ -d "$WS/scripts" ] || { echo "STOP $WS/scripts missing"; exit 2; }
+WS=${1:?WS}; T=${2:?T (the tested commit, 40 hex)}; [ -d "$WS/scripts" ] || { echo "STOP $WS/scripts missing"; exit 2; }
+[[ $T =~ ^[0-9a-f]{40}$ ]] || { echo "STOP <T> must be 40 hex"; exit 2; }
 [ "$(hostname)" = streamanator ] || { echo "STOP not streamanator"; exit 2; }
+[ "$(stat -c %a "$WS")" = 700 ] || { echo "STOP $WS is not mode 700"; exit 2; }
+case $WS in /mnt/ssd/afldb/workspaces/repin-candm-m119-*) ;; *) echo "STOP workspace name must be /mnt/ssd/afldb/workspaces/repin-candm-m119-<UTC> (got $WS)"; exit 2;; esac
 export PATH="/usr/lib/postgresql/16/bin:$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"
-CAND=24a21815706dbff29991bb2bdd32cab253f498db; DEVCO=/home/arm/projects/afldb
+CAND=3439bb3f3c5ebb369deb05b47315a0f8be7c8310; BUNDLE=$WS/m119.bundle
 NM=/mnt/ssd/afldb/workspaces/cand5-check-20261208/src/node_modules; LOCK=984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86
-DUMP=/mnt/ssd/afldb-i379-s4-pre-20261207T110016Z/afldb_prod-20261207-220016.dump; DSHA=8f2743d769d94c903ec0ec5204d19312fe784b1de210d3907b23117e111f8548
+CAND_LOCK=b00efd0cd7ad6abd513016c5f8527a8ac41473ce487ce7fbd713c616939d702d   # package-lock.json at CAND-M (S1)
+DDIR=/mnt/ssd/afldb-offhost-prod; DNAME=afldb_prod-20261222-022645.dump; DUMP0=$DDIR/$DNAME; MARK=$DDIR/.verified-$DNAME
+DSHA=99270339b21767023a571d6b71e429c2d325cc51236c885351ebe19920a92e11; DUMP=$WS/dump/$DNAME
 DB=afldb_v2_m119_test; PORT=${M119_PORT:-55819}
 CO=$WS/co; PGT=$WS/pgt; BK=$WS/bk; S=$WS/scripts
 NP=0; NF=0
 t() { local d=$1; shift; if "$@"; then NP=$((NP+1)); echo "M119REH PASS $d"; else NF=$((NF+1)); echo "M119REH FAIL $d"; fi; }
-echo "== m119-host $(date -u +%FT%TZ) $(hostname) WS=$WS port=$PORT node $(node -v) psql $(psql --version | awk '{print $3}')"
+echo "== m119-host $(date -u +%FT%TZ) $(hostname) WS=$WS T=$T port=$PORT node $(node -v) psql $(psql --version | awk '{print $3}')"
+echo "CREATED $WS (workspace, mode 700, made by m119-run.sh; everything below is inside it)"
 # --- preflight
-[ "$(sha256sum < "$DUMP" | cut -c1-64)" = "$DSHA" ] || { echo "STOP the 7 Dec dump does not hash to $DSHA"; exit 2; }
-[ "$(sha256sum < "$NM/../package-lock.json" | cut -c1-64)" = "$LOCK" ] || { echo "STOP $NM/../package-lock.json is not lock ${LOCK:0:8}"; exit 2; }
+[ -f "$MARK" ] || { echo "STOP the verification marker $MARK is absent: the dump is not the verified off-host copy"; exit 2; }
+echo "PRE marker $MARK present ($(stat -c '%s bytes, mode %a' "$MARK")); it names the dump sha: $(grep -qF "$DSHA" "$MARK" && echo yes || echo 'no (informational: its format is the off-host job's own)')"
+[ "$(sha256sum < "$DUMP0" | cut -c1-64)" = "$DSHA" ] || { echo "STOP the 22 Dec off-host dump does not hash to $DSHA"; exit 2; }
+DSZ=$(stat -c %s "$DUMP0"); AVB=$(df -B1 --output=avail /mnt/ssd | tail -n 1 | tr -d ' ')
+[ "$AVB" -gt $(( DSZ * 2 )) ] || { echo "STOP free space $AVB bytes is not more than twice the dump ($DSZ bytes): the copy and the restore would not fit"; exit 2; }
+LKH=$(sha256sum < "$NM/../package-lock.json" | cut -c1-64)
+[ "$LKH" = "$LOCK" ] || { echo "STOP $NM/../package-lock.json is not lock ${LOCK:0:8} (it is ${LKH:0:16}): the retained cand5-check tree is no longer the one this harness was written for; escalate, do not substitute"; exit 2; }
 [ -z "$(ss -ltn "sport = :$PORT" | tail -n +2)" ] || { echo "STOP port $PORT in use"; exit 2; }
-for d in "$CO" "$PGT" "$BK" "$WS/pg"; do [ ! -e "$d" ] || { echo "STOP $d exists (fresh workspace required)"; exit 2; }; done
-echo "PRE dump sha256 $DSHA ($(stat -c %s "$DUMP") bytes); node_modules lock ${LOCK:0:16}; free $(df -BG --output=avail /mnt/ssd | tail -n 1 | tr -d ' ')"
-# --- the private clone at CAND (one read-only fetch from DEV's checkout)
-git init -q "$CO" && git -C "$CO" fetch -q --no-tags "$DEVCO" refs/remotes/origin/main:refs/remotes/origin/main \
-  && [ "$(git -C "$CO" rev-parse refs/remotes/origin/main)" = "$CAND" ] && git -C "$CO" checkout -q -b main "$CAND" \
-  || { echo "STOP clone of CAND"; exit 2; }
+for d in "$CO" "$PGT" "$BK" "$WS/pg" "$WS/dump"; do [ ! -e "$d" ] || { echo "STOP $d exists (fresh workspace required)"; exit 2; }; done
+echo "PRE dump $DUMP0 sha256 $DSHA ($DSZ bytes); node_modules $NM lock ${LKH} (hash printed in full); free $(df -BG --output=avail /mnt/ssd | tail -n 1 | tr -d ' ')"
+# --- the private clone from the shipped bundle (F-007: no read of the live DEV checkout)
+# (22 Dec run 1 fix: git 2.43 refuses `bundle verify` outside a repository, so the clone is initialised first and verifies the bundle)
+[ -f "$BUNDLE" ] && git init -q "$CO" && git -C "$CO" bundle verify "$BUNDLE" > /dev/null 2>&1 || { echo "STOP $BUNDLE is absent or does not verify"; exit 2; }
+echo "BUNDLE refs: $(git bundle list-heads "$BUNDLE" | sed 's/ refs\/heads\// /' | awk '{print $2"="substr($1,1,8)}' | tr '\n' ' '); sha256 $(sha256sum < "$BUNDLE" | cut -c1-64)"
+git -C "$CO" fetch -q --no-tags "$BUNDLE" refs/heads/main:refs/remotes/origin/main refs/heads/candm:refs/heads/candm \
+  && [ "$(git -C "$CO" rev-parse refs/remotes/origin/main)" = "$T" ] && [ "$(git -C "$CO" rev-parse refs/heads/candm)" = "$CAND" ] && git -C "$CO" merge-base --is-ancestor "$CAND" "$T" \
+  && [ "$(git -C "$CO" show "$T:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | sha256sum | cut -c1-64)" = "$(sha256sum < "$S/SHA256SUMS" | cut -c1-64)" ] \
+  && git -C "$CO" checkout -q -b main "$CAND" && git -C "$CO" branch -q -D candm \
+  || { echo "STOP clone from the bundle (origin/main must be <T>, contain CAND-M, and carry the staged manifest)"; exit 2; }
+echo "CREATED $CO (private clone: HEAD = main = CAND-M, refs/remotes/origin/main = <T>)"
 printf 'node_modules\n' >> "$CO/.git/info/exclude"; ln -s "$NM" "$CO/node_modules"
 mkdir "$PGT" "$BK" && git -C "$CO" archive "$CAND" | tar -x -C "$PGT" && ln -s "$NM" "$PGT/node_modules" || { echo "STOP pgt"; exit 2; }
+echo "CREATED $PGT (git archive of CAND-M, no .env), $BK (row 5a's backups), $WS/pg (the cluster, below), $WS/dump (the dump copy, below)"
 echo "CLONE $CO HEAD $(git -C "$CO" rev-parse HEAD) branch $(git -C "$CO" symbolic-ref --short HEAD); refs: $(git -C "$CO" for-each-ref --format='%(refname)' | tr '\n' ' ')"
-# --- the isolated cluster, restored from the 7 Dec dump (isolated-pg prints no DSN or password)
+# node_modules vs CAND-M's lock: the same package entries apart from the root "engines" (S1: 553 entries); the retained tree's lock is compared, not trusted
+CKL=$WS/candm-package-lock.json; git -C "$CO" show "$CAND:package-lock.json" > "$CKL"; echo "CREATED $CKL (CAND-M's package-lock.json, for the comparison)"
+t "CAND-M's package-lock.json is b00efd0c ($(sha256sum < "$CKL" | cut -c1-16)) and the retained node_modules' lock is 984b4422 (${LKH:0:16}); apart from the root engines entry they hold the same 553 package entries" \
+  node -e '
+const a = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")), b = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
+const strip = (l) => { const p = { ...l.packages }; p[""] = { ...p[""] }; delete p[""].engines; return p; };
+const pa = strip(a), pb = strip(b), ka = Object.keys(pa), kb = Object.keys(pb);
+const same = ka.length === kb.length && ka.every((k) => JSON.stringify(pa[k]) === JSON.stringify(pb[k]));
+console.log("  lock packages: " + ka.length + " vs " + kb.length + "; identical apart from the root engines: " + same + "; lockfileVersion " + a.lockfileVersion + "/" + b.lockfileVersion);
+process.exit(same && ka.length === 553 && a.lockfileVersion === b.lockfileVersion ? 0 : 1);' "$NM/../package-lock.json" "$CKL"
+t "CAND-M's package-lock.json hashes to the pinned $CAND_LOCK" test "$(sha256sum < "$CKL" | cut -c1-64)" = "$CAND_LOCK"
+# --- the dump is COPIED into the workspace (the original is only read), the copy re-hashed, and the cluster restored from the COPY (isolated-pg prints no DSN or password)
+mkdir -m 700 "$WS/dump" && cp -- "$DUMP0" "$DUMP" && [ "$(sha256sum < "$DUMP" | cut -c1-64)" = "$DSHA" ] && [ "$(sha256sum < "$DUMP0" | cut -c1-64)" = "$DSHA" ] \
+  || { echo "STOP the dump copy $DUMP does not hash to $DSHA (or the original changed)"; exit 2; }
+echo "CREATED $WS/dump (mode 700) and its copy $DUMP ($(stat -c %s "$DUMP") bytes, sha256 $DSHA verified; the original $DUMP0 was only read and still hashes to the same value)"
+echo "CREATED $WS/pg (the isolated cluster: data directory and logs; stopped, not removed, at the end)"
 ipg() { (cd "$PGT" && AFLDB_V2_PG_ROOT=$WS/pg AFLDB_V2_PG_BIN=/usr/lib/postgresql/16/bin AFLDB_V2_PG_PORT=$PORT node --import tsx tools/v2/isolated-pg.ts "$@"); }
 { ipg init && ipg start && ipg roles && ipg create-db "$DB"; } > "$WS/ipg-setup.txt" 2>&1 || { tail -n 5 "$WS/ipg-setup.txt"; echo "STOP isolated-pg setup"; exit 2; }
 echo "CLUSTER isolated-pg init/start/roles/create-db $DB on 127.0.0.1:$PORT: OK"
@@ -78,8 +125,27 @@ echo "-- 1. the checkout and the 118 state (F-006 baseline: read as afldb_backup
 t "r1_at_cand: the private clone is a clean CAND" bash -c ". '$S/r1-m119-migrate.sh'; r1_at_cand '$CO' '$CAND'"
 run m119_bytes "$CO" "$CAND"; t "m119_bytes: 119 at CAND and in the checkout = the pinned bytes" test "$RC" = 0
 run m119_inventory "$CO"; t "m119_inventory (the runner's own migration-safety functions): base origin/main, no finding" test "$RC" = 0
-t "the restored 7 Dec production state classifies as EXACTLY 118 (ledger 118, no 119 row, registry 55 without the two tables, afldb_app SELECT false on both)" st 118
+t "the restored 22 Dec production state classifies as EXACTLY 118 (ledger 118, names digest e3ffb49e, no 119 row, registry 55 without the two tables, afldb_app SELECT false on both)" st 118
 D118=$M_DIGEST
+# F-009: the ledger NAMES digest on the REAL restored dump: the pinned literal, and an independent computation from CAND-M's own migration directory (git ls-tree, C order)
+MIGN=$(git -C "$CO" ls-tree --name-only "$CAND" src/db/migrations/ | sed 's#.*/##' | grep '\.sql$' | LC_ALL=C sort)
+N118=$(printf '%s\n' "$MIGN" | grep -v '^119_' | sha256sum | cut -c1-64); N119=$(printf '%s\n' "$MIGN" | sha256sum | cut -c1-64)
+NAMES118=e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b; NAMES119=e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+t "F-009 at the 118 state: the state line '  state namesdigest|e3ffb49e...' is read from the real restored dump, and equals the sha256 of CAND-M's 118 migration file names computed from git ($(printf '%s\n' "$MIGN" | grep -vc '^119_') names)" \
+  bash -c "grep -qx '  state namesdigest|$NAMES118' '$WS/state.txt' && [ '$N118' = '$NAMES118' ] && [ '$N119' = '$NAMES119' ]"
+# a ledger row renamed in the ISOLATED cluster (owner role from isolated-pg run's environment; the DSN is never printed): same count, same last name, different names
+RNS=$WS/rename.sh; { echo '#!/usr/bin/env bash'; echo '# rename.sh FROM TO: rename one afldb_meta.schema_migrations row in the ISOLATED database only (the owner DSN comes from isolated-pg run'"'"'s environment)'
+  echo 'printf "%s\n" "UPDATE afldb_meta.schema_migrations SET name = :'"'"'b'"'"' WHERE name = :'"'"'a'"'"';" | psql -X -q -v ON_ERROR_STOP=1 -v a="$1" -v b="$2" "$AFLDB_OWNER_DATABASE_URL"'; } > "$RNS"
+echo "CREATED $RNS (the F-009 ledger-row rename helper for the isolated cluster; it holds no credential)"
+FIRST=$(printf '%s\n' "$MIGN" | head -n 1); [ -n "$FIRST" ] || { echo "STOP no first migration name"; exit 2; }
+rnm() { ipg run "$DB" -- bash "$RNS" "$1" "$2" 2>&1 | sed 's/^/  rename /'; return "${PIPESTATUS[0]}"; }
+t "F-009 NEGATIVE at 118: the first ledger row renamed ($FIRST -> $FIRST.mutant; the count 118 and the last name are unchanged)" rnm "$FIRST" "$FIRST.mutant"
+t "  ... the mutant ledger classifies as OTHER (never 118): its namesdigest differs from e3ffb49e although ledger|118|<same head> holds" st other
+t "  ... and the mutant's state lines show ledger|118|118_fixtures_unconfirmed_participants.sql with a namesdigest that is not the 118 literal" \
+  bash -c "grep -qx '  state ledger|118|118_fixtures_unconfirmed_participants.sql' '$WS/state.txt' && ! grep -qx '  state namesdigest|$NAMES118' '$WS/state.txt'"
+t "  ... P4's m119_state 119 and the runner's 118 requirement both STOP on the mutant (m119_state 118 refuses: not exactly the 118 state)" bash -c "! (. '$S/r1-m119-migrate.sh'; M_DB=$DB; M_HOST=127.0.0.1; M_PORT=$PORT; m119_state '$ENVF' 118) > /dev/null 2>&1"
+t "  ... the row renamed back" rnm "$FIRST.mutant" "$FIRST"
+t "  ... EXACTLY the 118 state again (the restored dump is as it was)" st 118
 run p4state 119; t "P4's m119_state 119 at the 118 state: STOP 'RUNBOOK row 5a has not passed' (P4 would not promote)" bash -c "[ $RC = 1 ] && grep -qF 'RUNBOOK row 5a has not passed' <<< \"\$1\"" _ "$OUT"
 run bash -c ". '$S/r1-m119-migrate.sh'; M_DB=afldb_prod; M_HOST=127.0.0.1; M_PORT=$PORT; m119_state '$ENVF' 118"
 t "identity: with the shipped M_DB afldb_prod the fixture DSN is refused ('names afldb_backup@127.0.0.1:$PORT/$DB, not afldb_backup@127.0.0.1:$PORT/afldb_prod'), nothing read" \
@@ -96,7 +162,7 @@ X=$(fixc "$CAND" src/db/migrations/120_fixture_extra.sql '-- FIXTURE: a migratio
 run m119_inventory "$CO"; t "origin/main holding an extra migration the checkout lacks: m119_inventory STOPs (missing-base finding)" bash -c "[ $RC = 1 ] && grep -q 'missing-base-migration' <<< \"\$1\"" _ "$OUT"
 run mig; t "  ... and the runner itself refuses to apply (exit non-zero AND its own 'ERROR: migration set is not safe to apply' text: B-04)" bash -c "[ $RC != 0 ] && [ $RC != 9 ] && grep -qF 'ERROR: migration set is not safe to apply to target' <<< \"\$1\"" _ "$OUT"
 t "  ... the database is still EXACTLY the 118 state" st 118
-git -C "$CO" update-ref refs/remotes/origin/main "$CAND"
+git -C "$CO" update-ref refs/remotes/origin/main "$T"
 run m119_inventory "$CO"; t "fixture refs removed: m119_inventory PASSes again" test "$RC" = 0
 echo "-- 3. row 5a: apply needs this row's backup; backup mode; the hook; apply"
 run m119_row_apply "$CO" "$ENVF" "$BK/afldb-r1-m119-pre-20261208T000000Z"; t "apply naming a backup directory that does not exist: STOP, nothing changed" bash -c "[ $RC = 1 ] && grep -qF 'is not a backup directory made by row 5a' <<< \"\$1\"" _ "$OUT"
@@ -120,6 +186,13 @@ run m119_row_apply "$CO" "$ENVF" "$BD" true
 t "apply: status names the owner target, exactly 119 pending, 'Applied 1 migration(s).', 0 pending, then the 119 state: M119 RESULT PASS" \
   bash -c "[ $RC = 0 ] && grep -qxF '  status-before AFLDB migrations -> prod (afldb_owner@127.0.0.1:$PORT/$DB)' <<< \"\$1\" && grep -q '^M119 RESULT PASS ledger 118 -> 119' <<< \"\$1\"" _ "$OUT"
 t "F-006: the 119 state (ledger 119 with the pinned checksum, registry 57 with both tables, afldb_app SELECT true on both) WITHOUT tools/db/privileges.ts" st 119
+t "F-009 at the 119 state: '  state namesdigest|e8692e64...' is read from the real database after row 5a ran, and equals the sha256 of CAND-M's 119 migration file names computed from git ($(printf '%s\n' "$MIGN" | wc -l) names)" \
+  bash -c "grep -qx '  state namesdigest|$NAMES119' '$WS/state.txt' && [ '$N119' = '$NAMES119' ]"
+t "F-009 NEGATIVE at 119: the first ledger row renamed (the count 119 and the last name unchanged)" rnm "$FIRST" "$FIRST.mutant"
+t "  ... the mutant ledger classifies as OTHER (never 119) although ledger|119|<head>, the stored 119 checksum, registry 57|2 and appselect true|true all still hold" st other
+t "  ... and P4's m119_state 119 STOPs on it" bash -c "! (. '$S/r1-m119-migrate.sh'; M_DB=$DB; M_HOST=127.0.0.1; M_PORT=$PORT; m119_state '$ENVF' 119) > /dev/null 2>&1"
+t "  ... the row renamed back" rnm "$FIRST.mutant" "$FIRST"
+t "  ... EXACTLY the 119 state again" st 119
 t "  ... the state lines" bash -c "grep -qx '  state registry|57|2' '$WS/state.txt' && grep -qx '  state appselect|true|true' '$WS/state.txt' && grep -qx '  state checksum119|$M119_SHA' '$WS/state.txt'"
 run mig --status; t "the runner's own --status: 0 pending" bash -c "[ $RC = 0 ] && grep -qx '0 pending.' <<< \"\$1\"" _ "$OUT"
 echo "-- 4. after row 5a: P4, a re-sit, a repeated apply"
@@ -160,5 +233,6 @@ t "VALID PATH: fixture dated today ($SDX), verify, the real psql against the iso
 t "  ... the sitting-date PASS precedes the first state line" bash -c "[ \"\$(grep -n '^PASS sitting date' <<< \"\$1\" | cut -d: -f1)\" -lt \"\$(grep -n '^  state ' <<< \"\$1\" | head -n 1 | cut -d: -f1)\" ]" _ "$OUT"
 t "  ... still the 119 state" st 119
 ipg stop > /dev/null 2>&1; echo "CLUSTER stopped (data kept under $WS/pg)"
+echo "LEFT IN PLACE (the orchestrator deletes these; nothing outside $WS was created or changed; the production dump original $DUMP0 was only read): $WS and, inside it: co pgt bk pg dump shim rename.sh candm-package-lock.json m119.bundle scripts state.txt psql-calls ipg-setup.txt fx-*.sh"
 echo "M119REH RESULT $([ $NF = 0 ] && echo PASS || echo FAIL) ($NP passed, $NF failed); workspace left in place: $WS"
 [ $NF = 0 ]

@@ -1,0 +1,96 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-c1222b-351-candm/srcN
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+release: PROMOTED 081fc1d0b0cf-Wr-gQFlPqHSL-ULZ; previous f50953b7b894-UE40FbW4GnL-cpKB. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+release: then: node deploy/release.mjs status --expect 081fc1d0b0cf-Wr-gQFlPqHSL-ULZ --root /tmp/afldb-329-route-eVpt0l/afldb-releases
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: access hold 0123456789abcdef ACTIVE (epoch eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee); its use lease is held until this promotion ends
+
+stdout | tests/deploy-release.test.ts > AFLDB-ISSUE-329 — route on Linux: failed builds never touch the serving release > R6 r12 (Astra release case 3): promote --access-hold runs only under the ACTIVE hold, holds its use lease to the end, and refuses when the hold ends at the final check
+release: site design: serving classic (none), candidate classic (none)
+release: site design unchanged: classic
+release: host gate (fixture, promote):
+release:   next apt-daily-upgrade in 1200 min
+release:   needrestart holds afldb and postgresql
+release: PROMOTED 081fc1d0b0cf-Wr-gQFlPqHSL-ULZ; previous f50953b7b894-UE40FbW4GnL-cpKB. The running service is unchanged until it restarts.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT]: the restart is protected work of access hold 0123456789abcdef: afldb-phase4.sh use --hold-id 0123456789abcdef -- systemctl restart afldb (OWNER-PROCEDURE §A adm-use-restart; never a bare restart)
+release: then: node deploy/release.mjs status --expect 081fc1d0b0cf-Wr-gQFlPqHSL-ULZ --root /tmp/afldb-329-route-eVpt0l/afldb-releases
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+
+ ✓ tests/deploy-release.test.ts (84 tests) 35447ms
+     ✓ request tracing logs a route class, never the raw URL: a synthetic path/query sentinel is absent from the trace  331ms
+     ✓ check-node-modules exits 1 on drift, 0 on a matching or unrecorded tree; the settle wrapper only warns  454ms
+     ✓ builds outside the checkout, validates, boots the candidate and promotes it  2937ms
+     ✓ a failing build leaves the serving release, its assets and the links untouched  1334ms
+     ✓ AFLDB-ISSUE-351: a production build of a revision whose profile does not expect its own migrations is refused before any workspace  409ms
+     ✓ a type error fails the build; off-host type-checking needs recorded evidence; nothing changes  1451ms
+     ✓ a build interrupted by SIGTERM is stopped with its whole process group; nothing changes  1327ms
+     ✓ a build interrupted by SIGHUP is stopped with its whole process group; nothing changes  1437ms
+     ✓ a SIGKILLed tool leaves an orphan only in its workspace; the next build reaps it  2647ms
+     ✓ the memory guard kills a build that drives MemAvailable below the floor; nothing changes  2097ms
+     ✓ promotes a second release, then rolls back to the retained one without building, even mid-build  7104ms
+     ✓ ISSUE-351: promote and rollback are attended; the host gate and the ledger check refuse before any link moves  1171ms
+     ✓ ISSUE-351: status --expect fails a restart that coincides with an apt run, and names the owner's way past it  1531ms
+     ✓ review finding 6: promote --not-after moves no link after the deadline, even when it passes during validation; rollback has no deadline  1290ms
+     ✓ verify fails a tampered release and tolerates the server's ISR output  381ms
+     ✓ adopt --from-manifest takes a settled regenerated ISR page live and refuses a changed code file  304ms
+     ✓ ISSUE-388: build records the design and refuses env-unready; a design change needs a witnessed `/` in the smoke and --accept-site-design at promote  5038ms
+     ✓ fails a public asset whose bytes are not the release's, and one that is missing  384ms
+       ✓ forwards --confirm-restart-invocation, before or after the positionals, and says so  590ms
+       ✓ without it, status --expect gets no confirmation (legacy forms, with and without the previous BUILD_ID)  371ms
+ ✓ tests/gap029-ops.test.ts (104 tests) 247ms
+ ✓ tests/gap029-assembly.test.ts (35 tests) 139ms
+
+ Test Files  3 passed (3)
+      Tests  223 passed (223)
+   Start at  17:18:01
+   Duration  37.93s (transform 794ms, setup 310ms, import 930ms, tests 35.83s, environment 1ms)
+

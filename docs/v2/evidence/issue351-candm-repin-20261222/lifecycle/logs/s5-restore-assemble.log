@@ -1,0 +1,40 @@
+2026-12-22T06:41:05Z A0 inputs (profile sim, evidence class SIMULATION)
+LEDGER TREE PASS candidate 119/119_draftguru_gate_app_read.sql digest e8692e64e5224fef; release base 118/118_fixtures_unconfirmed_participants.sql; pending 119_draftguru_gate_app_read.sql
+CAPTURE CHECK PASS stage I350 class SIMULATION profile sim dump afldb_prod-20261222T064048Z.dump bytes 29912216 sha256 6c22b88c75910bf255d3356b9b695ec704871353c7415e587e8c5359f57be0c7 captured 2026-12-22T06:40:48.439556Z ledger 119
+TARGET CHECK PASS
+dump sha256 6c22b88c75910bf255d3356b9b695ec704871353c7415e587e8c5359f57be0c7 verified by check-capture; candidate clean at 3439bb3f3c5ebb369deb05b47315a0f8be7c8310; stage I350
+DEV services BEFORE:
+afldb.service active MainPID=3103309
+postgresql@16-main.service active MainPID=3031810
+2026-12-22T06:41:13Z A1 start the guarded cluster
+pg_ctl: server is running (PID: 3166540)
+/usr/lib/postgresql/16/bin/postgres "-D" "/mnt/ssd/afldb-c1222b-351-candm/rw/pg-root/data"
+LISTEN 0      600        127.0.0.1:55531      0.0.0.0:*    users:(("postgres",pid=3166540,fd=7))       
+2026-12-22T06:41:18Z A2 restore into a guarded disposable database
+create-db: afldb_v2_gap029_i351life_rst_test created and marked
+isolated-pg: afldb_v2_gap029_i351life_rst_test verified (cluster afldb_v2_isolated, 127.0.0.1:55531); running node
+pg_restore exit=0 seconds=6 stderrLines=0
+restore_started=2026-12-22T06:41:18.910Z restored_at=2026-12-22T06:41:25.464Z
+isolated-pg: afldb_v2_gap029_i351life_rst_test verified (cluster afldb_v2_isolated, 127.0.0.1:55531); running node
+afldb_v2_gap029_i351life_rst_test {"ledger":"119_draftguru_gate_app_read.sql","matches":17056,"fixtures":218,"receipts":5}
+isolated-pg: afldb_v2_gap029_i351life_rst_test verified (cluster afldb_v2_isolated, 127.0.0.1:55531); running node
+restored ledger: 119 rows written
+restored ledger = the capture's ledger-before.tsv: 119 rows, last 119_draftguru_gate_app_read.sql, names digest e8692e64e5224fef
+archive toc entries: 1329
+2026-12-22T06:41:26Z A3 restore evidence (identity proven by query inside the guarded database; source identity from the capture provenance, checked against the production target)
+isolated-pg: afldb_v2_gap029_i351life_rst_test verified (cluster afldb_v2_isolated, 127.0.0.1:55531); running bash
+Restore evidence written (119 ledger rows, 1329 archive entries); sha256 1540b1a37e74fa20fd805bba3f08f152774b3f1729aa123f0b32631a6ef99ff8
+2026-12-22T06:41:27Z A4 assemble the sealed backup evidence for I350 from the restored copy
+isolated-pg: afldb_v2_gap029_i351life_rst_test verified (cluster afldb_v2_isolated, 127.0.0.1:55531); running bash
+Assembled I350 restore evidence at revision 3439bb3f3c5e; backup sha256 6c22b88c7591; seal 6a9a1af6b9a1; sha256 23cbed70637e9e3b5fe65633277b1a1336cb5c612d62e7a9809104029a22aaf5
+OUTPUT backup.json 23cbed70637e9e3b5fe65633277b1a1336cb5c612d62e7a9809104029a22aaf5
+OUTPUT restore-evidence.json 1540b1a37e74fa20fd805bba3f08f152774b3f1729aa123f0b32631a6ef99ff8
+ASSEMBLY_COMPLETE stage=I350 class=SIMULATION evidence_dir=/mnt/ssd/afldb-c1222b-351-candm/rw/evidence-private/i351life
+2026-12-22T06:41:29Z A9 stop the cluster and prove isolation
+waiting for server to shut down.... done
+server stopped
+DEV services AFTER:
+afldb.service active MainPID=3103309
+postgresql@16-main.service active MainPID=3031810
+DEV services unchanged
+2026-12-22T06:41:32Z DONE rc=0

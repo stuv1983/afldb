@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
 # D4 SUCCESSOR FORM (1 Dec 2026; owner decision D4: CAND 18a018d6 replaces the stale candidate 17822b29; PREPARED, NOT RUN, NOT APPROVED): predecessor docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r12-20261129/successor/r1-p4-gate-promote.sh at 18a018d6, sha256 1f07eb8fd9d0743c59b18665ac4d48041bf80a1fd37083ed46e6a3861180a822.
-# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = 24a21815706dbff29991bb2bdd32cab253f498db (release id prefix 24a21815706d-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
+# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal (it was 1175f212, then d28d7160, on 2 Dec); never a release target); CAND = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (release id prefix 3439bb3f3c5e-); OLD = 17822b29e6de... (the stale candidate, now refused here); SERVE/CUR = 7d92042fd110-XWruOm_9nLCSMY8nGPqYU (serving, rollback target).
 # Executable changes: NEW_ID pattern is ^18a018d6c086-...; the hard-coded 24 Nov cutoff is replaced by the literals CUTOFF_LOCAL and RESTART_BY_LOCAL (both PENDING: P4 refuses to run until the owner approves a window and a reviewed re-pin fills them in), validated by p4_cutoff and compared by p4_before_cutoff (both defined before the R1_LIB_ONLY seam, which is new); new check that the checkout HEAD is exactly CAND and clean (before the lease); the final message names RESTART_BY_LOCAL. The r12 use lease block is byte-identical to the predecessor.
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the shared D4 amended checks block; HEAD and clean via r1_at_cand (`git status` exit 0 with empty porcelain); RESTART_BY_LOCAL at most 30 minutes after CUTOFF_LOCAL.
 # ASTRA R1 FORM (2 Dec 2026, Astra's review of afe99c12, LOW R2-008; PREPARED, NOT RUN, NOT APPROVED): before the checkout check and the lease, P4 requires today's Australia/Melbourne date to be the date of CUTOFF_LOCAL (r1_sitting_date, real zone data), so a leftover unpromoted a21eeb05c18f-* build cannot be promoted on another day.
 # DATED FORM (2026-12-02; owner sitting date 2026-12-02; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 1ccc333f. Changes: CUTOFF_LOCAL='2026-12-02 22:00', RESTART_BY_LOCAL='2026-12-02 22:05'; the role comment (PREP is read and verified on the day by RUNBOOK section 0a, never a literal). No other code change.
 # CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: the CAND literal and the NEW_ID prefix; CUTOFF_LOCAL and RESTART_BY_LOCAL back to 'PENDING'; the shared CAND5 migration 119 state block and, directly after the lease, a STOP unless the database is in the 119 state (RUNBOOK row 5a; reviewer F-004); the lease and checks-block comments.
+# CAND-M RE-PIN FORM (22 Dec 2026; owner decision D-R1b: CAND 3439bb3f replaces 24a21815; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 0da4fe66. Changes: the CAND literal and the NEW_ID prefix 3439bb3f3c5e-; the shared migration 119 state block also reads and pins the ledger names digest (118 state e3ffb49e..., 119 state e8692e64...); comments name CAND-M.
 # R6 r12 SUCCESSOR FORM (29 Nov 2026, Astra release case 3; OPEN pending Astra's re-review): r1-p4-gate-promote.sh of release-17822b29, the original
 # (sha256 3a8a2f386ec7b52782a353d09d190556977401258f1a2ca4825c3335530c6fb9, docs/v2/evidence/release-17822b29-20261124/scripts/, byte-identical and still in the approved packet
 # b4e9e584) plus the use lease below. It runs only inside an ACTIVE r12 access hold, named by HOLD_ID (its last argument).
-# Release 24a21815 (D4 successor), block P4: host-gate (never --strict, never --skip-host-gate) then promote --attended. PRODUCTION, as arm.
+# Release 3439bb3f (D4 successor), block P4: host-gate (never --strict, never --skip-host-gate) then promote --attended. PRODUCTION, as arm.
 # Only with the owner present and ready to restart, and not after the PROMOTION CUTOFF: the literal CUTOFF_LOCAL below
 # (Australia/Melbourne wall time), PENDING until the owner approves a sitting date and window. Promote moves current/previous by rename(2) only; it does not restart. The running service keeps the release it
 # started in (systemd resolved WorkingDirectory=/home/arm/afldb-releases/current once, at start; P1), so nothing served changes until
-# the owner's RESTART, which then starts `node deploy/server-cluster.mjs` inside releases/<NEW_ID>, i.e. the 24a21815 supervisor (the same deploy/server-cluster.mjs blob as 17822b29).
+# the owner's RESTART, which then starts `node deploy/server-cluster.mjs` inside releases/<NEW_ID>, i.e. the 3439bb3f supervisor (the same deploy/server-cluster.mjs blob as 17822b29).
 # No .env change in this release (revalidation names already 1/1 since Sunday).
 # The cutoff rule, everywhere: promotion is permitted up to and including CUTOFF_LOCAL at :00.000 and refused from 1 ms after it. It is
 # enforced three times, the last one by the tool that moves the links:
@@ -27,7 +28,7 @@
 # Writes: the two links and one events.log line, by promote only. Everything before promote is read-only.
 # r12: the access hold, enforced the same way and by the same tool: P4 holds the use lease; host-gate --access-hold HOLD_ID must
 # print exactly "release: ACCESS HOLD ENFORCED hold-id=<HOLD_ID> active" (a release.mjs that predates r12 prints no such line, so
-# P4 STOPs before promote; CAND 24a21815's release.mjs carries it (owner decision D4: deploy/release.mjs is a D4 path), the stale 17822b29's predates it); promote --access-hold HOLD_ID takes the
+# P4 STOPs before promote; CAND 3439bb3f's release.mjs carries it (owner decision D4: deploy/release.mjs is a D4 path), the stale 17822b29's predates it); promote --access-hold HOLD_ID takes the
 # lease itself and re-checks the hold inside the links lock after the deadline check, immediately before the two renames.
 # Run (r14, Astra r13 MED 2): only as RUNBOOK section 4's P4 row prints it, from "$SUCC4", which the RUNBOOK section 0 successor block
 # sets only on SUCC4 VERIFIED; a bare r1-p4-gate-promote.sh in the staged scripts/ directory is the HISTORICAL P4, which reads only
@@ -150,8 +151,10 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 # expected identity (production: afldb_prod on localhost:5432; a rehearsal sets its isolated fixture after sourcing with R1_LIB_ONLY=1).
 # Each check prints PASS only on its own success path and returns 1 after a STOP line; a caller uses `check ... || exit 1`. No DSN or
 # password is printed or put on a command line: a DSN is read from its ONE .env line (never sourced) into PG* variables of a subshell.
+# CAND-M (22 Dec 2026): each state also requires the ledger NAMES digest (the exact expression of tools/v2/gap029-ops/prod-stage.sh: names joined by a newline, a trailing newline included).
 M119=119_draftguru_gate_app_read.sql; M118=118_fixtures_unconfirmed_participants.sql
 M119_SHA=506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a   # sha256 of src/db/migrations/119 at CAND (LF only, so also the canonical-LF checksum the runner stores)
+M118_NAMES=e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b; M119_NAMES=e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf   # sha256 of the ledger names, each followed by a newline, in COLLATE "C" order (prod-stage.sh's expression; the 118 and 119 name sets of CAND-M, S1)
 M_DB=afldb_prod; M_HOST=localhost; M_PORT=5432; M_STATE=; M_DIGEST=; M_DSN=; M_SAFE=
 m119_dsn() { # ENVFILE KEY ROLE: call in a subshell; exports PG* from the one KEY= line after checking its identity; sets M_DSN and M_SAFE
   local envf=$1 key=$2 role=$3 n line re='^(postgres|postgresql)://([^:@/]+):([^@]*)@([^/:?]+)(:([0-9]+))?/([^?/]+)$'
@@ -174,6 +177,7 @@ m119_read() { # ENVFILE: prints the state lines (names, counts, digests and bool
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 SELECT 'db|'||current_database()||'|'||current_setting('transaction_read_only');
 SELECT 'ledger|'||count(*)||'|'||max(name) FROM afldb_meta.schema_migrations;
+SELECT 'namesdigest|'||encode(sha256(convert_to(coalesce(string_agg(name, E'\n' ORDER BY name COLLATE "C") || E'\n', ''), 'UTF8')), 'hex') FROM afldb_meta.schema_migrations;
 SELECT 'ledgerdigest|'||encode(sha256(convert_to(string_agg(name||' '||checksum, E'\n' ORDER BY name COLLATE "C"), 'UTF8')), 'hex') FROM afldb_meta.schema_migrations;
 SELECT 'checksum119|'||coalesce((SELECT checksum FROM afldb_meta.schema_migrations WHERE name = '119_draftguru_gate_app_read.sql'), 'none');
 SELECT 'registry|'||count(*)||'|'||count(*) FILTER (WHERE name IN ('player_link_resolutions', 'data_overrides')) FROM afldb_meta.app_readable_tables;
@@ -189,16 +193,16 @@ m119_classify() { # ENVFILE: one read; sets M_STATE to 118, 119 or other, and M_
   grep -qx "db|$M_DB|on" <<< "$s" || { echo "STOP the state was not read from $M_DB in a read-only transaction; nothing was changed"; return 1; }
   M_DIGEST=$(sed -n 's/^ledgerdigest|//p' <<< "$s")
   [[ $M_DIGEST =~ ^[0-9a-f]{64}$ ]] || { echo "STOP the ledger digest is unreadable; nothing was changed"; return 1; }
-  if grep -qx "ledger|118|$M118" <<< "$s" && grep -qx 'checksum119|none' <<< "$s" && grep -qx 'registry|55|0' <<< "$s" && grep -qx 'appselect|false|false' <<< "$s"; then M_STATE=118
-  elif grep -qx "ledger|119|$M119" <<< "$s" && grep -qx "checksum119|$M119_SHA" <<< "$s" && grep -qx 'registry|57|2' <<< "$s" && grep -qx 'appselect|true|true' <<< "$s"; then M_STATE=119
+  if grep -qx "ledger|118|$M118" <<< "$s" && grep -qx "namesdigest|$M118_NAMES" <<< "$s" && grep -qx 'checksum119|none' <<< "$s" && grep -qx 'registry|55|0' <<< "$s" && grep -qx 'appselect|false|false' <<< "$s"; then M_STATE=118
+  elif grep -qx "ledger|119|$M119" <<< "$s" && grep -qx "namesdigest|$M119_NAMES" <<< "$s" && grep -qx "checksum119|$M119_SHA" <<< "$s" && grep -qx 'registry|57|2' <<< "$s" && grep -qx 'appselect|true|true' <<< "$s"; then M_STATE=119
   else M_STATE=other; fi
   return 0
 }
 m119_state() { # ENVFILE WANT(118|119): requires exactly the 118 state (before row 5a) or the 119 state (after it)
   m119_classify "$1" || return 1
   case $2/$M_STATE in
-    118/118) echo "PASS the 118 state: ledger 118 (head $M118), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either";;
-    119/119) echo "PASS the 119 state: ledger 119 (head $M119, stored checksum ${M119_SHA:0:12}), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both";;
+    118/118) echo "PASS the 118 state: ledger 118 (head $M118, names digest ${M118_NAMES:0:12}), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either";;
+    119/119) echo "PASS the 119 state: ledger 119 (head $M119, names digest ${M119_NAMES:0:12}, stored checksum ${M119_SHA:0:12}), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both";;
     118/*) echo "STOP the database is not exactly the 118 state (it reads as '$M_STATE'): nothing was changed; owner"; return 1;;
     119/*) echo "STOP the database is not the 119 state (it reads as '$M_STATE'): RUNBOOK row 5a has not passed; nothing was changed"; return 1;;
     *) echo "STOP m119_state: want 118 or 119"; return 1;;
@@ -211,15 +215,15 @@ trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
 N=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH
 CHK=/home/arm/projects/afldb; ROOT=/home/arm/afldb-releases; cd "$CHK"
 CUR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; PREV=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
-CAND=24a21815706dbff29991bb2bdd32cab253f498db
-NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^24a21815706d-[A-Za-z0-9_-]{1,64}$ ]]; HOLD_ID=${2:?HOLD_ID}
+CAND=3439bb3f3c5ebb369deb05b47315a0f8be7c8310
+NEW_ID=${1:?NEW_ID}; [[ $NEW_ID =~ ^3439bb3f3c5e-[A-Za-z0-9_-]{1,64}$ ]]; HOLD_ID=${2:?HOLD_ID}
 { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
 CUTOFF=$(p4_cutoff "$CUTOFF_LOCAL") || { printf '%s\n' "$CUTOFF"; exit 1; }
 RESTART_BY=$(p4_cutoff "$RESTART_BY_LOCAL" "restart deadline") || { printf '%s\n' "$RESTART_BY"; exit 1; }
 [ "$RESTART_BY" -gt "$CUTOFF" ] || { echo "STOP restart deadline $RESTART_BY_LOCAL is not after the promotion cutoff $CUTOFF_LOCAL: do not promote; production unchanged"; exit 1; }
 [ $((RESTART_BY - CUTOFF)) -le 1800 ] || { echo "STOP restart deadline $RESTART_BY_LOCAL is more than 30 min after the promotion cutoff $CUTOFF_LOCAL: do not promote; production unchanged"; exit 1; }
 r1_sitting_date "${CUTOFF_LOCAL%% *}" || { echo "STOP P4 runs only on the approved sitting date (the date of CUTOFF_LOCAL): do not promote; production unchanged"; exit 1; }   # Astra r1 (R2-008)
-r1_at_cand "$CHK" "$CAND" || { echo "STOP checkout is not a clean CAND 24a21815 (or git status failed): do not promote; production unchanged"; exit 1; }
+r1_at_cand "$CHK" "$CAND" || { echo "STOP checkout is not a clean CAND 3439bb3f (or git status failed): do not promote; production unchanged"; exit 1; }
 afldb_lease "$HOLD_ID" || exit 1
 m119_state "$CHK/.env" 119 || { echo "STOP the database is not in the 119 state (RUNBOOK row 5a has not passed): do not promote; production unchanged"; exit 1; }   # CAND5 re-pin (reviewer F-004): CAND is built at migration head 119
 NOW_MS=$(date +%s%3N); [[ $NOW_MS =~ ^[0-9]{13}$ ]]

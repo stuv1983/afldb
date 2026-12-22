@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): NEW member.
-# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal; never a release target; CAND = 24a21815706dbff29991bb2bdd32cab253f498db (release id prefix 24a21815706d-); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target, migration head 118).
-# Release 24a21815, RUNBOOK section 4 row 5a: migration 119_draftguru_gate_app_read.sql, the ONE schema change SERVE..CAND (P2 checks
+# CAND-M RE-PIN FORM (22 Dec 2026; owner decision D-R1b: CAND 3439bb3f replaces 24a21815; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 0da4fe66. Changes: the CAND literal; the shared migration 119 state block now also reads and pins the ledger names digest (the 118 state requires e3ffb49e..., the 119 state e8692e64..., the digest expression of tools/v2/gap029-ops/prod-stage.sh); comments name CAND-M.
+# Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal; never a release target; CAND = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (release id prefix 3439bb3f3c5e-); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target, migration head 118).
+# Release 3439bb3f, RUNBOOK section 4 row 5a: migration 119_draftguru_gate_app_read.sql, the ONE schema change SERVE..CAND (P2 checks
 # that it is the only migration, dependency, Next config, unit or drop-in change, and pins its bytes). PRODUCTION, as arm, inside the
 # ACTIVE r12 access hold (HOLD_ID), after P2 (the checkout is a clean CAND, so the runner and the migration are CAND's bytes) and
 # before P3; P4 promotes only at the 119 state, so the release cannot be promoted without this row.
@@ -124,8 +125,10 @@ r1_sitting_date() { # LITERAL: 0 only when the packet's SITTING_DATE literal is 
 # expected identity (production: afldb_prod on localhost:5432; a rehearsal sets its isolated fixture after sourcing with R1_LIB_ONLY=1).
 # Each check prints PASS only on its own success path and returns 1 after a STOP line; a caller uses `check ... || exit 1`. No DSN or
 # password is printed or put on a command line: a DSN is read from its ONE .env line (never sourced) into PG* variables of a subshell.
+# CAND-M (22 Dec 2026): each state also requires the ledger NAMES digest (the exact expression of tools/v2/gap029-ops/prod-stage.sh: names joined by a newline, a trailing newline included).
 M119=119_draftguru_gate_app_read.sql; M118=118_fixtures_unconfirmed_participants.sql
 M119_SHA=506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a   # sha256 of src/db/migrations/119 at CAND (LF only, so also the canonical-LF checksum the runner stores)
+M118_NAMES=e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b; M119_NAMES=e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf   # sha256 of the ledger names, each followed by a newline, in COLLATE "C" order (prod-stage.sh's expression; the 118 and 119 name sets of CAND-M, S1)
 M_DB=afldb_prod; M_HOST=localhost; M_PORT=5432; M_STATE=; M_DIGEST=; M_DSN=; M_SAFE=
 m119_dsn() { # ENVFILE KEY ROLE: call in a subshell; exports PG* from the one KEY= line after checking its identity; sets M_DSN and M_SAFE
   local envf=$1 key=$2 role=$3 n line re='^(postgres|postgresql)://([^:@/]+):([^@]*)@([^/:?]+)(:([0-9]+))?/([^?/]+)$'
@@ -148,6 +151,7 @@ m119_read() { # ENVFILE: prints the state lines (names, counts, digests and bool
 BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 SELECT 'db|'||current_database()||'|'||current_setting('transaction_read_only');
 SELECT 'ledger|'||count(*)||'|'||max(name) FROM afldb_meta.schema_migrations;
+SELECT 'namesdigest|'||encode(sha256(convert_to(coalesce(string_agg(name, E'\n' ORDER BY name COLLATE "C") || E'\n', ''), 'UTF8')), 'hex') FROM afldb_meta.schema_migrations;
 SELECT 'ledgerdigest|'||encode(sha256(convert_to(string_agg(name||' '||checksum, E'\n' ORDER BY name COLLATE "C"), 'UTF8')), 'hex') FROM afldb_meta.schema_migrations;
 SELECT 'checksum119|'||coalesce((SELECT checksum FROM afldb_meta.schema_migrations WHERE name = '119_draftguru_gate_app_read.sql'), 'none');
 SELECT 'registry|'||count(*)||'|'||count(*) FILTER (WHERE name IN ('player_link_resolutions', 'data_overrides')) FROM afldb_meta.app_readable_tables;
@@ -163,16 +167,16 @@ m119_classify() { # ENVFILE: one read; sets M_STATE to 118, 119 or other, and M_
   grep -qx "db|$M_DB|on" <<< "$s" || { echo "STOP the state was not read from $M_DB in a read-only transaction; nothing was changed"; return 1; }
   M_DIGEST=$(sed -n 's/^ledgerdigest|//p' <<< "$s")
   [[ $M_DIGEST =~ ^[0-9a-f]{64}$ ]] || { echo "STOP the ledger digest is unreadable; nothing was changed"; return 1; }
-  if grep -qx "ledger|118|$M118" <<< "$s" && grep -qx 'checksum119|none' <<< "$s" && grep -qx 'registry|55|0' <<< "$s" && grep -qx 'appselect|false|false' <<< "$s"; then M_STATE=118
-  elif grep -qx "ledger|119|$M119" <<< "$s" && grep -qx "checksum119|$M119_SHA" <<< "$s" && grep -qx 'registry|57|2' <<< "$s" && grep -qx 'appselect|true|true' <<< "$s"; then M_STATE=119
+  if grep -qx "ledger|118|$M118" <<< "$s" && grep -qx "namesdigest|$M118_NAMES" <<< "$s" && grep -qx 'checksum119|none' <<< "$s" && grep -qx 'registry|55|0' <<< "$s" && grep -qx 'appselect|false|false' <<< "$s"; then M_STATE=118
+  elif grep -qx "ledger|119|$M119" <<< "$s" && grep -qx "namesdigest|$M119_NAMES" <<< "$s" && grep -qx "checksum119|$M119_SHA" <<< "$s" && grep -qx 'registry|57|2' <<< "$s" && grep -qx 'appselect|true|true' <<< "$s"; then M_STATE=119
   else M_STATE=other; fi
   return 0
 }
 m119_state() { # ENVFILE WANT(118|119): requires exactly the 118 state (before row 5a) or the 119 state (after it)
   m119_classify "$1" || return 1
   case $2/$M_STATE in
-    118/118) echo "PASS the 118 state: ledger 118 (head $M118), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either";;
-    119/119) echo "PASS the 119 state: ledger 119 (head $M119, stored checksum ${M119_SHA:0:12}), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both";;
+    118/118) echo "PASS the 118 state: ledger 118 (head $M118, names digest ${M118_NAMES:0:12}), no 119 row, app_readable_tables 55 without player_link_resolutions and data_overrides, afldb_app has no SELECT on either";;
+    119/119) echo "PASS the 119 state: ledger 119 (head $M119, names digest ${M119_NAMES:0:12}, stored checksum ${M119_SHA:0:12}), app_readable_tables 57 with player_link_resolutions and data_overrides, afldb_app has SELECT on both";;
     118/*) echo "STOP the database is not exactly the 118 state (it reads as '$M_STATE'): nothing was changed; owner"; return 1;;
     119/*) echo "STOP the database is not the 119 state (it reads as '$M_STATE'): RUNBOOK row 5a has not passed; nothing was changed"; return 1;;
     *) echo "STOP m119_state: want 118 or 119"; return 1;;
@@ -278,7 +282,7 @@ set -euo pipefail; export LC_ALL=C; umask 077
 trap 'echo "STOP line $LINENO: $BASH_COMMAND"' ERR
 M_NODE=/home/arm/.nvm/versions/node/v22.23.2/bin/node; export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH
 CHK=/home/arm/projects/afldb; ENVF=/home/arm/projects/afldb/.env; BK=/home/arm/backups; M_BK=$BK
-CAND=24a21815706dbff29991bb2bdd32cab253f498db
+CAND=3439bb3f3c5ebb369deb05b47315a0f8be7c8310
 MODE=${1:-}
 { [ "$(hostname)" = afldb-prod ] && [ "$(id -un)" = arm ]; } || { echo "STOP not afldb-prod as arm: refused"; exit 2; }
 echo "== R1 M119 ${MODE:-?} $(date -u +%FT%TZ)"

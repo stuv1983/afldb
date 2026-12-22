@@ -45,6 +45,9 @@
 - PLAN-issue388-dev-return-main-20261210.md : Plan to move DEV back to dev-v2-main at f9fe2837 through the sync-dev gate
 - PLAN-issue351-m119-compat.md : Execution plan for the ISSUE-351 migration 119 ledger compatibility corrections and lifecycle rehearsal
 - PLAN-issue351-m119-compat-REVIEW.md : Launch plan review of the ISSUE-351 migration 119 ledger compatibility plan
+- PLAN-issue351-candm-repin.md : Plan for the CAND-M re-pin, qualification and release preparation of ISSUE-351
+- PLAN-issue351-candm-repin-REVIEW2.md : Independent review of the executed CAND-M re-pin for ISSUE-351 (run 2)
+- PLAN-issue351-candm-repin-REVIEW.md : Launch review of the CAND-M re-pin plan for ISSUE-351
 - PLAN-issue333-o2-20261104.md : Execution plan for ISSUE-333 (O1) narrow coach-assignment insert and O2 guarded resolution of 36 converged findings.
 - PLAN-backlog-20261122e.md : PLAN: backlog run 22 Nov 2026 (e), owner decisions round 4 (R6 approved, R5, ISSUE-348, R2, C-F-001, handoff refresh)
 - PLAN-backlog-20261122e-REVIEW.md : REVIEW: PLAN-backlog-20261122e (launch plan review, afldb-reviewer, 22 Nov 2026)

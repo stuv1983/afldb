@@ -6,7 +6,8 @@
 // created non-recursively before the browser starts and an existing one is refused (earlier screenshots are never mixed in or
 // overwritten); --print-config prints the resolved configuration and exits before creating anything or starting a browser.
 // CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: comments name 24a21815; no code change.
-// Release 24a21815, block B: signed-in browser observations (Visual Evidence Mandate). WORKSTATION, the owner present.
+// CAND-M RE-PIN FORM (22 Dec 2026; owner decision D-R1b: CAND 3439bb3f replaces 24a21815; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 0da4fe66. Changes: comments name 3439bb3f; no code change.
+// Release 3439bb3f, block B: signed-in browser observations (Visual Evidence Mandate). WORKSTATION, the owner present.
 // Read-only GETs through the public edge. Headed Chromium opens /beta; the OWNER signs in there (beta sign-in); the runner polls
 // until /brownlow/2026 answers 200 without a redirect, copies that session into fresh desktop (1280x800) and mobile (390x844)
 // contexts, and checks, per viewport:
