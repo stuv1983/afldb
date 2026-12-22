@@ -15,6 +15,14 @@ commit.
 
 ## [Unreleased]
 
+### Ladder label contract bounded to its measured span (ISSUE-418) (23 December 2026)
+
+- Tests (AFLDB-ISSUE-418): the ladder label contract check compares its fixed 1897-2025 measurement exactly only over
+  that span and validates every season, including 2026 and later, against a universe derived from the season range and
+  the club lineage; it now runs in the DB-free suite (`fitzroy-acquisition`), so a staged witness no longer reports a
+  false failure and a missing, duplicated, renamed or new club still fails. Without the witness bytes its
+  acquired-witness case is reported as skipped, not passed.
+
 ### Player profiles: career years from data, never the calendar (ISSUE-410) (22 December 2026)
 
 - The AFL player profile no longer decides "still playing" from the wall clock. Previously every player whose last match was in 2026 would have switched from "2018–" to "2018–2026" at 2027-01-01T00:00Z (11:00 AEDT), in all four designs.

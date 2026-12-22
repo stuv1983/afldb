@@ -126,7 +126,6 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-411 | Public AFL fixture experience from stored fixture data (enhancement) | Low | Frontend / fixtures (enhancement) | Open 21 Dec (scope and acceptance proposed; not implemented) | Owner approves scope and decides the open questions (timezone source, refresh cadence, placement); then a design-complete implementation (all four designs) |
 | AFLDB-ISSUE-414 | Rehearsal resolution guard is qualified for Node 22 only | Low | Testing / tooling | Open; 22 Dec: unsupported majors refused before work starts (test preflight, launcher CLI), `engines.node` 22.x; investigated 22 Dec: only the ISSUE-316 rehearsal launch uses it, no workflow needs Node 26, ISSUE-350 opening unaffected; restriction retained | Requalify (Candidate B) before any move off Node 22 |
 | AFLDB-ISSUE-417 | Site design form re-saves the stale selection after a successful save | Low | Admin / site design | Open 22 Dec (seen on DEV during ISSUE-405 decision A); root cause confirmed (uncontrolled radios reset to the stale server default; no revalidation) | Owner schedules the fix after the CAND-M production release; meanwhile save once and reload |
-| AFLDB-ISSUE-418 | Ladder label contract (1,622 pairs) predates the 2026 witness seasons | Low | Testing / ladder witness | Open 22 Dec (pre-existing; reported by ISSUE-416 round 2): the exact-match check fails whenever witness bytes are staged, and SKIPs otherwise | Owner schedules a reviewed re-derivation of the tracked contract; not a CAND-M blocker |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
 
@@ -57811,10 +57810,40 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
 
 ## AFLDB-ISSUE-418 — Ladder label contract (1,622 pairs) predates the 2026 witness seasons
 
-**Open · Low · Testing / ladder witness · opened 22 December 2026** (reported by the ISSUE-416 round 2 stream; pre-existing, not introduced by ISSUE-416)
+**Resolved 23 December 2026 · Low · Testing / ladder witness · opened 22 December 2026** (reported by the ISSUE-416 round 2 stream; pre-existing). Evidence: [docs/v2/evidence/overnight-20261222/418/README.md](docs/v2/evidence/overnight-20261222/418/README.md).
 
 - **Observed:** `tests/python/ladder_identity_contract.py` fails its check "the tracked label contract matches the acquired witness exactly" whenever the acquired ladder witness bytes are staged. Those bytes are git-ignored by design, so on an ordinary checkout the check SKIPs and nobody sees the failure.
 - **Cause (as the stream reported it; not re-derived independently):** the tracked label universe is pinned at exactly 1,622 (label, season) pairs (the `regenerates exactly 1,622` assertion). The acquired witness also carries the 2026 club pairs, so the set of only-acquired pairs is not empty. The code and inputs were unchanged from origin/main before ISSUE-416.
 - **Impact:** a run of the contract with the witness present always reports FAILED. The rebuild's ladder-witness stage (`validate_ladder_witness.py`) still passes (130 spoons in the ISSUE-416 Tier S rebuild). No application or data effect.
 - **Proposed fix (not implemented):** re-derive the tracked label contract to include 2026 under review, or bound the exact comparison to the contract's seasons.
 - **Next:** owner schedules it. It is not a CAND-M or production-release blocker.
+- **Cause (re-derived independently, 23 Dec 2026).** `ladder-source-labels.json` is the 2026-08-28 measurement of
+  1897-2025 (129 seasons, 20 labels, 1,622 pairs); the predecessor witness `ladder-20260828` equals it exactly. The
+  ISSUE-316 C2 rollover re-pointed the accepted witness at `c2-2026-final-ladder-v1` (1897-2026, 1,640 rows) but nothing
+  owns the label file, and section 8 of `tests/python/ladder_identity_contract.py` compared the fixed measurement with
+  the whole witness. Measured on the staged bytes: 1897-2025 identical to the predecessor apart from line endings (CRLF
+  vs LF; zero field or value differences); 2026 adds exactly 18 pairs, the same 18 labels as 2025; only-tracked none.
+  A stale test expectation, not an ingestion defect. Nothing ran the script automatically, so it went unseen.
+- **Fix (tests only, branch `claude/on-418`, PR #102).** The measured contract stays pinned
+  (1897-2025, 1,622) and is compared exactly only over its own span. A new bytes-free section 5b derives the expected
+  universe for every season from tracked inputs: the accepted coverage range (which must equal the completed boundary
+  from `seasons.json` and `full_history`) x the `clubs.json` lineage (nested eras displace their container) minus the
+  contract's reviewed absences; it must reproduce the label contract over 1897-2025, the coverage/accepted-witness row
+  totals (1,640, derived) and every per-season row count of the hash-bound manifest. With the bytes staged, each later
+  season must hold exactly the lineage's clubs under the label each carried in 2025 (no new label, rename, duplicate,
+  gap or later season), resolving in-era through the real ClubResolver. `tests/fitzroy-acquisition.test.ts` now runs
+  the script in the DB-free suite as two cases: the bytes-free sections, and the acquired-witness section as an
+  `it.skipIf` case that is reported as skipped (blocked), never passed, where the witness bytes are not staged.
+  `ladder-source-labels.json` gains a `$scope` note only (data unchanged), naming the reviewed path for a post-2025
+  label: re-measure the source and move the section 2 pins in the same commit.
+- **Validation (streamanator, Node v22.23.2, Python 3.12.3):** fixed contract with bytes exit 0 (132 PASS, 0 FAIL,
+  0 SKIP), without bytes exit 0 (126 PASS, 0 FAIL, 1 declared SKIP); `validate_ladder_witness.py` exit 0;
+  `fitzroy-acquisition` 25 passed / 0 skipped with bytes and 24 passed / 1 skipped without (rev 9902506d, exit 0); origin/main 4c39faa9 contract with bytes exit 1 (the one
+  failure). 22 deliberate corruptions of scratch copies (bytes, label contract, clubs.json, seasons.json, contract,
+  manifest) all exit 1; two (2026 `Footscray` relabelled `Western Bulldogs`, `North Melbourne` relabelled
+  `Kangaroos`) and the boundary mismatch are caught only by the new checks.
+- **Review and merge validation:** independent review RC round 1 MERGE-WITH-FIXES (B-M1: absent bytes reported as a pass), fixed, round 2 MERGE; full DB-free suite on the integration build `claude/on-integ-20261223` `9cd5df6e` (main `84662707` + ISSUE-414 hardening + ISSUE-417 `5ff1de99` + this; Linux Node 22.23.2, `.venv`, snapshots staged, no source root): 220 files, 14,689 passed / 0 failed / 24 skipped, exit 0; preflight, typecheck and lint:gate exit 0; on that build, without the witness bytes, `fitzroy-acquisition` 24 passed / 1 skipped and the contract 126 PASS / 0 FAIL / 1 SKIP (exit 0); with them, 132 / 0 / 0.
+- **CAND-M:** no effect on qualification (test expectation only; no qualification gate runs the script; the rebuild's
+  ladder-witness stage passes). CAND-M's frozen copy keeps the old exact check.
+- **Future seasons:** a 2027 successor witness passes without edits if 2027 holds the lineage's clubs under their
+  reviewed labels; a new club (for example Tasmania) fails until `clubs.json` and the label contract are reviewed.
