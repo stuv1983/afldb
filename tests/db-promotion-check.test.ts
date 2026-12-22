@@ -430,6 +430,26 @@ describe('the contract covers every non-football table the migrations create', (
     expect(PINNED_FOOTBALL_TABLES).toContain('data_issues');
   });
 
+  // AFLDB-ISSUE-421. The human decisions ON data_issues are not the rebuild's: an acceptance recorded only on a rebuilt
+  // row was lost at every promotion. The ledger (migration 120) is production-owned and reinstated in EVERY
+  // environment, names no rebuilt id (so it is not lineage-bound and needs no remap), and is replayed afterwards.
+  it('reinstates the discrepancy adjudication ledger everywhere, keyed on stable identity (no lineage column)', () => {
+    const table = contractByName('data_issue_adjudications');
+    expect(table).toMatchObject({ treatment: 'reinstate', productionOnly: true, restoreAfter: ['auth_users'] });
+    expect(publicContractTables().map((t) => t.name)).toContain('data_issue_adjudications');
+    expect(migrationPublicTables().has('data_issue_adjudications')).toBe(true);
+    expect(lineageBoundTables().map((t) => t.name)).not.toContain('data_issue_adjudications');
+    for (const env of ENVIRONMENTS) {
+      expect(historicalOnlyFor(table!, env), env).toBeUndefined();
+      expect(effectiveTreatment(table!, env), env).toBe('reinstate');
+    }
+    expect(table!.note).toContain('tools/migration/replay_data_issue_adjudications.ts');
+    expect(ACCEPTANCE_CHECKLIST.join('\n')).toContain('tools/migration/replay_data_issue_adjudications.ts');
+    // The ledger is restored after auth_users (its admin_user_id foreign key).
+    expect(table!.order).toBeGreaterThan(contractByName('auth_users')!.order);
+    expect(table!.footballRefs ?? []).toEqual([]);
+  });
+
   // AFLDB-ISSUE-141. The three migration-080 tables are deliberately NOT import-writable
   // (080_external_grids.sql: grant_import_write() would hand out UPDATE/DELETE/TRUNCATE and
   // privileges.sql would restore them at every reconcile). Before this issue they were in
@@ -7405,19 +7425,22 @@ describe('AFLDB-ISSUE-250 — the promotion freeze', () => {
     // 42 -> 43 with migration 116 (AFLDB-ISSUE-322): brownlow_correction_receipts is one more reinstated
     // contract table, 42 + external_identities. It stays in F0 although the promotion TRUNCATE statement
     // omits it (truncatedPublicTables() is unchanged; only truncateStatementTables() drops it).
-    it('a fresh F0 holds 43 tables (42 + external_identities), with a count and a digest for external_identities', async () => {
-      expect(freezeDigestTables()).toHaveLength(43);
+    // 43 -> 44 with migration 120 (AFLDB-ISSUE-421): data_issue_adjudications is one more reinstated contract table,
+    // 43 + external_identities.
+    it('a fresh F0 holds 44 tables (43 + external_identities), with a count and a digest for external_identities', async () => {
+      expect(freezeDigestTables()).toHaveLength(44);
       expect(freezeDigestTables().map((t) => t.key)).toContain('public.brownlow_correction_receipts');
+      expect(freezeDigestTables().map((t) => t.key)).toContain('public.data_issue_adjudications');
       expect(truncatedPublicTables()).toContain('brownlow_correction_receipts');
       const record = recordFor(baseline());
-      expect(record.tables).toHaveLength(43);
+      expect(record.tables).toHaveLength(44);
       expect(record.tables.find((t) => t.table === IDENT)).toEqual({ table: IDENT, rows: 19321, digest: DIGEST_A });
       // the record is produced by the generic frozen phase from a live read, with no second digest format
       const opts = baseOpts({ phase: 'frozen', database: 'afldb_prod', freezeManifest: join(dir, 'm.json'), freezeRecordOut: join(dir, 'r.json') });
       writeFileSync(opts.freezeManifest!, JSON.stringify(manifest));
       await runFrozenPhase(fakeQuery(frozenDb({ tables: baseline() })), opts, new Report());
       const written = parseFreezeRecord(readFileSync(opts.freezeRecordOut!, 'utf8'), 'prod');
-      expect(written.tables).toHaveLength(43);
+      expect(written.tables).toHaveLength(44);
       expect(written.tables.find((t) => t.table === IDENT)).toMatchObject({ rows: 19321, digest: DIGEST_A });
     });
 
@@ -7479,7 +7502,7 @@ describe('AFLDB-ISSUE-250 — the promotion freeze', () => {
 
     it('an old 41-table freeze record fails closed under the current contract (never synthesised, never downgraded)', async () => {
       const old41 = new Map([...baseline()].filter(([k]) => k !== IDENT));
-      expect(old41.size).toBe(42);                                              // the record minus external_identities (43 - 1, AFLDB-ISSUE-322)
+      expect(old41.size).toBe(43);                                              // the record minus external_identities (44 - 1, AFLDB-ISSUE-421)
       const oldRecord = recordFor(old41);
       expect(() => parseFreezeRecord(JSON.stringify(oldRecord), 'prod')).toThrow(/different table set/);
       // even a record object that bypassed the parser is refused by the gate: external_identities is not in it

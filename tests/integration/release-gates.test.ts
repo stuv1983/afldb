@@ -67,6 +67,7 @@ import {
 } from './draft-lock';
 import { assertNoLeakedFixtureSeasons } from './leaked-fixtures';
 import { requireSourceSnapshot } from '../source-snapshots';
+import { replayDataIssueAdjudications } from '../../tools/migration/replay_data_issue_adjudications';
 import { runAdvancedSearch } from '@/db/queries/advanced-search';
 import {
   acceptBacklogDiscrepancyLocked,
@@ -1144,8 +1145,13 @@ describe('gate: draft links', () => {
 
       // Birth date: a recorded disagreement on a player whose date is retained, accepted through the admin path.
       const [p] = await q<{ id: number; dob: string }[]>`
-        SELECT id::int AS id, dob::text AS dob FROM players
-         WHERE dob IS NOT NULL AND dob_evidence_id IS NOT NULL AND NOT dob_disputed ORDER BY id LIMIT 1`;
+        SELECT id::int AS id, dob::text AS dob FROM players pl
+         WHERE dob IS NOT NULL AND dob_evidence_id IS NOT NULL AND NOT dob_disputed
+           -- AFLDB-ISSUE-421: an acceptance is keyed on the player's durable identity (exactly one AFL Tables profile).
+           AND (SELECT count(*) FROM external_identities e JOIN sources s ON s.id = e.source_id
+                 WHERE e.player_id = pl.id AND s.key = 'afltables' AND e.match_method = 'afltables_profile_url'
+                   AND e.status IN ('unique', 'resolved')) = 1
+         ORDER BY id LIMIT 1`;
       const other = new Date(Date.parse(`${p.dob}T00:00:00Z`) + 400 * 86_400_000).toISOString().slice(0, 10);
       await q`
         INSERT INTO player_birth_evidence (player_id, source_id, external_id, dob, evidence_type)
@@ -1177,7 +1183,35 @@ describe('gate: draft links', () => {
       };
       const [stored] = await q<{ dob: string; disputed: boolean }[]>`
         SELECT dob::text AS dob, dob_disputed AS disputed FROM players WHERE id = ${p.id}`;
-      return { backlogAccepted, backlogRerun, backlogGate, dobOpenGates, dobAccepted, dobGates, stored, dob: p.dob };
+
+      // AFLDB-ISSUE-421: after a rebuild (data_issues replaced by the writers' output) and the post-promotion replay,
+      // both acceptances stand again and every gate still admits them.
+      const key = `draftguru-person:${person.url}`;
+      await q`DELETE FROM data_issues WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key}`;
+      await runBacklogWriter(q);
+      const [{ details: dobDetails }] = await q<{ details: unknown }[]>`SELECT details FROM data_issues WHERE id = ${issue.id}::bigint`;
+      await q`DELETE FROM data_issues WHERE entity_type = 'player' AND entity_id = ${p.id} AND issue_type = 'dob_conflict'`;
+      await q`
+        INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description, details)
+        VALUES ('player', ${p.id}, 'dob_conflict', 'warning', 'release-gates rolled-back fixture (rebuilt)',
+                (${JSON.stringify(dobDetails)}::text::jsonb) - 'acceptance')`;
+      await q`UPDATE players SET dob_disputed = true WHERE id = ${p.id}`;
+      const rebuiltBacklogGate = await backlogIssueViolations(q);
+      const replay = await replayDataIssueAdjudications(tx);
+      const replayed = replay.results
+        .filter((r) => r.subjectKey === key || r.playerId === p.id)
+        .map((r) => [r.issueType, r.outcome]);
+      const replayGates = {
+        backlog: await backlogIssueViolations(q),
+        retained: await retainedBirthDateViolations(q, only), ...(await disputedDateViolations(q, only)),
+        unrecorded: await unrecordedDisagreementViolations(q, only),
+      };
+      const [afterReplay] = await q<{ dob: string; disputed: boolean }[]>`
+        SELECT dob::text AS dob, dob_disputed AS disputed FROM players WHERE id = ${p.id}`;
+      return {
+        backlogAccepted, backlogRerun, backlogGate, dobOpenGates, dobAccepted, dobGates, stored, dob: p.dob,
+        rebuiltBacklogGate, replayed, replayGates, afterReplay,
+      };
     });
     expect(result.backlogAccepted).toMatchObject({ ok: true });
     expect(result.backlogRerun).toEqual({ opened: 0, refreshed: 0, resolved: 0, superseded: 0 });
@@ -1187,6 +1221,12 @@ describe('gate: draft links', () => {
     expect(result.dobAccepted).toMatchObject({ ok: true });
     expect(result.dobGates).toEqual(clean);
     expect(result.stored).toEqual({ dob: result.dob, disputed: false });
+    // AFLDB-ISSUE-421: the rebuilt backlog issue is open (the gate still admits an open issue) ...
+    expect(result.rebuiltBacklogGate).toEqual([]);
+    // ... and the replay restores both acceptances, with the gates clean and the stored date untouched.
+    expect(result.replayed.sort()).toEqual([['dob_conflict', 'applied'], ['unlinked_player_with_games', 'applied']]);
+    expect(result.replayGates).toEqual({ backlog: [], ...clean });
+    expect(result.afterReplay).toEqual({ dob: result.dob, disputed: false });
   });
 
   // Non-vacuity: each draft gate above is shown able to fail, and a correct backlog person is shown accepted.

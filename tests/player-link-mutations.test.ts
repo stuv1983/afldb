@@ -59,6 +59,7 @@ import { createPlayer, validateNewPlayerFacts } from '@/db/queries/players';
 import {
   acceptBacklogDiscrepancyAction,
   acceptBirthDateDiscrepancyAction,
+  reopenDiscrepancyAction,
 } from '@/app/admin/player-links/discrepancies/actions';
 import {
   ACCEPTANCE_BUSY,
@@ -68,6 +69,8 @@ import {
   acceptBacklogDiscrepancy,
   acceptBirthDateDiscrepancy,
   isAcceptanceResolution,
+  labelAdjudications,
+  reopenDiscrepancy,
   validateAcceptanceReason,
   WRITER_FIXED_RESOLUTIONS,
   WRITER_LINK_RESOLUTION_PREFIX,
@@ -4359,39 +4362,89 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
     expect(isAcceptanceResolution(null)).toBe(false);
     // The birth-date writer adjudicates by fingerprint on ANY resolved row: the acceptance must keep disputed_by.
     const dob = readFileSync(join(process.cwd(), 'tools', 'migration', 'enrich_birth_dates_afltables.py'), 'utf8');
-    expect(dob).toContain("AND issue_type = %s AND resolved_at IS NOT NULL\"\"\", (ISSUE_TYPE,))");
+    // AFLDB-ISSUE-421: except a row an administrator reopened (the audited reversal), in all three passes.
+    expect(dob).toContain("AND issue_type = %s AND resolved_at IS NOT NULL\n                      AND NOT coalesce(details ? 'reopened', false)\"\"\", (ISSUE_TYPE,))");
+    for (const legacy of ['enrich_birth_dates.py', 'enrich_birth_dates_from_club_lists.py']) {
+      const text = readFileSync(join(process.cwd(), 'tools', 'migration', legacy), 'utf8');
+      expect(text, legacy).toContain("AND resolved_at IS NOT NULL\n                  AND NOT coalesce(details ? 'reopened', false)");
+    }
     expect(dob).toContain('return (a.get("external_id"), str(a.get("asserted")), str(a.get("existing_at_detection")))');
   });
 
+  // AFLDB-ISSUE-421: the ledger statements go through tx.unsafe (the evidence SQL is shared with the replay). `head` is
+  // the subject's latest ledger row before this decision (none: the first decision).
+  const withLedger = (fake: ReturnType<typeof fakeTransaction>, o: { head?: { id: string; decision: string } | null; ledgerId?: string;
+    respond?: (text: string, values: unknown[]) => unknown[] | undefined } = {}) => {
+    fake.tx.unsafe = vi.fn((text: string, values: unknown[] = []) => {
+      const compacted = text.replace(/\s+/g, ' ').trim();
+      fake.seen.push({ text: compacted, values });
+      const own = o.respond?.(compacted, values);
+      if (own) return Promise.resolve(own);
+      if (compacted.startsWith('SELECT id::text AS id, decision, evidence')) return Promise.resolve(o.head ? [o.head] : []);
+      if (compacted.startsWith('INSERT INTO data_issue_adjudications')) return Promise.resolve([{ id: o.ledgerId ?? '501' }]);
+      return Promise.resolve([]);
+    });
+    return fake;
+  };
   const backlogTx = (over: Partial<{ games: number | null; recorded: unknown; playerId: number | null; backlog: boolean; resolvedAt: string | null }> = {}) => {
     const o = { games: 3, recorded: 3, playerId: null, backlog: true, resolvedAt: null, ...over };
-    return fakeTransaction((text) => {
+    return withLedger(fakeTransaction((text) => {
       if (text.startsWith('SELECT issue_key AS "issueKey"')) return [{ issueKey: 'draftguru-person:/players/x-1' }];
       if (text.startsWith('SELECT id, player_id AS "playerId"')) return [{ id: 77, playerId: o.playerId, backlog: o.backlog, games: o.games }];
       if (text.startsWith('SELECT resolved_at::text AS "resolvedAt"')) return [{ resolvedAt: o.resolvedAt, games: o.recorded, key: 'draftguru-person:/players/x-1' }];
       if (text.startsWith('UPDATE data_issues')) return [{ id: '41' }];
       return [];
-    });
+    }));
   };
   const writes = (seen: SeenQuery[]) => seen.filter((q) => /^(UPDATE|INSERT|DELETE)/.test(q.text));
+  const verbs = (seen: SeenQuery[]) => writes(seen).map((q) => q.text.split(' ').slice(0, 3).join(' '));
 
   it('accepts a backlog issue by resolving only that data_issues row, locking the person first', async () => {
     const { tx, seen } = backlogTx();
     installImportClient(tx);
     const result = await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 });
-    expect(result).toEqual({ ok: true, issueId: '41', resolution: `accepted: ${REASON}` });
+    expect(result).toEqual({ ok: true, issueId: '41', resolution: `accepted: ${REASON}`, adjudicationId: '501' });
     expect(mocks.postgres).toHaveBeenCalledWith('postgres://import@example/afldb_test', expect.anything());
     const person = seen.findIndex((q) => q.text.startsWith('SELECT id, player_id'));
     const issue = seen.findIndex((q) => q.text.startsWith('SELECT resolved_at::text'));
     expect(seen[person].text).toContain('FOR UPDATE');
     expect(seen[issue].text).toContain('FOR UPDATE');
     expect(person).toBeLessThan(issue);
-    // The one write: data_issues. Never draft_persons, draft_picks, player_link_resolutions, players or data_edits.
-    expect(writes(seen).map((q) => q.text.split(' ').slice(0, 2).join(' '))).toEqual(['UPDATE data_issues']);
-    const update = writes(seen)[0];
-    expect(update.values).toEqual([`accepted: ${REASON}`, 'AFLDB-ISSUE-419', 5, REASON, '41']);
+    // The writes: the ledger row, then data_issues. Never draft_persons, draft_picks, player_link_resolutions, players
+    // or data_edits.
+    expect(verbs(seen)).toEqual(['INSERT INTO data_issue_adjudications', 'UPDATE data_issues SET']);
+    const [ledger, update] = writes(seen);
+    // AFLDB-ISSUE-421: keyed on the writer's stable issue key, evidence read from the LOCKED row, the first decision.
+    expect(ledger.values).toEqual(['unlinked_player_with_games', 'draftguru-person:/players/x-1', 'accepted', REASON, null, 5,
+      'AFLDB-ISSUE-419', '41']);
+    expect(ledger.text).toContain("jsonb_build_object('reported_games'");
+    expect(ledger.text).toContain('md5((ev.e)::text)');
+    expect(update.values).toEqual([`accepted: ${REASON}`, 2, 'AFLDB-ISSUE-419', '501', 5, REASON, '41']);
+    expect(update.text).toContain("'adjudication_id'");
     expect(update.text).toContain('AND resolved_at IS NULL');
     expect(update.text).not.toContain('reported_games');
+    // The head is read (and locked) before the ledger row is written.
+    expect(seen.findIndex((q) => q.text.startsWith('SELECT id::text AS id, decision, evidence'))).toBeLessThan(seen.indexOf(ledger));
+    expect(seen.find((q) => q.text.startsWith('SELECT id::text AS id, decision, evidence'))!.text).toContain('FOR UPDATE');
+  });
+
+  it('supersedes the previous decision for the same subject, and never writes the ledger when it refuses', async () => {
+    // A later acceptance of the same person (after a reopen) names the decision it supersedes.
+    const { tx, seen } = withLedger(backlogTx(), { head: { id: '500', decision: 'reopened' }, ledgerId: '502' });
+    installImportClient(tx);
+    expect(await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 6 }))
+      .toMatchObject({ ok: true, adjudicationId: '502' });
+    expect(writes(seen)[0].values.slice(0, 6)).toEqual(['unlinked_player_with_games', 'draftguru-person:/players/x-1', 'accepted', REASON, '500', 6]);
+    // The resolution UPDATE finding no row (impossible under the lock) throws, so the ledger row rolls back with it.
+    const lost = withLedger(fakeTransaction((text) => {
+      if (text.startsWith('SELECT issue_key AS "issueKey"')) return [{ issueKey: 'draftguru-person:/players/x-1' }];
+      if (text.startsWith('SELECT id, player_id AS "playerId"')) return [{ id: 77, playerId: null, backlog: true, games: 3 }];
+      if (text.startsWith('SELECT resolved_at::text AS "resolvedAt"')) return [{ resolvedAt: null, games: 3, key: 'draftguru-person:/players/x-1' }];
+      return [];
+    }));
+    installImportClient(lost.tx);
+    expect(await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 }))
+      .toEqual({ ok: false, error: 'The acceptance could not be recorded: the locked issue row was not resolved' });
   });
 
   it('refuses a backlog acceptance on stale or changed evidence, a linked person or a resolved row, writing nothing', async () => {
@@ -4418,41 +4471,62 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
   });
 
   // `token` is what the database computes NOW (read after both row locks); the form always presents 'a' x 32.
-  const dobTx = (over: Partial<{ resolvedAt: string | null; token: string; entityType: string; assertions: number }> = {}) => {
-    const o = { resolvedAt: null, token: 'a'.repeat(32), entityType: 'player', assertions: 1, ...over };
+  const dobTx = (over: Partial<{ resolvedAt: string | null; token: string; entityType: string; assertions: number; identities: string[] }> = {}) => {
+    const o = { resolvedAt: null, token: 'a'.repeat(32), entityType: 'player', assertions: 1, identities: ['players/J/Jo_Doe.html'], ...over };
     const fake = fakeTransaction((text) => {
       if (text.startsWith('SELECT entity_id::int AS "playerId"')) return [{ playerId: 6356, resolvedAt: o.resolvedAt, entityType: o.entityType, assertions: o.assertions }];
       if (text.startsWith('SELECT dob_disputed AS disputed')) return [{ disputed: true, dob: '1997-03-06' }];
       if (text.startsWith('SELECT md5(concat_ws(')) return [{ token: o.token }];
       if (text.startsWith('UPDATE players p')) return [{ disputed: false }];
+      // AFLDB-ISSUE-421: player-identity.ts resolvePlayerIdentity, the durable subject of the decision.
+      if (text.startsWith('SELECT DISTINCT e.external_id AS "externalId"')) return o.identities.map((externalId) => ({ externalId }));
+      if (text.startsWith('UPDATE data_issues')) return [{ id: '88' }];
       return [];
     });
-    // readBirthDateEvidenceToken uses tx.unsafe (the token SQL is shared with the page's read model).
-    fake.tx.unsafe = vi.fn((text: string, values: unknown[] = []) => {
-      const compacted = text.replace(/\s+/g, ' ').trim();
-      fake.seen.push({ text: compacted, values });
-      if (compacted.startsWith('SELECT md5(concat_ws(')) return Promise.resolve([{ token: o.token }]);
-      return Promise.resolve([]);
+    // readBirthDateEvidenceToken uses tx.unsafe (the token SQL is shared with the page's read model), as does the ledger.
+    return withLedger(fake, {
+      respond: (text) => (text.startsWith('SELECT md5(concat_ws(') ? [{ token: o.token }] : undefined),
     });
-    return fake;
   };
 
   it('accepts a birth-date issue: resolves it, recomputes dob_disputed, audits it in data_edits, never writes dob', async () => {
     const { tx, seen } = dobTx();
     installImportClient(tx);
     const result = await acceptBirthDateDiscrepancy({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON, adminUserId: 5 });
-    expect(result).toEqual({ ok: true, issueId: '88', resolution: `accepted: ${REASON}`, dataEditId: '9001' });
+    expect(result).toEqual({ ok: true, issueId: '88', resolution: `accepted: ${REASON}`, dataEditId: '9001', adjudicationId: '501' });
     const w = writes(seen);
-    expect(w.map((q) => q.text.split(' ').slice(0, 2).join(' '))).toEqual(['UPDATE data_issues', 'UPDATE players', 'INSERT INTO']);
-    expect(w[0].text).not.toContain('disputed_by');                 // the assertions stay exactly as recorded
-    expect(w[1].text).toContain('SET dob_disputed = EXISTS');
+    expect(verbs(seen)).toEqual(['INSERT INTO data_issue_adjudications', 'UPDATE data_issues SET', 'UPDATE players p', 'INSERT INTO data_edits']);
+    // AFLDB-ISSUE-421: keyed on the DURABLE identity (never players.id), evidence read from the locked issue and player.
+    expect(w[0].values).toEqual(['dob_conflict', 'afltables:players/J/Jo_Doe.html', 'accepted', REASON, null, 5, 'AFLDB-ISSUE-419', '88']);
+    expect(w[0].text).toContain("'stored_dob'");
+    expect(w[0].text).toContain("'existing_at_detection'");
+    expect(w[0].text).not.toContain('6356');
+    expect(w[1].text).not.toContain('disputed_by');                 // the assertions stay exactly as recorded
+    expect(w[1].values).toEqual([`accepted: ${REASON}`, 2, 'AFLDB-ISSUE-419', '501', 5, REASON, '1997-03-06', '88']);
+    expect(w[2].text).toContain('SET dob_disputed = EXISTS');
     expect(w.some((q) => /\bSET dob\b|\bdob =/.test(q.text.replace('dob_disputed', '')))).toBe(false);
-    const audit = w[2];
+    const audit = w[3];
     expect(audit.text).toContain('INSERT INTO data_edits');
     expect(audit.values.slice(0, 3)).toEqual(['players', 6356, 'dob_conflict_accepted']);
     expect(audit.values[3]).toEqual({ json: { data_issue_id: '88', resolved: false, dob_disputed: true, dob: '1997-03-06' } });
-    expect(audit.values[4]).toEqual({ json: { data_issue_id: '88', resolved: true, resolution: `accepted: ${REASON}`, dob_disputed: false, dob: '1997-03-06' } });
+    expect(audit.values[4]).toEqual({ json: { data_issue_id: '88', adjudication_id: '501', resolved: true, resolution: `accepted: ${REASON}`, dob_disputed: false, dob: '1997-03-06' } });
     expect(audit.values.slice(5)).toEqual([5, REASON]);
+  });
+
+  it('refuses a birth-date acceptance for a player with no durable identity, or an ambiguous one, writing nothing', async () => {
+    // AFLDB-ISSUE-421: an acceptance keyed on players.id could transfer to a different person after a promotion
+    // renumbers the players; one with no identity could not be carried at all. Refuse; never choose.
+    for (const [identities, expected] of [
+      [[], 'no durable identity'],
+      [['players/J/Jo_Doe.html', 'players/J/Jo_Doe1.html'], 'more than one AFL Tables profile identity'],
+    ] as const) {
+      const { tx, seen } = dobTx({ identities: [...identities] });
+      installImportClient(tx);
+      const result = await acceptBirthDateDiscrepancy({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON, adminUserId: 5 });
+      expect(result).toMatchObject({ ok: false, error: expect.stringContaining(expected) });
+      expect(result).toMatchObject({ error: expect.stringContaining('Nothing was changed') });
+      expect(writes(seen)).toEqual([]);
+    }
   });
 
   it('refuses a birth-date acceptance on a stale token, a resolved row, a non-player row or no assertion, writing nothing', async () => {
@@ -4506,7 +4580,8 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
       if (text.startsWith('SELECT issue_key AS "issueKey"')) return [{ issueKey: 'draftguru-person:/players/x-1' }];
       return [];
     });
-    for (const [code, message] of [['55P03', 'canceling statement due to lock timeout'], ['57014', 'canceling statement due to statement timeout']]) {
+    for (const [code, message] of [['55P03', 'canceling statement due to lock timeout'], ['57014', 'canceling statement due to statement timeout'],
+      ['40P01', 'deadlock detected']]) {                    // review RE round 2, R2-I2
       const backlog = failing(code, message);
       installImportClient(backlog.tx);
       expect(await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 }))
@@ -4573,7 +4648,7 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
     expect(ok).toEqual({ message: expect.stringContaining('Accepted issue 41'), warning: undefined });
     expect(mocks.audit).toHaveBeenCalledWith('data_issue.accepted', {
       issueType: 'unlinked_player_with_games', issueId: '41', reportedGames: 3, resolution: `accepted: ${REASON}`,
-      workflow: 'AFLDB-ISSUE-419',
+      adjudicationId: '501', workflow: 'AFLDB-ISSUE-419',
     }, { userId: 5, label: 'admin@example.test' });
 
     const second = dobTx();
@@ -4582,5 +4657,133 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
     const warned = await acceptBirthDateDiscrepancyAction({}, form({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON }));
     expect(warned.message).toContain('Accepted issue 88');
     expect(warned.warning).toContain('activity audit failed');
+  });
+
+  // ---- AFLDB-ISSUE-419 Q2 / AFLDB-ISSUE-421: the audited reopen ---------------------------------------------------
+  const REOPEN = 'The club history was misread; the VFA games are not senior AFL games.';
+  type ReopenOver = Partial<{
+    resolvedAt: string | null; resolution: string | null; adjudicationId: string | null; reopened: boolean;
+    playerId: number | null; backlog: boolean; openId: string | null; head: { id: string; decision: string } | null;
+    identities: string[]; entityType: string;
+  }>;
+  const reopenTx = (kind: 'backlog' | 'dob', over: ReopenOver = {}) => {
+    const o = {
+      resolvedAt: '2026-12-23 01:00:00+00', resolution: `accepted: ${REASON}`, adjudicationId: '501', reopened: false,
+      playerId: null, backlog: true, openId: null, head: { id: '501', decision: 'accepted' },
+      identities: ['players/J/Jo_Doe.html'], entityType: kind === 'backlog' ? 'draft_person' : 'player', ...over,
+    };
+    return withLedger(fakeTransaction((text) => {
+      if (text.startsWith('SELECT issue_key AS "issueKey" FROM data_issues')) return [{ issueKey: 'draftguru-person:/players/x-1' }];
+      if (text.startsWith('SELECT resolved_at::text AS "resolvedAt", resolution')) {
+        return [{
+          resolvedAt: o.resolvedAt, resolution: o.resolution, entityType: o.entityType, entityId: kind === 'backlog' ? 77 : 6356,
+          issueKey: kind === 'backlog' ? 'draftguru-person:/players/x-1' : null, adjudicationId: o.adjudicationId, reopened: o.reopened,
+        }];
+      }
+      if (text.startsWith('SELECT player_id AS "playerId", is_matching_backlog')) return [{ playerId: o.playerId, backlog: o.backlog }];
+      if (text.startsWith('SELECT id::text AS id FROM data_issues')) return o.openId ? [{ id: o.openId }] : [];
+      if (text.startsWith('SELECT DISTINCT e.external_id AS "externalId"')) return o.identities.map((externalId) => ({ externalId }));
+      if (text.startsWith('SELECT dob_disputed AS disputed')) return [{ disputed: false, dob: '1997-03-06' }];
+      if (text.startsWith('INSERT INTO data_issues')) return [{ id: '120' }];
+      if (text.startsWith('UPDATE players p')) return [{ disputed: true }];
+      return [];
+    }), { head: o.head, ledgerId: '502' });
+  };
+
+  it('reopens a standing backlog acceptance: a superseding ledger row, a marker, and a new open row; nothing deleted', async () => {
+    const { tx, seen } = reopenTx('backlog');
+    installImportClient(tx);
+    const result = await reopenDiscrepancy({ issueType: 'unlinked_player_with_games', issueId: '41', reason: REOPEN, adminUserId: 7 });
+    expect(result).toEqual({ ok: true, resolvedIssueId: '41', openIssueId: '120', adjudicationId: '502' });
+    expect(verbs(seen)).toEqual(['INSERT INTO data_issue_adjudications', 'UPDATE data_issues SET', 'INSERT INTO data_issues']);
+    const [ledger, marker, opened] = writes(seen);
+    // The reopen supersedes exactly the acceptance the row carries, and copies its evidence from the ledger.
+    expect(ledger.values).toEqual(['unlinked_player_with_games', 'draftguru-person:/players/x-1', 'reopened', REOPEN, '501', 7, 'AFLDB-ISSUE-419']);
+    expect(ledger.text).toContain('FROM data_issue_adjudications h WHERE h.id = $5::bigint');
+    expect(marker.values).toContainEqual({ json: { adjudication_id: '502', admin_user_id: 7, reason: REOPEN } });
+    expect(marker.text).not.toContain('resolved_at');                 // the acceptance row stays resolved and kept
+    expect(opened.text).toContain("- 'acceptance'");
+    expect(writes(seen).some((q) => q.text.startsWith('DELETE'))).toBe(false);
+    // Lock order as the acceptance: the person, then the issue row.
+    const person = seen.findIndex((q) => q.text.startsWith('SELECT id FROM draft_persons'));
+    expect(person).toBeGreaterThanOrEqual(0);
+    expect(person).toBeLessThan(seen.findIndex((q) => q.text.startsWith('SELECT resolved_at::text AS "resolvedAt", resolution')));
+  });
+
+  it('reopens a birth-date acceptance on the durable identity, recomputes dob_disputed and audits it; never writes dob', async () => {
+    const { tx, seen } = reopenTx('dob');
+    installImportClient(tx);
+    const result = await reopenDiscrepancy({ issueType: 'dob_conflict', issueId: '88', reason: REOPEN, adminUserId: 7 });
+    expect(result).toEqual({ ok: true, resolvedIssueId: '88', openIssueId: '120', adjudicationId: '502', dataEditId: '9001' });
+    expect(verbs(seen)).toEqual(['INSERT INTO data_issue_adjudications', 'UPDATE data_issues SET', 'INSERT INTO data_issues',
+      'UPDATE players p', 'INSERT INTO data_edits']);
+    const w = writes(seen);
+    expect(w[0].values.slice(0, 5)).toEqual(['dob_conflict', 'afltables:players/J/Jo_Doe.html', 'reopened', REOPEN, '501']);
+    expect(w.some((q) => /\bSET dob\b|\bdob =/.test(q.text.replace('dob_disputed', '')))).toBe(false);
+    expect(w[4].values.slice(0, 3)).toEqual(['players', 6356, 'dob_conflict_reopened']);
+    expect(w[4].values[4]).toMatchObject({ json: { data_issue_id: '120', adjudication_id: '502', resolved: false, reopened_from: '88', dob_disputed: true } });
+  });
+
+  it('refuses a reopen that is not a standing ledger acceptance, or whose subject is already open, writing nothing', async () => {
+    for (const [kind, over, expected] of [
+      ['backlog', { resolvedAt: null }, 'Only an acceptance recorded'],
+      ['backlog', { resolution: 'no longer carried by the DraftGuru source' }, 'Only an acceptance recorded'],
+      ['backlog', { adjudicationId: null }, 'Only an acceptance recorded'],      // a version-1 (pre-ledger) acceptance
+      ['backlog', { reopened: true }, 'already been reopened'],
+      ['backlog', { playerId: 12 }, 'no longer an unlinked backlog person'],
+      ['backlog', { openId: '130' }, 'Issue 130 is already open'],
+      ['backlog', { head: { id: '503', decision: 'accepted' } }, 'A later decision'],
+      ['backlog', { head: null }, 'A later decision'],
+      ['dob', { identities: [] }, 'no single durable identity'],
+      ['dob', { identities: ['a', 'b'] }, 'no single durable identity'],
+      ['dob', { openId: '131' }, 'Issue 131 is already open'],
+      ['dob', { head: { id: '503', decision: 'reopened' } }, 'A later decision'],
+    ] as const) {
+      const { tx, seen } = reopenTx(kind, over as ReopenOver);
+      installImportClient(tx);
+      const result = await reopenDiscrepancy({
+        issueType: kind === 'backlog' ? 'unlinked_player_with_games' : 'dob_conflict', issueId: '41', reason: REOPEN, adminUserId: 7,
+      });
+      expect(result, `${kind} ${JSON.stringify(over)}`).toMatchObject({ ok: false, error: expect.stringContaining(expected) });
+      expect(writes(seen)).toEqual([]);
+    }
+    expect(await reopenDiscrepancy({ issueType: 'dob_conflict', issueId: '88', reason: 'short', adminUserId: 7 }))
+      .toMatchObject({ ok: false });
+  });
+
+  it('the reopen action checks the capability of the acceptance it reverses, needs a reason, and audits the reopen', async () => {
+    const refused = new Error('NEXT_REDIRECT');
+    mocks.requireCapability.mockRejectedValueOnce(refused);
+    await expect(reopenDiscrepancyAction({}, form({ kind: 'backlog', issueId: '41', reason: REOPEN }))).rejects.toBe(refused);
+    expect(mocks.requireCapability).toHaveBeenLastCalledWith('data.playerLinks');
+    mocks.requireCapability.mockRejectedValueOnce(refused);
+    await expect(reopenDiscrepancyAction({}, form({ kind: 'dob', issueId: '88', reason: REOPEN }))).rejects.toBe(refused);
+    expect(mocks.requireCapability).toHaveBeenLastCalledWith('data.dataEditor');
+    for (const fields of [{ kind: 'other', issueId: '41', reason: REOPEN }, { kind: 'dob', issueId: '88', reason: '' },
+      { kind: 'dob', issueId: 'x', reason: REOPEN }]) {
+      expect((await reopenDiscrepancyAction({}, form(fields))).error).toBeTruthy();
+    }
+    expect(mocks.postgres).not.toHaveBeenCalled();
+    expect(mocks.audit).not.toHaveBeenCalled();
+
+    const { tx } = reopenTx('backlog');
+    installImportClient(tx);
+    const ok = await reopenDiscrepancyAction({}, form({ kind: 'backlog', issueId: '41', reason: REOPEN }));
+    expect(ok.message).toContain('Reopened');
+    expect(mocks.audit).toHaveBeenCalledWith('data_issue.reopened', {
+      issueType: 'unlinked_player_with_games', issueId: '41', openIssueId: '120', adjudicationId: '502', dataEditId: null,
+      reason: REOPEN, workflow: 'AFLDB-ISSUE-419',
+    }, { userId: 5, label: 'admin@example.test' });
+  });
+
+  it('labels the decision history: earlier decisions superseded, the latest standing, changed or reopened', () => {
+    const row = (id: string, decision: 'accepted' | 'reopened', games: number) => ({
+      id, decision, reason: REASON, adminUserId: 5, createdAt: '2026-12-23T01:00:00Z', supersedesId: null, evidence: { reported_games: games },
+    });
+    const same = (h: { evidence: Record<string, unknown> }) => h.evidence.reported_games === 3;
+    expect(labelAdjudications([row('1', 'accepted', 3)], same).map((e) => e.state)).toEqual(['standing']);
+    expect(labelAdjudications([row('1', 'accepted', 2)], same).map((e) => e.state)).toEqual(['evidence_changed']);
+    expect(labelAdjudications([row('1', 'accepted', 3), row('2', 'reopened', 3)], same).map((e) => e.state)).toEqual(['superseded', 'reopened']);
+    expect(labelAdjudications(null, same)).toEqual([]);
   });
 });
