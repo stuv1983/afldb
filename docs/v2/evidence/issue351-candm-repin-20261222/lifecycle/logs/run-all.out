@@ -1,0 +1,240 @@
+=== PHASE setup 2026-12-22T06:12:36Z
+dump afldb_prod-20261222-022645.dump sha256 99270339b21767023a571d6b71e429c2d325cc51236c885351ebe19920a92e11 bytes 30049047 (copied from the verified off-host store, never modified)
+SETUP DONE node v22.23.2 N=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 HEAD=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 lock b00efd0c
+=== PHASE setup exit 0 2026-12-22T06:13:15Z
+=== PHASE qual 2026-12-22T06:13:15Z
+qual node v22.23.2 HEAD 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 lock b00efd0cd7ad6abd513016c5f8527a8ac41473ce487ce7fbd713c616939d702d
+2026-12-22T06:13:15Z RUN q-typecheck (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222b-351-candm/srcN' && npm run typecheck
+q-typecheck	0	0	PASS	✓ Types generated successfully
+2026-12-22T06:15:45Z RUN q-lint-gate (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222b-351-candm/srcN' && npm run lint:gate
+q-lint-gate	0	0	PASS	Lint gate: PASSED (ratchet; existing debt remains).
+Lint gate (ratchet): 338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43 (existing debt, not clean lint).
+Lint gate: PASSED (ratchet; existing debt remains).
+2026-12-22T06:18:00Z RUN q-ledger-suites (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222b-351-candm/srcN' && npx vitest run tests/gap029-ops.test.ts tests/gap029-assembly.test.ts tests/deploy-release.test.ts
+q-ledger-suites	0	0	PASS	
+2026-12-22T06:18:39Z RUN q-unit (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222b-351-candm/srcN' && npm run test:unit
+q-unit	1	0	FAIL	
+=== PHASE qual exit 1 2026-12-22T06:29:43Z
+=== PHASE cluster 2026-12-22T06:29:43Z
+The files belonging to this database system will be owned by user "arm".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /mnt/ssd/afldb-c1222b-351-candm/pg-sim/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Australia/Melbourne
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+init: cluster initialised
+pg_ctl: server is running (PID: 3147656)
+/usr/lib/postgresql/16/bin/postgres "-D" "/mnt/ssd/afldb-c1222b-351-candm/pg-sim/data"
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+pg_restore exit=0 stderr_lines=0
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+waiting for server to shut down.... done
+server stopped
+127.0.0.1:55530
+restored ledger 118 rows, last 118_fixtures_unconfirmed_participants.sql, names digest e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+=== PHASE cluster exit 0 2026-12-22T06:30:04Z
+=== PHASE pack 2026-12-22T06:30:04Z
+PACKED 7d92042fd11010eaa20966e2f49ae7a93e286568 sha256 5de442db35cc72f2e160b554040ca3effae78b7be53bd01034410942ee32570e
+PACKED 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 sha256 efad822afb21e2701cbf48bcde7a36e22f3a2d64e4f7348941ed55ca6adece5c
+=== PHASE pack exit 0 2026-12-22T06:31:30Z
+=== PHASE profiles 2026-12-22T06:31:30Z
+sim profile written: db=afldb_simprod oid=16390 system=7722011828242142988 cluster=afldb_v2_isolated ledger=118/118_fixtures_unconfirmed_participants.sql ext=pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+profile.sim-r0.env sha256 10980b7243381b4b17094e012b58cf4e0f31727421cc05fcc3ec0d344f814e12
+EXPECT_LEDGER_ROWS="118"
+EXPECT_LEDGER_LAST="118_fixtures_unconfirmed_participants.sql"
+sim profile written: db=afldb_simprod oid=16390 system=7722011828242142988 cluster=afldb_v2_isolated ext=pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+live simulated ledger 118/118_fixtures_unconfirmed_participants.sql (information only); profile pins candidate 119/119_draftguru_gate_app_read.sql, release base 118/118_fixtures_unconfirmed_participants.sql
+profile.sim-n.env sha256 7161798f272df748042e5c78cdd62b56f0d7dae60d7daeaddc244c52dba907ba
+EXPECT_LEDGER_ROWS="119"
+EXPECT_LEDGER_LAST="119_draftguru_gate_app_read.sql"
+EXPECT_LEDGER_NAMES_DIGEST="e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf"
+RELEASE_BASE_LEDGER_ROWS="118"
+RELEASE_BASE_LEDGER_LAST="118_fixtures_unconfirmed_participants.sql"
+RELEASE_BASE_LEDGER_NAMES_DIGEST="e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b"
+RELEASE_PENDING_MIGRATIONS="119_draftguru_gate_app_read.sql"
+=== PHASE profiles exit 0 2026-12-22T06:31:31Z
+=== PHASE resolve 2026-12-22T06:31:31Z
+2026-12-22T06:31:31Z RUN r-resolve-check (want exit 0): bash -c set -a; . '/mnt/ssd/afldb-c1222b-351-candm/app.env'; set +a; cd '/mnt/ssd/afldb-c1222b-351-candm/srcN' && npx --no-install tsx tools/build/resolve-site-design.ts --check
+r-resolve-check	0	0	PASS	{"design":"classic","source":"db"}
+{"design":"classic","source":"db"}
+stored-design-rows|0
+=== PHASE resolve exit 0 2026-12-22T06:31:32Z
+=== PHASE s1 2026-12-22T06:31:32Z
+2026-12-22T06:31:32Z RUN s1-prep-r0 (want exit 0): bash /mnt/ssd/afldb-c1222b-351-candm.drv/m119-life.sh prep 7d92042fd11010eaa20966e2f49ae7a93e286568
+s1-prep-r0	0	0	PASS	== DONE prep 2026-12-22T06:31:49Z
+2026-12-22T06:31:49Z RUN s1-preflight-r0 (want exit 0): ps_ 7d92042fd11010eaa20966e2f49ae7a93e286568 preflight 7d92042fd11010eaa20966e2f49ae7a93e286568 I350
+s1-preflight-r0	0	0	PASS	PREFLIGHT_OK stage=I350 class=SIMULATION
+=== PHASE s1 exit 0 2026-12-22T06:31:49Z
+=== PHASE s2 2026-12-22T06:31:49Z
+2026-12-22T06:31:49Z RUN s2-prep-n (want exit 0): bash /mnt/ssd/afldb-c1222b-351-candm.drv/m119-life.sh prep 3439bb3f3c5ebb369deb05b47315a0f8be7c8310
+s2-prep-n	0	0	PASS	LEDGER TREE PASS candidate 119/119_draftguru_gate_app_read.sql digest e8692e64e5224fef; release base 118/118_fixtures_unconfirmed_participants.sql; pending 119_draftguru_gate_app_read.sql
+2026-12-22T06:32:15Z RUN s2-preflight-n-at-118 (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 preflight 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 I350
+s2-preflight-n-at-118	5	5	PASS	STOP: live identity, ledger or extensions differ from the expected production state (for the ledger, 'ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate' lists missing and unexpected migrations)
+2026-12-22T06:32:15Z RUN s2-ledger-n-base-at-118 (want exit 0): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 base
+s2-ledger-n-base-at-118	0	0	PASS	LEDGER_OK want=base class=SIMULATION
+2026-12-22T06:32:16Z RUN s2-ledger-n-candidate-at-118 (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate
+s2-ledger-n-candidate-at-118	5	5	PASS	STOP: the live migration ledger is not the profile's candidate ledger; nothing was changed
+=== PHASE s2 exit 0 2026-12-22T06:32:17Z
+=== PHASE s2x 2026-12-22T06:32:17Z
+PROD_CHECKOUT="/mnt/ssd/afldb-c1222b-351-candm/prodco-r0"
+OPS_ROOT="/mnt/ssd/afldb-c1222b-351-candm/ops-x"
+2026-12-22T06:32:25Z RUN s2x-prep-n-against-r0-checkout (want exit 3): env GAP029_PROFILE=/mnt/ssd/afldb-c1222b-351-candm/profile.sim-x.env bash /mnt/ssd/afldb-c1222b-351-candm/ops-x/3439bb3f/cand/tools/v2/gap029-ops/prod-stage.sh prep 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 efad822afb21e2701cbf48bcde7a36e22f3a2d64e4f7348941ed55ca6adece5c
+s2x-prep-n-against-r0-checkout	3	3	PASS	STOP: package-lock differs from the production checkout (node_modules not reusable)
+=== PHASE s2x exit 0 2026-12-22T06:32:34Z
+=== PHASE build-r0 2026-12-22T06:32:34Z
+2026-12-22T06:32:34Z RUN build-r0 (want exit 0): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs build --checkout /mnt/ssd/afldb-c1222b-351-candm/repo --revision 7d92042fd11010eaa20966e2f49ae7a93e286568 --afldb-env production --root /mnt/ssd/afldb-c1222b-351-candm/releases --env-file /mnt/ssd/afldb-c1222b-351-candm/app.env --typecheck off-host --typecheck-evidence 7d92042f is the serving production revision; typecheck evidence of its own release (records); lifecycle rehearsal only --smoke-port 55533 --smoke-paths /,/seasons,/seasons/2026,/players
+build-r0	0	0	PASS	release: next: node deploy/release.mjs promote 7d92042fd110-7tPsjbSofdnos5qIc_8xZ --attended --root /mnt/ssd/afldb-c1222b-351-candm/releases
+release: migration ledger: 118 migrations, last 118_fixtures_unconfirmed_participants.sql, names digest e3ffb49ed6c57416 (legacy profile: rows and last checked exactly; it predates the ledger contract)
+=== PHASE build-r0 exit 0 2026-12-22T06:36:28Z
+=== PHASE build-c5 2026-12-22T06:36:28Z
+2026-12-22T06:36:28Z RUN build-c5-refused (want exit 1): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs build --checkout /mnt/ssd/afldb-c1222b-351-candm/repo --revision 24a21815706dbff29991bb2bdd32cab253f498db --afldb-env production --root /mnt/ssd/afldb-c1222b-351-candm/releases --env-file /mnt/ssd/afldb-c1222b-351-candm/app.env --typecheck off-host --typecheck-evidence x
+build-c5-refused	1	1	PASS	release: REFUSED: candidate/profile ledger incompatibility at 24a21815706d: profile has no EXPECT_LEDGER_NAMES_DIGEST; profile has no RELEASE_BASE_LEDGER_ROWS; profile has no RELEASE_BASE_LEDGER_LAST; profile has no RELEASE_BASE_LEDGER_NAMES_DIGEST; profile has no RELEASE_PENDING_MIGRATIONS; the revision ships 119 migrations but its profile predates the ledger contract (AFLDB-ISSUE-351); profile EXPECT_LEDGER_ROWS is 118, but the revision's migration count is 119; profile EXPECT_LEDGER_LAST is 118_fixtures_unconfirmed_participants.sql, but the revision's last migration is 119_draftguru_gate_app_read.sql. The GAP-029 production profile must expect exactly the migrations this revision ships (AFLDB-ISSUE-351; docs/deployment.md §3a); nothing was built or recorded
+build workspaces before/after: 1/1
+=== PHASE build-c5 exit 0 2026-12-22T06:36:29Z
+=== PHASE s3 2026-12-22T06:36:29Z
+registry-before|55|0
+appselect-before|false|false
+2026-12-22T06:36:29Z RUN s3-status-before (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222b-351-candm/srcN' && node --import tsx tools/db/migrate.ts --target prod --status
+s3-status-before	0	0	PASS	1 pending.
+  PENDING  119_draftguru_gate_app_read.sql
+1 pending.
+2026-12-22T06:36:29Z RUN s3-migrate (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222b-351-candm/srcN' && node --import tsx tools/db/migrate.ts --target prod
+s3-migrate	0	0	PASS	Applied 1 migration(s).
+2026-12-22T06:36:30Z RUN s3-status-after (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222b-351-candm/srcN' && node --import tsx tools/db/migrate.ts --target prod --status
+s3-status-after	0	0	PASS	0 pending.
+0 pending.
+registry-after|57|2
+appselect-after|true|true
+=== PHASE s3 exit 0 2026-12-22T06:36:30Z
+=== PHASE s4 2026-12-22T06:36:30Z
+2026-12-22T06:36:30Z RUN s4-ledger-n-candidate-at-119 (want exit 0): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate
+s4-ledger-n-candidate-at-119	0	0	PASS	LEDGER_OK want=candidate class=SIMULATION
+2026-12-22T06:36:31Z RUN s4-ledger-n-base-at-119 (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 base
+s4-ledger-n-base-at-119	5	5	PASS	STOP: the live migration ledger is not the profile's base ledger; nothing was changed
+2026-12-22T06:36:32Z RUN s4-preflight-n-at-119 (want exit 0): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 preflight 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 I350
+s4-preflight-n-at-119	0	0	PASS	PREFLIGHT_OK stage=I350 class=SIMULATION
+2026-12-22T06:36:32Z RUN s4-preflight-r0-at-119 (want exit 5): ps_ 7d92042fd11010eaa20966e2f49ae7a93e286568 preflight 7d92042fd11010eaa20966e2f49ae7a93e286568 I350
+s4-preflight-r0-at-119	5	5	PASS	STOP: live identity, ledger or extensions differ from the expected production state
+=== PHASE s4 exit 0 2026-12-22T06:36:33Z
+=== PHASE build-n 2026-12-22T06:36:33Z
+2026-12-22T06:36:33Z RUN build-n (want exit 0): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs build --checkout /mnt/ssd/afldb-c1222b-351-candm/repo --revision 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 --afldb-env production --root /mnt/ssd/afldb-c1222b-351-candm/releases --env-file /mnt/ssd/afldb-c1222b-351-candm/app.env --typecheck off-host --typecheck-evidence CAND-M typecheck in this lifecycle (srcN, Node 22.23.2; logs/q-typecheck.log exit 0) --smoke-port 55532 --smoke-paths /,/seasons,/seasons/2026,/players
+build-n	0	0	PASS	release: next: node deploy/release.mjs promote 3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2 --attended --root /mnt/ssd/afldb-c1222b-351-candm/releases
+release: migration ledger: 119 migrations, last 119_draftguru_gate_app_read.sql, names digest e8692e64e5224fef; release base 118/118_fixtures_unconfirmed_participants.sql, pending 119_draftguru_gate_app_read.sql
+release: site design baked: classic (source db)
+release: RELEASE READY 3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2 (13062 files, manifest 037739b8fc67…) at /mnt/ssd/afldb-c1222b-351-candm/releases/releases/3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2; site design classic (db)
+release.json revision 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 siteDesign {"design":"classic","source":"db"} migrationHead "119_draftguru_gate_app_read.sql" migrationLedger {"status":"ok","rows":119,"last":"119_draftguru_gate_app_read.sql","namesDigest":"e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf","baseRows":118,"baseLast":"118_fixtures_unconfirmed_participants.sql","baseNamesDigest":"e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b","pending":["119_draftguru_gate_app_read.sql"],"problems":[]}
+=== PHASE build-n exit 0 2026-12-22T06:40:47Z
+=== PHASE s5 2026-12-22T06:40:47Z
+2026-12-22T06:40:47Z RUN s5-capture-n (want exit 0): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 capture 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 I350
+s5-capture-n	0	0	PASS	CAPTURE_COMPLETE stage=I350 run=I350-20261222T064048Z class=SIMULATION
+RUN=I350-20261222T064048Z CAPDIR=/mnt/ssd/afldb-c1222b-351-candm/backups-n/gap029-I350-20261222T064048Z
+2026-12-22T06:40:58Z RUN s5-check-capture (want exit 0): bash -c cd '/mnt/ssd/afldb-c1222b-351-candm/ops-n/3439bb3f/cand' && node --import tsx tools/v2/gap029-ops.ts check-capture --stage I350 --dir '/mnt/ssd/afldb-c1222b-351-candm/backups-n/gap029-I350-20261222T064048Z' --profile '/mnt/ssd/afldb-c1222b-351-candm/profile.sim-n.env'
+s5-check-capture	0	0	PASS	CAPTURE CHECK PASS stage I350 class SIMULATION profile sim dump afldb_prod-20261222T064048Z.dump bytes 29912216 sha256 6c22b88c75910bf255d3356b9b695ec704871353c7415e587e8c5359f57be0c7 captured 2026-12-22T06:40:48.439556Z ledger 119
+2026-12-22T06:41:05Z RUN s5-restore-assemble (want exit 0): env W=/mnt/ssd/afldb-c1222b-351-candm/rw R=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 STAGE=I350 CAPDIR=/mnt/ssd/afldb-c1222b-351-candm/backups-n/gap029-I350-20261222T064048Z PROD_TARGET=/mnt/ssd/afldb-c1222b-351-candm/ops-n/3439bb3f/runs/I350-20261222T064048Z/target.json TAG=i351life PROFILE=/mnt/ssd/afldb-c1222b-351-candm/profile.sim-n.env PORT=55531 bash /mnt/ssd/afldb-c1222b-351-candm/rw/cand/tools/v2/gap029-ops/restore-assemble-host.sh
+s5-restore-assemble	0	0	PASS	ASSEMBLY_COMPLETE stage=I350 class=SIMULATION evidence_dir=/mnt/ssd/afldb-c1222b-351-candm/rw/evidence-private/i351life
+restored ledger byte-identical to ledger-before.tsv (e60de93c7c3902b1)
+=== PHASE s5 exit 0 2026-12-22T06:41:32Z
+=== PHASE s6 2026-12-22T06:41:32Z
+2026-12-22T06:41:32Z RUN s6-promote-r0 (want exit 0): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs promote 7d92042fd110-7tPsjbSofdnos5qIc_8xZ --attended --host-state /mnt/ssd/afldb-c1222b-351-candm/host-state-clear.json --no-live --root /mnt/ssd/afldb-c1222b-351-candm/releases
+s6-promote-r0	0	0	PASS	release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+2026-12-22T06:41:37Z RUN s6-promote-n (want exit 0): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs promote 3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2 --attended --host-state /mnt/ssd/afldb-c1222b-351-candm/host-state-clear.json --no-live --root /mnt/ssd/afldb-c1222b-351-candm/releases
+s6-promote-n	0	0	PASS	release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+2026-12-22T06:41:43Z RUN s6-rollback-head-no-ack (want exit 1): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs rollback --to 7d92042fd110-7tPsjbSofdnos5qIc_8xZ --attended --host-state /mnt/ssd/afldb-c1222b-351-candm/host-state-clear.json --no-live --root /mnt/ssd/afldb-c1222b-351-candm/releases --ledger-head 119_draftguru_gate_app_read.sql
+s6-rollback-head-no-ack	1	1	PASS	release: REFUSED: rollback: the database is 1 migration(s) ahead of the target (119_draftguru_gate_app_read.sql applied, target built at 118_fixtures_unconfirmed_participants.sql); confirm the older application tolerates this schema (docs/deployment.md §11, ISSUE-257 guard), then repeat with --accept-schema-ahead 119_draftguru_gate_app_read.sql
+2026-12-22T06:41:49Z RUN s6-rollback-wrong-ack (want exit 1): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs rollback --to 7d92042fd110-7tPsjbSofdnos5qIc_8xZ --attended --host-state /mnt/ssd/afldb-c1222b-351-candm/host-state-clear.json --no-live --root /mnt/ssd/afldb-c1222b-351-candm/releases --ledger-head 119_draftguru_gate_app_read.sql --accept-schema-ahead 118_fixtures_unconfirmed_participants.sql
+s6-rollback-wrong-ack	1	1	PASS	release: REFUSED: rollback: the database is 1 migration(s) ahead of the target (119_draftguru_gate_app_read.sql applied, target built at 118_fixtures_unconfirmed_participants.sql); confirm the older application tolerates this schema (docs/deployment.md §11, ISSUE-257 guard), then repeat with --accept-schema-ahead 119_draftguru_gate_app_read.sql
+2026-12-22T06:41:54Z RUN s6-rollback-name-mismatch (want exit 1): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs rollback --to 7d92042fd110-7tPsjbSofdnos5qIc_8xZ --attended --host-state /mnt/ssd/afldb-c1222b-351-candm/host-state-clear.json --no-live --root /mnt/ssd/afldb-c1222b-351-candm/releases --ledger-head 118_other.sql --accept-schema-ahead 118_other.sql
+s6-rollback-name-mismatch	1	1	PASS	release: REFUSED: rollback: the ledger head 118_other.sql and the target's head 118_fixtures_unconfirmed_participants.sql share number 118 but not the name: the database and the target diverged; no acknowledgement accepts this (docs/deployment.md §3a)
+2026-12-22T06:42:00Z RUN s6-rollback-exact-ack (want exit 0): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs rollback --to 7d92042fd110-7tPsjbSofdnos5qIc_8xZ --attended --host-state /mnt/ssd/afldb-c1222b-351-candm/host-state-clear.json --no-live --root /mnt/ssd/afldb-c1222b-351-candm/releases --ledger-head 119_draftguru_gate_app_read.sql --accept-schema-ahead 119_draftguru_gate_app_read.sql
+s6-rollback-exact-ack	0	0	PASS	release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+release: ledger: the database is 1 migration(s) ahead of the target (119_draftguru_gate_app_read.sql applied, target built at 118_fixtures_unconfirmed_participants.sql); accepted with --accept-schema-ahead 119_draftguru_gate_app_read.sql
+current=releases/7d92042fd110-7tPsjbSofdnos5qIc_8xZ previous=releases/3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2
+s6-r0-on-119 / 200
+s6-r0-on-119 /seasons 200
+s6-r0-on-119 /seasons/2027 200
+s6-r0-on-119 /players 200
+s6-r0-on-119 /search 200
+s6-r0-boot ok=1 errors=0
+2026-12-22T06:42:09Z RUN s6-preflight-r0-after-rollback (want exit 5): ps_ 7d92042fd11010eaa20966e2f49ae7a93e286568 preflight 7d92042fd11010eaa20966e2f49ae7a93e286568 I350
+s6-preflight-r0-after-rollback	5	5	PASS	STOP: live identity, ledger or extensions differ from the expected production state
+2026-12-22T06:42:09Z RUN s6b-roll-forward (want exit 0): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs rollback --to 3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2 --attended --host-state /mnt/ssd/afldb-c1222b-351-candm/host-state-clear.json --no-live --root /mnt/ssd/afldb-c1222b-351-candm/releases --ledger-head 119_draftguru_gate_app_read.sql
+s6b-roll-forward	0	0	PASS	release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart
+release: ledger: target migration head 119_draftguru_gate_app_read.sql equals the ledger head
+=== PHASE s6 exit 0 2026-12-22T06:42:15Z
+=== PHASE s7 2026-12-22T06:42:15Z
+2026-12-22T06:42:15Z RUN s7-preflight (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 preflight 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 I350
+s7-preflight	5	5	PASS	STOP: live identity, ledger or extensions differ from the expected production state (for the ledger, 'ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate' lists missing and unexpected migrations)
+2026-12-22T06:42:15Z RUN s7-ledger-candidate (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate
+s7-ledger-candidate	5	5	PASS	STOP: the live migration ledger is not the profile's candidate ledger; nothing was changed
+2026-12-22T06:42:16Z RUN s7-capture-direct (want exit 5): env GAP029_PROFILE=/mnt/ssd/afldb-c1222b-351-candm/profile.sim-n.env bash /mnt/ssd/afldb-c1222b-351-candm/ops-n/3439bb3f/cand/tools/v2/gap029-ops/capture-prod-stage.sh I350
+s7-capture-direct	5	5	PASS	STOP: ledger differs from the reviewed 119 state (119_draftguru_gate_app_read.sql, names digest e8692e64e5224fef): review before any capture
+s7 ledger restored byte-identical (all four columns)
+=== PHASE s7 exit 0 2026-12-22T06:42:16Z
+=== PHASE s8 2026-12-22T06:42:16Z
+2026-12-22T06:42:16Z RUN s8-preflight (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 preflight 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 I350
+s8-preflight	5	5	PASS	STOP: live identity, ledger or extensions differ from the expected production state (for the ledger, 'ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate' lists missing and unexpected migrations)
+2026-12-22T06:42:17Z RUN s8-ledger-candidate (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate
+s8-ledger-candidate	5	5	PASS	STOP: the live migration ledger is not the profile's candidate ledger; nothing was changed
+2026-12-22T06:42:18Z RUN s8-capture-direct (want exit 5): env GAP029_PROFILE=/mnt/ssd/afldb-c1222b-351-candm/profile.sim-n.env bash /mnt/ssd/afldb-c1222b-351-candm/ops-n/3439bb3f/cand/tools/v2/gap029-ops/capture-prod-stage.sh I350
+s8-capture-direct	5	5	PASS	STOP: ledger differs from the reviewed 119 state (119_draftguru_gate_app_read.sql, names digest e8692e64e5224fef): review before any capture
+s8 ledger restored byte-identical (all four columns)
+=== PHASE s8 exit 0 2026-12-22T06:42:18Z
+=== PHASE s9 2026-12-22T06:42:18Z
+removing 050_nl_search_fk_indexes.sql
+2026-12-22T06:42:18Z RUN s9-preflight (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 preflight 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 I350
+s9-preflight	5	5	PASS	STOP: live identity, ledger or extensions differ from the expected production state (for the ledger, 'ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate' lists missing and unexpected migrations)
+2026-12-22T06:42:19Z RUN s9-ledger-candidate (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate
+s9-ledger-candidate	5	5	PASS	STOP: the live migration ledger is not the profile's candidate ledger; nothing was changed
+2026-12-22T06:42:20Z RUN s9-capture-direct (want exit 5): env GAP029_PROFILE=/mnt/ssd/afldb-c1222b-351-candm/profile.sim-n.env bash /mnt/ssd/afldb-c1222b-351-candm/ops-n/3439bb3f/cand/tools/v2/gap029-ops/capture-prod-stage.sh I350
+s9-capture-direct	5	5	PASS	STOP: ledger differs from the reviewed 119 state (119_draftguru_gate_app_read.sql, names digest e8692e64e5224fef): review before any capture
+s9 ledger restored byte-identical (all four columns)
+=== PHASE s9 exit 0 2026-12-22T06:42:20Z
+=== PHASE s9b 2026-12-22T06:42:20Z
+renaming 050_nl_search_fk_indexes.sql -> 050_renamed_synthetic.sql
+2026-12-22T06:42:20Z RUN s9b-preflight (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 preflight 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 I350
+s9b-preflight	5	5	PASS	STOP: live identity, ledger or extensions differ from the expected production state (for the ledger, 'ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate' lists missing and unexpected migrations)
+2026-12-22T06:42:20Z RUN s9b-ledger-candidate (want exit 5): ps_ 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate
+s9b-ledger-candidate	5	5	PASS	STOP: the live migration ledger is not the profile's candidate ledger; nothing was changed
+2026-12-22T06:42:21Z RUN s9b-capture-direct (want exit 5): env GAP029_PROFILE=/mnt/ssd/afldb-c1222b-351-candm/profile.sim-n.env bash /mnt/ssd/afldb-c1222b-351-candm/ops-n/3439bb3f/cand/tools/v2/gap029-ops/capture-prod-stage.sh I350
+s9b-capture-direct	5	5	PASS	STOP: ledger differs from the reviewed 119 state (119_draftguru_gate_app_read.sql, names digest e8692e64e5224fef): review before any capture
+s9b ledger restored byte-identical (all four columns)
+=== PHASE s9b exit 0 2026-12-22T06:42:22Z
+=== PHASE s10 2026-12-22T06:42:22Z
+scratch revision a20d1b86387af8356ba4ba5d2e8d71ca24b5c906
+2026-12-22T06:42:26Z RUN s10-unit-test-red (want exit 1): bash -c cd '/mnt/ssd/afldb-c1222b-351-candm/scratch10' && npx vitest run tests/gap029-ops.test.ts -t 'production profile'
+s10-unit-test-red	1	1	PASS	
+[31m     [31m×[31m expects exactly the migration ledger this revision ships, and the release base without exactly the pending migrations (AFLDB-ISSUE-351, migration 119)[39m[32m 19[2mms[22m[39m
+[31m     [31m×[31m a future migration added without moving the profile is refused (simulated 120 in a scratch tree)[39m[32m 18[2mms[22m[39m
+[31m     [31m×[31m refuses a stray, renamed, gapped or repeated migration file, and a partial or legacy-shaped profile at 119[39m[32m 7[2mms[22m[39m
+[31m     [31m×[31m classifies a live ledger as exactly the base or the candidate ledger, listing missing and unexpected names otherwise[39m[32m 9[2mms[22m[39m
+[41m[1m FAIL [22m[49m tests/gap029-ops.test.ts[2m > [22mproduction profile[2m > [22mexpects exactly the migration ledger this revision ships, and the release base without exactly the pending migrations (AFLDB-ISSUE-351, migration 119)
+[41m[1m FAIL [22m[49m tests/gap029-ops.test.ts[2m > [22mproduction profile[2m > [22ma future migration added without moving the profile is refused (simulated 120 in a scratch tree)
+[41m[1m FAIL [22m[49m tests/gap029-ops.test.ts[2m > [22mproduction profile[2m > [22mrefuses a stray, renamed, gapped or repeated migration file, and a partial or legacy-shaped profile at 119
+[41m[1m FAIL [22m[49m tests/gap029-ops.test.ts[2m > [22mproduction profile[2m > [22mclassifies a live ledger as exactly the base or the candidate ledger, listing missing and unexpected names otherwise
+2026-12-22T06:42:28Z RUN s10-check-ledger-tree (want exit 1): bash -c cd '/mnt/ssd/afldb-c1222b-351-candm/scratch10' && node --import tsx tools/v2/gap029-ops.ts check-ledger-tree --profile tools/v2/gap029-ops/profile.production.env
+s10-check-ledger-tree	1	1	PASS	LEDGER TREE FAIL: profile RELEASE_BASE_LEDGER_NAMES_DIGEST is e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b, but the digest of its migration names without the pending ones is e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+2026-12-22T06:42:29Z RUN s10-release-build-refused (want exit 1): node /mnt/ssd/afldb-c1222b-351-candm/srcN/deploy/release.mjs build --checkout /mnt/ssd/afldb-c1222b-351-candm/scratch10 --revision a20d1b86387af8356ba4ba5d2e8d71ca24b5c906 --afldb-env production --root /mnt/ssd/afldb-c1222b-351-candm/releases-s10 --env-file /mnt/ssd/afldb-c1222b-351-candm/app.env --typecheck off-host --typecheck-evidence x
+s10-release-build-refused	1	1	PASS	release: REFUSED: candidate/profile ledger incompatibility at a20d1b86387a: profile EXPECT_LEDGER_ROWS is 119, but the revision's migration count is 120; profile EXPECT_LEDGER_LAST is 119_draftguru_gate_app_read.sql, but the revision's last migration is 120_future_synthetic.sql; profile EXPECT_LEDGER_NAMES_DIGEST is e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf, but the digest of the revision's migration names is 1e8a2b884d97475768a6219d71842c49eea5ea260e3861755a99f349d207d6ce; RELEASE_PENDING_MIGRATIONS (119_draftguru_gate_app_read.sql) is not exactly the revision's last 1 migration(s) in order (120_future_synthetic.sql); profile RELEASE_BASE_LEDGER_ROWS is 118, but the revision's migration count without the pending ones is 119; profile RELEASE_BASE_LEDGER_LAST is 118_fixtures_unconfirmed_participants.sql, but its last migration without the pending ones is 119_draftguru_gate_app_read.sql; profile RELEASE_BASE_LEDGER_NAMES_DIGEST is e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b, but the digest of its migration names without the pending ones is e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf. The GAP-029 production profile must expect exactly the migrations this revision ships (AFLDB-ISSUE-351; docs/deployment.md §3a); nothing was built or recorded
+2026-12-22T06:43:18Z RUN s10-wrapper-prep-refused (want exit 3): env GAP029_PROFILE=/mnt/ssd/afldb-c1222b-351-candm/profile.sim-n.env bash /mnt/ssd/afldb-c1222b-351-candm/ops-n/a20d1b86/cand/tools/v2/gap029-ops/prod-stage.sh prep a20d1b86387af8356ba4ba5d2e8d71ca24b5c906 fa8b9715f24694ff9890cfd6220481647905441bca6a4c61c1817b2952f5df38
+s10-wrapper-prep-refused	3	3	PASS	STOP: the pinned checkout's migrations are not the profile's pinned ledger (candidate/profile incompatibility): nothing was run
+=== PHASE s10 exit 0 2026-12-22T06:43:38Z
+=== PHASE stop 2026-12-22T06:43:38Z
+waiting for server to shut down.... done
+server stopped
+pg_ctl: PID file "/mnt/ssd/afldb-c1222b-351-candm/rw/pg-root/data/postmaster.pid" does not exist
+Is server running?
+no lifecycle listener on 55530-55539
+=== PHASE stop exit 0 2026-12-22T06:43:40Z
+=== ALL DONE 2026-12-22T06:43:40Z

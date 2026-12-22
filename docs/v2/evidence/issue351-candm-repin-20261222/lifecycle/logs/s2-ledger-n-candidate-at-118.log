@@ -1,0 +1,11 @@
+LEDGER TREE PASS candidate 119/119_draftguru_gate_app_read.sql digest e8692e64e5224fef; release base 118/118_fixtures_unconfirmed_participants.sql; pending 119_draftguru_gate_app_read.sql
+== ledger candidate: live identity (read-only session) 2026-12-22T06:32:16Z
+live identity: db=afldb_simprod user=afldb_backup oid=16390 system=7722011828242142988
+== ledger candidate: the live migration ledger against the profile's candidate ledger 2026-12-22T06:32:16Z
+LEDGER TREE PASS candidate 119/119_draftguru_gate_app_read.sql digest e8692e64e5224fef; release base 118/118_fixtures_unconfirmed_participants.sql; pending 119_draftguru_gate_app_read.sql
+LEDGER CHECK FAIL: live ledger has 118 rows, the profile's candidate ledger 119
+LEDGER CHECK FAIL: live ledger ends 118_fixtures_unconfirmed_participants.sql, the profile's candidate ledger 119_draftguru_gate_app_read.sql
+LEDGER CHECK FAIL: live ledger names digest e3ffb49ed6c57416…, the profile's candidate ledger e8692e64e5224fef…
+LEDGER CHECK FAIL: missing from the live ledger: 119_draftguru_gate_app_read.sql
+LEDGER CHECK FAIL: the live ledger is the profile's base ledger
+STOP: the live migration ledger is not the profile's candidate ledger; nothing was changed

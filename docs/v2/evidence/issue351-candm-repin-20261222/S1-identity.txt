@@ -1,0 +1,81 @@
+# S1 identity and ledger-contract assertions, 2026-12-22T06:08:27Z, read-only Git in worktree at 210ebdc6e7813d421fb902a7c4127571bb49e282
+origin/main 210ebdc6e7813d421fb902a7c4127571bb49e282
+CAND-M 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 tree 2a75e8b5ef998239149ddfbec254c8faa2b287b6; f270a540 tree 2a75e8b5ef998239149ddfbec254c8faa2b287b6; parents 8a618e4ae4e8d3a70208264fca9acfc89fb97797 f270a540ea7de8a9e3aaa53152f4fc05696557d9 
+code diff CAND-M..origin/main (src tools deploy tests package*.json next.config.ts): [0 paths]
+migrations CAND5..CAND-M: [0 paths]
+ancestry: SERVE<CAND-M yes a21eeb05<CAND-M yes CAND5<CAND-M yes CAND-M<origin/main yes
+-- profile at CAND-M (ledger keys)
+EXPECT_LEDGER_ROWS="119"
+EXPECT_LEDGER_LAST="119_draftguru_gate_app_read.sql"
+EXPECT_LEDGER_NAMES_DIGEST="e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf"
+RELEASE_BASE_LEDGER_ROWS="118"
+RELEASE_BASE_LEDGER_LAST="118_fixtures_unconfirmed_participants.sql"
+RELEASE_BASE_LEDGER_NAMES_DIGEST="e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b"
+RELEASE_PENDING_MIGRATIONS="119_draftguru_gate_app_read.sql"
+tree migrations: 119, last 119_draftguru_gate_app_read.sql
+names digest 119 (printf '%s\n' names | sha256sum): e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf
+names digest 118 (minus 119): e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+M119_SHA 506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+-- class change SERVE..CAND-M
+M	deploy/afldb.service.d/release-route.conf
+M	next.config.ts
+M	package-lock.json
+M	package.json
+A	src/db/migrations/119_draftguru_gate_app_read.sql
+  src/db/migrations/119_draftguru_gate_app_read.sql SERVE=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 CAND-M=506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a
+  package.json SERVE=f6234a14546918dca76727a533dd4ae39b52e748ee26065b5eeef0024f1bf56f CAND-M=a80915f43dab33996fc0c9ad56a085265508ca25234a9b800d3fad7179d365d4
+  package-lock.json SERVE=984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86 CAND-M=b00efd0cd7ad6abd513016c5f8527a8ac41473ce487ce7fbd713c616939d702d
+  next.config.ts SERVE=bf598cab3cc0dbd405d2aded354609b13b9d3d1979fd86a6abc6b119efdccac4 CAND-M=9856b4167898985bce9ee4300896c05c3b7994a547c3216c39b8e3bff51dd60d
+  deploy/afldb.service.d/release-route.conf SERVE=14942fc53421ff60eddb738b338e7a3db38a22429839fb4eabd8978edea1f5ff CAND-M=f2e0672f15f9dc7b1ddb4e75352d8ca870763108ba1a2799c95e5b330ab7f361
+  deploy/afldb.service SERVE=a3444840e0bd5f94ea05ea4b01508e0e8209d65ae452be665c1049c6b34e149a CAND-M=a3444840e0bd5f94ea05ea4b01508e0e8209d65ae452be665c1049c6b34e149a
+drop-in non-comment lines equal SERVE vs CAND-M: yes
+-- bound tools sha256 at CAND-M
+  06d79995eb289f40bd62bd9e88ecf37fdc48afbdf1279d473c34e0e201e06228  deploy/release.mjs   (CAND5 9b810a012cc6d591)
+  99ed47c6d673e6dd1f9c789097be202e704162edcc98623e7182bac9d58635c2  tools/build/env-in-standalone.mjs   (CAND5 99ed47c6d673e6dd)
+  4cdb7d9a812b012ed0b4b0f806eac61114ac949903cc107dcf99d6f87b629972  deploy/post-install-check.sh   (CAND5 4cdb7d9a812b012e)
+  20ee3b452da9cb025a938a75c3200f44101fb094c1ad4662e70673df3d96b14e  tools/maintenance/revalidate-season.ts   (CAND5 20ee3b452da9cb02)
+  bd88c915c2643fc1bc8ec005c5c6825d43af0742b33ca83f0461e9348414dbc9  src/lib/acquisition/season-revalidation.ts   (CAND5 bd88c915c2643fc1)
+  5aba1478ee44dd0c6e48585777ebf0066cf2a97c529b0e4445c7c7d3e9958d6d  tsconfig.json   (CAND5 5aba1478ee44dd0c)
+  a80915f43dab33996fc0c9ad56a085265508ca25234a9b800d3fad7179d365d4  package.json   (CAND5 f6234a14546918dc)
+SUP_NEW 4e8ea9b5be9cda02a6d1e7251a68ab95887be9a2bf055e67ed03703d1ff81a17
+LOCK_SHA b00efd0cd7ad6abd513016c5f8527a8ac41473ce487ce7fbd713c616939d702d
+DELTA 2ff8ae9da6aa9de6d9f3808e51e858ab168982504cdbbe11b4e602716bf558b2 (8191 paths)
+DELTA_EXEC 7eaab014c8d08f245576429e90161489de860066764b64255e9c71b3bb315fff (724)
+NEW_DELTA a21eeb05..CAND-M 7d774ec513a34a456e6a0fe4386d10b7b50c0db9672e799939ca4f453d060613 (692)
+TREE_APP_CAND c29ee99ee36011384906b3c266a3dd738965e7d4a39f54ebd9ba5f16636e6119
+-- P2 tail files same/CHANGED vs SERVE and vs CAND5
+  7e2b470aed441208 vsSERVE=CHANGED vsCAND5=same tools/maintenance/scheduled-backup.sh
+  df609046a6a322db vsSERVE=CHANGED vsCAND5=same tools/maintenance/backup.sh
+  8a0ac676455523e4 vsSERVE=same vsCAND5=same tools/maintenance/restore-test.sh
+  20ee3b452da9cb02 vsSERVE=CHANGED vsCAND5=same tools/maintenance/revalidate-season.ts
+  bd88c915c2643fc1 vsSERVE=CHANGED vsCAND5=same src/lib/acquisition/season-revalidation.ts
+  4cdb7d9a812b012e vsSERVE=CHANGED vsCAND5=same deploy/post-install-check.sh
+  06d79995eb289f40 vsSERVE=CHANGED vsCAND5=CHANGED deploy/release.mjs
+  88867c2e9afc3a9a vsSERVE=same vsCAND5=same deploy/afldb-settle-afl-api.sh
+  d80838cbb7162c38 vsSERVE=same vsCAND5=same deploy/afldb-settle-failure-status.sh
+  f00859d5c834be09 vsSERVE=same vsCAND5=same deploy/Caddyfile.production
+  183691d90ff3777c vsSERVE=same vsCAND5=same deploy/host-policy/needrestart-afldb-hold.conf
+  4a277b8b6e7c7c8b vsSERVE=same vsCAND5=same deploy/host-policy/apt-52-afldb-unattended.conf
+  d9544e2638865e2a vsSERVE=CHANGED vsCAND5=same tools/maintenance/offhost-pull.sh
+  a06829fd82699c22 vsSERVE=CHANGED vsCAND5=same tools/db/migrate.ts
+  f8ab6f09740d0331 vsSERVE=same vsCAND5=same tools/db/migration-safety.ts
+package.json dependencies equal: true
+package.json devDependencies equal: true
+package.json optionalDependencies equal: true
+package.json peerDependencies equal: true
+package.json overrides equal: true
+package.json differs at key: scripts
+package.json differs at key: engines
+lock packages: 553 entries; differing apart from root engines: 0
+lock root engines CAND-M: {"node":"22.x"} lockfileVersion equal: true
+-- decisions recorded from S1
+ROUTE_SHA (P1, the drop-in INSTALLED on production, live state): kept at 14942fc5... (= SERVE's repo bytes). CAND-M's repo copy
+  differs only in comment lines (non-comment lines equal, above); nothing in the packet installs it, so the installed drop-in is unchanged.
+Dependencies: package.json dependency/devDependency/optional/peer/overrides sets equal SERVE..CAND-M; lock packages equal apart from the
+  root "engines" (553 entries); so production node_modules installed from lock 984b4422 hold the same package set CAND-M's lock b00efd0c names.
+9e57adfef973b4dc7eca8fa8e2c8f995e23b215f4fa0843eca4e01a9e28eebc5 CAND-M  9e57adfef973b4dc CAND5  9e57adfef973b4dc main  review-fixes-r9-20261128/accept/SHA256SUMS
+d08e6ab0e5a3c0129ac9d73acbbbfe3a6b652f77445aaafba7d104f6cc272f80 CAND-M  d08e6ab0e5a3c012 CAND5  d08e6ab0e5a3c012 main  review-fixes-r10-20261128/phase4/SHA256SUMS
+e3a68821c6f97ec7a5775cbf845b4018198556f44d29e89ceb6ff0c4e2672e7d CAND-M  e3a68821c6f97ec7 CAND5  e3a68821c6f97ec7 main  review-fixes-r7-20261128/backup/SHA256SUMS
+70d05b10b4b1898e978550e113c9fefa06dd873c585e7d3445bf73b0fb8b648f CAND-M  70d05b10b4b1898e CAND5  70d05b10b4b1898e main  review-fixes-r8-20261128/owner-checks/SHA256SUMS
+f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2 CAND-M  f0b2da80e48af15e CAND5  f0b2da80e48af15e main  review-fixes-r7-20261128/verify/SHA256SUMS
+a3682630d6f10d22e4561d68d303c57293949187309f6c7eac3d5b778a7221c6 CAND-M  a3682630d6f10d22 CAND5  a3682630d6f10d22 main  review-fixes-r7-20261128/verify/bundle/SHA256SUMS

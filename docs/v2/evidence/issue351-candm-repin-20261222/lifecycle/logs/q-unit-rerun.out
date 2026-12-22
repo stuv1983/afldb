@@ -1,0 +1,2 @@
+venv-test pip exit 0
+rerun exit 1

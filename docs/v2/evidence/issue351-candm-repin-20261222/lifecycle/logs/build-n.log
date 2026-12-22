@@ -1,0 +1,10 @@
+release: migration ledger: 119 migrations, last 119_draftguru_gate_app_read.sql, names digest e8692e64e5224fef; release base 118/118_fixtures_unconfirmed_participants.sql, pending 119_draftguru_gate_app_read.sql
+release: admission: MemAvailable 26381 MB of 32018 MB, swap 8191 MB, free disk 438.5 GB
+release: workspace /mnt/ssd/afldb-c1222b-351-candm/releases/builds/20261222T063633Z-3439bb3f3c5e-964fcc
+release: npm ci: 14 s, min MemAvailable 25207 MB, peak RSS 911 MB
+release: build: 216 s, min MemAvailable 23978 MB, peak RSS 2347 MB
+release: site design baked: classic (source db)
+release: candidate 3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2 passed V1-V5; boot smoke on 127.0.0.1:55532
+release: smoke: health ok, _buildManifest.js 200, /_next/static/css/3f0eb6199974483d.css 200, pages {"/":"200 HIT","/seasons":"200","/seasons/2026":"200 HIT","/players":"200"} (beta claim)
+release: RELEASE READY 3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2 (13062 files, manifest 037739b8fc67…) at /mnt/ssd/afldb-c1222b-351-candm/releases/releases/3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2; site design classic (db)
+release: next: node deploy/release.mjs promote 3439bb3f3c5e-GO4B_gSL0yQCjcsUbU0I2 --attended --root /mnt/ssd/afldb-c1222b-351-candm/releases
