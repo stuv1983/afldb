@@ -4286,9 +4286,13 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     ]);
     for (const r of bottom) expect(r.decls['scroll-padding-bottom']).toMatch(/^calc\((3\.3125rem|3\.5rem) \+ env\(safe-area-inset-bottom, 0px\)\)$/);
     // No other scroll-padding anywhere (a container's padding re-scrolls every Tab inside a pinned column, globals.css pinned-table note);
-    // the three designs and the frame carry none, and the block axis is the only one used.
-    expect(padded.every((r) => r.selector.startsWith('html:has('))).toBe(true);
-    expect([...new Set(padded.flatMap((r) => Object.keys(r.decls)).filter((p) => p.startsWith('scroll-padding')))].sort())
+    // the three designs and the frame carry none, and the block axis is the only one used. The one container exception is the
+    // admin rail (ISSUE-406 admin residual, its own test below): a bounded vertical list with no pinned column, padded on the
+    // block axis only, at the sticky widths only.
+    const containers = padded.filter((r) => !r.selector.startsWith('html:has('));
+    expect(containers.map((r) => [r.selector, r.media, Object.keys(r.decls).filter((p) => p.startsWith('scroll-padding'))]))
+      .toEqual([['.admin-nav', '(min-width: 901px)', ['scroll-padding-block']]]);
+    expect([...new Set(padded.filter((r) => r.selector.startsWith('html:has(')).flatMap((r) => Object.keys(r.decls)).filter((p) => p.startsWith('scroll-padding')))].sort())
       .toEqual(['scroll-padding-bottom', 'scroll-padding-top']);
     for (const file of ['frame', 'footy-record', 'stats-desk', 'club-archive']) {
       expect(sdRead(`src/styles/designs/${file}.css`), `${file}.css has no scroll-padding`).not.toMatch(/scroll-padding/);
