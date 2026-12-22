@@ -1,0 +1,15 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/G/src
+
+ ✓ tests/workflow-preflight.test.ts (92 tests) 16872ms
+     ✓ the real test preflight is BLOCKED on an unsupported major before anything else is probed (AFLDB-ISSUE-414)  1057ms
+       ✓ refuses, with a named reason, when ESLint is not installed or prints no JSON  461ms
+       ✓ an entirely skipped suite exits 1 although vitest exits 0; the copy is still dropped  2107ms
+       ✓ a passing suite with a declared optional skip exits 0; an undeclared one exits 1; a failure keeps vitest's code  6046ms
+       ✓ refuses with exit 2 before creating anything: no expectation, a bad profile target, missing prerequisites  1371ms
+
+ Test Files  1 passed (1)
+      Tests  92 passed (92)
+   Start at  23:06:33
+   Duration  17.95s (transform 543ms, setup 155ms, import 553ms, tests 16.87s, environment 0ms)
+
