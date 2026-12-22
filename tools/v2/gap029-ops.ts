@@ -14,6 +14,9 @@
  *   approval-make    --stage S --run-dir R --digest H --statement-file F --expires ISO [--not-before ISO]
  *   approval-check   --stage S --run-dir R
  *   outcome          --stage S --run-dir R --tool-log L --tool-exit N|none [--state-log L2]
+ *   check-ledger-tree --profile P                         AFLDB-ISSUE-351: this checkout's src/db/migrations is exactly the profile's pinned ledger
+ *   ledger-check      --profile P --want base|candidate   AFLDB-ISSUE-351: the live ledger names on stdin (COLLATE "C" order, one per line) are
+ *                                                        exactly the profile's base (pre-release) or candidate (post-migration) ledger
  *
  * Connection strings arrive only as environment variables set by the shell wrapper (AFLDB_GAP029_DSN, AFLDB_GAP029_WRITE_DSN); nothing here prints them.
  */
@@ -23,7 +26,8 @@ import { isAbsolute, join, relative, resolve } from 'node:path';
 
 import { MAX_AGE_MS } from './gap029-common';
 import {
-  STAGES, approvalProblems, approvalStatement, buildApproval, captureProblems, classifyOutcome, isStage, manifestProblems, parseProfile, planProblems, sha256Hex, targetProblems,
+  STAGES, approvalProblems, approvalStatement, buildApproval, candidateLedgerProblems, captureProblems, classifyOutcome, isStage, liveLedgerProblems, manifestProblems, parseProfile,
+  planProblems, sha256Hex, targetProblems,
   MANIFEST_FORMAT, type Manifest, type Profile, type StageId,
 } from './gap029-ops-lib';
 
@@ -117,8 +121,33 @@ async function runTool(stage: StageId, phase: string, runDir: string, captureDir
   return code ?? 99;
 }
 
+/** The pinned checkout's own migration file names (every *.sql directly in src/db/migrations, as the runner loads them). */
+const treeMigrationNames = (): string[] => readdirSync('src/db/migrations').filter((f) => f.endsWith('.sql'));
+
+/** AFLDB-ISSUE-351: the checkout's tree against the profile's pinned ledger (invariants I1-I5); never the reverse. */
+function ledgerTree(profilePath: string): { ok: boolean; text: string; tree: string[] } {
+  loadProfile(profilePath);
+  const text = readFileSync(profilePath, 'utf8'); const tree = treeMigrationNames();
+  const r = candidateLedgerProblems(text, tree);
+  if (r.legacy) r.problems.push('the GAP-029 wrapper never accepts a legacy profile');
+  if (r.problems.length) { for (const p of r.problems) console.log(`LEDGER TREE FAIL: ${p}`); return { ok: false, text, tree }; }
+  const l = r.ledger as { rows: number; last: string; namesDigest: string; baseRows: number; baseLast: string; pending: string[] };
+  console.log(`LEDGER TREE PASS candidate ${l.rows}/${l.last} digest ${l.namesDigest.slice(0, 16)}; release base ${l.baseRows}/${l.baseLast}; pending ${l.pending.join(' ') || 'none'}`);
+  return { ok: true, text, tree };
+}
+
 async function main(): Promise<number> {
   const { cmd, opt } = parseArgs(process.argv.slice(2));
+  if (cmd === 'check-ledger-tree') return ledgerTree(opt('--profile')).ok ? 0 : 1;
+  if (cmd === 'ledger-check') {
+    const want = opt('--want'); if (want !== 'base' && want !== 'candidate') return fail('--want must be base or candidate');
+    const t = ledgerTree(opt('--profile')); if (!t.ok) return 1;
+    const live = readFileSync(0, 'utf8').replace(/\r\n/g, '\n').split('\n').filter((l) => l !== '');
+    const r = liveLedgerProblems(t.text, t.tree, live, want);
+    if (r.problems.length) { for (const p of r.problems) console.log(`LEDGER CHECK FAIL: ${p}`); return 1; }
+    console.log(`LEDGER CHECK PASS want ${want}: live ${live.length}/${live.at(-1)} digest ${String(r.digest).slice(0, 16)} is the profile's ${r.state} ledger`);
+    return 0;
+  }
   if (cmd === 'stage-info') {
     const s = opt('--stage'); if (!isStage(s)) return fail('--stage must be S1..S4');
     const { id, title, decision, operation, tool, runner, needsChild, needsActor, hasVerify } = STAGES[s];

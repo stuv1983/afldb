@@ -339,19 +339,173 @@ export function migrationHeadOf(names) {
  * Rollback compatibility with the database ledger. Refuses ONLY a proven mismatch: the ledger head is known (the
  * operator read it) and the target release was built before it, or after it. Everything unknown proceeds with a
  * recorded warning: rollback is the emergency path and must work when the database is down (ISSUE-351 H-6).
+ * AFLDB-ISSUE-351 (migration 119): names, not numbers alone. The same number under another name is a diverged
+ * schema and is refused outright; a target built for migrations the database has not applied is refused outright
+ * (no acknowledgement applies); only a database AHEAD of the target passes, and only with
+ * --accept-schema-ahead naming exactly the ledger head.
  */
 export function checkRollbackLedger({ targetHead, ledgerHead, accept }) {
   if (!ledgerHead) return { ok: true, status: 'not-checked', message: 'database ledger head not supplied (--ledger-head): compatibility NOT checked' };
-  if (migrationNumber(ledgerHead) === null) return { ok: false, status: 'bad-input', message: `--ledger-head ${ledgerHead} is not a migration file name` };
+  if (!MIGRATION_NAME_RE.test(String(ledgerHead))) return { ok: false, status: 'bad-input', message: `--ledger-head ${ledgerHead} is not a migration file name (NNN_lower_snake.sql)` };
   if (!targetHead) return { ok: true, status: 'target-unknown', message: 'the target release records no migration head (built before ISSUE-351): compatibility NOT checked' };
   const t = migrationNumber(targetHead);
   const l = migrationNumber(ledgerHead);
-  if (t === l) return { ok: true, status: 'match', message: `target migration head ${targetHead} equals the ledger head` };
-  const direction = t < l ? `the database is ${l - t} migration(s) ahead of the target (${ledgerHead} applied, target built at ${targetHead})`
-    : `the target expects ${t - l} migration(s) the database has not applied (${targetHead} vs ledger ${ledgerHead})`;
+  if (t === l && targetHead === ledgerHead) return { ok: true, status: 'match', message: `target migration head ${targetHead} equals the ledger head` };
+  if (t === l) {
+    return { ok: false, status: 'name-mismatch', message: `the ledger head ${ledgerHead} and the target's head ${targetHead} share number ${t} but not the name: `
+      + 'the database and the target diverged; no acknowledgement accepts this (docs/deployment.md §3a)' };
+  }
+  if (t > l) {
+    return { ok: false, status: 'schema-behind', message: `the target expects ${t - l} migration(s) the database has not applied (${targetHead} vs ledger ${ledgerHead}); `
+      + 'a release never runs on a schema older than the one it was built for: choose another release or apply the migrations first '
+      + '(docs/deployment.md §3a); --accept-schema-ahead does not apply' };
+  }
+  const direction = `the database is ${l - t} migration(s) ahead of the target (${ledgerHead} applied, target built at ${targetHead})`;
   if (accept === ledgerHead) return { ok: true, status: 'accepted', message: `${direction}; accepted with --accept-schema-ahead ${accept}` };
-  return { ok: false, status: 'mismatch', message: `${direction}; confirm the older/newer application tolerates this schema (docs/deployment.md §11, `
+  return { ok: false, status: 'mismatch', message: `${direction}; confirm the older application tolerates this schema (docs/deployment.md §11, `
     + `ISSUE-257 guard), then repeat with --accept-schema-ahead ${ledgerHead}` };
+}
+
+/* ---------------------------------------------------------------- AFLDB-ISSUE-351: the production migration-ledger contract
+ * ONE implementation, also used by tools/v2/gap029-ops-lib.ts (the GAP-029 production wrapper) and the tests.
+ * The GAP-029 production profile pins, as reviewed values, (a) the ledger this revision ships (EXPECT_LEDGER_ROWS, _LAST,
+ * _NAMES_DIGEST) and (b) production's ledger before this revision's release (RELEASE_BASE_LEDGER_*) with the exact ordered
+ * set the release applies (RELEASE_PENDING_MIGRATIONS). The tree is only ever checked AGAINST the pin, never used to derive it.
+ */
+export const LEDGER_PROFILE_PATH = 'tools/v2/gap029-ops/profile.production.env';
+export const MIGRATION_NAME_RE = /^(\d{3})_[a-z0-9_]+\.sql$/;
+export const LEDGER_NEW_KEYS = ['EXPECT_LEDGER_NAMES_DIGEST', 'RELEASE_BASE_LEDGER_ROWS', 'RELEASE_BASE_LEDGER_LAST', 'RELEASE_BASE_LEDGER_NAMES_DIGEST', 'RELEASE_PENDING_MIGRATIONS'];
+export const LEDGER_KEYS = ['EXPECT_LEDGER_ROWS', 'EXPECT_LEDGER_LAST', ...LEDGER_NEW_KEYS];
+/** The last migration count a profile without the new keys may describe (the contract arrived with migration 119). */
+export const LEDGER_LEGACY_MAX_ROWS = 118;
+
+/** Code-unit order: the runner's files.sort() and PostgreSQL's COLLATE "C" for these ASCII names. */
+export function sortCodeUnit(names) {
+  return [...names].map(String).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
+/** sha256 of the names, each followed by "\n", in the order given. SQL: string_agg(name, E'\n' ORDER BY name COLLATE "C") || E'\n'. */
+export function ledgerNamesDigest(names) {
+  return createHash('sha256').update(names.map((n) => `${n}\n`).join(''), 'utf8').digest('hex');
+}
+
+/** `src/db/migrations/<name>.sql` paths (git ls-tree) -> basenames of the *.sql files directly in that directory. */
+export function migrationNamesFromPaths(paths) {
+  const out = [];
+  for (const raw of paths) {
+    const m = /^src\/db\/migrations\/([^/]+\.sql)$/.exec(String(raw).replace(/\\/g, '/'));
+    if (m) out.push(m[1]);
+  }
+  return out;
+}
+
+/** Every reason a tree's migration list is not exactly 001..N, well named. A non-grammar *.sql is REFUSED, never filtered:
+ * the runner applies every *.sql it finds (tools/db/migrate.ts loadMigrations). */
+export function treeLedgerProblems(names) {
+  const problems = [];
+  sortCodeUnit(names).forEach((name, i) => {
+    const m = MIGRATION_NAME_RE.exec(name);
+    if (!m) problems.push(`migration file ${name} is not named NNN_lower_snake.sql`);
+    else if (Number(m[1]) !== i + 1) problems.push(`migration ${name} is number ${i + 1} in order: numbering must run 001..N with no gap or repeat`);
+  });
+  if (names.length === 0) problems.push('the revision ships no migration');
+  return problems;
+}
+
+/** KEY="plain value" lines (the GAP-029 profile grammar); returns the values and grammar problems. Other keys are kept, not judged. */
+export function parseLedgerProfile(text) {
+  const values = {};
+  const problems = [];
+  for (const [i, line] of String(text).replace(/\r\n/g, '\n').split('\n').entries()) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    const m = /^([A-Z_]+)="([^"$`\\]*)"$/.exec(line);
+    if (!m) { problems.push(`profile line ${i + 1} is not KEY="plain value"`); continue; }
+    if (m[1] in values) problems.push(`profile key ${m[1]} is repeated`);
+    values[m[1]] = m[2];
+  }
+  return { values, problems };
+}
+
+/** The pending list as the profile states it: one space between names, possibly empty. */
+export function parsePendingMigrations(value) {
+  const problems = [];
+  if (value === '') return { pending: [], problems };
+  const pending = String(value).split(' ');
+  for (const n of pending) if (!MIGRATION_NAME_RE.test(n)) problems.push(`RELEASE_PENDING_MIGRATIONS entry '${n}' is not a migration file name (single spaces between names)`);
+  if (new Set(pending).size !== pending.length) problems.push('RELEASE_PENDING_MIGRATIONS repeats a name');
+  return { pending, problems };
+}
+
+/**
+ * Candidate/profile compatibility (invariants I1-I5): the tree is 001..N; EXPECT_* is the tree; the pending list is exactly the
+ * tree's last k names in order; RELEASE_BASE_* is the tree without them. `legacy` (a profile from before the contract) only when
+ * NONE of the new keys is present AND the tree has at most 118 migrations; then rows and last are checked exactly.
+ */
+export function candidateLedgerProblems(profileText, treeNames) {
+  const tree = sortCodeUnit(treeNames);
+  const problems = treeLedgerProblems(tree);
+  const { values: v, problems: grammar } = parseLedgerProfile(profileText);
+  problems.push(...grammar);
+  const present = LEDGER_NEW_KEYS.filter((k) => k in v);
+  const legacy = present.length === 0 && tree.length <= LEDGER_LEGACY_MAX_ROWS;
+  const ledger = { rows: tree.length, last: tree.at(-1) ?? '', namesDigest: ledgerNamesDigest(tree) };
+  const need = legacy ? ['EXPECT_LEDGER_ROWS', 'EXPECT_LEDGER_LAST'] : LEDGER_KEYS;
+  for (const k of need) if (!(k in v)) problems.push(`profile has no ${k}`);
+  if (present.length === 0 && !legacy) problems.push(`the revision ships ${tree.length} migrations but its profile predates the ledger contract (AFLDB-ISSUE-351)`);
+  const same = (key, actual, what) => {
+    if (key in v && v[key] !== String(actual)) problems.push(`profile ${key} is ${v[key] || '(empty)'}, but ${what} is ${actual}`);
+  };
+  same('EXPECT_LEDGER_ROWS', ledger.rows, 'the revision\'s migration count');
+  same('EXPECT_LEDGER_LAST', ledger.last, 'the revision\'s last migration');
+  if (legacy) return { problems, legacy, ledger };
+  same('EXPECT_LEDGER_NAMES_DIGEST', ledger.namesDigest, 'the digest of the revision\'s migration names');
+  const { pending, problems: pp } = parsePendingMigrations(v.RELEASE_PENDING_MIGRATIONS ?? '');
+  problems.push(...pp);
+  const suffix = tree.slice(tree.length - pending.length);
+  if (pending.length > tree.length || pending.some((n, i) => n !== suffix[i])) {
+    problems.push(`RELEASE_PENDING_MIGRATIONS (${pending.join(' ') || 'none'}) is not exactly the revision's last ${pending.length} migration(s) in order (${suffix.join(' ') || 'none'})`);
+  }
+  const base = tree.slice(0, Math.max(0, tree.length - pending.length));
+  Object.assign(ledger, { baseRows: base.length, baseLast: base.at(-1) ?? '', baseNamesDigest: ledgerNamesDigest(base), pending });
+  same('RELEASE_BASE_LEDGER_ROWS', ledger.baseRows, 'the revision\'s migration count without the pending ones');
+  same('RELEASE_BASE_LEDGER_LAST', ledger.baseLast, 'its last migration without the pending ones');
+  same('RELEASE_BASE_LEDGER_NAMES_DIGEST', ledger.baseNamesDigest, 'the digest of its migration names without the pending ones');
+  return { problems, legacy, ledger };
+}
+
+/**
+ * A live ledger (names in COLLATE "C" order) against the profile's `candidate` ledger (EXPECT_*) or `base` ledger
+ * (RELEASE_BASE_*). The decision is the pinned rows, last name and names digest; the missing/unexpected lists are diagnostics
+ * against the tree (the caller has proven the tree equals the pin with candidateLedgerProblems).
+ */
+export function liveLedgerProblems(profileText, treeNames, liveNames, want) {
+  if (want !== 'base' && want !== 'candidate') return { problems: [`want must be base or candidate, not ${want}`], state: 'unknown' };
+  const { values: v } = parseLedgerProfile(profileText);
+  const tree = sortCodeUnit(treeNames);
+  const live = liveNames.map(String);
+  const { pending } = parsePendingMigrations(v.RELEASE_PENDING_MIGRATIONS ?? '');
+  const base = tree.slice(0, Math.max(0, tree.length - pending.length));
+  const prefix = want === 'candidate' ? 'EXPECT_LEDGER' : 'RELEASE_BASE_LEDGER';
+  const expected = want === 'candidate' ? tree : base;
+  const problems = [];
+  const digest = ledgerNamesDigest(live);
+  if (live.join('\n') !== sortCodeUnit(live).join('\n')) problems.push('the live ledger was not read in COLLATE "C" order');
+  if (String(live.length) !== v[`${prefix}_ROWS`]) problems.push(`live ledger has ${live.length} rows, the profile's ${want} ledger ${v[`${prefix}_ROWS`]}`);
+  if ((live.at(-1) ?? '') !== v[`${prefix}_LAST`]) problems.push(`live ledger ends ${live.at(-1) ?? '(empty)'}, the profile's ${want} ledger ${v[`${prefix}_LAST`]}`);
+  if (digest !== v[`${prefix}_NAMES_DIGEST`]) problems.push(`live ledger names digest ${digest.slice(0, 16)}…, the profile's ${want} ledger ${String(v[`${prefix}_NAMES_DIGEST`]).slice(0, 16)}…`);
+  if (problems.length > 0) {
+    const liveSet = new Set(live);
+    const expectedSet = new Set(expected);
+    const missing = expected.filter((n) => !liveSet.has(n));
+    const unexpected = live.filter((n) => !expectedSet.has(n));
+    if (missing.length) problems.push(`missing from the live ledger: ${missing.join(' ')}`);
+    if (unexpected.length) problems.push(`unexpected in the live ledger: ${unexpected.join(' ')}`);
+  }
+  const is = (rows, last, d) => String(live.length) === rows && (live.at(-1) ?? '') === last && digest === d;
+  const state = is(v.EXPECT_LEDGER_ROWS, v.EXPECT_LEDGER_LAST, v.EXPECT_LEDGER_NAMES_DIGEST) ? 'candidate'
+    : is(v.RELEASE_BASE_LEDGER_ROWS, v.RELEASE_BASE_LEDGER_LAST, v.RELEASE_BASE_LEDGER_NAMES_DIGEST) ? 'base' : 'neither';
+  if (problems.length > 0) problems.push(state === 'neither' ? 'the live ledger is neither the profile\'s base nor its candidate ledger' : `the live ledger is the profile's ${state} ledger`);
+  return { problems, state, digest };
 }
 
 /**
@@ -1464,6 +1618,7 @@ async function cmdBuild(opts) {
   const smokePaths = opts['smoke-paths'] ? String(opts['smoke-paths']).split(',').filter(Boolean) : [];
   checkRootOutsideCheckout(root, checkout);
   checkRevision(checkout, revision);
+  const migrationLedger = checkCandidateLedger(checkout, revision, afldbEnv);
   if (!existsSync(envFile)) throw new Refusal(`${envFile} not found`);
   const unitText = gitShow(checkout, revision, 'deploy/afldb.service').toString('utf8');
   const node = resolveNode(unitText, opts);
@@ -1602,6 +1757,7 @@ async function cmdBuild(opts) {
         afldbEnv,
         createdBy: 'build',
         migrationHead: gitMigrationHead(checkout, revision),
+        migrationLedger,
         siteDesign: { design: siteDesign.design, source: siteDesign.source },
         createdAt: new Date().toISOString(),
         host: hostname(),
@@ -1923,6 +2079,35 @@ function runHostGate(opts, mode) {
       warnings: verdict.warnings,
     },
   };
+}
+
+/**
+ * AFLDB-ISSUE-351 (migration 119): candidate/profile ledger compatibility of the revision being built or adopted, read from
+ * Git (never the working tree). Production refuses any problem before a lock, npm or a build; development logs a WARNING and
+ * records the status. Returns the record stored in release.json as `migrationLedger`.
+ */
+function checkCandidateLedger(checkout, revision, afldbEnv) {
+  const ls = runQuiet('git', ['-C', checkout, 'ls-tree', '--name-only', '-r', revision, '--', 'src/db/migrations']);
+  const names = ls.status === 0 ? migrationNamesFromPaths(ls.stdout.split('\n').filter(Boolean)) : [];
+  const shown = runQuiet('git', ['-C', checkout, 'show', `${revision}:${LEDGER_PROFILE_PATH}`]);
+  const result = ls.status !== 0 ? { problems: [`git ls-tree of src/db/migrations at ${revision} failed`], legacy: false, ledger: null }
+    : shown.status !== 0 ? { problems: [`${LEDGER_PROFILE_PATH} is missing at ${revision}`], legacy: false, ledger: null }
+      : candidateLedgerProblems(shown.stdout, names);
+  const status = result.problems.length > 0 ? 'incompatible' : result.legacy ? 'legacy' : 'ok';
+  if (status === 'incompatible') {
+    const text = `candidate/profile ledger incompatibility at ${revision.slice(0, 12)}: ${result.problems.join('; ')}`;
+    if (afldbEnv === 'production') {
+      throw new Refusal(`${text}. The GAP-029 production profile must expect exactly the migrations this revision ships `
+        + '(AFLDB-ISSUE-351; docs/deployment.md §3a); nothing was built or recorded');
+    }
+    log(`WARNING (development build, not refused): ${text}`);
+  } else {
+    const l = result.ledger;
+    log(`migration ledger: ${l.rows} migrations, last ${l.last}, names digest ${l.namesDigest.slice(0, 16)}`
+      + (result.legacy ? ' (legacy profile: rows and last checked exactly; it predates the ledger contract)'
+        : `; release base ${l.baseRows}/${l.baseLast}, pending ${l.pending.join(' ') || 'none'}`));
+  }
+  return { status, ...(result.ledger ?? {}), problems: result.problems };
 }
 
 /** Migration head recorded in a release, or derived from a checkout for a release built before ISSUE-351. */
@@ -2355,6 +2540,7 @@ async function cmdAdopt(opts) {
   const afldbEnv = required(opts, 'afldb-env');
   checkRootOutsideCheckout(root, checkout);
   checkRevision(checkout, revision);
+  const migrationLedger = checkCandidateLedger(checkout, revision, afldbEnv);
   // AFLDB-ISSUE-388: the checkout's resolver record when present (refusing env-unready, a disagreeing --site-design or a stale
   // record), else --site-design or classic with source "adopted". Before the lock, so a refusal creates nothing.
   const adoptedDesign = adoptSiteDesign(checkout, opts['site-design']);
@@ -2397,6 +2583,7 @@ async function cmdAdopt(opts) {
       afldbEnv,
       createdBy: 'adopt',
       migrationHead: gitMigrationHead(checkout, revision),
+      migrationLedger,
       siteDesign: adoptedDesign,
       createdAt: new Date().toISOString(),
       host: hostname(),

@@ -7,6 +7,7 @@
 - REVIEW-issue388-p6-S6a-end-gate.md : End-gate review S6a for AFLDB-ISSUE-388 phase P6: code diff and S4v frames, one pass, verdict and fix plan
 - REVIEW-issue388-p6-R0-remediation.md : Launch review R0 of execution plan rev 41 section 16 for AFLDB-ISSUE-388 P6 remediation and ISSUE-398
 - PLAN-shared-fixes-20261219.md : Execution plan for the shared application fixes run of 19 December 2026
+- PLAN-issue404-406-20261220.md : PLAN: ISSUE-404 and ISSUE-406 run, 20 December 2026
 - PLAN-issue388-site-designs-REVIEW.md : Launch plan review of AFLDB-ISSUE-388 admin-selectable site designs
 - PLAN-issue388-site-designs-REVIEW-r3.md : Independent re-review (r3) of the amended AFLDB-ISSUE-388 site designs plan, rev 3
 - PLAN-issue388-site-designs-REVIEW-r2.md : Independent re-review (r2) of the amended AFLDB-ISSUE-388 site designs plan, rev 2
@@ -41,6 +42,8 @@
 - PLAN-issue388-p1b-dev-deploy.md : Deploy plan for ISSUE-388 P1b revision to DEV through the sync-dev gate with E6 and E8
 - PLAN-issue388-p1a-dev-deploy.md : Deploy plan for ISSUE-388 P1a revision to DEV through the sync-dev gate with three pending checks
 - PLAN-issue388-dev-return-main-20261210.md : Plan to move DEV back to dev-v2-main at f9fe2837 through the sync-dev gate
+- PLAN-issue351-m119-compat.md : Execution plan for the ISSUE-351 migration 119 ledger compatibility corrections and lifecycle rehearsal
+- PLAN-issue351-m119-compat-REVIEW.md : Launch plan review of the ISSUE-351 migration 119 ledger compatibility plan
 - PLAN-issue333-o2-20261104.md : Execution plan for ISSUE-333 (O1) narrow coach-assignment insert and O2 guarded resolution of 36 converged findings.
 - PLAN-backlog-20261122e.md : PLAN: backlog run 22 Nov 2026 (e), owner decisions round 4 (R6 approved, R5, ISSUE-348, R2, C-F-001, handoff refresh)
 - PLAN-backlog-20261122e-REVIEW.md : REVIEW: PLAN-backlog-20261122e (launch plan review, afldb-reviewer, 22 Nov 2026)

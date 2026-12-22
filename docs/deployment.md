@@ -318,10 +318,29 @@ the needrestart and PostgreSQL holds below, which remove the unattended triggers
 
 - **Rollback and the schema.** `release.json` records the migration head of the revision a release was built from
   (`migrationHead`; releases built before this change have none, or take `--checkout <dir>` to derive it from Git).
-  Give `rollback` the database's head, read read-only: `SELECT max(name) FROM afldb_meta.schema_migrations`, as
-  `--ledger-head <name>`. If the database is ahead of (or behind) the target, `rollback` refuses until you repeat it with
-  `--accept-schema-ahead <the same name>` (check §11 and the ISSUE-257 guard first). **Without `--ledger-head` it proceeds
-  and records `ledger: not-checked`**: rollback must keep working when the database is down.
+  Give `rollback` the database's head, read read-only: `SELECT max(name COLLATE "C") FROM afldb_meta.schema_migrations`, as
+  `--ledger-head <name>`. It compares names, not numbers alone (AFLDB-ISSUE-351, migration 119):
+  - database **ahead** of the target (the normal case after a release that migrated): refused until you repeat it with
+    `--accept-schema-ahead <exactly the ledger head>` (check §11 and the ISSUE-257 guard first). Printed: `ledger: … accepted`;
+  - database **behind** the target (`schema-behind`), or the same number under another name (`name-mismatch`, a diverged
+    schema): refused, and no acknowledgement passes it. Choose another release or apply the migrations first;
+  - **without `--ledger-head` it proceeds and records `ledger: not-checked`** (and a release built before ISSUE-351 records
+    `target-unknown`): rollback must keep working when the database is down. A packet row must assert the printed `ledger:`
+    status it expects, so an unchecked rollback is never mistaken for a checked one.
+
+- **Candidate/profile ledger contract (AFLDB-ISSUE-351, migration 119).** `tools/v2/gap029-ops/profile.production.env` pins,
+  as reviewed values, the ledger the revision ships (`EXPECT_LEDGER_ROWS`, `_LAST`, `EXPECT_LEDGER_NAMES_DIGEST` = sha256 of the
+  migration names in `COLLATE "C"` order, one per line) and production's ledger before this revision's release
+  (`RELEASE_BASE_LEDGER_*`) with the exact ordered set that release applies (`RELEASE_PENDING_MIGRATIONS`, the last k names).
+  `build` and `adopt` read both from Git before anything else: with `--afldb-env production` any disagreement with the
+  revision's own `src/db/migrations` refuses (`candidate/profile ledger incompatibility`; a profile from before the contract is
+  accepted only for a tree of at most 118 migrations, rows and last name checked exactly, printed `legacy`); a development
+  build prints a WARNING. `release.json` records `migrationLedger`. **A commit that adds a migration moves `EXPECT_*` and the
+  pending list in the same commit** (`tests/gap029-ops.test.ts` fails otherwise); after production is migrated a follow-up
+  commit moves `RELEASE_BASE_*` up and empties the pending list. The GAP-029 wrapper enforces the same contract at `prep` and
+  every phase, compares the live ledger exactly at `preflight` and capture, and offers the read-only release proofs
+  `prod-stage.sh ledger <R> base` (before the release's migration: live = candidate minus exactly the pending set) and
+  `prod-stage.sh ledger <R> candidate` (after it: live = candidate). Nothing derives the expectation from the tree at run time.
 
 - **Layout.** `/home/arm/afldb-releases/releases/<rev12>-<BUILD_ID>/` holds one release: the bundle,
   the revision's `deploy/server-cluster.mjs`, `release.json` and `MANIFEST.sha256`. `current` and
@@ -1898,6 +1917,17 @@ sudo systemctl restart afldb
 ```
 
 Migrations are forward-only: the runner refuses to run if an applied migration has been edited. To reverse a schema change, add a new migration. For a data rollback, restore from backup — see [backup-restore.md](backup-restore.md).
+
+**Rolling the application back while a newer migration stays applied (AFLDB-ISSUE-351, migration 119).** Example: the
+successor release applied `119_draftguru_gate_app_read.sql` (two additive `grant_app_read` calls) and must be rolled back to
+the `7d92042f` release (built at 118):
+`node deploy/release.mjs rollback --to <the 7d92042f id> --attended --ledger-head 119_draftguru_gate_app_read.sql --accept-schema-ahead 119_draftguru_gate_app_read.sql`,
+which must print `ledger: the database is 1 migration(s) ahead of the target … accepted`. The 118-built application runs on
+the 119 schema. Migration 119 stays applied (no down path). While the serving release's migration head differs from the live
+ledger head, **no GAP-029 production stage runs**: the wrapper at the rolled-back revision refuses every stage at preflight
+(`live identity, ledger or extensions differ`, exit 5) by design, and a stage at the candidate revision is not run either.
+The way back is a roll-forward (`rollback --to <the candidate id> --ledger-head 119_… `, printed `match`), a new reviewed
+release, or an explicit owner decision. Never edit the profile on the host and never apply an override.
 
 **Rolling the application back below AFLDB-ISSUE-257 (migration 110).** Before checking out any
 commit older than the ISSUE-257 release on a database where migration 110 is applied, run the
