@@ -89,9 +89,11 @@ export function fingerprintSql(evidence: string): string {
  * not covered). An assertion that has since disappeared does not stop the cover; a new one does.
  */
 export function dobEvidenceCoveredSql(accepted: string, current: string): string {
-  return `((${current}) -> 'stored_dob' = (${accepted}) -> 'stored_dob'
+  // Every operand is parenthesised: `->` and `@>` share one precedence level and associate left, so an unbracketed
+  // `a -> 'x' @> b -> 'x'` parses as `((a -> 'x') @> b) -> 'x'` (a boolean `->`, refused by the server).
+  return `(((${current}) -> 'stored_dob') = ((${accepted}) -> 'stored_dob')
     AND jsonb_array_length((${current}) -> 'assertions') > 0
-    AND (${accepted}) -> 'assertions' @> (${current}) -> 'assertions')`;
+    AND ((${accepted}) -> 'assertions') @> ((${current}) -> 'assertions'))`;
 }
 
 /** The latest decision for one subject (the head of its line), locked: `$1` issue type, `$2` subject key. */

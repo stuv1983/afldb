@@ -810,6 +810,11 @@ describe('afldb_import is confined to the statistical tables', () => {
     // fourteenth: the append-only provenance ledger of projecting a published derivation into
     // award_winners (same shape). Neither is registered import-writable, for the same reason;
     // their shapes are asserted in the two Launch F tests below.
+    //
+    // data_issue_adjudications (migration 120, AFLDB-ISSUE-421) is the fifteenth: the append-only
+    // ledger of administrator acceptances and reopens of data_issues (SELECT, INSERT and sequence
+    // USAGE only), not registered import-writable for the same reason. Its shape is asserted in the
+    // ISSUE-421 test below.
     const rows = await sql<{ name: string; registered: boolean; writable: boolean }[]>`
       SELECT c.relname AS name,
              (w.name IS NOT NULL) AS registered,
@@ -828,7 +833,8 @@ describe('afldb_import is confined to the statistical tables', () => {
                                'award_proposals', 'award_proposal_decisions',
                                'derived_award_results',
                                'brownlow_eligibility_decisions',
-                               'derived_award_projections')
+                               'derived_award_projections',
+                               'data_issue_adjudications')
        ORDER BY 1
     `;
     expect(rows.length).toBeGreaterThan(0);
@@ -1286,6 +1292,46 @@ describe('afldb_import is confined to the statistical tables', () => {
     expect(others.authWrites).toBe(false);
     expect(others.appAny).toBe(false);
     expect(others.appRegistered).toBe(false);
+  });
+
+  // AFLDB-ISSUE-421 (migration 120). The data_issues adjudication ledger: afldb_import appends an acceptance or a
+  // reopen and can never rewrite or delete one; afldb_app reads it (the decision history on the discrepancies page,
+  // registered through grant_app_read: app read is fail-closed); afldb_auth holds nothing.
+  it('appends data_issues adjudications and can never rewrite or delete one (migration 120)', async () => {
+    const [results] = await sql<{
+      selects: boolean; inserts: boolean; updates: boolean; deletes: boolean;
+      truncates: boolean; registered: boolean; sequenceUsage: boolean;
+    }[]>`
+      SELECT has_table_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'SELECT')   AS selects,
+             has_table_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'INSERT')   AS inserts,
+             (has_table_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'UPDATE')
+              OR has_any_column_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'UPDATE')) AS updates,
+             has_table_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'DELETE')   AS deletes,
+             has_table_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'TRUNCATE') AS truncates,
+             EXISTS (SELECT 1 FROM afldb_meta.import_writable_tables
+                      WHERE name = 'data_issue_adjudications') AS registered,
+             has_sequence_privilege(${IMPORT_ROLE}, 'data_issue_adjudications_id_seq', 'USAGE') AS "sequenceUsage"
+    `;
+    expect(results).toEqual({
+      selects: true, inserts: true, updates: false, deletes: false,
+      truncates: false, registered: false, sequenceUsage: true,
+    });
+
+    const [others] = await sql<{
+      appSelect: boolean; appWrites: boolean; appRegistered: boolean; authAny: boolean;
+    }[]>`
+      SELECT has_table_privilege(${APP_ROLE}, 'data_issue_adjudications', 'SELECT') AS "appSelect",
+             (has_any_column_privilege(${APP_ROLE}, 'data_issue_adjudications', 'INSERT')
+              OR has_any_column_privilege(${APP_ROLE}, 'data_issue_adjudications', 'UPDATE')
+              OR has_table_privilege(${APP_ROLE}, 'data_issue_adjudications', 'DELETE')
+              OR has_table_privilege(${APP_ROLE}, 'data_issue_adjudications', 'TRUNCATE')) AS "appWrites",
+             EXISTS (SELECT 1 FROM afldb_meta.app_readable_tables
+                      WHERE name = 'data_issue_adjudications') AS "appRegistered",
+             (has_any_column_privilege(${AUTH_ROLE}, 'data_issue_adjudications', 'SELECT')
+              OR has_any_column_privilege(${AUTH_ROLE}, 'data_issue_adjudications', 'INSERT')
+              OR has_table_privilege(${AUTH_ROLE}, 'data_issue_adjudications', 'DELETE')) AS "authAny"
+    `;
+    expect(others).toEqual({ appSelect: true, appWrites: false, appRegistered: true, authAny: false });
   });
 
   // AFLDB V2 Launch F (migration 114). The award projection provenance ledger: afldb_import inserts a row per
