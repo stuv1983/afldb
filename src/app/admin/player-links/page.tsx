@@ -363,6 +363,10 @@ export default async function PlayerLinksPage(
               own vocabulary (no confirmed-unlinked, bulk or suggestion path, D9/D12) — a
               link here, not a merge into LINK_TARGET_TABLES/this queue. */}
           <Link href="/admin/player-links/afl-api">AFL API providers →</Link>
+          {' · '}
+          {/* AFLDB-ISSUE-419: the data-quality side of the same people (reported games, birth
+              dates), reviewed and accepted there; linking decisions stay on this page. */}
+          <Link href="/admin/player-links/discrepancies">Player discrepancies →</Link>
         </p>
       </div>
 

@@ -499,8 +499,11 @@ describe('the played resolution (§18, D-6)', () => {
     // a reschedule changes, so a resolution that used them would stop resolving
     // at the moment it was most needed. No name matching, no date tolerance, no
     // fuzzy fallback — and it is a SELECT, so it never writes.
+    // AFLDB-ISSUE-411 moved the resolution to `src/lib/fixtures/played.ts` (shared with the public fixture page);
+    // admin-fixtures re-exports it unchanged.
     const fragment = /export const PLAYED_RESOLUTION_LATERAL = `([\s\S]*?)`;/
-      .exec(moduleSource)![1];
+      .exec(readSource('src/lib/fixtures/played.ts'))![1];
+    expect(moduleSource).toContain("from '@/lib/fixtures/played'");
     expect(fragment).toContain('m.season = f.season');
     expect(fragment).toContain('m.round_code = f.round_code');
     expect(fragment).toContain('m.home_club_id = f.home_club_id');

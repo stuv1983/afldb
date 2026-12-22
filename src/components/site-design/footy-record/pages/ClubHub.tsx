@@ -14,6 +14,7 @@ import { getAllClubsCached } from '@/db/queries/clubs';
 import { buildClubLineage } from '@/lib/club-lineage';
 import { awardPath, clubPath, formatNumber, formatSpan } from '@/lib/format';
 
+import { FootyRecordClubFixtures } from './ClubFixtures';
 import { FrFold, FrFigures } from './fr-p3-parts';
 import { FR_GLYPH } from './fr-parts';
 import {
@@ -68,6 +69,7 @@ export async function FootyRecordClubHub({
   brownlowMedallists,
   honours,
   currentLeadership,
+  upcomingFixtures,
   clubSchema,
   breadcrumbs,
 }: ClubHubDesignProps) {
@@ -364,6 +366,8 @@ export async function FootyRecordClubHub({
           <ClubLeadership leadership={currentLeadership} />
         </div>
       )}
+
+      {upcomingFixtures && <FootyRecordClubFixtures panel={upcomingFixtures} clubName={club.name} />}
 
       <nav className="ds-fr-jump" aria-label="On this page">
         <span className="ds-fr-jump-label">On this page</span>
