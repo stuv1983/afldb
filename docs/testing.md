@@ -14,6 +14,7 @@ npm run test:preflight -- --expect-base seeded  # before a full integration run:
 It checks the Node major, `node_modules`, the Python that `tests/python-interpreter.ts` resolves and whether it imports
 psycopg, the retired `AFLDB_TEST_PYTHON`, the git-ignored source snapshots, the platform and, when a test database is
 named, its `*_test` identity, migration parity and base tier (schema-only, seeded or partial). Exit 1 means blocked.
+A Node major other than 22 is a blocker (section 1); `--allow-unsupported-node` turns it into a non-authoritative warning.
 
 ## 1. Runtimes
 
@@ -25,8 +26,22 @@ named, its `*_test` identity, migration parity and base tier (schema-only, seede
 | PostgreSQL | 16 (`/usr/lib/postgresql/16/bin` on streamanator) for the isolated cluster | `tools/v2/isolated-pg.ts` |
 
 **Node 22 is the only supported runtime** (`deploy/afldb.service`, `EXPECTED_NODE_MAJOR` in
-`tools/dev/test-preflight-core.ts`, the ISSUE-320 rehearsal runtime record that hash-binds v22.23.2). The preflight warns
-on any other major. Round 2 of AFLDB-ISSUE-412 found why Node 26 failed "loads the runner-style CommonJS TypeScript path"
+`tools/dev/test-preflight-core.ts`, `package.json` `engines` `22.x`, the ISSUE-320 rehearsal runtime record that
+hash-binds v22.23.2). `engines` is advisory: npm only warns on another major (no `engine-strict`), so an operator's
+tooling on the workstation's Node 26 (for example `gap029-stage.ts`) is not refused; npm mirrors the field into the
+`package-lock.json` root entry, and `tests/workflow-preflight.test.ts` pins every declaration to one major.
+
+Where an unsupported runtime is refused before work starts (AFLDB-ISSUE-414):
+
+| Entry | On a major other than 22 |
+|---|---|
+| `npm run test:preflight` | FAIL, BLOCKED, exit 1. `--allow-unsupported-node` (test mode only) makes it a WARN labelled not authoritative |
+| `npm run preflight -- --mode rebuild` | WARN only (the shared-database rebuild may be driven from a workstation on another major) |
+| rehearsal launcher `tools/v2/rehearsal-package.mjs` | "Rehearsal runtime refused: Node X is not a qualified major (22)", exit 2, before the launch specification is read or any package byte is hashed |
+| rehearsal resolution guard (preload of every guarded child) | the same refusal, before any hook is installed |
+| `deploy/release.mjs` | refuses unless it runs on the interpreter `deploy/afldb.service` pins (`--allow-node-mismatch` overrides) |
+
+Implementation, merge, read-only, promotion and deploy preflights do not check the major. Round 2 of AFLDB-ISSUE-412 found why Node 26 failed "loads the runner-style CommonJS TypeScript path"
 (`Cannot find module 'bound'`): on Node 26 a CommonJS entry whose source the guard's async loader hooks customise runs
 under Node's internal ESM-translator `require`, which bypasses the `module.registerHooks` resolve hook. The same path
 loaded an unbound `.node` addon without a JS refusal (fail-open). The rehearsal resolution guard
@@ -35,7 +50,8 @@ loaded an unbound `.node` addon without a JS refusal (fail-open). The rehearsal 
 `tests/db-test-rebuild.test.ts` "real interpreter resolution boundary" that spawn Node through the guard are declared
 skips titled `[requires Node 22: …]` (counted as skipped, never passed), and one inverse test runs only there and proves
 the refusal. On Node 22 nothing changes title; a new test proves an unbound `.node` addon is refused. Moving off Node 22
-needs the guard reworked and requalified first (tracked separately).
+needs the guard reworked and requalified first (AFLDB-ISSUE-414 Candidate B: hook the CommonJS translator path or add a
+loader-level resolve check, then add the major to both qualified lists with its own boundary tests).
 
 ## 2. Python
 
@@ -376,6 +392,7 @@ Not authoritative. Known differences, all declared in the tests:
 - Python-backed suites need `AFLDB_PYTHON` pointing at your own interpreter with psycopg (section 2).
 - On Node 26 the 16 guard-spawning `db-test-rebuild` cases are `[requires Node 22: …]` and the inverse refusal test runs
   (section 1).
+- The test preflight blocks on Node 26; use `npm run test:preflight -- --allow-unsupported-node` for quick feedback.
 - Measured 22 Dec 2026 (Node 26.13.1, an isolated venv with psycopg and tzdata, the snapshots copied by name): 220 files,
   14,325 passed, 0 failed, 227 skipped. The 122 failing tests of PR #90's Windows run (plus one file-level failure) were 101 missing
   psycopg, 20 missing snapshots, 1 Node 26 and 1 missing tzdata; none was a Linux-only test or a defect

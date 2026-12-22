@@ -34,6 +34,10 @@ export function resolutionLaunch(verified: VerifiedRehearsal, io?: typeof fs): {
 };
 export function assertRehearsalResolution(verified: VerifiedRehearsal): void;
 export function verifyRehearsalPackage(request: RehearsalRequest, io?: typeof fs): VerifiedRehearsal;
+/** AFLDB-ISSUE-414: Node majors the external launcher accepts; must equal the guard's QUALIFIED_NODE_MAJORS. */
+export const LAUNCHER_QUALIFIED_NODE_MAJORS: readonly number[];
+/** Throws "Rehearsal runtime refused: …" on an unqualified Node. `version` is a test seam only. */
+export function assertQualifiedLauncherNode(version?: string): void;
 export function launchRehearsal(request: RehearsalRequest, spawn?: typeof spawnSync, io?: typeof fs,
   env?: Readonly<Record<string, string | undefined>>): number;
 /** Version 3: the verifying process carries no LD_* override and (Linux) maps only bound native code. */
