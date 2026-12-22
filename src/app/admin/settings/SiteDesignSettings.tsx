@@ -2,7 +2,11 @@
 
 import { useActionState } from 'react';
 
-import { saveSiteDesign, type SettingsState } from '@/app/admin/settings/actions';
+import {
+  saveSiteDesign,
+  type SettingsState,
+  type SiteDesignState,
+} from '@/app/admin/settings/actions';
 import { startSiteDesignPreview } from '@/app/admin/settings/preview-actions';
 import {
   SITE_DESIGNS,
@@ -74,15 +78,20 @@ export function SiteDesignSettings({
   /** Why preview cannot start from this origin (plain HTTP, not localhost), or null. */
   previewBlockedReason: string | null;
 }) {
-  const [state, action, saving] = useActionState<SettingsState, FormData>(saveSiteDesign, {});
-  const differs = liveDesign !== selectedDesign;
+  const [state, action, saving] = useActionState<SiteDesignState, FormData>(saveSiteDesign, {});
+  // AFLDB-ISSUE-417: the selection as stored. The action's answer when it read the row (it is the newer fact),
+  // else the page's render. React resets this form's uncontrolled radios after every action, to their
+  // `defaultChecked`; deriving that from `stored` (updated in the same commit as the reset) makes them reset to
+  // what was just saved rather than to the stale first render, which is how a second click re-saved the old design.
+  const stored = state.selected ?? selectedDesign;
+  const differs = liveDesign !== stored;
 
   return (
     <section className="section" data-site-design-settings>
       <h2>Site design</h2>
       <p className="section-note">
         Live in this release: <strong>{labelOf(liveDesign)}</strong> (build {buildId}).
-        {' '}Selected for the next release: <strong>{labelOf(selectedDesign)}</strong>.
+        {' '}Selected for the next release: <strong data-site-design-selected={stored}>{labelOf(stored)}</strong>.
       </p>
       {differs && (
         <p className="notice">
@@ -99,7 +108,11 @@ export function SiteDesignSettings({
         {state.message && <p className="notice">{state.message}</p>}
         {state.error && <p className="notice" role="alert">{state.error}</p>}
 
-        <div role="radiogroup" aria-label="Design for the next release">
+        {/* The selection this form showed: the server refuses the save if the stored one has moved since. */}
+        <input type="hidden" name="expected" value={stored} />
+        {/* Keyed by the stored value so the radios are re-created from it when it changes, whatever the order of
+            React's form reset and this render. */}
+        <div key={stored} role="radiogroup" aria-label="Design for the next release">
           {SITE_DESIGNS.map((design) => {
             const ready = SITE_DESIGN_READINESS[design.value];
             return (
@@ -108,7 +121,7 @@ export function SiteDesignSettings({
                   type="radio"
                   name="design"
                   value={design.value}
-                  defaultChecked={selectedDesign === design.value}
+                  defaultChecked={stored === design.value}
                   disabled={!ready}
                   style={{ marginRight: '0.45rem' }}
                 />

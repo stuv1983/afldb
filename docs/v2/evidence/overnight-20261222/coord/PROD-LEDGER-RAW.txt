@@ -1,0 +1,37 @@
+
+=== 1 host identity (2026-12-22T11:27:39Z)
+hostname=afldb-prod user=arm
+256 SHA256:onvWB/gRr8b9SfJCOYp5TEu7hPYpY8FfA9hej80mEyg root@afldb-prod (ED25519)
+
+=== 2 serving release (read-only) (2026-12-22T11:27:39Z)
+current link: releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+release: current  7d92042fd110-XWruOm_9nLCSMY8nGPqYU revision 7d92042fd11010eaa20966e2f49ae7a93e286568 BUILD_ID XWruOm_9nLCSMY8nGPqYU production
+release: previous c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC revision c8d4202a4cb3cf0ccdd1cad01e1227a1610c2d76 BUILD_ID aATnIlFOIQjq2z5oDdoHC
+release: memory   afldb MemoryCurrent 576 MB
+release: process  4105253 runs in /home/arm/afldb-releases/releases/7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+release: health   200 status=ok database=ok
+release: build    /_next/static/XWruOm_9nLCSMY8nGPqYU/_buildManifest.js 200
+release: build    /_next/static/aATnIlFOIQjq2z5oDdoHC/_buildManifest.js 404 (previous; expect 404)
+release: activation service InvocationID 342040625f6d4012a35d598dfbf9afe6 NRestarts 0 ActiveEnter 2026-11-22T03:42:40.000Z
+release: activation restarted since promote (InvocationID 0f8ca9f3c9104a1b98547c2b7a56398f -> 342040625f6d4012a35d598dfbf9afe6)
+release: activation 64 apt run(s) since the promote: 2026-12-01T19:05:01.000Z, 2026-12-01T19:05:18.000Z, 2026-12-01T19:05:28.000Z, 2026-12-01T19:05:37.000Z, 2026-12-01T19:05:49.000Z, 2026-12-01T19:05:59.000Z, 2026-12-01T19:06:12.000Z, 2026-12-02T19:30:55.000Z, 2026-12-02T19:31:09.000Z, 2026-12-02T19:31:24.000Z, 2026-12-02T19:31:36.000Z, 2026-12-02T19:31:45.000Z, 2026-12-02T19:31:55.000Z, 2026-12-02T19:32:04.000Z, 2026-12-03T19:26:38.000Z, 2026-12-03T19:26:53.000Z, 2026-12-03T19:27:03.000Z, 2026-12-03T19:27:15.000Z, 2026-12-03T19:27:24.000Z, 2026-12-07T19:46:36.000Z, 2026-12-07T19:46:48.000Z, 2026-12-07T19:46:58.000Z, 2026-12-07T19:47:09.000Z, 2026-12-07T19:47:20.000Z, 2026-12-09T19:30:14.000Z, 2026-12-09T19:30:33.000Z, 2026-12-09T19:30:45.000Z, 2026-12-09T19:30:55.000Z, 2026-12-09T19:31:06.000Z, 2026-12-09T19:31:35.000Z, 2026-12-09T19:31:45.000Z, 2026-12-09T19:31:54.000Z, 2026-12-09T19:32:03.000Z, 2026-12-09T19:32:13.000Z, 2026-12-09T19:32:23.000Z, 2026-12-10T19:51:46.000Z, 2026-12-10T19:51:56.000Z, 2026-12-10T19:52:06.000Z, 2026-12-10T19:52:19.000Z, 2026-12-11T19:46:57.000Z, 2026-12-11T20:13:25.000Z, 2026-12-12T19:25:17.000Z, 2026-12-13T19:52:00.000Z, 2026-12-13T19:52:14.000Z, 2026-12-14T19:12:09.000Z, 2026-12-14T19:12:23.000Z, 2026-12-14T19:12:35.000Z, 2026-12-15T19:32:28.000Z, 2026-12-16T19:53:50.000Z, 2026-12-16T19:54:05.000Z, 2026-12-16T19:54:16.000Z, 2026-12-16T19:54:27.000Z, 2026-12-17T19:54:09.000Z, 2026-12-17T19:54:21.000Z, 2026-12-17T19:54:36.000Z, 2026-12-17T19:54:47.000Z, 2026-12-17T19:54:57.000Z, 2026-12-17T19:55:10.000Z, 2026-12-17T19:55:22.000Z, 2026-12-17T19:55:32.000Z, 2026-12-17T19:55:41.000Z, 2026-12-19T19:38:49.000Z, 2026-12-19T19:39:02.000Z, 2026-12-21T19:23:59.000Z
+release: STATUS PASS 7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+release.mjs status exit=0
+release.json sha256=5b5a83beb78ae0438a14c4e24668e7f3d6d532ccdf8af451390fd10da95bdbd5 id=7d92042fd110-XWruOm_9nLCSMY8nGPqYU
+migrationHead=118_fixtures_unconfirmed_participants.sql
+migrationLedger=absent
+siteDesign=absent
+commit="7d92042fd11010eaa20966e2f49ae7a93e286568"
+
+=== 3 database identity and migration ledger (afldb_backup role, read-only session) (2026-12-22T11:27:39Z)
+credential parsed: user=afldb_backup host=localhost port=5432 db=afldb_prod (password not printed)
+transaction_read_only | on
+identity | afldb_prod | afldb_backup | 66668 | 7674454702926115004 | 16/main | 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+ledger | 118 | 118_fixtures_unconfirmed_participants.sql
+ledger_last3 | 118_fixtures_unconfirmed_participants.sql
+ledger_last3 | 117_brownlow_provider_eligibility_unknown.sql
+ledger_last3 | 116_brownlow_correction_receipts.sql
+ledger_names_digest | e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b
+psql exit=0
+
+=== END 2026-12-22T11:27:39Z
