@@ -231,13 +231,18 @@ export async function listBacklogDiscrepancies(
     const countRows = await tx.unsafe<{ status: BacklogStatus; n: number }[]>(
       `${base} SELECT status, count(*)::int AS n FROM classified GROUP BY status`,
     );
+    // Probe draft_persons by its unique (source_id, player_url) key, never by an expression over its rows: right after
+    // a DraftGuru reload the statistics are stale (estimate 1 row), and an expression join was planned as a
+    // nested-loop anti join that compared every open issue with every backlog person (6.2M comparisons, 1.3 s at
+    // 3,516 people; past the app role's 5 s statement timeout in the integration run).
     const [outside] = await tx.unsafe<{ n: number }[]>(`
       SELECT count(*)::int AS n FROM data_issues d
        WHERE d.issue_type = '${BACKLOG_ISSUE_TYPE}' AND d.resolved_at IS NULL
          AND starts_with(d.issue_key, '${BACKLOG_ISSUE_KEY_PREFIX}')
          AND NOT EXISTS (SELECT 1 FROM draft_persons p
                           WHERE p.source_id = (SELECT id FROM sources WHERE key = 'draftguru')
-                            AND p.is_matching_backlog AND '${BACKLOG_ISSUE_KEY_PREFIX}' || p.player_url = d.issue_key)`);
+                            AND p.player_url = substr(d.issue_key, ${BACKLOG_ISSUE_KEY_PREFIX.length + 1})
+                            AND p.is_matching_backlog)`);
     const [snapshot] = await tx.unsafe<{ notes: string | null; completedAt: string | null }[]>(`
       SELECT b.notes, to_char(b.completed_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "completedAt"
         FROM import_batches b
