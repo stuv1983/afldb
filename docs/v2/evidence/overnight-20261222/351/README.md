@@ -2,7 +2,7 @@
 
 Branch `claude/on-351` from `origin/main` `4c39faa9`. Records only: no `src/`, `tools/`, `deploy/`, `tests/` or packet byte changed;
 CAND-M `3439bb3f` untouched. No production contact by this stream (the production facts cited come from the coordinator's read-only
-check, `D:\tmp\overnight-20261222\coord\PROD-LEDGER.md`, 22 Dec 22:27 AEDT). One read-only inspection of streamanator.
+check, `docs/v2/evidence/overnight-20261222/coord/PROD-LEDGER.md`, 22 Dec 22:27 AEDT). One read-only inspection of streamanator.
 
 | File | What |
 |---|---|

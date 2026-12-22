@@ -4,7 +4,7 @@
 `docs/v2/evidence/release-18a018d6-successor-20261201/` (RUNBOOK, PINS, `scripts/`), which it does not change. Where they differ,
 the packet governs; every difference found is listed in §14 as a finding. "Verified tonight" means re-derived by this stream from
 Git objects (commands in §1) or read from the coordinator's read-only production record
-`D:\tmp\overnight-20261222\coord\PROD-LEDGER.md` (22 Dec 22:27 AEDT, copied into the coordinator's records).
+`docs/v2/evidence/overnight-20261222/coord/PROD-LEDGER.md` (22 Dec 22:27 AEDT, copied into the coordinator's records).
 
 ## 1. Candidate identity and fingerprints (verified tonight)
 
@@ -100,7 +100,7 @@ historical RUNBOOK §6:527-541 (P5 check 4 and an ISSUE-367 live-control failure
 
 ### 6a. Independent release review (RUNBOOK §5 item 8a): satisfied, with five sitting conditions
 
-`D:\tmp\overnight-20261222\coord\CANDM-REVIEW-CONSOLIDATED.md` (coordinator, 23 Dec; three Fable reviewers B1 tooling/deploy/
+`docs/v2/evidence/overnight-20261222/coord/CANDM-REVIEW-CONSOLIDATED.md` (coordinator, 23 Dec; three Fable reviewers B1 tooling/deploy/
 migrations/tests, B2 application, B3 site designs; read-only): **READY-WITH-CONDITIONS, 0 CRIT, 0 HIGH, 0 MED, 11 LOW, 21 INFO; no
 release blocker; no finding needs a replacement candidate.** It reviewed the full release delta from production's serving
 `7d92042f` (8,191 files; 724 code-side), which contains the `a21eeb05..3439bb3f` delta that item 8a names ("692" reconciled: 697
@@ -133,7 +133,7 @@ tree CAND-M shares, and the tree object is `2a75e8b5` (§1).
   `resolve-site-design.ts --check` prints exactly `{"design":"classic","source":"db"}` (before building); P3b requires `release.json`
   `siteDesign` classic/db; `release.mjs promote` refuses any design change without `--accept-site-design`
   (`evaluatePromoteDesign`, :1048-1062), which no row passes; an unready design is refused outright (:1070-1072).
-- **Independent review condition 1** (`D:\tmp\overnight-20261222\coord\CANDM-REVIEW-CONSOLIDATED.md`, "Conditions for the sitting"):
+- **Independent review condition 1** (`docs/v2/evidence/overnight-20261222/coord/CANDM-REVIEW-CONSOLIDATED.md`, "Conditions for the sitting"):
   the sitting record must show the whole chain: resolver `classic` before the build, `site design baked: classic (source db)`,
   `release.json` classic, no `AFLDB_SITE_DESIGN` in `.env` (P1's count), promote's `site design unchanged: classic`, and
   `--accept-site-design` not passed. The review notes all three non-Classic designs are READY at CAND-M, so readiness does not keep
