@@ -3650,6 +3650,20 @@ describe('design menus: focus-away and outside-press dismissal (AFLDB-ISSUE-420,
     expect(src).toMatch(/if \(!open\) return undefined;\s*const onFocusIn[\s\S]*?addEventListener\('focusin', onFocusIn\);\s*return \(\) => document\.removeEventListener\('focusin', onFocusIn\);/);
     expect(src).toMatch(/addEventListener\('pointerdown', onPointer\);\s*return \(\) => document\.removeEventListener\('pointerdown', onPointer\);/);
   });
+
+  // Measured on a loopback build (Club Archive, 390px, Chromium): Tab out of the in-flow Tools drawer closed it, and its
+  // collapse lifted the newly focused control 152-200px above the viewport. The close must reveal that control again.
+  it('reveals the element focus moved to once the closed menu is laid out (Club Archive drawer collapse)', async () => {
+    const { shouldRevealAfterClose } = await import('@/components/site-design/menu-dismiss');
+    const target = { isConnected: true };
+    expect(shouldRevealAfterClose(target, target)).toBe(true);
+    expect(shouldRevealAfterClose(target, { isConnected: true })).toBe(false); // focus moved on again: leave it
+    expect(shouldRevealAfterClose({ isConnected: false }, null)).toBe(false); // unmounted (navigation)
+    expect(shouldRevealAfterClose(null, null)).toBe(false);
+    const src = cfs.readFileSync('src/components/site-design/menu-dismiss.ts', 'utf8');
+    expect(src).toMatch(/revealRef\.current = event\.target instanceof HTMLElement \? event\.target : null;\s*close\(\);/);
+    expect(src).toMatch(/useLayoutEffect\(\(\) => \{\s*if \(open\) return;[\s\S]*?shouldRevealAfterClose\(element, document\.activeElement\)[\s\S]*?scrollIntoView\(\{ block: 'nearest', inline: 'nearest' \}\);[\s\S]*?\}, \[open\]\);/);
+  });
 });
 
 // ---- P4 stylesheet scoping (ISSUE-388 P4, R10-388-01) ----
