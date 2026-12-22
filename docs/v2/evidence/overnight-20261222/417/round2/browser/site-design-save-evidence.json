@@ -1,0 +1,51 @@
+{
+  "database": "afldb_v2_c417r2_test",
+  "designSave": {
+    "start": {
+      "line": "classic",
+      "checked": "classic",
+      "expected": "classic"
+    },
+    "startStored": null,
+    "target": "footy-record",
+    "afterSave": {
+      "line": "footy-record",
+      "checked": "footy-record",
+      "expected": "footy-record"
+    },
+    "afterSecond": {
+      "line": "footy-record",
+      "checked": "footy-record",
+      "expected": "footy-record"
+    },
+    "auditRowsAdded": 2,
+    "pageErrors": []
+  },
+  "staleTab": {
+    "start": "classic",
+    "first": "footy-record",
+    "refusedSecond": "stats-desk",
+    "auditRowsAdded": 2
+  },
+  "keyRemount": {
+    "start": "classic",
+    "savedHere": "footy-record",
+    "savedElsewhere": "stats-desk",
+    "afterRevalidate": {
+      "line": "stats-desk",
+      "checked": "stats-desk",
+      "expected": "stats-desk"
+    },
+    "themeFrom": "classic",
+    "themeTo": "modern"
+  },
+  "settingsSave": {
+    "firstSaveAuditRows": 0,
+    "unchangedSaveAuditRows": 0,
+    "oneChange": [
+      "site.frontend_theme"
+    ],
+    "themeFrom": "classic",
+    "themeTo": "modern"
+  }
+}
