@@ -42,14 +42,20 @@
 #      (release id prefix 24a21815706d-). Its deploy/release.mjs is the SAME blob 7b192a9a and its tools/build/env-in-standalone.mjs the same
 #      blob c0c25cd9 as a21eeb05's, so the tool bytes sent are unchanged. The bundle's main (PREP) is 9b4931dd, standing in for the reviewed
 #      main (it descends from CAND). r1-m119-migrate.sh (the new member) is sent too: lease-preamble checks its lease block is byte-identical.
+#  10. CAND-M RE-PIN (22 Dec 2026; owner decision D-R1b; items above are history): CAND is now 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (release id prefix
+#      3439bb3f3c5e-); its deploy/release.mjs is blob f5518391 (CAND5's was 7b192a9a; the release.mjs sent is therefore NEW bytes) and its
+#      tools/build/env-in-standalone.mjs is unchanged (sha256 99ed47c6). The bundle's main (PREP, the stand-in for the reviewed main) is <REV> ITSELF
+#      (the tested commit), not a literal: <REV> contains the packet (so SHA256SUMS at that ref IS the staged manifest, asserted below) and descends
+#      from CAND-M (asserted below), which 9b4931dd (CAND5's stand-in) does not; a literal cannot name its own commit, so d4p4-scen.sh reads main from
+#      the bundle header. The review F-006 checklist (d4p4-run.sh:51, d4p4-scen.sh:288,290) is this re-pin.
 set -uo pipefail; export LC_ALL=C
 REV=${1:?rev}; RID=${2:?rid}; [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP bad RID"; exit 2; }
 [[ $REV != -* ]] || { echo "STOP bad REV"; exit 2; }
 WT=${D4P4_WT:-$(cd "$(dirname "$0")" && git rev-parse --show-toplevel)} || { echo "STOP no worktree"; exit 2; }
 COMMIT=$(git -C "$WT" rev-parse "$REV^{commit}" 2> /dev/null) || COMMIT=
 [[ $COMMIT =~ ^[0-9a-f]{40}$ ]] || { echo "STOP <REV> $REV does not resolve to a 40-hex commit (git rev-parse $REV^{commit} gave: ${COMMIT:-nothing})"; exit 2; }
-CAND=24a21815706dbff29991bb2bdd32cab253f498db; CAND_BLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891   # CAND's deploy/release.mjs (CAND5 re-pin 8 Dec: was a21eeb05, before that 18a018d6, same blob)
-SUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65; SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; PREP=9b4931ddf6b6972f1c24450eeda14db9684b51f6   # superseded CAND; serving release; origin/main (CAND5 re-pin: was d28d7160)
+CAND=3439bb3f3c5ebb369deb05b47315a0f8be7c8310; CAND_BLOB=f5518391a825a7a882cdece3e772c9aa634e8cd0   # CAND's deploy/release.mjs (CAND-M re-pin 22 Dec: was CAND5 24a21815, blob 7b192a9a)
+SUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65; SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; PREP=$COMMIT   # superseded CAND; serving release; origin/main stand-in = <REV> itself (CAND-M re-pin: was 9b4931dd)
 OLD=17822b29e6de2b6248cd7ada4221800fd81e0003; OLD_BLOB=a0c82aa2cd8b6aacb0a194cfeceb98e5ce7178ed       # the stale candidate's deploy/release.mjs
 SREV4=59a39c200f6e2f0909dc23ac2a845af12eecf8e9; SREV4_P2_BLOB=de6d131fba19a2f97a30df85e89a239645bbe855   # Astra R1: the previous r1-p2-ff.sh (unguarded fetch), op-p2-fetch's TEETH
 R6=docs/v2/evidence/backlog-20261121/r6-20261125
@@ -80,12 +86,19 @@ say() { printf '%s\n' "$*" | tee -a "$SUM" >> "$RUN"; printf '%s\n' "$*"; }
 [ "$(git -C "$WT" rev-parse "$CAND^{commit}")" = "$CAND" ] && [ "$(git -C "$WT" rev-parse "$OLD^{commit}")" = "$OLD" ] || { echo "STOP CAND or OLD is not in this repository"; exit 2; }
 [ "$(git -C "$WT" rev-parse "$CAND:deploy/release.mjs")" = "$CAND_BLOB" ] || { echo "STOP $CAND:deploy/release.mjs is not blob $CAND_BLOB"; exit 2; }
 [ "$(git -C "$WT" rev-parse "$OLD:deploy/release.mjs")" = "$OLD_BLOB" ] || { echo "STOP $OLD:deploy/release.mjs is not blob $OLD_BLOB"; exit 2; }
+# CAND-M re-pin: the stand-in for the reviewed main is <REV>: it must descend from CAND, and its packet manifest must be the one sent (SHA256SUMS at that ref = the staged manifest)
+git -C "$WT" merge-base --is-ancestor "$CAND" "$PREP" || { echo "STOP <REV> $PREP does not descend from CAND $CAND (the bundle's main must contain CAND-M)"; exit 2; }
+MANI=$(git -C "$WT" show "$PREP:$SUCC/scripts/SHA256SUMS" 2> /dev/null) && [ "$(grep -c . <<< "$MANI")" -ge 14 ] || { echo "STOP $PREP has no packet manifest $SUCC/scripts/SHA256SUMS"; exit 2; }
 [ "$(git -C "$WT" rev-parse "$SREV4^{commit}")" = "$SREV4" ] && [ "$(git -C "$WT" rev-parse "$SREV4:$SUCC/scripts/r1-p2-ff.sh")" = "$SREV4_P2_BLOB" ] \
   || { echo "STOP $SREV4:$SUCC/scripts/r1-p2-ff.sh is not blob $SREV4_P2_BLOB (the previous P2 bytes op-p2-fetch needs)"; exit 2; }
 KD=$(mktemp -d); trap 'rm -rf "$KD"' EXIT; mkdir "$KD/fix" "$KD/harness"
 for e in "${SENT[@]}"; do
   IFS='|' read -r ref path name <<< "$e"
   git -C "$WT" show "$ref:$path" > "$KD/fix/$name" 2> /dev/null && [ -s "$KD/fix/$name" ] || { echo "STOP git show $ref:$path failed or is empty"; exit 2; }
+done
+for e in "${SENT[@]}"; do   # CAND-M re-pin: every successor script sent equals its entry in the manifest at the bundle's main (SHA256SUMS at PREP = the staged manifest)
+  IFS='|' read -r ref path name <<< "$e"; [[ $path == $SUCC/scripts/r1-* && $ref == "$COMMIT" ]] || continue
+  grep -qx "$(sha256sum < "$KD/fix/$name" | cut -c1-64)  ${path##*/}" <<< "$MANI" || { echo "STOP $name sent from $COMMIT is not the manifest entry at $PREP:$SUCC/scripts/SHA256SUMS"; exit 2; }
 done
 git -C "$WT" show "$COMMIT:$H4/d4p4-run.sh" > "$KD/harness/d4p4-run.sh" 2> /dev/null && [ -s "$KD/harness/d4p4-run.sh" ] || { echo "STOP git show $COMMIT:$H4/d4p4-run.sh failed or is empty"; exit 2; }
 # D4 amended (2 Dec): the git bundle for the op-* scenarios, built as rehearse-d4-run.sh lines 53-60 build theirs: refs of a private scratch

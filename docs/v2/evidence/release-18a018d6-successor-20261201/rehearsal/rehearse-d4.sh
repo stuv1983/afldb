@@ -12,7 +12,7 @@
 #     promote and rollback by CAND's REAL deploy/release.mjs (--root, --pid, --skip-host-gate);
 #   * a systemd USER unit of the production shape (base unit WorkingDirectory = the checkout, drop-in release-route.conf =
 #     <root>/current, relative ExecStart, EnvironmentFile = the checkout .env).
-# Usage: bash rehearse-d4.sh <STAGE> <bundle> <node_modules dir whose package-lock.json sha256 = 18a018d6's>
+# Usage: bash rehearse-d4.sh <STAGE> <bundle> <node_modules dir whose package-lock.json sha256 = 984b4422 (production's lock after P2; CAND-M's own lock is b00efd0c)> <BASE = the tested commit T, 40 hex; CAND-M re-pin>
 #   (rehearse-d4-run.sh lays STAGE out as <dir>/stage with the bundle beside it; the host side removes <dir> at exit when <dir> is
 #    /mnt/ssd/afldb-d4-stage.XXXXXX)
 # CHANGES against the source (each reasoned in the report that accompanies this file):
@@ -84,22 +84,37 @@
 #      approval template ends 'including migration 119_draftguru_gate_app_read.sql. Production release only; R6, the reboot and the 383/384
 #      data steps are not approved.' and the a21eeb05-era sentence is refused; the fixture dates r1-m119-migrate.sh too. The real-database
 #      rehearsal of row 5a (the migration itself) is rehearsal/m119/, not this script.
+#  19. CAND-M RE-PIN (22 Dec 2026; owner decision D-R1b): CAND 3439bb3f (the merge of PR #94; sandbox NEW 3439bb3f3c5e-R1D4rehearsal00000000a). BASE (the stand-in
+#      for the reviewed main, origin main of the disposable bare origin) is the TESTED COMMIT <T> ITSELF, passed as the 4TH ARGUMENT by rehearse-d4-run.sh (a
+#      literal cannot name its own commit): <T> contains the re-pinned packet, so SHA256SUMS at BASE is the staged manifest (asserted in section B), and it descends
+#      from CAND-M (asserted). The superseded CAND5 24a21815 is a bundle ref (d4-cand5) and a refused start state and release-id prefix; DEV5 and TREE_APP_DEV are
+#      gone from P2 (TREE_APP_CAND is a self-pin). P2: the five-line class change (A 119 migration; M package.json, package-lock.json, next.config.ts and the route
+#      drop-in) is accepted and a sixth path, a missing one, one altered pinned blob and a non-comment drop-in change are refused (section E2, on a fixture commit
+#      with a copy of r1-p2-ff.sh that differs only by its CAND, DELTA and DELTA_EXEC pins, asserted by diff). P1: the .env AFLDB_SITE_DESIGN line and the serving
+#      release.json migrationHead 118 are cut out of the script and evaluated against fixtures (section E3; the whole-script run needs afldb-prod). P3: the site
+#      design input check (npx tsx resolve-site-design.ts --check) is extracted and evaluated against a PATH stub (E3). P3b: release_contract is the shipped
+#      function on hand-made release.json files (E4; make-release.mjs, a 17822b29 helper, writes no siteDesign or migrationLedger). Rollback links: the shipped block is
+#      extracted and run with the real release.mjs of CAND on sandbox roots (H2): the restart instruction BEFORE ROLLBACK LEDGER CHECK FAIL (exit 3) for a target without
+#      migrationHead and for a missing --ledger-head, PASS and the D-R5 line on the accepted-ahead path. node_modules is the 17822b29 rehearsals' tree (lock 984b4422,
+#      production's lock after P2); CAND-M's lock is b00efd0c with the same 553 package entries apart from the root engines (checked with node in section B).
 set -uo pipefail; export LC_ALL=C
-STAGE=${1:?STAGE}; BUNDLE=${2:?bundle}; NM=${3:?node_modules}
+STAGE=${1:?STAGE}; BUNDLE=${2:?bundle}; NM=${3:?node_modules}; BASE=${4:?BASE (the tested commit T, 40 hex)}
+[[ $BASE =~ ^[0-9a-f]{40}$ ]] || { echo "STOP BASE (argument 4) must be a 40-hex commit id"; exit 2; }
 [ "$(hostname)" != afldb-prod ] || { echo "REFUSED: rehearsal never runs on production"; exit 2; }
 { [ "$(id -un)" = arm ] && [ "$(id -u)" != 0 ]; } || { echo "REFUSED: the rehearsal runs as the non-root user arm (its host-gate evidence needs a non-root caller)"; exit 2; }
 export PATH=/home/arm/.nvm/versions/node/v22.23.2/bin:$PATH; NODE=/home/arm/.nvm/versions/node/v22.23.2/bin/node
 SUCC=$STAGE/docs/v2/evidence/release-18a018d6-successor-20261201; S=$SUCC/scripts
 H=$STAGE/docs/v2/evidence/release-17822b29-20261124/rehearsal   # stub-server.cjs and make-release.mjs (unchanged helper bytes)
-BASE=9b4931ddf6b6972f1c24450eeda14db9684b51f6; CAND=24a21815706dbff29991bb2bdd32cab253f498db; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003   # BASE = PREP (origin main)
+CAND=3439bb3f3c5ebb369deb05b47315a0f8be7c8310; CAND5=24a21815706dbff29991bb2bdd32cab253f498db; OLD=17822b29e6de2b6248cd7ada4221800fd81e0003   # BASE (= T, argument 4) = PREP (origin main)
 SUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65; MERGE1=dbbfc524f1c6436d58d902229042a0b72a977972   # the superseded CAND and the 1 Dec main
 PCAND=a21eeb05c18f9885bb7fc7605e056a92201f23de; DEV5=0fed73d17e1283675751c162d1f31ee872113543   # CAND5 re-pin: the superseded 2 Dec CAND and the commit DEV serves
 SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; TESTED=6953898083f184e9624996dc97b74884e5262250; PREVC=c8d4202a4cb3cf0ccdd1cad01e1227a1610c2d76
-CAND_RELEASE_BLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891; OLD_RELEASE_BLOB=a0c82aa2cd8b6aacb0a194cfeceb98e5ce7178ed
+CAND_RELEASE_BLOB=f5518391a825a7a882cdece3e772c9aa634e8cd0; OLD_RELEASE_BLOB=a0c82aa2cd8b6aacb0a194cfeceb98e5ce7178ed
 SERVE_ID=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; SERVE_B=XWruOm_9nLCSMY8nGPqYU; PREV_ID=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC; PREV_B=aATnIlFOIQjq2z5oDdoHC
-NEWB=R1D4rehearsal00000000a; NEW=24a21815706d-$NEWB; DECOYB=R1D4decoy000000000a; DECOY=17822b29e6de-$DECOYB
+NEWB=R1D4rehearsal00000000a; NEW=3439bb3f3c5e-$NEWB; DECOYB=R1D4decoy000000000a; DECOY=17822b29e6de-$DECOYB
 SUP_OLD=d82f24c48e2bc310857826e8fecc2e5ad90381ec3267c0d1ddba5ae19a822865; SUP_NEW=4e8ea9b5be9cda02a6d1e7251a68ab95887be9a2bf055e67ed03703d1ff81a17
-LOCK_SHA=984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86
+LOCK_SHA=984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86   # the node_modules tree's lock: production's after P2 (= CAND5's, SERVE's)
+CAND_LOCK_SHA=b00efd0cd7ad6abd513016c5f8527a8ac41473ce487ce7fbd713c616939d702d   # CAND-M's package-lock.json (root engines only differs)
 HOLD=0123456789abcdef; INV=0123456789abcdef0123456789abcdef
 UNIT=afldb-d4-reh; UD=$HOME/.config/systemd/user; PORT=3272; SC="systemctl --user"
 SD=$(cd "$(dirname "$STAGE")" 2>/dev/null && pwd); UNIT_MINE=0; DONE=0; P=0; F=0; SK=0
@@ -143,8 +158,8 @@ t "the staged scripts directory holds exactly the manifest and its fourteen memb
 [ "$F" = 0 ] || { echo "STOP the staged packet does not match its manifest: nothing else is tested"; exit 1; }
 LOCKF=$(dirname "$NM")/package-lock.json; LK=$(sha256sum < "$LOCKF" 2>/dev/null | cut -c1-64)
 echo "node_modules package-lock: ${LK:-unreadable} ($LOCKF)"
-t "the node_modules package-lock sha256 is CAND's $LOCK_SHA (unchanged since 18a018d6)" bash -c "[ '$LK' = '$LOCK_SHA' ]"
-[ "$F" = 0 ] || { echo "STOP node_modules does not match CAND's package-lock.json (or its lock file is not at $LOCKF)"; exit 1; }
+t "the node_modules package-lock sha256 is $LOCK_SHA (production's lock after P2 = CAND5's; CAND-M's own lock b00efd0c is compared in section B)" bash -c "[ '$LK' = '$LOCK_SHA' ]"
+[ "$F" = 0 ] || { echo "STOP node_modules does not match the pinned package-lock.json 984b4422 (or its lock file is not at $LOCKF)"; exit 1; }
 
 # DATED PACKET, LITERAL-AGNOSTIC (2 Dec 2026; header item 17): read the shipped literals from the staged bytes and branch. DATED=0: every literal is PENDING
 # (the earlier assertions, unchanged). DATED=1: SITTING_DATE is one real YYYY-MM-DD in P1, P2, P3 and rawhead, CUTOFF_LOCAL = "<SL> HH:MM" and
@@ -269,19 +284,29 @@ m119_same() { local a b; a=$(m119blk "$S/r1-m119-migrate.sh" | sha256sum | cut -
 t "the CAND5 migration 119 state block is byte-identical in r1-m119-migrate.sh and P4 (more than 40 lines)" m119_same
 for f in r1-p1-precheck r1-p2-ff r1-p3b-build-check r1-p5-accept r1-rawhead r1-p6-observe r1-rollback; do R1_LIB_ONLY=1 . "$S/$f.sh"; done
 
-echo "-- B. disposable Git: bare origin (main = BASE = PREP 9b4931dd) and a checkout on main at OLD 17822b29"
+echo "-- B. disposable Git: bare origin (main = BASE = PREP = the tested commit <T> $BASE) and a checkout on main at OLD 17822b29"
 git clone -q --bare "$BUNDLE" "$W/origin.git" && git -C "$W/origin.git" symbolic-ref HEAD refs/heads/main
 origin_main_is_base() { [ "$(git ls-remote "$W/origin.git" refs/heads/main | cut -f1)" = "$BASE" ]; }
-origin_history() { local c; for c in $BASE $CAND $DEV5 $PCAND $SUPC $MERGE1 $OLD $SERVE $TESTED $PREVC; do [ "$(git -C "$W/origin.git" cat-file -t "$c")" = commit ] || return 1; done
-  git -C "$W/origin.git" merge-base --is-ancestor "$CAND" "$BASE" && git -C "$W/origin.git" merge-base --is-ancestor "$DEV5" "$CAND" \
+origin_history() { local c; for c in $BASE $CAND $CAND5 $DEV5 $PCAND $SUPC $MERGE1 $OLD $SERVE $TESTED $PREVC; do [ "$(git -C "$W/origin.git" cat-file -t "$c")" = commit ] || return 1; done
+  git -C "$W/origin.git" merge-base --is-ancestor "$CAND" "$BASE" && [ "$CAND" != "$BASE" ] && git -C "$W/origin.git" merge-base --is-ancestor "$CAND5" "$CAND" && git -C "$W/origin.git" merge-base --is-ancestor "$DEV5" "$CAND5" \
   && git -C "$W/origin.git" merge-base --is-ancestor "$PCAND" "$DEV5" && git -C "$W/origin.git" merge-base --is-ancestor "$MERGE1" "$PCAND" \
   && git -C "$W/origin.git" merge-base --is-ancestor "$SUPC" "$MERGE1" && git -C "$W/origin.git" merge-base --is-ancestor "$OLD" "$SUPC" \
   && git -C "$W/origin.git" merge-base --is-ancestor "$TESTED" "$OLD" && git -C "$W/origin.git" merge-base --is-ancestor "$SERVE" "$OLD"; }
-t "origin refs/heads/main = BASE = PREP 9b4931dd (ls-remote)" origin_main_is_base
-t "origin holds PREP, CAND, DEV5 0fed73d1, a21eeb05, 18a018d6, dbbfc524, OLD, SERVE, TESTED and c8d4202a as commits; PREP descends from CAND, CAND from DEV5, DEV5 from a21eeb05, a21eeb05 from dbbfc524, dbbfc524 from 18a018d6, 18a018d6 from OLD, OLD from TESTED and SERVE" origin_history
+t "origin refs/heads/main = BASE = PREP = <T> $BASE (ls-remote)" origin_main_is_base
+t "origin holds PREP (= <T>), CAND-M 3439bb3f, CAND5 24a21815, DEV5 0fed73d1, a21eeb05, 18a018d6, dbbfc524, OLD, SERVE, TESTED and c8d4202a as commits; PREP strictly descends from CAND-M, CAND-M from CAND5, CAND5 from DEV5, DEV5 from a21eeb05, a21eeb05 from dbbfc524, dbbfc524 from 18a018d6, 18a018d6 from OLD, OLD from TESTED and SERVE" origin_history
+base_manifest() { git -C "$W/origin.git" show "$BASE:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | cmp -s - "$S/SHA256SUMS" && [ "$(git -C "$W/origin.git" show "$BASE:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS" | wc -l)" = 14 ]; }
+t "SHA256SUMS at the bundle's main (BASE = <T>) is byte-identical to the staged manifest (14 lines): the reviewed main carries exactly the packet under test" base_manifest
+lock_sets() { local ckl=$W/candm-package-lock.json; git -C "$W/origin.git" show "$CAND:package-lock.json" > "$ckl" && [ "$(sha256sum < "$ckl" | cut -c1-64)" = "$CAND_LOCK_SHA" ] && "$NODE" -e '
+const a = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")), b = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));
+const strip = (l) => { const p = { ...l.packages }; p[""] = { ...p[""] }; delete p[""].engines; return p; };
+const pa = strip(a), pb = strip(b), ka = Object.keys(pa), kb = Object.keys(pb);
+const same = ka.length === kb.length && ka.every((k) => JSON.stringify(pa[k]) === JSON.stringify(pb[k]));
+console.log("  lock packages " + ka.length + " vs " + kb.length + "; identical apart from the root engines: " + same);
+process.exit(same && ka.length === 553 ? 0 : 1);' "$LOCKF" "$ckl"; }
+t "CAND-M's package-lock.json is b00efd0c and the node_modules tree's lock (984b4422) holds the same 553 package entries apart from the root engines (so these tests run on CAND-M's package set)" lock_sets
 git clone -q -b main "$W/origin.git" "$CHK" && git -C "$CHK" reset -q --hard "$OLD"
 chk_start_state() { [ "$(git -C "$CHK" rev-parse --abbrev-ref HEAD) $(git -C "$CHK" rev-parse HEAD) $(git -C "$CHK" rev-parse origin/main)" = "main $OLD $BASE" ] && [ -z "$(git -C "$CHK" status --porcelain)" ]; }
-t "checkout on main at OLD 17822b29, clean, origin/main = PREP 9b4931dd" chk_start_state
+t "checkout on main at OLD 17822b29, clean, origin/main = PREP = <T>" chk_start_state
 t "c8d4202a4cb3 resolves to the full PREV revision" bash -c "[ \"\$(git -C '$CHK' rev-parse 'c8d4202a4cb3^{commit}')\" = $PREVC ]"
 SEC1=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n'); SEC2=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')
 umask 077; printf '%s\n' "PORT=$PORT" AFLDB_WORKERS=2 AFLDB_BETA_GATE=on AFLDB_BETA_EPOCH=1 "AFLDB_SESSION_SECRET=$SEC1" \
@@ -296,25 +321,27 @@ patno() { local e; e=$(patexpr "$1" "$2") && [ -n "$e" ] || return 1; ! ( printf
 for sc in r1-p3b-build-check r1-p4-gate-promote r1-p5-accept r1-p6-observe; do echo "  extracted $sc: $(patexpr "$S/$sc.sh" NEW_ID)"; done
 echo "  extracted r1-rollback: $(patexpr "$S/r1-rollback.sh" FROM)"
 for sc in r1-p3b-build-check r1-p4-gate-promote r1-p5-accept r1-p6-observe; do
-  t "$sc NEW_ID pattern accepts 24a21815706d-R1D4x"                patok "$S/$sc.sh" NEW_ID 24a21815706d-R1D4x
+  t "$sc NEW_ID pattern accepts 3439bb3f3c5e-R1D4x"                patok "$S/$sc.sh" NEW_ID 3439bb3f3c5e-R1D4x
+  t "$sc NEW_ID pattern refuses the superseded CAND5 prefix 24a21815706d-R1D4x" patno "$S/$sc.sh" NEW_ID 24a21815706d-R1D4x
   t "$sc NEW_ID pattern refuses the superseded a21eeb05c18f-R1D4x (CAND5)" patno "$S/$sc.sh" NEW_ID a21eeb05c18f-R1D4x
   t "$sc NEW_ID pattern refuses the DEV5 prefix 0fed73d17e12-R1D4x (CAND5)" patno "$S/$sc.sh" NEW_ID 0fed73d17e12-R1D4x
   t "$sc NEW_ID pattern accepts the sandbox id $NEW"               patok "$S/$sc.sh" NEW_ID "$NEW"
   t "$sc NEW_ID pattern refuses the superseded 18a018d6c086-R1D4x" patno "$S/$sc.sh" NEW_ID 18a018d6c086-R1D4x
   t "$sc NEW_ID pattern refuses the stale 17822b29e6de-R1D4x"      patno "$S/$sc.sh" NEW_ID 17822b29e6de-R1D4x
   t "$sc NEW_ID pattern refuses the decoy $DECOY"                  patno "$S/$sc.sh" NEW_ID "$DECOY"
-  t "$sc NEW_ID pattern refuses the PREP prefix 9b4931ddf6b6-R1D4x"        patno "$S/$sc.sh" NEW_ID 9b4931ddf6b6-R1D4x
+  t "$sc NEW_ID pattern refuses the PREP (= <T>) prefix ${BASE:0:12}-R1D4x"        patno "$S/$sc.sh" NEW_ID "${BASE:0:12}-R1D4x"
   t "$sc NEW_ID pattern refuses the 1 Dec merge prefix dbbfc524f1c6-R1D4x"  patno "$S/$sc.sh" NEW_ID dbbfc524f1c6-R1D4x
   t "$sc NEW_ID pattern refuses the serving prefix 7d92042fd110-R1D4x"      patno "$S/$sc.sh" NEW_ID 7d92042fd110-R1D4x
-  t "$sc NEW_ID pattern refuses an empty suffix 24a21815706d-"              patno "$S/$sc.sh" NEW_ID 24a21815706d-
-  t "$sc NEW_ID pattern refuses a leading character X24a21815706d-R1D4x"    patno "$S/$sc.sh" NEW_ID X24a21815706d-R1D4x
+  t "$sc NEW_ID pattern refuses an empty suffix 3439bb3f3c5e-"              patno "$S/$sc.sh" NEW_ID 3439bb3f3c5e-
+  t "$sc NEW_ID pattern refuses a leading character X3439bb3f3c5e-R1D4x"    patno "$S/$sc.sh" NEW_ID X3439bb3f3c5e-R1D4x
 done
 for sc in r1-p3b-build-check r1-p4-gate-promote r1-p5-accept; do
   t "$sc NEW_ID pattern refuses the serving release $SERVE_ID (the rollback target is never a promotion)" patno "$S/$sc.sh" NEW_ID "$SERVE_ID"
 done
 t "r1-p6-observe NEW_ID pattern accepts exactly the serving release $SERVE_ID (the form after a rollback)" patok "$S/r1-p6-observe.sh" NEW_ID "$SERVE_ID"
 t "r1-p6-observe NEW_ID pattern refuses ${SERVE_ID}x (anchored)"                                          patno "$S/r1-p6-observe.sh" NEW_ID "${SERVE_ID}x"
-t "r1-rollback current pattern accepts releases/24a21815706d-R1D4x"       patok "$S/r1-rollback.sh" FROM releases/24a21815706d-R1D4x
+t "r1-rollback current pattern accepts releases/3439bb3f3c5e-R1D4x"       patok "$S/r1-rollback.sh" FROM releases/3439bb3f3c5e-R1D4x
+t "r1-rollback current pattern refuses releases/24a21815706d-R1D4x (the superseded CAND5)" patno "$S/r1-rollback.sh" FROM releases/24a21815706d-R1D4x
 t "r1-rollback current pattern refuses releases/a21eeb05c18f-R1D4x (the superseded 2 Dec candidate)" patno "$S/r1-rollback.sh" FROM releases/a21eeb05c18f-R1D4x
 t "r1-rollback current pattern refuses releases/18a018d6c086-R1D4x (the superseded candidate)" patno "$S/r1-rollback.sh" FROM releases/18a018d6c086-R1D4x
 t "r1-rollback current pattern refuses releases/17822b29e6de-R1D4x"       patno "$S/r1-rollback.sh" FROM releases/17822b29e6de-R1D4x
@@ -323,11 +350,11 @@ t "r1-rollback current pattern refuses the serving release (nothing to roll back
 gate_line_ok() { [ -n "$1" ] && [ "$(printf '%s\n' "$1" | wc -l)" = 1 ]; }
 P3S=$S/r1-p3-build.sh
 TCA=$(sed -n "s/^\(TC_EVIDENCE='[^']*'\).*\$/\1/p" "$P3S"); TCG=$(sed -n '/^\[ "\$TC_EVIDENCE" != PENDING ]/p' "$P3S"); echo "  extracted P3: $TCA | $TCG"
-tc_literal() { [ "$(printf '%s\n' "$TCA" | grep -c .)" = 1 ] && [ "$TCA" != "TC_EVIDENCE='PENDING'" ] && [[ $TCA == *"$CAND"* && $TCA == *2026-12-08T03:14Z* && $TCA == *cand5-check.out* ]]; }
+tc_literal() { [ "$(printf '%s\n' "$TCA" | grep -c .)" = 1 ] && [ "$TCA" != "TC_EVIDENCE='PENDING'" ] && [[ $TCA == *"$CAND"* && $TCA == *2026-12-22* && $TCA == *q-typecheck* && $TCA == *b00efd0c* && $TCA == *issue351-candm-repin-20261222/lifecycle* ]]; }
 tc_run() { ( eval "$1"; eval "$TCG"; echo GATE-OPEN ) 2>&1; }
 tc_stops() { local o; gate_line_ok "$TCG" || return 1; o=$(tc_run "TC_EVIDENCE='PENDING'"); ! grep -q GATE-OPEN <<< "$o" && grep -q '^STOP type-check evidence PENDING' <<< "$o"; }
 tc_control() { local o; gate_line_ok "$TCG" || return 1; o=$(tc_run "$TCA"); grep -q GATE-OPEN <<< "$o"; }
-t "P3 TC_EVIDENCE is one assignment naming CAND $CAND, the 2026-12-08T03:14Z DEV run and its record cand5-check.out (not PENDING)" tc_literal
+t "P3 TC_EVIDENCE is one assignment naming CAND-M $CAND, the 2026-12-22 qualification run (q-typecheck, lock b00efd0c) and its record issue351-candm-repin-20261222/lifecycle/ (not PENDING)" tc_literal
 t "P3 guard line still STOPs on a PENDING value (evaluated: no GATE-OPEN, the STOP text is printed)" tc_stops
 t "P3 guard line lets the packet's own TC_EVIDENCE through (the shipped value opens it)" tc_control
 
@@ -393,7 +420,7 @@ t "rollback: the same holds for links and verify"                               
 t "P5: r1_bind_tools precedes the first \$TB use"                                     before "$S/r1-p5-accept.sh" 'r1_bind_tools "$CHK" || exit 1' '"$TB/'
 p5_trig() { grep -q 'FAIL 5 service state (rollback trigger)' "$S/r1-p5-accept.sh"; }
 t "P5: the service-state check is a rollback trigger (check 5)"                      p5_trig
-rh_sd() { mainof "$S/r1-rawhead.sh" | grep -q 'r1_sitting_date "$SITTING_DATE" || exit 1' && grep -qF '"/home/arm/r1-rawhead-baseline-24a21815-$SITTING_DATE.json"' "$S/r1-rawhead.sh"; }
+rh_sd() { mainof "$S/r1-rawhead.sh" | grep -q 'r1_sitting_date "$SITTING_DATE" || exit 1' && grep -qF '"/home/arm/r1-rawhead-baseline-3439bb3f-$SITTING_DATE.json"' "$S/r1-rawhead.sh"; }
 t "rawhead: baseline mode checks the sitting date, and the baseline file is named for it" rh_sd
 sd_lit() { [ "$(grep -c "^SITTING_DATE='$SL'" "$1")" = 1 ] && [ "$(grep -c '^SITTING_DATE=' "$1")" = 1 ]; }   # DATED PACKET: $SL is the shipped literal (PENDING, or the date)
 for f in r1-p1-precheck r1-p2-ff r1-p3-build r1-rawhead r1-m119-migrate; do
@@ -410,8 +437,8 @@ ac_no() { local o rc; o=$(ac); rc=$?; echo "  r1_at_cand -> rc=$rc: $(head -n 2 
 git -C "$A" checkout -q -B main "$OLD"
 t "start checkout: OLD 17822b29 on main, clean -> PASS"             cs_ok "$OLD"
 git -C "$A" reset -q --hard "$SERVE";  t "start checkout: SERVE 7d92042f -> PASS" cs_ok "$SERVE"
-git -C "$A" reset -q --hard "$CAND";   t "start checkout: CAND 24a21815 -> PASS"  cs_ok "$CAND"
-for c in "$SUPC superseded-CAND-18a018d6" "$PCAND superseded-CAND-a21eeb05" "$DEV5 DEV5-0fed73d1" "$BASE PREP-9b4931dd" "$MERGE1 1-Dec-main-dbbfc524" "$TESTED TESTED-69538980"; do
+git -C "$A" reset -q --hard "$CAND";   t "start checkout: CAND-M 3439bb3f -> PASS"  cs_ok "$CAND"
+for c in "$SUPC superseded-CAND-18a018d6" "$PCAND superseded-CAND-a21eeb05" "$DEV5 DEV5-0fed73d1" "$CAND5 superseded-CAND5-24a21815" "$BASE PREP-the-tested-commit" "$MERGE1 1-Dec-main-dbbfc524" "$TESTED TESTED-69538980"; do
   read -r cc cn <<< "$c"; git -C "$A" reset -q --hard "$cc"
   t "start checkout: $cn on main -> STOP (not an allowed HEAD), no PASS" cs_no "is none of SERVE"
 done
@@ -482,7 +509,7 @@ t "r1_bind_tools on a DRIFTED checkout (HEAD OLD, release.mjs replaced by a stub
 bt_no() { local want=$1 o rc; shift; o=$( ( export TMPDIR=$W/tt; "$@" ) 2>&1 ); rc=$?; echo "  -> rc=$rc: $o"; [ "$rc" = 1 ] && grep -qF -- "$want" <<< "$o" && ! grep -q '^TOOLS BOUND' <<< "$o" && [ -z "$(ls -A "$W/tt")" ]; }
 git init -q "$W/empty"
 t "r1_bind_tools on a repository without CAND -> STOP, nothing bound, no directory left" bt_no "is not in $W/empty's object database" r1_bind_tools "$W/empty"
-bt_badpin() { R1_TOOLS_PINS=$(sed '1s/^9/8/' <<< "$R1_TOOLS_PINS"); r1_bind_tools "$A"; }
+bt_badpin() { local alt; alt=$(sed '1s/^0/1/;t;1s/^1/0/;t;1s/^./0/' <<< "$R1_TOOLS_PINS"); [ "$alt" != "$R1_TOOLS_PINS" ] && [ "$(sed -n 1p <<< "$alt" | cut -c1-64 | grep -cE '^[0-9a-f]{64}$')" = 1 ] || return 1; R1_TOOLS_PINS=$alt; r1_bind_tools "$A"; }   # CAND-M: the first pin (release.mjs 06d79995...) no longer starts with 9, so the old sed was a no-op; this one flips the first hex digit and asserts the pins differ (never vacuous)
 t "r1_bind_tools with one pin altered -> STOP 'differs from its pin', the private directory removed" bt_no 'differs from its pin' bt_badpin
 git -C "$A" checkout -q -- deploy/release.mjs; rm -f "$A/untracked-drift" "$A/node_modules" "$A/.env"
 
@@ -609,15 +636,15 @@ clean_and_at() { head_is "$CHK" "$1" && [ -z "$(git -C "$CHK" status --porcelain
 dirty_and_at() { head_is "$CHK" "$1" && [ -n "$(git -C "$CHK" status --porcelain)" ]; }
 tn "P2 with an unexpected origin/main pin (remote drift stop)" p2 "$CHK" 0123456789abcdef0123456789abcdef01234567
 t "after the refusal the checkout is still OLD 17822b29" head_is "$CHK" "$OLD"
-# Dated packet (2 Dec 2026), CAND5 re-pin (8 Dec): a STALE PREP is the previous main. origin main is now 9b4931dd (standing in for the
-# reviewed main); the PREP of the dated packet, d28d7160, is a real ancestor of it, so only P2's drift refusal (unchanged) can stop it.
+# Dated packet (2 Dec 2026), CAND5 re-pin (8 Dec), CAND-M re-pin (22 Dec): a STALE PREP is the previous main. origin main is now BASE = <T> (standing in for
+# the reviewed main); the PREP of the dated packet, d28d7160, is a real ancestor of it, so only P2's drift refusal (unchanged) can stop it.
 PRE7=d28d716007e681a3d13329fa27672fd068416b9c
 p2_stale() { local o rc; o=$(p2 "$CHK" "$PRE7" 2>&1); rc=$?; printf '%s\n' "$o" | tail -n 2 | sed 's/^/    | /'
   [ "$rc" != 0 ] && grep -qF "STOP unexpected remote drift: origin/main is $BASE, the approved pin is $PRE7" <<< "$o" && ! grep -q '^PASS CAND is an ancestor' <<< "$o"; }
-t "P2 given a STALE PREP (the previous main d28d7160, a real ancestor of origin main 9b4931dd): STOP unexpected remote drift, before the ancestry check" p2_stale
+t "P2 given a STALE PREP (the previous main d28d7160, a real ancestor of origin main <T>): STOP unexpected remote drift, before the ancestry check" p2_stale
 t "after the stale-PREP refusal the checkout is still OLD 17822b29 and clean" clean_and_at "$OLD"
 git -C "$CHK" reset -q --hard "$BASE"
-tn "P2 from a checkout at BASE = PREP 9b4931dd (N6: BASE is never a start state)" p2 "$CHK" "$BASE"
+tn "P2 from a checkout at BASE = PREP = <T> (N6: BASE is never a start state)" p2 "$CHK" "$BASE"
 t "after the N6 refusal HEAD is unchanged (still BASE) and the tree is clean" clean_and_at "$BASE"
 git -C "$CHK" reset -q --hard "$SUPC"
 tn "P2 from a checkout at the superseded CAND 18a018d6 (not in {SERVE, OLD, CAND})" p2 "$CHK" "$BASE"
@@ -649,6 +676,174 @@ ln -s "$NM" "$CHK/node_modules"
 echo /node_modules >> "$CHK/.git/info/exclude"
 RV=$(cd "$CHK" && npx --no-install tsx tools/maintenance/revalidate-season.ts --season 2026 2>&1); RC=$?; echo "$RV" | tail -n 2
 t "CAND revalidate CLI against the old-build cluster: 2/2, ordinals 1 and 2" revalidate_ordinals "$RV" "$RC" 2026
+
+echo "-- E2. CAND-M P2 class rule, blob pins and drop-in rule: negatives on fixture commits, through a copy of r1-p2-ff.sh that differs from the shipped file ONLY in its CAND, DELTA and DELTA_EXEC literals (and, in the drop-in cases, one blob-pin literal): the diff is asserted every time"
+FX=$W/fx.git; FXC=$W/fxc; FXD=$W/fxsrc
+git clone -q --bare "$W/origin.git" "$FX" && git clone -q -b main "$FX" "$FXC" && mkdir -p "$FXD" || { echo "STOP fixture repositories"; exit 1; }
+fxc_commit() { # BASE-COMMIT MESSAGE [PATH=SOURCE-FILE ...] (SOURCE-FILE '-' deletes PATH): prints a new fixture commit (an object in $FX, a child of BASE; never pushed anywhere)
+  local base=$1 msg=$2 x spec p src b m tr; shift 2; x=$(mktemp -u "$W/fxidx.XXXXXX")
+  GIT_INDEX_FILE=$x git -C "$FX" read-tree "$base" || return 1
+  for spec in "$@"; do p=${spec%%=*}; src=${spec#*=}
+    if [ "$src" = - ]; then GIT_INDEX_FILE=$x git -C "$FX" update-index --force-remove -- "$p" || return 1; continue; fi
+    m=$(git -C "$FX" ls-tree "$base" -- "$p" | cut -d' ' -f1); m=${m:-100644}
+    b=$(git -C "$FX" hash-object -w -- "$src") && GIT_INDEX_FILE=$x git -C "$FX" update-index --add --cacheinfo "$m,$b,$p" || return 1
+  done
+  tr=$(GIT_INDEX_FILE=$x git -C "$FX" write-tree) && rm -f "$x" && git -C "$FX" -c user.name=d4-rehearsal -c user.email=d4@invalid commit-tree "$tr" -p "$base" -m "FIXTURE: $msg (never pushed)"
+}
+fxf() { git -C "$FX" cat-file blob "$1:$2" > "$FXD/$3"; }   # REV:PATH -> file
+P2D=deploy/afldb.service.d/release-route.conf; P2M=src/db/migrations/119_draftguru_gate_app_read.sql
+printf '%s\n' '-- FIXTURE: a sixth class path' > "$FXD/mig120.sql"
+fxf "$CAND" deploy/afldb.service afldb.service; printf '# FIXTURE: an edit to the unit file\n' >> "$FXD/afldb.service"
+fxf "$SERVE" next.config.ts next.config.serve
+fxf "$CAND" package.json package.json; printf '\n' >> "$FXD/package.json"
+fxf "$CAND" "$P2M" mig119; printf '\n' >> "$FXD/mig119"
+fxf "$CAND" "$P2D" dropin; cp "$FXD/dropin" "$FXD/dropin.noncomment"; printf 'Environment=AFLDB_FIXTURE=1\n' >> "$FXD/dropin.noncomment"
+cp "$FXD/dropin" "$FXD/dropin.comment"; printf '# FIXTURE: a comment-only change\n' >> "$FXD/dropin.comment"
+F0=$(fxc_commit "$CAND" "same tree as CAND-M (the control)")
+F1=$(fxc_commit "$CAND" "sixth class path: an added migration 120" "src/db/migrations/120_fixture_sixth.sql=$FXD/mig120.sql")
+F2=$(fxc_commit "$CAND" "sixth class path: deploy/afldb.service edited" "deploy/afldb.service=$FXD/afldb.service")
+F3=$(fxc_commit "$CAND" "a class path missing: next.config.ts back at SERVE's blob" "next.config.ts=$FXD/next.config.serve")
+F4=$(fxc_commit "$CAND" "an altered pinned blob: package.json plus a newline" "package.json=$FXD/package.json")
+F4b=$(fxc_commit "$CAND" "an altered pinned blob: migration 119 plus a newline" "$P2M=$FXD/mig119")
+F5=$(fxc_commit "$CAND" "drop-in with a NON-comment change" "$P2D=$FXD/dropin.noncomment")
+F5b=$(fxc_commit "$CAND" "drop-in with a comment-only change" "$P2D=$FXD/dropin.comment")
+fxok() { [[ $F0 =~ ^[0-9a-f]{40}$ && $F1 =~ ^[0-9a-f]{40}$ && $F2 =~ ^[0-9a-f]{40}$ && $F3 =~ ^[0-9a-f]{40}$ && $F4 =~ ^[0-9a-f]{40}$ && $F4b =~ ^[0-9a-f]{40}$ && $F5 =~ ^[0-9a-f]{40}$ && $F5b =~ ^[0-9a-f]{40}$ ]] \
+  && [ "$(git -C "$FX" rev-parse "$F0^{tree}")" = "$(git -C "$FX" rev-parse "$CAND^{tree}")" ] && [ "$(git -C "$FX" diff --name-only "$CAND" "$F1" | tr '\n' ' ')" = 'src/db/migrations/120_fixture_sixth.sql ' ] \
+  && [ "$(git -C "$FX" diff --name-only "$CAND" "$F3" | tr '\n' ' ')" = 'next.config.ts ' ] && [ "$(git -C "$FX" diff --name-only "$CAND" "$F5" | tr '\n' ' ')" = "$P2D " ]; }
+t "P2 fixture commits (children of CAND-M in a private bare repository): F0 has CAND-M's tree; F1 adds one file, F3 changes next.config.ts only, F5 changes the drop-in only" fxok
+p2f() { # LABEL FIXTURE DROPIN-SHA|- EXPECTED-RC EXPECTED-HEAD PATTERN... ('!' prefix: must NOT appear): the patched copy, as the real caller runs p2_checks, on a clone whose origin/main is FIXTURE
+  local lab=$1 FC=$2 dsha=$3 erc=$4 ehead=$5 cp=$W/p2f-$1.sh D DN DE o rc pat dl nl nr; shift 5
+  local -a sa
+  D=$(git -C "$FX" -c core.quotepath=true diff --raw --no-abbrev --no-renames "$SERVE" "$FC") || return 1
+  DN=$(printf '%s\n' "$D" | sha256sum | cut -c1-64); DE=$(printf '%s\n' "$D" | awk -F'\t' -v r='^(docs/|documentation/|issues/|[^/]+[.]md$)' '$2 !~ r' | sha256sum | cut -c1-64)
+  sa=(-e "s/ CAND=$CAND TESTED=/ CAND=$FC TESTED=/" -e "s/^  local DELTA=[0-9a-f]\{64\}/  local DELTA=$DN/" -e "s/^  local DELTA_EXEC=[0-9a-f]\{64\}/  local DELTA_EXEC=$DE/")
+  [ "$dsha" = - ] || sa+=(-e "s/\"f2e0672f15f9dc7b1ddb4e75352d8ca870763108ba1a2799c95e5b330ab7f361  deploy/\"$dsha  deploy/")
+  sed "${sa[@]}" "$S/r1-p2-ff.sh" > "$cp" || return 1
+  dl=$(diff "$S/r1-p2-ff.sh" "$cp" || true); nl=$(grep -c '^<' <<< "$dl" || true); nr=$(grep -c '^>' <<< "$dl" || true)
+  echo "  [$lab] fixture $FC: the patched copy differs from the shipped r1-p2-ff.sh in $nl line(s) (replaced by $nr), only CAND, DELTA, DELTA_EXEC$([ "$dsha" = - ] || echo ' and the drop-in pin') literals"
+  [ "$nl" = "$nr" ] && [ "$nl" -ge 1 ] && grep -q "^>   local SERVE=.* CAND=$FC TESTED=" <<< "$dl" \
+    && ! grep '^>' <<< "$dl" | grep -vqE "^>   local SERVE=.* CAND=$FC TESTED=|^>   local DELTA=[0-9a-f]{64}|^>   local DELTA_EXEC=[0-9a-f]{64}|^>[[:space:]]+for pin in \"[0-9a-f]{64}  deploy/afldb[.]service[.]d/release-route[.]conf\"" || { echo "  the patch is not confined to the pin literals"; return 1; }
+  git -C "$FX" update-ref refs/heads/main "$FC" && git -C "$FXC" reset -q --hard "$SERVE" && git -C "$FXC" clean -qfd || return 1
+  o=$(bash -c 'set -euo pipefail; export R1_LIB_ONLY=1; . "$1"; p2_checks "$2" "$3" || exit 1' _ "$cp" "$FXC" "$FC" 2>&1); rc=$?
+  printf '%s\n' "$o" | grep -E '^(STOP|PASS|  [AM]	)' | tail -n 4 | cut -c1-230 | sed 's/^/    | /'
+  [ "$rc" = "$erc" ] || { echo "  rc $rc, expected $erc"; return 1; }
+  for pat in "$@"; do
+    case $pat in '!'*) ! grep -qF -- "${pat#!}" <<< "$o" || { echo "  must not appear: ${pat#!}"; return 1; };; *) grep -qF -- "$pat" <<< "$o" || { echo "  missing: $pat"; return 1; };; esac
+  done
+  [ "$(git -C "$FXC" rev-parse HEAD)" = "$ehead" ] && ! grep -q 'STOP unexpected remote drift' <<< "$o"
+}
+CLS='STOP the migration, dependency, Next config, unit and drop-in changes SERVE..CAND are not exactly the five pinned name-status lines'
+t "P2 CONTROL: a fixture commit with CAND-M's own tree through the patched copy (only the CAND literal differs): every check passes, HEAD is fast-forwarded to the fixture (the mechanism is sound)" \
+  p2f control "$F0" - 0 "$F0" 'PASS the migration, dependency, Next config, unit and drop-in changes SERVE..CAND are exactly the five pinned name-status lines' 'PASS application tree of CAND = pinned' '!STOP'
+t "P2 refuses a SIXTH class path (an added src/db/migrations/120_fixture_sixth.sql): the class STOP prints it, it passed the DELTA pins first, HEAD stays SERVE" \
+  p2f sixth-added "$F1" - 1 "$SERVE" "$CLS" $'A\tsrc/db/migrations/120_fixture_sixth.sql' '!STOP 7d92042f..CAND raw delta differs' '!STOP non-records delta differs' '!PASS the migration, dependency'
+t "P2 refuses a SIXTH class path (deploy/afldb.service edited): the class STOP prints M deploy/afldb.service, HEAD stays SERVE" \
+  p2f sixth-unit "$F2" - 1 "$SERVE" "$CLS" $'M\tdeploy/afldb.service' '!STOP 7d92042f..CAND raw delta differs'
+t "P2 refuses a MISSING class path (next.config.ts at SERVE's blob, so only four of the five lines): the class STOP's found list has no next.config.ts line, HEAD stays SERVE" \
+  p2f missing "$F3" - 1 "$SERVE" "$CLS" '!STOP 7d92042f..CAND raw delta differs' $'!  M\tnext.config.ts'
+t "P2 refuses ONE ALTERED pinned blob (package.json plus a newline; the class is still the five lines): STOP 'package.json at CAND differs from the pinned sha256 a80915f4', the earlier pins passed, HEAD stays SERVE" \
+  p2f blob-pkg "$F4" - 1 "$SERVE" 'PASS the migration, dependency, Next config, unit and drop-in changes SERVE..CAND are exactly the five pinned name-status lines' 'PASS next.config.ts at CAND = pinned' 'STOP package.json at CAND differs from the pinned sha256 a80915f43dab33996fc0c9ad56a085265508ca25234a9b800d3fad7179d365d4'
+t "P2 refuses ONE ALTERED pinned blob (migration 119 plus a newline): STOP '$P2M at CAND differs from the pinned sha256 506dc73e', HEAD stays SERVE" \
+  p2f blob-mig "$F4b" - 1 "$SERVE" "STOP $P2M at CAND differs from the pinned sha256 506dc73e61362ec575c3deff3c77d8c23438295a89bdec8d52fa9cb5820c939a"
+t "P2 refuses a drop-in with a NON-comment change when its blob pin is NOT updated: STOP '$P2D at CAND differs from the pinned sha256 f2e0672f'" \
+  p2f dropin-pin "$F5" - 1 "$SERVE" "STOP $P2D at CAND differs from the pinned sha256 f2e0672f15f9dc7b1ddb4e75352d8ca870763108ba1a2799c95e5b330ab7f361"
+DNC=$(sha256sum < "$FXD/dropin.noncomment" | cut -c1-64); DCO=$(sha256sum < "$FXD/dropin.comment" | cut -c1-64)
+t "P2 refuses a drop-in with a NON-comment change EVEN WITH its blob pin updated (the pin literal patched, the diff asserted): the pin passes, then STOP 'the non-comment lines differ between SERVE and CAND (or are empty)'" \
+  p2f dropin-noncomment "$F5" "$DNC" 1 "$SERVE" "PASS $P2D at CAND = pinned sha256 ${DNC:0:16}" "STOP the drop-in's non-comment lines differ between SERVE and CAND (or are empty): the change is not comment-only" '!PASS deploy/afldb.service.d/release-route.conf: the non-comment lines are equal'
+t "P2 POSITIVE for the drop-in rule: a comment-only drop-in change (blob pin patched) passes the non-comment equality ('PASS ... non-comment lines are equal at SERVE and CAND'), HEAD stays SERVE, and the run stops only later, at the NEW_DELTA pin" \
+  p2f dropin-comment "$F5b" "$DCO" 1 "$SERVE" "PASS $P2D at CAND = pinned sha256 ${DCO:0:16}" 'PASS deploy/afldb.service.d/release-route.conf: the non-comment lines are equal at SERVE and CAND' 'STOP a21eeb05..CAND non-records delta differs from the pinned'
+git -C "$FX" update-ref refs/heads/main "$BASE"
+
+echo "-- E3. CAND-M P1 (the .env AFLDB_SITE_DESIGN count and the serving release.json migrationHead) and P3 (the site-design input check): the shipped lines cut out and evaluated against fixtures (the whole scripts refuse off afldb-prod)"
+P1S=$S/r1-p1-precheck.sh; P3F=$S/r1-p3-build.sh
+one() { [ "$(printf '%s\n' "$1" | grep -c .)" = 1 ]; }
+MHA=$(grep -E '^MH=\$\("\$N" -e ' "$P1S"); MHB=$(grep -E '^\[ "\$MH" = 118_fixtures_unconfirmed_participants[.]sql \] \|\|' "$P1S"); MHC=$(grep -E '^echo "PASS release[.]json migrationHead = 118_fixtures' "$P1S")
+ENA=$(grep -E '^\[ "\$\(grep -c .\^AFLDB_SITE_DESIGN. [.]env' "$P1S"); ENB=$(grep -E '^echo "PASS [.]env holds no AFLDB_SITE_DESIGN line' "$P1S")
+P3A=$(grep -E '^SD=\$\(npx --no-install tsx tools/build/resolve-site-design[.]ts --check\)' "$P3F"); P3B=$(grep -E '^\[ "\$SDRC" = 0 \] && \[ "\$SD" = ' "$P3F"); P3C=$(grep -E "^echo \"PASS the build's site design resolves to classic" "$P3F")
+extracted() { one "$MHA" && one "$MHB" && one "$MHC" && one "$ENA" && one "$ENB" && one "$P3A" && one "$P3B" && one "$P3C"; }
+t "P1 and P3: each shipped line under test was found exactly once (MH read, MH compare, MH PASS; .env count and its PASS; the resolver call, its compare and its PASS): an empty extraction can never pass" extracted
+echo "  extracted P1: ${MHB:0:110} | ${ENA:0:90}"; echo "  extracted P3: ${P3A:0:120}"
+P1F=$W/p1fx; mkdir -p "$P1F"
+p1_rel() { mkdir -p "$P1F/$1"; printf '%s\n' "$2" > "$P1F/$1/release.json"; }
+p1_rel mh118 '{"migrationHead":"118_fixtures_unconfirmed_participants.sql"}'; p1_rel mh119 '{"migrationHead":"119_draftguru_gate_app_read.sql"}'; p1_rel mh117 '{"migrationHead":"117_other.sql"}'
+p1_rel mhabsent '{"revision":"x"}'; p1_rel mhnum '{"migrationHead":118}'; p1_rel mhnull '{"migrationHead":null}'
+p1_mh() { ( cd "$P1F" && N=$NODE; REL=$P1F/$1; eval "$MHA"; eval "$MHB"; eval "$MHC" ) 2>&1; }
+p1_mh_ok() { local o rc; o=$(p1_mh "$1"); rc=$?; echo "  [$1] rc=$rc: $(tail -n 1 <<< "$o" | cut -c1-150)"; [ "$rc" = 0 ] && grep -q '^PASS release.json migrationHead = 118_fixtures_unconfirmed_participants.sql' <<< "$o"; }
+p1_mh_no() { local o rc; o=$(p1_mh "$1"); rc=$?; echo "  [$1] rc=$rc: $(tail -n 1 <<< "$o" | cut -c1-200)"; [ "$rc" = 1 ] && grep -qF "STOP the serving release.json migrationHead is '$2', not 118_fixtures_unconfirmed_participants.sql" <<< "$o" && ! grep -q '^PASS' <<< "$o"; }
+t "P1 POSITIVE: a serving release.json with migrationHead 118_fixtures_unconfirmed_participants.sql -> PASS" p1_mh_ok mh118
+t "P1 refuses a serving migrationHead of 119_draftguru_gate_app_read.sql (exit 1, the STOP names it, no PASS)" p1_mh_no mh119 119_draftguru_gate_app_read.sql
+t "P1 refuses another migrationHead (117_other.sql)" p1_mh_no mh117 117_other.sql
+t "P1 refuses a release.json with NO migrationHead (reported as 'absent')" p1_mh_no mhabsent absent
+t "P1 refuses a NON-STRING migrationHead (the number 118) as 'absent'" p1_mh_no mhnum absent
+t "P1 refuses a null migrationHead as 'absent'" p1_mh_no mhnull absent
+mkdir -p "$P1F/envok" "$P1F/envdesign" "$P1F/envprefix" "$P1F/envcomment"
+printf '%s\n' 'PORT=3272' 'AFLDB_OWNER_DATABASE_URL=x' > "$P1F/envok/.env"; printf '%s\n' 'PORT=3272' 'AFLDB_SITE_DESIGN=classic' > "$P1F/envdesign/.env"
+printf '%s\n' 'PORT=3272' 'AFLDB_SITE_DESIGN_FALLBACK=1' > "$P1F/envprefix/.env"; printf '%s\n' 'PORT=3272' '# AFLDB_SITE_DESIGN=footy-record (commented out)' > "$P1F/envcomment/.env"
+p1_env() { ( cd "$P1F/$1" && eval "$ENA"; eval "$ENB" ) 2>&1; }
+p1_env_ok() { local o rc; o=$(p1_env "$1"); rc=$?; echo "  [$1] rc=$rc: $o" | cut -c1-200; [ "$rc" = 0 ] && grep -qx 'PASS .env holds no AFLDB_SITE_DESIGN line (count 0; the build resolves the design from the database)' <<< "$o"; }
+p1_env_no() { local o rc; o=$(p1_env "$1"); rc=$?; echo "  [$1] rc=$rc: $(cut -c1-150 <<< "$o")"; [ "$rc" = 1 ] && grep -qF 'STOP .env holds an ^AFLDB_SITE_DESIGN line (count only; value not printed)' <<< "$o" && ! grep -q '^PASS' <<< "$o" && ! grep -q 'classic\|footy' <<< "$o"; }
+t "P1 POSITIVE: a .env with no AFLDB_SITE_DESIGN line -> PASS (count 0)" p1_env_ok envok
+t "P1 POSITIVE: a commented-out '# AFLDB_SITE_DESIGN=...' line is not an ^AFLDB_SITE_DESIGN line -> PASS" p1_env_ok envcomment
+t "P1 refuses a .env holding AFLDB_SITE_DESIGN=classic (exit 1, no PASS, the value is never printed)" p1_env_no envdesign
+t "P1 refuses a .env holding a line that merely STARTS with AFLDB_SITE_DESIGN (the check is a prefix count)" p1_env_no envprefix
+SDS=$W/sdshim; mkdir -p "$SDS"
+cat > "$SDS/npx" << 'SHIM'
+#!/usr/bin/env bash
+[ "$*" = "--no-install tsx tools/build/resolve-site-design.ts --check" ] || { echo "SHIM-BADARGS: $*" >&2; exit 99; }
+case ${SD_MODE:-} in
+  classic) printf '%s\n' '{"design":"classic","source":"db"}';;
+  footy) printf '%s\n' '{"design":"footy-record","source":"db"}';;
+  envsrc) printf '%s\n' '{"design":"classic","source":"env"}';;
+  spaced) printf '%s\n' '{"design": "classic", "source": "db"}';;
+  refuse) echo "resolve-site-design: the stored site.frontend_design is not a known design (refused)" >&2; exit 1;;
+  empty) :;;
+  *) exit 98;;
+esac
+SHIM
+chmod 755 "$SDS/npx"
+p3_sd() { ( export PATH="$SDS:$PATH" SD_MODE=$1; eval "$P3A"; eval "$P3B"; eval "$P3C" ) 2>&1; }
+p3_ok() { local o rc; o=$(p3_sd "$1"); rc=$?; echo "  [$1] rc=$rc: $o" | cut -c1-200; [ "$rc" = 0 ] && grep -qx 'PASS the build.s site design resolves to classic (source db): the Classic bundle will be baked' <<< "$o"; }
+p3_no() { local o rc; o=$(p3_sd "$1"); rc=$?; echo "  [$1] rc=$rc: $(cut -c1-260 <<< "$o")"; [ "$rc" = 1 ] && grep -qF "STOP the build's site design does not resolve to classic from the database (exit $2, stdout '$3')" <<< "$o" && ! grep -q '^PASS' <<< "$o"; }
+t "P3 POSITIVE: the resolver (a PATH stub that also asserts its argv is exactly '--no-install tsx tools/build/resolve-site-design.ts --check') prints {\"design\":\"classic\",\"source\":\"db\"} -> PASS" p3_ok classic
+t "P3 refuses a resolver printing footy-record (design not classic): exit 1, the STOP quotes the stdout, no PASS" p3_no footy 0 '{"design":"footy-record","source":"db"}'
+t "P3 refuses classic with source env (the build would bake an env-chosen design)" p3_no envsrc 0 '{"design":"classic","source":"env"}'
+t "P3 refuses a resolver that REFUSES (stderr text, exit 1, stdout empty): the check fails closed" p3_no refuse 1 ''
+t "P3 refuses a resolver exiting 0 with NO output" p3_no empty 0 ''
+t "P3 refuses the right design with different JSON spacing (the comparison is exact)" p3_no spaced 0 '{"design": "classic", "source": "db"}'
+t "P3: r1_at_cand precedes the site-design input check"     before "$P3F" 'r1_at_cand "$CHK" "$CAND" || exit 1' 'resolve-site-design.ts --check'
+t "P3: the site-design input check precedes the build session" before "$P3F" 'resolve-site-design.ts --check' 'tmux new-session'
+p1_once() { [ "$(mainof "$P1S" | grep -c '^MH=\$(')" = 1 ] && [ "$(mainof "$P1S" | grep -c 'AFLDB_SITE_DESIGN. .env')" = 1 ]; }
+t "P1: the .env site-design count and the migrationHead read each occur exactly once in main" p1_once
+
+echo "-- E4. CAND-M P3b release_contract (the shipped function) on hand-made release.json files: siteDesign classic/db, migrationHead 119, migrationLedger ok (field names as in the lifecycle's release-a073cdd9612b.json; make-release.mjs writes none of these, so no sandbox release carries them)"
+RCD=$W/rcfx; mkdir -p "$RCD"
+rc_make() { # NAME JS-STATEMENT(S) applied to the object j after it is built from the CAND-M contract
+  mkdir -p "$RCD/$1" && "$NODE" -e '
+const j={schema:1,id:"3439bb3f3c5e-FIXTURE",revision:"3439bb3f3c5ebb369deb05b47315a0f8be7c8310",afldbEnv:"production",createdBy:"r1-rehearsal",migrationHead:"119_draftguru_gate_app_read.sql",
+ migrationLedger:{status:"ok",rows:119,last:"119_draftguru_gate_app_read.sql",namesDigest:"e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf",baseRows:118,baseLast:"118_fixtures_unconfirmed_participants.sql",baseNamesDigest:"e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b",pending:["119_draftguru_gate_app_read.sql"],problems:[]},
+ siteDesign:{design:"classic",source:"db"}};
+eval(process.argv[2]); require("fs").writeFileSync(process.argv[1],JSON.stringify(j,null,2)+"\n")' "$RCD/$1/release.json" "$2"; }
+rc_make ok ''; rc_make sd-footy 'j.siteDesign={design:"footy-record",source:"db"}'; rc_make sd-env 'j.siteDesign.source="env"'; rc_make sd-absent 'delete j.siteDesign'
+rc_make head118 'j.migrationHead="118_fixtures_unconfirmed_participants.sql"'; rc_make head-absent 'delete j.migrationHead'
+rc_make ml-legacy 'j.migrationLedger.status="legacy"'; rc_make ml-pending-empty 'j.migrationLedger.pending=[]'; rc_make ml-pending-two 'j.migrationLedger.pending.push("120_x.sql")'
+rc_make ml-rows 'j.migrationLedger.rows=118'; rc_make ml-names 'j.migrationLedger.namesDigest="0".repeat(64)'; rc_make ml-base 'j.migrationLedger.baseRows=117'; rc_make ml-problems 'j.migrationLedger.problems=["x"]'; rc_make ml-absent 'delete j.migrationLedger'
+rcc_ok() { local o rc; o=$(release_contract "$RCD/$1" 2>&1); rc=$?; echo "  [$1] rc=$rc: $(tail -n 1 <<< "$o" | cut -c1-200)"; [ "$rc" = 0 ] && grep -q '^PASS release.json: siteDesign classic (source db); migrationHead 119_draftguru_gate_app_read.sql; migrationLedger ok' <<< "$o"; }
+rcc_no() { local o rc; o=$(release_contract "$RCD/$1" 2>&1); rc=$?; echo "  [$1] rc=$rc: $(tail -n 1 <<< "$o" | cut -c1-230)"; [ "$rc" = 1 ] && grep -qF 'STOP release.json does not carry the CAND-M build contract: ' <<< "$o" && grep -qF -- "$2" <<< "$o" && grep -qF 'do NOT promote' <<< "$o" && ! grep -q '^PASS' <<< "$o"; }
+t "P3b release_contract POSITIVE: siteDesign classic/db, migrationHead 119, migrationLedger ok (119 rows, names digests, base 118, pending exactly [119]) -> PASS" rcc_ok ok
+t "P3b refuses siteDesign footy-record" rcc_no sd-footy 'siteDesign {"design":"footy-record","source":"db"} is not classic/db'
+t "P3b refuses siteDesign classic with source env" rcc_no sd-env 'is not classic/db'
+t "P3b refuses a release.json with NO siteDesign (the build contract requires the key; only the rollback reads a missing key as classic)" rcc_no sd-absent 'siteDesign undefined is not classic/db'
+t "P3b refuses migrationHead 118 (the candidate's head must be 119)" rcc_no head118 'migrationHead "118_fixtures_unconfirmed_participants.sql" is not 119_draftguru_gate_app_read.sql'
+t "P3b refuses an ABSENT migrationHead" rcc_no head-absent 'migrationHead undefined is not 119_draftguru_gate_app_read.sql'
+t "P3b refuses migrationLedger status legacy" rcc_no ml-legacy 'migrationLedger'
+t "P3b refuses migrationLedger pending [] (pending must be exactly [119])" rcc_no ml-pending-empty 'pending exactly [119_draftguru_gate_app_read.sql]'
+t "P3b refuses migrationLedger pending [119, 120_x.sql]" rcc_no ml-pending-two 'migrationLedger'
+t "P3b refuses migrationLedger rows 118" rcc_no ml-rows 'migrationLedger'
+t "P3b refuses a wrong migrationLedger namesDigest" rcc_no ml-names 'migrationLedger'
+t "P3b refuses a wrong baseRows (117)" rcc_no ml-base 'migrationLedger'
+t "P3b refuses a migrationLedger with problems" rcc_no ml-problems 'migrationLedger'
+t "P3b refuses an ABSENT migrationLedger" rcc_no ml-absent 'migrationLedger undefined is not status ok'
+t "P3b: release_contract is called after release_pins, both before anything promotes" before "$S/r1-p3b-build-check.sh" 'release_pins "$ROOT/releases/$NEW_ID" "$CAND" "$SUP_NEW"' 'release_contract "$ROOT/releases/$NEW_ID" || exit 1'
 
 echo "-- F. promote (real release.mjs): links switch, the running service does NOT change"
 RELM=$CHK/deploy/release.mjs
@@ -735,6 +930,70 @@ t "raw-head check after rollback (no ISSUE-367 controls)" rawhead_run "$CHK/.env
 tn "raw-head check after rollback WITH the 1897 control (the old build serves it: the control has teeth)" rawhead_run "$CHK/.env" "$PORT" check "$W/bl.json" 1897 ""
 t "S9 after rollback into a NEW evidence dir sit/s9-rollback: serving $SERVE_B, $NEWB 404" s9_run s9-rollback "$SERVE_B" "$NEWB"
 t "the promote-time S9 transcript is still there, unchanged by the rollback run" bash -c "grep -q '^S9 RESULT PASS' '$W/sit/s9-promote/s9.txt' && [ \"\$(ls -A '$W/sit/s9-promote')\" = s9.txt ]"
+
+echo "-- H2. CAND-M rollback links (review F-004, D-R5): the SHIPPED links block cut out of r1-rollback.sh and run on sandbox roots through CAND's own release.mjs (bound by r1_bind_tools); the restart instruction is printed BEFORE the ledger verdict"
+RBS=$S/r1-rollback.sh
+RBLK=$(sed -n '/^    FROM=\$(readlink "\$ROOT\/current"); echo "current before: \$FROM"$/,/^    exit \$LRC;;$/p' "$RBS" | sed '$ s/;;$//')
+rbblk_ok() { [ "$(printf '%s\n' "$RBLK" | wc -l)" -gt 20 ] && grep -qF 'ROLLBACK RESULT LINKS SWITCHED' <<< "$RBLK" && grep -qF 'ROLLBACK LEDGER CHECK FAIL' <<< "$RBLK" && grep -qF 'D-R5: no GAP-029 production stage may run' <<< "$RBLK" && [ "$(tail -n 1 <<< "$RBLK")" = '    exit $LRC' ] && ! grep -q '^  verify)' <<< "$RBLK"; }
+t "rollback links: the block was cut out of the shipped script (from the FROM= line to 'exit \$LRC'; more than 20 lines; it holds the LINKS SWITCHED, LEDGER CHECK FAIL and D-R5 lines and stops before the verify mode)" rbblk_ok
+RBN=$W/rbnode.sh
+cat > "$RBN" << 'SHIM'
+#!/usr/bin/env bash
+# d4 rehearsal node shim for H2 (a sandbox helper, not a shipped file): runs the REAL node on CAND's bound release.mjs with the sandbox root added
+# (and --skip-host-gate for the rollback); RB_MODE=nohead removes --ledger-head and --accept-schema-ahead; RB_MODE=dropline removes the ledger line from the output
+set -u
+sub=${2:-}
+if [ "$sub" = verify ]; then exec "$RB_NODE" "$@" --root "$RB_ROOT"; fi
+if [ "$sub" = rollback ]; then
+  new=(); skip=0
+  for a in "$@"; do
+    if [ "$skip" = 1 ]; then skip=0; continue; fi
+    if [ "${RB_MODE:-}" = nohead ] && { [ "$a" = --ledger-head ] || [ "$a" = --accept-schema-ahead ]; }; then skip=1; continue; fi
+    new+=("$a")
+  done
+  out=$("$RB_NODE" "${new[@]}" --root "$RB_ROOT" --skip-host-gate "d4 rehearsal sandbox" 2>&1); rc=$?
+  if [ "${RB_MODE:-}" = dropline ]; then out=$(grep -v '^release: ledger: ' <<< "$out" || true); fi
+  printf '%s\n' "$out"; exit $rc
+fi
+exec "$RB_NODE" "$@"
+SHIM
+chmod 755 "$RBN"
+rb_root() { # NAME TARGET-HEAD|none: a sandbox root, current -> the CAND release, previous -> a copy of the 7d92042f release whose release.json carries migrationHead TARGET-HEAD (or none)
+  local r=$W/rb-$1; rm -rf "$r"; mkdir -p "$r/releases" && cp -a "$ROOT/releases/$NEW" "$ROOT/releases/$SERVE_ID" "$r/releases/" && ln -s "releases/$NEW" "$r/current" && ln -s "releases/$SERVE_ID" "$r/previous" || return 1
+  "$NODE" -e 'const fs=require("fs");const f=process.argv[1]+"/release.json",j=JSON.parse(fs.readFileSync(f,"utf8"));if(process.argv[2]==="none")delete j.migrationHead;else j.migrationHead=process.argv[2];fs.writeFileSync(f,JSON.stringify(j,null,2)+"\n")' "$r/releases/$SERVE_ID" "$2"; }
+rb_links() { # NAME MODE: the extracted block, with the script's own variables set to the sandbox
+  local r=$W/rb-$1
+  ( set -euo pipefail; export LC_ALL=C RB_NODE=$NODE RB_ROOT=$r RB_MODE=${2:-none} TMPDIR=$W/tt
+    N=$RBN; CHK=$CHK; ROOT=$r; OLD=$SERVE_ID; LEDGER=119_draftguru_gate_app_read.sql
+    cd "$CHK"; eval "$RBLK" ) 2>&1; }
+rbcase() { # NAME TARGET-HEAD MODE EXPECTED-RC PASS|FAIL [WHY-TEXT]
+  rb_root "$1" "$2" || return 1
+  local o rc a b d; o=$(rb_links "$1" "$3"); rc=$?; printf '%s\n' "$o" | tail -n 6 | cut -c1-240 | sed 's/^/    | /'
+  [ "$rc" = "$4" ] || { echo "  rc $rc, expected $4"; return 1; }
+  a=$(grep -n '^ROLLBACK RESULT LINKS SWITCHED ' <<< "$o" | head -n 1 | cut -d: -f1); d=$(grep -n '^D-R5: no GAP-029 production stage may run while the serving release' <<< "$o" | head -n 1 | cut -d: -f1)
+  if [ "$5" = PASS ]; then b=$(grep -n '^ROLLBACK LEDGER PASS: ' <<< "$o" | head -n 1 | cut -d: -f1); ! grep -q '^ROLLBACK LEDGER CHECK FAIL' <<< "$o" || return 1
+  else b=$(grep -n '^ROLLBACK LEDGER CHECK FAIL: ' <<< "$o" | head -n 1 | cut -d: -f1); ! grep -q '^ROLLBACK LEDGER PASS' <<< "$o" && grep -qF -- "$6" <<< "$o" || return 1; fi
+  [[ $a =~ ^[0-9]+$ && $b =~ ^[0-9]+$ && $d =~ ^[0-9]+$ ]] && [ "$a" -lt "$b" ] && [ "$b" -lt "$d" ] || { echo "  order: LINKS SWITCHED at $a, ledger verdict at $b, D-R5 at $d"; return 1; }
+  grep -q '^PASS current -> ' <<< "$o" && [ "$(readlink "$W/rb-$1/current") $(readlink "$W/rb-$1/previous")" = "releases/$SERVE_ID releases/$NEW" ]
+}
+H118=118_fixtures_unconfirmed_participants.sql
+t "rollback links POSITIVE: the target built at 118, ledger 119, --accept-schema-ahead 119: exit 0, LINKS SWITCHED then 'ROLLBACK LEDGER PASS' then the D-R5 line; links switched to $SERVE_ID" rbcase pass "$H118" none 0 PASS
+t "rollback links, TARGET-UNKNOWN (the target's release.json has no migrationHead): exit 3, the restart instruction (LINKS SWITCHED) BEFORE 'ROLLBACK LEDGER CHECK FAIL: target-unknown', then the D-R5 line; links switched" \
+  rbcase target-unknown none none 3 FAIL 'ROLLBACK LEDGER CHECK FAIL: target-unknown (the target release records no migration head)'
+t "rollback links, NOT-CHECKED (--ledger-head not seen by release.mjs: the shim removes it): exit 3, LINKS SWITCHED BEFORE 'ROLLBACK LEDGER CHECK FAIL: not-checked', then D-R5" \
+  rbcase not-checked "$H118" nohead 3 FAIL 'ROLLBACK LEDGER CHECK FAIL: not-checked (--ledger-head was not seen by release.mjs)'
+t "rollback links, NO LEDGER LINE (the shim drops the 'release: ledger:' line): exit 3, LINKS SWITCHED BEFORE 'ROLLBACK LEDGER CHECK FAIL: no ledger line printed', then D-R5" \
+  rbcase no-line "$H118" dropline 3 FAIL 'ROLLBACK LEDGER CHECK FAIL: no ledger line printed'
+t "rollback links, an UNEXPECTED ledger line (the target's head equals the ledger head, so release.mjs prints 'equals the ledger head'): exit 3, LINKS SWITCHED BEFORE 'ROLLBACK LEDGER CHECK FAIL: an unexpected ledger line', then D-R5" \
+  rbcase unexpected 119_draftguru_gate_app_read.sql none 3 FAIL 'ROLLBACK LEDGER CHECK FAIL: an unexpected ledger line'
+rb_refused() { # release.mjs itself refuses (the target expects a migration the ledger lacks): no link moves, exit 1, no LINKS SWITCHED, no ledger verdict
+  rb_root refused 120_fixture_ahead.sql || return 1
+  local o rc; o=$(rb_links refused none); rc=$?; printf '%s\n' "$o" | tail -n 4 | cut -c1-240 | sed 's/^/    | /'
+  [ "$rc" = 1 ] && grep -qF 'STOP release.mjs rollback exited 1' <<< "$o" && ! grep -q '^ROLLBACK RESULT LINKS SWITCHED' <<< "$o" && ! grep -q '^ROLLBACK LEDGER' <<< "$o" \
+    && [ "$(readlink "$W/rb-refused/current") $(readlink "$W/rb-refused/previous")" = "releases/$NEW releases/$SERVE_ID" ]; }
+t "rollback links, release.mjs REFUSES (the target expects 120_fixture_ahead.sql, the ledger is at 119): exit 1, 'STOP release.mjs rollback exited 1', no LINKS SWITCHED line, no ledger verdict, links unchanged" rb_refused
+t "rollback links: every run removed its bound-tools directory (nothing left in \$TMPDIR)" bash -c "[ -z \"\$(ls -A '$W/tt')\" ]"
+rm -rf "$W"/rb-pass "$W"/rb-target-unknown "$W"/rb-not-checked "$W"/rb-no-line "$W"/rb-unexpected "$W"/rb-refused
 
 echo "-- I. without the drop-in the checkout's supervisor would serve: P1 refuses that state"
 rm "$UD/$UNIT.service.d/release-route.conf"; systemctl --user daemon-reload
@@ -1168,7 +1427,8 @@ A_CU="$SDX 11:45" apprv;   t "approval whose cutoff (11:45) is not CUTOFF_LOCAL:
 A_RB="$SDX 11:36" apprv;   t "approval whose restart deadline (11:36) is not RESTART_BY_LOCAL: PENDING approval restart-deadline(...), STOP" rd_ap "restart-deadline($SDX 11:36, not RESTART_BY_LOCAL $SDX 11:35)"
 A_CAND=$SUPC apprv;        t "approval naming the superseded CAND 18a018d6: PENDING approval CAND(...), STOP" rd_ap "CAND(${SUPC:0:12})"
 A_CAND=$PCAND apprv;       t "approval naming the superseded CAND a21eeb05 (CAND5 re-pin): PENDING approval CAND(...), STOP" rd_ap "CAND(${PCAND:0:12})"
-A_SREV=$BASE apprv;        t "approval naming another SREV4 (PREP 9b4931dd): PENDING approval SREV4(...), STOP" rd_ap "SREV4(${BASE:0:12}, not ${SREVX:0:12})"
+A_CAND=$CAND5 apprv;       t "approval naming the superseded CAND5 24a21815 (CAND-M re-pin): PENDING approval CAND(...), STOP" rd_ap "CAND(${CAND5:0:12})"
+A_SREV=$BASE apprv;        t "approval naming another SREV4 (PREP = <T>): PENDING approval SREV4(...), STOP" rd_ap "SREV4(${BASE:0:12}, not ${SREVX:0:12})"
 A_MAN=$OLDMAN apprv;       t "approval naming an older re-pin's manifest digest (the old 'does not name the manifest digest' case): PENDING approval manifest(...), STOP" rd_ap "manifest(${OLDMAN:0:12}, not ${MANX:0:12})"
 A_PV=$MANX apprv;          t "approval naming another sha256 as the verify packet: PENDING approval verify-packet(...), STOP" rd_ap "verify-packet(${MANX:0:12}, not ${PVX:0:12} = "
 # Whole-file form (parser round on 576b0ba2): the entire normalised file must BE the statement. The surrounding-prose word list is gone,

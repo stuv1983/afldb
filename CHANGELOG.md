@@ -35,6 +35,7 @@ commit.
 - **New command:** read-only `prod-stage.sh ledger <R> base|candidate`.
 - **Rollback:** `release.mjs rollback` with `--ledger-head` refuses a ledger head whose name differs at the same number, or one behind the target, whatever the acknowledgement.
 - **Candidate:** CAND5 `24a21815` is no longer a valid release candidate; the successor is the merge revision.
+- **Release preparation (records only; run 2):** the attended successor packet is re-pinned to CAND-M `3439bb3f` (owner D-R1b) with new wrapper-ledger rows after P2 and after migration 119, a `release.json` site-design and ledger check, and rollback ledger verdicts; CAND-M qualified on Node 22 and rehearsed on a restored production dump. Not dated, approved or released ([record](docs/v2/evidence/issue351-candm-repin-20261222/README.md)).
 
 ### Release gates restored; unsupported Node refused (ISSUE-416, ISSUE-108, ISSUE-414) (22 December 2026)
 

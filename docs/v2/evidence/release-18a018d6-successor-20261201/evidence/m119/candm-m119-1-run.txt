@@ -1,0 +1,11 @@
+== m119-run candm-m119-1 2026-12-22T07:01:20Z workstation Office; T 5ed511ae9fb84b9f69ad0091240b4a537e8a726e; CAND-M 3439bb3f3c5ebb369deb05b47315a0f8be7c8310
+[SHIP] scripts manifest sha256 f8a32c8b741904637df9d97d6716adeecc571c3ab0ccbc4b6709360f87bd2f36 (15 entries); m119-host.sh sha256 e1a551b02383b9f56f5a3e78a77e963aa650cedd83aeac9e1ff159c2acb3dc96
+[BUNDLE] refs: main=5ed511ae candm=3439bb3f : 304470200 bytes, sha256 d64b8f76c21511454894899f862d7c39e0bb6d7c10bba0a41335b3ee939a04b1 (made from git objects of T; the DEV checkout is not read)
+[WORKSPACE] streamanator:/mnt/ssd/afldb/workspaces/repin-candm-m119-20261222T070120Z (mode 700; left in place; delete it after the run; every other path the run creates is printed below as 'CREATED')
+== m119-host 2026-12-22T07:01:59Z streamanator WS=/mnt/ssd/afldb/workspaces/repin-candm-m119-20261222T070120Z T=5ed511ae9fb84b9f69ad0091240b4a537e8a726e port=55819 node v22.23.2 psql 16.16
+CREATED /mnt/ssd/afldb/workspaces/repin-candm-m119-20261222T070120Z (workspace, mode 700, made by m119-run.sh; everything below is inside it)
+PRE marker /mnt/ssd/afldb-offhost-prod/.verified-afldb_prod-20261222-022645.dump present (0 bytes, mode 664); it names the dump sha: no (informational: its format is the off-host jobs own')
+PRE dump /mnt/ssd/afldb-offhost-prod/afldb_prod-20261222-022645.dump sha256 99270339b21767023a571d6b71e429c2d325cc51236c885351ebe19920a92e11 (30049047 bytes); node_modules /mnt/ssd/afldb/workspaces/cand5-check-20261208/src/node_modules lock 984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86 (hash printed in full); free 449G
+STOP /mnt/ssd/afldb/workspaces/repin-candm-m119-20261222T070120Z/m119.bundle is absent or does not verify
+== ssh exit 2; secret scan of candm-m119-1-run.txt: 0 match(es) for private key blocks, DSNs or password assignments
+== to delete what this run left (the orchestrator, after reading the evidence): ssh arm@10.0.40.100 'rm -rf /mnt/ssd/afldb/workspaces/repin-candm-m119-20261222T070120Z'   (the dump copy and the stopped cluster are inside it)

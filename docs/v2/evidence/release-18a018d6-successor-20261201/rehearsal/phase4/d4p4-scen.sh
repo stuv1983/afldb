@@ -39,7 +39,7 @@
 #      `STOP today is <today> (Australia/Melbourne), not the approved sitting date <SL>` before any lease, node call or git call, and writes nothing
 #      under /home/arm. op-pending is renamed op-date-gate (both branches). Every fixture-dated copy (op-p1-gate, op-p2-fetch, p4-sitting-date) is now
 #      made by a sed that re-dates ANY literal (='[^']*'), so the copies work whatever the shipped literal is.
-#   8. CAND5 RE-PIN (8 Dec 2026; owner decision D-R1; items above are history): OPCAND = 24a21815706dbff29991bb2bdd32cab253f498db, NEW_ID 24a21815706d-d4P4Fixture,
+#   8. CAND5 RE-PIN (8 Dec 2026; owner decision D-R1; items above are history): OPCAND = 24a21815706dbff29991bb2bdd32cab253f498db, NEW_ID 3439bb3f3c5e-d4P4Fixture,
 #      NEWR 24a21815706d-d4RbFixture; OPPREP = the bundle main 9b4931dd; the stale PREP is the previous main d28d7160 (was 1175f212).
 #      lease-preamble adds r1-m119-migrate.sh (five leased scripts). P4 now reads the migration 119 state after its lease and before its
 #      cutoff check, so the DATED branch of op-p4-clock (a permitted instant reaching '== R1 P4 host-gate') needs a 119-state fixture
@@ -54,6 +54,12 @@
 #      CU + 60 s (STOP past the promotion cutoff, links unchanged). In the PENDING branch the two scenarios only prove the shim and that a fake clock
 #      cannot open the PENDING gate. Rawhead CHECK mode has no real-date gate (it reads the literal only for the baseline file name): the dated branch
 #      records that instead of expecting a date STOP (finding W1-001).
+#   9. CAND-M RE-PIN (22 Dec 2026; owner decision D-R1b; items above are history): OPCAND = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310, OPBLOB = f5518391 (its
+#      deploy/release.mjs; CAND5's was 7b192a9a), NEW_ID 3439bb3f3c5e-d4P4Fixture, NEWR 3439bb3f3c5e-d4RbFixture. OPPREP is no longer a literal: it is READ from
+#      the header of the shipped bundle (refs/heads/main), which d4p4-run.sh builds with main = <REV> itself (the tested commit: it contains the packet scripts, so
+#      SHA256SUMS at that ref IS the staged manifest, and it descends from CAND-M; review F-006). The stale PREP is still the previous main d28d7160 (an ancestor of
+#      <REV>). New rollback behaviour (links prints the restart instruction, then ROLLBACK LEDGER PASS or CHECK FAIL exit 3 and the D-R5 line): rb_check below
+#      records them; in this container the host gate normally refuses the rollback first (links unchanged), so the ledger-line negatives are rehearse-d4.sh section H2.
 # Usage: bash d4p4-scen.sh <scenario>; prints `SCENARIO <name> PASS|FAIL expect=... got=...`.
 set -uo pipefail; export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
 N=${1:?scenario}; IN=/root/p4; OC=$IN/afldb-owner-checks.sh; SD=/root/afldb-r10-phase4; P4=$SD/afldb-phase4.sh
@@ -285,9 +291,10 @@ cnt_in() { if [ -e "$1" ]; then grep -c -- "$2" "$1"; else echo 0; fi; }   # FIL
 # the shim logs, then truncates the log). The release fixtures below are built with /usr/local/bin/node directly, never through the shim.
 OPLOG=/srv/op-node.log; OPNODE=/home/arm/.nvm/versions/node/v22.23.2/bin/node; OPCHK=/home/arm/projects/afldb; OPROOT=/home/arm/afldb-releases
 OPBUN=/srv/rehearse.bundle; OPFIX=/srv/op-p1-fixture.sh; OPRB=/srv/op-rollback.sh
-OPPREP=9b4931ddf6b6972f1c24450eeda14db9684b51f6; OPCAND=24a21815706dbff29991bb2bdd32cab253f498db; OPSUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65
-OPOLD=17822b29e6de2b6248cd7ada4221800fd81e0003; OPSERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; OPBLOB=7b192a9a362ffe0be467567d7e0b86bffc88f891
-OLDR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; NEWR=24a21815706d-d4RbFixture; PREVR=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
+OPPREP=$(sed -n -e '/^$/q' -e 's/^\([0-9a-f]\{40\}\) refs\/heads\/main$/\1/p' $IN/rehearse.bundle 2> /dev/null | head -n 1)   # CAND-M re-pin: main of the shipped bundle (= <REV>, d4p4-run.sh); empty for the scenarios that are not shipped the bundle (they never use it)
+OPCAND=3439bb3f3c5ebb369deb05b47315a0f8be7c8310; OPSUPC=18a018d6c0862f4bf4c24e3f352ece3607bfff65
+OPOLD=17822b29e6de2b6248cd7ada4221800fd81e0003; OPSERVE=7d92042fd11010eaa20966e2f49ae7a93e286568; OPBLOB=f5518391a825a7a882cdece3e772c9aa634e8cd0
+OLDR=7d92042fd110-XWruOm_9nLCSMY8nGPqYU; NEWR=3439bb3f3c5e-d4RbFixture; PREVR=c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC
 gc() { asarm git -C $OPCHK "$@"; }   # git in the operator's checkout, as arm
 op_fixture() { # /home/arm/projects/afldb (empty, arm's) and the node logging shim at arm's real node path; the log is empty afterwards
   asarm /usr/bin/bash -c "mkdir -p $(dirname $OPNODE) $OPCHK" || { echo "STOP op fixture dirs"; exit 1; }
@@ -337,7 +344,13 @@ rb_check() { # LABEL: the bound-tools assertions after a `links` run on a drifte
   ! grep -qF "$OPCHK/deploy/release.mjs" $OPLOG; need "$1: no node call names the checkout's own deploy/release.mjs" $?
   [ -z "$(ls -d /tmp/r1-tools.* 2> /dev/null)" ]; need "$1: no /tmp/r1-tools.* directory remains after exit (the EXIT trap removed it)" $?
   if [ "$(readlink $OPROOT/current)" = "releases/$NEWR" ]; then [ "$L1" = "$L0" ]; need "$1: the links did not switch and are unchanged ($L1)" $?
-  else L REAL "RECORD $1: the links SWITCHED ($L0 -> $L1): the host gate admitted the rollback in this container"; fi
+    ! has "$OUT" "ROLLBACK RESULT LINKS SWITCHED" && ! has "$OUT" "ROLLBACK LEDGER" && has "$OUT" "STOP release.mjs rollback exited"; need "$1: CAND-M: no LINKS SWITCHED line and no ROLLBACK LEDGER line when release.mjs refused (links unchanged), and the STOP line names its exit" $?
+  else L REAL "RECORD $1: the links SWITCHED ($L0 -> $L1): the host gate admitted the rollback in this container"
+    # CAND-M: the restart instruction comes first, then the ledger verdict (the fixture OLDR release records head 118, the script passes --ledger-head 119 --accept-schema-ahead 119), then D-R5
+    [ $RC = 0 ] && has "$OUT" "ROLLBACK LEDGER PASS: release.mjs printed the database-1-ahead-accepted line for 119_draftguru_gate_app_read.sql" && has "$OUT" "D-R5: no GAP-029 production stage may run" \
+      && [ "$(grep -n 'ROLLBACK RESULT LINKS SWITCHED' <<< "$OUT" | head -n 1 | cut -d: -f1)" -lt "$(grep -n 'ROLLBACK LEDGER' <<< "$OUT" | head -n 1 | cut -d: -f1)" ]
+    need "$1: CAND-M: switched links: exit 0, LINKS SWITCHED (restart instruction) BEFORE ROLLBACK LEDGER PASS, then the D-R5 line" $?
+  fi
   L REAL "RECORD $1: exit $RC; node calls $NC; last 15 lines: $(tail -n 15 <<< "$OUT" | tr '\n' '|')"
 }
 p1case() { # LABEL: the fixture-dated P1 in operator form with PREP; sets OUT RC NC H0 H1 S0 S1 (node calls, HEAD and a hash of git status before and after)
@@ -767,7 +780,7 @@ p4-script-negatives)   # d4 (c): the NEW r1-p4-gate-promote.sh. Sourced with R1_
   AR=/home/arm/afldb-releases
   asarm /usr/bin/bash -c "mkdir -p /home/arm/projects/afldb $AR/releases && ln -s releases/d4-cur $AR/current && ln -s releases/d4-prev $AR/previous" || { echo "STOP fixture links"; exit 1; }
   LK0="$(readlink $AR/current) $(readlink $AR/previous)"; [ ! -e /run/afldb-access ]; need "before: no /run/afldb-access (no hold, no use lease) on this boot" $?
-  run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- 24a21815706d-d4P4Fixture 0123456789abcdef < $P4S"
+  run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- 3439bb3f3c5e-d4P4Fixture 0123456789abcdef < $P4S"
   [ $RC = 1 ]; need "the NEW P4 script, literal unchanged, exits 1" $?
   if [ $DATED = 0 ]; then
     has "$OUT" STOP && has "$OUT" PENDING; need "it STOPs on the PENDING cutoff" $?
@@ -816,7 +829,7 @@ op-date-gate)          # D4 amended (a), literal-agnostic (was op-pending): the 
   done
   # P4 on the real clock (operator form, both branches): PENDING STOPs on the PENDING cutoff, dated STOPs on the sitting date (R2-008); no lease, no link read
   install -m 0644 $IN/r1-p4-gate-promote.sh /srv/op-p4.sh || { echo "STOP staging P4"; exit 1; }
-  : > $OPLOG; run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- 24a21815706d-d4P4Fixture 0123456789abcdef < /srv/op-p4.sh"
+  : > $OPLOG; run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- 3439bb3f3c5e-d4P4Fixture 0123456789abcdef < /srv/op-p4.sh"
   [ $RC = 1 ]; need "p4: exit 1" $?
   if [ $DATED = 0 ]; then has "$OUT" "STOP promotion cutoff PENDING"; need "p4: the output has 'STOP promotion cutoff PENDING'" $?
   else hasre "$OUT" "STOP today is [0-9]{4}-[0-9]{2}-[0-9]{2} \(Australia/Melbourne\), not the approved sitting date $SLV; nothing was read or changed" && has "$OUT" "STOP P4 runs only on the approved sitting date"
@@ -1021,7 +1034,7 @@ p4-sitting-date)       # ASTRA R1 (2 Dec 2026), R2-008: the NEW r1-p4-gate-promo
       $IN/r1-p4-gate-promote.sh > $P4F-$1.sh && chmod 0644 $P4F-$1.sh || { echo "STOP fixture P4 $1"; exit 1; }
     fx_check "P4 fixture $1 (cutoff '$2', restart '$3')" $IN/r1-p4-gate-promote.sh $P4F-$1.sh 2
   }
-  p4run() { : > $OPLOG; run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- 24a21815706d-d4P4Fixture 0123456789abcdef < $P4F-$1.sh"; NC=$(grep -c '' $OPLOG); }   # LABEL; sets OUT RC NC
+  p4run() { : > $OPLOG; run both asarm /usr/bin/bash -c "exec /usr/bin/bash -s -- 3439bb3f3c5e-d4P4Fixture 0123456789abcdef < $P4F-$1.sh"; NC=$(grep -c '' $OPLOG); }   # LABEL; sets OUT RC NC
   p4untouched() { # LABEL: no lease, no host-gate or promote step, links and events.log unchanged, zero node calls
     ! has "$OUT" LEASE && [ ! -e /run/afldb-access ] && [ -z "$(lessees)" ]; need "$1: no use lease was taken: no LEASE line, no /run/afldb-access, no lessee" $?
     ! has "$OUT" "== R1 P4 host-gate" && ! has "$OUT" "== R1 P4 promote"; need "$1: neither the host-gate nor the promote step was reached" $?
@@ -1134,7 +1147,7 @@ op-p4-clock)           # DATED PACKET (2 Dec 2026): the SHIPPED r1-p4-gate-promo
   op_fixture; clk_setup; lit_state; clk_control; clk_stage
   install -m 0644 $IN/r1-p4-gate-promote.sh $P4S || { echo "STOP staging P4"; exit 1; }
   if [ $DATED = 0 ]; then
-    clrun pending-p4 $(fk "2026-12-16 11:30:00" 0) /srv/op-clk-p4.sh 24a21815706d-d4P4Fixture 0123456789abcdef
+    clrun pending-p4 $(fk "2026-12-16 11:30:00" 0) /srv/op-clk-p4.sh 3439bb3f3c5e-d4P4Fixture 0123456789abcdef
     [ $RC = 1 ] && has "$OUT" "STOP promotion cutoff PENDING"; need "pending-p4: under the fake clock the PENDING cutoff still STOPs: exit 1, 'STOP promotion cutoff PENDING'" $?
     ! has "$OUT" LEASE && [ ! -e /run/afldb-access ] && [ "$NC" = 0 ]; need "pending-p4: no lease, no /run/afldb-access, zero node calls" $?
     X="fake-clock shim effective,PENDING branch: P4 STOPs on the PENDING cutoff under a fake clock too (no lease, no node call)"
@@ -1164,12 +1177,12 @@ LIB
     hold_bg --epoch "$E1" --boot "$BOOT"; H=$HID; [ -n "$H" ]; need "hold ACTIVE ($H): the lease P4 takes after the date, checkout and cutoff-shape checks" $?
     G0=$(gstate)
     for s in "11:00|$(fk "$SLm 11:00:00" 0)" "23:59:59.999|$(fk "$SLm 23:59:59" 999)" "00:00:00.000|$(fk "$SLp 00:00:00" 0)" "11:00|$(fk "$SLp 11:00:00" 0)"; do IFS='|' read -r k ms <<< "$s"
-      clrun "p4-date-$(mdate $ms)-$k" $ms /srv/op-clk-p4.sh 24a21815706d-d4P4Fixture $H; g_stop "p4-date-$(mdate $ms)-$k" $ms
+      clrun "p4-date-$(mdate $ms)-$k" $ms /srv/op-clk-p4.sh 3439bb3f3c5e-d4P4Fixture $H; g_stop "p4-date-$(mdate $ms)-$k" $ms
       has "$OUT" "STOP P4 runs only on the approved sitting date"; need "p4-date-$(mdate $ms)-$k: 'STOP P4 runs only on the approved sitting date'" $?
       [ "$(rbl)" = "$LK0" ] && [ "$(gstate)" = "$G0" ]; need "p4-date-$(mdate $ms)-$k: links and checkout unchanged" $?
     done
     for b in "${BD[@]}"; do IFS='|' read -r k ms v <<< "$b"
-      clrun "p4-$k" $ms /srv/op-clk-p4.sh 24a21815706d-d4P4Fixture $H; g_pass "p4-$k" $ms ""
+      clrun "p4-$k" $ms /srv/op-clk-p4.sh 3439bb3f3c5e-d4P4Fixture $H; g_pass "p4-$k" $ms ""
       has "$OUT" "PASS checkout HEAD = CAND $OPCAND" && has "$OUT" "LEASE ACTIVE (start): hold-id=$H"; need "p4-$k: past the date gate: PASS checkout HEAD = CAND, the lease is taken" $?
       if [ $v = PERMITTED ]; then
         has "$OUT" "== R1 P4 host-gate $(ISO $ms)" && ! has "$OUT" "STOP past the promotion cutoff"; need "p4-$k: the cutoff check PERMITS: '== R1 P4 host-gate $(ISO $ms)' is printed (the script's own timestamp reads the fake instant), no 'past the promotion cutoff' STOP" $?

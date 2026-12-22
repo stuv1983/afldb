@@ -4,8 +4,9 @@
 # D4 AMENDED FORM (2 Dec 2026; the owner amended D4: CAND a21eeb05, PR #8 = 18a018d6 plus the test typings fix, replaces 18a018d6; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 f83c19cc. Amended changes: the SITTING_DATE literal (baseline mode STOPs on PENDING before reading or writing anything); the baseline file is /home/arm/r1-rawhead-baseline-a21eeb05-<SITTING_DATE>.json; the shared D4 amended checks block.
 # ASTRA R1 FORM (2 Dec 2026, LOW R2-012b; PREPARED, NOT RUN, NOT APPROVED): baseline mode writes the baseline file only from a PASSING sample (never over an existing file); a FAILED sample goes to <baseline minus .json>.FAILED-<UTC time>.json as diagnostic evidence, leaving any existing baseline unchanged and the baseline path free for a same-day retry; check mode STOPs unless the baseline it reads has pass=true.
 # CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: the dated baseline name r1-rawhead-baseline-24a21815-<SITTING_DATE>.json; SITTING_DATE back to 'PENDING'; the checks-block comment.
-# Release 24a21815 (D4 amended), raw-head checks, READ-ONLY loopback GETs. PRODUCTION, as arm.
-#   baseline  (after P1, before any change; old build 7d92042f): writes /home/arm/r1-rawhead-baseline-24a21815-<SITTING_DATE>.json (refuses to
+# CAND-M RE-PIN FORM (22 Dec 2026; owner decision D-R1b: CAND 3439bb3f replaces 24a21815; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 0da4fe66. Changes: the dated baseline name r1-rawhead-baseline-3439bb3f-<SITTING_DATE>.json.
+# Release 3439bb3f (D4 amended), raw-head checks, READ-ONLY loopback GETs. PRODUCTION, as arm.
+#   baseline  (after P1, before any change; old build 7d92042f): writes /home/arm/r1-rawhead-baseline-3439bb3f-<SITTING_DATE>.json (refuses to
 #             overwrite; D4 amended: named for the sitting date, so a deferred sitting's file never blocks the next one; reviewer F-006).
 #   check     (after the restart and the season refresh; and after a rollback): compares with that baseline.
 # Pages /brownlow/2026 and /seasons/2026, 8 samples each, EVERY request on a NEW connection (agent:false; the cluster primary
@@ -197,7 +198,7 @@ if [ "$MODE" = baseline ]; then r1_sitting_date "$SITTING_DATE" || exit 1
 else [[ $SITTING_DATE =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ ]] || { echo "STOP sitting date $SITTING_DATE: check mode needs the dated baseline file"; exit 1; }; fi
 echo "== R1 rawhead $MODE $(date -u +%FT%TZ) unaccepted=$UNACC"
 P=$(sed -n 's/^PORT=//p' "$C/.env" | tail -1 | tr -d '"'); P=${P:-3100}; [[ $P =~ ^[0-9]+$ ]]
-rawhead_run "$C/.env" "$P" "$MODE" "/home/arm/r1-rawhead-baseline-24a21815-$SITTING_DATE.json" "$UNACC" /home/arm/a1-rawhead-baseline.json
+rawhead_run "$C/.env" "$P" "$MODE" "/home/arm/r1-rawhead-baseline-3439bb3f-$SITTING_DATE.json" "$UNACC" /home/arm/a1-rawhead-baseline.json
 }
 if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
 main "$@" < /dev/null
