@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # r1-ready.sh (D4 amended, 2 Dec 2026, re-pin r2, Astra r1, whole-file approval; NEW member; PREPARED, NOT RUN, NOT APPROVED). RUNBOOK section 4 row 0: the readiness gate.
 # CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 3ba4f3ea. Changes: the CAND literal; the sitting-date input also reads r1-m119-migrate.sh (five scripts; reviewer F-003); the approval sentence now ends 'inside an access hold, including migration 119_draftguru_gate_app_read.sql. Production release only; R6, the reboot and the 383/384 data steps are not approved.'
+# CAND-M RE-PIN FORM (22 Dec 2026; owner decision D-R1b: CAND 3439bb3f replaces 24a21815; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 0da4fe66. Changes: the CAND literal (the approval statement and the TC_EVIDENCE check name CAND-M); comments only otherwise.
 # WORKSTATION (Git Bash), READ-ONLY, NO NETWORK: it reads only the staged scripts beside it (the directory the section 0 block verified
 # against the manifest pin) and Git objects of the owner's clone CK. It contacts no host and writes nothing.
 # It checks every mandatory packet input BEFORE the first row that contacts or changes production (row 1, the owner's G0 path, then
@@ -38,7 +39,7 @@
 #      row N step (6) close was not run; this sitting's row 1 would otherwise write into that morning's directory).
 # Usage: bash "$SUCC4/r1-ready.sh" <CK> <SREV4 40 hex> <manifest digest 64 hex>
 set -uo pipefail; export LC_ALL=C; shopt -u nocasematch   # case-sensitive matching even if BASHOPTS exported nocasematch
-CAND=24a21815706dbff29991bb2bdd32cab253f498db
+CAND=3439bb3f3c5ebb369deb05b47315a0f8be7c8310
 PKT=docs/v2/evidence/release-18a018d6-successor-20261201
 R7=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128
 R9=docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r9-20261128

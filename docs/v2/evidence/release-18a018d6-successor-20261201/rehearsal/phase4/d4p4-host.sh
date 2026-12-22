@@ -17,6 +17,9 @@
 # data (AEDT/AEST) for the shipped scripts' sitting-date check; (2) the file set tarred into each scenario's container excludes
 # ./rehearse.bundle unless the scenario name starts with `op-` (d4p4-run.sh adds the bundle to the sent files; the other scenarios never
 # see it). Header text above is kept as history. Everything else, including --network none and the single added capability, is unchanged.
+# CAND-M RE-PIN (22 Dec 2026; owner decision D-R1b): NO executable change. This file carries no CAND literal (the candidate, its blobs and the bundle's main are in
+# d4p4-run.sh and d4p4-scen.sh; the review F-006 checklist named it only because it ships the bundle to the op-* scenarios, which it still does). The image, the
+# --network none rule and the single added capability are unchanged; the Node 22 binary copied in is the DEV host's v22.23.2, the version CAND-M's tools run on.
 # Usage: bash d4p4-host.sh <WS> <RID> <scenario>...
 # Usage: bash p4-host.sh <WS> <RID> <scenario>...
 set -uo pipefail; export LC_ALL=C

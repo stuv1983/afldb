@@ -32,7 +32,12 @@
 #     dated: approval and endpoint only), and N-ws re-dates whatever literal the staged p2 carries.
 #   * CAND5 re-pin (8 Dec 2026): row 5a (migration 119) prints two arm commands, A1 backup <HOLD_ID> and A2 apply <HOLD_ID> <BACKUP_DIR>;
 #     each as printed must send exactly r1-m119-migrate.sh at SREV4 with those arguments (A2 under MSYS_NO_PATHCONV=1, as row 7), and
-#     each is refused in a shell without SUCC4. Release ids are 24a21815706d-<BUILD_ID>.
+#     each is refused in a shell without SUCC4. Release ids were 24a21815706d-<BUILD_ID> (CAND5; history).
+#   * CAND-M RE-PIN (22 Dec 2026; owner decision D-R1b): release ids are 3439bb3f3c5e-<BUILD_ID> and the build log 3439bb3f; every printed arm command is
+#     checked to carry no CAND5 literal (24a21815); rows 5w and 5b (the GAP-029 wrapper's `prep` and `ledger` commands, RUNBOOK-only: no arm script is sent, so
+#     there are no bytes to compare) are checked to exist and to name CAND-M in full with the right verbs. What each script prints on a refusal (P1/P2/P3/P3b
+#     and rollback links) is NOT printed text: it is rehearse-d4.sh sections A2, E, P3b and H2. PREV_MERGE (9b4931dd, an ancestor of T) stays the fixture's
+#     "previous merge" for the stale-tag cases: it is real history, which CAND-M's T descends from.
 # Output: docs/v2/evidence/release-18a018d6-successor-20261201/evidence/printed/<RID>-run.txt
 set -uo pipefail; export LC_ALL=C
 T=${1:?commit}; RID=${2:?rid}
@@ -62,7 +67,7 @@ unstage() { # OUTPUT: remove the staging directory the section 0 block made in t
   local d; d=$(sed -n 's/^SUCC4 VERIFIED \(\/tmp\/afldb-d4-succ\.[A-Za-z0-9]\{6\}\)\/x\/docs\/.*/\1/p' <<< "$1")
   if [ -n "$d" ] && [ -d "$d" ]; then rm -r -- "$d" && NSTG=$((NSTG+1)); fi; }
 SUBS() { sed -e "s|<PREP>|1175f212491f92d5bf81b080a00a683646839cbd|g" -e "s|<HOLD_ID>|0123456789abcdef0123456789abcdef|g" -e "s|<UNACCEPTED_YEARS>|1897|g" \
-  -e "s|<LOG>|/home/arm/afldb-build-24a21815.log|g" -e "s|<NEW_ID>|24a21815706d-PrintedCheckBuild0000|g" -e "s|<BACKUP_DIR>|/home/arm/backups/afldb-r1-m119-pre-20261208T000000Z|g" -e "s|<INV>|0123456789abcdef0123456789abcdef|g" \
+  -e "s|<LOG>|/home/arm/afldb-build-3439bb3f.log|g" -e "s|<NEW_ID>|3439bb3f3c5e-PrintedCheckBuild0000|g" -e "s|<BACKUP_DIR>|/home/arm/backups/afldb-r1-m119-pre-20261208T000000Z|g" -e "s|<INV>|0123456789abcdef0123456789abcdef|g" \
   -e "s|<NEW_BUILD>|PrintedCheckBuild0000|g" -e "s|<SREV4>|$SREV4|g" -e "s|<manifest digest>|$MAN|g" -e 's|`||g' -e 's|^ *R[12]: ||'; }
 # Dated packet, section P fixture: a bare origin and a no-checkout clone (alternates onto this worktree's object store); main = the peeled
 # annotated tag = T. PB0 is the printed section 0a block; pblock prints it with the clone and the authority URL replaced by the fixture's.
@@ -82,9 +87,9 @@ fxset() { # MAIN TAG(annotated; 'light:<sha>' for a lightweight tag) CLONE-ORIGI
     && git -C "$FXC" update-ref refs/remotes/origin/main "$3" && git -C "$FXC" update-ref refs/heads/main "$4"; }
 # the arm rows: order, script, expected args after `bash -s --` (rows 3 and 5 send the section 0a PREP, here T)
 ARM=("3|r1-p1-precheck.sh|$T" "4|r1-rawhead.sh|baseline 1897" "5|r1-p2-ff.sh|$T 0123456789abcdef0123456789abcdef"
-     "6|r1-p3-build.sh|0123456789abcdef0123456789abcdef" "7|r1-p3b-build-check.sh|/home/arm/afldb-build-24a21815.log" "8|r1-p4-gate-promote.sh|24a21815706d-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef"
-     "10|r1-p5-accept.sh|24a21815706d-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef 0123456789abcdef0123456789abcdef" "11|r1-rawhead.sh|check 1897"
-     "12|r1-p6-observe.sh|24a21815706d-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef")
+     "6|r1-p3-build.sh|0123456789abcdef0123456789abcdef" "7|r1-p3b-build-check.sh|/home/arm/afldb-build-3439bb3f.log" "8|r1-p4-gate-promote.sh|3439bb3f3c5e-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef"
+     "10|r1-p5-accept.sh|3439bb3f3c5e-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef 0123456789abcdef0123456789abcdef" "11|r1-rawhead.sh|check 1897"
+     "12|r1-p6-observe.sh|3439bb3f3c5e-PrintedCheckBuild0000 0123456789abcdef0123456789abcdef")
 for e in "${ARM[@]}"; do
   IFS='|' read -r o scr args <<< "$e"; c=$(row "$o" | SUBS)
   [ -n "$c" ] && grep -qF ': "${SUCC4:?}" && ' <<< "$c" && grep -qF "\"\$SUCC4/$scr\"" <<< "$c" || { no "row $o: the printed command lacks the SUCC4 prefix or does not select \"\$SUCC4/$scr\": [$c]"; continue; }
@@ -104,6 +109,13 @@ for e in "${ARM[@]}"; do
   if grep -q 'SUCC4' <<< "$o2" && ! grep -qx 'ROW-EXIT=0' <<< "$o2" && [ ! -s "$W/ssh.log" ]; then ok "row $o in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called"
   else no "row $o without SUCC4: $(tr '\n' '|' <<< "$o2" | tail -c 200)"; fi
 done
+# CAND-M re-pin: no printed arm command names the superseded CAND5; rows 5w and 5b exist and name CAND-M in full (RUNBOOK-only rows: nothing is sent, so only the printed text is checked)
+CANDM=3439bb3f3c5ebb369deb05b47315a0f8be7c8310; C5=0
+for r in 0 3 4 5 5a 6 7 8 10 11 12 13 14 R N; do row "$r" | grep -q '24a21815' && { C5=$((C5+1)); echo "  row $r prints a CAND5 literal"; }; done
+[ "$C5" = 0 ] && ok "no printed arm or check command (rows 0, 3-8, 5a, 10-14, R, N) carries the superseded CAND5 24a21815" || no "CAND5 literal in $C5 printed command cell(s)"
+W5=$(row 5w); B5=$(row 5b)
+grep -qF "prod-stage.sh prep $CANDM <cand.tar.gz sha256>" <<< "$W5" && grep -qF "prod-stage.sh ledger $CANDM base" <<< "$W5" && grep -qF "prod-stage.sh ledger $CANDM candidate" <<< "$B5" \
+  && ! grep -q '24a21815' <<< "$W5$B5" && ok "rows 5w and 5b exist (RUNBOOK-only): 'prod-stage.sh prep $CANDM <cand.tar.gz sha256>' then 'ledger ... base', and 'ledger ... candidate' (CAND-M named in full, no CAND5)" || no "rows 5w/5b: [$(tr '\n' ' ' <<< "$W5$B5" | cut -c1-300)]"
 # CAND5 re-pin: row 5a, A1 backup and A2 apply (the cell holds both; take the two arm commands)
 AC=$(row 5a); A1=$(sed -n 's/^A1: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS); A2=$(sed -n 's/.* A2: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS)
 ACMD=("$A1" "$A2"); AARG=("backup 0123456789abcdef0123456789abcdef" "apply 0123456789abcdef0123456789abcdef /home/arm/backups/afldb-r1-m119-pre-20261208T000000Z")

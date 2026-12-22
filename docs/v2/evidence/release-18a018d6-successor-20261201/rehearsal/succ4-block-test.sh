@@ -13,6 +13,12 @@
 # reports 'HARNESS-MK <path> <device:inode>' on stderr. It changes no block text and no command's result.
 # The D4 directory holds the manifest plus 14 members (15 entries; CAND5 re-pin 8 Dec 2026 added r1-m119-migrate.sh; D4 amended 2 Dec 2026
 # was 13 and 14, before that 11 and 12): a verified run prints fourteen ': OK' lines.
+# CAND-M RE-PIN (22 Dec 2026; owner decision D-R1b): NO executable change was needed or made. The re-pin changes the bytes and the manifest of the
+# 14 members, not their number (the staged directory is still the manifest plus 14 members, 15 entries; the block still compares SN4 with fifteen x,
+# which this harness asserts below), and the harness holds no CAND literal: SREV4 and the manifest pin are discovered from the RUNBOOK block at <pin-rev>
+# (the RUNBOOK at <pin-rev> must carry the NEW SREV4 and pin: run this harness only after the re-pin's scripts commit exists and the RUNBOOK names it).
+# The three CROSS contrasts (n5a-n5d) use the old r12 successor and the 17822b29 RUNBOOK, which the re-pin does not touch (OLD_SREV b83a7130, 5 entries
+# and 4 members at SREV4 are asserted below). It cannot be run before SREV4 exists, so no run is claimed here.
 #   v1  valid revision, as printed                                    -> fourteen OK, SUCC4 VERIFIED, rc=0, SUCC4 set
 #   v2  SREV4 = 40 zeros (textual)                                    -> SUCC4 STOP, rc=1, SUCC4 unset, no OK line
 #   v3  failed archive (clone path does not exist; textual), after v1 in the SAME shell (an earlier verified extraction present)
