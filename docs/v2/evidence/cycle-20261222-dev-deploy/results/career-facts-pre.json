@@ -1,0 +1,370 @@
+{
+ "at": "2026-12-22T05:31:05.766Z",
+ "base": "http://127.0.0.1:3100",
+ "reference": {
+  "R": 2026,
+  "Rcomplete": true,
+  "seasons": [
+   {
+    "year": 2025,
+    "status": "complete"
+   },
+   {
+    "year": 2026,
+    "status": "complete"
+   }
+  ],
+  "O": 2027
+ },
+ "lists": {
+  "bySeason": [
+   {
+    "season": 2027,
+    "n": 4,
+    "clubs": 1
+   }
+  ],
+  "nextSeasonByClub": [
+   {
+    "name": "Adelaide",
+    "n": 4
+   }
+  ]
+ },
+ "players": [
+  {
+   "slugId": "jordan-dawson-7826",
+   "exists": true,
+   "dbSlug": "jordan-dawson",
+   "name": "Jordan Dawson",
+   "games": 178,
+   "debut": 2017,
+   "final": 2026,
+   "memberships": [
+    {
+     "season": 2027,
+     "club": "Adelaide"
+    }
+   ],
+   "group": "listed-if-2027-lists",
+   "prerendered": false,
+   "expected": {
+    "years": "2017–2026",
+    "status": "Listed with Adelaide for 2027",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "rory-laird-11386",
+   "exists": true,
+   "dbSlug": "rory-laird",
+   "name": "Rory Laird",
+   "games": 289,
+   "debut": 2013,
+   "final": 2026,
+   "memberships": [
+    {
+     "season": 2027,
+     "club": "Adelaide"
+    }
+   ],
+   "group": "listed-if-2027-lists",
+   "prerendered": false,
+   "expected": {
+    "years": "2013–2026",
+    "status": "Listed with Adelaide for 2027",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "izak-rankine-6113",
+   "exists": true,
+   "dbSlug": "izak-rankine",
+   "name": "Izak Rankine",
+   "games": 127,
+   "debut": 2020,
+   "final": 2026,
+   "memberships": [
+    {
+     "season": 2027,
+     "club": "Adelaide"
+    }
+   ],
+   "group": "listed-if-2027-lists",
+   "prerendered": false,
+   "expected": {
+    "years": "2020–2026",
+    "status": "Listed with Adelaide for 2027",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "jake-soligo-6693",
+   "exists": true,
+   "dbSlug": "jake-soligo",
+   "name": "Jake Soligo",
+   "games": 107,
+   "debut": 2022,
+   "final": 2026,
+   "memberships": [
+    {
+     "season": 2027,
+     "club": "Adelaide"
+    }
+   ],
+   "group": "listed-if-2027-lists",
+   "prerendered": false,
+   "expected": {
+    "years": "2022–2026",
+    "status": "Listed with Adelaide for 2027",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "scott-pendlebury-11724",
+   "exists": true,
+   "dbSlug": "scott-pendlebury",
+   "name": "Scott Pendlebury",
+   "games": 442,
+   "debut": 2006,
+   "final": 2026,
+   "memberships": [],
+   "group": "2027-not-recorded-if-unlisted",
+   "prerendered": false,
+   "expected": {
+    "years": "2006–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "steele-sidebottom-11982",
+   "exists": true,
+   "dbSlug": "steele-sidebottom",
+   "name": "Steele Sidebottom",
+   "games": 375,
+   "debut": 2009,
+   "final": 2026,
+   "memberships": [],
+   "group": "2027-not-recorded-if-unlisted",
+   "prerendered": false,
+   "expected": {
+    "years": "2009–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "patrick-dangerfield-10244",
+   "exists": true,
+   "dbSlug": "patrick-dangerfield",
+   "name": "Patrick Dangerfield",
+   "games": 379,
+   "debut": 2008,
+   "final": 2026,
+   "memberships": [],
+   "group": "2027-not-recorded-if-unlisted",
+   "prerendered": false,
+   "expected": {
+    "years": "2008–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "jack-darling-6219",
+   "exists": true,
+   "dbSlug": "jack-darling",
+   "name": "Jack Darling",
+   "games": 342,
+   "debut": 2011,
+   "final": 2026,
+   "memberships": [],
+   "group": "2027-not-recorded-if-unlisted",
+   "prerendered": false,
+   "expected": {
+    "years": "2011–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "corey-wagner-3064",
+   "exists": true,
+   "dbSlug": "corey-wagner",
+   "name": "Corey Wagner",
+   "games": 73,
+   "debut": 2016,
+   "final": 2026,
+   "memberships": [],
+   "group": "gaps",
+   "prerendered": false,
+   "expected": {
+    "years": "2016–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "lincoln-mccarthy-8817",
+   "exists": true,
+   "dbSlug": "lincoln-mccarthy",
+   "name": "Lincoln McCarthy",
+   "games": 159,
+   "debut": 2012,
+   "final": 2026,
+   "memberships": [],
+   "group": "gaps",
+   "prerendered": false,
+   "expected": {
+    "years": "2012–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "flynn-perez-4284",
+   "exists": true,
+   "dbSlug": "flynn-perez",
+   "name": "Flynn Perez",
+   "games": 31,
+   "debut": 2020,
+   "final": 2026,
+   "memberships": [],
+   "group": "gaps",
+   "prerendered": false,
+   "expected": {
+    "years": "2020–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "jagga-smith-13290",
+   "exists": true,
+   "dbSlug": "jagga-smith",
+   "name": "Jagga Smith",
+   "games": 25,
+   "debut": 2026,
+   "final": 2026,
+   "memberships": [],
+   "group": "debut-2026",
+   "prerendered": false,
+   "expected": {
+    "years": "2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "michael-sellwood-13354",
+   "exists": true,
+   "dbSlug": "michael-sellwood",
+   "name": "Michael Sellwood",
+   "games": 24,
+   "debut": 2026,
+   "final": 2026,
+   "memberships": [],
+   "group": "debut-2026",
+   "prerendered": false,
+   "expected": {
+    "years": "2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "travis-boak-12808",
+   "exists": true,
+   "dbSlug": "travis-boak",
+   "name": "Travis Boak",
+   "games": 387,
+   "debut": 2007,
+   "final": 2025,
+   "memberships": [],
+   "group": "last-2025",
+   "prerendered": false,
+   "expected": {
+    "years": "2007–2025",
+    "status": null,
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "todd-goldstein-12457",
+   "exists": true,
+   "dbSlug": "todd-goldstein",
+   "name": "Todd Goldstein",
+   "games": 345,
+   "debut": 2008,
+   "final": 2025,
+   "memberships": [],
+   "group": "last-2025",
+   "prerendered": false,
+   "expected": {
+    "years": "2008–2025",
+    "status": null,
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "kevin-bartlett-8193",
+   "exists": true,
+   "dbSlug": "kevin-bartlett",
+   "name": "Kevin Bartlett",
+   "games": 403,
+   "debut": 1965,
+   "final": 1983,
+   "memberships": [],
+   "group": "historical",
+   "prerendered": false,
+   "expected": {
+    "years": "1965–1983",
+    "status": null,
+    "debutNote": null
+   }
+  },
+  {
+   "slugId": "fred-rodriguez-13364",
+   "exists": true,
+   "dbSlug": "fred-rodriguez",
+   "name": "Fred Rodriguez",
+   "games": 0,
+   "debut": null,
+   "final": null,
+   "memberships": [],
+   "group": "zero-games",
+   "prerendered": false,
+   "expected": {
+    "years": "—",
+    "status": null,
+    "debutNote": "No senior VFL/AFL match is recorded for this player."
+   }
+  },
+  {
+   "slugId": "riley-onley-13365",
+   "exists": true,
+   "dbSlug": "riley-onley",
+   "name": "Riley Onley",
+   "games": 0,
+   "debut": null,
+   "final": null,
+   "memberships": [],
+   "group": "zero-games",
+   "prerendered": false,
+   "expected": {
+    "years": "—",
+    "status": null,
+    "debutNote": "No senior VFL/AFL match is recorded for this player."
+   }
+  }
+ ],
+ "aflw": null,
+ "r005": null,
+ "counts": {
+  "pass": 0,
+  "fail": 0,
+  "na": 0,
+  "aflw": null
+ }
+}

@@ -1,0 +1,4 @@
+BACKUP-VERIFIED BACKUP-VERIFIED
+source /mnt/ssd/afldb-c1222-devdeploy-20261222T0527Z/backup-20261222T052907Z
+copied 2026-12-22T05:29:55Z with SHA-256 equality on every file
+taken before the cycle-20261222 DEV deploy of 3439bb3f; restores the pre-deploy afldb_dev

@@ -1,0 +1,33 @@
+release: site design check: expect classic, workers: 4, 7 paths
+release: PASS / status=200 design=classic cache=STALE workers=1,2,3,4 requests=8
+release: PASS /seasons/1964 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /clubs/fitzroy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /about status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /privacy status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /players/fred-bamford-4519 status=200 design=classic cache=HIT workers=1,2,3,4 requests=8
+release: PASS /afldb-design-check-404 status=404 design=classic cache=HIT workers=1,2,3,4 requests=4
+release: SITE DESIGN CHECK PASS classic
+rc=0
+total 96
+drwx------ 2 arm arm 4096 Dec 22 16:31 .
+drwx------ 7 arm arm 4096 Dec 22 16:29 ..
+-rw------- 1 arm arm  734 Dec 22 16:29 admin21-census-052955.json
+-rw------- 1 arm arm  734 Dec 22 16:31 admin21-census-053115.json
+-rw------- 1 arm arm  107 Dec 22 16:31 admins-post-stop.txt
+-rw------- 1 arm arm  107 Dec 22 16:29 admins-pre.txt
+-rw------- 1 arm arm 1814 Dec 22 16:29 backup-verify.txt
+-rw------- 1 arm arm  924 Dec 22 16:29 bk-dst.sha256
+-rw------- 1 arm arm  924 Dec 22 16:29 bk-src.sha256
+-rw------- 1 arm arm 7385 Dec 22 16:31 career-facts-pre.json
+-rw------- 1 arm arm  260 Dec 22 16:31 career-facts-pre.txt
+-rw------- 1 arm arm 1070 Dec 22 16:31 fp-post-stop.txt
+-rw------- 1 arm arm 1070 Dec 22 16:29 fp-pre.txt
+-rw------- 1 arm arm 3001 Dec 22 16:31 fp.sql
+-rw------- 1 arm arm   78 Dec 22 16:29 pg-roles.txt
+-rw------- 1 arm arm 9293 Dec 22 16:31 prerendered-players.txt
+-rw------- 1 arm arm 1496 Dec 22 16:29 settings-052955.json
+-rw------- 1 arm arm 1496 Dec 22 16:31 settings-053115.json
+-rw------- 1 arm arm  743 Dec 22 16:31 site-design-check-classic-fred-bamford-4519.txt
+-rw------- 1 arm arm  209 Dec 22 16:29 telemetry-052955.json
+-rw------- 1 arm arm  209 Dec 22 16:31 telemetry-053115.json
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present

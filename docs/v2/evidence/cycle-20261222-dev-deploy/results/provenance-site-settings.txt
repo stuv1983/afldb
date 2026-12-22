@@ -1,0 +1,29 @@
+# Read-only provenance of the stored site settings on afldb_dev, 2026-12-22T05:30Z (kit/provenance-query.sh, owner role, default_transaction_read_only).
+# Times are AEDT (+11). Actor ids only; no addresses, no IP values.
+
+site_settings rows updated since 2026-12-20T20:00Z (key | updated_at | updated_by):
+ site.frontend_design         | 2026-12-21 10:48:21.543681+11 | 4
+ early_access.intro           | 2026-12-21 10:48:26.361495+11 | 4
+ early_access.notify          | 2026-12-21 10:48:26.361495+11 | 4
+ early_access.notify_to       | 2026-12-21 10:48:26.361495+11 | 4
+ early_access.open            | 2026-12-21 10:48:26.361495+11 | 4
+ early_access.questions       | 2026-12-21 10:48:26.361495+11 | 4
+ grid_solver.audience         | 2026-12-21 10:48:26.361495+11 | 4
+ home.aflw_leaders            | 2026-12-21 10:48:26.361495+11 | 4
+ home.record_of_the_week      | 2026-12-21 10:48:26.361495+11 | 4
+ home.sections                | 2026-12-21 10:48:26.361495+11 | 4
+ search.placeholder_animation | 2026-12-21 10:48:26.361495+11 | 4
+ search.placeholder_interval  | 2026-12-21 10:48:26.361495+11 | 4
+ search.placeholders_afl      | 2026-12-21 10:48:26.361495+11 | 4
+ search.placeholders_aflw     | 2026-12-21 10:48:26.361495+11 | 4
+ site.frontend_layout         | 2026-12-21 10:48:26.361495+11 | 4
+ site.frontend_theme          | 2026-12-21 10:48:26.361495+11 | 4
+
+auth_audit_log since 2026-12-20T20:00Z (id | at | action | actor_user_id | detail):
+ 1574 | 2026-12-21 10:46:30.931808+11 | admin.login              | 4 |
+ 1575 | 2026-12-21 10:46:55.167924+11 | settings.design_selected | 4 | {"previous": "classic", "selected": "stats-desk", "liveBuilt": "classic"}
+ 1576 | 2026-12-21 10:48:21.550158+11 | settings.design_selected | 4 | {"previous": "stats-desk", "selected": "footy-record", "liveBuilt": "classic"}
+ 1577 | 2026-12-21 10:48:26.38193+11  | settings.saved           | 4 | {"order": ["stats","vault","record","browse"], "hidden": [], "homeRecord": "venue-most-finals", "aflwLeaders": "games", "gridAudience": "public", "frontendTheme": "data-dense", ... (truncated at 200 chars)
+
+auth_sessions created since 2026-12-20T20:00Z: id 157, user 4, created 2026-12-21 10:46:30+11, not revoked, expired 2026-12-21 22:46:30+11.
+Newest app_health_events row: 2026-12-19 09:19:12+11 (73 rows, unchanged since 21 Dec).
