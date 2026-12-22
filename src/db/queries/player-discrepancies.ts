@@ -231,18 +231,17 @@ export async function listBacklogDiscrepancies(
     const countRows = await tx.unsafe<{ status: BacklogStatus; n: number }[]>(
       `${base} SELECT status, count(*)::int AS n FROM classified GROUP BY status`,
     );
-    // Probe draft_persons by its unique (source_id, player_url) key, never by an expression over its rows: right after
-    // a DraftGuru reload the statistics are stale (estimate 1 row), and an expression join was planned as a
-    // nested-loop anti join that compared every open issue with every backlog person (6.2M comparisons, 1.3 s at
-    // 3,516 people; past the app role's 5 s statement timeout in the integration run).
-    const [outside] = await tx.unsafe<{ n: number }[]>(`
+    // Open keyed issues whose person is no longer in the backlog, WITHOUT joining issues to people: right after a
+    // DraftGuru reload the statistics are stale (draft_persons estimated at 1 row) and any issue-to-person join here was
+    // planned as a nested-loop anti join over every open issue x every backlog person (6.2M comparisons; 1.3-4.3 s at
+    // 3,516 people on a private copy, past the app role's 5 s statement timeout in the integration run). There is at
+    // most one open row per key (uq_data_issues_open_by_key) and one person per key (draft_persons_source_uq), and a
+    // backlog person is classified 'open' exactly when its key has an open row, so the outside count is the open keyed
+    // rows minus counts.open, in the same snapshot.
+    const [openKeyed] = await tx.unsafe<{ n: number }[]>(`
       SELECT count(*)::int AS n FROM data_issues d
        WHERE d.issue_type = '${BACKLOG_ISSUE_TYPE}' AND d.resolved_at IS NULL
-         AND starts_with(d.issue_key, '${BACKLOG_ISSUE_KEY_PREFIX}')
-         AND NOT EXISTS (SELECT 1 FROM draft_persons p
-                          WHERE p.source_id = (SELECT id FROM sources WHERE key = 'draftguru')
-                            AND p.player_url = substr(d.issue_key, ${BACKLOG_ISSUE_KEY_PREFIX.length + 1})
-                            AND p.is_matching_backlog)`);
+         AND starts_with(d.issue_key, '${BACKLOG_ISSUE_KEY_PREFIX}')`);
     const [snapshot] = await tx.unsafe<{ notes: string | null; completedAt: string | null }[]>(`
       SELECT b.notes, to_char(b.completed_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "completedAt"
         FROM import_batches b
@@ -291,7 +290,7 @@ export async function listBacklogDiscrepancies(
       rows,
       nextAfter: raw.length > pageSize ? rows[rows.length - 1].draftPersonId : null,
       counts,
-      openOutsideBacklog: Number(outside?.n ?? 0),
+      openOutsideBacklog: Math.max(0, Number(openKeyed?.n ?? 0) - counts.open),
       snapshot: snapshot ?? null,
     };
   });

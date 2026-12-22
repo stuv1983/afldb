@@ -610,13 +610,29 @@ describe.skipIf(!canRun)(
         };
         expect(await pageRow('accepted')).toMatchObject(acceptedView);
         expect(await pageRow('open')).toBeUndefined();
+        // "Open outside the backlog" against an independent set difference (keys of open rows minus backlog keys).
+        const outsideOracle = async () => {
+          const open = await sql<{ key: string }[]>`
+            SELECT issue_key AS key FROM data_issues WHERE issue_type = 'unlinked_player_with_games'
+               AND resolved_at IS NULL AND starts_with(issue_key, 'draftguru-person:')`;
+          const backlog = new Set((await sql<{ url: string }[]>`
+            SELECT player_url AS url FROM draft_persons WHERE source_id = ${draftguruSourceId} AND is_matching_backlog`)
+            .map((r) => `draftguru-person:${r.url}`));
+          return open.filter((r) => !backlog.has(r.key)).length;
+        };
+        expect((await listBacklogDiscrepancies({ filter: 'open', after: null }, sql)).openOutsideBacklog)
+          .toBe(await outsideOracle());
 
         // The real importer, unchanged inputs: the acceptance stands, nothing is refiled, identity is untouched.
         const run = runImporter();
         expect(run.status, run.stdout + run.stderr).toBe(0);
         expect(await issueRows()).toEqual(afterAccept);
         expect((await identity())[0]).toEqual(before);
+        // Straight after a reload (statistics stale), the page's read model still answers inside the app role's
+        // statement timeout, and its outside count still agrees with the oracle.
         expect(await pageRow('accepted')).toMatchObject(acceptedView);
+        expect((await listBacklogDiscrepancies({ filter: 'open', after: null }, sql)).openOutsideBacklog)
+          .toBe(await outsideOracle());
 
         // Material evidence changes (the source reports another figure): the real writer opens a new issue, and the
         // acceptance stays in the history. Rolled back.
