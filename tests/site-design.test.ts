@@ -4325,14 +4325,15 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     };
     const globals = rulesOf(sdRead('src/styles/globals.css'));
     const rail = globals.filter((r) => r.selector === '.admin-nav');
-    // The rail is sticky under the header everywhere but the 640px band, where it is static.
+    // The rail is sticky under the header above 900px; at 900px and narrower it is a static disclosure above the page.
     expect(rail.filter((r) => r.media === null).map((r) => [r.decls.position, r.decls.top])).toEqual([['sticky', 'var(--header-h)']]);
-    expect(rail.filter((r) => r.media === '(max-width: 640px)').map((r) => r.decls.position)).toEqual(['static']);
-    // The bound: one rule, exactly the complementary band, the space under the header, scrolling itself.
+    expect(rail.filter((r) => r.media === '(max-width: 900px)').map((r) => r.decls.position)).toEqual(['static']);
+    // The bound: one rule, exactly the complementary (sticky) band, so the static disclosure is never clipped; the space
+    // under the header; scrolling itself.
     const bounded = globals.filter((r) => 'max-height' in r.decls && /admin/.test(r.selector));
     expect(bounded).toEqual([{
       selector: '.admin-nav',
-      media: '(min-width: 641px)',
+      media: '(min-width: 901px)',
       decls: { 'max-height': 'calc(100vh - var(--header-h))', 'overflow-y': 'auto', 'overscroll-behavior': 'contain' },
     }]);
     // Admin-scoped: every globals selector naming the rail is an `.admin-*` selector, and no design, theme or layout

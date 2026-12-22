@@ -9,7 +9,7 @@ files under `docs/` plus `issues.md`, `IssuesIndex.md` and `CHANGELOG.md`.
 **Change.** One rule in `src/styles/globals.css`, scoped to the admin rail and to the widths where it is sticky:
 
 ```css
-@media (min-width: 641px) {
+@media (min-width: 901px) {
   .admin-nav { max-height: calc(100vh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; }
 }
 ```
@@ -20,8 +20,8 @@ end of a page lands on its upper links under the sticky `.site-header` (6 wholly
 on a loopback build of `4c39faa9`; an injected copy of the rule removed both (evidence in the return directory, carried
 here in section 3).
 
-**Target viewports.** 390x800, 1024x800, 1440x800. At 390 the rail is `position: static` (the 640 px band), so the
-rule must not apply there and 390 is captured to show nothing changed.
+**Target viewports.** 390x800, 768x800 (added, see Correction), 1024x800, 1440x800. At 390 and 768 the rail is `position: static` (900 px and narrower), so the
+rule must not apply there; both are captured to show nothing changed.
 
 **Affected screens.** Every page rendered by `src/app/admin/layout.tsx` for a signed-in staff user (the only place
 `.admin-shell` / `.admin-nav` render). Measured and captured: `/admin`, `/admin/settings`, `/admin/player-links`,
@@ -37,10 +37,17 @@ Sign out), as shipped and with the rule; the collapsed rail (toggle) must keep i
    selector is `.admin-nav` inside `@media (min-width: 641px)`; every `globals.css` selector that mentions `admin-nav`
    is an `.admin-*` selector; no design stylesheet (`frame`, `footy-record`, `stats-desk`, `club-archive`), `themes.css`
    or `layouts.css` mentions it; and the class `admin-nav` is rendered only by `src/app/admin/`.
-2. Capture: one public page (`/players`) at 390, 1024 and 1440 in Chromium and Firefox, before and after, compared
+2. Capture: one public page (`/players`) at 390, 768, 1024 and 1440 in Chromium and Firefox, before and after, compared
    byte for byte.
 
+**Correction (made after the declaration commit `5009694d`, before any capture).** The contract test written with the
+change failed on its first run: the rail is `position: static` at **900 px and narrower** (`@media (max-width: 900px)`
+in `globals.css`), not only in the 640 px band. With `min-width: 641px` the bound would have applied to the static
+disclosure between 641 and 900 px and could clip it. The rule's band is therefore `@media (min-width: 901px)`, exactly the
+widths where the rail is sticky, and **768x800 is added as a target viewport** to show the static band is unchanged.
+The injection experiment that motivated the change used 641 px but measured only 390 and 1440, where both bands agree.
+
 **Pass/fail.** Pass if, after the change: off-screen-focus steps on the rail = 0 and header-covered steps = 0 at 1024
-and 1440 in both engines; 390 results unchanged; the public captures identical; the focused rail link and its full
+and 1440 in both engines; 390 and 768 results unchanged; the public captures identical; the focused rail link and its full
 focus ring visible in the bottom-of-rail captures; the collapsed rail unchanged. Any failure is recorded as such, never
 described as passing.

@@ -1569,8 +1569,9 @@ label {
    so its lower links took keyboard focus wholly below the fold -- a sticky box does not scroll into view -- and near the
    end of a page its upper links rode up under the sticky `.site-header` (Firefox, Shift+Tab). Bounded to the space under
    the header, the rail scrolls itself and focus scrolling reveals each link inside it. Only where the rail is sticky:
-   in the 640px band it is static (see that band below), and nothing outside `src/app/admin/` renders `.admin-nav`. */
-@media (min-width: 641px) {
+   at 900px and narrower it is a static disclosure above the page (see that band below), which this must not clip; and
+   nothing outside `src/app/admin/` renders `.admin-nav`. */
+@media (min-width: 901px) {
   .admin-nav { max-height: calc(100vh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; }
 }
 
