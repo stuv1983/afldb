@@ -50,8 +50,27 @@ loaded an unbound `.node` addon without a JS refusal (fail-open). The rehearsal 
 `tests/db-test-rebuild.test.ts` "real interpreter resolution boundary" that spawn Node through the guard are declared
 skips titled `[requires Node 22: …]` (counted as skipped, never passed), and one inverse test runs only there and proves
 the refusal. On Node 22 nothing changes title; a new test proves an unbound `.node` addon is refused. Moving off Node 22
-needs the guard reworked and requalified first (AFLDB-ISSUE-414 Candidate B: hook the CommonJS translator path or add a
-loader-level resolve check, then add the major to both qualified lists with its own boundary tests).
+needs the guard requalified first (AFLDB-ISSUE-414 Candidate B, then the major added to both qualified lists with its
+own boundary run).
+
+Candidate B (AFLDB-ISSUE-414, 22-23 Dec 2026) hardens the guard on every major, Node 22 included: `Module._resolveFilename`
+(the resolver the translator `require` uses, and on Node 22 the only check on `require.resolve`) applies the same
+bound-root and inventory rule as the resolve hook; `process.dlopen` (locked) and `Module._extensions['.node']` check every
+addon handed to `process.dlopen` and pass dlopen the exact path they checked; `node:ffi` and `node:sqlite` (the builtin
+modules found to load native code without `process.dlopen`) are refused, including through `process.getBuiltinModule`;
+OpenSSL engines (`crypto.setEngine`, TLS `privateKeyEngine` / `clientCertEngine`) are refused; worker threads are refused
+(the guard does not reach a worker's loader), and esbuild's sync API runs without a worker (`ESBUILD_WORKER_THREADS=0`).
+Every refusal carries `code: 'ERR_REHEARSAL_RESOLUTION_REFUSED'`. Native loads the JS layer does not see (`OPENSSL_CONF`,
+glibc NSS and gconv modules) stay with the Linux LD_AUDIT auditor (policy v3). The reproducer
+`docs/v2/evidence/issue414-candidate-b-20261222/guard-vectors.mjs` lists every vector; 39 further guard-spawning boundary
+tests (`AFLDB-ISSUE-414: …`) carry the same `[requires Node 22: …]` declaration off the qualified majors, so off Node 22
+the file declares 55 such skips, not 16.
+
+**Condition on the next real rehearsal (AFLDB-ISSUE-414, review R414 MED-3; not a merge blocker).** The hardening is
+proven at fixture level only. Before the hardened guard is relied on for an ISSUE-316/320 rehearsal, run one end-to-end
+rehearsal on streamanator, Node 22.23.2, with a policy-v3 (LD_AUDIT) package, and record its wall time against the
+previous run: every TypeScript module of a guarded process now costs one `execFileSync` of the esbuild binary instead of
+a call into a long-lived worker, and a worker started by any dependency on that path is now a hard refusal.
 
 ## 2. Python
 
@@ -119,7 +138,7 @@ These are snapshot-contract tests: they pin counts and bytes of the accepted rea
 not test the same thing. Their logic is also covered by synthetic fixtures elsewhere in the same files.
 
 The integration seed (section 4) needs more: fitzRoy `c2-2026-final-core-v1` (132 files) and the ladder witness
-`c2-2026-final-ladder-v1` (130; `release-gates` also reads it, AFLDB-ISSUE-416), AFL API `rosters-20260905` (15), AFL Tables `club-lists-20260905` (42), coaches
+`c2-2026-final-ladder-v1` (130; `release-gates` also reads it, AFLDB-ISSUE-416; when staged, `fitzroy-acquisition` runs the ladder label contract's acquired-witness section on it, AFLDB-ISSUE-418), AFL API `rosters-20260905` (15), AFL Tables `club-lists-20260905` (42), coaches
 `coaches-20260905` `raw/` (387) and `coaches-20260905-raw.tar`, DraftGuru `annual-html-20260826`, and
 `data/records/first-kick-goal.csv`. Pins: `data/reference/fitzroy-accepted-baselines.json`,
 `tools/rebuild/*/*-contract.json`, `data/records/first-kick-goal.source.json`; the rebuild re-verifies every hash.
@@ -403,7 +422,7 @@ Not authoritative. Known differences, all declared in the tests:
   by title.
 - The `b1a-successor-lib` P10 historical-scenarios test gets a 300 s budget on Windows only (Git Bash spawns slowly).
 - Python-backed suites need `AFLDB_PYTHON` pointing at your own interpreter with psycopg (section 2).
-- On Node 26 the 16 guard-spawning `db-test-rebuild` cases are `[requires Node 22: …]` and the inverse refusal test runs
+- On Node 26 the 55 guard-spawning `db-test-rebuild` cases (16 before AFLDB-ISSUE-414 Candidate B) are `[requires Node 22: …]` and the inverse refusal test runs
   (section 1).
 - The test preflight blocks on Node 26; use `npm run test:preflight -- --allow-unsupported-node` for quick feedback.
 - Measured 22 Dec 2026 (Node 26.13.1, an isolated venv with psycopg and tzdata, the snapshots copied by name): 220 files,

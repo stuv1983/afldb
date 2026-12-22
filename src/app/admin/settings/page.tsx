@@ -52,7 +52,11 @@ export default async function SettingsPage() {
         smtpConfigured={smtpConfigured}
       />
 
+      {/* Keyed by the stored selection (AFLDB-ISSUE-417 review A-L2): when a revalidation (the settings save above)
+          brings a different stored design, the section starts again from it, discarding an older answer's
+          `selected` that would otherwise mask it. */}
       <SiteDesignSettings
+        key={settings.frontendDesign}
         liveDesign={builtSiteDesign()}
         buildId={readBuildId() ?? 'unknown'}
         selectedDesign={settings.frontendDesign}

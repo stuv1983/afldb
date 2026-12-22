@@ -1,0 +1,124 @@
+# node v22.23.2 linux-x64 variant=nowrap guard=/mnt/ssd/afldb-overnight-20261222/G/src/tools/v2/rehearsal-resolution-guard.mjs sha256=3cd1d591ddb4774761e3bc34ecd34960bb7edbc11139e04d033f09d0cc7c126c
+A1   allow  PASS               exit=0    ESM .mjs imports bound bare dependency
+       stdout="42" stderr=""
+A2   allow  PASS               exit=0    CJS .cjs requires bound bare dependency
+       stdout="42" stderr=""
+A3   allow  PASS               exit=0    TS (type module) imports bound bare dependency
+       stdout="42" stderr=""
+A4   allow  PASS               exit=0    runner-style CommonJS TS requires bound bare dependency
+       stdout="42" stderr=""
+A5   allow  PASS               exit=0    runner-style CommonJS TS requires a BOUND .node addon (reaches dlopen, not refused)
+       stdout="code=ERR_DLOPEN_FAILED" stderr=""
+A6   allow  PASS               exit=0    CJS .cjs requires a BOUND .node addon (reaches dlopen, not refused)
+       stdout="code=ERR_DLOPEN_FAILED" stderr=""
+A7   allow  PASS               exit=0    runner-style CommonJS TS requires a bound relative .ts module
+       stdout="7" stderr=""
+A8   allow  PASS               exit=0    process.dlopen of a BOUND file (reaches dlopen)
+       stdout="code=ERR_DLOPEN_FAILED" stderr=""
+R1   refuse PASS               exit=1    ESM .mjs imports resolvable ambient (unbound) module
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R2   refuse PASS               exit=1    CJS .cjs requires resolvable ambient module
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R3   refuse PASS               exit=1    TS (type module) imports ambient module
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R4   refuse PASS               exit=1    runner-style CommonJS TS requires ambient module
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R5   refuse PASS               exit=1    runner-style CommonJS TS requires unbound relative .js
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R6   refuse PASS               exit=1    runner-style CommonJS TS requires unbound .json
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R7   refuse PASS               exit=1    CJS .cjs require(esm) of an unbound .mjs
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R8   refuse PASS               exit=1    runner-style CommonJS TS dynamic import() of ambient
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R9   refuse PASS               exit=1    CJS .cjs bound dependency with CHANGED bytes
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R10  refuse PASS               exit=1    runner-style CommonJS TS bound dependency with CHANGED bytes
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R12  refuse PASS               exit=1    runner-style CommonJS TS bound relative .js with CHANGED bytes
+       stdout="" stderr="Error: Rehearsal resolution refused"
+A9   allow  PASS               exit=0    ESM .mjs imports a bound .cjs that requires the bound bare dependency
+       stdout="42" stderr=""
+R13  refuse PASS               exit=1    ESM .mjs imports a bound .cjs that requires the ambient module
+       stdout="" stderr="Error: Rehearsal resolution refused"
+R11  refuse PASS               exit=1    ESM createRequire(import.meta.url)(ambient)
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N1   refuse PASS               exit=1    runner-style CommonJS TS requires unbound .node addon
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N2   refuse PASS               exit=1    CJS .cjs requires unbound .node addon
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N3   refuse PASS               exit=1    ESM .mjs createRequire(import.meta.url) unbound .node addon
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N4   refuse PASS               exit=1    TS (type module) createRequire unbound .node addon
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N5   refuse PASS               exit=1    runner-style CommonJS TS requires unbound addon without extension (resolved .node)
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N6   refuse PASS               exit=1    runner-style CommonJS TS: bound dependency requires an unbound .node beside it
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N10  refuse PASS               exit=1    runner-style CommonJS TS: bound relative .js requires an unbound .node beside it
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N11  refuse PASS               exit=1    ESM .mjs imports a bound .cjs that requires an unbound .node
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N12  refuse PASS               exit=1    TS (type module) imports a bound .cts that requires an unbound .node
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N7   refuse PASS               exit=1    runner-style CommonJS TS requires a BOUND addon whose bytes changed after binding
+       stdout="" stderr="Error: Rehearsal resolution refused"
+W1   refuse PASS               exit=1    ESM entry starts a worker (bound .mjs file) that imports ambient
+       stdout="" stderr="Error: Rehearsal resolution refused"
+W2   refuse PASS               exit=1    CJS entry starts a worker (bound .cjs file) that requires an unbound .node
+       stdout="" stderr="Error: Rehearsal resolution refused"
+W3   refuse PASS               exit=1    process.getBuiltinModule('node:worker_threads').Worker (eval worker requires ambient)
+       stdout="" stderr="Error: Rehearsal resolution refused"
+W4   refuse PASS               exit=1    ESM namespace import of worker_threads, Worker evaluates ambient
+       stdout="" stderr="Error: Rehearsal resolution refused"
+A10  allow  PASS               exit=0    builtins still load: getBuiltinModule(fs), worker_threads.isMainThread, module.isBuiltin
+       stdout="function true true" stderr=""
+S1   refuse PASS               exit=1    require('node:sqlite') DatabaseSync loadExtension of an unbound file
+       stdout="" stderr="Error: Rehearsal resolution refused"
+S2   refuse PASS               exit=1    process.getBuiltinModule('node:sqlite') loadExtension of an unbound file
+       stdout="" stderr="Error: Rehearsal resolution refused"
+F1   refuse PASS(absent)       exit=1    CJS require('node:ffi').dlopen of an unbound file
+       stdout="" stderr="Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:ffi"
+F2   refuse PASS               exit=1    ESM import of node:ffi, dlopen of an unbound file
+       stdout="" stderr="Error: Rehearsal resolution refused"
+F3   refuse PASS               exit=1    process.getBuiltinModule('node:ffi') (no resolve hook runs), dlopen of an unbound file
+       stdout="" stderr="Error: Rehearsal resolution refused"
+F4   refuse PASS               exit=1    process.getBuiltinModule('node:ffi') DynamicLibrary of an unbound file
+       stdout="" stderr="Error: Rehearsal resolution refused"
+M1   refuse GAP(fail-open)     exit=0    CJS require.resolve('ambient') (resolvable, unbound)
+       stdout="reached /mnt/ssd/afldb-overnight-20261222/G/tmp/issue414-vectors-QfEJXe/case-Ub8" stderr=""
+M2   allow  GAP(false-refusal) exit=1    CJS require.resolve('bound') finds the bound search root
+       stdout="" stderr="Error: Cannot find module 'bound'"
+M3   refuse GAP(fail-open)     exit=0    direct Module._resolveFilename of an unbound .node
+       stdout="reached /mnt/ssd/afldb-overnight-20261222/G/tmp/issue414-vectors-QfEJXe/case-JBc" stderr=""
+M4   refuse GAP(fail-open)     exit=1    CJS require.resolve('bound') after the bound bytes changed
+       stdout="" stderr="Error: Cannot find module 'bound'"
+M5   refuse GAP(fail-open)     exit=0    direct Module._resolveFilename('ambient', module)
+       stdout="reached /mnt/ssd/afldb-overnight-20261222/G/tmp/issue414-vectors-QfEJXe/case-Tyo" stderr=""
+S3   refuse PASS               exit=1    runner-style CommonJS TS require('node:sqlite') loadExtension
+       stdout="" stderr="Error: Rehearsal resolution refused"
+S4   refuse PASS               exit=1    ESM .mjs imports a bound .cjs that requires node:sqlite
+       stdout="" stderr="Error: Rehearsal resolution refused"
+F5   refuse PASS(absent)       exit=1    runner-style CommonJS TS require('node:ffi')
+       stdout="" stderr="Error [ERR_UNKNOWN_BUILTIN_MODULE]: No such built-in module: node:ffi"
+E1   refuse PASS               exit=1    require('node:crypto').setEngine(unbound path)
+       stdout="" stderr="Error: Rehearsal resolution refused"
+E2   refuse PASS               exit=1    ESM named import { setEngine } from 'node:crypto'
+       stdout="" stderr="Error: Rehearsal resolution refused"
+E3   refuse PASS               exit=1    process.getBuiltinModule('node:crypto').setEngine
+       stdout="" stderr="Error: Rehearsal resolution refused"
+T1   refuse PASS               exit=1    tls.createSecureContext({ privateKeyEngine })
+       stdout="" stderr="Error: Rehearsal resolution refused"
+T2   refuse PASS               exit=1    tls.connect({ clientCertEngine })
+       stdout="" stderr="Error: Rehearsal resolution refused"
+T3   refuse PASS               exit=1    https.request({ clientCertEngine }) (agent path)
+       stdout="" stderr="Error: Rehearsal resolution refused"
+A11  allow  PASS               exit=0    ordinary tls.createSecureContext() and crypto still work
+       stdout="object 64" stderr=""
+N13  refuse PASS               exit=1    process.dlopen of a non-canonical path (sub/..) to a BOUND addon (review R414 LOW-1)
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N8   refuse PASS               exit=1    direct process.dlopen of an unbound file
+       stdout="" stderr="Error: Rehearsal resolution refused"
+N9   refuse PASS               exit=1    Module._extensions['.node'] called directly on an unbound file
+       stdout="" stderr="Error: Rehearsal resolution refused"
+# summary pass=56/61 runtime-refused=0 gaps=M1,M2,M3,M4,M5
