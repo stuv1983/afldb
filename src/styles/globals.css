@@ -1570,9 +1570,10 @@ label {
    end of a page its upper links rode up under the sticky `.site-header` (Firefox, Shift+Tab). Bounded to the space under
    the header, the rail scrolls itself and focus scrolling reveals each link inside it. Only where the rail is sticky:
    at 900px and narrower it is a static disclosure above the page (see that band below), which this must not clip; and
-   nothing outside `src/app/admin/` renders `.admin-nav`. */
+   nothing outside `src/app/admin/` renders `.admin-nav`. The scroll padding is for Firefox, which does not scroll a
+   focused element that is already partly visible: without it a link straddling the rail's edge kept focus half clipped. */
 @media (min-width: 901px) {
-  .admin-nav { max-height: calc(100vh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; }
+  .admin-nav { max-height: calc(100vh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 3rem; }
 }
 
 .admin-nav-head {

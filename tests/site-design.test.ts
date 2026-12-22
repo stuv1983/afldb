@@ -4329,12 +4329,18 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(rail.filter((r) => r.media === null).map((r) => [r.decls.position, r.decls.top])).toEqual([['sticky', 'var(--header-h)']]);
     expect(rail.filter((r) => r.media === '(max-width: 900px)').map((r) => r.decls.position)).toEqual(['static']);
     // The bound: one rule, exactly the complementary (sticky) band, so the static disclosure is never clipped; the space
-    // under the header; scrolling itself.
+    // under the header; scrolling itself; padded so Firefox (which leaves a partly visible focused element where it is)
+    // scrolls a link straddling the rail's edge fully into the rail.
     const bounded = globals.filter((r) => 'max-height' in r.decls && /admin/.test(r.selector));
     expect(bounded).toEqual([{
       selector: '.admin-nav',
       media: '(min-width: 901px)',
-      decls: { 'max-height': 'calc(100vh - var(--header-h))', 'overflow-y': 'auto', 'overscroll-behavior': 'contain' },
+      decls: {
+        'max-height': 'calc(100vh - var(--header-h))',
+        'overflow-y': 'auto',
+        'overscroll-behavior': 'contain',
+        'scroll-padding-block': '3rem',
+      },
     }]);
     // Admin-scoped: every globals selector naming the rail is an `.admin-*` selector, and no design, theme or layout
     // stylesheet mentions it, so public pages and the three designs' own chrome are untouched.
