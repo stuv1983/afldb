@@ -1,14 +1,14 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createRequire } from 'node:module';
+import { createRequire, isBuiltin } from 'node:module';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, isAbsolute, join } from 'node:path';
 import * as nativeFs from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { inventoryEntries, strictJson, verifyRehearsalPackage, launchRehearsal, resolutionLaunch, assertRehearsalResolution, guardedListenerTool, pythonStartupLandmarks, nativePolicyText, assertLauncherNativeImage, assertQualifiedLauncherNode, LAUNCHER_QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-package.mjs';
-import { assertNativeEnforcement, assertQualifiedNode, QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-resolution-guard.mjs';
+import { assertNativeEnforcement, assertQualifiedNode, QUALIFIED_NODE_MAJORS, REFUSED_BUILTINS } from '../tools/v2/rehearsal-resolution-guard.mjs';
 import { EXPECTED_NODE_MAJOR } from '../tools/dev/test-preflight-core';
 
 import {
@@ -644,6 +644,124 @@ describe('ISSUE-316 ladder-season-scope', () => {
         f.put(join(f.src, 'addon.node'), Buffer.from('not a real native addon: junk bytes, never bound'));
         const result = f.run(`const a: unknown = require('./addon.node'); console.log(typeof a);`);
         expect(result.status).not.toBe(0); expect(result.stderr).toContain('Rehearsal resolution refused');
+      });
+      // AFLDB-ISSUE-414 Candidate B boundary. Every vector the reproducer
+      // (docs/v2/evidence/issue414-candidate-b-20261222/guard-vectors.mjs) found open on some major. A refusal must be
+      // the guard's own message, with nothing reached; junk bytes make a bypass discriminable (a dlopen error instead).
+      const JUNK = Buffer.from('not a real native addon: junk bytes, never a valid image');
+      const refusedChild = (result: ReturnType<typeof spawnSync>, sentinel?: string) => {
+        expect(result.status, childOutput(String(result.stderr))).not.toBe(0);
+        expect(String(result.stderr)).toContain('Rehearsal resolution refused');
+        expect(String(result.stdout)).not.toMatch(/\b(reached|loaded)\b/);
+        if (sentinel) expect(existsSync(sentinel)).toBe(false);
+      };
+      const commonjsFixture = () => {
+        const f = realFixture('ts');
+        f.put(join(f.src, 'package.json'), '{"type":"commonjs"}'); f.bind(join(f.src, 'package.json'));
+        return f;
+      };
+      it.skipIf(!qualified).each([
+        ['an unbound addon named without its extension', (f: ReturnType<typeof realFixture>) => { f.put(join(f.src, 'noext.node'), JUNK); return `require('./noext');`; }],
+        ['a bound addon whose bytes changed after binding', (f: ReturnType<typeof realFixture>) => {
+          f.put(join(f.src, 'bound.node'), JUNK); f.bind(join(f.src, 'bound.node')); f.put(join(f.src, 'bound.node'), Buffer.concat([JUNK, Buffer.from('x')]));
+          return `require('./bound.node');`;
+        }],
+        ['an unbound addon required by a bound relative module', (f: ReturnType<typeof realFixture>) => {
+          f.put(join(f.src, 'lib.js'), `module.exports = require('./native.node');`); f.bind(join(f.src, 'lib.js')); f.put(join(f.src, 'native.node'), JUNK);
+          return `require('./lib.js');`;
+        }],
+        ['changed bytes of a bound bare dependency', (f: ReturnType<typeof realFixture>) => {
+          f.put(f.dependency, `require('node:fs').writeFileSync(${JSON.stringify(f.sentinel)}, 'BAD');`);
+          return `require('bound');`;
+        }],
+      ])(`AFLDB-ISSUE-414: the runner-style CommonJS TypeScript path refuses %s${N22}`, (_name, setup) => {
+        const f = commonjsFixture();
+        refusedChild(f.run(setup(f)), f.sentinel);
+      });
+      it.skipIf(!qualified).each([
+        ['mjs', 'an ESM module importing a bound .cjs', `import './lib.cjs';`],
+        ['ts', 'an ESM TypeScript module importing a bound .cts', `import './lib.cts';`],
+      ])(`AFLDB-ISSUE-414: refuses an unbound addon required by CommonJS that %s loads (%s)${N22}`, (extension, _name, code) => {
+        const f = realFixture(extension);
+        const lib = join(f.src, extension === 'ts' ? 'lib.cts' : 'lib.cjs');
+        f.put(lib, extension === 'ts' ? `const n: unknown = require('./native.node'); export = n;` : `module.exports = require('./native.node');`); f.bind(lib);
+        f.put(join(f.src, 'native.node'), JUNK);
+        refusedChild(f.run(code));
+      });
+      it.skipIf(!qualified).each([
+        ['process.dlopen', (p: string) => `process.dlopen({ exports: {} }, ${JSON.stringify(p)}); console.log('loaded');`],
+        [`Module._extensions['.node']`, (p: string) => `require('node:module')._extensions['.node']({ exports: {} }, ${JSON.stringify(p)}); console.log('loaded');`],
+      ])(`AFLDB-ISSUE-414: refuses an unbound file handed directly to %s${N22}`, (_name, code) => {
+        const f = realFixture('cjs'), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        refusedChild(f.run(code(addon)));
+      });
+      it.skipIf(!qualified)(`AFLDB-ISSUE-414: process.dlopen cannot be replaced to step around the native check${N22}`, () => {
+        const f = realFixture('cjs'), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        const result = f.run(`const d = process.dlopen; try { process.dlopen = () => {}; } catch {} try { Object.defineProperty(process, 'dlopen', { value: () => {} }); } catch {} if (process.dlopen !== d) console.log('replaced'); process.dlopen({ exports: {} }, ${JSON.stringify(addon)});`);
+        refusedChild(result); expect(String(result.stdout)).not.toContain('replaced');
+      });
+      it.skipIf(!qualified).each([
+        ['mjs', 'a named ESM import', `import { Worker } from 'node:worker_threads'; new Worker(new URL('./worker.mjs', import.meta.url));`],
+        ['mjs', 'an ESM namespace import', `import * as wt from 'node:worker_threads'; new wt.Worker(new URL('./worker.mjs', import.meta.url));`],
+        ['cjs', 'require', `const { Worker } = require('node:worker_threads'); new Worker(require('node:path').join(__dirname, 'worker.mjs'));`],
+        ['cjs', 'process.getBuiltinModule', `const { Worker } = process.getBuiltinModule('node:worker_threads'); new Worker(require('node:path').join(__dirname, 'worker.mjs'));`],
+      ])(`AFLDB-ISSUE-414: refuses a worker thread (its loader is beyond the guard) reached through %s / %s${N22}`, (extension, _name, code) => {
+        const f = realFixture(extension), worker = join(f.src, 'worker.mjs');
+        f.put(worker, `import 'ambient';`); f.bind(worker);
+        refusedChild(f.run(code), f.sentinel);
+      });
+      it.skipIf(!qualified).each([
+        ['cjs', `require('node:sqlite')`, (p: string) => `const { DatabaseSync } = require('node:sqlite'); try { new DatabaseSync(':memory:', { allowExtension: true }).loadExtension(${JSON.stringify(p)}); } catch (e) { console.log('reached ' + e.code); }`],
+        ['cjs', `process.getBuiltinModule('node:sqlite')`, (p: string) => `const s = process.getBuiltinModule('node:sqlite'); try { new s.DatabaseSync(':memory:', { allowExtension: true }).loadExtension(${JSON.stringify(p)}); } catch (e) { console.log('reached ' + e.code); }`],
+        ['mjs', `import('node:sqlite')`, (p: string) => `const { DatabaseSync } = await import('node:sqlite'); try { new DatabaseSync(':memory:', { allowExtension: true }).loadExtension(${JSON.stringify(p)}); } catch (e) { console.log('reached ' + e.code); }`],
+      ])(`AFLDB-ISSUE-414: refuses node:sqlite (native extensions without process.dlopen) through %s / %s${N22}`, (extension, _name, code) => {
+        const f = realFixture(extension), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        refusedChild(f.run(code(addon)));
+      });
+      it.skipIf(!qualified).each([
+        ['cjs', `require('node:ffi')`, (p: string) => `const ffi = require('node:ffi'); try { ffi.dlopen(${JSON.stringify(p)}); } catch (e) { console.log('reached ' + e.code); }`],
+        ['mjs', `import('node:ffi')`, (p: string) => `const ffi = await import('node:ffi'); try { ffi.dlopen(${JSON.stringify(p)}); } catch (e) { console.log('reached ' + e.code); }`],
+        ['cjs', `process.getBuiltinModule('node:ffi')`, (p: string) => `const ffi = process.getBuiltinModule('node:ffi'); if (!ffi) { console.log('absent'); process.exit(3); } try { new ffi.DynamicLibrary(${JSON.stringify(p)}); } catch (e) { console.log('reached ' + e.code); }`],
+      ])(`AFLDB-ISSUE-414: refuses node:ffi (native code without process.dlopen; unflagged on Node 26) through %s / %s${N22}`, (extension, _name, code) => {
+        const f = realFixture(extension), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        const result = f.run(code(addon));
+        // Asserts what THIS runtime must do, never a skip: where node:ffi exists (Node 26) the guard refuses it; where
+        // it does not (Node 22, 24) the builtin is absent and nothing is reached.
+        if (isBuiltin('node:ffi')) refusedChild(result);
+        else if (/getBuiltinModule/.test(_name)) { expect(result.status).toBe(3); expect(String(result.stdout).trim()).toBe('absent'); }
+        else {
+          expect(result.status).not.toBe(0); expect(String(result.stdout)).not.toMatch(/\breached\b/);
+          expect(String(result.stderr)).toMatch(/ERR_UNKNOWN_BUILTIN_MODULE|No such built-in module|Rehearsal resolution refused/);
+        }
+      });
+      it.skipIf(!qualified).each([
+        ['a bound .node addon on the runner-style CommonJS TypeScript path', 'ts', `try { require('./bound.node'); } catch (e: any) { console.log('code=' + e.code); }`],
+        ['a bound .node addon from CommonJS', 'cjs', `try { require('./bound.node'); } catch (e) { console.log('code=' + e.code); }`],
+        ['a bound file handed directly to process.dlopen', 'cjs', `try { process.dlopen({ exports: {} }, require('node:path').join(__dirname, 'bound.node')); } catch (e) { console.log('code=' + e.code); }`],
+      ])(`AFLDB-ISSUE-414: still lets %s reach the native loader${N22}`, (_name, extension, code) => {
+        const f = extension === 'ts' ? commonjsFixture() : realFixture(extension);
+        f.put(join(f.src, 'bound.node'), JUNK); f.bind(join(f.src, 'bound.node'));
+        const result = f.run(code);
+        expect(result.status, childOutput(result.stderr)).toBe(0);
+        expect(result.stdout.trim()).toBe('code=ERR_DLOPEN_FAILED'); expect(result.stderr).not.toContain('Rehearsal resolution refused');
+      });
+      it.skipIf(!qualified)(`AFLDB-ISSUE-414: still loads bound CommonJS from ESM, bound relative TypeScript and ordinary builtins${N22}`, () => {
+        const f = realFixture('mjs');
+        f.put(join(f.src, 'lib.cjs'), `module.exports = require('bound');`); f.bind(join(f.src, 'lib.cjs'));
+        const result = f.run(`import v from './lib.cjs'; import { isMainThread } from 'node:worker_threads'; console.log(v, typeof process.getBuiltinModule('node:fs').readFileSync, isMainThread);`);
+        expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('42 function true');
+        const g = commonjsFixture();
+        g.put(join(g.src, 'lib.ts'), `export const v: number = 7;`); g.bind(join(g.src, 'lib.ts'));
+        const ts = g.run(`const { v } = require('./lib'); const w: number = require('bound'); console.log(v + w);`);
+        expect(ts.status, childOutput(ts.stderr)).toBe(0); expect(ts.stdout.trim()).toBe('49');
+      });
+      it('AFLDB-ISSUE-414: the guard refuses exactly the builtins that load native code without process.dlopen', () => {
+        expect([...REFUSED_BUILTINS]).toEqual(['ffi', 'sqlite']);
+        expect(Object.isFrozen(REFUSED_BUILTINS)).toBe(true);
       });
       it.skipIf(!qualified).each(['mjs', 'cjs', 'ts'])(`loads a real bound dependency through %s and the actual tsx preload${N22}`, (extension) => {
         const f = realFixture(extension);

@@ -6,14 +6,20 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { register, registerHooks, isBuiltin, createRequire } from 'node:module';
+import Module, { register, registerHooks, isBuiltin, createRequire, syncBuiltinESMExports } from 'node:module';
 import { isMainThread } from 'node:worker_threads';
 
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const refuse = () => { throw new Error('Rehearsal resolution refused'); };
+/** AFLDB-ISSUE-414 Candidate B: builtins that load native code without process.dlopen (node:ffi `dlopen` /
+ * `DynamicLibrary`, unflagged on Node 26; node:sqlite `loadExtension`). A guarded process never needs them. */
+export const REFUSED_BUILTINS = Object.freeze(['ffi', 'sqlite']);
+const refusedBuiltin = (id) => REFUSED_BUILTINS.includes(String(id).replace(/^node:/, ''));
 /** The guard is qualified only on the supported runtime major (deploy/afldb.service, EXPECTED_NODE_MAJOR).
  * Node >= 24 loads runner-style CommonJS TypeScript and native addons through a path that bypasses the
  * registerHooks resolve hook, so an unqualified major is refused outright rather than half-guarded.
+ * AFLDB-ISSUE-414 Candidate B (guardCJSResolution, lockNativeAndThreads) closes that path; a major is added here
+ * only with its own boundary run, and together with the launcher's LAUNCHER_QUALIFIED_NODE_MAJORS.
  * Deliberately a different message from `refuse`: negative tests assert on that string. */
 export const QUALIFIED_NODE_MAJORS = Object.freeze([22]);
 /** `version` is a test seam for this pure helper only; installResolutionGuard never passes it. */
@@ -25,7 +31,7 @@ export function assertQualifiedNode(version = process.versions.node) {
 }
 let policy;
 function checked(url) {
-  if (isBuiltin(url)) return;
+  if (isBuiltin(url)) { if (refusedBuiltin(url)) refuse(); return; }
   if (!url.startsWith('file:')) refuse();
   const p = fileURLToPath(url);
   const expected = policy.files[p];
@@ -76,6 +82,60 @@ export function assertNativeEnforcement(data, env = process.env, io = fs) {
   });
   if (!mapped) refuse();
 }
+const anchor = (root) => path.join(root, '__rehearsal_resolve__.mjs');
+/** Native code is checked where it is mapped, not only where it is resolved (AFLDB-ISSUE-414). `filename` is what
+ * the loader hands to dlopen: absolute, and namespaced (`\\?\C:\...`) on Windows by Module._extensions['.node']. */
+function checkedNative(filename) {
+  let p = String(filename);
+  if (process.platform === 'win32' && p.startsWith('\\\\?\\')) p = p.slice(4);
+  if (!path.isAbsolute(p)) refuse(); // a bare name would be searched for by the dynamic linker
+  checked(pathToFileURL(p).href);
+}
+/** AFLDB-ISSUE-414 Candidate B. On Node >= 24 a CommonJS module whose source the async (`register`) hooks
+ * customised runs under the ESM translator's own `require` (loadCJSModuleWithSpecialRequire). It resolves through
+ * the monkey-patchable `Module._resolveFilename`, never the `registerHooks` resolve hook, and loads a `.node` addon
+ * with the module hooks skipped. This wrapper gives that path the same rule as `syncResolve`: bare specifiers fall
+ * back to the bound search roots only, and every resolved file must be an inventoried, unlinked, unchanged member.
+ * Installed on every major; on Node 22 it is a second check behind the resolve hook. */
+function guardCJSResolution() {
+  const original = Module._resolveFilename;
+  Module._resolveFilename = function _resolveFilename(request, parent, isMain, options) {
+    let found;
+    try { found = Reflect.apply(original, this, [request, parent, isMain, options]); } catch (e) {
+      if (e?.code !== 'MODULE_NOT_FOUND' || typeof request !== 'string' || !bare(request)
+          || policy.node_search_roots.some((p) => parent?.filename === anchor(p))) throw e;
+      for (const p of policy.node_search_roots) {
+        try { found = createRequire(anchor(p)).resolve(request); break; } catch (inner) { if (inner.code !== 'MODULE_NOT_FOUND') throw inner; }
+      }
+      if (found === undefined) throw e;
+    }
+    checked(isBuiltin(found) ? found : pathToFileURL(found).href);
+    return found;
+  };
+}
+/** AFLDB-ISSUE-414 Candidate B belt, fail closed on what the resolve hooks cannot see:
+ * - every native addon is checked at `process.dlopen` (locked) and at Module._extensions['.node'];
+ * - process.getBuiltinModule (no resolve hook runs for it) refuses REFUSED_BUILTINS;
+ * - worker threads are refused: the guard installs in the main thread only and a worker's loader is not reached
+ *   by it (found on every major, Node 22 included). esbuild's sync worker is switched off (ESBUILD_WORKER_THREADS=0);
+ *   no other guarded workflow starts a worker. */
+function lockNativeAndThreads() {
+  const dlopen = process.dlopen;
+  Object.defineProperty(process, 'dlopen', { enumerable: true, writable: false, configurable: false,
+    value: function guardedDlopen(module, filename, ...rest) { checkedNative(filename); return Reflect.apply(dlopen, process, [module, filename, ...rest]); } });
+  const addon = Module._extensions['.node'];
+  Module._extensions['.node'] = function guardedNodeExtension(module, filename) { checkedNative(filename); return Reflect.apply(addon, this, [module, filename]); };
+  const getBuiltin = process.getBuiltinModule;
+  if (typeof getBuiltin === 'function') {
+    Object.defineProperty(process, 'getBuiltinModule', { enumerable: true, writable: false, configurable: false,
+      value: function guardedGetBuiltinModule(id) { if (refusedBuiltin(id)) refuse(); return Reflect.apply(getBuiltin, process, [id]); } });
+  }
+  const threads = createRequire(import.meta.url)('node:worker_threads');
+  const refusedWorker = class Worker { constructor() { refuse(); } };
+  Object.defineProperty(threads, 'Worker', { enumerable: true, writable: false, configurable: false, value: refusedWorker });
+  syncBuiltinESMExports();
+  if (process.dlopen.name !== 'guardedDlopen' || threads.Worker !== refusedWorker) refuse();
+}
 export function initialize(data) { policy = data; }
 export async function resolve(s, c, next) {
   for (const context of contexts(s, c)) {
@@ -92,14 +152,20 @@ export async function installResolutionGuard(data) {
   assertNativeEnforcement(data);
   policy = data;
   checked(pathToFileURL(data.esbuild_binary).href);
+  lockNativeAndThreads();
+  guardCJSResolution();
   process.env.ESBUILD_BINARY_PATH = data.esbuild_binary;
   process.env.TSX_DISABLE_CACHE = '1';
+  // esbuild's sync API otherwise runs in a worker thread, which this guard refuses (lockNativeAndThreads); with
+  // worker threads off it runs the bound binary through child_process instead (AFLDB-ISSUE-414).
+  process.env.ESBUILD_WORKER_THREADS = '0';
   registerHooks({ resolve: syncResolve });
   // Node's async loader worker has a separate module graph and hook chain.
   register(import.meta.url, { parentURL: import.meta.url, data });
   await import(pathToFileURL(data.tsx_loader).href);
   // tsx installs hooks of its own. Keep an outer guard on the final resolved URL
-  // as well as the inner guard protecting the loader's dependencies.
+  // as well as the inner guard protecting the loader's dependencies. tsx also wraps Module._resolveFilename.
+  guardCJSResolution();
   registerHooks({ resolve: syncResolve });
   register(import.meta.url, { parentURL: import.meta.url, data });
   Object.defineProperty(globalThis, Symbol.for('afldb.rehearsal.resolution'), { value: digest(Buffer.from(JSON.stringify(data))) });

@@ -9,3 +9,5 @@ export const QUALIFIED_NODE_MAJORS: readonly number[];
 /** Refuses an unqualified or unparseable Node version; defaults to the running interpreter. */
 export function assertQualifiedNode(version?: string): void;
 export function installResolutionGuard(data: unknown): Promise<void>;
+/** AFLDB-ISSUE-414: builtins a guarded process may not load (they map native code without process.dlopen). */
+export const REFUSED_BUILTINS: readonly string[];
