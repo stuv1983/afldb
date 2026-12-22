@@ -10,9 +10,13 @@ import Module, { register, registerHooks, isBuiltin, createRequire, syncBuiltinE
 import { isMainThread } from 'node:worker_threads';
 
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
-const refuse = () => { throw new Error('Rehearsal resolution refused'); };
-/** AFLDB-ISSUE-414 Candidate B: builtins that load native code without process.dlopen (node:ffi `dlopen` /
- * `DynamicLibrary`, unflagged on Node 26; node:sqlite `loadExtension`). A guarded process never needs them. */
+/** A stable code, so a caller that only tolerates MODULE_NOT_FOUND still fails on a refusal (review R414 LOW-2). */
+export const RESOLUTION_REFUSED_CODE = 'ERR_REHEARSAL_RESOLUTION_REFUSED';
+const refuse = () => { throw Object.assign(new Error('Rehearsal resolution refused'), { code: RESOLUTION_REFUSED_CODE }); };
+/** AFLDB-ISSUE-414 Candidate B: the builtin modules found to load native code without process.dlopen (node:ffi
+ * `dlopen` / `DynamicLibrary`, unflagged on Node 26; node:sqlite `loadExtension`). A guarded process never needs them.
+ * OpenSSL engines (crypto.setEngine, TLS privateKeyEngine / clientCertEngine) are refused at their entry points by
+ * lockNativeAndThreads instead: the guard itself needs node:crypto. */
 export const REFUSED_BUILTINS = Object.freeze(['ffi', 'sqlite']);
 const refusedBuiltin = (id) => REFUSED_BUILTINS.includes(String(id).replace(/^node:/, ''));
 /** The guard is qualified only on the supported runtime major (deploy/afldb.service, EXPECTED_NODE_MAJOR).
@@ -63,7 +67,8 @@ function syncResolve(s, c, next) {
     }
   }
   const error = new Error('Rehearsal resolution refused');
-  if (policy.node_search_roots.some((p) => c.parentURL === pathToFileURL(path.join(p, '__rehearsal_resolve__.mjs')).href)) error.code = 'MODULE_NOT_FOUND';
+  error.code = policy.node_search_roots.some((p) => c.parentURL === pathToFileURL(path.join(p, '__rehearsal_resolve__.mjs')).href)
+    ? 'MODULE_NOT_FOUND' : RESOLUTION_REFUSED_CODE;
   throw error;
 }
 /** Policy version 3 (AFLDB-ISSUE-320): the bound rtld-audit module must be enforcing in this very
@@ -84,19 +89,28 @@ export function assertNativeEnforcement(data, env = process.env, io = fs) {
 }
 const anchor = (root) => path.join(root, '__rehearsal_resolve__.mjs');
 /** Native code is checked where it is mapped, not only where it is resolved (AFLDB-ISSUE-414). `filename` is what
- * the loader hands to dlopen: absolute, and namespaced (`\\?\C:\...`) on Windows by Module._extensions['.node']. */
+ * the loader hands to dlopen: absolute, and namespaced (`\\?\C:\...`) on Windows by Module._extensions['.node'].
+ * Returns the exact string it checked, for the caller to hand to dlopen (review R414 LOW-1: no check-vs-use gap). A
+ * path the URL round trip would rewrite (`..`, `.`, doubled separators) is refused rather than normalised, because the
+ * kernel would resolve `..` physically, through a symlink, to another file. */
 function checkedNative(filename) {
-  let p = String(filename);
-  if (process.platform === 'win32' && p.startsWith('\\\\?\\')) p = p.slice(4);
-  if (!path.isAbsolute(p)) refuse(); // a bare name would be searched for by the dynamic linker
+  if (typeof filename !== 'string') refuse();
+  const namespaced = process.platform === 'win32' && filename.startsWith('\\\\?\\');
+  const p = namespaced ? filename.slice(4) : filename;
+  if (!path.isAbsolute(p) || fileURLToPath(pathToFileURL(p)) !== p) refuse(); // a bare name: the dynamic linker searches
   checked(pathToFileURL(p).href);
+  return namespaced ? `\\\\?\\${p}` : p;
 }
 /** AFLDB-ISSUE-414 Candidate B. On Node >= 24 a CommonJS module whose source the async (`register`) hooks
  * customised runs under the ESM translator's own `require` (loadCJSModuleWithSpecialRequire). It resolves through
  * the monkey-patchable `Module._resolveFilename`, never the `registerHooks` resolve hook, and loads a `.node` addon
  * with the module hooks skipped. This wrapper gives that path the same rule as `syncResolve`: bare specifiers fall
  * back to the bound search roots only, and every resolved file must be an inventoried, unlinked, unchanged member.
- * Installed on every major; on Node 22 it is a second check behind the resolve hook. */
+ * Installed on every major. On Node 22 it is the only check on `require.resolve` and a direct `_resolveFilename` call
+ * (the resolve hook does not run there: review R414 MED-1, vectors M1-M5) and a second check behind the hook otherwise.
+ * Semantics for bound code (R414 LOW-2): a probe of an existing, un-inventoried file throws RESOLUTION_REFUSED_CODE
+ * instead of returning the path, and a bare specifier that misses `options.paths` still falls back to the bound roots.
+ * Both fail closed. */
 function guardCJSResolution() {
   const original = Module._resolveFilename;
   Module._resolveFilename = function _resolveFilename(request, parent, isMain, options) {
@@ -113,8 +127,14 @@ function guardCJSResolution() {
     return found;
   };
 }
+const lockRefused = (object, key) => Object.defineProperty(object, key, { enumerable: true, writable: false, configurable: false,
+  value: function refusedByRehearsalGuard() { refuse(); } });
 /** AFLDB-ISSUE-414 Candidate B belt, fail closed on what the resolve hooks cannot see:
- * - every native addon is checked at `process.dlopen` (locked) and at Module._extensions['.node'];
+ * - every addon handed to `process.dlopen` (locked) is checked, also at Module._extensions['.node'], and dlopen gets
+ *   the exact path that was checked;
+ * - OpenSSL engines (a shared object mapped without process.dlopen; review R414 MED-2): `crypto.setEngine` and the
+ *   native SecureContext's `setEngineKey` / `setClientCertEngine` (which TLS `privateKeyEngine` /
+ *   `clientCertEngine` reach from tls.createSecureContext, tls.connect, https and tls servers) are locked to refusals;
  * - process.getBuiltinModule (no resolve hook runs for it) refuses REFUSED_BUILTINS;
  * - worker threads are refused: the guard installs in the main thread only and a worker's loader is not reached
  *   by it (found on every major, Node 22 included). esbuild's sync worker is switched off (ESBUILD_WORKER_THREADS=0);
@@ -122,19 +142,26 @@ function guardCJSResolution() {
 function lockNativeAndThreads() {
   const dlopen = process.dlopen;
   Object.defineProperty(process, 'dlopen', { enumerable: true, writable: false, configurable: false,
-    value: function guardedDlopen(module, filename, ...rest) { checkedNative(filename); return Reflect.apply(dlopen, process, [module, filename, ...rest]); } });
+    value: function guardedDlopen(module, filename, ...rest) { const exact = checkedNative(filename); return Reflect.apply(dlopen, process, [module, exact, ...rest]); } });
   const addon = Module._extensions['.node'];
-  Module._extensions['.node'] = function guardedNodeExtension(module, filename) { checkedNative(filename); return Reflect.apply(addon, this, [module, filename]); };
+  Module._extensions['.node'] = function guardedNodeExtension(module, filename) { const exact = checkedNative(filename); return Reflect.apply(addon, this, [module, exact]); };
   const getBuiltin = process.getBuiltinModule;
   if (typeof getBuiltin === 'function') {
     Object.defineProperty(process, 'getBuiltinModule', { enumerable: true, writable: false, configurable: false,
       value: function guardedGetBuiltinModule(id) { if (refusedBuiltin(id)) refuse(); return Reflect.apply(getBuiltin, process, [id]); } });
   }
-  const threads = createRequire(import.meta.url)('node:worker_threads');
+  const builtin = createRequire(import.meta.url);
+  const crypto = builtin('node:crypto');
+  lockRefused(crypto, 'setEngine');
+  const secureContext = Object.getPrototypeOf(builtin('node:tls').createSecureContext({}).context);
+  lockRefused(secureContext, 'setEngineKey');
+  lockRefused(secureContext, 'setClientCertEngine');
+  const threads = builtin('node:worker_threads');
   const refusedWorker = class Worker { constructor() { refuse(); } };
   Object.defineProperty(threads, 'Worker', { enumerable: true, writable: false, configurable: false, value: refusedWorker });
   syncBuiltinESMExports();
-  if (process.dlopen.name !== 'guardedDlopen' || threads.Worker !== refusedWorker) refuse();
+  if (process.dlopen.name !== 'guardedDlopen' || threads.Worker !== refusedWorker || crypto.setEngine.name !== 'refusedByRehearsalGuard'
+      || secureContext.setEngineKey.name !== 'refusedByRehearsalGuard' || secureContext.setClientCertEngine.name !== 'refusedByRehearsalGuard') refuse();
 }
 export function initialize(data) { policy = data; }
 export async function resolve(s, c, next) {

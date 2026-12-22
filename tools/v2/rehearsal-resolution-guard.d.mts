@@ -11,3 +11,5 @@ export function assertQualifiedNode(version?: string): void;
 export function installResolutionGuard(data: unknown): Promise<void>;
 /** AFLDB-ISSUE-414: builtins a guarded process may not load (they map native code without process.dlopen). */
 export const REFUSED_BUILTINS: readonly string[];
+/** AFLDB-ISSUE-414 (review R414 LOW-2): the `code` every guard refusal carries. */
+export const RESOLUTION_REFUSED_CODE: string;

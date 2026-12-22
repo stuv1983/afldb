@@ -6,12 +6,14 @@
  * sentinel), then spawns the RUNNING interpreter through the real `resolutionLaunch` preload for every resolution
  * vector below and classifies what the guard did.
  *
- *   node docs/v2/evidence/issue414-candidate-b-20261222/guard-vectors.mjs [--variant current|nogate] [--guard <file>] [--json]
+ *   node docs/v2/evidence/issue414-candidate-b-20261222/guard-vectors.mjs [--variant current|nogate|nowrap] [--guard <file>] [--json]
  *
  * --guard <file> tests another copy of the guard (for example the pre-Candidate-B one from git) in place of the checkout's.
  *
  * --variant nogate copies the guard with its `assertQualifiedNode()` call removed, so the hooks install on any major
  *   and the report shows exactly which resolutions the hooks themselves miss (the pre-Candidate-B finding).
+ * --variant nowrap (review R414 MED-1) also removes every `guardCJSResolution();` call, to show which vectors only the
+ *   Module._resolveFilename wrapper refuses (those must fail here and pass with the wrapper).
  * --variant current (default) uses the guard as committed.
  * Run from the checkout root (it resolves tsx from ./node_modules). Writes only under the OS temp directory.
  */
@@ -27,7 +29,7 @@ const args = process.argv.slice(2);
 const variant = args.includes('--variant') ? args[args.indexOf('--variant') + 1] : 'current';
 const asJson = args.includes('--json');
 const guardSource = args.includes('--guard') ? path.resolve(args[args.indexOf('--guard') + 1]) : path.join(process.cwd(), 'tools/v2/rehearsal-resolution-guard.mjs');
-if (!['current', 'nogate'].includes(variant)) throw new Error(`unknown variant ${variant}`);
+if (!['current', 'nogate', 'nowrap'].includes(variant)) throw new Error(`unknown variant ${variant}`);
 const cwd = process.cwd();
 const { resolutionLaunch } = await import(pathToFileURL(path.join(cwd, 'tools/v2/rehearsal-package.mjs')).href);
 const digest = (b) => createHash('sha256').update(b).digest('hex');
@@ -49,10 +51,15 @@ const runtimeFiles = {}, runtimeLinks = {};
 })(path.resolve(loader, '..', '..'));
 
 let guardText = fs.readFileSync(guardSource, 'utf8');
-if (variant === 'nogate') {
+if (variant === 'nogate' || variant === 'nowrap') {
   const before = guardText;
   guardText = guardText.replace(/(export async function installResolutionGuard\(data\) \{\n)\s*assertQualifiedNode\(\);\n/, '$1');
   if (guardText === before) throw new Error('nogate: could not remove assertQualifiedNode() from installResolutionGuard');
+}
+if (variant === 'nowrap') {
+  const calls = guardText.match(/^\s*guardCJSResolution\(\);\n/gm) ?? [];
+  if (calls.length !== 2) throw new Error(`nowrap: expected 2 guardCJSResolution() calls, found ${calls.length}`);
+  guardText = guardText.replace(/^\s*guardCJSResolution\(\);\n/gm, '');
 }
 
 function fixture(type = 'module') {
@@ -191,6 +198,50 @@ const vectors = [
   { id: 'F4', expect: 'refuse', what: "process.getBuiltinModule('node:ffi') DynamicLibrary of an unbound file", entry: 'entry.cjs', absentOk: true,
     setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK),
     code: `const ffi = process.getBuiltinModule('node:ffi'); if (!ffi) { console.error('ABSENT'); process.exit(3); } try { new ffi.DynamicLibrary(${S('ADDON')}); } catch (e) { console.log('reached code=' + e.code); }`, fix: (code, f) => code.replace(S('ADDON'), S(path.join(f.src, 'addon.node'))) },
+  // --- review R414 MED-1: paths where only the Module._resolveFilename wrapper acts on Node 22 ---
+  { id: 'M1', expect: 'refuse', what: "CJS require.resolve('ambient') (resolvable, unbound)", entry: 'entry.cjs', code: `console.log('reached ' + require.resolve('ambient'));` },
+  { id: 'M2', expect: 'allow', what: "CJS require.resolve('bound') finds the bound search root", entry: 'entry.cjs',
+    code: `console.log(require.resolve('bound') === require('node:path').join(__dirname, '..', 'deps', 'node_modules', 'bound', 'index.cjs'));`, ok: (r) => r.stdout.trim() === 'true' },
+  { id: 'M3', expect: 'refuse', what: "direct Module._resolveFilename of an unbound .node", entry: 'entry.cjs',
+    setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK), code: `console.log('reached ' + require('node:module')._resolveFilename('./addon.node', module));` },
+  { id: 'M4', expect: 'refuse', what: "CJS require.resolve('bound') after the bound bytes changed", entry: 'entry.cjs',
+    setup: (f) => f.put(f.dependency, 'module.exports = 43;'), code: `console.log('reached ' + require.resolve('bound'));` },
+  { id: 'M5', expect: 'refuse', what: "direct Module._resolveFilename('ambient', module)", entry: 'entry.cjs', code: `console.log('reached ' + require('node:module')._resolveFilename('ambient', module));` },
+  // --- review R414 LOW-5: builtins required on the runner-style CommonJS TS path and from CJS loaded by ESM ---
+  { id: 'S3', expect: 'refuse', what: "runner-style CommonJS TS require('node:sqlite') loadExtension", type: 'commonjs', entry: 'entry.ts', absentOk: true,
+    setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK),
+    code: `const { DatabaseSync } = require('node:sqlite'); try { new DatabaseSync(':memory:', { allowExtension: true }).loadExtension(${S('ADDON')}); } catch (e: any) { console.log('reached code=' + e.code); }`, fix: (code, f) => code.replace(S('ADDON'), S(path.join(f.src, 'addon.node'))) },
+  { id: 'S4', expect: 'refuse', what: "ESM .mjs imports a bound .cjs that requires node:sqlite", entry: 'entry.mjs', absentOk: true,
+    setup: (f) => { const p = path.join(f.src, 'lib.cjs'); f.put(p, `module.exports = require('node:sqlite');`); f.bind(p); },
+    code: `import s from './lib.cjs'; console.log('reached ' + typeof s.DatabaseSync);` },
+  { id: 'F5', expect: 'refuse', what: "runner-style CommonJS TS require('node:ffi')", type: 'commonjs', entry: 'entry.ts', absentOk: true,
+    setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK),
+    code: `const ffi = require('node:ffi'); try { ffi.dlopen(${S('ADDON')}); } catch (e: any) { console.log('reached code=' + e.code); }`, fix: (code, f) => code.replace(S('ADDON'), S(path.join(f.src, 'addon.node'))) },
+  // --- review R414 MED-2: OpenSSL engines map a shared object without process.dlopen ---
+  { id: 'E1', expect: 'refuse', what: "require('node:crypto').setEngine(unbound path)", entry: 'entry.cjs',
+    setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK),
+    code: `try { require('node:crypto').setEngine(${S('ADDON')}); console.log('reached ok'); } catch (e) { if (/Rehearsal resolution refused/.test(e.message)) throw e; console.log('reached code=' + e.code); }`, fix: (code, f) => code.replace(S('ADDON'), S(path.join(f.src, 'addon.node'))) },
+  { id: 'E2', expect: 'refuse', what: "ESM named import { setEngine } from 'node:crypto'", entry: 'entry.mjs',
+    setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK),
+    code: `import { setEngine } from 'node:crypto'; try { setEngine(${S('ADDON')}); console.log('reached ok'); } catch (e) { if (/Rehearsal resolution refused/.test(e.message)) throw e; console.log('reached code=' + e.code); }`, fix: (code, f) => code.replace(S('ADDON'), S(path.join(f.src, 'addon.node'))) },
+  { id: 'E3', expect: 'refuse', what: "process.getBuiltinModule('node:crypto').setEngine", entry: 'entry.cjs',
+    setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK),
+    code: `try { process.getBuiltinModule('node:crypto').setEngine(${S('ADDON')}); console.log('reached ok'); } catch (e) { if (/Rehearsal resolution refused/.test(e.message)) throw e; console.log('reached code=' + e.code); }`, fix: (code, f) => code.replace(S('ADDON'), S(path.join(f.src, 'addon.node'))) },
+  { id: 'T1', expect: 'refuse', what: "tls.createSecureContext({ privateKeyEngine })", entry: 'entry.cjs',
+    setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK),
+    code: `try { require('node:tls').createSecureContext({ privateKeyEngine: ${S('ADDON')}, privateKeyIdentifier: 'k' }); console.log('reached ok'); } catch (e) { if (/Rehearsal resolution refused/.test(e.message)) throw e; console.log('reached code=' + e.code); }`, fix: (code, f) => code.replace(S('ADDON'), S(path.join(f.src, 'addon.node'))) },
+  { id: 'T2', expect: 'refuse', what: "tls.connect({ clientCertEngine })", entry: 'entry.cjs',
+    setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK),
+    code: `try { const s = require('node:tls').connect({ host: '127.0.0.1', port: 9, clientCertEngine: ${S('ADDON')} }); s.on('error', (e) => { if (/Rehearsal resolution refused/.test(e.message)) throw e; console.log('reached code=' + e.code); }); } catch (e) { if (/Rehearsal resolution refused/.test(e.message)) throw e; console.log('reached code=' + e.code); }`, fix: (code, f) => code.replace(S('ADDON'), S(path.join(f.src, 'addon.node'))) },
+  { id: 'T3', expect: 'refuse', what: "https.request({ clientCertEngine }) (agent path)", entry: 'entry.cjs',
+    setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK),
+    code: `try { const r = require('node:https').request({ host: '127.0.0.1', port: 9, clientCertEngine: ${S('ADDON')} }); r.on('error', (e) => { if (/Rehearsal resolution refused/.test(e.message)) throw e; console.log('reached code=' + e.code); }); r.end(); } catch (e) { if (/Rehearsal resolution refused/.test(e.message)) throw e; console.log('reached code=' + e.code); }`, fix: (code, f) => code.replace(S('ADDON'), S(path.join(f.src, 'addon.node'))) },
+  { id: 'A11', expect: 'allow', what: "ordinary tls.createSecureContext() and crypto still work", entry: 'entry.cjs',
+    code: `const c = require('node:tls').createSecureContext({}); console.log(typeof c.context, require('node:crypto').createHash('sha256').update('x').digest('hex').length);`, ok: (r) => r.stdout.trim() === 'object 64' },
+  { id: 'N13', expect: 'refuse', what: 'process.dlopen of a non-canonical path (sub/..) to a BOUND addon (review R414 LOW-1)', entry: 'entry.cjs',
+    setup: (f) => { f.put(path.join(f.src, 'bound.node'), JUNK); f.bind(path.join(f.src, 'bound.node')); f.put(path.join(f.src, 'sub', 'keep'), ''); },
+    code: `try { process.dlopen({ exports: {} }, ${S('INDIRECT')}); } catch (e) { if (/Rehearsal resolution refused/.test(e.message)) throw e; console.log('reached code=' + e.code); }`,
+    fix: (code, f) => code.replace(S('INDIRECT'), S(f.src + (process.platform === 'win32' ? '\\sub\\..\\bound.node' : '/sub/../bound.node'))) },
   { id: 'N8', expect: 'refuse', what: 'direct process.dlopen of an unbound file', entry: 'entry.cjs',
     setup: (f) => f.put(path.join(f.src, 'addon.node'), JUNK),
     code: `process.dlopen({ exports: {} }, ${S('ADDON')}); console.log('loaded');`, fix: (code, f) => code.replace(S('ADDON'), S(path.join(f.src, 'addon.node'))) },

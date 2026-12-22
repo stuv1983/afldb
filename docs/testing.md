@@ -54,13 +54,23 @@ needs the guard requalified first (AFLDB-ISSUE-414 Candidate B, then the major a
 own boundary run).
 
 Candidate B (AFLDB-ISSUE-414, 22-23 Dec 2026) hardens the guard on every major, Node 22 included: `Module._resolveFilename`
-(the resolver the translator `require` uses) applies the same bound-root and inventory rule as the resolve hook;
-`process.dlopen` (locked) and `Module._extensions['.node']` check every native image; `node:ffi` and `node:sqlite` (native
-code without `process.dlopen`) are refused, including through `process.getBuiltinModule`; worker threads are refused (the
-guard does not reach a worker's loader), and esbuild's sync API runs without a worker (`ESBUILD_WORKER_THREADS=0`). The
-reproducer `docs/v2/evidence/issue414-candidate-b-20261222/guard-vectors.mjs` lists every vector; 23 further
-guard-spawning boundary tests (`AFLDB-ISSUE-414: …`) carry the same `[requires Node 22: …]` declaration off the
-qualified majors, so off Node 22 the file declares 39 such skips, not 16.
+(the resolver the translator `require` uses, and on Node 22 the only check on `require.resolve`) applies the same
+bound-root and inventory rule as the resolve hook; `process.dlopen` (locked) and `Module._extensions['.node']` check every
+addon handed to `process.dlopen` and pass dlopen the exact path they checked; `node:ffi` and `node:sqlite` (the builtin
+modules found to load native code without `process.dlopen`) are refused, including through `process.getBuiltinModule`;
+OpenSSL engines (`crypto.setEngine`, TLS `privateKeyEngine` / `clientCertEngine`) are refused; worker threads are refused
+(the guard does not reach a worker's loader), and esbuild's sync API runs without a worker (`ESBUILD_WORKER_THREADS=0`).
+Every refusal carries `code: 'ERR_REHEARSAL_RESOLUTION_REFUSED'`. Native loads the JS layer does not see (`OPENSSL_CONF`,
+glibc NSS and gconv modules) stay with the Linux LD_AUDIT auditor (policy v3). The reproducer
+`docs/v2/evidence/issue414-candidate-b-20261222/guard-vectors.mjs` lists every vector; 39 further guard-spawning boundary
+tests (`AFLDB-ISSUE-414: …`) carry the same `[requires Node 22: …]` declaration off the qualified majors, so off Node 22
+the file declares 55 such skips, not 16.
+
+**Condition on the next real rehearsal (AFLDB-ISSUE-414, review R414 MED-3; not a merge blocker).** The hardening is
+proven at fixture level only. Before the hardened guard is relied on for an ISSUE-316/320 rehearsal, run one end-to-end
+rehearsal on streamanator, Node 22.23.2, with a policy-v3 (LD_AUDIT) package, and record its wall time against the
+previous run: every TypeScript module of a guarded process now costs one `execFileSync` of the esbuild binary instead of
+a call into a long-lived worker, and a worker started by any dependency on that path is now a hard refusal.
 
 ## 2. Python
 
@@ -412,7 +422,7 @@ Not authoritative. Known differences, all declared in the tests:
   by title.
 - The `b1a-successor-lib` P10 historical-scenarios test gets a 300 s budget on Windows only (Git Bash spawns slowly).
 - Python-backed suites need `AFLDB_PYTHON` pointing at your own interpreter with psycopg (section 2).
-- On Node 26 the 39 guard-spawning `db-test-rebuild` cases (16 before AFLDB-ISSUE-414 Candidate B) are `[requires Node 22: …]` and the inverse refusal test runs
+- On Node 26 the 55 guard-spawning `db-test-rebuild` cases (16 before AFLDB-ISSUE-414 Candidate B) are `[requires Node 22: …]` and the inverse refusal test runs
   (section 1).
 - The test preflight blocks on Node 26; use `npm run test:preflight -- --allow-unsupported-node` for quick feedback.
 - Measured 22 Dec 2026 (Node 26.13.1, an isolated venv with psycopg and tzdata, the snapshots copied by name): 220 files,

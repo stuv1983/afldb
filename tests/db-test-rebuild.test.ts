@@ -8,7 +8,7 @@ import { delimiter, isAbsolute, join } from 'node:path';
 import * as nativeFs from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { inventoryEntries, strictJson, verifyRehearsalPackage, launchRehearsal, resolutionLaunch, assertRehearsalResolution, guardedListenerTool, pythonStartupLandmarks, nativePolicyText, assertLauncherNativeImage, assertQualifiedLauncherNode, LAUNCHER_QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-package.mjs';
-import { assertNativeEnforcement, assertQualifiedNode, QUALIFIED_NODE_MAJORS, REFUSED_BUILTINS } from '../tools/v2/rehearsal-resolution-guard.mjs';
+import { assertNativeEnforcement, assertQualifiedNode, QUALIFIED_NODE_MAJORS, REFUSED_BUILTINS, RESOLUTION_REFUSED_CODE } from '../tools/v2/rehearsal-resolution-guard.mjs';
 import { EXPECTED_NODE_MAJOR } from '../tools/dev/test-preflight-core';
 
 import {
@@ -759,9 +759,77 @@ describe('ISSUE-316 ladder-season-scope', () => {
         const ts = g.run(`const { v } = require('./lib'); const w: number = require('bound'); console.log(v + w);`);
         expect(ts.status, childOutput(ts.stderr)).toBe(0); expect(ts.stdout.trim()).toBe('49');
       });
-      it('AFLDB-ISSUE-414: the guard refuses exactly the builtins that load native code without process.dlopen', () => {
+      it('AFLDB-ISSUE-414: the guard refuses the builtin modules found to load native code without process.dlopen', () => {
+        // The surfaces considered are listed in docs/v2/evidence/issue414-candidate-b-20261222/README.md section 6; the
+        // OpenSSL engine entry points are refused separately (crypto and TLS cannot be refused wholesale).
         expect([...REFUSED_BUILTINS]).toEqual(['ffi', 'sqlite']);
         expect(Object.isFrozen(REFUSED_BUILTINS)).toBe(true);
+        expect(RESOLUTION_REFUSED_CODE).toBe('ERR_REHEARSAL_RESOLUTION_REFUSED');
+      });
+      // Review R414 MED-1: on Node 22 the registerHooks resolve hook does not run for require.resolve or a direct
+      // Module._resolveFilename call, so only guardCJSResolution acts here. Each of these fails with the wrapper removed
+      // (reproducer --variant nowrap, vectors M1-M5, recorded in the evidence README).
+      it.skipIf(!qualified).each([
+        ['require.resolve of a resolvable ambient module', (_f: ReturnType<typeof realFixture>) => `console.log('reached ' + require.resolve('ambient'));`],
+        ['a direct Module._resolveFilename of an unbound addon', (f: ReturnType<typeof realFixture>) => { f.put(join(f.src, 'addon.node'), JUNK); return `console.log('reached ' + require('node:module')._resolveFilename('./addon.node', module));`; }],
+        ['a direct Module._resolveFilename of the ambient module', (_f: ReturnType<typeof realFixture>) => `console.log('reached ' + require('node:module')._resolveFilename('ambient', module));`],
+        ['require.resolve of a bound dependency whose bytes changed', (f: ReturnType<typeof realFixture>) => { f.put(f.dependency, 'module.exports = 43;'); return `console.log('reached ' + require.resolve('bound'));`; }],
+      ])(`AFLDB-ISSUE-414: the CommonJS resolver wrapper refuses %s${N22}`, (_name, code) => {
+        const f = realFixture('cjs');
+        refusedChild(f.run(code(f)));
+      });
+      it.skipIf(!qualified)(`AFLDB-ISSUE-414: require.resolve finds a bound dependency through the bound search root only, and a refusal carries a stable code${N22}`, () => {
+        const f = realFixture('cjs');
+        const result = f.run(`console.log(require.resolve('bound')); try { require.resolve('ambient'); } catch (e) { console.log(e.code); }`);
+        expect(result.status, childOutput(result.stderr)).toBe(0);
+        expect(result.stdout.trim().split(/\r?\n/)).toEqual([f.dependency, RESOLUTION_REFUSED_CODE]);
+      });
+      // Review R414 MED-2: OpenSSL engines map a shared object without process.dlopen.
+      it.skipIf(!qualified).each([
+        ['cjs', 'crypto.setEngine through require', `try { require('node:crypto').setEngine(ADDON); console.log('reached ok'); } catch (e) { if (e.code === RC) throw e; console.log('reached ' + e.code); }`],
+        ['mjs', 'crypto.setEngine through a named ESM import', `import { setEngine } from 'node:crypto'; try { setEngine(ADDON); console.log('reached ok'); } catch (e) { if (e.code === RC) throw e; console.log('reached ' + e.code); }`],
+        ['cjs', 'crypto.setEngine through process.getBuiltinModule', `try { process.getBuiltinModule('node:crypto').setEngine(ADDON); console.log('reached ok'); } catch (e) { if (e.code === RC) throw e; console.log('reached ' + e.code); }`],
+        ['cjs', 'tls.createSecureContext privateKeyEngine', `try { require('node:tls').createSecureContext({ privateKeyEngine: ADDON, privateKeyIdentifier: 'k' }); console.log('reached ok'); } catch (e) { if (e.code === RC) throw e; console.log('reached ' + e.code); }`],
+        ['cjs', 'tls.connect clientCertEngine', `const s = require('node:tls').connect({ host: '127.0.0.1', port: 9, clientCertEngine: ADDON }); s.on('error', (e) => { if (e.code === RC) throw e; console.log('reached ' + e.code); });`],
+        ['cjs', 'https.request clientCertEngine', `const r = require('node:https').request({ host: '127.0.0.1', port: 9, clientCertEngine: ADDON }); r.on('error', (e) => { if (e.code === RC) throw e; console.log('reached ' + e.code); }); r.end();`],
+      ])(`AFLDB-ISSUE-414: refuses an OpenSSL engine (%s entry) through %s${N22}`, (extension, _name, code) => {
+        const f = realFixture(extension), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        refusedChild(f.run(code.split('ADDON').join(JSON.stringify(addon)).split('RC').join(JSON.stringify(RESOLUTION_REFUSED_CODE))));
+      });
+      it.skipIf(!qualified)(`AFLDB-ISSUE-414: ordinary TLS contexts and crypto still work under the engine locks${N22}`, () => {
+        const f = realFixture('cjs');
+        const result = f.run(`const c = require('node:tls').createSecureContext({}); console.log(typeof c.context, require('node:crypto').createHash('sha256').update('x').digest('hex').length);`);
+        expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('object 64');
+      });
+      // Review R414 LOW-5: the refused builtins on the runner-style CommonJS TypeScript path and from CommonJS that ESM loads.
+      it.skipIf(!qualified).each([
+        ['the runner-style CommonJS TypeScript path requires node:sqlite', 'ts', `const { DatabaseSync } = require('node:sqlite'); try { new DatabaseSync(':memory:', { allowExtension: true }).loadExtension(ADDON); } catch (e: any) { console.log('reached ' + e.code); }`],
+        ['a bound .cjs that ESM imports requires node:sqlite', 'mjs', `import s from './lib.cjs'; console.log('reached ' + typeof s.DatabaseSync);`],
+      ])(`AFLDB-ISSUE-414: refuses node:sqlite when %s${N22}`, (_name, extension, code) => {
+        const f = extension === 'ts' ? commonjsFixture() : realFixture(extension), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        if (extension === 'mjs') { f.put(join(f.src, 'lib.cjs'), `module.exports = require('node:sqlite');`); f.bind(join(f.src, 'lib.cjs')); }
+        refusedChild(f.run(code.split('ADDON').join(JSON.stringify(addon))));
+      });
+      it.skipIf(!qualified)(`AFLDB-ISSUE-414: refuses node:ffi on the runner-style CommonJS TypeScript path, or finds no such builtin${N22}`, () => {
+        const f = commonjsFixture(), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        const result = f.run(`const ffi = require('node:ffi'); try { ffi.dlopen(${JSON.stringify(addon)}); } catch (e: any) { console.log('reached ' + e.code); }`);
+        // Asserts what THIS runtime must do: refused where node:ffi exists (Node 26), absent where it does not (22, 24).
+        if (isBuiltin('node:ffi')) refusedChild(result);
+        else {
+          expect(result.status).not.toBe(0); expect(String(result.stdout)).not.toMatch(/\breached\b/);
+          expect(String(result.stderr)).toMatch(/ERR_UNKNOWN_BUILTIN_MODULE|No such built-in module|Rehearsal resolution refused/);
+        }
+      });
+      // Review R414 LOW-1: dlopen receives exactly the path that was checked; a path the kernel would resolve differently
+      // (`..`, possibly through a symlink) is refused, even when it names a bound addon.
+      it.skipIf(!qualified)(`AFLDB-ISSUE-414: process.dlopen refuses a non-canonical path to a bound addon${N22}`, () => {
+        const f = realFixture('cjs'), bound = join(f.src, 'bound.node');
+        f.put(bound, JUNK); f.bind(bound); f.put(join(f.src, 'sub', 'keep'), '');
+        const indirect = f.src + (process.platform === 'win32' ? '\\sub\\..\\bound.node' : '/sub/../bound.node');
+        refusedChild(f.run(`process.dlopen({ exports: {} }, ${JSON.stringify(indirect)}); console.log('loaded');`));
       });
       it.skipIf(!qualified).each(['mjs', 'cjs', 'ts'])(`loads a real bound dependency through %s and the actual tsx preload${N22}`, (extension) => {
         const f = realFixture(extension);
