@@ -3,6 +3,14 @@
 Stream G of the 22-23 Dec overnight cycle. Branch `claude/on-414` from origin/main `4c39faa9`. No production contact, no
 shared database, no PostgreSQL cluster (everything here is DB-free).
 
+> **Mapping (read first; review R414 LOW-3).** This evidence ships on `claude/on-414-hardening`, which carries the
+> hardening WITHOUT the requalification. There `QUALIFIED_NODE_MAJORS` and `LAUNCHER_QUALIFIED_NODE_MAJORS` stay `[22]`:
+> **Node 24 and 26 are not qualified on this branch.** Commit map: `98ca5b3c` = `2df315fc`, `40923ff3` = `37277d27`,
+> `1ece59c7` = `31e17023`, `2aa0635e` = `dd93b30d` (cherry-picks; guard sha256 `bcc2fb26…c706` at `40923ff3` and
+> `dd93b30d`), then the review fixes `a32fe011` and later (section 7). `8c6ae2f1` (lists `[22, 24, 26]`) is a separate
+> proposal on `claude/on-414` and is NOT merged; the `runs/c2-8c6ae2f1/` outputs and every "24/26 qualified" row below
+> describe that proposal only. The 24/26 runs on this branch use `--variant nogate` (gate removed in a scratch copy).
+
 ## 1. Runtimes and host
 
 streamanator (Linux x64), fresh disposable workspace `/mnt/ssd/afldb-overnight-20261222/G` (a clone of the branch;
@@ -128,6 +136,11 @@ the native images of W2, S1, S2, N8 and N9, but nothing covered JavaScript in a 
 | `8c6ae2f1` (lists `[22, 24, 26]`) | 22.23.2, 24.24.0, 26.13.1 | **1,201 / 0 / 1** on each (the 1 skip is the inverse refusal test, which needs an unqualified major) | 0 | 92 / 0 / 0 | 0 |
 | `98ca5b3c`, Windows workstation (non-authoritative) | 26.13.1 | 1,160 / 0 / 42 | 0 | | |
 
+On a `[22]` branch the six translator-path tests (N5, N7, N10, R10, N11, N12 equivalents) do not discriminate on
+Node 22, where the resolve hook already covers that path, and they are declared skips on 24/26; for them the reproducer
+(`nogate` on 24/26) is the only evidence. The resolver wrapper itself is discriminated on Node 22 by the review-fix tests
+of section 7.
+
 The 24 new tests: 23 guard-spawning boundary cases titled `AFLDB-ISSUE-414: …` (runner-style CommonJS TS: unbound addon
 without extension, changed bound addon, unbound addon behind a bound relative module, changed bound bare dependency;
 unbound addon behind CommonJS loaded from ESM `.mjs` and `.ts`; direct `process.dlopen` and `Module._extensions['.node']`;
@@ -144,7 +157,77 @@ Static checks at `1ece59c7` (same code as `8c6ae2f1`), Windows workstation Node 
   cluster). The real rehearsal runtime record binds Node v22.23.2 by content; qualifying 24/26 does not make one run there.
 - The Linux LD_AUDIT native auditor (policy v3) was not exercised on 24/26 (the fixture policy has no `native_auditor`).
 - Behaviour change on Node 22 as well: esbuild's sync API now runs through `child_process` (`ESBUILD_WORKER_THREADS=0`)
-  instead of a worker thread, and worker threads are refused in a guarded process. No guarded workflow starts a worker
-  (`git grep worker_threads` over `src`, `tools`, `packages`: only the guard).
+  instead of a worker thread, and worker threads are refused in a guarded process. The worker check was a `git grep
+  worker_threads` over the repository's own `src`, `tools` and `packages` only (it finds just the guard). It did NOT cover
+  dependencies: `next` has 10 files that reference `worker_threads`, and some `src/lib` / `src/db/queries` modules import
+  `next`; whether a rehearsal tool reaches one, and transitive dependencies, were not traced (review R414 LOW-4). A worker
+  constructed on such a path is now a hard refusal mid-rehearsal (fail closed, but a new failure).
+- **Condition on the next real rehearsal (review R414 MED-3, not a merge blocker).** Before the hardened guard is relied on
+  for an ISSUE-316/320 rehearsal, run one end-to-end rehearsal on streamanator, Node 22.23.2, with a policy-v3 (LD_AUDIT)
+  package: record wall time against the previous run (one `execFileSync` of esbuild per TypeScript module; each new module
+  hashed up to four times), and confirm no dependency starts a worker. That run also settles LOW-4.
 - The refused-builtin list is a denylist (`ffi`, `sqlite`). A future major that adds another native-code builtin needs
-  the reproducer re-run before it is qualified; that is why qualification stays per major.
+  the reproducer re-run before it is qualified; that is why qualification stays per major. Stricter still (review R414
+  point 3): the translator closure rests on Node calling the monkey-patchable `Module._resolveFilename`, which Node's own
+  source marks "TODO: do not depend on", so any new Node binary, even a minor inside a qualified major, needs a fresh
+  reproducer and boundary run before a runtime record is issued for it.
+- An unguarded Node child is still one call away (`child_process.spawn(process.execPath, …)`, `-e`, `cluster` with
+  changed `execArgv`, `process.execve`): the JavaScript twin of the worker case, out of scope before and after (the bound
+  `rehearsalSpawn` and `fork()` carry the preload). The lock stops replacement of `process.dlopen`, not deliberate code
+  (calling the guard's exported `initialize`, reassigning `Module._resolveFilename`, patching `fs`, `require.cache`).
+
+Native-loading and out-of-preload surfaces considered on Node 22 (review R414 MED-2):
+
+| Class | Surface | Status |
+|---|---|---|
+| Native load without `process.dlopen` | `node:sqlite` `loadExtension`; `node:ffi` (absent on 22, unflagged on 26) | refused (`REFUSED_BUILTINS`) |
+| Native load without `process.dlopen` | `crypto.setEngine`; TLS `privateKeyEngine` / `clientCertEngine` (native `SecureContext` `setEngineKey` / `setClientCertEngine`) | refused (locked entry points) |
+| Native load | `process.dlopen`; `Module._extensions['.node']`; `import` of `.node` (flag-gated) | checked, exact path |
+| Native load the JS layer does not see | `OPENSSL_CONF` engines/providers; glibc NSS modules (`dns.lookup`, `os.userInfo`); gconv | LD_AUDIT auditor (policy v3) only |
+| Native load | `process._linkedBinding`, `process.binding` | no file load |
+| Code outside the preload | `worker_threads.Worker` | refused |
+| Code outside the preload | `child_process`, `cluster`, `process.execve`, `node:test` `run()` | not covered, by design |
+| Arbitrary bytes | `vm`, `eval` / `Function`, `Module.prototype._compile`, `node:repl`, `node:inspector`, `WebAssembly` / `node:wasi`, a later `module.register` / `registerHooks`, `module.enableCompileCache` / `NODE_COMPILE_CACHE` | out of scope (reviewed code must not) |
+| No native load found | `v8`, `zlib`, `dns` (c-ares), `sea`, `trace_events` | none |
+
+## 7. Review R414 fixes (`a32fe011`, branch `claude/on-414-hardening`, lists `[22]`)
+
+The independent review (`D:\tmp\overnight-20261222\returns\R414\REVIEW.md`: MERGE-WITH-FIXES, 0 CRIT/HIGH, 3 MED, 5 LOW)
+was addressed in `a32fe011` (guard sha256 `3cd1d591…c126c`). The reproducer grew to 61 vectors:
+- M1-M5: paths where only the `Module._resolveFilename` wrapper acts on Node 22 (`require.resolve`, direct
+  `_resolveFilename`).
+- S3, S4, F5: `node:sqlite` / `node:ffi` on the runner-style path and from CommonJS that ESM loads.
+- E1-E3, T1-T3: OpenSSL engines through `crypto.setEngine` and TLS `privateKeyEngine` / `clientCertEngine`.
+- A11: the control, ordinary TLS and crypto still work.
+- N13: a non-canonical `..` path to a bound addon.
+
+There is also a `--variant nowrap` that deletes both `guardCJSResolution()` calls. Every run below was on streamanator in
+one `heavy.sh` job (`runs/r414-a32fe011/`):
+
+| Run | 22.23.2 | 24.24.0 | 26.13.1 |
+|---|---|---|---|
+| guard at `a32fe011`, as committed | 61/61 | 61 runtime-refused | 61 runtime-refused |
+| `a32fe011`, gate removed (`nogate`) | 61/61 | 61/61 | 61/61 |
+| `a32fe011`, wrapper removed (`nowrap`) | 56/61, open M1-M5 | 56/61, open A4, R10, N6, M3, M5 | the same as 24 |
+| guard at `dd93b30d`, gate removed | 54/61, open E1-E3, T1-T3, N13 | the same | the same |
+| `dd93b30d`, `nowrap` | 49/61 (M1-M5 also open) | 49/61 | 49/61 |
+
+Tests at `a32fe011`:
+
+| Suite | Node | Passed / failed / skipped | Exit |
+|---|---|---|---|
+| `db-test-rebuild` | 22.23.2 | **1,217 / 0 / 1** (+16 tests) | 0 |
+| `db-test-rebuild` | 24.24.0, 26.13.1 | 1,163 / 0 / 55 (`[requires Node 22: …]`, informational) | 0 |
+| `workflow-preflight` | 22 / 24 / 26 | 92 / 0 / 0 | 0 |
+| `npm run typecheck` | 22.23.2 | clean | 0 |
+| `npm run lint:gate` | 22.23.2 | 338 errors in 43 files = ratchet baseline, PASSED | 0 |
+| MED-1 proof: a scratch clone at `a32fe011` with both `guardCJSResolution();` lines deleted | 22.23.2 | **1,212 / 5 / 1** | 1 |
+
+The five failures in the MED-1 proof are exactly the five new resolver tests (`nowrap-db-test-rebuild-v22.23.2.txt`):
+- `require.resolve` of the ambient module;
+- direct `_resolveFilename` of an unbound addon;
+- direct `_resolveFilename` of the ambient module;
+- `require.resolve` after the bound bytes changed;
+- `require.resolve` finding the bound root, with the stable code.
+
+So on Node 22 the wrapper is now covered by tests that fail without it. The scratch clone was deleted after the run.
