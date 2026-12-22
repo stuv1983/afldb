@@ -476,8 +476,10 @@ describe('AFLDB-ISSUE-412 test-environment preflight (--mode test)', () => {
     // would rewrite package-lock.json (and every lockfile_sha256 bound from it).
     expect(pkg.engines).toEqual({ node: `${EXPECTED_NODE_MAJOR}.x` });
     expect(lockRoot.engines).toEqual(pkg.engines);
-    expect([...QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR]);
-    expect([...LAUNCHER_QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR]);
+    // AFLDB-ISSUE-414 Candidate B: the rehearsal guard and launcher are QUALIFIED on 24 and 26 as well (own boundary run);
+    // qualification is not support, so the supported runtime is still the first entry and every declaration below.
+    expect([...QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR, 24, 26]);
+    expect([...LAUNCHER_QUALIFIED_NODE_MAJORS]).toEqual([...QUALIFIED_NODE_MAJORS]);
     const unit = /ExecStart=\S*\/node\/v(\d+)\.(\d+)\.(\d+)\/bin\/node /.exec(read('deploy/afldb.service'));
     expect(unit, 'deploy/afldb.service pins an nvm Node').not.toBeNull();
     const hostVersion = `v${unit![1]}.${unit![2]}.${unit![3]}`;

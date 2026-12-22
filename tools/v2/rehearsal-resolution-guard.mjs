@@ -19,9 +19,11 @@ const refusedBuiltin = (id) => REFUSED_BUILTINS.includes(String(id).replace(/^no
  * Node >= 24 loads runner-style CommonJS TypeScript and native addons through a path that bypasses the
  * registerHooks resolve hook, so an unqualified major is refused outright rather than half-guarded.
  * AFLDB-ISSUE-414 Candidate B (guardCJSResolution, lockNativeAndThreads) closes that path; a major is added here
- * only with its own boundary run, and together with the launcher's LAUNCHER_QUALIFIED_NODE_MAJORS.
+ * only with its own boundary run, and together with the launcher's LAUNCHER_QUALIFIED_NODE_MAJORS. 24 and 26 were
+ * requalified on streamanator (24.24.0, 26.13.1). Qualification is not support: the supported runtime stays
+ * EXPECTED_NODE_MAJOR (deploy/afldb.service), and a rehearsal still runs the content-bound runtime record's Node.
  * Deliberately a different message from `refuse`: negative tests assert on that string. */
-export const QUALIFIED_NODE_MAJORS = Object.freeze([22]);
+export const QUALIFIED_NODE_MAJORS = Object.freeze([22, 24, 26]);
 /** `version` is a test seam for this pure helper only; installResolutionGuard never passes it. */
 export function assertQualifiedNode(version = process.versions.node) {
   const m = /^v?(\d+)\.\d+\.\d+/.exec(String(version));

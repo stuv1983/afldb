@@ -512,7 +512,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
       // ISSUE-412 D1-N: the guard refuses to install on any Node major it is not qualified for, so the cases that
       // spawn Node through it cannot run there. Keyed on the fixed runtime major, never a capability probe.
       const qualified = QUALIFIED_NODE_MAJORS.includes(Number(process.versions.node.split('.')[0]));
-      const N22 = qualified ? '' : ` [requires Node 22: the resolution guard refuses to install on Node ${process.versions.node}]`;
+      const N22 = qualified ? '' : ` [requires a qualified Node major (${QUALIFIED_NODE_MAJORS.join(', ')}): the resolution guard refuses to install on Node ${process.versions.node}]`;
       const put = (p: string, bytes: string | Buffer) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, bytes); };
       beforeAll(() => {
         base = nativeFs.realpathSync(mkdtempSync(join(tmpdir(), 'issue316-resolution-')));
@@ -570,23 +570,24 @@ describe('ISSUE-316 ladder-season-scope', () => {
         };
         return { root, src, entry, sentinel, dependency, ambient, policy, bind, put, launch, run };
       }
-      it('the guard qualifies exactly the supported Node major', () => {
-        expect([...QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR]);
+      it('the guard qualifies the supported Node major first, plus the majors AFLDB-ISSUE-414 Candidate B requalified', () => {
+        // Qualification (the guard holds on that major: its own boundary run) is not support (the runtime the hosts run).
+        expect([...QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR, 24, 26]);
       });
-      it('refuses every unqualified or unparseable Node version, and accepts 22.x', () => {
-        for (const v of ['22.23.2', '22.24.0', 'v22.0.0']) expect(() => assertQualifiedNode(v), v).not.toThrow();
-        for (const v of ['26.13.1', '24.0.0', '20.19.0', '21.7.3', '220.0.0', '2.22.0', '', 'garbage']) {
-          expect(() => assertQualifiedNode(v), v).toThrow(/^Rehearsal runtime refused: Node .* is not a qualified major \(22\)$/);
+      it('refuses every unqualified or unparseable Node version, and accepts 22.x, 24.x and 26.x', () => {
+        for (const v of ['22.23.2', '22.24.0', 'v22.0.0', '24.24.0', '24.0.0', '26.13.1', 'v26.0.0']) expect(() => assertQualifiedNode(v), v).not.toThrow();
+        for (const v of ['20.19.0', '21.7.3', '23.0.0', '25.0.0', '27.0.0', '220.0.0', '2.22.0', '', 'garbage']) {
+          expect(() => assertQualifiedNode(v), v).toThrow(/^Rehearsal runtime refused: Node .* is not a qualified major \(22, 24, 26\)$/);
           expect(() => assertQualifiedNode(v), v).not.toThrow(/Rehearsal resolution refused/);
         }
       });
-      it('AFLDB-ISSUE-414: the external launcher qualifies exactly the guard\'s major and refuses every other version', () => {
+      it('AFLDB-ISSUE-414: the external launcher qualifies exactly the guard\'s majors and refuses every other version', () => {
         // Two lists by design (the launcher module must load where the guard cannot link), pinned equal here.
         expect([...LAUNCHER_QUALIFIED_NODE_MAJORS]).toEqual([...QUALIFIED_NODE_MAJORS]);
-        expect([...LAUNCHER_QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR]);
-        for (const v of ['22.23.2', '22.24.0', 'v22.0.0']) expect(() => assertQualifiedLauncherNode(v), v).not.toThrow();
-        for (const v of ['26.13.1', '24.24.0', '20.19.0', '21.7.3', '23.0.0', '220.0.0', '2.22.0', '', 'garbage']) {
-          expect(() => assertQualifiedLauncherNode(v), v).toThrow(/^Rehearsal runtime refused: Node .* is not a qualified major \(22\)$/);
+        expect([...LAUNCHER_QUALIFIED_NODE_MAJORS]).toEqual([EXPECTED_NODE_MAJOR, 24, 26]);
+        for (const v of ['22.23.2', '22.24.0', 'v22.0.0', '24.24.0', '26.13.1']) expect(() => assertQualifiedLauncherNode(v), v).not.toThrow();
+        for (const v of ['20.19.0', '21.7.3', '23.0.0', '25.0.0', '27.0.0', '220.0.0', '2.22.0', '', 'garbage']) {
+          expect(() => assertQualifiedLauncherNode(v), v).toThrow(/^Rehearsal runtime refused: Node .* is not a qualified major \(22, 24, 26\)$/);
           expect(() => assertQualifiedLauncherNode(v), v).not.toThrow(/Rehearsal (resolution|package) refused/);
         }
       });
@@ -605,7 +606,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
           expect(result.stderr).toContain('Rehearsal launcher refused; no successful provenance result');
           expect(result.stderr).not.toContain('Rehearsal runtime refused');
         } else {
-          expect(result.stderr.trim()).toBe(`Rehearsal runtime refused: Node ${process.versions.node} is not a qualified major (22)`);
+          expect(result.stderr.trim()).toBe(`Rehearsal runtime refused: Node ${process.versions.node} is not a qualified major (${LAUNCHER_QUALIFIED_NODE_MAJORS.join(', ')})`);
         }
         expect(existsSync(missing)).toBe(false);
       });
@@ -632,7 +633,7 @@ describe('ISSUE-316 ladder-season-scope', () => {
         expect(naming(/rehearsal-resolution-guard/)).toEqual(['tools/v2/rehearsal-package.mjs']);
         expect(naming(/\bresolutionLaunch\(/)).toEqual(['tools/db/rebuild-test.ts', 'tools/v2/rehearsal-package.mjs']);
       });
-      it.skipIf(qualified)('[requires a non-22 Node: the qualified major has nothing to refuse] the real interpreter refuses to install the guard before the entry runs', () => {
+      it.skipIf(qualified)('[requires an unqualified Node major: a qualified major has nothing to refuse] the real interpreter refuses to install the guard before the entry runs', () => {
         const f = realFixture('mjs');
         const result = f.run(`import { writeFileSync } from 'node:fs'; writeFileSync(${JSON.stringify(f.sentinel)}, 'BAD'); console.log('application');`);
         expect(result.status).not.toBe(0); expect(result.stderr).toContain('Rehearsal runtime refused');

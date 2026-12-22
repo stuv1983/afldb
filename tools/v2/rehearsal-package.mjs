@@ -597,7 +597,7 @@ export function assertLauncherNativeImage(verified, env = process.env, io = fs, 
  * by the resolution guard's preload (its own QUALIFIED_NODE_MAJORS, which must stay equal to this list; a test pins both
  * to EXPECTED_NODE_MAJOR). Kept separate from the guard module, which needs `registerHooks` at link time.
  * `version` is a test seam for this pure helper only; the CLI entry never passes it. */
-export const LAUNCHER_QUALIFIED_NODE_MAJORS = Object.freeze([22]);
+export const LAUNCHER_QUALIFIED_NODE_MAJORS = Object.freeze([22, 24, 26]);
 export function assertQualifiedLauncherNode(version = process.versions.node) {
   const m = /^v?(\d+)\.\d+\.\d+/.exec(String(version));
   if (!m || !LAUNCHER_QUALIFIED_NODE_MAJORS.includes(Number(m[1]))) {

@@ -37,8 +37,8 @@ Where an unsupported runtime is refused before work starts (AFLDB-ISSUE-414):
 |---|---|
 | `npm run test:preflight` | FAIL, BLOCKED, exit 1. `--allow-unsupported-node` (test mode only) makes it a WARN labelled not authoritative |
 | `npm run preflight -- --mode rebuild` | WARN only (the shared-database rebuild may be driven from a workstation on another major) |
-| rehearsal launcher `tools/v2/rehearsal-package.mjs` | "Rehearsal runtime refused: Node X is not a qualified major (22)", exit 2, before the launch specification is read or any package byte is hashed |
-| rehearsal resolution guard (preload of every guarded child) | the same refusal, before any hook is installed |
+| rehearsal launcher `tools/v2/rehearsal-package.mjs` | on a major other than 22, 24 or 26: "Rehearsal runtime refused: Node X is not a qualified major (22, 24, 26)", exit 2, before the launch specification is read or any package byte is hashed. 24 and 26 are qualified (AFLDB-ISSUE-414 Candidate B), not supported: a real rehearsal still runs the runtime record's content-bound Node |
+| rehearsal resolution guard (preload of every guarded child) | the same refusal on the same majors, before any hook is installed |
 | `deploy/release.mjs` | refuses unless it runs on the interpreter `deploy/afldb.service` pins (`--allow-node-mismatch` overrides) |
 
 Implementation, merge, read-only, promotion and deploy preflights do not check the major. Round 2 of AFLDB-ISSUE-412 found why Node 26 failed "loads the runner-style CommonJS TypeScript path"
@@ -59,8 +59,15 @@ Candidate B (AFLDB-ISSUE-414, 22-23 Dec 2026) hardens the guard on every major, 
 code without `process.dlopen`) are refused, including through `process.getBuiltinModule`; worker threads are refused (the
 guard does not reach a worker's loader), and esbuild's sync API runs without a worker (`ESBUILD_WORKER_THREADS=0`). The
 reproducer `docs/v2/evidence/issue414-candidate-b-20261222/guard-vectors.mjs` lists every vector; 23 further
-guard-spawning boundary tests (`AFLDB-ISSUE-414: …`) carry the same `[requires Node 22: …]` declaration off the
-qualified majors, so off Node 22 the file declares 39 such skips, not 16.
+guard-spawning boundary tests (`AFLDB-ISSUE-414: …`) run on every qualified major.
+
+Requalification (AFLDB-ISSUE-414, separate commit): with every vector closed and the boundary run green on streamanator
+(24.24.0 and 26.13.1, workspace-local), 24 and 26 were added to BOTH `QUALIFIED_NODE_MAJORS` and
+`LAUNCHER_QUALIFIED_NODE_MAJORS` (now `[22, 24, 26]`). Qualification is not support: `EXPECTED_NODE_MAJOR`, `engines`,
+`deploy/afldb.service`, the settle wrappers and the test preflight stay at 22. The 39 guard-spawning cases are declared
+`[requires a qualified Node major (22, 24, 26): …]` only on another major; the inverse refusal test
+(`[requires an unqualified Node major]`) now runs on none of the hosts or the workstation, and the pure version tests
+keep the refusal covered.
 
 ## 2. Python
 
@@ -412,8 +419,8 @@ Not authoritative. Known differences, all declared in the tests:
   by title.
 - The `b1a-successor-lib` P10 historical-scenarios test gets a 300 s budget on Windows only (Git Bash spawns slowly).
 - Python-backed suites need `AFLDB_PYTHON` pointing at your own interpreter with psycopg (section 2).
-- On Node 26 the 39 guard-spawning `db-test-rebuild` cases (16 before AFLDB-ISSUE-414 Candidate B) are `[requires Node 22: …]` and the inverse refusal test runs
-  (section 1).
+- On Node 26 the guard-spawning `db-test-rebuild` cases run (Node 26 is a qualified guard major since AFLDB-ISSUE-414
+  Candidate B); the inverse refusal test is the declared skip (section 1).
 - The test preflight blocks on Node 26; use `npm run test:preflight -- --allow-unsupported-node` for quick feedback.
 - Measured 22 Dec 2026 (Node 26.13.1, an isolated venv with psycopg and tzdata, the snapshots copied by name): 220 files,
   14,325 passed, 0 failed, 227 skipped. The 122 failing tests of PR #90's Windows run (plus one file-level failure) were 101 missing
@@ -442,7 +449,7 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 |---|---|---|---|
 | 19 | `special-records-replay-parity` | DB-backed blocks | yes: the integration list includes the file |
 | 1 | `fitzroy-core-import` alias reference | DB-backed block | yes: the integration list includes the file |
-| 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
+| 1 | `db-test-rebuild` inverse refusal | `[requires an unqualified Node major]`: on a qualified major (22, 24, 26) there is nothing to refuse | only on an unqualified major (none in use); the pure `assertQualifiedNode` / `assertQualifiedLauncherNode` tests cover the refusal everywhere |
 | 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
 | 2 | `v2-brownlow-production-correction` B1, B2 | need `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` (re-pinned 2025 sources) | yes: run with the root set (AFLDB-ISSUE-413) |
 
