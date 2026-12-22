@@ -1,0 +1,164 @@
+== e2e live start 2026-12-22T21:02:05Z head 196a3e80dc7867155dfedfa4272a61d824ae828c node v22.23.2 status 0 club-list label club-lists-20260905
+== e2e rebuild start 2026-12-22T21:02:05Z head 196a3e80dc7867155dfedfa4272a61d824ae828c node v22.23.2 status 0 club-list label club-lists-20260905
+rb-create rc=0 1s 2026-12-22T21:02:06Z
+live-copy rc=0 6s 2026-12-22T21:02:11Z
+live-state0 rc=0 1s 2026-12-22T21:02:12Z
+live-accept rc=1 1s 2026-12-22T21:02:13Z
+live-state1 rc=0 1s 2026-12-22T21:02:14Z
+== e2e rebuild start 2026-12-22T21:04:04Z head 196a3e80dc7867155dfedfa4272a61d824ae828c node v22.23.2 status 0 club-list label club-lists-20260905
+== e2e live start 2026-12-22T21:04:04Z head 196a3e80dc7867155dfedfa4272a61d824ae828c node v22.23.2 status 0 club-list label club-lists-20260905
+drop-db: afldb_v2_p421rb2_test dropped
+drop-db: afldb_v2_p421live_test dropped
+rb-create rc=0 4s 2026-12-22T21:04:25Z
+live-copy rc=0 14s 2026-12-22T21:04:35Z
+live-state0 rc=0 1s 2026-12-22T21:04:36Z
+live-accept rc=0 1s 2026-12-22T21:04:37Z
+live-state1 rc=0 1s 2026-12-22T21:04:38Z
+rb-run rc=1 31s 2026-12-22T21:04:56Z
+isolated-pg: afldb_v2_p421rb2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55710); running node
+REFUSED: Refusing to rebuild 'afldb_v2_p421rb2_test': the only explicit rebuild targets are 'afldb_test' (normal test/integration rebuild), 'code_test_db' (disposable full-rebuild rehearsal). A target is never inferred from a DSN.
+rb-state rc=1 1s 2026-12-22T21:04:57Z
+== e2e rebuild done 2026-12-22T21:04:57Z
+== e2e rebuild start 2026-12-22T21:07:13Z head 196a3e80dc7867155dfedfa4272a61d824ae828c node v22.23.2 status 0 club-list label club-lists-20260905
+refused: afldb_v2_rb_p421b_test does not exist
+rb-create rc=0 1s 2026-12-22T21:07:14Z
+== e2e live start 2026-12-22T21:08:31Z head 777f9d45fb44725d1b6742c5bd975048091de19a node v22.23.2 status 0 club-list label club-lists-20260905
+drop-db: afldb_v2_p421live_test dropped
+live-copy rc=0 2s 2026-12-22T21:08:33Z
+live-state0 rc=0 1s 2026-12-22T21:08:34Z
+live-accept rc=0 1s 2026-12-22T21:08:35Z
+live-state1 rc=0 1s 2026-12-22T21:08:36Z
+live-import-dg rc=0 582s 2026-12-22T21:18:18Z
+live-import-dob rc=0 2s 2026-12-22T21:18:20Z
+live-state2 rc=0 1s 2026-12-22T21:18:21Z
+live-replay-dry rc=0 1s 2026-12-22T21:18:22Z
+data_issue adjudications (dry run, rolled back): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0
+== e2e live done 2026-12-22T21:18:22Z
+rb-run rc=0 1803s 2026-12-22T21:37:17Z
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION first_kick_goal_rows_missing_provenance = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION PASSED: 91 checks
+
+Rebuild complete.
+WARNING: NO BRIDGE (--draftguru-bridge not given) — draft picks will be UNLINKED; Grid Solver draft builders will be near-empty (AFLDB-ISSUE-379)
+rb-state rc=0 0s 2026-12-22T21:37:17Z
+== e2e rebuild done 2026-12-22T21:37:17Z
+== e2e promote start 2026-12-22T21:44:42Z head 777f9d45fb44725d1b6742c5bd975048091de19a node v22.23.2 status 0 club-list label club-lists-20260905
+dump-live rc=0 8s 2026-12-22T21:44:50Z
+dump-rebuilt rc=0 8s 2026-12-22T21:44:58Z
+091683037a93ddb909fe5d20f314ef7b0de8bc875728eac3b00fe774bece18e0  /mnt/ssd/afldb-cycle-20261223/P/e2e/live.dump
+6e7b1b85bf16ecf590c5c4c12ac4a5bdf99b44e50ad234c2071d83e9a4097061  /mnt/ssd/afldb-cycle-20261223/P/e2e/rebuilt.dump
+plan rc=0 1s 2026-12-22T21:44:59Z
+77:           --single-transaction --exit-on-error --table=data_issue_adjudications '/mnt/ssd/afldb-cycle-20261223/P/e2e/live.dump'
+cand-create rc=0 2s 2026-12-22T21:45:01Z
+24
+cand-truncate rc=0 0s 2026-12-22T21:45:01Z
+cand-reinstate rc=0 2s 2026-12-22T21:45:03Z
+cand-resync rc=0 0s 2026-12-22T21:45:03Z
+cand-privileges rc=0 1s 2026-12-22T21:45:04Z
+cand-overrides rc=0 1s 2026-12-22T21:45:05Z
+cand-state0 rc=0 1s 2026-12-22T21:45:06Z
+pre-copy rc=0 2s 2026-12-22T21:45:08Z
+cand-replay-dry rc=1 1s 2026-12-22T21:45:09Z
+replay failed (nothing committed): operator does not exist: boolean -> unknown
+cand-replay rc=1 0s 2026-12-22T21:45:09Z
+replay failed (nothing committed): operator does not exist: boolean -> unknown
+cand-state1 rc=0 1s 2026-12-22T21:45:10Z
+cand-replay2 rc=1 1s 2026-12-22T21:45:11Z
+replay failed (nothing committed): operator does not exist: boolean -> unknown
+cand-state2 rc=0 1s 2026-12-22T21:45:12Z
+cand-import-dg rc=0 41s 2026-12-22T21:45:53Z
+cand-import-dob rc=0 2s 2026-12-22T21:45:55Z
+cand-state3 rc=0 1s 2026-12-22T21:45:56Z
+cand-replay3 rc=1 1s 2026-12-22T21:45:57Z
+replay failed (nothing committed): operator does not exist: boolean -> unknown
+== e2e promote done 2026-12-22T21:45:57Z
+== e2e changed start 2026-12-22T21:45:58Z head 777f9d45fb44725d1b6742c5bd975048091de19a node v22.23.2 status 0 club-list label club-lists-20260905
+chg-copy rc=0 2s 2026-12-22T21:46:00Z
+chg-mutate rc=0 4s 2026-12-22T21:46:04Z
+{"db":"afldb_v2_p421chg_test","backlogSubject":"draftguru-person:https://www.draftguru.com.au/players/aaron_black/1","writer":{"opened":0,"refreshed":1,"resolved":0,"superseded":0},"dobSubject":"afltables:players/J/Jack_Hayes1.html","dobIssue":"1"}
+chg-replay rc=1 1s 2026-12-22T21:46:05Z
+isolated-pg: afldb_v2_p421chg_test verified (cluster afldb_v2_isolated, 127.0.0.1:55710); running node
+replay: database afldb_v2_p421chg_test as afldb_import (workflow AFLDB-ISSUE-419)
+replay failed (nothing committed): operator does not exist: boolean -> unknown
+chg-state rc=0 1s 2026-12-22T21:46:06Z
+== e2e changed done 2026-12-22T21:46:06Z
+== e2e live start 2026-12-22T21:47:56Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2 status 0 club-list label club-lists-20260905
+drop-db: afldb_v2_p421live_test dropped
+live-copy rc=0 4s 2026-12-22T21:48:01Z
+live-state0 rc=0 0s 2026-12-22T21:48:01Z
+live-accept rc=0 2s 2026-12-22T21:48:03Z
+live-state1 rc=0 1s 2026-12-22T21:48:04Z
+live-import-dg rc=0 133s 2026-12-22T21:50:17Z
+live-import-dob rc=0 3s 2026-12-22T21:50:20Z
+live-state2 rc=0 1s 2026-12-22T21:50:21Z
+live-replay-dry rc=0 1s 2026-12-22T21:50:22Z
+data_issue adjudications (dry run, rolled back): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0
+== e2e live done 2026-12-22T21:50:22Z
+== e2e promote start 2026-12-22T21:50:22Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2 status 0 club-list label club-lists-20260905
+dump-live rc=0 8s 2026-12-22T21:50:30Z
+dump-rebuilt rc=0 9s 2026-12-22T21:50:39Z
+c63df0a32b2c7f24b990fc1459be293919b0556e84e091b678a22c9a1f010dbd  /mnt/ssd/afldb-cycle-20261223/P/e2e/live.dump
+e96feb3c46d64a808d435c6c070e21f6d61ab0f8e8216b80d988f08832eeedcf  /mnt/ssd/afldb-cycle-20261223/P/e2e/rebuilt.dump
+plan rc=0 1s 2026-12-22T21:50:40Z
+77:           --single-transaction --exit-on-error --table=data_issue_adjudications '/mnt/ssd/afldb-cycle-20261223/P/e2e/live.dump'
+cand-create rc=2 1s 2026-12-22T21:50:41Z
+24
+cand-truncate rc=0 1s 2026-12-22T21:50:42Z
+cand-reinstate rc=0 1s 2026-12-22T21:50:43Z
+cand-resync rc=0 1s 2026-12-22T21:50:44Z
+cand-privileges rc=0 1s 2026-12-22T21:50:45Z
+cand-overrides rc=0 0s 2026-12-22T21:50:45Z
+cand-state0 rc=0 1s 2026-12-22T21:50:46Z
+pre-copy rc=2 1s 2026-12-22T21:50:47Z
+cand-replay-dry rc=0 0s 2026-12-22T21:50:47Z
+data_issue adjudications (dry run, rolled back): 7 subject(s); applied 6, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0
+cand-replay rc=0 1s 2026-12-22T21:50:48Z
+data_issue adjudications (APPLIED): 7 subject(s); applied 6, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0
+cand-state1 rc=0 1s 2026-12-22T21:50:49Z
+cand-replay2 rc=0 1s 2026-12-22T21:50:50Z
+data_issue adjudications (APPLIED): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0
+cand-state2 rc=0 1s 2026-12-22T21:50:51Z
+== chain4 stopped at promote (stale candidate copies: create-db rc=2); superseded by chain5 2026-12-22T21:54:15Z
+== e2e promote start 2026-12-22T21:54:16Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2 status 0 club-list label club-lists-20260905
+dump-live rc=0 7s 2026-12-22T21:54:23Z
+dump-rebuilt rc=0 7s 2026-12-22T21:54:30Z
+1710f2bcb2f8cf0bc772d1a6ac8bd3da9d0ac61bf40c1aa6f6f4962decdff0ab  /mnt/ssd/afldb-cycle-20261223/P/e2e/live.dump
+e5e60a7731368ef68a8558840ef75c48570e6c64d857bf6d3a32e559c9340ed9  /mnt/ssd/afldb-cycle-20261223/P/e2e/rebuilt.dump
+plan rc=0 1s 2026-12-22T21:54:31Z
+77:           --single-transaction --exit-on-error --table=data_issue_adjudications '/mnt/ssd/afldb-cycle-20261223/P/e2e/live.dump'
+drop-db: afldb_v2_p421cand_test dropped
+cand-create rc=0 1s 2026-12-22T21:54:33Z
+24
+cand-truncate rc=0 1s 2026-12-22T21:54:34Z
+cand-reinstate rc=0 1s 2026-12-22T21:54:35Z
+cand-resync rc=0 1s 2026-12-22T21:54:36Z
+cand-privileges rc=0 1s 2026-12-22T21:54:37Z
+cand-overrides rc=0 0s 2026-12-22T21:54:37Z
+cand-state0 rc=0 1s 2026-12-22T21:54:38Z
+drop-db: afldb_v2_p421pre_test dropped
+pre-copy rc=0 2s 2026-12-22T21:54:41Z
+cand-replay-dry rc=0 1s 2026-12-22T21:54:42Z
+data_issue adjudications (dry run, rolled back): 7 subject(s); applied 6, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0
+cand-replay rc=0 0s 2026-12-22T21:54:42Z
+data_issue adjudications (APPLIED): 7 subject(s); applied 6, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0
+cand-state1 rc=0 1s 2026-12-22T21:54:43Z
+cand-replay2 rc=0 1s 2026-12-22T21:54:44Z
+data_issue adjudications (APPLIED): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0
+cand-state2 rc=0 0s 2026-12-22T21:54:44Z
+cand-import-dg rc=0 2384s 2026-12-22T22:34:28Z
+cand-import-dob rc=0 2s 2026-12-22T22:34:30Z
+cand-state3 rc=0 1s 2026-12-22T22:34:31Z
+cand-replay3 rc=0 1s 2026-12-22T22:34:32Z
+data_issue adjudications (APPLIED): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0
+== e2e promote done 2026-12-22T22:34:32Z
+== e2e changed start 2026-12-22T22:34:33Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2 status 0 club-list label club-lists-20260905
+drop-db: afldb_v2_p421chg_test dropped
+chg-copy rc=0 2s 2026-12-22T22:34:36Z
+chg-mutate rc=0 4s 2026-12-22T22:34:40Z
+{"db":"afldb_v2_p421chg_test","backlogSubject":"draftguru-person:https://www.draftguru.com.au/players/aaron_black/1","writer":{"opened":0,"refreshed":1,"resolved":0,"superseded":0},"dobSubject":"afltables:players/J/Jack_Hayes1.html","dobIssue":"1"}
+chg-replay rc=0 1s 2026-12-22T22:34:41Z
+  evidence_changed: adjudication 1 unlinked_player_with_games draftguru-person:https://www.draftguru.com.au/players/aaron_black/1 (issue 3)
+  reopened: adjudication 8 unlinked_player_with_games draftguru-person:https://www.draftguru.com.au/players/aaron_edwards/1
+data_issue adjudications (APPLIED): 7 subject(s); applied 4, already_applied 0, evidence_changed 2, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0
+chg-state rc=0 1s 2026-12-22T22:34:42Z
+== e2e changed done 2026-12-22T22:34:42Z
