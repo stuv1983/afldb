@@ -714,17 +714,22 @@ describe('POST /api/internal/revalidate-season', () => {
     delete process.env.AFLDB_WORKER_COUNT;
   });
 
-  it('invalidates exactly the season page and its Brownlow page, as concrete paths', async () => {
+  it('invalidates exactly the season page, its Brownlow page and its fixture page, as concrete paths, then the club pages', async () => {
     const response = await POST(post({ season: 2026 }));
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({
-      ok: true, path: '/seasons/2026', paths: ['/seasons/2026', '/brownlow/2026'],
+      ok: true, path: '/seasons/2026', paths: ['/seasons/2026', '/brownlow/2026', '/seasons/2026/fixtures'],
+      clubPages: '/clubs/[slug]',
     });
     // AFLDB-ISSUE-371: a concrete path takes no type argument; with 'page' it
     // would name a '/brownlow/2026/page' tag no page carries. AFLDB-ISSUE-372:
     // no award-season pattern either: `/awards/[slug]/[season]` is dynamic
     // (no generateStaticParams), so it is never cached and needs nothing.
-    expect(mocks.revalidatePath.mock.calls).toEqual([['/seasons/2026'], ['/brownlow/2026']]);
+    // AFLDB-ISSUE-411: the fixture page is concrete too; the club pages (their upcoming-fixture panels) are one route
+    // pattern with its 'page' type, named by the route (never by the caller).
+    expect(mocks.revalidatePath.mock.calls).toEqual([
+      ['/seasons/2026'], ['/brownlow/2026'], ['/seasons/2026/fixtures'], ['/clubs/[slug]', 'page'],
+    ]);
   });
 
   it('AFLDB-ISSUE-372: the award-season route stays uncached, so the fan-out need not name it', () => {
@@ -807,7 +812,7 @@ describe('POST /api/internal/revalidate-season', () => {
       mocks.revalidatePath.mockClear();
       const response = await POST(post({ season: 2026 }, { 'x-forwarded-for': address }));
       expect(response.status, address).toBe(200);
-      expect(mocks.revalidatePath, address).toHaveBeenCalledTimes(2);
+      expect(mocks.revalidatePath, address).toHaveBeenCalledTimes(4);
     }
   });
 
@@ -930,11 +935,12 @@ describe('POST /api/internal/revalidate-season', () => {
       expect(response.status).toBe(200);
       expect(await response.json()).toMatchObject({
         ok: true,
-        paths: ['/seasons/2026', '/brownlow/2026'],
+        paths: ['/seasons/2026', '/brownlow/2026', '/seasons/2026/fixtures'],
         playerPaths: ['/players/old-winner-11', '/players/new-winner-12'],
       });
       expect(mocks.revalidatePath.mock.calls).toEqual([
-        ['/seasons/2026'], ['/brownlow/2026'], ['/players/old-winner-11'], ['/players/new-winner-12'],
+        ['/seasons/2026'], ['/brownlow/2026'], ['/seasons/2026/fixtures'],
+        ['/players/old-winner-11'], ['/players/new-winner-12'], ['/clubs/[slug]', 'page'],
       ]);
     });
 
@@ -943,7 +949,8 @@ describe('POST /api/internal/revalidate-season', () => {
       expect(absent.playerPaths).toEqual([]);
       expect((await POST(post({ season: 2026, playerPaths: [] }))).status).toBe(200);
       expect(mocks.revalidatePath.mock.calls).toEqual([
-        ['/seasons/2026'], ['/brownlow/2026'], ['/seasons/2026'], ['/brownlow/2026'],
+        ['/seasons/2026'], ['/brownlow/2026'], ['/seasons/2026/fixtures'], ['/clubs/[slug]', 'page'],
+        ['/seasons/2026'], ['/brownlow/2026'], ['/seasons/2026/fixtures'], ['/clubs/[slug]', 'page'],
       ]);
     });
 

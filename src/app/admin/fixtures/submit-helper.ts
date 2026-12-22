@@ -33,13 +33,11 @@ export type RoundBatchActionState = AdminActionState & {
 };
 
 /**
- * AFLDB-ISSUE-162 §22/D-7 (binding): no public consumer of a fixture exists
- * yet, so every fixture Server Action returns `revalidatePaths: []` and no
- * `/admin/fixtures/revalidate` route is created in this issue.
- * `useAdminActionSubmit`'s `postRevalidate()` returns before it ever fetches
- * when `paths.length === 0`, so this endpoint is NEVER requested -- named as
- * the route a future public consumer would add, not left as an empty
- * string, so that addition has an unambiguous, already-agreed home.
+ * AFLDB-ISSUE-162 §22/D-7 reserved this route for the first public consumer of
+ * a fixture; AFLDB-ISSUE-411 is that consumer. A committed schedule change now
+ * returns its season's `/seasons/<yyyy>/fixtures` path, and
+ * `useAdminActionSubmit`'s `postRevalidate()` posts it here once the action
+ * has returned (`src/app/admin/fixtures/revalidate/route.ts`).
  */
 const REVALIDATE_ENDPOINT = '/admin/fixtures/revalidate';
 
