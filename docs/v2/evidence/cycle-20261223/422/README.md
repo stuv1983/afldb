@@ -112,7 +112,25 @@ the same stress (load ~29) (`captures/siblings.txt`):
 | `grid-solver` ISSUE-103 cells, single sample | 1,000 ms each | test 1,283 ms for 3 cells + oracle | 1,612 ms | no failure; per-cell values not printed |
 | `query-builder` "matches x match.player_stats EXISTS club_is_participant IS FALSE", **single sample** | 1,000 ms | 617.9 (683.2 in a second run) | **947.9** (passed, 5% headroom) | same class (load-sensitive, little headroom), different cause: JIT off measured 655.9, so it is real scan work, not JIT. Not fixed; proposed as a follow-up in the stream's LEDGER-PROPOSAL |
 
+## 5a. Branch-head validation (streamanator, Node 22.23.2)
+
+`final.txt` (`scripts/final.sh`, head `78f6ee79`, every code change of 422 and 414 N-1):
+- test preflight READY, typecheck exit 0, lint gate exit 0 (338 in 43 = ratchet baseline);
+- DB-free `npm run test:unit` (no source root): 14,770 passed / 0 failed / 24 skipped, exit 0;
+- integration list per-file on a fresh copy of the seeded base (`captures/integ-seeded-per-file.txt`): 105 files,
+  3,846 passed / 3 failed / 84 skipped, exit 1. The 3 failures are exactly G-a, G-b and N7 of `gridley-corpus`, which
+  need the tier-P overlay (testing.md section 5). `v2-coleman-publication` refuses by design on the seeded base (an
+  existing Coleman 2001 row): 28 skipped. No other file failed.
+
+`post.txt` (`scripts/post.sh`, head `3cb03205`, after review RT; no `src/` file changed since `78f6ee79`):
+- typecheck exit 0, lint gate exit 0, `db-test-rebuild` 1,221 / 0 / 1 (includes the new LOW-3 test), reproducer 61/61;
+- on a fresh seeded copy, per-file, exit 0: `club-comparison` 71/0/0, `brownlow-pending-projection` 17/0/0,
+  `brownlow-pending-coverage` 8/0/0, `brownlow-season-attachment` 5/0/0, `club-honours` 11/0/0, `database` 76/0/0,
+  `derived-rebuild-parity` 1/0/0, `grid-solver` 228/0/0, `v2-brownlow-eligibility` 47/0/0;
+- `brownlow-pending-populated` skips itself outside its dedicated step (4 skipped there) and ran in that step:
+  `run-dedicated-suite.sh --profile brownlow-pending-populated`, 4 passed / 0 failed / 0 skipped, VERIFIED, exit 0.
+
 ## 6. Files
 
 `cc.txt` (every run: head, dirty flag, load, counts, exit), `bench.txt`, `explain.txt`, `load.txt`, `load2.txt`,
-`dbchain.txt`, `setup.txt`, `captures/` (timing tables, plans, siblings), `scripts/` (every host script as run).
+`dbchain.txt`, `setup.txt`, `bench2.txt`, `final.txt`, `post.txt`, `captures/` (timing tables, plans, siblings), `scripts/` (every host script as run).

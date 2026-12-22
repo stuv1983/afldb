@@ -1,0 +1,19 @@
+== final start 2026-12-22T20:56:10Z head 78f6ee791f7074d3774ccc72e24f568c8d4ddfb3 node v22.23.2 npm 10.9.8 .env:absent status []
+preflight rc=0 1s 2026-12-22T20:56:11Z
+typecheck rc=0 298s 2026-12-22T21:01:09Z
+lintgate rc=0 148s 2026-12-22T21:03:37Z
+Lint gate (ratchet): 338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43 (existing debt, not clean lint).
+Lint gate: PASSED (ratchet; existing debt remains).
+unit-noroot rc=0 838s 2026-12-22T21:17:35Z
+  files=2288 passed=14770 failed=0 skipped=24 total=14794 failedSuites=0
+status after DB-free: []
+create-ints rc=0 2s 2026-12-22T21:17:37Z
+preflight-seeded rc=0 2s 2026-12-22T21:17:39Z
+integ-seeded rc=1 4496s 2026-12-22T22:32:35Z
+  files=644 passed=3846 failed=3 skipped=84 total=3933 failedSuites=4
+  FAILED: integration/gridley-corpus.test.ts > has no probed dataset gap, unless run in diagnostic mode
+  FAILED: integration/gridley-corpus.test.ts > writes the run report and has no failing cells beyond the accepted ISSUE-373 residual
+  FAILED: integration/gridley-corpus.test.ts > conforms to the bounded approved-deferral policy, independently of diagnostic mode
+drop-ints rc=0 1s 2026-12-22T22:32:36Z
+status at end: []
+== final done 2026-12-22T22:32:36Z

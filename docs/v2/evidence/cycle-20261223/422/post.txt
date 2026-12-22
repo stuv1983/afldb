@@ -1,0 +1,32 @@
+== post start 2026-12-22T22:34:05Z head 3cb03205d61d29bb22a61579a9af97cd21ae46d2 node v22.23.2 .env:absent status []
+p-typecheck rc=0 53s 2026-12-22T22:34:58Z
+p-lintgate rc=0 143s 2026-12-22T22:37:21Z
+Lint gate: PASSED (ratchet; existing debt remains).
+p-dtr rc=0 58s 2026-12-22T22:38:19Z
+  files=110 passed=1221 failed=0 skipped=1 total=1222 failedSuites=0
+  db-test-rebuild.test.ts: passed 1221/0/1
+p-vectors rc=0 27s 2026-12-22T22:38:46Z
+       stdout="" stderr="Error: Rehearsal resolution refused"
+# summary pass=61/61 runtime-refused=0 gaps=none
+p-create rc=0 3s 2026-12-22T22:38:49Z
+p-preflight-seeded rc=0 2s 2026-12-22T22:38:51Z
+p-integ rc=0 561s 2026-12-22T22:48:12Z
+  files=64 passed=464 failed=0 skipped=4 total=468 failedSuites=0
+  integration/brownlow-pending-coverage.test.ts: passed 8/0/0
+  integration/brownlow-pending-populated.test.ts: passed 0/0/4
+  integration/brownlow-pending-projection.test.ts: passed 17/0/0
+  integration/brownlow-season-attachment.test.ts: passed 5/0/0
+  integration/club-comparison.test.ts: passed 71/0/0
+  integration/club-honours.test.ts: passed 11/0/0
+  integration/database.test.ts: passed 76/0/0
+  integration/derived-rebuild-parity.test.ts: passed 1/0/0
+  integration/grid-solver.test.ts: passed 228/0/0
+  integration/v2-brownlow-eligibility.test.ts: passed 47/0/0
+p-drop rc=0 1s 2026-12-22T22:48:13Z
+p-bpop rc=0 7s 2026-12-22T22:48:20Z
+dedicated-suite-verify: passed 4, failed 0, skipped 0, todo 0
+dedicated-suite-verify: VERIFIED
+run-dedicated-suite: verified on afldb_v2_t422bpop_test
+drop-db: afldb_v2_t422bpop_test dropped
+status at end: []
+== post done 2026-12-22T22:48:20Z
