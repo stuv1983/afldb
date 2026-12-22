@@ -10,7 +10,7 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { sql } from '@/db/client';
-import { acceptBacklogDiscrepancyLocked } from '@/db/queries/player-discrepancies';
+import { acceptBacklogDiscrepancyLocked, listBacklogDiscrepancies } from '@/db/queries/player-discrepancies';
 import { confirmUnlinked, resolveLink, resolveLockedLink } from '@/db/queries/player-links';
 
 import { lockDraftTables, unlockDraftTables } from './draft-lock';
@@ -593,12 +593,24 @@ describe.skipIf(!canRun)(
           acceptance: { version: 1, workflow: 'AFLDB-ISSUE-419', admin_user_id: admin.id, reason },
         });
         expect(await accept()).toMatchObject({ ok: false, error: expect.stringContaining('already resolved') });
+        // The page's read model (app role) classifies the person as accepted, and no longer as open.
+        const pageRow = async (filter: 'open' | 'accepted') => (await listBacklogDiscrepancies(
+          { filter, after: null, pageSize: 1000 }, sql)).rows.find((r) => r.draftPersonId === person.id);
+        const acceptedView = {
+          status: 'accepted', reportedGames: person.games, openIssue: null,
+          latestResolved: expect.objectContaining({
+            id: person.issueId, resolution: `accepted: ${reason}`, recordedGames: person.games, acceptedBy: admin.id,
+          }),
+        };
+        expect(await pageRow('accepted')).toMatchObject(acceptedView);
+        expect(await pageRow('open')).toBeUndefined();
 
         // The real importer, unchanged inputs: the acceptance stands, nothing is refiled, identity is untouched.
         const run = runImporter();
         expect(run.status, run.stdout + run.stderr).toBe(0);
         expect(await issueRows()).toEqual([accepted]);
         expect((await identity())[0]).toEqual(before);
+        expect(await pageRow('accepted')).toMatchObject(acceptedView);
 
         // Material evidence changes (the source reports another figure): the real writer opens a new issue, and the
         // acceptance stays in the history. Rolled back.
