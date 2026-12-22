@@ -1,0 +1,88 @@
+{
+ "label": "rr406-a-firefox-2",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3632",
+ "mode": "admin",
+ "at": "2026-12-22T15:16:07.329Z",
+ "rows": [
+  {
+   "w": 1024,
+   "route": "/admin/fixtures",
+   "status": 200,
+   "at": "/admin/fixtures",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 1,
+    "centreCovered": 1,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 39,
+      "tag": "div",
+      "text": "SEASON\tFIXTURES\tROUNDS\tPLAYED\t",
+      "top": -32,
+      "vis": 0.5,
+      "cov": 0.25,
+      "by": "header.site-header(sticky)",
+      "centre": "covered:nav.site-nav"
+     }
+    ],
+    "railClip": 2,
+    "railClipMax": 19,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400",
+     "Sign out:0/19px el 546-588 rail -159-569 st 363/400"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 2,
+    "railClipMax": 18,
+    "railClipTexts": [
+     "Special records:7/0px el 82-112 rail 90-818 st 400/400",
+     "«\nCollapse the admin menu\nADMI:0/18px el 90-818 rail 90-818 st 0/400"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 90,
+    "h": 728,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  }
+ ],
+ "errors": [],
+ "login": "/admin"
+}

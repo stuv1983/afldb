@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Stream F: ISSUE-406 review R2-D1 zoomed sheets of the rail: before (b406) | after v2 (a406b, 9f06194b) | after v3 (a406c).
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F; S=$F/shots; O=$F/sheets406r2; mkdir -p $O
+export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+Z="node $F/sheet-zoom.cjs $F/base/src"
+for e in ${1:-chromium firefox}; do for w in 1024 1440; do
+  for st in rev-Dashboard fwd-Database_health rev-Operations_centre fwd-Sign_out; do
+    f() { echo "$S/$1/$1-admin-$e-_admin_settings-$w-$st.png"; }
+    $Z $O/r2-$e-$w-$st.png "ISSUE-406 R2-D1 /admin/settings $e ${w}x800, $st (Settings = current page)" 0,0,330,800 2 "before (base);after v2 (9f06194b);after v3 (R2-D1 fix)" "$st|$(f b406)|$(f a406b)|$(f a406c)"
+  done; done; done
+echo SHEETS-R2-DONE

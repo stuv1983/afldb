@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Stream F: ISSUE-406 contact sheets, before (b406) | after (a406), /admin/settings.
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F; S=$F/shots; A=${A:-a406}; O=$F/sheets406${A#a406}; mkdir -p $O
+export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+N="node $F/sheet.cjs $F/base/src"
+for e in ${1:-chromium firefox}; do
+  for w in 1024 1440; do
+    r=""; for st in fwd-Database_health fwd-Sign_out rev-Dashboard rev-Operations_centre; do
+      r="$r ${st}|$S/b406/b406-admin-$e-_admin_settings-$w-$st.png|$S/$A/$A-admin-$e-_admin_settings-$w-$st.png"; done
+    $N $O/rail-$e-$w.png "ISSUE-406 /admin/settings $e ${w}x800: focused rail link (before | after)" "before (as shipped)" "after ($A)" $r
+  done
+  r=""; for w in 390 768; do for st in fwd-Database_health fwd-Sign_out; do
+    r="$r ${w}-${st}|$S/b406/b406-admin-$e-_admin_settings-$w-$st.png|$S/$A/$A-admin-$e-_admin_settings-$w-$st.png"; done; done
+  $N $O/rail-$e-390-768.png "ISSUE-406 /admin/settings $e 390 and 768 (rail static; must be unchanged)" "before" "after" $r
+  r=""; for w in 390 768 1024 1440; do r="$r ${w}|$S/b406/b406-admin-$e-_admin-$w-collapsed.png|$S/$A/$A-admin-$e-_admin-$w-collapsed.png"; done
+  $N $O/toggle-$e.png "ISSUE-406 /admin $e: rail after one toggle press (390: opens the disclosure; 768+: collapses)" "before" "after" $r
+  r=""; for w in 390 768 1024 1440; do r="$r ${w}|$S/b406/b406-public-$e-public-${w}_players.png|$S/$A/$A-public-$e-public-${w}_players.png"; done
+  $N $O/public-$e.png "Public /players $e (signed out): byte-identical before and after" "before" "after" $r
+done

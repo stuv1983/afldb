@@ -1,0 +1,29 @@
+{
+ "label": "b406c-public-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3630",
+ "mode": "public",
+ "at": "2026-12-22T16:00:01.224Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/players",
+   "status": 200,
+   "sha256": "3f6b3209f75b36135b1d844d871a1640fbcf1b11adb5bf8f966e9b6108769e86",
+   "bytes": 219557,
+   "adminNavRules": [],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 768,
+   "route": "/players",
+   "status": 200,
+   "sha256": "9c6bf7465b5bac22fe4652637c7ecf9639baad098079759a29fea9c058133738",
+   "bytes": 326441,
+   "adminNavRules": [],
+   "adminNavInDom": 0
+  }
+ ],
+ "errors": []
+}

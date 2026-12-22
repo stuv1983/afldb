@@ -1,0 +1,2373 @@
+{
+ "label": "clip406-b-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3630",
+ "mode": "admin",
+ "at": "2026-12-22T15:36:55.805Z",
+ "rows": [
+  {
+   "w": 1024,
+   "route": "/admin",
+   "status": 200,
+   "at": "/admin",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 90,
+    "full": 2,
+    "partial": 1,
+    "centreCovered": 2,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 18,
+      "tag": "a",
+      "text": "Administrators",
+      "top": -6.3,
+      "vis": 0,
+      "cov": 0.75,
+      "by": "header.site-header(sticky)",
+      "centre": "covered:div.container"
+     },
+     {
+      "k": 28,
+      "tag": "a",
+      "text": "Brownlow",
+      "top": 46.8,
+      "vis": 0.5,
+      "cov": 0.5,
+      "by": "header.site-header(sticky)",
+      "centre": "visible"
+     },
+     {
+      "k": 29,
+      "tag": "a",
+      "text": "Data editor",
+      "top": 17.1,
+      "vis": 0,
+      "cov": 1,
+      "by": "header.site-header(sticky)",
+      "centre": "covered:div.container"
+     }
+    ],
+    "railCovered": 3,
+    "railFull": 2,
+    "railClip": 1,
+    "railClipMax": 6,
+    "railClipTexts": [
+     "Administrators:6/0px el -6-23 rail -559-569 st 0/0"
+    ],
+    "geoBad": [
+     {
+      "k": 18,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": -6,
+      "bottom": 23,
+      "scrollY": 716,
+      "docH": 1516,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     },
+     {
+      "k": 28,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": 47,
+      "bottom": 77,
+      "scrollY": 295,
+      "docH": 1516,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     },
+     {
+      "k": 29,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": 17,
+      "bottom": 47,
+      "scrollY": 295,
+      "docH": 1516,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     }
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 90,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/settings",
+   "status": 200,
+   "at": "/admin/settings",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 34,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 839.9,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 75,
+      "tag": "button",
+      "text": "Save settings",
+      "top": 780.7,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 6,
+    "railClipMax": 133,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Audit trail:0/70px el 840-870 rail -21-1107 st 0/0"
+    ],
+    "railOff": 5,
+    "offCentre": 6,
+    "offTexts": [
+     "Database health@22.7,813.8",
+     "Application health@22.7,843.5",
+     "Search telemetry@22.7,873.3",
+     "Reader feedback@22.7,903",
+     "Audit trail@22.7,839.9",
+     "Save settings@302.7,780.7"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 2,
+    "partial": 1,
+    "centreCovered": 2,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 48,
+      "tag": "button",
+      "text": "Sign out",
+      "top": 1140.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 49,
+      "tag": "a",
+      "text": "View site",
+      "top": 1102.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 50,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 51,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 62,
+      "tag": "a",
+      "text": "Special records",
+      "top": 54.8,
+      "vis": 0.75,
+      "cov": 0.25,
+      "by": "header.site-header(sticky)",
+      "centre": "visible"
+     },
+     {
+      "k": 63,
+      "tag": "a",
+      "text": "Awards & honours",
+      "top": 25.1,
+      "vis": 0,
+      "cov": 1,
+      "by": "header.site-header(sticky)",
+      "centre": "covered:div.container"
+     }
+    ],
+    "railOff": 4,
+    "railClip": 5,
+    "railClipMax": 382,
+    "railClipTexts": [
+     "Sign out:0/382px el 1140-1182 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Fixtures:5/0px el -5-25 rail -338-790 st 0/0"
+    ],
+    "offCentre": 4,
+    "offTexts": [
+     "Sign out@30.7,1140.3",
+     "View site@22.7,1102.5",
+     "Change password@22.7,997.7",
+     "Audit trail@22.7,932.8"
+    ],
+    "railCovered": 3,
+    "geoBad": [
+     {
+      "k": 62,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": 55,
+      "bottom": 85,
+      "scrollY": 3135,
+      "docH": 4156,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     },
+     {
+      "k": 63,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": 25,
+      "bottom": 55,
+      "scrollY": 3135,
+      "docH": 4156,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     },
+     {
+      "k": 64,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": -5,
+      "bottom": 25,
+      "scrollY": 3135,
+      "docH": 4156,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     }
+    ],
+    "railFull": 2
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 90,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/player-links",
+   "status": 200,
+   "at": "/admin/player-links",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 34,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 35,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 9,
+    "railClipMax": 382,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0"
+    ],
+    "railOff": 8,
+    "offCentre": 9,
+    "offTexts": [
+     "Database health@22.7,813.8",
+     "Application health@22.7,843.5",
+     "Search telemetry@22.7,873.3",
+     "Reader feedback@22.7,903",
+     "Audit trail@22.7,932.8",
+     "Change password@22.7,997.7",
+     "View site@22.7,1102.5",
+     "Sign out@30.7,1140.3",
+     "SOURCE RECORD\tSUGGESTED AFLDB @302.7,734.8"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 90,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/audit",
+   "status": 200,
+   "at": "/admin/audit",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 34,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 35,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 9,
+    "railClipMax": 382,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0"
+    ],
+    "railOff": 8,
+    "offCentre": 9,
+    "offTexts": [
+     "Database health@22.7,813.8",
+     "Application health@22.7,843.5",
+     "Search telemetry@22.7,873.3",
+     "Reader feedback@22.7,903",
+     "Audit trail@22.7,932.8",
+     "Change password@22.7,997.7",
+     "View site@22.7,1102.5",
+     "Sign out@30.7,1140.3",
+     "WHEN (UTC)\tACTION\tACTOR\tDETAIL@302.7,434.5"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 3,
+      "tag": "div",
+      "text": "WHEN (UTC)\tACTION\tACTOR\tDETAIL",
+      "top": -5762.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 7,
+      "tag": "button",
+      "text": "Sign out",
+      "top": 1140.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 8,
+      "tag": "a",
+      "text": "View site",
+      "top": 1102.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 9,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 10,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 11,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "offCentre": 9,
+    "offTexts": [
+     "WHEN (UTC)\tACTION\tACTOR\tDETAIL@302.7,-5762.5",
+     "Sign out@30.7,1140.3",
+     "View site@22.7,1102.5",
+     "Change password@22.7,997.7",
+     "Audit trail@22.7,932.8",
+     "Reader feedback@22.7,903",
+     "Search telemetry@22.7,873.3",
+     "Application health@22.7,843.5",
+     "Database health@22.7,813.8"
+    ],
+    "railOff": 8,
+    "railClip": 9,
+    "railClipMax": 382,
+    "railClipTexts": [
+     "Sign out:0/382px el 1140-1182 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 90,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/data-editor",
+   "status": 200,
+   "at": "/admin/data-editor",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 56,
+      "tag": "div",
+      "text": "ROUND\tDATE\tMATCH & SCORES\tVENU",
+      "top": 644.1,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 5,
+    "railClipMax": 133,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0"
+    ],
+    "railOff": 4,
+    "offCentre": 5,
+    "offTexts": [
+     "Database health@22.7,813.8",
+     "Application health@22.7,843.5",
+     "Search telemetry@22.7,873.3",
+     "Reader feedback@22.7,903",
+     "ROUND\tDATE\tMATCH & SCORES\tVENU@302.7,644.1"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 90,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/fixtures",
+   "status": 200,
+   "at": "/admin/fixtures",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 90,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/nl-search",
+   "status": 200,
+   "at": "/admin/nl-search",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 34,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 35,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 9,
+    "railClipMax": 332,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0"
+    ],
+    "railOff": 8,
+    "offCentre": 8,
+    "offTexts": [
+     "Database health@22.7,813.8",
+     "Application health@22.7,843.5",
+     "Search telemetry@22.7,873.3",
+     "Reader feedback@22.7,903",
+     "Audit trail@22.7,932.8",
+     "Change password@22.7,997.7",
+     "View site@22.7,1102.5",
+     "Sign out@30.7,802.1"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 90,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1024,
+   "route": "/admin/admins",
+   "status": 200,
+   "at": "/admin/admins",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 90,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 34,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 35,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 9,
+    "railClipMax": 382,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0"
+    ],
+    "railOff": 8,
+    "offCentre": 10,
+    "offTexts": [
+     "Database health@22.7,813.8",
+     "Application health@22.7,843.5",
+     "Search telemetry@22.7,873.3",
+     "Reader feedback@22.7,903",
+     "Audit trail@22.7,932.8",
+     "Change password@22.7,997.7",
+     "View site@22.7,1102.5",
+     "Sign out@30.7,1140.3",
+     "SIGNED IN\tEXPIRES\tIP\tDEVICE\t\n2@302.7,316.5",
+     "Sign out@912.1,779.1"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 90,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin",
+   "status": 200,
+   "at": "/admin",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "railClip": 1,
+    "railClipMax": 1,
+    "railClipTexts": [
+     "View site:0/1px el 771-801 rail -260-868 st 0/0"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 2,
+    "partial": 1,
+    "centreCovered": 2,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 18,
+      "tag": "a",
+      "text": "Administrators",
+      "top": -6.3,
+      "vis": 0,
+      "cov": 0.75,
+      "by": "header.site-header(sticky)",
+      "centre": "covered:div.container"
+     },
+     {
+      "k": 28,
+      "tag": "a",
+      "text": "Brownlow",
+      "top": 46.8,
+      "vis": 0.5,
+      "cov": 0.5,
+      "by": "header.site-header(sticky)",
+      "centre": "visible"
+     },
+     {
+      "k": 29,
+      "tag": "a",
+      "text": "Data editor",
+      "top": 17.1,
+      "vis": 0,
+      "cov": 1,
+      "by": "header.site-header(sticky)",
+      "centre": "covered:div.container"
+     }
+    ],
+    "railCovered": 3,
+    "railFull": 2,
+    "railClip": 1,
+    "railClipMax": 6,
+    "railClipTexts": [
+     "Administrators:6/0px el -6-23 rail -559-569 st 0/0"
+    ],
+    "geoBad": [
+     {
+      "k": 18,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": -6,
+      "bottom": 23,
+      "scrollY": 681,
+      "docH": 1481,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     },
+     {
+      "k": 28,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": 47,
+      "bottom": 77,
+      "scrollY": 260,
+      "docH": 1481,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     },
+     {
+      "k": 29,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": 17,
+      "bottom": 47,
+      "scrollY": 260,
+      "docH": 1481,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     }
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 95,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/settings",
+   "status": 200,
+   "at": "/admin/settings",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 6,
+    "railClipMax": 133,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "View site:0/7px el 778-807 rail -253-875 st 0/0"
+    ],
+    "railOff": 4,
+    "offCentre": 4,
+    "offTexts": [
+     "Database health@24,813.8",
+     "Application health@24,843.5",
+     "Search telemetry@24,873.3",
+     "Reader feedback@24,903"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 1,
+    "partial": 1,
+    "centreCovered": 2,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 48,
+      "tag": "button",
+      "text": "Sign out",
+      "top": 1140.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 49,
+      "tag": "a",
+      "text": "View site",
+      "top": 1102.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 50,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 51,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 808.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 71,
+      "tag": "a",
+      "text": "Operations centre",
+      "top": 37.8,
+      "vis": 0.25,
+      "cov": 0.75,
+      "by": "header.site-header(sticky)",
+      "centre": "covered:div.container"
+     },
+     {
+      "k": 72,
+      "tag": "a",
+      "text": "Dashboard",
+      "top": 8,
+      "vis": 0,
+      "cov": 1,
+      "by": "header.site-header(sticky)",
+      "centre": "covered:div.container"
+     }
+    ],
+    "railOff": 4,
+    "railClip": 5,
+    "railClipMax": 382,
+    "railClipTexts": [
+     "Sign out:0/382px el 1140-1182 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "Audit trail:0/39px el 809-839 rail -52-1076 st 0/0",
+     "Reader feedback:0/9px el 779-809 rail -52-1076 st 0/0"
+    ],
+    "offCentre": 4,
+    "offTexts": [
+     "Sign out@32,1140.3",
+     "View site@24,1102.5",
+     "Change password@24,997.7",
+     "Audit trail@24,808.8"
+    ],
+    "railCovered": 2,
+    "geoBad": [
+     {
+      "k": 71,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": 38,
+      "bottom": 68,
+      "scrollY": 2622,
+      "docH": 3929,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     },
+     {
+      "k": 72,
+      "tag": "a",
+      "cls": "",
+      "h": 30,
+      "top": 8,
+      "bottom": 38,
+      "scrollY": 2622,
+      "docH": 3929,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 59
+     }
+    ],
+    "railFull": 1
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 95,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/player-links",
+   "status": 200,
+   "at": "/admin/player-links",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 34,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 35,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 9,
+    "railClipMax": 382,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0"
+    ],
+    "railOff": 8,
+    "offCentre": 8,
+    "offTexts": [
+     "Database health@24,813.8",
+     "Application health@24,843.5",
+     "Search telemetry@24,873.3",
+     "Reader feedback@24,903",
+     "Audit trail@24,932.8",
+     "Change password@24,997.7",
+     "View site@24,1102.5",
+     "Sign out@32,1140.3"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 95,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/audit",
+   "status": 200,
+   "at": "/admin/audit",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 34,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 35,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 9,
+    "railClipMax": 382,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0"
+    ],
+    "railOff": 8,
+    "offCentre": 8,
+    "offTexts": [
+     "Database health@24,813.8",
+     "Application health@24,843.5",
+     "Search telemetry@24,873.3",
+     "Reader feedback@24,903",
+     "Audit trail@24,932.8",
+     "Change password@24,997.7",
+     "View site@24,1102.5",
+     "Sign out@32,1140.3"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 6,
+      "tag": "button",
+      "text": "Sign out",
+      "top": 1140.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 7,
+      "tag": "a",
+      "text": "View site",
+      "top": 1102.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 8,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 9,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 10,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 11,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railOff": 8,
+    "railClip": 9,
+    "railClipMax": 382,
+    "railClipTexts": [
+     "Sign out:0/382px el 1140-1182 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0"
+    ],
+    "offCentre": 8,
+    "offTexts": [
+     "Sign out@32,1140.3",
+     "View site@24,1102.5",
+     "Change password@24,997.7",
+     "Audit trail@24,932.8",
+     "Reader feedback@24,903",
+     "Search telemetry@24,873.3",
+     "Application health@24,843.5",
+     "Database health@24,813.8"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 95,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/data-editor",
+   "status": 200,
+   "at": "/admin/data-editor",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 4,
+    "railClipMax": 103,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0"
+    ],
+    "railOff": 3,
+    "offCentre": 3,
+    "offTexts": [
+     "Database health@24,813.8",
+     "Application health@24,843.5",
+     "Search telemetry@24,873.3"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 95,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/fixtures",
+   "status": 200,
+   "at": "/admin/fixtures",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 95,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/nl-search",
+   "status": 200,
+   "at": "/admin/nl-search",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 34,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 35,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 8,
+    "railClipMax": 332,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0"
+    ],
+    "railOff": 7,
+    "offCentre": 7,
+    "offTexts": [
+     "Database health@24,813.8",
+     "Application health@24,843.5",
+     "Search telemetry@24,873.3",
+     "Reader feedback@24,903",
+     "Audit trail@24,932.8",
+     "Change password@24,997.7",
+     "View site@24,1102.5"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 95,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/admins",
+   "status": 200,
+   "at": "/admin/admins",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 95,
+     "h": 1128
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 30,
+      "tag": "a",
+      "text": "Database health",
+      "top": 813.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Application health",
+      "top": 843.5,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "Search telemetry",
+      "top": 873.3,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 33,
+      "tag": "a",
+      "text": "Reader feedback",
+      "top": 903,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 34,
+      "tag": "a",
+      "text": "Audit trail",
+      "top": 932.8,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 35,
+      "tag": "a",
+      "text": "Change password",
+      "top": 997.7,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "railClip": 9,
+    "railClipMax": 382,
+    "railClipTexts": [
+     "Data QA search:0/14px el 784-814 rail 72-1200 st 0/0",
+     "Database health:0/44px el 814-844 rail 72-1200 st 0/0",
+     "Application health:0/73px el 844-873 rail 72-1200 st 0/0",
+     "Search telemetry:0/103px el 873-903 rail 72-1200 st 0/0",
+     "Reader feedback:0/133px el 903-933 rail 72-1200 st 0/0",
+     "Audit trail:0/163px el 933-963 rail 72-1200 st 0/0",
+     "Change password:0/227px el 998-1027 rail 72-1200 st 0/0",
+     "View site:0/332px el 1103-1132 rail 72-1200 st 0/0"
+    ],
+    "railOff": 8,
+    "offCentre": 9,
+    "offTexts": [
+     "Database health@24,813.8",
+     "Application health@24,843.5",
+     "Search telemetry@24,873.3",
+     "Reader feedback@24,903",
+     "Audit trail@24,932.8",
+     "Change password@24,997.7",
+     "View site@24,1102.5",
+     "Sign out@32,1140.3",
+     "Sign out@1306.3,780.2"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 95,
+    "h": 1128,
+    "scrollH": 1128,
+    "collapsed": false
+   }
+  }
+ ],
+ "errors": [],
+ "login": "/admin"
+}

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Stream F: ISSUE-406 repeatability check of one route, before and after, Firefox and Chromium, 3 repeats each.
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F; export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+route="${1:-/admin/fixtures}"; w="${2:-1024}"
+$F/build-serve.sh start base-classic 3630 >/dev/null; $F/build-serve.sh start w406-classic 3632 >/dev/null
+for i in 1 2 3; do for e in firefox chromium; do for p in b:3630 a:3632; do
+  t=${p%%:*}; port=${p#*:}; pw=""; [ "$e" = firefox ] && pw="PLAYWRIGHT_BROWSERS_PATH=$F/pw-browsers"
+  env $pw timeout 900 node $F/f-probe.cjs $F/base/src $port $F/results/rr406-$t-$e-$i.json rr406-$t-$e-$i --mode admin --engine $e --widths $w --routes $route --steps 90 --admin-dir $F/admin-cred 2>&1 | tail -1
+done; done; done
+$F/build-serve.sh stop 3630; $F/build-serve.sh stop 3632
+echo RERUN-DONE

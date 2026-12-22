@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Stream F: ISSUE-406 after-v3 (review R2-D1 room for the overhang and ring) measurement, plus a 1024/1440 before run with the ring metric.
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F
+$F/build-serve.sh start w406-classic 3632 || exit 1; $F/build-serve.sh start base-classic 3630 || exit 1
+$F/run-406p.sh 3632 a406c chromium 390,768,1024,1440 & p1=$!
+$F/run-406p.sh 3632 a406c firefox 390,768,1024,1440 & p2=$!
+( $F/run-406p.sh 3630 b406d chromium 1024,1440; $F/run-406p.sh 3630 b406d firefox 1024,1440 ) & p3=$!
+wait $p1 $p2 $p3
+$F/build-serve.sh stop 3632; $F/build-serve.sh stop 3630; echo RUN406C-ALL-DONE

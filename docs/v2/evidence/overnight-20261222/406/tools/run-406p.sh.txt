@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Stream F: ISSUE-406, one engine: public /players byte check + admin Tab/Shift+Tab walks (rail clip metric included).
+# usage: run-406p.sh <port> <tag> <engine> <widths>   (the server on <port> is started/stopped by the caller)
+set -u
+F=/mnt/ssd/afldb-overnight-20261222/F; export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
+port="$1"; tag="$2"; e="$3"; widths="$4"; pw=""; [ "$e" = firefox ] && pw="PLAYWRIGHT_BROWSERS_PATH=$F/pw-browsers"
+mkdir -p $F/shots/$tag
+env $pw timeout 900 node $F/f-probe.cjs $F/base/src "$port" $F/results/$tag-public-$e.json "$tag-public-$e" --mode public --engine "$e" --widths "$widths" --routes /players --shots $F/shots/$tag 2>&1 | tail -1
+env $pw timeout 3600 node $F/f-probe.cjs $F/base/src "$port" $F/results/$tag-admin-$e.json "$tag-admin-$e" --mode admin --engine "$e" --widths "$widths" --steps 90 --admin-dir $F/admin-cred --geo-bad 1 --shots $F/shots/$tag --shot-texts "Dashboard,Operations centre,Database health,Change password,Sign out" --collapse-check 1 2>&1 | tail -1
+echo RUN406P-DONE $tag $e
