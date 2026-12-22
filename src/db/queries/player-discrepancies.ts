@@ -121,7 +121,7 @@ const DOB_EVIDENCE_TOKEN_SQL = `md5(concat_ws('|',
                 FROM player_birth_evidence e WHERE e.player_id = p.id), '')))`;
 
 /** The current evidence token of one birth-date issue (the page's own value), or null for an unknown issue. */
-export async function readBirthDateEvidenceToken(executor: postgres.Sql, issueId: string): Promise<string | null> {
+export async function readBirthDateEvidenceToken(executor: Pick<postgres.Sql, 'unsafe'>, issueId: string): Promise<string | null> {
   if (!isIssueId(issueId)) return null;
   const [row] = await executor.unsafe<{ token: string }[]>(`
     SELECT ${DOB_EVIDENCE_TOKEN_SQL} AS token
