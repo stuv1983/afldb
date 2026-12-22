@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 
 import { AcceptForm } from '@/app/admin/player-links/discrepancies/AcceptForm';
@@ -8,6 +9,7 @@ import {
   listBacklogDiscrepancies,
   listBirthDateDisagreements,
   listConfirmedUnlinkedIdentities,
+  type AdjudicationEntry,
   type BacklogDiscrepancyRow,
   type BacklogStatus,
   type BacklogStatusFilter,
@@ -43,6 +45,48 @@ function proposedBacklog(row: BacklogDiscrepancyRow): string {
     case 'not_recorded':
       return 'The next import opens an issue. Nothing to accept yet.';
   }
+}
+
+const ADJUDICATION_STATE_LABELS: Record<AdjudicationEntry['state'], string> = {
+  standing: 'standing',
+  evidence_changed: 'does not cover the current evidence (superseded by changed evidence; kept as history)',
+  reopened: 'reopened',
+  superseded: 'superseded',
+};
+
+/**
+ * AFLDB-ISSUE-419 review round 2, R2-L1: the decision row spans the whole (wide) table inside the sideways-scrolling
+ * wrapper, so at a phone width its text and form ran past the visible edge. The block is held at the wrapper's left
+ * edge and kept within the viewport, so it wraps where the administrator can read it without scrolling sideways.
+ */
+function DecisionBlock({ children }: { children: ReactNode }) {
+  return (
+    <div style={{ position: 'sticky', left: 0, maxWidth: 'min(48rem, calc(100vw - 3rem))', whiteSpace: 'normal' }}>
+      {children}
+    </div>
+  );
+}
+
+/** The subject's decision history from the ledger (AFLDB-ISSUE-421), oldest first; nothing is ever removed from it. */
+function AdjudicationHistory({ entries, describe }: {
+  entries: AdjudicationEntry[];
+  describe: (entry: AdjudicationEntry) => string;
+}) {
+  if (entries.length === 0) return null;
+  return (
+    <details style={{ marginTop: '0.3rem' }}>
+      <summary className="muted">Decision history ({entries.length})</summary>
+      <ol style={{ margin: '0.2rem 0 0', paddingLeft: '1.2rem' }}>
+        {entries.map((e) => (
+          <li key={e.id}>
+            {e.decision === 'accepted' ? 'Accepted' : 'Reopened'} {formatDate(e.createdAt)} by admin {e.adminUserId}
+            {' '}({describe(e)}): “{e.reason}”
+            <span className="muted"> · decision {e.id} · {ADJUDICATION_STATE_LABELS[e.state]}</span>
+          </li>
+        ))}
+      </ol>
+    </details>
+  );
 }
 
 function games(value: number | null): string {
@@ -105,8 +149,9 @@ export default async function PlayerDiscrepanciesPage(
         <p className="subtitle">
           Source evidence that disagrees with AFLDB, recorded by the importers as data issues. Accepting one
           records a reviewed decision with your reason; it never links, unlinks or creates a player and never
-          changes a stored date of birth. An accepted discrepancy stays accepted across re-imports until the
-          source evidence changes, which reopens it.
+          changes a stored date of birth. An accepted discrepancy stays accepted across re-imports, and across a
+          rebuild and promotion, until the source evidence changes, which reopens it. A standing acceptance can be
+          reopened with a reason; every decision stays in its history.
         </p>
       </div>
 
@@ -187,12 +232,23 @@ export default async function PlayerDiscrepanciesPage(
                   </tr>
                   <tr>
                     <td colSpan={4} className="wide" style={{ fontSize: '0.8rem', paddingTop: 0 }}>
-                      <div><strong>Proposed resolution:</strong> {proposedBacklog(row)}</div>
-                      {row.status === 'open' && row.openIssue && row.reportedGames !== null
-                        && row.openIssue.recordedGames === row.reportedGames
-                        && <div style={{ maxWidth: '40rem', marginTop: '0.4rem' }}>
-                          <AcceptForm kind="backlog" issueId={row.openIssue.id} reportedGames={row.reportedGames} />
-                        </div>}
+                      <DecisionBlock>
+                        <div><strong>Proposed resolution:</strong> {proposedBacklog(row)}</div>
+                        {row.status === 'open' && row.openIssue && row.reportedGames !== null
+                          && row.openIssue.recordedGames === row.reportedGames
+                          && <div style={{ marginTop: '0.4rem' }}>
+                            <AcceptForm kind="backlog" issueId={row.openIssue.id} reportedGames={row.reportedGames} />
+                          </div>}
+                        {row.reopenable && row.latestResolved && (
+                          <div style={{ marginTop: '0.4rem' }}>
+                            <AcceptForm kind="reopen" issueKind="backlog" issueId={row.latestResolved.id} />
+                          </div>
+                        )}
+                        <AdjudicationHistory
+                          entries={row.adjudications}
+                          describe={(e) => `against ${String(e.evidence.reported_games ?? '?')} game(s)`}
+                        />
+                      </DecisionBlock>
                     </td>
                   </tr>
                 </tbody>
@@ -348,31 +404,53 @@ function DobRow({ row }: { row: DobDiscrepancyRow }) {
       </tr>
       <tr>
         <td colSpan={4} className="wide" style={{ fontSize: '0.8rem', paddingTop: 0 }}>
-          {row.resolvedAt === null ? (
-            <>
-              <span className="badge badge-warn">Open</span> issue {row.issueId}, detected {formatDate(row.detectedAt)}
-              {drifted && <div className="badge badge-warn">the stored date moved since detection</div>}
-              {row.assertions.length > 0 && <div>Proposed: accept with a reason, keeping {row.storedDob ?? 'no recorded date'};
-                the stored date is never changed here.</div>}
-            </>
-          ) : (
-            <>
-              <span className="badge">Accepted</span> {formatDate(row.resolvedAt)}
-              {row.acceptedBy !== null ? ` by admin ${row.acceptedBy}` : ''}: “{row.resolution}”
-            </>
-          )}
-          {/* Review RE LOW-4: nothing recorded to adjudicate, nothing offered (the action refuses it too). */}
-          {row.resolvedAt === null && row.assertions.length > 0 && (
-            <div style={{ maxWidth: '40rem', marginTop: '0.4rem' }}>
-              <AcceptForm kind="dob" issueId={row.issueId} evidenceToken={row.evidenceToken} />
-            </div>
-          )}
-          {row.resolvedAt === null && row.assertions.length === 0 && (
-            <div className="muted" style={{ marginTop: '0.4rem' }}>
-              This issue records no source assertion, so there is nothing to accept here. It stays open until a
-              birth-date run records an assertion on it.
-            </div>
-          )}
+          <DecisionBlock>
+            {row.resolvedAt === null ? (
+              <>
+                <span className="badge badge-warn">Open</span> issue {row.issueId}, detected {formatDate(row.detectedAt)}
+                {row.reopenedFromIssueId && <span className="muted"> · reopened from issue {row.reopenedFromIssueId}</span>}
+                {drifted && <div className="badge badge-warn">the stored date moved since detection</div>}
+                {row.assertions.length > 0 && <div>Proposed: accept with a reason, keeping {row.storedDob ?? 'no recorded date'};
+                  the stored date is never changed here.</div>}
+              </>
+            ) : (
+              <>
+                <span className="badge">Accepted</span> {formatDate(row.resolvedAt)}
+                {row.acceptedBy !== null ? ` by admin ${row.acceptedBy}` : ''}: “{row.resolution}”
+                {row.reopened && (
+                  <div>
+                    <span className="badge badge-warn">Reopened</span> {row.reopened.at ? formatDate(row.reopened.at) : ''}
+                    {row.reopened.adminUserId !== null ? ` by admin ${row.reopened.adminUserId}` : ''}
+                    {row.reopened.reason ? `: “${row.reopened.reason}”` : ''}
+                  </div>
+                )}
+              </>
+            )}
+            {/* Review RE LOW-4: nothing recorded to adjudicate, nothing offered (the action refuses it too). */}
+            {row.resolvedAt === null && row.assertions.length > 0 && (
+              <div style={{ marginTop: '0.4rem' }}>
+                <AcceptForm kind="dob" issueId={row.issueId} evidenceToken={row.evidenceToken} />
+              </div>
+            )}
+            {row.resolvedAt === null && row.assertions.length === 0 && (
+              <div className="muted" style={{ marginTop: '0.4rem' }}>
+                This issue records no source assertion, so there is nothing to accept here. It stays open until a
+                birth-date run records an assertion on it.
+              </div>
+            )}
+            {row.reopenable && (
+              <div style={{ marginTop: '0.4rem' }}>
+                <AcceptForm kind="reopen" issueKind="dob" issueId={row.issueId} />
+              </div>
+            )}
+            <AdjudicationHistory
+              entries={row.adjudications}
+              describe={(e) => {
+                const n = Array.isArray(e.evidence.assertions) ? e.evidence.assertions.length : 0;
+                return `${n} assertion(s), keeping ${String(e.evidence.stored_dob ?? 'no recorded date')}`;
+              }}
+            />
+          </DecisionBlock>
         </td>
       </tr>
     </tbody>
