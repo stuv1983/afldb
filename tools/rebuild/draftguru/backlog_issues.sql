@@ -20,8 +20,16 @@
 --              linked (and how), no longer reported as having played, or no longer carried by the source.
 --   superseded an open issue of this type with no issue_key (the retired import_draft.py wrote those) is resolved as
 --              superseded, so a legacy-descended database cannot carry two open rows for one person.
--- A drafted person who never played (reported games 0 or NULL), including every ledger `confirmed_unlinked` person on
--- the reviewed base, is not backlog and gets no issue.
+--   accepted   (owner decision OD-G6, 22 Dec 2026) a documented, accepted data-quality resolution is respected: a
+--              backlog person with no open row whose LATEST resolved row for the key carries a non-writer resolution
+--              (anything but the writer's fixed strings and the link resolutions, which all begin 'linked to player ')
+--              and whose recorded reported_games equals the current one gets no new issue. The material evidence is
+--              reported_games, the figure the discrepancy is about; when it changes, a new issue is opened. An open
+--              row is never closed by an acceptance.
+-- Recorded games of 0 are not backlog and get no issue. Games NOT RECORDED (NULL) are unknown, neither zero nor games
+-- played: the backlog rule needs a positive recorded figure, so they get no issue either. A ledger `confirmed_unlinked`
+-- person is a linking decision, not a data-quality one: with recorded games they stay backlog and keep an issue.
+-- Nothing here links, unlinks or creates a player.
 WITH backlog AS (
   SELECT dp.id, dp.player_url, dp.display_name_raw, dp.reported_games, dp.reported_goals,
          'draftguru-person:' || dp.player_url AS issue_key,
@@ -33,6 +41,24 @@ WITH backlog AS (
    WHERE dp.source_id = (SELECT id FROM sources WHERE key = 'draftguru')
      AND dp.is_matching_backlog
 ),
+accepted AS (
+  SELECT b.issue_key
+    FROM backlog b
+   WHERE NOT EXISTS (SELECT 1 FROM data_issues o
+                      WHERE o.issue_type = 'unlinked_player_with_games' AND o.issue_key = b.issue_key
+                        AND o.resolved_at IS NULL)
+     AND EXISTS (SELECT 1
+                   FROM (SELECT r.resolution, r.details FROM data_issues r
+                          WHERE r.issue_type = 'unlinked_player_with_games' AND r.issue_key = b.issue_key
+                            AND r.resolved_at IS NOT NULL
+                          ORDER BY r.resolved_at DESC, r.id DESC LIMIT 1) latest
+                  WHERE latest.resolution IS NOT NULL
+                    AND NOT starts_with(latest.resolution, 'linked to player ')
+                    AND latest.resolution NOT IN ('no longer reported as having played a senior game',
+                                                  'no longer carried by the DraftGuru source',
+                                                  'superseded by keyed tracking (AFLDB-ISSUE-416)')
+                    AND latest.details -> 'reported_games' = to_jsonb(b.reported_games))
+),
 desired AS (
   SELECT b.id AS entity_id, b.issue_key,
          'DraftGuru draft person ' || b.display_name_raw || ' (' || b.player_url || ') is reported to have played '
@@ -42,6 +68,7 @@ desired AS (
                             'display_name_raw', b.display_name_raw, 'reported_games', b.reported_games,
                             'reported_goals', b.reported_goals, 'picks', coalesce(b.picks, '[]'::jsonb)) AS details
     FROM backlog b
+   WHERE NOT EXISTS (SELECT 1 FROM accepted a WHERE a.issue_key = b.issue_key)
 ),
 superseded AS (
   UPDATE data_issues d

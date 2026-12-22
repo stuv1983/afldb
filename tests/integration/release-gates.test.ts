@@ -760,9 +760,24 @@ async function backlogIssueViolations(q: Q): Promise<string[]> {
     ), open_issue AS (
       SELECT d.issue_key AS key, d.entity_type, d.entity_id FROM data_issues d
        WHERE d.issue_type = 'unlinked_player_with_games' AND d.resolved_at IS NULL
+    ), accepted AS (
+      -- Owner decision OD-G6: the person's latest resolved issue is a documented acceptance (not one of the writer's
+      -- own resolutions, none of which is an acceptance) recorded against the games the source still reports.
+      SELECT b.key FROM backlog b
+        JOIN draft_persons dp ON dp.id = b.id
+       WHERE (SELECT r.resolution IS NOT NULL
+                     AND NOT starts_with(r.resolution, 'linked to player ')
+                     AND r.resolution NOT IN ('no longer reported as having played a senior game',
+                                              'no longer carried by the DraftGuru source',
+                                              'superseded by keyed tracking (AFLDB-ISSUE-416)')
+                     AND r.details -> 'reported_games' = to_jsonb(dp.reported_games)
+                FROM data_issues r
+               WHERE r.issue_type = 'unlinked_player_with_games' AND r.issue_key = b.key AND r.resolved_at IS NOT NULL
+               ORDER BY r.resolved_at DESC, r.id DESC LIMIT 1)
     )
     SELECT 'unrecorded' AS kind, b.key, 0 AS n FROM backlog b
      WHERE NOT EXISTS (SELECT 1 FROM open_issue o WHERE o.key = b.key AND o.entity_type = 'draft_person' AND o.entity_id = b.id)
+       AND NOT EXISTS (SELECT 1 FROM accepted a WHERE a.key = b.key)
     UNION ALL
     SELECT 'stray', o.key, 0 FROM open_issue o
      WHERE NOT EXISTS (SELECT 1 FROM backlog b WHERE b.key = o.key AND o.entity_type = 'draft_person' AND o.entity_id = b.id)
@@ -976,6 +991,88 @@ describe('gate: draft links', () => {
     expect(result.run).toEqual({ opened: 0, refreshed: 0, resolved: 0, superseded: 1 });
     expect(result.left).toEqual({ open: 0, resolution: 'superseded by keyed tracking (AFLDB-ISSUE-416)' });
     expect(result.after).toEqual([]);
+  });
+
+  // Owner decision OD-G6 (22 Dec 2026, F-004): linking and data-quality review are separate. A confirmed_unlinked person
+  // whom the source reports with games keeps an issue; games not recorded (NULL) are neither zero nor games; an accepted
+  // resolution stands until the reported games change; re-runs never duplicate; the writer never touches the person.
+  it('keeps linking and data-quality review apart for a confirmed_unlinked person (the real writer, OD-G6)', async () => {
+    const ledger = readTrackedJson('data/reference/draftguru-link-decisions.json') as { decisions: { player_url: string; decision: string }[] };
+    const confirmed = ledger.decisions.filter((d) => d.decision === 'confirmed_unlinked').map((d) => d.player_url);
+    const result = await inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      const [person] = await q<{ id: number; url: string }[]>`
+        SELECT id, player_url AS url FROM draft_persons
+         WHERE player_url = ANY(${confirmed}::text[]) AND player_id IS NULL ORDER BY player_url LIMIT 1
+      `;
+      const key = `draftguru-person:${person.url}`;
+      const issues = async () => (await q<{ open: number; total: number }[]>`
+        SELECT count(*) FILTER (WHERE resolved_at IS NULL)::int AS open, count(*)::int AS total
+          FROM data_issues WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key}
+      `)[0];
+      const personRow = async () => (await q<{ row: string }[]>`
+        SELECT to_jsonb(p)::text AS row FROM draft_persons p WHERE p.id = ${person.id}
+      `)[0].row;
+      // Rule 3: games not recorded. Not backlog, no issue, and the NULL is kept.
+      await q`UPDATE draft_persons SET reported_games = NULL, is_matching_backlog = false WHERE id = ${person.id}`;
+      const nullRun = await runBacklogWriter(q);
+      const nullState = { ...(await issues()), games: (await q<{ g: number | null }[]>`SELECT reported_games AS g FROM draft_persons WHERE id = ${person.id}`)[0].g };
+      // Rule 2: the source reports games. The importer's rule makes him backlog; the writer opens one issue.
+      await q`UPDATE draft_persons SET reported_games = 3, is_matching_backlog = true WHERE id = ${person.id}`;
+      const before = await personRow();
+      const opened = await runBacklogWriter(q);
+      const openedState = await issues();
+      // Rule 7: the writer changed nothing on the person (no link, no status, no player created).
+      const untouched = (await personRow()) === before;
+      // Rule 6: unchanged evidence, no duplicate.
+      const rerun = await runBacklogWriter(q);
+      // Rule 4: a reviewer records an accepted discrepancy. It stands across re-imports, and the gate accepts it.
+      await q`
+        UPDATE data_issues SET resolved_at = now(), resolution = 'accepted: the source over-reports games (release-gates fixture)'
+         WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} AND resolved_at IS NULL
+      `;
+      const acceptedRun = await runBacklogWriter(q);
+      const acceptedState = { ...(await issues()), gate: await backlogIssueViolations(q) };
+      // Rule 5: the reported games change, so the discrepancy is re-evaluated: a new issue is opened.
+      await q`UPDATE draft_persons SET reported_games = 4 WHERE id = ${person.id}`;
+      const beforeChanged = await personRow();
+      const changedRun = await runBacklogWriter(q);
+      const changedState = { ...(await issues()), gate: await backlogIssueViolations(q), untouched: (await personRow()) === beforeChanged };
+      return { nullRun, nullState, opened, openedState, untouched, rerun, acceptedRun, acceptedState, changedRun, changedState };
+    });
+    const zero = { opened: 0, refreshed: 0, resolved: 0, superseded: 0 };
+    expect(result.nullRun).toEqual(zero);
+    expect(result.nullState).toEqual({ open: 0, total: 0, games: null });
+    expect(result.opened).toEqual({ ...zero, opened: 1 });
+    expect(result.openedState).toEqual({ open: 1, total: 1 });
+    expect(result.untouched).toBe(true);
+    expect(result.rerun).toEqual(zero);
+    expect(result.acceptedRun).toEqual(zero);
+    expect(result.acceptedState).toEqual({ open: 0, total: 1, gate: [] });
+    expect(result.changedRun).toEqual({ ...zero, opened: 1 });
+    expect(result.changedState).toEqual({ open: 1, total: 2, gate: [], untouched: true });
+  });
+
+  it('refuses an accepted resolution recorded against games the source no longer reports (OD-G6)', async () => {
+    const ledger = readTrackedJson('data/reference/draftguru-link-decisions.json') as { decisions: { player_url: string; decision: string }[] };
+    const confirmed = ledger.decisions.filter((d) => d.decision === 'confirmed_unlinked').map((d) => d.player_url);
+    const violations = await inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      const [person] = await q<{ id: number; url: string }[]>`
+        SELECT id, player_url AS url FROM draft_persons
+         WHERE player_url = ANY(${confirmed}::text[]) AND player_id IS NULL ORDER BY player_url LIMIT 1
+      `;
+      await q`UPDATE draft_persons SET reported_games = 3, is_matching_backlog = true WHERE id = ${person.id}`;
+      await runBacklogWriter(q);
+      await q`
+        UPDATE data_issues SET resolved_at = now(), resolution = 'accepted: release-gates fixture'
+         WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${`draftguru-person:${person.url}`} AND resolved_at IS NULL
+      `;
+      // The games change but the import has not yet run: the acceptance no longer covers the evidence.
+      await q`UPDATE draft_persons SET reported_games = 5 WHERE id = ${person.id}`;
+      return backlogIssueViolations(q);
+    });
+    expect(violations).toEqual([expect.stringContaining('1 matching-backlog person(s) with no open unlinked_player_with_games issue')]);
   });
 
   // Non-vacuity: each draft gate above is shown able to fail, and a correct backlog person is shown accepted.
