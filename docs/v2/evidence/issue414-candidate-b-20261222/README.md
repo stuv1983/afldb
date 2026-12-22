@@ -136,7 +136,7 @@ unbound addon behind CommonJS loaded from ESM `.mjs` and `.ts`; direct `process.
 `require`, `import()`, `getBuiltinModule`; bound addons still reach the native loader on three paths; bound CommonJS
 from ESM, bound relative TypeScript and ordinary builtins still load) plus one pure test pinning `REFUSED_BUILTINS`.
 
-Static checks on `8c6ae2f1` (Node 22.23.2): see `runs/static-8c6ae2f1/summary.txt`.
+Static checks at `1ece59c7` (same code as `8c6ae2f1`), Windows workstation Node 26.13.1 (non-authoritative; the Linux run queued behind the shared two-slot semaphore for over an hour and was withdrawn): `npm run typecheck` exit 0; `npm run lint:gate` "338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43", PASSED, exit 0.
 
 ## 6. What is not proven here
 
