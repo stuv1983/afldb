@@ -23,6 +23,11 @@ import { defineConfig, devices } from '@playwright/test';
  *                         destroys the shared admin session, so it depends
  *                         on every other new project and runs last
  *
+ *   site-design-save      tests/admin-nav/site-design-save.spec.ts
+ *                         (AFLDB-ISSUE-417). WRITES the database: present
+ *                         only with AFLDB_E2E_ALLOW_DESIGN_SAVE=1, and only
+ *                         for a loopback build on an isolated database
+ *
  *   AFLDB_E2E_LOOPBACK_ONLY=1     every project is given a black-hole proxy
  *                                 so a request to any host other than
  *                                 localhost / 127.0.0.1 fails. (Playwright
@@ -119,6 +124,16 @@ export default defineConfig({
     captureProject(1440, 900),
     captureProject(834, 1112),
     captureProject(390, 844),
+    // AFLDB-ISSUE-417: WRITES the database (design and settings saves), so it exists only when explicitly enabled,
+    // and the spec itself refuses anything but a loopback build on an isolated `afldb_v2_*_test` database.
+    ...(process.env.AFLDB_E2E_ALLOW_DESIGN_SAVE === '1'
+      ? [{
+          name: 'site-design-save',
+          testMatch: /site-design-save\.spec\.ts/,
+          dependencies: ['setup'],
+          use: { ...devices['Desktop Chrome'], storageState: ADMIN_STATE },
+        }]
+      : []),
     {
       // Ends the shared admin session, so it must run after everything else
       // that signs in with it (plan 5.2).
