@@ -44,7 +44,12 @@ commit.
   - there is no `unlinked_player_with_games` writer;
   - the birth-date stage files no issue for a disagreement;
   - the staging-ladder pin.
-- **Tooling (ISSUE-414):** `npm run test:preflight` and the rehearsal launcher refuse any Node major but 22 before work starts. The preflight override `--allow-unsupported-node` is non-authoritative. `package.json` declares `engines.node` `22.x`.
+- **Gaps closed, ISSUE-416 resolved (round 2, owner OD-G1 to OD-G5; branch `claude/issue-416-gates-r2`, not part of CAND-M; no migration):**
+  - Both DraftGuru import paths now record every matching-backlog person as one open `unlinked_player_with_games` issue, keyed by the person's durable profile URL. The issue is resolved when the person is linked, by the importer or by an administrator.
+  - A documented, accepted resolution stands until the reported games change (owner decision OD-G6). A confirmed-unlinked person reported with games still gets an issue, and games not recorded never count as games.
+  - The canonical birth-date stage records each source disagreement as a `dob_conflict` with source attribution. It never overwrites the stored date.
+  - The rebuild's ladder-witness stage checks every season's wooden spoon against the raw ladder.
+  - `release-gates` now runs all 86 cases with no skip. `npm run test:preflight` and the rehearsal launcher refuse any Node major but 22 before work starts. The preflight override `--allow-unsupported-node` is non-authoritative. `package.json` declares `engines.node` `22.x`.
 
 ### 2027 season opening verified on the first nightly; ISSUE-350 resolved (ISSUE-350, 332) (22 December 2026; records only; two read-only checks, nothing written)
 

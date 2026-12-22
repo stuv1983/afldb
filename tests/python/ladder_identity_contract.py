@@ -278,8 +278,12 @@ for team, points, sf, sa, pct, pos in [
     policy[(2026, slug(team))].update(season_points=points, score_for=sf,
         score_against=sa, percentage_stored=Decimal(pct), ladder_position=pos)
 
-def comparison(witness=raw, matches=canonical, source=source_wf, derived=policy):
-    """Exercise the real D7 adapter; no real driver, connection or source selection."""
+def comparison(witness=raw, matches=canonical, source=source_wf, derived=policy, spoon=None, status="complete"):
+    """Exercise the real D7 adapter; no real driver, connection or source selection.
+
+    ``spoon``: the slugs the ladder of record flags as wooden spoon; default = the club the policy places last."""
+    if spoon is None:
+        spoon = {k[1] for k, row in derived.items() if row["ladder_position"] == len(derived)}
     report = lw.Report()
     queries = []
     class Cursor:
@@ -289,7 +293,8 @@ def comparison(witness=raw, matches=canonical, source=source_wf, derived=policy)
         def fetchall(self):
             if len(queries) == 1:
                 return [(key[0], key[1], row["score_for"], row["score_against"],
-                         row["season_points"], row["ladder_position"], row["percentage_stored"])
+                         row["season_points"], row["ladder_position"], row["percentage_stored"],
+                         key[1] in spoon, status)
                         for key, row in derived.items()]
             return [(m["season"], datetime.date.fromisoformat(m["date"]), m["home"],
                      m["away"], m["home_score"], m["away_score"], m["round_type"],
@@ -312,6 +317,25 @@ def comparison(witness=raw, matches=canonical, source=source_wf, derived=policy)
 
 bad, output = comparison()
 check("all 18 rows reconcile, including all four WF clubs", not bad, str(bad))
+# AFLDB-ISSUE-416 OD-G4: the relocated staging-ladder requirement (one wooden spoon, on the raw last place).
+last_slug = next(k[1] for k, row in policy.items() if row["ladder_position"] == len(policy))
+other_slug = next(k[1] for k, row in policy.items() if row["ladder_position"] == 1)
+check("the spoon check passes when the ladder of record's spoon is the witness's last place",
+      not bad and "the ladder of record's wooden spoon is the witness's last place in every season (1 spoons)" in output)
+for name, kwargs in [("spoon moved to another club", dict(spoon={other_slug})),
+                     ("a second spoon", dict(spoon={last_slug, other_slug})),
+                     ("no spoon on a complete season", dict(spoon=set())),
+                     ("a spoon on a season still in progress", dict(status="in_progress"))]:
+    spoon_bad, _ = comparison(**kwargs)
+    check(f"the spoon check fails: {name}",
+          any("wooden spoon" in f for f in spoon_bad), str(spoon_bad))
+in_progress_bad = comparison(spoon=set(), status="in_progress")[0]
+check("no spoon on a season in progress is accepted by the per-season comparison",
+      "the ladder of record's wooden spoon" not in " ".join(in_progress_bad), str(in_progress_bad))
+check("a witness with no complete season fails the non-vacuity check (AFLDB-ISSUE-416 R-06)",
+      any("at least one complete season" in f for f in in_progress_bad), str(in_progress_bad))
+check("a witness with a complete season passes the non-vacuity check",
+      not any("at least one complete season" in f for f in bad), str(bad))
 check("PASS explicitly requires raw H&A-plus-WF reconstruction",
       "PASS  2026 H&A-plus-WF reconstruction" in output)
 check("every club is printed in the raw-versus-policy diagnostic",

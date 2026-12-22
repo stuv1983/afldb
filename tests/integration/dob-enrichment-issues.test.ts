@@ -1201,6 +1201,121 @@ describe.skipIf(!canRun)(
   // ---------------------------------------------------------------------
   // Harness integrity
   // ---------------------------------------------------------------------
+  // AFLDB-ISSUE-416 (owner decision OD-G2): the CANONICAL birth-date stage's issue writer,
+  // tools/migration/enrich_birth_dates_afltables.py reconcile_disagreement_issues(). Driven through
+  // the import role against fixture players the script creates itself, inside ONE transaction that
+  // it always rolls back, so nothing here is committed and no real row is touched.
+  describe('canonical club-list stage files its disagreements (AFLDB-ISSUE-416)', () => {
+    it('files, refreshes nothing, preserves other passes, honours adjudication, removes a vanished dispute and never writes a date', () => {
+      const script = String.raw`
+import json, os, sys
+from datetime import date
+sys.path.insert(0, "tools/migration")
+import enrich_birth_dates_afltables as m
+import psycopg
+
+def player(cur, tag, dob):
+    cur.execute("""INSERT INTO players (display_name, sort_name, search_name, slug, dob, dob_confidence)
+                   VALUES (%s, %s, afldb_normalise_name(%s), %s, %s,
+                           CASE WHEN %s::date IS NULL THEN 'unknown' ELSE 'sourced' END::value_confidence) RETURNING id""",
+                (f"I416 Fixture {tag}", f"Fixture, I416 {tag}", f"I416 Fixture {tag}", f"i416-dob-fixture-{tag}", dob, dob))
+    return cur.fetchone()[0]
+
+def state(cur, pid):
+    cur.execute("""SELECT count(*), max(details::text) FROM data_issues
+                    WHERE entity_type = 'player' AND entity_id = %s AND issue_type = 'dob_conflict' AND resolved_at IS NULL""", (pid,))
+    n, details = cur.fetchone()
+    cur.execute("SELECT dob::text, dob_disputed FROM players WHERE id = %s", (pid,))
+    dob, disputed = cur.fetchone()
+    return {"open": n, "details": json.loads(details) if details else None, "dob": dob, "disputed": disputed}
+
+def fresh_for(pid, held, dates_by_path):
+    paths = set(dates_by_path)
+    dates = set().union(*dates_by_path.values())
+    return m.disagreement_assertions("i416-fixture", {pid: dates}, {pid: paths}, dates_by_path, {pid: held})
+
+out = {}
+conn = psycopg.connect(os.environ["AFLDB_IMPORT_DATABASE_URL"])
+try:
+    with conn.cursor() as cur:
+        a = player(cur, "a", date(1990, 1, 1))
+        b = player(cur, "b", date(1991, 1, 1))
+        c = player(cur, "c", date(1992, 1, 1))
+        d = player(cur, "d", None)
+        e = player(cur, "e", date(1993, 1, 1))
+        fa = fresh_for(a, date(1990, 1, 1), {"players/I/I416_A.html": {date(1990, 2, 2)}})
+        fb = fresh_for(b, date(1991, 1, 1), {"players/I/I416_B.html": {date(1991, 3, 3)}})
+        fc = fresh_for(c, date(1992, 1, 1), {"players/I/I416_C.html": {date(1992, 4, 4)}})
+        fd = fresh_for(d, None, {"players/I/I416_D.html": {date(1994, 5, 5)}, "players/I/I416_D2.html": {date(1994, 6, 6)}})
+        fe = fresh_for(e, date(1993, 1, 1), {"players/I/I416_E.html": {date(1993, 1, 1)}})
+        out["agreeing_player_asserts_nothing"] = fe == {}
+        # The stage always reconciles its WHOLE current set, so the base's own recorded disputes (two on the seeded base)
+        # are part of every fresh set here; otherwise they would be read as vanished and removed.
+        cur.execute("""SELECT entity_id, details -> 'disputed_by' -> %s FROM data_issues
+                        WHERE issue_type = 'dob_conflict' AND resolved_at IS NULL AND details -> 'disputed_by' ? %s""",
+                    (m.PASS_KEY, m.PASS_KEY))
+        base = {pid: list(assertions) for pid, assertions in cur.fetchall()}
+        out["base"] = len(base)
+        # c: a person already adjudicated exactly this assertion (a resolved row): never refiled.
+        cur.execute("""INSERT INTO data_issues (entity_type, entity_id, issue_type, severity, description, details, resolved_at, resolution)
+                       VALUES ('player', %s, 'dob_conflict', 'warning', 'adjudicated fixture', %s::jsonb, now(), 'kept 1992-01-01')""",
+                    (c, json.dumps({"version": 2, "disputed_by": {m.PASS_KEY: fc[c]}})))
+        fresh = {**base, **fa, **fb, **fc, **fd}
+        out["first"] = {k: (sorted(v) if k == "affected" else v) for k, v in m.reconcile_disagreement_issues(cur, fresh).items()}
+        out["a1"] = state(cur, a); out["c1"] = state(cur, c); out["d1"] = state(cur, d)
+        out["second"] = {k: (sorted(v) if k == "affected" else v) for k, v in m.reconcile_disagreement_issues(cur, fresh).items()}
+        out["a2"] = state(cur, a)
+        # Another pass's assertion on a's row survives this stage's rewrite.
+        cur.execute("""UPDATE data_issues SET details = jsonb_set(details, '{disputed_by,register}',
+                           '[{"source": "afltables", "external_id": "reg", "asserted": "1990-07-07", "existing_at_detection": "1990-01-01"}]')
+                        WHERE entity_type = 'player' AND entity_id = %s AND issue_type = 'dob_conflict' AND resolved_at IS NULL""", (a,))
+        # b's disagreement is gone from the source; a's stays.
+        fresh2 = {**base, **fa, **fc, **fd}
+        out["third"] = {k: (sorted(v) if k == "affected" else v) for k, v in m.reconcile_disagreement_issues(cur, fresh2).items()}
+        out["a3"] = state(cur, a); out["b3"] = state(cur, b)
+        # a's own assertion vanishes while register remains: the row stays, without this stage's key.
+        out["fourth"] = {k: (sorted(v) if k == "affected" else v) for k, v in m.reconcile_disagreement_issues(cur, {**base, **fc, **fd}).items()}
+        out["a4"] = state(cur, a)
+        out["ids"] = {"a": a, "b": b, "c": c, "d": d}
+finally:
+    conn.rollback()
+    conn.close()
+print(json.dumps(out, sort_keys=True))
+`;
+      const run = importRole.spawn(python, ['-c', script], { cwd: root });
+      expect(run.status, importRole.diagnostics(run)).toBe(0);
+      const out = JSON.parse(run.stdout.trim().split('\n').pop()!);
+      const { a, b, d } = out.ids;
+      const key = 'afltables_club_list';
+      expect(out.agreeing_player_asserts_nothing).toBe(true);
+      // First run: a, b, d filed; c (adjudicated) not refiled; dob_disputed recomputed for exactly those three.
+      expect(out.first).toMatchObject({ filed: 3, updated: 0, removed: 0, unchanged: out.base });
+      expect(out.first.affected).toEqual([a, b, d].sort((x: number, y: number) => x - y));
+      expect(out.a1).toMatchObject({ open: 1, dob: '1990-01-01', disputed: true });
+      expect(out.a1.details).toEqual({
+        version: 2, resolution: 'manual review required',
+        disputed_by: { [key]: [{ source: 'afltables', evidence_type: 'afltables_club_list', snapshot: 'i416-fixture',
+          external_id: 'players/I/I416_A.html', asserted: '1990-02-02', existing_at_detection: '1990-01-01' }] },
+      });
+      expect(out.c1).toMatchObject({ open: 0, disputed: false });
+      // A page conflict on a player with no date: both dates asserted against a null baseline, and no date written.
+      expect(out.d1).toMatchObject({ open: 1, dob: null, disputed: true });
+      expect(out.d1.details.disputed_by[key].map((x: { asserted: string; existing_at_detection: unknown }) => [x.asserted, x.existing_at_detection]))
+        .toEqual([['1994-05-05', null], ['1994-06-06', null]]);
+      // Re-run: nothing changes, no duplicate.
+      expect(out.second).toMatchObject({ filed: 0, updated: 0, removed: 0, unchanged: 3 + out.base, affected: [] });
+      expect(out.a2).toEqual(out.a1);
+      // b's dispute vanished: its row removed and the flag cleared; a keeps both passes' assertions.
+      expect(out.third).toMatchObject({ filed: 0, removed: 1 });
+      expect(out.b3).toMatchObject({ open: 0, dob: '1991-01-01', disputed: false });
+      expect(Object.keys(out.a3.details.disputed_by).sort()).toEqual([key, 'register']);
+      // a's own assertion vanished but register's remains: the row stays, without this stage's key, still flagged.
+      expect(out.fourth).toMatchObject({ updated: 1 });
+      expect(out.a4).toMatchObject({ open: 1, dob: '1990-01-01', disputed: true });
+      expect(Object.keys(out.a4.details.disputed_by)).toEqual(['register']);
+    }, 120_000);
+  });
+
   describe('harness integrity', () => {
     it('test 22: matches the release-gate duplicate-issue invariant', async () => {
       const rows = await sql<{ issueType: string; n: number }[]>`

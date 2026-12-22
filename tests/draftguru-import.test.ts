@@ -579,12 +579,28 @@ describe("DraftGuru importer — bridge interface", () => {
     expect(importerSource).toContain(
       "an admissible bridge contradicts an explicit human decision");
     expect(importerSource).toContain("never overrides human authority");
-    // the audit trail is the failed import_batches row, not a data_issues row that the
-    // rollback would take with it
+    // the audit trail of a CONTRADICTION is the failed import_batches row, not a data_issues row
+    // that the rollback would take with it. (The importer's only data_issues write is the
+    // AFLDB-ISSUE-416 backlog-issue statement, which lives in backlog_issues.sql and is pinned in
+    // the next test; the importer source itself still writes no data_issues row.)
     expect(importerSource).toContain("The audit trail is the failed import_batches row");
     expect(importerSource).not.toContain("INSERT INTO data_issues");
     // a bridged link is 'unique'; 'resolved' stays reserved for human decisions
     expect(importerSource).toContain(`"unique"              # 'resolved' stays reserved`);
+  });
+
+  it("records the matching backlog through the one tracked statement, in both write paths (AFLDB-ISSUE-416)", () => {
+    const backlogSql = readFileSync(join(process.cwd(), "tools/rebuild/draftguru/backlog_issues.sql"), "utf8");
+    expect(importerSource).toContain('BACKLOG_ISSUES_SQL_PATH = TOOL_DIR / "backlog_issues.sql"');
+    // run_import (after the override replay) and run_link_only_import (after the link writes).
+    expect(importerSource.match(/backlog_issues = sync_backlog_issues\(cur\)/g)?.length).toBe(2);
+    expect(importerSource.indexOf('replay_admin_overrides(pg, "draft_picks")'))
+      .toBeLessThan(importerSource.lastIndexOf("backlog_issues = sync_backlog_issues(cur)"));
+    // Parameter-free (psycopg receives it without parameters) and keyed for duplicate prevention.
+    expect(backlogSql).not.toContain("%");
+    expect(backlogSql).toContain("'draftguru-person:' || dp.player_url AS issue_key");
+    expect(backlogSql).toContain("ON CONFLICT (issue_type, issue_key) WHERE issue_key IS NOT NULL AND resolved_at IS NULL");
+    expect(backlogSql).not.toMatch(/DELETE\s+FROM\s+data_issues/i);
   });
 
   it("refuses ambiguous or double-claimed bridges", () => {

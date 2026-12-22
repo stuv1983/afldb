@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { sql } from '@/db/client';
-import { confirmUnlinked, resolveLink } from '@/db/queries/player-links';
+import { confirmUnlinked, resolveLink, resolveLockedLink } from '@/db/queries/player-links';
 
 import { lockDraftTables, unlockDraftTables } from './draft-lock';
 import { createImportRoleParityHarness } from './import-role-parity';
@@ -142,6 +142,8 @@ function withTempJson(doc: unknown, body: (path: string) => void): void {
 /** Players this suite created so the ledger's afltables targets resolve. */
 const provisionedPlayerIds: number[] = [];
 let draftguruSourceId = 0;
+let backlogIssueMark: { maxId: string | null } | undefined;
+let backlogIssuesBefore: { id: string; resolvedAt: string | null; resolution: string | null }[] = [];
 let afltablesSourceId = 0;
 let referenceReady = false;
 
@@ -229,6 +231,14 @@ describe.skipIf(!canRun)(
   beforeAll(async () => {
     await importRole.validate();
     await lockDraftTables(process.env.AFLDB_TEST_DATABASE_URL!);
+    // AFLDB-ISSUE-416 (plan review F-002): every importer run here now also reconciles the
+    // unlinked_player_with_games issues, and the cases below replay WITHOUT the bridge, so the
+    // issue history churns. Remember it, and put it back exactly in afterAll.
+    [backlogIssueMark] = await sql<{ maxId: string | null }[]>`
+      SELECT max(id)::text AS "maxId" FROM data_issues`;
+    backlogIssuesBefore = await sql<{ id: string; resolvedAt: string | null; resolution: string | null }[]>`
+      SELECT id::text AS id, resolved_at::text AS "resolvedAt", resolution FROM data_issues
+       WHERE issue_type = 'unlinked_player_with_games'`;
     draftguruSourceId = await sourceId('draftguru');
     afltablesSourceId = await sourceId('afltables');
     const [clubCount] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM clubs`;
@@ -277,6 +287,19 @@ describe.skipIf(!canRun)(
         expect(existsSync(bridge), 'Required release bridge input is absent').toBe(true);
         const restored = runImporter(['--bridge', bridge]);
         expect(restored.status, restored.stdout + restored.stderr).toBe(0);
+      }
+      // AFLDB-ISSUE-416: after the restore (whose own reconciliation runs last), remove every
+      // backlog issue this file's runs opened and give the pre-existing ones back their state.
+      if (backlogIssueMark) {
+        await sql`
+          DELETE FROM data_issues
+           WHERE issue_type = 'unlinked_player_with_games'
+             AND id > ${backlogIssueMark.maxId ?? '0'}::bigint`;
+        for (const row of backlogIssuesBefore) {
+          await sql`
+            UPDATE data_issues SET resolved_at = ${row.resolvedAt}::timestamptz, resolution = ${row.resolution}
+             WHERE id = ${row.id}::bigint`;
+        }
       }
     } finally {
       // The advisory lock is session-held; releasing it must not depend on cleanup.
@@ -464,6 +487,62 @@ describe.skipIf(!canRun)(
       expect(picks.n).toBe(6810);
       expect(seedsAfter.n).toBe(seedsBefore.n); // no second seed player was minted
     }, 600_000);
+
+    it('records the unbridged matching backlog as one open issue per person, and a re-run adds none (AFLDB-ISSUE-416)', async () => {
+      const backlogState = () => sql<{ backlog: number; open: number; matched: number; total: number }[]>`
+        SELECT (SELECT count(*)::int FROM draft_persons
+                 WHERE source_id = ${draftguruSourceId} AND is_matching_backlog) AS backlog,
+               (SELECT count(*)::int FROM data_issues
+                 WHERE issue_type = 'unlinked_player_with_games' AND resolved_at IS NULL) AS open,
+               (SELECT count(*)::int FROM draft_persons dp JOIN data_issues d
+                    ON d.issue_type = 'unlinked_player_with_games' AND d.resolved_at IS NULL
+                   AND d.issue_key = 'draftguru-person:' || dp.player_url
+                   AND d.entity_type = 'draft_person' AND d.entity_id = dp.id
+                 WHERE dp.source_id = ${draftguruSourceId} AND dp.is_matching_backlog) AS matched,
+               (SELECT count(*)::int FROM data_issues WHERE issue_type = 'unlinked_player_with_games') AS total`;
+      const [first] = await backlogState();
+      // Without the bridge every played, unreviewed person is backlog: the writer has a real population here.
+      expect(first.backlog).toBeGreaterThan(0);
+      expect(first.open).toBe(first.backlog);
+      expect(first.matched).toBe(first.backlog);
+      const run = runImporter();
+      expect(run.status).toBe(0);
+      const [second] = await backlogState();
+      expect(second).toEqual(first);
+    }, 600_000);
+
+    it('resolves the backlog issue when an administrator links the person, in the same transaction (AFLDB-ISSUE-416)', async () => {
+      const [person] = await sql<{ id: number; url: string; pickId: number }[]>`
+        SELECT p.id, p.player_url AS url, min(k.id)::int AS "pickId"
+          FROM draft_persons p JOIN draft_picks k ON k.draft_person_id = p.id
+         WHERE p.source_id = ${draftguruSourceId} AND p.is_matching_backlog
+         GROUP BY p.id, p.player_url ORDER BY p.player_url LIMIT 1`;
+      expect(person, 'an unbridged backlog person').toBeDefined();
+      const player = await adminLinkFixturePlayer();
+      class Rollback extends Error {}
+      let seen: { applied: unknown; issue: { open: number; resolution: string | null } } | undefined;
+      try {
+        await sql.begin(async (tx) => {
+          const [admin] = await tx<{ id: number }[]>`
+            INSERT INTO auth_users (email, role) VALUES ('i416-fixture@example.invalid', 'super_admin')
+            ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role RETURNING id`;
+          const applied = await resolveLockedLink(tx, {
+            targetTable: 'draft_picks', targetId: person.pickId, playerId: player.id, adminUserId: admin.id,
+            note: 'AFLDB-ISSUE-416 rolled-back fixture',
+          });
+          const [issue] = await tx<{ open: number; resolution: string | null }[]>`
+            SELECT count(*) FILTER (WHERE resolved_at IS NULL)::int AS open, max(resolution) AS resolution
+              FROM data_issues
+             WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${`draftguru-person:${person.url}`}`;
+          seen = { applied, issue };
+          throw new Rollback('always rolled back');
+        });
+      } catch (error) {
+        if (!(error instanceof Rollback)) throw error;
+      }
+      expect(seen?.applied).toEqual({ ok: true });
+      expect(seen?.issue).toEqual({ open: 0, resolution: `linked to player ${player.id} by an administrator` });
+    }, 120_000);
 
     it('does not touch an admin-created pick it does not own', async () => {
       const [admin] = await sql<{ id: number }[]>`

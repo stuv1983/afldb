@@ -269,7 +269,9 @@ describe('AFLDB-ISSUE-086 Source Contract', () => {
     expect(pyCommon).toMatch(/elif table == "draft_picks":/);
     expect(pyCommon).toMatch(/UPDATE draft_picks d\s+SET.*?entity_key = d\.source_id::text \|\| '\|' \|\| d\.player_url \|\| '\|' \|\| d\.draft_year::text \|\| '\|' \|\| d\.draft_kind/s);
     expect(pyDraftGuru).toMatch(/from common import \([^)]*replay_admin_overrides/s);
-    expect(pyDraftGuru).toMatch(/reconcile_draftguru_identities\([\s\S]*?\)\s+replay_admin_overrides\(pg, "draft_picks"\)\s+report_reload\(rep, "draft_persons"/);
+    // AFLDB-ISSUE-416 OD-G1: the backlog-issue writer runs between the replay and the report, so the issues record the
+    // backlog the replay leaves; nothing else may come between them.
+    expect(pyDraftGuru).toMatch(/reconcile_draftguru_identities\([\s\S]*?\)\s+replay_admin_overrides\(pg, "draft_picks"\)\s+(?:#[^\n]*\s+)*with pg\.cursor\(\) as cur:\s+backlog_issues = sync_backlog_issues\(cur\)\s+report_reload\(rep, "draft_persons"/);
   });
 
   test('Migration/schema contract', () => {

@@ -125,6 +125,8 @@ def responders(*, extra: list | None = None) -> list:
                 "manual_admin_edit": [(3,)]}.get(key, [])
 
     base = [
+        # AFLDB-ISSUE-416 OD-G1: the backlog-issue statement, FIRST: its text also contains "SELECT id FROM sources WHERE key" (opened, refreshed, resolved, superseded).
+        (r"WITH backlog AS", fake.rows((1, 0, 0, 0))),
         (r"SELECT id FROM sources WHERE key", sources),
         (r"INSERT INTO import_batches", fake.rows((BATCH_ID,))),
         (r"SELECT slug, id FROM clubs", fake.rows(("essendon", 5))),
@@ -164,10 +166,14 @@ DATA_TABLES = ("draft_persons", "draft_picks", "external_identities", "players",
 
 
 def is_data_write(text: str) -> bool:
-    head = " ".join(text.split()).upper()
+    # Leading SQL line comments carry no verb (backlog_issues.sql opens with its header).
+    body = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("--"))
+    head = " ".join(body.split()).upper()
     if head.startswith(("UPDATE IMPORT_BATCHES", "INSERT INTO IMPORT_BATCHES",
                         "INSERT INTO IMPORT_REJECTIONS")):
         return False
+    if head.startswith("WITH ") and any(f" {verb} " in f" {head} " for verb in ("INSERT", "UPDATE", "DELETE")):
+        return True          # AFLDB-ISSUE-416: a data-modifying CTE is a write, never a read
     return head.startswith(("UPDATE ", "INSERT ", "DELETE ", "COPY ", "CREATE TEMP",
                             "DROP TABLE", "SET CONSTRAINTS", "ANALYZE "))
 
@@ -226,6 +232,13 @@ check("1.10 no data statement is sent after the 'completed' update except ANALYZ
           for k, p, _ in conn.log[completed_idx + 1:] if k in ("execute", "copy")))
 check("1.11 the importer reports one bridge link and no HALT",
       ("authority: bridge", 1) in rep.results and not rep.warnings, str(rep.results))
+backlog_idx = conn.index_of("WITH backlog AS")
+check("1.12 the backlog-issue statement (AFLDB-ISSUE-416) runs once, after the override replay and inside the "
+      "single commit window before 'completed'",
+      conn.index_of("FROM data_overrides o") < backlog_idx < completed_idx
+      and not any(backlog_idx < c < completed_idx for c in commits)
+      and sum(1 for k, p, _ in conn.log if k == "execute" and "WITH backlog AS" in str(p)) == 1
+      and ("backlog issues: opened", 1) in rep.results, str(rep.results))
 
 # ---------------------------------------------------------------------------
 # 2. Server error mid-write: rollback, failed batch row, nothing else
@@ -267,9 +280,10 @@ check("3.1 DryRunComplete propagates (main() turns it into the DRY RUN message)"
       isinstance(exc3, imp.DryRunComplete), repr(exc3))
 check("3.2 exactly one rollback and no ANALYZE", conn3.rollbacks == 1 and conn3.index_of("ANALYZE ") == -1)
 rb3 = conn3.indexes_of_kind("rollback")[0]
-check("3.3 the whole write path ran before the rollback (reconcile + replay were reached)",
+check("3.3 the whole write path ran before the rollback (reconcile + replay + backlog issues were reached)",
       -1 < conn3.index_of("INSERT INTO external_identities") < rb3
-      and -1 < conn3.index_of("FROM data_overrides o") < rb3)
+      and -1 < conn3.index_of("FROM data_overrides o") < rb3
+      and -1 < conn3.index_of("WITH backlog AS") < rb3)
 tail3 = [(k, p, prm) for k, p, prm in conn3.log[rb3 + 1:] if k in ("execute", "copy")]
 check("3.4 after the rollback only the failed batch row is written, error DryRunComplete",
       len(tail3) == 1 and tail3[0][2][0] == "failed" and str(tail3[0][2][6]).startswith("DryRunComplete"))

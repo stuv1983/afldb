@@ -125,7 +125,6 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-409 | DEV lacks the ISSUE-333 O1 2026 coach assignments (environment divergence) | Low | DEV data | Open 21 Dec (proposal only; nothing written) | Owner decides: a DEV-capable variant of the reviewed O1 writer (436 rows), a refresh, or accept the divergence |
 | AFLDB-ISSUE-411 | Public AFL fixture experience from stored fixture data (enhancement) | Low | Frontend / fixtures (enhancement) | Open 21 Dec (scope and acceptance proposed; not implemented) | Owner approves scope and decides the open questions (timezone source, refresh cadence, placement); then a design-complete implementation (all four designs) |
 | AFLDB-ISSUE-414 | Rehearsal resolution guard is qualified for Node 22 only | Low | Testing / tooling | Open; 22 Dec: unsupported majors refused before work starts (test preflight, launcher CLI), `engines.node` 22.x; investigated 22 Dec: only the ISSUE-316 rehearsal launch uses it, no workflow needs Node 26, ISSUE-350 opening unaffected; restriction retained | Requalify (Candidate B) before any move off Node 22 |
-| AFLDB-ISSUE-416 | Seven release gates skipped on legacy pins (ISSUE-108 successor) | Medium | Testing / release gates | Open 22 Dec; the seven gates are restored as derived invariants; three declared gaps remain | Owner OD-G1 to OD-G4, and OD-G5 ratification ([decisions](docs/v2/evidence/release-gates-runtime-20261222/OWNER-DECISIONS.md)) |
 | AFLDB-ISSUE-417 | Site design form re-saves the stale selection after a successful save | Low | Admin / site design | Open 22 Dec (seen on DEV during ISSUE-405 decision A); root cause confirmed (uncontrolled radios reset to the stale server default; no revalidation) | Owner schedules the fix after the CAND-M production release; meanwhile save once and reload |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
@@ -57725,7 +57724,7 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
 
 ## AFLDB-ISSUE-416 — Seven release gates skipped on legacy pins (ISSUE-108 successor)
 
-**Open · Medium · Testing / release gates · opened 22 December 2026** (stream "gates", branch `claude/release-gates-runtime-20261222`, commits `0eeae0a8`, `da29e023` and `6e1025e9`; evidence `docs/v2/evidence/release-gates-runtime-20261222/`). **The seven protections are restored; the issue stays open for three declared gaps and owner decisions OD-G1 to OD-G4.** Tracking decision (22 Dec): a tracked gap needs an open issue behind it, so this issue was not opened and resolved in one change. It is a successor, not a reopening of ISSUE-108 (OD-G5, applied as the stream recommended; owner to ratify).
+**Resolved 22 December 2026 (round 2) · Medium · Testing / release gates · opened 22 December 2026** (round 2: branch `claude/issue-416-gates-r2`, PR not part of CAND-M, evidence `docs/v2/evidence/issue416-gates-r2-20261222/`; round 1: stream "gates", branch `claude/release-gates-runtime-20261222`, commits `0eeae0a8`, `da29e023` and `6e1025e9`; evidence `docs/v2/evidence/release-gates-runtime-20261222/`). **The seven protections are restored; the issue stays open for three declared gaps and owner decisions OD-G1 to OD-G4.** Tracking decision (22 Dec): a tracked gap needs an open issue behind it, so this issue was not opened and resolved in one change. It is a successor, not a reopening of ISSUE-108 (OD-G5, applied as the stream recommended; owner to ratify).
 - **Problem:** seven `tests/integration/release-gates.test.ts` cases were unconditional `it.skip`, as recorded by the ISSUE-108 addendum of 22 Dec 2026. They were pinned to legacy figures that no canonical base reaches, so no environment ran them:
   - 3,459 DraftGuru links;
   - 1,498 never played and a backlog of 100;
@@ -57758,7 +57757,41 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
   - OD-G5: ratify the successor-issue tracking.
 
   If OD-G1 or OD-G2 is answered A, each writer becomes its own product issue.
-- **Next:** owner decisions OD-G1 to OD-G5. Resolve when each declared gap is either met or retired by decision.
+- **Next (round 1):** owner decisions OD-G1 to OD-G5. Resolve when each declared gap is either met or retired by decision.
+- **Owner decisions (22 Dec 2026):** OD-G1 A (implement the `unlinked_player_with_games` writer); OD-G2 A (record unresolved birth-date disagreements); OD-G3 A (ratify the season as-at gate); OD-G4 relocate the staging-ladder validation to the current ingestion workflow, keeping its requirement; OD-G5 A (this issue stays the successor, ISSUE-108 is not reopened, the writers are implemented here). No new migration: the ledger stays at 119 and the CAND-M ledger contract is unchanged.
+- **Round 2 fix (branch `claude/issue-416-gates-r2`, not part of CAND-M):**
+  - **OD-G1 writer:** `tools/rebuild/draftguru/backlog_issues.sql`, one parameter-free statement run by both importer write paths (`run_import` after the override replay, `run_link_only_import` after the link columns; `BACKLOG_ISSUE_WRITE` is declared outside the ISSUE-222 link-only write set). Identity is `issue_key = 'draftguru-person:' || player_url` (the durable key) with `entity_id` the durable row id, and migration 076's open-by-key unique index prevents duplicates. It opens a row per backlog person, refreshes only on change, resolves on link ("linked to player N (method)"), on "no longer reported as having played" and on "no longer carried by the source", and supersedes unkeyed legacy rows. The admin link (`player-links.ts` `applyLockedLink`) resolves the person's issue in the same transaction. Confirmed never-played people get none (the backlog rule is unchanged).
+  - **OD-G2 writer:** `enrich_birth_dates_afltables.py` files each disagreement as a v2 `dob_conflict` under the `afltables_club_list` key, with source, evidence type, snapshot, profile path, asserted date and `existing_at_detection`. It never writes `players.dob`, never refiles an adjudicated (resolved) assertion, keeps other passes' assertions, removes only its own vanished disputes and recomputes `dob_disputed` for the affected players only. It is idempotent.
+  - **OD-G3:** the season as-at gate is unchanged and marked ratified.
+  - **OD-G4:** the requirement moves to the raw ladder's authority, the hash-pinned witness `c2-2026-final-ladder-v1`. `validate_ladder_witness.py --compare` (the rebuild's ladder-witness stage) now checks that the ladder of record's wooden spoon is the witness's last place in every season (none on a tie or an in-progress season) and that the check is not vacuous. `release-gates` checks the tracked manifest binding, every staged byte, and that the 2026 last place is the only 2026 spoon (rank and tallies). It never asserts that staging stays empty.
+  - **Gates:** the three skips are real gates. The backlog gate is a SET (every backlog person has exactly one open keyed issue; no open issue names anyone else). The birth-date gate requires an open issue naming every disagreement, and the retention oracle reads every pass key. Controls run the real writers.
+- **Round 2 validation (streamanator, Node 22.23.2, fresh workspace and private cluster):**
+  - Tier S rebuild: 91 checks passed. The birth-date stage filed 2 (6356, 11113). The unbridged DraftGuru stage opened 3,516. The ladder-witness stage passed with 130 spoons.
+  - Bridged base: 3,564 linked, backlog 0, 0 open and 3,516 resolved. Re-running the importer, the birth-date stage and the ladder compare changed nothing.
+  - release-gates shared on a fresh copy: 84 passed, 0 failed, 0 skipped at `8a189e00` (round 1: 79/0/3), and 86/0/0 at the final code head `57786dc8` with the OD-G6 tests.
+  - 11 committed corruptions on disposable copies each fail the intended gate.
+  - The F-002 and F-007 before/after checks are identical.
+  - DB-free 14,623/0/24 (`3eee12c8`); integration list per-file 3,833/3/84 (the 3 are the tier-P Gridley cases G-a, G-b and N7); typecheck exit 0; lint gate PASSED.
+- **Review:** the launch plan review (7 MED) was applied. The data-integrity code review was PASS, with no CRIT, HIGH or MED: 6 LOW and 4 INFO. R-02, R-05b and R-06 were applied; the rest are recorded in the evidence README.
+- **Follow-up (not a gap):**
+  - DEV and production carry neither writer's rows until an operator runs the loaders there. Neither loader has a scheduled caller, so that is a separate, separately authorised run.
+  - Before it, run `SELECT count(*) FROM data_issues WHERE issue_type='unlinked_player_with_games' AND resolved_at IS NULL AND issue_key IS NULL;` (F-005: these rows will be superseded) and `SELECT count(*) FROM data_issues WHERE issue_type='dob_conflict' AND resolved_at IS NOT NULL;` (R-04: legacy-key adjudications are refiled under the new key).
+- **Owner decision OD-G6 (22 Dec 2026, on review question F-004):** keep the behaviour. A confirmed-unlinked person whom the source reports with games keeps an open data-quality issue, because identity linking and data-quality review are separate concerns. The rules:
+  1. zero recorded games: no issue;
+  2. one or more recorded games: an issue is generated or maintained;
+  3. NULL games are unknown, never zero or games played;
+  4. a documented, accepted resolution is respected;
+  5. materially changed evidence is re-evaluated under the existing lifecycle;
+  6. re-imports are idempotent;
+  7. a confirmed-unlinked decision is never overridden, and no player is linked or created because games are reported.
+
+  Rule 4 was NOT met by the first writer: an accepted resolution was refiled on the next import, and the SET gate forbade it. Smallest fix (commits `a8a8cf7e` and `57786dc8`, no schema change; focused review PASS-WITH-MED, the MED test gap fixed):
+  - the writer files nothing for a backlog person who has no open row and whose latest resolved row for the key carries a non-writer resolution recorded against the same `reported_games`;
+  - the writer's own resolutions all begin `linked to player ` or are its three fixed strings;
+  - a change in `reported_games` opens a new issue;
+  - the gate admits exactly that case.
+
+  Rule-to-test map: the evidence README.
 
 ## AFLDB-ISSUE-417 — Site design form re-saves the stale selection after a successful save
 

@@ -451,8 +451,10 @@ def compare_to_database(resolved: dict[tuple[int, str], dict], rep: Report) -> N
         with conn.cursor() as cur:
             cur.execute("""
                 SELECT cs.season, c.slug, cs.points_for, cs.points_against,
-                       cs.premiership_points, cs.ladder_rank, cs.percentage
+                       cs.premiership_points, cs.ladder_rank, cs.percentage,
+                       cs.wooden_spoon, se.status::text
                   FROM club_seasons cs JOIN clubs c ON c.id = cs.club_id
+                  JOIN seasons se ON se.year = cs.season
             """)
             db = {(int(r[0]), r[1]): r for r in cur.fetchall()}
             cur.execute("""
@@ -508,6 +510,33 @@ def compare_to_database(resolved: dict[tuple[int, str], dict], rep: Report) -> N
         print(f"        {d}")
     if len(diffs) > 20:
         print(f"        ... and {len(diffs) - 20} more")
+
+    # AFLDB-ISSUE-416 (owner decision OD-G4): the requirement the retired staging.team_seasons gate carried -- the raw
+    # ladder records the season's wooden spoon, and the ladder of record keeps it -- relocated here, to the one
+    # authority for the raw ladder. For every witness season the ladder of record's wooden spoon is EXACTLY the club
+    # the witness (after the wildcard policy) places last: one club when the season is complete and last place is
+    # untied, none otherwise (rebuild_derived.py awards no spoon on a tie or to a season still in progress).
+    spoon_diffs: list[str] = []
+    spoons = 0
+    expected_spoons = 0
+    for season in sorted({key[0] for key in resolved}):
+        keys = [key for key in resolved if key[0] == season]
+        complete = any(db[key][8] == "complete" for key in keys if key in db)
+        last = [key for key in keys if expected_rows.get(key, resolved[key])["ladder_position"] == len(keys)]
+        expected_spoon = {key[1] for key in last} if complete and len(last) == 1 else set()
+        actual_spoon = {key[1] for key in keys if key in db and db[key][7]}
+        spoons += len(actual_spoon)
+        expected_spoons += len(expected_spoon)
+        if expected_spoon != actual_spoon:
+            spoon_diffs.append(f"{season}: club_seasons wooden_spoon {sorted(actual_spoon)}, "
+                               f"witness last place {sorted(expected_spoon)}")
+    rep.check(f"the ladder of record's wooden spoon is the witness's last place in every season ({spoons} spoons)",
+              not spoon_diffs, f"{len(spoon_diffs)} season(s) differ")
+    for d in spoon_diffs[:20]:
+        print(f"        {d}")
+    # Never vacuous: a witness whose every season read as in progress (or tied) would compare nothing.
+    rep.check("the witness places a wooden spoon in at least one complete season",
+              expected_spoons > 0, f"{expected_spoons} expected spoons")
 
 
 def main() -> int:
