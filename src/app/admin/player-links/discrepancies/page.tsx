@@ -352,8 +352,8 @@ function DobRow({ row }: { row: DobDiscrepancyRow }) {
             <>
               <span className="badge badge-warn">Open</span> issue {row.issueId}, detected {formatDate(row.detectedAt)}
               {drifted && <div className="badge badge-warn">the stored date moved since detection</div>}
-              <div>Proposed: accept with a reason, keeping {row.storedDob ?? 'no recorded date'}; the stored date is
-                never changed here.</div>
+              {row.assertions.length > 0 && <div>Proposed: accept with a reason, keeping {row.storedDob ?? 'no recorded date'};
+                the stored date is never changed here.</div>}
             </>
           ) : (
             <>
@@ -361,9 +361,16 @@ function DobRow({ row }: { row: DobDiscrepancyRow }) {
               {row.acceptedBy !== null ? ` by admin ${row.acceptedBy}` : ''}: “{row.resolution}”
             </>
           )}
-          {row.resolvedAt === null && (
+          {/* Review RE LOW-4: nothing recorded to adjudicate, nothing offered (the action refuses it too). */}
+          {row.resolvedAt === null && row.assertions.length > 0 && (
             <div style={{ maxWidth: '40rem', marginTop: '0.4rem' }}>
               <AcceptForm kind="dob" issueId={row.issueId} evidenceToken={row.evidenceToken} />
+            </div>
+          )}
+          {row.resolvedAt === null && row.assertions.length === 0 && (
+            <div className="muted" style={{ marginTop: '0.4rem' }}>
+              This issue records no source assertion, so there is nothing to accept here. It stays open until a
+              birth-date run records an assertion on it.
             </div>
           )}
         </td>

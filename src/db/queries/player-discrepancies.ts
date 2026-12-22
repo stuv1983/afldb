@@ -66,7 +66,7 @@ export const ACCEPTANCE_REASON_MAX_LENGTH = 1000;
  * The backlog writer's own resolutions (tools/rebuild/draftguru/backlog_issues.sql). A resolved row
  * carrying one of these, or one beginning {@link WRITER_LINK_RESOLUTION_PREFIX}, or a blank
  * resolution, is NOT an acceptance. Restated here for the read model; a DB-free source contract
- * (tests/player-discrepancies.test.ts) fails if the writer's text drifts from these.
+ * (tests/player-link-mutations.test.ts, AFLDB-ISSUE-419 block) fails if the writer's text drifts from these.
  */
 export const WRITER_FIXED_RESOLUTIONS = [
   'no longer reported as having played a senior game',
@@ -104,6 +104,37 @@ export function isAcceptanceResolution(resolution: string | null): boolean {
 }
 
 type Tx = postgres.TransactionSql;
+
+/**
+ * The birth-date evidence token: md5 over everything the decision row displays, so an acceptance can only be
+ * recorded against exactly what the administrator reviewed. That is the issue's `details` (assertions, pass keys,
+ * snapshot), the stored date and its confidence, and every `player_birth_evidence` row shown beside it (review
+ * RE LOW-1: the stored date was not covered, so "keep the stored date" could be recorded against a date nobody saw).
+ * Aliases: `d` = data_issues, `p` = players. Constant SQL; nothing from input.
+ */
+const DOB_EVIDENCE_TOKEN_SQL = `md5(concat_ws('|',
+    coalesce(d.details::text, ''),
+    coalesce(p.dob::text, ''),
+    coalesce(p.dob_confidence::text, ''),
+    coalesce((SELECT string_agg(concat_ws(',', e.id, e.source_id, e.evidence_type, e.dob, e.external_id, e.occurrences,
+                                          e.notes, e.id = p.dob_evidence_id), ';' ORDER BY e.id)
+                FROM player_birth_evidence e WHERE e.player_id = p.id), '')))`;
+
+/** The current evidence token of one birth-date issue (the page's own value), or null for an unknown issue. */
+export async function readBirthDateEvidenceToken(executor: postgres.Sql, issueId: string): Promise<string | null> {
+  if (!isIssueId(issueId)) return null;
+  const [row] = await executor.unsafe<{ token: string }[]>(`
+    SELECT ${DOB_EVIDENCE_TOKEN_SQL} AS token
+      FROM data_issues d LEFT JOIN players p ON p.id = d.entity_id
+     WHERE d.id = $1::bigint AND d.issue_type = '${DOB_ISSUE_TYPE}'`, [issueId]);
+  return row?.token ?? null;
+}
+
+/** Bounded waits for an acceptance (review RE LOW-3): never queue silently behind a running importer. */
+export const ACCEPTANCE_LOCK_TIMEOUT = '5s';
+export const ACCEPTANCE_STATEMENT_TIMEOUT = '30s';
+export const ACCEPTANCE_BUSY =
+  'Another process (usually an import or the birth-date stage) is updating this record right now. Nothing was changed; try again in a minute.';
 
 /* ------------------------------------------------------------------ *
  * Read model: source-reported games for unlinked DraftGuru people
@@ -429,7 +460,7 @@ export type DobDiscrepancyRow = {
   resolvedAt: string | null;
   resolution: string | null;
   acceptedBy: number | null;
-  /** md5 of `details::text`: the stale-form token an acceptance must present. */
+  /** {@link DOB_EVIDENCE_TOKEN_SQL}: the stale-form token an acceptance must present. */
   evidenceToken: string;
   assertions: DobAssertion[];
   evidence: DobEvidenceRow[];
@@ -464,7 +495,7 @@ export async function listBirthDateDisagreements(
              d.resolution,
              CASE WHEN jsonb_typeof(d.details -> 'acceptance' -> 'admin_user_id') = 'number'
                   THEN (d.details -> 'acceptance' ->> 'admin_user_id')::int END AS "acceptedBy",
-             md5(coalesce(d.details::text, '')) AS "evidenceToken",
+             ${DOB_EVIDENCE_TOKEN_SQL} AS "evidenceToken",
              coalesce((
                SELECT jsonb_agg(jsonb_build_object(
                         'passKey', k.pass_key, 'source', a.item ->> 'source', 'evidenceType', a.item ->> 'evidence_type',
@@ -585,19 +616,28 @@ export async function acceptBirthDateDiscrepancyLocked(tx: Tx, input: {
   if (!checked.ok) return checked;
   if (!isIssueId(input.issueId)) return { ok: false, error: 'Unknown issue. Nothing was changed.' };
 
-  const [issue] = await tx<{ playerId: number; resolvedAt: string | null; token: string; entityType: string }[]>`
-    SELECT entity_id::int AS "playerId", resolved_at::text AS "resolvedAt", md5(coalesce(details::text, '')) AS token,
-           entity_type AS "entityType"
+  const [issue] = await tx<{ playerId: number; resolvedAt: string | null; entityType: string; assertions: number }[]>`
+    SELECT entity_id::int AS "playerId", resolved_at::text AS "resolvedAt", entity_type AS "entityType",
+           (SELECT count(*)::int
+              FROM jsonb_each(CASE WHEN jsonb_typeof(details -> 'disputed_by') = 'object'
+                                   THEN details -> 'disputed_by' ELSE '{}'::jsonb END) AS k(pass_key, assertions),
+                   jsonb_array_elements(CASE WHEN jsonb_typeof(k.assertions) = 'array' THEN k.assertions
+                                             ELSE '[]'::jsonb END) AS a(item)) AS assertions
       FROM data_issues
      WHERE id = ${input.issueId}::bigint AND issue_type = ${DOB_ISSUE_TYPE}
      FOR UPDATE`;
   if (!issue || issue.entityType !== 'player') return { ok: false, error: 'Unknown issue. Nothing was changed.' };
   if (issue.resolvedAt !== null) return { ok: false, error: 'This issue is already resolved. Nothing was changed.' };
-  if (issue.token !== input.evidenceToken) return { ok: false, error: STALE };
+  // Review RE LOW-4: nothing recorded to adjudicate (a legacy-shape row, or an empty disputed_by), nothing to accept.
+  if (!(issue.assertions > 0)) {
+    return { ok: false, error: 'This issue records no source assertion, so there is nothing to accept here. Nothing was changed.' };
+  }
 
   const [before] = await tx<{ disputed: boolean; dob: string | null }[]>`
     SELECT dob_disputed AS disputed, dob::text AS dob FROM players WHERE id = ${issue.playerId} FOR UPDATE`;
   if (!before) return { ok: false, error: 'The player no longer exists. Nothing was changed.' };
+  // Review RE LOW-1: compared only now, with both rows locked, over what the page displayed (stored date included).
+  if (await readBirthDateEvidenceToken(tx, input.issueId) !== input.evidenceToken) return { ok: false, error: STALE };
 
   const resolution = `${ACCEPTANCE_PREFIX}${checked.reason}`;
   await tx`
@@ -637,8 +677,15 @@ async function withImportTransaction(run: (tx: Tx) => Promise<AcceptanceResult>)
   if (!importUrl) return { ok: false, error: 'AFLDB_IMPORT_DATABASE_URL is not configured.' };
   const importSql = postgres(importUrl, { max: 1, onnotice: () => {} });
   try {
-    return await importSql.begin(run);
+    return await importSql.begin(async (tx) => {
+      await tx`SELECT set_config('lock_timeout', ${ACCEPTANCE_LOCK_TIMEOUT}, true),
+                      set_config('statement_timeout', ${ACCEPTANCE_STATEMENT_TIMEOUT}, true)`;
+      return run(tx);
+    });
   } catch (error) {
+    // 55P03 lock_not_available (lock_timeout), 57014 query_canceled (statement_timeout): a clean, retryable refusal.
+    const code = (error as { code?: unknown } | null)?.code;
+    if (code === '55P03' || code === '57014') return { ok: false, error: ACCEPTANCE_BUSY };
     const message = error instanceof Error ? error.message : String(error);
     return { ok: false, error: `The acceptance could not be recorded: ${message}` };
   } finally {
