@@ -1,4 +1,29 @@
-# Traced operator commands and re-derived pins for the D4 successor packet (1 Dec 2026; re-pinned 2 Dec 2026 for D4 amended; re-pinned 8 Dec 2026 for CAND5)
+# Traced operator commands and re-derived pins for the D4 successor packet (1 Dec 2026; re-pinned 2 Dec 2026 for D4 amended; re-pinned 8 Dec 2026 for CAND5; re-pinned 22 Dec 2026 for CAND-M)
+
+**CAND-M re-pin (22 Dec 2026; owner decision D-R1b).** CAND is now `3439bb3f3c5ebb369deb05b47315a0f8be7c8310` (tree `2a75e8b5`); the packet is
+UNDATED. Section 2c holds the new class C pins, each re-derived on 22 Dec from Git objects
+(`docs/v2/evidence/issue351-candm-repin-20261222/S1-identity.txt` holds the commands and output). Sections 2, 2a and 2b are history where
+they name an earlier CAND. The owner-path pins of section 3 (`P_ACCEPT`, `P_PHASE4`, `P_BACKUP`, `P_OWNERCHECKS`, `P_VERIFY` `f0b2da80…`,
+`P_BUNDLE` `a3682630…`) are unchanged at CAND-M and at `main` `210ebdc6` (re-checked 22 Dec).
+
+### 2c. CAND-M pins (22 Dec 2026), as P1, P2, P3b, the m119 block and P5/rollback use them
+
+`SV=7d92042f…`, `PC=a21eeb05…`, `C5=24a21815…`, `CM=3439bb3f…`, `REC='^(docs/|documentation/|issues/|[^/]+[.]md$)'`.
+
+| Pin | Value | Command |
+|---|---|---|
+| `DELTA` | `2ff8ae9da6aa9de6d9f3808e51e858ab168982504cdbbe11b4e602716bf558b2` (8191 paths) | `git -c core.quotepath=true diff --raw --no-abbrev --no-renames $SV $CM \| sha256sum` |
+| `DELTA_EXEC` | `7eaab014c8d08f245576429e90161489de860066764b64255e9c71b3bb315fff` (724) | the same `\| awk -F'\t' -v r="$REC" '$2 !~ r' \| sha256sum` |
+| `NEW_DELTA` | `7d774ec513a34a456e6a0fe4386d10b7b50c0db9672e799939ca4f453d060613` (692; NOT independently reviewed as a release delta) | `… diff --raw … $PC $CM \| awk … \| sha256sum` |
+| `TREE_APP_CAND` (replaces `TREE_APP_DEV`) | `c29ee99ee36011384906b3c266a3dd738965e7d4a39f54ebd9ba5f16636e6119` (CAND's own application tree; no DEV identity) | `git ls-tree -r $CM \| awk -F'\t' -v r="$REC" '$2 !~ r && $2 !~ /^tests\/python\//' \| sha256sum` |
+| class change (exactly five) | `M deploy/afldb.service.d/release-route.conf` `f2e0672f…` (comment lines only; non-comment lines = SERVE's), `M next.config.ts` `9856b4167898985bce9ee4300896c05c3b7994a547c3216c39b8e3bff51dd60d`, `M package-lock.json` `b00efd0cd7ad6abd513016c5f8527a8ac41473ce487ce7fbd713c616939d702d`, `M package.json` `a80915f43dab33996fc0c9ad56a085265508ca25234a9b800d3fad7179d365d4`, `A src/db/migrations/119_draftguru_gate_app_read.sql` `506dc73e…` | `git diff --name-status --no-renames $SV $CM -- src/db/migrations package.json package-lock.json next.config.ts deploy/afldb.service deploy/afldb.service.d`; `git cat-file blob $CM:<path> \| sha256sum` |
+| dependency set | identical SERVE..CAND-M (package.json dependency, devDependency, optional, peer, overrides; 553 lock package entries apart from the root `engines`) | node deep comparison, S1 |
+| `LOCK_SHA` | `b00efd0c…` (was `984b4422…`; root `engines` only) | `git cat-file blob $CM:package-lock.json \| sha256sum` |
+| `SUP_NEW` | `4e8ea9b5…` (unchanged) | `git cat-file blob $CM:deploy/server-cluster.mjs \| sha256sum` |
+| `ROUTE_SHA` (P1, the INSTALLED drop-in) | `14942fc5…` (unchanged: the release installs no drop-in) | live, P1 |
+| m119 state names digests | 118 state `e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b`; 119 state `e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf` (= the profile's `RELEASE_BASE_LEDGER_NAMES_DIGEST` and `EXPECT_LEDGER_NAMES_DIGEST`) | `git ls-tree --name-only $CM src/db/migrations/` names, `COLLATE "C"` order, one per line plus `\n`, `sha256sum`; the SQL form is `prod-stage.sh`:133 |
+| `R1_TOOLS_PINS` | `deploy/release.mjs` `06d79995eb289f40bd62bd9e88ecf37fdc48afbdf1279d473c34e0e201e06228` and `package.json` `a80915f4…` (changed); `env-in-standalone.mjs` `99ed47c6…`, `post-install-check.sh` `4cdb7d9a…`, `revalidate-season.ts` `20ee3b45…`, `season-revalidation.ts` `bd88c915…`, `tsconfig.json` `5aba1478…` (unchanged) | `git cat-file blob $CM:<path> \| sha256sum` |
+| P2 tail files | CHANGED vs SERVE and vs CAND5: `deploy/release.mjs` only; CHANGED vs SERVE, same as CAND5: `scheduled-backup.sh`, `backup.sh`, `revalidate-season.ts`, `season-revalidation.ts`, `post-install-check.sh`, `offhost-pull.sh`, `tools/db/migrate.ts`; same as SERVE: `restore-test.sh`, both settle scripts, `Caddyfile.production`, both host-policy files, `migration-safety.ts` | S1 |
 
 **CAND5 re-pin (8 Dec 2026; owner decision D-R1).** CAND is now `24a21815706dbff29991bb2bdd32cab253f498db`; the packet is UNDATED.
 Section 2b holds the new class C pins, each re-derived on 8 Dec from Git objects with the commands shown (and re-checked with the exact
@@ -157,6 +182,8 @@ checked by the F-005 acceptance checks (evidence README, "Dated packet"). Supers
 | `ws-accept` authority | `main` = `afldb-gate-reviewed` = `CK` | L: owner moves the tag after any merge |
 
 ## 5. The new packet's own pins
+
+**CAND-M re-pin (22 Dec 2026, this revision):** `SREV4` = `bb6bcb24807651aef1110429f5283f6c87b593a4` and the `scripts/SHA256SUMS` digest `f8a32c8b741904637df9d97d6716adeecc571c3ab0ccbc4b6709360f87bd2f36` (14 members, 15 entries; [REPIN.diff](evidence/repin-candm-20261222/REPIN.diff) = `git diff 0da4fe66 bb6bcb24 -- scripts/`). Supersedes the review-fix `0da4fe66…` / `64592b33…` below.
 
 **Review fixes (8 Dec, later):** `SREV4` = `0da4fe661c6d6700753ddcb97b0d1dac35ec1589` and the `scripts/SHA256SUMS` digest `64592b3393afb5a49d548457eb79c674f474104013ea5c56ce2a03134dc1a199` (14 members, 15 entries). Against the re-pin below, one member differs: `r1-m119-migrate.sh` (`512c4080…` → `affbd55a7969f3fcb708cb2d41f71ea0a33658cc760f3ea438802d41462eab73`; findings B-01 and B-02 of the independent review, [review-fixes-20261208](../review-fixes-20261208/README.md)). The other thirteen member hashes, CAND `24a21815` and every class C pin of §2b are unchanged. Superseded: the re-pin pair below.
 
