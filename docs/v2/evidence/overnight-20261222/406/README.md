@@ -47,6 +47,22 @@ disclosure between 641 and 900 px and could clip it. The rule's band is therefor
 widths where the rail is sticky, and **768x800 is added as a target viewport** to show the static band is unchanged.
 The injection experiment that motivated the change used 641 px but measured only 390 and 1440, where both bands agree.
 
+**Amendment (declared 23 Dec ~03:05, committed BEFORE the amended rule is applied).** The first after-measurement of
+`7bb2f713` (section 3) passed in Chromium but not fully in Firefox: Firefox does not scroll a focused element that is
+already partly visible, so focused rail links were left partly clipped at the rail's edges (24 and 26 steps, up to 19-23
+px), and on `/admin/fixtures` at 1024 one table wrap stayed 25% under the header (new on that route, 3 of 3 repeats). An
+injection of `scroll-padding-block: 3rem` on the bounded rail (same build, `--inject-css`) removed the partly clipped
+links and the header-covered step (Firefox: header-covered 0 at 1024 and 1440). The rule therefore gains one declaration:
+
+```css
+@media (min-width: 901px) {
+  .admin-nav { max-height: calc(100vh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 3rem; }
+}
+```
+
+Same target viewports (390, 768, 1024, 1440), same affected screens and states, same public-page check and same pass
+criteria; everything in section 3 is re-measured on a rebuild with the amended rule, Chromium and Firefox.
+
 **Pass/fail.** Pass if, after the change: off-screen-focus steps on the rail = 0 and header-covered steps = 0 at 1024
 and 1440 in both engines; 390 and 768 results unchanged; the public captures identical; the focused rail link and its full
 focus ring visible in the bottom-of-rail captures; the collapsed rail unchanged. Any failure is recorded as such, never
