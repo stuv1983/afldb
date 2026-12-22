@@ -681,6 +681,8 @@ def responders(*, extra=None, live=None, linked=False, notes=None):
     stored = stored_population(linked=linked, notes=notes)
     person_rows = stored_persons_rows(linked=linked)
     base = [
+        # AFLDB-ISSUE-416 OD-G1: the backlog-issue statement, FIRST: its text also contains "SELECT id FROM sources WHERE key" (opened, refreshed, resolved, superseded).
+        (r"WITH backlog AS", fake.rows((0, 0, 0, 0))),
         (r"AND match_method = %s\s+AND status IN",
          fake.rows(*[(i, p) for i, ps in AFL_PLAYERS.items() for p in ps])),
         (r"s\.key = 'manual_admin_edit'", fake.rows()),
@@ -697,8 +699,6 @@ def responders(*, extra=None, live=None, linked=False, notes=None):
                r["reported_games"], r["reported_goals"], r["is_matching_backlog"])
               for r in person_rows.values()])),
         (r"SELECT player_url, draft_year, draft_kind FROM draft_picks", fake.rows(*PICK_KEYS)),
-        # AFLDB-ISSUE-416 OD-G1: the backlog-issue statement (opened, refreshed, resolved, superseded).
-        (r"WITH backlog AS", fake.rows((0, 0, 0, 0))),
         (r"UPDATE draft_persons", fake.rowcount(1)),
         (r"UPDATE draft_picks", fake.rowcount(2)),
         (r"UPDATE external_identities", fake.rowcount(1)),

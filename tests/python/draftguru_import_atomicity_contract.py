@@ -125,6 +125,8 @@ def responders(*, extra: list | None = None) -> list:
                 "manual_admin_edit": [(3,)]}.get(key, [])
 
     base = [
+        # AFLDB-ISSUE-416 OD-G1: the backlog-issue statement, FIRST: its text also contains "SELECT id FROM sources WHERE key" (opened, refreshed, resolved, superseded).
+        (r"WITH backlog AS", fake.rows((1, 0, 0, 0))),
         (r"SELECT id FROM sources WHERE key", sources),
         (r"INSERT INTO import_batches", fake.rows((BATCH_ID,))),
         (r"SELECT slug, id FROM clubs", fake.rows(("essendon", 5))),
@@ -137,8 +139,6 @@ def responders(*, extra: list | None = None) -> list:
         (r"SELECT player_url, id FROM draft_persons", fake.rows((URL_A, 501), (URL_B, 502), (URL_C, 503))),
         (r"SELECT external_id FROM external_identities WHERE source_id", fake.rows()),
         (r"FROM data_overrides o", fake.rows()),
-        # AFLDB-ISSUE-416 OD-G1: the backlog-issue statement (opened, refreshed, resolved, superseded).
-        (r"WITH backlog AS", fake.rows((1, 0, 0, 0))),
     ]
     return list(extra or []) + base
 
