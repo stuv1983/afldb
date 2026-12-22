@@ -1,0 +1,20 @@
+== P0 host, tools, target directory (profile sim, evidence class SIMULATION) 2026-12-22T02:11:12Z
+host=streamanator user=arm kernel=6.8.0-155-generic boot_id=3e6683ee-0e52-4d6b-8718-717db34f741b
+pg_dump (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+pg_restore (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+== P1 writer and service state (read-only systemctl queries) 2026-12-22T02:11:12Z
+afldb-sim-writer-nonexistent.service active=inactive enabled=not-found
+afldb-sim-timer-nonexistent.timer active=inactive enabled=not-found
+afldb-sim-timer-nonexistent.timer next=
+no settle/migrate/dump process
+deployed_checkout=a073cdd9612bd4a042b8b1ec065ab3742997f8b7 build_id=SIMULATION
+== P2 disk 2026-12-22T02:11:13Z
+backup_root_avail_bytes=458412961792
+== P3 credential channel (values never printed) 2026-12-22T02:11:13Z
+env_file_mode=600 arm:arm
+dsn_identity user=afldb_backup host=127.0.0.1 port=55520 database=afldb_simprod
+== P4 identity, ledger and inspection (each a single statement, so one snapshot, in a read-only session) 2026-12-22T02:11:13Z
+identity afldb_simprod	afldb_backup	16390	7721941087252094298	160016	127.0.0.1	55520	on	f	t	afldb_owner	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+extensions pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+ledger rows=119 last=119_draftguru_gate_app_read.sql digest=a3f3c7437d023d1d8d91a4b4a345b88be29fe20fb22d22c3e9c438aa97dbeea1 names_digest=81eb748615752e67e337091232c214b52526fde486a436ebc6119e6c0c9ae8a9
+STOP: ledger differs from the reviewed 119 state (119_draftguru_gate_app_read.sql, names digest e8692e64e5224fef): review before any capture

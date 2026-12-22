@@ -1,0 +1,8 @@
+2026-12-22T02:05:22Z RUN s4-ledger-n-candidate-at-119 (want exit 0): ps_ a073cdd9612bd4a042b8b1ec065ab3742997f8b7 ledger a073cdd9612bd4a042b8b1ec065ab3742997f8b7 candidate
+s4-ledger-n-candidate-at-119	0	0	PASS	LEDGER_OK want=candidate class=SIMULATION
+2026-12-22T02:05:23Z RUN s4-ledger-n-base-at-119 (want exit 5): ps_ a073cdd9612bd4a042b8b1ec065ab3742997f8b7 ledger a073cdd9612bd4a042b8b1ec065ab3742997f8b7 base
+s4-ledger-n-base-at-119	5	5	PASS	STOP: the live migration ledger is not the profile's base ledger; nothing was changed
+2026-12-22T02:05:24Z RUN s4-preflight-n-at-119 (want exit 0): ps_ a073cdd9612bd4a042b8b1ec065ab3742997f8b7 preflight a073cdd9612bd4a042b8b1ec065ab3742997f8b7 I350
+s4-preflight-n-at-119	0	0	PASS	PREFLIGHT_OK stage=I350 class=SIMULATION
+2026-12-22T02:05:24Z RUN s4-preflight-r0-at-119 (want exit 5): ps_ 7d92042fd11010eaa20966e2f49ae7a93e286568 preflight 7d92042fd11010eaa20966e2f49ae7a93e286568 I350
+s4-preflight-r0-at-119	5	5	PASS	STOP: live identity, ledger or extensions differ from the expected production state

@@ -1,0 +1,8 @@
+release: warning: 7d92042fd110-lZzWlR49hRENSVc-BmZE7 has no recorded status PASS in events.log
+release: ledger: the database is 1 migration(s) ahead of the target (119_draftguru_gate_app_read.sql applied, target built at 118_fixtures_unconfirmed_participants.sql); accepted with --accept-schema-ahead 119_draftguru_gate_app_read.sql
+release: site design: classic -> classic
+release: ROLLED BACK to 7d92042fd110-lZzWlR49hRENSVc-BmZE7 (no rebuild); previous is now a073cdd9612b-fZSiN3czWD228ZuV3yQJt.
+release: next, NOW and attended, as root in the owner's admin root session [ADM-ROOT] (the afldb-admin SSH session, then sudo -k; sudo /usr/bin/bash --noprofile --norc), never sudo in this arm session: systemctl restart afldb
+release: then: node deploy/release.mjs status --expect 7d92042fd110-lZzWlR49hRENSVc-BmZE7 --root /mnt/ssd/afldb-c1222-351-life/releases
+release: the activation window is OPEN: `current` names the new release but the service still runs the old one; any restart before yours (an unattended upgrade, a PostgreSQL restart) activates it without the gate (ISSUE-351)
+release: the database is not rolled back: migrations are forward-only (docs/deployment.md §11, including the ISSUE-257 guard); check a release older than an applied migration against it before the restart

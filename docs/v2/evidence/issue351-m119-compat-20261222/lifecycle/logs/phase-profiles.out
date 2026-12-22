@@ -1,0 +1,14 @@
+sim profile written: db=afldb_simprod oid=16390 system=7721941087252094298 cluster=afldb_v2_isolated ledger=118/118_fixtures_unconfirmed_participants.sql ext=pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+profile.sim-r0.env sha256 b9e9b7de19fa3328a14514e7cc45a1c831884df01ece4023daf164f0724e4d15
+EXPECT_LEDGER_ROWS="118"
+EXPECT_LEDGER_LAST="118_fixtures_unconfirmed_participants.sql"
+sim profile written: db=afldb_simprod oid=16390 system=7721941087252094298 cluster=afldb_v2_isolated ext=pg_trgm=1.6 plpgsql=1.0 unaccent=1.1
+live simulated ledger 118/118_fixtures_unconfirmed_participants.sql (information only); profile pins candidate 119/119_draftguru_gate_app_read.sql, release base 118/118_fixtures_unconfirmed_participants.sql
+profile.sim-n.env sha256 f790350dc52cd79cb7d4bb3d66d0eaeef2213fb7344f61a6489ba7f5fae6f63c
+EXPECT_LEDGER_ROWS="119"
+EXPECT_LEDGER_LAST="119_draftguru_gate_app_read.sql"
+EXPECT_LEDGER_NAMES_DIGEST="e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf"
+RELEASE_BASE_LEDGER_ROWS="118"
+RELEASE_BASE_LEDGER_LAST="118_fixtures_unconfirmed_participants.sql"
+RELEASE_BASE_LEDGER_NAMES_DIGEST="e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b"
+RELEASE_PENDING_MIGRATIONS="119_draftguru_gate_app_read.sql"

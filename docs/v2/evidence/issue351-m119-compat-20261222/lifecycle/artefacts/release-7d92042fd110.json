@@ -1,0 +1,64 @@
+{
+  "schema": "afldb-release/1",
+  "id": "7d92042fd110-lZzWlR49hRENSVc-BmZE7",
+  "revision": "7d92042fd11010eaa20966e2f49ae7a93e286568",
+  "buildId": "lZzWlR49hRENSVc-BmZE7",
+  "afldbEnv": "production",
+  "createdBy": "build",
+  "migrationHead": "118_fixtures_unconfirmed_participants.sql",
+  "migrationLedger": {
+    "status": "legacy",
+    "rows": 118,
+    "last": "118_fixtures_unconfirmed_participants.sql",
+    "namesDigest": "e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b",
+    "problems": []
+  },
+  "siteDesign": {
+    "design": "classic",
+    "source": "none"
+  },
+  "createdAt": "2026-12-22T02:03:58.280Z",
+  "host": "streamanator",
+  "node": "v22.23.2",
+  "build": {
+    "heapMb": 3072,
+    "workers": 1,
+    "typecheck": "off-host",
+    "typecheckEvidence": "7d92042f is the serving production revision; typecheck evidence of its own release (records); lifecycle rehearsal only",
+    "minAvailableMb": 21313,
+    "peakBuildRssMb": 1749,
+    "phases": {
+      "npm ci": {
+        "seconds": 14,
+        "minAvailableMb": 21313,
+        "peakRssMb": 934
+      },
+      "build": {
+        "seconds": 201,
+        "minAvailableMb": 21372,
+        "peakRssMb": 1749
+      }
+    },
+    "memTotalMb": 32018,
+    "memAvailableAtStartMb": 22199,
+    "swapTotalMb": 8191,
+    "buildLogSha256": "8ee1db85fba41898e263e70be258bf8c180be2603600626033f1745d629f51b5"
+  },
+  "smoke": {
+    "authenticated": true,
+    "health": "ok",
+    "buildManifest": 200,
+    "css": "/_next/static/css/b99cbb581759dab0.css",
+    "pages": {
+      "/": "200 HIT",
+      "/seasons": "200",
+      "/seasons/2026": "200 HIT",
+      "/players": "200"
+    },
+    "serverOutputWritten": []
+  },
+  "manifest": {
+    "sha256": "4a759b9e47a8c871cc07b70b55ed8fbaf76aa1fe60257a7d67c52b7c5c6156dc",
+    "files": 13016
+  }
+}

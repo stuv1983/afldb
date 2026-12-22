@@ -1,0 +1,70 @@
+{
+  "schema": "afldb-release/1",
+  "id": "a073cdd9612b-fZSiN3czWD228ZuV3yQJt",
+  "revision": "a073cdd9612bd4a042b8b1ec065ab3742997f8b7",
+  "buildId": "fZSiN3czWD228ZuV3yQJt",
+  "afldbEnv": "production",
+  "createdBy": "build",
+  "migrationHead": "119_draftguru_gate_app_read.sql",
+  "migrationLedger": {
+    "status": "ok",
+    "rows": 119,
+    "last": "119_draftguru_gate_app_read.sql",
+    "namesDigest": "e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf",
+    "baseRows": 118,
+    "baseLast": "118_fixtures_unconfirmed_participants.sql",
+    "baseNamesDigest": "e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b",
+    "pending": [
+      "119_draftguru_gate_app_read.sql"
+    ],
+    "problems": []
+  },
+  "siteDesign": {
+    "design": "classic",
+    "source": "db"
+  },
+  "createdAt": "2026-12-22T02:09:47.895Z",
+  "host": "streamanator",
+  "node": "v22.23.2",
+  "build": {
+    "heapMb": 3072,
+    "workers": 1,
+    "typecheck": "off-host",
+    "typecheckEvidence": "N typecheck in this lifecycle (srcN, Node 22.23.2; logs/typecheck.log)",
+    "minAvailableMb": 21402,
+    "peakBuildRssMb": 2346,
+    "phases": {
+      "npm ci": {
+        "seconds": 13,
+        "minAvailableMb": 22287,
+        "peakRssMb": 881
+      },
+      "build": {
+        "seconds": 220,
+        "minAvailableMb": 21402,
+        "peakRssMb": 2346
+      }
+    },
+    "memTotalMb": 32018,
+    "memAvailableAtStartMb": 23340,
+    "swapTotalMb": 8191,
+    "buildLogSha256": "7576901958d91d8b5435613850a325f3743e76df3d5504e59a07093dd837ae58"
+  },
+  "smoke": {
+    "authenticated": true,
+    "health": "ok",
+    "buildManifest": 200,
+    "css": "/_next/static/css/3f0eb6199974483d.css",
+    "pages": {
+      "/": "200 HIT",
+      "/seasons": "200",
+      "/seasons/2026": "200 HIT",
+      "/players": "200"
+    },
+    "serverOutputWritten": []
+  },
+  "manifest": {
+    "sha256": "daeb20938633b96075da749af41deeeff88bf490ff55fca6d1b56892d1883768",
+    "files": 13062
+  }
+}
