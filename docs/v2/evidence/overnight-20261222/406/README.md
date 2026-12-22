@@ -68,7 +68,7 @@ and 1440 in both engines; 390 and 768 results unchanged; the public captures ide
 focus ring visible in the bottom-of-rail captures; the collapsed rail unchanged. Any failure is recorded as such, never
 described as passing.
 
-**Amendment 2 (review RF round 2, finding R2-D1, MED; declared 23 Dec ~04:20, committed BEFORE the rule changes).** The
+**Amendment 2 (review RF round 2, finding R2-D1, MED; declared 23 Dec ~03:45 (`67212f16`), committed BEFORE the rule changes (`7d7216a4`, 03:47)).** The
 bounded rail clips its own padding box, and `overflow-y: auto` makes `overflow-x` compute to `auto` as well. The rail's
 links overhang it by `margin-left: -0.5rem`, so in `9f06194b` the left side of every focused link's ring (2 px outline + 2
 px offset) and the current page's accent bar (`box-shadow: inset 2px 0 0 var(--accent)`, drawn in the overhang) were
