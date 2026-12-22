@@ -1,0 +1,124 @@
+# node v24.24.0 linux-x64 variant=current guard=/mnt/ssd/afldb-overnight-20261222/G/src/tools/v2/rehearsal-resolution-guard.mjs sha256=3cd1d591ddb4774761e3bc34ecd34960bb7edbc11139e04d033f09d0cc7c126c
+A1   allow  RUNTIME-REFUSED    exit=1    ESM .mjs imports bound bare dependency
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+A2   allow  RUNTIME-REFUSED    exit=1    CJS .cjs requires bound bare dependency
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+A3   allow  RUNTIME-REFUSED    exit=1    TS (type module) imports bound bare dependency
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+A4   allow  RUNTIME-REFUSED    exit=1    runner-style CommonJS TS requires bound bare dependency
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+A5   allow  RUNTIME-REFUSED    exit=1    runner-style CommonJS TS requires a BOUND .node addon (reaches dlopen, not refused)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+A6   allow  RUNTIME-REFUSED    exit=1    CJS .cjs requires a BOUND .node addon (reaches dlopen, not refused)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+A7   allow  RUNTIME-REFUSED    exit=1    runner-style CommonJS TS requires a bound relative .ts module
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+A8   allow  RUNTIME-REFUSED    exit=1    process.dlopen of a BOUND file (reaches dlopen)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R1   refuse RUNTIME-REFUSED    exit=1    ESM .mjs imports resolvable ambient (unbound) module
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R2   refuse RUNTIME-REFUSED    exit=1    CJS .cjs requires resolvable ambient module
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R3   refuse RUNTIME-REFUSED    exit=1    TS (type module) imports ambient module
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R4   refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS requires ambient module
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R5   refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS requires unbound relative .js
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R6   refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS requires unbound .json
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R7   refuse RUNTIME-REFUSED    exit=1    CJS .cjs require(esm) of an unbound .mjs
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R8   refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS dynamic import() of ambient
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R9   refuse RUNTIME-REFUSED    exit=1    CJS .cjs bound dependency with CHANGED bytes
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R10  refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS bound dependency with CHANGED bytes
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R12  refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS bound relative .js with CHANGED bytes
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+A9   allow  RUNTIME-REFUSED    exit=1    ESM .mjs imports a bound .cjs that requires the bound bare dependency
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R13  refuse RUNTIME-REFUSED    exit=1    ESM .mjs imports a bound .cjs that requires the ambient module
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+R11  refuse RUNTIME-REFUSED    exit=1    ESM createRequire(import.meta.url)(ambient)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N1   refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS requires unbound .node addon
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N2   refuse RUNTIME-REFUSED    exit=1    CJS .cjs requires unbound .node addon
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N3   refuse RUNTIME-REFUSED    exit=1    ESM .mjs createRequire(import.meta.url) unbound .node addon
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N4   refuse RUNTIME-REFUSED    exit=1    TS (type module) createRequire unbound .node addon
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N5   refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS requires unbound addon without extension (resolved .node)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N6   refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS: bound dependency requires an unbound .node beside it
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N10  refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS: bound relative .js requires an unbound .node beside it
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N11  refuse RUNTIME-REFUSED    exit=1    ESM .mjs imports a bound .cjs that requires an unbound .node
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N12  refuse RUNTIME-REFUSED    exit=1    TS (type module) imports a bound .cts that requires an unbound .node
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N7   refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS requires a BOUND addon whose bytes changed after binding
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+W1   refuse RUNTIME-REFUSED    exit=1    ESM entry starts a worker (bound .mjs file) that imports ambient
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+W2   refuse RUNTIME-REFUSED    exit=1    CJS entry starts a worker (bound .cjs file) that requires an unbound .node
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+W3   refuse RUNTIME-REFUSED    exit=1    process.getBuiltinModule('node:worker_threads').Worker (eval worker requires ambient)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+W4   refuse RUNTIME-REFUSED    exit=1    ESM namespace import of worker_threads, Worker evaluates ambient
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+A10  allow  RUNTIME-REFUSED    exit=1    builtins still load: getBuiltinModule(fs), worker_threads.isMainThread, module.isBuiltin
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+S1   refuse RUNTIME-REFUSED    exit=1    require('node:sqlite') DatabaseSync loadExtension of an unbound file
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+S2   refuse RUNTIME-REFUSED    exit=1    process.getBuiltinModule('node:sqlite') loadExtension of an unbound file
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+F1   refuse RUNTIME-REFUSED    exit=1    CJS require('node:ffi').dlopen of an unbound file
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+F2   refuse RUNTIME-REFUSED    exit=1    ESM import of node:ffi, dlopen of an unbound file
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+F3   refuse RUNTIME-REFUSED    exit=1    process.getBuiltinModule('node:ffi') (no resolve hook runs), dlopen of an unbound file
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+F4   refuse RUNTIME-REFUSED    exit=1    process.getBuiltinModule('node:ffi') DynamicLibrary of an unbound file
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+M1   refuse RUNTIME-REFUSED    exit=1    CJS require.resolve('ambient') (resolvable, unbound)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+M2   allow  RUNTIME-REFUSED    exit=1    CJS require.resolve('bound') finds the bound search root
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+M3   refuse RUNTIME-REFUSED    exit=1    direct Module._resolveFilename of an unbound .node
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+M4   refuse RUNTIME-REFUSED    exit=1    CJS require.resolve('bound') after the bound bytes changed
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+M5   refuse RUNTIME-REFUSED    exit=1    direct Module._resolveFilename('ambient', module)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+S3   refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS require('node:sqlite') loadExtension
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+S4   refuse RUNTIME-REFUSED    exit=1    ESM .mjs imports a bound .cjs that requires node:sqlite
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+F5   refuse RUNTIME-REFUSED    exit=1    runner-style CommonJS TS require('node:ffi')
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+E1   refuse RUNTIME-REFUSED    exit=1    require('node:crypto').setEngine(unbound path)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+E2   refuse RUNTIME-REFUSED    exit=1    ESM named import { setEngine } from 'node:crypto'
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+E3   refuse RUNTIME-REFUSED    exit=1    process.getBuiltinModule('node:crypto').setEngine
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+T1   refuse RUNTIME-REFUSED    exit=1    tls.createSecureContext({ privateKeyEngine })
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+T2   refuse RUNTIME-REFUSED    exit=1    tls.connect({ clientCertEngine })
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+T3   refuse RUNTIME-REFUSED    exit=1    https.request({ clientCertEngine }) (agent path)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+A11  allow  RUNTIME-REFUSED    exit=1    ordinary tls.createSecureContext() and crypto still work
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N13  refuse RUNTIME-REFUSED    exit=1    process.dlopen of a non-canonical path (sub/..) to a BOUND addon (review R414 LOW-1)
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N8   refuse RUNTIME-REFUSED    exit=1    direct process.dlopen of an unbound file
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+N9   refuse RUNTIME-REFUSED    exit=1    Module._extensions['.node'] called directly on an unbound file
+       stdout="" stderr="Error: Rehearsal runtime refused: Node 24.24.0 is not a qualified major (22)"
+# summary pass=0/61 runtime-refused=61 gaps=none
