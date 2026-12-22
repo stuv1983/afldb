@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### Public season fixtures page and club upcoming fixtures (ISSUE-411) (23 December 2026)
+
+- Public AFL fixtures (AFLDB-ISSUE-411): `/seasons/[year]/fixtures` lists a season's stored fixture by round with date, venue-local time, venue and status (to be confirmed, cancelled with reason, played with a link to the match); season pages link to it and current clubs show their next six upcoming fixtures. All four site designs. A cancellation shows its reason only when an administrator wrote it; provider cancellations read "Cancelled" or "Abandoned". Admin fixture edits revalidate these pages on every worker (where the revalidation secret is configured); the AFL API settles still post nothing (D-232-3), so a club page's upcoming panel can be up to 24 h stale. The Caddy path-shape allow-list admits `/seasons/<year>/fixtures` (install and reload Caddy with the release).
+
 ### Ladder label contract bounded to its measured span (ISSUE-418) (23 December 2026)
 
 - Tests (AFLDB-ISSUE-418): the ladder label contract check compares its fixed 1897-2025 measurement exactly only over
