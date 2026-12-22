@@ -111,7 +111,11 @@
   },
   {
    "name": "provider cancellation plain",
-   "ok": true
+   "ok": true,
+   "detail": {
+    "cancelled": 1,
+    "abandoned": 1
+   }
   },
   {
    "name": "Date TBC / TBC / Venue TBC",
@@ -124,7 +128,10 @@
   {
    "name": "placeholder labels italic + hidden note",
    "ok": true,
-   "detail": 22
+   "detail": {
+    "labels": 22,
+    "good": 22
+   }
   },
   {
    "name": "no played links in 2027",
@@ -221,7 +228,14 @@
   },
   {
    "name": "2026 postponed never-played row stays Scheduled, Date TBC",
-   "ok": true
+   "ok": true,
+   "detail": [
+    {
+     "round": "round-13",
+     "status": "Scheduled",
+     "link": false
+    }
+   ]
   },
   {
    "name": "2025 empty state 200",
@@ -253,7 +267,8 @@
   },
   {
    "name": "club panel count line",
-   "ok": true
+   "ok": true,
+   "detail": "NEXT 6 OF 23 FIXTURES"
   },
   {
    "name": "club panel links full fixture",

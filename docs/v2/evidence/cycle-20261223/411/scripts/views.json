@@ -1,6 +1,7 @@
 [
  {"name":"fx27-top","path":"/seasons/2027/fixtures","widths":[1440,390,360],"dark":[390]},
  {"name":"fx27-r11-edges","path":"/seasons/2027/fixtures#round-11","widths":[1440,390]},
+ {"name":"fx27-r11-status-scrolled","path":"/seasons/2027/fixtures#round-11","widths":[390],"scrollTableRight":"#round-11"},
  {"name":"fx27-r12-status-scrolled","path":"/seasons/2027/fixtures#round-12","widths":[390],"scrollTableRight":"#round-12"},
  {"name":"fx27-r17-floating","path":"/seasons/2027/fixtures#round-17","widths":[390]},
  {"name":"fx27-finals","path":"/seasons/2027/fixtures#round-wf","widths":[1440]},

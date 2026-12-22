@@ -93,6 +93,21 @@
    "noHorizontalScroll": true
   },
   {
+   "file": "classic__fx27-r11-status-scrolled__390__light.png",
+   "view": "fx27-r11-status-scrolled",
+   "path": "/seasons/2027/fixtures#round-11",
+   "width": 390,
+   "scheme": "light",
+   "status": 200,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "bodyScrollWidth": 390,
+   "siteDesign": "classic",
+   "hash": "",
+   "h1": "2027 AFL Fixture",
+   "noHorizontalScroll": true
+  },
+  {
    "file": "classic__fx27-r12-status-scrolled__390__light.png",
    "view": "fx27-r12-status-scrolled",
    "path": "/seasons/2027/fixtures#round-12",

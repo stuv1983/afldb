@@ -17,6 +17,12 @@ async function load(path) {
   const text = await page.locator('body').innerText();
   return { status: res?.status(), html, text };
 }
+// Status cells of the round tables: Classic td[data-fx-col], a design [data-ds-col]. textContent, so a design's
+// text-transform does not change what is compared (review RX LOW-4: the four checks below are row/cell scoped).
+const STATUS = ':is([data-fx-col="status"], [data-ds-col="status"])';
+async function statusTexts() {
+  return page.evaluate((sel) => [...document.querySelectorAll(`tbody tr ${sel}`)].map((c) => c.textContent.replace(/\s+/g, ' ').trim()), STATUS);
+}
 async function roundCounts() {
   return page.evaluate(() => {
     const out = {};
@@ -41,10 +47,22 @@ try {
   check('no provider audit text (page or HTML/RSC)', !/AFL API status|provider match|SYN0[12]/.test(p.html));
   check('void rows absent', !/Entered in error/.test(p.html));
   check('admin reason shown', /Cancelled\s*\(Venue unavailable \(synthetic test row\)\)/.test(p.text));
-  check('provider cancellation plain', /Abandoned/.test(p.text));
+  {
+    const st = await statusTexts();
+    const n = (w) => st.filter((t) => t === w).length;
+    check('provider cancellation plain', n('Cancelled') === 1 && n('Abandoned') === 1 && !st.some((t) => /AFL API|provider|CD_M/i.test(t)),
+      { cancelled: n('Cancelled'), abandoned: n('Abandoned') });
+  }
   check('Date TBC / TBC / Venue TBC', /Date TBC/.test(p.text) && /\bTBC\b/.test(p.text) && /Venue TBC/.test(p.text));
   check('typed venue unlinked', await page.evaluate(() => [...document.querySelectorAll('td')].some((td) => td.textContent.includes('Synthetic Park') && !td.querySelector('a'))));
-  check('placeholder labels italic + hidden note', (await page.locator('[data-fx-label] i').count()) >= 20, await page.locator('[data-fx-label] i').count());
+  {
+    const labels = await page.evaluate(() => [...document.querySelectorAll('[data-fx-label]')].map((l) => ({
+      italic: Boolean(l.querySelector(':scope > i')?.textContent.trim()),
+      note: l.querySelector(':scope > .visually-hidden')?.textContent.trim() ?? null,
+    })));
+    const good = labels.filter((l) => l.italic && l.note === '(not yet decided)').length;
+    check('placeholder labels italic + hidden note', labels.length >= 20 && good === labels.length, { labels: labels.length, good });
+  }
   check('no played links in 2027', (await page.locator('a[href^="/matches/"]').count()) === 0);
   check('to be confirmed present', /To be confirmed/.test(p.text));
   check('no Result recorded', !/Result recorded/.test(p.text));
@@ -54,7 +72,16 @@ try {
   check('2026 rounds/counts', JSON.stringify(c26) === JSON.stringify(exp.rounds2026), { got: c26, exp: exp.rounds2026 });
   const hrefs = await page.locator('a[href^="/matches/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   check('2026 played links = matches, each once', hrefs.length === exp.played2026 && new Set(hrefs).size === hrefs.length, { links: hrefs.length, distinct: new Set(hrefs).size, exp: exp.played2026 });
-  check('2026 postponed never-played row stays Scheduled, Date TBC', /Date TBC/.test(p.text));
+  {
+    const rows = await page.evaluate((sel) => [...document.querySelectorAll('tbody tr')].filter((tr) =>
+      /Date TBC/.test(tr.querySelector(':is([data-fx-col="date"], [data-ds-col="date"])')?.textContent ?? '')).map((tr) => ({
+      round: tr.closest('[id^="round-"]')?.id ?? null,
+      status: tr.querySelector(sel)?.textContent.replace(/\s+/g, ' ').trim() ?? null,
+      link: Boolean(tr.querySelector('a[href^="/matches/"]')),
+    })), STATUS);
+    check('2026 postponed never-played row stays Scheduled, Date TBC', rows.length === 1 && rows[0].round === 'round-13'
+      && !rows[0].link && !/Played|Result recorded|Cancelled/i.test(rows[0].status ?? 'missing'), rows);
+  }
   // empty season, not-found season
   p = await load('/seasons/2025/fixtures');
   check('2025 empty state 200', p.status === 200 && />No fixture recorded</.test(p.html), p.status);  // HTML: a design may uppercase the heading in innerText
@@ -71,7 +98,7 @@ try {
   p = await load(`/clubs/${exp.club}`);
   const panelRows = await page.locator(':is([id="upcoming-fixtures"],[id="fr-upcoming-fixtures"],[id="ca-upcoming-fixtures"]) tbody tr').count();
   check('club panel present, <= 6 rows', panelRows > 0 && panelRows <= 6, panelRows);
-  check('club panel count line', /Next 6 of \d+ fixtures|\d+ fixtures?/.test(p.text));
+  check('club panel count line', /Next 6 of \d+ fixtures/i.test(p.text), p.text.match(/Next \d+ of \d+ fixtures/i)?.[0]);
   check('club panel links full fixture', (await page.locator('a[href="/seasons/2027/fixtures"]').count()) >= 1);
   // a former identity has no panel
   p = await load(`/clubs/${exp.formerClub}`);

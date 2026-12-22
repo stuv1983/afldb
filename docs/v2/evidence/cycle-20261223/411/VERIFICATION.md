@@ -14,7 +14,7 @@ Scripts: `scripts/` beside this file. Screenshots and their checklist: `screens/
 | History to 2026 | Tier S rebuild of the pinned public snapshots (`AFLDB-FINAL-VALIDATION PASSED: 91 checks`), DraftGuru bridge and import, ANALYZE | Real |
 | `seasons` 2027 row | Already in the seeded base (as on production since ISSUE-350) | Real |
 | 2027 fixture (218 rows) | Fresh public AFL API acquisition, `acquire-afl-api.ts --season 2027 --fixtures-only` (label `afl-api-2027-2026-12-22-203518`), then `settle-afl-api-fixture-schedule.ts` `--validate-only`, `--dry-run`, `--apply` (all rc 0; import batch 29, created 218) | Real |
-| 2027 edge rows (5) | `scripts/seed-synthetic.sql`, in bye slots: a dated row with no time and a typed venue not in `venues` (R13); a venue-TBC row and an administrator cancellation with a reason (R11); a provider cancellation and a provider abandonment in the writer's own wording (R12); a void row (R14) | **Synthetic** |
+| 2027 edge rows (6: five shown, one void) | `scripts/seed-synthetic.sql`, in bye slots: a dated row with no time and a typed venue not in `venues` (R13); a venue-TBC row and an administrator cancellation with a reason (R11); a provider cancellation and a provider abandonment in the writer's own wording (R12); a void row (R14) | **Synthetic** |
 | 2026 fixture (220 rows) | One fixture per real 2026 match (218), rounds 3 and SF stored home/away swapped; a postponed never-played row (NULL date) between two bye clubs; a void row | **Synthetic** (built from real matches) |
 | Venue states (section 4 only) | `venues.state` set from the feed's own venue time zone, then reverted | **Synthetic**, temporary |
 | One 2027 match (section 5 only) | A result for Carlton's round 1 fixture, then deleted | **Synthetic**, temporary |
@@ -47,25 +47,32 @@ Files: `results/digest-before.json`, `results/digest-after-fixtures.json`, `resu
 | Design | Build | Checks | Screenshots | Page-level horizontal scroll |
 |---|---|---|---|---|
 | Classic (baseline) | `8aaf8be0` (origin/main) | 32 of 32 | 16 | **`fx27-top` at 360 px (fixed, section 7)** |
-| Classic | `47161352` | 32 of 32 | 17 | none |
-| Footy Record | `47161352` | 32 of 32 | 17 | none |
-| Stats Desk | `47161352` | 32 of 32 | 17 | none |
-| Club Archive | `47161352` | 32 of 32 | 17 | none |
+| Classic | `bf9240e7` (final code; first run at `47161352`, also 32 of 32) | 32 of 32 | 18 | none |
+| Footy Record | `bf9240e7` (final code; first run at `47161352`, also 32 of 32) | 32 of 32 | 18 | none |
+| Stats Desk | `bf9240e7` (final code; first run at `47161352`, also 32 of 32) | 32 of 32 | 18 | none |
+| Club Archive | `bf9240e7` (final code; first run at `47161352`, also 32 of 32) | 32 of 32 | 18 | none |
 
-Outputs: `results/<design>-checks.json`, `screens/<design>__shots.json`, `results/run-final2.log`. Footy Record's
+Outputs: `results/<design>-checks.json`, `screens/<design>__shots.json`, `results/run-rx.log` (final code, with the
+tightened checks below), `results/run-final2.log` (the run at `47161352`). Footy Record's
 first run (at `f4c7166d`) failed one check, "2025 empty state", because the checker read `innerText` and that design
 sets the heading in capitals; the checker now reads the HTML. The page was right
 (`screens/footy-record__fx25-empty__390__light.png`).
 
 The checks cover: every round present with its non-void count (30 rounds, 223 rows for 2027; 220 for 2026); the round
 index; the recorded date; "local time" labels; no "12:00 am", "undefined", "null" or "NaN"; no provider audit text in
-the page, the HTML or the RSC payload; void rows absent; an administrator's reason shown and a provider's withheld;
+the page, the HTML or the RSC payload; void rows absent; an administrator's reason shown and a provider's withheld (row-scoped: exactly one status cell reads "Cancelled" and
+one "Abandoned", and no status cell carries provider wording);
 "Date TBC", "TBC" and "Venue TBC"; a typed venue printed without a link; provider labels in italics with the hidden
-"(not yet decided)"; no played link and no "Result recorded" in 2027; 2026 played links equal to the 218 matches, each
-exactly once, including the swapped rounds; the postponed row stays "Scheduled" with "Date TBC"; the 2025 empty state;
+"(not yet decided)" (every `[data-fx-label]`, 22 on the page, has an italic label and that exact hidden note); no played link and no "Result recorded" in 2027; 2026 played links equal to the 218 matches, each
+exactly once, including the swapped rounds; the postponed row stays "Scheduled" with "Date TBC" (row-scoped: the one 2026 row whose date cell reads "Date TBC" is
+in round 13, has no match link and reads "Scheduled"); the 2025 empty state;
 2099 is 404; the 2027 and 2026 season pages link their fixture and 2024's does not; the Carlton panel (at most 6 rows,
-the count line, the full-fixture link); a former club (Fitzroy) has no panel; the AFLW landing and seasons index carry
-no fixture link; an anonymous POST to `/admin/fixtures/revalidate` is refused.
+the count line "Next 6 of 23 fixtures", the full-fixture link); a former club (Fitzroy) has no panel; the AFLW landing and seasons index carry
+no fixture link; an anonymous POST to `/admin/fixtures/revalidate` is refused. Review RX (LOW-4) found four of these
+weaker than their names at `47161352` (labels counted the italics only; postponed, cancellation and count line
+matched anywhere on the page); they were tightened as written above and pass in all four designs at `bf9240e7`.
+The 2027 "Date TBC", "TBC" and "Venue TBC" check remains page-level; the unit and integration suites pin each case
+per row.
 
 ## 4. Dates, times and time zones against the provider feed (`scripts/accuracy.mjs`)
 
@@ -120,30 +127,48 @@ Classic production build, anonymous requests (`results/demos.log`):
 AFLW separation: the AFLW landing and seasons index carry no fixture link (section 3, every design); the fixture reader
 is AFL only (`tests/integration/public-fixtures.test.ts`). Design selection was made only in the disposable database.
 
-## 6a. Test runs at `47161352` (streamanator, Linux, Node v22.23.2)
+## 6a. Test runs (streamanator, Linux, Node v22.23.2)
+
+At `bf9240e7` (final code, after review RX):
 
 | Command | Passed | Failed | Skipped | Exit |
 |---|---|---|---|---|
-| `npm run test:unit` (full DB-free suite) | 14,770 tests, 220 files | 0 | 24 tests, 1 file (no Brownlow root, as on every fresh workspace) | 0 |
+| `npm run test:unit` (full DB-free suite) | 14,773 tests, 220 files | 0 | 24 tests, 1 file (no Brownlow root, as on every fresh workspace) | 0 |
 | `npm run typecheck` | | | | 0 |
 | `npm run lint:gate` | ratchet PASSED, 338 errors in 43 files = baseline | | | 0 |
+| `npx vitest run tests/public-fixtures.test.ts tests/site-design.test.ts tests/site-design-parity.test.ts` (focused) | 1,887 tests, 3 files | 0 | 0 | 0 |
+
+At `47161352` (the first final code; the RX commits change only Club Archive CSS, a unit test file and docs, none of
+which the integration suites read):
+
+| Command | Passed | Failed | Skipped | Exit |
+|---|---|---|---|---|
+| `npm run test:unit` (full DB-free suite) | 14,770 tests, 220 files | 0 | 24 tests, 1 file | 0 |
+| focused, as above | 1,884 tests, 3 files (no log kept) | 0 | 0 | 0 |
 | `vitest run` the four ISSUE-411 integration suites (`public-fixtures`, `admin-fixtures`, `settle-afl-api-fixtures`, `v2-fixture-writer`) on a fresh copy of the seeded tier S base | 99 tests, 4 files | 0 | 0 | 0 |
 
-Logs: `results/unit-run.log`, `results/tc-run.log`, `results/integ-run.log`. Commits after `47161352` add only files
-under `docs/v2/evidence/cycle-20261223/411/`.
+Logs (`bf9240e7`): `results/unit-run.log`, `results/tc-run.log`, `results/focused-run.log` (script
+`scripts/focused.sh`). Log (`47161352`): `results/integ-run.log`; the `47161352` unit and typecheck logs are in this
+directory's git history.
 
 ## 7. Findings fixed on this branch
 
 1. **Classic, all designs: a provider label widened the page at 360 px.** The visually hidden "(not yet decided)" note
    (`position: absolute`) had no containing block inside the table's scroll region, so it was laid out against the
-   page: 14 px of page-level horizontal scroll on the 2027 fixture at 360 px (`scrollWidth` 374). Fixed in
+   page: 14 px of page-level horizontal scroll on the 2027 fixture at 360 px (`scrollWidth` 374 against 360, measured;
+   the viewport image cannot show it: `results/overflow-classic-fx27-top.json`). Fixed in
    `FixtureSideName` (the label wrapper is `position: relative`); unit test added.
 2. **Stats Desk, Footy Record, Club Archive: scrolled status cells passed under a pinned Home (review L-4).** Each
    design's match-list rule pins Home at 5rem beside a date it pins on the other match lists; the fixture page's date
    was not pinned. On the fixture round tables nothing is pinned now (Stats Desk's O-1 contract admits a sticky rule
-   only in its own rungs), the date keeps one line, and the status cell wraps.
-3. **Stats Desk club panel: the date stood on four lines at 390 px** ("Sat / 20 / Mar / 2027"): the ISSUE-394 phone
-   rule wraps a pinned first cell between words. The panel's date keeps one line.
+   only in its own rungs), the date keeps one line, and the status cell wraps where
+   its column is narrower than the text (Stats Desk and Club Archive at 390 px;
+   `screens/*__fx27-r11-status-scrolled__390__light.png`). Unit test added after review RX (LOW-1).
+3. **Stats Desk and Club Archive club panels: the date stood on four lines at 390 px** ("Sat / 20 / Mar / 2027"):
+   the ISSUE-394 phone rule wraps a pinned first cell between words. The panel's date keeps one line.
+4. **Club Archive: the unpinned Home cell kept the pin's opaque background (review RX LOW-2).** Below 1000 px a hovered
+   row was shaded on every cell but Home. The unpinned cell's background is transparent (`ba18ef28`); unit test added
+   with the L-4 block assertions (review RX LOW-1). Image: `screens/club-archive__fx27-r11-edges__390__light.png`.
 
 ## 8. Improvements reported, not implemented
 
