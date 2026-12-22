@@ -1,0 +1,529 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-overnight-20261222/F/t407/src[39m
+
+ [31m❯[39m tests/site-settings.test.ts [2m([22m[2m57 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 75[2mms[22m[39m
+     [32m✓[39m falls back to the default for a missing or non-object value[32m 5[2mms[22m[39m
+     [32m✓[39m keeps a stored order and appends sections it has never heard of[32m 1[2mms[22m[39m
+     [32m✓[39m drops ids this build no longer has[32m 2[2mms[22m[39m
+     [32m✓[39m renders a repeated id once[32m 1[2mms[22m[39m
+     [32m✓[39m hides only what is asked for[32m 1[2mms[22m[39m
+     [32m✓[39m pairs the two adjacent panels into one split row[32m 1[2mms[22m[39m
+     [32m✓[39m gives a lone panel a row of its own[32m 1[2mms[22m[39m
+     [32m✓[39m does not pair panels that are not adjacent[32m 1[2mms[22m[39m
+     [32m✓[39m never puts three in a row[32m 1[2mms[22m[39m
+     [32m✓[39m accepts every legacy record value and representative expanded domains[32m 1[2mms[22m[39m
+     [32m✓[39m falls back safely for stale and malformed record values[32m 1[2mms[22m[39m
+     [32m✓[39m falls back to super admins when the audience is unrecognised[32m 1[2mms[22m[39m
+     [32m✓[39m accepts the AFLW leader categories and nothing else[32m 0[2mms[22m[39m
+     [32m✓[39m has unique stable values and a complete provider/render contract[32m 8[2mms[22m[39m
+     [32m✓[39m builds manageable admin groups with representative expanded options[32m 1[2mms[22m[39m
+     [32m✓[39m supplies every default from an empty table[32m 1[2mms[22m[39m
+     [32m✓[39m ISSUE-395: the default footer names every not-recorded glyph and separates NULL from a recorded zero[32m 1[2mms[22m[39m
+     [32m✓[39m reads a jsonb column handed back as raw text[32m 1[2mms[22m[39m
+     [32m✓[39m reads the same values from a client that decodes jsonb itself[32m 1[2mms[22m[39m
+     [32m✓[39m reads each key independently[32m 0[2mms[22m[39m
+     [32m✓[39m keeps the frontend theme and the frontend layout as independent settings[32m 1[2mms[22m[39m
+     [32m✓[39m accepts every declared layout value[32m 0[2mms[22m[39m
+     [32m✓[39m falls back to classic for a missing or unrecognised value[32m 0[2mms[22m[39m
+     [32m✓[39m isSiteDesign is strict: a known design string and nothing else[32m 1[2mms[22m[39m
+     [32m✓[39m parseSiteDesign is lenient: unknown and absent fall back to classic[32m 1[2mms[22m[39m
+     [32m✓[39m SITE_DESIGN_READINESS lists every design, each with its reviewed readiness (one entry per P6 readiness commit)[32m 1[2mms[22m[39m
+     [32m✓[39m parseSiteSettings reads frontendDesign leniently, from raw text or a decoded value[32m 1[2mms[22m[39m
+     [32m✓[39m falls back to the defaults for a value that is not a list[32m 1[2mms[22m[39m
+     [32m✓[39m keeps a deliberately empty list rather than restoring the defaults[32m 0[2mms[22m[39m
+     [32m✓[39m drops a question with no usable id or label[32m 1[2mms[22m[39m
+     [32m✓[39m drops a duplicate id, keeping the first[32m 1[2mms[22m[39m
+     [32m✓[39m drops a choice with no options, which could not be answered[32m 0[2mms[22m[39m
+     [32m✓[39m cleans up a choice’s options[32m 0[2mms[22m[39m
+     [32m✓[39m falls back to short text for an unknown answer type[32m 0[2mms[22m[39m
+     [32m✓[39m treats required as strictly boolean true[32m 0[2mms[22m[39m
+     [32m✓[39m caps the list and the field lengths[32m 1[2mms[22m[39m
+     [32m✓[39m only accepts an email-shaped notification address[32m 1[2mms[22m[39m
+     [32m✓[39m keeps the form shut and quiet unless the stored value is exactly true[32m 1[2mms[22m[39m
+     [32m✓[39m reads a stored boolean through both jsonb paths[32m 0[2mms[22m[39m
+     [32m✓[39m reads the questions through the jsonb-as-text path too[32m 0[2mms[22m[39m
+     [32m✓[39m falls back to the built-in intro for an empty one[32m 0[2mms[22m[39m
+     [32m✓[39m parses and clamps search placeholder settings[32m 1[2mms[22m[39m
+     [32m✓[39m shows the first placeholder still under reduced motion, whatever the animation setting[32m 1[2mms[22m[39m
+     [32m✓[39m keeps today's behaviour when motion is allowed: typewriter, the timed swap, and holding the current string while focused[32m 1[2mms[22m[39m
+     [32m✓[39m reads the preference from matchMedia, is false where there is no browser, and follows a change[32m 3[2mms[22m[39m
+     [32m✓[39m closes when focus leaves the box, and only then[32m 1[2mms[22m[39m
+     [32m✓[39m opens fetched suggestions only while focus is in the box, never on load from a ?q= value[32m 0[2mms[22m[39m
+     [32m✓[39m moves through options with Down and Up, wrapping, and opens a closed list that has options[32m 1[2mms[22m[39m
+     [32m✓[39m chooses the highlighted option on Enter, and lets Enter submit the form with none highlighted or the list closed[32m 0[2mms[22m[39m
+     [32m✓[39m closes on Escape (handled, so a search field does not also clear), and never handles Tab[32m 0[2mms[22m[39m
+     [32m✓[39m wires the rules into the component: focus-out closes, the fetch checks focus, activedescendant only while open[32m 1[2mms[22m[39m
+[31m     [31m×[31m a press anywhere in the scrolling list, its scrollbar included, keeps focus in the field[39m[32m 14[2mms[22m[39m
+     [32m✓[39m keeps every string when all fit, and preserves order[32m 0[2mms[22m[39m
+     [32m✓[39m drops only the strings wider than the field, keeping the order of the rest[32m 0[2mms[22m[39m
+     [32m✓[39m always keeps the first string, even when it does not fit, and even when nothing fits[32m 0[2mms[22m[39m
+     [32m✓[39m copes with an empty list, a single string and a missing width[32m 0[2mms[22m[39m
+     [32m✓[39m stacks only SearchBox's own form, only in Classic, up to 430px, and ellipsises the field[32m 3[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/site-settings.test.ts[2m > [22mSearchBox suggestions list and focus (AFLDB-ISSUE-407)[2m > [22ma press anywhere in the scrolling list, its scrollbar included, keeps focus in the field
+[31m[1mAssertionError[22m: expected '\'use client\';\n\nimport { useRouter…' to match /role="listbox"[\s\S]*?maxHeight: '20r…/[39m
+
+[32m- Expected:[39m
+/role="listbox"[\s\S]*?maxHeight: '20rem',\s*overflowY: 'auto',\s*\}\}[\s\S]*?onMouseDown=\{\(event\) => event\.preventDefault\(\)\}\s*>/
+
+[31m+ Received:[39m
+"'use client';
+
+import { useRouter } from 'next/navigation';
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+
+import type { SearchAnimationType } from '@/lib/site-settings';
+import {
+  MIN_QUERY_LENGTH,
+  SEARCH_TYPE_LABELS,
+  searchResultHref,
+  type SearchResultType,
+} from '@/search/constants';
+
+type Suggestion = {
+  type: SearchResultType;
+  id: number;
+  slug: string;
+  title: string;
+  subtitle: string | null;
+};
+
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+/** Whether the reader asks for reduced motion. Always false off the browser (server render, first hydration pass). */
+export function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+/** Subscribes to the preference changing while the page is open (the reader flips the OS setting). */
+export function subscribeReducedMotion(onChange: () => void): () => void {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return () => undefined;
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+export type PlaceholderMotion = 'static-first' | 'static-current' | 'typewriter' | 'swap';
+
+/**
+ * How the placeholder behaves (ISSUE-403, WCAG 2.2.2 / 2.3.3). Under reduced motion the FIRST placeholder is shown still:
+ * no typewriter and no timed swap of one string for the next. Otherwise a focused or filled field holds the string it
+ * is on, and the configured animation runs.
+ */
+export function placeholderMotion(input: {
+  reducedMotion: boolean;
+  count: number;
+  animation: SearchAnimationType;
+  paused: boolean;
+}): PlaceholderMotion {
+  if (input.reducedMotion || input.count <= 1) return 'static-first';
+  if (input.paused) return 'static-current';
+  return input.animation === 'typewriter' ? 'typewriter' : 'swap';
+}
+
+/**
+ * The placeholders worth cycling through for a field `contentWidth` px wide (ISSUE-396). `widths[i]` is the measured width of
+ * `candidates[i]`. The first candidate is always kept (it is the server-rendered string, and the one the reader sees under
+ * reduced motion); a later one is kept only if it fits. Order is preserved. Pure, so it is unit-testable without a browser.
+ */
+export function fittingPlaceholders(candidates: string[], widths: number[], contentWidth: number): string[] {
+  return candidates.filter((_, index) => index === 0 || widths[index] <= contentWidth);
+}
+
+/**
+ * A canvas font string from a computed style: the `font` shorthand where the browser resolves it, else its longhands, else
+ * '' (an engine that resolves nothing for `::placeholder` must fall back to the field's own font, never to the canvas default).
+ */
+function canvasFont(style: CSSStyleDeclaration): string {
+  if (style.font) return style.font;
+  if (!style.fontSize || !style.fontFamily) return '';
+  return [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].filter(Boolean).join(' ');
+}
+
+function sameStrings(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((value, index) => value === b[index]);
+}
+
+/**
+ * AFLDB-ISSUE-407: whether a focus move to `next` (a `focusout`/`blur` event's `relatedTarget`) leaves `container`.
+ * `null` (focus went to the page body, another window, or nowhere) counts as leaving. The suggestions are options, not
+ * focus targets (an option's `mousedown` is prevented, so a click keeps focus in the field), so focus inside the box is
+ * only ever the field or its submit button.
+ */
+export function focusLeaves(container: { contains(node: Node | null): boolean } | null, next: EventTarget | null): boolean {
+  return !(container && next && container.contains(next as Node));
+}
+
+/**
+ * AFLDB-ISSUE-407: whether fetched suggestions are shown. Only while focus is in the search box: a field pre-filled from
+ * the URL (`/search?q=`) fetched and opened its list on load before, unasked, and the open list then covered the
+ * controls the reader tabbed to next. A fetch that lands after focus has left shows nothing either.
+ */
+export function suggestionsOpenAfterFetch(resultCount: number, focusWithin: boolean): boolean {
+  return resultCount > 0 && focusWithin;
+}
+
+export type ComboboxState = { open: boolean; active: number };
+
+/**
+ * AFLDB-ISSUE-407: the combobox's keyboard behaviour (WAI-ARIA APG combobox, list autocomplete), pure. `count` is the
+ * number of suggestions held. Returns the next state, whether the key was handled (the caller prevents the default), and
+ * the option to choose, if any. Down/Up move through the options, wrapping, and open a closed list that has options;
+ * Enter chooses the highlighted option (with none highlighted it is not handled, so the form submits); Escape closes an
+ * open list and is handled, so a `type=search` field does not also clear itself. Tab is never handled: focus moves on
+ * and the focus-out rule closes the list.
+ */
+export function comboboxKey(
+  state: ComboboxState,
+  key: string,
+  count: number,
+): { state: ComboboxState; handled: boolean; choose: number | null } {
+  const unhandled = { state, handled: false, choose: null };
+  if (count <= 0) return unhandled;
+  if (!state.open) {
+    if (key === 'ArrowDown') return { state: { open: true, active: 0 }, handled: true, choose: null };
+    if (key === 'ArrowUp') return { state: { open: true, active: count - 1 }, handled: true, choose: null };
+    return unhandled;
+  }
+  if (key === 'ArrowDown') return { state: { open: true, active: (state.active + 1) % count }, handled: true, choose: null };
+  if (key === 'ArrowUp') {
+    return { state: { open: true, active: state.active <= 0 ? count - 1 : state.active - 1 }, handled: true, choose: null };
+  }
+  if (key === 'Enter' && state.active >= 0 && state.active < count) return { state, handled: true, choose: state.active };
+  if (key === 'Escape') return { state: { open: false, active: -1 }, handled: true, choose: null };
+  return unhandled;
+}
+
+/**
+ * Global search with keyboard-accessible autocomplete and dynamic animated placeholders (see changeLog.md).
+ *
+ * Requests are debounced and require a minimum query length, so typing
+ * does not issue a query per keystroke. In-flight requests are aborted
+ * when superseded.
+ */
+export function SearchBox({
+  autoFocus = false,
+  placeholder,
+  placeholders,
+  intervalSeconds = 5,
+  animation = 'typewriter',
+  initialQuery = '',
+  scope,
+}: {
+  autoFocus?: boolean;
+  placeholder?: string;
+  placeholders?: string[];
+  intervalSeconds?: number;
+  animation?: SearchAnimationType;
+  initialQuery?: string;
+  /** Restrict search to AFLW players and clubs, on `/aflw` and `/search?scope=aflw`. */
+  scope?: 'aflw';
+}) {
+  const router = useRouter();
+  const listId = useId();
+  const [query, setQuery] = useState(initialQuery);
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const [isFocused, setIsFocused] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Dynamic placeholder animation
+  const candidateList = useMemo(
+    () => (placeholders && placeholders.length > 0)
+      ? placeholders
+      : [placeholder || (scope === 'aflw' ? 'Search AFLW players and clubs…' : 'Search players, clubs, venues, seasons…')],
+    [placeholders, placeholder, scope],
+  );
+
+  // The candidates that fit the field, once measured in the browser (ISSUE-396). Until then (the server render and the
+  // first client render) the cycle is the whole candidate list and the first string is shown, exactly as before.
+  const [fit, setFit] = useState<{ source: string[]; list: string[] } | null>(null);
+  const cycleList = fit && fit.source === candidateList ? fit.list : candidateList;
+
+  const [placeholderIndex, setPlaceholderIndex] = useState(0);
+  const [displayedPlaceholder, setDisplayedPlaceholder] = useState(candidateList[0] || '');
+  // The server snapshot is false, so the server HTML and the first client render are the same (the full first string);
+  // the real preference is read once hydration is done and followed if it changes.
+  const reducedMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false);
+
+  // Drop the placeholders that do not fit the field, measured with the placeholder's own computed font (a design may size
+  // its `::placeholder` below the field's font-size) against the input's content width, after web fonts load and again
+  // whenever the field is resized. The first string always stays. Generic by design: where every string already fits (the
+  // common case in the three site designs, which size their placeholders to fit) the list is unchanged.
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input || candidateList.length <= 1 || typeof document === 'undefined') return;
+    let cancelled = false;
+
+    function measure() {
+      if (cancelled || !input) return;
+      const field = getComputedStyle(input);
+      const context = document.createElement('canvas').getContext('2d');
+      const contentWidth = input.clientWidth - parseFloat(field.paddingLeft) - parseFloat(field.paddingRight);
+      if (!context || !(contentWidth > 0)) return; // no canvas, or the field is not laid out (hidden): keep the current list
+      const placeholderStyle = getComputedStyle(input, '::placeholder');
+      context.font = canvasFont(placeholderStyle) || canvasFont(field);
+      const spacing = parseFloat(placeholderStyle.letterSpacing) || 0; // 'normal' parses to NaN
+      const widths = candidateList.map((text) => context.measureText(text).width + spacing * Array.from(text).length);
+      const list = fittingPlaceholders(candidateList, widths, contentWidth);
+      setFit((previous) => (
+        previous && previous.source === candidateList && sameStrings(previous.list, list)
+          ? previous
+          : { source: candidateList, list }
+      ));
+    }
+
+    let observer: ResizeObserver | null = null;
+    void (document.fonts?.ready ?? Promise.resolve()).then(() => {
+      if (cancelled) return;
+      measure();
+      if (typeof ResizeObserver === 'function') {
+        observer = new ResizeObserver(measure);
+        observer.observe(input);
+      }
+    });
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+    };
+  }, [candidateList]);
+
+  useEffect(() => {
+    const motion = placeholderMotion({
+      reducedMotion,
+      count: cycleList.length,
+      animation,
+      paused: isFocused || query.length > 0,
+    });
+
+    if (motion === 'static-first') {
+      setDisplayedPlaceholder(cycleList[0] || '');
+      return;
+    }
+
+    if (motion === 'static-current') {
+      setDisplayedPlaceholder(cycleList[placeholderIndex % cycleList.length] || '');
+      return;
+    }
+
+    const currentTarget = cycleList[placeholderIndex % cycleList.length] || '';
+
+    if (motion === 'typewriter') {
+      let charIdx = 0;
+      let isDeleting = false;
+      let timeoutId: NodeJS.Timeout;
+
+      function step() {
+        if (!isDeleting) {
+          charIdx++;
+          setDisplayedPlaceholder(currentTarget.slice(0, charIdx));
+          if (charIdx >= currentTarget.length) {
+            isDeleting = true;
+            timeoutId = setTimeout(step, Math.max(1200, intervalSeconds * 1000));
+          } else {
+            timeoutId = setTimeout(step, 40);
+          }
+        } else {
+          charIdx--;
+          setDisplayedPlaceholder(currentTarget.slice(0, charIdx));
+          if (charIdx <= 0) {
+            isDeleting = false;
+            setPlaceholderIndex((prev) => (prev + 1) % cycleList.length);
+          } else {
+            timeoutId = setTimeout(step, 25);
+          }
+        }
+      }
+
+      timeoutId = setTimeout(step, 100);
+      return () => clearTimeout(timeoutId);
+    } else {
+      setDisplayedPlaceholder(currentTarget);
+      const timer = setTimeout(() => {
+        setPlaceholderIndex((prev) => (prev + 1) % cycleList.length);
+      }, Math.max(1200, intervalSeconds * 1000));
+      return () => clearTimeout(timer);
+    }
+  }, [cycleList, placeholderIndex, intervalSeconds, animation, isFocused, query, reducedMotion]);
+
+  useEffect(() => {
+    const term = query.trim();
+    if (term.length < MIN_QUERY_LENGTH) {
+      setSuggestions([]);
+      setOpen(false);
+      return;
+    }
+
+    const timer = setTimeout(async () => {
+      abortRef.current?.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+      try {
+        const scopeParam = scope ? `&scope=${scope}` : '';
+        const res = await fetch(`/api/search/autocomplete?q=${encodeURIComponent(term)}${scopeParam}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as { results: Suggestion[] };
+        setSuggestions(data.results);
+        // ISSUE-407: open only while the reader is in the box (never on load from a `?q=` value).
+        setOpen(suggestionsOpenAfterFetch(
+          data.results.length,
+          typeof document !== 'undefined' && Boolean(boxRef.current?.contains(document.activeElement)),
+        ));
+        setActive(-1);
+      } catch {
+        // Aborted or offline: leave the previous suggestions in place.
+      }
+    }, 180);
+
+    return () => clearTimeout(timer);
+  }, [query, scope]);
+
+  useEffect(() => {
+    function onClickOutside(event: MouseEvent) {
+      if (!boxRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
+  }, []);
+
+  function go(suggestion: Suggestion) {
+    setOpen(false);
+    setActive(-1);
+    router.push(searchResultHref(suggestion));
+  }
+
+  function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    const result = comboboxKey({ open, active }, event.key, suggestions.length);
+    if (!result.handled) return;
+    event.preventDefault();
+    if (result.choose !== null) {
+      go(suggestions[result.choose]);
+      return;
+    }
+    setOpen(result.state.open);
+    setActive(result.state.active);
+  }
+
+  return (
+    <div
+      ref={boxRef}
+      style={{ position: 'relative' }}
+      // ISSUE-407: close the list when keyboard (or any) focus leaves the box, so it never covers the next control.
+      onBlur={(event) => {
+        if (focusLeaves(event.currentTarget, event.relatedTarget)) {
+          setOpen(false);
+          setActive(-1);
+        }
+      }}
+    >
+      <form className=\"search-form search-box-form\" action=\"/search\" role=\"search\">
+        <label htmlFor={`${listId}-input`} className=\"visually-hidden\">
+          {scope === 'aflw' ? 'Search AFLW' : 'Search AFL history'}
+        </label>
+        {scope && <input type=\"hidden\" name=\"scope\" value={scope} />}
+        <input
+          ref={inputRef}
+          id={`${listId}-input`}
+          name=\"q\"
+          type=\"search\"
+          value={query}
+          placeholder={displayedPlaceholder || placeholder || 'Search…'}
+          autoComplete=\"off\"
+          // eslint-disable-next-line jsx-a11y/no-autofocus
+          autoFocus={autoFocus}
+          role=\"combobox\"
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-autocomplete=\"list\"
+          aria-activedescendant={open && active >= 0 ? `${listId}-opt-${active}` : undefined}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={onKeyDown}
+        />
+        <button className=\"btn\" type=\"submit\">Search</button>
+      </form>
+
+      {open && (
+        <ul
+          id={listId}
+          role=\"listbox\"
+          aria-label=\"Search suggestions\"
+          style={{
+            position: 'absolute',
+            zIndex: 30,
+            left: 0,
+            right: 0,
+            margin: '4px 0 0',
+            padding: 0,
+            listStyle: 'none',
+            background: 'var(--bg-raised)',
+            border: '1px solid var(--border-strong)',
+            borderRadius: 'var(--radius)',
+            boxShadow: '0 6px 20px rgba(0,0,0,0.12)',
+            textAlign: 'left',
+            maxHeight: '20rem',
+            overflowY: 'auto',
+          }}
+        >
+          {suggestions.map((s, i) => (
+            <li
+              key={`${s.type}-${s.id}`}
+              id={`${listId}-opt-${i}`}
+              role=\"option\"
+              aria-selected={active === i}
+              style={{
+                padding: '0.6rem 0.9rem',
+                cursor: 'pointer',
+                background: active === i ? 'var(--bg-hover)' : 'transparent',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'baseline',
+                borderBottom: '1px solid var(--border-subtle)',
+              }}
+              onMouseEnter={() => setActive(i)}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                go(s);
+              }}
+            >
+              <span>
+                <strong>{s.title}</strong>
+                {s.subtitle && <span className=\"muted\" style={{ marginLeft: '0.5rem', fontSize: '0.85rem' }}>{s.subtitle}</span>}
+              </span>
+              <span className=\"badge\" style={{ fontSize: '0.75rem' }}>{SEARCH_TYPE_LABELS[s.type]}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+"
+
+[36m [2m❯[22m tests/site-settings.test.ts:[2m626:20[22m[39m
+    [90m624|[39m   it('a press anywhere in the scrolling list, its scrollbar included, …
+    [90m625|[39m     const source = readFileSync('src/components/SearchBox.tsx', 'utf8'…
+    [90m626|[39m     expect(source).toMatch(/role="listbox"[\s\S]*?maxHeight: '20rem',\…
+    [90m   |[39m                    [31m^[39m
+    [90m627|[39m   })[33m;[39m
+    [90m628|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m56 passed[39m[22m[90m (57)[39m
+[2m   Start at [22m 01:14:22
+[2m   Duration [22m 944ms[2m (transform 307ms, setup 230ms, import 222ms, tests 75ms, environment 0ms)[22m
+
+EXIT=1

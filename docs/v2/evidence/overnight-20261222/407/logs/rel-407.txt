@@ -1,0 +1,14 @@
+ws=t407 node=v22.23.2 host=streamanator at=2026-12-22T22:47:18+11:00
+
+ RUN  v4.1.10 /mnt/ssd/afldb-overnight-20261222/F/t407/src
+
+ ✓ tests/site-design.test.ts (489 tests) 4572ms
+     ✓ P-bounds (R16-388-02): each rung is declared exactly once, with the exact value, only inside its design's bound query; the box chain at 360 leaves at least 4 px  446ms
+ ✓ tests/site-settings.test.ts (56 tests) 76ms
+
+ Test Files  2 passed (2)
+      Tests  545 passed (545)
+   Start at  22:47:19
+   Duration  7.26s (transform 1.37s, setup 267ms, import 1.71s, tests 4.65s, environment 1ms)
+
+EXIT=0
