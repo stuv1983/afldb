@@ -1,0 +1,44 @@
+head c3a3efec471a104a78e79a48b4fd4a570d48b16d
+== 1 positive control: unbridged rebuild (copy of the template, read only)
+-- measure unbridged
+== 2 bridged base
+-- measure bridged
+== 3 idempotence at the final head: importer + birth dates + ladder compare re-run on a copy
+importer rc=0
+    backlog issues: opened                     0
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+birth dates rc=0
+    disagree: player 11113 has 2002-09-19, the club list says 2001-10-22
+    disagree: player 6356 has 1997-03-06, the club list says 1996-03-06
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+  dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 2; dob_disputed recomputed for 0 player(s)
+ladder compare rc=0
+  PASS  the ladder of record's wooden spoon is the witness's last place in every season (130 spoons)
+  PASS  the witness places a wooden spoon in at least one complete season
+All checks passed.
+-- measure idem
+== 4 release-gates, shared, fresh copy of the bridged base
+vitest rc=0
+release-gates: passed 84, failed 0, skipped 0, total 84
+== 5 F-007: dob-enrichment-issues then release-gates on one copy; the open dob_conflict rows unchanged
+-- measure f7-before
+vitest rc=1
+dob-enrichment-issues: passed 29, failed 1, skipped 0, total 30
+  FAILED canonical club-list stage files its disagreements (AFLDB-ISSUE-416) > files, refreshes nothing, preserves other passes, honours adjudication, removes a vanished dispute and never writes a date
+    AssertionError: expected { …(5) } to match object { filed: 3, updated: +0, …(2) } / (1 matching property omitted from actual)
+vitest rc=0
+release-gates-after-dob: passed 84, failed 0, skipped 0, total 84
+-- measure f7-after
+F-007 dob_conflict rows identical: true
+== 6 F-002: draftguru-import (+ admin-draft, draft-linkage) then release-gates on one copy; backlog issue counts unchanged
+-- measure f2-before
+vitest rc=0
+draftguru-import+admin-draft+draft-linkage: passed 101, failed 0, skipped 0, total 101
+vitest rc=0
+release-gates-after-draft: passed 84, failed 0, skipped 0, total 84
+-- measure f2-after
+F-002 backlog issue counts identical: true
+git status (must be empty):
+VALIDATE-DONE

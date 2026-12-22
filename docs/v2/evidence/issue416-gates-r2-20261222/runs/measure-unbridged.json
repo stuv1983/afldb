@@ -1,0 +1,77 @@
+{
+ "db": "afldb_v2_i416unb_test",
+ "draft": {
+  "persons": 5057,
+  "linked": 5,
+  "backlog": 3516,
+  "never_played": 1536
+ },
+ "backlog_issues": {
+  "open": 3516,
+  "resolved": 0,
+  "open_unkeyed": 0,
+  "open_keys": 3516
+ },
+ "backlog_set_violations": {
+  "unrecorded": 0,
+  "stray": 0
+ },
+ "dob": {
+  "disputed": 2,
+  "open_dob_conflict": 2,
+  "disagreeing": 2
+ },
+ "dob_issues": [
+  {
+   "player": 6356,
+   "dob": "1997-03-06",
+   "details": {
+    "version": 2,
+    "resolution": "manual review required",
+    "disputed_by": {
+     "afltables_club_list": [
+      {
+       "source": "afltables",
+       "asserted": "1996-03-06",
+       "snapshot": "club-lists-20260905",
+       "external_id": "players/J/Jack_Hayes1.html",
+       "evidence_type": "afltables_club_list",
+       "existing_at_detection": "1997-03-06"
+      }
+     ]
+    }
+   },
+   "description": "Existing date of birth 1997-03-06 disagrees with the AFL Tables all-time club list (players/J/Jack_Hayes1.html, snapshot club-lists-20260905) reports 1996-03-06. The existing value has been retained pending adjudication."
+  },
+  {
+   "player": 11113,
+   "dob": "2002-09-19",
+   "details": {
+    "version": 2,
+    "resolution": "manual review required",
+    "disputed_by": {
+     "afltables_club_list": [
+      {
+       "source": "afltables",
+       "asserted": "2001-10-22",
+       "snapshot": "club-lists-20260905",
+       "external_id": "players/R/Roan_Steele.html",
+       "evidence_type": "afltables_club_list",
+       "existing_at_detection": "2002-09-19"
+      }
+     ]
+    }
+   },
+   "description": "Existing date of birth 2002-09-19 disagrees with the AFL Tables all-time club list (players/R/Roan_Steele.html, snapshot club-lists-20260905) reports 2001-10-22. The existing value has been retained pending adjudication."
+  }
+ ],
+ "spoons": {
+  "spoons": 130,
+  "spoons_2026": 1,
+  "seasons": 130
+ },
+ "staging_team_seasons": {
+  "n": 0
+ },
+ "backlog_resolutions_by_kind": {}
+}

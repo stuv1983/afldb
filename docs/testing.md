@@ -119,7 +119,7 @@ These are snapshot-contract tests: they pin counts and bytes of the accepted rea
 not test the same thing. Their logic is also covered by synthetic fixtures elsewhere in the same files.
 
 The integration seed (section 4) needs more: fitzRoy `c2-2026-final-core-v1` (132 files) and the ladder witness
-`c2-2026-final-ladder-v1` (130), AFL API `rosters-20260905` (15), AFL Tables `club-lists-20260905` (42), coaches
+`c2-2026-final-ladder-v1` (130; `release-gates` also reads it, AFLDB-ISSUE-416), AFL API `rosters-20260905` (15), AFL Tables `club-lists-20260905` (42), coaches
 `coaches-20260905` `raw/` (387) and `coaches-20260905-raw.tar`, DraftGuru `annual-html-20260826`, and
 `data/records/first-kick-goal.csv`. Pins: `data/reference/fitzroy-accepted-baselines.json`,
 `tools/rebuild/*/*-contract.json`, `data/records/first-kick-goal.source.json`; the rebuild re-verifies every hash.
@@ -373,6 +373,11 @@ this run in `issues/closed/AFLDB-ISSUE-412-evidence/followup-20261222/`).
 79 passed, **0 failed**, 3 skipped (section 9). The restoration turns 6 skips into passes and adds 5 tests and 2
 declared-gap skips, so the two integration rows above become 3,818 / 3 / 87 (seeded) and 3,827 / 0 / 87 (tier P); those
 two rows are not re-measured here.
+AFLDB-ISSUE-416 round 2 (22 Dec 2026, Node 22.23.2) turns the 3 declared-gap skips into passing gates and adds controls:
+`release-gates` alone, shared mode on a fresh copy of the seeded base, 86 passed, **0 failed**, 0 skipped (84 before the two
+OD-G6 tests); the
+integration list per-file on a copy of the seeded base, 104 files, 3,833 passed, 3 failed (G-a, G-b, N7: tier P absent),
+84 skipped (so the tier P row becomes 3,836 / 0 / 84, not re-measured).
 The AFLDB-ISSUE-414 runtime tests add 5 DB-free tests (`db-test-rebuild` 2, `workflow-preflight` 3): without the source
 root the DB-free run measured 220 files, 14,546 passed, **0 failed**, 24 skipped (22 Dec 2026), so the row with the root
 becomes 14,548 / 0 / 22 (not re-measured).
@@ -444,7 +449,6 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 1 | `settle-afl-api` OD-5 | needs an `afldb_v2_rb_*_test` name (allowlist) | yes: dedicated OD-5 step, 74/74 |
 | 11 | `settle-promotion-deadlock` Phase B | needs a private cluster named `afldb_test` | yes: `run-issue265-phase-b.sh`, 11/11 |
 | 8 + 3 | the two Brownlow suites | dedicated clone names only | yes: Brownlow profiles, 8/8 and 3/3 with the re-pinned source root (AFLDB-ISSUE-413) |
-| 3 | `release-gates` | 2 title-tagged `[tracked gap: …]` skips that keep an unmet requirement whole, and the `[declared gap: …]` staging-ladder pin awaiting an owner decision; see below | no; each is a declared gap, reported by title in every run |
 | 1 + 1 | `gridley-aa-oracle`, `gridley-height-oracle` | opt-in coverage reports, no assertions on the corpus | on demand |
 | 1 | `special-records-lifecycle` | the complement case, valid only without the restricted importer | no; legitimate by construction |
 | 1 | `data-editor` (5) D-257-9 | runtime skip with a logged reason: no collision-free continuity rule in the seeded base | no; needs such a fixture (LOW) |
@@ -460,14 +464,14 @@ proving it can pass:
 |---|---|
 | 5,057 people, 3,459 linked | armed: exactly the linked SET of the bridge v3 parent plus the ledger (3,564), and the Stage A manifest's 5,057 people. BASELINE-PINNED to a bridged base |
 | 1,498 never played / 100 backlog | armed: the importer's backlog rule both ways, and never played + backlog = the 1,493 the reviewed inputs leave unlinked (no backlog size is asserted) |
-| 100 open `unlinked_player_with_games` | armed as a count equality with the backlog (red at the first backlog person), plus a `[tracked gap: …]` skip keeping the original requirement: no canonical writer exists (ISSUE-090 §27.5) |
+| 100 open `unlinked_player_with_games` | armed as a SET (AFLDB-ISSUE-416 OD-G1): every backlog person has exactly one open issue keyed `draftguru-person:<player_url>`, or a documented acceptance recorded against the games still reported (OD-G6), and no open issue names anyone else. The writer is `tools/rebuild/draftguru/backlog_issues.sql`, run by both importer paths; an admin link resolves the person's issue. Controls run the real writer: unlink, file, idempotent re-run, relink resolves; a confirmed never-played person gets none; an unkeyed legacy row is superseded. The bridged base holds 0 open and 3,516 resolved; the unbridged rebuild 3,516 open |
 | 2 disputed, existing date retained | armed: wherever evidence disagrees with the stored date, the stored date is the earliest-observed one and its own evidence records it; every open `dob_conflict` names an assertion, the stored date is none of them and is still `existing_at_detection`. Non-vacuous on the seeded base (2 players) |
-| 2 open `dob_conflict` | armed both ways: `dob_disputed` ⇒ an open birth-date issue; an open issue ⇒ `dob_disputed` (BASELINE-PINNED: the D5 recompute is scoped). The original requirement, an issue for every disagreement, is a `[tracked gap: …]` skip: `enrich_birth_dates_afltables.py` reports a disagreement but files no issue, and the seeded base has two (`players/J/Jack_Hayes1.html`, `players/R/Roan_Steele.html`) |
-| 2026 in progress through 2026-08-09 | armed for every season with matches: `data_through_date` = its latest match, `last_loaded_round` set, `completed_at` = the as-at date when complete and NULL in progress (130 seasons on the seeded base); the provisional half stays on the 2065 fixture. Owner ratification requested |
-| one 2026 spoon in `staging.team_seasons` | a `[declared gap: …]` skip: the table has no writer since the legacy importer retired and the ladder is derived from canonical matches (ISSUE-095); the raw ladder source is the hash-pinned witness that `db-test-rebuild` "ladder witness cross-check (AFLDB-ISSUE-095 D7)" checks. Owner decision: retire or relocate (`docs/v2/evidence/release-gates-runtime-20261222/OWNER-DECISIONS.md`) |
+| 2 open `dob_conflict` | armed both ways: `dob_disputed` ⇒ an open birth-date issue; an open issue ⇒ `dob_disputed` (BASELINE-PINNED: the D5 recompute is scoped). The original requirement, an issue for every disagreement, is armed (AFLDB-ISSUE-416 OD-G2): `enrich_birth_dates_afltables.py` files each disagreement as a v2 `dob_conflict` under the `afltables_club_list` key (source, snapshot, profile path, asserted and existing date), never writes the date, never refiles an adjudicated assertion and is idempotent; the seeded base has two (`players/J/Jack_Hayes1.html`, `players/R/Roan_Steele.html`). Writer control: `dob-enrichment-issues` "canonical club-list stage files its disagreements" |
+| 2026 in progress through 2026-08-09 | armed for every season with matches: `data_through_date` = its latest match, `last_loaded_round` set, `completed_at` = the as-at date when complete and NULL in progress (130 seasons on the seeded base); the provisional half stays on the 2065 fixture. Ratified by the owner (AFLDB-ISSUE-416 OD-G3) |
+| one 2026 spoon in `staging.team_seasons` | relocated to the raw ladder's current authority (AFLDB-ISSUE-416 OD-G4): the hash-pinned witness `c2-2026-final-ladder-v1`. `release-gates` checks the tracked manifest binding and every staged byte, and that the witness's one 2026 last place is the only 2026 wooden spoon (rank and tallies); `validate_ladder_witness.py --compare` (the rebuild's ladder-witness stage) checks the spoon for every season (130 on the seeded base). Controls: spoon moved, doubled, removed; one byte added to a temporary copy |
 
-A `[tracked gap: …]` skip is never silent: its title names the missing writer and this section, so every run lists it.
+A `[tracked gap: …]` skip is never silent: its title names the missing writer and this section, so every run lists it. None remains in `release-gates` since AFLDB-ISSUE-416 (22 Dec 2026, round 2).
 
-So with every dedicated step run and the re-pinned source root set, the only tests that never execute on Linux are the 3
-`release-gates` declared gaps (above), the complement case, the D-257-9 runtime skip, the two opt-in oracles and the
+So with every dedicated step run and the re-pinned source root set, the only tests that never execute on Linux are the
+complement case, the D-257-9 runtime skip, the two opt-in oracles and the
 real-archive variant. On Windows, more are declared (section 7).
