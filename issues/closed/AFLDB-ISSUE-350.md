@@ -1,4 +1,12 @@
-# AFLDB-ISSUE-350: readiness packet and opening runbook (revision 5: EXECUTED Mon 21 Dec 2026; G0 OPEN; G0c pending)
+# AFLDB-ISSUE-350: readiness packet and opening runbook (revision 5: EXECUTED Mon 21 Dec 2026; G0 OPEN; G0c PASS 22 Dec; RESOLVED)
+
+**Closure, 22 Dec 2026 ([G0c record](../../docs/v2/evidence/issue350-g0c-20261222/README.md)).** G0c PASS: the first scheduled
+nightly after the opening (`afldb-settle-afl-api`, Tue 22 Dec 05:06:39 AEDT) ended `Result=success`, `ExecMainStatus=0`; settle batch
+**136** `completed`, `season=2027`, `mode=apply`, started 2026-12-21T18:06:42Z (after the opening; 135 is the I350 audit batch), so
+no `season_row_missing` HALT; the 2027 row, the 18 club and organisation ids and ledger 118 unchanged; 0 2027 matches; ISSUE-332
+hourly check 714/718 OK (only the four 7 Dec outage hours missing). Two read-only commands, run once each. Moved from `issues/open/`
+on resolution. Residual: `OWNER-BROWSER-350` (VISUAL: UNVERIFIED). Recovery workspaces stay retained pending a separate owner cleanup
+authorisation; §11 reversal stays owner-only and available until a 2027 match loads.
 
 **Revision 5, 21 Dec 2026 (execution; [opening record](../../docs/v2/evidence/issue350-opening-20261221/README.md)).** The owner
 amended D-350-1 to permit the opening on Mon 21 Dec 2026 (superseding the Wed 23 Dec schedule; every safeguard kept) and authorised

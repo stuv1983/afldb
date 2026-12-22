@@ -1,0 +1,26 @@
+host=afldb-prod user=arm now=2026-12-22T01:18:57Z local=2026-12-22 12:18:57 AEDT
+== settle unit (expect Result=success, ExecMainStatus=0, last run this morning)
+Result=success
+ExecMainStartTimestamp=Tue 2026-12-22 05:06:39 AEDT
+ExecMainExitTimestamp=Tue 2026-12-22 05:06:42 AEDT
+ExecMainStatus=0
+   Wed 2026-12-23 05:06:13 AEDT       16h Tue 2026-12-22 05:06:39 AEDT        7h ago afldb-settle-afl-api.timer     afldb-settle-afl-api.service
+== failure-status (the ISSUE-332 forced command's own read-only report)
+AFLDB_SETTLE_STATUS OK
+unit afldb-settle-afl-api.service: ActiveState=inactive Result=success ExecMainStatus=0
+unit afldb-settle-afl-api-brownlow.service: ActiveState=inactive Result=success ExecMainStatus=0
+timer afldb-settle-afl-api.timer: active, last fired Mon 2026-12-21 18:06:39 UTC (7 h ago; limit 36 h)
+== database (expect: the opened 2027 row untouched, a completed settle batch for season 2027 after the opening)
+transaction_read_only | on
+identity | afldb_prod | 66668 | 7674454702926115004
+ledger | 118 | 118_fixtures_unconfirmed_participants.sql
+season2027 | {"year": 2027, "notes": "Season in progress at time of import.", "league": "AFL", "status": "in_progress", "club_count": null, "competition": "VFL/AFL", "is_complete": false, "match_count": null, "completed_at": null, "last_match_date": null, "source_built_at": null, "first_match_date": null, "data_through_date": null, "last_loaded_round": null}
+clubs_2027_ids | {1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24}
+orgs_2027_ids | {1,3,4,5,6,9,10,11,12,13,15,16,17,18,20,21,23,24}
+matches_2027 | 0
+last_batches | 136 | settle-afl-api.ts | completed | 2026-12-22 05:06:42.4319+11 | AFLDB-ISSUE-228 settle; snapshot=afl-api-2027-2026-12-21-180640; season=2027; mode=apply; auto-apply
+last_batches | 135 | issue350-season-open-production.ts | completed | 2026-12-21 16:42:32.431525+11 | AFLDB-ISSUE-350 open season 2027; plan 94b7c325adf367e8; contract seasons 1368e9b10078 clubs 9aaa8d468820; approval: I a
+last_batches | 134 | settle-afl-api.ts | completed | 2026-12-21 05:05:47.70776+11 | AFLDB-ISSUE-228 settle; snapshot=afl-api-2027-2026-12-20-180546; season=2027; mode=apply; auto-apply
+last_batches | 133 | settle-afl-api.ts | completed | 2026-12-20 05:01:47.845743+11 | AFLDB-ISSUE-228 settle; snapshot=afl-api-2027-2026-12-19-180146; season=2027; mode=apply; auto-apply
+psql exit=0
+== END G0c read 2026-12-22T01:18:57Z
