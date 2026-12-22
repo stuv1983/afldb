@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### Admin site design form shows the stored selection (ISSUE-417) (23 December 2026)
+
+- Admin settings (AFLDB-ISSUE-417): after saving the site design, the form now shows the saved selection, so a second
+  click can no longer re-save the previous design; saving the selection already stored is a no-op, and a save from a
+  stale tab is refused and shows the current selection. The main settings save writes and audits only the settings that
+  actually change (`settings.saved` records `changed`); an unchanged save writes nothing.
+
 ### Player profiles: career years from data, never the calendar (ISSUE-410) (22 December 2026)
 
 - The AFL player profile no longer decides "still playing" from the wall clock. Previously every player whose last match was in 2026 would have switched from "2018–" to "2018–2026" at 2027-01-01T00:00Z (11:00 AEDT), in all four designs.
