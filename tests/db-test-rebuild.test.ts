@@ -8,7 +8,7 @@ import { delimiter, isAbsolute, join } from 'node:path';
 import * as nativeFs from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { inventoryEntries, strictJson, verifyRehearsalPackage, launchRehearsal, resolutionLaunch, assertRehearsalResolution, guardedListenerTool, pythonStartupLandmarks, nativePolicyText, assertLauncherNativeImage, assertQualifiedLauncherNode, LAUNCHER_QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-package.mjs';
-import { assertNativeEnforcement, assertQualifiedNode, QUALIFIED_NODE_MAJORS, REFUSED_BUILTINS, RESOLUTION_REFUSED_CODE } from '../tools/v2/rehearsal-resolution-guard.mjs';
+import { assertNativeEnforcement, assertQualifiedNode, nativeCryptoBinding, QUALIFIED_NODE_MAJORS, REFUSED_BUILTINS, RESOLUTION_REFUSED_CODE } from '../tools/v2/rehearsal-resolution-guard.mjs';
 import { EXPECTED_NODE_MAJOR } from '../tools/dev/test-preflight-core';
 
 import {
@@ -580,6 +580,29 @@ describe('ISSUE-316 ladder-season-scope', () => {
           expect(() => assertQualifiedNode(v), v).not.toThrow(/Rehearsal resolution refused/);
         }
       });
+      // Review RT LOW-3: the N-1 lock fails closed. Only a missing process.binding or the permission model's
+      // ERR_ACCESS_DENIED (no code can reach the binding then) skip the lock; anything else refuses the install.
+      it('AFLDB-ISSUE-414: the native crypto binding lookup fails closed unless the binding is genuinely unreachable', () => {
+        const refused = (bind: unknown, publicSetEngine: boolean) => {
+          let error: unknown;
+          try { nativeCryptoBinding(bind, publicSetEngine); } catch (e) { error = e; }
+          return (error as { code?: string } | undefined)?.code;
+        };
+        const binding = { setEngine() { return false; } };
+        expect(nativeCryptoBinding(() => binding, true)).toBe(binding);
+        expect(nativeCryptoBinding(undefined, true)).toBeUndefined();
+        expect(nativeCryptoBinding(() => { throw Object.assign(new Error('denied'), { code: 'ERR_ACCESS_DENIED' }); }, true)).toBeUndefined();
+        expect(nativeCryptoBinding(() => ({}), false)).toBeUndefined();
+        expect(refused(() => { throw Object.assign(new Error('no such module'), { code: 'ERR_INVALID_MODULE' }); }, true)).toBe(RESOLUTION_REFUSED_CODE);
+        expect(refused(() => { throw new Error('anything else'); }, false)).toBe(RESOLUTION_REFUSED_CODE);
+        expect(refused(() => undefined, true)).toBe(RESOLUTION_REFUSED_CODE);
+        expect(refused(() => ({}), true)).toBe(RESOLUTION_REFUSED_CODE);
+        expect(refused(() => Object.create({ setEngine() {} }), true)).toBe(RESOLUTION_REFUSED_CODE);
+        expect(refused(() => ({ setEngine: 'not a function' }), true)).toBe(RESOLUTION_REFUSED_CODE);
+        const before = process.noDeprecation;
+        refused(() => { throw new Error('x'); }, true);
+        expect(process.noDeprecation).toBe(before);
+      });
       it('AFLDB-ISSUE-414: the external launcher qualifies exactly the guard\'s major and refuses every other version', () => {
         // Two lists by design (the launcher module must load where the guard cannot link), pinned equal here.
         expect([...LAUNCHER_QUALIFIED_NODE_MAJORS]).toEqual([...QUALIFIED_NODE_MAJORS]);
@@ -797,10 +820,34 @@ describe('ISSUE-316 ladder-season-scope', () => {
         f.put(addon, JUNK);
         refusedChild(f.run(code.split('ADDON').join(JSON.stringify(addon)).split('RC').join(JSON.stringify(RESOLUTION_REFUSED_CODE))));
       });
+      // Review R414 round 2 N-1: the deprecated process.binding('crypto') hands out the native binding whose raw
+      // setEngine is what crypto.setEngine wraps. The probe is the same one in both tests: unguarded it reaches the
+      // OpenSSL engine loader (setEngine returns false for junk bytes), so a refusal under the guard is the lock, not a
+      // probe that never got that far.
+      const rawEngineProbe = (addon: string) => `const b = process.binding('crypto'), setEngine = b.setEngine;
+        try { b.setEngine = function replaced() {}; } catch {} try { Object.defineProperty(b, 'setEngine', { value: function replaced() {} }); } catch {}
+        if (b.setEngine.name === 'replaced') console.log('replaced');
+        try { console.log('reached ' + Reflect.apply(setEngine, b, [${JSON.stringify(addon)}, 0xFFFF])); } catch (e) { if (e.code === ${JSON.stringify(RESOLUTION_REFUSED_CODE)}) throw e; console.log('reached ' + e.code); }`;
+      it.skipIf(!qualified).each(['cjs', 'mjs'])(`AFLDB-ISSUE-414: refuses an OpenSSL engine (%s entry) through process.binding('crypto').setEngine, and the lock cannot be replaced${N22}`, (extension) => {
+        const f = realFixture(extension), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        const result = f.run(rawEngineProbe(addon));
+        refusedChild(result); expect(String(result.stdout)).not.toContain('replaced');
+      });
+      it.skipIf(!qualified)(`AFLDB-ISSUE-414: without the guard the same process.binding('crypto').setEngine probe reaches the engine loader${N22}`, () => {
+        const f = realFixture('cjs'), addon = join(f.src, 'addon.node');
+        f.put(addon, JUNK);
+        const plain = spawnSync(process.execPath, ['--no-deprecation', '-e', rawEngineProbe(addon)], { cwd: f.src, encoding: 'utf8', timeout: 20_000, shell: false });
+        expect(plain.status, childOutput(String(plain.stderr))).toBe(0);
+        expect(plain.stdout.trim().split(/\r?\n/)).toEqual(['replaced', 'reached false']);
+        expect(plain.stderr).not.toContain('Rehearsal resolution refused');
+      });
       it.skipIf(!qualified)(`AFLDB-ISSUE-414: ordinary TLS contexts and crypto still work under the engine locks${N22}`, () => {
         const f = realFixture('cjs');
         const result = f.run(`const c = require('node:tls').createSecureContext({}); console.log(typeof c.context, require('node:crypto').createHash('sha256').update('x').digest('hex').length);`);
         expect(result.status, childOutput(result.stderr)).toBe(0); expect(result.stdout.trim()).toBe('object 64');
+        // The N-1 lock reads process.binding('crypto') at install; its DEP0111 warning must not reach a guarded process.
+        expect(result.stderr).not.toContain('DEP0111');
       });
       // Review R414 LOW-5: the refused builtins on the runner-style CommonJS TypeScript path and from CommonJS that ESM loads.
       it.skipIf(!qualified).each([

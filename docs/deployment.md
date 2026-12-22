@@ -29,7 +29,7 @@ Deployment on the **development server**. Production cutover is a separate, deli
 |---|---|
 | Host | `arm@10.0.40.100` (`streamanator`), 24 cores, 31 GB RAM |
 | Project | `/home/arm/projects/afldb` |
-| Node | 22.23.2 via nvm (user-local, no root; Next.js 16 requires >=20.9) |
+| Node | 22.23.2 via nvm (user-local, no root). 22 is the only supported major ([testing.md](testing.md) §1); >=20.9 is only Next.js 16's own floor, which `sync-dev.ps1 -Issue107Gate` checks |
 | App port | **3100** (3000 was already in use) |
 | Proxy port | **8090** (deliberately not 80/443) |
 | Databases | `afldb_dev`, `afldb_test`, `afldb_restore_test` |

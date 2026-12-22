@@ -15,7 +15,7 @@ export const RESOLUTION_REFUSED_CODE = 'ERR_REHEARSAL_RESOLUTION_REFUSED';
 const refuse = () => { throw Object.assign(new Error('Rehearsal resolution refused'), { code: RESOLUTION_REFUSED_CODE }); };
 /** AFLDB-ISSUE-414 Candidate B: the builtin modules found to load native code without process.dlopen (node:ffi
  * `dlopen` / `DynamicLibrary`, unflagged on Node 26; node:sqlite `loadExtension`). A guarded process never needs them.
- * OpenSSL engines (crypto.setEngine, TLS privateKeyEngine / clientCertEngine) are refused at their entry points by
+ * OpenSSL engines (crypto.setEngine, process.binding('crypto').setEngine, TLS privateKeyEngine / clientCertEngine) are refused at their entry points by
  * lockNativeAndThreads instead: the guard itself needs node:crypto. */
 export const REFUSED_BUILTINS = Object.freeze(['ffi', 'sqlite']);
 const refusedBuiltin = (id) => REFUSED_BUILTINS.includes(String(id).replace(/^node:/, ''));
@@ -134,7 +134,8 @@ const lockRefused = (object, key) => Object.defineProperty(object, key, { enumer
  *   the exact path that was checked;
  * - OpenSSL engines (a shared object mapped without process.dlopen; review R414 MED-2): `crypto.setEngine` and the
  *   native SecureContext's `setEngineKey` / `setClientCertEngine` (which TLS `privateKeyEngine` /
- *   `clientCertEngine` reach from tls.createSecureContext, tls.connect, https and tls servers) are locked to refusals;
+ *   `clientCertEngine` reach from tls.createSecureContext, tls.connect, https and tls servers) are locked to refusals,
+ *   and so is the raw `setEngine` of the native crypto binding that `process.binding('crypto')` returns (R414 N-1);
  * - process.getBuiltinModule (no resolve hook runs for it) refuses REFUSED_BUILTINS;
  * - worker threads are refused: the guard installs in the main thread only and a worker's loader is not reached
  *   by it (found on every major, Node 22 included). esbuild's sync worker is switched off (ESBUILD_WORKER_THREADS=0);
@@ -156,12 +157,39 @@ function lockNativeAndThreads() {
   const secureContext = Object.getPrototypeOf(builtin('node:tls').createSecureContext({}).context);
   lockRefused(secureContext, 'setEngineKey');
   lockRefused(secureContext, 'setClientCertEngine');
+  // Review R414 round 2 N-1: the deprecated `process.binding('crypto')` (allowlisted on Node 22) hands out the native
+  // crypto binding itself, whose raw `setEngine` reaches the OpenSSL engine loader around the crypto.setEngine lock.
+  // The binding is a per-process singleton, so locking its property here covers every later process.binding call.
+  // Its DEP0111 warning is silenced for this one call only. Fail closed (review RT LOW-3): only an absent
+  // process.binding or the permission model's ERR_ACCESS_DENIED (unreachable for everyone) leave nothing to lock.
+  const rawCrypto = nativeCryptoBinding(process.binding, typeof crypto.setEngine === 'function');
+  if (rawCrypto) lockRefused(rawCrypto, 'setEngine');
   const threads = builtin('node:worker_threads');
   const refusedWorker = class Worker { constructor() { refuse(); } };
   Object.defineProperty(threads, 'Worker', { enumerable: true, writable: false, configurable: false, value: refusedWorker });
   syncBuiltinESMExports();
   if (process.dlopen.name !== 'guardedDlopen' || threads.Worker !== refusedWorker || crypto.setEngine.name !== 'refusedByRehearsalGuard'
-      || secureContext.setEngineKey.name !== 'refusedByRehearsalGuard' || secureContext.setClientCertEngine.name !== 'refusedByRehearsalGuard') refuse();
+      || secureContext.setEngineKey.name !== 'refusedByRehearsalGuard' || secureContext.setClientCertEngine.name !== 'refusedByRehearsalGuard'
+      || (rawCrypto && (rawCrypto.setEngine.name !== 'refusedByRehearsalGuard'
+        || nativeCryptoBinding(process.binding, true) !== rawCrypto))) refuse();
+}
+/** The object `bind('crypto')` returns (bind is process.binding at install; a test seam otherwise). Undefined only
+ * where there is no process.binding or the permission model denies it (ERR_ACCESS_DENIED): then no code can reach the
+ * binding either. Any other throw, a non-object, or (while crypto.setEngine exists) a binding without its own
+ * function `setEngine` is refused rather than skipped (review RT LOW-3). */
+export function nativeCryptoBinding(bind, publicSetEngine) {
+  if (typeof bind !== 'function') return undefined;
+  const quiet = process.noDeprecation;
+  process.noDeprecation = true;
+  let binding;
+  try { binding = Reflect.apply(bind, process, ['crypto']); } catch (e) {
+    if (e?.code === 'ERR_ACCESS_DENIED') return undefined;
+    refuse();
+  } finally { process.noDeprecation = quiet; }
+  if (binding === null || typeof binding !== 'object') refuse();
+  const own = Object.getOwnPropertyDescriptor(binding, 'setEngine');
+  if (publicSetEngine && (!own || typeof own.value !== 'function')) refuse();
+  return own && typeof own.value === 'function' ? binding : undefined;
 }
 export function initialize(data) { policy = data; }
 export async function resolve(s, c, next) {

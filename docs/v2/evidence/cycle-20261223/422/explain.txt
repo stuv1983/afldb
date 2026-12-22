@@ -1,0 +1,10 @@
+/usr/lib/postgresql/16/lib/auto_explain.so
+create-x1 rc=0 2s 2026-12-22T20:34:58Z
+run-x1 rc=1 7s 2026-12-22T20:35:05Z
+server log lines captured: 0
+drop-x1 rc=0 1s 2026-12-22T20:35:06Z
+/usr/lib/postgresql/16/lib/auto_explain.so
+create-x2 rc=0 1s 2026-12-22T20:35:19Z
+run-x2 rc=1 7s 2026-12-22T20:35:27Z
+server log lines captured: 9037
+drop-x2 rc=0 0s 2026-12-22T20:35:27Z

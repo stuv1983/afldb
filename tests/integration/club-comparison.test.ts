@@ -75,6 +75,7 @@ import type {
   H2HTurnaroundSegment,
 } from '@/db/queries/club-comparison';
 import { BROWNLOW_DECLARED_NO_MEDAL_SEASONS } from '@/db/queries/player-derived';
+import { acceptedBrownlowRowsSql, brownlowAcceptedSql } from '@/db/queries/brownlow-readiness';
 
 afterAll(async () => {
   await sql.end();
@@ -3861,6 +3862,42 @@ describe('club comparison: long rivalry performance', () => {
 
   afterAll(() => {
     reportTimings();
+  });
+
+  // AFLDB-ISSUE-422. The load-independent half of the Stage 5 gate: a planner estimate is deterministic for a given
+  // base, a wall-clock median is not. Every public Brownlow reader, getClubBrownlowHistory's attribution included,
+  // scans acceptedBrownlowRowsSql(). When that reader applied the season acceptance decision once per VOTE row, its
+  // estimate crossed jit_above_cost, so each statement over it JIT-compiled (~80 ms of CPU per statement, six in
+  // parallel per call) and getClubBrownlowHistory sat at ~200 ms of its 250 ms ceiling, failing it under host load.
+  // The control builds that per-row form from the same predicate: it must return exactly the reader's rows (the
+  // rewrite's premise, `season NOT NULL REFERENCES seasons(year)`, pinned both ways with EXCEPT ALL) and plan far
+  // above it (relative, so it does not depend on this base's size or on the threshold's value).
+  it('keeps the accepted Brownlow reader planned below the JIT threshold (load-independent)', async () => {
+    const [{ threshold }] = await sql<{ threshold: number }[]>`
+      SELECT current_setting('jit_above_cost')::float8 AS threshold`;
+    expect(threshold, 'jit_above_cost must be a positive threshold for this gate to mean anything '
+      + '(a server running with jit_above_cost = -1, JIT disabled, fails here by design)')
+      .toBeGreaterThan(0);
+    const planCost = async (rows: string) => {
+      const [row] = await sql.unsafe(`EXPLAIN (FORMAT JSON) SELECT count(*) FROM ${rows} b`);
+      const raw = (row as Record<string, unknown>)['QUERY PLAN'];
+      const plan = (typeof raw === 'string' ? JSON.parse(raw) : raw) as Array<{ Plan: { 'Total Cost': number } }>;
+      return plan[0].Plan['Total Cost'];
+    };
+    const readerRows = acceptedBrownlowRowsSql();
+    const perRowRows = `(SELECT * FROM brownlow_season_votes WHERE ${brownlowAcceptedSql('brownlow_season_votes.season')})`;
+    const reader = await planCost(readerRows);
+    const perRow = await planCost(perRowRows);
+    expect(reader, `accepted reader planned at ${reader} against jit_above_cost ${threshold}`)
+      .toBeLessThan(threshold);
+    expect(perRow, `control: the per-row form planned at ${perRow}, the reader at ${reader}`)
+      .toBeGreaterThan(reader * 5);
+    const [difference] = await sql.unsafe(`
+      SELECT (SELECT count(*) FROM (SELECT * FROM ${perRowRows} a EXCEPT ALL SELECT * FROM ${readerRows} b) x)::int
+           + (SELECT count(*) FROM (SELECT * FROM ${readerRows} c EXCEPT ALL SELECT * FROM ${perRowRows} d) y)::int
+             AS rows`);
+    expect((difference as Record<string, unknown>).rows, 'the season-set reader returns exactly the per-row rows')
+      .toBe(0);
   });
 
   it('keeps every warm H2H query under the query ceiling for both rivalry scales', async () => {
