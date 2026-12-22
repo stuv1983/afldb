@@ -105,13 +105,14 @@ export function revealPastFixedBars(target: Element): void {
  * Scrolls the page so a fixed bar does not cover the focused element's top or bottom edge, where its centre may still
  * show (AFLDB-ISSUE-406 G-1: Firefox does not scroll for a control already inside the raw viewport, so a button whose
  * lower quarter sat under the 390 px tab bar kept its focus ring partly hidden). Checked at the horizontal centre, 1 px
- * inside each edge. A box taller than half the viewport (a scroll region) is left to `revealPastFixedBars`.
+ * inside each edge of the part of the box in the viewport, so it also covers the centre rule's case for such a box. A box
+ * taller than half the viewport (a scroll region) is left alone: the browser's own focus scroll shows its top.
  */
 export function revealEdgesPastFixedBars(target: Element): void {
   const box = target.getBoundingClientRect();
   if (box.bottom - box.top > window.innerHeight / 2) return;
   const x = Math.min(Math.max((box.left + box.right) / 2, 0), window.innerWidth - 1);
-  for (const y of [box.bottom - 1, box.top + 1]) {
+  for (const y of [Math.min(box.bottom, window.innerHeight) - 1, Math.max(box.top, 0) + 1]) {
     if (y < 0 || y >= window.innerHeight) continue;
     const hit = document.elementFromPoint(x, y);
     if (!hit || target.contains(hit)) continue;
@@ -145,11 +146,12 @@ export const PLAYERS_PIN_FOCUS_SCOPE: PinnedFocusScope = { within: '.players-pin
 
 /**
  * Classic's signed-in admin shell (AFLDB-ISSUE-406 G-1/G-2): its sideways-scrolling `.table-wrap` tables (no pinned
- * cells, so the region's inner start is the limit) and the fixed public tab bar at 640 px and narrower, at the centre and
- * at the edges.
+ * cells, so the region's inner start is the limit) and the fixed public tab bar at 640 px and narrower, by the edge rule
+ * only. The centre rule is off here: Firefox makes a tall admin `.table-wrap` a tab stop, and clamping its centre to the
+ * viewport bottom would scroll the page past the whole table (ISSUE-406 G-1 amendment A1).
  */
 export const ADMIN_FOCUS_SCOPE: PinnedFocusScope = {
-  within: '.admin-shell', region: '.admin-shell .table-wrap', pastFixedBars: true, fixedBarEdges: true,
+  within: '.admin-shell', region: '.admin-shell .table-wrap', pastFixedBars: false, fixedBarEdges: true,
 };
 
 /**

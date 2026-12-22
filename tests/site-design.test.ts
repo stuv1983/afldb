@@ -4424,6 +4424,23 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       bottomBar.inside = [inBar as never];
       revealEdgesPastFixedBars(inBar as never);
       expect(scrolls).toHaveLength(2);
+      bottomBar.inside = [];
+      // a short control running past the viewport bottom: its edge is checked inside the viewport, so the bar is found
+      revealEdgesPastFixedBars(targetAt(730, 830) as never);
+      expect(scrolls).toEqual([758 - 744 + G, 40 - 60 - G, 830 - 744 + G]);
+      // and one running above the viewport top under a top bar
+      bars = [topBar];
+      revealEdgesPastFixedBars(targetAt(-30, 40) as never);
+      expect(scrolls).toEqual([758 - 744 + G, 40 - 60 - G, 830 - 744 + G, -30 - 60 - G]);
+      // amendment A1: Firefox's tab stop on /admin/audit's table region at 390 (measured top 417.7, bottom 1954.9).
+      // The edge rule leaves it to the browser; the centre rule would clamp its centre to the bar and jump past the table,
+      // which is why the admin scope does not use it.
+      bars = [bottomBar];
+      const auditTable = targetAt(417.7, 1954.9);
+      revealEdgesPastFixedBars(auditTable as never);
+      expect(scrolls).toHaveLength(4);
+      revealPastFixedBars(auditTable as never);
+      expect(scrolls[4]).toBeCloseTo(1954.9 - 744 + G, 5);
     } finally {
       g.window = saved.window;
       g.document = saved.document;
@@ -4432,7 +4449,8 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
   });
 
   it('ISSUE-406 G-1/G-2: the admin island is scoped to `.admin-shell` (tables and fixed bars), renders nothing and is mounted only by the signed-in admin layout', () => {
-    expect(ADMIN_FOCUS_SCOPE).toEqual({ within: '.admin-shell', region: '.admin-shell .table-wrap', pastFixedBars: true, fixedBarEdges: true });
+    // edge rule only: the centre rule would scroll past a tall admin table region (amendment A1)
+    expect(ADMIN_FOCUS_SCOPE).toEqual({ within: '.admin-shell', region: '.admin-shell .table-wrap', pastFixedBars: false, fixedBarEdges: true });
     // the designs and Classic /players keep their scopes: no edge test there
     expect(DESIGN_FOCUS_SCOPE).not.toHaveProperty('fixedBarEdges');
     expect(PLAYERS_PIN_FOCUS_SCOPE).not.toHaveProperty('fixedBarEdges');
