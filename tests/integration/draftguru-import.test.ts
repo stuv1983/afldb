@@ -6,9 +6,11 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { sql } from '@/db/client';
+import { acceptBacklogDiscrepancyLocked, listBacklogDiscrepancies } from '@/db/queries/player-discrepancies';
 import { confirmUnlinked, resolveLink, resolveLockedLink } from '@/db/queries/player-links';
 
 import { lockDraftTables, unlockDraftTables } from './draft-lock';
@@ -543,6 +545,129 @@ describe.skipIf(!canRun)(
       expect(seen?.applied).toEqual({ ok: true });
       expect(seen?.issue).toEqual({ open: 0, resolution: `linked to player ${player.id} by an administrator` });
     }, 120_000);
+
+    // AFLDB-ISSUE-419 (owner decision OD-G6 rules 4-7): the administrator acceptance, through the real admin path on the
+    // import role, survives a real unchanged re-import, a change in reported games reopens it (the real writer), and
+    // nothing about the person's identity moves.
+    it('keeps an administrator acceptance through an unchanged re-import and reopens on changed games (AFLDB-ISSUE-419)', async () => {
+      const [person] = await sql<{ id: number; url: string; games: number; issueId: string }[]>`
+        SELECT p.id, p.player_url AS url, p.reported_games AS games, d.id::text AS "issueId"
+          FROM draft_persons p
+          JOIN data_issues d ON d.issue_type = 'unlinked_player_with_games' AND d.resolved_at IS NULL
+                            AND d.issue_key = 'draftguru-person:' || p.player_url
+         WHERE p.source_id = ${draftguruSourceId} AND p.is_matching_backlog AND p.player_id IS NULL
+         ORDER BY p.player_url DESC LIMIT 1`;
+      expect(person, 'an unbridged backlog person with an open issue').toBeDefined();
+      const key = `draftguru-person:${person.url}`;
+      const identity = () => sql<{ person: unknown; picks: unknown; decisions: number; players: number }[]>`
+        SELECT (SELECT to_jsonb(p) FROM draft_persons p WHERE p.id = ${person.id}) AS person,
+               (SELECT jsonb_agg(jsonb_build_object('id', k.id, 'player_id', k.player_id, 'status', k.link_status_value)
+                                 ORDER BY k.id) FROM draft_picks k WHERE k.draft_person_id = ${person.id}) AS picks,
+               (SELECT count(*)::int FROM player_link_resolutions r JOIN draft_picks k ON k.id = r.target_id
+                 WHERE r.target_table = 'draft_picks' AND k.draft_person_id = ${person.id}) AS decisions,
+               (SELECT count(*)::int FROM players) AS players`;
+      const issueRows = () => sql<{ id: string; open: boolean; resolution: string | null; resolvedAt: string | null; details: Record<string, unknown> }[]>`
+        SELECT id::text AS id, resolved_at IS NULL AS open, resolution, resolved_at::text AS "resolvedAt", details
+          FROM data_issues WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+      const [before] = await identity();
+      // The person may already carry resolved rows from earlier cases in this file; they are history and must not move.
+      const prior = await issueRows();
+      expect(prior.filter((r) => r.open).map((r) => r.id)).toEqual([person.issueId]);
+      const history = prior.filter((r) => !r.open);
+      const reason = 'Reviewed: DraftGuru counts games AFLDB does not record (AFLDB-ISSUE-419 fixture).';
+      const [admin] = await sql<{ id: number }[]>`
+        INSERT INTO auth_users (email, role) VALUES ('i419-backlog-fixture@example.invalid', 'super_admin')
+        ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role RETURNING id`;
+      const importSql = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
+      try {
+        const accept = (over: Partial<Parameters<typeof acceptBacklogDiscrepancyLocked>[1]> = {}) => importSql.begin((tx) =>
+          acceptBacklogDiscrepancyLocked(tx, {
+            issueId: person.issueId, expectedReportedGames: person.games, reason, adminUserId: admin.id, ...over,
+          }));
+        // Refusals first: no reason, a figure the administrator was not shown. Nothing changes.
+        expect(await accept({ reason: '  ' })).toMatchObject({ ok: false, error: expect.stringContaining('required') });
+        expect(await accept({ expectedReportedGames: person.games + 1 })).toMatchObject({ ok: false });
+        expect(await issueRows()).toEqual(prior);
+
+        expect(await accept()).toEqual({ ok: true, issueId: person.issueId, resolution: `accepted: ${reason}` });
+        const afterAccept = await issueRows();
+        const accepted = afterAccept.find((r) => r.id === person.issueId)!;
+        expect(afterAccept).toEqual([...history, accepted]);
+        expect(accepted).toMatchObject({ id: person.issueId, open: false, resolution: `accepted: ${reason}` });
+        expect(accepted.details).toMatchObject({
+          reported_games: person.games,
+          acceptance: { version: 1, workflow: 'AFLDB-ISSUE-419', admin_user_id: admin.id, reason },
+        });
+        expect(await accept()).toMatchObject({ ok: false, error: expect.stringContaining('already resolved') });
+        // The page's read model (app role) classifies the person as accepted, and no longer as open.
+        const pageRow = async (filter: 'open' | 'accepted') => (await listBacklogDiscrepancies(
+          { filter, after: null, pageSize: 1000 }, sql)).rows.find((r) => r.draftPersonId === person.id);
+        const acceptedView = {
+          status: 'accepted', reportedGames: person.games, openIssue: null,
+          latestResolved: expect.objectContaining({
+            id: person.issueId, resolution: `accepted: ${reason}`, recordedGames: person.games, acceptedBy: admin.id,
+          }),
+        };
+        expect(await pageRow('accepted')).toMatchObject(acceptedView);
+        expect(await pageRow('open')).toBeUndefined();
+        // "Open outside the backlog" against an independent set difference (keys of open rows minus backlog keys).
+        const outsideOracle = async () => {
+          const open = await sql<{ key: string }[]>`
+            SELECT issue_key AS key FROM data_issues WHERE issue_type = 'unlinked_player_with_games'
+               AND resolved_at IS NULL AND starts_with(issue_key, 'draftguru-person:')`;
+          const backlog = new Set((await sql<{ url: string }[]>`
+            SELECT player_url AS url FROM draft_persons WHERE source_id = ${draftguruSourceId} AND is_matching_backlog`)
+            .map((r) => `draftguru-person:${r.url}`));
+          return open.filter((r) => !backlog.has(r.key)).length;
+        };
+        expect((await listBacklogDiscrepancies({ filter: 'open', after: null }, sql)).openOutsideBacklog)
+          .toBe(await outsideOracle());
+
+        // The real importer, unchanged inputs: the acceptance stands, nothing is refiled, identity is untouched.
+        const run = runImporter();
+        expect(run.status, run.stdout + run.stderr).toBe(0);
+        expect(await issueRows()).toEqual(afterAccept);
+        expect((await identity())[0]).toEqual(before);
+        // Straight after a reload (statistics stale), the page's read model still answers inside the app role's
+        // statement timeout, and its outside count still agrees with the oracle.
+        expect(await pageRow('accepted')).toMatchObject(acceptedView);
+        expect((await listBacklogDiscrepancies({ filter: 'open', after: null }, sql)).openOutsideBacklog)
+          .toBe(await outsideOracle());
+
+        // Material evidence changes (the source reports another figure): the real writer opens a new issue, and the
+        // acceptance stays in the history. Rolled back.
+        const writer = readFileSync(join(root, 'tools', 'rebuild', 'draftguru', 'backlog_issues.sql'), 'utf8');
+        class Rollback extends Error {}
+        let changed: { run: unknown; rows: { open: boolean; resolution: string | null }[] } | undefined;
+        try {
+          await sql.begin(async (tx) => {
+            await tx`UPDATE draft_persons SET reported_games = reported_games + 1 WHERE id = ${person.id}`;
+            // The writer runs inside the importer in production, with no app-pool statement timeout; with ~3,500
+            // unbridged backlog people it takes 7-9 s here (measured), past this pool's 5 s limit.
+            await tx.unsafe('SET LOCAL statement_timeout = 0');
+            const [result] = await tx.unsafe(writer);
+            const rows = await tx<{ open: boolean; resolution: string | null }[]>`
+              SELECT resolved_at IS NULL AS open, resolution FROM data_issues
+               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+            changed = { run: result, rows };
+            throw new Rollback('always rolled back');
+          });
+        } catch (error) {
+          if (!(error instanceof Rollback)) throw error;
+        }
+        expect(changed?.run).toEqual({ opened: 1, refreshed: 0, resolved: 0, superseded: 0 });
+        expect(changed?.rows).toEqual([
+          ...history.map((r) => ({ open: false, resolution: r.resolution })),
+          { open: false, resolution: `accepted: ${reason}` },
+          { open: true, resolution: null },
+        ]);
+        expect(await issueRows()).toEqual(afterAccept);
+      } finally {
+        await importSql.end({ timeout: 5 });
+        // The accepted row is this file's (afterAll deletes every backlog issue it opened); the admin is not.
+        await sql`DELETE FROM auth_users WHERE id = ${admin.id}`;
+      }
+    }, 900_000);
 
     it('does not touch an admin-created pick it does not own', async () => {
       const [admin] = await sql<{ id: number }[]>`

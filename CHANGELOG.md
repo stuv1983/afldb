@@ -19,6 +19,16 @@ commit.
 
 - Public AFL fixtures (AFLDB-ISSUE-411): `/seasons/[year]/fixtures` lists a season's stored fixture by round with date, venue-local time, venue and status (to be confirmed, cancelled with reason, played with a link to the match); season pages link to it and current clubs show their next six upcoming fixtures. All four site designs. A cancellation shows its reason only when an administrator wrote it; provider cancellations read "Cancelled" or "Abandoned". Admin fixture edits revalidate these pages on every worker (where the revalidation secret is configured); the AFL API settles still post nothing (D-232-3), so a club page's upcoming panel can be up to 24 h stale. The Caddy path-shape allow-list admits `/seasons/<year>/fixtures` (install and reload Caddy with the release).
 
+### Player discrepancies: review and accept without SQL (ISSUE-419) (23 December 2026)
+
+- **New admin page** `/admin/player-links/discrepancies` (super admin). It lists:
+  - DraftGuru people reported with senior games but linked to no player;
+  - confirmed-unlinked identities;
+  - birth-date disagreements with their source evidence, status and proposed resolution.
+- **Acceptance:** an administrator can accept a discrepancy with a required reason. The acceptance is audited (the issue row, the activity log, and for birth dates the data-edit log). The importers keep it on an unchanged re-run and reopen it when the source evidence changes.
+- **What it never does:** acceptance never links or creates a player and never changes a stored birth date.
+- No schema change. Not in CAND-M; DEV and production gain it with a later release.
+
 ### Ladder label contract bounded to its measured span (ISSUE-418) (23 December 2026)
 
 - Tests (AFLDB-ISSUE-418): the ladder label contract check compares its fixed 1897-2025 measurement exactly only over

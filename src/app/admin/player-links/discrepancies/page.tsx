@@ -1,0 +1,380 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
+import { AcceptForm } from '@/app/admin/player-links/discrepancies/AcceptForm';
+import {
+  BACKLOG_STATUS_FILTERS,
+  DOB_STATUS_FILTERS,
+  listBacklogDiscrepancies,
+  listBirthDateDisagreements,
+  listConfirmedUnlinkedIdentities,
+  type BacklogDiscrepancyRow,
+  type BacklogStatus,
+  type BacklogStatusFilter,
+  type DobDiscrepancyRow,
+  type DobStatusFilter,
+} from '@/db/queries/player-discrepancies';
+import { hasCapability } from '@/lib/auth/capabilities';
+import { requireCapability } from '@/lib/auth/session';
+import { formatDate, formatNumber, playerPath } from '@/lib/format';
+import { firstValue } from '@/lib/params';
+
+export const metadata: Metadata = { title: 'Player discrepancies', robots: { index: false, follow: false } };
+export const dynamic = 'force-dynamic';
+
+const BACKLOG_STATUS_LABELS: Record<BacklogStatus, string> = {
+  open: 'Open',
+  accepted: 'Accepted',
+  reopen_pending: 'Evidence changed: reopens on next import',
+  not_recorded: 'Not yet recorded: next import opens an issue',
+};
+
+/** The resolution the row would get, stated before anything is pressed. */
+function proposedBacklog(row: BacklogDiscrepancyRow): string {
+  switch (row.status) {
+    case 'open':
+      return `Accept with a reason: resolved as "accepted: <reason>" and stands while the source reports `
+        + `${row.reportedGames ?? 'no'} game(s). Or link the person in Player links (a separate identity decision).`;
+    case 'accepted':
+      return `None: accepted against ${row.latestResolved?.recordedGames ?? '?'} game(s). A change in reported games reopens it.`;
+    case 'reopen_pending':
+      return `The next import opens a new issue: accepted against ${row.latestResolved?.recordedGames ?? '?'} game(s), `
+        + `the source now reports ${row.reportedGames ?? 'none'}.`;
+    case 'not_recorded':
+      return 'The next import opens an issue. Nothing to accept yet.';
+  }
+}
+
+function games(value: number | null): string {
+  return value === null ? 'not recorded' : formatNumber(value);
+}
+
+function gamesLabel(value: number | null): string {
+  return value === null ? 'games not recorded' : `${formatNumber(value)} ${value === 1 ? 'game' : 'games'}`;
+}
+
+/**
+ * `/admin/player-links/discrepancies` (AFLDB-ISSUE-419): the player discrepancies AFLDB-ISSUE-416
+ * round 2 records, reviewed and accepted without operator SQL.
+ *
+ * Three views: DraftGuru people the source reports with senior games but who are linked to no
+ * player (`unlinked_player_with_games`), the confirmed-unlinked identities among them, and
+ * birth-date disagreements (`dob_conflict`). The only action is an acceptance with a required
+ * reason. Linking stays in /admin/player-links; the stored date of birth is never changed here.
+ * The page is `data.playerLinks`; the birth-date section and its action need `data.dataEditor`.
+ */
+export default async function PlayerDiscrepanciesPage(
+  { searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> },
+) {
+  const admin = await requireCapability('data.playerLinks');
+  const canDob = hasCapability(admin, 'data.dataEditor');
+  const params = await searchParams;
+
+  const backlogParam = firstValue(params.backlog) ?? 'open';
+  const backlogFilter: BacklogStatusFilter = (BACKLOG_STATUS_FILTERS as readonly string[]).includes(backlogParam)
+    ? backlogParam as BacklogStatusFilter : 'open';
+  const afterParam = Number(firstValue(params.after));
+  const after = Number.isInteger(afterParam) && afterParam > 0 ? afterParam : null;
+  const dobParam = firstValue(params.dob) ?? 'open';
+  const dobFilter: DobStatusFilter = (DOB_STATUS_FILTERS as readonly string[]).includes(dobParam)
+    ? dobParam as DobStatusFilter : 'open';
+
+  const [backlog, confirmed, dob] = await Promise.all([
+    listBacklogDiscrepancies({ filter: backlogFilter, after }),
+    listConfirmedUnlinkedIdentities(),
+    canDob ? listBirthDateDisagreements({ filter: dobFilter }) : Promise.resolve(null),
+  ]);
+
+  const href = (next: Partial<{ backlog: string; after: number | null; dob: string }>) => {
+    const q = new URLSearchParams();
+    const b = next.backlog ?? backlogFilter;
+    if (b !== 'open') q.set('backlog', b);
+    const a = 'after' in next ? next.after : null;
+    if (a) q.set('after', String(a));
+    const d = next.dob ?? dobFilter;
+    if (d !== 'open') q.set('dob', d);
+    const s = q.toString();
+    return `/admin/player-links/discrepancies${s ? `?${s}` : ''}`;
+  };
+
+  return (
+    <>
+      <div className="page-header">
+        <p className="muted"><Link href="/admin/player-links">← Player links</Link></p>
+        <h1>Player discrepancies</h1>
+        <p className="subtitle">
+          Source evidence that disagrees with AFLDB, recorded by the importers as data issues. Accepting one
+          records a reviewed decision with your reason; it never links, unlinks or creates a player and never
+          changes a stored date of birth. An accepted discrepancy stays accepted across re-imports until the
+          source evidence changes, which reopens it.
+        </p>
+      </div>
+
+      <section className="section" aria-labelledby="backlog-heading">
+        <h2 id="backlog-heading">Source-reported games for unlinked players</h2>
+        <p className="section-note">
+          DraftGuru people the source reports with senior games who are linked to no AFLDB player
+          (<span className="mono">unlinked_player_with_games</span>, written by the DraftGuru importer). Source:
+          DraftGuru{backlog.snapshot
+            ? <>; latest completed import {formatDate(backlog.snapshot.completedAt)}
+              {backlog.snapshot.notes ? <> (<span className="mono">{backlog.snapshot.notes}</span>)</> : null}</>
+            : <>; no completed import recorded</>}.
+          Evidence type: reported senior games. Games not recorded are unknown, never zero.
+        </p>
+        <p>
+          {(['open', 'accepted', 'reopen_pending', 'not_recorded'] as const).map((s, i) => (
+            <span key={s}>{i > 0 ? ' · ' : ''}{BACKLOG_STATUS_LABELS[s]}: <strong>{formatNumber(backlog.counts[s])}</strong></span>
+          ))}
+          {backlog.openOutsideBacklog > 0 && (
+            <span> · Open issues for people no longer in the backlog (the next import resolves them):{' '}
+              <strong>{formatNumber(backlog.openOutsideBacklog)}</strong></span>
+          )}
+        </p>
+        <p>
+          Show:{' '}
+          {BACKLOG_STATUS_FILTERS.map((f, i) => (
+            <span key={f}>{i > 0 ? ' · ' : ''}{f === backlogFilter
+              ? <strong>{f}</strong>
+              : <Link href={href({ backlog: f, after: null })}>{f}</Link>}</span>
+          ))}
+        </p>
+        {backlog.rows.length === 0 ? (
+          <div className="empty"><p>No people in this view.</p></div>
+        ) : (
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Person</th>
+                  <th scope="col">Reported</th>
+                  <th scope="col">Draft picks</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              {/* One tbody per person: the facts row, then a full-width proposed resolution and decision row, so the
+                  form is never pushed off-screen by the evidence columns. */}
+              {backlog.rows.map((row) => (
+                <tbody key={row.draftPersonId}>
+                  <tr>
+                    <td>
+                      {row.displayName}
+                      <div className="muted mono" style={{ fontSize: '0.75rem' }}>{row.playerUrl}</div>
+                      {row.confirmedUnlinked && <span className="badge">confirmed unlinked</span>}
+                    </td>
+                    <td className="nowrap">
+                      {gamesLabel(row.reportedGames)}
+                      <div className="muted" style={{ fontSize: '0.75rem' }}>{games(row.reportedGoals)} goals</div>
+                      {row.openIssue && row.openIssue.recordedGames !== row.reportedGames && (
+                        <div className="badge badge-warn">issue recorded {games(row.openIssue.recordedGames)}</div>
+                      )}
+                    </td>
+                    <td style={{ fontSize: '0.8rem' }}>
+                      {row.picks.length === 0 ? '—' : row.picks.map((p) => [p.draftYear, p.draftKind, p.pickNumber !== null ? `#${p.pickNumber}` : null]
+                        .filter((x) => x !== null).join(' ')).join('; ')}
+                    </td>
+                    <td className="wide" style={{ fontSize: '0.85rem' }}>
+                      <span className={row.status === 'open' ? 'badge badge-warn' : 'badge'}>{BACKLOG_STATUS_LABELS[row.status]}</span>
+                      {row.openIssue && <div className="muted">issue {row.openIssue.id}, detected {formatDate(row.openIssue.detectedAt)}</div>}
+                      {row.latestResolved && (
+                        <div className="muted">
+                          last resolved {formatDate(row.latestResolved.resolvedAt)}
+                          {row.latestResolved.acceptedBy !== null ? ` by admin ${row.latestResolved.acceptedBy}` : ''}:
+                          {' '}“{row.latestResolved.resolution ?? ''}”
+                        </div>
+                      )}
+                      <div className="muted">{row.issueRows} issue row(s) in history</div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colSpan={4} className="wide" style={{ fontSize: '0.8rem', paddingTop: 0 }}>
+                      <div><strong>Proposed resolution:</strong> {proposedBacklog(row)}</div>
+                      {row.status === 'open' && row.openIssue && row.reportedGames !== null
+                        && row.openIssue.recordedGames === row.reportedGames
+                        && <div style={{ maxWidth: '40rem', marginTop: '0.4rem' }}>
+                          <AcceptForm kind="backlog" issueId={row.openIssue.id} reportedGames={row.reportedGames} />
+                        </div>}
+                    </td>
+                  </tr>
+                </tbody>
+              ))}
+            </table>
+          </div>
+        )}
+        {(after !== null || backlog.nextAfter !== null) && (
+          <p>
+            {after !== null && <Link href={href({ after: null })}>First page</Link>}
+            {after !== null && backlog.nextAfter !== null && ' · '}
+            {backlog.nextAfter !== null && <Link href={href({ after: backlog.nextAfter })}>Next page</Link>}
+          </p>
+        )}
+      </section>
+
+      <section className="section" aria-labelledby="confirmed-heading">
+        <h2 id="confirmed-heading">Confirmed-unlinked identities</h2>
+        <p className="section-note">
+          DraftGuru people an administrator vetted in Player links as genuinely not an AFLDB player. That is a
+          linking decision; a data-quality issue for reported games is separate and stays until it is accepted
+          (owner decision OD-G6). Showing {formatNumber(confirmed.rows.length)} of {formatNumber(confirmed.total)},
+          newest decision first.
+        </p>
+        {confirmed.rows.length === 0 ? (
+          <div className="empty"><p>No confirmed-unlinked DraftGuru identities.</p></div>
+        ) : (
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Person</th>
+                  <th scope="col">Reported games</th>
+                  <th scope="col">Decided</th>
+                  <th scope="col">Data-quality issue</th>
+                </tr>
+              </thead>
+              <tbody>
+                {confirmed.rows.map((row) => (
+                  <tr key={row.draftPersonId}>
+                    <td>{row.displayName}<div className="muted mono" style={{ fontSize: '0.75rem' }}>{row.playerUrl}</div></td>
+                    <td>{games(row.reportedGames)}{row.isMatchingBacklog ? '' : <div className="muted">not in the backlog</div>}</td>
+                    <td style={{ fontSize: '0.85rem' }}>
+                      {formatDate(row.decidedAt)}{row.decidedBy !== null ? ` by admin ${row.decidedBy}` : ''}
+                      {row.note && <div className="muted">“{row.note}”</div>}
+                    </td>
+                    <td style={{ fontSize: '0.85rem' }}>
+                      {row.openIssueId ? <span className="badge badge-warn">open (issue {row.openIssueId})</span>
+                        : row.latestResolution ? <>resolved: “{row.latestResolution}”</> : <span className="muted">none</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      {dob ? <BirthDateSection dob={dob} dobFilter={dobFilter} href={href} /> : (
+        <section className="section">
+          <p className="muted">Birth-date disagreements need the data editor capability.</p>
+        </section>
+      )}
+    </>
+  );
+}
+
+function BirthDateSection({ dob, dobFilter, href }: {
+  dob: Awaited<ReturnType<typeof listBirthDateDisagreements>>;
+  dobFilter: DobStatusFilter;
+  href: (next: Partial<{ backlog: string; after: number | null; dob: string }>) => string;
+}) {
+  return (
+    <section className="section" aria-labelledby="dob-heading">
+      <h2 id="dob-heading">Birth-date disagreements</h2>
+      <p className="section-note">
+        A source reports a date of birth that differs from the stored one (<span className="mono">dob_conflict</span>,
+        written by the birth-date passes). The stored date is always retained. Accepting keeps it and adjudicates
+        exactly the assertions shown; a new date, a new source page or a change to the stored date is filed again
+        by the next run. Open: <strong>{formatNumber(dob.counts.open)}</strong> · Accepted:{' '}
+        <strong>{formatNumber(dob.counts.accepted)}</strong> · Resolved otherwise: {formatNumber(dob.counts.resolvedOther)}
+      </p>
+      <p>
+        Show:{' '}
+        {DOB_STATUS_FILTERS.map((f, i) => (
+          <span key={f}>{i > 0 ? ' · ' : ''}{f === dobFilter ? <strong>{f}</strong> : <Link href={href({ dob: f })}>{f}</Link>}</span>
+        ))}
+      </p>
+      {dob.rows.length === 0 ? (
+        <div className="empty"><p>No birth-date disagreements in this view.</p></div>
+      ) : (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Player</th>
+                <th scope="col">Stored date</th>
+                <th scope="col">Assertions (source, snapshot, evidence type, asserted vs existing)</th>
+                <th scope="col">Recorded evidence</th>
+              </tr>
+            </thead>
+            {dob.rows.map((row) => <DobRow key={row.issueId} row={row} />)}
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function DobRow({ row }: { row: DobDiscrepancyRow }) {
+  const drifted = row.assertions.some((a) => a.existingAtDetection !== null && a.existingAtDetection !== row.storedDob);
+  return (
+    <tbody>
+      <tr>
+        <td>
+          {row.playerSlug ? <Link href={playerPath(row.playerSlug, row.playerId)}>{row.playerName}</Link> : row.playerName}
+          <div className="muted" style={{ fontSize: '0.75rem' }}>player {row.playerId}</div>
+        </td>
+        <td className="nowrap">
+          {row.storedDob ?? 'not recorded'}
+          <div className="muted" style={{ fontSize: '0.75rem' }}>
+            {row.dobConfidence ?? ''}{row.dobDisputed ? ' · disputed' : ''}
+          </div>
+        </td>
+        <td className="wide" style={{ fontSize: '0.8rem' }}>
+          {row.assertions.length === 0 ? <span className="muted">no assertion recorded</span> : (
+            <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+              {row.assertions.map((a, i) => (
+                <li key={i}>
+                  <strong>{a.asserted ?? '?'}</strong> vs existing {a.existingAtDetection ?? 'none'}
+                  <div className="muted">
+                    {[a.passKey, a.source, a.snapshot && `snapshot ${a.snapshot}`, a.evidenceType].filter(Boolean).join(' · ')}
+                  </div>
+                  {a.externalId && <div className="muted mono" style={{ fontSize: '0.7rem' }}>{a.externalId}</div>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </td>
+        <td className="wide" style={{ fontSize: '0.75rem' }}>
+          {row.evidence.length === 0 ? <span className="muted">none</span> : (
+            <ul style={{ margin: 0, paddingLeft: '1rem' }}>
+              {row.evidence.map((e, i) => (
+                <li key={i}>
+                  {e.dob} · {e.source} {e.evidenceType}{e.occurrences > 1 ? ` ×${e.occurrences}` : ''}
+                  {e.isStored ? ' (justifies the stored date)' : ''}
+                  {e.notes && <span className="muted"> · {e.notes}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </td>
+      </tr>
+      <tr>
+        <td colSpan={4} className="wide" style={{ fontSize: '0.8rem', paddingTop: 0 }}>
+          {row.resolvedAt === null ? (
+            <>
+              <span className="badge badge-warn">Open</span> issue {row.issueId}, detected {formatDate(row.detectedAt)}
+              {drifted && <div className="badge badge-warn">the stored date moved since detection</div>}
+              {row.assertions.length > 0 && <div>Proposed: accept with a reason, keeping {row.storedDob ?? 'no recorded date'};
+                the stored date is never changed here.</div>}
+            </>
+          ) : (
+            <>
+              <span className="badge">Accepted</span> {formatDate(row.resolvedAt)}
+              {row.acceptedBy !== null ? ` by admin ${row.acceptedBy}` : ''}: “{row.resolution}”
+            </>
+          )}
+          {/* Review RE LOW-4: nothing recorded to adjudicate, nothing offered (the action refuses it too). */}
+          {row.resolvedAt === null && row.assertions.length > 0 && (
+            <div style={{ maxWidth: '40rem', marginTop: '0.4rem' }}>
+              <AcceptForm kind="dob" issueId={row.issueId} evidenceToken={row.evidenceToken} />
+            </div>
+          )}
+          {row.resolvedAt === null && row.assertions.length === 0 && (
+            <div className="muted" style={{ marginTop: '0.4rem' }}>
+              This issue records no source assertion, so there is nothing to accept here. It stays open until a
+              birth-date run records an assertion on it.
+            </div>
+          )}
+        </td>
+      </tr>
+    </tbody>
+  );
+}
