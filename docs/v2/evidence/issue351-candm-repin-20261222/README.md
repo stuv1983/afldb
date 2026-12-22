@@ -207,8 +207,8 @@ GAP-029 wrapper (§6). It is an owner decision and would need a new candidate.
 **Remaining production blockers (none is in this stream's authority):** D-R2 and the qualification it implies (§7); production
 OWNER-PROCEDURE Phases 0–3 (owner, sudo on production); the independent release review of `a21eeb05..3439bb3f` (692 paths) or the
 owner's written decision to credit the per-issue reviews (RUNBOOK §5 item 8a); Astra's review of this re-pin (`SREV4` `bb6bcb24`,
-item 8b) and later of the dated revision; the DEV-evidence question for the Classic bundle (item 10: DEV stores footy-record and has
-not served CAND-M); the re-dating for the chosen day, the §6 approval, merge by merge commit and the tag move; the attended sitting and
+item 8b) and later of the dated revision; the DEV-evidence question for the Classic bundle (item 10; superseded the same day, see §11: DEV now serves the
+CAND-M application tree with `classic` stored); the re-dating for the chosen day, the §6 approval, merge by merge commit and the tag move; the attended sitting and
 row N the next morning.
 
 **Owner decisions needed:**
@@ -218,8 +218,9 @@ row N the next morning.
 2. **D-R3:** the sitting day and window (earliest possible Tue 29 or Wed 30 Dec, 20:00–22:00 AEDT, only if every external step lands on its first day; §8), and attendance on D+1 morning.
 3. **Release review:** commission the independent `a21eeb05..3439bb3f` review, or credit the per-issue reviews in writing.
 4. **Serving `release.json` (RUNBOOK §5 item 12):** run the one read-only check before dating; expected `118_fixtures_unconfirmed_participants.sql`.
-5. **DEV evidence (item 10):** accept the isolated Classic build evidence of §4 in place of DEV serving CAND-M, or require a DEV deploy
-   of CAND-M with `classic` stored first.
+5. **DEV evidence (item 10):** ~~accept the isolated Classic build evidence of §4 in place of DEV serving CAND-M, or require a DEV deploy
+   of CAND-M with `classic` stored first.~~ **Superseded (§11):** the DEV deploy of CAND-M's application tree with `classic` stored is done; the
+   dated revision decides whether to re-derive `TREE_APP_DEV` from it.
 6. **Optional:** whether to add the mechanical D-R5 guard (§6), which means a new candidate and a repeat of this re-pin.
 
 ## 10. Independent review 2 and its disposition
@@ -244,3 +245,14 @@ the re-pin record lists them per finding. Residuals, stated plainly:
   has no root package entry, so CAND-M's root-only `engines` change does not affect it (reasoning; not separately run on the 984b4422 tree).
 - **G-015.** 20 DB-free unit tests did not run their assertions (missing git-ignored snapshots, §3); "qualified" in the ledgers is
   qualified by that statement.
+
+## 11. Addendum (main session, 22 Dec 2026, after this record): DEV now serves the CAND-M application tree
+
+After this stream finished, the owner applied decision A (stored DEV design back to `classic`, 17:12 AEDT) and the main session deployed
+origin/main `210ebdc6` to DEV through the normal release route: **`210ebdc6e781-5U-E3z1ZQ8rxgktERSecF`**, Classic baked from the stored
+selection (`-AcceptSiteDesign` not used), rollback `3d3b89fbe0e7-Q8qYIkKA_0Wq6fSlsaJt6`
+([record](../cycle-20261222-dev-deploy-r2/README.md)). `git diff --name-only 3439bb3f 210ebdc6` lists only `docs/` files and the three
+ledgers (PR #95, records), so DEV serves CAND-M's application tree. The DEV release printed the same ledger contract (119, names digest
+`e8692e64e5224fef`; base 118, pending 119). Item 10's condition, "DEV serving CAND-M with `classic` stored", is therefore met, and owner
+decision 5 of §9 is superseded. Whether `TREE_APP_DEV` is re-pinned from DEV, or the `TREE_APP_CAND` self-pin is kept, is left to the
+dated revision and its Astra review. No packet byte or pin of this record was changed by this addendum.
