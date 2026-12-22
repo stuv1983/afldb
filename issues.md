@@ -125,7 +125,6 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-409 | DEV lacks the ISSUE-333 O1 2026 coach assignments (environment divergence) | Low | DEV data | Open 21 Dec (proposal only; nothing written) | Owner decides: a DEV-capable variant of the reviewed O1 writer (436 rows), a refresh, or accept the divergence |
 | AFLDB-ISSUE-411 | Public AFL fixture experience from stored fixture data (enhancement) | Low | Frontend / fixtures (enhancement) | Open 21 Dec (scope and acceptance proposed; not implemented) | Owner approves scope and decides the open questions (timezone source, refresh cadence, placement); then a design-complete implementation (all four designs) |
 | AFLDB-ISSUE-414 | Rehearsal resolution guard is qualified for Node 22 only | Low | Testing / tooling | Open; **23 Dec: Candidate B hardening merged (translator-path resolver, every native image, node:ffi/node:sqlite, OpenSSL engines, worker threads; reproducer 61/61 on 22); lists stay [22]; next: one end-to-end policy-v3 rehearsal on Node 22 (R414 MED-3); owner decides requalification `8c6ae2f1`.** 22 Dec: unsupported majors refused before work starts (test preflight, launcher CLI), `engines.node` 22.x; investigated 22 Dec: only the ISSUE-316 rehearsal launch uses it, no workflow needs Node 26, ISSUE-350 opening unaffected; restriction retained | Requalify (Candidate B) before any move off Node 22 |
-| AFLDB-ISSUE-417 | Site design form re-saves the stale selection after a successful save | Low | Admin / site design | Open 22 Dec (seen on DEV during ISSUE-405 decision A); root cause confirmed (uncontrolled radios reset to the stale server default; no revalidation) | Owner schedules the fix after the CAND-M production release; meanwhile save once and reload |
 | AFLDB-ISSUE-418 | Ladder label contract (1,622 pairs) predates the 2026 witness seasons | Low | Testing / ladder witness | Open 22 Dec (pre-existing; reported by ISSUE-416 round 2): the exact-match check fails whenever witness bytes are staged, and SKIPs otherwise | Owner schedules a reviewed re-derivation of the tracked contract; not a CAND-M blocker |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
@@ -57822,12 +57821,52 @@ Make the seeded player matching recall assertion mandatory and report unavailabl
 
 ## AFLDB-ISSUE-417 — Site design form re-saves the stale selection after a successful save
 
-**Open · Low · Admin / site design · opened 22 December 2026 (observed on DEV during the owner's ISSUE-405 decision A).** Record: [docs/v2/evidence/cycle-20261222-dev-deploy-r2/README.md](docs/v2/evidence/cycle-20261222-dev-deploy-r2/README.md) §1.
+**Resolved 23 December 2026 · Low · Admin / site design · opened 22 December 2026 (observed on DEV during the owner's ISSUE-405 decision A).** Record: [docs/v2/evidence/cycle-20261222-dev-deploy-r2/README.md](docs/v2/evidence/cycle-20261222-dev-deploy-r2/README.md) §1; fix evidence [docs/v2/evidence/overnight-20261222/417/README.md](docs/v2/evidence/overnight-20261222/417/README.md).
 - **Observed (DEV, `auth_audit_log`):** the owner selected Classic in `/admin/settings` → Site design and saved at 16:56:46 AEDT (audit 1580, `footy-record` → `classic`). A second submit 1.2 s later saved `footy-record` again (1581), then two more `footy-record` saves (1582, 1583). The page still read "Selected for the next release: Footy Record". A single save followed by a page reload stored `classic` (1584, 1585).
 - **Root cause (confirmed in source and the React documentation):** `SiteDesignSettings` (`src/app/admin/settings/SiteDesignSettings.tsx:98-133`) is an uncontrolled radio group whose `defaultChecked` comes from the server-rendered `selectedDesign`, posted through `<form action>`. React resets a form's uncontrolled fields to their defaults when the action succeeds, and `saveSiteDesign` (`src/app/admin/settings/actions.ts:160-198`) deliberately revalidates nothing. So after a save the radios snap back to the stale stored value and the "Selected" line is stale; any further click on "Save for next release" re-saves the old design.
 - **Impact:** an admin can silently undo a design selection. The deploy gate still refuses to bake an unaccepted design change (it would have stopped at the site-design gate), so a LIVE switch cannot happen unnoticed; the risk is a wrong stored selection and confusion. The main settings form (`saveSiteSettings`) writes all 15 runtime keys on every save; the 21 Dec save was compared value by value and changed nothing (not a defect, but `updated_at` is "last saved", not "last changed").
 - **Proposed fix (not implemented; outside CAND-M):** make the radio group controlled from the last saved value (`useActionState` returns it), or refresh the route after a successful save (`router.refresh()` / `revalidatePath('/admin/settings')`) so `selectedDesign` and the "Selected" line update; add a component test that a successful save keeps the saved value checked and a second submit does not revert it.
 - **Next:** owner decides when to schedule the fix (after the CAND-M production release). Until then: save once, then reload the page to confirm.
+- **Resolution (23 Dec 2026, branch `claude/on-417`, PR #103).** Root cause confirmed in source and
+  in a real browser: React resets a form's uncontrolled fields to their defaults after every action, and the design
+  radios' `defaultChecked` came from the server render, which `saveSiteDesign` (correctly) never refreshes.
+  - `saveSiteDesign` now returns `selected` (the selection as stored when it finished) and runs its read, write and
+    `settings.design_selected` audit row in one transaction with the row locked (`FOR UPDATE`, `auditInTransaction`).
+    Saving the design already stored writes and audits nothing ("… is already the design selected for the next
+    release. Nothing was changed."), so a repeated or double submission is a no-op. The form posts `expected` (the
+    selection it showed); if the stored selection has moved since (another tab or administrator) the save is refused
+    with no write and the current selection is shown. Readiness gate, `site.settings` capability and "selects for the
+    next release only, never activates" are unchanged; nothing is revalidated. A transaction-scoped advisory lock on a
+    fixed key, taken before the read, serialises design saves, so two concurrent first saves (no row yet) cannot both
+    pass the guard (review A-L1). Refusals that read nothing keep the selection the form already knew.
+  - `SiteDesignSettings` renders its radios (`defaultChecked`), the "Selected for the next release" line and the hidden
+    `expected` field from `state.selected ?? selectedDesign`, the radio group keyed by that value, so the post-action
+    reset lands on the stored selection. The page keys the section by the stored design, so a revalidation that brings
+    a different stored design discards older action state (review A-L2).
+  - `saveSiteSettings` (main settings form) reads its 15 keys under `FOR UPDATE` in key order (no deadlock between
+    concurrent saves, review A-L3), compares decoded values (key order
+    and the ISSUE-393 double encoding ignored, array order significant), writes only the keys that change and audits
+    them in the same transaction (`settings.saved` detail gains `changed`). An unchanged save writes, audits and
+    revalidates nothing ("Nothing changed. No settings were written."), so `updated_at`/`updated_by` now mean "last
+    changed". A key with no row is still written.
+- **Validation (streamanator, Node v22.23.2, rev 851be64f):** focused vitest `admin-settings-actions` +
+  `auth` + `site-design` 750 passed / 0 failed / 0 skipped, exit 0; `npm run typecheck` exit 0; `npm run lint:gate`
+  exit 0 (ratchet 338/43 unchanged); production build exit 0; isolated production-mode browser check
+  (`tests/admin-nav/site-design-save.spec.ts`, project `site-design-save`, disposable cluster and a synthetic super
+  admin) 4 passed, exit 0: save shows the stored design, an unchanged second save is a no-op, a double click is one
+  change and one audit row, a stale tab is refused with nothing written, an unchanged settings save writes and audits
+  nothing, one change writes and audits one key. Mutation checks: reverting the component to the stale default, removing the no-op
+  check, the stale-tab guard or the changed-keys filter each fails named tests. After the independent review's fixes
+  (rev 68208d21): focused vitest 754 passed / 0 failed / 0 skipped, exit 0; typecheck exit 0; lint:gate exit 0; removing
+  the advisory lock, the key-order lock or the echoed selection each fails named tests. Browser re-run on a fresh
+  isolated database (rev 0ba694cf, code as 68208d21 plus one spec case): 5 passed, exit 0; the first-ever save ran
+  the real advisory lock path (audit `previous: null`), and a settings save after another tab's design change showed
+  the stored design (key remount).
+- **Review and merge validation:** independent review RC round 1 MERGE (0 CRIT/HIGH/MED, 5 LOW), A-L1/A-L2/A-L3 fixed, round 2 MERGE; full DB-free suite on the integration build `claude/on-integ-20261223` `9cd5df6e` (main `84662707` + this + ISSUE-417 `5ff1de99` + ISSUE-418 `f3ac490f`; Linux Node 22.23.2, `.venv`, snapshots staged, no source root): 220 files, 14,689 passed / 0 failed / 24 skipped, exit 0; preflight, typecheck and lint:gate exit 0.
+- **Remaining:** the main settings form still has no stale-tab guard (a stale tab can re-save values another tab
+  changed, as before; it no longer rewrites keys it did not change). Not a defect of this issue; raise separately only
+  if the owner wants it. The `settings.saved` audit row names the changed keys but not their old values (review A-L4,
+  largely pre-existing); a separate Low issue only if the owner wants a full before/after trail.
 
 ## AFLDB-ISSUE-418 — Ladder label contract (1,622 pairs) predates the 2026 witness seasons
 

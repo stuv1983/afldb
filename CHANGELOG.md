@@ -15,6 +15,13 @@ commit.
 
 ## [Unreleased]
 
+### Admin site design form shows the stored selection (ISSUE-417) (23 December 2026)
+
+- Admin settings (AFLDB-ISSUE-417): after saving the site design, the form now shows the saved selection, so a second
+  click can no longer re-save the previous design; saving the selection already stored is a no-op, and a save from a
+  stale tab is refused and shows the current selection. The main settings save writes and audits only the settings that
+  actually change (`settings.saved` records `changed`); an unchanged save writes nothing.
+
 ### Rehearsal resolution guard hardened (ISSUE-414 Candidate B) (23 December 2026)
 
 - On every Node major, Node 22 included, the rehearsal-only resolution guard now applies its bound-root and inventory rule to `Module._resolveFilename` (the resolver Node 24+'s CommonJS translator uses), checks every native addon handed to `process.dlopen` or `Module._extensions['.node']` on the exact path it checked, and refuses `node:ffi`, `node:sqlite`, OpenSSL engines (`crypto.setEngine`, TLS engine options) and worker threads. Refusals carry `ERR_REHEARSAL_RESOLUTION_REFUSED`.

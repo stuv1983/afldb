@@ -1,0 +1,46 @@
+rev=851be64f6e042af6e526e9184d515946a081aad7 node=v22.23.2 host=streamanator 2026-12-22T23:01:11+11:00
+focused exit=0
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m750 passed[39m[22m[90m (750)[39m
+typecheck exit=0
+Generating route types...
+✓ Types generated successfully
+lint:gate exit=0
+> tsx tools/dev/lint-gate.ts
+
+Lint gate (ratchet): 338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43 (existing debt, not clean lint).
+Lint gate: PASSED (ratchet; existing debt remains).
+pg init exit=0
+pg start exit=0
+pg roles exit=0
+create-db exit=0
+migrate exit=0
+
+Applied 119 migration(s).
+privileges exit=0
+psql:tools/maintenance/privileges.sql:899: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+DO
+create-admin exit=0
+totp secret captured: yes (value not printed)
+Super admin e2e-417-super@example.invalid is ready.
+build exit=0
+prepare-standalone: copied deploy/coming-soon
+prepare-standalone: copied and verified 7 runtime reference files
+prepare-standalone: created .next/cache for ISR
+prepare-standalone: confirmed no .env* anywhere under .next/standalone
+prepare-standalone: standalone bundle ready
+curl: (7) Failed to connect to 127.0.0.1 port 3650 after 0 ms: Couldn't connect to server
+server: 200 on 127.0.0.1:3650 (pid file /mnt/ssd/afldb-overnight-20261222/C/417/server.pid)
+playwright exit=0
+isolated-pg: afldb_v2_c417e2e_test verified (cluster afldb_v2_isolated, 127.0.0.1:55650); running npx
+
+Running 4 tests using 1 worker
+
+  ✓  1 [setup] › tests/admin-nav/auth.setup.ts:23:6 › admin login (755ms)
+  ✓  2 [site-design-save] › tests/admin-nav/site-design-save.spec.ts:122:7 › ISSUE-417 site design save and settings save › a save shows the stored selection; an unchanged second save and a double click cannot revert it (1.6s)
+  ✓  3 [site-design-save] › tests/admin-nav/site-design-save.spec.ts:169:7 › ISSUE-417 site design save and settings save › a stale tab is refused, writes nothing and switches to the stored selection (1.4s)
+  ✓  4 [site-design-save] › tests/admin-nav/site-design-save.spec.ts:201:7 › ISSUE-417 site design save and settings save › settings save: an unchanged save writes and audits nothing; one change writes one key (2.1s)
+
+  4 passed (7.8s)
+git status (must be empty):
+E2E-DONE
