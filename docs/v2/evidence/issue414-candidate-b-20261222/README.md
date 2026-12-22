@@ -184,7 +184,7 @@ Native-loading and out-of-preload surfaces considered on Node 22 (review R414 ME
 | Native load without `process.dlopen` | `crypto.setEngine`; TLS `privateKeyEngine` / `clientCertEngine` (native `SecureContext` `setEngineKey` / `setClientCertEngine`) | refused (locked entry points) |
 | Native load | `process.dlopen`; `Module._extensions['.node']`; `import` of `.node` (flag-gated) | checked, exact path |
 | Native load the JS layer does not see | `OPENSSL_CONF` engines/providers; glibc NSS modules (`dns.lookup`, `os.userInfo`); gconv | LD_AUDIT auditor (policy v3) only |
-| Native load | `process._linkedBinding`, `process.binding` | no file load |
+| Native load | `process._linkedBinding`, `process.binding` | no file load, **except** `process.binding('crypto').setEngine` (allowlisted on Node 22; raw OpenSSL engine load; not locked — R414 round 2 N-1, LOW follow-up; LD_AUDIT backstops it) |
 | Code outside the preload | `worker_threads.Worker` | refused |
 | Code outside the preload | `child_process`, `cluster`, `process.execve`, `node:test` `run()` | not covered, by design |
 | Arbitrary bytes | `vm`, `eval` / `Function`, `Module.prototype._compile`, `node:repl`, `node:inspector`, `WebAssembly` / `node:wasi`, a later `module.register` / `registerHooks`, `module.enableCompileCache` / `NODE_COMPILE_CACHE` | out of scope (reviewed code must not) |

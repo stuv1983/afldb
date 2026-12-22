@@ -15,6 +15,11 @@ commit.
 
 ## [Unreleased]
 
+### Rehearsal resolution guard hardened (ISSUE-414 Candidate B) (23 December 2026)
+
+- On every Node major, Node 22 included, the rehearsal-only resolution guard now applies its bound-root and inventory rule to `Module._resolveFilename` (the resolver Node 24+'s CommonJS translator uses), checks every native addon handed to `process.dlopen` or `Module._extensions['.node']` on the exact path it checked, and refuses `node:ffi`, `node:sqlite`, OpenSSL engines (`crypto.setEngine`, TLS engine options) and worker threads. Refusals carry `ERR_REHEARSAL_RESOLUTION_REFUSED`.
+- In a guarded process esbuild's synchronous transforms run in a child process instead of a worker thread. Closes the Node 24/26 bypass and three gaps that also existed on Node 22. The qualified Node majors are unchanged (22 only).
+
 ### Player profiles: career years from data, never the calendar (ISSUE-410) (22 December 2026)
 
 - The AFL player profile no longer decides "still playing" from the wall clock. Previously every player whose last match was in 2026 would have switched from "2018–" to "2018–2026" at 2027-01-01T00:00Z (11:00 AEDT), in all four designs.
