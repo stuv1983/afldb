@@ -1,0 +1,10 @@
+== start 2026-12-21T22:53:36Z head fe7bfb5f
+i108 {"persons":5057,"linked":3564,"backlog":0,"never_played":1493,"backlog_issues":0,"dob_disputed":0,"dob_conflict_open":0,"s2026_status":"complete","staging_ladder_rows":0}
+match-lock rc=0 passed 1 failed 0 skipped 0 total 1
+receipts rc=0 passed 7 failed 0 skipped 0 total 7
+lifecycle rc=0 passed 17 failed 0 skipped 0 total 17
+afldb_v2_i412fbase_test	marked	369474583
+afldb_v2_rb_i412f_test	marked	361815063
+afldb_v2_rb_i412fp_overlay_test	marked	370195479
+postgres	unmarked	7765015
+== done 2026-12-21T22:54:31Z

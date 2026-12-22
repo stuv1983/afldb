@@ -1,0 +1,11 @@
+== start 2026-12-21T22:54:42Z head efbbed19 node v22.23.2
+preflight rc=0 PASS AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT: every pinned 2025 rehearsal snapshot verifies Test preflight result: READY (0 blocker(s), 1 warning(s)). 
+dbfree-with-root rc=0 files 2267 passed 14543 failed 0 skipped 22 total 14565 failedFiles 0 781s
+dbfree-noroot-shuffled-41322 rc=0 files 2267 passed 14541 failed 0 skipped 24 total 14565 failedFiles 0 782s
+integ-tierp-inorder rc=1 files 639 passed 3816 failed 0 skipped 91 total 3907 failedFiles 1 2950s
+integ-tierp-shuf rc=1 files 639 passed 3816 failed 0 skipped 91 total 3907 failedFiles 1 2948s
+afldb_v2_i412fbase_test	marked	369474583
+afldb_v2_rb_i412f_test	marked	361831447
+afldb_v2_rb_i412fp_overlay_test	marked	370195479
+postgres	unmarked	7781399
+== done 2026-12-22T00:59:11Z

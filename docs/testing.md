@@ -81,10 +81,23 @@ Some DB-free suites read git-ignored snapshots under `data/sources/`. They are n
 (`afl-api-2025-2026-10-20-014218` fixtures and `afl-api-brownlow-2025-2026-10-20-014218`) descends from the ISSUE-331
 quarantined store, and the owner refused those derivatives, together with the retained 2025 Brownlow template. **Never
 stage, copy, read or hash any of them.** They are listed in `WITHHELD_SOURCE_INPUTS`: the preflight passes when they are
-absent and warns if one is present. The two stage B0 tests in `tests/v2-brownlow-production-correction.test.ts` run only
-when `AFLDB_B0_RETAINED_ROOT` explicitly names an owner-authorised root; otherwise they are skips titled
-`[blocked: owner-withheld 2025 AFL API snapshot …]` and count as **blocked**, never as passed (a deliberate exception to
-round 1's rule that a missing snapshot fails). See section 9 and AFLDB-ISSUE-413.
+absent and warns if one is present. No test reads them.
+
+**Re-pinned 2025 rehearsal sources (AFLDB-ISSUE-413, owner decision of 22 Dec 2026).** A fresh public acquisition of the
+same 2025 endpoints (fixtures feed, per-match `playerStats`/`matchRoster`, Brownlow season and leaderboard) replaces them
+for TEST use only. Pins: `tools/dev/brownlow-2025-rehearsal-pin.ts` (labels `afl-api-2025-2026-12-21-214621`,
+`afl-api-2025-2026-12-21-214622`, `afl-api-brownlow-2025-2026-12-21-214811`; manifest sha256 and file counts). The
+retained, read-only root on streamanator is `/mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222` (root
+`SHA256SUMS` sha256 `2a3ce9eb…18f8`); a new root is made with
+`node --import tsx tools/dev/acquire-brownlow-2025-rehearsal-sources.ts --root <new dir>` (Node 22; it refuses the
+withheld labels and prints the acquisition record), then copy `data/reference/afl-api-identities.json` and
+`source-families.json` into it. A fresh root gets new labels and manifest hashes, so the pins change and must be reviewed:
+the historical assertions (212 built, the four finals refused, the stage B0 records digest `d6bbe184…`, 621/207, 188
+players, the twelve rulings) never change. The production pin `FIXTURE_PREREQUISITE_PIN` is unchanged and cannot select a
+rehearsal label. Set `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT=<root>` to run the seven ISSUE-413 cases (B1, B2 DB-free; S3,
+S5, S7, T1, T3 in the Brownlow dedicated clones); unset, they are `[blocked: … AFLDB-ISSUE-413]` skips counted as
+**blocked**, never as passed. `npm run test:preflight` verifies every pin under a set root (FAIL if broken). Evidence:
+`issues/closed/AFLDB-ISSUE-413-evidence/`.
 
 These are snapshot-contract tests: they pin counts and bytes of the accepted real snapshots, so synthetic fixtures would
 not test the same thing. Their logic is also covered by synthetic fixtures elsewhere in the same files.
@@ -183,18 +196,40 @@ naming this section, otherwise. Under `--expect-base seeded` it prints an INFO l
 
 Some cases are valid only on a database whose NAME or DATA TIER the per-file pass cannot give them. In the per-file pass
 they are declared skips whose title names the step (a skip is never a pass: reconcile each against its dedicated run,
-section 9). `bash tools/dev/run-dedicated-suite.sh <base-db> <copy-db> [--keep] -- <test files>` (checkout root, Linux,
-`AFLDB_V2_PG_*` exported) makes `<copy-db>` from the base with `isolated-pg create-db --template`, runs vitest on it in
-shared mode inside `isolated-pg run` (every DSN supplied by isolated-pg, none on a command line) and drops the copy unless
-`--keep`. It refuses names that are not `afldb_v2_*_test`, a copy equal to the base, `afldb_test`/`afldb_dev`/
-`afldb_prod` or any name containing `prod`, an existing copy and option arguments. `AFLDB_DRAFTGURU_BRIDGE`,
-`AFLDB_POPULATED_REHEARSAL_STATE`, `AFLDB_PYTHON` and `AFLDB_REBUILD_CAPTURE_ROOT` pass through.
+section 9). Checkout root, Linux, `AFLDB_V2_PG_*` exported:
 
-| Step | Command | Expect |
+```bash
+bash tools/dev/run-dedicated-suite.sh <base-db> <copy-db> [--keep] --profile <name>
+bash tools/dev/run-dedicated-suite.sh <base-db> <copy-db> [--keep] --min-passed <n> [--require <title>]... [--allow-skip <regex>]... -- <test files>
+```
+
+It makes `<copy-db>` from the base with `isolated-pg create-db --template`, runs the profile's prepare commands (in order,
+inside `isolated-pg run`), runs vitest on the copy in shared mode inside `isolated-pg run` (every DSN supplied by
+isolated-pg, none on a command line) with a JSON report, and drops the copy unless `--keep`. It refuses names that are not
+`afldb_v2_*_test`, a copy equal to the base, `afldb_test`/`afldb_dev`/`afldb_prod` or any name containing `prod`, an
+existing copy and option arguments; a profile also refuses a base or copy name on which its suite would skip itself, and
+a missing required environment variable (exit 2, before anything is created). `AFLDB_DRAFTGURU_BRIDGE`,
+`AFLDB_POPULATED_REHEARSAL_STATE`, `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT`, `AFLDB_PYTHON` and
+`AFLDB_REBUILD_CAPTURE_ROOT` pass through.
+
+**Exit status (AFLDB-ISSUE-415).** vitest exits 0 when every test is skipped, so its exit code alone is not a result.
+`tools/dev/dedicated-suite-verify.ts` reads the JSON report and the run succeeds only when: every named file loaded and
+ran; at least one test executed; no file was entirely skipped; nothing failed or is todo; at least the expected number
+passed; each required case passed exactly once; and every skip matches a declared optional skip with its exact declared
+count. A failed vitest run keeps its own non-zero code; an unverified run with vitest exit 0 exits 1. The free-form mode
+requires `--min-passed`. Profiles (`tools/dev/dedicated-suite-core.ts` `DEDICATED_PROFILES`):
+
+| Step | Command | Verified expectation |
 |---|---|---|
-| OD-5 | `run-dedicated-suite.sh afldb_v2_<label>base_test afldb_v2_rb_<label>od5_test -- tests/integration/settle-afl-api.test.ts` | whole file passes (74) |
-| Gridley tier P | `run-dedicated-suite.sh afldb_v2_rb_<label>p_overlay_test afldb_v2_<label>gc_test -- tests/integration/gridley-corpus.test.ts` | all pass |
-| Brownlow pending, populated | `AFLDB_POPULATED_REHEARSAL_STATE=1 run-dedicated-suite.sh afldb_v2_<label>base_test afldb_v2_<label>bpop_test -- tests/integration/brownlow-pending-populated.test.ts` | 4/4 |
+| OD-5 | `run-dedicated-suite.sh afldb_v2_<label>base_test afldb_v2_rb_<label>od5_test --profile od5` | ≥ 74 passed, "OD-5 reinstate (rolled back, no rebuild)" passed, no skips |
+| Gridley tier P | `run-dedicated-suite.sh afldb_v2_rb_<label>p_overlay_test afldb_v2_<label>gc_test --profile gridley-tierp` | ≥ 1,221 passed, G-a, G-b and N7 passed, no skips |
+| Brownlow pending, populated | `AFLDB_POPULATED_REHEARSAL_STATE=1 run-dedicated-suite.sh afldb_v2_<label>base_test afldb_v2_<label>bpop_test --profile brownlow-pending-populated` | 4/4 |
+| Brownlow policy | `[AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT=<root>] run-dedicated-suite.sh afldb_v2_<label>base_test afldb_v2_brownlow_policy_final_test --profile brownlow-policy` | with the root: 8/8, S3, S5, S7 passed, no skips; without: 5 passed, exactly 3 declared ISSUE-413 skips |
+| Brownlow eligibility | `[AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT=<root>] run-dedicated-suite.sh afldb_v2_<label>base_test afldb_v2_brownlow_tristate_twelve_test --profile brownlow-eligibility` | with the root: 3/3, T1, T3 passed; without: 1 passed, exactly 2 declared ISSUE-413 skips |
+
+`brownlow-policy-2025` and `brownlow-eligibility-2025` are the strict variants: identical, except that they refuse (exit 2)
+unless `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` is set, so they can never accept the blocked skips. Use them for any run
+that must prove the ISSUE-413 cases. A required file named by a directory matches the files under it.
 
 **Why OD-5 needs an rb name.** The case "OD-5 reinstate (rolled back, no rebuild)" calls `setRebuildMarker` and
 `reinstateAndReplay`, which call `assertRebuildTargetName` (`tools/db/rebuild-test.ts`): an allowlist that admits
@@ -228,21 +263,31 @@ behaviour, not anything about a shared database's contents. Measured 22 Dec 2026
 ### Brownlow dedicated clones
 
 The two suites run only on their dedicated clones, made from the clean seeded base (never from the refused 2025
-template). In the per-file pass they are whole-suite declared skips naming this step:
+template). In the per-file pass they are whole-suite declared skips naming this step. Run them with the `brownlow-policy`
+and `brownlow-eligibility` profiles above, which do the following (shown for reference):
 
 ```bash
+export AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT=/mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222   # optional
 IR create-db afldb_v2_brownlow_policy_final_test --template afldb_v2_<label>base_test
 IR run afldb_v2_brownlow_policy_final_test -- node --import tsx tools/dev/prepare-brownlow-clean-clone.ts
+IR run afldb_v2_brownlow_policy_final_test -- node --conditions=react-server --import tsx tools/dev/prepare-brownlow-2025-rehearsal.ts --root "$AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT"   # with the root only
 IR run afldb_v2_brownlow_policy_final_test -- node node_modules/vitest/vitest.mjs run tests/integration/v2-brownlow-production-correction.test.ts
 IR create-db afldb_v2_brownlow_tristate_twelve_test --template afldb_v2_<label>base_test
+IR run afldb_v2_brownlow_tristate_twelve_test -- node --conditions=react-server --import tsx tools/dev/prepare-brownlow-2025-rehearsal.ts --root "$AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT"   # with the root only
 IR run afldb_v2_brownlow_tristate_twelve_test -- node node_modules/vitest/vitest.mjs run tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts
 ```
 
+`prepare-brownlow-2025-rehearsal.ts` (AFLDB-ISSUE-413) runs only on a fresh dedicated clone under `isolated-pg run`. It
+verifies the three pinned snapshots, records the 2025 fixture identities through the governed stage B0 loader and
+applier (historical contract: 212 built, four finals refused, records digest `d6bbe184…`), links the `afl_api` identity
+of each 2025 player of THIS clone by stat vector (the existing bridge emitter, read-only session, and importer; 667 of
+668 providers, Robert Hansen Jr unresolved on a surname mismatch, 12 rows), and settles the Brownlow snapshot into
+staging with the existing settle core (no auto-apply: observations and the typed projection only, no canonical row, data
+issue or receipt). On the clean base it stages 207 sets, 621 positive rows and 188 players with no unresolved row.
+
 `prepare-brownlow-clean-clone.ts` resets the derived `brownlow_round_votes.match_id` to NULL for seasons up to 2025 on
 that clone only (the pre-correction state the backfill cases exercise; the classifier reproduces the current mapping for
-every row), never creating a row. Use a fresh pair of clones per run (receipts are append-only; the policy clone refuses a second run) and drop them afterwards with `IR drop-db <name> --acknowledge-destroy <name>`. The policy suite takes about 19 minutes on streamanator. Expected on the clean base: production-correction 5 passed, 3 blocked; eligibility 1 passed, 2 blocked. Cases that need the
-owner-withheld 2025 AFL API data are declared `[blocked: …]` (per-case table:
-`issues/closed/AFLDB-ISSUE-412-evidence/final-r2/BROWNLOW-S9-DISPOSITION.md`; owner options in AFLDB-ISSUE-413).
+every row), never creating a row. Use a fresh pair of clones per run (receipts are append-only; the policy clone refuses a second run) and drop them afterwards with `IR drop-db <name> --acknowledge-destroy <name>`. The policy suite takes about 19 minutes on streamanator. Expected on the clean base: with the source root, production-correction 8/8 and eligibility 3/3; without it, 5 passed + 3 blocked and 1 passed + 2 blocked (`[blocked: … AFLDB-ISSUE-413]`, never passed).
 
 ### Database safety checks
 
@@ -289,22 +334,26 @@ under it declares `{ shuffle: false }` (as `settle-afltables` does).
 
 ## 6. Expected results
 
-Measured on streamanator (Node 22.23.2, Python 3.12.3 + psycopg, snapshots staged, the 2025 AFL API snapshot absent) for
-AFLDB-ISSUE-412 round 2, 22 Dec 2026; the record is `issues/closed/AFLDB-ISSUE-412.md` section 13.
+Measured on streamanator (Node 22.23.2, Python 3.12.3 + psycopg, snapshots staged, the withheld 2025 AFL API snapshot
+absent) for the AFLDB-ISSUE-412 follow-up, 22 Dec 2026 (round 2 figures in `issues/closed/AFLDB-ISSUE-412.md` section 13;
+this run in `issues/closed/AFLDB-ISSUE-412-evidence/followup-20261222/`).
 
 | Run | Expected |
 |---|---|
-| `npm run test:unit`, `.venv` and the six snapshots staged | 220 files, 14,528 passed, **0 failed**, 24 skipped (section 9) |
+| `npm run test:unit`, `.venv` and the six snapshots staged, `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` set | 220 files, 14,543 passed, **0 failed**, 22 skipped (section 9) |
+| the same without the source root (B1, B2 declared blocked) | 220 files, 14,541 passed, **0 failed**, 24 skipped |
 | The integration list, per-file, on a copy of the seeded base | 104 files, 3,807 passed, 3 failed (G-a, G-b, N7: tier P absent), 91 skipped |
-| The integration list, per-file, on a copy of the tier P overlay | 104 files, 3,810 passed, **0 failed**, 91 skipped |
+| The integration list, per-file, on a copy of the tier P overlay | 104 files, 3,816 passed, **0 failed**, 91 skipped; vitest exits 1 for the one by-design `v2-coleman-publication` refusal below. Identical per test with files shuffled |
 | OD-5 step: `settle-afl-api` on an `afldb_v2_rb_*_test` copy | 74/74 (on a non-`rb` copy: 73 passed, 1 skipped) |
 | `v2-coleman-publication` on a schema-only copy | 28/28 |
 | `brownlow-pending-populated` with `AFLDB_POPULATED_REHEARSAL_STATE=1` | 4/4 |
-| `gridley-corpus` on a copy of the tier P overlay | 1,221/1,221 (1,213 + the 8 `gridley-compat` tests it imports) |
-| Brownlow dedicated clones | production-correction 5 passed, 3 blocked; eligibility 1 passed, 2 blocked |
+| `gridley-corpus` on a copy of the tier P overlay (`--profile gridley-tierp`) | 1,223/1,223 (1,213 + the 10 `gridley-compat` tests it imports) |
+| Brownlow dedicated clones with the source root (`-2025` profiles) | production-correction 8/8; eligibility 3/3 |
+| Brownlow dedicated clones without it | production-correction 5 passed, 3 blocked; eligibility 1 passed, 2 blocked |
+| `isolated-populated-lifecycle`, `db-promotion-receipts`, `import-role-match-lock` on their own bases | 17/17, 7/7, 1/1 |
 | ISSUE-265 Phase B runner | 11/11 |
 
-`gridley-corpus` and the two Gridley oracles import `tests/gridley-compat.test.ts`, so its 8 pure N7-equality tests run
+`gridley-corpus` and the two Gridley oracles import `tests/gridley-compat.test.ts`, so its 10 pure N7-equality tests run
 in each of them too. The three `gridley-corpus` failures on a seeded base without tier P are by design; any other failure
 is a finding. Reconcile a dedicated step on its counts, never on its exit code alone: a run on the wrong database name
 skips its cases and exits 0.
@@ -356,7 +405,7 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 1 | `fitzroy-core-import` alias reference | DB-backed block | yes: the integration list includes the file |
 | 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
 | 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
-| 2 | `v2-brownlow-production-correction` B1, B2 | **blocked**: owner-withheld 2025 AFL API snapshot | no (AFLDB-ISSUE-413) |
+| 2 | `v2-brownlow-production-correction` B1, B2 | need `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` (re-pinned 2025 sources) | yes: run with the root set (AFLDB-ISSUE-413) |
 
 **Integration, per-file on a copy of the seeded base, 91 skips:**
 
@@ -369,12 +418,23 @@ instead. Blocked = needs an owner input that is not available; it is counted as 
 | 4 | `brownlow-pending-populated` | opt-in `AFLDB_POPULATED_REHEARSAL_STATE` | yes: dedicated step, 4/4 |
 | 1 | `settle-afl-api` OD-5 | needs an `afldb_v2_rb_*_test` name (allowlist) | yes: dedicated OD-5 step, 74/74 |
 | 11 | `settle-promotion-deadlock` Phase B | needs a private cluster named `afldb_test` | yes: `run-issue265-phase-b.sh`, 11/11 |
-| 8 + 3 | the two Brownlow suites | dedicated clone names only | 6 run in the Brownlow step; 5 are **blocked** (AFLDB-ISSUE-413) |
-| 7 | `release-gates` | `it.skip`, pre-existing: ISSUE-108 waits on Stage B3 | no; legitimate, tracked there |
+| 8 + 3 | the two Brownlow suites | dedicated clone names only | yes: Brownlow profiles, 8/8 and 3/3 with the re-pinned source root (AFLDB-ISSUE-413) |
+| 7 | `release-gates` | `it.skip`, pre-existing: stale pins (ISSUE-108); see below | no; each is unreachable as pinned, tracked in ISSUE-108 |
 | 1 + 1 | `gridley-aa-oracle`, `gridley-height-oracle` | opt-in coverage reports, no assertions on the corpus | on demand |
 | 1 | `special-records-lifecycle` | the complement case, valid only without the restricted importer | no; legitimate by construction |
 | 1 | `data-editor` (5) D-257-9 | runtime skip with a logged reason: no collision-free continuity rule in the seeded base | no; needs such a fixture (LOW) |
 
-So with every dedicated step run, the only tests that never execute on Linux are the 7 blocked Brownlow cases
-(AFLDB-ISSUE-413), the 7 `release-gates` cases (ISSUE-108), the complement case, the D-257-9 runtime skip, the two
-opt-in oracles and the real-archive variant. On Windows, more are declared (section 7).
+**The 7 `release-gates` skips (reviewed 22 Dec 2026, AFLDB-ISSUE-108 addendum).** All seven are unconditional `it.skip`
+(lines 714, 757, 787, 997, 1009, 1360, 1375 of `tests/integration/release-gates.test.ts`): no environment makes them run,
+and isolation would not help. Each pins a value that canonical data can no longer reach, measured on a disposable copy of
+the seeded, bridged base (read-only transaction): DraftGuru linked 3,564 (pinned 3,459) and never-played 1,493 / backlog 0
+(pinned 1,498 / 100), the pins are legacy figures although Stage B3 is now in the seeded base; open
+`unlinked_player_with_games` 0 (pinned 100; no writer exists, a product gap owned by ISSUE-090 §27.5); `dob_disputed` 0
+and open `dob_conflict` 0 (pinned 2 / 2; canonical rebuild never sets them, the mechanism is covered by
+`dob-enrichment-issues`); 2026 `complete` (pinned in progress) and `staging.team_seasons` 0 rows (pinned 1; the only writer
+is the retired legacy importer). Re-arming #1 and #2 with values derived from the bridged base is a release-gate change for
+the owner; it is not done here, and no release coverage is removed.
+
+So with every dedicated step run and the re-pinned source root set, the only tests that never execute on Linux are the 7
+`release-gates` cases (ISSUE-108), the complement case, the D-257-9 runtime skip, the two opt-in oracles and the
+real-archive variant. On Windows, more are declared (section 7).

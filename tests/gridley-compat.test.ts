@@ -1128,6 +1128,45 @@ describe('Gridley G-c accepted residual equality (AFLDB-ISSUE-373, ISSUE-412 R2-
     expect([b.passed, b.findings, b.added.length, b.removed.length]).toEqual([false, 118, 1, 1]);
   });
 
+  // Owner decision of 2026-12-22 (ISSUE-373 decision 7 amendment): a DIFFERENT finding at the SAME total must fail.
+  it('a new finding substituted for an accepted one fails although the total stays 118 over 113 cells', () => {
+    const f = reproduce();
+    // Replace one finding of a two-finding cell (920:2-2) with a never-accepted finding on that same cell, so both the
+    // finding count (118) and the distinct-cell count (113) are exactly the accepted ones.
+    const i = f.findIndex((x) => x.board === 920 && x.cell === '2-2' && x.siblingEvidence?.gridleyPlayerId === 3989);
+    expect(i).toBeGreaterThanOrEqual(0);
+    f[i] = { board: 920, cell: '2-2', row: f[i].row, col: f[i].col, category: 'incorrect known answer',
+      rowAxis: 'played_for_club({"club":"X"})', colAxis: 'played_for_club({"club":"Y"})' };
+    const r = compareAcceptedResidual(f, accepted);
+    expect([r.findings, r.distinctCells]).toEqual([ACCEPTED_RESIDUAL_FINDINGS, ACCEPTED_RESIDUAL_CELLS]);
+    expect(r.passed).toBe(false);
+    expect(r.added).toHaveLength(1);
+    expect(r.added[0]).toMatch(/^#920 2-2 \[incorrect known answer\]/);
+    expect(r.removed).toHaveLength(1);
+    // A different unsupported criterion on an accepted deferral cell, same totals: also a different finding.
+    const g = reproduce();
+    const u = g.findIndex((x) => x.category === 'unsupported' && x.rowAxis === 'unsupported');
+    expect(u).toBeGreaterThanOrEqual(0);
+    g[u] = { ...g[u], row: `${g[u].row}-other` };
+    const s = compareAcceptedResidual(g, accepted);
+    expect([s.findings, s.distinctCells, s.passed, s.added.length, s.removed.length]).toEqual([118, 113, false, 1, 1]);
+  });
+
+  it('the comparison never writes or regenerates the accepted list (static check of every reader)', () => {
+    // The only code that names the CSV is the residual module; it reads with readFileSync and has no write call, and the
+    // corpus test only calls loadAcceptedResidual(). A regenerated baseline would need a code change, reviewed as such.
+    const moduleSource = readFileSync(join(__dirname, 'gridley-accepted-residual.ts'), 'utf8');
+    expect(moduleSource).not.toMatch(/\b(writeFileSync|writeFile|appendFileSync|appendFile|createWriteStream|copyFileSync|renameSync|rmSync|unlinkSync)\b/);
+    const corpusSource = readFileSync(join(__dirname, 'integration', 'gridley-corpus.test.ts'), 'utf8');
+    expect(corpusSource).not.toContain('failing-cells-118');
+    expect(corpusSource).not.toMatch(/ACCEPTED_RESIDUAL_(CSV|SHA256)/);
+    expect(corpusSource).toContain('compareAcceptedResidual(');
+    // Deterministic input: the comparison is order-independent and the hash is taken over the LF form (CRLF checkouts).
+    const a = compareAcceptedResidual(reproduce(), accepted);
+    const b = compareAcceptedResidual(reproduce().reverse(), parseAcceptedResidual(csvText().replace(/\r?\n/g, '\r\n')));
+    expect(b).toEqual(a);
+  });
+
   it('a changed category or blocking criterion is a different finding', () => {
     const cat = reproduce();
     cat[0] = { ...cat[0], category: 'dataset gap' };

@@ -1,0 +1,67 @@
+== start 2026-12-21T22:01:22Z head fe7bfb5f
+neg-od5-nonrb-copy rc=2 want=2 1s OK
+    dedicated-suite-verify: refused: profile od5: copy 'afldb_v2_i412fod5_test' refused: OD-5 reinstate calls assertRebuildTargetName(), which admits only afldb_v2_rb_*_test inside an isolated run; any other copy name skips the case
+neg-pending-noenv rc=2 want=2 0s OK
+    dedicated-suite-verify: refused: profile brownlow-pending-populated: AFLDB_POPULATED_REHEARSAL_STATE=1 is required (the suite skips itself without it)
+neg-gridley-wrongbase rc=2 want=2 0s OK
+    dedicated-suite-verify: refused: profile gridley-tierp: base 'afldb_v2_i412fbase_test' refused: the base must be the tier P overlay (afldb_v2_rb_<x>_overlay_test, docs/testing.md "Tier P overlay")
+neg-freeform-noexpect rc=2 want=2 0s OK
+    run-dedicated-suite: --min-passed <n> is required without --profile: a run that executes nothing must not pass
+neg-od5-false-success rc=1 want=1 52s OK
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_i412fod5x_test
+    dedicated-suite-verify: passed 73, failed 0, skipped 1, todo 0
+    dedicated-suite-verify: FAIL: 73 passed, fewer than the expected floor 74
+    dedicated-suite-verify: FAIL: required case did not pass exactly once (0): OD-5 reinstate (rolled back, no rebuild)
+    dedicated-suite-verify: FAIL: undeclared skip: AFLDB-ISSUE-235 OD-5: observeLiveReinstatement() against real PostgreSQL (post-COMMIT, pre-archive recovery) OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back byte-for-byte under its original ids, replays it and passes the bijection [runs in the dedicated OD-5 step: needs an afldb_v2_rb_*_test copy; docs/testing.md]
+    dedicated-suite-verify: NOT VERIFIED
+    run-dedicated-suite: vitest exited 0 but the run is NOT verified (see FAIL lines)
+neg-pending-allskipped rc=1 want=1 5s OK
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_i412fbpopx_test
+    dedicated-suite-verify: passed 0, failed 0, skipped 4, todo 0
+    dedicated-suite-verify: FAIL: every test in the file was skipped (wrong target or missing prerequisite?): /mnt/ssd/afldb-i412f-20261221T2133Z/src/tests/integration/brownlow-pending-populated.test.ts
+    dedicated-suite-verify: FAIL: zero tests executed
+    dedicated-suite-verify: FAIL: 0 passed, fewer than the expected floor 1
+    dedicated-suite-verify: FAIL: undeclared skip: AFLDB-ISSUE-316: unaccepted votes planted in the real pending 2026 season of a populated rebuild baseline: every career total equals the sum of its ACCEPTED season votes (history and 2025 intact; 2026 contributes nothing)
+    dedicated-suite-verify: FAIL: undeclared skip: AFLDB-ISSUE-316: unaccepted votes planted in the real pending 2026 season of a populated rebuild plants three UNACCEPTED 2026 source votes on real 2026 players; no projection exposes them and no career total moves
+    dedicated-suite-verify: FAIL: undeclared skip: AFLDB-ISSUE-316: unaccepted votes planted in the real pending 2026 season of a populated rebuild CONTROL: explicit acceptance exposes exactly the planted rows and adds exactly their votes to the careers
+    dedicated-suite-verify: FAIL: undeclared skip: AFLDB-ISSUE-316: unaccepted votes planted in the real pending 2026 season of a populated rebuild withdrawing acceptance and removing the rows restores every whole-table fingerprint exactly
+    dedicated-suite-verify: NOT VERIFIED
+    run-dedicated-suite: vitest exited 0 but the run is NOT verified (see FAIL lines)
+od5 rc=0 want=0 53s OK
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_rb_i412fod5_test
+    dedicated-suite-verify: passed 74, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_rb_i412fod5_test
+brownlow-pending-populated rc=0 want=0 7s OK
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_i412fbpop_test
+    dedicated-suite-verify: passed 4, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_i412fbpop_test
+gridley-tierp rc=0 want=0 362s OK
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_i412fgc_test
+    dedicated-suite-verify: passed 1223, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_i412fgc_test
+brownlow-eligibility-noroot rc=0 want=0 155s OK
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_tristate_twelve_test
+    dedicated-suite-verify: passed 1, failed 0, skipped 2 [2 declared (T1, T3 need AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT (AFLDB-ISSUE-413))], todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_brownlow_tristate_twelve_test
+brownlow-eligibility rc=0 want=0 171s OK
+    run-dedicated-suite: prepare on afldb_v2_brownlow_tristate_twelve_test: node --conditions=react-server --import tsx tools/dev/prepare-brownlow-2025-rehearsal.ts --root /mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_tristate_twelve_test
+    dedicated-suite-verify: passed 3, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_brownlow_tristate_twelve_test
+brownlow-policy rc=0 want=0 2310s OK
+    run-dedicated-suite: prepare on afldb_v2_brownlow_policy_final_test: node --import tsx tools/dev/prepare-brownlow-clean-clone.ts
+    run-dedicated-suite: prepare on afldb_v2_brownlow_policy_final_test: node --conditions=react-server --import tsx tools/dev/prepare-brownlow-2025-rehearsal.ts --root /mnt/ssd/afldb-retained-sources/i413-afl-api-2025-20261222
+    run-dedicated-suite: vitest exit code 0 on afldb_v2_brownlow_policy_final_test
+    dedicated-suite-verify: passed 8, failed 0, skipped 0, todo 0
+    dedicated-suite-verify: VERIFIED
+    run-dedicated-suite: verified on afldb_v2_brownlow_policy_final_test
+afldb_v2_i412fbase_test	marked	369474583
+afldb_v2_rb_i412f_test	marked	361815063
+afldb_v2_rb_i412fp_overlay_test	marked	370195479
+postgres	unmarked	7756823
+== done 2026-12-21T22:53:18Z

@@ -23,9 +23,12 @@
  * The archive-local player ids case 6 needs differ on a rebuilt base, so they are resolved in `beforeAll` from the
  * durable `afltables:players/X/Name.html` identity (exactly one player per identity). Cases 3, 5 and 7 need the staged
  * 2025 AFL API vote sets (207 sets, 621 rows, 188 players), `afl_api` player identities and, for case 5, the 2025 AFL
- * API Brownlow snapshot; those are BLOCKED on an owner decision (AFLDB-ISSUE-413, round 2 R2-003) and run only when
- * AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT names an owner-authorised root. Their bodies and assertions are unchanged.
- * Synthetic rows must never be used to meet these historical-parity pins.
+ * API Brownlow snapshot. AFLDB-ISSUE-413 (owner decision of 2026-12-22: fresh acquisition and re-pin): they run when
+ * AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT names the re-pinned public 2025 acquisition (tools/dev/brownlow-2025-rehearsal-pin.ts)
+ * AND the clone was prepared from it with tools/dev/prepare-brownlow-2025-rehearsal.ts (fixture identities, stat-vector
+ * `afl_api` identities of this clone's own players, the Brownlow snapshot observed into staging). Without the root they
+ * are declared `[blocked: …]` skips. Their bodies and historical assertions are unchanged; only the snapshot label they
+ * load is the re-pinned one. Synthetic rows must never be used to meet these historical-parity pins.
  */
 import './guard';
 
@@ -45,15 +48,16 @@ import { loadSeasonRegistry } from '@/lib/seasons/sealed-seasons';
 
 import { loadSnapshot } from '../../tools/current-season/settle-afl-api-brownlow';
 import { databaseOf } from '../../tools/db/rebuild-test';
+import { BROWNLOW_2025_REHEARSAL_PINS, verifyPinnedSnapshot } from '../../tools/dev/brownlow-2025-rehearsal-pin';
 
 const DB = 'afldb_v2_brownlow_policy_final_test';
 // Declared skip, never a file-level failure: the database the suite connects to is read from the DSN exactly as the
 // OD-5 gate in settle-afl-api.test.ts reads it. A skip is not a pass; it is reported with its dedicated step.
 const DEDICATED_ACTIVE = databaseOf(process.env.AFLDB_TEST_DATABASE_URL as string) === DB;
 const DEDICATED_STEP = `[runs in the dedicated Brownlow step on ${DB}; docs/testing.md]`;
-// Cases 3, 5 and 7 need the owner-withheld 2025 AFL API Brownlow snapshot and its afl_api identities (AFLDB-ISSUE-413).
+// Cases 3, 5 and 7 need the re-pinned 2025 AFL API rehearsal sources and a clone prepared from them (AFLDB-ISSUE-413).
 const OWNER_INPUT = Boolean(process.env.AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT);
-const BLOCKED = '[blocked: owner-withheld 2025 AFL API Brownlow snapshot and afl_api identities; AFLDB-ISSUE-413] ';
+const BLOCKED = '[blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT) and a prepared clone; AFLDB-ISSUE-413] ';
 const blockedTitle = (title: string) => (OWNER_INPUT ? title : `${BLOCKED}${title}`);
 // Each case re-fingerprints 22 tables, player_match_stats included, several times. On the workstation WSL the slowest
 // case takes about 156 s; on the Linux verification host the suite runs about 2.7x slower, past the old 120-240 s
@@ -104,6 +108,11 @@ const beforeAllDedicated = () => beforeAll(async () => {
   // The pre-correction state is prepared OUTSIDE the suite (tools/dev/prepare-brownlow-clean-clone.ts); fail with the cause, not a count.
   const [mapped] = await sql`SELECT count(*)::int AS n FROM brownlow_round_votes WHERE season IN (2024, 2025) AND match_id IS NOT NULL`;
   if (mapped.n !== 0) throw new Error('Clone is not in the pre-correction state: run tools/dev/prepare-brownlow-clean-clone.ts under isolated-pg run first');
+  if (OWNER_INPUT) {
+    // Fail with the cause, not a count: the staged 2025 state comes from tools/dev/prepare-brownlow-2025-rehearsal.ts.
+    const [staged] = await sql`SELECT count(*)::int AS n FROM staging.afl_api_brownlow_vote WHERE season = 2025`;
+    if (staged.n === 0) throw new Error('AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT is set but the clone holds no staged 2025 votes: run tools/dev/prepare-brownlow-2025-rehearsal.ts under isolated-pg run first');
+  }
   greeneId = await archivePlayerId('T/Toby_Greene');
   xerriId = await archivePlayerId('T/Tristan_Xerri');
 });
@@ -183,7 +192,9 @@ afterAll(async () => { await sql.end({ timeout: 5 }); });
     const root = process.env.AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT;
     if (!root) throw new Error('Explicit retained snapshot root required');
     const sourceRegistry = parseSourceFamilyRegistry(JSON.parse(readFileSync(`${root}/data/reference/source-families.json`, 'utf8')));
-    const snapshot = loadSnapshot(root, 'afl-api-brownlow-2025-2026-10-20-014218', sourceRegistry);
+    // AFLDB-ISSUE-413: the re-pinned acquisition (its manifest and every file proven against the pin first).
+    verifyPinnedSnapshot(root, BROWNLOW_2025_REHEARSAL_PINS.brownlow);
+    const snapshot = loadSnapshot(root, BROWNLOW_2025_REHEARSAL_PINS.brownlow.label, sourceRegistry);
     const p = await plan({ operation: 'observe', seasons: [2025], observation: snapshot });
     const before = await raw();
     const observe = async (tx: SqlExecutor) => {

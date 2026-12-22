@@ -60,6 +60,7 @@ import {
   REQUIRED_SOURCE_SNAPSHOTS,
   WITHHELD_SOURCE_INPUTS,
   withheldInputFindings,
+  brownlowRehearsalSourceFinding,
   retiredPythonEnvFinding,
   SEED_COUNTS_SQL,
   seedTierFinding,
@@ -486,6 +487,21 @@ describe('AFLDB-ISSUE-412 test-environment preflight (--mode test)', () => {
     const present = withheldInputFindings(() => true);
     expect(present.every((f) => f.status === 'WARN')).toBe(true);
     expect(present[0].details.join(' ')).toMatch(/not authorised/);
+    expect(withheld).toContain('data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-10-20-014218');
+    // AFLDB-ISSUE-413: no test reads a withheld input any more.
+    expect(WITHHELD_SOURCE_INPUTS.every((w) => w.readBy.length === 0)).toBe(true);
+  });
+
+  it('checks the re-pinned ISSUE-413 rehearsal source root only when it is set, and blocks a broken one', () => {
+    expect(brownlowRehearsalSourceFinding(undefined, () => { throw new Error('must not be called'); }).status).toBe('PASS');
+    expect(brownlowRehearsalSourceFinding('/r', () => null).status).toBe('PASS');
+    const bad = brownlowRehearsalSourceFinding('/r', () => 'refused: fixtures afl-api-2025-x is not under /r');
+    expect(bad.status).toBe('FAIL');
+    expect(bad.details[0]).toMatch(/not under/);
+    // The real verifier refuses an empty root, naming the first missing snapshot, without throwing.
+    const root = mkdtempSync(join(tmpdir(), 'afldb-413-'));
+    try { expect(rehearsalSourceProblem(root)).toMatch(/^refused: fixtures snapshot afl-api-2025-2026-12-21-214621 is not under/); }
+    finally { rmSync(root, { recursive: true, force: true }); }
   });
 
   it('classifies schema-only, seeded and partial bases and judges them against the expected tier', () => {
@@ -1182,5 +1198,185 @@ describe('AFLDB-ISSUE-364 ratcheting lint gate', () => {
   it('serialises with stable key order so a baseline diff shows only real change', () => {
     expect(serialiseBaseline({ 'b.ts': { z: 1, a: 2 }, 'a.ts': { m: 1 } }))
       .toBe('{\n  "a.ts": {\n    "m": 1\n  },\n  "b.ts": {\n    "a": 2,\n    "z": 1\n  }\n}\n');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// AFLDB-ISSUE-415: the dedicated-suite runner must not report success when nothing (or not the expected case) ran.
+// ---------------------------------------------------------------------------
+import {
+  checkDedicatedTargets, DEDICATED_PROFILES, DedicatedRefusal, evaluateDedicatedReport, freeFormExpectation,
+  type JsonAssertion, type VitestJsonReport,
+} from '../tools/dev/dedicated-suite-core';
+import { rehearsalSourceProblem } from '../tools/dev/brownlow-2025-rehearsal-pin';
+
+describe('AFLDB-ISSUE-415 dedicated-suite result verification', () => {
+  const a = (fullName: string, status: string): JsonAssertion => ({ fullName, title: fullName, status });
+  const report = (files: Array<{ name: string; tests: JsonAssertion[]; status?: string; message?: string }>): VitestJsonReport => {
+    const all = files.flatMap((f) => f.tests);
+    return {
+      numTotalTests: all.length, numPassedTests: all.filter((t) => t.status === 'passed').length,
+      numFailedTests: all.filter((t) => t.status === 'failed').length,
+      numPendingTests: all.filter((t) => t.status === 'skipped' || t.status === 'pending').length, numTodoTests: 0,
+      testResults: files.map((f) => ({ name: `/w/src/${f.name}`, status: f.status ?? (f.tests.some((t) => t.status === 'failed') ? 'failed' : 'passed'),
+        message: f.message ?? '', assertionResults: f.tests })),
+    };
+  };
+  const od5File = 'tests/integration/settle-afl-api.test.ts';
+  const od5Title = 'AFLDB-ISSUE-235 OD-5 x OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back';
+  const others = (n: number) => Array.from({ length: n }, (_, i) => a(`settle case ${i}`, 'passed'));
+  const od5 = DEDICATED_PROFILES.od5.expect({});
+
+  it('passes OD-5 only when the reinstate case itself passed and nothing skipped', () => {
+    const v = evaluateDedicatedReport(report([{ name: od5File, tests: [...others(73), a(od5Title, 'passed')] }]), [od5File], od5);
+    expect(v).toMatchObject({ ok: true, passed: 74, failed: 0, skipped: 0, problems: [] });
+  });
+
+  it('the false success of a wrong copy name: 73 passed + the OD-5 case skipped, vitest rc 0, is NOT verified', () => {
+    const v = evaluateDedicatedReport(report([{ name: od5File, tests: [...others(73), a(`[runs in the dedicated OD-5 step] ${od5Title}`, 'skipped')] }]), [od5File], od5);
+    expect(v.ok).toBe(false);
+    expect(v.problems.join('\n')).toMatch(/undeclared skip/);
+    expect(v.problems.join('\n')).toMatch(/required case did not pass exactly once \(0\)/);
+    expect(v.problems.join('\n')).toMatch(/73 passed, fewer than the expected floor 74/);
+  });
+
+  it('zero executed tests, an entirely skipped file, a missing file or a load failure can never verify', () => {
+    const pending = DEDICATED_PROFILES['brownlow-pending-populated'];
+    const file = pending.files[0];
+    const allSkipped = evaluateDedicatedReport(report([{ name: file, tests: [1, 2, 3, 4].map((i) => a(`case ${i}`, 'skipped')) }]), [file], pending.expect({}));
+    expect(allSkipped.ok).toBe(false);
+    expect(allSkipped.problems).toEqual(expect.arrayContaining(['zero tests executed', `every test in the file was skipped (wrong target or missing prerequisite?): /w/src/${file}`]));
+    const nothing = evaluateDedicatedReport(report([]), [file], pending.expect({}));
+    expect(nothing.problems).toEqual(expect.arrayContaining(['no test file ran (vitest found nothing for the given paths)', `required file did not run: ${file}`, 'zero tests executed']));
+    const load = evaluateDedicatedReport(report([{ name: file, tests: [], status: 'failed', message: 'Error: Dedicated clone required\n  at x' }]), [file], pending.expect({}));
+    expect(load.ok).toBe(false);
+    expect(load.problems).toEqual(expect.arrayContaining([`file failed outside any test (load error or hook failure): /w/src/${file}: Error: Dedicated clone required`, `file collected zero tests: /w/src/${file}`]));
+    const failed = evaluateDedicatedReport(report([{ name: file, tests: [a('x', 'passed'), a('y', 'failed'), a('z', 'passed'), a('w', 'passed')] }]), [file], { requiredPassed: [], minPassed: 1, allowedSkips: [] });
+    expect(failed.problems).toContain('1 test(s) failed');
+  });
+
+  it('a declared optional skip stays distinguishable: counted by reason, exact count enforced, never a pass', () => {
+    const policy = DEDICATED_PROFILES['brownlow-policy'];
+    const file = policy.files[0];
+    const blocked = (t: string) => a(`guarded x [blocked: owner-withheld 2025 AFL API Brownlow snapshot and afl_api identities; AFLDB-ISSUE-413] ${t}`, 'skipped');
+    const run = ['plans read-only, refuses a wrong live target and pre-apply row drift', 'b', 'c', 'd', 'e'].map((t) => a(`guarded x ${t}`, 'passed'));
+    const ok = evaluateDedicatedReport(report([{ name: file, tests: [...run, blocked('s3'), blocked('s5'), blocked('s7')] }]), [file], policy.expect({}));
+    expect(ok).toMatchObject({ ok: true, passed: 5, skipped: 3 });
+    expect(Object.values(ok.declaredSkips)).toEqual([3]);
+    // One more declared-looking skip than declared, or an unrelated skip: refused.
+    const extra = evaluateDedicatedReport(report([{ name: file, tests: [...run.slice(1), blocked('s1'), blocked('s3'), blocked('s5'), blocked('s7')] }]), [file], policy.expect({}));
+    expect(extra.problems.join('\n')).toMatch(/expected exactly 3 declared skip\(s\).*saw 4/);
+    // With the owner-authorised input present, a blocked skip is no longer legitimate.
+    const withInput = evaluateDedicatedReport(report([{ name: file, tests: [...run, blocked('s3'), blocked('s5'), blocked('s7')] }]), [file],
+      policy.expect({ AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT: '/x' }));
+    expect(withInput.ok).toBe(false);
+    expect(withInput.problems.filter((p) => p.startsWith('undeclared skip'))).toHaveLength(3);
+  });
+
+  it('refuses incorrect database targets and missing or contradicting environment before anything is created', () => {
+    expect(checkDedicatedTargets('od5', 'afldb_v2_x1base_test', 'afldb_v2_rb_x1od5_test', {})).toEqual([od5File]);
+    expect(() => checkDedicatedTargets('od5', 'afldb_v2_x1base_test', 'afldb_v2_x1od5_test', {})).toThrow(/copy 'afldb_v2_x1od5_test' refused: OD-5 reinstate/);
+    expect(() => checkDedicatedTargets('od5', 'afldb_v2_rb_x1_test', 'afldb_v2_rb_x1od5_test', {})).toThrow(/base .* refused/);
+    expect(() => checkDedicatedTargets('gridley-tierp', 'afldb_v2_x1base_test', 'afldb_v2_x1gc_test', {})).toThrow(/tier P overlay/);
+    expect(() => checkDedicatedTargets('gridley-tierp', 'afldb_v2_rb_x1p_overlay_test', 'afldb_v2_rb_x1gc_test', {})).toThrow(/never a test target/);
+    expect(checkDedicatedTargets('gridley-tierp', 'afldb_v2_rb_x1p_overlay_test', 'afldb_v2_x1gc_test', {})).toEqual(['tests/integration/gridley-corpus.test.ts']);
+    expect(() => checkDedicatedTargets('gridley-tierp', 'afldb_v2_rb_x1p_overlay_test', 'afldb_v2_x1gc_test', { AFLDB_GRIDLEY_DIAGNOSTIC: '1' })).toThrow(/must be unset/);
+    expect(() => checkDedicatedTargets('brownlow-pending-populated', 'afldb_v2_x1base_test', 'afldb_v2_x1bpop_test', {})).toThrow(/AFLDB_POPULATED_REHEARSAL_STATE=1 is required/);
+    expect(() => checkDedicatedTargets('brownlow-policy', 'afldb_v2_x1base_test', 'afldb_v2_brownlow_other_test', {})).toThrow(/dedicated clone/);
+    expect(() => checkDedicatedTargets('nope', 'a', 'b', {})).toThrow(DedicatedRefusal);
+    expect(() => freeFormExpectation(0, [], [])).toThrow(/positive integer/);
+    // ISSUE-413: the Brownlow profiles stage the re-pinned sources only when the root is set, after the match_id reset.
+    const policyPrep = DEDICATED_PROFILES['brownlow-policy'].prepare!;
+    expect(policyPrep({}).map((c) => c.at(-1))).toEqual(['tools/dev/prepare-brownlow-clean-clone.ts']);
+    expect(policyPrep({ AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT: '/r' }).map((c) => c.slice(-3))).toEqual([
+      ['--import', 'tsx', 'tools/dev/prepare-brownlow-clean-clone.ts'], ['tools/dev/prepare-brownlow-2025-rehearsal.ts', '--root', '/r']]);
+    expect(DEDICATED_PROFILES['brownlow-eligibility'].prepare!({})).toEqual([]);
+    // Review L5: the strict -2025 variants refuse without the root and then never accept a blocked skip.
+    for (const name of ['brownlow-policy-2025', 'brownlow-eligibility-2025']) {
+      const p = DEDICATED_PROFILES[name];
+      const copy = name.startsWith('brownlow-policy') ? 'afldb_v2_brownlow_policy_final_test' : 'afldb_v2_brownlow_tristate_twelve_test';
+      expect(() => checkDedicatedTargets(name, 'afldb_v2_xbase_test', copy, {})).toThrow(/must be set/);
+      expect(checkDedicatedTargets(name, 'afldb_v2_xbase_test', copy, { AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT: '/r' })).toEqual(p.files);
+      expect(p.expect({ AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT: '/r' }).allowedSkips).toEqual([]);
+    }
+    // Review L2: required files match at a path segment; a directory matches the files under it.
+    const one = report([{ name: 'tests/integration/foo-x.test.ts', tests: [a('t', 'passed')] }]);
+    const floor1 = freeFormExpectation(1, [], []);
+    expect(evaluateDedicatedReport(one, ['x.test.ts'], floor1).problems.join(' ')).toMatch(/required file did not run: x\.test\.ts/);
+    expect(evaluateDedicatedReport(one, ['foo-x.test.ts'], floor1).ok).toBe(true);
+    expect(evaluateDedicatedReport(one, ['tests/integration'], floor1).ok).toBe(true);
+    expect(evaluateDedicatedReport(one, ['tests/integration/'], floor1).ok).toBe(true);
+    expect(evaluateDedicatedReport(one, ['tests/unit'], floor1).ok).toBe(false);
+    // Every profile's files exist and every profile refuses the protected names through its own patterns too.
+    for (const p of Object.values(DEDICATED_PROFILES)) {
+      for (const f of p.files) expect(existsSync(join(__dirname, '..', f)), f).toBe(true);
+      for (const bad of ['afldb_test', 'afldb_dev', 'afldb_prod']) expect(p.copy.pattern.test(bad)).toBe(false);
+    }
+  });
+
+  // End to end through the real shell script, with a stub isolated-pg that only records what it is asked to do.
+  describe.skipIf(process.platform !== 'linux')('[requires Linux: bash, POSIX symlinks] run-dedicated-suite.sh exit status', () => {
+    const repo = join(__dirname, '..');
+    let root = '';
+    const setup = () => {
+      root = mkdtempSync(join(tmpdir(), 'afldb-415-'));
+      mkdirSync(join(root, 'tools', 'v2'), { recursive: true });
+      mkdirSync(join(root, 'tools', 'dev'), { recursive: true });
+      mkdirSync(join(root, 'cases'), { recursive: true });
+      for (const f of ['run-dedicated-suite.sh', 'dedicated-suite-core.ts', 'dedicated-suite-verify.ts']) {
+        writeFileSync(join(root, 'tools', 'dev', f), readFileSync(join(repo, 'tools', 'dev', f)));
+      }
+      // Stub: `list` reports the base as marked; create/drop are logged no-ops; `run <db> -- cmd` runs cmd.
+      writeFileSync(join(root, 'tools', 'v2', 'isolated-pg.ts'), `import { spawnSync } from 'node:child_process';
+import { appendFileSync } from 'node:fs';
+const [cmd, ...rest] = process.argv.slice(2);
+appendFileSync('ir.log', cmd + ' ' + rest.join(' ') + '\\n');
+if (cmd === 'list') console.log('afldb_v2_s415base_test\\tmarked\\t1');
+if (cmd === 'run') { const i = rest.indexOf('--'); const r = spawnSync(rest[i + 1], rest.slice(i + 2), { stdio: 'inherit' }); process.exit(r.status ?? 1); }
+`);
+      spawnSync('ln', ['-s', join(repo, 'node_modules'), join(root, 'node_modules')]);
+      writeFileSync(join(root, 'cases', 'skipped.test.ts'), "import { it } from 'vitest';\nit.skip('a', () => {});\nit.skip('b', () => {});\n");
+      writeFileSync(join(root, 'cases', 'passing.test.ts'), "import { expect, it } from 'vitest';\nit('ok', () => expect(1).toBe(1));\nit.skip('[declared optional] later', () => {});\n");
+      writeFileSync(join(root, 'cases', 'failing.test.ts'), "import { expect, it } from 'vitest';\nit('bad', () => expect(1).toBe(2));\n");
+    };
+    const run = (...args: string[]) => {
+      const env: Record<string, string | undefined> = { ...process.env, AFLDB_V2_PG_ROOT: join(root, 'pg'), AFLDB_V2_PG_PORT: '55999', AFLDB_V2_PG_BIN: '/nonexistent' };
+      delete env.AFLDB_TEST_DATABASE_URL;
+      return spawnSync('bash', ['tools/dev/run-dedicated-suite.sh', 'afldb_v2_s415base_test', 'afldb_v2_s415copy_test', ...args],
+        { cwd: root, env: env as NodeJS.ProcessEnv, encoding: 'utf8', timeout: 120_000 });
+    };
+    afterEach(() => { if (root) rmSync(root, { recursive: true, force: true }); root = ''; });
+
+    it('an entirely skipped suite exits 1 although vitest exits 0; the copy is still dropped', () => {
+      setup();
+      const r = run('--min-passed', '1', '--', 'cases/skipped.test.ts');
+      expect(r.stderr).toMatch(/vitest exit code 0/);
+      expect(r.stderr).toMatch(/zero tests executed/);
+      expect(r.status).toBe(1);
+      expect(readFileSync(join(root, 'ir.log'), 'utf8')).toMatch(/drop-db afldb_v2_s415copy_test/);
+    }, 150_000);
+
+    it('a passing suite with a declared optional skip exits 0; an undeclared one exits 1; a failure keeps vitest\'s code', () => {
+      setup();
+      const ok = run('--min-passed', '1', '--require', 'ok', '--allow-skip', '\\[declared optional\\]', '--', 'cases/passing.test.ts');
+      expect(ok.stdout).toMatch(/passed 1, failed 0, skipped 1 \[1 declared/);
+      expect(ok.status).toBe(0);
+      expect(run('--min-passed', '1', '--', 'cases/passing.test.ts').status).toBe(1);
+      expect(run('--min-passed', '1', '--', 'cases/failing.test.ts').status).not.toBe(0);
+    }, 300_000);
+
+    it('refuses with exit 2 before creating anything: no expectation, a bad profile target, missing prerequisites', () => {
+      setup();
+      expect(run('--', 'cases/passing.test.ts')).toMatchObject({ status: 2 });
+      expect(run('--profile', 'od5').stderr).toMatch(/copy 'afldb_v2_s415copy_test' refused/);
+      expect(run('--profile', 'od5').status).toBe(2);
+      expect(run('--profile', 'brownlow-pending-populated').status).toBe(2);
+      expect(run('--profile', 'od5', '--', 'cases/passing.test.ts').status).toBe(2);
+      // Review L1: an invalid expectation is refused before the copy is made, not after a full run.
+      for (const bad of [['--min-passed', '0'], ['--min-passed', 'abc'], ['--min-passed', '1', '--min-passed', '2'], ['--min-passed', '1', '--allow-skip', '(']]) {
+        expect(run(...bad, '--', 'cases/passing.test.ts').status, bad.join(' ')).toBe(2);
+      }
+      expect(existsSync(join(root, 'ir.log'))).toBe(false);
+    }, 150_000);
   });
 });

@@ -20,7 +20,7 @@ import { parseSourceFamilyRegistry } from '@/lib/acquisition/source-families';
 import { loadSeasonRegistry } from '@/lib/seasons/sealed-seasons';
 
 import { loadSnapshot } from '../current-season/settle-afl-api-brownlow';
-import { applyFixturePrerequisite, loadFixturePrerequisite, type LoadedFixturePrerequisite } from './brownlow-fixture-prerequisite';
+import { applyFixturePrerequisite, FIXTURE_PREREQUISITE_PIN, loadFixturePrerequisite, type LoadedFixturePrerequisite } from './brownlow-fixture-prerequisite';
 
 function outside(path: string): string {
   const absolute = resolve(path);
@@ -81,6 +81,8 @@ async function main(): Promise<void> {
     // authentic one; every byte is checked offline BEFORE any connection. The general settle CLI's sealed-season refusal
     // is untouched: this path is reachable only through an approved plan whose digest binds this exact observation.
     fixtureStage = loadFixturePrerequisite(process.cwd(), opt('--snapshot-label'));
+    // AFLDB-ISSUE-413: only the production pin may reach this write path; a test-only rehearsal pin never does.
+    if (fixtureStage.pin !== FIXTURE_PREREQUISITE_PIN) throw new Error('Stage B0 refused: the loaded snapshot is not bound to the production pin');
     if (mode === 'apply' && correctionHash(fixtureStage.observation) !== correctionHash(request.observation)) throw new Error('Snapshot drift');
     request.observation = fixtureStage.observation;
   } else if (request.operation === 'observe') {

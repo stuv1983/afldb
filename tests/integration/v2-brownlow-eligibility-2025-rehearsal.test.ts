@@ -20,8 +20,10 @@
  * identity (exactly one player per identity), so the ids are the clone's own, never hard-coded. Case 2 (apply the twelve
  * rulings, raw votes untouched) runs on the clean clone and now computes its own raw-vote baseline instead of relying on
  * case 1. Cases 1 and 3 need the provider flags (188 entries, 12 false) and are BLOCKED on an owner decision
- * (AFLDB-ISSUE-413, round 2 R2-003); they run only when AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT names an owner-authorised
- * root, and their bodies and assertions are unchanged. Synthetic provider rows must never be used to meet these
+ * (AFLDB-ISSUE-413). Owner decision of 2026-12-22 (fresh acquisition and re-pin): they run when
+ * AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT names the re-pinned public 2025 acquisition and the clone was prepared from it with
+ * tools/dev/prepare-brownlow-2025-rehearsal.ts (the leaderboard's provider flags then come from the fresh, re-pinned
+ * response); their bodies and assertions are unchanged. Synthetic provider rows must never be used to meet these
  * historical-parity pins.
  */
 import './guard';
@@ -45,9 +47,9 @@ const DB = 'afldb_v2_brownlow_tristate_twelve_test';
 // Declared skip, never a file-level failure; the name is read from the DSN as the OD-5 gate in settle-afl-api.test.ts does.
 const DEDICATED_ACTIVE = databaseOf(process.env.AFLDB_TEST_DATABASE_URL as string) === DB;
 const DEDICATED_STEP = `[runs in the dedicated Brownlow step on ${DB}; docs/testing.md]`;
-// Cases 1 and 3 need the provider eligible flags of the owner-withheld 2025 AFL API Brownlow snapshot (AFLDB-ISSUE-413).
+// Cases 1 and 3 need the provider eligible flags of the re-pinned 2025 AFL API rehearsal sources (AFLDB-ISSUE-413).
 const OWNER_INPUT = Boolean(process.env.AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT);
-const BLOCKED = '[blocked: owner-withheld 2025 AFL API Brownlow snapshot and afl_api identities; AFLDB-ISSUE-413] ';
+const BLOCKED = '[blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT) and a prepared clone; AFLDB-ISSUE-413] ';
 const blockedTitle = (title: string) => (OWNER_INPUT ? title : `${BLOCKED}${title}`);
 const sql = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
 const executor = postgresExecutor(sql);
@@ -117,6 +119,10 @@ const beforeAllDedicated = () => beforeAll(async () => {
   await sql`SELECT 1 FROM brownlow_correction_receipts LIMIT 1`;
   await sql`SELECT 1 FROM information_schema.columns WHERE table_schema = 'staging' AND table_name = 'afl_api_brownlow_vote'
     AND column_name = 'eligible' AND is_nullable = 'YES'`.then((rows) => { if (rows.length !== 1) throw new Error('migration 117 not installed'); });
+  if (OWNER_INPUT) {
+    const [staged] = await sql`SELECT count(*)::int AS n FROM staging.afl_api_brownlow_vote WHERE season = 2025`;
+    if (staged.n === 0) throw new Error('AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT is set but the clone holds no staged 2025 votes: run tools/dev/prepare-brownlow-2025-rehearsal.ts under isolated-pg run first');
+  }
   TWELVE = [];
   for (const [path, citation] of TWELVE_RULINGS) TWELVE.push([await archivePlayerId(path), path, citation]);
   expect(new Set(TWELVE.map(([id]) => id)).size).toBe(12);

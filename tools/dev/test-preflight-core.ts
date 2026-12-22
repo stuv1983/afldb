@@ -64,15 +64,21 @@ export const REQUIRED_SOURCE_SNAPSHOTS: readonly SourceSnapshot[] = [
 /**
  * AFLDB-ISSUE-412 round 2: inputs the owner has WITHHELD (22 Dec 2026). Every known copy of the 2025 AFL API
  * acquisition of 2026-10-20 descends from the ISSUE-331 quarantined store, and the owner refused those derivatives.
- * The tests that read them are an explicit opt-in (title-named "[blocked: ...]" skips, counted as blocked, never as
- * passed); the preflight reports absence as expected and presence in the checkout as a warning.
+ * No test reads them: AFLDB-ISSUE-413 replaced them with a fresh public acquisition re-pinned in
+ * tools/dev/brownlow-2025-rehearsal-pin.ts (AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT). The preflight reports absence as
+ * expected and presence in the checkout as a warning.
  */
 export const WITHHELD_SOURCE_INPUTS: readonly SourceSnapshot[] = [
   {
     path: 'data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218',
-    provenance: 'AFL API 2025 fixture snapshot, the Brownlow stage B0 prerequisite (manifest sha256 pinned in '
-      + 'tools/v2/brownlow-fixture-prerequisite.ts FIXTURE_PREREQUISITE_PIN); withheld by owner decision of 2026-12-22',
-    readBy: ['tests/v2-brownlow-production-correction.test.ts'],
+    provenance: 'AFL API 2025 fixture snapshot of 2026-10-20 (ISSUE-331 lineage; production stage B0 pin '
+      + 'FIXTURE_PREREQUISITE_PIN); withheld by owner decision of 2026-12-22',
+    readBy: [],
+  },
+  {
+    path: 'data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-10-20-014218',
+    provenance: 'AFL API 2025 Brownlow snapshot of 2026-10-20 (ISSUE-331 lineage); withheld by owner decision of 2026-12-22',
+    readBy: [],
   },
 ];
 
@@ -157,10 +163,26 @@ export function withheldInputFindings(exists: (relativePath: string) => boolean)
       details: [
         `${s.provenance}.`,
         'The owner has not authorised these bytes (AFLDB-ISSUE-412 round 2). Remove the copy from the checkout; the'
-        + ' tests that read it run only when AFLDB_B0_RETAINED_ROOT is set explicitly.',
+        + ' Brownlow rehearsal tests read the re-pinned AFLDB-ISSUE-413 acquisition instead (AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT).',
       ],
     }
-    : { status: 'PASS' as const, label: `withheld input ${s.path} absent (expected; its tests are declared blocked)`, details: [] }));
+    : { status: 'PASS' as const, label: `withheld input ${s.path} absent (expected; no test reads it, AFLDB-ISSUE-413)`, details: [] }));
+}
+
+/**
+ * AFLDB-ISSUE-413: the re-pinned 2025 rehearsal source root. Unset is legitimate (the seven Brownlow rehearsal cases are
+ * then declared `[blocked: …]` skips, counted as blocked); set, every pinned manifest and file must verify, or the
+ * preflight is BLOCKED (a set but broken root would otherwise fail deep inside a 20-minute suite).
+ */
+export function brownlowRehearsalSourceFinding(root: string | undefined, problem: (root: string) => string | null): PreflightFinding {
+  if (!root) {
+    return { status: 'PASS', label: 'AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT not set (the seven AFLDB-ISSUE-413 Brownlow cases are declared blocked)', details: [] };
+  }
+  const why = problem(root);
+  return why === null
+    ? { status: 'PASS', label: 'AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT: every pinned 2025 rehearsal snapshot verifies', details: [] }
+    : { status: 'FAIL', label: 'AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT does not hold the pinned 2025 rehearsal sources', details: [why,
+      'docs/testing.md "Brownlow dedicated clones"; pins in tools/dev/brownlow-2025-rehearsal-pin.ts.'] };
 }
 
 export function platformFinding(platform: string): PreflightFinding {

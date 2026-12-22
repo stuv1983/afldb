@@ -91,6 +91,9 @@ export const SWITCH_REFERENCES: Readonly<Record<string, 'writer-cli' | 'toggle-u
   'tools/current-season/settle-afl-api-brownlow.ts': 'writer-cli',
   'tools/current-season/afl-api-c4b-rehearsal.ts': 'tooling',
   'tools/current-season/afl-api-fixture-window.ts': 'tooling',
+  // AFLDB-ISSUE-413: a bounded public 2025 acquisition into a local test root. It opens no database connection and never
+  // reads or writes the stored switch: it hands the acquisition core in-memory controls (type import only).
+  'tools/dev/acquire-brownlow-2025-rehearsal-sources.ts': 'tooling',
   'tools/db/prepare-promotion-source.ts': 'tooling',
   'tools/db/promotion-source-dependencies.ts': 'tooling',
   'tools/db/promotion-source-dependency-rehearsal.ts': 'tooling',

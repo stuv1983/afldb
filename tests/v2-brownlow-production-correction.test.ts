@@ -115,38 +115,71 @@ describe('Brownlow fixture-identity prerequisite (stage B0)', () => {
     mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, 'manifest.json'), '{"season":2025}');
     expect(() => loadFixturePrerequisite(root, FIXTURE_PREREQUISITE_PIN.label)).toThrow(/differs from the pinned bytes/);
   });
-  // AFLDB-ISSUE-412 round 2 (owner decision of 2026-12-22): every known copy of this 2025 AFL API snapshot descends
-  // from the ISSUE-331 quarantined store, and the owner withheld those derivatives. The two tests below are therefore
-  // an EXPLICIT opt-in: they run only when AFLDB_B0_RETAINED_ROOT names an owner-authorised root, with no checkout
-  // default, so a routine run never reads, hashes or copies a withheld copy. Otherwise they are declared skips counted
-  // as BLOCKED (never as passed; docs/testing.md "Skip reconciliation"). With the root set, absence still FAILS.
-  // This is a deliberate exception to round 1's skip-to-failure conversion.
-  const retainedRoot = process.env.AFLDB_B0_RETAINED_ROOT ?? '';
-  const b0Authorised = retainedRoot !== '';
-  const B0_BLOCKED = '[blocked: owner-withheld 2025 AFL API snapshot; set AFLDB_B0_RETAINED_ROOT to an authorised root] ';
-  const requireRetained = (label: string): void => requireSourceSnapshot(
-    join(retainedRoot, 'data', 'sources', 'afl_api', 'fixtures', label),
-    'AFL API 2025 fixture snapshot, the Brownlow stage B0 prerequisite (data/sources/afl_api/fixtures)',
+  // AFLDB-ISSUE-413 (owner decision of 2026-12-22: fresh acquisition and re-pin). The withheld 2026-10-20 bytes
+  // (ISSUE-331 lineage) are never read. B1 and B2 prove the SAME governed stage B0 loader on the fresh public acquisition
+  // re-pinned in tools/dev/brownlow-2025-rehearsal-pin.ts, against the HISTORICAL build contract (212 built, the four
+  // finals refused). They run when AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT names the rehearsal source root (no checkout
+  // default); otherwise they are declared skips counted as BLOCKED, never as passed. With the root set, absence FAILS.
+  // The production pin FIXTURE_PREREQUISITE_PIN is unchanged: its manifest embeds the 2026-10-20 retrieval times, so no
+  // fresh acquisition can reproduce it (recorded as irreproducible in AFLDB-ISSUE-413).
+  const rehearsalRoot = process.env.AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT ?? '';
+  const b0Ready = rehearsalRoot !== '';
+  const B0_BLOCKED = '[blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT); AFLDB-ISSUE-413] ';
+  const requireRehearsal = (label: string): void => requireSourceSnapshot(
+    join(rehearsalRoot, 'data', 'sources', 'afl_api', 'fixtures', label),
+    'AFL API 2025 fixture snapshot re-pinned for the Brownlow rehearsal (AFLDB-ISSUE-413)',
   );
-  it.runIf(b0Authorised)(`${b0Authorised ? '' : B0_BLOCKED}loads the retained authentic snapshot: 212 records, four finals refusals, stable digest`, async () => {
+  it('the rehearsal pin keeps the historical contract and cannot be selected by the production loader', async () => {
     const { loadFixturePrerequisite, FIXTURE_PREREQUISITE_PIN } = await import('../tools/v2/brownlow-fixture-prerequisite');
-    requireRetained(FIXTURE_PREREQUISITE_PIN.label);
-    const a = loadFixturePrerequisite(retainedRoot, FIXTURE_PREREQUISITE_PIN.label);
-    const b = loadFixturePrerequisite(retainedRoot, FIXTURE_PREREQUISITE_PIN.label);
+    const { BROWNLOW_2025_REHEARSAL_FIXTURE_CONTRACT: c, rehearsalFixturePin, WITHHELD_2025_LABELS } = await import('../tools/dev/brownlow-2025-rehearsal-pin');
+    // The governed production pin is untouched (stage B0 executed on 2026-11-02 against these bytes).
+    expect(FIXTURE_PREREQUISITE_PIN).toMatchObject({ season: 2025, label: 'afl-api-2025-2026-10-20-014218',
+      manifestSha256: '46a793d8874ff7e1063e4323cb14154f7852dfd184679588dfae58f59b769b36', builtRecords: 212 });
+    // The rehearsal contract IS the historical one, value for value; it was not re-derived from the fresh bytes.
+    expect([c.season, c.scopeKey, c.builtRecords, [...c.refusedProviderMatchIds]]).toEqual([FIXTURE_PREREQUISITE_PIN.season,
+      FIXTURE_PREREQUISITE_PIN.scopeKey, FIXTURE_PREREQUISITE_PIN.builtRecords, [...FIXTURE_PREREQUISITE_PIN.refusedProviderMatchIds]]);
+    const pin = rehearsalFixturePin();
+    expect(pin.label).not.toBe(FIXTURE_PREREQUISITE_PIN.label);
+    expect(WITHHELD_2025_LABELS).not.toContain(pin.label);
+    expect(pin.manifestSha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(pin.manifestSha256).not.toBe(FIXTURE_PREREQUISITE_PIN.manifestSha256);
+    // Review L4: the production runner loads stage B0 with exactly two arguments (the default production pin) and
+    // refuses any loaded snapshot that is not bound to that pin, so a rehearsal pin cannot reach its write path.
+    const { readFileSync: rf } = await import('node:fs');
+    const runner = rf(join(__dirname, '..', 'tools', 'v2', 'brownlow-production-correction.ts'), 'utf8');
+    expect(runner.match(/loadFixturePrerequisite\(([^()]|\([^()]*\))*\)/g)).toEqual(["loadFixturePrerequisite(process.cwd(), opt('--snapshot-label'))"]);
+    expect(runner).toContain('if (fixtureStage.pin !== FIXTURE_PREREQUISITE_PIN) throw');
+    expect(runner).not.toMatch(/brownlow-2025-rehearsal-pin|rehearsalFixturePin/);
+    // The production entry point (no pin argument) refuses the rehearsal label before reading anything.
+    expect(() => loadFixturePrerequisite('/nonexistent-root', pin.label)).toThrow(/only the pinned snapshot 'afl-api-2025-2026-10-20-014218'/);
+  });
+  it.runIf(b0Ready)(`${b0Ready ? '' : B0_BLOCKED}loads the re-pinned 2025 snapshot through the governed loader: 212 records, four finals refusals, stable digest`, async () => {
+    const { loadFixturePrerequisite, FIXTURE_PREREQUISITE_PIN } = await import('../tools/v2/brownlow-fixture-prerequisite');
+    const { rehearsalFixturePin, BROWNLOW_2025_REHEARSAL_FIXTURE_CONTRACT } = await import('../tools/dev/brownlow-2025-rehearsal-pin');
+    const pin = rehearsalFixturePin();
+    requireRehearsal(pin.label);
+    const a = loadFixturePrerequisite(rehearsalRoot, pin.label, pin);
+    const b = loadFixturePrerequisite(rehearsalRoot, pin.label, pin);
     expect(a.records).toHaveLength(212);
     expect(a.observation.refusedProviderMatchIds).toEqual([...FIXTURE_PREREQUISITE_PIN.refusedProviderMatchIds]);
     expect(a.observation.recordsDigest).toBe(b.observation.recordsDigest);
-    expect(a.observation.manifestSha256).toBe(FIXTURE_PREREQUISITE_PIN.manifestSha256);
+    // Record-level equality with the 2026-10-20 bytes the production stage B0 plan covered (recorded 2 Nov 2026).
+    expect(a.observation.recordsDigest).toBe(BROWNLOW_2025_REHEARSAL_FIXTURE_CONTRACT.historicalRecordsDigest);
+    expect(a.observation.manifestSha256).toBe(pin.manifestSha256);
+    expect(a.pin).toBe(pin);
   });
-  it.runIf(b0Authorised)(`${b0Authorised ? '' : B0_BLOCKED}refuses a single changed byte in a retained fixture file`, async () => {
-    const { loadFixturePrerequisite, FIXTURE_PREREQUISITE_PIN } = await import('../tools/v2/brownlow-fixture-prerequisite');
-    requireRetained(FIXTURE_PREREQUISITE_PIN.label);
+  it.runIf(b0Ready)(`${b0Ready ? '' : B0_BLOCKED}refuses a single changed byte in a re-pinned fixture file`, async () => {
+    const { loadFixturePrerequisite } = await import('../tools/v2/brownlow-fixture-prerequisite');
+    const { rehearsalFixturePin } = await import('../tools/dev/brownlow-2025-rehearsal-pin');
+    const pin = rehearsalFixturePin();
+    requireRehearsal(pin.label);
     const { cpSync, mkdtempSync, readFileSync, writeFileSync, chmodSync } = await import('node:fs');
     const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
-    const root = mkdtempSync(join(tmpdir(), 'b0-drift-')); cpSync(join(retainedRoot, 'data', 'sources', 'afl_api', 'fixtures', FIXTURE_PREREQUISITE_PIN.label), join(root, 'data', 'sources', 'afl_api', 'fixtures', FIXTURE_PREREQUISITE_PIN.label), { recursive: true });
-    cpSync(join(retainedRoot, 'data', 'reference'), join(root, 'data', 'reference'), { recursive: true });
-    const file = join(root, 'data', 'sources', 'afl_api', 'fixtures', FIXTURE_PREREQUISITE_PIN.label, '00-season-matches.json');
+    const root = mkdtempSync(join(tmpdir(), 'b0-drift-'));
+    cpSync(join(rehearsalRoot, 'data', 'sources', 'afl_api', 'fixtures', pin.label), join(root, 'data', 'sources', 'afl_api', 'fixtures', pin.label), { recursive: true });
+    cpSync(join(rehearsalRoot, 'data', 'reference'), join(root, 'data', 'reference'), { recursive: true });
+    const file = join(root, 'data', 'sources', 'afl_api', 'fixtures', pin.label, '00-season-matches.json');
     chmodSync(file, 0o644); writeFileSync(file, `${readFileSync(file, 'utf8')} `);
-    expect(() => loadFixturePrerequisite(root, FIXTURE_PREREQUISITE_PIN.label)).toThrow(/sha256 mismatch/);
+    expect(() => loadFixturePrerequisite(root, pin.label, pin)).toThrow(/sha256 mismatch/);
   });
 });
