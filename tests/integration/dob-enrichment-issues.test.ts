@@ -9,7 +9,13 @@ import postgres from 'postgres';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 import { sql } from '@/db/client';
-import { acceptBirthDateDiscrepancyLocked } from '@/db/queries/player-discrepancies';
+import {
+  ACCEPTANCE_BUSY,
+  acceptBirthDateDiscrepancy,
+  acceptBirthDateDiscrepancyLocked,
+  listBirthDateDisagreements,
+  readBirthDateEvidenceToken,
+} from '@/db/queries/player-discrepancies';
 
 import { lockBirthDateEnrichment, unlockBirthDateEnrichment } from './draft-lock';
 import { createImportRoleParityHarness } from './import-role-parity';
@@ -1389,11 +1395,80 @@ print(json.dumps(out, sort_keys=True))
         const filed = stage('file', null);
         pid = filed.pid;
         expect(filed).toMatchObject({ counts: { filed: 1, updated: 0, removed: 0 }, open: 1, dob: '1990-01-01', disputed: true });
-        const [open] = await sql<{ id: string; token: string; details: { disputed_by: unknown } }[]>`
-          SELECT id::text AS id, md5(coalesce(details::text, '')) AS token, details FROM data_issues
+        const [row0] = await sql<{ id: string; details: { disputed_by: unknown } }[]>`
+          SELECT id::text AS id, details FROM data_issues
            WHERE entity_type = 'player' AND entity_id = ${pid} AND issue_type = 'dob_conflict' AND resolved_at IS NULL`;
+        // The token the page renders into the form (read model, app role) is the one the mutation recomputes.
+        const shown = (await listBirthDateDisagreements({ filter: 'open', limit: 1000 }, sql)).rows.find((r) => r.issueId === row0.id);
+        expect(shown).toMatchObject({ playerId: pid, storedDob: '1990-01-01' });
+        expect(shown!.assertions.length).toBeGreaterThan(0);
+        const open = { ...row0, token: shown!.evidenceToken };
+        expect(await readBirthDateEvidenceToken(sql, open.id)).toBe(open.token);
         const accept = (over: Partial<Parameters<typeof acceptBirthDateDiscrepancyLocked>[1]> = {}) => importSql.begin((tx) =>
           acceptBirthDateDiscrepancyLocked(tx, { issueId: open.id, evidenceToken: open.token, reason, adminUserId: admin.id, ...over }));
+        const unchanged = async () => {
+          const [state] = await sql<{ resolved: boolean; dob: string; disputed: boolean; edits: number }[]>`
+            SELECT (SELECT resolved_at IS NOT NULL FROM data_issues WHERE id = ${open.id}::bigint) AS resolved,
+                   (SELECT dob::text FROM players WHERE id = ${pid}) AS dob,
+                   (SELECT dob_disputed FROM players WHERE id = ${pid}) AS disputed,
+                   (SELECT count(*)::int FROM data_edits WHERE table_name = 'players' AND row_id = ${pid}) AS edits`;
+          expect(state).toEqual({ resolved: false, dob: '1990-01-01', disputed: true, edits: 0 });
+        };
+
+        // Review RE LOW-1, a real race: another session changes the stored date while the acceptance is in flight.
+        // The acceptance takes the issue lock, waits on the player lock, and then must refuse: the administrator
+        // never saw the new date.
+        {
+          let locked!: () => void;
+          let release!: () => void;
+          const isLocked = new Promise<void>((resolve) => { locked = resolve; });
+          const gate = new Promise<void>((resolve) => { release = resolve; });
+          const holder = sql.begin(async (t) => {
+            await t`UPDATE players SET dob = '1990-01-02' WHERE id = ${pid}`;
+            locked();
+            await gate;
+          });
+          await isLocked;
+          const pending = accept();
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          release();
+          await holder;
+          expect(await pending).toMatchObject({ ok: false, error: expect.stringContaining('evidence changed') });
+          expect(await readBirthDateEvidenceToken(sql, open.id)).not.toBe(open.token);
+          await sql`UPDATE players SET dob = '1990-01-01' WHERE id = ${pid}`;
+          expect(await readBirthDateEvidenceToken(sql, open.id)).toBe(open.token);
+          await unchanged();
+        }
+
+        // Review RE LOW-3, a real lock: while another session holds the issue row (as the birth-date stage does), the
+        // admin path's own connection gives up after its lock timeout with the retryable message, and changes nothing.
+        {
+          let locked!: () => void;
+          let release!: () => void;
+          const isLocked = new Promise<void>((resolve) => { locked = resolve; });
+          const gate = new Promise<void>((resolve) => { release = resolve; });
+          const holder = sql.begin(async (t) => {
+            await t`SELECT id FROM data_issues WHERE id = ${open.id}::bigint FOR UPDATE`;
+            locked();
+            await gate;
+          });
+          await isLocked;
+          const savedUrl = process.env.AFLDB_IMPORT_DATABASE_URL;
+          process.env.AFLDB_IMPORT_DATABASE_URL = process.env.AFLDB_TEST_IMPORT_DATABASE_URL;
+          const t0 = Date.now();
+          try {
+            expect(await acceptBirthDateDiscrepancy({ issueId: open.id, evidenceToken: open.token, reason, adminUserId: admin.id }))
+              .toEqual({ ok: false, error: ACCEPTANCE_BUSY });
+          } finally {
+            process.env.AFLDB_IMPORT_DATABASE_URL = savedUrl;
+            release();
+            await holder;
+          }
+          const waited = Date.now() - t0;
+          expect(waited).toBeGreaterThanOrEqual(4_500);
+          expect(waited).toBeLessThan(20_000);
+          await unchanged();
+        }
 
         // Refused: no reason, or evidence other than what the administrator was shown. Nothing changes.
         expect(await accept({ reason: '' })).toMatchObject({ ok: false, error: expect.stringContaining('required') });

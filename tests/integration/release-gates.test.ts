@@ -68,7 +68,11 @@ import {
 import { assertNoLeakedFixtureSeasons } from './leaked-fixtures';
 import { requireSourceSnapshot } from '../source-snapshots';
 import { runAdvancedSearch } from '@/db/queries/advanced-search';
-import { acceptBacklogDiscrepancyLocked, acceptBirthDateDiscrepancyLocked } from '@/db/queries/player-discrepancies';
+import {
+  acceptBacklogDiscrepancyLocked,
+  acceptBirthDateDiscrepancyLocked,
+  readBirthDateEvidenceToken,
+} from '@/db/queries/player-discrepancies';
 import { runMatchSearch } from '@/db/queries/match-search';
 import { parseAdvancedQuery } from '@/search/advanced-spec';
 import { parseMatchSearchQuery } from '@/search/match-spec';
@@ -1161,8 +1165,9 @@ describe('gate: draft links', () => {
         retained: await retainedBirthDateViolations(q, only), ...(await disputedDateViolations(q, only)),
         unrecorded: await unrecordedDisagreementViolations(q, only),
       };
-      const [{ token }] = await q<{ token: string }[]>`
-        SELECT md5(coalesce(details::text, '')) AS token FROM data_issues WHERE id = ${issue.id}::bigint`;
+      // The page's own token (details, stored date and the evidence shown), as the form would present it.
+      const token = (await readBirthDateEvidenceToken(tx, issue.id))!;
+      expect(token).toMatch(/^[0-9a-f]{32}$/);
       const dobAccepted = await acceptBirthDateDiscrepancyLocked(tx, {
         issueId: issue.id, evidenceToken: token, reason, adminUserId: admin.id,
       });

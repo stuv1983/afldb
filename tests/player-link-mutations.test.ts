@@ -61,7 +61,10 @@ import {
   acceptBirthDateDiscrepancyAction,
 } from '@/app/admin/player-links/discrepancies/actions';
 import {
+  ACCEPTANCE_BUSY,
+  ACCEPTANCE_LOCK_TIMEOUT,
   ACCEPTANCE_PREFIX,
+  ACCEPTANCE_STATEMENT_TIMEOUT,
   acceptBacklogDiscrepancy,
   acceptBirthDateDiscrepancy,
   isAcceptanceResolution,
@@ -4312,14 +4315,24 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
     expect(writes(seen)).toEqual([]);
   });
 
-  const dobTx = (over: Partial<{ resolvedAt: string | null; token: string; entityType: string }> = {}) => {
-    const o = { resolvedAt: null, token: 'a'.repeat(32), entityType: 'player', ...over };
-    return fakeTransaction((text) => {
-      if (text.startsWith('SELECT entity_id::int AS "playerId"')) return [{ playerId: 6356, resolvedAt: o.resolvedAt, token: o.token, entityType: o.entityType }];
+  // `token` is what the database computes NOW (read after both row locks); the form always presents 'a' x 32.
+  const dobTx = (over: Partial<{ resolvedAt: string | null; token: string; entityType: string; assertions: number }> = {}) => {
+    const o = { resolvedAt: null, token: 'a'.repeat(32), entityType: 'player', assertions: 1, ...over };
+    const fake = fakeTransaction((text) => {
+      if (text.startsWith('SELECT entity_id::int AS "playerId"')) return [{ playerId: 6356, resolvedAt: o.resolvedAt, entityType: o.entityType, assertions: o.assertions }];
       if (text.startsWith('SELECT dob_disputed AS disputed')) return [{ disputed: true, dob: '1997-03-06' }];
+      if (text.startsWith('SELECT md5(concat_ws(')) return [{ token: o.token }];
       if (text.startsWith('UPDATE players p')) return [{ disputed: false }];
       return [];
     });
+    // readBirthDateEvidenceToken uses tx.unsafe (the token SQL is shared with the page's read model).
+    fake.tx.unsafe = vi.fn((text: string, values: unknown[] = []) => {
+      const compacted = text.replace(/\s+/g, ' ').trim();
+      fake.seen.push({ text: compacted, values });
+      if (compacted.startsWith('SELECT md5(concat_ws(')) return Promise.resolve([{ token: o.token }]);
+      return Promise.resolve([]);
+    });
+    return fake;
   };
 
   it('accepts a birth-date issue: resolves it, recomputes dob_disputed, audits it in data_edits, never writes dob', async () => {
@@ -4340,11 +4353,12 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
     expect(audit.values.slice(5)).toEqual([5, REASON]);
   });
 
-  it('refuses a birth-date acceptance on a stale token, a resolved row or a non-player row, writing nothing', async () => {
+  it('refuses a birth-date acceptance on a stale token, a resolved row, a non-player row or no assertion, writing nothing', async () => {
     for (const [over, expected] of [
       [{ token: 'b'.repeat(32) }, 'The evidence changed'],
       [{ resolvedAt: '2026-12-22 10:00:00+00' }, 'already resolved'],
       [{ entityType: 'draft_person' }, 'Unknown issue'],
+      [{ assertions: 0 }, 'no source assertion'],          // review RE LOW-4
     ] as const) {
       const { tx, seen } = dobTx(over);
       installImportClient(tx);
@@ -4352,6 +4366,61 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
       expect(result).toMatchObject({ ok: false, error: expect.stringContaining(expected) });
       expect(writes(seen)).toEqual([]);
     }
+  });
+
+  it('reads the birth-date token only after locking the issue and then the player, over what the page displays', async () => {
+    // Review RE LOW-1: the stored date (and the evidence shown) is in the token, compared with both rows locked.
+    const { tx, seen } = dobTx();
+    installImportClient(tx);
+    expect(await acceptBirthDateDiscrepancy({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON, adminUserId: 5 }))
+      .toMatchObject({ ok: true });
+    const issue = seen.findIndex((q) => q.text.startsWith('SELECT entity_id::int AS "playerId"'));
+    const player = seen.findIndex((q) => q.text.startsWith('SELECT dob_disputed AS disputed'));
+    const token = seen.findIndex((q) => q.text.startsWith('SELECT md5(concat_ws('));
+    expect(seen[issue].text).toContain('FOR UPDATE');
+    expect(seen[player].text).toContain('FOR UPDATE');
+    expect(issue).toBeLessThan(player);
+    expect(player).toBeLessThan(token);
+    expect(token).toBeLessThan(seen.findIndex((q) => q.text.startsWith('UPDATE data_issues')));
+    for (const shown of ['d.details::text', 'p.dob::text', 'p.dob_confidence::text', 'player_birth_evidence', 'p.dob_evidence_id']) {
+      expect(seen[token].text).toContain(shown);
+    }
+    expect(seen[token].values).toEqual(['88']);
+  });
+
+  it('bounds every acceptance by a lock and statement timeout, and maps a timeout to a clean, retryable refusal', async () => {
+    // Review RE LOW-3: the first statement of the import-role transaction sets both, transaction-locally.
+    const { tx, seen } = backlogTx();
+    installImportClient(tx);
+    expect(await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 })).toMatchObject({ ok: true });
+    expect(seen[0].text).toBe("SELECT set_config('lock_timeout', ?, true), set_config('statement_timeout', ?, true)");
+    expect(seen[0].values).toEqual([ACCEPTANCE_LOCK_TIMEOUT, ACCEPTANCE_STATEMENT_TIMEOUT]);
+    expect(ACCEPTANCE_LOCK_TIMEOUT).toBe('5s');
+
+    const failing = (code: string, message: string) => fakeTransaction((text) => {
+      if (text.startsWith('SELECT entity_id::int AS "playerId"') || text.startsWith('SELECT id, player_id AS "playerId"')) {
+        throw Object.assign(new Error(message), { code });
+      }
+      if (text.startsWith('SELECT issue_key AS "issueKey"')) return [{ issueKey: 'draftguru-person:/players/x-1' }];
+      return [];
+    });
+    for (const [code, message] of [['55P03', 'canceling statement due to lock timeout'], ['57014', 'canceling statement due to statement timeout']]) {
+      const backlog = failing(code, message);
+      installImportClient(backlog.tx);
+      expect(await acceptBacklogDiscrepancy({ issueId: '41', expectedReportedGames: 3, reason: REASON, adminUserId: 5 }))
+        .toEqual({ ok: false, error: ACCEPTANCE_BUSY });
+      expect(writes(backlog.seen)).toEqual([]);
+      const dob = failing(code, message);
+      installImportClient(dob.tx);
+      expect(await acceptBirthDateDiscrepancy({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON, adminUserId: 5 }))
+        .toEqual({ ok: false, error: ACCEPTANCE_BUSY });
+      expect(writes(dob.seen)).toEqual([]);
+    }
+    // Any other database error keeps the generic wording.
+    const other = failing('23505', 'duplicate key value');
+    installImportClient(other.tx);
+    expect(await acceptBirthDateDiscrepancy({ issueId: '88', evidenceToken: 'a'.repeat(32), reason: REASON, adminUserId: 5 }))
+      .toEqual({ ok: false, error: 'The acceptance could not be recorded: duplicate key value' });
   });
 
   const form = (fields: Record<string, string>) => {
