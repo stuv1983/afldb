@@ -1,0 +1,559 @@
+{
+  "design": "classic",
+  "base": "http://127.0.0.1:3720",
+  "results": [
+    {
+      "name": "all clubs 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "all clubs adds no robots directive of its own (same as /seasons/2027)",
+      "pass": true,
+      "detail": {
+        "page": "noindex, nofollow",
+        "siteDefault": "noindex, nofollow"
+      }
+    },
+    {
+      "name": "all clubs canonical is itself",
+      "pass": true,
+      "detail": "http://localhost:3100/seasons/2027/fixtures"
+    },
+    {
+      "name": "all clubs served from the ISR cache",
+      "pass": true,
+      "detail": "HIT"
+    },
+    {
+      "name": "?club=richmond 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "?club=richmond noindex, follow",
+      "pass": true,
+      "detail": "noindex, follow"
+    },
+    {
+      "name": "?club=richmond canonical is the unfiltered page",
+      "pass": true,
+      "detail": "http://localhost:3100/seasons/2027/fixtures"
+    },
+    {
+      "name": "?club=richmond is not ISR-cached",
+      "pass": true,
+      "detail": {
+        "x-nextjs-cache": null,
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "name": "?club=richmond carries no cancellation reason",
+      "pass": true
+    },
+    {
+      "name": "?club=west-coast 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "?club=west-coast noindex, follow",
+      "pass": true,
+      "detail": "noindex, follow"
+    },
+    {
+      "name": "?club=west-coast canonical is the unfiltered page",
+      "pass": true,
+      "detail": "http://localhost:3100/seasons/2027/fixtures"
+    },
+    {
+      "name": "?club=west-coast is not ISR-cached",
+      "pass": true,
+      "detail": {
+        "x-nextjs-cache": null,
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "name": "?club=west-coast carries no cancellation reason",
+      "pass": true
+    },
+    {
+      "name": "?club=fitzroy 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "?club=fitzroy noindex, follow",
+      "pass": true,
+      "detail": "noindex, follow"
+    },
+    {
+      "name": "?club=fitzroy canonical is the unfiltered page",
+      "pass": true,
+      "detail": "http://localhost:3100/seasons/2027/fixtures"
+    },
+    {
+      "name": "?club=fitzroy is not ISR-cached",
+      "pass": true,
+      "detail": {
+        "x-nextjs-cache": null,
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "name": "?club=fitzroy carries no cancellation reason",
+      "pass": true
+    },
+    {
+      "name": "?club=not-a-club 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "?club=not-a-club noindex, follow",
+      "pass": true,
+      "detail": "noindex, follow"
+    },
+    {
+      "name": "?club=not-a-club canonical is the unfiltered page",
+      "pass": true,
+      "detail": "http://localhost:3100/seasons/2027/fixtures"
+    },
+    {
+      "name": "?club=not-a-club is not ISR-cached",
+      "pass": true,
+      "detail": {
+        "x-nextjs-cache": null,
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "name": "?club=not-a-club carries no cancellation reason",
+      "pass": true
+    },
+    {
+      "name": "hostile ?club= 200 (no 500)",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "hostile ?club= value never appears as markup (no raw <script>alert, no unescaped quote-break)",
+      "pass": true,
+      "detail": {
+        "occurrences": 2,
+        "contexts": [
+          "\\\"seasons\\\",\\\"2027\\\",\\\"fixtures?club=%22%3E%3Cscript%3Ealert%28411%29%3C%2Fscript%3E\\\"],\\\"q\\\":\\\"?club=%22%3E%3Cscript%3Ealert(411)%3C%2Fscript%3E\\\",\\\"i\\\":false,\\\"f\\\":[[[\\\"\\\",{\\\"children\\\":[\\",
+          "\\\":[\\\"fixtures\\\",{\\\"children\\\":[\\\"by-club\\\",{\\\"children\\\":[\\\"__PAGE__?{\\\\\\\"club\\\\\\\":\\\\\\\"\\\\\\\\\\\\\\\"\\u003e\\u003cscript\\u003ealert(411)\\u003c/script\\u003e\\\\\\\"}\\\",{},\\\"$undefined\\\",\\\"$undefined\\\","
+        ]
+      }
+    },
+    {
+      "name": "5000-char ?club= answers 200 or a clean 4xx (no 500)",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "repeated ?club= 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "empty ?club= serves the cached all-clubs page",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "robots": "noindex, nofollow",
+        "cache": "HIT"
+      }
+    },
+    {
+      "name": "season with no fixture + ?club= is 404",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "name": "/seasons/2027/fixtures HTML and RSC payload carry no cancellation reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rsc": 307
+      }
+    },
+    {
+      "name": "/seasons/2026/fixtures HTML and RSC payload carry no cancellation reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rsc": 307
+      }
+    },
+    {
+      "name": "/seasons/2027 HTML and RSC payload carry no cancellation reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rsc": 307
+      }
+    },
+    {
+      "name": "/clubs/richmond HTML and RSC payload carry no cancellation reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rsc": 307
+      }
+    },
+    {
+      "name": "/clubs/west-coast HTML and RSC payload carry no cancellation reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rsc": 307
+      }
+    },
+    {
+      "name": "/clubs/adelaide HTML and RSC payload carry no cancellation reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rsc": 307
+      }
+    },
+    {
+      "name": "/clubs/carlton HTML and RSC payload carry no cancellation reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rsc": 307
+      }
+    },
+    {
+      "name": "/clubs/geelong HTML and RSC payload carry no cancellation reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rsc": 307
+      }
+    },
+    {
+      "name": "/clubs/brisbane-lions HTML and RSC payload carry no cancellation reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rsc": 307
+      }
+    },
+    {
+      "name": "/seasons HTML and RSC payload carry no cancellation reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rsc": 307
+      }
+    },
+    {
+      "name": "?club=richmond RSC payload carries no cancellation reason",
+      "pass": true,
+      "detail": 307
+    },
+    {
+      "name": "/seasons lists the fixture-only 2028 season (no 2028 seasons row)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "/seasons does not list 2027 as fixture-only (it has a seasons row)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "/seasons/2028/fixtures renders without a seasons row",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "/seasons/2027 links its fixture",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "filter offers All clubs first, then every participating club",
+      "pass": true,
+      "detail": [
+        "All clubs",
+        "Adelaide",
+        "Brisbane Lions",
+        "Carlton",
+        "Collingwood",
+        "Essendon",
+        "Fremantle",
+        "Geelong",
+        "Gold Coast",
+        "Greater Western Sydney",
+        "Hawthorn",
+        "Melbourne",
+        "North Melbourne",
+        "Port Adelaide",
+        "Richmond",
+        "St Kilda",
+        "Sydney",
+        "West Coast",
+        "Western Bulldogs"
+      ]
+    },
+    {
+      "name": "filter is a GET form to the fixture page",
+      "pass": true,
+      "detail": {
+        "method": "get",
+        "action": "/seasons/2027/fixtures"
+      }
+    },
+    {
+      "name": "JS: submitting the form shows Richmond (URL + heading)",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:3720/seasons/2027/fixtures?club=richmond",
+        "h1": "2027 AFL Fixture: Richmond"
+      }
+    },
+    {
+      "name": "Richmond: status count equals the rows shown",
+      "pass": true,
+      "detail": {
+        "status": "Richmond: 24 fixtures, 13 home and 11 away",
+        "shown": 24
+      }
+    },
+    {
+      "name": "Richmond: no fixture twice (Classic row keys)",
+      "pass": true,
+      "detail": 24
+    },
+    {
+      "name": "Richmond: every row involves Richmond",
+      "pass": true,
+      "detail": {
+        "rows": 24,
+        "bad": []
+      }
+    },
+    {
+      "name": "Richmond: the unconfirmed opponent row is kept",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Richmond: home + away = total",
+      "pass": true,
+      "detail": "Richmond: 24 fixtures, 13 home and 11 away"
+    },
+    {
+      "name": "Back returns to all clubs (URL, heading, no club status, every fixture)",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:3720/seasons/2027/fixtures",
+        "h1": "2027 AFL Fixture",
+        "restoredSelect": "richmond",
+        "rows": 216
+      }
+    },
+    {
+      "name": "Forward returns to Richmond",
+      "pass": true,
+      "detail": "http://127.0.0.1:3720/seasons/2027/fixtures?club=richmond"
+    },
+    {
+      "name": "Richmond view keeps the select on Richmond",
+      "pass": true,
+      "detail": "richmond"
+    },
+    {
+      "name": "Reset link returns to all clubs, and the select reads All clubs",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:3720/seasons/2027/fixtures",
+        "select": ""
+      }
+    },
+    {
+      "name": "no JS: the form filters to West Coast",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:3720/seasons/2027/fixtures?club=west-coast",
+        "h1": "2027 AFL Fixture: West Coast",
+        "status": "West Coast: 24 fixtures, 12 home and 12 away"
+      }
+    },
+    {
+      "name": "west-coast: status count equals the rows shown",
+      "pass": true,
+      "detail": "West Coast: 24 fixtures, 12 home and 12 away"
+    },
+    {
+      "name": "brisbane-lions: status count equals the rows shown",
+      "pass": true,
+      "detail": "Brisbane Lions: 25 fixtures, 14 home and 11 away"
+    },
+    {
+      "name": "adelaide: status count equals the rows shown",
+      "pass": true,
+      "detail": "Adelaide: 23 fixtures, 11 home and 12 away"
+    },
+    {
+      "name": "finals placeholders shown (1440 light)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "finals placeholders shown (390 dark)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "2026 Richmond: every fixture links to its played match",
+      "pass": true,
+      "detail": {
+        "status": "Richmond: 23 fixtures, 11 home and 12 away",
+        "links": 23
+      }
+    },
+    {
+      "name": "a completed-match link opens the match page",
+      "pass": true,
+      "detail": {
+        "href": "/matches/16844",
+        "url": "http://127.0.0.1:3720/matches/16844"
+      }
+    },
+    {
+      "name": "Fitzroy: named empty state",
+      "pass": true,
+      "detail": "No 2027 fixture is recorded for Fitzroy."
+    },
+    {
+      "name": "hostile value: generic empty state, no script ran",
+      "pass": true,
+      "detail": {
+        "status": "No club in the 2027 fixture matches that selection.",
+        "dialog": false
+      }
+    },
+    {
+      "name": "mobile-rounds-all: round navigation present",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "mobile-rounds-richmond: round navigation present",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "mobile: a round link keeps the club view and moves to the round",
+      "pass": true,
+      "detail": {
+        "href": "#round-5",
+        "url": "http://127.0.0.1:3720/seasons/2027/fixtures?club=richmond#round-5"
+      }
+    },
+    {
+      "name": "keyboard: Tab reaches select, then submit, then reset",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "SELECT",
+          "id": "fx-club-select",
+          "text": "All clubsAdelaideBrisbane LionsCarltonCo",
+          "outline": "solid 3px",
+          "shadow": "none",
+          "focusVisible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Show fixture",
+          "outline": "solid 3px",
+          "shadow": "none",
+          "focusVisible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Show all clubs",
+          "outline": "solid 3px",
+          "shadow": "none",
+          "focusVisible": true
+        }
+      ]
+    },
+    {
+      "name": "keyboard: every filter control shows a visible focus indicator",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "SELECT",
+          "id": "fx-club-select",
+          "text": "All clubsAdelaideBrisbane LionsCarltonCo",
+          "outline": "solid 3px",
+          "shadow": "none",
+          "focusVisible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Show fixture",
+          "outline": "solid 3px",
+          "shadow": "none",
+          "focusVisible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "text": "Show all clubs",
+          "outline": "solid 3px",
+          "shadow": "none",
+          "focusVisible": true
+        }
+      ]
+    },
+    {
+      "name": "keyboard only: ArrowDown changes the club, Tab reaches \"Show fixture\", Enter submits",
+      "pass": true,
+      "detail": {
+        "picked": "st-kilda",
+        "onButton": "Show fixture",
+        "url": "http://127.0.0.1:3720/seasons/2027/fixtures?club=st-kilda"
+      }
+    },
+    {
+      "name": "/seasons fixture-only link opens the 2028 fixture",
+      "pass": true,
+      "detail": "http://127.0.0.1:3720/seasons/2028/fixtures"
+    },
+    {
+      "name": "club panel: direct link to the club’s full fixture",
+      "pass": true,
+      "detail": "/seasons/2027/fixtures?club=richmond"
+    },
+    {
+      "name": "club panel link (client navigation) lands on Richmond’s filtered fixture",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:3720/seasons/2027/fixtures?club=richmond",
+        "status": "Richmond: 24 fixtures, 13 home and 11 away"
+      }
+    },
+    {
+      "name": "club panel (West Coast): direct link present",
+      "pass": true,
+      "detail": "/seasons/2027/fixtures?club=west-coast"
+    }
+  ],
+  "summary": {
+    "total": 77,
+    "failed": 0
+  }
+}

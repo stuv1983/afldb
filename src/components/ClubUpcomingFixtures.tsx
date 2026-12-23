@@ -15,7 +15,7 @@ export function ClubUpcomingFixtures({ panel, clubName }: ClubUpcomingFixturesPr
     <section className="section" id="upcoming-fixtures" aria-labelledby="upcoming-fixtures-title">
       <h2 id="upcoming-fixtures-title">Upcoming fixtures</h2>
       <p className="section-note">
-        {clubPanelCountText(panel)} · <ClubFixtureSeasonLinks seasons={panel.seasons} />
+        {clubPanelCountText(panel)} · <ClubFixtureSeasonLinks seasons={panel.seasons} clubName={clubName} />
       </p>
       <div className="table-wrap">
         <table data-fixture-table="club-upcoming">

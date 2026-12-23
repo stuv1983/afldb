@@ -54,14 +54,34 @@ export function FixtureRoundNav({ rounds, className }: { rounds: readonly Fixtur
   );
 }
 
-/** "Full 2027 fixture" links under the club panel, one per season the upcoming fixtures belong to. */
-export function ClubFixtureSeasonLinks({ seasons }: { seasons: readonly { season: number; href: string }[] }) {
+/**
+ * The links under the club panel, one pair per season the upcoming fixtures belong to: the club's complete season
+ * fixture (the fixture page filtered to the club, owner decision A, 23 Dec 2026 evening) and the full fixture of every
+ * club.
+ *
+ * The club view is a plain `<a>` (a document navigation), never `next/link`: it shares its pathname with the cached
+ * all-clubs page and differs only by `?club=`, which `next.config.ts` rewrites on the server. Once the client router
+ * holds the all-clubs page for that pathname (the "All clubs" link beside it is prefetched as soon as it scrolls into
+ * view), a client navigation to `?club=` rendered the all-clubs page under the club URL (isolated build, 23 Dec 2026).
+ * A document request always reaches the rewrite, and nothing is prefetched for it.
+ */
+export function ClubFixtureSeasonLinks({
+  seasons, clubName,
+}: { seasons: readonly { season: number; href: string; clubHref: string | null }[]; clubName: string }) {
   return (
     <>
       {seasons.map((s, i) => (
-        <span key={s.season}>
+        <span key={s.season} data-fx-season-links={s.season}>
           {i > 0 ? ' · ' : null}
-          <Link href={s.href}>Full {s.season} fixture</Link>
+          {s.clubHref ? (
+            <>
+              <a href={s.clubHref}>{clubName}’s full {s.season} fixture</a>
+              {' · '}
+              <Link href={s.href}>All clubs</Link>
+            </>
+          ) : (
+            <Link href={s.href}>Full {s.season} fixture</Link>
+          )}
         </span>
       ))}
     </>

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { FixtureClubFilter, isFilteredEmpty } from '@/components/fixtures/FixtureClubFilter';
 import { CaSection } from '@/components/site-design/club-archive/pages/parts';
 import { CaPageHead, EmptyState, Notice } from '@/components/site-design/club-archive/pages/p3-parts';
 // P6Table, not HookedTable: a fixture holds no statistic, so the 'not rec.' key HookedTable always prints is omitted.
@@ -19,7 +20,7 @@ const COLUMNS = fixtureColumns('ds-ca-muted');
  * a round index, then one catalogue section per round. Every cell is the shared fixture view.
  */
 export function ClubArchiveSeasonFixtures({
-  season, rounds, total, recorded, seasonHref, breadcrumbs,
+  season, title, rounds, total, recorded, seasonHref, clubFilter, breadcrumbs,
 }: SeasonFixturesDesignProps) {
   return (
     <div className="ds-page" data-ds-page="season-fixtures">
@@ -29,7 +30,7 @@ export function ClubArchiveSeasonFixtures({
 
       <CaPageHead
         kicker={`Season ${season.year} · Fixture`}
-        title={`${season.year} ${season.league} Fixture`}
+        title={title}
         lede={(
           <>
             {fixtureCountText(total)} · {rounds.length} {rounds.length === 1 ? 'round' : 'rounds'}
@@ -38,7 +39,13 @@ export function ClubArchiveSeasonFixtures({
         )}
       />
 
-      {total === 0 ? (
+      {clubFilter && <FixtureClubFilter view={clubFilter} className="ds-fx-filter" />}
+      {isFilteredEmpty(clubFilter, total) ? (
+        <EmptyState title="No fixtures to show">
+          {clubFilter.status}{' '}
+          <Link href={clubFilter.action}>Show every club’s {season.year} fixture</Link>
+        </EmptyState>
+      ) : total === 0 ? (
         <EmptyState title="No fixture recorded">
           AFLDB holds no scheduled matches for {season.year}.{' '}
           {seasonHref && <Link href={seasonHref}>Back to the {season.year} season</Link>}

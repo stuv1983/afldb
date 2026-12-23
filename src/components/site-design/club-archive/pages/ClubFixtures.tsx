@@ -23,7 +23,7 @@ export function ClubArchiveClubFixtures({ panel, clubName }: ClubUpcomingFixture
           rowKey={(f) => f.key}
         />
       </div>
-      <p className="ds-fx-back"><ClubFixtureSeasonLinks seasons={panel.seasons} /></p>
+      <p className="ds-fx-back"><ClubFixtureSeasonLinks seasons={panel.seasons} clubName={clubName} /></p>
     </CaSection>
   );
 }

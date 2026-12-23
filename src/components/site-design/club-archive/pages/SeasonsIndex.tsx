@@ -11,6 +11,7 @@ import type { DsColumn } from '@/components/site-design/primitives/table-model';
 import type { SeasonsIndexDesignProps } from '@/components/site-design/pages/types';
 import type { SeasonSummary } from '@/db/queries/seasons';
 import { formatNumber, seasonPath } from '@/lib/format';
+import { FixtureSeasonsWithoutSummary } from '@/components/fixtures/FixtureParts';
 
 const columns: DsColumn<SeasonSummary>[] = [
   {
@@ -48,7 +49,7 @@ const columns: DsColumn<SeasonSummary>[] = [
  * Dropped (declared): the collapsible section header and the client sort headers. Rows keep Classic's opening
  * order, newest year first (a copy is sorted with Classic's own comparison, never the prop).
  */
-export function ClubArchiveSeasonsIndex({ seasons, described, errors, filters }: SeasonsIndexDesignProps) {
+export function ClubArchiveSeasonsIndex({ seasons, described, errors, filters, fixtureOnlySeasons }: SeasonsIndexDesignProps) {
   return (
     <div className="ds-page" data-ds-page="seasons-index" data-ds-shell-trail="">
       <CaPageHead
@@ -56,6 +57,8 @@ export function ClubArchiveSeasonsIndex({ seasons, described, errors, filters }:
         title="Seasons"
         lede={`${formatNumber(seasons.length)} seasons from 1897.${described.length > 0 ? ` · ${described.join(' · ')}` : ''}`}
       />
+
+      <FixtureSeasonsWithoutSummary seasons={fixtureOnlySeasons} className="ds-fx-back" />
 
       <FilterErrors errors={errors} />
 

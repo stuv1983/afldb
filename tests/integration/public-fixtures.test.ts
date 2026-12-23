@@ -3,10 +3,13 @@
  *
  * What only a database can prove: `void` rows are excluded; every other row comes back exactly once; the §18 played
  * resolution resolves a real `matches` row (exact and home/away swapped) and fails closed when two results make it
- * ambiguous, while results elsewhere in a round never resolve a finals label (review L-1); the writer's source key, so a
- * provider cancellation's reason is never published (review M-1); NULL date, time and venue stay NULL (never 0 or midnight);
+ * ambiguous, while results elsewhere in a round never resolve a finals label (review L-1); no cancellation reason text
+ * leaves the database, only the writer's abandoned marker as a boolean (owner decision B, 23 Dec 2026 evening, replacing
+ * review M-1's administrator exception); NULL date, time and venue stay NULL (never 0 or midnight);
  * a typed, unmapped venue keeps its text; the venue's stored state reaches the row; the "as recorded" date is the UTC
- * date of the latest stored change; the club reader returns that club's rows only; and reading writes nothing.
+ * date of the latest stored change; the club reader returns that club's rows only, and the page's in-memory club filter
+ * (owner decision A) selects exactly those rows; a fixture season with no `seasons` row is listed for `/seasons` (owner
+ * decision D); and reading writes nothing.
  * The presentation of those rows (TBC wording, zones, order, the club panel) is unit-tested in
  * `tests/public-fixtures.test.ts`.
  *
@@ -20,13 +23,18 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { sql } from '@/db/client';
-import { getClubFixtures, getSeasonFixtureCount, getSeasonFixtures, listFixtureSeasons } from '@/db/queries/fixtures';
+import {
+  getClubFixtures, getSeasonFixtureCount, getSeasonFixtures, listFixtureSeasons, listFixtureSeasonsWithoutSummary,
+} from '@/db/queries/fixtures';
 import { transitionReason } from '@/lib/acquisition/afl-api-fixture-writer';
+import { filterFixturesByClub } from '@/lib/fixtures/club-filter';
 import { groupFixtureRounds, toFixtureView } from '@/lib/fixtures/public';
 
 const admin = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
 
 const SUITE_SEASON = 2067;
+/** A fixture season with no `seasons` row (owner decision D): never given one by this suite. */
+const NO_SUMMARY_SEASON = SUITE_SEASON + 2;
 const MARKER = 'AFLDB-ISSUE-411-TEST';
 
 let clubs: number[] = [];
@@ -152,6 +160,15 @@ beforeAll(async () => {
   await played('gf', e, f, 'GF', 'grand_final');
   await played('round5-1', d, e, '5');
   await played('round5-2', e, d, '5');
+  // A fixture for a season the register has not reached (no `seasons` row), plus a void one there that must not count.
+  for (const [suffix, status] of [['no-summary', 'scheduled'], ['no-summary-void', 'void']] as const) {
+    await admin`
+      INSERT INTO fixtures (fixture_key, season, round_code, round_number, round_type, match_date, match_time,
+                            home_club_id, away_club_id, status, status_reason, confirmation, source_id, source_record_id)
+      VALUES (${`${MARKER}-${suffix}`}, ${NO_SUMMARY_SEASON}::smallint, '1', 1::smallint, 'home_and_away'::round_type,
+              NULL, NULL, ${b}, ${c}, ${status}, ${status === 'void' ? 'Entered in error' : null}, 'unconfirmed',
+              ${sourceId}, ${`${MARKER}-${suffix}`})`;
+  }
   await admin`UPDATE fixtures SET updated_at = '2066-11-01 23:30:00+00' WHERE fixture_key LIKE ${`${MARKER}%`}`;
   digestBefore = await writeDigest();
 });
@@ -183,19 +200,32 @@ describe('getSeasonFixtures (AFLDB-ISSUE-411)', () => {
     expect(by('ambiguous')).toMatchObject({ state: 'result-recorded', resultHref: `/seasons/${SUITE_SEASON}` });
     // The GF has a result, but not this label fixture's: it stays unconfirmed (review L-1).
     expect(by('label')).toMatchObject({ state: 'unconfirmed', resultHref: null, home: { kind: 'label', label: 'Winner of PF1' } });
-    expect(by('cancelled')).toMatchObject({ state: 'cancelled', statusDetail: 'Venue unavailable', resultHref: null });
+    expect(by('cancelled')).toMatchObject({ state: 'cancelled', statusText: 'Cancelled', resultHref: null });
+    expect(by('cancelled')).not.toHaveProperty('statusDetail');
     expect(by('cancelled-ambiguous')).toMatchObject({ state: 'cancelled', statusText: 'Cancelled', resultHref: null });
     expect(by('tbc').state).toBe('unconfirmed');
     expect(by('typed-venue').state).toBe('scheduled');
   });
 
-  it('never publishes the AFL API writer\'s reason for a provider cancellation (review M-1)', async () => {
+  it('no cancellation reason leaves the database, whoever wrote it; only the abandoned marker, as a boolean (owner decision B)', async () => {
     const { rows } = await getSeasonFixtures(SUITE_SEASON);
     const raw = (name: string) => rows.find((r) => r.fixtureKey === keys[name])!;
-    expect(raw('provider-cancelled')).toMatchObject({ sourceKey: 'afl_api', statusReason: PROVIDER_REASON });
-    expect(raw('cancelled')).toMatchObject({ sourceKey: 'manual_admin_edit' });
-    expect(toFixtureView(raw('provider-cancelled'))).toMatchObject({ statusText: 'Cancelled', statusDetail: null });
-    expect(toFixtureView(raw('provider-abandoned'))).toMatchObject({ statusText: 'Abandoned', statusDetail: null });
+    for (const row of rows) {
+      expect(Object.keys(row), row.fixtureKey).not.toEqual(expect.arrayContaining(['statusReason']));
+      expect(Object.keys(row), row.fixtureKey).not.toEqual(expect.arrayContaining(['sourceKey']));
+      const text = JSON.stringify(row);
+      for (const reason of ['Venue unavailable', PROVIDER_REASON, PROVIDER_ABANDONED, 'CD_M', 'Entered in error']) {
+        expect(text.includes(reason), `${row.fixtureKey}: ${reason}`).toBe(false);
+      }
+    }
+    expect([raw('cancelled'), raw('provider-cancelled'), raw('provider-abandoned'), raw('scheduled')].map((r) => r.abandoned))
+      .toEqual([false, false, true, false]);
+    expect(toFixtureView(raw('cancelled')).statusText).toBe('Cancelled');
+    expect(toFixtureView(raw('provider-cancelled')).statusText).toBe('Cancelled');
+    expect(toFixtureView(raw('provider-abandoned')).statusText).toBe('Abandoned');
+    // The same holds for the club reader, which shares the column list.
+    const [, b] = clubs;
+    for (const row of await getClubFixtures(b, SUITE_SEASON)) expect(JSON.stringify(row)).not.toMatch(/Venue unavailable|AFL API status/);
   });
 
   it('keeps NULL as NULL, a typed venue as text, and the stored venue state', async () => {
@@ -212,6 +242,34 @@ describe('getSeasonFixtures (AFLDB-ISSUE-411)', () => {
   it('reports the UTC date of the latest stored change as the recorded date', async () => {
     expect((await getSeasonFixtures(SUITE_SEASON)).recordedOn).toBe('2066-11-01');
     expect(await getSeasonFixtures(SUITE_SEASON + 1)).toEqual({ rows: [], recordedOn: null });
+  });
+
+  it('lists a fixture season with no seasons row, with its non-void count, and never a season that has one (owner decision D)', async () => {
+    const listed = await listFixtureSeasonsWithoutSummary();
+    expect(listed.find((s) => s.season === NO_SUMMARY_SEASON)).toEqual({ season: NO_SUMMARY_SEASON, count: 1 });
+    expect(listed.map((s) => s.season)).not.toContain(SUITE_SEASON);
+    const [{ n }] = await admin<{ n: number }[]>`
+      SELECT count(*)::int AS n FROM seasons WHERE year = ANY(${listed.map((s) => s.season)}::smallint[])`;
+    expect(n, 'every listed season lacks a seasons row').toBe(0);
+  });
+});
+
+describe('club filter on real rows (AFLDB-ISSUE-411 owner decision A)', () => {
+  it('selects exactly the rows the club reader returns for that season, once each, home and away, in page order', async () => {
+    // Club d: away in 'tbc', 'cancelled' and 'swapped', at home in 'cancelled-ambiguous'.
+    const [, , , d] = clubs;
+    const { rows } = await getSeasonFixtures(SUITE_SEASON);
+    const own = rows.find((r) => r.homeClubId === d)!;
+    const filter = filterFixturesByClub(rows, { kind: 'slug', slug: own.homeClubSlug! });
+    const viaReader = (await getClubFixtures(d, SUITE_SEASON)).filter((r) => r.season === SUITE_SEASON).map((r) => r.fixtureKey);
+    expect(filter.rows.map((r) => r.fixtureKey).sort()).toEqual([...viaReader].sort());
+    expect(new Set(filter.rows.map((r) => r.fixtureKey)).size).toBe(filter.rows.length);
+    expect(filter.rows.map((r) => r.fixtureKey)).toEqual(rows.filter((r) => filter.rows.includes(r)).map((r) => r.fixtureKey));
+    expect(filter.selection).toMatchObject({ kind: 'club', home: 1, away: 3 });
+    expect(filter.rows.map((r) => r.fixtureKey).sort()).toEqual([keys.tbc, keys.cancelled, keys.swapped, keys['cancelled-ambiguous']].sort());
+    // A label fixture names no club and is offered as none.
+    expect(filter.options.every((o) => o.slug !== null && o.name !== null)).toBe(true);
+    expect(filterFixturesByClub(rows, { kind: 'slug', slug: 'no-such-club-afldb-411' }).rows).toEqual([]);
   });
 });
 

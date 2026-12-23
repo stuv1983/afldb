@@ -1630,6 +1630,20 @@ sudo systemctl reload caddy
 `curl -s -o /dev/null -w '%{http_code}\n' https://<host>/seasons/2027/fixtures`
 (200; 404 means the old Caddyfile is still loaded).
 
+**The club view (AFLDB-ISSUE-411 owner decision A) needs no further proxy
+step.** `/seasons/<yyyy>/fixtures?club=<slug>` is the same public path with a
+query string, which both repository Caddyfiles already admit
+(`(/fixtures)?([?].*)?$`). Inside the application, `next.config.ts` rewrites a
+fixture-page request that carries a non-empty `club` parameter to the internal
+force-dynamic route `/seasons/<yyyy>/fixtures/by-club`, so the cached fixture
+page is unchanged and no ISR entry is written per parameter value
+(AFLDB-ISSUE-357). The production path-shape deny answers 404 to the internal
+path if it is requested directly; DEV, with no path matcher, serves it, and the
+application redirects a request there that selects no club (no `club`, or a
+blank one) to the cached fixture page. Verify with
+`curl -s -o /dev/null -w '%{http_code}\n' 'https://<host>/seasons/2027/fixtures?club=richmond'`
+(200).
+
 **Why the internet cannot reach it.** The route serves a request only when its
 forwarded client address resolves to loopback, and that value is trustworthy
 because of two things this repository controls:

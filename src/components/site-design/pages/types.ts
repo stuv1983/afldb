@@ -257,6 +257,11 @@ export type SeasonsIndexDesignProps = WithDesign & {
   described: string[];
   errors: string[];
   filters: ReactNode;
+  /**
+   * AFLDB-ISSUE-411 (owner decision D): seasons with a recorded fixture but no `seasons` row, each with its fixture page
+   * and fixture count; usually empty. Not filtered by the table's filters (it is not a season row).
+   */
+  fixtureOnlySeasons: { season: number; href: string; count: number }[];
 };
 
 /** One match of a season, as `getSeasonMatches` returns it. */
