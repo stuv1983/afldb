@@ -530,6 +530,8 @@ wrong host key refused); the wrapper end to end (T13–T20, including F-B1 at T1
   `pg_restore --exit-on-error --no-owner --no-acl` on a bare cluster. Only the three-table synthetic dump was restored. Rehearse
   once on a DEV-shaped dump in a disposable workspace before `endpoint-restore-verify.sh` is adopted;
 - the F-B1 fix itself in this harness. The harness ran the pre-fix bytes `d9544e26…`, where T16 records the finding. The fix is
-  proven by the regression case in `tests/deploy-web-unit.test.ts` and by T36–T37 on a scratch copy;
+  proven by the regression case in `tests/deploy-web-unit.test.ts`. On Linux and Node 22 the case passes, and it fails against
+  the pre-fix bytes (`validation/README.md`). The DB-free suite gave 14,794 / 0 / 24, exit 0. T36–T37 also prove the fix on a
+  scratch copy;
 - the provider's console, firewall and storage;
 - production's forced command on production itself.

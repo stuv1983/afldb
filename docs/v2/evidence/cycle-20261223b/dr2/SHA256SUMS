@@ -1,7 +1,7 @@
-4393d2d39ceb7ec976eaafb552673c754452696a93c2cc4c59cf5394cd5af38f *./ENDPOINT-RUNBOOK.md
+49360ad74ed239d52d537a6525e94b5da1e24a2ac35d47c90e7ffa2e07204e99 *./ENDPOINT-RUNBOOK.md
 9bf6ffcdfccb6330d6a5f69c35483441201a62609bd37818a8755d893fcc2e76 *./PROVIDER-COMPARISON.md
 9490d041c8c2f6fb610dff90228abc5b794900a3b77b285f80388ed5c2e910eb *./PROVIDER-ENQUIRY.md
-038b68c3f29ba9764b10b45de99b85c8f2228981541ea74a0fa196736786ae4f *./README.md
+78a48f019eab79e594f977128193f568df93acf771f09242947e9d266889e55b *./README.md
 ba3f2d4a5805bf01590a28597a8e8f90aa0f310fb4f106a55d302d50ff7fc666 *./kit/alarm-email.sh
 d80ea6f28683fb007304b89ced7d4e206834ab3a555a67859f7495c6cc9f4260 *./kit/endpoint-restore-verify.sh
 4c03866298b5a45bda7857586d599e82ef540455b430a9054bae924a7acd1984 *./sources/provider-api-extract-20261223.json
@@ -23,3 +23,17 @@ cbe0d2ff25195e7029029d0890c00a42d233969deb70c36701defa4f834cf1fd *./tests/eviden
 ddb21c6b8636921e9c3f5719fd8e08150296f51e030e26d90dfea61550956925 *./tests/evidence/run-20261223T074238Z/sshd/sshd_config
 cf664620fee95632904de9e164157fec177c68451c024a14df123a0e846bcda2 *./tests/fake-smtp.py
 ec9f09c9ce8a3cb14641f6e6fc57e4b9c4de645f24ae90c80b3f5dfbe2c69cdd *./tests/t-dr2-components.sh
+2eedf29b94f10f64fa4ef79a3a843069bed2728da0ad6aae0e97a985593cd5da *./validation/README.md
+2c6912d6a4e190532b79b283dd0faa0a5438a81fdbf9e993c41533cca20a3ceb *./validation/logs/focused-fb1.log
+725232602c4f261af085e6cfdfb67242aa9a0d8dd4eaf61bae0719e488c63f9a *./validation/logs/focused.log
+bc20a0519bd57ed3e24f3dd56ffa46950b664499e71cd069c7899af75e594aa5 *./validation/logs/negative-prefix.log
+034110ea412cd99220d5ca007f8625ac838c76ed32bc1f389cbf67565b8d84f5 *./validation/logs/preflight.log
+e87e08601e6e4c7012187750b5dea8bf304aabf5b4fd71be33cd6bb81ea8bd13 *./validation/logs/typecheck.log
+5c66f5c27a6f6c7cf252c53af5c5e2d06072614f665f4fa883a59fc9beddf57b *./validation/logs/unit-noroot-summary.txt
+cf29b373ed94e33bd203faaf17824942f2032ad582a6332d2eabd791f4200e44 *./validation/nodb.txt
+ae53170b8fadca9f9d3ae7179b1246cd1f4b89b693c9e094c49e4a3ca17f365b *./validation/reports/focused.json
+572848f9f210c73e868153d12de2f331059632fd46f03e3f470577e9a79bfba5 *./validation/scripts/env.sh
+65658a2809716451ce5a32bf96573c8e04e5ec717df8d63f738d401addfe4e33 *./validation/scripts/negative.sh
+b0db43d0fefbf3d97c668a9cf69b548aace333dffa4c2d9ecf5e2d5bc216d41a *./validation/scripts/nodb.sh
+ee59595f56a93149dbcb6c70c41575ab0650829b08dbff7859f465319299cc26 *./validation/scripts/setup.sh
+1a46f28a06244eb401edcdc0cc173cc9689c5e94a76f26580f7cc5f48a5ae085 *./validation/setup.txt

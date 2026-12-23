@@ -1,0 +1,9 @@
+== start 2026-12-23T07:46:08Z head cc5b4a7f058b4a971dde3420817baf92ae756b46 tree a49661a91ebf43f221a3521eb62b1fb4ae3b9599 status 0
+copy rc=0 status after staging: 0
+== npm ci node v22.23.2 npm 10.9.8
+npm-ci rc=0 16s
+package-lock sha256 b00efd0cd7ad6abd513016c5f8527a8ac41473ce487ce7fbd713c616939d702d
+venv pip rc=0
+python Python 3.12.3 psycopg 3.3.4
+status at end: 0
+== SETUP-DONE 2026-12-23T07:46:41Z

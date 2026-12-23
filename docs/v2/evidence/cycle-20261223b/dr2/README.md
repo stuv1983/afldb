@@ -14,6 +14,7 @@ instruction §8, ISSUE-351 (D-R2) and ISSUE-352 (endpoint M).
 | `tests/t-dr2-components.sh`, `tests/fake-smtp.py` | The disposable-infrastructure harness (unprivileged; user-space sshd, private PG16, fake relay) and its test relay. |
 | `tests/evidence/` | Console output and run artefacts of the final runs. No private keys or secrets. |
 | `sources/provider-api-extract-20261223.json` | The unauthenticated public API extracts the comparison cites. |
+| `validation/` | Linux and Node 22 validation of the F-B1 fix: focused 47/0/0; DB-free 14,794/0/24, exit 0; negative control on the pre-fix bytes fails as expected. |
 | `SHA256SUMS` | Hashes of every file above. |
 
 **Result.** The harness passed with 55 pass / 0 fail / 0 skip, exit 0, in each of two consecutive runs. It was re-run after review RB;
