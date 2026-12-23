@@ -22,7 +22,7 @@ Nothing below records a decision the owner did not make.
 | **D-411-10** Settle posts the fan-out | Not addressed. | **OUTSTANDING (unchanged).** | Settles post nothing (D-232-3). | Opt-in `--revalidate` flag (recommended), default-on, or never. |
 | **D-411-11** 24 h club-panel bound | B approves the six-row panel; staleness not addressed. | **OUTSTANDING (unchanged).** | Unchanged; the new club view (`?club=`) is never stale. | (a) accept, (b) club page `revalidate = 3600`, (c) configure `AFLDB_REVALIDATE_*` on production + D-411-10. |
 | **D-411-12** Admin cancellation reasons public? | B: "Do not publish free-text administrative cancellation reasons to ordinary users." | **Decided: no.** | Structural: the public reader no longer selects `status_reason` or the writer's source; SQL returns only an `abandoned` boolean (writer's `abandoned:` marker). Nothing in public HTML, RSC payload, JSON or metadata can carry a reason. The admin cancel form now says the reason is not public. | None. |
-| **Club filter** (Stream X's "requirement without a decision") | A: "I approve adding the ability to view an individual club's entire fixture for a selected season." | **Decided; implemented.** | See `README.md` (owner requirement checklist). | None. |
+| **Club filter** (Stream X's "requirement without a decision") | A: "I approve adding the ability to view an individual club's entire fixture for a selected season." | **Decided; implemented.** | See "Owner requirement A, how each is met" below; validation in `README.md`. | None. |
 | **L-3** dropped undated fixture stays upcoming / **N-1** played final with a label | Not addressed. | **OUTSTANDING (refresh cadence, D-411-10/11).** | Unchanged. | As D-411-10/11. |
 
 ## Owner requirement A, how each is met
@@ -34,11 +34,11 @@ Nothing below records a decision the owner did not make.
 | All its applicable matches, home and away | `filterFixturesByClub`: every row where the club is home or away | unit (counts `[4,4,6,3]`), integration (equals the club reader), browser (status count = rows shown; every row names the club) |
 | Chronological and round ordering | rows filtered from the page's own ordered list, grouped by the same rounds | unit |
 | Legitimate unconfirmed opponents | a row is kept when the club is one side, whatever the other side holds (label or unconfirmed club) | unit, browser `unconfirmed opponent row is kept`, screenshot `unconfirmed-opponent-richmond` |
-| No duplicates | one pass over unique rows; void rows excluded in SQL | unit, browser `no fixture twice` |
+| No duplicates | one pass over unique rows; void rows excluded in SQL | unit, browser `no fixture twice (Classic row keys)` |
 | Accurate count | "Richmond: N fixtures, H home and A away" from the filtered rows | unit, browser `status count equals the rows shown`, `home + away = total` |
 | Shareable URL | `?club=<slug>`; GET form | browser `JS: submitting the form …` |
 | Back / forward | ordinary document/RSC navigations | browser `Back returns …`, `Forward returns …` |
 | Clear reset | "Show all clubs" link (and the "All clubs" option) | browser `Reset link …` |
 | Invalid parameter safe | first value only, trimmed, lowercased, ≤ 64 chars, `[a-z0-9-]` shape; otherwise "No club in the <year> fixture matches that selection."; a known club absent this season is named from `clubs`; the raw value is never echoed; `noindex, follow`, canonical to the unfiltered page; force-dynamic (no ISR entry per value) | unit (hostile, repeated, uppercase, long), browser (hostile value, 5000 chars, repeated) |
 | Without JavaScript | plain `<form method="get">` with a submit button | browser `no JS: the form filters …` |
-| Panel link | "<Club>'s full <year> fixture" + "All clubs" on every club panel | unit, browser `club panel …` |
+| Panel link | "<Club>'s full <year> fixture" + "All clubs" on every club panel | unit (the link is a document link, not next/link: see README "Defects"), browser `club panel …` |

@@ -1,0 +1,40 @@
+AFLDB-ISSUE-411, cycle 23 Dec 2026 (b), stream F: test runs (host streamanator, Node v22.23.2, private cluster
+/mnt/ssd/afldb-cycle-20261223b/F/pg on 127.0.0.1:55830; checkout F/app of branch claude/c23b-411)
+
+Full DB-free suite (npm run test:unit), scripts/unit.sh
+  r3  e9361b7e  Test Files 220 passed | 1 skipped (221); Tests 14826 passed | 0 failed | 24 skipped (14850); rc 0
+  r4  4cf11cbf  Test Files 220 passed | 1 skipped (221); Tests 14826 passed | 0 failed | 24 skipped (14850); rc 0
+  r5  d49d41a5  Test Files 220 passed | 1 skipped (221); Tests 14827 passed | 0 failed | 24 skipped (14851); rc 0
+      (+1 = the new "a link into a club view is a document link, never next/link" source test)
+  r1/r2 (e9361b7e, environment not yet complete) failed for environment reasons only: r1 119 failed (no
+  AFLDB_PYTHON, Python dependencies), r2 20 failed (source snapshots missing from the app checkout). Both fixed in
+  the environment (unit.sh exports AFLDB_PYTHON; snapshots hard-linked), not in tests.
+  The 24 skipped are existing skips (test.skip/skipIf in suites this branch does not touch); the branch adds none.
+
+Typecheck (npm run typecheck)
+  r3 e9361b7e rc 0; r4 4cf11cbf rc 0.
+  r5 d49d41a5 rc 2: 140 errors, every one TS6053 "File .next/types/... not found", because the design builds were
+  rebuilding .next in the same checkout at the same time. Rerun after the builds (r5b) at d49d41a5: rc 0.
+
+Lint gate (npm run lint:gate), r3, r4, r5: rc 0, "338 error(s) in 43 file(s) now; the ratchet baseline allows 338
+  in 43 (existing debt, not clean lint)". No new lint debt.
+
+Focused integration suites (scripts/integ.sh) on a fresh copy of the seeded tier S base
+  (tests/integration/public-fixtures, admin-fixtures, settle-afl-api-fixtures, v2-fixture-writer)
+  r1 e9361b7e  Test Files 4 passed (4); Tests 101 passed | 0 failed | 0 skipped (101); rc 0
+  r2 d49d41a5  Test Files 4 passed (4); Tests 101 passed | 0 failed | 0 skipped (101); rc 0 (fresh copy; an earlier
+              r2 attempt ran on the leftover r1 copy and I stopped it unfinished, result discarded: the
+              script's drop lacked --acknowledge-destroy; integ.sh now drops correctly and refuses a reused copy)
+
+Browser checks + screenshots (scripts/run.sh -> scripts/shots.mjs), production build per design, d49d41a5 (r3)
+  classic       77 checks, 0 failed; build rc 0; shots rc 0
+  footy-record  76 checks, 0 failed; build rc 0; shots rc 0
+  stats-desk    76 checks, 0 failed; build rc 0; shots rc 0
+  club-archive  76 checks, 0 failed; build rc 0; shots rc 0
+  Earlier rounds found the two defects fixed in 4cf11cbf and d49d41a5 (README "Defects the builds found"); their
+  failing checks were not weakened: the Back check was made precise (it asserts URL, heading, absence of the club
+  status and all 216 rows; the select value the browser restores is recorded, not asserted, because it is the
+  browser's form restoration).
+
+Windows (non-authoritative, Node 26): focused public-fixtures + site-design + parity 1924 passed; tsc clean; eslint on
+  changed files 0 errors.

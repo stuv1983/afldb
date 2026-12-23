@@ -1,0 +1,12 @@
+url http://127.0.0.1:3720/seasons/2027/fixtures?club=richmond
+h1 2027 AFL Fixture
+status 0 216
+GET /seasons/2027/fixtures?_rsc=378Od0gX2FVmawEE rsc=1
+  <- 200 text/x-component HIT 
+GET /seasons/2027/fixtures?_rsc=oX6s7ky4kJneD-nV rsc=1
+GET /seasons/2028/fixtures?_rsc=oX6s7ky4kJneD-nV rsc=1
+  <- 200 text/x-component HIT 
+  <- 200 text/x-component HIT 
+after reload h1 2027 AFL Fixture: Richmond 1
+
+[exited with code 0]
