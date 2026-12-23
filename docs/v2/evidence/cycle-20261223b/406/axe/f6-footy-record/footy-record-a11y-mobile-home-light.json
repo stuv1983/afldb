@@ -1,0 +1,12 @@
+{
+  "route": "home",
+  "path": "/",
+  "theme": "light",
+  "project": "a11y-mobile",
+  "design": "footy-record",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3752/",
+  "wcag": [],
+  "bestPractice": [],
+  "incomplete": []
+}

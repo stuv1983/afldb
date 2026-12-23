@@ -422,6 +422,128 @@ recorded supersession of R-5's selector list (one selector added). Red: against 
 (R-5, the token case); against the old `SiteNav.tsx` 1 failed; at `fa84e959` 509/509 (Windows, Node 26,
 non-authoritative). Gates on Linux at `fa84e959` (streamanator, Node v22.23.2, `heavy.sh`): test preflight exit 0; full DB-free suite 221 files (220 passed, 1 skipped), **14,800 passed / 0 failed / 24 skipped, exit 0**; typecheck exit 0; lint gate exit 0, PASSED (ratchet, 338/43 = baseline).
 
+## 3b. Amendments A4 + A5 results (merged tree `bdffd0f4`: `origin/main` `0c03e241` + this branch; builds `fix-<design>-f6`)
+
+Everything below compares base `79c755ae` (`base-<design>-b0`) with `f6`. Both run on the same private database and
+are measured with the same probe version, `a4-sidecell`, which counts links in left-only pinned cells (earlier sections
+used the older probe).
+- The tool is `tools/a5-cmp.cjs`.
+- Its full output, every remaining step included, is in `results/a4-a5-compare.md`.
+- The intermediate build `f5` (`e599a6c1`, A4 without A5) is kept in `results/*f5*`. It is where A5's finding came
+  from.
+
+**Pass criteria 11-17: MET.** No route x width cell rises in any comparison, with one exception that the data
+explains. The exception is the Firefox admin `/admin` cell, on Linux and on Windows. Its events region grows with
+every synthetic sign-in, from 401 px to 547 px, and a base re-run on the same data (`adm-b5s`) is identical to `f6`.
+
+**Classic, Linux, 320/390/1024/1440, forward and reverse:**
+
+| Engine | Consent | Steps | Wholly covered | Partly under chrome | Cell clipped | Pinned-cell steps under chrome |
+|---|---|---|---|---|---|---|
+| Chromium 151 | declined | 4,120 | 4 -> 0 | 108 -> 0 | 32 -> 0 | 4 -> 0 |
+| Firefox 153 | declined | 3,956 | 1 -> 0 | 71 -> 4 | 31 -> 0 | 0 -> 0 |
+| Chromium 151 | unanswered (800 high) | 4,168 | 670 -> 66 | 812 -> 66 | 32 -> 0 | 57 -> 0 |
+| Firefox 153 | unanswered (800 high) | 3,992 | 653 -> 68 | 809 -> 69 | 31 -> 0 | 54 -> 0 |
+| Chromium 151 | unanswered, 390x600 | 1,034 | 333 -> 22 | 389 -> 22 | 15 -> 0 | 41 -> 0 |
+| Firefox 153 | unanswered, 390x600 | 993 | 337 -> 24 | 401 -> 26 | 17 -> 0 | 40 -> 0 |
+
+- **What remains with consent declined.** Firefox only, 4 steps. They are the tall table regions, 841-909 px
+  (section 4): the match player table at 390 and 320, and the player season table at 390.
+- **What remains with the banner unanswered:**
+  - The footer links at the very end of a page ("About this data", the contact address). No scroll can lift these
+    above the banner. This is every remaining Chromium step and most of the Firefox ones. It is review RA-11,
+    pre-existing, and listed in section 4.
+  - Firefox only: the same tall regions (`/players` 2,123 px, match 909 px, profile 841 px).
+  - Firefox at 390x600 only: `/clubs/footscray` step 22, a 291 px region whose focus ring sits under the sticky header.
+    There the room between the header and the stacked bars (285 px) is smaller than the box, so the rule stops rather
+    than reverse (amendment A4, item 3).
+- **Review RA's cases:**
+  - Chromium `/` at 390, forward step 18, the "Players" card. Before: top 666, bottom 743, under the banner. After: top
+    461, bottom 538, clear (`shots/a4/*-banner-home-390-k18.png`).
+  - Firefox `/clubs/footscray` steps 22 and 53 at 800 high: clear after A5.
+  - The `/players` pinned-name links under a bar: Chromium 4 -> 0 with consent declined, and 27-41 -> 0 per run with
+    the banner unanswered.
+  - The profile Career region with the banner unanswered: wholly covered before in both engines, clear after
+    (`shots/a4/a5-*-banner-career-390-*.png`).
+- **Admin, Linux 390, synthetic super admin** (`/admin/settings`, `/admin`, `/admin/nl-search`; 268 steps per engine):
+  - Chromium partly under chrome: 7 -> 1. The 1 is `/admin`'s 547 px events region, which is taller than half the
+    viewport and so left to the browser.
+  - Firefox: `/admin/settings` 0 -> 0, and `/admin` as explained above.
+- **Windows 11 Firefox 153, 390, SSH tunnel** (`results-win/wb5-*`, `wf6-*`):
+  - Public, 744 steps: partly under chrome 23 -> 3, cell clipped 18 -> 0, wholly covered 0 -> 0. The 3 are the tall
+    regions.
+  - Admin, 268 steps: `/admin/settings` 0 -> 0 forward and reverse; `/admin` shows the same data effect.
+
+**Designs, Linux, 390/1440, consent declined.** Amendment A4 item 5 makes the design scope run the edge rule.
+
+| Design | Engine | Steps | Wholly covered | Partly under chrome | Cell clipped | Centre off-screen |
+|---|---|---|---|---|---|---|
+| Stats Desk | Chromium | 2,088 | 0 -> 0 | 25 -> 5 | 0 -> 0 | 4 -> 4 |
+| Stats Desk | Firefox | 2,088 | 0 -> 0 | 10 -> 0 | 0 -> 0 | 12 -> 12 |
+| Footy Record | Chromium | 2,064 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 4 -> 4 |
+| Footy Record | Firefox | 2,064 | 0 -> 0 | 1 -> 1 | 0 -> 0 | 34 -> 34 |
+| Club Archive | Chromium | 2,060 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 6 -> 6 |
+| Club Archive | Firefox | 2,060 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 33 -> 34 |
+
+- **Stats Desk:** cleared:
+  - Firefox's `/draft` cards that were 50-75 % under `.ds-sd-tabs`;
+  - the ring-only overlaps;
+  - the 7 pinned-cell steps per engine.
+
+  Chromium's remaining 5 steps are the 790-862 px match and season table regions, which are taller than half the
+  viewport.
+- **Footy Record, Firefox, 1, unchanged:** `/clubs/footscray` step 59, a 264 px region. Its edge runs under the sticky
+  head of the table above it, which is not page chrome.
+- **Club Archive, Firefox, centre off-screen 33 -> 34:** home step 19 ("ALL ->"), 3/4 below the viewport bottom. The
+  page is at the same scroll position (826) in both runs, so the reveal did not move it. The merged tree's content
+  above the link is 54 px taller, so Firefox's usual leave-it-in-place behaviour now puts the link below the viewport
+  bottom. No chrome is involved, so this is not a gated class.
+- **Not fixed, listed (section 4):** Firefox's centre off-screen steps in the three designs, which are unchanged (Footy
+  Record 34, Stats Desk 12, Club Archive 33-34). They are mostly reverse-Tab links left above the viewport, under no
+  bar, so the edge rule cannot reach them; this is another mechanism.
+
+**Visible changes, captured and viewed** (`shots/a4/`; before = `f4` `fa84e959`, after = `f6`/`f5`):
+- The profile's "View all 442 matches ->" button and the not-found page's "Search AFLDB" button are no longer
+  underlined. Both compute `text-decoration-line: none`; other paragraph links still compute `underline`.
+- Faint text on the `/draft/2025` group rows (`--bg-subtle`) and in the footer, light and dark. The token computes
+  #61594f in light and #8a8780 in dark. The difference is slight by eye.
+- The banner-open focus steps above.
+
+**axe at `bdffd0f4`** (`axe/f6-<design>/`): all four designs pass 40/40, each with exit 0 and 0 WCAG A/AA violations: Classic, Stats Desk, Footy Record and Club Archive. The only best-practice result is `landmark-unique` in the three designs (Stats Desk 8 pages / 10 nodes, Footy Record 8 / 8, Club Archive as in section 3a). This includes the fixtures route with stream F's markup. The
+needs-review and best-practice results are as in section 3a.
+
+**Gates at `bdffd0f4`** (streamanator, Node v22.23.2, `heavy.sh`; `A/gates-f6/`):
+
+| Gate | Result |
+|---|---|
+| Test preflight | exit 0 |
+| Full DB-free suite | 221 files (220 passed, 1 skipped); **14,854 passed / 0 failed / 24 skipped**, exit 0 |
+| Typecheck | exit 0 |
+| Lint gate | exit 0, PASSED (ratchet, 338/43 = baseline) |
+| Production build per design | rc 0 for each; all four record `HEAD` `bdffd0f4` and a clean status |
+
+**Tests (A4 + A5):**
+- `tests/site-design.test.ts`:
+  - 4 new cases: RA-02 stacked bars, RA-03 left-only pinned cell, RA-10 `exclude` by behaviour, and the A5 centre
+    probe.
+  - Recorded supersessions: the faint token (now four surfaces, both themes), the paragraph underline selector, the
+    design scope (two pins) and the exclude source pin.
+- `tests/playwright-timeout-policy.test.ts`: 1 new case, the loopback refusal and the beacon abort.
+- Red checks, on Windows with Node 26 (not authoritative):
+
+  | Run against | Result |
+  |---|---|
+  | The A3 hook | 6 failed |
+  | The A3 `globals.css` | 1 failed |
+  | The A3 a11y config and spec | 1 failed |
+  | The A4 hook (no centre probe) | the A5 case failed |
+  | Head | 532/532 passed |
+
+**RA-08, recorded.** Faint text does sit on `--bg-subtle` and `--bg-hover`: the draft group rows' counts, the per-table
+filter help, and faint text in a hovered table row. So the token was darkened, rather than relying on a check that no
+faint text sits on those surfaces. The light faint token is now close to `--text-muted` (5.38:1 against 5.50:1 on
+`--bg`). That is an item for the owner to eyeball.
+
 ## 4. Candidates found, not fixed (outside this scope; no issue ID allocated)
 
 - **Home `.try-chips` (both engines, 320/390):** the horizontal chip scroller under the home search clips its first or
@@ -434,6 +556,15 @@ non-authoritative). Gates on Linux at `fa84e959` (streamanator, Node v22.23.2, `
   scrolled (no chrome involved; unchanged).
 - **Design landmarks:** best-practice `landmark-unique` in the three designs (section 3; not a one-line change). The
   tab bar "More" `aria-controls` and the two Club Archive findings were fixed by amendment A3 (section 3a).
+- **Footer links under the unanswered banner (review RA-11, pre-existing):** at the very end of a page, "About this
+  data" and the contact address sit wholly under the banner, and no scroll can lift them. A bottom padding while the
+  banner shows would fix it. This is the bulk of what remains with the banner unanswered (section 3b).
+- **Designs, ISSUE-406 remaining (review RA-04; ISSUE-406 stays open):**
+  - Firefox's centre off-screen steps, which are mostly reverse-Tab links left above the viewport: Footy Record 34,
+    Stats Desk 12, Club Archive 33-34. They are under no bar, so the edge rule cannot reach them.
+  - Stats Desk, Chromium: 5 tall table regions, 790-862 px.
+  - Footy Record, Firefox: `/clubs/footscray` step 59, under the sticky head of the table above it.
+  - A4 cleared Stats Desk's `/draft` cards and ring overlaps (section 3b).
 - **Not covered:** real Safari (WebKit was not run in this pass; Stream O's WebKit emulation is not Safari), assistive
   technology, touch hardware, signed-in admin pages under axe.
 

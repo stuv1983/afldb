@@ -1,0 +1,32 @@
+{
+  "route": "search",
+  "path": "/search?q=Marcus%20Bontempelli",
+  "theme": "light",
+  "project": "a11y-desktop",
+  "design": "footy-record",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3752/search?q=Marcus%20Bontempelli",
+  "wcag": [],
+  "bestPractice": [
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "wcag": [],
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+      "nodes": 1,
+      "targets": [
+        ".ds-fr-search"
+      ],
+      "reasons": [
+        "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 10
+    }
+  ]
+}
