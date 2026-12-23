@@ -22,8 +22,11 @@ import { clubPath, formatRound, formatRoundShort, matchPath, seasonPath, venuePa
  *   its match and is never also upcoming. A fixture is never presented as played on any other evidence.
  * - `void` is never shown (the reader excludes it). `cancelled` is shown as a generic status only ("Cancelled", or
  *   "Abandoned" for the writer's abandoned marker): no free-text reason is public (owner decision B, 23 Dec 2026
- *   evening, which answers D-411-12), and the public reader never selects the reason text. A postponed fixture is a
- *   `scheduled` row with no date ("Date TBC"), exactly as stored.
+ *   evening, which answers D-411-12), and the public reader never selects the reason text.
+ * - Postponed and rescheduled (AFLDB-ISSUE-411 D-411-5, owner 24 Dec 2026) are shown ONLY from the writer's explicit
+ *   markers (the reader's `postponed` / `rescheduled` booleans): "Postponed" with the date as stored (cleared, so "Date
+ *   TBC"); "Rescheduled" beside the latest confirmed date and time. A fixture with no date, time, participant or result
+ *   is never presented as postponed for that reason alone.
  */
 
 /** A fixture row as `src/db/queries/fixtures.ts` reads it (void already excluded). */
@@ -56,6 +59,10 @@ export type PublicFixtureRow = {
    * SQL: the reason text itself never leaves the database on a public path (owner decision B).
    */
   abandoned: boolean;
+  /** A `scheduled` row carrying the writer's `postponed:` marker (SQL-computed; AFLDB-ISSUE-411 D-411-5). */
+  postponed: boolean;
+  /** A dated `scheduled` row carrying the writer's `rescheduled:` marker (SQL-computed; AFLDB-ISSUE-411 D-411-5). */
+  rescheduled: boolean;
   confirmation: 'confirmed' | 'unconfirmed';
   /** The §18 counts (`PLAYED_RESOLUTION_LATERAL`). */
   exactCount: number;
@@ -67,6 +74,9 @@ export type PublicFixtureRow = {
 /**
  * - `scheduled`: planned and confirmed.
  * - `unconfirmed`: planned, the provider has not confirmed its details (migration 118). Still a scheduled fixture.
+ * - `postponed`: still scheduled, but the provider explicitly postponed it (the writer's marker); its date is TBC.
+ * - `rescheduled`: scheduled and confirmed, with a confirmed date the provider moved or labels "Rescheduled Match"
+ *   (the writer's marker); the date and time shown are the latest confirmed ones.
  * - `cancelled`: a real scheduled event that did not happen. It reads "Cancelled" or "Abandoned" alone, whoever wrote
  *   it; an administrator's reason is an internal record and is never public (owner decision B, 23 Dec 2026).
  * - `played`: exactly one `matches` row is this fixture (§18); links to it.
@@ -75,9 +85,10 @@ export type PublicFixtureRow = {
  *   in the round never make a fixture "recorded" (AFLDB-ISSUE-411 review L-1).
  *
  * Precedence: played (its own single result; the result is the authority, even over a stored cancellation) >
- * cancelled > result-recorded > unconfirmed > scheduled.
+ * cancelled > result-recorded > postponed > unconfirmed > rescheduled (needs a confirmed date) > scheduled.
  */
-export type FixtureState = 'scheduled' | 'unconfirmed' | 'cancelled' | 'played' | 'result-recorded';
+export type FixtureState =
+  | 'scheduled' | 'unconfirmed' | 'postponed' | 'rescheduled' | 'cancelled' | 'played' | 'result-recorded';
 
 export type FixtureSide =
   | { kind: 'club'; id: number; name: string; href: string }
@@ -107,6 +118,11 @@ export type FixtureView = {
   venue: { name: string; href: string | null } | null;
   state: FixtureState;
   statusText: string;
+  /**
+   * "Postponed" or "Rescheduled" for a fixture in that state, else null. Lists with no status column (the club panel)
+   * print it beside the date so the indicator is never lost.
+   */
+  scheduleTag: string | null;
   /** `/matches/<id>` (played) or `/seasons/<year>` (result recorded); null otherwise. */
   resultHref: string | null;
   resultLabel: string | null;
@@ -305,13 +321,17 @@ export function fixtureState(row: PublicFixtureRow): { state: FixtureState; matc
   }
   if (row.status === 'cancelled') return { state: 'cancelled', matchId: null };
   if (resolution.state === 'ambiguous') return { state: 'result-recorded', matchId: null };
+  if (row.postponed) return { state: 'postponed', matchId: null };
   if (row.confirmation === 'unconfirmed') return { state: 'unconfirmed', matchId: null };
+  if (row.rescheduled && row.matchDate !== null) return { state: 'rescheduled', matchId: null };
   return { state: 'scheduled', matchId: null };
 }
 
 const STATUS_TEXT: Record<FixtureState, string> = {
   scheduled: 'Scheduled',
   unconfirmed: 'To be confirmed',
+  postponed: 'Postponed',
+  rescheduled: 'Rescheduled',
   cancelled: 'Cancelled',
   played: 'Played',
   'result-recorded': 'Result recorded',
@@ -350,14 +370,18 @@ export function toFixtureView(row: PublicFixtureRow): FixtureView {
       : { name: row.venueName, href: row.venueSlug === null ? null : venuePath(row.venueSlug) },
     state,
     statusText: statusWord(state, row),
+    scheduleTag: state === 'postponed' || state === 'rescheduled' ? STATUS_TEXT[state] : null,
     resultHref: state === 'played' && matchId !== null ? matchPath(matchId) : state === 'result-recorded' ? seasonPath(row.season) : null,
     resultLabel: state === 'played' ? 'Match result' : state === 'result-recorded' ? 'Season results' : null,
   };
 }
 
-/** True for a fixture a reader should still expect to see played (scheduled or unconfirmed, not played). */
+/**
+ * True for a fixture a reader should still expect to see played: scheduled, unconfirmed, postponed (still a scheduled
+ * fixture with its date TBC) or rescheduled; never played, cancelled or result-recorded.
+ */
 export function isUpcomingState(state: FixtureState): boolean {
-  return state === 'scheduled' || state === 'unconfirmed';
+  return state === 'scheduled' || state === 'unconfirmed' || state === 'postponed' || state === 'rescheduled';
 }
 
 // --- grouping and ordering ------------------------------------------------
@@ -430,7 +454,8 @@ export type ClubUpcomingFixture = FixtureView & {
 };
 
 /**
- * A club's upcoming fixtures: the rows naming the club, still `scheduled` or `unconfirmed` and not played (by the
+ * A club's upcoming fixtures: the rows naming the club in an upcoming state ({@link isUpcomingState}: scheduled,
+ * unconfirmed, postponed or rescheduled) and not played (by the
  * same §18 resolution), dated today or later, or undated in the current season or a later one. Ordered by date and
  * time, undated last (by season, then round). `todayUtc` is the caller's `YYYY-MM-DD`; a UTC date is used so a
  * fixture is never dropped before its venue-local day has ended anywhere in Australia (UTC is behind every

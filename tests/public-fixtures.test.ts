@@ -18,10 +18,12 @@ import type { PublicFixtureRow } from '@/lib/fixtures/public';
 import {
   clubFilterStatus, clubFilterView, filterFixturesByClub, fixtureClubOptions, parseClubParam,
 } from '@/lib/fixtures/club-filter';
-import { transitionReason } from '@/lib/acquisition/afl-api-fixture-writer';
+import {
+  POSTPONED_MARKER, RESCHEDULED_MARKER, rescheduleEvidence, scheduledStatusReason, transitionReason,
+} from '@/lib/acquisition/afl-api-fixture-writer';
 import {
   CLUB_PANEL_LIMIT, DATE_TBC, LOCAL_TIME, TIME_TBC, VENUE_TBC,
-  clubUpcomingPanel, fixtureState, fixturesPath, formatFixtureDate, formatFixtureTime, formatRecordedDate, groupFixtureRounds,
+  clubUpcomingPanel, fixtureState, fixturesPath, isUpcomingState, formatFixtureDate, formatFixtureTime, formatRecordedDate, groupFixtureRounds,
   roundAnchor, selectClubUpcoming, toFixtureView, venueTimeZone, zoneAbbreviation,
 } from '@/lib/fixtures/public';
 
@@ -100,6 +102,8 @@ function row(over: Partial<PublicFixtureRow> = {}): PublicFixtureRow {
     awayPlaceholder: null,
     status: 'scheduled',
     abandoned: false,
+    postponed: false,
+    rescheduled: false,
     confirmation: 'confirmed',
     exactCount: 0,
     exactMatchId: null,
@@ -149,6 +153,9 @@ function edgeCaseSeason(): PublicFixtureRow[] {
     // Provider cancellations: the reader turns the writer's `abandoned:` marker into a boolean (owner decision B).
     row({ roundCode: '2', roundNumber: 2, status: 'cancelled' }),
     row({ roundCode: '2', roundNumber: 2, status: 'cancelled', abandoned: true }),
+    // AFLDB-ISSUE-411 D-411-5 (owner, 24 Dec 2026): the writer's explicit markers, read as booleans.
+    row({ roundCode: '2', roundNumber: 2, matchDate: null, matchTime: null, postponed: true }),
+    row({ roundCode: '10', roundNumber: 10, matchDate: '2027-05-22', matchTime: '13:45', rescheduled: true }),
   ];
 }
 
@@ -264,8 +271,13 @@ describe('fixture model: states (played only by the §18 resolution)', () => {
     // The public reader selects no reason text and no writer identity (the integration suite proves it on PostgreSQL).
     const reader = readFileSync('src/db/queries/fixtures.ts', 'utf8');
     const columns = reader.slice(reader.indexOf('const PUBLIC_FIXTURE_COLUMNS'), reader.indexOf('const PUBLIC_FIXTURE_FROM'));
-    expect(columns).toContain("COALESCE(f.status_reason ~* '^[[:space:]]*abandoned:', false)) AS abandoned");
-    expect(columns.replace("COALESCE(f.status_reason ~* '^[[:space:]]*abandoned:', false)", '')).not.toContain('status_reason');
+    expect(columns).toContain("(f.status = 'cancelled' AND COALESCE(f.status_reason ~* '^[[:space:]]*abandoned:', false)) AS abandoned");
+    // Every other mention of the column is one of the D-411-5 marker booleans (scheduled rows only); nothing else.
+    expect(columns).toContain("(f.status = 'scheduled' AND COALESCE(f.status_reason ~* '^[[:space:]]*postponed:', false)) AS postponed");
+    expect(columns).toMatch(/\(f\.status = 'scheduled' AND f\.match_date IS NOT NULL\s+AND COALESCE\(f\.status_reason ~\* '\^\[\[:space:\]\]\*rescheduled:', false\)\) AS rescheduled/);
+    const stripped = ['abandoned', 'postponed', 'rescheduled']
+      .reduce((text, marker) => text.replace(`COALESCE(f.status_reason ~* '^[[:space:]]*${marker}:', false)`, ''), columns);
+    expect(stripped).not.toContain('status_reason');
     expect(reader).not.toMatch(/"statusReason"|"sourceKey"|JOIN sources/);
     // And no presentation module can print one: the view type has no reason field and the status cell prints none.
     const parts = readFileSync('src/components/fixtures/FixtureParts.tsx', 'utf8');
@@ -293,6 +305,153 @@ describe('fixture model: states (played only by the §18 resolution)', () => {
     expect(toFixtureView(row({ venueSlug: null, venueName: 'Barossa Park' })).venue).toEqual({ name: 'Barossa Park', href: null });
     expect(toFixtureView(row({ venueSlug: 'mcg' })).venue).toEqual({ name: 'M.C.G.', href: '/venues/mcg' });
     expect(VENUE_TBC).toBe('Venue TBC');
+  });
+});
+
+describe('D-411-5 (owner, 24 Dec 2026): explicit postponed, cancelled and rescheduled fixtures', () => {
+  const unconfirmedNoDate = { confirmation: 'unconfirmed' as const, matchDate: null, matchTime: null };
+  const labels = { homeClubId: null, homeClubSlug: null, homeClubName: null, homePlaceholder: 'Winner of QF1' };
+
+  it('postponed: "Postponed", the date as stored (TBC), still upcoming, tagged for lists with no status column', () => {
+    const view = toFixtureView(row({ matchDate: null, matchTime: null, postponed: true }));
+    expect(view).toMatchObject({
+      state: 'postponed', statusText: 'Postponed', scheduleTag: 'Postponed', dateText: DATE_TBC, timeText: TIME_TBC, resultHref: null,
+    });
+    expect(isUpcomingState(view.state)).toBe(true);
+    // Explicit postponement outranks "to be confirmed".
+    expect(fixtureState(row({ ...unconfirmedNoDate, postponed: true })).state).toBe('postponed');
+  });
+
+  it('never infers postponement from a missing date, time, venue, participant or result', () => {
+    const missing = [
+      row({ matchDate: null, matchTime: null }),
+      row({ matchTime: null }),
+      row({ venueSlug: null, venueName: null }),
+      row({ ...unconfirmedNoDate }),
+      row({ ...unconfirmedNoDate, ...labels }),
+      row({ season: 2026, matchDate: '2026-03-12' }),
+    ];
+    for (const r of missing) {
+      const view = toFixtureView(r);
+      expect(view.state, JSON.stringify(r)).not.toBe('postponed');
+      expect(view.statusText).not.toBe('Postponed');
+      expect(view.scheduleTag).toBeNull();
+    }
+  });
+
+  it('rescheduled: the latest confirmed date and time with a "Rescheduled" indicator, only with a confirmed date', () => {
+    const view = toFixtureView(row({ matchDate: '2027-05-22', matchTime: '13:45', rescheduled: true }));
+    expect(view).toMatchObject({
+      state: 'rescheduled', statusText: 'Rescheduled', scheduleTag: 'Rescheduled', dateText: 'Sat 22 May', timeText: '1:45 pm',
+    });
+    expect(isUpcomingState(view.state)).toBe(true);
+    // Defensive: the reader never sets it without a date, and the model never shows it without one.
+    expect(fixtureState(row({ matchDate: null, matchTime: null, rescheduled: true })).state).toBe('scheduled');
+    // A fixture not yet confirmed is "To be confirmed" first.
+    expect(fixtureState(row({ ...unconfirmedNoDate, matchDate: '2027-05-22', rescheduled: true })).state).toBe('unconfirmed');
+  });
+
+  it('cancelled and completed transitions win: cancelled > postponed; a played fixture links its match record', () => {
+    expect(toFixtureView(row({ status: 'cancelled', postponed: true }))).toMatchObject({ statusText: 'Cancelled', scheduleTag: null });
+    expect(toFixtureView(row({ status: 'cancelled', abandoned: true, rescheduled: true })).statusText).toBe('Abandoned');
+    for (const flags of [{ postponed: true }, { rescheduled: true }]) {
+      const played = toFixtureView(row({ ...flags, exactCount: 1, exactMatchId: 41 }));
+      expect(played).toMatchObject({ state: 'played', statusText: 'Played', resultHref: '/matches/41', scheduleTag: null });
+      expect(isUpcomingState(played.state)).toBe(false);
+      const swapped = toFixtureView(row({ ...flags, swappedCount: 1, swappedMatchId: 42 }));
+      expect(swapped).toMatchObject({ state: 'played', resultHref: '/matches/42' });
+    }
+  });
+
+  it('the club panel keeps postponed and rescheduled fixtures (with the tag) and drops cancelled and played ones', () => {
+    seq = 0;
+    const rows = [
+      row({ matchDate: '2027-04-01', rescheduled: true }),
+      row({ matchDate: null, matchTime: null, postponed: true }),
+      row({ matchDate: '2027-03-20', status: 'cancelled' }),
+      row({ matchDate: '2027-03-21', exactCount: 1, exactMatchId: 7 }),
+      row({ matchDate: '2027-03-22' }),
+    ];
+    const panel = clubUpcomingPanel(rows, 1, '2027-03-01');
+    expect(panel.fixtures.map((f) => [f.key, f.state, f.scheduleTag])).toEqual([
+      ['fx-005', 'scheduled', null], ['fx-001', 'rescheduled', 'Rescheduled'], ['fx-002', 'postponed', 'Postponed'],
+    ]);
+  });
+
+  it('the AFL API writer stores the markers the reader reads, and only on explicit evidence', () => {
+    const postponed = transitionReason({
+      kind: 'postponed', providerId: 'CD_M20270140201', providerStatus: 'POSTPONED', season: 2027, homeClubHist: 'x', awayClubHist: 'y',
+    });
+    expect(postponed).toBe('postponed: AFL API status POSTPONED (provider match CD_M20270140201)');
+    expect(postponed.startsWith(POSTPONED_MARKER)).toBe(true);
+    const held = { status: 'scheduled', statusReason: null, matchDate: '2027-03-12', matchTime: '19:40', confirmation: 'confirmed' };
+    const seen = { providerRescheduled: false, matchDate: '2027-03-12', matchTime: '19:40', confirmation: 'confirmed' as const };
+    // No evidence: a first observation, an unchanged replay, a time arriving for a date that had none, a confirmation.
+    expect(rescheduleEvidence(null, seen)).toBeNull();
+    expect(rescheduleEvidence(held, seen)).toBeNull();
+    expect(rescheduleEvidence({ ...held, matchTime: null }, seen)).toBeNull();
+    expect(rescheduleEvidence({ ...held, matchDate: null, matchTime: null, confirmation: 'unconfirmed' }, seen)).toBeNull();
+    // Evidence: the provider's own label, a held confirmed start stated differently, a postponed row dated again.
+    expect(rescheduleEvidence(null, { ...seen, providerRescheduled: true })).toBe('provider_label');
+    expect(rescheduleEvidence(held, { ...seen, matchDate: '2027-03-13' })).toBe('start_changed');
+    expect(rescheduleEvidence(held, { ...seen, matchTime: '19:50' })).toBe('start_changed');
+    expect(rescheduleEvidence({ ...held, matchDate: null, matchTime: null, statusReason: postponed }, seen)).toBe('redated_after_postponement');
+    // Never without a confirmed, dated observation.
+    expect(rescheduleEvidence(held, { ...seen, matchDate: null, matchTime: null, confirmation: 'unconfirmed', providerRescheduled: true })).toBeNull();
+    // The stored reason: a marker on evidence; preserved on replay (idempotent); cleared when no longer dated.
+    const moved = scheduledStatusReason(held, { ...seen, matchDate: '2027-03-13' }, 'CD_M20270140201');
+    expect(moved).toBe('rescheduled: AFL API start changed (provider match CD_M20270140201)');
+    expect(moved!.startsWith(RESCHEDULED_MARKER)).toBe(true);
+    const afterMove = { ...held, matchDate: '2027-03-13', statusReason: moved };
+    expect(scheduledStatusReason(afterMove, { ...seen, matchDate: '2027-03-13' }, 'CD_M20270140201')).toBe(moved);
+    expect(scheduledStatusReason(afterMove, { ...seen, matchDate: null, matchTime: null, confirmation: 'unconfirmed' }, 'CD_M20270140201')).toBeNull();
+    expect(scheduledStatusReason(held, seen, 'CD_M20270140201')).toBeNull();
+    // Re-dating a postponed fixture replaces the postponed marker with the reschedule indicator.
+    expect(scheduledStatusReason({ ...held, matchDate: null, matchTime: null, statusReason: postponed }, seen, 'CD_M20270140201'))
+      .toBe('rescheduled: AFL API dated again after postponement (provider match CD_M20270140201)');
+    // A cancelled row is reinstated without a marker unless its start moved.
+    expect(scheduledStatusReason({ ...held, status: 'cancelled', statusReason: 'AFL API status CANCELLED (provider match X)' }, seen, 'X')).toBeNull();
+  });
+
+  it('fixtures feed nothing derived: only the fixture modules and named tools read the table (statistics, Brownlow, ladders)', () => {
+    // Every file in the application, packages and tools whose SQL reads `fixtures`. Ladders, club and player
+    // statistics, Brownlow votes, records, NL search and the Grid Solver read `matches`; a new reader must be reviewed.
+    const allowed = new Set([
+      'src/db/queries/admin-fixtures.ts', 'src/db/queries/fixtures.ts', 'src/lib/acquisition/afl-api-fixture-writer.ts',
+      'tools/current-season/afl-api-fixture-window.ts', 'tools/db/promotion-inventory.ts', 'tools/migration/common.py',
+      'tools/v2/gap029-ops/probe-dbs.mjs', 'tools/v2/issue229-retained-feed-proof.ts',
+    ]);
+    const reads = /\b(?:from|join)\s+(?:public\.)?fixtures\b/i;
+    const found: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = `${dir}/${entry.name}`;
+        if (entry.isDirectory()) {
+          if (entry.name === 'node_modules' || entry.name === 'migrations') continue;
+          walk(path);
+        } else if (/\.(?:ts|tsx|mjs|cjs|js|py|sql)$/.test(entry.name) && reads.test(readFileSync(path, 'utf8'))) {
+          found.push(path);
+        }
+      }
+    };
+    for (const root of ['src', 'packages', 'tools']) walk(root);
+    expect(found.sort()).toEqual([...allowed].sort());
+    // No migration defines a view, function or trigger over `fixtures` (a derived read would hide there).
+    const migrations = readdirSync('src/db/migrations').filter((f) => f.endsWith('.sql'));
+    for (const file of migrations) {
+      expect(readFileSync(`src/db/migrations/${file}`, 'utf8'), file).not.toMatch(reads);
+    }
+    // The public reader module is imported only by fixture presentation code.
+    const importers: string[] = [];
+    const scan = (dir: string): void => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = `${dir}/${entry.name}`;
+        if (entry.isDirectory()) scan(path);
+        else if (/\.tsx?$/.test(entry.name) && readFileSync(path, 'utf8').includes("from '@/db/queries/fixtures'")) importers.push(path);
+      }
+    };
+    scan('src');
+    for (const file of importers) expect(file).toMatch(/\/(?:seasons|clubs)\/|fixtures|site-design/);
   });
 });
 
@@ -440,7 +599,13 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
     // Provider cancellations: the word only, never the writer's provenance (review M-1).
     expect(cells['fx-016'].status).toBe('Cancelled');
     expect(cells['fx-017'].status).toBe('Abandoned');
-    expect(text).not.toMatch(/AFL API|provider match|CD_M/);
+    // D-411-5: explicit postponement and reschedule, from the writer's markers only.
+    expect(cells['fx-018']).toMatchObject({ date: DATE_TBC, time: TIME_TBC, status: 'Postponed' });
+    expect(cells['fx-019']).toMatchObject({ date: 'Sat 22 May', time: '1:45 pm local time', status: 'Rescheduled' });
+    // A row with no date, time or participant is never "Postponed" for that reason alone.
+    expect(Object.entries(cells).filter(([, c]) => c.status === 'Postponed').map(([k]) => k)).toEqual(['fx-018']);
+    expect(Object.entries(cells).filter(([, c]) => c.status === 'Rescheduled').map(([k]) => k)).toEqual(['fx-019']);
+    expect(text).not.toMatch(/AFL API|provider match|CD_M|postponed:|rescheduled:/);
     expect(cells['fx-014'].time).toBe('7:40 pm AEDT');
     expect(cells['fx-015'].time).toBe('7:40 pm AEST');
     expect(cells['fx-001'].time).toBe('7:40 pm local time');
@@ -920,9 +1085,9 @@ describe('/seasons: a fixture season with no season summary is linked in every d
 });
 
 describe('club page upcoming-fixtures panel: Classic and the three designs print the same rows', () => {
-  async function renderPanel(design: string): Promise<HNode> {
+  async function renderPanel(design: string, build?: () => PublicFixtureRow[]): Promise<HNode> {
     seq = 0;
-    const rows = [
+    const rows = build ? build() : [
       row({ matchDate: '2027-03-19', homeClubId: 5, homeClubSlug: 'sydney', homeClubName: 'Sydney', awayClubId: 1,
         awayClubSlug: 'carlton', awayClubName: 'Carlton' }),
       row({ matchDate: '2027-03-12', venueState: 'VIC' }),
@@ -959,6 +1124,25 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
       expect(hrefsOf(root, '/seasons/')).toEqual(['/seasons/2027/fixtures', '/seasons/2027/fixtures?club=carlton']);
       expect(findAll(root, (n) => n.tag === 'h2').map((n) => clean(textOf(n)))).toEqual(['Upcoming fixtures']);
       expect(clean(textOf(root))).not.toContain('means not recorded');
+    });
+  }
+
+  // D-411-5 (owner, 24 Dec 2026): the panel has no status column, so its date cell carries the indicator.
+  const d4115 = () => [
+    row({ matchDate: '2027-04-03', matchTime: '16:35', rescheduled: true }),
+    row({ matchDate: null, matchTime: null, postponed: true }),
+    row({ matchDate: '2027-03-20' }),
+  ];
+  for (const design of ['classic', ...DESIGNS] as const) {
+    it(`${design}: a postponed and a rescheduled fixture carry their indicator beside the date`, async () => {
+      const root = await renderPanel(design, d4115);
+      const { order, cells } = design === 'classic' ? classicCells(root, 'club-upcoming') : designCells(root, 'club-upcoming-fixtures');
+      expect(order).toEqual(['fx-003', 'fx-001', 'fx-002']);
+      expect(cells['fx-001'].date).toBe('Sat 3 Apr 2027 · Rescheduled');
+      expect(cells['fx-002'].date).toBe(`${DATE_TBC} · Postponed`);
+      expect(cells['fx-003'].date).toBe('Sat 20 Mar 2027');
+      expect(findAll(root, (n) => 'data-fx-schedule-tag' in n.attrs).map((n) => n.attrs['data-fx-schedule-tag']))
+        .toEqual(['rescheduled', 'postponed']);
     });
   }
 

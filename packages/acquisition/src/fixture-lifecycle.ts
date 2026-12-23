@@ -10,7 +10,10 @@
  * abandoned and completed):
  *   - scheduled   `SCHEDULED` / `UNCONFIRMED_TEAMS` (observed, D-229-1 revised): a projection.
  *   - rescheduled not a provider status: the SAME provider id observed again with a different
- *                 round, date, time or venue. The writer's reconciliation derives it.
+ *                 round, date, time or venue. The writer's reconciliation derives it. The writer
+ *                 stores a public `rescheduled:` marker only on evidence (AFLDB-ISSUE-411 D-411-5):
+ *                 the provider's `metadata.prematch_label` "Rescheduled Match", a held confirmed
+ *                 start the provider now states differently, or a postponed row dated again.
  *   - completed   `CONCLUDED` (observed): the match path owns it; the fixture is never mutated.
  *   - postponed / cancelled / abandoned: `POSTPONED`, `CANCELLED`, `ABANDONED`. NONE OF THESE
  *                 STRINGS HAS BEEN OBSERVED from the provider (runbook D-229-3: "Provider
@@ -27,7 +30,8 @@
  * start time, because a postponed or cancelled match's start time is exactly what is no longer true.
  *
  * Mapping onto the AFLDB lifecycle (`scheduled | cancelled | void`, migration 097; never extended):
- *   postponed -> status `scheduled`, match_date / match_time NULL (097 D-5: NULL is TBC)
+ *   postponed -> status `scheduled`, match_date / match_time NULL (097 D-5: NULL is TBC), status_reason
+ *                `postponed: ...` (AFLDB-ISSUE-411 D-411-5; cleared when the provider dates it again)
  *   cancelled -> status `cancelled`, status_reason naming the provider status and id
  *   abandoned -> status `cancelled`, status_reason `abandoned: ...` (the scheduled event did not
  *                happen as a completed match; any partial result belongs to the match path)

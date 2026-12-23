@@ -139,10 +139,78 @@ function differences(before: FixtureState, after: FixtureState): Record<string, 
   return changes;
 }
 
-/** The `status_reason` the writer stores for a provider transition (exported for the AFLDB-ISSUE-411 public-reason tests). */
-export function transitionReason(transition: AflApiFixtureTransition): string | null {
-  if (transition.kind === 'cancelled') return `AFL API status ${transition.providerStatus} (provider match ${transition.providerId})`;
+/**
+ * The `status_reason` the writer stores for a provider transition (exported for the AFLDB-ISSUE-411 public-reason tests).
+ *
+ * AFLDB-ISSUE-411 D-411-5 (owner, 24 Dec 2026, "explicit postponed fixture handling"): a POSTPONED transition keeps
+ * status `scheduled` with its date and time cleared (097 D-5: NULL is TBC) and now ALSO stores the `postponed:` marker,
+ * so the public reader can say "Postponed" instead of a bare "Date TBC". `fixtures_status_reason_ck` allows a reason
+ * on a scheduled row; no migration. The text is an administrative record: the public reader selects only a boolean.
+ */
+export function transitionReason(transition: AflApiFixtureTransition): string {
+  if (transition.kind === 'postponed') return `${POSTPONED_MARKER} AFL API status ${transition.providerStatus} (provider match ${transition.providerId})`;
   if (transition.kind === 'abandoned') return `abandoned: AFL API status ${transition.providerStatus} (provider match ${transition.providerId})`;
+  return `AFL API status ${transition.providerStatus} (provider match ${transition.providerId})`;
+}
+
+/** The marker prefixes a provider-owned SCHEDULED row may carry in `status_reason` (AFLDB-ISSUE-411 D-411-5). */
+export const POSTPONED_MARKER = 'postponed:';
+export const RESCHEDULED_MARKER = 'rescheduled:';
+
+function hasMarker(reason: string | null, marker: string): boolean {
+  return reason !== null && reason.trimStart().toLowerCase().startsWith(marker);
+}
+
+/** Why the writer holds a re-observed scheduled fixture as rescheduled; null when nothing evidences a move. */
+export type AflApiRescheduleEvidence = 'provider_label' | 'start_changed' | 'redated_after_postponement';
+
+/**
+ * The reschedule evidence for one scheduled observation of an already held row (AFLDB-ISSUE-411 D-411-5: "the latest
+ * confirmed date and time, preserving a rescheduled indicator where supported by evidence"). Evidence is only:
+ *   - the provider's own label (`metadata.prematch_label` "Rescheduled Match", the projection's `providerRescheduled`);
+ *   - a CONFIRMED start this writer already held that the provider now states differently: a different date, or a
+ *     different time where both times are known (a time arriving for a date that had none is a confirmation, not a move);
+ *   - a postponed row (`postponed:` marker) the provider dates again.
+ * Never inferred from a missing date, time, venue or participant, and never from a first observation alone except
+ * through the provider's own label. An unconfirmed observation (no proven start) never carries the indicator.
+ */
+export function rescheduleEvidence(
+  own: Pick<FixtureState, 'status' | 'statusReason' | 'matchDate' | 'matchTime' | 'confirmation'> | null,
+  observed: Pick<AflApiFixtureProjection, 'providerRescheduled' | 'matchDate' | 'matchTime' | 'confirmation'>,
+): AflApiRescheduleEvidence | null {
+  if (observed.confirmation !== 'confirmed' || observed.matchDate === null) return null;
+  if (observed.providerRescheduled) return 'provider_label';
+  if (own === null) return null;
+  if (own.status === 'scheduled' && hasMarker(own.statusReason, POSTPONED_MARKER)) return 'redated_after_postponement';
+  if (own.confirmation === 'confirmed' && own.matchDate !== null) {
+    if (own.matchDate !== observed.matchDate) return 'start_changed';
+    if (own.matchTime !== null && observed.matchTime !== null && own.matchTime !== observed.matchTime) return 'start_changed';
+  }
+  return null;
+}
+
+const RESCHEDULE_WORDS: Record<AflApiRescheduleEvidence, string> = {
+  provider_label: 'AFL API label "Rescheduled Match"',
+  start_changed: 'AFL API start changed',
+  redated_after_postponement: 'AFL API dated again after postponement',
+};
+
+/**
+ * The `status_reason` of a scheduled observation: the `rescheduled:` marker when this observation evidences a move,
+ * the row's existing `rescheduled:` marker when it still has a confirmed date (the indicator is preserved, so a
+ * replay changes nothing), else NULL (which also clears a `postponed:` marker once the fixture is dated again).
+ */
+export function scheduledStatusReason(
+  own: Pick<FixtureState, 'status' | 'statusReason' | 'matchDate' | 'matchTime' | 'confirmation'> | null,
+  observed: Pick<AflApiFixtureProjection, 'providerRescheduled' | 'matchDate' | 'matchTime' | 'confirmation'>,
+  providerId: string,
+): string | null {
+  const evidence = rescheduleEvidence(own, observed);
+  if (evidence !== null) return `${RESCHEDULED_MARKER} ${RESCHEDULE_WORDS[evidence]} (provider match ${providerId})`;
+  if (own !== null && own.status === 'scheduled' && hasMarker(own.statusReason, RESCHEDULED_MARKER)
+      && observed.confirmation === 'confirmed' && observed.matchDate !== null) {
+    return own.statusReason;
+  }
   return null;
 }
 
@@ -268,7 +336,7 @@ export async function settleAflApiFixtureStage(
           matchDate: p.matchDate, matchTime: p.matchTime, venueId: venue === null ? null : venue.id,
           venueRaw: venue === null ? null : venue.canonicalName,
           homeClubId: clubs[0], awayClubId: clubs[1], homePlaceholder: p.homePlaceholderLabel, awayPlaceholder: p.awayPlaceholderLabel,
-          confirmation: p.confirmation, status: 'scheduled', statusReason: null,
+          confirmation: p.confirmation, status: 'scheduled', statusReason: scheduledStatusReason(own, p, id),
         };
         const kind: AflApiFixtureActionKind = own === null ? 'created'
           : own.status === 'cancelled' ? 'reinstated'
@@ -294,7 +362,7 @@ export async function settleAflApiFixtureStage(
           return;
         }
         const after: FixtureState = t.kind === 'postponed'
-          ? { ...own, matchDate: null, matchTime: null, status: 'scheduled', statusReason: null }
+          ? { ...own, matchDate: null, matchTime: null, status: 'scheduled', statusReason: transitionReason(t) }
           : { ...own, status: 'cancelled', statusReason: transitionReason(t) };
         plan(t.providerId, t.kind, own, after);
       }

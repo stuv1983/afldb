@@ -27,7 +27,7 @@ export function fixtureColumns(muted: string): DsColumn<FixtureView>[] {
 /** The club panel's columns: Date (with year), Round, Opponent, Home/Away, Time, Venue. */
 export function clubFixtureColumns(muted: string): DsColumn<ClubUpcomingFixture>[] {
   return [
-    { key: 'date', label: 'Date', kind: 'text', render: (f) => <FixtureDate view={f} muted={muted} long /> },
+    { key: 'date', label: 'Date', kind: 'text', render: (f) => <FixtureDate view={f} muted={muted} long withTag /> },
     { key: 'round', label: 'Round', kind: 'text', render: (f) => f.roundLabel },
     { key: 'opponent', label: 'Opponent', kind: 'text', render: (f) => <FixtureSideName side={f.opponent} muted={muted} /> },
     { key: 'homeOrAway', label: 'Home/Away', abbr: 'H/A', kind: 'text', render: (f) => f.homeOrAway },

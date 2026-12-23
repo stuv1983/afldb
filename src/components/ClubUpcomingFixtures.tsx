@@ -33,7 +33,7 @@ export function ClubUpcomingFixtures({ panel, clubName }: ClubUpcomingFixturesPr
           <tbody>
             {panel.fixtures.map((f) => (
               <tr key={f.key} data-fixture={f.key}>
-                <td data-fx-col="date"><FixtureDate view={f} muted="muted" long /></td>
+                <td data-fx-col="date"><FixtureDate view={f} muted="muted" long withTag /></td>
                 <td data-fx-col="round">{f.roundLabel}</td>
                 <td data-fx-col="opponent"><FixtureSideName side={f.opponent} muted="muted" /></td>
                 <td data-fx-col="homeOrAway">{f.homeOrAway}</td>
