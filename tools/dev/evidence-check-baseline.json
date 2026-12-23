@@ -3,12 +3,12 @@
  "approval": "c24 (24 Dec 2026) initial pin of the findings already on main 4930000b, under OWNER-INSTRUCTION 24 Dec section 4 (preventive controls authorised). Pinning is NOT acceptance: every pinned finding stays an open owner decision under AFLDB-ISSUE-362 (docs/v2/evidence/cycle-20261224/362/REMEDIATION-OPTIONS.md).",
  "note": "AFLDB-ISSUE-362. Existing findings only, by path + rule + masked-line fingerprint; no value is recorded. New entries need owner approval (docs/development/evidence-check.md).",
  "totals": {
-  "findings": 2561,
-  "files": 578,
+  "findings": 2546,
+  "files": 566,
   "byRule": {
    "email": 292,
    "credential-literal": 48,
-   "dsn-credential": 880,
+   "dsn-credential": 865,
    "auth-digest": 1308,
    "private-address": 29,
    "cookie-value": 4
@@ -73,12 +73,6 @@
    "path": "docs/apex-coming-soon.md",
    "rule": "email",
    "fp": "dd734a66c2838afb",
-   "count": 1
-  },
-  {
-   "path": "docs/development/evidence-check.md",
-   "rule": "dsn-credential",
-   "fp": "903882227b87fad5",
    "count": 1
   },
   {
@@ -2161,60 +2155,6 @@
    "path": "docs/v2/evidence/local-supported-tests-release.json",
    "rule": "email",
    "fp": "29e7ab163a47e3bb",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-1.log",
-   "rule": "dsn-credential",
-   "fp": "d6bcf9dc38f869b5",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-2.log",
-   "rule": "dsn-credential",
-   "fp": "d6bcf9dc38f869b5",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-3.log",
-   "rule": "dsn-credential",
-   "fp": "d6bcf9dc38f869b5",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-4.log",
-   "rule": "dsn-credential",
-   "fp": "d6bcf9dc38f869b5",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-5.log",
-   "rule": "dsn-credential",
-   "fp": "d6bcf9dc38f869b5",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-6.log",
-   "rule": "dsn-credential",
-   "fp": "d6bcf9dc38f869b5",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-7.log",
-   "rule": "dsn-credential",
-   "fp": "d6bcf9dc38f869b5",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-8.log",
-   "rule": "dsn-credential",
-   "fp": "d6bcf9dc38f869b5",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-9.log",
-   "rule": "dsn-credential",
-   "fp": "d6bcf9dc38f869b5",
    "count": 1
   },
   {
@@ -5143,12 +5083,6 @@
    "path": "issues/closed/AFLDB-ISSUE-280.md",
    "rule": "email",
    "fp": "9365f4afc92ae12f",
-   "count": 1
-  },
-  {
-   "path": "issues/closed/AFLDB-ISSUE-313.md",
-   "rule": "dsn-credential",
-   "fp": "54622f24f5c6607a",
    "count": 1
   },
   {
@@ -8688,12 +8622,6 @@
   {
    "path": "tests/correct-afl-api-identity-cli.test.ts",
    "rule": "dsn-credential",
-   "fp": "854f32f541215b6e",
-   "count": 1
-  },
-  {
-   "path": "tests/correct-afl-api-identity-cli.test.ts",
-   "rule": "dsn-credential",
    "fp": "a5f3886d36713cbc",
    "count": 1
   },
@@ -10224,12 +10152,6 @@
   {
    "path": "tools/db/psql.ts",
    "rule": "dsn-credential",
-   "fp": "0266a9ecb9ee7379",
-   "count": 1
-  },
-  {
-   "path": "tools/db/psql.ts",
-   "rule": "dsn-credential",
    "fp": "77d0a5891cebce01",
    "count": 1
   },
@@ -10276,12 +10198,6 @@
    "count": 1
   },
   {
-   "path": "tools/maintenance/restore-test.sh",
-   "rule": "dsn-credential",
-   "fp": "3c401d76c94600f7",
-   "count": 1
-  },
-  {
    "path": "tools/migration/acquire_gridley_boards.py",
    "rule": "email",
    "fp": "b560ac8f13cd9b3c",
@@ -10309,12 +10225,6 @@
    "path": "tools/rebuild/draftguru/issue251_prod_rehearsal.ts",
    "rule": "email",
    "fp": "53bb77c5888f50b5",
-   "count": 1
-  },
-  {
-   "path": "tools/rebuild/draftguru/s74-rollback-exercise.ps1",
-   "rule": "dsn-credential",
-   "fp": "6b696592643bfe35",
    "count": 1
   },
   {

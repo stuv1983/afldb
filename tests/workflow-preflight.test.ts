@@ -1547,6 +1547,11 @@ describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
       for (const word of ['password', 'secret', 'pass', 'pw', 'x', 'PASSWORD']) {
         expect(rules(`postgresql://u:${word}@db.example/afldb`), word).toContain('dsn-credential');
       }
+      // Only the documentation notation, every part generic, is exempt.
+      expect(rules('scheme://user:password@host')).not.toContain('dsn-credential');
+      const word = ['pass', 'word'].join('');
+      expect(rules(`postgresql://user:${word}@db.internal/afldb`)).toContain('dsn-credential');
+      expect(rules(`postgresql://afldb_app:${word}@host/afldb`)).toContain('dsn-credential');
     });
 
     it('treats the published .env.example placeholder (and the same shape on a new line) as a placeholder', () => {

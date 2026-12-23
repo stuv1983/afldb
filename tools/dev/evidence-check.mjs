@@ -255,6 +255,12 @@ function reservedDomain(domain) {
 }
 
 const DSN = /\b[a-z][a-z0-9+.-]{1,20}:\/\/[^\s:/@'"`<>]+:([^\s@/'"`<>]+)@/gi;
+/**
+ * The schematic DSN of documentation, `scheme://user:password@host`: every part is the generic name of the
+ * part. Only that exact notation (user|username, password|pass, host|hostname) is exempt; a bare-word
+ * password with a real user or host is still a credential.
+ */
+const SCHEMATIC_DSN = /^[a-z][a-z0-9+.-]*:\/\/(?:user|username):(?:password|pass)@(?:host|hostname)(?![A-Za-z0-9.-])/i;
 const PG_PASSWORD_ASSIGNMENT = /\bPGPASSWORD\s*=\s*["']?([^\s"'$`;]+)/g;
 /**
  * A value that is visibly not a secret: a template slot (<password>, ${PW}, $PW, %PW%, {pw}, [pw], %s), a mask
@@ -346,7 +352,9 @@ export function scanLine(line, policy = EMPTY_POLICY) {
   }
 
   DSN.lastIndex = 0;
-  for (const m of line.matchAll(DSN)) if (literalSecret(m[1])) rules.add('dsn-credential');
+  for (const m of line.matchAll(DSN)) {
+    if (literalSecret(m[1]) && !SCHEMATIC_DSN.test(line.slice(m.index))) rules.add('dsn-credential');
+  }
   PG_PASSWORD_ASSIGNMENT.lastIndex = 0;
   for (const m of line.matchAll(PG_PASSWORD_ASSIGNMENT)) if (literalSecret(m[1])) rules.add('dsn-credential');
   for (const re of [CONNINFO_PASSWORD, SQL_ROLE_PASSWORD, ENV_SECRET]) {

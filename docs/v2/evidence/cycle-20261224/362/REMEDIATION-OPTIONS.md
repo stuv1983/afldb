@@ -36,7 +36,7 @@ Base: `main` `4930000b`. CAND-M `3439bb3f` (tree `2a75e8b5`) is frozen and was n
 - `npm run evidence:check` (`tools/dev/evidence-check.mjs`): staged, range (every commit and every message,
   so a value added and removed inside a branch still fails), whole-tree, files, message modes. Output is
   path:line:rule only.
-- The baseline pins the existing findings (2,561 under the round-2 rules, INVENTORY §1a) by path, rule and
+- The baseline pins the existing findings (2,546 under the round-2 rules, INVENTORY §1a) by path, rule and
   masked-line fingerprint, with no value. **Pinning is not acceptance.** In the diff modes a pinned line
   passes only where it already is (or moved verbatim); a new copy, or an edited line still carrying the value,
   fails.

@@ -106,9 +106,9 @@ digests in **325 files**. Most of the difference is empty-table digests (S0) and
 non-empty ones are in 173 files, 87 of them derived from production (P1-P5 in §2).
 
  or brackets, and adds `credential-literal` (conninfo `password=`, `ROLE ... PASSWORD`, `*_SECRET=`).
-Its baseline (this branch) therefore holds **2,561 findings in 578 files**: `auth-digest` 1,308 (unchanged:
+Its baseline (this branch) therefore holds **2,546 findings in 566 files**: `auth-digest` 1,308 (unchanged:
 the new multi-line, record and encoded-digest rules found **no further auth digest on `main`**), `dsn-credential`
-880, `email` 292 (279 + 13 compressed), `credential-literal` 48, `private-address` 29 (28 + 1 compressed),
+865, `email` 292 (279 + 13 compressed), `credential-literal` 48, `private-address` 29 (28 + 1 compressed),
 `cookie-value` 4. The new DSN and literal findings are test fixtures and their copies (bare-word and
 one-character fixture passwords in `tests/` and the ISSUE-316 dp-proposal restatements), plus one
 example in `docs/admin-and-beta.md:127`; none is a known real credential. The classification in §§2-6 is
