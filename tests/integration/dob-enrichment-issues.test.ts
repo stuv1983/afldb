@@ -1,6 +1,7 @@
 import './guard';
 
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -18,6 +19,12 @@ import {
   reopenDiscrepancyLocked,
 } from '@/db/queries/player-discrepancies';
 
+import {
+  backlogEvidenceSql,
+  dobEvidenceCoveredSql,
+  dobEvidenceSql,
+  fingerprintSql,
+} from '../../src/lib/data-issue-adjudication';
 import { replayDataIssueAdjudications } from '../../tools/migration/replay_data_issue_adjudications';
 
 import { lockBirthDateEnrichment, unlockBirthDateEnrichment } from './draft-lock';
@@ -1388,6 +1395,53 @@ print(json.dumps(out, sort_keys=True))
       };
     };
 
+    // Cycle 23 Dec b, owner validation item "NULL handling", in PostgreSQL itself (no table is written): a missing stored
+    // date, a missing or non-numeric game count and missing assertion fields become JSON null, never SQL NULL, so the
+    // evidence and its fingerprint always exist and are stable; a JSON null compares equal to itself, so a NULL stored
+    // date accepted stays covered, while a NULL date is never covered by a real one, nor an empty assertion list by anything.
+    it('evidence, fingerprint and cover are defined and stable on NULL stored dates and missing fields', async () => {
+      const assertion = { external_id: 'players/I/I419_N.html', asserted: '1990-01-02' };
+      const rows = await sql.unsafe<{ label: string; evidence: string; fingerprint: string | null; covered: boolean | null }[]>(`
+        WITH cases(label, details, dob) AS (VALUES
+               ('null-dob',         $1::jsonb, NULL::date),
+               ('real-dob',         $1::jsonb, DATE '1990-01-01'),
+               ('no-disputed-by',   '{}'::jsonb, NULL::date),
+               ('disputed-by-text', '{"disputed_by": "x"}'::jsonb, NULL::date)),
+             ev AS (SELECT label, ${dobEvidenceSql('d', 'p')} AS evidence
+                      FROM (SELECT label, details FROM cases) d JOIN (SELECT label AS l, dob FROM cases) p ON p.l = d.label)
+        SELECT e.label, e.evidence::text AS evidence, ${fingerprintSql('e.evidence')} AS fingerprint,
+               ${dobEvidenceCoveredSql('(SELECT n.evidence FROM ev n WHERE n.label = \'null-dob\')', 'e.evidence')} AS covered
+          FROM ev e ORDER BY e.label`, [JSON.stringify({ disputed_by: { afltables: [assertion] } })]);
+      const byLabel = Object.fromEntries(rows.map((r) => [r.label, r]));
+      for (const r of rows) {
+        expect(r.fingerprint, r.label).toMatch(/^[0-9a-f]{32}$/);
+        expect(r.fingerprint, r.label).toBe(createHash('md5').update(r.evidence).digest('hex'));   // md5(evidence::text)
+        expect(r.covered, r.label).not.toBeNull();
+      }
+      expect(JSON.parse(byLabel['null-dob'].evidence)).toEqual({ stored_dob: null, assertions: [{
+        pass_key: 'afltables', external_id: assertion.external_id, asserted: assertion.asserted, existing_at_detection: null }] });
+      expect(byLabel['null-dob'].covered).toBe(true);                    // JSON null = JSON null: the accepted evidence
+      expect(byLabel['real-dob'].covered).toBe(false);                   // a stored date appeared: not the accepted evidence
+      expect(byLabel['real-dob'].fingerprint).not.toBe(byLabel['null-dob'].fingerprint);
+      expect(JSON.parse(byLabel['no-disputed-by'].evidence)).toEqual({ stored_dob: null, assertions: [] });
+      expect(byLabel['no-disputed-by'].covered).toBe(false);             // nothing asserted: never covered
+      expect(byLabel['disputed-by-text'].evidence).toBe(byLabel['no-disputed-by'].evidence);
+      expect(byLabel['disputed-by-text'].covered).toBe(false);
+
+      const games = await sql.unsafe<{ label: string; evidence: string; fingerprint: string | null }[]>(`
+        SELECT d.label, ${backlogEvidenceSql('d')}::text AS evidence, ${fingerprintSql(backlogEvidenceSql('d'))} AS fingerprint
+          FROM (VALUES ('absent', '{}'::jsonb), ('json-null', '{"reported_games": null}'::jsonb),
+                       ('text', '{"reported_games": "3"}'::jsonb), ('number', '{"reported_games": 3}'::jsonb)) d(label, details)
+         ORDER BY d.label`);
+      const g = Object.fromEntries(games.map((r) => [r.label, r]));
+      for (const label of ['absent', 'json-null', 'text']) {
+        expect(g[label].evidence, label).toBe('{"reported_games": null}');
+        expect(g[label].fingerprint, label).toBe(g.absent.fingerprint);
+      }
+      expect(g.number.evidence).toBe('{"reported_games": 3}');
+      expect(g.number.fingerprint).not.toBe(g.absent.fingerprint);
+    });
+
     it('accepts through the admin path, survives an unchanged re-run, refiles a changed assertion, never writes the date', async () => {
       const reason = 'Club records and the birth register agree with the stored date (AFLDB-ISSUE-419 fixture).';
       const [admin] = await sql<{ id: number }[]>`
@@ -1615,6 +1669,14 @@ print(json.dumps(out, sort_keys=True))
           INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
           VALUES ((SELECT id FROM sources WHERE key = 'afltables'), 'players/I/I419_B.html', ${other.pid}, 'unique', 'afltables_profile_url')`;
         extraPlayers.push(other.pid);
+        // Identity isolation includes the NAME: the other person now carries exactly the accepted person's name. Nothing
+        // is ever matched by name, so it still never receives the acceptance (asserted after the replay below).
+        await sql`UPDATE players o SET display_name = p.display_name, sort_name = p.sort_name, search_name = p.search_name
+                    FROM players p WHERE o.id = ${other.pid} AND p.id = ${pid}`;
+        const [sameName] = await sql<{ n: number }[]>`
+          SELECT count(DISTINCT id)::int AS n FROM players WHERE id IN (${pid}, ${other.pid})
+           GROUP BY display_name, sort_name, search_name`;
+        expect(sameName.n).toBe(2);
         // (e) The person's durable identity now resolves to a RENUMBERED row (what a rebuild does to players.id):
         // the acceptance follows the identity, not the id.
         const renumbered = stage('file', null, 'players/I/I419_A.html', 'R');
@@ -1652,6 +1714,48 @@ print(json.dumps(out, sort_keys=True))
         expect((await issuesOf(pid)).map((r) => r.open)).toEqual([true]);
         expect((await replay()).map((r) => r.outcome)).toEqual(['applied']);       // recovery: simply run it again
         expect(await disputed(pid)).toBe(false);
+
+        // (h) Two replays at once (cycle 23 Dec b, owner validation item "concurrent replay"). The first has applied the
+        // acceptance and holds the issue row, uncommitted; the second waits on that row (pg_locks), then, once the first
+        // commits, finds no open issue and reports already_applied. Applied exactly once: one resolved row, no audit.
+        await rebuildIssues(pid);
+        stage('file', pid);
+        {
+          const secondSql = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
+          try {
+            let firstApplied!: (outcomes: string[]) => void;
+            let releaseFirst!: () => void;
+            const firstOutcomes = new Promise<string[]>((resolve) => { firstApplied = resolve; });
+            const firstGate = new Promise<void>((resolve) => { releaseFirst = resolve; });
+            const first = importSql.begin(async (tx) => {
+              const report = await replayDataIssueAdjudications(tx);
+              firstApplied(report.results.filter((r) => r.subjectKey === SUBJECT).map((r) => r.outcome));
+              await firstGate;
+            });
+            expect(await Promise.race([firstOutcomes, first.then(() => ['first replay ended early'])])).toEqual(['applied']);
+            let secondPid: number | undefined;
+            const second = secondSql.begin(async (tx) => {
+              secondPid = (await tx<{ pid: number }[]>`SELECT pg_backend_pid() AS pid`)[0].pid;
+              return (await replayDataIssueAdjudications(tx)).results.filter((r) => r.subjectKey === SUBJECT);
+            });
+            let waiting = false;
+            for (let i = 0; i < 300 && !waiting; i += 1) {
+              const [w] = secondPid === undefined ? [{ n: 0 }] : await sql<{ n: number }[]>`
+                SELECT count(*)::int AS n FROM pg_locks WHERE pid = ${secondPid} AND NOT granted`;
+              waiting = w.n > 0;
+              if (!waiting) await new Promise((resolve) => setTimeout(resolve, 100));
+            }
+            releaseFirst();
+            expect(waiting, 'the second replay waits on the first one\'s issue row').toBe(true);
+            await first;
+            expect((await second).map((r) => [r.outcome, r.playerId])).toEqual([['already_applied', pid]]);
+          } finally {
+            await secondSql.end({ timeout: 5 });
+          }
+        }
+        expect((await issuesOf(pid)).map((r) => [r.open, r.resolution])).toEqual([[false, `accepted: ${reason}`]]);
+        expect(await disputed(pid)).toBe(false);
+        expect(await audits()).toEqual(before421);
 
         // ---- AFLDB-ISSUE-419 Q2: the audited reopen ----------------------------------------------------------
         const [resolvedRow] = await sql<{ id: string }[]>`
