@@ -145,6 +145,20 @@ fixed before any before/after measurement was taken.
     15. The "View all" button computes `text-decoration-line: none`.
     16. The faint token passes 4.5:1 on the four surfaces (unit test).
 
+- **Amendment A5 (the edge rule also probes the box's centre).** Timing, stated exactly: found in the A4 after-measurement
+  (build `f5`, `e599a6c1`, consent unanswered) and written before the change was drafted, built or measured.
+  - **Finding.** With the banner unanswered at 390, a box can sit wholly or mostly under the banner while both edge
+    probes miss it. The banner ends at 744 px and the tab bar starts at 747 px, so the lower probe lands in the 3 px gap
+    between them and finds the box itself, and the upper probe lands above the banner. Measured on `f5`:
+    - the player profile's Career region (220 px), wholly covered, in both engines;
+    - Firefox `/clubs/footscray` steps 22 and 53 (291 px and 254 px regions, 25 % visible). These are review RA-02's
+      Firefox cases, which A4's re-check alone does not reach.
+  - **Change.** In `PinnedFocusReveal.tsx`, `edgeBarDelta` also probes the box's vertical centre, after the two edges.
+    The rule still acts only for boxes up to half the viewport, so the tall-region limit (amendment A1) is unchanged.
+    It is shared by the Classic, admin and design scopes. The design scope already has the centre rule.
+  - **Pass criteria.** As A4 (11-16), re-measured on build `f6`. In addition, 17: with the banner unanswered at 390x800,
+    the Career region is not wholly covered, and Firefox `/clubs/footscray` steps 22 and 53 are clear.
+
 ## 1. Before (isolated build of `79c755ae`)
 
 Build `base-classic-b0` (`AFLDB_SITE_DESIGN=classic`, production `next build`, standalone server on loopback) over a

@@ -1,6 +1,7 @@
 // Stream A: capture the viewport after N Tab (or Shift+Tab) presses on one route, for before/after evidence.
 // usage: node shot-step.cjs <repo> <baseURL> <out.png> <route> <width> <fwd|rev> <steps> [--engine firefox] [--height 800]
-//        [--theme light|dark] [--admin-dir <dir>] [--at <css>] [--focus <css>]   Loopback ports 3750-3759 only.
+//        [--theme light|dark] [--admin-dir <dir>] [--at <css>] [--focus <css>] [--consent declined|none] [--hover <css>]
+//        Loopback ports 3750-3759 only. --consent none leaves the banner unanswered; --hover points at the first match.
 //        --at scrolls the first match to the viewport centre (steps -1: no key press); --focus presses Tab once (keyboard
 //        modality) and then focuses the first match, for a :focus-visible capture of one control.
 'use strict';
@@ -20,7 +21,7 @@ function totp(secret) {
 (async () => {
   const eng = rq('@playwright/test')[flag('--engine', 'firefox')]; const b = await eng.launch();
   const ctx = await b.newContext({ viewport: { width: Number(width), height: Number(flag('--height', '800')) }, colorScheme: flag('--theme', 'light'), deviceScaleFactor: 1 });
-  await ctx.addCookies([{ name: 'afldb_consent', value: 'declined', url: base }]);
+  if (flag('--consent', 'declined') === 'declined') await ctx.addCookies([{ name: 'afldb_consent', value: 'declined', url: base }]);
   await ctx.addInitScript((t) => { try { localStorage.setItem('afldb-theme', t); } catch { /* none */ } }, flag('--theme', 'light'));
   const p = await ctx.newPage(); const admin = flag('--admin-dir');
   if (admin) {
@@ -35,6 +36,7 @@ function totp(secret) {
   if (at) await p.evaluate((q) => document.querySelector(q)?.scrollIntoView({ block: 'center' }), at);
   if (fsel) { await p.keyboard.press('Tab'); await p.evaluate((q) => document.querySelector(q)?.focus(), fsel); }
   for (let k = 0; k <= Number(steps); k += 1) { await p.keyboard.press(dir === 'fwd' ? 'Tab' : 'Shift+Tab'); await p.waitForTimeout(120); }
+  const hov = flag('--hover'); if (hov) await p.hover(hov);
   await p.waitForTimeout(300);
   const f = await p.evaluate(() => { const a = document.activeElement; const r = a.getBoundingClientRect(); return { tag: a.tagName, text: (a.innerText || '').trim().slice(0, 40), top: Math.round(r.top), bottom: Math.round(r.bottom), y: Math.round(scrollY) }; });
   fs.mkdirSync(path.dirname(out), { recursive: true }); await p.screenshot({ path: out });
