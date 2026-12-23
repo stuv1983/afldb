@@ -87,6 +87,20 @@ export function revealPinnedFocus(target: Element, regionSelector: string = PINN
   if (delta !== 0) region.scrollLeft += delta;
 }
 
+/**
+ * Scrolls a horizontal strip that is not a table (Classic's home `.try-chips` at 640 px and narrower) so the focused
+ * control sits wholly inside it, `PINNED_FOCUS_GAP` clear of both inner edges: both engines left the first or last chip
+ * 17-83 % clipped on Tab (AFLDB-ISSUE-406 residual, cycle 24 Dec 2026). A strip that does not scroll is left alone.
+ */
+export function revealInStrip(target: Element, stripSelector: string): void {
+  const strip = target.closest<HTMLElement>(stripSelector);
+  if (!strip || strip === target || strip.scrollWidth <= strip.clientWidth + 1) return;
+  const box = target.getBoundingClientRect();
+  const start = strip.getBoundingClientRect().left + strip.clientLeft;
+  const delta = pinnedFocusDelta(box, start, start + strip.clientWidth);
+  if (delta !== 0) strip.scrollLeft += delta;
+}
+
 /** Scrolls the page so the focused element is not hidden under a fixed bar (checked at the element's centre). */
 export function revealPastFixedBars(target: Element): void {
   const box = target.getBoundingClientRect();
@@ -191,6 +205,7 @@ export interface PinnedFocusScope {
   readonly pastFixedBars: boolean;
   readonly fixedBarEdges?: boolean;
   readonly stickyBars?: string;
+  readonly strips?: string;
 }
 
 /**
@@ -222,7 +237,8 @@ export const ADMIN_FOCUS_SCOPE: PinnedFocusScope = {
  * bar and consent banner, and the sticky `.site-header` (Firefox does not scroll for a control already inside the raw
  * viewport), by the edge rule only, as in the admin shell (the centre rule would scroll past a tall table region that
  * Firefox makes a tab stop). `/players` keeps its own pinned-column island for the table (its `.players-pin` wrapper
- * is left out of this region, so the table is moved once); the edge rule covers it like any other page.
+ * is left out of this region, so the table is moved once); the edge rule covers it like any other page. `strips`: the
+ * home `.try-chips` scroller, which is not a table (cycle 24 Dec 2026).
  */
 export const CLASSIC_FOCUS_SCOPE: PinnedFocusScope = {
   within: 'body',
@@ -231,6 +247,7 @@ export const CLASSIC_FOCUS_SCOPE: PinnedFocusScope = {
   pastFixedBars: false,
   fixedBarEdges: true,
   stickyBars: '.site-header',
+  strips: '.try-chips',
 };
 
 /** Whether a focus target belongs to a scope: inside `within` and not inside `exclude` (when the scope sets one). */
@@ -246,7 +263,7 @@ export function inFocusScope(target: Element, within: string, exclude?: string):
  * pointer. Focus outside `scope.within` is ignored.
  */
 export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
-  const { within, exclude, region, pastFixedBars, fixedBarEdges = false, stickyBars } = scope;
+  const { within, exclude, region, pastFixedBars, fixedBarEdges = false, stickyBars, strips } = scope;
   useEffect(() => {
     let frame = 0;
     let lastPointer = Number.NEGATIVE_INFINITY;
@@ -262,6 +279,7 @@ export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
         if (document.activeElement !== target) return;
         revealPinnedFocus(target, region);
         if (pastFixedBars) revealPastFixedBars(target);
+        if (strips) revealInStrip(target, strips);
         if (fixedBarEdges) revealEdgesPastFixedBars(target, stickyBars);
       });
     };
@@ -272,7 +290,7 @@ export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('focusin', onFocusIn);
     };
-  }, [within, exclude, region, pastFixedBars, fixedBarEdges, stickyBars]);
+  }, [within, exclude, region, pastFixedBars, fixedBarEdges, stickyBars, strips]);
 }
 
 /**

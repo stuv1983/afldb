@@ -4165,6 +4165,7 @@ import {
   pinnedBandEnd,
   pinnedFocusDelta,
   revealEdgesPastFixedBars,
+  revealInStrip,
   revealPastFixedBars,
   revealPinnedFocus,
 } from '@/components/site-design/primitives/PinnedFocusReveal';
@@ -4513,7 +4514,9 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     );
     // RECORDED SUPERSESSION (AFLDB-ISSUE-406 residual 2, cycle 23 Dec 2026 (b)): the edge rule now also receives the
     // scope's optional `stickyBars`. The admin scope sets none (asserted above), so the admin call is unchanged in effect.
-    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target, stickyBars\);/);
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026): the Classic-only strip rule (`strips`, unset in this
+    // scope) now sits between the two page rules; their order is unchanged
+    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(strips\) revealInStrip\(target, strips\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target, stickyBars\);/);
     expect(sdRenderToStaticMarkup(createElement(AdminFocusReveal))).toBe('');
     const layout = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/layout.tsx'), 'utf8');
     expect(layout.match(/<AdminFocusReveal \/>/g)).toHaveLength(1);
@@ -4772,6 +4775,63 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(PLAYERS_PIN_FOCUS_SCOPE.region).toBe('.players-pin');
   });
 
+  it('ISSUE-406 (cycle 24 Dec 2026) home `.try-chips`: revealInStrip scrolls the strip so a clipped chip is wholly inside it, by behaviour; a strip that does not scroll, or a target outside one, is left alone', () => {
+    // Chromium 151 at 390: Tab to the last chip left it 17 % visible past the strip's right edge
+    const strip = { scrollLeft: 0, scrollWidth: 620, clientWidth: 358, clientLeft: 0, getBoundingClientRect: () => ({ left: 16, right: 374 }) };
+    const chip = (box: Box, s: unknown) => ({ getBoundingClientRect: () => box, closest: (sel: string) => (sel === '.try-chips' ? s : null) });
+    revealInStrip(chip({ left: 340, right: 500 }, strip) as never, CLASSIC_FOCUS_SCOPE.strips as string);
+    expect(strip.scrollLeft).toBe(500 - 374 + G);
+    // a chip partly scrolled out to the left (Shift+Tab back) comes back to the start
+    strip.scrollLeft = 200;
+    revealInStrip(chip({ left: 0, right: 90 }, strip) as never, '.try-chips');
+    expect(strip.scrollLeft).toBe(200 + (0 - 16 - G));
+    // already inside: unchanged
+    revealInStrip(chip({ left: 100, right: 200 }, strip) as never, '.try-chips');
+    expect(strip.scrollLeft).toBe(200 + (0 - 16 - G));
+    // a wide screen, where the chips wrap and the strip does not scroll
+    const still = { ...strip, scrollLeft: 0, scrollWidth: 358 };
+    revealInStrip(chip({ left: 340, right: 500 }, still) as never, '.try-chips');
+    expect(still.scrollLeft).toBe(0);
+    // not in a strip
+    expect(() => revealInStrip(chip({ left: 340, right: 500 }, null) as never, '.try-chips')).not.toThrow();
+    // wired into the shared listener, after the table rule and before the edge rule
+    const hook = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(hook).toContain('if (strips) revealInStrip(target, strips);');
+    expect(hook.indexOf('revealPinnedFocus(target, region);')).toBeLessThan(hook.indexOf('if (strips) revealInStrip(target, strips);'));
+    expect(hook.indexOf('if (strips) revealInStrip(target, strips);')).toBeLessThan(hook.indexOf('if (fixedBarEdges) revealEdgesPastFixedBars'));
+  });
+
+  it('ISSUE-406 (cycle 24 Dec 2026, review RA-11, SC 2.4.11): while the consent banner is unanswered the page ends with a spacer of its measured height and the root scroll-padding-bottom adds it, so the footer links can be scrolled and focused clear of it; nothing applies once it is answered', () => {
+    const css = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/styles/globals.css'), 'utf8').replace(/\r\n/g, '\n');
+    const norm = (t: string) => t.replace(/\s+/g, ' ').trim();
+    const flat = norm(css);
+    expect(flat).toContain("body:has(> .consent-banner)::after { content: ''; display: block; height: var(--consent-banner-h, 0px); }");
+    expect(flat).toContain('html:has(body > .consent-banner) { scroll-padding-bottom: var(--consent-banner-h, 0px); }');
+    // the bars below the banner keep their own clearance: the banner's height is added to it, never replaces it
+    expect(flat).toContain('@media (max-width: 640px) { html:has(.tab-bar):has(body > .consent-banner) { scroll-padding-bottom: calc(3.3125rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-h, 0px)); } }');
+    expect(flat).toContain('@media (max-width: 760px) { html:has(.ds-sd-tabs):has(body > .consent-banner) { scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-h, 0px)); } }');
+    // the tab-bar-only rules are unchanged (an answered visitor's page is as before)
+    expect(flat).toContain('html:has(.tab-bar) { scroll-padding-bottom: calc(3.3125rem + env(safe-area-inset-bottom, 0px)); }');
+    expect(flat).toContain('html:has(.ds-sd-tabs) { scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px)); }');
+    // the combined rules come after the banner-only rule and out-rank it, so on a phone the bar's clearance stays in
+    expect(flat.indexOf('html:has(body > .consent-banner) {')).toBeLessThan(flat.indexOf('html:has(.tab-bar):has(body > .consent-banner)'));
+    // no design stylesheet sets the property or the spacer (one owner, globals.css)
+    for (const d of ['footy-record', 'stats-desk', 'club-archive', 'frame']) {
+      const dcss = bfs.readFileSync(bpath.resolve(__dirname, '..', `src/styles/designs/${d}.css`), 'utf8');
+      expect(dcss).not.toContain('--consent-banner-h');
+    }
+    // the banner publishes its height while shown, follows resizes, and removes the property when it goes
+    const banner = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/ConsentBanner.tsx'), 'utf8');
+    expect(banner).toContain("root.style.setProperty('--consent-banner-h', `${Math.ceil(el.getBoundingClientRect().height)}px`)");
+    expect(banner).toContain('new ResizeObserver(publish)');
+    expect(banner).toContain("root.style.removeProperty('--consent-banner-h');");
+    expect(banner).toContain('if (answered || !el) return undefined;');
+    expect(banner).toContain('}, [answered]);');
+    expect(banner).toContain('<aside ref={ref} className="consent-banner" role="region" aria-label="Cookies">');
+  });
+
   it('ISSUE-406 Classic scope: edge rule only, header as the one sticky bar, admin shell and design root excluded; run from TabBar (Classic chrome) without a new element', () => {
     expect(CLASSIC_FOCUS_SCOPE).toEqual({
       within: 'body',
@@ -4780,11 +4840,15 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       pastFixedBars: false,
       fixedBarEdges: true,
       stickyBars: '.site-header',
+      // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026): the Classic scope gains `strips`, the home
+      // `.try-chips` scroller (see the revealInStrip case below); every other field is unchanged
+      strips: '.try-chips',
     });
-    // the other scopes set neither new field: their behaviour is unchanged
+    // the other scopes set none of the new fields: their behaviour is unchanged
     for (const scope of [DESIGN_FOCUS_SCOPE, PLAYERS_PIN_FOCUS_SCOPE, ADMIN_FOCUS_SCOPE]) {
       expect(scope).not.toHaveProperty('exclude');
       expect(scope).not.toHaveProperty('stickyBars');
+      expect(scope).not.toHaveProperty('strips');
     }
     const hook = bfs.readFileSync(
       bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
@@ -4987,11 +5051,17 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(top.map((r) => [r.selector, r.media, r.decls['scroll-padding-top']])).toEqual([['html:has(.site-header)', null, 'var(--anchor-offset)']]);
     // Bottom: only inside the 640px band where `.tab-bar` is fixed, and it clears the home-indicator inset.
     const bottom = padded.filter((r) => r.decls['scroll-padding-bottom']);
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026, review RA-11): three rules for the unanswered consent banner
+    // join the two bar rules; each adds the banner's measured height (`--consent-banner-h`) and the bar rules are unchanged.
     expect(bottom.map((r) => `${r.selector} @ ${r.media}`).sort()).toEqual([
       'html:has(.ds-sd-tabs) @ (max-width: 760px)', // Stats Desk's bottom tabs (its own band), the only design with fixed chrome
+      'html:has(.ds-sd-tabs):has(body > .consent-banner) @ (max-width: 760px)', // the same, plus the banner above them
       'html:has(.tab-bar) @ (max-width: 640px)', // Classic's tab bar
+      'html:has(.tab-bar):has(body > .consent-banner) @ (max-width: 640px)', // the same, plus the banner above it
+      'html:has(body > .consent-banner) @ null', // the banner alone (wider screens, designs without fixed chrome)
     ]);
-    for (const r of bottom) expect(r.decls['scroll-padding-bottom']).toMatch(/^calc\((3\.3125rem|3\.5rem) \+ env\(safe-area-inset-bottom, 0px\)\)$/);
+    for (const r of bottom.filter((x) => !x.selector.includes('consent-banner'))) expect(r.decls['scroll-padding-bottom']).toMatch(/^calc\((3\.3125rem|3\.5rem) \+ env\(safe-area-inset-bottom, 0px\)\)$/);
+    for (const r of bottom.filter((x) => x.selector.includes('consent-banner'))) expect(r.decls['scroll-padding-bottom']).toMatch(/^(var\(--consent-banner-h, 0px\)|calc\((3\.3125rem|3\.5rem) \+ env\(safe-area-inset-bottom, 0px\) \+ var\(--consent-banner-h, 0px\)\))$/);
     // No other scroll-padding anywhere (a container's padding re-scrolls every Tab inside a pinned column, globals.css pinned-table note);
     // the three designs and the frame carry none, and the block axis is the only one used. The one container exception is the
     // admin rail (ISSUE-406 admin residual, its own test below): a bounded vertical list with no pinned column, padded on the

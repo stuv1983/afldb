@@ -2074,6 +2074,31 @@ details.admin-section > summary h2 {
   }
 }
 
+/* AFLDB-ISSUE-406 (WCAG 2.2 SC 2.4.11 Focus Not Obscured; cycle 24 Dec 2026, review RA-11): while the banner is
+   unanswered it covers the bottom of the viewport, and the last controls of every page (the footer links) sat
+   wholly under it because the page could not scroll any further. ConsentBanner publishes its own measured height as
+   `--consent-banner-h` on <html> while it is shown; these rules add a spacer of that height at the end of <body>, so
+   the last control can be scrolled above the banner, and add the height to the root `scroll-padding-bottom`, so
+   focus and fragment scrolling treat the area under the banner as out of view (the scroll-padding technique of the
+   W3C Understanding document for SC 2.4.11). Every design: the banner is a child of <body> in all four. Nothing
+   changes once the banner is answered (the selector stops matching and the property is removed). */
+body:has(> .consent-banner)::after {
+  content: '';
+  display: block;
+  height: var(--consent-banner-h, 0px);
+}
+html:has(body > .consent-banner) { scroll-padding-bottom: var(--consent-banner-h, 0px); }
+@media (max-width: 760px) {
+  html:has(.ds-sd-tabs):has(body > .consent-banner) {
+    scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-h, 0px));
+  }
+}
+@media (max-width: 640px) {
+  html:has(.tab-bar):has(body > .consent-banner) {
+    scroll-padding-bottom: calc(3.3125rem + env(safe-area-inset-bottom, 0px) + var(--consent-banner-h, 0px));
+  }
+}
+
 /* --------------------------------------------------------------------------
    Design preview banner (AFLDB-ISSUE-388). Rendered only while Draft Mode is
    on, for a super admin previewing a site design, so no ordinary page carries
