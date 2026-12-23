@@ -20,6 +20,9 @@
 #   published with its one-line sidecar in a 0750 directory; offhost-pull.sh (main, F-B1 fixed) pulls and verifies it; then
 #   endpoint-restore-verify.sh restores M's copy. Its table count, exact row total and ledger must equal the source's.
 #
+# Phase C (T_L7_CONSTRAIN=1): the endpoint check again inside a systemd --user scope capped at one CPU and 700 MiB with no
+#   swap (a 1 GB VPS), and the disk a restored copy needs.
+#
 # Prints "L7 PASS|FAIL <case>" lines and "L7-SUMMARY pass=<p> fail=<f>"; exit 0 only if f=0. Ports: T_PG_SRC (55912),
 # T_PG_RV (55913), T_PG_CTL (55914); no TCP listener is opened by any cluster.
 #
@@ -33,7 +36,7 @@ PGBIN="${AFLDB_V2_PG_BIN:-/usr/lib/postgresql/16/bin}"
 PS="${T_PG_SRC:-55912}"; PR="${T_PG_RV:-55913}"; PC="${T_PG_CTL:-55914}"
 for f in offhost-pull.sh backup.sh endpoint-restore-verify.sh; do [[ -f "$KIT/$f" ]] || { echo "missing $KIT/$f" >&2; exit 2; }; done
 umask 077
-mkdir -p "$W"/{host-only,src/sock,ctl/sock,a/dest,a/rv,b/repo/tools/maintenance,b/published,b/dest,b/rv,log}
+mkdir -p "$W"/{host-only,src/sock,ctl/sock,c/sock,a/dest,a/rv,b/repo/tools/maintenance,b/published,b/dest,b/rv,log}
 chmod 750 "$W/b/published"; chmod 700 "$W/b/dest"
 PASS=0; FAIL=0
 res() { if [[ "$2" == 0 ]]; then PASS=$((PASS + 1)); echo "L7 PASS $1"; else FAIL=$((FAIL + 1)); echo "L7 FAIL $1"; fi; }
@@ -90,8 +93,17 @@ env -i PATH="$PGBIN:/usr/bin:/bin" HOME="$W" TZ=Australia/Melbourne \
   bash "$W/b/repo/tools/maintenance/backup.sh" --dir "$W/b/published" --keep 14 > "$W/log/backup.log" 2>&1; brc=$?
 PD=$(cd "$W/b/published" && ls -1 afldb_prod-*.dump 2> /dev/null | tail -n 1)
 res "B: the repository backup.sh dumps the source as the read-only role under production's name (exit 0, $PD)" "$([[ $brc == 0 && "$PD" =~ ^afldb_prod-[0-9]{8}-[0-9]{6}\.dump$ ]]; echo $?)"
-res "B: production's dump format: custom, no OWNER entries, ACL entries kept" "$("$PGBIN/pg_restore" --list "$W/b/published/$PD" | grep -q 'Format: CUSTOM' && [[ "$("$PGBIN/pg_restore" -f - --schema-only "$W/b/published/$PD" | grep -c 'OWNER TO')" == 0 ]] && "$PGBIN/pg_restore" --list "$W/b/published/$PD" | grep -q ' ACL '; echo $?)"
-echo "L7-B-DUMP name=$PD bytes=$(stat -c %s "$W/b/published/$PD") acl=$("$PGBIN/pg_restore" --list "$W/b/published/$PD" | grep -c ' ACL ')"
+# Run 1 finding K-1: pg_dump IGNORES --no-owner for archive formats (PostgreSQL 16 pg_dump -O: "This option is ignored when
+# emitting an archive (non-text) output file. For the archive formats, you can specify the option when you call pg_restore."),
+# so production's custom-format dumps DO carry ownership and ACLs. Restorability on a bare cluster therefore comes only from
+# pg_restore --no-owner --no-acl, which this check and every repository restore path pass. (Run 1 asserted the opposite,
+# taken from backup.sh's comment, and also lost the result to `grep -q` under pipefail; both are corrected here.)
+"$PGBIN/pg_restore" --list "$W/b/published/$PD" > "$W/log/b-toc.txt" 2>&1
+"$PGBIN/pg_restore" -f "$W/log/b-schema.sql" --schema-only "$W/b/published/$PD" 2>> "$W/log/b-toc.txt"
+B_OWN=$(grep -c 'OWNER TO' "$W/log/b-schema.sql"); B_ACL=$(grep -c ' ACL ' "$W/log/b-toc.txt")
+res "B: production's dump format is custom, and ownership ($B_OWN OWNER TO) and ACLs ($B_ACL) stay in it despite --no-owner (K-1)" \
+  "$(grep -c 'Format: CUSTOM' "$W/log/b-toc.txt" > /dev/null && [[ "$B_OWN" -gt 0 && "$B_ACL" -gt 0 ]]; echo $?)"
+echo "L7-B-DUMP name=$PD bytes=$(stat -c %s "$W/b/published/$PD") acl=$B_ACL owner_to=$B_OWN"
 (cd "$W/b/published" && sha256sum "$PD" > "$PD.sha256" && chmod 640 "$PD" "$PD.sha256")
 env -i PATH="$PGBIN:/usr/bin:/bin" HOME="$W" bash "$KIT/offhost-pull.sh" "$W/b/published/" "$W/b/dest" 3> "$W/host-only/b-receipt.txt" > "$W/host-only/b-pull.out" 2>&1; prc=$?
 res "B: offhost-pull.sh receives and verifies it (exit 0, one RECEIVED on fd 3, copy 0600, copy directory 0700)" \
@@ -109,6 +121,23 @@ res "B: the sha256 restore-verify proved equals the sidecar production published
 res "A/B: the DEV dump as written and production's re-dump restore to the same tables and exact row total" \
   "$(grep -q " tables=$S_TABLES rows=$S_ROWS " <<< "$A_LINE"; echo $?)"
 res "B: work directory removed and no throwaway cluster left" "$([[ -z "$(ls -A "$W/b/rv")" ]] && ! pgrep -u "$(id -u)" -f "$W/" > /dev/null; echo $?)"
+# ---------------------------------------------------------------- C. does the check fit a 1 vCPU / 1 GB endpoint? (T_L7_CONSTRAIN=1)
+if [[ "${T_L7_CONSTRAIN:-0}" == 1 ]]; then
+  mkdir -p "$W/c/rv"
+  # 700 MiB, no swap, one CPU: a 1 GB VPS less the kernel, sshd, cron and journald. memory.peak is read inside the same scope.
+  systemd-run --user --scope -q -p MemoryMax=700M -p MemorySwapMax=0 -p CPUQuota=100% bash -c '
+    "$@"; rc=$?; echo "SCOPE-PEAK-BYTES $(cat /sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)/memory.peak 2> /dev/null || echo unknown)"; exit $rc' _ \
+    "${RV[@]}" AFLDB_RV_WORK="$W/c/rv" AFLDB_RV_LOG="$W/host-only/c-restore-verify.log" bash "$KIT/endpoint-restore-verify.sh" "$W/b/dest" > "$W/host-only/c.out" 2>&1; rc=$?
+  C_LINE=$(grep 'RESTORE-VERIFY PASS ' "$W/host-only/c.out" | tail -n 1)
+  echo "L7-C constrained restore-verify rc=$rc $(grep -o 'SCOPE-PEAK-BYTES .*' "$W/host-only/c.out"): $(redact <<< "${C_LINE:-$(grep -v SCOPE-PEAK "$W/host-only/c.out" | tail -n 1)}")"
+  res "C: under 1 CPU / 700 MiB / no swap the restore check still PASSes with the same totals" "$([[ $rc == 0 ]] && grep -q " tables=$S_TABLES rows=$S_ROWS " <<< "$C_LINE"; echo $?)"
+  # Disk the check needs while it runs: restore the same copy into a cluster of our own and measure it.
+  pgup "$W/c/data" "$W/c/sock" "$PC" || { echo "measure cluster failed"; exit 1; }
+  mkdir -p "$W/c/sock"
+  "$PGBIN/createdb" -h "$W/c/sock" -p "$PC" m && "$PGBIN/pg_restore" --exit-on-error --no-owner --no-acl -h "$W/c/sock" -p "$PC" -d m "$W/b/dest/$PD" > "$W/log/c-restore.log" 2>&1
+  echo "L7-C-DISK restored_db_bytes=$("$PGBIN/psql" -X -A -t -h "$W/c/sock" -p "$PC" -d m -c "SELECT pg_database_size('m')") cluster_dir_bytes=$(du -sb "$W/c/data" | cut -f1) dump_bytes=$(stat -c %s "$W/b/dest/$PD")"
+  "$PGBIN/pg_ctl" -D "$W/c/data" -m fast -w stop > /dev/null 2>&1; UP=()
+fi
 chmod 600 "$W"/host-only/* 2> /dev/null
 echo "L7-SUMMARY pass=$PASS fail=$FAIL work=$W"
 [[ "$FAIL" == 0 ]]
