@@ -4,8 +4,9 @@
 no digest, no prefix of one, no e-mail address, no credential and no private address. Do not add any: the
 repository is public, and `npm run evidence:check` rejects them.
 
-- **Revision inventoried:** `main` at `4930000b` (whole tracked tree, 21,579 files), plus a sweep of every
-  commit's added lines in `main`'s history (section 8) and of the two deleted cycle-23b branches.
+- **Revision inventoried:** `main` at `4930000b` (tracked tree, 21,579 files; **not every file was read: see
+  §1a for what the first pass skipped and the second pass added**), plus a sweep of every commit's added lines
+  in `main`'s history (section 8) and of the two deleted cycle-23b branches.
 - **Tool:** `tools/dev/evidence-check.mjs` (this branch), `--all --show-baselined --format tsv`. Each auth
   finding was then classified from the file itself (row count, empty-table constant or not, which table) and
   traced to its generating script. No value was recovered or attempted to be recovered from any digest.
@@ -22,9 +23,96 @@ repository is public, and `npm run evidence:check` rejects them.
 | `cookie-value` | 4 | | probe scripts carrying a session-cookie value shape (§6) |
 | password hashes, private keys, API tokens, TOTP secrets | 0 | 0 | none found |
 
+The 1,308 `auth-digest` lines are 948 (empty tables) + 356 (non-empty tables) + **4 tier-P synthetic lines**
+(ISSUE-412 `rebuild-tier-p` output over placeholder accounts, class S0), which belong to neither figure.
+
 ISSUE-362 recorded "127 committed evidence files in six evidence directories". The full-tree scan finds auth
 digests in **325 files**. Most of the difference is empty-table digests (S0) and synthetic/isolated runs; the
 non-empty ones are in 173 files, 87 of them derived from production (P1-P5 in §2).
+
+### 1a. Coverage (corrected after review RP, round 2)
+
+The first pass (the counts above) **did not read 2,327 tracked files**: the checker then treated a file with a
+NUL in its first 8 KB, or over 8 MiB, as binary and skipped it silently. Skipped were: 522 `.gz`/`.tgz` files,
+2 git bundles, 4 UTF-16LE logs (`issues/closed/AFLDB-ISSUE-139-ui-query-handoff-output.txt`,
+`issues/open/AFLDB-ISSUE-316-activation-separation-20261025/FINAL-VITEST.log`,
+`issues/open/AFLDB-ISSUE-316-u3-correction-20261024/fresh-precheck-20261024T1126Z.{stdout,stderr}.log`), 2 JSON
+files over 8 MiB in `docs/rebuild-manifests/draftguru/`, `tests/site-content.test.ts` (one NUL), and images and
+fonts.
+
+The round-2 checker decodes UTF-16 (BOM), Latin-1, `.gz` and `.tgz` members, reads text up to 64 MiB, and
+lists every file it does not read. Its whole-tree pass of this branch (21,582 files) reads all of the above
+except:
+
+| Not scanned | Files | Why |
+|---|---:|---|
+| PNG / WebP images, WOFF2 fonts | 1,796 | binary |
+| `issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/bundles/{proposed-BC,source-P}.bundle` | 2 | git bundles hold arbitrary objects. **Not examined in this cycle** (unbundle into a scratch repository and run `--range` over it to examine them). |
+
+What the newly read files hold (path:kind only, no value):
+
+- **The 4 UTF-16LE logs, the 2 large DraftGuru JSON files and `tests/site-content.test.ts`: no finding.**
+- **15 compressed files** (all `docs/v2/evidence/remediation-20261114/...` except the last), **no `auth-digest`**:
+
+| File (member `!` = the inflated stream) | Findings |
+|---|---|
+| `qualification/broad-a119a999/eslint.json.gz!` | email 1 (**includes one personal webmail address**), dsn-credential 1, credential-literal 1, private-address 1 |
+| `qualification/broad-a119a999/unit.json.gz!` | email 1, dsn-credential 1 |
+| `qualification/broad-a119a999/unit-verbose.log.gz!` | dsn-credential 1 |
+| `qualification/final-6c8b02cd/unit.json.gz!` | email 1 |
+| `run2/qualification-2/unit-{allfix,fix,nofix}.json.gz!` | email 1 and dsn-credential 1 each |
+| `run3/qualification-3/unit-{allfix,fix,nofix}.json.gz!` | email 1 and dsn-credential 1 each |
+| `run3/qualification-3/unit-{fix,nofix}.log.gz!` | dsn-credential 9 each |
+| `run4/fixloop/raw/unit-all{,2}.json.gz!` | email 1 and dsn-credential 1 each |
+| `run4/qualification-4/unit/unit-allfix.json.gz!` | email 1, dsn-credential 1 |
+| `issues/closed/AFLDB-ISSUE-412-evidence/final-r2/windows-source/win-final2-nodb.json.gz!` | email 1, dsn-credential 1 |
+
+  Each `email` line in the test-report JSON is one long line holding project-domain and reserved fixture
+  addresses; only the ESLint report holds a personal one (an ESLint report, like the uncompressed
+  `local-repository-lint*.json` lines in §5; which of the four addresses it is was not recorded). The DSN lines are test-fixture passwords (§6).
+
+**Round-2 rules change the other counts, not the auth figures.** The round-2 checker no longer treats a bare
+word (`password`, `secret`, `pw`, `x`) as a placeholder, no longer exempts a literal because it contains
+`+`, `# AFLDB-ISSUE-362: sensitive-evidence inventory (cycle of 24 Dec 2026, stream P)
+
+**This file contains no sensitive value.** Every finding is named by path, line and kind only. It records
+no digest, no prefix of one, no e-mail address, no credential and no private address. Do not add any: the
+repository is public, and `npm run evidence:check` rejects them.
+
+- **Revision inventoried:** `main` at `4930000b` (tracked tree, 21,579 files; **not every file was read: see
+  §1a for what the first pass skipped and the second pass added**), plus a sweep of every commit's added lines
+  in `main`'s history (section 8) and of the two deleted cycle-23b branches.
+- **Tool:** `tools/dev/evidence-check.mjs` (this branch), `--all --show-baselined --format tsv`. Each auth
+  finding was then classified from the file itself (row count, empty-table constant or not, which table) and
+  traced to its generating script. No value was recovered or attempted to be recovered from any digest.
+- **Reproduce:** `npm run evidence:check -- --all --show-baselined` (paths and lines only).
+
+## 1. Summary
+
+| Kind | Lines | Files | Notes |
+|---|---:|---:|---|
+| `auth-digest` (auth/beta/admin/session table digests) | 1,308 | 325 | 948 lines are digests of EMPTY tables (the public `md5('')`-type constant: no information); **356 lines are digests of non-empty tables** |
+| `email` | 279 | (see §5) | 4 distinct personal webmail addresses (about 90 lines), 4 project role addresses, 1 project system actor, 22 addresses at non-reserved fixture domains |
+| `dsn-credential` | 447 | (see §6) | almost all synthetic test passwords in tests, issue text and lint/test reports; none is a known real credential (§6) |
+| `private-address` | 28 | | RFC 1918 addresses other than the already-public DEV host |
+| `cookie-value` | 4 | | probe scripts carrying a session-cookie value shape (§6) |
+| password hashes, private keys, API tokens, TOTP secrets | 0 | 0 | none found |
+
+The 1,308 `auth-digest` lines are 948 (empty tables) + 356 (non-empty tables) + **4 tier-P synthetic lines**
+(ISSUE-412 `rebuild-tier-p` output over placeholder accounts, class S0), which belong to neither figure.
+
+ISSUE-362 recorded "127 committed evidence files in six evidence directories". The full-tree scan finds auth
+digests in **325 files**. Most of the difference is empty-table digests (S0) and synthetic/isolated runs; the
+non-empty ones are in 173 files, 87 of them derived from production (P1-P5 in §2).
+
+ or brackets, and adds `credential-literal` (conninfo `password=`, `ROLE ... PASSWORD`, `*_SECRET=`).
+Its baseline (this branch) therefore holds **2,561 findings in 578 files**: `auth-digest` 1,308 (unchanged:
+the new multi-line, record and encoded-digest rules found **no further auth digest on `main`**), `dsn-credential`
+880, `email` 292 (279 + 13 compressed), `credential-literal` 48, `private-address` 29 (28 + 1 compressed),
+`cookie-value` 4. The new DSN and literal findings are test fixtures and their copies (bare-word and
+one-character fixture passwords in `tests/` and the ISSUE-316 dp-proposal restatements), plus one
+example in `docs/admin-and-beta.md:127`; none is a known real credential. The classification in §§2-6 is
+otherwise unchanged.
 
 ### Sensitivity classes used here
 
@@ -32,7 +120,7 @@ non-empty ones are in 173 files, 87 of them derived from production (P1-P5 in §
 |---|---|
 | **S0** | No information about a real account: a digest of an empty table, or of synthetic placeholder accounts only. |
 | **S1** | Digest of a non-empty DEV table (or a copy of a DEV dump). The construction covers every column, including the random scrypt salt and hash, TOTP secrets and token hashes, so it cannot be inverted or brute-forced. What it does reveal is linkability: equal digests in two files show "no change" between two dates. |
-| **S2** | As S1, but a **low-entropy construction**: `01-hof-verify.sql:88-91` digests only `id, email, role` and four booleans of `auth_users` (excluding one actor). For a small table, someone who can guess the account list can confirm the guess offline. A confirmation oracle, feasible in principle. |
+| **S2** | As S1, but a **low-entropy construction**: `01-hof-verify.sql:88-91` digests only `id, email, role` and five boolean terms of `auth_users` (excluding one actor). For a small table, someone who can guess the account list can confirm the guess offline. A confirmation oracle, feasible in principle. |
 | **S2-prod** | A non-empty digest derived from **production** credential tables, either live `afldb_prod` or a copy of a production dump. The full-column constructions are not invertible (same reasoning as S1). They are still production-derived credential-table material in a public repository, against the project's own rule. Equal digests across files also reveal when the production account set did or did not change. |
 | **S3** | Clear-text sensitive values. Only e-mail addresses fall here (§5). |
 
@@ -293,7 +381,7 @@ Per file (`…/` = `docs/v2/evidence/`):
   (migration 023), and `totp_secret`. The `auth_sessions` and `admin_invites` digests cover `token_hash` and
   invite tokens. With random high-entropy inputs like these, the digest cannot be inverted and the row content
   cannot be guessed and confirmed. The exception is the **low-entropy** `01-hof-verify.sql` construction
-  (`id, email, role`, four booleans).
+  (`id, email, role`, five boolean terms).
 - **Linkability.** The equality groups (identical digests in several files) show only that a table did not
   change between two runs. Within the production clusters they show the production account set unchanged
   across the 4 Nov snapshot runs (P5), within the 21 Dec dump runs (P4) and between the two 2 Nov sessions
@@ -309,6 +397,22 @@ Per file (`…/` = `docs/v2/evidence/`):
 | Project role mailboxes at the project domain | 4 | about 23 | `.env.example`, `deploy/coming-soon`, `docs/apex-coming-soon.md`, `src/lib`, `issues/{open,closed}`, tests | Low: public-facing role mailboxes (allowlisting them is an owner decision) |
 | Project system actor at the project domain | 1 | about 96 | `issue-404-406-20261220/` (74), `cycle-20261223b/` (18), tests, tools, `issues.md` | Low: an attribution-only, disabled account with no credential (ISSUE-404/408 actor design) |
 | Non-reserved fixture domains | 22 | about 68 | test fixtures and their copies in issue evidence (`issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/` 45, `tests/*` 17, local test reports) | None as data; they should move to reserved test domains when next edited |
+
+Add one compressed occurrence (§1a, `qualification/broad-a119a999/eslint.json.gz!`).
+
+**Commit metadata (added after review RP, H-3).** One of the four personal webmail addresses is also the
+**author or committer address of 2,558 of the 2,685 commits** of public `main` (counted by class, not
+printed). It is the same address that appears in the ISSUE-316 u3 production logs as the repair actor, and it
+appears in 38 tracked files. Consequences:
+
+- It is published by every clone, fork and `git log` of the repository, independently of file content.
+  **No forward redaction of files (B2/B4) removes it**, and a history rewrite with `--replace-text` (option C)
+  does not touch author or committer fields: that needs a mailmap or e-mail callback, over every commit.
+- The only mitigation that does not depend on rewriting history is account-side: a production admin login that
+  is not a published address (REMEDIATION-OPTIONS F).
+- Until this cycle nothing checked the author address of new commits. The round-2 gates (`merge:ready`,
+  `preflight`) now report a `WARN` with a count of branch commits whose author or committer address is outside
+  the allowlist and the reserved/noreply domains; they do not change any git configuration.
 
 The allowlist (`tools/dev/evidence-check-allowlist.json`) admits only the public footer contact, the commit
 co-author trailer and the GitHub SSH user.
@@ -355,6 +459,8 @@ co-author trailer and the GitHub SSH user.
   both removed since), `.env.example` placeholder, test fixtures. 1 is a private address. 2 are the ISSUE-412
   tier-P (S0) lines before their move to `issues/closed`. **No production-derived digest was added and later
   removed on `main`**: every production cluster is still at the tip (P1-P5).
+- **Commit metadata** is not file content and was not part of this sweep: see §5 for the author/committer
+  address on 2,558 of 2,685 commits.
 - Method note: the history sweep compares masked lines. An older value at the same place (for example an
   earlier digest in the same `fp-*.txt` line) is covered by the tip row for that place. A history rewrite
   must therefore act on every historical version of each listed path, not only the tip bytes.

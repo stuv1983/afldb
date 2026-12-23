@@ -18,6 +18,10 @@ Base: `main` `4930000b`. CAND-M `3439bb3f` (tree `2a75e8b5`) is frozen and was n
 - **Clear-text personal webmail**: 4 distinct addresses on about 92 lines. They include a production admin
   login identity in the ISSUE-316 u3 production logs. This is the most directly useful item to an attacker,
   although it is an identifier, not a credential.
+- **The same personal address is commit metadata** (review RP, H-3): it is the author or committer address of
+  **2,558 of the 2,685 commits** of public `main`, and appears in 38 tracked files (INVENTORY §5). Commit
+  metadata is outside every file-level option below: forward redaction (B) does not remove it, and a
+  `--replace-text` rewrite (C) does not rewrite it.
 - **No password hash, private key, token or TOTP secret** is in the tree or in `main`'s history. Two early
   commits (August 2026) carried default-pattern DSN passwords (password = user name), one for the DEV host's
   `postgres` role (INVENTORY §6, §8).
@@ -32,14 +36,21 @@ Base: `main` `4930000b`. CAND-M `3439bb3f` (tree `2a75e8b5`) is frozen and was n
 - `npm run evidence:check` (`tools/dev/evidence-check.mjs`): staged, range (every commit and every message,
   so a value added and removed inside a branch still fails), whole-tree, files, message modes. Output is
   path:line:rule only.
-- The baseline pins the 2,066 existing findings by path, rule and masked-line fingerprint, with no value.
-  **Pinning is not acceptance.**
-- Wired into `merge:ready` (main..HEAD) and `preflight --mode implementation|merge` (main..HEAD plus staged).
+- The baseline pins the existing findings (2,561 under the round-2 rules, INVENTORY §1a) by path, rule and
+  masked-line fingerprint, with no value. **Pinning is not acceptance.** In the diff modes a pinned line
+  passes only where it already is (or moved verbatim); a new copy, or an edited line still carrying the value,
+  fails.
+- Wired into `merge:ready` (main..HEAD) and `preflight --mode implementation` (main..HEAD plus staged) and
+  `--mode merge` (origin/main..HEAD). A change to the baseline, allowlist or checker is reported and needs an
+  `Evidence-Policy-Approval:` trailer (otherwise FAIL, and the base ref's policy is used). Branch commits with
+  an author/committer address outside the allowlist are reported as a WARN with a count.
   An optional versioned hook pair (`.githooks/`, `npm run hooks:install` = repository `core.hooksPath`) is
   available.
 - Generators fixed: `tools/v2/visual-db-fingerprint.mjs` and `tools/v2/rollback-fingerprint.ts` now emit a
   count, keep the digest in a `0600` `*.host-only` file, and compare EQUAL/DIFFER. Pattern documented in
-  `docs/development/evidence-check.md`.
+  `docs/development/evidence-check.md`. `rollback-fingerprint.ts --compare` reports NOT COMPARED (exit 3),
+  never IDENTICAL, when a host-only sidecar is missing; the visual kit says when the auth digests were not
+  retained; `*.host-only*` is in `.gitignore`.
 - Effect on history, CAND-M and pins: **none**.
 
 ### B. Forward redaction of the current tree (needs owner approval)
@@ -60,11 +71,25 @@ Proposed scope, in priority order. The exact file lists are in Appendix A.
 | B5 | DEV full-column digests (D1, D3) | 53 | optional: they cannot be inverted and are DEV only |
 | B6 | Non-reserved fixture addresses, test DSN passwords, the 28 private addresses, the 4 cookie probes | many | no: synthetic; move them to reserved domains/placeholders when the files are next edited |
 
+**B2 and B4 do not take the personal address off the public repository.** It stays the author/committer
+address of 2,558 commits, shown by every `git log`, clone and fork and in GitHub's commit views. Redacting the
+files removes its occurrences as **file content** (including its pairing with the production repair actor in
+the ISSUE-316 u3 logs); it does not unpublish the address.
+
+**Any redaction must also regenerate the baseline** (`tools/dev/evidence-check-baseline.json`). Its entries
+are fingerprints of masked lines and hold no value, but the round-1 masking did not cover short `PGPASSWORD`
+and cookie values (review RP, L-1, fixed in round 2), so the round-1 baseline versions in this branch's
+history (`69f2537f`, `2cf9067f`) fingerprint 24 + 2 lines that include such values (all synthetic test or
+probe values, INVENTORY §6). A rewrite (C) that covers those lines must cover the baseline file's history too.
+
 **Effect on frozen checksum manifests.** A redacted file no longer matches its recorded sha256. These
-manifests list B1/B3/B5 files by exact path:
+manifests list B1/B3/B5 files by exact path (matched by path text; a manifest that pins a directory hash or a
+tarball would not be found this way):
 
 | Manifest | Listed files affected |
 |---|---:|
+| `issues/open/AFLDB-ISSUE-316-activation-separation-20261025/U3-ADMISSION-MANIFEST.json` (`:732-735`, `:792-795`: path, size and sha256 of both ISSUE-316 u3 production logs; added after review RP, M-8) | 2 (B1) |
+| `issues/open/AFLDB-ISSUE-316-readiness-prep-20261025/P-SOURCE-HASHES.json` (`:5782`, `:5877`; found by the same round-2 match) | 2 (B1) |
 | `docs/v2/evidence/remediation-20261114/run4/shared/SHA256SUMS` | 40 |
 | `docs/v2/evidence/remediation-20261114/run4/leaks/SHA256SUMS` | 16 |
 | `docs/v2/evidence/remediation-20261114/run4/fixup/SHA256SUMS` | 15 |
@@ -73,8 +98,26 @@ manifests list B1/B3/B5 files by exact path:
 | `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/execution/EVIDENCE-HASHES.json` | 1 |
 | `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/prerequisite-20261024T212647Z/EVIDENCE-HASHES.json` | 1 |
 
-The ISSUE-316 u3 tree also has several `SHA256SUMS.before-*` files and B2 files inside the pinned
-`metadata-repair-v*` directories. Recommended handling: **do not edit the manifests**. Each `REDACTED.txt`
+Manifests that list **B2** files by exact path (added after review RP, M-8):
+
+| Manifest | B2 files listed |
+|---|---:|
+| `issues/open/AFLDB-ISSUE-316-readiness-prep-20261025/P-SOURCE-HASHES.json` | 28 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/SHA256SUMS` | 17 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/SHA256SUMS.before-metadata-repair-v4` | 11 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/SHA256SUMS.before-metadata-repair-v3` | 6 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/SHA256SUMS.before-metadata-repair-v2` | 1 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/SHA256SUMS.before-metadata-review` | 1 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v2/MANIFEST.json` | 5 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v3/MANIFEST.json` | 5 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v4/MANIFEST.json` | 5 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/MANIFEST.json` | 4 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/execution/EVIDENCE-HASHES.json` | 2 |
+| `issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/prerequisite-20261024T212647Z/EVIDENCE-HASHES.json` | 2 |
+| `issues/open/AFLDB-ISSUE-316-activation-separation-20261025/U3-ADMISSION-MANIFEST.json` | 4 |
+| `issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/SHA256SUMS` | 4 |
+
+Recommended handling: **do not edit the manifests**. Each `REDACTED.txt`
 states which listed files were redacted after the manifest was written and that the pre-redaction bytes are
 at the cited earlier commit. A manifest check over those directories will then report the redacted files as
 changed by design. A "post-redaction" manifest may be added beside the original, never in place of it.
@@ -128,6 +171,10 @@ What changes:
   and all 124 GitHub PR refs keep the old history regardless (see D).
 - A rewrite does not reach copies that already exist (D, E). Its benefit is limited to new casual readers of
   the default branch history.
+- **`--replace-text` does not rewrite author or committer fields.** Removing the personal address from commit
+  metadata needs a mailmap or an e-mail callback (`git filter-repo --mailmap` / `--email-callback`), and its
+  scope is **every commit carrying it, 2,558 of 2,685** (from the first commit), not the 2,474 of the
+  B1 + B2 + B4 row. Every SHA of the repository would change, and every pin with it.
 
 ### D. GitHub retained objects (describe only; nothing was contacted)
 
@@ -140,6 +187,8 @@ What changes:
   dereferenced objects and cached views, and only on request. This is why C without a Support request
   achieves little, and a Support request without C is not possible.
 - Forks: not checked (that needs the GitHub API). For a public repository, assume clones exist.
+- The same applies to commit metadata: the author/committer address of 2,558 commits stays in every PR ref,
+  fork and cached commit view whatever is done to the files or to `main`'s history.
 
 ### E. Existing clones and archives (categories only; nothing was touched)
 
@@ -158,7 +207,7 @@ What changes:
 | Exposure | Assessment | Recommendation |
 |---|---|---|
 | Production `auth_users` / `auth_audit_log` full-column digests (P1-P5) | Not invertible: the inputs include per-account random scrypt salts and hashes and TOTP secrets. No credential can be derived. | **No rotation needed on this basis.** |
-| Production admin login identity in clear (B2) | An identifier, not a credential. It enables targeted phishing and credential stuffing. | No password rotation needed for this. Optionally move the admin login to an unpublished address (an owner account action), keep TOTP enforced, and watch `auth_audit_log` for failed admin logins. |
+| Production admin login identity in clear (B2, and the author/committer address of 2,558 commits) | An identifier, not a credential. It enables targeted phishing and credential stuffing. Because it is commit metadata, no redaction (B) or text rewrite (C) unpublishes it. | No password rotation needed for this. **The only mitigation that works without rewriting every commit is account-side:** move the production admin login to an address that is not published (an owner account action), keep TOTP enforced, and watch `auth_audit_log` for failed admin logins. Whether to do so is an owner decision (D-362-5). |
 | DEV low-entropy digest (S2) | Lets someone confirm a guessed DEV account list. Exposes no credential. | None. |
 | Early DSN with a default-pattern password for the DEV host's `postgres` role (Aug 2026, history only) | Unknown whether it was ever the real DEV password. Not tested (testing it would be a credential use). | **Owner to confirm** that DEV PostgreSQL does not accept that password: superuser password auth disabled or the password changed, and `pg_hba.conf` not open to the network. If it ever was the real password, rotate it. |
 | Test/fixture DSN passwords, `.env.example` placeholder | Synthetic. | None. Confirm that no real environment uses the documented `.env.example` placeholder. |
@@ -166,8 +215,12 @@ What changes:
 
 ## Recommendation
 
-**A (done) + B1 + B2 + B3 + B7 now; B4 at the owner's discretion; B5 optional; no C or D now.** The
-production-derived material and the personal addresses leave the published tip and the documentation. The
+**A (done) + B1 + B2 + B3 + B7 now; B4 at the owner's discretion; B5 optional; no C or D now; and an owner
+decision on the account-side step in F.** The production-derived material leaves the published tip and the
+documentation, and the personal addresses leave them **as file content**. They do not leave the repository:
+one of them remains the author/committer address of 2,558 commits, which only an every-commit metadata
+rewrite (C) plus a GitHub purge (D) could change; the account-side step in F is what removes its value as a
+login identity. The
 ISSUE-408 packets stop printing production digests before they are run. Every pin, CAND-M and its review
 and validation stay valid. A history rewrite would change CAND-M and about 1,500 to 2,500 commits, and
 without a GitHub Support purge it would leave the same values reachable through PR refs, forks and caches.
@@ -179,28 +232,38 @@ identity, or a future finding, to justify a coordinated re-pin.
 
 Copy one block into the ISSUE-362 entry, or answer with the letters:
 
-> **D-362-1 (prevention):** I accept the sensitive-evidence check on `claude/c24-362`, its baseline as a
-> pin of existing findings (not an acceptance of them) and its allowlist (public footer contact, commit
-> co-author trailer, GitHub SSH user, DEV host address). Merge it. Other streams run
-> `npm run evidence:check -- --range origin/main..HEAD` before every push.
+**None of these decisions has been made.** Each block below is a set of choices for the owner; the bracketed
+parts are to be filled in. Nothing in this file, the branch or the baseline records any of them as taken.
+
+> **D-362-1 (prevention):** [Accept / do not accept] the sensitive-evidence check on `claude/c24-362`, its
+> baseline as a pin of existing findings (not an acceptance of them) and its allowlist (public footer
+> contact, commit co-author trailer, GitHub SSH user, DEV host address). If accepted: merge it; other streams
+> run `npm run evidence:check -- --range origin/main..HEAD` before every push, and any later change to the
+> baseline, allowlist or checker carries an `Evidence-Policy-Approval: <decision reference>` trailer.
 >
-> **D-362-2 (forward redaction):** Approve forward redaction of tiers **B1, B2, B3** [and B4: yes/no] [and B5:
-> yes/no] as listed in `docs/v2/evidence/cycle-20261224/362/REMEDIATION-OPTIONS.md` Appendix A. Redact by
-> replacement with `REDACTED (ISSUE-362)`, row counts kept, with a `REDACTED.txt` per directory. Frozen
-> manifests stay unedited and are annotated by the `REDACTED.txt`. CAND-M `3439bb3f` is not changed.
-> Regenerate the baseline afterwards with this decision as its approval reference.
+> **D-362-2 (forward redaction of files):** [Approve / do not approve] forward redaction of tiers [B1] [B2]
+> [B3] [B4] [B5] (each yes/no) as listed in Appendix A, by replacement with `REDACTED (ISSUE-362)`, row counts
+> kept, with a `REDACTED.txt` per directory; frozen manifests unedited and annotated by the `REDACTED.txt`;
+> CAND-M `3439bb3f` not changed; the baseline regenerated afterwards with this decision as its approval
+> reference. **I understand that B2/B4 remove the personal addresses as file content only: one of them stays
+> the author/committer address of 2,558 published commits.**
 >
-> **D-362-3 (ISSUE-408 packets):** Approve a reviewed revision of the ISSUE-408 production packet verify
+> **D-362-3 (ISSUE-408 packets):** [Approve / do not approve] a reviewed revision of the ISSUE-408 production packet verify
 > scripts so they print counts only for authentication tables and keep digests host-only (EQUAL/DIFFER),
 > before the ISSUE-408 sitting.
 >
-> **D-362-4 (history):** Do not rewrite history now and do not contact GitHub Support. Revisit only on new
-> evidence. [Alternative: approve C from `<first commit>` with a full re-pin plan and a GitHub Support purge
-> request, as a separate planned sitting.]
+> **D-362-4 (history and commit metadata):** Choose one: [(a) no history rewrite and no GitHub Support
+> request now; revisit on new evidence] or [(b) a rewrite as a separate planned sitting, with a full re-pin
+> plan and a GitHub Support purge request, covering: file content from `<first commit>` (C) [and/or] the
+> author/committer address on every commit carrying it (2,558 of 2,685; mailmap or e-mail callback)]. Under
+> (a) the address stays published as commit metadata; under (b) every SHA changes, CAND-M included, and PR
+> refs, forks and caches keep the old objects unless GitHub purges them (D).
 >
-> **D-362-5 (credentials):** No rotation for the digests. I will confirm that the DEV `postgres` role does
-> not accept the default-pattern password from the August 2026 history, and decide whether to move the
-> published admin login to an unpublished address.
+> **D-362-5 (credentials and the published login identity):** For the digests: [no rotation (recommended,
+> F) / rotate <what>]. For the August 2026 history DSN: I [will / will not] confirm that the DEV `postgres`
+> role does not accept that default-pattern password. For the production admin login, published as file
+> content and as commit metadata: [move it to an unpublished address / keep it, accepting that it is public],
+> with TOTP enforced either way.
 
 ## Appendix A: redaction file lists (path and line numbers only)
 
