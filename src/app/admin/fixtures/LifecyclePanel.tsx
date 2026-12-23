@@ -98,6 +98,10 @@ export function LifecyclePanel({
                 Cancelling means this real, scheduled game did not happen. The fixture is kept and
                 can be reinstated later if it is replayed.
               </p>
+              <p className="muted" style={{ fontSize: '0.85rem', margin: 0 }}>
+                The reason is kept in the fixture&apos;s administrative record only. Public pages show
+                &ldquo;Cancelled&rdquo; without it (AFLDB-ISSUE-411).
+              </p>
               <label style={{ display: 'grid', gap: '0.2rem', fontSize: '0.85rem' }}>
                 Reason
                 <input type="text" value={cancelReason} onChange={(event) => setCancelReason(event.target.value)} required minLength={1} maxLength={500} disabled={anyPending} />

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { FixtureClubFilter, isFilteredEmpty } from '@/components/fixtures/FixtureClubFilter';
 import type { SeasonFixturesDesignProps } from '@/components/site-design/pages/types-fixtures';
 import { FixtureRoundNav, fixtureColumns } from '@/components/site-design/primitives/fixture-columns';
 import { SdTable } from '@/components/site-design/stats-desk/pages/sd-p3-parts';
@@ -18,7 +19,7 @@ const COLUMNS = fixtureColumns('ds-muted');
  * and Classic's block with its way back to the season. Every cell is the shared fixture view.
  */
 export function StatsDeskSeasonFixtures({
-  season, rounds, total, recorded, seasonHref, breadcrumbs,
+  season, title, rounds, total, recorded, seasonHref, clubFilter, breadcrumbs,
 }: SeasonFixturesDesignProps) {
   return (
     <div className="ds-page" data-ds-page="season-fixtures">
@@ -26,7 +27,7 @@ export function StatsDeskSeasonFixtures({
         <Breadcrumbs items={breadcrumbs} />
       </div>
       <SdHead
-        title={`${season.year} ${season.league} Fixture`}
+        title={title}
         subline={(
           <>
             {fixtureCountText(total)} · {rounds.length} {rounds.length === 1 ? 'round' : 'rounds'}
@@ -36,7 +37,13 @@ export function StatsDeskSeasonFixtures({
       />
 
       <div className="ds-board">
-        {total === 0 ? (
+        {clubFilter && <FixtureClubFilter view={clubFilter} className="ds-fx-filter" />}
+        {isFilteredEmpty(clubFilter, total) ? (
+          <SdEmpty title="No fixtures to show">
+            {clubFilter.status}{' '}
+            <Link href={clubFilter.action}>Show every club’s {season.year} fixture</Link>
+          </SdEmpty>
+        ) : total === 0 ? (
           <SdEmpty title="No fixture recorded">
             AFLDB holds no scheduled matches for {season.year}.{' '}
             {seasonHref && <Link href={seasonHref}>Back to the {season.year} season</Link>}

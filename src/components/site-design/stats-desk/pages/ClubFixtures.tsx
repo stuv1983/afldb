@@ -23,7 +23,7 @@ export function StatsDeskClubFixtures({ panel, clubName }: ClubUpcomingFixturesP
           caption={clubPanelCountText(panel)}
         />
       </div>
-      <p className="ds-fx-back"><ClubFixtureSeasonLinks seasons={panel.seasons} /></p>
+      <p className="ds-fx-back"><ClubFixtureSeasonLinks seasons={panel.seasons} clubName={clubName} /></p>
     </P5Block>
   );
 }

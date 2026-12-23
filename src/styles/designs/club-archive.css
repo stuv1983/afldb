@@ -3728,3 +3728,26 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table tbody tr > td[data-ds-col="date"]:nth-child(1) {
   white-space: nowrap;
 }
+
+/* AFLDB-ISSUE-411 (owner decision A, 23 Dec 2026 evening): the club filter on /seasons/[year]/fixtures, a plain GET form
+   (the shared FixtureClubFilter, Classic's filter-grid / filter-actions / btn inside) above the round index, and its
+   status line. Scoped to ds-fx-filter only. */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-fx-filter {
+  max-width: 40rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ds-ca-rule);
+  border-radius: 0;
+  background: transparent;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-fx-filter [data-fx-filter-actions] {
+  margin-top: 0.6rem;
+}
+
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page .ds-fx-filter [data-fx-filter-status] {
+  margin: 0.6rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { FixtureClubFilter, isFilteredEmpty } from '@/components/fixtures/FixtureClubFilter';
 import type { SeasonFixturesDesignProps } from '@/components/site-design/pages/types-fixtures';
 import { FixtureRoundNav, fixtureColumns } from '@/components/site-design/primitives/fixture-columns';
 import { FIXTURE_NOTE, fixtureCountText } from '@/lib/fixtures/public';
@@ -18,20 +19,26 @@ const COLUMNS = fixtureColumns('ds-fr-muted');
  * counts and empty state; every cell is the shared fixture view (`@/lib/fixtures/public`).
  */
 export function FootyRecordSeasonFixtures({
-  season, rounds, total, recorded, seasonHref, breadcrumbs,
+  season, title, rounds, total, recorded, seasonHref, clubFilter, breadcrumbs,
 }: SeasonFixturesDesignProps) {
   return (
     <div className="ds-page ds-fr-p5-page" data-ds-page="season-fixtures">
       <Breadcrumbs items={breadcrumbs} />
 
-      <FrP4Masthead kicker="The season’s schedule" title={`${season.year} ${season.league} Fixture`}>
+      <FrP4Masthead kicker="The season’s schedule" title={title}>
         <p className="ds-fr-lede">
           {fixtureCountText(total)} · {rounds.length} {rounds.length === 1 ? 'round' : 'rounds'}
           {recorded ? <> · Fixture as recorded {recorded}</> : null}
         </p>
       </FrP4Masthead>
 
-      {total === 0 ? (
+      {clubFilter && <FixtureClubFilter view={clubFilter} className="ds-fx-filter" />}
+      {isFilteredEmpty(clubFilter, total) ? (
+        <FrEmpty title="No fixtures to show">
+          {clubFilter.status}{' '}
+          <Link href={clubFilter.action}>Show every club’s {season.year} fixture</Link>
+        </FrEmpty>
+      ) : total === 0 ? (
         <FrEmpty title="No fixture recorded">
           AFLDB holds no scheduled matches for {season.year}.{' '}
           {seasonHref && <Link href={seasonHref}>Back to the {season.year} season</Link>}

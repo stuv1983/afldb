@@ -54,14 +54,29 @@ export function FixtureRoundNav({ rounds, className }: { rounds: readonly Fixtur
   );
 }
 
-/** "Full 2027 fixture" links under the club panel, one per season the upcoming fixtures belong to. */
-export function ClubFixtureSeasonLinks({ seasons }: { seasons: readonly { season: number; href: string }[] }) {
+/**
+ * The links under the club panel, one pair per season the upcoming fixtures belong to: the club's complete season
+ * fixture (the fixture page filtered to the club, owner decision A, 23 Dec 2026 evening) and the full fixture of every
+ * club. `prefetch={false}` on the club view: it is a dynamic render, and every club page view would otherwise ask the
+ * server for it.
+ */
+export function ClubFixtureSeasonLinks({
+  seasons, clubName,
+}: { seasons: readonly { season: number; href: string; clubHref: string | null }[]; clubName: string }) {
   return (
     <>
       {seasons.map((s, i) => (
-        <span key={s.season}>
+        <span key={s.season} data-fx-season-links={s.season}>
           {i > 0 ? ' · ' : null}
-          <Link href={s.href}>Full {s.season} fixture</Link>
+          {s.clubHref ? (
+            <>
+              <Link href={s.clubHref} prefetch={false}>{clubName}’s full {s.season} fixture</Link>
+              {' · '}
+              <Link href={s.href}>All clubs</Link>
+            </>
+          ) : (
+            <Link href={s.href}>Full {s.season} fixture</Link>
+          )}
         </span>
       ))}
     </>

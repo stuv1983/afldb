@@ -14,6 +14,10 @@ import type { PublicFixtureRow } from '@/lib/fixtures/public';
  * `staging_aflw` and are never read here.
  *
  * `void` rows are excluded in SQL: a row entered in error was never part of the schedule.
+ *
+ * `fixtures.status_reason` is never selected (owner decision B, 23 Dec 2026 evening: no free-text cancellation reason is
+ * public). Only the boolean `abandoned` (the writer's `abandoned:` marker on a cancelled row) leaves the database, so a
+ * reason cannot reach a public page, its RSC payload or its metadata by any later presentation change.
  */
 
 const PUBLIC_FIXTURE_COLUMNS = `
@@ -26,8 +30,8 @@ const PUBLIC_FIXTURE_COLUMNS = `
   f.home_placeholder AS "homePlaceholder",
   f.away_club_id AS "awayClubId", ac.slug AS "awayClubSlug", ac.name AS "awayClubName",
   f.away_placeholder AS "awayPlaceholder",
-  f.status AS status, f.status_reason AS "statusReason", f.confirmation AS confirmation,
-  src.key AS "sourceKey",
+  f.status AS status, f.confirmation AS confirmation,
+  (f.status = 'cancelled' AND COALESCE(f.status_reason ~* '^[[:space:]]*abandoned:', false)) AS abandoned,
   pl."exactCount", pl."exactMatchId", pl."swappedCount", pl."swappedMatchId"`;
 
 const PUBLIC_FIXTURE_FROM = `
@@ -35,7 +39,6 @@ const PUBLIC_FIXTURE_FROM = `
   LEFT JOIN clubs hc ON hc.id = f.home_club_id
   LEFT JOIN clubs ac ON ac.id = f.away_club_id
   LEFT JOIN venues v ON v.id = f.venue_id
-  LEFT JOIN sources src ON src.id = f.source_id
   ${PLAYED_RESOLUTION_LATERAL}`;
 
 const PUBLIC_FIXTURE_ORDER = `
@@ -74,6 +77,22 @@ export async function getSeasonFixtureCount(season: number): Promise<number> {
     SELECT count(*)::int AS count FROM fixtures WHERE season = ${season}::smallint AND status <> 'void'
   `;
   return row?.count ?? 0;
+}
+
+/**
+ * Seasons with a recorded (non-void) fixture but no `seasons` row yet, with their fixture count, ascending. Such a season
+ * has a fixture page but no season page to link it (D-411-6), so `/seasons` links it instead (owner decision D,
+ * 23 Dec 2026 evening: the fixture is discoverable from navigation before the season summary exists).
+ */
+export async function listFixtureSeasonsWithoutSummary(): Promise<{ season: number; count: number }[]> {
+  return await sql<{ season: number; count: number }[]>`
+    SELECT f.season::int AS season, count(*)::int AS count
+      FROM fixtures f
+     WHERE f.status <> 'void'
+       AND NOT EXISTS (SELECT 1 FROM seasons s WHERE s.year = f.season)
+     GROUP BY f.season
+     ORDER BY f.season
+  `;
 }
 
 /** Seasons with at least one non-void fixture (prerendered fixture pages). */

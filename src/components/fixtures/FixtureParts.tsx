@@ -2,7 +2,9 @@
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 import Link from 'next/link';
 
-import { DATE_TBC, TIME_TBC, VENUE_TBC, type FixtureSide, type FixtureView } from '@/lib/fixtures/public';
+import {
+  DATE_TBC, TIME_TBC, VENUE_TBC, fixtureCountText, type FixtureSide, type FixtureView,
+} from '@/lib/fixtures/public';
 
 /**
  * AFLDB-ISSUE-411. The words and links of a fixture cell, stated once so Classic, Footy Record, Stats Desk and Club
@@ -53,9 +55,10 @@ export function FixtureVenue({ view, muted }: { view: FixtureView; muted: string
 
 /**
  * The fixture's state in words, then its link: a played fixture links to its match; a result recorded but not bound
- * to this fixture links to the season's results; a cancellation carries its reason.
+ * to this fixture links to the season's results. A cancellation is the generic word only ("Cancelled", "Abandoned"):
+ * no reason is public (owner decision B, 23 Dec 2026 evening).
  */
-export function FixtureStatus({ view, muted }: { view: FixtureView; muted: string }) {
+export function FixtureStatus({ view }: { view: FixtureView; muted: string }) {
   return (
     <span data-fx-state={view.state}>
       {view.resultHref ? (
@@ -65,7 +68,6 @@ export function FixtureStatus({ view, muted }: { view: FixtureView; muted: strin
       ) : (
         view.statusText
       )}
-      {view.statusDetail ? <span className={muted}> ({view.statusDetail})</span> : null}
     </span>
   );
 }
@@ -75,6 +77,28 @@ export function FixtureMatchup({ view, muted }: { view: FixtureView; muted: stri
   return (
     <>
       <FixtureSideName side={view.home} muted={muted} /> v <FixtureSideName side={view.away} muted={muted} />
+    </>
+  );
+}
+
+/**
+ * `/seasons` (owner decision D, 23 Dec 2026 evening): a season with a recorded fixture but no `seasons` row has no
+ * season page to carry its fixture link (D-411-6), so the seasons index links it, one line per such season, in every
+ * design. Nothing renders when every fixture season has its season page (production since ISSUE-350).
+ */
+export function FixtureSeasonsWithoutSummary({
+  seasons, className,
+}: { seasons: readonly { season: number; href: string; count: number }[]; className: string }) {
+  if (seasons.length === 0) return null;
+  return (
+    <>
+      {seasons.map((s) => (
+        <p key={s.season} className={className} data-fx-upcoming-season={s.season}>
+          <Link href={s.href}>{s.season} fixture</Link>
+          {' '}· {fixtureCountText(s.count)} by round, with dates, venue-local times and venues. AFLDB has no {s.season}
+          {' '}season summary yet.
+        </p>
+      ))}
     </>
   );
 }

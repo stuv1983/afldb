@@ -6,9 +6,12 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { FilterErrors } from '@/components/FilterErrors';
 import { SortableTable } from '@/components/SortableTable';
 import { SeasonsIndexDesign } from '@/components/site-design/pages/SeasonsIndexDesign';
+import { FixtureSeasonsWithoutSummary } from '@/components/fixtures/FixtureParts';
 import { TableFilters } from '@/components/TableFilters';
 import { getClubOptions } from '@/db/queries/advanced-search';
+import { listFixtureSeasonsWithoutSummary } from '@/db/queries/fixtures';
 import { getSeasonLeagues, listSeasons } from '@/db/queries/seasons';
+import { fixturesPath } from '@/lib/fixtures/public';
 import { clubPath, formatNumber, seasonPath } from '@/lib/format';
 import { firstValue, parseSeason } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
@@ -54,7 +57,11 @@ export default async function SeasonsPage({
     redirect(`/seasons?${search}`);
   }
 
-  const [leagues, clubs] = await Promise.all([getSeasonLeagues(), getClubOptions()]);
+  const [leagues, clubs, fixtureOnly] = await Promise.all([
+    getSeasonLeagues(), getClubOptions(), listFixtureSeasonsWithoutSummary(),
+  ]);
+  // AFLDB-ISSUE-411 (owner decision D): a recorded fixture with no season row yet is still reachable from here.
+  const fixtureOnlySeasons = fixtureOnly.map((s) => ({ ...s, href: fixturesPath(s.season) }));
   const fields = seasonFilterFields({
     leagues: optionsFrom(leagues),
     premiers: clubOptions(clubs),
@@ -81,6 +88,7 @@ export default async function SeasonsPage({
       described={described}
       errors={values.errors}
       filters={filters}
+      fixtureOnlySeasons={fixtureOnlySeasons}
     />
   );
 
@@ -93,6 +101,8 @@ export default async function SeasonsPage({
           {described.length > 0 ? ` · ${described.join(' · ')}` : ''}
         </p>
       </div>
+
+      <FixtureSeasonsWithoutSummary seasons={fixtureOnlySeasons} className="notice" />
 
       <FilterErrors errors={values.errors} />
 

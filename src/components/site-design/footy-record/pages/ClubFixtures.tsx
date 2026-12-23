@@ -19,7 +19,7 @@ export function FootyRecordClubFixtures({ panel, clubName }: ClubUpcomingFixture
         rows={panel.fixtures}
         rowKey={(f) => f.key}
       />
-      <p className="ds-fx-back"><ClubFixtureSeasonLinks seasons={panel.seasons} /></p>
+      <p className="ds-fx-back"><ClubFixtureSeasonLinks seasons={panel.seasons} clubName={clubName} /></p>
     </FrP5Section>
   );
 }

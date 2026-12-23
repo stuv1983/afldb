@@ -2110,3 +2110,16 @@ details.admin-section > summary h2 {
 @media (max-width: 640px) {
   .preview-banner-mark { display: none; }
 }
+
+/* AFLDB-ISSUE-411 (owner decision A, 23 Dec 2026 evening): the club filter on /seasons/[year]/fixtures, a plain GET form
+   (filter-grid / filter-actions / btn) above the round index, and its status line. New markup only. */
+.fx-club-filter {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+}
+.fx-club-filter .filter-actions { margin-top: 0.6rem; }
+.fx-club-status { margin: 0.6rem 0 0; font-size: 0.875rem; font-weight: 550; }

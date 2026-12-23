@@ -10,6 +10,7 @@ import { formatNumber, seasonPath } from '@/lib/format';
 
 import { FrBlank, FrTable, sortedBy } from './fr-p3-parts';
 import { FrClub } from './fr-parts';
+import { FixtureSeasonsWithoutSummary } from '@/components/fixtures/FixtureParts';
 
 const COLUMNS: DsColumn<SeasonSummary>[] = [
   {
@@ -42,7 +43,7 @@ const COLUMNS: DsColumn<SeasonSummary>[] = [
  * default sort), the page's own filters above it and the `#seasons` anchor the filters post back to. Classic emits no
  * breadcrumb here, so none is added.
  */
-export function FootyRecordSeasonsIndex({ seasons, described, errors, filters }: SeasonsIndexDesignProps) {
+export function FootyRecordSeasonsIndex({ seasons, described, errors, filters, fixtureOnlySeasons }: SeasonsIndexDesignProps) {
   return (
     <div className="ds-page ds-fr-index" data-ds-page="seasons-index">
       <header className="ds-fr-masthead ds-fr-masthead-compact">
@@ -53,6 +54,8 @@ export function FootyRecordSeasonsIndex({ seasons, described, errors, filters }:
           {described.length > 0 ? ` · ${described.join(' · ')}` : ''}
         </p>
       </header>
+
+      <FixtureSeasonsWithoutSummary seasons={fixtureOnlySeasons} className="ds-fx-back" />
 
       <FilterErrors errors={errors} />
 

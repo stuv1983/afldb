@@ -20,7 +20,9 @@ import { clubPath, formatRound, formatRoundShort, matchPath, seasonPath, venuePa
  * - A participant that is not yet a club is the provider's label verbatim ("Winner of QF1"); a label is never a club.
  * - "Played" is the read-time resolution of AFLDB-ISSUE-162 §18 ({@link resolvePlayed}); a played fixture links to
  *   its match and is never also upcoming. A fixture is never presented as played on any other evidence.
- * - `void` is never shown (the reader excludes it). `cancelled` is shown with its reason. A postponed fixture is a
+ * - `void` is never shown (the reader excludes it). `cancelled` is shown as a generic status only ("Cancelled", or
+ *   "Abandoned" for the writer's abandoned marker): no free-text reason is public (owner decision B, 23 Dec 2026
+ *   evening, which answers D-411-12), and the public reader never selects the reason text. A postponed fixture is a
  *   `scheduled` row with no date ("Date TBC"), exactly as stored.
  */
 
@@ -49,9 +51,11 @@ export type PublicFixtureRow = {
   awayClubName: string | null;
   awayPlaceholder: string | null;
   status: FixtureStatus;
-  statusReason: string | null;
-  /** `sources.key` of the row's writer: `manual_admin_edit` for an administrator's fixture, `afl_api` for the provider's. */
-  sourceKey: string | null;
+  /**
+   * A `cancelled` row carrying the AFL API writer's abandoned marker (`status_reason` starting `abandoned:`), computed in
+   * SQL: the reason text itself never leaves the database on a public path (owner decision B).
+   */
+  abandoned: boolean;
   confirmation: 'confirmed' | 'unconfirmed';
   /** The §18 counts (`PLAYED_RESOLUTION_LATERAL`). */
   exactCount: number;
@@ -63,8 +67,8 @@ export type PublicFixtureRow = {
 /**
  * - `scheduled`: planned and confirmed.
  * - `unconfirmed`: planned, the provider has not confirmed its details (migration 118). Still a scheduled fixture.
- * - `cancelled`: a real scheduled event that did not happen. A reason is shown only when an administrator wrote it
- *   (see {@link publicStatusReason}); a provider cancellation reads "Cancelled" or "Abandoned" alone.
+ * - `cancelled`: a real scheduled event that did not happen. It reads "Cancelled" or "Abandoned" alone, whoever wrote
+ *   it; an administrator's reason is an internal record and is never public (owner decision B, 23 Dec 2026).
  * - `played`: exactly one `matches` row is this fixture (§18); links to it.
  * - `result-recorded`: THIS fixture's own season, round and club pair has more than one result (an ambiguous §18
  *   resolution). It links to the season's results and is never upcoming; no single match is guessed. Results elsewhere
@@ -103,8 +107,6 @@ export type FixtureView = {
   venue: { name: string; href: string | null } | null;
   state: FixtureState;
   statusText: string;
-  /** An administrator's cancellation reason ({@link publicStatusReason}); null otherwise. */
-  statusDetail: string | null;
   /** `/matches/<id>` (played) or `/seasons/<year>` (result recorded); null otherwise. */
   resultHref: string | null;
   resultLabel: string | null;
@@ -129,8 +131,14 @@ export const FIXTURE_NOTE = 'The schedule as recorded in AFLDB. Each time is loc
   + 'the venue’s time zone only where AFLDB records it. A fixture is a plan, not a result: nothing here counts in '
   + 'ladders, records or statistics, and a match links to its result once it has been played.';
 
-export function fixturesPath(season: number): string {
-  return `${seasonPath(season)}/fixtures`;
+/**
+ * The season's fixture page, or one club's whole season on it (`?club=<slug>`, owner decision A). The club form is
+ * served by a force-dynamic child route through a `beforeFiles` rewrite (`next.config.ts`), so the cached page
+ * without the parameter is unchanged and no ISR entry is ever written per parameter value (AFLDB-ISSUE-357).
+ */
+export function fixturesPath(season: number, clubSlug?: string): string {
+  const path = `${seasonPath(season)}/fixtures`;
+  return clubSlug === undefined ? path : `${path}?club=${encodeURIComponent(clubSlug)}`;
 }
 
 export function roundAnchor(roundCode: string): string {
@@ -303,34 +311,13 @@ const STATUS_TEXT: Record<FixtureState, string> = {
   'result-recorded': 'Result recorded',
 };
 
-/** The only writer whose cancellation reason is public text: an administrator's fixture (`admin-fixtures.ts`). */
-export const PUBLIC_REASON_SOURCE_KEY = 'manual_admin_edit';
-
 /**
- * Provenance the AFL API fixture writer puts in `status_reason` (`afl-api-fixture-writer.ts` `transitionReason`:
- * "AFL API status CANCELLED (provider match CD_M...)", "abandoned: AFL API status ABANDONED (provider match ...)"). It is
- * an audit string, never public text, whatever row it is found on.
+ * "Abandoned" for a cancellation the writer marked abandoned, else the state's word. A generic status only: no reason
+ * text is ever public (owner decision B, 23 Dec 2026, answering D-411-12; it replaces review M-1's administrator
+ * exception).
  */
-const PROVIDER_REASON = /AFL API status|provider match/i;
-
-/** The writer's marker for an abandoned match (`status` stays `cancelled`; the schema has no abandoned state). */
-const ABANDONED_PREFIX = /^\s*abandoned:/i;
-
-/**
- * AFLDB-ISSUE-411 review M-1: the cancellation reason a public page may print, or null. Only a reason an
- * administrator wrote on an administrator's fixture is shown; a provider row's reason, and anything carrying the
- * provider's provenance wording or the abandoned marker, is withheld.
- */
-export function publicStatusReason(row: Pick<PublicFixtureRow, 'status' | 'statusReason' | 'sourceKey'>): string | null {
-  if (row.status !== 'cancelled' || row.sourceKey !== PUBLIC_REASON_SOURCE_KEY) return null;
-  const reason = (row.statusReason ?? '').trim();
-  if (reason === '' || PROVIDER_REASON.test(reason) || ABANDONED_PREFIX.test(reason)) return null;
-  return reason;
-}
-
-/** "Abandoned" for a cancellation the provider writer marked abandoned, else the state's word. */
 function statusWord(state: FixtureState, row: PublicFixtureRow): string {
-  if (state === 'cancelled' && ABANDONED_PREFIX.test(row.statusReason ?? '')) return 'Abandoned';
+  if (state === 'cancelled' && row.abandoned) return 'Abandoned';
   return STATUS_TEXT[state];
 }
 
@@ -357,7 +344,6 @@ export function toFixtureView(row: PublicFixtureRow): FixtureView {
       : { name: row.venueName, href: row.venueSlug === null ? null : venuePath(row.venueSlug) },
     state,
     statusText: statusWord(state, row),
-    statusDetail: state === 'cancelled' ? publicStatusReason(row) : null,
     resultHref: state === 'played' && matchId !== null ? matchPath(matchId) : state === 'result-recorded' ? seasonPath(row.season) : null,
     resultLabel: state === 'played' ? 'Match result' : state === 'result-recorded' ? 'Season results' : null,
   };
@@ -477,14 +463,19 @@ export const CLUB_PANEL_LIMIT = 6;
 export type ClubUpcomingPanel = {
   fixtures: ClubUpcomingFixture[];
   total: number;
-  /** Each season the upcoming fixtures belong to, with its fixture page. */
-  seasons: { season: number; href: string }[];
+  /**
+   * Each season the upcoming fixtures belong to, with its fixture page (`href`) and that page filtered to this club
+   * (`clubHref`, owner decision A: the panel links the club's complete season fixture).
+   */
+  seasons: { season: number; href: string; clubHref: string | null }[];
 };
 
 export function clubUpcomingPanel(rows: readonly PublicFixtureRow[], clubId: number, todayUtc: string): ClubUpcomingPanel {
   const all = selectClubUpcoming(rows, clubId, todayUtc);
+  const own = rows.find((r) => r.homeClubId === clubId || r.awayClubId === clubId);
+  const clubSlug = own === undefined ? null : own.homeClubId === clubId ? own.homeClubSlug : own.awayClubSlug;
   const seasons = [...new Set(all.map((f) => f.season))].sort((a, b) => a - b)
-    .map((season) => ({ season, href: fixturesPath(season) }));
+    .map((season) => ({ season, href: fixturesPath(season), clubHref: clubSlug === null ? null : fixturesPath(season, clubSlug) }));
   return { fixtures: all.slice(0, CLUB_PANEL_LIMIT), total: all.length, seasons };
 }
 
