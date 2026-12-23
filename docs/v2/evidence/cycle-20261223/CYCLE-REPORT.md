@@ -259,7 +259,7 @@ Unchanged in order from the overnight report §10, with this cycle's refinements
 | ISSUE-406 | Public Classic Firefox residual; Chromium sideways public tables; Safari on hardware | Apply `revealEdgesPastFixedBars` as a Classic change, decided together (O) |
 | ISSUE-384 | A release with `bcc49760` before 17 Mar 2027, or accept B2-006 for 2027 rounds 1-2? | List it in the 351 release decision set (O) |
 | ISSUE-357 | Read the production prune journal, or authorise a production read, for the overdue assessment | — |
-| Follow-up (Low, no ID) | `query-builder` relationship-shape case: 1,000 ms bound on one wall-clock sample, 5 % headroom under load (recorded in ISSUE-422) | Allocate an ID if it ever fails; median of samples or a plan-shape assertion (T) |
+| Follow-up (Low, no ID) | `query-builder` relationship-shape case: 1,000 ms bound on one wall-clock sample, 5 % headroom under load (recorded in ISSUE-422) | T proposed a new Low issue now; coordinator: kept inside ISSUE-422 (no new ID this cycle), allocate one before changing the test (median of samples or a plan-shape assertion) |
 | DEV proxy | Qualify `docs/deployment.md` for DEV, or add the three `header_up` lines to DEV's Caddyfile | Either (X) |
 
 ## 11. Open issues by severity (16)
