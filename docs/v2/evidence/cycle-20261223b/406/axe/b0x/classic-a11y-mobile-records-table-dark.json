@@ -1,0 +1,40 @@
+{
+  "route": "records-table",
+  "path": "/records/most-games",
+  "theme": "dark",
+  "project": "a11y-mobile",
+  "design": "classic",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3751/records/most-games",
+  "wcag": [
+    {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "wcag": [
+        "wcag2a",
+        "wcag141"
+      ],
+      "help": "Links must be distinguishable without relying on color",
+      "nodes": 1,
+      "targets": [
+        "a[href$=\"about\"]"
+      ],
+      "reasons": [
+        "The link has insufficient color contrast of 1.79:1 with the surrounding text. (Minimum contrast is 3:1, link text: #d1ad55, surrounding text: #85827b)   The link has no styling (such as underline) to distinguish it from the surrounding text"
+      ]
+    }
+  ],
+  "bestPractice": [],
+  "incomplete": [
+    {
+      "id": "aria-valid-attr-value",
+      "impact": "critical",
+      "nodes": 1
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 607
+    }
+  ]
+}

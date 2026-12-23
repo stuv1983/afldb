@@ -1,6 +1,8 @@
 // Stream A: capture the viewport after N Tab (or Shift+Tab) presses on one route, for before/after evidence.
 // usage: node shot-step.cjs <repo> <baseURL> <out.png> <route> <width> <fwd|rev> <steps> [--engine firefox] [--height 800]
-//        [--theme light|dark] [--admin-dir <dir>]   Loopback ports 3750-3759 only.
+//        [--theme light|dark] [--admin-dir <dir>] [--at <css>] [--focus <css>]   Loopback ports 3750-3759 only.
+//        --at scrolls the first match to the viewport centre (steps -1: no key press); --focus presses Tab once (keyboard
+//        modality) and then focuses the first match, for a :focus-visible capture of one control.
 'use strict';
 const fs = require('node:fs'); const path = require('node:path'); const crypto = require('node:crypto'); const { createRequire } = require('node:module');
 const argv = process.argv.slice(2); const [repo, base, out, route, width, dir, steps] = argv;
@@ -29,6 +31,9 @@ function totp(secret) {
     await p.click('button[type=submit]'); await p.waitForURL((x) => !x.pathname.startsWith('/admin/login'), { timeout: 20000 });
   }
   await p.goto(`${base}${route}`, { waitUntil: 'load' }); await p.waitForTimeout(700); await p.mouse.move(1, 1);
+  const at = flag('--at'); const fsel = flag('--focus');
+  if (at) await p.evaluate((q) => document.querySelector(q)?.scrollIntoView({ block: 'center' }), at);
+  if (fsel) { await p.keyboard.press('Tab'); await p.evaluate((q) => document.querySelector(q)?.focus(), fsel); }
   for (let k = 0; k <= Number(steps); k += 1) { await p.keyboard.press(dir === 'fwd' ? 'Tab' : 'Shift+Tab'); await p.waitForTimeout(120); }
   await p.waitForTimeout(300);
   const f = await p.evaluate(() => { const a = document.activeElement; const r = a.getBoundingClientRect(); return { tag: a.tagName, text: (a.innerText || '').trim().slice(0, 40), top: Math.round(r.top), bottom: Math.round(r.bottom), y: Math.round(scrollY) }; });

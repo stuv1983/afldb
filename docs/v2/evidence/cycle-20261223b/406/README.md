@@ -74,12 +74,175 @@ fixed before any before/after measurement was taken.
 
 ## 1. Before (isolated build of `79c755ae`)
 
-(pending)
+Build `base-classic-b0` (`AFLDB_SITE_DESIGN=classic`, production `next build`, standalone server on loopback) over a
+private copy of the rebuilt database (`afldb_v2_aapp_test`, cluster on 55860; rebuild validation 91 checks PASSED).
+Probe `tools/a-probe.cjs`: per route, from the top, up to 60 Tab (forward) or Shift+Tab (reverse) presses; after each,
+the focused box and its 2 px + 2 px focus ring (probed 4 px past the box) are tested against every fixed or sticky
+element above it in z-order, against its own scrolling ancestor, and for whether its centre is on screen. Signed out,
+consent declined, light theme. Routes: `/`, `/players`, `/seasons/2026`, `/seasons/2019`, `/clubs/footscray`, `/draft`,
+`/matches/16623`, `/players/scott-pendlebury-11797`, `/records/most-games`. Results: `results/b0-*.json`,
+`results/b0w-*.json` (320/1024), `results-win/wb0-*.json` (Windows).
 
-## 2. Change and after
+Steps per route x width x direction are in the JSON (`summary`); totals per engine x width x direction:
 
-(pending)
+| engine (host) | width dir | steps | wholly covered | partly under chrome | table cell clipped | other clipped | centre off-screen |
+|---|---|---|---|---|---|---|---|
+| Chromium 151 (Linux) | 390 fwd | 511 | 3 | 49 | 15 | 0 | 11 |
+| | 390 rev | 511 | 0 | 0 | 0 | 1 | 1 |
+| | 1440 fwd / rev | 519 / 519 | 0 | 0 | 0 | 0 | 0 |
+| | 320 fwd | 511 | 1 | 55 | 12 | 1 | 11 |
+| | 320 rev | 511 | 0 | 0 | 5 | 2 | 1 |
+| | 1024 fwd / rev | 519 / 519 | 0 | 0 | 0 | 0 | 0 |
+| Firefox 153 (Linux) | 390 fwd | 508 | 0 | 16 | 16 | 1 | 12 |
+| | 390 rev | 476 | 0 | 8 | 1 | 0 | 0 |
+| | 1440 fwd | 506 | 0 | 0 | 0 | 0 | 6 |
+| | 1440 rev | 488 | 0 | 9 | 0 | 0 | 0 |
+| | 320 fwd | 508 | 1 | 22 | 10 | 1 | 13 |
+| | 320 rev | 476 | 0 | 7 | 4 | 0 | 1 |
+| | 1024 fwd | 506 | 0 | 0 | 0 | 0 | 8 |
+| | 1024 rev | 488 | 0 | 9 | 0 | 0 | 0 |
+| Firefox 153 (Windows 11, tunnel) | 390 fwd | 388 | 0 | 15 | 16 | 1 | 10 |
+| | 390 rev | 356 | 0 | 8 | 2 | 0 | 0 |
+| Firefox 153 (Windows), admin | 390 fwd / rev | 116 / 116 | 0 | 0 | 0 | 0 | 0 |
+
+(Windows public walks cover 7 routes: `/`, `/players`, `/seasons/2026`, `/clubs/footscray`, `/draft`, the match and
+the player; admin walks `/admin/settings`, `/admin`, `/admin/nl-search` as the synthetic super admin.)
+
+Mechanisms seen (per-step detail: `tools/a-summ.cjs <json> --detail`):
+- **Firefox does not scroll** for a control already inside the raw viewport, so a `/draft` card or a season "Ladder
+  after Round N" summary sits 6-18 px under the 390 px tab bar (forward), and on Shift+Tab a card sits under the sticky
+  `.site-header` (390 and 1024/1440 reverse: the 9 desktop steps).
+- **Table cells left partly scrolled out** of their `.table-wrap` (both engines): `/clubs/footscray` venue and opponent
+  links, match and player-profile sort buttons and club links.
+- **Chromium scroll-padding** puts the box bottom exactly at the tab-bar top, so only the focus ring is under the bar
+  (most of the 49 at 390 are ring-only; 3 controls wholly covered at 390 forward).
+- **Tall scroll-region tab stops** (Firefox only; a `.table-wrap` that is itself a tab stop, 840-1110 px tall): partly
+  under the bar by design of the declared half-viewport rule; listed, not counted against criterion 1.
+- **Not tables:** home `.try-chips` (a horizontal chip scroller) clips its first or last chip. Out of scope (section 4).
+
+## 2. Change and after (isolated build of `7b1ffb87`, `fix-classic-f3`)
+
+Change: section 0 (`CLASSIC_FOCUS_SCOPE`, `f66996af`; amendment A2 whole-pixel edge scroll, `7b1ffb87`) and amendment
+A1 (`405f79a6`, section 3). Same database, routes, probe and settings as section 1. Build `f2` (`36a391d4`, without
+A2) is kept as the intermediate measurement that found A2: Chromium 390 partly under chrome 49 -> 40, Firefox as f3.
+
+Totals per engine x width x direction, **before -> after**:
+
+| engine (host) | width dir | steps | wholly covered | partly under chrome | table cell clipped | other clipped | centre off-screen |
+|---|---|---|---|---|---|---|---|
+| Chromium 151 (Linux) | 390 fwd | 511 | 3 -> 0 | 49 -> 0 | 15 -> 0 | 0 | 11 -> 0 |
+| | 390 rev | 511 | 0 | 0 | 0 | 1 -> 1 | 1 -> 1 |
+| | 1440 fwd / rev | 519 / 519 | 0 | 0 | 0 | 0 | 0 |
+| | 320 fwd | 511 | 1 -> 0 | 55 -> 0 | 12 -> 0 | 1 -> 1 | 11 -> 1 |
+| | 320 rev | 511 | 0 | 0 | 5 -> 0 | 2 -> 2 | 1 -> 0 |
+| | 1024 fwd / rev | 519 / 519 | 0 | 0 | 0 | 0 | 0 |
+| Firefox 153 (Linux) | 390 fwd | 508 | 0 | 16 -> 2 | 16 -> 0 | 1 -> 1 | 12 -> 4 |
+| | 390 rev | 476 | 0 | 8 -> 1 | 1 -> 0 | 0 | 0 |
+| | 1440 fwd | 506 | 0 | 0 | 0 | 0 | 6 -> 6 |
+| | 1440 rev | 488 | 0 | 9 -> 0 | 0 | 0 | 0 |
+| | 320 fwd | 508 | 1 -> 0 | 22 -> 1 | 10 -> 0 | 1 -> 1 | 13 -> 5 |
+| | 320 rev | 476 | 0 | 7 -> 0 | 4 -> 0 | 0 | 1 -> 0 |
+| | 1024 fwd | 506 | 0 | 0 | 0 | 0 | 8 -> 8 |
+| | 1024 rev | 488 | 0 | 9 -> 0 | 0 | 0 | 0 |
+| Firefox 153 (Windows 11, tunnel) | 390 fwd | 388 | 0 | 15 -> 2 | 16 -> 0 | 1 -> 1 | 10 -> 3 |
+| | 390 rev | 356 | 0 | 8 -> 1 | 2 -> 0 | 0 | 0 |
+| Firefox 153 (Windows), admin | 390 fwd | 124 | 0 | 0 | 0 | 0 | 0 |
+| | 390 rev | 124 | 0 | 1 -> 1 | 0 | 0 | 0 |
+
+Per route x width (both directions summed), both engines and both hosts: [`results/route-tables.md`](results/route-tables.md).
+No cell rises.
+
+Against the pass criteria (section 0):
+1. **Firefox, partly under chrome -> 0 except declared tall boxes: MET.** What remains at every width is a `.table-wrap`
+   that Firefox makes a tab stop of its own and that is taller than half the viewport, so the declared rule leaves it to
+   the browser: the match player table (909 px; 390 fwd and rev, 320 fwd), the player season table (840 px; 390 fwd), on
+   Windows the same two, and on admin `/admin/nl-search` the telemetry table (614 px; reverse), which the base build
+   shows identically on the same data (`wb0s`). Shift+Tab under the sticky header (9 desktop steps per width) -> 0.
+2. **Chromium, table cell clipped by its region -> 0: MET** (15 -> 0 at 390, 12 + 5 -> 0 at 320). Firefox too (17 -> 0).
+3. **No regression: MET** for Classic (no route x width x direction cell rises; "other clipped" (home `.try-chips`) and
+   the desktop Firefox "centre off-screen" counts are unchanged, see below). Designs: section 2a.
+   Admin: `/admin/settings`, `/admin` unchanged at 0; `/admin/nl-search` as base on the same data.
+4. **Screenshots viewed: MET** (Read, not inferred): `shots/pairs/` before/after of Windows Firefox `/draft` 390 fwd k7
+   (card under the tab bar -> clear), `/draft` 390 rev k14 (card under the sticky header -> clear), Chromium
+   `/clubs/footscray` 390 fwd k16 ("Melbourne Cricket Ground" scrolled out to the right -> table scrolled, link and
+   ring visible) and `/seasons/2026` 390 fwd k15 (ring over the tab bar -> clear).
+5. **Windows Firefox 390 `/admin/settings`, forward and reverse: 0 partly covered steps: MET** (57 + 57 steps, before
+   and after; the earlier Stream O G-1 fix holds and the Classic scope leaves `.admin-shell` alone).
+
+Residual "centre off-screen" counts, identical before and after, row by row:
+- **Firefox, 1024 and 1440 forward (6 and 8 steps):** focus moves along a row of `/draft` cards (107 px tall) whose lower
+  half is below the bottom of the 800 px viewport (top 751, bottom 858), and on `/clubs/footscray` at 1024 onto two
+  table-region tab stops (330 and 205 px) half below it; Firefox does not scroll for a control that is partly inside the
+  viewport. No fixed or sticky chrome is involved (no tab bar above 640 px), so the edge rule, which handles only bars,
+  correctly leaves it. Not WCAG 2.4.11 (nothing author-created covers it); recorded as a Firefox behaviour, no change.
+- **Firefox 320/390 forward (4 and 5 steps):** table regions Firefox makes tab stops, all taller than the viewport
+  (`/players` 2,123 px, the match player table 909 px, the player season table 840 px, `/records/most-games` 4,893 px;
+  centre off-screen when they take focus), and at 320 one home `.try-chips` chip.
+- **Chromium (1 step):** home `.try-chips` (section 4).
 
 ## 3. Automated accessibility (axe-core)
 
-(pending)
+**Wiring (composes with stream E, which owns `playwright.config*.ts`):** a separate config
+`playwright.a11y.config.ts` (`testDir ./tests/a11y`; projects `a11y-desktop` 1440x900 and `a11y-mobile` 390x844;
+same loopback-only guard and web server as the E2E config) and one spec, `tests/a11y/a11y.spec.ts`. The main
+`playwright.config.ts` is untouched (its `testDir` does not reach `tests/a11y`). `tests/playwright-timeout-policy.test.ts`
+pins the new config's timeouts and projects. Dependency: `@axe-core/playwright` `~4.13.0`, devDependencies only;
+`package-lock.json` +14 lines, generated with Node 22 / npm 10.9.8 on streamanator (`npm install --package-lock-only`);
+it shares the `axe-core` 4.13.0 already in the tree (via `eslint-plugin-jsx-a11y`), so no transitive version moves.
+API checked first (Context7, `/dequelabs/axe-core-npm`): `new AxeBuilder({ page }).withTags([...]).analyze()`.
+Run: `AFLDB_E2E_BASE_URL=http://127.0.0.1:<port> AFLDB_A11Y_EVIDENCE_DIR=<dir> npx playwright test -c playwright.a11y.config.ts`.
+
+**Routes (10):** home `/`, search `/search?q=Marcus%20Bontempelli`, `/players` (records/ladder-style table), a player
+profile, `/seasons/2025` (season, with ladder), `/seasons/2025/fixtures`, a match, `/clubs/footscray`, a records
+category, `/admin/login`. Player, match and records category are discovered from list pages at run time. Each in light
+and dark, at 1440 and 390: 40 pages per build.
+
+**Rules and exclusions:** tags `wcag2a wcag2aa wcag21a wcag21aa wcag22a wcag22aa` gate the test (any impact fails it);
+`best-practice` runs too and is recorded, not gated. **No rule is disabled and no element is excluded.** Limits of the
+run, not exclusions: the consent banner is answered (declined) before the check, so the banner itself is not scanned in
+its open state; admin coverage is the login page only (signed-in admin pages are outside this spec); AAA and
+experimental axe rules are not run; axe checks what is rendered, not keyboard behaviour (sections 1-2 cover that).
+
+**Classic, before (`79c755ae`, `axe/b0x/`): 40 of 40 pages fail; 3 WCAG rules, all serious; no critical, moderate,
+minor or best-practice finding.** Serious nodes per page (cc = `color-contrast` 1.4.3 AA, lit = `link-in-text-block`
+1.4.1 A, srf = `scrollable-region-focusable` 2.1.1/2.1.3 A):
+
+| route | 1440 light | 1440 dark | 390 light | 390 dark |
+|---|---|---|---|---|
+| home | cc 22, lit 1 | lit 1 | cc 26, lit 1 | lit 1 |
+| search | cc 6, lit 1 | lit 1 | cc 11, lit 1 | lit 1 |
+| players (table) | cc 12, lit 2 | lit 2 | cc 12, lit 2 | lit 2 |
+| player profile | cc 40, lit 10 | lit 10 | cc 40, lit 8, srf 1 | lit 8, srf 1 |
+| season | cc 9, lit 2 | lit 2 | cc 13, lit 2 | lit 2 |
+| season fixtures | cc 5, lit 2 | lit 2 | cc 9, lit 2 | lit 2 |
+| match | cc 26, lit 4 | lit 4 | cc 26, lit 1 | lit 1 |
+| club | cc 86, lit 6 | lit 6 | cc 90, lit 6 | lit 6 |
+| records category | cc 10, lit 1 | lit 1 | cc 10, lit 1 | lit 1 |
+| admin login | cc 4, lit 1 | lit 1 | cc 9, lit 1 | lit 1 |
+
+Totals: `color-contrast` 466 nodes on 20 pages (light only; every node the one pair `--text-faint` #746c61 on `--bg`
+#e8e3d8, 4.04:1, needs 4.5:1); `link-in-text-block` 110 nodes on 40 pages (footer "About this data" and contact, breadcrumbs,
+`.section-note` and `.subtitle` links, honours award links, the `/players` compare link); `scrollable-region-focusable`
+2 pages (the player profile's Career & Biography `.table-wrap` at 390, which scrolls sideways and holds nothing
+focusable, so a keyboard user cannot scroll it in Chromium).
+
+**Fixes (amendment A1, `405f79a6`; all three confirmed defects, scoped to Classic tokens and selectors):**
+`--text-faint` light #6a6257 (4.69:1 on `--bg`, 5.14:1 on `--bg-raised`; still lighter than `--text-muted`, so the
+three-step text hierarchy holds); inline links in running text underlined (Classic and staff `main`, Classic footer;
+not navigation, cards, tabs or table cells); the Career region `tabIndex=0 role=region aria-label="Career and biography"`.
+Contract test in `tests/site-design.test.ts` (contrast computed from the tokens, selector scope, the region attributes).
+
+**Classic, after (`7b1ffb87`, `axe/f3/`): 40 of 40 pages pass; 0 WCAG violations at any impact; 0 best-practice
+findings.** (Also `axe/f2/`, `36a391d4`: 40/40.) Screenshots viewed (`shots/a1/`, Windows Firefox): honours links
+underlined and table-cell links unchanged; footer links underlined and the "Browse the record" cards unchanged; the
+Career region focused at 390 with a full ring, clear of the tab bar.
+
+**axe "incomplete" (needs review; recorded in each page's JSON, not violations, not gated), Classic after (`f3`):**
+- `aria-valid-attr-value` (critical if confirmed), 1 node on each of the 20 pages at 390: the tab bar's "More" button
+  (`.tab-more`, `aria-expanded="false"`) names the nav sheet in `aria-controls`, and the sheet is not rendered while
+  closed. axe defers this case to review because the controlled element may appear on expand, which it does. Present
+  before too (`b0x`: 20 pages). Recommendation (LOW, not done: `TabBar` markup is shared Classic chrome and is not a
+  confirmed defect): set `aria-controls` only while the sheet is open, or render the sheet hidden.
+- `color-contrast` needs review on 26 pages (text over images, gradients or overlapping boxes axe cannot resolve), and
+  `link-in-text-block` on the club page (links whose surrounding text colour axe cannot resolve); before: the same 26
+  pages, and 8 pages for `link-in-text-block`. Not machine-decidable; owner eyeball if wanted.
