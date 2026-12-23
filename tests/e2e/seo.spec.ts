@@ -225,7 +225,12 @@ test('a stale player slug redirects once, permanently', async ({ request }) => {
     maxRedirects: 0,
   });
   expect(response.status()).toBe(308);
-  expect(new URL(response.headers().location, 'http://base.invalid').pathname).toBe(pendlebury.path);
+  // On an ISR miss Next 16 sends the page-level permanentRedirect's Location twice, identically (a cache hit sends
+  // one); Playwright joins repeated headers with ", ". Every value must be the canonical path: one target, one hop.
+  const targets = response.headers().location.split(', ');
+  for (const target of targets) {
+    expect(new URL(target, 'http://base.invalid').pathname).toBe(pendlebury.path);
+  }
 });
 
 /**
