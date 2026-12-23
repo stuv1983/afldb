@@ -1,0 +1,122 @@
+2026-12-23T07:41:55Z
+AFLDB-ISSUE-125 promotion check — environment 'dev' (live afldb_dev), phase 'pre-cutover'
+  mode      : READ-ONLY (server-enforced), no DDL, no DML, no restore path
+  target    : afldb_dev via AFLDB_OWNER_DATABASE_URL (database name replaced; DSN host/role unchanged: afldb_dev -> afldb_dev)
+
+[PASS] Database identity
+       database : afldb_dev
+       role     : afldb_owner
+       server   : 127.0.0.1/32
+       version  : PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu
+
+[PASS] Table classification (fail-closed)
+       84 public tables: 47 import-writable (rebuilt data), 37 under the promotion contract
+       derived (recomputed by rebuild_derived.py): player_clubs, player_club_season_stats, player_season_stats, player_career_stats, club_seasons
+
+[PASS] No leftover promotion_staging schema (AFLDB-ISSUE-151)
+       schema promotion_staging is absent
+
+[PASS] Migration parity with this checkout
+       120 migration file(s) in this checkout, 120 applied, latest 120_data_issue_adjudications.sql
+
+[FAIL] Test-fixture identities
+       auth_users                1 fixture-domain row(s): <redacted: disabled ISSUE-388 fixture admin, auth_users.id 21>
+       admin_invites             0 fixture-domain row(s)
+       beta_allowed_emails       0 fixture-domain row(s)
+       beta_login_tokens         0 fixture-domain row(s)
+       beta_join_requests        0 fixture-domain row(s)
+       A reserved-domain identity is refused by default here too. Accept it deliberately with --allow-fixture-identities, or remove the rows. REFUSED.
+
+[INFO] DEV super admin
+       auth_users rows 6; super_admin 5 (enabled + enrolled 3); disabled 2
+
+[INFO] Production-owned / operational state inventory
+       auth_users                            6  reinstate  application
+       admin_invites                         2  reinstate  application
+       beta_access_codes                     2  reinstate  application
+       beta_allowed_emails                   2  reinstate  application
+       beta_join_requests                    0  reinstate  application
+       beta_login_tokens                     1  reset      ephemeral
+       auth_sessions                       152  reset      ephemeral
+       site_settings                        18  reinstate  application
+       site_media                            0  reinstate  application
+       data_edits                           37  reset      operations  HISTORICAL-ONLY (AFLDB-ISSUE-139 D2 (2026-09-06), docs/production-promotion.md §7.4c option 2)
+       data_overrides                      147  reinstate  application
+       data_submissions                     49  reinstate  application
+       data_submission_rows               1508  reinstate  application
+       player_link_suggestions               0  reinstate  application
+       player_link_resolutions              54  reset      operations  HISTORICAL-ONLY (AFLDB-ISSUE-139 D1 (2026-09-06), docs/production-promotion.md §7.4c option 2)
+       player_link_match_candidates      10472  regenerate operations
+       afl_api_identity_adjudications        0  reinstate  operations
+       data_issue_adjudications              0  reinstate  operations
+       award_proposals                       0  reinstate  operations
+       award_proposal_decisions              0  reinstate  operations
+       derived_award_results                 0  reinstate  operations
+       brownlow_correction_receipts          0  reinstate  operations
+       brownlow_eligibility_decisions        0  reinstate  operations
+       derived_award_projections             0  reinstate  operations
+       nl_search_log                      2312  reinstate  operations
+       nl_search_review                      0  reinstate  operations
+       nl_search_feedback                    0  reinstate  operations
+       app_health_events                    73  reinstate  operations
+       auth_audit_log                     1553  reinstate  operations
+       promotion_decisions                   0  reset      operations
+       canonical_applications            19987  rebuilt    operations
+       player_match_period_stats             0  rebuilt    football
+       external_grid_sources                 1  reinstate  operations
+       external_grids                     2266  reinstate  operations
+       external_grid_axes                13596  reinstate  operations
+       brownlow_vote_entry_state             3  reinstate  operations
+       brownlow_season_authority             1  reinstate  operations
+       staging_aflw.fixtures               818  reinstate  staging
+       staging_aflw.issues                   2  reinstate  staging
+       staging_aflw.ladders                144  reinstate  staging
+       staging_aflw.matches                710  reinstate  staging
+       staging_aflw.player_match_stats    29878  reinstate  staging
+       staging_aflw.player_seasons        3972  reinstate  staging
+       staging_aflw.scoring_events       15483  reinstate  staging
+       staging_aflw.seasons                 11  reinstate  staging
+
+[PASS] Staged tables hold rows in the replaced database (AFLDB-ISSUE-151)
+       brownlow_vote_entry_state             3  staged
+       external_grid_sources                 1  staged
+       afl_api_identity_adjudications        0  staged — EMPTY, permitted by contract (AFLDB-ISSUE-247); promoted only on stage-completion evidence
+
+[INFO] Privileges reconciled (tools/maintenance/privileges.sql has been run)
+       ok   afldb_app cannot read auth_users
+       ok   afldb_app can read players
+       ok   afldb_auth can read auth_users
+       ok   afldb_auth cannot delete nl_search_log
+       ok   afldb_import cannot read auth_users
+       ok   nl_search_telemetry_clear() has no PUBLIC execute
+       (informational in this phase)
+
+[INFO] first-kick-goal source identities (AFLDB-ISSUE-249)
+       expected: 334 active id(s) in the tracked data/records/first-kick-goal-ids.csv
+       target afldb_dev: 334 wikipedia_first_kick_goal row(s), 334 distinct id(s)
+
+[PASS] afl_api rebuild marker absent (F-L4-1)
+       no pending rebuild marker on: target afldb_dev
+
+[PASS] afl_api importer identity — pre-cutover target census
+       importer rows: 803 (afl_api_stat_vector_bootstrap=397, afl_api_stat_vector_season=274, afl_api_name_team_season_bootstrap=129, afl_api_manual_adjudication=3)
+       human resolved rows: 0; ledger rows: 0; net-linked ledger entries: 0
+       importer state sha256: c138a731ec352993bae3efcc3336a95b880bea4feba0e7693e6dd2b6a04a59c9; ledger state sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+
+[PASS] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_dev: completed-season scope 1897..2026 excluding in-progress 2027
+       in scope      : none
+       outside scope : none (in progress or later; reported, never blocked here)
+
+[PASS] unledgered human data_issues resolutions a promotion would lose (AFLDB-ISSUE-421 residual)
+       0 rows: every human resolution of the two types is in the ledger
+
+[INFO] Snapshot written
+       /mnt/ssd/afldb-cycle-20261223b/Q/evidence/dev/precutover-snapshot-post.json
+       row counts only — no row content, no identities, no secrets
+
+==============================================================================
+PROMOTION CHECK (dev/pre-cutover): REFUSED — 1 gate(s) failed:
+  - Test-fixture identities
+Do not proceed past this phase until every failed gate passes.
+rc=1
