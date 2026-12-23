@@ -4661,6 +4661,48 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     }
   });
 
+  it('A5: the edge rule also probes the centre, so a box under the unanswered banner is cleared when both edge probes miss it (the 3 px gap above the tab bar)', () => {
+    type Node = { fixed?: boolean; parentElement: Node | null; box?: { top: number; bottom: number } };
+    const g = globalThis as Record<string, unknown>;
+    const saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle };
+    const page: Node = { parentElement: null };
+    // measured on build f5 at 390x800 (Chromium): the banner 543-744, the tab bar from 747
+    const banner: Node = { fixed: true, parentElement: null, box: { top: 543, bottom: 744 } };
+    const tabBar: Node = { fixed: true, parentElement: null, box: { top: 747, bottom: 800 } };
+    for (const bar of [banner, tabBar]) Object.assign(bar, { getBoundingClientRect: () => bar.box, contains: (o: unknown) => o === bar });
+    const inBanner: Node = { parentElement: banner };
+    const inTab: Node = { parentElement: tabBar };
+    let scrollY = 0;
+    const scrolls: number[] = [];
+    g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => { scrolls.push(y); scrollY += y; } };
+    g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : 'static', top: 'auto', bottom: 'auto' })) as never;
+    // the profile's Career region after the browser's own focus scroll: top 522, bottom 742 (220 px), wholly under the banner
+    const region = {
+      getBoundingClientRect: () => ({ left: 16, right: 374, top: 522 - scrollY, bottom: 742 - scrollY }),
+      contains: (o: unknown) => o === region, parentElement: page,
+    };
+    g.document = { elementFromPoint: (_x: number, y: number) => {
+      if (y >= 747) return inTab;
+      if (y >= 543 && y < 744) return inBanner;
+      const r = region.getBoundingClientRect();
+      return y >= r.top && y < r.bottom ? region : page; // the gap 744-747 shows the region itself
+    } };
+    try {
+      revealEdgesPastFixedBars(region as never);
+      // lower probe (745) finds the region in the gap, upper (519) the page; the centre (632) finds the banner
+      expect(scrolls).toEqual([742 - 543 + G]);
+      expect(region.getBoundingClientRect().bottom + G).toBeLessThanOrEqual(543);
+      // a box already clear of both is still left alone
+      scrolls.length = 0;
+      revealEdgesPastFixedBars(region as never);
+      expect(scrolls).toEqual([]);
+    } finally {
+      g.window = saved.window;
+      g.document = saved.document;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
+  });
+
   it('A4 RA-03: a link in a cell pinned only sideways (left) moves with the page and is cleared past a fixed bar; a block-axis sticky ancestor (the admin rail, the header) still stops the rule', () => {
     type Node = { fixed?: boolean; sticky?: { top: string; bottom: string }; parentElement: Node | null; box?: { top: number; bottom: number } };
     const g = globalThis as Record<string, unknown>;

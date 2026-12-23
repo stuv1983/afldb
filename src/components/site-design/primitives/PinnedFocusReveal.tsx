@@ -148,13 +148,18 @@ function isBlockSticky(style: CSSStyleDeclaration): boolean {
   return style.top !== 'auto' || style.bottom !== 'auto';
 }
 
-/** The first bar, not already cleared, over the box's bottom or top edge (ring included), and the scroll that clears it. */
+/**
+ * The first bar, not already cleared, over the box's bottom or top edge (ring included) or its vertical centre, and the
+ * scroll that clears it. The centre counts too: the unanswered consent banner can cover a box whose edge probes both miss
+ * it (its lower probe in the 3 px between the banner and the 390 px tab bar, its upper one above the banner; amendment A5).
+ */
 function edgeBarDelta(target: Element, stickyBars: string | undefined, cleared: readonly Element[]): { bar: Element; delta: number } | null {
   const box = target.getBoundingClientRect();
   const x = Math.min(Math.max((box.left + box.right) / 2, 0), window.innerWidth - 1);
   const below = Math.min(box.bottom + PINNED_FOCUS_GAP, window.innerHeight) - 1;
   const above = Math.max(box.top - PINNED_FOCUS_GAP, 0) + 1;
-  for (const y of [below, above]) {
+  const centre = (box.top + box.bottom) / 2;
+  for (const y of [below, above, centre]) {
     if (y < 0 || y >= window.innerHeight) continue;
     const hit = document.elementFromPoint(x, y);
     if (!hit || target.contains(hit)) continue;
