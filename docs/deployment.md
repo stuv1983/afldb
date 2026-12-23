@@ -1650,8 +1650,8 @@ because of two things this repository controls:
   configured trusted proxy, and by default none is trusted. A forged
   `X-Forwarded-For: 127.0.0.1` therefore still arrives as the one address
   Caddy observed. Two differences: DEV passes `X-Real-IP` and `Forwarded`
-  through (the application reads neither; `src/` reads only
-  `x-forwarded-for`), and nothing in the repository asserts the live DEV file
+  through (the application reads neither; of the client-address headers,
+  `src/` reads only `x-forwarded-for`), and nothing in the repository asserts the live DEV file
   (`tests/settle-season-revalidation.test.ts` reads the tracked files only).
   **Adding `trusted_proxies` to DEV's Caddy, or putting another proxy in front
   of it, removes this protection on DEV** for every consumer of the value: the
