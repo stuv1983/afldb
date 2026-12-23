@@ -4,7 +4,11 @@ Branch `claude/c23b-406` from `origin/main` `79c755ae`. Owner instruction 23 Dec
 the remaining reproducible public Firefox and horizontal-table keyboard focus defects, and automated accessibility
 coverage with a development-only dependency.
 
-## 0. Visual Evidence declaration (written before the change; CLAUDE.md section 15)
+## 0. Visual Evidence declaration (CLAUDE.md section 15)
+
+Timing, stated exactly: the focus-reveal code was drafted in the working tree first; this declaration was written and
+committed (`e70325c3`) before that code was committed (`f66996af`), built or measured. The pass criteria below were
+fixed before any before/after measurement was taken.
 
 - **Change proposed:** no CSS, no markup, no visible styling change. Classic pages get the shared keyboard-focus reveal
   (`usePinnedFocusReveal`, already used by the designs, Classic `/players` and the admin shell) with a new scope,
@@ -37,6 +41,27 @@ coverage with a development-only dependency.
   4. Screenshots of representative before/after steps viewed (Read), not inferred.
   5. Windows Firefox 390 `/admin/settings` forward and reverse: 0 partly covered steps.
 - **Not in scope:** real Safari (no hardware), assistive technology, touch hardware, any design CSS.
+
+- **Amendment A1 (visible Classic changes for three axe findings).** Timing, stated exactly: written after the base axe
+  run (section 3). The edits were drafted in the working tree before this text; it is committed before them, and
+  before they were built or measured. Findings on base Classic (every route, both widths):
+  `color-contrast` (light only; one pair, `--text-faint` #746c61 on `--bg` #e8e3d8 at 4.04:1, 466 nodes),
+  `link-in-text-block` (both themes; inline links in running text told apart by colour alone, 110 nodes) and
+  `scrollable-region-focusable` (390 px; the Career & Biography `.table-wrap` on a player profile, no focusable
+  content). Changes:
+  1. `--text-faint` light becomes #6a6257 (4.69:1 on `--bg`, 5.14:1 on `--bg-raised`); still lighter than
+     `--text-muted`. Dark theme unchanged (it passes).
+  2. Links inside running text are underlined (1 px, offset 0.15em): `main:not(.ds-main) p a`,
+     `main:not(.ds-main) .ruled-list li a`, `main:not(.ds-main) .breadcrumbs a`, `body > .site-footer a`. Classic and
+     staff pages only; a design's main is `.ds-main` and its footer is inside `.ds-root`. Navigation, cards,
+     table-cell links and tabs are unchanged.
+  3. The Career & Biography `.table-wrap` gets `tabIndex=0 role=region aria-label="Career and biography"`: one more
+     tab stop in Chromium (Firefox already stops there), with the global focus ring.
+  - **Viewports/screens:** the axe routes (section 3) at 1440x900 and 390x844, light and dark; screenshots of `/`
+    (footer), a player profile (honours, breadcrumbs, Career region) and `/players` (section note) before and after,
+    viewed.
+  - **Pass criteria (added):** 6. axe on the fixed Classic build: 0 WCAG A/AA violations on every route x theme x
+    width. 7. Keyboard-walk criteria 1-3 still hold, the extra Career tab stop counted as a new step.
 
 ## 1. Before (isolated build of `79c755ae`)
 
