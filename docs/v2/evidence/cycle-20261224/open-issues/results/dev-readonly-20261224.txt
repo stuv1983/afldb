@@ -1,0 +1,40 @@
+host=streamanator at=2026-12-23T20:18:54Z
+== A. identity and ledger
+database=afldb_dev | read_only=on | latest_migration=120_data_issue_adjudications.sql | migrations=120
+== B. ISSUE-332: 2027 season row and fixtures
+seasons_2027_rows=0
+fixtures_2027=3 | first_date=2027-03-21 | last_date=2027-03-21 | round_codes=1,2
+earliest_2027_fixture round=1 type=home_and_away date=2027-03-21 status=cancelled
+earliest_2027_fixture round=2 type=home_and_away date=- status=void
+earliest_2027_fixture round=2 type=home_and_away date=- status=scheduled
+matches_2027=0
+== C. ISSUE-419/421: discrepancy rows, adjudication ledger and the unledgered (residual-loss) count
+ledger_rows_total=0
+unledgered_resolutions=0
+draftguru batches=9 latest_id=182 latest_status=completed
+== D. ISSUE-419 owner pre-check script (tools/rebuild/draftguru/issue419_discrepancy_prechecks.sql), unchanged
+database | role | transaction_read_only | latest_migration
+afldb_dev | afldb_backup | on | 120_data_issue_adjudications.sql
+(1 row)
+f005_open_unkeyed_backlog_issues
+0
+(1 row)
+id | entity_type | entity_id | description | detected_at
+(0 rows)
+r04_resolved_dob_conflict_rows | players
+0 | 0
+(1 row)
+pass_keys | rows | players
+(0 rows)
+backlog_people | open_keyed | accepted_keyed | open_dob_conflict | open_dob_conflict_canonical_key | players_dob_disputed
+0 | 0 | 0 | 0 | 0 | 0
+(1 row)
+flag_without_open_issue | open_issue_without_flag
+0 | 0
+(1 row)
+psql rc=0
+== E. ISSUE-409: 2026 coach assignments
+match_coaches_2026=0
+matches_2026=218
+== F. ISSUE-405: stored design setting
+site.frontend_design="\"classic\""

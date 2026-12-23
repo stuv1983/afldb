@@ -1,0 +1,74 @@
+## W1a link-only validate-only
+AFLDB DraftGuru import (AFLDB-ISSUE-222 --link-only: trusted linkage only)
+  mode       : link_only (no Stage A page, manifest or parsed artefact read)
+  label      : annual-html-20260826 (asserted against every stored identity row's notes)
+  child      : draftguru-person-bridge-20260918-v3-r20261206.afldb_dev.json fda204ffac746285...
+  parent     : 1f7413a2ad96e7d0... (lineage pinned)
+  ledger     : 6 explicit decisions
+  bridge     : 3562 accepted, 1495 withheld, 5057 partitioned
+  write set  : draft_persons -> player_id, link_status, match_method, confidence_notes, is_matching_backlog
+  write set  : draft_picks -> player_id, link_status_value, match_method, confidence_notes
+  write set  : external_identities -> player_id, status, match_method
+
+validate-only: every input check passed. No database was contacted.
+rc=0
+## W1b link-only dry run
+AFLDB DraftGuru import (AFLDB-ISSUE-222 --link-only: trusted linkage only)
+  mode       : link_only (no Stage A page, manifest or parsed artefact read)
+  label      : annual-html-20260826 (asserted against every stored identity row's notes)
+  child      : draftguru-person-bridge-20260918-v3-r20261206.afldb_dev.json fda204ffac746285...
+  parent     : 1f7413a2ad96e7d0... (lineage pinned)
+  ledger     : 6 explicit decisions
+  bridge     : 3562 accepted, 1495 withheld, 5057 partitioned
+  write set  : draft_persons -> player_id, link_status, match_method, confidence_notes, is_matching_backlog
+  write set  : draft_picks -> player_id, link_status_value, match_method, confidence_notes
+  write set  : external_identities -> player_id, status, match_method
+  target: afldb_import@127.0.0.1:55975/afldb_v2_o419dev_test
+    mode                               link_only
+    stage_a_snapshot (asserted, not rewritten) annual-html-20260826
+    persons                                5,057
+    picks                                  6,810
+    authority: ledger                          7
+    authority: live_override                   0
+    authority: bridge                      3,559
+    authority: unmatched                   1,492
+    authority: seeded                          0
+    rows updated: draft_persons                1
+    rows updated: draft_picks                  1
+    rows updated: external_identities          1
+    backlog issues: opened                     0
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+
+DRY RUN (--link-only) — every linkage write was rolled back (draft_persons, draft_picks, external_identities and data_issues are unchanged, and no non-link column was named in any statement); the import_batches audit row for this run is retained with status 'failed' and error 'DryRunComplete: '.
+rc=0
+## W1c link-only (real, on the copy)
+AFLDB DraftGuru import (AFLDB-ISSUE-222 --link-only: trusted linkage only)
+  mode       : link_only (no Stage A page, manifest or parsed artefact read)
+  label      : annual-html-20260826 (asserted against every stored identity row's notes)
+  child      : draftguru-person-bridge-20260918-v3-r20261206.afldb_dev.json fda204ffac746285...
+  parent     : 1f7413a2ad96e7d0... (lineage pinned)
+  ledger     : 6 explicit decisions
+  bridge     : 3562 accepted, 1495 withheld, 5057 partitioned
+  write set  : draft_persons -> player_id, link_status, match_method, confidence_notes, is_matching_backlog
+  write set  : draft_picks -> player_id, link_status_value, match_method, confidence_notes
+  write set  : external_identities -> player_id, status, match_method
+  target: afldb_import@127.0.0.1:55975/afldb_v2_o419dev_test
+    mode                               link_only
+    stage_a_snapshot (asserted, not rewritten) annual-html-20260826
+    persons                                5,057
+    picks                                  6,810
+    authority: ledger                          7
+    authority: live_override                   0
+    authority: bridge                      3,559
+    authority: unmatched                   1,492
+    authority: seeded                          0
+    rows updated: draft_persons                1
+    rows updated: draft_picks                  1
+    rows updated: external_identities          1
+    backlog issues: opened                     0
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+rc=0
