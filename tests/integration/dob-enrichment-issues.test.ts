@@ -1681,11 +1681,46 @@ print(json.dumps(out, sort_keys=True))
         stage('file', pid);
         expect((await replay()).map((r) => r.outcome)).toEqual(['reopened']);
         expect(await disputed(pid)).toBe(true);
+
+        // Review RP LOW-1: an acceptance recorded under an administrator token stays reopenable after the player later
+        // gains an AFL Tables identity. The reopen follows the subject the ledger recorded for that acceptance; before
+        // the fix it derived today's key (the AFL Tables path), found no decision there and refused.
+        {
+          const token = 'i419-low1-token';
+          const tokenSubject = `manual_admin_edit:${token}`;
+          const tokenPlayer = stage('file', null, 'players/I/I419_T.html', 'T');
+          extraPlayers.push(tokenPlayer.pid);
+          await sql`
+            INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
+            VALUES ((SELECT id FROM sources WHERE key = 'manual_admin_edit'), ${token}, ${tokenPlayer.pid}, 'resolved', 'manual_admin_edit')`;
+          const [openT] = await sql<{ id: string }[]>`
+            SELECT id::text AS id FROM data_issues
+             WHERE entity_type = 'player' AND entity_id = ${tokenPlayer.pid} AND issue_type = 'dob_conflict' AND resolved_at IS NULL`;
+          const shownT = (await listBirthDateDisagreements({ filter: 'open', limit: 1000 }, sql)).rows.find((r) => r.issueId === openT.id);
+          const acceptedT = await importSql.begin((tx) => acceptBirthDateDiscrepancyLocked(tx, {
+            issueId: openT.id, evidenceToken: shownT!.evidenceToken, reason, adminUserId: admin.id }));
+          expect(acceptedT).toMatchObject({ ok: true, issueId: openT.id, subjectKey: tokenSubject });
+          await sql`
+            INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
+            VALUES ((SELECT id FROM sources WHERE key = 'afltables'), 'players/I/I419_T.html', ${tokenPlayer.pid}, 'unique', 'afltables_profile_url')`;
+          const reopenedT = await importSql.begin((tx) => reopenDiscrepancyLocked(tx, {
+            issueType: 'dob_conflict', issueId: openT.id, reason: reopenReason, adminUserId: admin.id }));
+          expect(reopenedT).toMatchObject({ ok: true, resolvedIssueId: openT.id, subjectKey: tokenSubject });
+          expect((await ledgerFor(tokenSubject)).map((l) => l.decision)).toEqual(['accepted', 'reopened']);
+          expect(await ledgerFor('afltables:players/I/I419_T.html')).toEqual([]);
+          expect(await disputed(tokenPlayer.pid)).toBe(true);
+        }
       } finally {
         await importSql.end({ timeout: 5 });
-        await sql`DELETE FROM data_issue_adjudications WHERE subject_key LIKE 'afltables:players/I/I419_%'`;
+        // Append-only for every role (review RP LOW-3): the owner lifts the trigger for this fixture cleanup only.
+        await sql.begin(async (tx) => {
+          await tx`ALTER TABLE data_issue_adjudications DISABLE TRIGGER data_issue_adjudications_append_only`;
+          await tx`DELETE FROM data_issue_adjudications
+                    WHERE subject_key LIKE 'afltables:players/I/I419_%' OR subject_key LIKE 'manual_admin_edit:i419-%'`;
+          await tx`ALTER TABLE data_issue_adjudications ENABLE TRIGGER data_issue_adjudications_append_only`;
+        });
         if (pid !== null) await sql`DELETE FROM data_edits WHERE table_name = 'players' AND row_id = ANY(${playerIds()})`;
-        await sql`DELETE FROM external_identities WHERE external_id LIKE 'players/I/I419_%'`;
+        await sql`DELETE FROM external_identities WHERE external_id LIKE 'players/I/I419_%' OR external_id LIKE 'i419-%'`;
         await cleanupIssue090Fixtures();
         await sql`DELETE FROM auth_users WHERE id = ${admin.id}`;
       }

@@ -92,13 +92,38 @@ CREATE INDEX ix_data_issue_adjudications_admin_user_id
   ON data_issue_adjudications (admin_user_id);
 
 COMMENT ON TABLE data_issue_adjudications IS
-  'AFLDB-ISSUE-421: append-only ledger of human decisions on player discrepancies (AFLDB-ISSUE-419 acceptances and audited reopens). Production-owned and reinstated on promotion; keyed on stable identities (subject_key) plus the adjudicated evidence and its fingerprint, never on a data_issues or players id. A post-promotion replay re-applies each standing acceptance whose evidence is unchanged. No role gets UPDATE, DELETE or TRUNCATE.';
+  'AFLDB-ISSUE-421: append-only ledger of human decisions on player discrepancies (AFLDB-ISSUE-419 acceptances and audited reopens). Production-owned and reinstated on promotion; keyed on stable identities (subject_key) plus the adjudicated evidence and its fingerprint, never on a data_issues or players id. A post-promotion replay re-applies each standing acceptance whose evidence is unchanged. No role gets UPDATE, DELETE or TRUNCATE, and a trigger refuses UPDATE and DELETE even to the owner.';
 COMMENT ON COLUMN data_issue_adjudications.subject_key IS
   'Stable identity of what was adjudicated: the backlog writer''s issue_key (draftguru-person:<player_url>), or the player''s durable identity (afltables:<profile path> or manual_admin_edit:<token>) for a birth-date discrepancy.';
 COMMENT ON COLUMN data_issue_adjudications.evidence IS
   'The evidence the decision covers: {"reported_games": n} for the backlog; {"assertions": [{pass_key, external_id, asserted, existing_at_detection}, ...], "stored_dob": "YYYY-MM-DD" or null} for a birth date. A replay applies an acceptance only where the current issue presents this same evidence for the same subject.';
 COMMENT ON COLUMN data_issue_adjudications.supersedes_id IS
   'The previous decision for the same subject: a reopen names the acceptance it reverses; a later acceptance names the decision before it. The superseded row is kept.';
+
+-- Review RP LOW-3: append-only for EVERY role, the owner included, as migration 116 does for the Brownlow receipts.
+-- UPDATE and DELETE are refused by a statement trigger. TRUNCATE is NOT refused: the promotion empties the rebuilt
+-- candidate's copy in its one TRUNCATE statement before the production rows are reinstated (promotion-truncate.sql),
+-- and no role but the owner holds TRUNCATE. Rollback of this migration drops the table, which drops both triggers;
+-- drop the two functions after it.
+CREATE FUNCTION refuse_data_issue_adjudication_mutation() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN RAISE EXCEPTION 'data_issue_adjudications is append-only (AFLDB-ISSUE-421): record a new decision instead'; END $$;
+CREATE TRIGGER data_issue_adjudications_append_only BEFORE UPDATE OR DELETE
+  ON data_issue_adjudications FOR EACH STATEMENT EXECUTE FUNCTION refuse_data_issue_adjudication_mutation();
+
+-- A reopen reverses an ACCEPTANCE: the decision it supersedes must be an `accepted` one (the composite foreign key
+-- already holds it to the same subject). AFTER ROW, so it fires at the end of the statement, like the foreign key, and
+-- a data-only restore (COPY) in any row order is checked against the complete table.
+CREATE FUNCTION check_data_issue_adjudication_reopen() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.decision = 'reopened' AND NOT EXISTS (
+       SELECT 1 FROM data_issue_adjudications s WHERE s.id = NEW.supersedes_id AND s.decision = 'accepted') THEN
+    RAISE EXCEPTION 'data_issue_adjudications % reopens decision %, which is not an acceptance (AFLDB-ISSUE-421)',
+      NEW.id, NEW.supersedes_id;
+  END IF;
+  RETURN NULL;
+END $$;
+CREATE TRIGGER data_issue_adjudications_reopen_supersedes_acceptance AFTER INSERT
+  ON data_issue_adjudications FOR EACH ROW EXECUTE FUNCTION check_data_issue_adjudication_reopen();
 
 SELECT afldb_meta.grant_app_read('data_issue_adjudications');
 

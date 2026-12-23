@@ -2766,7 +2766,7 @@ export const PRE_REBUILD_PREFIX = ENVIRONMENT_NAMES.prod.preRebuildPrefix;
  * the standard gate pipeline every other phase shares.
  */
 export type Phase = 'source' | 'pre-cutover' | 'restored' | 'candidate' | 'production'
-  | 'dev-regeneration-census' | 'frozen' | 'freeze-dump' | 'dependencies';
+  | 'dev-regeneration-census' | 'frozen' | 'freeze-dump' | 'dependencies' | 'adjudications';
 
 /**
  * AFLDB-ISSUE-250 adds two standalone read-only phases, handled as early branches in
@@ -2777,10 +2777,14 @@ export type Phase = 'source' | 'pre-cutover' | 'restored' | 'candidate' | 'produ
  * AFLDB-ISSUE-252 adds `dependencies`, another standalone read-only phase on the live target:
  * it writes the target's current-season match dependency manifest (A before the freeze, B
  * under it) and, given a source dependency proof, performs the frozen re-check.
+ *
+ * AFLDB-ISSUE-421 (review RP MED-2) adds `adjudications`, a standalone read-only phase on the live database, run after
+ * §8's post-promotion replays: it REFUSES while any standing `data_issue_adjudications` acceptance is replayable but
+ * not applied (the discrepancy replay was skipped), so the promotion record cannot be closed without it.
  */
 export const PHASES: readonly Phase[] =
   ['source', 'pre-cutover', 'restored', 'candidate', 'production', 'dev-regeneration-census', 'frozen', 'freeze-dump',
-    'dependencies'];
+    'dependencies', 'adjudications'];
 
 /** `tools/maintenance/restore-test.sh` restores into this database, and only this one. */
 export const RESTORE_TEST_DATABASE = 'afldb_restore_test';
@@ -2810,6 +2814,7 @@ export function assertDatabaseForPhase(
     case 'production':
     case 'frozen':
     case 'dependencies':
+    case 'adjudications':
       if (database !== names.live) {
         throw new PromotionRefused(
           `Phase '${phase}' inspects '${names.live}' only (--environment ${environment}), not '${database}'.`);
@@ -4995,7 +5000,8 @@ export const ACCEPTANCE_CHECKLIST: readonly string[] = [
   'Health: /api/health 200, a season page, a player page, an AFLW page, and /search all render.',
   'Real production super admin logged in with password + TOTP (a new session — the old ones were reset by design).',
   'data_overrides replayed onto the promoted canonical rows for EVERY entity type the CHECK admits — players, matches, draft_picks, season_list_members, coaches, match_coaches, fixtures, player_achievements, after_siren_kicks, player_match_stats — not just players and matches. The player_match_stats replay (AFLDB-ISSUE-257) re-applies the Match Sheet authority over source-owned rows through the same Python replay_admin_overrides; it must run AFTER players and matches (a record names its player by identity and its match by match_key) and BEFORE rebuild_derived.py, and `--phase restored` and `--phase candidate` gate it as A4.4. The coaches replay is what re-creates every admin-created coach in the candidate (AFLDB-ISSUE-159 §7): until it runs, a manual coach does not exist there and its /coaches/<slug>-<id> URL 404s. The season_list_members replay (AFLDB-ISSUE-161 §19) is what re-creates every administered playing list, and it must run AFTER players, because a membership names its player by identity; it is also the only branch that acts on INACTIVE overrides, which are tombstones that must delete any row found for a deliberately removed membership. It must run BEFORE the data_edits row_id remap, which resolves coach edits through afltables_coach_path. The fixtures replay (AFLDB-ISSUE-162 §20) re-creates every administered fixture — cancelled and void rows included, because a fixture is never deleted and its data_edits rows must stay resolvable — and depends on no other branch, because a fixture names its clubs and venue by slug and names no player, match or selection; it too must run BEFORE the data_edits row_id remap, which resolves fixture edits through fixture_key. The club_leadership replay (AFLDB-ISSUE-163 §19) re-creates every administered captain and vice-captain appointment — ended and void rows included, because an appointment is never deleted and its data_edits rows must stay resolvable — and must run AFTER players, because an appointment names its player by identity; it depends on no other branch (it names its club by slug and deliberately does NOT re-check season-list membership, which is a precondition of making an appointment and not a property of a recorded one), and it too must run BEFORE the data_edits row_id remap, which resolves leadership edits through appointment_key. Until it runs, the promoted public club pages show no current leadership and their Captains history stops at the last pre-2027 season. The two special-record replays (AFLDB-ISSUE-167 §11, migration 102) are TWO ADAPTERS OVER THE ONE AUTHORITY and BOTH must run: after_siren_kicks replays through this same Python replay_admin_overrides, and player_achievements replays through replaySpecialRecordOverrides() in tools/records/special-records-replay.ts, because its importer is TypeScript and D-3 refused porting it to Python merely to share common.py. data_overrides is still the sole durable authority. Neither branch depends on another: a special-record override payload carries the raw name fields only — every link and derived column is reconstructed by the importer, never by an override — so both may run anywhere in the order, and both must run BEFORE the data_edits row_id remap, which resolves their audit rows through first_kick_goal_key and after_siren_key. Void rows are re-created and re-voided, never dropped, because the row must stay resolvable; and a record an administrator created does not exist in the candidate at all until its replay re-creates it. Skip either and the promoted site shows voided first-kick goals and after-siren kicks publicly again, on /records/first-kick-goal, /records/after-the-siren, the player pages, NL answers and the Grid Solver alike.',
-  'Discrepancy adjudications replayed (AFLDB-ISSUE-421): AFTER the data_overrides players replay, as the import role, `node --import tsx tools/migration/replay_data_issue_adjudications.ts` (dry run) then `--apply`; its summary line recorded. Every standing acceptance of an unchanged discrepancy is `applied` (or `already_applied`); `evidence_changed`, `no_open_issue`, `unresolved_identity` and `ambiguous_identity` subjects are listed by ledger id and left open for an administrator. Skip it and every accepted discrepancy shows open again and players.dob_disputed is set again for the accepted birth dates.',
+  'Discrepancy adjudications replayed (AFLDB-ISSUE-421): AFTER the data_overrides players replay, as the import role, `node --import tsx tools/migration/replay_data_issue_adjudications.ts --expect-database <live>` (dry run) then `--apply`; its summary line recorded. Every standing acceptance of an unchanged discrepancy is `applied` (or `already_applied`); `evidence_changed`, `no_open_issue`, `unresolved_identity` and `ambiguous_identity` subjects are listed by ledger id and left open for an administrator, and every `evidence_changed` after a promotion is looked at by a person. Then `npm run db:promotion:check -- --phase adjudications --database <live>` PASSES (review RP MED-2): it refuses while any standing acceptance is replayable but not applied, so a skipped replay cannot be signed off.',
+  'Unledgered human resolutions counted before the freeze (AFLDB-ISSUE-421, review RP MED-3): `--phase pre-cutover` lists every resolved `unlinked_player_with_games` / `dob_conflict` row on the target that carries a human resolution but no `details.acceptance.adjudication_id` (operator SQL, version-1 acceptances); a promotion LOSES each one. The count is recorded; each listed row is re-accepted through /admin/player-links/discrepancies before the freeze, or the owner records it as an accepted loss.',
   'player_link_match_candidates regenerated from /admin; derived tables recomputed if canonical rows changed.',
   'Current season re-acquired by a supervised settle (--dry-run first), then the timer left enabled.',
   'Rollback rehearsed on paper: stop service, run the freeze-bound promotion-rollback.sql (afldb_prod back to the candidate name, afldb_prod_pre_rebuild_<stamp> back to afldb_prod, still frozen), release with promotion-unfreeze.sql, start service. An abandoned promotion before the swap is released with promotion-unfreeze.sql (or `--freeze-status` then `--unfreeze-recovery`).',

@@ -50,6 +50,7 @@ function proposedBacklog(row: BacklogDiscrepancyRow): string {
 const ADJUDICATION_STATE_LABELS: Record<AdjudicationEntry['state'], string> = {
   standing: 'standing',
   evidence_changed: 'does not cover the current evidence (superseded by changed evidence; kept as history)',
+  awaiting_replay: 'not yet replayed on this database (the evidence still matches; the post-promotion replay puts it back)',
   reopened: 'reopened',
   superseded: 'superseded',
 };
@@ -154,6 +155,16 @@ export default async function PlayerDiscrepanciesPage(
           reopened with a reason; every decision stays in its history.
         </p>
       </div>
+
+      {backlog.awaitingReplay > 0 && (
+        <p className="notice" role="status">
+            <strong>{formatNumber(backlog.awaitingReplay)}</strong> recorded acceptance(s) are not yet applied on this
+            database: the post-promotion replay has not been run here since the last rebuild, promotion or import, so
+            those discrepancies show as open. They are not superseded and need no new decision; the operator runs{' '}
+            <span className="mono">tools/migration/replay_data_issue_adjudications.ts --apply</span>{' '}
+            (docs/production-promotion.md section 8).
+        </p>
+      )}
 
       <section className="section" aria-labelledby="backlog-heading">
         <h2 id="backlog-heading">Source-reported games for unlinked players</h2>

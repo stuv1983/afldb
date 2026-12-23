@@ -16,9 +16,11 @@ import {
   DOB_ISSUE_TYPE,
   REOPENED_DETAILS_KEY,
   REOPENED_FROM_DETAILS_KEY,
+  REPLAYABLE_ACCEPTANCES_SQL,
   backlogEvidenceSql,
   dobEvidenceSql,
   fingerprintSql,
+  subjectPlayersSql,
 } from '@/lib/data-issue-adjudication';
 
 export {
@@ -228,7 +230,9 @@ export type BacklogDiscrepancyRow = {
 /**
  * One ledger decision as the page shows it. `state` of the latest decision: `standing` (an acceptance the current
  * evidence still matches), `evidence_changed` (an acceptance the source has since moved past: superseded by changed
- * evidence, kept as history), `reopened` (an administrator reversed it). Every earlier decision is `superseded`.
+ * evidence, kept as history), `awaiting_replay` (review RP MED-2: an acceptance the current evidence still matches
+ * but that is not on this database's issues yet, because the post-promotion replay has not run here), `reopened` (an
+ * administrator reversed it). Every earlier decision is `superseded`.
  */
 export type AdjudicationEntry = {
   id: string;
@@ -238,7 +242,7 @@ export type AdjudicationEntry = {
   createdAt: string;
   supersedesId: string | null;
   evidence: Record<string, unknown>;
-  state: 'standing' | 'evidence_changed' | 'reopened' | 'superseded';
+  state: 'standing' | 'evidence_changed' | 'awaiting_replay' | 'reopened' | 'superseded';
 };
 
 type RawAdjudication = Omit<AdjudicationEntry, 'state'>;
@@ -252,14 +256,32 @@ const ADJUDICATIONS_JSON_SQL = (issueType: string, subjectPredicate: string) => 
     FROM data_issue_adjudications a
    WHERE a.issue_type = '${issueType}' AND ${subjectPredicate}), '[]'::jsonb)`;
 
-/** Label each decision; `headStanding` says whether the latest acceptance still matches the current evidence. */
-export function labelAdjudications(raw: unknown, headStanding: (head: RawAdjudication) => boolean): AdjudicationEntry[] {
+/**
+ * Label each decision; `headStanding` says whether the latest acceptance still matches the current evidence, and
+ * `awaitingReplay` (the ids {@link REPLAYABLE_ACCEPTANCES_SQL} returns) which acceptances the replay would put back now.
+ */
+export function labelAdjudications(
+  raw: unknown,
+  headStanding: (head: RawAdjudication) => boolean,
+  awaitingReplay: ReadonlySet<string> = new Set(),
+): AdjudicationEntry[] {
   const rows = Array.isArray(raw) ? raw as RawAdjudication[] : [];
   return rows.map((row, i) => {
     if (i < rows.length - 1) return { ...row, state: 'superseded' as const };
     if (row.decision === 'reopened') return { ...row, state: 'reopened' as const };
+    if (awaitingReplay.has(row.id)) return { ...row, state: 'awaiting_replay' as const };
     return { ...row, state: headStanding(row) ? 'standing' as const : 'evidence_changed' as const };
   });
+}
+
+/**
+ * Review RP MED-2: the standing acceptances the post-promotion replay would put back on this database now, by ledger
+ * id, from {@link REPLAYABLE_ACCEPTANCES_SQL} (read-only). Empty once the replay has run; the page shows a banner while
+ * it is not.
+ */
+async function acceptancesAwaitingReplay(tx: postgres.TransactionSql): Promise<Set<string>> {
+  const rows = await tx.unsafe<{ adjudicationId: string }[]>(REPLAYABLE_ACCEPTANCES_SQL);
+  return new Set(rows.map((r) => r.adjudicationId));
 }
 
 export type BacklogDiscrepancyPage = {
@@ -272,6 +294,11 @@ export type BacklogDiscrepancyPage = {
   openOutsideBacklog: number;
   /** The latest completed DraftGuru import: what "the source reports" means on this page. */
   snapshot: { notes: string | null; completedAt: string | null } | null;
+  /**
+   * Review RP MED-2: standing ledger acceptances (both issue types) the post-promotion replay would put back on this
+   * database now. Not zero means the replay has not been run here since the last import, rebuild or promotion.
+   */
+  awaitingReplay: number;
 };
 
 const ACCEPTANCE_SQL_PREDICATE = (alias: string) => `
@@ -339,6 +366,7 @@ export async function listBacklogDiscrepancies(
 
   return executor.begin(async (tx) => {
     await tx.unsafe('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
+    const awaiting = await acceptancesAwaitingReplay(tx);
     const countRows = await tx.unsafe<{ status: BacklogStatus; n: number }[]>(
       `${base} SELECT status, count(*)::int AS n FROM classified GROUP BY status`,
     );
@@ -396,7 +424,7 @@ export async function listBacklogDiscrepancies(
 
     const counts: Record<BacklogStatus, number> = { open: 0, accepted: 0, reopen_pending: 0, not_recorded: 0 };
     for (const row of countRows) counts[row.status] = Number(row.n);
-    const rows = raw.slice(0, pageSize).map(projectBacklogRow);
+    const rows = raw.slice(0, pageSize).map((r) => projectBacklogRow(r, awaiting));
     return {
       filter: input.filter,
       after: input.after,
@@ -405,6 +433,7 @@ export async function listBacklogDiscrepancies(
       counts,
       openOutsideBacklog: Math.max(0, Number(openKeyed?.n ?? 0) - counts.open),
       snapshot: snapshot ?? null,
+      awaitingReplay: awaiting.size,
     };
   });
 }
@@ -418,8 +447,8 @@ type RawBacklogRow = {
   issueRows: number; picks: DraftPickSummary[]; confirmedUnlinked: boolean;
 };
 
-function projectBacklogRow(r: RawBacklogRow): BacklogDiscrepancyRow {
-  const adjudications = labelAdjudications(r.adjudications, (h) => h.evidence?.reported_games === r.reportedGames);
+function projectBacklogRow(r: RawBacklogRow, awaiting: ReadonlySet<string>): BacklogDiscrepancyRow {
+  const adjudications = labelAdjudications(r.adjudications, (h) => h.evidence?.reported_games === r.reportedGames, awaiting);
   const head = adjudications.at(-1);
   return {
     draftPersonId: r.draftPersonId,
@@ -578,13 +607,18 @@ const PLAYER_IDENTITY_KEYS_SQL = `ARRAY(
 export async function listBirthDateDisagreements(
   input: { filter: DobStatusFilter; limit?: number },
   executor: postgres.Sql = sql,
-): Promise<{ filter: DobStatusFilter; rows: DobDiscrepancyRow[]; counts: { open: number; accepted: number; resolvedOther: number } }> {
+): Promise<{
+  filter: DobStatusFilter; rows: DobDiscrepancyRow[]; counts: { open: number; accepted: number; resolvedOther: number };
+  /** Review RP MED-2: as {@link BacklogDiscrepancyPage.awaitingReplay}. */
+  awaitingReplay: number;
+}> {
   if (!(DOB_STATUS_FILTERS as readonly string[]).includes(input.filter)) {
     throw new Error(`unknown birth-date status filter: ${String(input.filter)}`);
   }
   const limit = input.limit ?? DISCREPANCY_PAGE_SIZE;
   return executor.begin(async (tx) => {
     await tx.unsafe('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
+    const awaiting = await acceptancesAwaitingReplay(tx);
     const [counts] = await tx.unsafe<{ open: number; accepted: number; resolvedOther: number }[]>(`
       SELECT count(*) FILTER (WHERE resolved_at IS NULL)::int AS open,
              count(*) FILTER (WHERE resolved_at IS NOT NULL AND starts_with(resolution, '${ACCEPTANCE_PREFIX}'))::int AS accepted,
@@ -643,7 +677,7 @@ export async function listBirthDateDisagreements(
       // evidence no longer changes), or, for an open row, never: an open row is by definition not covered.
       const adjudications = labelAdjudications(r.adjudications, (h) =>
         r.resolvedAt !== null && h.id === r.adjudicationId
-        && JSON.stringify(h.evidence) === JSON.stringify(currentEvidence));
+        && JSON.stringify(h.evidence) === JSON.stringify(currentEvidence), awaiting);
       const head = adjudications.at(-1);
       return {
         ...r,
@@ -655,7 +689,9 @@ export async function listBirthDateDisagreements(
           && head !== undefined && head.id === r.adjudicationId && head.state === 'standing',
       };
     });
-    return { filter: input.filter, rows, counts: counts ?? { open: 0, accepted: 0, resolvedOther: 0 } };
+    return {
+      filter: input.filter, rows, counts: counts ?? { open: 0, accepted: 0, resolvedOther: 0 }, awaitingReplay: awaiting.size,
+    };
   });
 }
 
@@ -664,7 +700,8 @@ export async function listBirthDateDisagreements(
  * ------------------------------------------------------------------ */
 
 export type AcceptanceResult =
-  | { ok: true; issueId: string; resolution: string; adjudicationId: string; dataEditId?: string }
+  /** `subjectKey`: the ledger subject (review RP LOW-2), the durable name of what was decided; `issueId` is local. */
+  | { ok: true; issueId: string; resolution: string; adjudicationId: string; subjectKey: string; dataEditId?: string }
   | { ok: false; error: string };
 
 const STALE = 'The evidence changed since this page was loaded. Reload it, review the current evidence and decide again. Nothing was changed.';
@@ -780,7 +817,7 @@ export async function acceptBacklogDiscrepancyLocked(tx: Tx, input: {
     RETURNING id::text AS id`;
   // Unreachable while the row lock holds; throwing (not returning) rolls the ledger row back with it.
   if (updated.length !== 1) throw new Error('the locked issue row was not resolved');
-  return { ok: true, issueId: input.issueId, resolution, adjudicationId: ledger.id };
+  return { ok: true, issueId: input.issueId, resolution, adjudicationId: ledger.id, subjectKey: first.issueKey };
 }
 
 /**
@@ -878,7 +915,9 @@ export async function acceptBirthDateDiscrepancyLocked(tx: Tx, input: {
     // players is a reference table for the season seal: nothing season-bearing is written.
     seal: { kind: 'reference' },
   });
-  return { ok: true, issueId: input.issueId, resolution, adjudicationId: ledger.id, dataEditId: receipt.id };
+  return {
+    ok: true, issueId: input.issueId, resolution, adjudicationId: ledger.id, subjectKey: identity.identity, dataEditId: receipt.id,
+  };
 }
 
 /* ------------------------------------------------------------------ *
@@ -886,7 +925,7 @@ export async function acceptBirthDateDiscrepancyLocked(tx: Tx, input: {
  * ------------------------------------------------------------------ */
 
 export type ReopenResult =
-  | { ok: true; resolvedIssueId: string; openIssueId: string; adjudicationId: string; dataEditId?: string }
+  | { ok: true; resolvedIssueId: string; openIssueId: string; adjudicationId: string; subjectKey: string; dataEditId?: string }
   | { ok: false; error: string };
 
 /**
@@ -940,11 +979,19 @@ export async function reopenDiscrepancyLocked(tx: Tx, input: {
   }
   if (row.reopened) return { ok: false, error: 'This acceptance has already been reopened. Nothing was changed.' };
 
-  let subjectKey: string;
+  // Review RP LOW-1: the subject is the one the ledger recorded for THIS acceptance, not one derived again from the
+  // player's identity now (a token-only player that later gains an AFL Tables profile would otherwise be looked up
+  // under a key it was never accepted under). It must still name this row's subject.
+  const [accepted] = await tx<{ subjectKey: string }[]>`
+    SELECT subject_key AS "subjectKey" FROM data_issue_adjudications
+     WHERE id = ${row.adjudicationId}::bigint AND issue_type = ${input.issueType} AND decision = 'accepted'`;
+  if (!accepted) return { ok: false, error: notReopenable };
+  const subjectKey = accepted.subjectKey;
   let playerId: number | null = null;
   if (input.issueType === BACKLOG_ISSUE_TYPE) {
-    if (!row.issueKey?.startsWith(BACKLOG_ISSUE_KEY_PREFIX)) return { ok: false, error: notReopenable };
-    subjectKey = row.issueKey;
+    if (!row.issueKey?.startsWith(BACKLOG_ISSUE_KEY_PREFIX) || row.issueKey !== subjectKey) {
+      return { ok: false, error: notReopenable };
+    }
     const [person] = await tx<{ playerId: number | null; backlog: boolean }[]>`
       SELECT player_id AS "playerId", is_matching_backlog AS backlog
         FROM draft_persons
@@ -960,11 +1007,15 @@ export async function reopenDiscrepancyLocked(tx: Tx, input: {
   } else {
     if (row.entityType !== 'player' || row.entityId === null) return { ok: false, error: notReopenable };
     playerId = row.entityId;
-    const identity = await resolvePlayerIdentity(tx, playerId);
-    if (!identity.ok || identity.identity === null) {
-      return { ok: false, error: 'This player has no single durable identity, so the acceptance cannot be located in the ledger. Nothing was changed.' };
+    const [subject] = await tx.unsafe<{ players: number[] }[]>(`SELECT ${subjectPlayersSql('$1::text')} AS players`, [subjectKey]);
+    const players = (subject?.players ?? []).map(Number);
+    if (players.length !== 1 || players[0] !== playerId) {
+      return {
+        ok: false,
+        error: `The identity this acceptance was recorded under (${subjectKey}) no longer belongs to this player alone; `
+          + 'reconcile the player\'s identities first. Nothing was changed.',
+      };
     }
-    subjectKey = identity.identity;
     const [open] = await tx<{ id: string }[]>`
       SELECT id::text AS id FROM data_issues
        WHERE entity_type = 'player' AND entity_id = ${playerId} AND issue_type = ${DOB_ISSUE_TYPE} AND resolved_at IS NULL
@@ -1009,7 +1060,7 @@ export async function reopenDiscrepancyLocked(tx: Tx, input: {
     RETURNING id::text AS id`;
 
   if (playerId === null) {
-    return { ok: true, resolvedIssueId: input.issueId, openIssueId: opened.id, adjudicationId: ledger.id };
+    return { ok: true, resolvedIssueId: input.issueId, openIssueId: opened.id, adjudicationId: ledger.id, subjectKey };
   }
   const [after] = await tx<{ disputed: boolean }[]>`
     UPDATE players p
@@ -1032,7 +1083,9 @@ export async function reopenDiscrepancyLocked(tx: Tx, input: {
     note: checked.reason,
     seal: { kind: 'reference' },
   });
-  return { ok: true, resolvedIssueId: input.issueId, openIssueId: opened.id, adjudicationId: ledger.id, dataEditId: receipt.id };
+  return {
+    ok: true, resolvedIssueId: input.issueId, openIssueId: opened.id, adjudicationId: ledger.id, subjectKey, dataEditId: receipt.id,
+  };
 }
 
 async function withImportTransaction<T extends { ok: boolean }>(

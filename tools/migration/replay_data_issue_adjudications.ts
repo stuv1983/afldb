@@ -6,6 +6,10 @@
  *       node --import tsx tools/migration/replay_data_issue_adjudications.ts            (dry run: report, roll back)
  *     ... --apply                                                                       (commit)
  *     ... --json <file>                                                                 (also write the report)
+ *     ... --expect-database <name>      refuse unless connected to exactly this database (review RP LOW-5)
+ *
+ * Every lock waits at most `lock_timeout` (5 s; a busy import makes the run fail cleanly, nothing committed) and a
+ * statement at most `statement_timeout` (300 s).
  *
  * WHEN. docs/production-promotion.md section 8, "Post-promotion state", step 1: after the reinstatement (which brought
  * the ledger back from the pre-cutover backup) and after `replay_admin_overrides('players')` (a replayed date of birth
@@ -34,6 +38,12 @@
  * never writes the ledger, `data_edits` or `auth_audit_log` (the decision was audited when it was made; a replay is
  * not a new decision), and never links a player or writes a date of birth.
  *
+ * CONCURRENCY (review RP MED-1). The heads are read once, but each subject is decided again under the same locks an
+ * administrator's acceptance or reopen takes, in the same order: the row locks (backlog: the person, then the issue;
+ * birth date: the issue, then the player), then the per-subject advisory lock, then the head is RE-READ. If another
+ * decision was committed in between (an audited reopen, or a new acceptance), nothing is applied (`superseded`), and
+ * the resolving UPDATE itself refuses a decision that has been superseded.
+ *
  * Atomic: one transaction (the caller's when used as a library). No DSN is printed.
  */
 import { writeFileSync } from 'node:fs';
@@ -43,6 +53,8 @@ import { fileURLToPath } from 'node:url';
 import postgres, { type TransactionSql } from 'postgres';
 
 import {
+  ADJUDICATION_HEAD_SQL,
+  ADJUDICATION_SUBJECT_LOCK_SQL,
   ACCEPTANCE_DETAILS_VERSION,
   ACCEPTANCE_PREFIX,
   ACCEPTANCE_WORKFLOW,
@@ -55,6 +67,8 @@ import {
   dobEvidenceCoveredSql,
   dobEvidenceSql,
   fingerprintSql,
+  playerProfileCountSql,
+  subjectPlayersSql,
   type ReplayOutcome,
 } from '../../src/lib/data-issue-adjudication';
 
@@ -96,7 +110,20 @@ const RESOLVE_SQL = `
                    THEN jsonb_build_object('stored_dob', a.evidence -> 'stored_dob') ELSE '{}'::jsonb END)
     FROM data_issue_adjudications a
    WHERE d.id = $1::bigint AND a.id = $2::bigint AND d.resolved_at IS NULL
+     -- Review RP MED-1: never apply a decision that has since been superseded (reopened, or accepted again).
+     AND a.decision = 'accepted'
+     AND NOT EXISTS (SELECT 1 FROM data_issue_adjudications n WHERE n.supersedes_id = a.id)
   RETURNING d.id::text AS id`;
+
+/**
+ * Review RP MED-1: with the subject's row locks held, take the advisory lock an acceptance and a reopen take, and
+ * re-read the head. True when the decision being replayed is still the subject's standing acceptance.
+ */
+async function stillHead(tx: TransactionSql, head: Head): Promise<boolean> {
+  await tx.unsafe(ADJUDICATION_SUBJECT_LOCK_SQL, [head.issueType, head.subjectKey]);
+  const [now] = await tx.unsafe<{ id: string; decision: string }[]>(ADJUDICATION_HEAD_SQL, [head.issueType, head.subjectKey]);
+  return now !== undefined && now.id === head.id && now.decision === 'accepted';
+}
 
 async function alreadyApplied(tx: TransactionSql, head: Head, playerId: number | null): Promise<string | null> {
   const rows = head.issueType === BACKLOG_ISSUE_TYPE
@@ -134,33 +161,19 @@ async function replayBacklog(tx: TransactionSql, head: Head): Promise<ReplaySubj
   }
   const personAgrees = person !== undefined && person.playerId === null && person.backlog
     && person.games !== null && open.games === person.games;
+  if (!(await stillHead(tx, head))) return { ...base, outcome: 'superseded', issueId: open.id };
   if (open.fingerprint !== head.fingerprint || !personAgrees) {
     return { ...base, outcome: 'evidence_changed', issueId: open.id };
   }
   const resolved = await tx.unsafe<{ id: string }[]>(RESOLVE_SQL, [open.id, head.id]);
-  if (resolved.length !== 1) throw new Error(`replay: open issue ${open.id} was not resolved`);
+  if (resolved.length !== 1) return { ...base, outcome: 'superseded', issueId: open.id };
   return { ...base, outcome: 'applied', issueId: open.id };
 }
 
 async function resolveSubjectPlayer(tx: TransactionSql, subjectKey: string): Promise<number[]> {
-  const sep = subjectKey.indexOf(':');
-  const kind = subjectKey.slice(0, sep);
-  const externalId = subjectKey.slice(sep + 1);
-  // The reverse of player-identity.ts resolvePlayerIdentity: the same trusted rows, never a name.
-  const rows = kind === 'afltables'
-    ? await tx<{ playerId: number }[]>`
-        SELECT DISTINCT e.player_id AS "playerId"
-          FROM external_identities e JOIN sources s ON s.id = e.source_id
-         WHERE s.key = 'afltables' AND e.match_method = 'afltables_profile_url'
-           AND e.status IN ('unique', 'resolved') AND e.player_id IS NOT NULL AND e.external_id = ${externalId}`
-    : kind === 'manual_admin_edit'
-      ? await tx<{ playerId: number }[]>`
-          SELECT DISTINCT e.player_id AS "playerId"
-            FROM external_identities e JOIN sources s ON s.id = e.source_id
-           WHERE s.key = 'manual_admin_edit' AND e.status IN ('unique', 'resolved')
-             AND e.player_id IS NOT NULL AND e.external_id = ${externalId}`
-      : [];
-  return rows.map((r) => Number(r.playerId));
+  // The reverse of player-identity.ts resolvePlayerIdentity (one shared fragment): the same trusted rows, never a name.
+  const [row] = await tx.unsafe<{ players: number[] }[]>(`SELECT ${subjectPlayersSql('$1::text')} AS players`, [subjectKey]);
+  return (row?.players ?? []).map(Number);
 }
 
 async function replayDob(tx: TransactionSql, head: Head): Promise<ReplaySubjectResult> {
@@ -171,11 +184,7 @@ async function replayDob(tx: TransactionSql, head: Head): Promise<ReplaySubjectR
   const playerId = players[0];
   // resolvePlayerIdentity refuses a player holding more than one AFL Tables profile (an unreconciled merge); so does
   // the replay: which person the acceptance was about is then not settled.
-  const [{ profiles }] = await tx<{ profiles: number }[]>`
-    SELECT count(DISTINCT e.external_id)::int AS profiles
-      FROM external_identities e JOIN sources s ON s.id = e.source_id
-     WHERE e.player_id = ${playerId} AND s.key = 'afltables' AND e.match_method = 'afltables_profile_url'
-       AND e.status IN ('unique', 'resolved')`;
+  const [{ profiles }] = await tx.unsafe<{ profiles: number }[]>(`SELECT ${playerProfileCountSql('$1::int')} AS profiles`, [playerId]);
   if (profiles > 1) return { ...base, outcome: 'ambiguous_identity', issueId: null, playerId };
   // Lock order as the acceptance and the birth-date passes: the issue, then the player.
   const [open] = await tx<{ id: string }[]>`
@@ -187,13 +196,14 @@ async function replayDob(tx: TransactionSql, head: Head): Promise<ReplaySubjectR
     return { ...base, outcome: done ? 'already_applied' : 'no_open_issue', issueId: done, playerId };
   }
   await tx`SELECT id FROM players WHERE id = ${playerId} FOR UPDATE`;
+  if (!(await stillHead(tx, head))) return { ...base, outcome: 'superseded', issueId: open.id, playerId };
   const [cover] = await tx.unsafe<{ covered: boolean }[]>(`
     SELECT ${dobEvidenceCoveredSql('a.evidence', dobEvidenceSql('d', 'p'))} AS covered
       FROM data_issues d JOIN players p ON p.id = d.entity_id, data_issue_adjudications a
      WHERE d.id = $1::bigint AND a.id = $2::bigint`, [open.id, head.id]);
   if (cover?.covered !== true) return { ...base, outcome: 'evidence_changed', issueId: open.id, playerId };
   const resolved = await tx.unsafe<{ id: string }[]>(RESOLVE_SQL, [open.id, head.id]);
-  if (resolved.length !== 1) throw new Error(`replay: open issue ${open.id} was not resolved`);
+  if (resolved.length !== 1) return { ...base, outcome: 'superseded', issueId: open.id, playerId };
   // D5 (migration 072 section 11): the flag equals "has an open birth-date issue", for this player only.
   await tx`
     UPDATE players p
@@ -239,15 +249,33 @@ export function replaySummary(report: ReplayReport): string {
 
 class DryRunRollback extends Error {}
 
+/** Lock and statement bounds of a CLI run (review RP LOW-5): a busy import fails the run cleanly, nothing committed. */
+export const REPLAY_LOCK_TIMEOUT = '5s';
+export const REPLAY_STATEMENT_TIMEOUT = '300s';
+
+export type ReplayArgs = { apply: boolean; jsonOut?: string; expectDatabase?: string };
+
+/** Parse the CLI arguments; null on a usage error. */
+export function parseReplayArgs(argv: readonly string[]): ReplayArgs | null {
+  const out: ReplayArgs = { apply: false };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--apply') out.apply = true;
+    else if ((arg === '--json' || arg === '--expect-database') && argv[i + 1] && !argv[i + 1].startsWith('--')) {
+      if (arg === '--json') out.jsonOut = argv[i + 1]; else out.expectDatabase = argv[i + 1];
+      i += 1;
+    } else return null;
+  }
+  return out;
+}
+
 async function main(argv: string[]): Promise<number> {
-  const apply = argv.includes('--apply');
-  const jsonAt = argv.indexOf('--json');
-  const jsonOut = jsonAt >= 0 ? argv[jsonAt + 1] : undefined;
-  const unknown = argv.filter((a, i) => a !== '--apply' && a !== '--json' && !(jsonAt >= 0 && i === jsonAt + 1));
-  if (unknown.length > 0 || (jsonAt >= 0 && !jsonOut)) {
-    console.error('usage: replay_data_issue_adjudications.ts [--apply] [--json <file>]');
+  const args = parseReplayArgs(argv);
+  if (!args) {
+    console.error('usage: replay_data_issue_adjudications.ts [--apply] [--json <file>] [--expect-database <name>]');
     return 2;
   }
+  const { apply, jsonOut, expectDatabase } = args;
   const dsn = process.env.AFLDB_IMPORT_DATABASE_URL;
   if (!dsn) {
     console.error('AFLDB_IMPORT_DATABASE_URL is not set (the replay runs as the import role).');
@@ -257,8 +285,13 @@ async function main(argv: string[]): Promise<number> {
   let report: ReplayReport | null = null;
   try {
     await db.begin(async (tx) => {
+      await tx`SELECT set_config('lock_timeout', ${REPLAY_LOCK_TIMEOUT}, true),
+                      set_config('statement_timeout', ${REPLAY_STATEMENT_TIMEOUT}, true)`;
       const [who] = await tx<{ db: string; role: string }[]>`SELECT current_database() AS db, current_user AS role`;
       console.log(`replay: database ${who.db} as ${who.role} (workflow ${ACCEPTANCE_WORKFLOW})`);
+      if (expectDatabase !== undefined && who.db !== expectDatabase) {
+        throw new Error(`connected to ${who.db}, not the expected ${expectDatabase}; nothing was read or written`);
+      }
       report = { ...(await replayDataIssueAdjudications(tx)), applied: apply };
       if (!apply) throw new DryRunRollback();
     }).catch((error: unknown) => { if (!(error instanceof DryRunRollback)) throw error; });

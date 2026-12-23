@@ -19,6 +19,7 @@ import { lockDraftTables, unlockDraftTables } from './draft-lock';
 import { createImportRoleParityHarness } from './import-role-parity';
 import { resolveTestPython } from '../python-interpreter';
 import { requireSourceSnapshot } from '../source-snapshots';
+import { REPLAYABLE_ACCEPTANCES_SQL, UNLEDGERED_RESOLUTIONS_SQL } from '../../src/lib/data-issue-adjudication';
 import { replayDataIssueAdjudications } from '../../tools/migration/replay_data_issue_adjudications';
 
 /*
@@ -64,6 +65,17 @@ process.env.AFLDB_IMPORT_DATABASE_URL = process.env.AFLDB_TEST_DATABASE_URL;
  * does not depend on a completed fitzRoy core import. It never fabricates the six
  * ledger values: it reads the real tracked ledger.
  */
+
+/**
+ * Fixture cleanup of `data_issue_adjudications` rows, which migration 120 makes append-only for every role (review RP
+ * LOW-3): the owner lifts the trigger for this one statement inside the caller's transaction, so a failure leaves it
+ * in place.
+ */
+async function deleteLedgerRows(tx: postgres.TransactionSql, where: postgres.PendingQuery<postgres.Row[]>): Promise<void> {
+  await tx`ALTER TABLE data_issue_adjudications DISABLE TRIGGER data_issue_adjudications_append_only`;
+  await tx`DELETE FROM data_issue_adjudications WHERE ${where}`;
+  await tx`ALTER TABLE data_issue_adjudications ENABLE TRIGGER data_issue_adjudications_append_only`;
+}
 
 const root = process.cwd();
 const LEDGER_PATH = join(root, 'data', 'reference', 'draftguru-link-decisions.json');
@@ -594,7 +606,7 @@ describe.skipIf(!canRun)(
 
         const acceptedResult = await accept();
         expect(acceptedResult).toEqual({ ok: true, issueId: person.issueId, resolution: `accepted: ${reason}`,
-          adjudicationId: expect.stringMatching(/^[1-9][0-9]*$/) });
+          adjudicationId: expect.stringMatching(/^[1-9][0-9]*$/), subjectKey: key });
         const adjudicationId = acceptedResult.ok ? acceptedResult.adjudicationId : '';
         const afterAccept = await issueRows();
         const accepted = afterAccept.find((r) => r.id === person.issueId)!;
@@ -695,13 +707,27 @@ describe.skipIf(!canRun)(
             await tx`DELETE FROM data_issues WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key}`;
             const [refiled] = await tx.unsafe(writer);
             const open = await rowsNow();
+            // Review RP MED-2: the read-only prediction (the page banner, --phase adjudications) names exactly this
+            // acceptance before the replay, and nothing after it. Review RP MED-3: the replayed row is ledger-linked, so
+            // it is never counted as a loss; stripped of its link it is (a pre-ledger or operator resolution).
+            const pendingIds = async () => (await tx.unsafe<{ adjudicationId: string; issueId: string }[]>(REPLAYABLE_ACCEPTANCES_SQL))
+              .filter((r) => r.adjudicationId === adjudicationId);
+            const unledgered = async () => (await tx.unsafe<{ subject: string }[]>(UNLEDGERED_RESOLUTIONS_SQL))
+              .filter((r) => r.subject === key).length;
+            const pendingBefore = await pendingIds();
             const first = await replayFor(tx);
+            const pendingAfter = await pendingIds();
+            const unledgeredLinked = await unledgered();
             const replayed = await rowsNow();
             const second = await replayFor(tx);
             const [rerun] = await tx.unsafe(writer);
             const afterRerun = await rowsNow();
             const audit1 = await audit();
-            rebuilt = { refiled, open, first, replayed, second, rerun, afterRerun, auditDelta: audit1 - audit0 };
+            await tx`UPDATE data_issues SET details = details - 'acceptance'
+                      WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} AND resolved_at IS NOT NULL`;
+            const unledgeredStripped = await unledgered();
+            rebuilt = { refiled, open, first, replayed, second, rerun, afterRerun, auditDelta: audit1 - audit0,
+              pendingBefore, pendingAfter, unledgeredLinked, unledgeredStripped };
             throw new Rollback('always rolled back');
           });
         } catch (error) {
@@ -717,6 +743,12 @@ describe.skipIf(!canRun)(
         expect(rebuilt?.rerun).toEqual({ opened: 0, refreshed: 0, resolved: 0, superseded: 0 });
         expect(rebuilt?.afterRerun).toEqual(rebuilt?.replayed);
         expect(rebuilt?.auditDelta).toBe(0);                    // no fabricated audit, edit or ledger row
+        expect(rebuilt?.pendingBefore).toEqual([{ adjudicationId, issueType: 'unlinked_player_with_games', subjectKey: key,
+          issueId: expect.stringMatching(/^[1-9][0-9]*$/) }]);
+        expect(rebuilt?.pendingAfter).toEqual([]);
+        expect(rebuilt?.unledgeredLinked).toBe(0);
+        // The same human resolution without its ledger link: a promotion would lose it, so it is counted.
+        expect(rebuilt?.unledgeredStripped).toBe(1);
 
         let changedAfterRebuild: unknown;
         try {
@@ -769,11 +801,80 @@ describe.skipIf(!canRun)(
         expect(reopened?.writerRun).toEqual({ opened: 0, refreshed: 0, resolved: 0, superseded: 0 });
         expect(reopened?.outcome).toEqual(['reopened']);
         expect(await issueRows()).toEqual(afterAccept);
+
+        // Review RP MED-1: a replay that overlaps an administrator's reopen. The reopen (import role) holds the
+        // person's row lock, uncommitted; the replay (import role, rolled back) reads the heads (the acceptance is
+        // still the head), then waits on that person. The reopen commits a new open row presenting the accepted
+        // evidence and a `reopened` head. Re-read under the subject lock, the replay must apply nothing
+        // (`superseded`); before the fix it resolved the reopened row again under the superseded acceptance.
+        const raceReopen = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
+        const raceReplay = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
+        let committed: Awaited<ReturnType<typeof reopenDiscrepancyLocked>> | undefined;
+        let release: () => void = () => {};
+        try {
+          const released = new Promise<void>((resolve) => { release = resolve; });
+          let holding!: () => void;
+          const held = new Promise<void>((resolve) => { holding = resolve; });
+          const reopenDone = raceReopen.begin(async (tx) => {
+            committed = await reopenDiscrepancyLocked(tx, {
+              issueType: 'unlinked_player_with_games', issueId: person.issueId, reason: reopenReason, adminUserId: admin.id });
+            holding();
+            await released;
+          });
+          await held;
+          expect(committed).toMatchObject({ ok: true });
+          let race: { outcome: string[]; rows: { open: boolean; resolution: string | null }[] } | undefined;
+          let replayPid: number | undefined;
+          const replayDone = raceReplay.begin(async (tx) => {
+            await tx.unsafe('SET LOCAL statement_timeout = 0');
+            replayPid = (await tx<{ pid: number }[]>`SELECT pg_backend_pid() AS pid`)[0].pid;
+            const outcome = await replayFor(tx);
+            const rows = await tx<{ open: boolean; resolution: string | null }[]>`
+              SELECT resolved_at IS NULL AS open, resolution FROM data_issues
+               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+            race = { outcome, rows };
+            throw new Rollback('always rolled back');
+          }).catch((error) => { if (!(error instanceof Rollback)) throw error; });
+          // Deterministic overlap: the replay is blocked on a lock the uncommitted reopen holds (pg_locks, which every
+          // role may read in full).
+          let waiting = false;
+          for (let i = 0; i < 600 && !waiting; i += 1) {
+            const [w] = replayPid === undefined ? [{ n: 0 }] : await sql<{ n: number }[]>`
+              SELECT count(*)::int AS n FROM pg_locks WHERE pid = ${replayPid} AND NOT granted`;
+            waiting = w.n > 0;
+            if (!waiting) await new Promise((resolve) => setTimeout(resolve, 100));
+          }
+          expect(waiting, 'the replay waits on the reopen\'s person lock').toBe(true);
+          release();
+          await reopenDone;
+          await replayDone;
+          expect(race?.outcome).toEqual(['superseded']);
+          expect(race?.rows).toEqual([
+            ...history.map((r) => ({ open: false, resolution: r.resolution })),
+            { open: false, resolution: `accepted: ${reason}` },
+            { open: true, resolution: null },                     // the reopened row stays open
+          ]);
+        } finally {
+          release();                                              // never leave the reopen holding its locks
+          await raceReopen.end({ timeout: 5 });
+          await raceReplay.end({ timeout: 5 });
+          // Undo the committed reopen exactly: its open row, its marker, and its ledger row (append-only: the trigger
+          // is lifted for this one owner-side fixture cleanup, in one transaction).
+          if (committed?.ok) {
+            const undo = committed;
+            await sql.begin(async (tx) => {
+              await tx`DELETE FROM data_issues WHERE id = ${undo.openIssueId}::bigint`;
+              await tx`UPDATE data_issues SET details = details - 'reopened' WHERE id = ${person.issueId}::bigint`;
+              await deleteLedgerRows(tx, tx`id = ${undo.adjudicationId}::bigint`);
+            });
+          }
+        }
+        expect(await issueRows()).toEqual(afterAccept);
       } finally {
         await importSql.end({ timeout: 5 });
         // The accepted row is this file's (afterAll deletes every backlog issue it opened); the admin and its ledger
         // row are not.
-        await sql`DELETE FROM data_issue_adjudications WHERE issue_type = 'unlinked_player_with_games' AND subject_key = ${key}`;
+        await sql.begin((tx) => deleteLedgerRows(tx, tx`issue_type = 'unlinked_player_with_games' AND subject_key = ${key}`));
         await sql`DELETE FROM auth_users WHERE id = ${admin.id}`;
       }
     }, 900_000);

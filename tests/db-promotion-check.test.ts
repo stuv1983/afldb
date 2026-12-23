@@ -114,6 +114,10 @@ import {
   type PromotionPlayerCheckRow,
   type Snapshot,
 } from '../tools/db/promotion-inventory';
+import { REPLAYABLE_ACCEPTANCES_SQL, UNLEDGERED_RESOLUTIONS_SQL } from '../src/lib/data-issue-adjudication';
+import {
+  ADJUDICATION_REPLAY_GATE, UNLEDGERED_RESOLUTIONS_GATE, gateAdjudicationReplay, gateUnledgeredResolutions,
+} from '../tools/db/promotion-check';
 import {
   AFL_API_LEDGER_ROWS_SQL, DATABASE_COMMENT_SQL, Report, aflApiDevRegenerationProposal, aflApiG2Entries, aflApiSupersedeFileFor,
   evaluateAflApiG2, gateAflApiCandidateAfterReinstate, gateAflApiG1, gateAflApiOverlap, gateAflApiPreCutoverCensus,
@@ -448,6 +452,116 @@ describe('the contract covers every non-football table the migrations create', (
     // The ledger is restored after auth_users (its admin_user_id foreign key).
     expect(table!.order).toBeGreaterThan(contractByName('auth_users')!.order);
     expect(table!.footballRefs ?? []).toEqual([]);
+  });
+
+  // Review RP MED-2: the replay is enforced, not just documented. `--phase adjudications` (live database only, after
+  // section 8's replays) refuses while a standing acceptance is replayable but unapplied; `--phase production`, which
+  // runs before the replays, reports the same count without refusing.
+  describe('AFLDB-ISSUE-421 discrepancy replay enforcement and residual-loss gate (review RP MED-2, MED-3)', () => {
+    const fakeQ = (rows: Record<string, unknown>[]) => {
+      const seen: string[] = [];
+      const q: Query = async (text) => { seen.push(text); return rows as never; };
+      return { q, seen };
+    };
+    const pending = [{ adjudicationId: '4', issueType: 'unlinked_player_with_games', subjectKey: 'draftguru-person:/p/x', issueId: '7037' }];
+    const quiet = () => vi.spyOn(console, 'log').mockImplementation(() => {});
+
+    it('refuses at --phase adjudications while an acceptance awaits the replay, and passes once it has run', async () => {
+      const log = quiet();
+      try {
+        const refused = new Report();
+        const { q, seen } = fakeQ(pending);
+        expect(await gateAdjudicationReplay(q, ['data_issue_adjudications'], 'afldb_prod', true, refused)).toBe(1);
+        expect(seen).toEqual([REPLAYABLE_ACCEPTANCES_SQL]);
+        expect(refused.results).toEqual([expect.objectContaining({ gate: ADJUDICATION_REPLAY_GATE, verdict: 'FAIL' })]);
+        expect(refused.results[0].lines.join('\n')).toMatch(/ledger 4 unlinked_player_with_games draftguru-person:\/p\/x -> open issue 7037/);
+        expect(refused.results[0].lines.join('\n')).toContain('replay_data_issue_adjudications.ts --expect-database afldb_prod');
+
+        const passed = new Report();
+        await gateAdjudicationReplay(fakeQ([]).q, ['data_issue_adjudications'], 'afldb_prod', true, passed);
+        expect(passed.results.map((r) => r.verdict)).toEqual(['PASS']);
+
+        // Before the replays (--phase production): reported, never refused.
+        const reported = new Report();
+        await gateAdjudicationReplay(fakeQ(pending).q, ['data_issue_adjudications'], 'afldb_prod', false, reported);
+        expect(reported.results.map((r) => r.verdict)).toEqual(['INFO']);
+        expect(reported.failed).toBe(false);
+
+        // No ledger (migration 120 absent): the replay cannot be proven, so the enforcing phase refuses.
+        const absent = new Report();
+        await gateAdjudicationReplay(fakeQ([]).q, ['data_issues'], 'afldb_prod', true, absent);
+        expect(absent.results.map((r) => r.verdict)).toEqual(['FAIL']);
+      } finally {
+        log.mockRestore();
+      }
+    });
+
+    it('the adjudications phase is live-database only, needs no freeze record, and is wired to the enforcing gate', () => {
+      expect(PHASES).toContain('adjudications');
+      expect(() => assertDatabaseForPhase('adjudications', 'afldb_prod')).not.toThrow();
+      expect(() => assertDatabaseForPhase('adjudications', `${CANDIDATE_PREFIX}20270101`)).toThrow(PromotionRefused);
+      expect(() => assertDatabaseForPhase('adjudications', 'afldb_dev', 'dev')).not.toThrow();
+      expect(FREEZE_BOUND_PHASES).not.toContain('adjudications');
+      expect(parseArgs(['--phase', 'adjudications', '--database', 'afldb_prod'])).toMatchObject({ phase: 'adjudications' });
+      const main = readFileSync(join(REPO, 'tools', 'db', 'promotion-check.ts'), 'utf8');
+      const body = main.slice(main.indexOf('async function main('));
+      const branch = body.slice(body.indexOf("if (phase === 'adjudications') {"), body.indexOf("if (phase === 'frozen' || phase === 'freeze-dump') {"));
+      expect(branch).toContain('gateAdjudicationReplay(conn.q, present, opts.database!, true, report)');
+      expect(body).toContain('gateAdjudicationReplay(conn.q, present, opts.database!, false, report)');
+      expect(body).toContain('gateUnledgeredResolutions(conn.q, present, opts.acknowledgeUnledgeredResolutions, report)');
+    });
+
+    it('refuses unledgered human resolutions at pre-cutover unless the owner\'s exact count is acknowledged', async () => {
+      const log = quiet();
+      try {
+        const rows = [
+          { issueType: 'dob_conflict', issueId: '91', subject: 'player 6356', resolutionStart: 'reviewed by operator' },
+          { issueType: 'unlinked_player_with_games', issueId: '92', subject: 'draftguru-person:/p/y', resolutionStart: 'accepted: v1' },
+        ];
+        const verdict = async (ack: number | undefined, found = rows) => {
+          const report = new Report();
+          const { q, seen } = fakeQ(found);
+          expect(await gateUnledgeredResolutions(q, ['data_issues'], ack, report)).toBe(found.length);
+          expect(seen).toEqual([UNLEDGERED_RESOLUTIONS_SQL]);
+          expect(report.results[0].gate).toBe(UNLEDGERED_RESOLUTIONS_GATE);
+          return report.results[0];
+        };
+        const refused = await verdict(undefined);
+        expect(refused.verdict).toBe('FAIL');
+        expect(refused.lines.join('\n')).toContain('dob_conflict issue 91 (player 6356)');
+        expect(refused.lines.join('\n')).toContain('--acknowledge-unledgered-resolutions 2');
+        expect((await verdict(1)).verdict).toBe('FAIL');            // a different count is no acknowledgement
+        const acknowledged = await verdict(2);
+        expect(acknowledged.verdict).toBe('WARN');
+        expect(acknowledged.lines.join('\n')).toContain('unlinked_player_with_games issue 92');   // still listed
+        expect((await verdict(undefined, [])).verdict).toBe('PASS');
+      } finally {
+        log.mockRestore();
+      }
+      expect(parseArgs(['--environment', 'dev', '--phase', 'pre-cutover', '--database', 'afldb_dev',
+        '--acknowledge-unledgered-resolutions', '3'])).toMatchObject({ acknowledgeUnledgeredResolutions: 3 });
+      expect(() => parseArgs(['--phase', 'adjudications', '--database', 'afldb_prod',
+        '--acknowledge-unledgered-resolutions', '3'])).toThrow(/only meaningful with --phase pre-cutover/);
+      expect(() => parseArgs(['--environment', 'dev', '--phase', 'pre-cutover', '--database', 'afldb_dev',
+        '--acknowledge-unledgered-resolutions', 'all'])).toThrow(/whole number/);
+    });
+
+    it('the residual SQL counts human resolutions only, and the production-promotion runbook carries the same predicate', () => {
+      // Writer resolutions and link resolutions are never human decisions; a ledger-linked or reopened row is carried.
+      expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("(d.details -> 'acceptance' ->> 'adjudication_id') IS NULL");
+      expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("NOT coalesce(d.details ? 'reopened', false)");
+      expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("NOT starts_with(d.resolution, 'linked to player ')");
+      for (const writer of ['no longer reported as having played a senior game', 'no longer carried by the DraftGuru source',
+        'superseded by keyed tracking (AFLDB-ISSUE-416)']) {
+        expect(UNLEDGERED_RESOLUTIONS_SQL).toContain(`'${writer}'`);
+        // ... the writer's own SQL resolves with exactly these strings.
+        expect(readFileSync(join(REPO, 'tools', 'rebuild', 'draftguru', 'backlog_issues.sql'), 'utf8')).toContain(`'${writer}'`);
+      }
+      const squash = (t: string) => t.replace(/\s+/g, ' ').trim();
+      const where = squash(UNLEDGERED_RESOLUTIONS_SQL.slice(UNLEDGERED_RESOLUTIONS_SQL.indexOf('WHERE d.resolved_at'),
+        UNLEDGERED_RESOLUTIONS_SQL.indexOf('ORDER BY')));
+      expect(squash(readFileSync(join(REPO, 'docs', 'production-promotion.md'), 'utf8'))).toContain(where);
+    });
   });
 
   // AFLDB-ISSUE-141. The three migration-080 tables are deliberately NOT import-writable

@@ -58,7 +58,7 @@ export async function acceptBacklogDiscrepancyAction(
   try {
     await audit('data_issue.accepted', {
       issueType: 'unlinked_player_with_games', issueId, reportedGames, resolution: result.resolution,
-      adjudicationId: result.adjudicationId, workflow: 'AFLDB-ISSUE-419',
+      adjudicationId: result.adjudicationId, subjectKey: result.subjectKey, workflow: 'AFLDB-ISSUE-419',
     }, { userId: admin.id, label: admin.email });
   } catch (error) {
     console.error('Failed to log administrative audit for a data-issue acceptance', error);
@@ -93,7 +93,7 @@ export async function acceptBirthDateDiscrepancyAction(
   try {
     await audit('data_issue.accepted', {
       issueType: 'dob_conflict', issueId, resolution: result.resolution, dataEditId: result.dataEditId ?? null,
-      adjudicationId: result.adjudicationId, workflow: 'AFLDB-ISSUE-419',
+      adjudicationId: result.adjudicationId, subjectKey: result.subjectKey, workflow: 'AFLDB-ISSUE-419',
     }, { userId: admin.id, label: admin.email });
   } catch (error) {
     console.error('Failed to log administrative audit for a data-issue acceptance', error);
@@ -137,7 +137,7 @@ export async function reopenDiscrepancyAction(
   try {
     await audit('data_issue.reopened', {
       issueType, issueId, openIssueId: result.openIssueId, adjudicationId: result.adjudicationId,
-      dataEditId: result.dataEditId ?? null, reason: reason.reason, workflow: 'AFLDB-ISSUE-419',
+      subjectKey: result.subjectKey, dataEditId: result.dataEditId ?? null, reason: reason.reason, workflow: 'AFLDB-ISSUE-419',
     }, { userId: admin.id, label: admin.email });
   } catch (error) {
     console.error('Failed to log administrative audit for a data-issue reopen', error);

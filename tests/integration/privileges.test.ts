@@ -1334,6 +1334,60 @@ describe('afldb_import is confined to the statistical tables', () => {
     expect(others).toEqual({ appSelect: true, appWrites: false, appRegistered: true, authAny: false });
   });
 
+  // Review RP LOW-3: append-only for EVERY role, the owner included (migration 116's pattern), and a reopen must reverse
+  // an acceptance. TRUNCATE stays possible for the owner: the promotion empties the candidate's copy in its one TRUNCATE.
+  it('refuses UPDATE and DELETE on data_issues adjudications even to the owner, and a reopen of a non-acceptance (migration 120)', async () => {
+    const triggers = await sql<{ def: string }[]>`
+      SELECT pg_get_triggerdef(t.oid) AS def FROM pg_trigger t
+       WHERE t.tgrelid = 'public.data_issue_adjudications'::regclass AND NOT t.tgisinternal ORDER BY t.tgname`;
+    expect(triggers.map((t) => t.def)).toEqual([
+      'CREATE TRIGGER data_issue_adjudications_append_only BEFORE DELETE OR UPDATE ON public.data_issue_adjudications '
+        + 'FOR EACH STATEMENT EXECUTE FUNCTION refuse_data_issue_adjudication_mutation()',
+      'CREATE TRIGGER data_issue_adjudications_reopen_supersedes_acceptance AFTER INSERT ON public.data_issue_adjudications '
+        + 'FOR EACH ROW EXECUTE FUNCTION check_data_issue_adjudication_reopen()',
+    ]);
+
+    class Rollback extends Error {}
+    const outcomes: Record<string, string> = {};
+    try {
+      await sql.begin(async (tx) => {
+        const [admin] = await tx<{ id: number }[]>`
+          INSERT INTO auth_users (email, role) VALUES ('i421-trigger-fixture@example.invalid', 'super_admin') RETURNING id`;
+        const insert = (decision: string, supersedes: string | null, subject = 'draftguru-person:/players/i421-trigger') => tx<{ id: string }[]>`
+          INSERT INTO data_issue_adjudications
+            (issue_type, subject_key, decision, reason, evidence, evidence_fingerprint, supersedes_id, admin_user_id, workflow)
+          VALUES ('unlinked_player_with_games', ${subject}, ${decision}, 'Trigger fixture reason (AFLDB-ISSUE-421).',
+                  '{"reported_games": 3}'::jsonb, md5('{"reported_games": 3}'::jsonb::text), ${supersedes}::bigint, ${admin.id},
+                  'AFLDB-ISSUE-419')
+          RETURNING id::text AS id`;
+        const refused = async (name: string, run: () => Promise<unknown>) => {
+          try {
+            await tx.savepoint(async () => { await run(); });
+            outcomes[name] = 'allowed';
+          } catch (error) {
+            outcomes[name] = (error as Error).message;
+          }
+        };
+        const [accepted] = await insert('accepted', null);
+        await refused('update', () => tx`UPDATE data_issue_adjudications SET reason = 'Rewritten reason, never allowed.' WHERE id = ${accepted.id}::bigint`);
+        await refused('delete', () => tx`DELETE FROM data_issue_adjudications WHERE id = ${accepted.id}::bigint`);
+        const [reopened] = await insert('reopened', accepted.id);
+        // Reopening the reopen: the CHECK and both unique indexes admit it; only the trigger refuses it.
+        await refused('reopen-a-reopen', () => insert('reopened', reopened.id));
+        await refused('accept-again', () => insert('accepted', reopened.id));
+        throw new Rollback('always rolled back');
+      });
+    } catch (error) {
+      if (!(error instanceof Rollback)) throw error;
+    }
+    expect(outcomes).toEqual({
+      update: expect.stringContaining('append-only'),
+      delete: expect.stringContaining('append-only'),
+      'reopen-a-reopen': expect.stringContaining('which is not an acceptance'),
+      'accept-again': 'allowed',                                 // a later acceptance after a reopen is the normal line
+    });
+  });
+
   // AFLDB V2 Launch F (migration 114). The award projection provenance ledger: afldb_import inserts a row per
   // projection and can never rewrite one. Needs a database migrated through 114 and reconciled by db:privileges.
   it('inserts derived award projections and can never rewrite or delete one (migration 114)', async () => {

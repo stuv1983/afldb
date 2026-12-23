@@ -96,7 +96,10 @@ export function dobEvidenceCoveredSql(accepted: string, current: string): string
     AND ((${accepted}) -> 'assertions') @> ((${current}) -> 'assertions'))`;
 }
 
-/** The latest decision for one subject (the head of its line), locked: `$1` issue type, `$2` subject key. */
+/**
+ * The latest decision for one subject (the head of its line): `$1` issue type, `$2` subject key. Not a row lock (the
+ * append-only grant withholds UPDATE): take {@link ADJUDICATION_SUBJECT_LOCK_SQL} first, then read the head.
+ */
 export const ADJUDICATION_HEAD_SQL = `
   SELECT id::text AS id, decision, evidence, evidence_fingerprint AS "evidenceFingerprint", reason,
          admin_user_id AS "adminUserId",
@@ -131,9 +134,117 @@ export type ReplayOutcome =
   /** A birth-date subject's durable identity resolves to no player in this database. */
   | 'unresolved_identity'
   /** A birth-date subject's durable identity resolves to more than one player: refused, never guessed. */
-  | 'ambiguous_identity';
+  | 'ambiguous_identity'
+  /**
+   * Review RP MED-1: another decision (an administrator's reopen, or a new acceptance) was committed for the subject
+   * after the replay read the heads. Re-read under the subject lock, the decision the replay was applying is no longer
+   * the head, so nothing is applied; the next run follows the new head.
+   */
+  | 'superseded';
 
 export const REPLAY_OUTCOMES: readonly ReplayOutcome[] = [
   'applied', 'already_applied', 'evidence_changed', 'no_open_issue', 'reopened', 'unresolved_identity',
-  'ambiguous_identity',
+  'ambiguous_identity', 'superseded',
 ];
+
+const AFLTABLES_SUBJECT_PREFIX = 'afltables:';
+const MANUAL_SUBJECT_PREFIX = 'manual_admin_edit:';
+
+/**
+ * SQL: the distinct players a birth-date subject key (`subject`, a SQL expression) resolves to, as an int[]: the reverse
+ * of player-identity.ts resolvePlayerIdentity, over the same trusted rows (an AFL Tables profile matched on its URL, or
+ * an administrator token; status unique or resolved), never a name. Used by the replay, the replay prediction and the
+ * reopen, so the three agree on which person a decision is about.
+ */
+export function subjectPlayersSql(subject: string): string {
+  return `ARRAY(
+    SELECT DISTINCT e.player_id::int
+      FROM external_identities e JOIN sources s ON s.id = e.source_id
+     WHERE e.status IN ('unique', 'resolved') AND e.player_id IS NOT NULL
+       AND ((starts_with(${subject}, '${AFLTABLES_SUBJECT_PREFIX}') AND s.key = 'afltables'
+             AND e.match_method = 'afltables_profile_url'
+             AND e.external_id = substr(${subject}, ${AFLTABLES_SUBJECT_PREFIX.length + 1}))
+         OR (starts_with(${subject}, '${MANUAL_SUBJECT_PREFIX}') AND s.key = 'manual_admin_edit'
+             AND e.external_id = substr(${subject}, ${MANUAL_SUBJECT_PREFIX.length + 1})))
+     ORDER BY 1)`;
+}
+
+/** SQL: how many distinct AFL Tables profiles player `player` (a SQL expression) holds (more than one: an unreconciled merge). */
+export function playerProfileCountSql(player: string): string {
+  return `(SELECT count(DISTINCT e.external_id)::int
+             FROM external_identities e JOIN sources s ON s.id = e.source_id
+            WHERE e.player_id = ${player} AND s.key = 'afltables' AND e.match_method = 'afltables_profile_url'
+              AND e.status IN ('unique', 'resolved'))`;
+}
+
+/**
+ * Review RP MED-2: READ-ONLY prediction of what the replay would apply now. One row per subject whose latest decision
+ * is an acceptance that is not on any row yet but whose subject has an open row presenting the accepted evidence,
+ * exactly the replay's `applied` rule (backlog: same issue key, same fingerprint, the person still an unlinked backlog
+ * person reporting that figure; birth date: the subject resolves to exactly one player holding at most one AFL Tables
+ * profile, whose open row's evidence is covered). No lock and no write, so it runs in a read-only transaction: the
+ * promotion check (`--phase production` must find none: the replay was run) and the discrepancies page (a banner).
+ * Columns: adjudicationId, issueType, subjectKey, issueId.
+ */
+export const REPLAYABLE_ACCEPTANCES_SQL = `
+  WITH heads AS (
+    SELECT DISTINCT ON (issue_type, subject_key) id, issue_type, subject_key, decision, evidence, evidence_fingerprint
+      FROM ${ADJUDICATION_LEDGER}
+     ORDER BY issue_type, subject_key, id DESC
+  ), dob_heads AS (
+    SELECT h.*, ${subjectPlayersSql('h.subject_key')} AS players
+      FROM heads h
+     WHERE h.issue_type = '${DOB_ISSUE_TYPE}' AND h.decision = 'accepted'
+  )
+  SELECT h.id::text AS "adjudicationId", h.issue_type AS "issueType", h.subject_key AS "subjectKey", d.id::text AS "issueId"
+    FROM heads h
+    JOIN data_issues d ON d.issue_type = '${BACKLOG_ISSUE_TYPE}' AND d.issue_key = h.subject_key AND d.resolved_at IS NULL
+    JOIN draft_persons p ON p.source_id = (SELECT id FROM sources WHERE key = 'draftguru')
+                        AND p.player_url = substr(h.subject_key, ${BACKLOG_ISSUE_KEY_PREFIX.length + 1})
+   WHERE h.issue_type = '${BACKLOG_ISSUE_TYPE}' AND h.decision = 'accepted'
+     AND ${fingerprintSql(backlogEvidenceSql('d'))} = h.evidence_fingerprint
+     AND p.player_id IS NULL AND p.is_matching_backlog AND p.reported_games IS NOT NULL
+     AND d.details -> 'reported_games' = to_jsonb(p.reported_games)
+  UNION ALL
+  SELECT h.id::text, h.issue_type, h.subject_key, d.id::text
+    FROM dob_heads h
+    JOIN data_issues d ON d.entity_type = 'player' AND d.entity_id = h.players[1]
+                      AND d.issue_type = '${DOB_ISSUE_TYPE}' AND d.resolved_at IS NULL
+    JOIN players p ON p.id = d.entity_id
+   WHERE cardinality(h.players) = 1
+     AND ${playerProfileCountSql('p.id')} <= 1
+     AND ${dobEvidenceCoveredSql('h.evidence', dobEvidenceSql('d', 'p'))}
+   ORDER BY 1`;
+
+/** The backlog writer's own resolutions (tools/rebuild/draftguru/backlog_issues.sql): never a human decision. */
+export const BACKLOG_WRITER_RESOLUTIONS = [
+  'no longer reported as having played a senior game',
+  'no longer carried by the DraftGuru source',
+  'superseded by keyed tracking (AFLDB-ISSUE-416)',
+] as const;
+/** Every backlog link resolution starts with this (the writer's, and resolveLockedLink's): never an acceptance. */
+export const BACKLOG_LINK_RESOLUTION_PREFIX = 'linked to player ';
+
+/**
+ * Review RP MED-3: READ-ONLY count of the human resolutions a promotion would LOSE: resolved `data_issues` rows of the
+ * two ledger types that carry a human decision but no ledger link (`details.acceptance.adjudication_id`), so nothing
+ * reinstates them (operator-SQL adjudications, settle or other acknowledgements, version 1 acceptances made before the
+ * ledger). Backlog: a non-blank resolution that is not one of the writer's own (above). Birth date: every resolved
+ * row (the birth-date passes delete, never resolve, a row they file), unless an administrator reopened it. Reopened
+ * rows are excluded for both. Columns: issueType, issueId, subject (issue key or player id), resolutionStart.
+ * The pre-cutover promotion check lists them; docs/production-promotion.md §4 carries this text for a manual read.
+ */
+export const UNLEDGERED_RESOLUTIONS_SQL = `
+  SELECT d.issue_type AS "issueType", d.id::text AS "issueId",
+         coalesce(d.issue_key, d.entity_type || ' ' || d.entity_id::text) AS subject,
+         left(coalesce(d.resolution, ''), 60) AS "resolutionStart"
+    FROM data_issues d
+   WHERE d.resolved_at IS NOT NULL
+     AND d.issue_type IN ('${BACKLOG_ISSUE_TYPE}', '${DOB_ISSUE_TYPE}')
+     AND NOT coalesce(d.details ? '${REOPENED_DETAILS_KEY}', false)
+     AND (d.details -> 'acceptance' ->> 'adjudication_id') IS NULL
+     AND (d.issue_type = '${DOB_ISSUE_TYPE}'
+          OR (d.resolution IS NOT NULL AND btrim(d.resolution) <> ''
+              AND NOT starts_with(d.resolution, '${BACKLOG_LINK_RESOLUTION_PREFIX}')
+              AND d.resolution NOT IN (${BACKLOG_WRITER_RESOLUTIONS.map((r) => `'${r}'`).join(', ')})))
+   ORDER BY d.issue_type, d.id`;
