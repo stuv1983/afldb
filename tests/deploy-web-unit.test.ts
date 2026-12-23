@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -609,6 +609,36 @@ describe.runIf(process.platform === 'linux')('AFLDB-ISSUE-352 — scheduled back
     const fd3 = spawnSync('bash', ['-c', 'bash tools/maintenance/offhost-pull.sh "$1" "$2" --keep 3 3>&1 1>/dev/null 2>/dev/null', '_', src, dest], { encoding: 'utf8', env });
     expect(fd3.status).toBe(0);
     expect(fd3.stdout.trim().split('\n')).toEqual([expect.stringMatching(/^RECEIVED afldb_prod-20261108-022000\.dump sha256=[0-9a-f]{64} bytes=\d+ size=\d+$/)]);
+  });
+
+  it('offhost-pull: the copy directory stays 0700 after a pull from a 0750 source root, good run or failed (c23b F-B1)', () => {
+    // QUALIFY-OFFHOST §3: the copy directory is 0700. Production's published directory is 0750 (install-backup.sh), and
+    // rsync -a copies the transfer root's mode onto the destination, so without the post-rsync chmod it ends 0750.
+    const src = join(root, 'fb1-src');
+    const dest = join(root, 'fb1-dest');
+    mkdirSync(src); mkdirSync(dest);
+    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}` };
+    const put = (name: string) => {
+      writeFileSync(join(src, name), `dump ${name}`);
+      const sha = spawnSync('sha256sum', [name], { cwd: src, encoding: 'utf8' }).stdout.split(' ')[0];
+      writeFileSync(join(src, `${name}.sha256`), `${sha}  ${name}\n`);
+    };
+    const pull = () => spawnSync('bash', ['tools/maintenance/offhost-pull.sh', src, dest, '--keep', '3'], { encoding: 'utf8', env });
+    const mode = () => (statSync(dest).mode & 0o777).toString(8);
+    put('afldb_prod-20261201-022000.dump');
+    chmodSync(src, 0o750);
+    const good = pull();
+    expect(good.status, `${good.stdout}${good.stderr}`).toBe(0);
+    expect(good.stdout).toMatch(/RECEIVED afldb_prod-20261201-022000\.dump/);
+    expect(mode()).toBe('700');
+    // A failed pull (one unreadable source file: rsync exits 23) also leaves the directory 0700.
+    put('afldb_prod-20261202-022000.dump');
+    chmodSync(join(src, 'afldb_prod-20261202-022000.dump'), 0o000);
+    const failed = pull();
+    expect(failed.status).toBe(1);
+    expect(failed.stdout).toMatch(/rsync failed \(exit 23\)/);
+    expect(mode()).toBe('700');
+    chmodSync(join(src, 'afldb_prod-20261202-022000.dump'), 0o644);
   });
 
   it('off-host: copies, re-hashes and prunes at the destination; a missing destination keeps the local dump and fails the run', () => {

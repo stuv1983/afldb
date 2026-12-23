@@ -53,6 +53,9 @@ declare -A PRE=()
 for f in "$DEST"/*.dump "$DEST"/.rsync-partial/*.dump; do [[ -e "$f" ]] && PRE[$(basename -- "$f")]=1; done
 items=$(rsync -a --whole-file --partial --partial-dir=.rsync-partial --ignore-existing --chmod=F600 --out-format='%i %l %b %n' \
   --include='*.dump' --include='*.dump.sha256' --exclude='*' "$SRC" "$DEST/" 3>&-); rrc=$?
+# F-B1 (c23b): rsync -a gives DEST the source root's mode (production's published directory is 0750), undoing the chmod above.
+# QUALIFY-OFFHOST §3 requires 0700, so restore it here, before any exit, whether rsync succeeded or not.
+chmod 700 "$DEST"
 declare -A RECV=()
 while read -r iflags isize ibytes iname; do
   [[ -n "${iname:-}" && "$iflags" == '>'* ]] || continue   # files received; not directory attribute lines

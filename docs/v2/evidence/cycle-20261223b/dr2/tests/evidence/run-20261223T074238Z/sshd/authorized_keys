@@ -1,0 +1,2 @@
+restrict,from="127.0.0.1",command="/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBIIfaI4S7WkMrnuB16H0EST9F7Sn0mW1PW1yyRXQnZN t-endpoint-pull
+restrict,from="192.0.2.1",command="/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOYURX37i/efpPABjVpJ6Yi7uoxLkNffeRqpnNpRUI08 t-wrong-source

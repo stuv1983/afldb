@@ -1,0 +1,16 @@
+# TEST-ONLY user-space sshd (stands in for production's sshd). StrictModes is off only because the stream directory's parent
+# is group-writable; nothing else here relaxes the production design.
+Port 2275
+ListenAddress 127.0.0.1
+HostKey /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/host_ed25519
+PidFile /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/sshd.pid
+AuthorizedKeysFile /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys
+AllowUsers arm
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM no
+PermitRootLogin no
+PermitUserEnvironment no
+StrictModes no
+LogLevel VERBOSE

@@ -1,0 +1,12 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261223b/B/val/src
+
+ ✓ tests/deploy-web-unit.test.ts (47 tests) 5107ms
+     ✓ offhost-pull: binds each sidecar to its dump, refuses future stamps, and a flood cannot evict genuine copies (review A-03)  3145ms
+
+ Test Files  1 passed (1)
+      Tests  47 passed (47)
+   Start at  18:46:50
+   Duration  6.60s (transform 719ms, setup 560ms, import 520ms, tests 5.11s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-cycle-20261223b/B/val/evidence/reports/focused.json
