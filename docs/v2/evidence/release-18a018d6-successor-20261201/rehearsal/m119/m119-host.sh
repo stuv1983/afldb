@@ -317,7 +317,10 @@ xneg "118 deleted on PREP" "$X" $'D\t'"$P118"
 run r1_excluded "$CO" "$CAND" "$SERVE"; t "C8 delta pin, a REF that does not descend from CAND-M (7d92042f): STOP 'is not an ancestor'" bash -c "[ $RC = 1 ] && grep -qF 'is not an ancestor of' <<< \"\$1\"" _ "$OUT"
 run eval 'M_CAND=$T; m119_bracket_open "$CO"'; t "incorrect candidate selection: CAND = PREP (the candidate replaced by main): the bracket STOPs ('two different'), no ref changed" bash -c "[ $RC = 1 ] && grep -qF 'must be two different 40-hex commits' <<< \"\$1\"" _ "$OUT"
 t "  ... refs" refsok
-run eval 'M_CAND=$CAND5; m119_bracket_open "$CO"'; t "incorrect candidate selection: CAND = the superseded CAND5 24a21815: STOP (CAND5..PREP carries 119 as well as 120), no ref changed" bash -c "[ $RC = 1 ] && grep -qF 'is not exactly the one excluded migration' <<< \"\$1\" && grep -qF \"\$(printf 'A\t$P119')\" <<< \"\$1\"" _ "$OUT"
+# (c8-t1 run: this case first expected a STOP; CAND5 24a21815 already carries 119, so CAND5..PREP is exactly 120 as well. Corrected
+#  expectation, with the bracket closed by inb: the delta pin does not select the candidate; main's CAND literal, r1_at_cand and P2 do.)
+run eval 'M_CAND=$CAND5; inb r1_excluded "$CO" "$CAND5" "$T"'; t "candidate selection: CAND5 24a21815 carries 119 too (the same migration set as CAND-M), so CAND5..PREP is exactly 120 and the delta pin passes: the candidate is fixed by main's CAND literal, r1_at_cand and P2, not by the pin" \
+  bash -c "[ $RC = 0 ] && grep -qF 'PASS the migration delta CAND..' <<< \"\$1\" && [ \"\$(git -C '$CO' rev-parse '$CAND5:$P119')\" = \"\$(git -C '$CO' rev-parse '$CAND:$P119')\" ] && [ \"\$(sed -n 's/^CAND=\\([0-9a-f]*\\)\$/\\1/p' '$S/r1-m119-migrate.sh')\" = '$CAND' ]" _ "$OUT"
 t "  ... refs" refsok
 run eval 'M_CAND=$SERVE; m119_bracket_open "$CO"'; t "incorrect candidate selection: CAND = the serving 7d92042f: STOP, no ref changed" bash -c "[ $RC = 1 ] && grep -qF 'is not exactly the one excluded migration' <<< \"\$1\"" _ "$OUT"
 t "  ... refs" refsok
@@ -432,8 +435,8 @@ mkr "$SERVE_ID" "$SERVE" c8serveBUILD && mkr "$NEW" "$CAND" c8candBUILD && ln -s
 links_are() { [ "$(readlink "$ROOT/current")" = "releases/$1" ] && [ "$(readlink "$ROOT/previous")" = "releases/$2" ]; }
 st 119 > /dev/null; LH=$(sed -n 's/^  state ledger|[0-9]*|//p' "$WS/state.txt")
 t "the real database's ledger head after row 5a is $LH = r1-rollback.sh's LEDGER literal ($RLED); the rollback target is r1-rollback.sh's OLD ($SERVE_ID)" bash -c "[ '$LH' = 119_draftguru_gate_app_read.sql ] && [ '$RLED' = '$LH' ] && [ -n '$SERVE_ID' ]"
-LM=$(node --input-type=module -e "const { checkRollbackLedger: c } = await import(process.argv[1]); const t = '118_fixtures_unconfirmed_participants.sql';
-const r = [c({ targetHead: t, ledgerHead: t }), c({ targetHead: t, ledgerHead: '$LH' }), c({ targetHead: t, ledgerHead: '$LH', accept: '$LH' })]; console.log(r.map((x) => x.status + '/' + x.ok).join(' '));" "$CREL" 2>&1)
+LM=$(CREL=$CREL node --input-type=module -e "const { checkRollbackLedger: c } = await import(process.env.CREL); const t = '118_fixtures_unconfirmed_participants.sql';
+const r = [c({ targetHead: t, ledgerHead: t }), c({ targetHead: t, ledgerHead: '$LH' }), c({ targetHead: t, ledgerHead: '$LH', accept: '$LH' })]; console.log(r.map((x) => x.status + '/' + x.ok).join(' '));" 2>&1)   # c8-t1: the path is passed in the environment, so release.mjs's CLI guard (process.argv[1]) does not start its main
 t "CAND-M's checkRollbackLedger: ledger 118 with the existing release (head 118) = match; ledger 119 without and with the acceptance = mismatch, accepted ($LM)" test "$LM" = "match/true mismatch/false accepted/true"
 rbx() { RBO=$(node "$CREL" rollback --attended --to "$SERVE_ID" --root "$ROOT" --skip-host-gate "c8 rehearsal sandbox" "$@" 2>&1); RBC=$?; printf '%s\n' "$RBO" | grep -E 'ledger|ROLLED|refus|Refus|already' | head -n 4 | sed 's/^/    rb| /'; }
 t "release.mjs verify $SERVE_ID (the retained rollback target, sandbox root)" node "$CREL" verify "$SERVE_ID" --root "$ROOT"
