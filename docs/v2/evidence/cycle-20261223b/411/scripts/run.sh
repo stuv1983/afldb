@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Stream F (c23b): per design, select the design IN THE DISPOSABLE DB ONLY (site.frontend_design, resolver source db),
 # production build (heavy.sh) of the branch checkout F/app, serve on 127.0.0.1:3720, run the browser script, stop.
+# The build's statement timeout is raised to 60 s (prerender only): the shared host runs other streams' builds at the
+# same time, and the first Classic build hit the 5 s serving default on a player page. The server keeps the default.
 # Usage: run.sh <tag> <design>...   (NOBUILD=1 reuses the current build; KEEP=1 leaves the last server running)
 set -u
 source /mnt/ssd/afldb-cycle-20261223b/F/env.sh
@@ -15,7 +17,7 @@ for design in "$@"; do
   printf "insert into site_settings (key, value) values ('site.frontend_design', '\"%s\"'::jsonb) on conflict (key) do update set value = excluded.value returning key, value" "$design" | bash $W/q.sh $A
   rc=0
   if [ "${NOBUILD:-0}" != 1 ]; then
-    HV F:build-$design -- bash -c "source $W/env.sh; cd $W/app; node --import tsx $W/src/tools/v2/isolated-pg.ts run $A -- env NEXT_TELEMETRY_DISABLED=1 AFLDB_BUILD_WORKERS=4 npm run build" > $W/build-logs/$TAG-$design.log 2>&1
+    HV F:build-$design -- bash -c "source $W/env.sh; cd $W/app; node --import tsx $W/src/tools/v2/isolated-pg.ts run $A -- env NEXT_TELEMETRY_DISABLED=1 AFLDB_BUILD_WORKERS=4 AFLDB_STATEMENT_TIMEOUT_MS=60000 npm run build" > $W/build-logs/$TAG-$design.log 2>&1
     rc=$?
   fi
   echo "build $design rc=$rc; record: $(cat site-design.build.json 2>/dev/null)"

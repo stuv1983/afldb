@@ -24,7 +24,10 @@ const canonical = (html) => /<link rel="canonical" href="([^"]*)"/.exec(html)?.[
 {
   const all = await get('/seasons/2027/fixtures');
   check('all clubs 200', all.status === 200, all.status);
-  check('all clubs indexable (no noindex)', !/noindex/.test(metaRobots(all.body) ?? ''), metaRobots(all.body));
+  // The root layout's indexing gate sets the site-wide default (noindex, nofollow on a non-production build); the
+  // unfiltered fixture page must add nothing to it, exactly like the season page.
+  const siteDefault = metaRobots((await get('/seasons/2027')).body);
+  check('all clubs adds no robots directive of its own (same as /seasons/2027)', metaRobots(all.body) === siteDefault, { page: metaRobots(all.body), siteDefault });
   check('all clubs canonical is itself', (canonical(all.body) ?? '').endsWith('/seasons/2027/fixtures'), canonical(all.body));
   const again = await get('/seasons/2027/fixtures');
   check('all clubs served from the ISR cache', ['HIT', 'STALE'].includes(again.headers.get('x-nextjs-cache') ?? ''), again.headers.get('x-nextjs-cache'));
@@ -38,13 +41,14 @@ const canonical = (html) => /<link rel="canonical" href="([^"]*)"/.exec(html)?.[
   }
   const hostile = await get(`/seasons/2027/fixtures?club=${encodeURIComponent(HOSTILE)}`);
   check('hostile ?club= 200 (no 500)', hostile.status === 200, hostile.status);
-  check('hostile ?club= value never echoed', !hostile.body.includes('alert(411)') && !hostile.body.includes('<script>alert'), null);
+  const contexts = [...hostile.body.matchAll(/.{0,120}alert\(411\).{0,60}/g)].map((m) => m[0]).slice(0, 4);
+  check('hostile ?club= value never appears as markup (no raw <script>alert, no unescaped quote-break)', !hostile.body.includes('<script>alert') && !hostile.body.includes('"><script'), { occurrences: contexts.length, contexts });
   const long = await get(`/seasons/2027/fixtures?club=${'a'.repeat(5000)}`);
   check('5000-char ?club= answers 200 or a clean 4xx (no 500)', long.status < 500, long.status);
   const dup = await get('/seasons/2027/fixtures?club=richmond&club=carlton');
   check('repeated ?club= 200', dup.status === 200, dup.status);
   const empty = await get('/seasons/2027/fixtures?club=');
-  check('empty ?club= serves the cached all-clubs page', empty.status === 200 && !/noindex/.test(metaRobots(empty.body) ?? ''), { status: empty.status, robots: metaRobots(empty.body), cache: empty.headers.get('x-nextjs-cache') });
+  check('empty ?club= serves the cached all-clubs page', empty.status === 200 && metaRobots(empty.body) === siteDefault && ['HIT', 'STALE'].includes(empty.headers.get('x-nextjs-cache') ?? ''), { status: empty.status, robots: metaRobots(empty.body), cache: empty.headers.get('x-nextjs-cache') });
   const nf = await get('/seasons/2099/fixtures?club=richmond');
   check('season with no fixture + ?club= is 404', nf.status === 404, nf.status);
   for (const p of ['/seasons/2027/fixtures', '/seasons/2026/fixtures', '/seasons/2027', '/clubs/richmond', '/clubs/west-coast', '/clubs/adelaide', '/clubs/carlton', '/clubs/geelong', '/clubs/brisbane-lions', '/seasons']) {
@@ -54,7 +58,8 @@ const canonical = (html) => /<link rel="canonical" href="([^"]*)"/.exec(html)?.[
   }
   const rich = await get('/seasons/2027/fixtures?club=richmond', { RSC: '1' });
   check('?club=richmond RSC payload carries no cancellation reason', !SECRET.test(rich.body), rich.status);
-  const idx = await get('/seasons');
+  const idxRaw = await get('/seasons');
+  const idx = { ...idxRaw, body: idxRaw.body.replaceAll('<!-- -->', '') };
   check('/seasons lists the fixture-only 2028 season (no 2028 seasons row)', /href="\/seasons\/2028\/fixtures"/.test(idx.body) && /no 2028 season summary yet/.test(idx.body), null);
   check('/seasons does not list 2027 as fixture-only (it has a seasons row)', !/no 2027 season summary yet/.test(idx.body), null);
   const f28 = await get('/seasons/2028/fixtures');
@@ -271,13 +276,14 @@ try {
     const order = seen.map((s) => s.tag);
     check('keyboard: Tab reaches select, then submit, then reset', JSON.stringify(order) === JSON.stringify(['SELECT', 'BUTTON', 'A']), seen);
     check('keyboard: every filter control shows a visible focus indicator', seen.length === 3 && seen.every((s) => s.focusVisible && ((s.outline.split(' ')[0] !== 'none' && parseFloat(s.outline.split(' ')[1]) > 0) || (s.shadow && s.shadow !== 'none'))), seen);
-    // keyboard-only change: focus the select, pick a club with the arrow keys, submit with Enter
+    // keyboard-only change: focus the select, change it with the arrow key, Tab to the button, press Enter
     await page.locator('#fx-club-select').focus();
-    await page.keyboard.press('Home').catch(() => {});
-    await page.selectOption('#fx-club-select', 'adelaide');
-    await page.locator('#fx-club-select').focus();
-    await Promise.all([page.waitForURL(/club=adelaide/), page.keyboard.press('Enter')]);
-    check('keyboard: Enter on the select submits the form', /club=adelaide/.test(page.url()), page.url());
+    await page.keyboard.press('ArrowDown');
+    const picked = await page.locator('#fx-club-select').inputValue();
+    await page.keyboard.press('Tab');
+    const onButton = await page.evaluate(() => document.activeElement?.textContent?.trim());
+    await Promise.all([page.waitForURL(new RegExp(`club=${picked}`)), page.keyboard.press('Enter')]);
+    check('keyboard only: ArrowDown changes the club, Tab reaches "Show fixture", Enter submits', picked !== 'richmond' && onButton === 'Show fixture' && page.url().includes(`club=${picked}`), { picked, onButton, url: page.url() });
     await context.close();
   }
 

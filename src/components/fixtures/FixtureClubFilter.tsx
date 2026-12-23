@@ -18,7 +18,10 @@ export function FixtureClubFilter({ view, className }: { view: FixtureClubFilter
       <div className="filter-grid">
         <div>
           <label htmlFor="fx-club-select">Club</label>
-          <select id="fx-club-select" name={view.param} defaultValue={view.selectedSlug ?? ''}>
+          {/* Keyed by the selection: `defaultValue` applies only when the element mounts, so without the key a client
+              navigation between views (Back, Forward, "Show all clubs", a panel link) would keep showing the previous
+              club in the select while the page shows another. */}
+          <select key={view.selectedSlug ?? ''} id="fx-club-select" name={view.param} defaultValue={view.selectedSlug ?? ''}>
             <option value="">All clubs</option>
             {view.options.map((option) => (
               <option key={option.slug} value={option.slug}>{option.name}</option>
