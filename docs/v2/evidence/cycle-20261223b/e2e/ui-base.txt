@@ -1,0 +1,7 @@
+create-afldb_v2_e23bapp_test rc=0 21s 2026-12-23T07:13:46Z
+build-3730 rc=0 615s 2026-12-23T07:24:01Z
+build record: {"design":"classic","source":"db","readAt":"2026-12-23T07:15:41.178Z"} BUILD_ID cWBavgCPOLd3plq9SmgRM rev 79c755ae62f650f020f22576d0c638261da2b0f9
+server port 3730 pgid 2301325 health 200 2026-12-23T07:24:03Z
+e2e-base rc=1 78s 2026-12-23T07:25:21Z
+E2E base {"startTime":"2026-12-23T07:24:08.856Z","duration":72168.57800000001,"expected":163,"skipped":3,"unexpected":24,"flaky":0}
+BASE-CHAIN-EXIT rc=0

@@ -1,0 +1,19 @@
+== start 2026-12-23T06:52:16Z head 79c755ae62f650f020f22576d0c638261da2b0f9 node v22.23.2
+init rc=0 2s 2026-12-23T06:52:18Z
+start rc=0 0s 2026-12-23T06:52:18Z
+roles rc=0 1s 2026-12-23T06:52:19Z
+create-rb rc=0 0s 2026-12-23T06:52:19Z
+rebuild rc=0 502s 2026-12-23T07:00:41Z
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION PASSED: 91 checks
+bridge-export rc=0 0s 2026-12-23T07:00:41Z
+create-base rc=0 4s 2026-12-23T07:00:45Z
+dg-import rc=0 706s 2026-12-23T07:12:31Z
+analyze-base rc=0 15s 2026-12-23T07:12:46Z
+status after base: 0
+BASE-READY
+list rc=0 0s 2026-12-23T07:12:47Z
+afldb_v2_e23bbase_test	marked	376349199
+afldb_v2_rb_e23b_test	marked	365509655
+postgres	unmarked	7756823
+== done 2026-12-23T07:12:47Z
+DBCHAIN-EXIT rc=0

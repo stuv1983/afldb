@@ -1,0 +1,12 @@
+ src/app/players/[slug]/page.tsx | 4 ++--
+ src/db/queries/players.ts       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+app3 npm-ci rc=0
+build-3732 rc=0 2077s 2026-12-23T08:45:12Z
+build record: {"design":"classic","source":"db","readAt":"2026-12-23T08:40:22.515Z"} BUILD_ID 765bdgNpPSqr0JQtxMj-G rev fe508ff4be5056f51cd8d430c02f6c6268d8b71e
+server port 3732 pgid 2813135 health 200 2026-12-23T08:45:14Z
+e2e-mut rc=1 161s 2026-12-23T08:47:55Z
+E2E mut {"startTime":"2026-12-23T08:47:02.186Z","duration":53072.549000000006,"expected":180,"skipped":3,"unexpected":7,"flaky":0}
+MUT-CHAIN-EXIT rc=0
+stopped pgid 2813135; listener: 0
+app3 removed (mutation clone, never committed)

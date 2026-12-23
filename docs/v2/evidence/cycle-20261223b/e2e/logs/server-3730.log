@@ -1,0 +1,70 @@
+isolated-pg: afldb_v2_e23bapp_test verified (cluster afldb_v2_isolated, 127.0.0.1:55840); running bash
+▲ Next.js 16.3.1
+- Local:         http://127.0.0.1:3730
+- Network:       http://127.0.0.1:3730
+✓ Ready in 0ms
+✓ Running next.config took 6ms
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2461231173'
+}

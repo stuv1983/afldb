@@ -1,0 +1,10 @@
+isolated-pg: afldb_v2_e23bbase_test verified (cluster afldb_v2_isolated, 127.0.0.1:55840); running bash
+Error: The E2E seed is missing from afldb_v2_e23bbase_test: site setting grid_solver.audience is undefined, expected "public". Run `npm run e2e:seed` on this copy BEFORE building and starting the server (docs/testing.md section 10).
+
+
+   98 |       const value = typeof got === 'string' ? safeJson(got) : got;
+   99 |       if (JSON.stringify(value) !== JSON.stringify(want)) {
+> 100 |         throw new Error(
+      |               ^
+  101 |           `The E2E seed is missing from ${name}: site setting ${key} is ${JSON.stringify(value)}, expected ${JSON.stringify(want)}. `
+rc=1

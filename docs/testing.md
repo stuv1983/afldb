@@ -550,3 +550,7 @@ the pins (players 4182, 3702, 1466; match 16887; 117 players for games 200-249 w
 A parity failure is a finding for the operator, never a cue to edit the pin.
 
 **Skips.** Three, by design: two mobile-only checks skip on the desktop project and one keyboard check skips on mobile.
+Expected totals (cycle 23 Dec 2026 (b), Linux Node 22): seeded 190 tests = 187 passed, 0 failed, 3 skipped; DEV smoke 178
+tests = 175 passed, 0 failed, 3 skipped (DEV publishes the 2026 Brownlow count, so the pending-Brownlow journey is
+`@seeded-only`). A skip is never a pass; any other skip or failure is a finding. Evidence:
+`docs/v2/evidence/cycle-20261223b/e2e/`.

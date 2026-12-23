@@ -1,0 +1,5 @@
+STATS {"startTime":"2026-12-23T09:10:49.125Z","duration":8329.262,"expected":0,"skipped":0,"unexpected":4,"flaky":0}
+unexpected	desktop	journeys.spec.ts:89	player search state is shareable via URL		Error: expect(locator).toContainText(expected) failed
+unexpected	desktop	journeys.spec.ts:97	the old advanced-search URL still resolves, filters intact		Error: expect(locator).toContainText(expected) failed
+unexpected	mobile	journeys.spec.ts:89	player search state is shareable via URL		Error: expect(locator).toContainText(expected) failed
+unexpected	mobile	journeys.spec.ts:97	the old advanced-search URL still resolves, filters intact		Error: expect(locator).toContainText(expected) failed
