@@ -1,0 +1,57 @@
+import { defineConfig, devices } from '@playwright/test';
+
+/**
+ * Automated accessibility (axe-core) over representative public routes and the admin sign-in page
+ * (AFLDB-ISSUE-406 follow-on, owner instruction 23 Dec 2026 (b) section 6). A SEPARATE config from
+ * playwright.config.ts on purpose: the spec lives in tests/a11y/, outside the E2E suite's testDir, so neither
+ * suite changes the other's file list, projects or server.
+ *
+ *   AFLDB_E2E_BASE_URL         the build under test (the same variable playwright.config.ts reads). Unset: start
+ *                              `node .next/standalone/server.js` on 127.0.0.1:3100, as the E2E suite does.
+ *   AFLDB_E2E_LOOPBACK_ONLY=1  every request to a host other than localhost / 127.0.0.1 fails (black-hole proxy),
+ *                              so an isolated run cannot reach DEV, production or the internet.
+ *   AFLDB_A11Y_EVIDENCE_DIR    where the spec writes one JSON result per route x theme x viewport (optional).
+ *   AFLDB_A11Y_SEASON          the season the season, fixtures and match routes use (default 2025).
+ *   AFLDB_A11Y_CLUB            the club slug for the club route (default footscray).
+ *
+ * The design under test is whatever the build serves (`AFLDB_SITE_DESIGN` is a build input); the spec records it
+ * from the page. Run it once per design build to cover all four designs.
+ */
+const baseURL = process.env.AFLDB_E2E_BASE_URL ?? 'http://127.0.0.1:3100';
+
+const proxy = process.env.AFLDB_E2E_LOOPBACK_ONLY === '1'
+  ? { server: 'http://127.0.0.1:9', bypass: 'localhost,127.0.0.1' }
+  : undefined;
+
+export default defineConfig({
+  testDir: './tests/a11y',
+  fullyParallel: true,
+  workers: 2,
+  retries: 0,
+  reporter: [['list']],
+  timeout: 90_000,
+  expect: { timeout: 5_000 },
+  globalTimeout: 30 * 60_000,
+  use: {
+    baseURL,
+    actionTimeout: 15_000,
+    navigationTimeout: 45_000,
+    trace: 'off',
+    screenshot: 'off',
+    proxy,
+  },
+  projects: [
+    { name: 'a11y-desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
+    // Chromium at the 390 px phone width the ISSUE-406 measurements use (the fixed tab bar is shown at 640 px and below).
+    { name: 'a11y-mobile', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: false } },
+  ],
+  webServer: process.env.AFLDB_E2E_BASE_URL ? undefined : {
+    command: 'node .next/standalone/server.js',
+    url: 'http://127.0.0.1:3100/api/health',
+    env: { ...process.env, HOSTNAME: '127.0.0.1', PORT: '3100' },
+    reuseExistingServer: false,
+    timeout: 60_000,
+    stdout: 'ignore',
+    stderr: 'pipe',
+  },
+});
