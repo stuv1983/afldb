@@ -1,0 +1,16 @@
+{
+  "format": "afldb.data_issue_adjudication_replay.v1",
+  "subjects": 0,
+  "counts": {
+    "applied": 0,
+    "already_applied": 0,
+    "evidence_changed": 0,
+    "no_open_issue": 0,
+    "reopened": 0,
+    "unresolved_identity": 0,
+    "ambiguous_identity": 0,
+    "superseded": 0
+  },
+  "results": [],
+  "applied": true
+}

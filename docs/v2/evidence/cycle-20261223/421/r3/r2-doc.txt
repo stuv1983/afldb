@@ -1,0 +1,12 @@
+== r2 doc check 2026-12-23T02:32:25Z head 92d50ef549424bb22dd4746c1126958f505a45a8 node v22.23.2
+fake psql argv: -X -v ON_ERROR_STOP=1 -d postgresql://afldb_backup@127.0.0.1:5432/afldb_prod
+argv has no password: PASS
+PGPASSWORD decoded and exported: PASS
+PGOPTIONS=-c default_transaction_read_only=on
+stdin first line: BEGIN READ ONLY;; last: ROLLBACK;; lines 16
+block rc=0
+parent shell PGPASSWORD set? no
+doc tests rc=0
+ Test Files  4 passed (4)
+      Tests  1013 passed (1013)
+== r2 done 2026-12-23T02:32:35Z

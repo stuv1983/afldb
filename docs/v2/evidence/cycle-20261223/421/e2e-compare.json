@@ -1,0 +1,673 @@
+{
+ "counts": {
+  "live0": {
+   "ledger": 0,
+   "authAuditLog": 0,
+   "dataEdits": 0,
+   "dataIssues": 3523,
+   "dataIssuesOpen": 3523,
+   "acceptedRows": 0,
+   "duplicateOpenKeys": 0,
+   "duplicateOpenDob": 0,
+   "playersDisputed": 2,
+   "dataIssuesMd5": "3b65812533c1f8f1c6ea13aa25fc1c17",
+   "ledgerMd5": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "live1": {
+   "ledger": 8,
+   "authAuditLog": 0,
+   "dataEdits": 2,
+   "dataIssues": 3524,
+   "dataIssuesOpen": 3517,
+   "acceptedRows": 7,
+   "duplicateOpenKeys": 0,
+   "duplicateOpenDob": 0,
+   "playersDisputed": 0,
+   "dataIssuesMd5": "daa14fec8ec981360850917542a3c5e1",
+   "ledgerMd5": "6af488889ff3a0cdfdad2529bf3e3a59"
+  },
+  "live2": {
+   "ledger": 8,
+   "authAuditLog": 0,
+   "dataEdits": 2,
+   "dataIssues": 3524,
+   "dataIssuesOpen": 3517,
+   "acceptedRows": 7,
+   "duplicateOpenKeys": 0,
+   "duplicateOpenDob": 0,
+   "playersDisputed": 0,
+   "dataIssuesMd5": "daa14fec8ec981360850917542a3c5e1",
+   "ledgerMd5": "6af488889ff3a0cdfdad2529bf3e3a59"
+  },
+  "rebuilt": {
+   "ledger": 0,
+   "authAuditLog": 0,
+   "dataEdits": 0,
+   "dataIssues": 3523,
+   "dataIssuesOpen": 3523,
+   "acceptedRows": 0,
+   "duplicateOpenKeys": 0,
+   "duplicateOpenDob": 0,
+   "playersDisputed": 2,
+   "dataIssuesMd5": "dbe5ef55cec953ab04d91352e43de92f",
+   "ledgerMd5": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "cand0": {
+   "ledger": 8,
+   "authAuditLog": 0,
+   "dataEdits": 0,
+   "dataIssues": 3523,
+   "dataIssuesOpen": 3523,
+   "acceptedRows": 0,
+   "duplicateOpenKeys": 0,
+   "duplicateOpenDob": 0,
+   "playersDisputed": 2,
+   "dataIssuesMd5": "dbe5ef55cec953ab04d91352e43de92f",
+   "ledgerMd5": "6af488889ff3a0cdfdad2529bf3e3a59"
+  },
+  "cand1": {
+   "ledger": 8,
+   "authAuditLog": 0,
+   "dataEdits": 0,
+   "dataIssues": 3523,
+   "dataIssuesOpen": 3517,
+   "acceptedRows": 6,
+   "duplicateOpenKeys": 0,
+   "duplicateOpenDob": 0,
+   "playersDisputed": 0,
+   "dataIssuesMd5": "7fc2a5583e7982fc23e9f3d6478dd48e",
+   "ledgerMd5": "6af488889ff3a0cdfdad2529bf3e3a59"
+  },
+  "cand2": {
+   "ledger": 8,
+   "authAuditLog": 0,
+   "dataEdits": 0,
+   "dataIssues": 3523,
+   "dataIssuesOpen": 3517,
+   "acceptedRows": 6,
+   "duplicateOpenKeys": 0,
+   "duplicateOpenDob": 0,
+   "playersDisputed": 0,
+   "dataIssuesMd5": "7fc2a5583e7982fc23e9f3d6478dd48e",
+   "ledgerMd5": "6af488889ff3a0cdfdad2529bf3e3a59"
+  },
+  "cand3": {
+   "ledger": 8,
+   "authAuditLog": 0,
+   "dataEdits": 0,
+   "dataIssues": 3523,
+   "dataIssuesOpen": 3517,
+   "acceptedRows": 6,
+   "duplicateOpenKeys": 0,
+   "duplicateOpenDob": 0,
+   "playersDisputed": 0,
+   "dataIssuesMd5": "7fc2a5583e7982fc23e9f3d6478dd48e",
+   "ledgerMd5": "6af488889ff3a0cdfdad2529bf3e3a59"
+  },
+  "chg": {
+   "ledger": 8,
+   "authAuditLog": 0,
+   "dataEdits": 0,
+   "dataIssues": 3523,
+   "dataIssuesOpen": 3519,
+   "acceptedRows": 4,
+   "duplicateOpenKeys": 0,
+   "duplicateOpenDob": 0,
+   "playersDisputed": 1,
+   "dataIssuesMd5": "0f7228b5fd8eb3f3614905b0874aaa94",
+   "ledgerMd5": "6af488889ff3a0cdfdad2529bf3e3a59"
+  }
+ },
+ "ledgerRows": [
+  [
+   "1",
+   "unlinked_player_with_games",
+   "accepted",
+   null,
+   1,
+   true
+  ],
+  [
+   "2",
+   "unlinked_player_with_games",
+   "accepted",
+   null,
+   1,
+   true
+  ],
+  [
+   "3",
+   "unlinked_player_with_games",
+   "accepted",
+   null,
+   1,
+   true
+  ],
+  [
+   "4",
+   "unlinked_player_with_games",
+   "accepted",
+   null,
+   1,
+   true
+  ],
+  [
+   "5",
+   "unlinked_player_with_games",
+   "accepted",
+   null,
+   1,
+   true
+  ],
+  [
+   "6",
+   "dob_conflict",
+   "accepted",
+   null,
+   1,
+   true
+  ],
+  [
+   "7",
+   "dob_conflict",
+   "accepted",
+   null,
+   1,
+   true
+  ],
+  [
+   "8",
+   "unlinked_player_with_games",
+   "reopened",
+   "5",
+   1,
+   true
+  ]
+ ],
+ "checks": {
+  "ledger live1 == live2 (unchanged imports append nothing)": true,
+  "ledger live2 == cand0 (reinstated byte-for-byte)": true,
+  "ledger cand0 == cand1 == cand2 == cand3 (replay and imports append nothing)": true,
+  "every fingerprint verifies": true,
+  "rebuilt has no ledger and no accepted rows (the ISSUE-421 loss, before replay)": true,
+  "cand0 (reinstated, before replay): no accepted rows": true,
+  "cand1 accepted rows == live2 accepted rows minus reopened ones": true,
+  "decisions cand1 current == live2 current (open/resolution/adjudication/admin per subject)": true,
+  "birth dates and dob_disputed equal live2 vs cand1": true,
+  "cand1 == cand2 data_issues (second replay idempotent)": true,
+  "no duplicate open issues anywhere": true,
+  "data_edits and auth_audit_log unchanged by replay (cand0 -> cand3)": true
+ },
+ "decisions": {
+  "live2": {
+   "afltables:players/J/Jack_Hayes1.html": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance D0: reviewed against the club history.",
+     "adjudicationId": "6",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "6",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ],
+    "dob": "1997-03-06",
+    "disputed": false
+   },
+   "afltables:players/R/Roan_Steele.html": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance D1: reviewed against the club history.",
+     "adjudicationId": "7",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "7",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ],
+    "dob": "2002-09-19",
+    "disputed": false
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_black/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B0: reviewed against the club history.",
+     "adjudicationId": "1",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "1",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_cadman/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B1: reviewed against the club history.",
+     "adjudicationId": "2",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "2",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_cornelius/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B2: reviewed against the club history.",
+     "adjudicationId": "3",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "3",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_davey/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B3: reviewed against the club history.",
+     "adjudicationId": "4",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "4",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_edwards/1": {
+    "rows": 2,
+    "current": {
+     "open": true,
+     "resolution": null,
+     "adjudicationId": null,
+     "adminUserId": null,
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "5",
+      "adminUserId": "1",
+      "reopened": true
+     }
+    ]
+   }
+  },
+  "cand1": {
+   "afltables:players/J/Jack_Hayes1.html": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance D0: reviewed against the club history.",
+     "adjudicationId": "6",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "6",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ],
+    "dob": "1997-03-06",
+    "disputed": false
+   },
+   "afltables:players/R/Roan_Steele.html": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance D1: reviewed against the club history.",
+     "adjudicationId": "7",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "7",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ],
+    "dob": "2002-09-19",
+    "disputed": false
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_black/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B0: reviewed against the club history.",
+     "adjudicationId": "1",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "1",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_cadman/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B1: reviewed against the club history.",
+     "adjudicationId": "2",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "2",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_cornelius/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B2: reviewed against the club history.",
+     "adjudicationId": "3",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "3",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_davey/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B3: reviewed against the club history.",
+     "adjudicationId": "4",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "4",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_edwards/1": {
+    "rows": 1,
+    "current": {
+     "open": true,
+     "resolution": null,
+     "adjudicationId": null,
+     "adminUserId": null,
+     "reopened": false
+    },
+    "accepted": []
+   }
+  },
+  "cand3": {
+   "afltables:players/J/Jack_Hayes1.html": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance D0: reviewed against the club history.",
+     "adjudicationId": "6",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "6",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ],
+    "dob": "1997-03-06",
+    "disputed": false
+   },
+   "afltables:players/R/Roan_Steele.html": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance D1: reviewed against the club history.",
+     "adjudicationId": "7",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "7",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ],
+    "dob": "2002-09-19",
+    "disputed": false
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_black/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B0: reviewed against the club history.",
+     "adjudicationId": "1",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "1",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_cadman/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B1: reviewed against the club history.",
+     "adjudicationId": "2",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "2",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_cornelius/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B2: reviewed against the club history.",
+     "adjudicationId": "3",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "3",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_davey/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B3: reviewed against the club history.",
+     "adjudicationId": "4",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "4",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_edwards/1": {
+    "rows": 1,
+    "current": {
+     "open": true,
+     "resolution": null,
+     "adjudicationId": null,
+     "adminUserId": null,
+     "reopened": false
+    },
+    "accepted": []
+   }
+  },
+  "chg": {
+   "afltables:players/J/Jack_Hayes1.html": {
+    "rows": 1,
+    "current": {
+     "open": true,
+     "resolution": null,
+     "adjudicationId": null,
+     "adminUserId": null,
+     "reopened": false
+    },
+    "accepted": [],
+    "dob": "1997-03-06",
+    "disputed": true
+   },
+   "afltables:players/R/Roan_Steele.html": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance D1: reviewed against the club history.",
+     "adjudicationId": "7",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "7",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ],
+    "dob": "2002-09-19",
+    "disputed": false
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_black/1": {
+    "rows": 1,
+    "current": {
+     "open": true,
+     "resolution": null,
+     "adjudicationId": null,
+     "adminUserId": null,
+     "reopened": false
+    },
+    "accepted": []
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_cadman/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B1: reviewed against the club history.",
+     "adjudicationId": "2",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "2",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_cornelius/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B2: reviewed against the club history.",
+     "adjudicationId": "3",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "3",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_davey/1": {
+    "rows": 1,
+    "current": {
+     "open": false,
+     "resolution": "accepted: ISSUE-421 E2E synthetic acceptance B3: reviewed against the club history.",
+     "adjudicationId": "4",
+     "adminUserId": "1",
+     "reopened": false
+    },
+    "accepted": [
+     {
+      "adjudicationId": "4",
+      "adminUserId": "1",
+      "reopened": false
+     }
+    ]
+   },
+   "draftguru-person:https://www.draftguru.com.au/players/aaron_edwards/1": {
+    "rows": 1,
+    "current": {
+     "open": true,
+     "resolution": null,
+     "adjudicationId": null,
+     "adminUserId": null,
+     "reopened": false
+    },
+    "accepted": []
+   }
+  }
+ }
+}

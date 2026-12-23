@@ -1,0 +1,39 @@
+== ui prep 2026-12-22T21:48:10Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2
+ui-copy rc=0 2s 2026-12-22T21:48:12Z
+ui-seed rc=0 1s 2026-12-22T21:48:13Z
+seeded synthetic admin 1
+== ui prep done 2026-12-22T21:48:13Z
+== ui build 2026-12-22T21:48:13Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2
+ui-build rc=0 2559s 2026-12-22T22:30:52Z
+BUILD_ID lazzHUqrBJbNKXjq-IJSg
+116:├ ƒ /admin/player-links/discrepancies
+== ui build done 2026-12-22T22:30:52Z
+== ui run 2026-12-22T22:35:04Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2
+health 200
+unauthenticated GET discrepancies -> 307 http://127.0.0.1:3640/admin/login
+ui-capture rc=0 48s 2026-12-22T22:35:54Z
+2026-12-22T22:35:13.313Z capture shot 01-open-1440-full
+2026-12-22T22:35:13.375Z capture dob row player 6356
+2026-12-22T22:35:14.379Z capture R2-L1 open birth-date decision @390px: block x=25.6 w=342.0 right=367.6 -> PASS
+2026-12-22T22:35:14.449Z capture shot 02-open-dob-390-view
+2026-12-22T22:35:14.574Z capture R2-L1 open backlog decision @390px: block x=25.6 w=342.0 right=367.6 -> PASS
+2026-12-22T22:35:14.647Z capture shot 03-open-backlog-390-view
+2026-12-22T22:35:15.925Z capture accept dob 6356: row left the list after refresh
+2026-12-22T22:35:43.081Z capture accept backlog "Aaron Black": TIMEOUT
+2026-12-22T22:35:43.829Z capture shot 04-accepted-history-1440-full
+2026-12-22T22:35:43.841Z capture rows offering a reopen: 2
+2026-12-22T22:35:44.336Z capture R2-L1 accepted birth-date decision + history + reopen @390px: block x=25.6 w=342.0 right=367.6 -> PASS
+2026-12-22T22:35:44.388Z capture shot 05-accepted-dob-390-view
+2026-12-22T22:35:45.048Z capture reopen dob 6356: row left the list after refresh
+2026-12-22T22:35:45.859Z capture accepted row marked reopened: 1
+2026-12-22T22:35:48.824Z capture shot 06a-after-reopen-dob-accepted-1440-full
+2026-12-22T22:35:52.880Z capture shot 06b-after-reopen-dob-open-1440-full
+2026-12-22T22:35:52.914Z capture open row naming its origin: 1
+2026-12-22T22:35:53.849Z capture R2-L1 reopened open row @390px: block x=25.6 w=342.0 right=367.6 -> PASS
+2026-12-22T22:35:53.927Z capture shot 07-after-reopen-dob-390-view
+2026-12-22T22:35:53.927Z capture console errors 0; aborted off-host requests 0
+ui-state rc=0 0s 2026-12-22T22:35:54Z
+== ui run done 2026-12-22T22:35:54Z
+== ui stop 2026-12-22T22:37:47Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2
+3640 free
+== ui stop done 2026-12-22T22:37:59Z

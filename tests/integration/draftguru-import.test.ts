@@ -10,13 +10,17 @@ import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { sql } from '@/db/client';
-import { acceptBacklogDiscrepancyLocked, listBacklogDiscrepancies } from '@/db/queries/player-discrepancies';
+import {
+  acceptBacklogDiscrepancyLocked, listBacklogDiscrepancies, reopenDiscrepancyLocked,
+} from '@/db/queries/player-discrepancies';
 import { confirmUnlinked, resolveLink, resolveLockedLink } from '@/db/queries/player-links';
 
 import { lockDraftTables, unlockDraftTables } from './draft-lock';
 import { createImportRoleParityHarness } from './import-role-parity';
 import { resolveTestPython } from '../python-interpreter';
 import { requireSourceSnapshot } from '../source-snapshots';
+import { REPLAYABLE_ACCEPTANCES_SQL, UNLEDGERED_RESOLUTIONS_SQL } from '../../src/lib/data-issue-adjudication';
+import { replayDataIssueAdjudications } from '../../tools/migration/replay_data_issue_adjudications';
 
 /*
  * TEST DATABASE SAFETY — this must run before anything imports a production helper.
@@ -61,6 +65,17 @@ process.env.AFLDB_IMPORT_DATABASE_URL = process.env.AFLDB_TEST_DATABASE_URL;
  * does not depend on a completed fitzRoy core import. It never fabricates the six
  * ledger values: it reads the real tracked ledger.
  */
+
+/**
+ * Fixture cleanup of `data_issue_adjudications` rows, which migration 120 makes append-only for every role (review RP
+ * LOW-3): the owner lifts the trigger for this one statement inside the caller's transaction, so a failure leaves it
+ * in place.
+ */
+async function deleteLedgerRows(tx: postgres.TransactionSql, where: postgres.PendingQuery<postgres.Row[]>): Promise<void> {
+  await tx`ALTER TABLE data_issue_adjudications DISABLE TRIGGER data_issue_adjudications_append_only`;
+  await tx`DELETE FROM data_issue_adjudications WHERE ${where}`;
+  await tx`ALTER TABLE data_issue_adjudications ENABLE TRIGGER data_issue_adjudications_append_only`;
+}
 
 const root = process.cwd();
 const LEDGER_PATH = join(root, 'data', 'reference', 'draftguru-link-decisions.json');
@@ -589,15 +604,25 @@ describe.skipIf(!canRun)(
         expect(await accept({ expectedReportedGames: person.games + 1 })).toMatchObject({ ok: false });
         expect(await issueRows()).toEqual(prior);
 
-        expect(await accept()).toEqual({ ok: true, issueId: person.issueId, resolution: `accepted: ${reason}` });
+        const acceptedResult = await accept();
+        expect(acceptedResult).toEqual({ ok: true, issueId: person.issueId, resolution: `accepted: ${reason}`,
+          adjudicationId: expect.stringMatching(/^[1-9][0-9]*$/), subjectKey: key });
+        const adjudicationId = acceptedResult.ok ? acceptedResult.adjudicationId : '';
         const afterAccept = await issueRows();
         const accepted = afterAccept.find((r) => r.id === person.issueId)!;
         expect(afterAccept).toEqual([...history, accepted]);
         expect(accepted).toMatchObject({ id: person.issueId, open: false, resolution: `accepted: ${reason}` });
         expect(accepted.details).toMatchObject({
           reported_games: person.games,
-          acceptance: { version: 1, workflow: 'AFLDB-ISSUE-419', admin_user_id: admin.id, reason },
+          acceptance: { version: 2, workflow: 'AFLDB-ISSUE-419', adjudication_id: Number(adjudicationId), admin_user_id: admin.id, reason },
         });
+        // AFLDB-ISSUE-421: the durable decision (written by the import role, in the same transaction), keyed on the
+        // writer's stable issue key and the accepted figure, attributed to the administrator.
+        const ledger = () => sql<{ id: string; decision: string; reason: string; adminUserId: number; evidence: unknown; supersedesId: string | null }[]>`
+          SELECT id::text AS id, decision, reason, admin_user_id AS "adminUserId", evidence, supersedes_id::text AS "supersedesId"
+            FROM data_issue_adjudications WHERE issue_type = 'unlinked_player_with_games' AND subject_key = ${key} ORDER BY id`;
+        expect(await ledger()).toEqual([{ id: adjudicationId, decision: 'accepted', reason, adminUserId: admin.id,
+          evidence: { reported_games: person.games }, supersedesId: null }]);
         expect(await accept()).toMatchObject({ ok: false, error: expect.stringContaining('already resolved') });
         // The page's read model (app role) classifies the person as accepted, and no longer as open.
         const pageRow = async (filter: 'open' | 'accepted') => (await listBacklogDiscrepancies(
@@ -662,9 +687,194 @@ describe.skipIf(!canRun)(
           { open: true, resolution: null },
         ]);
         expect(await issueRows()).toEqual(afterAccept);
+
+        // AFLDB-ISSUE-421: a rebuild replaces data_issues with the writer's output (every human resolution gone, the
+        // backlog filed open again); the replay puts the acceptance back on the rebuilt row. Then the audited reopen
+        // (AFLDB-ISSUE-419 Q2). Both rolled back.
+        const replayFor = async (tx: postgres.TransactionSql) =>
+          (await replayDataIssueAdjudications(tx)).results.filter((r) => r.subjectKey === key).map((r) => r.outcome);
+        let rebuilt: Record<string, unknown> | undefined;
+        try {
+          await sql.begin(async (tx) => {
+            await tx.unsafe('SET LOCAL statement_timeout = 0');
+            const rowsNow = () => tx<{ open: boolean; resolution: string | null; acceptance: Record<string, unknown> | null }[]>`
+              SELECT resolved_at IS NULL AS open, resolution, details -> 'acceptance' AS acceptance FROM data_issues
+               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+            const audit = async () => (await tx<{ n: number }[]>`
+              SELECT (SELECT count(*) FROM auth_audit_log)::int + (SELECT count(*) FROM data_edits)::int
+                     + (SELECT count(*) FROM data_issue_adjudications)::int AS n`)[0].n;
+            const audit0 = await audit();
+            await tx`DELETE FROM data_issues WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key}`;
+            const [refiled] = await tx.unsafe(writer);
+            const open = await rowsNow();
+            // Review RP MED-2: the read-only prediction (the page banner, --phase adjudications) names exactly this
+            // acceptance before the replay, and nothing after it. Review RP MED-3: the replayed row is ledger-linked, so
+            // it is never counted as a loss; stripped of its link it is (a pre-ledger or operator resolution).
+            const pendingIds = async () => (await tx.unsafe<{ adjudicationId: string; issueId: string }[]>(REPLAYABLE_ACCEPTANCES_SQL))
+              .filter((r) => r.adjudicationId === adjudicationId);
+            const unledgered = async () => (await tx.unsafe<{ subject: string }[]>(UNLEDGERED_RESOLUTIONS_SQL))
+              .filter((r) => r.subject === key).length;
+            const pendingBefore = await pendingIds();
+            const first = await replayFor(tx);
+            const pendingAfter = await pendingIds();
+            const unledgeredLinked = await unledgered();
+            const replayed = await rowsNow();
+            const second = await replayFor(tx);
+            const [rerun] = await tx.unsafe(writer);
+            const afterRerun = await rowsNow();
+            const audit1 = await audit();
+            await tx`UPDATE data_issues SET details = details - 'acceptance'
+                      WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} AND resolved_at IS NOT NULL`;
+            const unledgeredStripped = await unledgered();
+            rebuilt = { refiled, open, first, replayed, second, rerun, afterRerun, auditDelta: audit1 - audit0,
+              pendingBefore, pendingAfter, unledgeredLinked, unledgeredStripped };
+            throw new Rollback('always rolled back');
+          });
+        } catch (error) {
+          if (!(error instanceof Rollback)) throw error;
+        }
+        expect(rebuilt?.refiled).toMatchObject({ opened: 1 });
+        expect(rebuilt?.open).toEqual([{ open: true, resolution: null, acceptance: null }]);
+        expect(rebuilt?.first).toEqual(['applied']);
+        expect(rebuilt?.replayed).toEqual([{ open: false, resolution: `accepted: ${reason}`, acceptance: expect.objectContaining({
+          version: 2, adjudication_id: Number(adjudicationId), admin_user_id: admin.id, reason,
+          replayed: expect.objectContaining({ tool: 'tools/migration/replay_data_issue_adjudications.ts' }) }) }]);
+        expect(rebuilt?.second).toEqual(['already_applied']);
+        expect(rebuilt?.rerun).toEqual({ opened: 0, refreshed: 0, resolved: 0, superseded: 0 });
+        expect(rebuilt?.afterRerun).toEqual(rebuilt?.replayed);
+        expect(rebuilt?.auditDelta).toBe(0);                    // no fabricated audit, edit or ledger row
+        expect(rebuilt?.pendingBefore).toEqual([{ adjudicationId, issueType: 'unlinked_player_with_games', subjectKey: key,
+          issueId: expect.stringMatching(/^[1-9][0-9]*$/) }]);
+        expect(rebuilt?.pendingAfter).toEqual([]);
+        expect(rebuilt?.unledgeredLinked).toBe(0);
+        // The same human resolution without its ledger link: a promotion would lose it, so it is counted.
+        expect(rebuilt?.unledgeredStripped).toBe(1);
+
+        let changedAfterRebuild: unknown;
+        try {
+          await sql.begin(async (tx) => {
+            await tx.unsafe('SET LOCAL statement_timeout = 0');
+            await tx`DELETE FROM data_issues WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key}`;
+            await tx`UPDATE draft_persons SET reported_games = reported_games + 1 WHERE id = ${person.id}`;
+            await tx.unsafe(writer);
+            const outcome = await replayFor(tx);
+            const [{ open }] = await tx<{ open: number }[]>`
+              SELECT count(*)::int AS open FROM data_issues
+               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} AND resolved_at IS NULL`;
+            changedAfterRebuild = { outcome, open };
+            throw new Rollback('always rolled back');
+          });
+        } catch (error) {
+          if (!(error instanceof Rollback)) throw error;
+        }
+        expect(changedAfterRebuild).toEqual({ outcome: ['evidence_changed'], open: 1 });
+
+        const reopenReason = 'Reopened for a fresh review of the club history (AFLDB-ISSUE-419 fixture).';
+        let reopened: Record<string, unknown> | undefined;
+        try {
+          await sql.begin(async (tx) => {
+            await tx.unsafe('SET LOCAL statement_timeout = 0');
+            const result = await reopenDiscrepancyLocked(tx, {
+              issueType: 'unlinked_player_with_games', issueId: person.issueId, reason: reopenReason, adminUserId: admin.id });
+            const rows = await tx<{ open: boolean; resolution: string | null; reopened: unknown }[]>`
+              SELECT resolved_at IS NULL AS open, resolution, details -> 'reopened' AS reopened FROM data_issues
+               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+            const ledgerRows = await tx<{ decision: string; supersedesId: string | null }[]>`
+              SELECT decision, supersedes_id::text AS "supersedesId" FROM data_issue_adjudications
+               WHERE issue_type = 'unlinked_player_with_games' AND subject_key = ${key} ORDER BY id`;
+            // The real writer takes the reopened row over unchanged: no duplicate, no needless refresh.
+            const [writerRun] = await tx.unsafe(writer);
+            const outcome = await replayFor(tx);
+            reopened = { result, rows, ledgerRows, writerRun, outcome };
+            throw new Rollback('always rolled back');
+          });
+        } catch (error) {
+          if (!(error instanceof Rollback)) throw error;
+        }
+        expect(reopened?.result).toMatchObject({ ok: true, resolvedIssueId: person.issueId });
+        expect(reopened?.rows).toEqual([
+          ...history.map((r) => ({ open: false, resolution: r.resolution, reopened: null })),
+          { open: false, resolution: `accepted: ${reason}`, reopened: expect.objectContaining({ admin_user_id: admin.id, reason: reopenReason }) },
+          { open: true, resolution: null, reopened: null },
+        ]);
+        expect(reopened?.ledgerRows).toEqual([{ decision: 'accepted', supersedesId: null }, { decision: 'reopened', supersedesId: adjudicationId }]);
+        expect(reopened?.writerRun).toEqual({ opened: 0, refreshed: 0, resolved: 0, superseded: 0 });
+        expect(reopened?.outcome).toEqual(['reopened']);
+        expect(await issueRows()).toEqual(afterAccept);
+
+        // Review RP MED-1: a replay that overlaps an administrator's reopen. The reopen (import role) holds the
+        // person's row lock, uncommitted; the replay (import role, rolled back) reads the heads (the acceptance is
+        // still the head), then waits on that person. The reopen commits a new open row presenting the accepted
+        // evidence and a `reopened` head. Re-read under the subject lock, the replay must apply nothing
+        // (`superseded`); before the fix it resolved the reopened row again under the superseded acceptance.
+        const raceReopen = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
+        const raceReplay = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
+        let committed: Awaited<ReturnType<typeof reopenDiscrepancyLocked>> | undefined;
+        let release: () => void = () => {};
+        try {
+          const released = new Promise<void>((resolve) => { release = resolve; });
+          let holding!: () => void;
+          const held = new Promise<void>((resolve) => { holding = resolve; });
+          const reopenDone = raceReopen.begin(async (tx) => {
+            committed = await reopenDiscrepancyLocked(tx, {
+              issueType: 'unlinked_player_with_games', issueId: person.issueId, reason: reopenReason, adminUserId: admin.id });
+            holding();
+            await released;
+          });
+          await held;
+          expect(committed).toMatchObject({ ok: true });
+          let race: { outcome: string[]; rows: { open: boolean; resolution: string | null }[] } | undefined;
+          let replayPid: number | undefined;
+          const replayDone = raceReplay.begin(async (tx) => {
+            await tx.unsafe('SET LOCAL statement_timeout = 0');
+            replayPid = (await tx<{ pid: number }[]>`SELECT pg_backend_pid() AS pid`)[0].pid;
+            const outcome = await replayFor(tx);
+            const rows = await tx<{ open: boolean; resolution: string | null }[]>`
+              SELECT resolved_at IS NULL AS open, resolution FROM data_issues
+               WHERE issue_type = 'unlinked_player_with_games' AND issue_key = ${key} ORDER BY id`;
+            race = { outcome, rows };
+            throw new Rollback('always rolled back');
+          }).catch((error) => { if (!(error instanceof Rollback)) throw error; });
+          // Deterministic overlap: the replay is blocked on a lock the uncommitted reopen holds (pg_locks, which every
+          // role may read in full).
+          let waiting = false;
+          for (let i = 0; i < 600 && !waiting; i += 1) {
+            const [w] = replayPid === undefined ? [{ n: 0 }] : await sql<{ n: number }[]>`
+              SELECT count(*)::int AS n FROM pg_locks WHERE pid = ${replayPid} AND NOT granted`;
+            waiting = w.n > 0;
+            if (!waiting) await new Promise((resolve) => setTimeout(resolve, 100));
+          }
+          expect(waiting, 'the replay waits on the reopen\'s person lock').toBe(true);
+          release();
+          await reopenDone;
+          await replayDone;
+          expect(race?.outcome).toEqual(['superseded']);
+          expect(race?.rows).toEqual([
+            ...history.map((r) => ({ open: false, resolution: r.resolution })),
+            { open: false, resolution: `accepted: ${reason}` },
+            { open: true, resolution: null },                     // the reopened row stays open
+          ]);
+        } finally {
+          release();                                              // never leave the reopen holding its locks
+          await raceReopen.end({ timeout: 5 });
+          await raceReplay.end({ timeout: 5 });
+          // Undo the committed reopen exactly: its open row, its marker, and its ledger row (append-only: the trigger
+          // is lifted for this one owner-side fixture cleanup, in one transaction).
+          if (committed?.ok) {
+            const undo = committed;
+            await sql.begin(async (tx) => {
+              await tx`DELETE FROM data_issues WHERE id = ${undo.openIssueId}::bigint`;
+              await tx`UPDATE data_issues SET details = details - 'reopened' WHERE id = ${person.issueId}::bigint`;
+              await deleteLedgerRows(tx, tx`id = ${undo.adjudicationId}::bigint`);
+            });
+          }
+        }
+        expect(await issueRows()).toEqual(afterAccept);
       } finally {
         await importSql.end({ timeout: 5 });
-        // The accepted row is this file's (afterAll deletes every backlog issue it opened); the admin is not.
+        // The accepted row is this file's (afterAll deletes every backlog issue it opened); the admin and its ledger
+        // row are not.
+        await sql.begin((tx) => deleteLedgerRows(tx, tx`issue_type = 'unlinked_player_with_games' AND subject_key = ${key}`));
         await sql`DELETE FROM auth_users WHERE id = ${admin.id}`;
       }
     }, 900_000);

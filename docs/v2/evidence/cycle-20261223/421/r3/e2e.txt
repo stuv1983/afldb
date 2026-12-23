@@ -1,0 +1,77 @@
+== e2e live start 2026-12-23T00:37:01Z head efe3a3d8259884162cb24070c27085da26c465d7 node v22.23.2 status 0 club-list label club-lists-20260905
+drop-db: afldb_v2_p421live_test dropped
+live-copy rc=0 2s 2026-12-23T00:37:04Z
+live-state0 rc=0 1s 2026-12-23T00:37:05Z
+live-accept rc=0 1s 2026-12-23T00:37:06Z
+live-state1 rc=0 1s 2026-12-23T00:37:07Z
+live-import-dg rc=0 42s 2026-12-23T00:37:49Z
+live-import-dob rc=0 2s 2026-12-23T00:37:51Z
+live-state2 rc=0 1s 2026-12-23T00:37:52Z
+live-replay-dry rc=0 1s 2026-12-23T00:37:53Z
+data_issue adjudications (dry run, rolled back): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+live-gates rc=0 1s 2026-12-23T00:37:54Z
+{"db":"afldb_v2_p421live_test","replay":{"verdict":"PASS","pending":0,"lines":["no standing acceptance is replayable but unapplied"]},"unledgered":{"verdict":"PASS","count":0,"lines":["0 rows: every human resolution of the two types is in the ledger"]}}
+== e2e live done 2026-12-23T00:37:54Z
+== e2e rebuild start 2026-12-23T00:37:55Z head efe3a3d8259884162cb24070c27085da26c465d7 node v22.23.2 status 0 club-list label club-lists-20260905
+drop-db: afldb_v2_rb_p421b_test dropped
+rb-create rc=0 0s 2026-12-23T00:37:57Z
+rb-run rc=0 603s 2026-12-23T00:48:00Z
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION first_kick_goal_rows_missing_provenance = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION PASSED: 91 checks
+
+Rebuild complete.
+WARNING: NO BRIDGE (--draftguru-bridge not given) — draft picks will be UNLINKED; Grid Solver draft builders will be near-empty (AFLDB-ISSUE-379)
+rb-state rc=0 1s 2026-12-23T00:48:01Z
+== e2e rebuild done 2026-12-23T00:48:01Z
+== e2e promote start 2026-12-23T00:48:02Z head efe3a3d8259884162cb24070c27085da26c465d7 node v22.23.2 status 0 club-list label club-lists-20260905
+dump-live rc=0 8s 2026-12-23T00:48:10Z
+dump-rebuilt rc=0 7s 2026-12-23T00:48:17Z
+885a3e8c4c7dea8b32a1e1082db6e9ac18dd5575af1c0b5c6d3848b9f5c59ea1  /mnt/ssd/afldb-cycle-20261223/P/e2e/live.dump
+1538cd5cb6a9128ab78ed9eeb967e377134ada4d3dcebcfdde380639eb953f4e  /mnt/ssd/afldb-cycle-20261223/P/e2e/rebuilt.dump
+plan rc=0 1s 2026-12-23T00:48:18Z
+77:           --single-transaction --exit-on-error --table=data_issue_adjudications '/mnt/ssd/afldb-cycle-20261223/P/e2e/live.dump'
+drop-db: afldb_v2_p421cand_test dropped
+cand-create rc=0 2s 2026-12-23T00:48:21Z
+24
+cand-truncate rc=0 1s 2026-12-23T00:48:22Z
+cand-reinstate rc=0 1s 2026-12-23T00:48:23Z
+cand-resync rc=0 1s 2026-12-23T00:48:24Z
+cand-privileges rc=0 1s 2026-12-23T00:48:25Z
+cand-overrides rc=0 1s 2026-12-23T00:48:26Z
+cand-state0 rc=0 1s 2026-12-23T00:48:27Z
+drop-db: afldb_v2_p421pre_test dropped
+pre-copy rc=0 2s 2026-12-23T00:48:30Z
+cand-gates-before rc=0 1s 2026-12-23T00:48:31Z
+{"db":"afldb_v2_p421cand_test","replay":{"verdict":"FAIL","pending":6,"lines":["6 standing acceptance(s) are replayable but not applied: the discrepancy replay was skipped.","ledger 1 unlinked_player_with_games draftguru-person:https://www.draftguru.com.au/players/aaron_black/1 -> open issue 3","ledger 2 unlinked_player_with_games draftguru-person:https://www.draftguru.com.au/players/aaron_cadman/1 -> open issue 4","ledger 3 unlinked_player_with_games draftguru-person:https://www.draftguru.com.au/players/aaron_cornelius/1 -> open issue 5","ledger 4 unlinked_player_with_games draftguru-person:https://www.draftguru.com.au/players/aaron_davey/1 -> open issue 6","ledger 6 dob_conflict afltables:players/J/Jack_Hayes1.html -> open issue 1","ledger 7 dob_conflict afltables:players/R/Roan_Steele.html -> open issue 2","run, as the import role: node --import tsx tools/migration/replay_data_issue_adjudications.ts --expect-database afldb_v2_p421cand_test (dry run), then --apply (docs/production-promotion.md section 8 step 1), then npm run db:promotion:check -- --phase adjudications"]},"unledgered":{"verdict":"PASS","count":0,"lines":["0 rows: every human resolution of the two types is in the ledger"]}}
+cand-replay-wrongdb rc=1 (must be non-zero)
+replay: database afldb_v2_p421cand_test as afldb_import (workflow AFLDB-ISSUE-419)
+replay failed (nothing committed): connected to afldb_v2_p421cand_test, not the expected afldb_prod; nothing was read or written
+cand-replay-dry rc=0 1s 2026-12-23T00:48:33Z
+data_issue adjudications (dry run, rolled back): 7 subject(s); applied 6, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+cand-replay rc=0 1s 2026-12-23T00:48:34Z
+data_issue adjudications (APPLIED): 7 subject(s); applied 6, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+cand-gates-after rc=0 1s 2026-12-23T00:48:35Z
+{"db":"afldb_v2_p421cand_test","replay":{"verdict":"PASS","pending":0,"lines":["no standing acceptance is replayable but unapplied"]},"unledgered":{"verdict":"PASS","count":0,"lines":["0 rows: every human resolution of the two types is in the ledger"]}}
+cand-state1 rc=0 1s 2026-12-23T00:48:36Z
+cand-replay2 rc=0 0s 2026-12-23T00:48:36Z
+data_issue adjudications (APPLIED): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+cand-state2 rc=0 1s 2026-12-23T00:48:37Z
+cand-import-dg rc=0 43s 2026-12-23T00:49:20Z
+cand-import-dob rc=0 2s 2026-12-23T00:49:22Z
+cand-state3 rc=0 0s 2026-12-23T00:49:22Z
+cand-replay3 rc=0 1s 2026-12-23T00:49:23Z
+data_issue adjudications (APPLIED): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+== e2e promote done 2026-12-23T00:49:23Z
+== e2e changed start 2026-12-23T00:49:24Z head efe3a3d8259884162cb24070c27085da26c465d7 node v22.23.2 status 0 club-list label club-lists-20260905
+drop-db: afldb_v2_p421chg_test dropped
+chg-copy rc=0 2s 2026-12-23T00:49:27Z
+chg-mutate rc=0 5s 2026-12-23T00:49:32Z
+{"db":"afldb_v2_p421chg_test","backlogSubject":"draftguru-person:https://www.draftguru.com.au/players/aaron_black/1","writer":{"opened":0,"refreshed":1,"resolved":0,"superseded":0},"dobSubject":"afltables:players/J/Jack_Hayes1.html","dobIssue":"1"}
+chg-replay rc=0 1s 2026-12-23T00:49:33Z
+  evidence_changed: adjudication 1 unlinked_player_with_games draftguru-person:https://www.draftguru.com.au/players/aaron_black/1 (issue 3)
+  reopened: adjudication 8 unlinked_player_with_games draftguru-person:https://www.draftguru.com.au/players/aaron_edwards/1
+data_issue adjudications (APPLIED): 7 subject(s); applied 4, already_applied 0, evidence_changed 2, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+chg-state rc=0 1s 2026-12-23T00:49:34Z
+chg-gates rc=0 1s 2026-12-23T00:49:35Z
+{"db":"afldb_v2_p421chg_test","replay":{"verdict":"PASS","pending":0,"lines":["no standing acceptance is replayable but unapplied"]},"unledgered":{"verdict":"PASS","count":0,"lines":["0 rows: every human resolution of the two types is in the ledger"]}}
+== e2e changed done 2026-12-23T00:49:35Z

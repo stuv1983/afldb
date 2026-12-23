@@ -1,0 +1,73 @@
+{
+  "format": "afldb.data_issue_adjudication_replay.v1",
+  "subjects": 7,
+  "counts": {
+    "applied": 0,
+    "already_applied": 6,
+    "evidence_changed": 0,
+    "no_open_issue": 0,
+    "reopened": 1,
+    "unresolved_identity": 0,
+    "ambiguous_identity": 0,
+    "superseded": 0
+  },
+  "results": [
+    {
+      "adjudicationId": "6",
+      "issueType": "dob_conflict",
+      "subjectKey": "afltables:players/J/Jack_Hayes1.html",
+      "outcome": "already_applied",
+      "issueId": "1",
+      "playerId": 6356
+    },
+    {
+      "adjudicationId": "7",
+      "issueType": "dob_conflict",
+      "subjectKey": "afltables:players/R/Roan_Steele.html",
+      "outcome": "already_applied",
+      "issueId": "2",
+      "playerId": 11113
+    },
+    {
+      "adjudicationId": "1",
+      "issueType": "unlinked_player_with_games",
+      "subjectKey": "draftguru-person:https://www.draftguru.com.au/players/aaron_black/1",
+      "playerId": null,
+      "outcome": "already_applied",
+      "issueId": "3"
+    },
+    {
+      "adjudicationId": "2",
+      "issueType": "unlinked_player_with_games",
+      "subjectKey": "draftguru-person:https://www.draftguru.com.au/players/aaron_cadman/1",
+      "playerId": null,
+      "outcome": "already_applied",
+      "issueId": "4"
+    },
+    {
+      "adjudicationId": "3",
+      "issueType": "unlinked_player_with_games",
+      "subjectKey": "draftguru-person:https://www.draftguru.com.au/players/aaron_cornelius/1",
+      "playerId": null,
+      "outcome": "already_applied",
+      "issueId": "5"
+    },
+    {
+      "adjudicationId": "4",
+      "issueType": "unlinked_player_with_games",
+      "subjectKey": "draftguru-person:https://www.draftguru.com.au/players/aaron_davey/1",
+      "playerId": null,
+      "outcome": "already_applied",
+      "issueId": "6"
+    },
+    {
+      "adjudicationId": "8",
+      "issueType": "unlinked_player_with_games",
+      "subjectKey": "draftguru-person:https://www.draftguru.com.au/players/aaron_edwards/1",
+      "outcome": "reopened",
+      "issueId": null,
+      "playerId": null
+    }
+  ],
+  "applied": true
+}

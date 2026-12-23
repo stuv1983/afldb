@@ -1,0 +1,33 @@
+{
+  "banner1440": {
+    "present": true,
+    "text": "6 recorded acceptance(s) are not yet applied on this database: the post-promotion replay has not been run here since the last rebuild, promotion or import, so those discrepancies show as open. They are not superseded and need no new decision; the operator runs tools/migration/replay_data_issue_adjudications.ts --apply (docs/production-promotion.md section 8).",
+    "box": {
+      "x": 304,
+      "y": 268.03125,
+      "width": 1104,
+      "height": 82.796875
+    }
+  },
+  "banner390": {
+    "present": true,
+    "text": "6 recorded acceptance(s) are not yet applied on this database: the post-promotion replay has not been run here since the last rebuild, promotion or import, so those discrepancies show as open. They are not superseded and need no new decision; the operator runs tools/migration/replay_data_issue_adjudications.ts --apply (docs/production-promotion.md section 8).",
+    "box": {
+      "x": 16,
+      "y": 409.078125,
+      "width": 358,
+      "height": 197.875
+    }
+  },
+  "historiesOpened": 7,
+  "labels": {
+    "notYetReplayed": 6,
+    "changedEvidence": 0
+  },
+  "label390": {
+    "x": 25.59375,
+    "y": 376.46875,
+    "width": 342,
+    "height": 118.3125
+  }
+}

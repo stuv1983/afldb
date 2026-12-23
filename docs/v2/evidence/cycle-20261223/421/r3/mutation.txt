@@ -1,0 +1,54 @@
+== chain8 start 2026-12-23T01:32:38Z head efe3a3d8259884162cb24070c27085da26c465d7 status 0
+waiting for server to start.... done
+server started
+mutated
+ tools/migration/replay_data_issue_adjudications.ts | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+refused: afldb_v2_p421mut_test does not exist
+mut-copy rc=0 4s 2026-12-23T01:32:43Z
+mut-run rc=1 1523s 2026-12-23T01:58:06Z
+   ✓ AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips) 288ms
+   ✓ AFLDB-ISSUE-412: the DraftGuru Stage A snapshot is staged (absence fails, never skips) 1ms
+     ✓ has its reference prerequisites loaded 1ms
+       ✓ imports the accepted Stage A population  42206ms
+       ✓ registers one DraftGuru external identity per person, ordinals intact 18ms
+       ✓ applies every explicit afltables decision to the existing canonical player 10ms
+       ✓ creates exactly one minimal seed per draftguru decision, with nothing private 16ms
+       ✓ leaves the confirmed_unlinked person genuinely unlinked 3ms
+       ✓ leaves every unbridged person unmatched — no automatic fallback 5ms
+       ✓ enforces the frozen column contracts 19ms
+       ✓ reproduces the frozen name_key rule, not the SQL normaliser 76ms
+       ✓ is idempotent over identical inputs  44109ms
+       ✓ records the unbridged matching backlog as one open issue per person, and a re-run adds none (AFLDB-ISSUE-416)  44332ms
+       ✓ resolves the backlog issue when an administrator links the person, in the same transaction (AFLDB-ISSUE-416) 68ms
+       × keeps an administrator acceptance through an unchanged re-import and reopens on changed games (AFLDB-ISSUE-419) 77434ms
+       ✓ does not touch an admin-created pick it does not own  43689ms
+       ✓ links a person through an admissible bridge  87849ms
+       ✓ halts and rolls back when a bridge contradicts an explicit decision  19950ms
+       ✓ is idempotent when the same bridge dataset is loaded twice  131504ms
+       ✓ halts and creates no replacement when a bridge names an unregistered afltables target  63738ms
+       ✓ export_person_bridge --resolve-against withholds an unregistered identity, and the filtered deployment dataset imports with 0 HALTs  89373ms
+       ✓ halts, creates no replacement player, and changes nothing  63428ms
+       ✓ leaves an admin-owned row sharing a source row's natural key untouched  43665ms
+       ✓ preserves an admin link across a source reload  88585ms
+       ✓ halts when one person carries contradictory decisions across two picks  63730ms
+       ✓ replays a durable admin override after a destructive DraftGuru reload  87551ms
+       ✓ replays a real selection_facts correction, and leaves every other source field alone  130554ms
+       ✓ leaves an administrator-created player and selection standing through a reload  44191ms
+       ✓ rolls back partial source mutations and records a failed batch  79048ms
+     ✓ an identity reload that carries the audited pick (NULL pick_number) unchanged is not refused  36366ms
+     ✓ refuses an audited pick the snapshot does not carry — normal run and --dry-run — and writes nothing  48499ms
+     ✓ a changed dg_person_id on an audited person is a refused rewrite (D-5)  16644ms
+     ✓ a reviewed reconciliation naming the exact keys and digest is the only way past; REPLACE_CLUB needs an owner ruling  69452ms
+     ✓ a column an active override covers is not an effect: the replay restores it (ISSUE-160)  52217ms
+     ✓ matches a reload key with a NULL component NULL-safely, as reload_keyed does  441ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'applied' ] to deeply equal [ 'superseded' ]
+- Expected
++ Received
+-   "superseded",
+restored: status 0 head efe3a3d8259884162cb24070c27085da26c465d7
+mut-drop rc=0 0s 2026-12-23T01:58:06Z
+waiting for server to shut down.... done
+server stopped
+== chain8 done 2026-12-23T01:58:07Z

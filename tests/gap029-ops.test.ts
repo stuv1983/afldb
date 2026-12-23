@@ -48,10 +48,10 @@ describe('production profile', () => {
   it('parses cleanly and carries the reviewed production identity', () => {
     expect(prod.problems).toEqual([]);
     expect(PROFILE).toMatchObject({ PROFILE_NAME: 'production', EVIDENCE_CLASS: GENUINE, EXPECT_HOST: 'afldb-prod', EXPECT_USER: 'arm', EXPECT_SYSID: '7674454702926115004', EXPECT_OID: '66668',
-      EXPECT_DB: 'afldb_prod', EXPECT_DB_PORT: '5432', EXPECT_LEDGER_ROWS: '119', EXPECT_LEDGER_LAST: '119_draftguru_gate_app_read.sql',
-      EXPECT_LEDGER_NAMES_DIGEST: 'e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf', RELEASE_BASE_LEDGER_ROWS: '118',
+      EXPECT_DB: 'afldb_prod', EXPECT_DB_PORT: '5432', EXPECT_LEDGER_ROWS: '120', EXPECT_LEDGER_LAST: '120_data_issue_adjudications.sql',
+      EXPECT_LEDGER_NAMES_DIGEST: '3f4392a1d5653d49e3a8e36c6007c4672ecd1129b23e920ff7846cc74b8e4abd', RELEASE_BASE_LEDGER_ROWS: '118',
       RELEASE_BASE_LEDGER_LAST: '118_fixtures_unconfirmed_participants.sql', RELEASE_BASE_LEDGER_NAMES_DIGEST: 'e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b',
-      RELEASE_PENDING_MIGRATIONS: '119_draftguru_gate_app_read.sql', SSH_HOST: 'afldb' });
+      RELEASE_PENDING_MIGRATIONS: '119_draftguru_gate_app_read.sql 120_data_issue_adjudications.sql', SSH_HOST: 'afldb' });
   });
   it('expects exactly the migration ledger this revision ships, and the release base without exactly the pending migrations (AFLDB-ISSUE-351, migration 119)', () => {
     // Every *.sql the runner would apply is named NNN_lower_snake.sql and numbered 001..N (no filter: a stray file is a failure, not skipped).
@@ -69,26 +69,29 @@ describe('production profile', () => {
     expect(r.problems).toEqual([]);
     expect(r.legacy).toBe(false);
   });
-  it('a future migration added without moving the profile is refused (simulated 120 in a scratch tree)', () => {
+  // AFLDB-ISSUE-421 moved the profile to 120 (migration 120 joins the pending set; the release base stays production's 118),
+  // so the simulated future migration is now 121.
+  it('a future migration added without moving the profile is refused (simulated 121 in a scratch tree)', () => {
     const scratch = mkdtempSync(join(tmpdir(), 'i351-tree-'));
     try {
       mkdirSync(join(scratch, 'm'));
-      for (const f of [...TREE, '120_future_change.sql']) writeFileSync(join(scratch, 'm', f), '');
+      for (const f of [...TREE, '121_future_change.sql']) writeFileSync(join(scratch, 'm', f), '');
       const names = readdirSync(join(scratch, 'm')).filter((f) => f.endsWith('.sql'));
       const r = candidateLedgerProblems(read('tools/v2/gap029-ops/profile.production.env'), names);
-      expect(r.problems.join('\n')).toMatch(/EXPECT_LEDGER_ROWS is 119, but the revision's migration count is 120/);
+      expect(r.problems.join('\n')).toMatch(/EXPECT_LEDGER_ROWS is 120, but the revision's migration count is 121/);
       expect(r.problems.join('\n')).toMatch(/EXPECT_LEDGER_NAMES_DIGEST/);
-      expect(r.problems.join('\n')).toMatch(/RELEASE_PENDING_MIGRATIONS \(119_draftguru_gate_app_read\.sql\) is not exactly the revision's last 1 migration/);
+      expect(r.problems.join('\n')).toMatch(/RELEASE_PENDING_MIGRATIONS \(119_draftguru_gate_app_read\.sql 120_data_issue_adjudications\.sql\) is not exactly the revision's last 2 migration/);
     } finally { rmSync(scratch, { recursive: true, force: true }); }
-    // Moving EXPECT_* alone is not enough: the pending set must also name 120, so the release base stays production's 118.
-    const moved = read('tools/v2/gap029-ops/profile.production.env').replace('EXPECT_LEDGER_ROWS="119"', 'EXPECT_LEDGER_ROWS="120"')
-      .replace('EXPECT_LEDGER_LAST="119_draftguru_gate_app_read.sql"', 'EXPECT_LEDGER_LAST="120_future_change.sql"')
-      .replace(PROFILE.EXPECT_LEDGER_NAMES_DIGEST, ledgerNamesDigest([...TREE, '120_future_change.sql']));
-    expect(candidateLedgerProblems(moved, [...TREE, '120_future_change.sql']).problems.join()).toMatch(/RELEASE_PENDING_MIGRATIONS/);
-    expect(candidateLedgerProblems(moved.replace('RELEASE_PENDING_MIGRATIONS="119_draftguru_gate_app_read.sql"', 'RELEASE_PENDING_MIGRATIONS="119_draftguru_gate_app_read.sql 120_future_change.sql"'),
-      [...TREE, '120_future_change.sql']).problems).toEqual([]);
+    // Moving EXPECT_* alone is not enough: the pending set must also name 121, so the release base stays production's 118.
+    const moved = read('tools/v2/gap029-ops/profile.production.env').replace('EXPECT_LEDGER_ROWS="120"', 'EXPECT_LEDGER_ROWS="121"')
+      .replace('EXPECT_LEDGER_LAST="120_data_issue_adjudications.sql"', 'EXPECT_LEDGER_LAST="121_future_change.sql"')
+      .replace(PROFILE.EXPECT_LEDGER_NAMES_DIGEST, ledgerNamesDigest([...TREE, '121_future_change.sql']));
+    expect(candidateLedgerProblems(moved, [...TREE, '121_future_change.sql']).problems.join()).toMatch(/RELEASE_PENDING_MIGRATIONS/);
+    expect(candidateLedgerProblems(moved.replace('RELEASE_PENDING_MIGRATIONS="119_draftguru_gate_app_read.sql 120_data_issue_adjudications.sql"',
+      'RELEASE_PENDING_MIGRATIONS="119_draftguru_gate_app_read.sql 120_data_issue_adjudications.sql 121_future_change.sql"'),
+      [...TREE, '121_future_change.sql']).problems).toEqual([]);
   });
-  it('refuses a stray, renamed, gapped or repeated migration file, and a partial or legacy-shaped profile at 119', () => {
+  it('refuses a stray, renamed, gapped or repeated migration file, and a partial or legacy-shaped profile at 120', () => {
     const prof = read('tools/v2/gap029-ops/profile.production.env');
     expect(candidateLedgerProblems(prof, [...TREE, 'README.sql']).problems.join()).toMatch(/README\.sql is not named NNN_lower_snake\.sql/);
     expect(candidateLedgerProblems(prof, TREE.map((f) => (f.startsWith('050_') ? '050_renamed.sql' : f))).problems.join()).toMatch(/EXPECT_LEDGER_NAMES_DIGEST/);
@@ -98,9 +101,9 @@ describe('production profile', () => {
     const legacy = prof.split('\n').filter((l) => !/^(EXPECT_LEDGER_NAMES_DIGEST|RELEASE_)/.test(l)).join('\n');
     expect(candidateLedgerProblems(legacy, TREE).problems.join()).toMatch(/predates the ledger contract/);
     // A pre-contract revision (118 migrations, rows and last only) is legacy, checked exactly; CAND5's shape (profile 118, tree 119) is refused.
-    const p118 = legacy.replace('EXPECT_LEDGER_ROWS="119"', 'EXPECT_LEDGER_ROWS="118"').replace('EXPECT_LEDGER_LAST="119_draftguru_gate_app_read.sql"', 'EXPECT_LEDGER_LAST="118_fixtures_unconfirmed_participants.sql"');
+    const p118 = legacy.replace('EXPECT_LEDGER_ROWS="120"', 'EXPECT_LEDGER_ROWS="118"').replace('EXPECT_LEDGER_LAST="120_data_issue_adjudications.sql"', 'EXPECT_LEDGER_LAST="118_fixtures_unconfirmed_participants.sql"');
     expect(candidateLedgerProblems(p118, TREE.slice(0, 118))).toMatchObject({ problems: [], legacy: true });
-    expect(candidateLedgerProblems(p118, TREE).problems.join()).toMatch(/EXPECT_LEDGER_ROWS is 118, but the revision's migration count is 119/);
+    expect(candidateLedgerProblems(p118, TREE).problems.join()).toMatch(/EXPECT_LEDGER_ROWS is 118, but the revision's migration count is 120/);
   });
   it('classifies a live ledger as exactly the base or the candidate ledger, listing missing and unexpected names otherwise', () => {
     const prof = read('tools/v2/gap029-ops/profile.production.env');
@@ -111,8 +114,8 @@ describe('production profile', () => {
     expect(notYet).toMatch(/missing from the live ledger: 119_draftguru_gate_app_read\.sql/);
     expect(notYet).toMatch(/is the profile's base ledger/);
     expect(liveLedgerProblems(prof, TREE, TREE, 'base').problems.join('\n')).toMatch(/unexpected in the live ledger: 119_draftguru_gate_app_read\.sql/);
-    const extra = liveLedgerProblems(prof, TREE, [...TREE, '120_x.sql'], 'candidate').problems.join('\n');
-    expect(extra).toMatch(/unexpected in the live ledger: 120_x\.sql/);
+    const extra = liveLedgerProblems(prof, TREE, [...TREE, '121_x.sql'], 'candidate').problems.join('\n');
+    expect(extra).toMatch(/unexpected in the live ledger: 121_x\.sql/);
     expect(extra).toMatch(/neither the profile's base nor its candidate ledger/);
     // Same rows, same last name: only the digest sees a renamed or a swapped middle migration.
     const renamed = TREE.map((f) => (f.startsWith('050_') ? '050_renamed.sql' : f));
@@ -170,7 +173,7 @@ describe('capture directory check', () => {
     expect(ok(capture({ files: (f) => { delete f['SHA256SUMS']; } })).join()).toMatch(/SHA256SUMS/);
   });
   it('refuses a ledger of another size, another last migration, or one that changed during the capture', () => {
-    expect(ok(capture({ ledgerRows: 117 })).join()).toMatch(/ledger has 117 rows, expected 119/);
+    expect(ok(capture({ ledgerRows: 117 })).join()).toMatch(/ledger has 117 rows, expected 120/);
     // AFLDB-ISSUE-351: same rows and last name, one renamed middle migration -> refused by the names digest alone.
     const renamed = capture({ files: (f) => {
       const tsv = Buffer.from(f['ledger-before.tsv'].toString().replace(/^050_[a-z0-9_]+\.sql\t/m, '050_renamed.sql\t'));

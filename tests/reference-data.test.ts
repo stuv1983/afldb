@@ -566,6 +566,14 @@ describe('load_reference_data.py', () => {
         // distinction promotion_decisions makes below.
         'canonical_applications',
         'data_edits',
+        // 120 (AFLDB-ISSUE-421). The append-only ledger of administrator acceptances and
+        // reopens of data_issues. It names its subject by a durable identity string and
+        // carries NO foreign key into players or draft_persons (only auth_users and itself),
+        // so it sits outside the reference loader's FK cascade closure. Not registered
+        // import-writable: it is append-only by grant (SELECT, INSERT and the sequence,
+        // re-granted in privileges.sql); the registry loop would restore
+        // UPDATE/DELETE/TRUNCATE on every reconcile.
+        'data_issue_adjudications',
         // 073 / 078 (AFLDB-ISSUE-086 / -109). Human overrides are not
         // importer-owned: privileges.sql grants replay SELECT plus only
         // the column-scoped Data Editor upsert capability, and keeps the
