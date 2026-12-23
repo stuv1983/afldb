@@ -161,7 +161,7 @@ export default async function PlayerDiscrepanciesPage(
             <strong>{formatNumber(backlog.awaitingReplay)}</strong> recorded acceptance(s) are not yet applied on this
             database: the post-promotion replay has not been run here since the last rebuild, promotion or import, so
             those discrepancies show as open. They are not superseded and need no new decision; the operator runs{' '}
-            <span className="mono">tools/migration/replay_data_issue_adjudications.ts --apply</span>{' '}
+            <span className="mono" style={{ overflowWrap: 'anywhere' }}>tools/migration/replay_data_issue_adjudications.ts --apply</span>{' '}
             (docs/production-promotion.md section 8).
         </p>
       )}
