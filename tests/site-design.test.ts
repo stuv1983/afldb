@@ -4941,6 +4941,9 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       expect(ratio(edgeLight, tok(sdLight, bg)), `SD light edge on ${bg}`).toBeGreaterThanOrEqual(3);
       expect(ratio(edgeDark, tok(sdDark, bg)), `SD dark edge on ${bg}`).toBeGreaterThanOrEqual(3);
     }
+    // D2c: the design's own rule for the reused selects takes the same edge (it outranks the globals.css rule)
+    const reusedSelect = /\.ds-reused select \{([^}]*)\}/.exec(sd)?.[1] ?? '';
+    expect(reusedSelect).toMatch(/border: 1px solid color-mix\(in srgb, var\(--border-strong\), var\(--text\) var\(--ds-field-edge-mix, 45%\)\);/);
     // the placeholder token each design's reused fields now read, on their fill (--bg-raised)
     for (const b of [frLight, sdLight, sdDark]) expect(ratio(tok(b, '--text-faint'), tok(b, '--bg-raised'))).toBeGreaterThanOrEqual(4.5);
   });
