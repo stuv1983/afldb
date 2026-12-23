@@ -18,3 +18,8 @@ rerun-v2-module-boundaries rc=0 2388s 2026-12-23T21:50:02Z load 7.33 6.69 7.89
 rerun-deploy-web-unit (heavy.sh waiter stopped by K; run directly) start 2026-12-23T21:53:16Z load 6.29 7.03 7.84
 rerun-deploy-web-unit rc=0 8s 2026-12-23T21:53:24Z load 6.35 7.03 7.83
 status: 0
+== rk-fix start 2026-12-23T22:07:43Z head a18a36bbfead9f2728686bc14fac92b400d37d83 node v22.23.2 load 14.81 12.62 10.62
+rk-focused rc=0 1791s 2026-12-23T22:37:34Z
+rk-l6 rc=0 3s 2026-12-23T22:37:37Z
+rk-harness rc=0 2739s 2026-12-23T23:23:16Z
+status: 0

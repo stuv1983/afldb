@@ -15,7 +15,7 @@
 | [RUNBOOK-B-ALTERNATIVE.md](RUNBOOK-B-ALTERNATIVE.md) | Alternative qualifying endpoint: Linode `g6-nanode-1`, `au-mel` (W1 required). BinaryLane as third choice (§12). |
 | [RUNBOOK-C-STREAMANATOR-SECONDARY.md](RUNBOOK-C-STREAMANATOR-SECONDARY.md) | streamanator as a SECONDARY recovery copy only (never M, never a G0 input): current state, gaps, proposed host changes P-C1 to P-C4 for owner approval. |
 | [ENDPOINT-SCHEDULE.md](ENDPOINT-SCHEDULE.md) | Earliest and realistic qualification date per path, the critical path and the owner gates (input to stream R). |
-| `../../../../../tools/maintenance/offhost-receipt-check.sh` | **L-6:** alarms when the newest RECEIPT is older than 26 h (STALE, NONE, FUTURE, UNREADABLE). Vitest cases in `tests/deploy-web-unit.test.ts`. |
+| `../../../../../tools/maintenance/offhost-receipt-check.sh` | **L-6:** alarms when the newest RECEIPT is older than 26 h (STALE, NONE, FUTURE, UNREADABLE). 11 vitest cases in `tests/deploy-web-unit.test.ts`. Limit: a failure of the relay shared with the pull account's route is seen only by the missing weekly heartbeat (runbook A §5, §11). |
 | `kit/alarm-email.sh` | Revision 2 of the c23b sender: `AFLDB_ALARM_SUBJECT` (printable ASCII only, so no header injection). |
 | `tests/t-c24-components.sh` | The c23b harness revised for `main`'s F-B1-fixed bytes, with new failure paths and the L-6 cases. 73 cases. |
 | `tests/t-c24-l7-restore.sh` | **L-7:** the restore check on a DEV-shaped dump (phase A), through production's own `backup.sh` chain (phase B), and under a 1 CPU / 700 MiB cap (phase C). |

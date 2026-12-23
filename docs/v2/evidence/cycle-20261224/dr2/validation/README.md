@@ -43,3 +43,18 @@ files. This is reported as one full run with one load timeout plus targeted re-r
 **Logs.** `logs/nodb.txt` is the step log of both runs and the re-runs. Its 2,388 s for the module-boundaries re-run includes
 about 39 minutes of semaphore queueing; the test itself ran 21:49:46Z to 21:50:02Z. `logs/unit-noroot-summary.txt` gives the
 counts and the non-passing cases from the JSON report.
+
+## Review RK fixes (24 Dec 2026, revision `a18a36bb`)
+
+The review RK fixes change `tools/maintenance/offhost-receipt-check.sh`, add three L-6 cases (11 in all) and change the wording
+of one harness case. Same host, clone and runtime as above. The clone was moved to `a18a36bb`, and the kit's receipt check and
+harness were refreshed from it.
+
+| Step | Command | Result | Exit |
+|---|---|---|---|
+| focused (`heavy.sh`) | `vitest run tests/deploy-web-unit.test.ts` | **58 passed / 0 failed / 0 skipped** (the run took 30 s; the logged 1,791 s includes semaphore queueing) | 0 |
+| L-6 cases | `vitest run tests/deploy-web-unit.test.ts -t "L-6"` | 11 passed; the other 47 were filtered out by `-t` and reported as skipped | 0 |
+| mutants ([log](logs/rk-mutants.txt)), each in a throwaway `git worktree` of the clone (removed; the clone stayed clean) | (a) the pre-fix script (`d00547b8`) under the new cases; (b) `age > MAX` changed to `>=`; (c) the cut-first-line drop disabled; (d) restored | (a) **2 failed** (the cut-window case and the stricter usage case); (b) **1 failed** (the 26 h boundary case); (c) **1 failed** (the cut-window case); (d) 11 passed | 1, 1, 1, 0 |
+| `t-c24-components.sh` (`heavy.sh`), L-6 section J included | `T_SSH_PORT=2280 T_PG_SRC=55910 T_PG_RV=55911 bash t-c24-components.sh <kit> <runs>` | **73 PASS / 0 FAIL**, with the receipt check `eca1f6bb…` and the harness `3fcc0dff…` (both equal to the committed bytes). The run took 23:21:39Z–23:23:16Z; the logged 2,739 s includes queueing ([console](components-console-rk.txt)) | 0 |
+
+The full DB-free suite was not re-run: the change is limited to this branch's own script, its own test block and evidence files.
