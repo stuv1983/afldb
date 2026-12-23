@@ -1831,20 +1831,27 @@ print(json.dumps(out, sort_keys=True))
             reopenPid = (await tx<{ pid: number }[]>`SELECT pg_backend_pid() AS pid`)[0].pid;
             return reopenDiscrepancyLocked(tx, { issueType: 'dob_conflict', issueId: openT.id, reason: reopenReason, adminUserId: admin.id });
           });
-          let waiting = false;
-          for (let i = 0; i < 300 && !waiting; i += 1) {
-            const [w] = reopenPid === undefined ? [{ n: 0 }] : await sql<{ n: number }[]>`
-              SELECT count(*)::int AS n FROM pg_locks WHERE pid = ${reopenPid} AND NOT granted`;
-            waiting = w.n > 0;
-            if (!waiting) await new Promise((resolve) => setTimeout(resolve, 100));
+          // Release the holder even when an assertion below fails, so the failure is reported as itself and the fixture
+          // cleanup is not left blocked behind two open transactions (review RQ LOW-1).
+          try {
+            let waiting = false;
+            for (let i = 0; i < 300 && !waiting; i += 1) {
+              const [w] = reopenPid === undefined ? [{ n: 0 }] : await sql<{ n: number }[]>`
+                SELECT count(*)::int AS n FROM pg_locks WHERE pid = ${reopenPid} AND NOT granted`;
+              waiting = w.n > 0;
+              if (!waiting) await new Promise((resolve) => setTimeout(resolve, 100));
+            }
+            expect(waiting, 'the reopen waits on the held player row').toBe(true);
+            const [advisory] = await sql<{ n: number }[]>`
+              SELECT count(*)::int AS n FROM pg_locks WHERE pid = ${reopenPid!} AND locktype = 'advisory' AND granted`;
+            expect(advisory.n, 'the waiting reopen holds no subject lock').toBe(0);
+            releaseHolder();
+            await holder;                                                         // took the subject lock: no deadlock
+            expect(subjectLockTaken).toBe(true);
+          } finally {
+            releaseHolder();
+            await Promise.allSettled([holder, reopenDone]);
           }
-          expect(waiting, 'the reopen waits on the held player row').toBe(true);
-          const [advisory] = await sql<{ n: number }[]>`
-            SELECT count(*)::int AS n FROM pg_locks WHERE pid = ${reopenPid!} AND locktype = 'advisory' AND granted`;
-          expect(advisory.n, 'the waiting reopen holds no subject lock').toBe(0);
-          releaseHolder();
-          await holder;                                                         // took the subject lock: no deadlock
-          expect(subjectLockTaken).toBe(true);
           const reopenedT = await reopenDone;
           expect(reopenedT).toMatchObject({ ok: true, resolvedIssueId: openT.id, subjectKey: tokenSubject });
           expect((await ledgerFor(tokenSubject)).map((l) => l.decision)).toEqual(['accepted', 'reopened']);
