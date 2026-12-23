@@ -2,7 +2,7 @@
 
 Stream R, cycle 23 Dec 2026. **Analysis only.** No host was contacted for this document (not production, not streamanator, not
 HomePi). Nothing was provisioned, purchased, registered or configured. No verifier, bundle, pin or packet byte changed. Prices are
-public prices read on **23 Dec 2026** (BinaryLane, DigitalOcean and AWS from the providers' pages; Vultr from third-party listings, §5); they are estimates for the owner, not quotes.
+public prices read on **23 Dec 2026** (BinaryLane and DigitalOcean from the providers' pages; Vultr and the AWS S3 rate from third-party listings, §5); they are estimates for the owner, not quotes.
 
 Builds on (does not repeat): `../../overnight-20261222/351/D-R2-OPTIONS.md` (streamanator facts F1–F8, controls C1–C9, Options 1,
 2 and 3A, owner-operated steps §7), `SCHEDULE.md` §3.1 (the one cut-off table) and review RA (ACCEPT). Option numbers in this file
@@ -234,7 +234,7 @@ Reasoned from the records only. No host was contacted.
 | the owner's workstation | Windows; the GAP-029 runner (overnight repin README §7) | **FAIL.** It is not Debian/Ubuntu cron with `/usr/bin/python3.12` (5 Dec host conditions), and it is the `[WS]` trust root that makes every candidate and gate call. Making it the endpoint as well would collapse the separation G0 relies on |
 | the USB SSD `/mnt/backup` | permanently mounted on streamanator (F4) | **FAIL.** It is not a host, it is online media of streamanator, and it is refused with streamanator |
 | streamanator | refused by the wrapper (`DENY_RE` matches streamanator and 10.0.40.100 only, `afldb-verify-call.sh`:94, :169 at `main`) | **FAIL** (unchanged) |
-| production | it is the host being backed up, so it is not off-host (not a `DENY_RE` refusal) | **FAIL** (unchanged) |
+| production | it is the host being backed up, so it is not off-host; the wrapper also refuses it, by its production rule (`afldb-verify-call.sh`:170-171 at `main`), not by `DENY_RE` | **FAIL** (unchanged) |
 
 A **new** small physical machine (owner-packet kind (a)) could meet Q1–Q5. But it means a holiday purchase (a decision this
 stream cannot make), it sits on the same premises and LAN as streamanator, and Q4 needs LAN-level filtering to prove
@@ -249,7 +249,7 @@ record. FAIL = cannot be satisfied as written.
 | Criterion | 1. New VPS, production's DO account | 1/2. New VPS, separate account at DigitalOcean | 2. New VPS, separate account at another provider | 3. Immutable object store as M | 4. Restricted endpoint as M | 5. HomePi | 5. Workstation |
 |---|---|---|---|---|---|---|---|
 | Q1 not on streamanator; hypervisor credentials never held by streamanator | **COND**: needs an attestation no record supports (F2 covers SSH keys only) | PASS (credentials created now on the workstation) | PASS | FAIL (no machine M to examine) | COND (provider host; but see Q5–Q7) | FAIL (no recorded facts) | FAIL (host conditions) |
-| Q2 only local devices for every mount; copy directory on one | COND: no attached volume, no network mount, and the provider documents the plan's disk as host-local (not network block storage); unverified for BinaryLane and Vultr (§9) | COND: same | COND: same | FAIL (no local copy directory; a mount is network storage) | COND (provider storage); FAIL as the fixed copy directory | FAIL (no facts) | FAIL |
+| Q2 only local devices for every mount; copy directory on one | COND: no attached volume, no network mount, and the provider documents the plan's disk as host-local (not network block storage); unverified for every provider named (§9) | COND: same | COND: same | FAIL (no local copy directory; a mount is network storage) | COND (provider storage); FAIL as the fixed copy directory | FAIL (no facts) | FAIL |
 | Q3 every key and password created on the workstation or M | PASS (procedure) | PASS | PASS | COND (bucket credentials) | COND | FAIL (no facts) | FAIL |
 | Q4 no administrative route from streamanator; firewall allows the workstation only | COND: firewall plus no streamanator key; account-level route not excluded | PASS (procedure) | PASS | PASS (no host) | COND (the writer must not be streamanator) | FAIL (same LAN; nothing recorded) | FAIL |
 | Q5 local pull account `arm` not root-equivalent; R8 owner checks PASS | PASS (procedure) | PASS | PASS | **FAIL** (no account; checks cannot run) | **FAIL** (no root; checks cannot run) | FAIL | FAIL |
@@ -264,7 +264,7 @@ Region note for option 2: DigitalOcean's only Australian datacentre is Sydney (S
 production is in. **Melbourne** for M therefore guarantees a different city if production is in SYD1, and costs nothing extra.
 M's time zone is `Australia/Melbourne` in any case.
 
-## 5. Estimated monthly operating cost (public prices read 23 Dec 2026; Vultr from third-party listings)
+## 5. Estimated monthly operating cost (public prices read 23 Dec 2026; Vultr and the S3 rate from third-party listings)
 
 Conversion: **1 USD = 1.55 AUD** (exchangerate.guru reference rate dated 16 Dec 2026, read 23 Dec; AUD/USD traded about 0.64–0.65
 in mid-December). AUD figures from USD are this conversion, rounded, and exclude GST unless stated.
