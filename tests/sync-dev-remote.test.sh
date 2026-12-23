@@ -630,6 +630,16 @@ S
 #!/usr/bin/env bash
 exit 1
 S
+  # c24 stream H: the gate also reads logind's scheduled shutdown and unattended-upgrades' reboot settings. The real host's
+  # 03:00 automatic reboot (scheduled once a reboot is pending) must not refuse a case either: nothing scheduled, reboot off.
+  cat > "$stubs/busctl" <<'S'
+#!/usr/bin/env bash
+echo '(st) "" 0'
+S
+  cat > "$stubs/apt-config" <<'S'
+#!/usr/bin/env bash
+echo 'Unattended-Upgrade::Automatic-Reboot "false";'
+S
   # Passwordless sudo is never available here: every respawn case also covers the auto fallback (G-11).
   cat > "$stubs/sudo" <<'S'
 #!/usr/bin/env bash
