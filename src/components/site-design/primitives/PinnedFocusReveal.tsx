@@ -132,7 +132,9 @@ export function revealEdgesPastFixedBars(target: Element, stickyBars?: string): 
     if (!bar || bar.contains(target)) continue;
     const delta = fixedBarDelta(box, bar.getBoundingClientRect(), window.innerHeight);
     if (delta !== 0) {
-      window.scrollBy(0, delta);
+      // Whole pixels, rounded away from zero: Chromium applies a fractional scrollBy as the whole pixels below it, which
+      // left the ring 0.15 px under the 390 px tab bar on every such step (cycle 23 Dec 2026 (b), amendment A2).
+      window.scrollBy(0, delta > 0 ? Math.ceil(delta) : Math.floor(delta));
       return;
     }
   }

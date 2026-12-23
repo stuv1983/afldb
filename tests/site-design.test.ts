@@ -4446,8 +4446,17 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       scrolls.length = 0;
       revealEdgesPastFixedBars(targetAt(700.8, 744.8) as never);
       revealEdgesPastFixedBars(targetAt(700, 742) as never);
-      expect(scrolls[0]).toBeCloseTo(744.8 - 744 + G, 5);
+      // RECORDED SUPERSESSION (amendment A2, cycle 23 Dec 2026 (b)): the scroll is the delta rounded away from zero to
+      // whole pixels (Chromium applied 4.15 as 4 and left the ring 0.15 px under the tab bar); the delta is unchanged
+      expect(744.8 - 744 + G).toBeCloseTo(4.8, 5);
+      expect(scrolls[0]).toBe(Math.ceil(744.8 - 744 + G));
       expect(scrolls[1]).toBe(742 - 744 + G);
+      // a fractional upward delta is floored (moves at least as far as asked)
+      scrolls.length = 0;
+      bars = [topBar];
+      revealEdgesPastFixedBars(targetAt(60.5, 90) as never);
+      expect(scrolls).toEqual([Math.floor(60.5 - 60 - G)]);
+      bars = [bottomBar];
       // RO-01: a control inside a sticky or fixed element (the admin rail at desktop width under the unanswered consent
       // banner) is not carried past the bar by page scroll, so the page is left alone
       scrolls.length = 0;
