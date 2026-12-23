@@ -1,0 +1,16 @@
+== start 2026-12-23T02:33:52Z head 570c90cc23c6686b668acface1d8c20ac2a8e6ac node v22.23.2 npm 10.9.8 python Python 3.12.3 .env:absent
+preflight rc=0 2s 2026-12-23T02:33:54Z
+preflight-root rc=0 1s 2026-12-23T02:33:55Z
+typecheck rc=0 148s 2026-12-23T02:36:23Z
+lintgate rc=0 142s 2026-12-23T02:38:45Z
+> tsx tools/dev/lint-gate.ts
+
+Lint gate (ratchet): 338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43 (existing debt, not clean lint).
+Lint gate: PASSED (ratchet; existing debt remains).
+ledger-suites rc=0 38s 2026-12-23T02:39:23Z
+unit-root rc=0 853s 2026-12-23T02:53:36Z
+unit-noroot rc=0 821s 2026-12-23T03:07:17Z
+ladder-contract rc=0 0s 2026-12-23T03:07:17Z
+status: 0
+== done 2026-12-23T03:07:18Z
+NODB-EXIT rc=0

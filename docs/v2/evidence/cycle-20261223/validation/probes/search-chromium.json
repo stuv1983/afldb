@@ -1,0 +1,258 @@
+{
+ "label": "search-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3672",
+ "mode": "search",
+ "at": "2026-12-23T02:59:06.715Z",
+ "rows": [
+  {
+   "w": 390,
+   "path": "/search?q=Smith",
+   "onLoad": {
+    "open": 0,
+    "expanded": "false",
+    "activedescendant": null,
+    "value": "Smith",
+    "focused": false,
+    "options": 0
+   },
+   "fwd": {
+    "steps": 30,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 30,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "typed": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": null,
+    "value": "Smi",
+    "focused": true,
+    "options": 8
+   },
+   "afterTab": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": null,
+    "value": "Smi",
+    "focused": false,
+    "options": 8,
+    "focus": {
+     "tag": "button",
+     "role": "",
+     "text": "Search",
+     "top": 177,
+     "bottom": 219,
+     "left": 16,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 1
+    }
+   },
+   "afterTab2": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": null,
+    "value": "Smi",
+    "focused": false,
+    "options": 8,
+    "focus": {
+     "tag": "ul",
+     "role": "listbox",
+     "text": "Rohan SmithFootscray, Western ",
+     "top": 223,
+     "bottom": 543,
+     "left": 16,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 1
+    }
+   },
+   "down1": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_15fiutb_-opt-0",
+    "value": "Smi",
+    "focused": true,
+    "options": 8
+   },
+   "down2": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_15fiutb_-opt-1",
+    "value": "Smi",
+    "focused": true,
+    "options": 8
+   },
+   "escape": {
+    "open": 0,
+    "expanded": "false",
+    "activedescendant": null,
+    "value": "Smi",
+    "focused": true,
+    "options": 0
+   },
+   "reopen": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_15fiutb_-opt-0",
+    "value": "Smi",
+    "focused": true,
+    "options": 8
+   },
+   "enterTo": "/players/rohan-smith-11297",
+   "click": {
+    "option": "Rohan SmithFootscray, Western Bulldogs · 1992–2006 · 300 gam",
+    "to": "/players/rohan-smith-11297"
+   }
+  },
+  {
+   "w": 1440,
+   "path": "/search?q=Smith",
+   "onLoad": {
+    "open": 0,
+    "expanded": "false",
+    "activedescendant": null,
+    "value": "Smith",
+    "focused": false,
+    "options": 0
+   },
+   "fwd": {
+    "steps": 30,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 30,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "typed": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": null,
+    "value": "Smi",
+    "focused": true,
+    "options": 8
+   },
+   "afterTab": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": null,
+    "value": "Smi",
+    "focused": false,
+    "options": 8,
+    "focus": {
+     "tag": "button",
+     "role": "",
+     "text": "Search",
+     "top": 157.4,
+     "bottom": 205,
+     "left": 718.7,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 1
+    }
+   },
+   "afterTab2": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": null,
+    "value": "Smi",
+    "focused": false,
+    "options": 8,
+    "focus": {
+     "tag": "ul",
+     "role": "listbox",
+     "text": "Rohan SmithFootscray, Western ",
+     "top": 209,
+     "bottom": 529,
+     "left": 162,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 1
+    }
+   },
+   "down1": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_15fiutb_-opt-0",
+    "value": "Smi",
+    "focused": true,
+    "options": 8
+   },
+   "down2": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_15fiutb_-opt-1",
+    "value": "Smi",
+    "focused": true,
+    "options": 8
+   },
+   "escape": {
+    "open": 0,
+    "expanded": "false",
+    "activedescendant": null,
+    "value": "Smi",
+    "focused": true,
+    "options": 0
+   },
+   "reopen": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_15fiutb_-opt-0",
+    "value": "Smi",
+    "focused": true,
+    "options": 8
+   },
+   "enterTo": "/players/rohan-smith-11297",
+   "click": {
+    "option": "Rohan SmithFootscray, Western Bulldogs · 1992–2006 · 300 gam",
+    "to": "/players/rohan-smith-11297"
+   }
+  }
+ ],
+ "errors": [],
+ "idleTimeouts": 6
+}

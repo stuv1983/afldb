@@ -1,0 +1,102 @@
+integ-seeded.json: files 105; tests 3935: passed 3848, failed 3, skipped/todo 84; vitest numTotalTests 3935 numPassed 3848 numFailed 3 numPending 84 numTodo 0 success false
+FAIL tests/integration/gridley-corpus.test.ts :: Gridley corpus -- criteria > has no probed dataset gap, unless run in diagnostic mode :: AssertionError: expected [ 'anzac-playedin-1', …(3) ] to deeply equal []
+FAIL tests/integration/gridley-corpus.test.ts :: Gridley corpus -- every cell through solveCellSummary > writes the run report and has no failing cells beyond the accepted ISSUE-373 residual :: AssertionError: expected [ …(65) ] to deeply equal []
+FAIL tests/integration/gridley-corpus.test.ts :: Gridley corpus -- every cell through solveCellSummary > conforms to the bounded approved-deferral policy, independently of diagnostic mode :: AssertionError: expected [ …(65) ] to deeply equal []
+FAIL tests/integration/v2-coleman-publication.test.ts :: (file-level) refusing to run: 1 Coleman 2001 row(s) already exist that this suite did not create
+SKIPS tests/integration/brownlow-pending-populated.test.ts: 4
+   skipped: AFLDB-ISSUE-316: unaccepted votes planted in the real pending 2026 season of a populated rebuild > baseline: every career total equals the sum of its ACCEPTED season votes (history and 2025 intact; 2026 contributes nothing)
+   skipped: AFLDB-ISSUE-316: unaccepted votes planted in the real pending 2026 season of a populated rebuild > plants three UNACCEPTED 2026 source votes on real 2026 players; no projection exposes them and no career total moves
+   skipped: AFLDB-ISSUE-316: unaccepted votes planted in the real pending 2026 season of a populated rebuild > CONTROL: explicit acceptance exposes exactly the planted rows and adds exactly their votes to the careers
+   skipped: AFLDB-ISSUE-316: unaccepted votes planted in the real pending 2026 season of a populated rebuild > withdrawing acceptance and removing the rows restores every whole-table fingerprint exactly
+SKIPS tests/integration/data-editor.test.ts: 1
+   skipped: Durable Match Sheet authority: rollback, replay and continuity (AFLDB-ISSUE-257 F-S9-03) > (5) D-257-9: a save records the folded continuing_url identity and the replay resolves it back
+SKIPS tests/integration/db-promotion-receipts.test.ts: 7
+   skipped: AFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases > a non-empty candidate refuses the whole promotion transaction; nothing is emptied
+   skipped: AFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases > the generated LOCK holds the receipts table against another session until the transaction ends
+   skipped: AFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases > "production" holds receipts and is dumped in full (pg_dump --format=custom) as the owner
+   skipped: AFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases > an empty candidate passes the promotion transaction; the receipts trigger is untouched
+   skipped: AFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases > reinstates the production receipts with the exact plan line under the live trigger; they compare equal
+   skipped: AFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases > the REAL swapSql() renames production aside and promotes the candidate; every receipt digest is unchanged
+   skipped: AFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases > the REAL rollbackSql() restores the original names; every receipt digest is unchanged and the roles are untouched
+SKIPS tests/integration/gridley-aa-oracle.test.ts: 1
+   skipped: ISSUE-118 All-Australian oracle > compares AFLDB against Gridley answer keys
+SKIPS tests/integration/gridley-height-oracle.test.ts: 1
+   skipped: ISSUE-118 height oracle > measures coverage and compares AFLDB against Gridley answer keys
+SKIPS tests/integration/import-role-match-lock.test.ts: 1
+   skipped: AFLDB-ISSUE-274 D-274-2 — runtime lock permission of afldb_import on afldb_test > afldb_import takes FOR NO KEY UPDATE on exactly one test-owned matches row, which is free again after the rollback
+SKIPS tests/integration/isolated-populated-lifecycle.test.ts: 17
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > seeds a populated state through the product writers: 4 ledger rows, 1 importer row, 3 registrations
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the real capture stage captures all three sections and sets the rebuild marker
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the real RESET_SQL and the real migrations/privileges/reference stages leave an empty, renumber-ready database
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > re-seeds the stable identities as a stand-in for the tracked baseline, under DIFFERENT players.id
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a capture whose payload was altered after c
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a self-consistent capture with a DIFFERENT 
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a capture taken from another database is re
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a marker with NO pending capture file is ne
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a plain capture over the authentic pending 
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > wrong, changed or mismatched capture/marker state refuses and loses nothing > a CHANGED marker (another capture's digests
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > registrations-reinstate: 3 creation records back, 2 to re-create and 1 to bind to the baseline pla
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > the production replay re-creates the players and binds the third to the source-owned one
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > registrations-verify: every registration is back under its token, path and creation record
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > reinstate: ledger under original ids, importer row and human identities replayed, marker cleared
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > bijection: the combined importer/human identity invariant holds
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > independently of the stage output, the round trip is exact by stable identity
+   skipped: AFLDB-ISSUE-316 L7: populated capture → reset → reinstatement → bijection (isolated target, synthetic data) > the authentic stages > a second reinstate has no pending capture and refuses; a fresh capture reproduces the same durable
+SKIPS tests/integration/settle-afl-api.test.ts: 1
+   skipped: AFLDB-ISSUE-235 OD-5: observeLiveReinstatement() against real PostgreSQL (post-COMMIT, pre-archive recovery) > OD-5 reinstate (rolled back, no rebuild) — reinstateAndReplay() puts a captured ledger back byte-for-byte under its orig
+SKIPS tests/integration/settle-promotion-deadlock.test.ts: 11
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B1: AFL Tables · match_results · the promotion is refused at the gate while a settle holds it, and a retry succeeds
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B2: AFL Tables · match_results · the promotion waits at the gate, then succeeds once the settle commits
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B3: AFL API · player_match_stats · the promotion waits at the gate, not on (p, M1); the M2 unit applies; a retry succeeds
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B4: AFL API · F-265-1 · the attendance enrichment no longer loses the whole run; the promotion waits at the gate
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B6: a settle waits behind a promotion that is stuck after its hook, holding nothing, and then completes
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B7: both settles give up at the gate after the full wait with a named error, write nothing, and their connections are reused
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B8: two settles hold the shared gate at once, neither waits on the other, and a dry-run rollback releases it
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B9: promotions serialise on the gate: the second is refused while the first holds it, and succeeds once it commits
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B10: acquireSettlePromotionGate restores both previous settings, holds the gate to commit and releases it after
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B11: a waiting promotion delays a later settle, and a waiting settle delays a later promotion
+   skipped: AFLDB-ISSUE-265 Phase B: the settle / legacy-promotion gate, with real settles and real promotions > B5: match_attendance · refused at the gate with nothing written; its re-promotion locks the matches in ascending id
+SKIPS tests/integration/special-records-lifecycle.test.ts: 1
+   skipped: the privilege contract, asked of the real roles > reports the restricted importer validation was skipped
+SKIPS tests/integration/v2-brownlow-eligibility-2025-rehearsal.test.ts: 3
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_tristate_twelve_test; docs/testing.md] authentic 2025 snapshot and the twelve approved rulings (labelled isolated copy) > [blocked: needs the re-pinned 2025 AFL API rehearsa
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_tristate_twelve_test; docs/testing.md] authentic 2025 snapshot and the twelve approved rulings (labelled isolated copy) > applies the twelve approved rulings through the gua
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_tristate_twelve_test; docs/testing.md] authentic 2025 snapshot and the twelve approved rulings (labelled isolated copy) > [blocked: needs the re-pinned 2025 AFL API rehearsa
+SKIPS tests/integration/v2-brownlow-production-correction.test.ts: 8
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_policy_final_test; docs/testing.md] guarded Brownlow production entry logic on a dedicated isolated copy > plans read-only, refuses a wrong live target and pre-apply row dri
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_policy_final_test; docs/testing.md] guarded Brownlow production entry logic on a dedicated isolated copy > rolls a failed backfill back, then applies/replays/reverses preser
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_policy_final_test; docs/testing.md] guarded Brownlow production entry logic on a dedicated isolated copy > [blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLD
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_policy_final_test; docs/testing.md] guarded Brownlow production entry logic on a dedicated isolated copy > refuses premature issue resolution and unapproved or ambiguous eli
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_policy_final_test; docs/testing.md] guarded Brownlow production entry logic on a dedicated isolated copy > [blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLD
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_policy_final_test; docs/testing.md] guarded Brownlow production entry logic on a dedicated isolated copy > rolls all eligibility decisions/publication back on partial failur
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_policy_final_test; docs/testing.md] guarded Brownlow production entry logic on a dedicated isolated copy > [blocked: needs the re-pinned 2025 AFL API rehearsal sources (AFLD
+   skipped: [runs in the dedicated Brownlow step on afldb_v2_brownlow_policy_final_test; docs/testing.md] guarded Brownlow production entry logic on a dedicated isolated copy > requires a fresh restored baseline and re-proves live identity bef
+SKIPS tests/integration/v2-coleman-publication.test.ts: 28
+   skipped: first publication (SYNTHETIC, PostgreSQL) > inserts the winner in the loader's exact format, with the ledger row, the provenance row and the audit row
+   skipped: first publication (SYNTHETIC, PostgreSQL) > the preview reports the same effect without writing anything
+   skipped: first publication (SYNTHETIC, PostgreSQL) > refuses to run outside the publisher's native transaction (projection_unavailable)
+   skipped: rerunning a publication cannot duplicate winners (SYNTHETIC, PostgreSQL) > a rerun leaves every table's row count unchanged and every winner retained, untouched
+   skipped: rerunning a publication cannot duplicate winners (SYNTHETIC, PostgreSQL) > joint winners: a four-way tie is four rows, inserted once, retained on every rerun
+   skipped: rerunning a publication cannot duplicate winners (SYNTHETIC, PostgreSQL) > the unique key backs it: a second row with the same (source, key) is impossible
+   skipped: finals statistics are excluded (SYNTHETIC, PostgreSQL) > finals goals that would change the leader are ignored
+   skipped: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) > an unsettled attestation
+   skipped: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) > an unsealed (in-progress) season
+   skipped: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) > incomplete rounds (a club with no goal rows in a home-and-away match)
+   skipped: incomplete, unsettled and unrecorded seasons are refused with no write (SYNTHETIC, PostgreSQL) > a NULL goal is "not recorded", never zero
+   skipped: a refusal or failure mid-projection rolls the ledger back too (SYNTHETIC, PostgreSQL) > a foreign manual Coleman row refuses with foreign_winner_rows and writes NOTHING (ledger row absent)
+   skipped: a refusal or failure mid-projection rolls the ledger back too (SYNTHETIC, PostgreSQL) > a port that fails AFTER inserting leaves no ledger, projection, winner or audit row
+   skipped: a refusal or failure mid-projection rolls the ledger back too (SYNTHETIC, PostgreSQL) > a missing award definition refuses with award_definition_missing and writes nothing
+   skipped: a sealed season whose stored rows already equal the derivation (SYNTHETIC, PostgreSQL) > records provenance only: the winner row is untouched, including updated_at
+   skipped: a corrected goal fact is an audited correction (SYNTHETIC, PostgreSQL) > the same winner with a corrected total: superseded ledger row, the row is UPDATED (note), one audit row
+   skipped: a corrected goal fact is an audited correction (SYNTHETIC, PostgreSQL) > a different winner: the old winner is VOIDED with a reason, the new winners are INSERTED, all audited; the unique key survives
+   skipped: a corrected goal fact is an audited correction (SYNTHETIC, PostgreSQL) > a derived key that is stored as a VOID row is refused (derived_row_voided); the others are not touched
+   skipped: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) > a data_overrides row on a row publication would change -> admin_override_present, nothing written
+   skipped: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) > an override on a row that would stay as it is is NOT a conflict (retained)
+   skipped: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) > a human player-link decision on the row counts as an override
+   skipped: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) > a row an administrator voided (derived_row_voided)
+   skipped: administrator overrides and decisions stand in the way, not under the wheels (SYNTHETIC, PostgreSQL) > a legacy (draftguru) Coleman row of the season is foreign and is never adopted or voided
+   skipped: the public award queries return the published rows (SYNTHETIC, PostgreSQL) > getAwardSeason / getAwardWinners / getAwardSeasons / listAwards read the projection
+   skipped: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) > the offline guard rejects invalid launcher ports and non-loopback targets before database reads
+   skipped: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) > the offline guard holds canonical season locks across import-batch commits and releases them on close
+   skipped: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) > after a canonical publication the offline loader refuses and preserves every tuple
+   skipped: the offline loader (tools/migration/import_awards.py --groups coleman) agrees with the projection (SYNTHETIC, PostgreSQL) > a loader-written season is what the projection retains (no row of either writer is rewritten by the other)

@@ -15,7 +15,7 @@ commit.
 
 ## [Unreleased]
 
-### Player discrepancy decisions survive a rebuild and promotion (ISSUE-421, ISSUE-419) (23 December 2026; PR #115; migration 120; not on DEV or production)
+### Player discrepancy decisions survive a rebuild and promotion (ISSUE-421, ISSUE-419) (23 December 2026; PR #115, merge `85b96b41`; migration 120; not on DEV or production)
 
 - **Player discrepancy decisions survive a rebuild and promotion (AFLDB-ISSUE-421, AFLDB-ISSUE-419).**
   - Migration 120 adds the append-only `data_issue_adjudications` ledger:

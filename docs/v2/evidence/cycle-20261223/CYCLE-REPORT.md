@@ -5,13 +5,13 @@ Owner-authorised day cycle following the overnight cycle of 22–23 Dec. Plannin
 candidate) is unchanged and frozen; nothing merged this cycle is in it. No owner decision is recorded as made, except OD-N4,
 answered "not yet" by the owner's 23 Dec instruction (quoted in §4.5).
 
-Sections marked **PENDING (coordinator)** are completed by the coordinator.
 
 ## 1. Executive summary
 
 - **Five PRs**, each merged at its reviewed head after an independent review: #111 (ISSUE-351 records), #112 (ISSUE-422 fix,
   ISSUE-414 N-1), #113 (ISSUE-411 verification and fixes), #114 (ISSUE-406 admin focus, open-issue triage), #115 (ISSUE-421
-  + ISSUE-419, migration 120; merged after the consolidated validation).
+  + ISSUE-419, migration 120; merged after the consolidated validation, `origin/main` `85b96b41`).
+- **Consolidated validation PASS** (Stream V, Linux, Node 22.23.2): every lane exit 0 or its documented by-design refusal; no candidate defect (§7.1).
 - **Resolved:** ISSUE-422 (a real regression: the per-row accepted Brownlow reader crossed PostgreSQL's JIT threshold; now
   per season, ~200 ms → ~40 ms) and ISSUE-421 (append-only adjudication ledger, replay and promotion gates; one owner item
   open: the production residual-loss count before the next promotion).
@@ -26,7 +26,7 @@ Sections marked **PENDING (coordinator)** are completed by the coordinator.
 
 | | Start | End |
 |---|---|---|
-| `origin/main` | `8aaf8be0` (PR #110) | `a46d8917` (PR #114), then the PR #115 merge (`claude/c23-421` head `1cba58ad`) |
+| `origin/main` | `8aaf8be0` (PR #110) | `85b96b41` (PR #115; the records PR merges on top of it) |
 | DEV release | `210ebdc6e781-5U-E3z1ZQ8rxgktERSecF` (Classic) | `a46d891799eb-AQCXt31AyXDW5E09JghCr` (Classic) |
 | DEV migration ledger | 119 | 119 (migration 120 not applied) |
 | CAND-M | `3439bb3f` | `3439bb3f` (frozen; unchanged) |
@@ -39,8 +39,8 @@ Sections marked **PENDING (coordinator)** are completed by the coordinator.
 | #112 | ISSUE-422 accepted Brownlow reader per season; ISSUE-414 N-1 engine lock | `1753e5fa` | `474141a4` | RT round 1 MERGE-WITH-FIXES, round 2 MERGE |
 | #113 | ISSUE-411 verification and layout fixes | `4cbe947b` | `386a89b5` | RX round 1 MERGE-WITH-FIXES, round 2 MERGE |
 | #114 | ISSUE-406 G-1/G-2 admin focus reveal; open-issue triage | `15b6497d` | `a46d8917` | RO round 1 MERGE-WITH-FIXES, round 2 MERGE |
-| #115 | ISSUE-421 adjudication ledger (migration 120) + ISSUE-419 reopen and history | `1cba58ad` | PENDING (coordinator) | RP round 1 MERGE-WITH-FIXES, round 2 MERGE |
-| (records) | This report and the ledger (`issues.md`, `IssuesIndex.md`, `CHANGELOG.md`) | `claude/c23-records` | PENDING (coordinator) | — |
+| #115 | ISSUE-421 adjudication ledger (migration 120) + ISSUE-419 reopen and history | `1cba58ad` | `85b96b41` | RP round 1 MERGE-WITH-FIXES, round 2 MERGE |
+| (records) | This report and the ledger (`issues.md`, `IssuesIndex.md`, `CHANGELOG.md`) | `claude/c23-records` | the next `main` merge (see the PR) | coordinator check of every figure against the returns |
 
 ## 4. Per-issue outcomes
 
@@ -189,9 +189,31 @@ Host streamanator, Node 22.23.2 unless stated. A skip is not a pass; expected fa
 
 ### 7.1 Consolidated validation (Stream V, `claude/c23-integ` = `main` `386a89b5` + `claude/c23-406` `15b6497d` + `claude/c23-421` `c68b4591`)
 
-**PENDING (coordinator).** Interim, from Stream V's in-progress return: typecheck rc 0; lint gate rc 0 (338/43); ledger
-suites rc 0; seeded rebuild through the migration runner rc 0 (`AFLDB-FINAL-VALIDATION PASSED: 91 checks`, ledger 120);
-ISSUE-421 gates PASS on the rebuilt template, the bridged base and the overlay (read-only session).
+Candidate `570c90cc`. Merged `main` `85b96b41` differs from it in 7 documentation files only (PR #115's runbook fix and
+evidence after `c68b4591`; the doc-reading DB-free suites ran 1,013 / 0 / 0 at `1cba58ad`). Host streamanator, Node 22.23.2,
+Python 3.12.3 + psycopg 3.3.4, PostgreSQL 16.16, clean clone with the snapshots staged by name. Evidence:
+`validation/` (Stream V return, logs and reports).
+
+| Lane | Result | Exit |
+|---|---|---|
+| Typecheck | pass | 0 |
+| Lint gate | ratchet 338 errors / 43 files = baseline | 0 |
+| DB-free, source root | 221 files, 14,795 / 0 / 22 | 0 |
+| DB-free, no root (`npm run test:unit`) | 14,793 / 0 / 24 (skips = testing.md §9; Brownlow B1, B2 blocked, not passed) | 0 |
+| ISSUE-418 ladder label contract | 132 PASS / 0 FAIL | 0 |
+| Seeded rebuild through the migration runner, migration 120 | `AFLDB-FINAL-VALIDATION PASSED: 91 checks`, ledger 120, 876 s | 0 |
+| ISSUE-421 gates (read-only), rebuilt DB / bridged base / overlay | replay PASS (pending 0); unledgered-resolutions PASS (0); table present, 0 rows, both triggers | 0 |
+| Integration per file, tier P copy | 105 files, 3,851 / 0 / 84 | 1 (by-design Coleman refusal only) |
+| Integration per file, seeded copy | 3,848 / 3 / 84 (G-a, G-b, N7 by design; identical skip titles) | 1 (by design) |
+| Release-gates alone | 87 / 0 / 0 | 0 |
+| Dedicated suites | VERIFIED: OD-5 74; Brownlow pending 4; Gridley tier P 1,223; Brownlow strict 8 + 3 (root), 5 + 3 and 1 + 2 blocked (no root, ISSUE-413); Coleman 28 (schema-only; populated negative control correctly NOT VERIFIED); match-lock 1; receipts 7 (base at 120); lifecycle 17; Phase B 11/11 | 0 |
+| New negative tests | 421 no-transfer, changed evidence, race; migration 120 triggers; 422 JIT-plan gate; 51 ISSUE-414 refusals; 406 sticky/fixed-ancestor | 0 |
+| Production build | `npm run build` 297 s, 1,520 static pages; fresh DB resolves Classic (db); route smoke as expected; 0 server errors | 0 |
+| Browser (Firefox 153, Chromium 151; 390 / 1440) | ISSUE-407: list never covers focus, closes on tab-out; ISSUE-406 admin walks 0 covered (4 routes, both directions); public: one Firefox 390 step on `/seasons/2026` 25 % under the tab bar (the known 406 public residual) | 0 |
+| Repo E2E suite (`playwright.config.ts`) | 163 / 24 / 3 on the candidate vs 162 / 25 / 3 on base `8aaf8be0` against the same DB; the 24 are a subset of the base's 25 (production-pinned ids and counts, admin-only Grid Solver on a fresh DB) | 1 (pre-existing, data-pinned) |
+
+Not run: the release lifecycle on a production dump (out of scope), the admin-nav design capture and save specs (they write
+designs). No axe suite exists in the repo, so accessibility is verified only by the keyboard walks.
 
 ## 8. Backup endpoint (D-R2): comparison and recommendation
 
@@ -251,12 +273,20 @@ Unchanged in order from the overnight report §10, with this cycle's refinements
 
 - **Workstation:** three stale bash trees from earlier sessions killed at the owner's request (09:50 AEDT; PIDs 5784, 27992,
   7776; no cycle stream affected). Two stale agents from before the cycle closed.
-- **Retained, for the coordinator or owner to remove by literal path after the merges:**
-  - streamanator `/mnt/ssd/afldb-cycle-20261223/{T,X,O,P}` (clusters stopped, no servers listening; X 9.8 GB, O 18 GB);
-    `RP/{scripts,logs,setup.sh}`; RO's directory was deleted by the reviewer.
-  - DEV deploy workspace `/mnt/ssd/afldb-c1223-devdeploy-20261222T2332Z`; DEV backup
-    `/home/arm/backups/afldb-c1223-devdeploy-20261222T2332Z` (keep at least until the next DEV deploy).
-  - Worktrees `D:\dev\afldb-c23-{351,422,411,406,421,records,integ}` and their branches, plus the detached `D:\dev\afldb-c23-deploy` and
-    the read-only CAND-M worktree `D:\dev\afldb-c23-candm`; return directories
-    under `D:\tmp\cycle-20261223\returns\` (bundles: P about 27 MB, V about 379 MB).
-- Stream V's resources (M directory, ports 55772-55789 / 3670-3679): **PENDING (coordinator).**
+- **Removed (23 Dec, cycle-created only, by literal path):**
+  - streamanator `/mnt/ssd/afldb-cycle-20261223` (semaphore, stream workspaces T, X, O, P, M and reviewer leftovers; all clusters
+    and servers stopped first; P's synthetic admin credential file went with P; the semaphore log is committed as
+    `heavy-semaphore.log`) and the DEV deploy workspace `/mnt/ssd/afldb-c1223-devdeploy-20261222T2332Z` (evidence committed
+    in `dev-deploy/`). Three leftover Stream V log-tail watchers on streamanator were stopped first.
+  - Worktrees `D:\dev\afldb-c23-{351,422,411,406,421,integ,deploy}`; branches `claude/c23-{351,422,411,406,421,integ}`, local
+    and on GitHub (each head confirmed merged into `main`, or for `integ`, equal to `main` but for documentation).
+  - Source transport tarballs and bundles under `D:\tmp\cycle-20261223\returns\` (O 2 × 740 MB, P 4, V 379 MB; reproducible from
+    Git) and the session scratchpad.
+- **Kept:** the DEV backup `/home/arm/backups/afldb-c1223-devdeploy-20261222T2332Z` (verified; keep at least until the next
+  DEV deploy); `D:\tmp\cycle-20261223` (cycle record, briefs, returns, reviews; 190 MB); `claude/on-414` (`2aa0635e`, containing `8c6ae2f1`) and its evidence;
+  tag `afldb-gate-reviewed` (`0ace82f6`); ISSUE-350, 388 and 331 materials; `.codex/`; unrelated worktrees and processes
+  (e.g. the `streamanator_dashboard` server on :8600).
+- **Removed after the records merge:** worktree `D:\dev\afldb-c23-records` and branch `claude/c23-records`, and the read-only
+  CAND-M worktree `D:\dev\afldb-c23-candm` (detached `3439bb3f`; CAND-M itself is a commit and is unaffected).
+- **Processes:** no cycle cluster, server or watcher remains on streamanator (cycle ports 55710-55829 and 3640-3709 free);
+  DEV's service is the only AFLDB server running there.

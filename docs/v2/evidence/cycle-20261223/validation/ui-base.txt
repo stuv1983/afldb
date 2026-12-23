@@ -1,0 +1,27 @@
+app head 8aaf8be0fc932f549d6548a4ad528f09f5fb2fd9 status 0
+app npm-ci rc=0
+Version 1.62.1
+pw-install rc=0 chromium-1234 chromium_headless_shell-1234 ffmpeg-1011 firefox-1538 
+design-rows rc=0 0s 2026-12-23T03:13:47Z
+isolated-pg: afldb_v2_vc23app_test verified (cluster afldb_v2_isolated, 127.0.0.1:55772); running node
+stored design rows 0
+resolve-check rc=0 1s 2026-12-23T03:13:48Z
+{"design":"classic","source":"db"}
+build-3673 rc=0 285s 2026-12-23T03:18:33Z
+build record: {"design":"classic","source":"db","readAt":"2026-12-23T03:13:49.700Z"} BUILD_ID iBG1e9Mng6aaw5Mp-dMH9
+⚠ Compiled with warnings in 2.4s
+✓ Compiled successfully in 59s
+  Generating static pages using 4 workers (0/1520) ...
+  Generating static pages using 4 workers (380/1520) 
+  Generating static pages using 4 workers (760/1520) 
+  Generating static pages using 4 workers (1140/1520) 
+✓ Generating static pages using 4 workers (1520/1520) in 55s
+BASE-BUILD-EXIT rc=0
+server port 3673 pgid 1963909 health 200 2026-12-23T03:18:35Z
+e2e-3673 rc=1 62s 2026-12-23T03:19:37Z
+    "expected": 162,
+    "skipped": 3,
+    "unexpected": 25,
+    "flaky": 0
+BASE-E2E-EXIT rc=0
+stopped pgid 1963909; listener: 0
