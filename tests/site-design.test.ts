@@ -4381,7 +4381,7 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
   });
 
   it('ISSUE-406 G-1: revealEdgesPastFixedBars clears a fixed bar over the top or bottom edge although the centre shows; not a tall region, a clear box or a box inside the bar', () => {
-    type Node = { fixed?: boolean; parentElement: Node | null; inside?: Node[]; box?: { top: number; bottom: number } };
+    type Node = { fixed?: boolean; sticky?: boolean; parentElement: Node | null; inside?: Node[]; box?: { top: number; bottom: number } };
     const g = globalThis as Record<string, unknown>;
     const saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle };
     const scrolls: number[] = [];
@@ -4392,7 +4392,7 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     let bars: Node[] = [bottomBar];
     const page: Node = { parentElement: null };
     g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => scrolls.push(y) };
-    g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : 'static' })) as never;
+    g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : n.sticky ? 'sticky' : 'static' })) as never;
     const contains = (n: Node) => (other: Node) => other === n || (n.inside ?? []).includes(other);
     for (const bar of [bottomBar, topBar]) Object.assign(bar, { getBoundingClientRect: () => bar.box, contains: contains(bar) });
     const targetAt = (top: number, bottom: number) => {
@@ -4441,6 +4441,25 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       expect(scrolls).toHaveLength(4);
       revealPastFixedBars(auditTable as never);
       expect(scrolls[4]).toBeCloseTo(1954.9 - 744 + G, 5);
+      // RO-02: an overlap under 1 px, or of the focus ring alone (G past the box), still counts
+      scrolls.length = 0;
+      revealEdgesPastFixedBars(targetAt(700.8, 744.8) as never);
+      revealEdgesPastFixedBars(targetAt(700, 742) as never);
+      expect(scrolls[0]).toBeCloseTo(744.8 - 744 + G, 5);
+      expect(scrolls[1]).toBe(742 - 744 + G);
+      // RO-01: a control inside a sticky or fixed element (the admin rail at desktop width under the unanswered consent
+      // banner) is not carried past the bar by page scroll, so the page is left alone
+      scrolls.length = 0;
+      const rail: Node = { sticky: true, parentElement: page };
+      const railLink = Object.assign(targetAt(712, 758), { parentElement: rail });
+      revealEdgesPastFixedBars(railLink as never);
+      const tray: Node = { fixed: true, parentElement: null };
+      const trayButton = Object.assign(targetAt(712, 758), { parentElement: tray });
+      revealEdgesPastFixedBars(trayButton as never);
+      expect(scrolls).toEqual([]);
+      // the same link outside the rail is moved
+      revealEdgesPastFixedBars(Object.assign(targetAt(712, 758), { parentElement: page }) as never);
+      expect(scrolls).toEqual([758 - 744 + G]);
     } finally {
       g.window = saved.window;
       g.document = saved.document;

@@ -105,14 +105,22 @@ export function revealPastFixedBars(target: Element): void {
  * Scrolls the page so a fixed bar does not cover the focused element's top or bottom edge, where its centre may still
  * show (AFLDB-ISSUE-406 G-1: Firefox does not scroll for a control already inside the raw viewport, so a button whose
  * lower quarter sat under the 390 px tab bar kept its focus ring partly hidden). Checked at the horizontal centre, 1 px
- * inside each edge of the part of the box in the viewport, so it also covers the centre rule's case for such a box. A box
- * taller than half the viewport (a scroll region) is left alone: the browser's own focus scroll shows its top.
+ * inside the outer edge of the focus ring (`PINNED_FOCUS_GAP` past each edge of the box, so a sub-pixel overlap counts),
+ * within the viewport, so it also covers the centre rule's case for such a box. Left alone: a box taller than half the
+ * viewport (a scroll region; the browser's own focus scroll shows its top), and a box inside a sticky or fixed element
+ * (the admin rail at desktop width): page scroll cannot carry it past a fixed bar, so scrolling would only jump.
  */
 export function revealEdgesPastFixedBars(target: Element): void {
   const box = target.getBoundingClientRect();
   if (box.bottom - box.top > window.innerHeight / 2) return;
+  for (let el: Element | null = target; el; el = el.parentElement) {
+    const position = getComputedStyle(el).position;
+    if (position === 'sticky' || position === 'fixed') return;
+  }
   const x = Math.min(Math.max((box.left + box.right) / 2, 0), window.innerWidth - 1);
-  for (const y of [Math.min(box.bottom, window.innerHeight) - 1, Math.max(box.top, 0) + 1]) {
+  const below = Math.min(box.bottom + PINNED_FOCUS_GAP, window.innerHeight) - 1;
+  const above = Math.max(box.top - PINNED_FOCUS_GAP, 0) + 1;
+  for (const y of [below, above]) {
     if (y < 0 || y >= window.innerHeight) continue;
     const hit = document.elementFromPoint(x, y);
     if (!hit || target.contains(hit)) continue;
