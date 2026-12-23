@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { player } from './support/fixtures';
+import { TAGS } from './support/lane';
+
 /**
  * SEO assertions against the production build.
  *
@@ -80,7 +83,9 @@ for (const { path, canonical } of PAGES) {
 }
 
 test('a player page carries valid Person and BreadcrumbList data', async ({ page }) => {
-  await page.goto('/players/scott-pendlebury-4182');
+  // Resolved for the lane (tests/e2e/support/fixtures.ts); the production id is pinned in production-parity.spec.ts.
+  const pendlebury = player('scottPendlebury');
+  await page.goto(pendlebury.path);
 
   const blocks = await jsonLd(page);
   const types = blocks.map((b) => b['@type']);
@@ -89,7 +94,7 @@ test('a player page carries valid Person and BreadcrumbList data', async ({ page
 
   const person = blocks.find((b) => b['@type'] === 'Person') as Record<string, string>;
   expect(person.name).toBe('Scott Pendlebury');
-  expect(person.url).toContain('/players/scott-pendlebury-4182');
+  expect(new URL(person.url).pathname).toBe(pendlebury.path);
 
   const crumbs = blocks.find((b) => b['@type'] === 'BreadcrumbList') as {
     itemListElement: Record<string, unknown>[];
@@ -145,7 +150,8 @@ test('a filtered list is noindex, follow while the bare list is not', async ({ p
   expect(new URL(href!).search).toBe('');
 });
 
-test('search results are never indexable', async ({ page }) => {
+// @writes: every /search answer is logged (nl_search_log), so this never runs against DEV or production.
+test('search results are never indexable', { tag: TAGS.writes }, async ({ page }) => {
   await page.goto('/search?q=ablett');
   expect(await content(page, 'meta[name="robots"]')).toContain('noindex');
 });
@@ -214,11 +220,12 @@ test('robots.txt and the page metadata agree about indexing', async ({ page, req
  * to pass on.
  */
 test('a stale player slug redirects once, permanently', async ({ request }) => {
-  const response = await request.get('/players/wrong-name-4182', {
+  const pendlebury = player('scottPendlebury');
+  const response = await request.get(`/players/wrong-name-${pendlebury.id}`, {
     maxRedirects: 0,
   });
   expect(response.status()).toBe(308);
-  expect(response.headers().location).toContain('/players/scott-pendlebury-4182');
+  expect(new URL(response.headers().location, 'http://base.invalid').pathname).toBe(pendlebury.path);
 });
 
 /**

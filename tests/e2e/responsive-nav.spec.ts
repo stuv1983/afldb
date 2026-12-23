@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { player } from './support/fixtures';
+
 /**
  * AFLDB-ISSUE-147 — the public responsive navigation contract.
  *
@@ -147,11 +149,14 @@ test.describe('the "More" sheet behaves as a dialog', () => {
 });
 
 test.describe('representative pages stay inside the viewport on a phone', () => {
+  // A long career's profile (Scott Pendlebury) is resolved for the lane at run time, so its title is a label:
+  // test titles must not depend on fixtures, which the runner lists before global setup resolves them.
+  const PENDLEBURY = '/players/<Scott Pendlebury>';
   const routes = [
     '/',
     '/players',
     '/players?games_min=200&games_max=249&finals_min=16',
-    '/players/scott-pendlebury-4182',
+    PENDLEBURY,
     '/clubs',
     '/clubs/compare?club1=carlton&club2=collingwood',
     '/seasons/1989',
@@ -165,7 +170,7 @@ test.describe('representative pages stay inside the viewport on a phone', () => 
     for (const path of routes) {
       test(`no document-level horizontal scroll: ${path} @ ${width}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 720 });
-        await page.goto(path, { waitUntil: 'domcontentloaded' });
+        await page.goto(path === PENDLEBURY ? player('scottPendlebury').path : path, { waitUntil: 'domcontentloaded' });
         await page.waitForLoadState('networkidle').catch(() => {});
         const overflow = await page.evaluate(() => {
           const de = document.documentElement;

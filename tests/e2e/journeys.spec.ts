@@ -1,8 +1,20 @@
 import { expect, test, type Locator } from '@playwright/test';
 
+import { count, formatCount, inProgressSeason, matchId, player } from './support/fixtures';
+import { TAGS } from './support/lane';
+
 /**
  * Core user journeys, run against the production build.
+ *
+ * Identities and counts come from tests/e2e/support/fixtures.ts, resolved for the lane by global setup: never a
+ * hard-coded id or count from one base. The pinned production values these tests once asserted live in
+ * production-parity.spec.ts (the @parity lane).
  */
+
+/** An exact path, as a URL pattern (no id prefix or suffix may match). */
+function exactPath(path: string): RegExp {
+  return new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$');
+}
 
 test('home → search → player', async ({ page }) => {
   await page.goto('/');
@@ -18,7 +30,8 @@ test('home → search → player', async ({ page }) => {
   await expect(option).toBeVisible({ timeout: 10_000 });
   await option.click();
 
-  await expect(page).toHaveURL(/\/players\/scott-pendlebury-4182/);
+  // The first suggestion for "pendlebury" is Scott Pendlebury, whose id this lane resolved independently.
+  await expect(page).toHaveURL(exactPath(player('scottPendlebury').path));
   await expect(page.getByRole('heading', { name: 'Scott Pendlebury' })).toBeVisible();
 });
 
@@ -68,22 +81,32 @@ test('player search → results → player', async ({ page }) => {
   await expect(page).toHaveURL(/\/players\/[a-z0-9-]+-\d+/);
 });
 
-test('player search state is shareable via URL', async ({ page }) => {
+/** "<n> players" as the subtitle states it, for the oracle's count (not a larger number ending in n). */
+function playersCount(n: number): RegExp {
+  return new RegExp(`(^|[^\\d,])${formatCount(n)} players\\b`);
+}
+
+test('player search state is shareable via URL', { tag: TAGS.seededOnly }, async ({ page }) => {
   await page.goto('/players?games_min=200&games_max=249&finals_min=16');
-  // The known regression case must hold through the UI, and must survive the
-  // merge: this is the same 117 the standalone search page returned.
-  await expect(page.locator('.subtitle')).toContainText('117 players');
+  // The known regression case must hold through the UI, and must survive the merge. The expected count is
+  // the independent oracle (raw appearances, fixtures.ts COUNT_ORACLES), not the page's own query; the
+  // historic production 117 is asserted in production-parity.spec.ts.
+  await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
 });
 
-test('the old advanced-search URL still resolves, filters intact', async ({ page }) => {
+test('the old advanced-search URL still resolves, filters intact', { tag: TAGS.seededOnly }, async ({ page }) => {
   await page.goto('/advanced-search?games_min=200&games_max=249&finals_min=16');
   await expect(page).toHaveURL('/players?games_min=200&games_max=249&finals_min=16');
-  await expect(page.locator('.subtitle')).toContainText('117 players');
+  await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
 });
 
 test('records → category', async ({ page }) => {
   await page.goto('/records');
-  await page.getByRole('link', { name: 'Most Games' }).click();
+  // The card whose own heading is "Most Games": other cards' names also contain the words (Most Games by
+  // Family, Coach Records' "Most games"), so a name match alone is ambiguous.
+  await page.getByRole('link')
+    .filter({ has: page.getByRole('heading', { name: 'Most Games', exact: true }) })
+    .click();
 
   await expect(page).toHaveURL(/\/records\/most-games/);
   await expect(page.getByRole('heading', { name: 'Most Games', level: 1 })).toBeVisible();
@@ -96,13 +119,16 @@ test('unknown player returns HTTP 404', async ({ page }) => {
 });
 
 test('stale slug redirects to the canonical URL', async ({ page }) => {
-  await page.goto('/players/some-old-name-4182');
-  await expect(page).toHaveURL(/\/players\/scott-pendlebury-4182$/);
+  const pendlebury = player('scottPendlebury');
+  await page.goto(`/players/some-old-name-${pendlebury.id}`);
+  await expect(page).toHaveURL(exactPath(pendlebury.path));
 });
 
 test('unrecorded statistics render as an em dash, not zero', async ({ page }) => {
   // Haydn Bunton played 1931-1942, before disposals were recorded.
-  await page.goto('/players/haydn-bunton-1466');
+  await page.goto(player('haydnBunton').path);
+  // The page is his (a pinned id once rendered another player here and still passed).
+  await expect(page.getByRole('heading', { name: 'Haydn Bunton', level: 1 })).toBeVisible();
   const seasonTable = page.locator('table').filter({ hasText: 'Season' }).first();
   await expect(seasonTable).toContainText('—');
 });
@@ -110,15 +136,17 @@ test('unrecorded statistics render as an em dash, not zero', async ({ page }) =>
 test('a mid-century career shows authoritative Brownlow votes', async ({ page }) => {
   // Bob Skilton: 180 votes and three medals, which the legacy per-game
   // derivation reported as NULL.
-  await page.goto('/players/bob-skilton-3702');
+  await page.goto(player('bobSkilton').path);
+  await expect(page.getByRole('heading', { name: 'Bob Skilton', level: 1 })).toBeVisible();
   const brownlowStat = page.locator('.stat').filter({ hasText: 'Brownlow votes' });
   await expect(brownlowStat.locator('.value')).toHaveText('180');
   await expect(brownlowStat.locator('.note')).toHaveText('3× medallist');
 });
 
-test('an unfinished season is visibly provisional', async ({ page }) => {
-  // 2026 is loaded to 9 August with no finals played.
-  await page.goto('/seasons/2026');
+test('an unfinished season is visibly provisional', { tag: TAGS.seededOnly }, async ({ page }) => {
+  // The season the data marks in_progress (2026 when this was written, loaded to 9 August with no finals; the
+  // seeded base now carries 2026 complete and 2027 opened). Resolved from the database, not assumed.
+  await page.goto(`/seasons/${inProgressSeason()}`);
   const notice = page.locator('.notice').filter({ hasText: 'Season in progress' });
   await expect(notice).toBeVisible();
   await expect(notice).toContainText('provisional');
@@ -344,10 +372,10 @@ test('a drawn match reads as a draw, not as a defeat', async ({ page }) => {
   await expect(description).toHaveAttribute('content', /drew with/);
 });
 
-test('a home win is not described as a defeat', async ({ page }) => {
-  // Match 16887: Adelaide 103, St Kilda 102. The home side won by a
-  // point, and the description read "Adelaide 103 defeated by St Kilda".
-  await page.goto('/matches/16887');
+test('a home win is not described as a defeat', { tag: TAGS.seededOnly }, async ({ page }) => {
+  // Adelaide 103, St Kilda 102 (18 April 2026; 16887 on production, production-parity.spec.ts). The home
+  // side won by a point, and the description read "Adelaide 103 defeated by St Kilda".
+  await page.goto(`/matches/${matchId('adelaideStKilda2026')}`);
   const description = page.locator('meta[name="description"]');
   await expect(description).toHaveAttribute('content', /Adelaide 103 defeated St Kilda 102/);
 });
@@ -363,22 +391,24 @@ test('a shared Brownlow names every winner', async ({ page }) => {
   await expect(subtitle).toContainText('Mark Ricciuto');
 });
 
-test('a merged club is discoverable by outcome and names its successor', async ({ page }) => {
-  // The index presents clubs as cards with an "Outcome" filter: succession
-  // is asked for by filtering, and the merger's destination is spelled out
-  // on the club's own page rather than on the card.
-  await page.goto('/clubs?succession=merged');
-  const fitzroy = page.getByRole('link', { name: /Fitzroy/ }).first();
+test('a merged club is discoverable from the index and names its successor', async ({ page }) => {
+  // AFLDB-ISSUE-172 removed the clubs index filters (its "Outcome" filter included): /clubs is a plain browse
+  // of cards, and the merger's destination is spelled out on the club's own page rather than on the card.
+  await page.goto('/clubs');
+  const fitzroy = page.getByRole('link', { name: /^Fitzroy\b/ }).first();
   await expect(fitzroy).toBeVisible();
-  // University folded with no successor — it must not appear as a merger.
-  await expect(page.getByRole('link', { name: /University/ })).toHaveCount(0);
 
   await fitzroy.click();
-  await expect(page).toHaveURL(/\/clubs\/fitzroy/);
+  await expect(page).toHaveURL(/\/clubs\/fitzroy$/);
   // "counted towards" is unique to the merger notice; it must still name
   // where Fitzroy's record went.
   const notice = page.locator('.notice').filter({ hasText: 'counted towards' });
   await expect(notice).toContainText('Brisbane Lions');
+
+  // University folded with no successor: its page must not present it as a merger.
+  await page.goto('/clubs/university');
+  await expect(page.getByRole('heading', { name: 'University', level: 1 })).toBeVisible();
+  await expect(page.locator('.notice').filter({ hasText: 'counted towards' })).toHaveCount(0);
 });
 
 test('a page past the last one lands on a page that exists', async ({ page }) => {
@@ -417,7 +447,7 @@ test('the reader can choose light or dark, and the choice survives navigation', 
 test('statistical tables stay usable on mobile', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'mobile-only check');
 
-  await page.goto('/players/scott-pendlebury-4182');
+  await page.goto(player('scottPendlebury').path);
   // Wide tables scroll inside their own container; the page must not.
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
