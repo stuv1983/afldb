@@ -1,0 +1,189 @@
+{
+ "read_at_utc": "2026-12-23T20:09:01Z (Vultr), 2026-12-23T20:24:17Z (Linode); 24 Dec 2026 07:09-07:24 AEDT",
+ "method": "unauthenticated public GET (curl), no account, no provider contact",
+ "vultr_plans": {
+  "url": "https://api.vultr.com/v2/plans?per_page=500",
+  "sha256_full_response": "41b25982c6ef58990fad95169f0cb49eaf0efba833fb22291d2a2b02ee378de0",
+  "extract": [
+   {
+    "id": "vc2-1c-1gb",
+    "vcpu_count": 1,
+    "ram": 1024,
+    "disk": 25,
+    "disk_count": 1,
+    "disk_type": "SSD",
+    "storage_type": "local_storage",
+    "bandwidth": 1024,
+    "monthly_cost": 5,
+    "hourly_cost": 0.007,
+    "type": "vc2",
+    "in_mel": true,
+    "in_syd": true
+   },
+   {
+    "id": "vc2-1c-2gb",
+    "vcpu_count": 1,
+    "ram": 2048,
+    "disk": 55,
+    "disk_count": 1,
+    "disk_type": "SSD",
+    "storage_type": "local_storage",
+    "bandwidth": 2048,
+    "monthly_cost": 10,
+    "hourly_cost": 0.014,
+    "type": "vc2",
+    "in_mel": true,
+    "in_syd": true
+   },
+   {
+    "id": "vhf-1c-1gb",
+    "vcpu_count": 1,
+    "ram": 1024,
+    "disk": 32,
+    "disk_count": 1,
+    "disk_type": "HIGHFREQUENCY",
+    "storage_type": "local_storage",
+    "bandwidth": 1024,
+    "monthly_cost": 6,
+    "hourly_cost": 0.008,
+    "type": "vhf",
+    "in_mel": true,
+    "in_syd": true
+   }
+  ]
+ },
+ "vultr_plans_metal": {
+  "url": "https://api.vultr.com/v2/plans-metal?per_page=500",
+  "sha256_full_response": "7802ccf8035cc76ff2b7672d9dd3c2dbb82d2423597736fed1bc9fd52534b733",
+  "extract": [
+   {
+    "id": "vbm-6c-32gb",
+    "cpu_count": 6,
+    "cpu_model": "E-2286G",
+    "ram": 32768,
+    "disk": 960,
+    "disk_count": 2,
+    "type": "SSD",
+    "bandwidth": 5120,
+    "monthly_cost": 185,
+    "au_locations": [
+     "syd",
+     "mel"
+    ]
+   },
+   {
+    "id": "vbm-24c-256gb-amd",
+    "cpu_count": 24,
+    "cpu_model": "EPYC 7443P",
+    "ram": 262144,
+    "disk": 480,
+    "disk_count": 2,
+    "type": "SSD",
+    "bandwidth": 10240,
+    "monthly_cost": 725,
+    "au_locations": [
+     "syd"
+    ]
+   },
+   {
+    "id": "vbm-8c-132gb-v2",
+    "cpu_count": 8,
+    "cpu_model": "E-2388G",
+    "ram": 131072,
+    "disk": 1920,
+    "disk_count": 2,
+    "type": "NVMe",
+    "bandwidth": 10240,
+    "monthly_cost": 350,
+    "au_locations": [
+     "syd"
+    ]
+   },
+   {
+    "id": "vbm-24c-384gb-amd",
+    "cpu_count": 24,
+    "cpu_model": "EPYC 9254",
+    "ram": 393216,
+    "disk": 480,
+    "disk_count": 2,
+    "type": "SSD",
+    "bandwidth": 10240,
+    "monthly_cost": 825,
+    "au_locations": [
+     "syd"
+    ]
+   },
+   {
+    "id": "vbm-6c-32gb-amd",
+    "cpu_count": 6,
+    "cpu_model": "EPYC 4245P",
+    "ram": 32768,
+    "disk": 960,
+    "disk_count": 2,
+    "type": "NVMe",
+    "bandwidth": 10240,
+    "monthly_cost": 295,
+    "au_locations": [
+     "syd"
+    ]
+   },
+   {
+    "id": "vbm-8c-64gb-amd",
+    "cpu_count": 8,
+    "cpu_model": "EPYC 4345P",
+    "ram": 65536,
+    "disk": 1945,
+    "disk_count": 2,
+    "type": "NVMe",
+    "bandwidth": 10240,
+    "monthly_cost": 365,
+    "au_locations": [
+     "mel"
+    ]
+   }
+  ]
+ },
+ "vultr_regions": {
+  "url": "https://api.vultr.com/v2/regions",
+  "sha256_full_response": "ff5832876219a21ffac32cd63b9fe527b78dbed1ad1a16b2ff447f809e6e5380"
+ },
+ "vultr_doc_latency_faq": {
+  "url": "https://docs.vultr.com/support/products/storage/block-storage/what-is-the-latency-profile-of-vultr-block-storage-compared-to-local-instance-storage",
+  "markdown_url": "https://docs.vultr.com/support/products/storage/block-storage/what-is-the-latency-profile-of-vultr-block-storage-compared-to-local-instance-storage.md",
+  "publish_date": "2026-11-27T23:17:50.925505Z",
+  "last_updated": "2026-12-11T01:06:22.755826Z",
+  "sha256_markdown": "d10cd1217a69162875d016fb7f4904ce9971862abcd3b0509a5e7f704960d941",
+  "body_verbatim": "> Index of every Vultr Docs page in markdown: https://docs.vultr.com/llms.txt\n\nLocal instance storage typically offers the lowest latency because it resides on the same physical host as your [Vultr instances](https://docs.vultr.com/products/compute/instances). However, it is ephemeral, meaning the data is lost when the instance is deleted or rebuilt.\n\n[Vultr Block Storage](https://docs.vultr.com/products/storage/block-storage), by contrast, is built on a distributed network storage architecture that balances latency with durability and persistence. Latency is higher than local instance storage due to network traversal, and it varies by storage tier. The Performance and Accelerated tiers use NVMe-backed storage pools for the lowest latency, while the Standard and Premium tiers use hybrid HDD and NVMe pools.\n\nThis makes the NVMe-based tiers suitable for IOPS-intensive applications such as databases, logging systems, and virtualized file systems, while also providing the benefit of persistence and independent lifecycle management that local instance storage cannot offer."
+ },
+ "linode_types": {
+  "url": "https://api.linode.com/v4/linode/types",
+  "sha256_full_response": "4d64f91d1b43342b8d27219bf666415c832d207fadd92753601a143a6e00faa6",
+  "note": "byte-identical to the 23 Dec read (c23b sources)"
+ },
+ "linode_regions": {
+  "url": "https://api.linode.com/v4/regions",
+  "sha256_full_response": "3b704d96f8ba5813a4588129b28f8611535159b22626873da8340d3c28823730",
+  "note": "byte-identical to the 23 Dec read (c23b sources)"
+ },
+ "akamai_disk_encryption_doc": {
+  "url": "https://techdocs.akamai.com/cloud-computing/docs/local-disk-encryption.md",
+  "updatedAt": "2026-03-01T17:32:51.000Z",
+  "sha256_markdown": "d9da1abf0de79196b0b551feb0dd767af96f5976ea3d320a7fbafdd4800002bc",
+  "quote": "During migration, a new disk is created on the destination host. Decrypted bits are copied over from the source to the destination. The new disk is encrypted if the destination host has disk encryption enabled."
+ },
+ "ovh_vps_page": {
+  "url": "https://www.ovhcloud.com/en-au/vps/",
+  "sha256_html": "bd178807d4b474cf67cf736228a7bfbe854b9d442689309f9b2ba6827a96d627",
+  "quote": "The storage is of NVMe type, except in Local Zones which use NAS storage."
+ },
+ "ovh_baremetal_catalog": {
+  "url": "https://ca.api.ovh.com/v1/order/catalog/public/baremetalServers?ovhSubsidiary=AU",
+  "sha256_full_response": "75cb5d739ad31fe2a0315749808700b903c25c75009cf33cdc5f663a179d6079",
+  "note": "41 plan codes offered in datacenter syd; cheapest monthly no-commitment renew price 219.49 (24adv01-v3-syd, ADVANCE-1, AMD EPYC 4244P), in the AU subsidiary's currency; GST treatment not confirmed"
+ },
+ "binarylane_vps_page": {
+  "url": "https://www.binarylane.com.au/vps-hosting",
+  "sha256_html": "1f5c6d531a211297ee6334296138d1e9ecb00b8194054ed978b3f5ccb68b84b9",
+  "note": "still only 'NVME Storage' and 'Redundant storage'; Standard 1 GB AUD 4.90 /mo ex GST"
+ }
+}
