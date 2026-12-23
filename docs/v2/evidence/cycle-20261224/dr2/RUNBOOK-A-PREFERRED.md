@@ -100,7 +100,14 @@ ENDPOINT-RUNBOOK §1 and M-9 are unchanged.
 ## 5. Credential separation
 
 The ENDPOINT-RUNBOOK §1 table applies unchanged, with one addition. The receipt check uses **root's** sender copy and
-`/etc/afldb/alarm-smtp.env` (root, 0600), never `arm`'s, so a broken or tampered `arm` route cannot silence it.
+`/etc/afldb/alarm-smtp.env` (root, 0600), never `arm`'s. A broken or tampered `arm` copy of the sender or of its env file
+therefore cannot silence it.
+- **Limit (review RK M-2):** both routes still use the same relay. With one relay credential they also share the login, and
+  they share the network path and the mailbox. A relay outage, an expired or revoked credential, a blocked submission port or
+  a network loss silences both routes. Only the missing Monday heartbeat (§11) then shows it.
+- **Recommended:** create **two relay credentials** for M (§15 step 4), one in `arm`'s env file and one in root's. That
+  removes the shared-credential case (including a compromised `arm` getting its credential suspended). A relay outage still
+  needs the heartbeat.
 
 Every key is generated on [WS] or on M (Q3):
 - `afldb_m_admin`, with a passphrase, on [WS];
@@ -181,7 +188,7 @@ The copy was compared EQUAL to the backup's `SHA256SUMS`, and the hash is kept h
 authentication data.
 
 - **Phase A, the dump as DEV wrote it:** `RESTORE-VERIFY PASS … ledger_rows=120 ledger_head=120_data_issue_adjudications.sql
-  tables=106 rows=1699850`, 77 s.
+  tables=106 rows=1699850` (run 2: wall 249 s on a heavily loaded host; run 1: 81 s).
   - **Control:** the same restore WITHOUT `--no-owner --no-acl` on a bare cluster fails with `role "afldb_owner" does not
     exist`. The flags are what make the check possible on M, where production's roles do not exist.
 - **Phase B, production's own chain:**
@@ -190,7 +197,7 @@ authentication data.
      `afldb_prod-<Melbourne stamp>.dump`.
   3. It is published with its one-line sidecar in a 0750 directory.
   4. `offhost-pull.sh` (main, F-B1 fixed) RECEIVES it: one fd-3 receipt, copy 0600, directory 0700.
-  5. The restore check PASSes in 43 s.
+  5. The restore check PASSes (run 2: wall 28 s; run 1: 44 s).
 
   The restored tables (106), exact row total (1,699,850) and ledger (120 rows, head `120_data_issue_adjudications.sql`) equal
   the source's. The hash the check proved equals the published sidecar (compared host-only).
@@ -219,7 +226,7 @@ ENDPOINT-RUNBOOK §6 stays, with its open L-6 row replaced by the following. **R
 40 5 * * 0 AFLDB_ALARM_ENV=/etc/afldb/alarm-smtp.env AFLDB_ALARM_CMD=/usr/local/sbin/afldb-alarm-email /usr/local/sbin/afldb-endpoint-restore-verify /mnt/ssd/afldb-offhost-prod
 15 6 * * * p=$(df --output=pcent /mnt/ssd/afldb-offhost-prod | tail -n 1 | tr -dc 0-9); [ "$p" -lt 80 ] || echo "AFLDB endpoint disk ${p} percent used" | AFLDB_ALARM_SUBJECT="AFLDB endpoint disk ${p} percent used" AFLDB_ALARM_ENV=/etc/afldb/alarm-smtp.env /usr/local/sbin/afldb-alarm-email
 30 6 * * * AFLDB_ALARM_ENV=/etc/afldb/alarm-smtp.env AFLDB_ALARM_CMD=/usr/local/sbin/afldb-alarm-email AFLDB_RECEIPT_CHECK_LOG=/var/log/afldb-receipt-check.log /usr/local/sbin/afldb-offhost-receipt-check /home/arm/afldb-ops/state/offhost-pull.log
-30 7 * * 1 { echo "AFLDB endpoint heartbeat (weekly, not an alarm)."; echo "Last RECEIPT lines:"; grep -a ' RECEIPT ' /home/arm/afldb-ops/state/offhost-pull.log | tail -n 3 | cut -c1-200; tail -n 1 /var/log/afldb-receipt-check.log | cut -c1-300; tail -n 1 /var/log/afldb-restore-verify.log | cut -c1-300; } | AFLDB_ALARM_SUBJECT="AFLDB endpoint heartbeat (weekly, not an alarm)" AFLDB_ALARM_ENV=/etc/afldb/alarm-smtp.env /usr/local/sbin/afldb-alarm-email
+30 7 * * 1 { echo "AFLDB endpoint heartbeat (weekly, not an alarm)."; echo "Last 7 receipt checks (root's own log):"; tail -n 7 /var/log/afldb-receipt-check.log | cut -c1-300; tail -n 1 /var/log/afldb-restore-verify.log | cut -c1-300; } | AFLDB_ALARM_SUBJECT="AFLDB endpoint heartbeat (weekly, not an alarm)" AFLDB_ALARM_ENV=/etc/afldb/alarm-smtp.env /usr/local/sbin/afldb-alarm-email
 ```
 
 Install, in [M-ROOT], from `MREV`'s staging:
@@ -232,10 +239,25 @@ touch /var/log/afldb-receipt-check.log && chmod 0600 /var/log/afldb-receipt-chec
 sha256sum /usr/local/sbin/afldb-offhost-receipt-check /usr/local/sbin/afldb-alarm-email /home/arm/afldb-ops/alarm-email.sh   # equal to git show MREV:<path>
 ```
 
+Install-time notes (review RK L-4, L-5):
+- **The heartbeat reads only root's own logs.** It no longer greps `arm`'s pull log: an unanchored grep there would show
+  `OUTPUT run=` text copied from the source side as "RECEIPT lines", and it would follow a symlink. The receipt check already
+  reads that log safely, and its last seven daily lines are the summary.
+- **Install the 06:30 line with M-13, not before** (§15 step 7). Until the first RECEIPT exists, the check alarms NONE or
+  UNREADABLE every morning. If M is built days before the production sitting, leave the line out until then, rather than
+  teaching the owner to ignore a daily alarm.
+- **Prove root's route once at install.** Run the cron line's command by hand as root, with the same environment, before the
+  first night. Expect exit 1, a `RECEIPT-CHECK NONE` (or `UNREADABLE`) line in `/var/log/afldb-receipt-check.log`, and the
+  alarm email with the subject `AFLDB off-host copy NONE on <host>`. Record the owner's confirmation that it arrived.
+- **A usage error raises no alarm.** A mistyped path or option in the cron line makes the check exit 2 without alarming.
+  The sign of a check that is not running, or not running correctly, is a Monday heartbeat whose receipt-check lines are
+  missing or more than a day old. Read them each week.
+
 | Event | Detected by | When the owner hears |
 |---|---|---|
 | A pull failed (rsync, verification, quarantine, retention hold, flood) | the wrapper, through `arm`'s sender | 03:10–03:40 the same night |
-| **A missed or silent night**: cron did not fire, the host was down, the wrapper was refused by its lock (no BEGIN and no alarm, proved by harness T61–T62), `arm`'s sender failed (exit 4), or production made no new dump | **the receipt check**, root's cron at 06:30, root's sender. The subject is `AFLDB off-host copy STALE on <host>` (or NONE, FUTURE, UNREADABLE) | **06:30 the same morning**: the newest RECEIPT is then about 27 h old, beyond the 26 h limit |
+| **A missed or silent night**: cron did not fire, the host was down, the wrapper was refused by its lock (no BEGIN and no alarm, proved by harness T61–T62), a fault in `arm`'s own copy of the sender or its env file, or production made no new dump | **the receipt check**, root's cron at 06:30, root's sender. The subject is `AFLDB off-host copy STALE on <host>` (or NONE, FUTURE, UNREADABLE) | **06:30 the same morning**: the newest RECEIPT is then about 27 h old, beyond the 26 h limit |
+| **The relay or its credential failed** (outage, expired or revoked credential, blocked submission port, network loss): this breaks `arm`'s **and** root's routes alike while they share the relay, and both exit 4 into cron (review RK M-2) | **nobody, until** the Monday heartbeat fails to arrive. Separate credentials for the two routes (§5) remove only the shared-credential case | Monday 07:30, by its absence |
 | The restore check failed | the weekly check, root's sender | Sunday 05:40 |
 | The disk is at 80 % | the daily check, which has its own subject | 06:15 |
 | **M is silent or dead** (destroyed, suspended, cron stopped altogether, the network lost) | the **absence** of the Monday heartbeat, which now has its own subject, `AFLDB endpoint heartbeat (weekly, not an alarm)`; the owner's weekly `candidate-version` call (QUALIFY §3a); optionally production's ssh log for `M_ADDR` | Monday 07:30 |
@@ -316,12 +338,14 @@ Owner choice only (≈ AUD 313.70 a month incl. GST). Everything above applies e
    - the heartbeat and disk lines.
 
    If adopted, the coordinator merges this branch to `main`. Then fix `MREV`, the first `main` revision with everything in §7.
-4. **Create M's new relay credential** at the SMTP relay (never streamanator's).
+4. **Create M's new relay credentials** at the SMTP relay (never streamanator's): recommended two, one for `arm`'s route and
+   one for root's (§5, review RK M-2). With only one, a credential fault silences both routes until the Monday heartbeat is missed.
 5. Build M: ENDPOINT-RUNBOOK M-0 to M-11, with §2, §5, §6 and §11 of this runbook. That is about 2–3 attended hours, and
    needs no production contact.
 6. **The production sitting** (out of this cycle; production change): OWNER-PROCEDURE Phases 0–3 (Phase 3 creates
    `/var/lib/afldb-backup/published`), then M-12, the key line plus CHECKLIST B7 on production's firewall.
-7. M-13 (`arm`'s crontab) and the revised M-14 (§11) on M. **Do not run the wrapper by hand.**
+7. M-13 (`arm`'s crontab) and the revised M-14 (§11) on M, **at the same sitting**: the 06:30 receipt-check line goes in with
+   M-13, not before (§11 install note). **Do not run the wrapper by hand.**
 8. **The first 03:10 night.** The next morning:
    - M-15.1–M-15.4: the verifier role, the R8 owner checks (group D accepted in writing), the CRON line and log lines, and
      `q-candidate` exit 3 twice;

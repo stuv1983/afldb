@@ -10,8 +10,11 @@
 #
 # Why: the daily wrapper alarms only when it runs and its own alarm route works. A night on which cron did not fire, the host
 # was down, or the pull account's sender failed (wrapper exit 4) raises nothing (review RB L-6, c23b). This check runs from a
-# DIFFERENT crontab (root's on the endpoint) with a DIFFERENT alarm route (root's copy of the sender), and alarms when the
-# newest RECEIPT, the wrapper's proof that a dump was RECEIVED by a run that ended rc=0, is older than the limit. A night that
+# DIFFERENT crontab (root's on the endpoint) with a separate copy of the sender and its env file, and alarms when the
+# newest RECEIPT, the wrapper's proof that a dump was RECEIVED by a run that ended rc=0, is older than the limit. Limit (review
+# RK M-2): root's copy covers a fault in the pull account's own sender files only. If both copies use the same relay, login
+# and network, a relay outage, a revoked credential, a blocked port or a network loss silences both, and only the missing
+# weekly heartbeat shows it. Separate relay credentials for the two routes remove the shared-credential case. A night that
 # succeeded with nothing new to receive (production made no dump) also leaves no RECEIPT and is alarmed too: that is a missed
 # production backup, which the owner must hear about. It cannot detect its own death or the whole host's: the weekly heartbeat's
 # absence remains that signal (ENDPOINT-RUNBOOK §6).
@@ -19,7 +22,8 @@
 # The log belongs to the pull account, which root does not trust (QUALIFY-OFFHOST Q5). It is read AS DATA only: a symlink or
 # anything but a regular file is refused, at most the last 4 MiB are read, only lines of the exact RECEIPT form below count, and
 # only the parsed fields (time, dump name) are ever printed. Lines the wrapper copies from the source side all start with
-# "OUTPUT run=", so text printed by production can never form a RECEIPT line here.
+# "OUTPUT run=", so text printed by production can never form a RECEIPT line here. When the log is larger than the 4 MiB window,
+# the window's first line, which may be the tail of a longer line (for example of an OUTPUT line), is dropped (review RK L-1).
 #
 #   <ISO-UTC> RECEIPT run=<run> dump=afldb_prod-YYYYMMDD-HHMMSS.dump sha256=<64 hex> bytes=<n> end=<ISO-UTC>
 #
@@ -35,8 +39,9 @@
 set -uo pipefail
 
 LOGF="${1:-}"; MAX=93600
-if [[ "${2:-}" == --max-age-s ]]; then MAX="${3:-}"; elif [[ -n "${2:-}" ]]; then MAX=''; fi
-if [[ -z "$LOGF" || "$LOGF" != /* ]] || ! [[ "$MAX" =~ ^[0-9]{1,9}$ && "$MAX" -ge 3600 ]]; then
+# exactly <log> or <log> --max-age-s N; N is plain decimal without leading zeros (bash reads 010000 as octal)
+if (( $# == 3 )) && [[ "$2" == --max-age-s ]]; then MAX="$3"; elif (( $# != 1 )); then MAX=''; fi
+if [[ -z "$LOGF" || "$LOGF" != /* ]] || ! [[ "$MAX" =~ ^[1-9][0-9]{0,8}$ && "$MAX" -ge 3600 ]]; then
   echo "usage: offhost-receipt-check.sh <absolute pull-log> [--max-age-s N (>= 3600)]" >&2; exit 2
 fi
 now="${AFLDB_RECEIPT_CHECK_NOW:-$(date -u +%s)}"
@@ -52,6 +57,11 @@ if [[ -L "$LOGF" || ! -f "$LOGF" ]]; then
 elif ! lines=$(tail -c 4194304 -- "$LOGF" 2> /dev/null); then
   state=UNREADABLE; detail="log=$LOGF cannot be read"
 else
+  # a window that starts mid-file may start mid-line: drop that partial first line (review RK L-1)
+  size=$(stat -c %s -- "$LOGF" 2> /dev/null || echo 0)
+  if (( size > 4194304 )); then
+    if [[ "$lines" == *$'\n'* ]]; then lines="${lines#*$'\n'}"; else lines=''; fi
+  fi
   while IFS= read -r line; do
     [[ "$line" =~ $RE ]] || continue
     e=$(date -u -d "${BASH_REMATCH[3]}" +%s 2> /dev/null) || continue

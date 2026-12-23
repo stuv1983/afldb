@@ -21,16 +21,17 @@ without new evidence. Q1–Q7 are unchanged (QUALIFY-OFFHOST §1 and the owner's
 
    - It is a statement about **where** the disk is ("the same physical host"), set against network storage. It does not rest on
      a media word. "Typically" qualifies the latency, not the location.
-   - The plan is tied to that storage class by Vultr's own API, read again today [V1]: `vc2-1c-1gb` has `storage_type`
+   - We read the API label `local_storage` as the article's "local instance storage"; **Vultr does not state that
+     equivalence.** The API, read again today [V1]: `vc2-1c-1gb` has `storage_type`
      `local_storage` (25 GB, `disk_type` `SSD`, US$5.00 a month), and it is available in `mel`. The API keeps other families
      apart as `block_storage` or `local_and_block_storage`.
    - On 23 Dec, Vultr's Q2 was COND because the strongest wording found ("directly attached to the instance" [V3]) "does not
-     literally say a disk in the hypervisor host, not network block storage". **[V13] now says that, in the provider's own
-     words.** It is generic: it does not name `vc2-1c-1gb` or Melbourne. The plan link is the API label.
+     literally say a disk in the hypervisor host, not network block storage". **[V13] now says that the generic class
+     ("local instance storage") is on the instance's physical host.** It is generic: it does not name `vc2-1c-1gb` or Melbourne. The plan link is our reading of the API label (above).
    - **What changes:** the documentary basis for Q2 at Vultr is no longer only an adjective. **What does not change:** Q2 is
      still proved in the record by `findmnt`/`lsblk` on M (every mount local, no attached volume, no network filesystem), plus
-     the provider wording. W1 (a written answer for this plan and this city) is still worth asking, because it binds [V13] to
-     the exact plan. Whether [V13] plus the API label is enough without a W1 reply remains **the owner's backup-independence
+     the provider wording. W1 (a written answer for this plan and this city) is **needed for an unconditional Q2**, because
+     only it binds [V13] to the exact plan. Whether [V13] plus the API label is enough without a W1 reply remains **the owner's backup-independence
      judgement, NOT made here**. It is now a judgement about a clear published statement, not about an ambiguous one.
      Nothing in QUALIFY-OFFHOST is relaxed.
 2. **The strongest option against Q1–Q7 is a physical server.** A dedicated machine has no hypervisor, so Q1 is "M is a physical
@@ -76,7 +77,7 @@ only in M's qualification record, read by the second reader (QUALIFY-OFFHOST §4
 
 | Option | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Needs a written answer for a Q item |
 |---|---|---|---|---|---|---|---|---|
-| **Vultr `vc2-1c-1gb`, `mel`** (runbook A) | proc. | **documented** [V13]+[V1], plus `findmnt`/`lsblk` on M; W1 binds it to the plan (owner judgement if W1 is unanswered) | proc. (replace the shown password first, A §5) | proc. (firewall group IPv4/IPv6 + nftables) | proc. | noVNC [V5] | after the first 03:10 night; outbound 22 not documented as blocked (W4 asks) | **none strictly**. W1 is recommended for Q2, and W9 (static IPv4) supports `from=` and B7 |
+| **Vultr `vc2-1c-1gb`, `mel`** (runbook A) | proc. | **COND**: published wording [V13] plus API label [V1] (generic, not plan-specific), plus `findmnt`/`lsblk` on M. **W1 needed for an unconditional Q2; without a written 'yes', Q2 needs the owner's written decision, not made here** | proc. (replace the shown password first, A §5) | proc. (firewall group IPv4/IPv6 + nftables) | proc. | noVNC [V5] | after the first 03:10 night; outbound 22 not documented as blocked (W4 asks) | **Q2 (W1, or the owner's written decision on [V13]; not made here).** W9 (static IPv4) supports `from=` and B7 |
 | **Vultr Bare Metal `vbm-6c-32gb`, `mel`** (A §14) | **physical** | **physical disks**, `lsblk` shows drive models | proc. | proc. | proc. | noVNC [V15] | as above | **none**. W9 is still useful |
 | **Linode `g6-nanode-1`, `au-mel`** (runbook B) | proc. (no personal access token) | **W1 required** ("local storage" [L4]; "a new disk is created on the destination host" [L10] is indirect) | proc. (root password typed at deploy) | proc. (Cloud Firewall + nftables) | proc. | web Lish [L5] | after the first night | **Q2 (W1)** |
 | **BinaryLane Standard 1 GB, Melbourne** (B §12) | proc. | **W1 required, blocks the plan choice** (storage undocumented) | proc. (`01-afldb.conf` overrides `10-binarylane.conf`) | proc. (IPv4-only cloud firewall, so nftables carries IPv6) | proc. | Rescue Console [S12] | **blocked until the account review ends** (outbound 22 [S8]) | **Q2 (W1)**. The Q7 delay is documented, not a question |

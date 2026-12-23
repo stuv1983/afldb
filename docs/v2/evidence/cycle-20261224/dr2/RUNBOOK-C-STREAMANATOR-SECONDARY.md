@@ -159,7 +159,7 @@ independent, verify the bytes before trusting them:
     no TCP port is opened.
   - **Avoid the host's 03:00 reboot window and the 03:10 pull.** Sunday 05:40 does both.
 - **P-C3 (optional):** a weekly heartbeat for streamanator's copy, through `arm`'s sender, so silence becomes visible
-  (`30 7 * * 1 { echo "AFLDB streamanator secondary copy heartbeat (weekly, not an alarm)"; grep -a ' END run=' /home/arm/afldb-ops/state/offhost-pull.log | tail -n 3; tail -n 1 /home/arm/afldb-ops/state/restore-verify.log; } | /home/arm/afldb-ops/alarm-email.sh`).
+  (`30 7 * * 1 { echo "AFLDB streamanator secondary copy heartbeat (weekly, not an alarm)"; grep -a -E '^[0-9TZ:-]+ END run=' /home/arm/afldb-ops/state/offhost-pull.log | tail -n 3; tail -n 1 /home/arm/afldb-ops/state/restore-verify.log; } | /home/arm/afldb-ops/alarm-email.sh`).
   - streamanator's sender is not in the repository, so whether it honours `AFLDB_ALARM_SUBJECT` is unknown. The body says what
     it is.
 - **P-C4 (optional; production change):** add `restrict` and `from=` to production's streamanator key line, after confirming

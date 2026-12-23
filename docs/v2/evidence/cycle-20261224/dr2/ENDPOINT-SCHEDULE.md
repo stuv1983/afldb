@@ -35,6 +35,18 @@ happen in this cycle. Phase 4 comes before G0 acceptance, which is outside these
 
 ## 2. Earliest qualification per path
 
+**Read this first (review RK L-2).** There is **no date until the owner decides OD-1/D-R2 and the Q2 basis**. Every path is then
+qualified, at the earliest, the morning after the owner's build-and-sitting day. "Fri 25 Dec" below is a theoretical floor
+only: it would need all of the following on Thu 24 Dec:
+- this branch merged;
+- the owner's choice, and a purchase the owner has not authorised;
+- the account and the 2–3 hour build;
+- a production sitting;
+- for A2 and B, a same-day provider reply;
+- then a second reader on Christmas morning.
+
+It should not be quoted without these conditions.
+
 | Path | Gating waits beyond §1 | Earliest qualified (S9) | Realistic | What would move it |
 |---|---|---|---|---|
 | **A1** Vultr `vc2-1c-1gb` Melbourne, Q2 on the published wording (owner decision instead of W1) | none documented. Vultr documents no outbound-22 block for new accounts (W4 unasked) | **Fri 25 Dec 2026**: S1–S6 on Thu 24 Dec, night 03:10 Fri 25 Dec, S8–S9 that morning | **the morning after the day the owner does S4+S5 together**. If S4+S5 happen on Tue 29 Dec, qualified Wed 30 Dec | the owner's day for S5; any undocumented Vultr account check |

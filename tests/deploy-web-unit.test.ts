@@ -898,5 +898,48 @@ describe.runIf(process.platform === 'linux')('AFLDB-ISSUE-352 L-6 — offhost-re
     expect(check(log, { args: ['--max-age-s', '600'] }).status).toBe(2);
     expect(check(log, { args: ['--max-age-s', 'x'] }).status).toBe(2);
     expect(check(log, { now: 'yesterday' }).status).toBe(2);
+    // review RK I-2: no octal-looking limit, no missing value, no trailing extra argument
+    expect(check(log, { args: ['--max-age-s', '010000'] }).status).toBe(2);
+    expect(check(log, { args: ['--max-age-s'] }).status).toBe(2);
+    expect(check(log, { args: ['--max-age-s', '93600', 'extra'] }).status).toBe(2);
+    expect(check(log, { args: ['--max-age-s', '93600'] }).status).toBe(0);
+  });
+
+  it('the 26 h limit is inclusive: exactly 93,600 s old is OK, one second more is STALE (review RK I-1 boundary)', () => {
+    const at = check(logWith(receipt(NOW - 93600)));
+    expect(at.status, at.out).toBe(0);
+    expect(at.stdout).toContain('RECEIPT-CHECK OK newest RECEIPT');
+    expect(at.stdout).toContain('age_s=93600 limit_s=93600');
+    const over = check(logWith(receipt(NOW - 93601)));
+    expect(over.status, over.out).toBe(1);
+    expect(over.stdout).toContain('RECEIPT-CHECK STALE newest RECEIPT');
+    expect(over.stdout).toContain('age_s=93601 limit_s=93600');
+  });
+
+  it('a log over the 4 MiB window: a cut first line can never become a RECEIPT (review RK L-1), a real one still counts', () => {
+    const W = 4194304;
+    const forged = receipt(NOW - H).trimEnd(); // fresh, but only the tail of a source-side OUTPUT line
+    const build = (last: string) => {
+      const fillerLen = W - (forged.length + 1) - last.length - 1;
+      const tailText = `${forged}\n${'z'.repeat(fillerLen)}\n${last}`;
+      expect(Buffer.byteLength(tailText)).toBe(W); // the window starts exactly after "OUTPUT run=r1 "
+      return logWith(`${iso(NOW - 17 * H)} BEGIN run=r1 cron_pid=1 lineage=unknown\nOUTPUT run=r1 ${tailText}`);
+    };
+    const cut = check(build(receipt(NOW - 30 * H)));
+    expect(cut.status, cut.out).toBe(1);
+    expect(cut.stdout).toContain(`RECEIPT-CHECK STALE newest RECEIPT end=${iso(NOW - 30 * H)}`);
+    const real = check(build(receipt(NOW - 2 * H)));
+    expect(real.status, real.out).toBe(0);
+    expect(real.stdout).toContain(`RECEIPT-CHECK OK newest RECEIPT end=${iso(NOW - 2 * H)}`);
+  });
+
+  it('a long log (the tail -n 200 path): the newest RECEIPT wins even when 99 older ones follow it', () => {
+    let text = '';
+    for (let i = 300; i >= 1; i -= 1) text += receipt(NOW - (130 + i) * H, 'afldb_prod-20261201-022301.dump');
+    text += receipt(NOW - 3 * H);
+    for (let i = 99; i >= 1; i -= 1) text += receipt(NOW - (30 + i) * H, 'afldb_prod-20261210-022301.dump');
+    const r = check(logWith(text));
+    expect(r.status, r.out).toBe(0);
+    expect(r.stdout).toContain(`RECEIPT-CHECK OK newest RECEIPT end=${iso(NOW - 3 * H)} age_s=${3 * H}`);
   });
 });
