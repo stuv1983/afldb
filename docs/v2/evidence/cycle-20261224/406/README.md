@@ -25,6 +25,21 @@ Further changes for measured failures are declared as amendments below before th
 |---|---|---|---|---|
 | **C3** viewport-edge reveal (declared residuals: the designs' Firefox centre off-screen steps, Footy Record 34, Stats Desk 12, Club Archive 33-34; Classic Firefox desktop `/draft` cards at the viewport bottom) | On keyboard focus only, a focused control left partly past the top or bottom edge of the viewport is scrolled until it is wholly inside it, with the 4 px ring gap. Firefox leaves such a control where it is; Chromium already scrolls it, so Chromium should not change. Controls taller than half the viewport, and controls inside fixed or block-sticky chrome, are left alone. No style change. Classic public pages and the three designs; the admin shell is unchanged. | 390x800, 1024x800, 1440x800 | Footy Record, Stats Desk and Club Archive `/`, `/draft`, `/clubs/footscray` (Shift+Tab and Tab); Classic `/draft` at 1024/1440 | The same steps in Chromium, which already scrolls them into view |
 
+**Amendment C4 (declared before any C4 code was drafted): Classic measured text and field failures** (probe `c-probe.cjs`,
+base `4930000b`, Chromium 151 and Firefox 153, section 1):
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **C4a** light `--accent` (and `--focus`) `#765913` -> `#715511` | Classic light accent text, links, rules and the focus ring about 4 % darker. Measured: an accent link in a hovered table row 4.31:1 on `--bg-hover` (needs 4.5); the accent badge ("P") 4.35:1 on `--accent-subtle`. After: 4.60 and 4.64. Dark unchanged. | 390, 1440 | Every Classic page in light; table rows under the pointer; player pages' badges | Classic light as it is now |
+| **C4b** light `--draw` `#8a6d1f` -> `#6e5616` | Draw results ("D") and `badge-warn` ("Wooden spoon") darker. Measured 3.83:1 on `--bg`; after at least 4.60 on all four light surfaces. Dark unchanged. | 390, 1440 | Player and club pages | as above |
+| **C4c** light `--win` `#3f6b34` -> `#3a6331` | Wins ("W") a shade darker: 4.11:1 on `--bg-hover` (a hovered row), 4.40 on `--bg-subtle`; after 4.60 and 4.92. Dark unchanged. | 390, 1440 | Player and match pages, rows under the pointer | as above |
+| **C4d** Classic placeholder `--text-faint`, opacity 1 | Placeholder text in Classic and staff fields darker (Chromium default `#757575` 3.94:1, Firefox default 3.49:1 on `--bg-raised`; after 5.89 light, 5.01 dark). Design fields keep their own rules. | 320, 390, 1440 | Home and `/search` boxes, `/players` filters, `/admin/login` | as above |
+| **C4e** Classic field style for `email`, `password` and untyped inputs outside a design root | `/admin/login`'s three fields take the Classic field look (raised fill, Classic border and text) instead of the browser default, which in dark mode is a grey `#3b3b3b` box whose placeholder measured 2.43:1. | 320, 390, 1440 | `/admin/login`, light and dark | the other Classic fields |
+| **C4f** Classic field border token `--field-border` (light `#7a7062`, dark `#6b7276`), Classic and staff fields only | The border of Classic text, search, number, email and password inputs and selects is darker in light and lighter in dark. The border is the only thing that marks the field (its fill is 1.1:1 against the page), and it measured 1.84:1 (light, on `--bg-subtle`) and 2.01:1 (dark), against 3:1 for SC 1.4.11. After: at least 3.20 (light) and 3.35 (dark) on all four surfaces. The focused border (`--focus`) is unchanged. | 320, 390, 1440 | `/players` filters, home search, `/admin/login`, admin forms | as above |
+
+Not changed (judgement, recorded in section 4): the inactive sort glyph `↕` (opacity 0.2, `aria-hidden`; the header text is the
+control and `aria-sort` carries the state); disabled pagination buttons (inactive components, exempt from 1.4.3 and 1.4.11).
+
 ## 1. Before (base `4930000b`)
 
 (pending)
