@@ -4164,8 +4164,10 @@ import {
   isKeyboardFocus,
   pinnedBandEnd,
   pinnedFocusDelta,
+  viewportEdgeDelta,
   revealEdgesPastFixedBars,
   revealInStrip,
+  revealInViewport,
   revealPastFixedBars,
   revealPinnedFocus,
 } from '@/components/site-design/primitives/PinnedFocusReveal';
@@ -4330,7 +4332,8 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(source).toContain("within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true");
     expect(source).toMatch(/export function PinnedFocusReveal\(\) \{\s*usePinnedFocusReveal\(DESIGN_FOCUS_SCOPE\);/);
     // RECORDED SUPERSESSION (review RA-04, amendment A4, cycle 23 Dec 2026 (b)): plus the edge rule (fixedBarEdges)
-    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true });
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026, amendment C3): plus the viewport-edge rule (viewportEdges)
+    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true, viewportEdges: true });
   });
 
   // ---- ISSUE-396 F-501 (shared-fixes 19 Dec 2026): Classic /players pin, keyboard focus never under the pinned column ----
@@ -4507,7 +4510,8 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     // Classic /players keeps its island scope: no edge test there (the Classic page scope covers the page)
     // RECORDED SUPERSESSION (review RA-04, amendment A4, cycle 23 Dec 2026 (b)): the design scope now also runs the edge
     // rule (Stats Desk's fixed tab bar), keeping its centre rule, with no sticky bars
-    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true });
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026, amendment C3): plus the viewport-edge rule (viewportEdges)
+    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true, viewportEdges: true });
     expect(PLAYERS_PIN_FOCUS_SCOPE).not.toHaveProperty('fixedBarEdges');
     const hook = bfs.readFileSync(
       bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
@@ -4516,7 +4520,7 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     // scope's optional `stickyBars`. The admin scope sets none (asserted above), so the admin call is unchanged in effect.
     // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026): the Classic-only strip rule (`strips`, unset in this
     // scope) now sits between the two page rules; their order is unchanged
-    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(strips\) revealInStrip\(target, strips\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target, stickyBars\);/);
+    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(strips\) revealInStrip\(target, strips\);\s*if \(viewportEdges\) revealInViewport\(target\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target, stickyBars\);/);
     expect(sdRenderToStaticMarkup(createElement(AdminFocusReveal))).toBe('');
     const layout = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/layout.tsx'), 'utf8');
     expect(layout.match(/<AdminFocusReveal \/>/g)).toHaveLength(1);
@@ -4775,6 +4779,46 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(PLAYERS_PIN_FOCUS_SCOPE.region).toBe('.players-pin');
   });
 
+  it('ISSUE-406 (cycle 24 Dec 2026, amendment C3): a focused control left partly past the viewport edge is scrolled wholly into it, ring included; tall boxes, boxes wholly outside and fixed or block-sticky ones are left alone', () => {
+    // pure delta: Firefox 153, Footy Record /draft at 390x800, Tab: a card with its top at 750.9 and 100 px tall
+    expect(viewportEdgeDelta({ top: 750.9, bottom: 850.9 }, 800)).toBeCloseTo(850.9 - 800 + G);
+    // Shift+Tab: a link 53.9 px above the top
+    expect(viewportEdgeDelta({ top: -53.9, bottom: -30 }, 800)).toBeCloseTo(-53.9 - G);
+    expect(viewportEdgeDelta({ top: 100, bottom: 140 }, 800)).toBe(0);
+    expect(viewportEdgeDelta({ top: G, bottom: 800 - G }, 2000)).toBe(0);
+    expect(viewportEdgeDelta({ top: 300, bottom: 841 }, 800), 'taller than half the viewport').toBe(0);
+    // the ring counts: a box 2 px above the bottom edge still has its ring cut, so it moves by the rest of the gap
+    expect(viewportEdgeDelta({ top: 700, bottom: 798 }, 800)).toBe(798 - 800 + G);
+    // by behaviour: whole pixels away from zero; no scroll for a box outside the viewport or inside fixed chrome
+    const g = globalThis as unknown as Record<string, unknown>;
+    const saved = { window: g.window, getComputedStyle: g.getComputedStyle };
+    const scrolls: number[] = [];
+    g.window = { innerHeight: 800, innerWidth: 390, scrollBy: (_x: number, y: number) => scrolls.push(y) };
+    g.getComputedStyle = ((el: { pos?: string }) => ({ position: el.pos ?? 'static', top: 'auto', bottom: 'auto' })) as never;
+    try {
+      const at = (top: number, bottom: number, parent: unknown = null, pos?: string) => ({ pos, parentElement: parent, getBoundingClientRect: () => ({ top, bottom }) });
+      revealInViewport(at(750.9, 850.9) as never);
+      expect(scrolls).toEqual([Math.ceil(850.9 - 800 + G)]);
+      revealInViewport(at(-53.9, 20) as never); // partly above
+      expect(scrolls[1]).toBe(Math.floor(-53.9 - G));
+      revealInViewport(at(900, 960) as never); // wholly below: the browser's own scroll
+      revealInViewport(at(-90, -10) as never); // wholly above
+      revealInViewport(at(780, 820, { pos: 'fixed', parentElement: null }) as never); // in a fixed bar
+      revealInViewport(at(780, 820, null, 'fixed') as never);
+      revealInViewport(at(200, 240) as never); // inside
+      expect(scrolls).toHaveLength(2);
+    } finally {
+      g.window = saved.window;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
+    // ordered after the strip rule and before the bar edge rule, so a bar is still cleared after the viewport scroll
+    const hook = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(hook.indexOf('if (viewportEdges) revealInViewport(target);')).toBeGreaterThan(hook.indexOf('if (strips) revealInStrip(target, strips);'));
+    expect(hook.indexOf('if (viewportEdges) revealInViewport(target);')).toBeLessThan(hook.indexOf('if (fixedBarEdges) revealEdgesPastFixedBars(target, stickyBars);'));
+  });
+
   it('ISSUE-406 (cycle 24 Dec 2026) home `.try-chips`: revealInStrip scrolls the strip so a clipped chip is wholly inside it, by behaviour; a strip that does not scroll, or a target outside one, is left alone', () => {
     // Chromium 151 at 390: Tab to the last chip left it 17 % visible past the strip's right edge
     const strip = { scrollLeft: 0, scrollWidth: 620, clientWidth: 358, clientLeft: 0, getBoundingClientRect: () => ({ left: 16, right: 374 }) };
@@ -4843,6 +4887,7 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026): the Classic scope gains `strips`, the home
       // `.try-chips` scroller (see the revealInStrip case below); every other field is unchanged
       strips: '.try-chips',
+      viewportEdges: true, // amendment C3, the same cycle
     });
     // the other scopes set none of the new fields: their behaviour is unchanged
     for (const scope of [DESIGN_FOCUS_SCOPE, PLAYERS_PIN_FOCUS_SCOPE, ADMIN_FOCUS_SCOPE]) {
@@ -4850,6 +4895,8 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       expect(scope).not.toHaveProperty('stickyBars');
       expect(scope).not.toHaveProperty('strips');
     }
+    expect(PLAYERS_PIN_FOCUS_SCOPE).not.toHaveProperty('viewportEdges');
+    expect(ADMIN_FOCUS_SCOPE).not.toHaveProperty('viewportEdges');
     const hook = bfs.readFileSync(
       bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
     );
