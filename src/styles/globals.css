@@ -32,15 +32,19 @@
      because a dark shadow vanishes on near-black paper. */
   --edge-shadow:   rgba(33, 31, 27, 0.24);
 
-  /* Accent: aged gold leaf, deliberately not a betting-site red */
-  --accent:        #765913;
+  /* Accent: aged gold leaf, deliberately not a betting-site red. At least 4.5:1 on all four surfaces and on
+     --accent-subtle: --bg-hover 4.60 (a link in a row under the pointer), --accent-subtle 4.64 (a badge); was #765913,
+     4.31 and 4.35 (cycle 24 Dec 2026, amendment C4a). */
+  --accent:        #715511;
   --accent-hover:  #57400b;
   --accent-subtle: #ddd2b5;
-  --focus:         #765913;
+  --focus:         #715511;
 
-  --win:           #3f6b34;
-  --loss:          #9c3b2e;
-  --draw:          #8a6d1f;
+  /* Results, at least 4.5:1 on all four surfaces (a result cell in a hovered row sits on --bg-hover): --win was #3f6b34
+     (4.11 on --bg-hover), --loss #9c3b2e (4.49), --draw #8a6d1f (3.83 on --bg) (cycle 24 Dec 2026, amendments C4b, C4c). */
+  --win:           #3a6331;
+  --loss:          #9a3a2d;
+  --draw:          #6e5616;
 
   /* A ledger is drawn with rules, not rounded cards. */
   --radius:        2px;
@@ -984,6 +988,25 @@ input[type='text'], input[type='search'], input[type='number'], select {
   padding: 0.55rem 0.7rem;
   width: 100%;
 }
+/* Classic and staff fields only (cycle 24 Dec 2026, amendment C4): a design root styles its own fields.
+   C4f: the edge that marks a field (its fill is 1.1:1 against the page, so the border is the only thing that does) meets
+   3:1 (SC 1.4.11): --border-strong mixed 35 % towards --text, light #797267 (3.12-4.06:1 on the four surfaces; was
+   1.72-2.23) and dark #7c7f7f (4.06-4.91; was 1.76-2.14). No new root token, so the designs' token sets are untouched;
+   --border-strong stays for rules and other borders.
+   C4e: untyped, email and password inputs and textareas (the sign-in form, admin forms) were left to the browser's own
+   field colours, which in dark mode are a grey #3b3b3b box whose placeholder measured 2.43:1. They take the Classic
+   field colours and the same 1px border; their size, padding and font are unchanged.
+   C4d: placeholder text at --text-faint, at least 4.5:1 on the field (the browsers' defaults measured 3.94:1 in
+   Chromium and 3.49:1 in Firefox). `:where()` keeps each rule at or below the specificity of the field rule above, so
+   the focused border below still wins. */
+input:is([type='text'], [type='search'], [type='number']):where(:not(.ds-root *)),
+select:where(:not(.ds-root *)) { border-color: color-mix(in srgb, var(--border-strong), var(--text) 35%); }
+:where(input:not([type]), input[type='email'], input[type='password'], textarea):where(:not(.ds-root *)) {
+  color: var(--text);
+  background-color: var(--bg-raised);
+  border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%);
+}
+:where(input, textarea):where(:not(.ds-root *))::placeholder { color: var(--text-faint); opacity: 1; }
 input:focus-visible, select:focus-visible { border-color: var(--focus); }
 
 label {

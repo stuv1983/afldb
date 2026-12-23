@@ -4876,6 +4876,37 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(banner).toContain('<aside ref={ref} className="consent-banner" role="region" aria-label="Cookies">');
   });
 
+  it('ISSUE-406 (cycle 24 Dec 2026, amendment C4): Classic light accent, win and draw meet 4.5:1 on all four surfaces; Classic fields get a 3:1 border and a 4.5:1 placeholder; design roots and design token sets untouched', () => {
+    const css = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/styles/globals.css'), 'utf8').replace(/\r\n/g, '\n');
+    const lightRoot = css.slice(css.indexOf(':root {'), css.indexOf('}', css.indexOf(':root {')));
+    const tok = (name: string) => new RegExp(`${name}:\\s*(#[0-9a-f]{6});`).exec(lightRoot)?.[1];
+    const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const lum = (h: string) => { const [r, g, b] = hex(h).map((x) => { const v = x / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a: string, b: string) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const surfaces = ['--bg', '--bg-subtle', '--bg-raised', '--bg-hover'].map((n) => tok(n) as string);
+    expect(tok('--accent')).toBe('#715511');
+    expect(tok('--focus')).toBe('#715511');
+    expect(tok('--win')).toBe('#3a6331');
+    expect(tok('--draw')).toBe('#6e5616');
+    expect(tok('--loss')).toBe('#9a3a2d');
+    for (const name of ['--accent', '--win', '--loss', '--draw']) {
+      for (const bg of surfaces) expect(ratio(tok(name) as string, bg), `${name} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(ratio(tok('--accent') as string, tok('--accent-subtle') as string), 'badge').toBeGreaterThanOrEqual(4.5);
+    // the field border: --border-strong mixed 35 % towards --text, at least 3:1 on every light surface (light is the tighter theme)
+    const mix = (a: string, b: string, p: number) => `#${hex(a).map((x, i) => Math.round(x * (1 - p) + hex(b)[i] * p).toString(16).padStart(2, '0')).join('')}`;
+    const edge = mix(tok('--border-strong') as string, tok('--text') as string, 0.35);
+    for (const bg of surfaces) expect(ratio(edge, bg), `field border on ${bg}`).toBeGreaterThanOrEqual(3);
+    const flat = css.replace(/\s+/g, ' ');
+    expect(flat).toContain("input:is([type='text'], [type='search'], [type='number']):where(:not(.ds-root *)), select:where(:not(.ds-root *)) { border-color: color-mix(in srgb, var(--border-strong), var(--text) 35%); }");
+    expect(flat).toContain(":where(input:not([type]), input[type='email'], input[type='password'], textarea):where(:not(.ds-root *)) { color: var(--text); background-color: var(--bg-raised); border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%); }");
+    expect(flat).toContain(':where(input, textarea):where(:not(.ds-root *))::placeholder { color: var(--text-faint); opacity: 1; }');
+    // the focused field border still wins: it comes after the new rules at the same or higher specificity
+    expect(flat.indexOf('input:focus-visible, select:focus-visible { border-color: var(--focus); }')).toBeGreaterThan(flat.indexOf('::placeholder { color: var(--text-faint); opacity: 1; }'));
+    // no new root token (the designs' token-completeness contract is unchanged)
+    expect(css).not.toContain('--field-border');
+  });
+
   it('ISSUE-406 Classic scope: edge rule only, header as the one sticky bar, admin shell and design root excluded; run from TabBar (Classic chrome) without a new element', () => {
     expect(CLASSIC_FOCUS_SCOPE).toEqual({
       within: 'body',
