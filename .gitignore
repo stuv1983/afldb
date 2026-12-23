@@ -228,3 +228,7 @@ Thumbs.db
 /backtest-*.json
 /queue-*.json
 /compare-*.json
+
+# AFLDB-ISSUE-362: host-only digest files (auth/beta table digests) never leave the host.
+*.host-only
+*.host-only.*

@@ -3,53 +3,18 @@
  "approval": "c24 (24 Dec 2026) initial pin of the findings already on main 4930000b, under OWNER-INSTRUCTION 24 Dec section 4 (preventive controls authorised). Pinning is NOT acceptance: every pinned finding stays an open owner decision under AFLDB-ISSUE-362 (docs/v2/evidence/cycle-20261224/362/REMEDIATION-OPTIONS.md).",
  "note": "AFLDB-ISSUE-362. Existing findings only, by path + rule + masked-line fingerprint; no value is recorded. New entries need owner approval (docs/development/evidence-check.md).",
  "totals": {
-  "findings": 2066,
-  "files": 514,
+  "findings": 2561,
+  "files": 578,
   "byRule": {
-   "dsn-credential": 447,
-   "email": 279,
+   "email": 292,
+   "credential-literal": 48,
+   "dsn-credential": 880,
    "auth-digest": 1308,
-   "private-address": 28,
+   "private-address": 29,
    "cookie-value": 4
   }
  },
  "entries": [
-  {
-   "path": ".env.example",
-   "rule": "dsn-credential",
-   "fp": "0db187c1d3389451",
-   "count": 2
-  },
-  {
-   "path": ".env.example",
-   "rule": "dsn-credential",
-   "fp": "331a90244ea39e71",
-   "count": 2
-  },
-  {
-   "path": ".env.example",
-   "rule": "dsn-credential",
-   "fp": "4e4418a66d46185f",
-   "count": 3
-  },
-  {
-   "path": ".env.example",
-   "rule": "dsn-credential",
-   "fp": "c5e4a1a85c7acc43",
-   "count": 1
-  },
-  {
-   "path": ".env.example",
-   "rule": "dsn-credential",
-   "fp": "de87d79bd32cd2da",
-   "count": 2
-  },
-  {
-   "path": ".env.example",
-   "rule": "dsn-credential",
-   "fp": "ed3e4eb359942d2e",
-   "count": 5
-  },
   {
    "path": ".env.example",
    "rule": "email",
@@ -93,6 +58,12 @@
    "count": 1
   },
   {
+   "path": "docs/admin-and-beta.md",
+   "rule": "credential-literal",
+   "fp": "2442492bc04e4208",
+   "count": 1
+  },
+  {
    "path": "docs/apex-coming-soon.md",
    "rule": "email",
    "fp": "6477d65b50a94df7",
@@ -102,6 +73,18 @@
    "path": "docs/apex-coming-soon.md",
    "rule": "email",
    "fp": "dd734a66c2838afb",
+   "count": 1
+  },
+  {
+   "path": "docs/development/evidence-check.md",
+   "rule": "dsn-credential",
+   "fp": "903882227b87fad5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/baseline.md",
+   "rule": "dsn-credential",
+   "fp": "031c064a3c591dce",
    "count": 1
   },
   {
@@ -136,6 +119,18 @@
   },
   {
    "path": "docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r4-20261127/cases/lib-f23-fixture.sh",
+   "rule": "credential-literal",
+   "fp": "945632299e330184",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r4-20261127/cases/lib-f23-fixture.sh",
+   "rule": "credential-literal",
+   "fp": "9c21afa68ab62497",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r4-20261127/cases/lib-f23-fixture.sh",
    "rule": "dsn-credential",
    "fp": "3ee4b2768dcf3f3c",
    "count": 1
@@ -147,9 +142,9 @@
    "count": 1
   },
   {
-   "path": "docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r8-20261128/procedure-harness/r8p-container.sh",
+   "path": "docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify-harness/r7v-container.sh",
    "rule": "dsn-credential",
-   "fp": "c6dcd34ad983ce02",
+   "fp": "49a7e0219817bcd1",
    "count": 1
   },
   {
@@ -437,7 +432,7 @@
   {
    "path": "docs/v2/evidence/cycle-20261223b/mig120/scripts/reh.sh",
    "rule": "dsn-credential",
-   "fp": "20e0dfea7ccd4434",
+   "fp": "70c3e9f737eff6f5",
    "count": 1
   },
   {
@@ -1815,6 +1810,18 @@
    "count": 1
   },
   {
+   "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/unit-env-recheck/base.txt",
+   "rule": "dsn-credential",
+   "fp": "93fb993830235cd5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/unit-env-recheck/cand.txt",
+   "rule": "dsn-credential",
+   "fp": "93fb993830235cd5",
+   "count": 1
+  },
+  {
    "path": "docs/v2/evidence/issue-404-406-20261220/validation/tools/s9-rerehearse-02.sh",
    "rule": "email",
    "fp": "362cf975b414e7be",
@@ -1917,6 +1924,114 @@
    "count": 4
   },
   {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit-rerun.log",
+   "rule": "dsn-credential",
+   "fp": "173b3babb2c212b4",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit-rerun.log",
+   "rule": "dsn-credential",
+   "fp": "23c6b252f27187ef",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit-rerun.log",
+   "rule": "dsn-credential",
+   "fp": "27bc78ed11b11018",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit-rerun.log",
+   "rule": "dsn-credential",
+   "fp": "4d2945c5510ce322",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit-rerun.log",
+   "rule": "dsn-credential",
+   "fp": "4f5981fda0d45b27",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit-rerun.log",
+   "rule": "dsn-credential",
+   "fp": "93fb993830235cd5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit-rerun.log",
+   "rule": "dsn-credential",
+   "fp": "971d9bd196c86c48",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit-rerun.log",
+   "rule": "dsn-credential",
+   "fp": "9f45aca6e0b769eb",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit-rerun.log",
+   "rule": "dsn-credential",
+   "fp": "d2c8b0baf141d759",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit.log",
+   "rule": "dsn-credential",
+   "fp": "173b3babb2c212b4",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit.log",
+   "rule": "dsn-credential",
+   "fp": "23c6b252f27187ef",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit.log",
+   "rule": "dsn-credential",
+   "fp": "27bc78ed11b11018",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit.log",
+   "rule": "dsn-credential",
+   "fp": "4d2945c5510ce322",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit.log",
+   "rule": "dsn-credential",
+   "fp": "4f5981fda0d45b27",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit.log",
+   "rule": "dsn-credential",
+   "fp": "93fb993830235cd5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit.log",
+   "rule": "dsn-credential",
+   "fp": "971d9bd196c86c48",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit.log",
+   "rule": "dsn-credential",
+   "fp": "9f45aca6e0b769eb",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit.log",
+   "rule": "dsn-credential",
+   "fp": "d2c8b0baf141d759",
+   "count": 1
+  },
+  {
    "path": "docs/v2/evidence/issue363-20261121/host-scripts/overlay-rookie-prep.mjs",
    "rule": "email",
    "fp": "71ee5340570e2804",
@@ -1954,38 +2069,50 @@
   },
   {
    "path": "docs/v2/evidence/local-repository-lint-complete.json",
+   "rule": "credential-literal",
+   "fp": "ccedddf51d3264ee",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/local-repository-lint-complete.json",
    "rule": "dsn-credential",
-   "fp": "392aa81f308269a6",
+   "fp": "9e1fb9027d1a008c",
    "count": 1
   },
   {
    "path": "docs/v2/evidence/local-repository-lint-complete.json",
    "rule": "email",
-   "fp": "4cb094ce08e6d285",
+   "fp": "95579f00a3ac7db1",
    "count": 1
   },
   {
    "path": "docs/v2/evidence/local-repository-lint-complete.json",
    "rule": "private-address",
-   "fp": "cce09ad486704d58",
+   "fp": "42def2d4e592f692",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/local-repository-lint.json",
+   "rule": "credential-literal",
+   "fp": "24017ea7315b113f",
    "count": 1
   },
   {
    "path": "docs/v2/evidence/local-repository-lint.json",
    "rule": "dsn-credential",
-   "fp": "1c2f3c9112bcaa6b",
+   "fp": "bae4bd713996fa85",
    "count": 1
   },
   {
    "path": "docs/v2/evidence/local-repository-lint.json",
    "rule": "email",
-   "fp": "22c9a48530dddc47",
+   "fp": "d8710d109e5b234a",
    "count": 1
   },
   {
    "path": "docs/v2/evidence/local-repository-lint.json",
    "rule": "private-address",
-   "fp": "fd7006a8d0f10cb6",
+   "fp": "d1a54a4f125c4383",
    "count": 1
   },
   {
@@ -2034,6 +2161,60 @@
    "path": "docs/v2/evidence/local-supported-tests-release.json",
    "rule": "email",
    "fp": "29e7ab163a47e3bb",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-1.log",
+   "rule": "dsn-credential",
+   "fp": "d6bcf9dc38f869b5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-2.log",
+   "rule": "dsn-credential",
+   "fp": "d6bcf9dc38f869b5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-3.log",
+   "rule": "dsn-credential",
+   "fp": "d6bcf9dc38f869b5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-4.log",
+   "rule": "dsn-credential",
+   "fp": "d6bcf9dc38f869b5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-5.log",
+   "rule": "dsn-credential",
+   "fp": "d6bcf9dc38f869b5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-6.log",
+   "rule": "dsn-credential",
+   "fp": "d6bcf9dc38f869b5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-7.log",
+   "rule": "dsn-credential",
+   "fp": "d6bcf9dc38f869b5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-8.log",
+   "rule": "dsn-credential",
+   "fp": "d6bcf9dc38f869b5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/open-issues-closure-20261108/ev341/c1-9.log",
+   "rule": "dsn-credential",
+   "fp": "d6bcf9dc38f869b5",
    "count": 1
   },
   {
@@ -3387,15 +3568,9 @@
    "count": 1
   },
   {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/harness/q343run.sh.txt",
+   "path": "docs/v2/evidence/overnight-20261222/coord/ISSUE-350-RETENTION.md",
    "rule": "dsn-credential",
-   "fp": "bd790a4fe2b4dc8f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/open-issues-closure-20261108/harness/run2-w339.sh.txt",
-   "rule": "dsn-credential",
-   "fp": "7828c9cecd9affdd",
+   "fp": "eab3398c34b39738",
    "count": 1
   },
   {
@@ -3419,19 +3594,133 @@
   {
    "path": "docs/v2/evidence/release-17822b29-20261124/rehearsal/stub-server.cjs",
    "rule": "cookie-value",
-   "fp": "8e390b2fb59ea30a",
+   "fp": "265c4643ed0e7976",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/release-18a018d6-successor-20261201/rehearsal/rehearse-d4.sh",
+   "rule": "credential-literal",
+   "fp": "2fa20a0ec8aec08e",
    "count": 1
   },
   {
    "path": "docs/v2/evidence/remediation-20261114/auth/probes/caddy-redaction-probe.sh",
    "rule": "cookie-value",
-   "fp": "18d9f73f8e2ba443",
+   "fp": "83c89c9ed84c37a6",
    "count": 1
   },
   {
    "path": "docs/v2/evidence/remediation-20261114/hostops/host-scripts/rehearse-352.sh",
    "rule": "dsn-credential",
    "fp": "02959076c23c9bf9",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/qualification/broad-a119a999/eslint.json.gz!",
+   "rule": "credential-literal",
+   "fp": "30a232e283e58e95",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/qualification/broad-a119a999/eslint.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "997d664add4d3f0a",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/qualification/broad-a119a999/eslint.json.gz!",
+   "rule": "email",
+   "fp": "d0d3f171b614652c",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/qualification/broad-a119a999/eslint.json.gz!",
+   "rule": "private-address",
+   "fp": "49d19918d71dafa4",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/qualification/broad-a119a999/unit-verbose.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "93fb993830235cd5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/qualification/broad-a119a999/unit.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "00486d655a460ed9",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/qualification/broad-a119a999/unit.json.gz!",
+   "rule": "email",
+   "fp": "02e450d9d1b67dbd",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/qualification/final-6c8b02cd/unit.json.gz!",
+   "rule": "email",
+   "fp": "460c6a794af6028e",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/qualification/iso-3aa82166/stagea-draftguru_import_gate_contract.py.log",
+   "rule": "dsn-credential",
+   "fp": "93fb993830235cd5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/routes/unit-base5-verbose.log",
+   "rule": "dsn-credential",
+   "fp": "173b3babb2c212b4",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/routes/unit-base5-verbose.log",
+   "rule": "dsn-credential",
+   "fp": "23c6b252f27187ef",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/routes/unit-base5-verbose.log",
+   "rule": "dsn-credential",
+   "fp": "27bc78ed11b11018",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/routes/unit-base5-verbose.log",
+   "rule": "dsn-credential",
+   "fp": "4d2945c5510ce322",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/routes/unit-base5-verbose.log",
+   "rule": "dsn-credential",
+   "fp": "4f5981fda0d45b27",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/routes/unit-base5-verbose.log",
+   "rule": "dsn-credential",
+   "fp": "93fb993830235cd5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/routes/unit-base5-verbose.log",
+   "rule": "dsn-credential",
+   "fp": "971d9bd196c86c48",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/routes/unit-base5-verbose.log",
+   "rule": "dsn-credential",
+   "fp": "9f45aca6e0b769eb",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/routes/unit-base5-verbose.log",
+   "rule": "dsn-credential",
+   "fp": "d2c8b0baf141d759",
    "count": 1
   },
   {
@@ -3449,7 +3738,211 @@
   {
    "path": "docs/v2/evidence/remediation-20261114/run2/caddy357/scripts/special.sh",
    "rule": "cookie-value",
-   "fp": "8c5f49a617336847",
+   "fp": "4f6feda90b8427dc",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run2/qualification-2/unit-allfix.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "38fc52965130c344",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run2/qualification-2/unit-allfix.json.gz!",
+   "rule": "email",
+   "fp": "55ed4b08d2ddceb6",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run2/qualification-2/unit-fix.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "7c673f84af45144c",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run2/qualification-2/unit-fix.json.gz!",
+   "rule": "email",
+   "fp": "c3183fbf41078dff",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run2/qualification-2/unit-nofix.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "4bec7a4b9fb4d7bf",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run2/qualification-2/unit-nofix.json.gz!",
+   "rule": "email",
+   "fp": "5f52d3c29618c1d0",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-allfix.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "224f5aaddada85a9",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-allfix.json.gz!",
+   "rule": "email",
+   "fp": "449945b3bd9e1966",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "29871bd96de0d6c0",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.json.gz!",
+   "rule": "email",
+   "fp": "be1348b952dc2783",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "173b3babb2c212b4",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "23c6b252f27187ef",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "27bc78ed11b11018",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "4d2945c5510ce322",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "4f5981fda0d45b27",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "93fb993830235cd5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "971d9bd196c86c48",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "9f45aca6e0b769eb",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-fix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "d2c8b0baf141d759",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "9eb74d6ae194440b",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.json.gz!",
+   "rule": "email",
+   "fp": "a407d0acd3a29c5c",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "173b3babb2c212b4",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "23c6b252f27187ef",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "27bc78ed11b11018",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "4d2945c5510ce322",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "4f5981fda0d45b27",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "93fb993830235cd5",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "971d9bd196c86c48",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "9f45aca6e0b769eb",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run3/qualification-3/unit-nofix.log.gz!",
+   "rule": "dsn-credential",
+   "fp": "d2c8b0baf141d759",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run4/fixloop/raw/unit-all.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "621c6dd60f7a23ee",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run4/fixloop/raw/unit-all.json.gz!",
+   "rule": "email",
+   "fp": "3a907a76b0345bac",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run4/fixloop/raw/unit-all2.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "89fa756457fae869",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run4/fixloop/raw/unit-all2.json.gz!",
+   "rule": "email",
+   "fp": "60bc660187176d64",
    "count": 1
   },
   {
@@ -3942,6 +4435,18 @@
    "path": "docs/v2/evidence/remediation-20261114/run4/qualification-4/p1/digest.r3.tsv",
    "rule": "auth-digest",
    "fp": "e4695ff859a9a652",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run4/qualification-4/unit/unit-allfix.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "d72996dfe432fabc",
+   "count": 1
+  },
+  {
+   "path": "docs/v2/evidence/remediation-20261114/run4/qualification-4/unit/unit-allfix.json.gz!",
+   "rule": "email",
+   "fp": "009ddad13bce15cc",
    "count": 1
   },
   {
@@ -4485,6 +4990,12 @@
    "count": 1
   },
   {
+   "path": "docs/v2/evidence/remediation-20261114/run6r/sitting-a1/review/harness/lib.sh",
+   "rule": "dsn-credential",
+   "fp": "f19fe6016f83bcc3",
+   "count": 1
+  },
+  {
    "path": "documentation/plans/PLAN-issue404-406-20261220.md",
    "rule": "email",
    "fp": "4690fb2b4c73fa37",
@@ -4493,7 +5004,13 @@
   {
    "path": "issues.md",
    "rule": "dsn-credential",
-   "fp": "c0e3e07ee36c7261",
+   "fp": "bd4cb45eee573911",
+   "count": 1
+  },
+  {
+   "path": "issues.md",
+   "rule": "dsn-credential",
+   "fp": "ee22474114374150",
    "count": 1
   },
   {
@@ -4539,12 +5056,6 @@
    "count": 1
   },
   {
-   "path": "issues/closed/AFLDB-ISSUE-119.md",
-   "rule": "dsn-credential",
-   "fp": "c60f33f8ec53c70f",
-   "count": 1
-  },
-  {
    "path": "issues/closed/AFLDB-ISSUE-122.md",
    "rule": "email",
    "fp": "2c8968bd35bbc713",
@@ -4581,6 +5092,18 @@
    "count": 1
   },
   {
+   "path": "issues/closed/AFLDB-ISSUE-222.md",
+   "rule": "dsn-credential",
+   "fp": "3f1600395b471dc0",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-272.md",
+   "rule": "dsn-credential",
+   "fp": "ba198e5160fa81d5",
+   "count": 1
+  },
+  {
    "path": "issues/closed/AFLDB-ISSUE-273.md",
    "rule": "email",
    "fp": "3833e73e611240a5",
@@ -4590,6 +5113,12 @@
    "path": "issues/closed/AFLDB-ISSUE-273.md",
    "rule": "email",
    "fp": "a9084f4c2f547acc",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-278.md",
+   "rule": "dsn-credential",
+   "fp": "98b44faf1ded4351",
    "count": 1
   },
   {
@@ -4619,7 +5148,37 @@
   {
    "path": "issues/closed/AFLDB-ISSUE-313.md",
    "rule": "dsn-credential",
-   "fp": "8022d74209e7beaf",
+   "fp": "54622f24f5c6607a",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-313.md",
+   "rule": "dsn-credential",
+   "fp": "aa9cbab16b1c1b30",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-313.md",
+   "rule": "dsn-credential",
+   "fp": "cc47f9eb32e9b8af",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/final-r2/windows-source/rows.json",
+   "rule": "dsn-credential",
+   "fp": "83a260e668b900b5",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/final-r2/windows-source/win-final2-nodb.json.gz!",
+   "rule": "dsn-credential",
+   "fp": "53d899d770f8803a",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/final-r2/windows-source/win-final2-nodb.json.gz!",
+   "rule": "email",
+   "fp": "4747c7fbbe270941",
    "count": 1
   },
   {
@@ -4632,6 +5191,90 @@
    "path": "issues/closed/AFLDB-ISSUE-412-evidence/final/tier-p-report.json",
    "rule": "auth-digest",
    "fp": "c9486b67668f8825",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/returns/03-closure-verification.md",
+   "rule": "dsn-credential",
+   "fp": "4a26d9d9f03e4b6d",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/worker-ab7f5459/clean-py9-nodb.log",
+   "rule": "dsn-credential",
+   "fp": "173b3babb2c212b4",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/worker-ab7f5459/clean-py9-nodb.log",
+   "rule": "dsn-credential",
+   "fp": "23c6b252f27187ef",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/worker-ab7f5459/clean-py9-nodb.log",
+   "rule": "dsn-credential",
+   "fp": "27bc78ed11b11018",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/worker-ab7f5459/clean-py9-nodb.log",
+   "rule": "dsn-credential",
+   "fp": "4d2945c5510ce322",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/worker-ab7f5459/clean-py9-nodb.log",
+   "rule": "dsn-credential",
+   "fp": "4f5981fda0d45b27",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/worker-ab7f5459/clean-py9-nodb.log",
+   "rule": "dsn-credential",
+   "fp": "93fb993830235cd5",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/worker-ab7f5459/clean-py9-nodb.log",
+   "rule": "dsn-credential",
+   "fp": "971d9bd196c86c48",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/worker-ab7f5459/clean-py9-nodb.log",
+   "rule": "dsn-credential",
+   "fp": "9f45aca6e0b769eb",
+   "count": 1
+  },
+  {
+   "path": "issues/closed/AFLDB-ISSUE-412-evidence/worker-ab7f5459/clean-py9-nodb.log",
+   "rule": "dsn-credential",
+   "fp": "d2c8b0baf141d759",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "02d1ef18aa3f1acc",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "1338f4e462f4e4c9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b693da879929a288",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "f0b641005dd7446f",
    "count": 1
   },
   {
@@ -4678,6 +5321,36 @@
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "283e0562a6d3659f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "503b6803cd43aae6",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "a6430dcbc955638a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "bd8e8448943b8d5c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "0809f88dbda06381",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "08bc1b9c4b4921ce",
    "count": 1
@@ -4697,6 +5370,24 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "0c76df23b6c759c4",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "0e83e1c53b33c064",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "12b486ccae0b36e9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "15c8671fcd6c73a2",
    "count": 1
   },
@@ -4709,7 +5400,43 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "1b50c528f3a92a21",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "1b97ae791edd8ebe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "1c43e390fb8bcc5c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "220c77141718561e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "246e9e682f5a42e2",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "27a0d610bffa362e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "293cc3383f1c02c9",
    "count": 1
   },
   {
@@ -4721,25 +5448,61 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "2c8096c10b75e599",
+   "fp": "2a14cfdeb67b6523",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "307f2a09ba1c82b7",
+   "fp": "2b03fbd02049cbfc",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "2c8096c10b75e599",
+   "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "2f3096bf9d87c486",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "303125a4fb896dd6",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "32e3269af30f57b7",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "38604f4eacad22f1",
+   "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "3daa43bfab870048",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "430c82b2408f4f59",
+   "fp": "3df951951ed7c011",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "4039563e96ac7e55",
    "count": 1
   },
   {
@@ -4752,12 +5515,18 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "498c24e5b9b49efc",
-   "count": 1
+   "count": 2
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "4a3365be93292bf5",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "4bff6e3994452626",
    "count": 1
   },
   {
@@ -4769,13 +5538,67 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "4e8e5553ef366cfe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "56a46e94ef88f429",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "581ce018ae6c6f79",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "5be0d978c7a34927",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "5d9f3a5d368ab604",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "5e40cacdc7986b21",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "672bc278b39b9c02",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "67bfa3245bc2995c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "70472c4c88262361",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "726d5e6f7e99307a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "7294e970f476fed4",
    "count": 1
   },
   {
@@ -4811,6 +5634,36 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "80566ef444c1e71d",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "84285fa8e9d762fe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8a4fb8386b4466bb",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8aaea0e4bb63c06a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8d767e598c642cc7",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "8db099118ace6f4e",
    "count": 1
   },
@@ -4823,6 +5676,60 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "924cc2728dd253c9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "98a68c1008dda1a1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "9aa8ea67fbb03d56",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "9cf42948cf736525",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "a288a5c29d5dd5b1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "a691f13f4e5d85ba",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "acd2930fc4871ce5",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b464999e853af03f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b503a5e0b4e11e3f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "b50502cfa0dad866",
    "count": 2
   },
@@ -4830,12 +5737,6 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "b6e7c5aa2051b533",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
-   "rule": "dsn-credential",
-   "fp": "ba95d27524ae0397",
    "count": 1
   },
   {
@@ -4883,6 +5784,18 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "cfae036d4d3832f4",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d28e4488340aa380",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "d2b021c47c8c54bc",
    "count": 1
   },
@@ -4891,6 +5804,36 @@
    "rule": "dsn-credential",
    "fp": "d2f5a971d4575b3a",
    "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d52d0e523ab70874",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d5413f44331d2671",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d5700dfbfc79efd1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d7a2ea56e2e5077a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d7e6bada2f6d76d4",
+   "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
@@ -4907,7 +5850,7 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "ed6fb835d93710d5",
+   "fp": "ed6a1ff15e687009",
    "count": 1
   },
   {
@@ -4920,6 +5863,18 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "f8754e20005d8639",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "f8cba2c1eb1be03e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "fb2eb65338515504",
    "count": 1
   },
   {
@@ -5001,6 +5956,12 @@
    "count": 1
   },
   {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/v2-admin-operations-ui.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "5ac3cd8361a5a0db",
+   "count": 1
+  },
+  {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/v2-historical-manifest.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "10c17818b94709c9",
@@ -5034,6 +5995,30 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/v2-historical-manifest.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "f96d059e9c123f54",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "02d1ef18aa3f1acc",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "1338f4e462f4e4c9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b693da879929a288",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "f0b641005dd7446f",
    "count": 1
   },
   {
@@ -5080,6 +6065,36 @@
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "283e0562a6d3659f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "503b6803cd43aae6",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "a6430dcbc955638a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "bd8e8448943b8d5c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "0809f88dbda06381",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "08bc1b9c4b4921ce",
    "count": 1
@@ -5099,6 +6114,24 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "0c76df23b6c759c4",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "0e83e1c53b33c064",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "12b486ccae0b36e9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "15c8671fcd6c73a2",
    "count": 1
   },
@@ -5111,7 +6144,43 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "1b50c528f3a92a21",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "1b97ae791edd8ebe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "1c43e390fb8bcc5c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "220c77141718561e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "246e9e682f5a42e2",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "27a0d610bffa362e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "293cc3383f1c02c9",
    "count": 1
   },
   {
@@ -5123,25 +6192,61 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "2c8096c10b75e599",
+   "fp": "2a14cfdeb67b6523",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "307f2a09ba1c82b7",
+   "fp": "2b03fbd02049cbfc",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "2c8096c10b75e599",
+   "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "2f3096bf9d87c486",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "303125a4fb896dd6",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "32e3269af30f57b7",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "38604f4eacad22f1",
+   "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "3daa43bfab870048",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "430c82b2408f4f59",
+   "fp": "3df951951ed7c011",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "4039563e96ac7e55",
    "count": 1
   },
   {
@@ -5154,12 +6259,18 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "498c24e5b9b49efc",
-   "count": 1
+   "count": 2
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "4a3365be93292bf5",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "4bff6e3994452626",
    "count": 1
   },
   {
@@ -5171,13 +6282,67 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "4e8e5553ef366cfe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "56a46e94ef88f429",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "581ce018ae6c6f79",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "5be0d978c7a34927",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "5d9f3a5d368ab604",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "5e40cacdc7986b21",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "672bc278b39b9c02",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "67bfa3245bc2995c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "70472c4c88262361",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "726d5e6f7e99307a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "7294e970f476fed4",
    "count": 1
   },
   {
@@ -5213,6 +6378,36 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "80566ef444c1e71d",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "84285fa8e9d762fe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8a4fb8386b4466bb",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8aaea0e4bb63c06a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8d767e598c642cc7",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "8db099118ace6f4e",
    "count": 1
   },
@@ -5225,6 +6420,60 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "924cc2728dd253c9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "98a68c1008dda1a1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "9aa8ea67fbb03d56",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "9cf42948cf736525",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "a288a5c29d5dd5b1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "a691f13f4e5d85ba",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "acd2930fc4871ce5",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b464999e853af03f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b503a5e0b4e11e3f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "b50502cfa0dad866",
    "count": 2
   },
@@ -5232,12 +6481,6 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "b6e7c5aa2051b533",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
-   "rule": "dsn-credential",
-   "fp": "ba95d27524ae0397",
    "count": 1
   },
   {
@@ -5285,6 +6528,18 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "cfae036d4d3832f4",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d28e4488340aa380",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "d2b021c47c8c54bc",
    "count": 1
   },
@@ -5293,6 +6548,36 @@
    "rule": "dsn-credential",
    "fp": "d2f5a971d4575b3a",
    "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d52d0e523ab70874",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d5413f44331d2671",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d5700dfbfc79efd1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d7a2ea56e2e5077a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d7e6bada2f6d76d4",
+   "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
@@ -5309,7 +6594,7 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "ed6fb835d93710d5",
+   "fp": "ed6a1ff15e687009",
    "count": 1
   },
   {
@@ -5322,6 +6607,18 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "f8754e20005d8639",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "f8cba2c1eb1be03e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "fb2eb65338515504",
    "count": 1
   },
   {
@@ -5400,6 +6697,12 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/first-kick-goal-source.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "d2c7e7d07315a3ca",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/v2-admin-operations-ui.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "5ac3cd8361a5a0db",
    "count": 1
   },
   {
@@ -5451,6 +6754,30 @@
    "count": 1
   },
   {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "02d1ef18aa3f1acc",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "1338f4e462f4e4c9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b693da879929a288",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "f0b641005dd7446f",
+   "count": 1
+  },
+  {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/afl-api-settle-cli-gate.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "a3fbb8ec93de9e35",
@@ -5494,6 +6821,36 @@
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "283e0562a6d3659f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "503b6803cd43aae6",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "a6430dcbc955638a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "bd8e8448943b8d5c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "0809f88dbda06381",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "08bc1b9c4b4921ce",
    "count": 1
@@ -5513,6 +6870,24 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "0c76df23b6c759c4",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "0e83e1c53b33c064",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "12b486ccae0b36e9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "15c8671fcd6c73a2",
    "count": 1
   },
@@ -5525,7 +6900,43 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "1b50c528f3a92a21",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "1b97ae791edd8ebe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "1c43e390fb8bcc5c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "220c77141718561e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "246e9e682f5a42e2",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "27a0d610bffa362e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "293cc3383f1c02c9",
    "count": 1
   },
   {
@@ -5537,25 +6948,61 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "2c8096c10b75e599",
+   "fp": "2a14cfdeb67b6523",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "307f2a09ba1c82b7",
+   "fp": "2b03fbd02049cbfc",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "2c8096c10b75e599",
+   "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "2f3096bf9d87c486",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "303125a4fb896dd6",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "32e3269af30f57b7",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "38604f4eacad22f1",
+   "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "3daa43bfab870048",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "430c82b2408f4f59",
+   "fp": "3df951951ed7c011",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "4039563e96ac7e55",
    "count": 1
   },
   {
@@ -5568,12 +7015,18 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "498c24e5b9b49efc",
-   "count": 1
+   "count": 2
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "4a3365be93292bf5",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "4bff6e3994452626",
    "count": 1
   },
   {
@@ -5585,13 +7038,67 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "4e8e5553ef366cfe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "56a46e94ef88f429",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "581ce018ae6c6f79",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "5be0d978c7a34927",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "5d9f3a5d368ab604",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "5e40cacdc7986b21",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "672bc278b39b9c02",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "67bfa3245bc2995c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "70472c4c88262361",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "726d5e6f7e99307a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "7294e970f476fed4",
    "count": 1
   },
   {
@@ -5627,6 +7134,36 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "80566ef444c1e71d",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "84285fa8e9d762fe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8a4fb8386b4466bb",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8aaea0e4bb63c06a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8d767e598c642cc7",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "8db099118ace6f4e",
    "count": 1
   },
@@ -5639,6 +7176,60 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "924cc2728dd253c9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "98a68c1008dda1a1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "9aa8ea67fbb03d56",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "9cf42948cf736525",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "a288a5c29d5dd5b1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "a691f13f4e5d85ba",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "acd2930fc4871ce5",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b464999e853af03f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b503a5e0b4e11e3f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "b50502cfa0dad866",
    "count": 2
   },
@@ -5646,12 +7237,6 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "b6e7c5aa2051b533",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
-   "rule": "dsn-credential",
-   "fp": "ba95d27524ae0397",
    "count": 1
   },
   {
@@ -5699,6 +7284,18 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "cfae036d4d3832f4",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d28e4488340aa380",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "d2b021c47c8c54bc",
    "count": 1
   },
@@ -5707,6 +7304,36 @@
    "rule": "dsn-credential",
    "fp": "d2f5a971d4575b3a",
    "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d52d0e523ab70874",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d5413f44331d2671",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d5700dfbfc79efd1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d7a2ea56e2e5077a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d7e6bada2f6d76d4",
+   "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
@@ -5723,7 +7350,7 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "ed6fb835d93710d5",
+   "fp": "ed6a1ff15e687009",
    "count": 1
   },
   {
@@ -5736,6 +7363,18 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "f8754e20005d8639",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "f8cba2c1eb1be03e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "fb2eb65338515504",
    "count": 1
   },
   {
@@ -5817,6 +7456,12 @@
    "count": 1
   },
   {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/v2-admin-operations-ui.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "5ac3cd8361a5a0db",
+   "count": 1
+  },
+  {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/v2-historical-manifest.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "10c17818b94709c9",
@@ -5850,6 +7495,30 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/v2-historical-manifest.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "f96d059e9c123f54",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "02d1ef18aa3f1acc",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "1338f4e462f4e4c9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b693da879929a288",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/afl-api-cutover.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "f0b641005dd7446f",
    "count": 1
   },
   {
@@ -5896,6 +7565,36 @@
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "283e0562a6d3659f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "503b6803cd43aae6",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "a6430dcbc955638a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "bd8e8448943b8d5c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "0809f88dbda06381",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "08bc1b9c4b4921ce",
    "count": 1
@@ -5915,6 +7614,24 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "0c76df23b6c759c4",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "0e83e1c53b33c064",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "12b486ccae0b36e9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "15c8671fcd6c73a2",
    "count": 1
   },
@@ -5927,7 +7644,43 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "1b50c528f3a92a21",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "1b97ae791edd8ebe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "1c43e390fb8bcc5c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "220c77141718561e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "246e9e682f5a42e2",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "27a0d610bffa362e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "293cc3383f1c02c9",
    "count": 1
   },
   {
@@ -5939,25 +7692,61 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "2c8096c10b75e599",
+   "fp": "2a14cfdeb67b6523",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "307f2a09ba1c82b7",
+   "fp": "2b03fbd02049cbfc",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "2c8096c10b75e599",
+   "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "2f3096bf9d87c486",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "303125a4fb896dd6",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "32e3269af30f57b7",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "38604f4eacad22f1",
+   "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "3daa43bfab870048",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "430c82b2408f4f59",
+   "fp": "3df951951ed7c011",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "4039563e96ac7e55",
    "count": 1
   },
   {
@@ -5970,12 +7759,18 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "498c24e5b9b49efc",
-   "count": 1
+   "count": 2
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "4a3365be93292bf5",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "4bff6e3994452626",
    "count": 1
   },
   {
@@ -5987,13 +7782,67 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "4e8e5553ef366cfe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "56a46e94ef88f429",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "581ce018ae6c6f79",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "5be0d978c7a34927",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "5d9f3a5d368ab604",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "5e40cacdc7986b21",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "672bc278b39b9c02",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "67bfa3245bc2995c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "70472c4c88262361",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "726d5e6f7e99307a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "7294e970f476fed4",
    "count": 1
   },
   {
@@ -6029,6 +7878,36 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "80566ef444c1e71d",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "84285fa8e9d762fe",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8a4fb8386b4466bb",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8aaea0e4bb63c06a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "8d767e598c642cc7",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "8db099118ace6f4e",
    "count": 1
   },
@@ -6041,6 +7920,60 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "924cc2728dd253c9",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "98a68c1008dda1a1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "9aa8ea67fbb03d56",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "9cf42948cf736525",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "a288a5c29d5dd5b1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "a691f13f4e5d85ba",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "acd2930fc4871ce5",
+   "count": 3
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b464999e853af03f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "b503a5e0b4e11e3f",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "b50502cfa0dad866",
    "count": 2
   },
@@ -6048,12 +7981,6 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "b6e7c5aa2051b533",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
-   "rule": "dsn-credential",
-   "fp": "ba95d27524ae0397",
    "count": 1
   },
   {
@@ -6101,6 +8028,18 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
+   "fp": "cfae036d4d3832f4",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d28e4488340aa380",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
    "fp": "d2b021c47c8c54bc",
    "count": 1
   },
@@ -6109,6 +8048,36 @@
    "rule": "dsn-credential",
    "fp": "d2f5a971d4575b3a",
    "count": 2
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d52d0e523ab70874",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d5413f44331d2671",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d5700dfbfc79efd1",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d7a2ea56e2e5077a",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "d7e6bada2f6d76d4",
+   "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
@@ -6125,7 +8094,7 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
-   "fp": "ed6fb835d93710d5",
+   "fp": "ed6a1ff15e687009",
    "count": 1
   },
   {
@@ -6138,6 +8107,18 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "f8754e20005d8639",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "f8cba2c1eb1be03e",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-test-rebuild.test.ts.txt",
+   "rule": "dsn-credential",
+   "fp": "fb2eb65338515504",
    "count": 1
   },
   {
@@ -6216,6 +8197,12 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/first-kick-goal-source.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "d2c7e7d07315a3ca",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/v2-admin-operations-ui.test.ts.txt",
+   "rule": "credential-literal",
+   "fp": "5ac3cd8361a5a0db",
    "count": 1
   },
   {
@@ -6443,13 +8430,31 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/validate-pg.cjs",
    "rule": "dsn-credential",
-   "fp": "0df24bc4dcbd7fb8",
+   "fp": "183b21a6d647484c",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/validate-pg.cjs",
+   "rule": "dsn-credential",
+   "fp": "1f43783861f13961",
    "count": 1
   },
   {
    "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/validate-pg.cjs",
    "rule": "dsn-credential",
    "fp": "aa36cd93be30db04",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/validate-pg.cjs",
+   "rule": "dsn-credential",
+   "fp": "fbfc89412f638e1d",
+   "count": 1
+  },
+  {
+   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/validate-wrapper.cjs",
+   "rule": "dsn-credential",
+   "fp": "36160333d6fcb350",
    "count": 1
   },
   {
@@ -6519,10 +8524,40 @@
    "count": 2
   },
   {
+   "path": "tests/afl-api-cutover.test.ts",
+   "rule": "dsn-credential",
+   "fp": "02d1ef18aa3f1acc",
+   "count": 1
+  },
+  {
+   "path": "tests/afl-api-cutover.test.ts",
+   "rule": "dsn-credential",
+   "fp": "1338f4e462f4e4c9",
+   "count": 1
+  },
+  {
+   "path": "tests/afl-api-cutover.test.ts",
+   "rule": "dsn-credential",
+   "fp": "b693da879929a288",
+   "count": 1
+  },
+  {
+   "path": "tests/afl-api-cutover.test.ts",
+   "rule": "dsn-credential",
+   "fp": "f0b641005dd7446f",
+   "count": 1
+  },
+  {
    "path": "tests/afl-api-ingestion-control.test.ts",
    "rule": "dsn-credential",
    "fp": "f1b05356aa9b1314",
    "count": 2
+  },
+  {
+   "path": "tests/afl-api-ingestion-safety.test.ts",
+   "rule": "credential-literal",
+   "fp": "60146c3c73577af7",
+   "count": 1
   },
   {
    "path": "tests/afl-api-ingestion-safety.test.ts",
@@ -6634,14 +8669,32 @@
   },
   {
    "path": "tests/b1a-successor-lib.test.ts",
+   "rule": "credential-literal",
+   "fp": "ef4d3a9ec5ee4dcf",
+   "count": 1
+  },
+  {
+   "path": "tests/b1a-successor-lib.test.ts",
    "rule": "dsn-credential",
-   "fp": "a59f097316624fda",
+   "fp": "e0bcabc88a437a60",
    "count": 1
   },
   {
    "path": "tests/catalogue-lookups.test.ts",
    "rule": "dsn-credential",
    "fp": "3a981fb57b16a367",
+   "count": 1
+  },
+  {
+   "path": "tests/correct-afl-api-identity-cli.test.ts",
+   "rule": "dsn-credential",
+   "fp": "854f32f541215b6e",
+   "count": 1
+  },
+  {
+   "path": "tests/correct-afl-api-identity-cli.test.ts",
+   "rule": "dsn-credential",
+   "fp": "a5f3886d36713cbc",
    "count": 1
   },
   {
@@ -6682,6 +8735,36 @@
   },
   {
    "path": "tests/db-test-rebuild.test.ts",
+   "rule": "credential-literal",
+   "fp": "283e0562a6d3659f",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "credential-literal",
+   "fp": "503b6803cd43aae6",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "credential-literal",
+   "fp": "a6430dcbc955638a",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "credential-literal",
+   "fp": "bd8e8448943b8d5c",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "0809f88dbda06381",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
    "fp": "08bc1b9c4b4921ce",
    "count": 1
@@ -6701,6 +8784,24 @@
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
+   "fp": "0c76df23b6c759c4",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "0e83e1c53b33c064",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "12b486ccae0b36e9",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
    "fp": "15c8671fcd6c73a2",
    "count": 1
   },
@@ -6713,7 +8814,43 @@
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
+   "fp": "1b50c528f3a92a21",
+   "count": 3
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "1b97ae791edd8ebe",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
    "fp": "1c43e390fb8bcc5c",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "220c77141718561e",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "246e9e682f5a42e2",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "27a0d610bffa362e",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "293cc3383f1c02c9",
    "count": 1
   },
   {
@@ -6725,25 +8862,61 @@
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
-   "fp": "2c8096c10b75e599",
+   "fp": "2a14cfdeb67b6523",
    "count": 1
   },
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
-   "fp": "307f2a09ba1c82b7",
+   "fp": "2b03fbd02049cbfc",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "2c8096c10b75e599",
+   "count": 2
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "2f3096bf9d87c486",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "303125a4fb896dd6",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "32e3269af30f57b7",
    "count": 1
   },
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
    "fp": "38604f4eacad22f1",
+   "count": 2
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "3daa43bfab870048",
    "count": 1
   },
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
-   "fp": "430c82b2408f4f59",
+   "fp": "3df951951ed7c011",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "4039563e96ac7e55",
    "count": 1
   },
   {
@@ -6756,12 +8929,18 @@
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
    "fp": "498c24e5b9b49efc",
-   "count": 1
+   "count": 2
   },
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
    "fp": "4a3365be93292bf5",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "4bff6e3994452626",
    "count": 1
   },
   {
@@ -6773,13 +8952,67 @@
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
+   "fp": "4e8e5553ef366cfe",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "56a46e94ef88f429",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
    "fp": "581ce018ae6c6f79",
    "count": 1
   },
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
+   "fp": "5be0d978c7a34927",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "5d9f3a5d368ab604",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "5e40cacdc7986b21",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "672bc278b39b9c02",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "67bfa3245bc2995c",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
    "fp": "70472c4c88262361",
+   "count": 3
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "726d5e6f7e99307a",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "7294e970f476fed4",
    "count": 1
   },
   {
@@ -6815,6 +9048,36 @@
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
+   "fp": "80566ef444c1e71d",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "84285fa8e9d762fe",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "8a4fb8386b4466bb",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "8aaea0e4bb63c06a",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "8d767e598c642cc7",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
    "fp": "8db099118ace6f4e",
    "count": 1
   },
@@ -6827,6 +9090,60 @@
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
+   "fp": "924cc2728dd253c9",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "98a68c1008dda1a1",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "9aa8ea67fbb03d56",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "9cf42948cf736525",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "a288a5c29d5dd5b1",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "a691f13f4e5d85ba",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "acd2930fc4871ce5",
+   "count": 3
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "b464999e853af03f",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "b503a5e0b4e11e3f",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
    "fp": "b50502cfa0dad866",
    "count": 2
   },
@@ -6834,12 +9151,6 @@
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
    "fp": "b6e7c5aa2051b533",
-   "count": 1
-  },
-  {
-   "path": "tests/db-test-rebuild.test.ts",
-   "rule": "dsn-credential",
-   "fp": "ba95d27524ae0397",
    "count": 1
   },
   {
@@ -6887,6 +9198,18 @@
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
+   "fp": "cfae036d4d3832f4",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "d28e4488340aa380",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
    "fp": "d2b021c47c8c54bc",
    "count": 1
   },
@@ -6895,6 +9218,36 @@
    "rule": "dsn-credential",
    "fp": "d2f5a971d4575b3a",
    "count": 2
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "d52d0e523ab70874",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "d5413f44331d2671",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "d5700dfbfc79efd1",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "d7a2ea56e2e5077a",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "d7e6bada2f6d76d4",
+   "count": 1
   },
   {
    "path": "tests/db-test-rebuild.test.ts",
@@ -6911,7 +9264,7 @@
   {
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
-   "fp": "ed6fb835d93710d5",
+   "fp": "ed6a1ff15e687009",
    "count": 1
   },
   {
@@ -6924,6 +9277,18 @@
    "path": "tests/db-test-rebuild.test.ts",
    "rule": "dsn-credential",
    "fp": "f8754e20005d8639",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "f8cba2c1eb1be03e",
+   "count": 1
+  },
+  {
+   "path": "tests/db-test-rebuild.test.ts",
+   "rule": "dsn-credential",
+   "fp": "fb2eb65338515504",
    "count": 1
   },
   {
@@ -7001,13 +9366,7 @@
   {
    "path": "tests/deploy-release.test.ts",
    "rule": "cookie-value",
-   "fp": "e5422b41c756bcfb",
-   "count": 1
-  },
-  {
-   "path": "tests/deploy-web-unit.test.ts",
-   "rule": "dsn-credential",
-   "fp": "07619d77e1cd5cd1",
+   "fp": "ee8b53dc220edf9d",
    "count": 1
   },
   {
@@ -7019,13 +9378,13 @@
   {
    "path": "tests/deploy-web-unit.test.ts",
    "rule": "dsn-credential",
-   "fp": "a743a82f44e918cf",
+   "fp": "86f8160eb3efb119",
    "count": 1
   },
   {
    "path": "tests/deploy-web-unit.test.ts",
    "rule": "dsn-credential",
-   "fp": "b11af6e4dccffacd",
+   "fp": "ac0ba4263236476f",
    "count": 1
   },
   {
@@ -7037,7 +9396,7 @@
   {
    "path": "tests/deploy-web-unit.test.ts",
    "rule": "dsn-credential",
-   "fp": "c5d0bb69f003d863",
+   "fp": "e3eb953919a5717a",
    "count": 1
   },
   {
@@ -7049,7 +9408,13 @@
   {
    "path": "tests/deploy-web-unit.test.ts",
    "rule": "dsn-credential",
-   "fp": "f645e61a5ffe2666",
+   "fp": "eb365c89a425b47e",
+   "count": 1
+  },
+  {
+   "path": "tests/deploy-web-unit.test.ts",
+   "rule": "dsn-credential",
+   "fp": "f2dc765eb4988299",
    "count": 1
   },
   {
@@ -7079,6 +9444,18 @@
   {
    "path": "tests/dsn-policy.test.ts",
    "rule": "dsn-credential",
+   "fp": "16c252f71b7dae0e",
+   "count": 2
+  },
+  {
+   "path": "tests/dsn-policy.test.ts",
+   "rule": "dsn-credential",
+   "fp": "2092da4567e608d9",
+   "count": 1
+  },
+  {
+   "path": "tests/dsn-policy.test.ts",
+   "rule": "dsn-credential",
    "fp": "217465d06b4bd1de",
    "count": 1
   },
@@ -7086,6 +9463,12 @@
    "path": "tests/dsn-policy.test.ts",
    "rule": "dsn-credential",
    "fp": "26a2b22878f75d24",
+   "count": 1
+  },
+  {
+   "path": "tests/dsn-policy.test.ts",
+   "rule": "dsn-credential",
+   "fp": "2b9e42875e8c4bf1",
    "count": 1
   },
   {
@@ -7103,6 +9486,12 @@
   {
    "path": "tests/dsn-policy.test.ts",
    "rule": "dsn-credential",
+   "fp": "4d9af9b59a41866f",
+   "count": 1
+  },
+  {
+   "path": "tests/dsn-policy.test.ts",
+   "rule": "dsn-credential",
    "fp": "5506e633892a8a77",
    "count": 1
   },
@@ -7116,12 +9505,6 @@
    "path": "tests/dsn-policy.test.ts",
    "rule": "dsn-credential",
    "fp": "72baf81330f9b20a",
-   "count": 1
-  },
-  {
-   "path": "tests/dsn-policy.test.ts",
-   "rule": "dsn-credential",
-   "fp": "7aeab67a3853fe9f",
    "count": 1
   },
   {
@@ -7175,7 +9558,19 @@
   {
    "path": "tests/dsn-policy.test.ts",
    "rule": "dsn-credential",
+   "fp": "d9bf553e5f7f3da9",
+   "count": 1
+  },
+  {
+   "path": "tests/dsn-policy.test.ts",
+   "rule": "dsn-credential",
    "fp": "e2e3c834de3ec96f",
+   "count": 1
+  },
+  {
+   "path": "tests/dsn-policy.test.ts",
+   "rule": "dsn-credential",
+   "fp": "e2ed36030bc94afd",
    "count": 1
   },
   {
@@ -7257,6 +9652,12 @@
    "count": 1
   },
   {
+   "path": "tests/integration/db-promotion-receipts.test.ts",
+   "rule": "dsn-credential",
+   "fp": "77d0a5891cebce01",
+   "count": 1
+  },
+  {
    "path": "tests/issue246-retire-issue109-fixture.test.ts",
    "rule": "dsn-credential",
    "fp": "620bfa1e743ed3c5",
@@ -7312,6 +9713,12 @@
   },
   {
    "path": "tests/playwright-timeout-policy.test.ts",
+   "rule": "credential-literal",
+   "fp": "6aa79029010060cc",
+   "count": 1
+  },
+  {
+   "path": "tests/playwright-timeout-policy.test.ts",
    "rule": "private-address",
    "fp": "1ecb171914bf3bdf",
    "count": 1
@@ -7338,6 +9745,144 @@
    "path": "tests/python/draftguru_bridge_v2_contract.py",
    "rule": "dsn-credential",
    "fp": "42dff149acc48e93",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_child_validation_contract.py",
+   "rule": "dsn-credential",
+   "fp": "394b542ff786279d",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_child_validation_v3_contract.py",
+   "rule": "dsn-credential",
+   "fp": "394b542ff786279d",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "08abde755764950f",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "14a0a613d6ad42fe",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "16a31f378c7da680",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "1d90effb0ca617c3",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "58a0ca61b8ab4760",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "5ee4b686f72ad8e6",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "71cef92f958e4f6a",
+   "count": 2
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "737775999242bf64",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "8d73f3f17ac52dcf",
+   "count": 2
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "ad6fb88d2a78bd32",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "add732d126c0f8da",
+   "count": 4
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "cb20bd43f270c351",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "cf7345ab25576056",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_import_gate_contract.py",
+   "rule": "dsn-credential",
+   "fp": "ee2fb3a954d1d913",
+   "count": 1
+  },
+  {
+   "path": "tests/python/draftguru_validation_operator_contract.py",
+   "rule": "dsn-credential",
+   "fp": "5f9ab4adc56cb835",
+   "count": 1
+  },
+  {
+   "path": "tests/register-issue224-s9-dev-write-gate.test.ts",
+   "rule": "dsn-credential",
+   "fp": "475c998b7746f992",
+   "count": 3
+  },
+  {
+   "path": "tests/register-issue224-s9-dev-write-gate.test.ts",
+   "rule": "dsn-credential",
+   "fp": "65241fddcfd7e8ae",
+   "count": 1
+  },
+  {
+   "path": "tests/register-issue224-s9-dev-write-gate.test.ts",
+   "rule": "dsn-credential",
+   "fp": "a4d3fe5a170789e6",
+   "count": 5
+  },
+  {
+   "path": "tests/restore-test.test.sh",
+   "rule": "credential-literal",
+   "fp": "4e18caf53c69c7b5",
+   "count": 1
+  },
+  {
+   "path": "tests/restore-test.test.sh",
+   "rule": "dsn-credential",
+   "fp": "6ee25e11a45b8b4a",
+   "count": 1
+  },
+  {
+   "path": "tests/restore-test.test.sh",
+   "rule": "dsn-credential",
+   "fp": "f13a960a1c9d1a68",
    "count": 1
   },
   {
@@ -7402,6 +9947,24 @@
   },
   {
    "path": "tests/sync-dev-remote.test.sh",
+   "rule": "credential-literal",
+   "fp": "92ebd2e581fb79c9",
+   "count": 1
+  },
+  {
+   "path": "tests/sync-dev-remote.test.sh",
+   "rule": "credential-literal",
+   "fp": "9c76056e4c3ec177",
+   "count": 1
+  },
+  {
+   "path": "tests/sync-dev-remote.test.sh",
+   "rule": "credential-literal",
+   "fp": "f7814e18ce168593",
+   "count": 1
+  },
+  {
+   "path": "tests/sync-dev-remote.test.sh",
    "rule": "dsn-credential",
    "fp": "01f3b08ddfac78bc",
    "count": 1
@@ -7445,13 +10008,13 @@
   {
    "path": "tests/sync-dev-remote.test.sh",
    "rule": "dsn-credential",
-   "fp": "9d8104a9788f0e36",
+   "fp": "a5df9c5a6c834caf",
    "count": 1
   },
   {
    "path": "tests/sync-dev-remote.test.sh",
    "rule": "dsn-credential",
-   "fp": "a5df9c5a6c834caf",
+   "fp": "ca686757af6889c0",
    "count": 1
   },
   {
@@ -7464,6 +10027,18 @@
    "path": "tests/sync-dev-remote.test.sh",
    "rule": "dsn-credential",
    "fp": "f48c7bcf0eaee7d9",
+   "count": 1
+  },
+  {
+   "path": "tests/v2-admin-operations-ui.test.ts",
+   "rule": "credential-literal",
+   "fp": "5ac3cd8361a5a0db",
+   "count": 1
+  },
+  {
+   "path": "tests/v2-admin-operations-ui.test.ts",
+   "rule": "credential-literal",
+   "fp": "63201fd972fc0983",
    "count": 1
   },
   {
@@ -7569,9 +10144,21 @@
    "count": 1
   },
   {
+   "path": "tests/v2-isolated-test-target.test.ts",
+   "rule": "dsn-credential",
+   "fp": "eda01927e9384dac",
+   "count": 1
+  },
+  {
    "path": "tests/v2-shadow-award-reports.test.ts",
    "rule": "dsn-credential",
    "fp": "6c3558997b590307",
+   "count": 1
+  },
+  {
+   "path": "tests/v2-shadow-capture.test.ts",
+   "rule": "credential-literal",
+   "fp": "79cb405fec5184fe",
    "count": 1
   },
   {
@@ -7593,15 +10180,57 @@
    "count": 1
   },
   {
+   "path": "tests/workflow-preflight.test.ts",
+   "rule": "dsn-credential",
+   "fp": "2c2bc83c07de963a",
+   "count": 1
+  },
+  {
+   "path": "tests/workflow-preflight.test.ts",
+   "rule": "dsn-credential",
+   "fp": "52c203b87c243c77",
+   "count": 1
+  },
+  {
+   "path": "tests/workflow-preflight.test.ts",
+   "rule": "dsn-credential",
+   "fp": "59301d48b748cde2",
+   "count": 1
+  },
+  {
+   "path": "tests/workflow-preflight.test.ts",
+   "rule": "dsn-credential",
+   "fp": "d3f1cd974bb38732",
+   "count": 1
+  },
+  {
+   "path": "tools/admin/issue155-acceptance-start-dev.ps1",
+   "rule": "dsn-credential",
+   "fp": "09b8f33ef7fd8ebe",
+   "count": 1
+  },
+  {
+   "path": "tools/admin/issue155-acceptance-start-dev.ps1",
+   "rule": "dsn-credential",
+   "fp": "89f8a7ea51f27945",
+   "count": 1
+  },
+  {
    "path": "tools/current-season/load-env.ts",
    "rule": "dsn-credential",
    "fp": "46923471fd4c70e0",
    "count": 1
   },
   {
-   "path": "tools/dev/run-issue265-phase-b.sh",
+   "path": "tools/db/psql.ts",
    "rule": "dsn-credential",
-   "fp": "92f5144066651778",
+   "fp": "0266a9ecb9ee7379",
+   "count": 1
+  },
+  {
+   "path": "tools/db/psql.ts",
+   "rule": "dsn-credential",
+   "fp": "77d0a5891cebce01",
    "count": 1
   },
   {
@@ -7611,9 +10240,45 @@
    "count": 1
   },
   {
-   "path": "tools/maintenance/02_add_auth_role.sh",
+   "path": "tools/email_intake/test_fetch_and_stage.py",
+   "rule": "credential-literal",
+   "fp": "027d7559847b3692",
+   "count": 3
+  },
+  {
+   "path": "tools/email_intake/test_fetch_and_stage.py",
+   "rule": "credential-literal",
+   "fp": "3213299d89aac38d",
+   "count": 1
+  },
+  {
+   "path": "tools/email_intake/test_fetch_and_stage.py",
+   "rule": "credential-literal",
+   "fp": "41f90610fcaef5b0",
+   "count": 1
+  },
+  {
+   "path": "tools/email_intake/test_fetch_and_stage.py",
+   "rule": "credential-literal",
+   "fp": "bd04767b1bde9901",
+   "count": 1
+  },
+  {
+   "path": "tools/email_intake/test_fetch_and_stage.py",
+   "rule": "credential-literal",
+   "fp": "e1e46f94420f8b03",
+   "count": 1
+  },
+  {
+   "path": "tools/maintenance/backup-afldb-test.ps1",
    "rule": "dsn-credential",
-   "fp": "6cab92ca46fc9cfd",
+   "fp": "a0c3e0bf76348812",
+   "count": 1
+  },
+  {
+   "path": "tools/maintenance/restore-test.sh",
+   "rule": "dsn-credential",
+   "fp": "3c401d76c94600f7",
    "count": 1
   },
   {
@@ -7644,6 +10309,12 @@
    "path": "tools/rebuild/draftguru/issue251_prod_rehearsal.ts",
    "rule": "email",
    "fp": "53bb77c5888f50b5",
+   "count": 1
+  },
+  {
+   "path": "tools/rebuild/draftguru/s74-rollback-exercise.ps1",
+   "rule": "dsn-credential",
+   "fp": "6b696592643bfe35",
    "count": 1
   },
   {
