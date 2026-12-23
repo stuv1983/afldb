@@ -1,0 +1,82 @@
+2026-12-23T07:25:23Z BEGIN run=2026-12-23T07:25:23Z-2313818 cron_pid=none lineage=2313818:sh:1798010723,2313328:bash:1798010716,2313327:timeout:1798010716,2301815:bash:1798010651,2301814:sshd:1798010651,2301762:sshd:1798010651,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:25:23Z-2313818 2026-12-23T07:25:23Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:25:23Z-2313818 2026-12-23T07:25:24Z offhost-pull: transferred afldb_prod-20261223-175518.dump item=>f+++++++++ size=11761 bytes=11801
+OUTPUT run=2026-12-23T07:25:23Z-2313818 2026-12-23T07:25:24Z offhost-pull: transferred afldb_prod-20261223-175518.dump.sha256 item=>f+++++++++ size=98 bytes=138
+OUTPUT run=2026-12-23T07:25:23Z-2313818 2026-12-23T07:25:24Z offhost-pull: verified afldb_prod-20261223-175518.dump
+OUTPUT run=2026-12-23T07:25:23Z-2313818 2026-12-23T07:25:24Z offhost-pull: RECEIVED afldb_prod-20261223-175518.dump sha256=7a1629bfd5cb7e8ec859d35ce82b34b6e08b99208ee094d756f07a9482ebfd41 bytes=11801 size=11761
+OUTPUT run=2026-12-23T07:25:23Z-2313818 2026-12-23T07:25:24Z offhost-pull: done: 1 newly verified, 0 pending, 0 failed; 1 dump(s) held
+2026-12-23T07:25:24Z RECEIVED run=2026-12-23T07:25:23Z-2313818 dump=afldb_prod-20261223-175518.dump sha256=7a1629bfd5cb7e8ec859d35ce82b34b6e08b99208ee094d756f07a9482ebfd41 bytes=11801
+2026-12-23T07:25:24Z HELD run=2026-12-23T07:25:23Z-2313818 dump=afldb_prod-20261223-175518.dump sha256=7a1629bfd5cb7e8ec859d35ce82b34b6e08b99208ee094d756f07a9482ebfd41
+2026-12-23T07:25:24Z END run=2026-12-23T07:25:23Z-2313818 rc=0
+2026-12-23T07:25:24Z RECEIPT run=2026-12-23T07:25:23Z-2313818 dump=afldb_prod-20261223-175518.dump sha256=7a1629bfd5cb7e8ec859d35ce82b34b6e08b99208ee094d756f07a9482ebfd41 bytes=11801 end=2026-12-23T07:25:24Z
+2026-12-23T07:25:26Z BEGIN run=2026-12-23T07:25:26Z-2314124 cron_pid=none lineage=2314124:sh:1798010725,2313328:bash:1798010715,2313327:timeout:1798010715,2301815:bash:1798010651,2301814:sshd:1798010650,2301762:sshd:1798010650,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:25:26Z-2314124 2026-12-23T07:25:26Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:25:26Z-2314124 2026-12-23T07:25:27Z offhost-pull: done: 0 newly verified, 0 pending, 0 failed; 1 dump(s) held
+2026-12-23T07:25:27Z HELD run=2026-12-23T07:25:26Z-2314124 dump=afldb_prod-20261223-175518.dump sha256=7a1629bfd5cb7e8ec859d35ce82b34b6e08b99208ee094d756f07a9482ebfd41
+2026-12-23T07:25:27Z END run=2026-12-23T07:25:26Z-2314124 rc=0
+2026-12-23T07:25:29Z BEGIN run=2026-12-23T07:25:29Z-2314341 cron_pid=none lineage=2314341:sh:1798010728,2313328:bash:1798010715,2313327:timeout:1798010715,2301815:bash:1798010651,2301814:sshd:1798010651,2301762:sshd:1798010650,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:25:29Z-2314341 2026-12-23T07:25:29Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:25:29Z-2314341 2026-12-23T07:25:29Z offhost-pull: verified afldb_prod-20261223-180527.dump
+OUTPUT run=2026-12-23T07:25:29Z-2314341 2026-12-23T07:25:29Z offhost-pull: done: 1 newly verified, 0 pending, 0 failed; 2 dump(s) held
+2026-12-23T07:25:29Z HELD run=2026-12-23T07:25:29Z-2314341 dump=afldb_prod-20261223-175518.dump sha256=7a1629bfd5cb7e8ec859d35ce82b34b6e08b99208ee094d756f07a9482ebfd41
+2026-12-23T07:25:29Z HELD run=2026-12-23T07:25:29Z-2314341 dump=afldb_prod-20261223-180527.dump sha256=0f8162daf9003a04c87d3bc3f2b5fbcbae4fbd520b7b18cc708c5412dd655e46
+2026-12-23T07:25:29Z END run=2026-12-23T07:25:29Z-2314341 rc=0
+2026-12-23T07:25:32Z BEGIN run=2026-12-23T07:25:32Z-2314642 cron_pid=none lineage=2314642:sh:1798010731,2313328:bash:1798010716,2313327:timeout:1798010716,2301815:bash:1798010651,2301814:sshd:1798010651,2301762:sshd:1798010651,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:25:32Z-2314642 2026-12-23T07:25:32Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:25:32Z-2314642 2026-12-23T07:25:32Z offhost-pull: transferred afldb_prod-20261223-181029.dump item=>f+++++++++ size=11761 bytes=11801
+OUTPUT run=2026-12-23T07:25:32Z-2314642 2026-12-23T07:25:32Z offhost-pull: transferred afldb_prod-20261223-181029.dump.sha256 item=>f+++++++++ size=98 bytes=138
+OUTPUT run=2026-12-23T07:25:32Z-2314642 2026-12-23T07:25:32Z offhost-pull: FAILED verification (hash or archive check), quarantined: afldb_prod-20261223-181029.dump
+OUTPUT run=2026-12-23T07:25:32Z-2314642 2026-12-23T07:25:32Z offhost-pull: done: 0 newly verified, 0 pending, 1 failed; 2 dump(s) held
+2026-12-23T07:25:32Z END run=2026-12-23T07:25:32Z-2314642 rc=1
+2026-12-23T07:25:34Z BEGIN run=2026-12-23T07:25:34Z-2314972 cron_pid=none lineage=2314972:sh:1798010734,2313328:bash:1798010716,2313327:timeout:1798010716,2301815:bash:1798010651,2301814:sshd:1798010651,2301762:sshd:1798010651,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:25:34Z-2314972 2026-12-23T07:25:34Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:25:34Z-2314972 2026-12-23T07:25:35Z offhost-pull: transferred afldb_prod-20261223-181132.dump item=>f+++++++++ size=11761 bytes=11801
+OUTPUT run=2026-12-23T07:25:34Z-2314972 2026-12-23T07:25:35Z offhost-pull: transferred afldb_prod-20261223-181132.dump.sha256 item=>f+++++++++ size=77 bytes=117
+OUTPUT run=2026-12-23T07:25:34Z-2314972 2026-12-23T07:25:35Z offhost-pull: FAILED verification (sidecar does not name this dump), quarantined: afldb_prod-20261223-181132.dump
+OUTPUT run=2026-12-23T07:25:34Z-2314972 2026-12-23T07:25:35Z offhost-pull: done: 0 newly verified, 0 pending, 1 failed; 2 dump(s) held
+2026-12-23T07:25:35Z END run=2026-12-23T07:25:34Z-2314972 rc=1
+2026-12-23T07:25:37Z BEGIN run=2026-12-23T07:25:37Z-2315396 cron_pid=none lineage=2315396:sh:1798010736,2313328:bash:1798010715,2313327:timeout:1798010715,2301815:bash:1798010651,2301814:sshd:1798010650,2301762:sshd:1798010650,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:25:37Z-2315396 2026-12-23T07:25:37Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:25:37Z-2315396 2026-12-23T07:25:37Z offhost-pull: transferred afldb_prod-20261223-181235.dump item=>f+++++++++ size=2000 bytes=2040
+OUTPUT run=2026-12-23T07:25:37Z-2315396 2026-12-23T07:25:37Z offhost-pull: transferred afldb_prod-20261223-181235.dump.sha256 item=>f+++++++++ size=98 bytes=138
+OUTPUT run=2026-12-23T07:25:37Z-2315396 2026-12-23T07:25:38Z offhost-pull: FAILED verification (hash or archive check), quarantined: afldb_prod-20261223-181235.dump
+OUTPUT run=2026-12-23T07:25:37Z-2315396 2026-12-23T07:25:38Z offhost-pull: done: 0 newly verified, 0 pending, 1 failed; 2 dump(s) held
+2026-12-23T07:25:38Z END run=2026-12-23T07:25:37Z-2315396 rc=1
+2026-12-23T07:25:40Z BEGIN run=2026-12-23T07:25:40Z-2315739 cron_pid=none lineage=2315739:sh:1798010739,2313328:bash:1798010715,2313327:timeout:1798010715,2301815:bash:1798010651,2301814:sshd:1798010651,2301762:sshd:1798010650,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:25:40Z-2315739 2026-12-23T07:25:40Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:25:40Z-2315739 2026-12-23T07:25:40Z offhost-pull: transferred afldb_prod-20261223-202538.dump item=>f+++++++++ size=11761 bytes=11801
+OUTPUT run=2026-12-23T07:25:40Z-2315739 2026-12-23T07:25:40Z offhost-pull: transferred afldb_prod-20261223-202538.dump.sha256 item=>f+++++++++ size=98 bytes=138
+OUTPUT run=2026-12-23T07:25:40Z-2315739 2026-12-23T07:25:40Z offhost-pull: FAILED verification (stamped in the future), quarantined: afldb_prod-20261223-202538.dump
+OUTPUT run=2026-12-23T07:25:40Z-2315739 2026-12-23T07:25:40Z offhost-pull: done: 0 newly verified, 0 pending, 1 failed; 2 dump(s) held
+2026-12-23T07:25:40Z END run=2026-12-23T07:25:40Z-2315739 rc=1
+2026-12-23T07:25:43Z BEGIN run=2026-12-23T07:25:43Z-2316390 cron_pid=none lineage=2316390:sh:1798010742,2313328:bash:1798010716,2313327:timeout:1798010716,2301815:bash:1798010651,2301814:sshd:1798010651,2301762:sshd:1798010651,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:25:43Z-2316390 2026-12-23T07:25:43Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:25:43Z-2316390 2026-12-23T07:25:43Z offhost-pull: done: 0 newly verified, 0 pending, 0 failed; 2 dump(s) held
+2026-12-23T07:25:43Z HELD run=2026-12-23T07:25:43Z-2316390 dump=afldb_prod-20261223-175518.dump sha256=7a1629bfd5cb7e8ec859d35ce82b34b6e08b99208ee094d756f07a9482ebfd41
+2026-12-23T07:25:43Z HELD run=2026-12-23T07:25:43Z-2316390 dump=afldb_prod-20261223-180527.dump sha256=0f8162daf9003a04c87d3bc3f2b5fbcbae4fbd520b7b18cc708c5412dd655e46
+2026-12-23T07:25:43Z END run=2026-12-23T07:25:43Z-2316390 rc=0
+2026-12-23T07:25:56Z BEGIN run=2026-12-23T07:25:56Z-2319043 cron_pid=none lineage=2319043:sh:1798010755,2313328:bash:1798010716,2313327:timeout:1798010715,2301815:bash:1798010651,2301814:sshd:1798010651,2301762:sshd:1798010651,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:25:56Z-2319043 2026-12-23T07:25:56Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:25:56Z-2319043 2026-12-23T07:25:56Z offhost-pull: transferred afldb_prod-20261223-181353.dump item=>f+++++++++ size=11761 bytes=11801
+OUTPUT run=2026-12-23T07:25:56Z-2319043 2026-12-23T07:25:56Z offhost-pull: transferred afldb_prod-20261223-181453.dump item=>f+++++++++ size=11761 bytes=11801
+OUTPUT run=2026-12-23T07:25:56Z-2319043 2026-12-23T07:25:56Z offhost-pull: transferred afldb_prod-20261223-181453.dump.sha256 item=>f+++++++++ size=98 bytes=138
+OUTPUT run=2026-12-23T07:25:56Z-2319043 2026-12-23T07:25:56Z offhost-pull: pending (no sidecar yet): afldb_prod-20261223-181353.dump
+OUTPUT run=2026-12-23T07:25:56Z-2319043 2026-12-23T07:25:56Z offhost-pull: FAILED verification (hash or archive check), quarantined: afldb_prod-20261223-181453.dump
+OUTPUT run=2026-12-23T07:25:56Z-2319043 2026-12-23T07:25:56Z offhost-pull: done: 0 newly verified, 1 pending, 1 failed; 3 dump(s) held
+2026-12-23T07:25:56Z END run=2026-12-23T07:25:56Z-2319043 rc=1
+2026-12-23T07:25:58Z BEGIN run=2026-12-23T07:25:58Z-2319389 cron_pid=none lineage=2319389:sh:1798010758,2313328:bash:1798010716,2313327:timeout:1798010716,2301815:bash:1798010651,2301814:sshd:1798010651,2301762:sshd:1798010651,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:25:58Z-2319389 2026-12-23T07:25:58Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:25:58Z-2319389 2026-12-23T07:25:59Z offhost-pull: transferred afldb_prod-20261223-181453.dump item=>f+++++++++ size=11761 bytes=11801
+OUTPUT run=2026-12-23T07:25:58Z-2319389 2026-12-23T07:25:59Z offhost-pull: transferred afldb_prod-20261223-181453.dump.sha256 item=>f+++++++++ size=98 bytes=138
+OUTPUT run=2026-12-23T07:25:58Z-2319389 2026-12-23T07:25:59Z offhost-pull: pending (no sidecar yet): afldb_prod-20261223-181353.dump
+OUTPUT run=2026-12-23T07:25:58Z-2319389 2026-12-23T07:25:59Z offhost-pull: FAILED verification (hash or archive check), quarantined: afldb_prod-20261223-181453.dump
+OUTPUT run=2026-12-23T07:25:58Z-2319389 2026-12-23T07:25:59Z offhost-pull: done: 0 newly verified, 1 pending, 1 failed; 3 dump(s) held
+2026-12-23T07:25:59Z END run=2026-12-23T07:25:58Z-2319389 rc=1
+2026-12-23T07:26:03Z BEGIN run=2026-12-23T07:26:03Z-2319769 cron_pid=none lineage=2319769:sh:1798010762,2313328:bash:1798010715,2313327:timeout:1798010715,2301815:bash:1798010651,2301814:sshd:1798010651,2301762:sshd:1798010650,3031786:sshd:1797918258
+OUTPUT run=2026-12-23T07:26:03Z-2319769 2026-12-23T07:26:03Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z/m/dest/ keep=30
+OUTPUT run=2026-12-23T07:26:03Z-2319769 2026-12-23T07:26:03Z offhost-pull: transferred afldb_prod-20261223-181453.dump item=>f+++++++++ size=11761 bytes=11801
+OUTPUT run=2026-12-23T07:26:03Z-2319769 2026-12-23T07:26:03Z offhost-pull: transferred afldb_prod-20261223-181453.dump.sha256 item=>f+++++++++ size=98 bytes=138
+OUTPUT run=2026-12-23T07:26:03Z-2319769 2026-12-23T07:26:03Z offhost-pull: pending (no sidecar yet): afldb_prod-20261223-181353.dump
+OUTPUT run=2026-12-23T07:26:03Z-2319769 2026-12-23T07:26:03Z offhost-pull: FAILED verification (hash or archive check), quarantined: afldb_prod-20261223-181453.dump
+OUTPUT run=2026-12-23T07:26:03Z-2319769 2026-12-23T07:26:03Z offhost-pull: done: 0 newly verified, 1 pending, 1 failed; 3 dump(s) held
+2026-12-23T07:26:03Z END run=2026-12-23T07:26:03Z-2319769 rc=1
