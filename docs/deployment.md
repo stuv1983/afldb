@@ -421,8 +421,12 @@ procedure in `docs/v2/evidence/remediation-20261114/hostops/README.md`):
    order PostgreSQL then `afldb`, then `release.mjs status`.
 4. `node deploy/release.mjs host-gate [--strict]` in every release packet: refuses while apt is running or
    `apt-daily-upgrade` is due inside `--window-min` (default 90); reports a pending reboot; `--strict` also requires the
-   needrestart hold. It is read-only (`systemctl show/is-active/list-timers`, `pgrep`, two world-readable paths); it
-   never runs apt, needrestart or unattended-upgrade.
+   needrestart hold. Since c24 (stream H) it also refuses when a reboot logind has scheduled, a predicted
+   unattended-upgrades `Automatic-Reboot`, a `*reboot*` timer with a reboot pending, or another `*upgrade*` timer falls
+   inside the window, gives advance notice of later ones, and warns when the running kernel is older than the newest
+   installed one. It is read-only (`systemctl show/is-active/list-timers`, `pgrep`, `busctl get-property`, `apt-config
+   dump`, the `/boot` listing, world-readable paths); it never runs apt, needrestart or unattended-upgrade. The frozen
+   CAND-M packet carries the earlier copy. DEV host policy: `docs/dev-host-maintenance.md`.
 5. `status --expect` records the service `InvocationID`, `NRestarts` and `ActiveEnterTimestamp` and compares them with the
    window recorded at `promote`/`rollback`. A (re)start inside or just after an apt run is flagged as not yours;
    `--confirm-restart-invocation <InvocationID>` is your explicit way past it, for that one restart only (AFLDB-ISSUE-366):
@@ -433,7 +437,8 @@ procedure in `docs/v2/evidence/remediation-20261114/hostops/README.md`):
    `status` still works but is not carried by the post-install check.
 
 A **pending reboot** (kernel packages; `/var/run/reboot-required`) is a separate owner operation, never an unattended one:
-there is no `Automatic-Reboot`. Procedure and recovery: the README above.
+there is no `Automatic-Reboot` (production, read-only 2026-11-14; not re-read since). Procedure and recovery: the README
+above. The DEV host is different: it reboots itself at 03:00 (`docs/dev-host-maintenance.md`).
 
 ## 3b. Site design releases (`AFLDB-ISSUE-388`)
 

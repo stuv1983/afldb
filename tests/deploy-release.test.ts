@@ -885,6 +885,14 @@ describe('c24 stream H — the prepared DEV-host maintenance policy (not install
     expect(tmp.split('\n').filter((l) => l.trim() && !l.startsWith('#'))).toEqual(['d /run/streamanator-maintenance 0770 root arm -']);
   });
 
+  it('the owner-facing proposal shows exactly the files that would be installed', () => {
+    const proposal = readFileSync(join(REPO, 'docs', 'v2', 'evidence', 'cycle-20261224', 'reboot', 'PROPOSED-HOST-CHANGE.md'), 'utf8');
+    for (const file of ['streamanator-maintenance-gate', 'streamanator-maintenance.tmpfiles.conf', 'apt-52-streamanator-no-auto-reboot.conf',
+      join('apt-auto-reboot-if-required.service.d', '50-maintenance-gate.conf'), join('apt-auto-upgrade.service.d', '50-maintenance-gate.conf')]) {
+      expect(proposal).toContain(`\n${readFileSync(join(DIR, file), 'utf8').replace(/\n+$/, '')}\n\`\`\``);
+    }
+  });
+
   describe.runIf(process.platform === 'linux')('streamanator-maintenance-gate against a fake root', () => {
     const GATE = join(DIR, 'streamanator-maintenance-gate');
     let base = '';
