@@ -143,7 +143,8 @@ export function TabBar() {
           className="tab-more"
           aria-haspopup="dialog"
           aria-expanded={open}
-          aria-controls={panelId}
+          // only while open: the sheet is not rendered while closed (axe aria-valid-attr-value, cycle 23 Dec b, A3)
+          aria-controls={open ? panelId : undefined}
           onClick={() => (open ? close(true) : setOpen(true))}
         >
           More

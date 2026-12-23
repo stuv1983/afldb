@@ -4098,7 +4098,9 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
       const link = rules(design).filter((h) => value(h, 'text-decoration') !== undefined);
       expect(link).toHaveLength(1);
       // Footy Record underlines the links of a search answer through its plain link rule (`.ds-main a:not([class])`); Club Archive needs it named
-      expect(link[0].selectors).toEqual([`${sdPrefix(design)} .ds-page[data-ds-page] .ds-table tbody th a`, ...(design === 'club-archive' ? [`${sdPrefix(design)} .ds-page[data-ds-page="search"] .table-wrap tbody td.wide a`] : [])]);
+      // RECORDED SUPERSESSION (cycle 23 Dec 2026 (b), amendment A3): Club Archive's rule also names a cell link followed by
+      // an era label (axe link-in-text-block on the club page); no other selector joins it
+      expect(link[0].selectors).toEqual([`${sdPrefix(design)} .ds-page[data-ds-page] .ds-table tbody th a`, ...(design === 'club-archive' ? [`${sdPrefix(design)} .ds-page[data-ds-page="search"] .table-wrap tbody td.wide a`, `${sdPrefix(design)} .ds-page[data-ds-page] .ds-table td > a:has(+ .ds-ca-era)`] : [])]);
       expect(value(link[0], 'text-decoration')).toBe('underline');
       expect(link[0].media).toBeNull();
     }
@@ -4679,6 +4681,50 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(profile.slice(profile.indexOf('<CollapsibleTable title="Career & Biography">'))).toMatch(
       /^<CollapsibleTable title="Career & Biography">[\s\S]*?<div className="table-wrap" tabIndex=\{0\} role="region" aria-label="Career and biography">/,
     );
+  });
+
+  it('axe A3 (Club Archive): the dark rule token clears 4.5:1 under --bg text (search submit and the other token fills); one token, both dark blocks; light unchanged', () => {
+    const css = sdRead('src/styles/designs/club-archive.css');
+    const lum = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a: string, b: string) => {
+      const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+      return (x + 0.05) / (y + 0.05);
+    };
+    // the token blocks that define --ds-ca-rule: light, dark (system preference), dark (stored choice)
+    const blocks: { media: string | null; tokens: Record<string, string> }[] = [];
+    parseCss(css).walkRules((rule) => {
+      const tokens: Record<string, string> = {};
+      rule.each((child) => { if (child.type === 'decl' && child.prop.startsWith('--')) tokens[child.prop] = child.value; });
+      if (tokens['--ds-ca-rule'] === undefined) return;
+      blocks.push({ media: rule.parent?.type === 'atrule' ? (rule.parent as { params: string }).params : null, tokens });
+    });
+    expect(blocks.map((b) => b.tokens['--ds-ca-rule'])).toEqual(['#2a2622', '#8f7f60', '#8f7f60']);
+    for (const b of blocks.slice(1)) {
+      // axe measured #181510 on #8a7a5c at 4.35:1 (search submit, dark, 1440 and 390)
+      expect(b.tokens['--bg']).toBe('#181510');
+      expect(ratio(b.tokens['--bg'], b.tokens['--ds-ca-rule'])).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(ratio(blocks[0].tokens['--bg'], blocks[0].tokens['--ds-ca-rule'])).toBeGreaterThanOrEqual(4.5);
+    // every rule that fills with the token sets --bg as its text colour (never --text, which a lighter fill would weaken)
+    parseCss(css).walkRules((rule) => {
+      const decl: Record<string, string> = {};
+      rule.each((child) => { if (child.type === 'decl') decl[child.prop] = child.value; });
+      if (decl.background !== 'var(--ds-ca-rule)' || decl.color === undefined) return;
+      expect(decl.color, rule.selector).toBe('var(--bg)');
+    });
+  });
+
+  it('axe A3 (tab bar): the "More" button names the sheet in aria-controls only while it is open (the sheet is rendered only then)', () => {
+    const nav = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteNav.tsx'), 'utf8');
+    const tabBar = nav.slice(nav.indexOf('export function TabBar()'));
+    expect(tabBar).toContain('aria-expanded={open}');
+    expect(tabBar).toContain('aria-controls={open ? panelId : undefined}');
+    expect(tabBar).not.toContain('aria-controls={panelId}');
+    expect(tabBar).toMatch(/\{open && \([\s\S]*?id=\{panelId\}/);
   });
 
   it('F-502: a sort control keeps a visible focus ring although its inline `all: unset` resets outline (only outline is !important)', () => {
