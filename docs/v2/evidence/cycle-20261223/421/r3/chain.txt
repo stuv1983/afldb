@@ -1,0 +1,25 @@
+chain6 start 2026-12-23T00:26:02Z head efe3a3d8259884162cb24070c27085da26c465d7
+pg_ctl: another server might be running; trying to start server anyway
+waiting for server to start.... stopped waiting
+pg_ctl: could not start server
+Examine the log output.
+drop-db: afldb_v2_p421base_test dropped
+drop-db: afldb_v2_rb_p421_test dropped
+refused: afldb_v2_p421ui_test does not exist
+compare rc=0
+waiting for server to shut down.... done
+server stopped
+chain6 done 2026-12-23T01:32:38Z
+chain7 start 2026-12-23T01:58:07Z head efe3a3d8259884162cb24070c27085da26c465d7
+waiting for server to start.... done
+server started
+waiting for server to shut down.... done
+server stopped
+chain7 done 2026-12-23T02:01:49Z
+chain-all done 2026-12-23T02:01:49Z
+chain9 start 2026-12-23T02:03:21Z head 4cdafe8c09f135c638efc5ef1b61d516966275ce
+waiting for server to start.... done
+server started
+waiting for server to shut down.... done
+server stopped
+chain9 done 2026-12-23T02:23:09Z

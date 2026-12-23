@@ -1,0 +1,32 @@
+== checks r1 start 2026-12-22T20:46:28Z head 196a3e80dc7867155dfedfa4272a61d824ae828c node v22.23.2 status 0
+typecheck-r1 rc=0 1266s 2026-12-22T21:07:34Z
+lintgate-r1 rc=0 144s 2026-12-22T21:09:58Z
+
+Lint gate (ratchet): 338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43 (existing debt, not clean lint).
+Lint gate: PASSED (ratchet; existing debt remains).
+unit-r1 rc=1 823s 2026-12-22T21:23:41Z
+
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m217 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (221)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m14767 passed[39m[22m[2m | [22m[33m24 skipped[39m[90m (14799)[39m
+[2m   Start at [22m 08:09:59
+[2m   Duration [22m 821.72s[2m (transform 24.45s, setup 12.74s, import 132.34s, tests 623.93s, environment 57ms)[22m
+
+JSON report written to /mnt/ssd/afldb-cycle-20261223/P/evidence/reports/unit-r1.json
+== checks r1 done 2026-12-22T21:23:41Z
+== checks r2 start 2026-12-22T23:02:27Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2 status 0
+typecheck-r2 rc=0 166s 2026-12-22T23:05:14Z
+lintgate-r2 rc=0 145s 2026-12-22T23:07:39Z
+
+Lint gate (ratchet): 338 error(s) in 43 file(s) now; the ratchet baseline allows 338 in 43 (existing debt, not clean lint).
+Lint gate: PASSED (ratchet; existing debt remains).
+unit-r2 rc=0 808s 2026-12-22T23:21:07Z
+ [32m✓[39m tests/admin-match-input.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m220 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (221)[39m
+[2m      Tests [22m [1m[32m14775 passed[39m[22m[2m | [22m[33m24 skipped[39m[90m (14799)[39m
+[2m   Start at [22m 10:07:40
+[2m   Duration [22m 806.61s[2m (transform 24.66s, setup 12.88s, import 129.45s, tests 610.83s, environment 58ms)[22m
+
+JSON report written to /mnt/ssd/afldb-cycle-20261223/P/evidence/reports/unit-r2.json
+== checks r2 done 2026-12-22T23:21:07Z

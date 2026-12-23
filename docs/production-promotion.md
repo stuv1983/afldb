@@ -68,6 +68,7 @@ promoted by accident.
 | `site_media` | admin | yes | reinstate | Uploaded images. Not in the original issue list — found in the schema. |
 | `data_edits` | data editor | yes | reinstate (**dev: historical-only**) | Append-only audit of human canonical edits. `table_name` + `row_id` is a row id in `players`/`matches`/`coaches`/`draft_picks`, not a FK → **lineage-bound** (§7.4c). Withheld as a recorded gap on a DEV promotion (§7.4d). |
 | `data_overrides` | data editor | yes | reinstate **+ replay** | Human overrides reloads replay; the rebuild never saw them (§8). Replay covers `players`, `matches`, `draft_picks`, `coaches`, `match_coaches`; the `coaches`, `players` and `draft_picks` replays re-create whole admin-created rows, not just field patches (§8). |
+| `data_issue_adjudications` | player discrepancies | yes | reinstate **+ replay** | Human acceptances and audited reopens of player discrepancies (AFLDB-ISSUE-419/421). `data_issues` itself is rebuilt (import-writable), so its rebuilt writers file every discrepancy open again; this ledger names its subject by stable identity plus the adjudicated evidence (no lineage column), and the replay re-applies each standing acceptance whose evidence is unchanged (§8). |
 | `data_submissions` | uploads | yes | reinstate | `import_batch_id` may dangle → probed (§7.4). |
 | `data_submission_rows` | uploads | yes | reinstate | After `data_submissions`. |
 | `player_link_suggestions` | player links | yes | reinstate | Reader suggestions; `target_id` is deliberately not a FK. |
@@ -287,6 +288,56 @@ sudo systemctl status afldb afldb-settle-afltables.timer --no-pager
 ```
 
 Decide the stamp now and use it everywhere: `STAMP=$(date +%Y%m%d-%H%M%S)`.
+
+**AFLDB-ISSUE-421: count the human resolutions this promotion would lose, BEFORE the freeze.** The
+promotion keeps the rebuilt `data_issues`, so a resolved `unlinked_player_with_games` or
+`dob_conflict` row carrying a human decision survives only through the `data_issue_adjudications`
+ledger (migration 120). A row with a human resolution but no ledger link
+(`details.acceptance.adjudication_id`: operator SQL, a version-1 acceptance from before the ledger) is
+**lost**: the writers file it open again. Count them now, read-only, while the site can still
+record a fix (`--phase pre-cutover` refuses on the same rows under the freeze, when re-accepting is
+no longer possible). This is the text of `UNLEDGERED_RESOLUTIONS_SQL` in
+`src/lib/data-issue-adjudication.ts`:
+
+```bash
+# PROD: afldb-prod, from the application root, read-only (any read role; afldb_backup suffices).
+# The subshell reads .env, splits the DSN without echoing it, and gives psql the password through
+# PGPASSWORD (environment only) and a password-free DSN: the password never reaches psql's argv.
+( set -a && . ./.env && set +a
+  re='^(postgres(ql)?://)([^:/@]+):([^@]*)@(.*)$'; d=$AFLDB_BACKUP_DATABASE_URL
+  [[ $d =~ $re ]] || { echo "bad DSN shape" >&2; exit 1; }
+  printf -v PGPASSWORD '%b' "${BASH_REMATCH[4]//\%/\\x}"; export PGPASSWORD; unset d
+  PGOPTIONS='-c default_transaction_read_only=on' \
+    psql -X -v ON_ERROR_STOP=1 -d "${BASH_REMATCH[1]}${BASH_REMATCH[3]}@${BASH_REMATCH[5]}" <<'SQL'
+BEGIN READ ONLY;
+  SELECT d.issue_type, d.id, coalesce(d.issue_key, d.entity_type || ' ' || d.entity_id::text) AS subject,
+         left(coalesce(d.resolution, ''), 60) AS resolution_start
+    FROM data_issues d
+   WHERE d.resolved_at IS NOT NULL
+     AND d.issue_type IN ('unlinked_player_with_games', 'dob_conflict')
+     AND NOT coalesce(d.details ? 'reopened', false)
+     AND (d.details -> 'acceptance' ->> 'adjudication_id') IS NULL
+     AND (d.issue_type = 'dob_conflict'
+          OR (d.resolution IS NOT NULL AND btrim(d.resolution) <> ''
+              AND NOT starts_with(d.resolution, 'linked to player ')
+              AND d.resolution NOT IN ('no longer reported as having played a senior game',
+                                       'no longer carried by the DraftGuru source',
+                                       'superseded by keyed tracking (AFLDB-ISSUE-416)')))
+   ORDER BY d.issue_type, d.id;
+ROLLBACK;
+SQL
+)
+```
+
+The password stays in the environment: `.env` is sourced inside a subshell, psql receives it as
+`PGPASSWORD` and is given a DSN without it, and nothing is echoed. The host, port, user and database
+name do appear in psql's argv, as in the other runbook checks. Zero rows: nothing to do.
+Otherwise record the count, and for each row either re-accept it through
+`/admin/player-links/discrepancies` (which writes the ledger row the promotion carries), or the
+owner records it as an accepted loss; then `--phase pre-cutover` is run with
+`--acknowledge-unledgered-resolutions <that exact count>`. A `dob_conflict` row counts whatever its
+resolution says, because the birth-date passes never resolve a row they file (they delete it), so
+every resolved one is a human or operator decision.
 
 ## 3a. Prepare the current season into the source (`AFLDB-ISSUE-252`)
 
@@ -629,6 +680,11 @@ npm run db:promotion:check -- --phase pre-cutover --database afldb_prod \
 **AFLDB-ISSUE-250.** `--freeze-record` is required under `--environment prod` here and in
 `restored`, `candidate` and `production`; each of those re-proves the live target frozen,
 quiescent and identical to F0, so the counts snapshot below is the frozen state.
+
+**AFLDB-ISSUE-421.** Gate `unledgered human data_issues resolutions a promotion would lose` lists
+every row §3's count finds and **refuses** while there is one, unless
+`--acknowledge-unledgered-resolutions <n>` names exactly that many (the owner's recorded accepted
+loss; then it is a `WARN` that still lists them). Record the gate's output in the promotion record.
 
 **AFLDB-ISSUE-252.** `--source-dependency-proof` (with its recorded sha256) is required here under
 `--environment prod` (optional under `dev`): the frozen dependency set is re-derived live and must
@@ -1506,6 +1562,62 @@ generator, with the hyphenated `afldb_*_pre_rebuild_20260906-112500` shape pinne
    npx tsx verify-afl-api-adjudications.ts && rm verify-afl-api-adjudications.ts
    ```
 
+   **AFLDB-ISSUE-421: replay the discrepancy adjudications, the same window, AFTER the `players`
+   replay.** `data_issues` is import-writable, so the candidate holds the rebuilt copy, whose
+   writers filed every player discrepancy open again. `data_issue_adjudications` (migration 120)
+   is reinstated in every environment (no `historicalOnly` entry, no lineage column: it names its
+   subject by stable identity and carries the adjudicated evidence by value), and this replay puts
+   each standing acceptance back. It runs after `players` because a replayed date of birth is part
+   of the birth-date evidence. Dry run first, then apply, as the import role:
+
+   ```bash
+   cd ~/projects/afldb && node --import tsx tools/migration/replay_data_issue_adjudications.ts \
+     --expect-database afldb_prod --json ~/backups/afldb/promotion-adjudication-replay-dry-$STAMP.json
+   node --import tsx tools/migration/replay_data_issue_adjudications.ts --apply \
+     --expect-database afldb_prod --json ~/backups/afldb/promotion-adjudication-replay-$STAMP.json
+   npm run db:promotion:check -- --phase adjudications --database afldb_prod   # must PASS
+   ```
+
+   `--expect-database` refuses a connection that landed anywhere else, before anything is read. Each
+   lock waits at most 5 s (`lock_timeout`): a busy import makes the run fail with nothing committed;
+   run it again when the import is done. **`--phase adjudications` is the enforcement (review RP
+   MED-2):** a read-only check that REFUSES while any standing acceptance is replayable but not
+   applied, so a skipped replay cannot be signed off; `--phase production` (above) reports the same
+   count as `INFO`, because it runs before this step. Until the replay has run, the discrepancies page
+   shows a banner and labels each such acceptance "not yet replayed", never "changed evidence".
+   The replay takes the same row locks and per-subject lock as an administrator's acceptance or reopen
+   and re-reads the decision under them, so a reopen made while it runs is never undone (`superseded`).
+
+   For each subject the LATEST decision decides. A `reopened` head applies nothing. An `accepted`
+   head resolves the subject's open row **only** when it presents the accepted evidence for the
+   same stable subject: the same `draftguru-person:<player_url>` key and reported games for a
+   person still in the backlog; or, for a birth date, the one player the stored
+   `afltables:`/`manual_admin_edit:` identity resolves to, every open assertion (pass key, source
+   record, asserted date, date at detection) among the accepted ones, and the same stored date.
+   The resolved row gets the original reason and administrator (`details.acceptance`, with the
+   ledger id and a `replayed` marker); `dob_disputed` is recomputed for that player. Nothing
+   else is written: no `data_issues` row is inserted or deleted, and no `data_edits` or
+   `auth_audit_log` row is added (the decision was audited when it was made). Record the summary
+   line. `evidence_changed` (the source moved on: the row stays open for a new decision, the
+   earlier acceptance stays in the ledger as history), `no_open_issue`, `unresolved_identity` and
+   `ambiguous_identity` subjects are listed by ledger id and left open, never guessed. The replay
+   is idempotent: a second run reports `already_applied` and writes nothing. Skip it and every
+   accepted discrepancy shows open again, and `players.dob_disputed` is set again for every
+   accepted birth date (the AFLDB-ISSUE-421 defect), which `--phase adjudications` now refuses.
+
+   Known limits, by decision (review RP LOW-4, LOW-6): **every `evidence_changed` after a promotion
+   needs a person to look at it.** A birth-date acceptance binds the assertions and the stored date,
+   including each assertion's date at detection; a player whose date carries a Data Editor override
+   can present a different date at detection on the rebuilt copy and comes back `evidence_changed`
+   (fail-safe: the row stays open and is listed). Coverage is a subset test, so an accepted assertion
+   that is absent at replay time and reappears in a later import is filed open by the writer, and only
+   another replay run puts the acceptance back. The ledger does not bind the `player_birth_evidence`
+   rows the administrator was shown (the accept form's token does); new evidence that is not a
+   `dob_conflict` assertion never re-opens an acceptance, which matches the writers' own rule.
+   Audit rows (`data_edits` `data_issue_id`, `auth_audit_log` `issueId`) name a `data_issues` row of
+   the database they were written in; after a promotion that id names an unrelated rebuilt row. The
+   durable links are `adjudication_id` and, in `auth_audit_log`, `subjectKey` (review RP LOW-2).
+
    Neither special-record branch depends on another: an override payload for one of these rows
    carries the raw name fields only — every link (`player_id`, `club_id`, `match_id`) and every
    derived column is reconstructed by the importer and is deliberately not correctable
@@ -1773,6 +1885,8 @@ npm run db:promotion:check -- --environment dev --phase candidate   --database "
     --afl-api-supersede-in ~/backups/afldb/promotion-dev-afl-api-supersede-$STAMP.json
 npm run db:promotion:check -- --environment dev --phase production  --database afldb_dev \
     --compare ~/backups/afldb/promotion-dev-$STAMP.json
+# after section 8 step 1's replays, the discrepancy replay included (AFLDB-ISSUE-421):
+npm run db:promotion:check -- --environment dev --phase adjudications --database afldb_dev
 ```
 
 The generated plan names `DEV (streamanator)` as the host, carries `--environment dev` into its

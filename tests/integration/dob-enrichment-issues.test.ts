@@ -15,7 +15,10 @@ import {
   acceptBirthDateDiscrepancyLocked,
   listBirthDateDisagreements,
   readBirthDateEvidenceToken,
+  reopenDiscrepancyLocked,
 } from '@/db/queries/player-discrepancies';
+
+import { replayDataIssueAdjudications } from '../../tools/migration/replay_data_issue_adjudications';
 
 import { lockBirthDateEnrichment, unlockBirthDateEnrichment } from './draft-lock';
 import { createImportRoleParityHarness } from './import-role-parity';
@@ -1330,7 +1333,8 @@ print(json.dumps(out, sort_keys=True))
   // in its own process); the file's snapshot restore and fixture cleanup put everything back, and the data_edits row
   // and the fixture administrator are removed here.
   describe('administrator acceptance is an adjudication for the canonical stage (AFLDB-ISSUE-419)', () => {
-    const stage = (mode: 'file' | 'rerun' | 'changed', pid: number | null) => {
+    // `path` is the AFL Tables source record asserting the date; `tag` names a new fixture player (pid null).
+    const stage = (mode: 'file' | 'rerun' | 'changed' | 'changed_commit', pid: number | null, path = 'players/I/I419_A.html', tag = 'A') => {
       const script = String.raw`
 import json, os, sys
 from datetime import date
@@ -1338,19 +1342,19 @@ sys.path.insert(0, "tools/migration")
 import enrich_birth_dates_afltables as m
 import psycopg
 
-mode, pid = sys.argv[1], (int(sys.argv[2]) if sys.argv[2] != "none" else None)
+mode, pid, path, tag = sys.argv[1], (int(sys.argv[2]) if sys.argv[2] != "none" else None), sys.argv[3], sys.argv[4]
 conn = psycopg.connect(os.environ["AFLDB_IMPORT_DATABASE_URL"])
 out = {}
 try:
     with conn.cursor() as cur:
         if pid is None:
+            name = f"Test Issue090Fixture I419 {tag}"
             cur.execute("""INSERT INTO players (display_name, sort_name, search_name, slug, dob, dob_confidence)
-                           VALUES ('Test Issue090Fixture I419', 'Issue090Fixture I419, Test',
-                                   afldb_normalise_name('Test Issue090Fixture I419'), 'i419-dob-fixture', '1990-01-01',
-                                   'sourced') RETURNING id""")
+                           VALUES (%s, %s, afldb_normalise_name(%s), %s, '1990-01-01', 'sourced') RETURNING id""",
+                        (name, f"Issue090Fixture I419 {tag}, Test", name, f"i419-dob-fixture-{tag.lower()}"))
             pid = cur.fetchone()[0]
-        asserted = date(1990, 3, 3) if mode == "changed" else date(1990, 2, 2)
-        dates_by_path = {"players/I/I419_A.html": {asserted}}
+        asserted = date(1990, 3, 3) if mode.startswith("changed") else date(1990, 2, 2)
+        dates_by_path = {path: {asserted}}
         fixture = m.disagreement_assertions("i419-fixture", {pid: {asserted}}, {pid: set(dates_by_path)}, dates_by_path,
                                             {pid: date(1990, 1, 1)})
         # The stage reconciles its WHOLE current set, so the base's own recorded disputes are part of it.
@@ -1369,14 +1373,14 @@ try:
         out["dob"], out["disputed"] = cur.fetchone()
         out["pid"] = pid
     if mode == "changed":
-        conn.rollback()
+        conn.rollback()                      # changed_commit keeps it
     else:
         conn.commit()
 finally:
     conn.close()
 print(json.dumps(out, sort_keys=True))
 `;
-      const run = importRole.spawn(python, ['-c', script, mode, pid === null ? 'none' : String(pid)], { cwd: root });
+      const run = importRole.spawn(python, ['-c', script, mode, pid === null ? 'none' : String(pid), path, tag], { cwd: root });
       expect(run.status, importRole.diagnostics(run)).toBe(0);
       return JSON.parse(run.stdout.trim().split('\n').pop()!) as {
         counts: { filed: number; updated: number; removed: number; unchanged: number };
@@ -1391,10 +1395,21 @@ print(json.dumps(out, sort_keys=True))
         ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role RETURNING id`;
       const importSql = postgres(process.env.AFLDB_TEST_IMPORT_DATABASE_URL!, { max: 1, onnotice: () => {} });
       let pid: number | null = null;
+      const extraPlayers: number[] = [];
+      const playerIds = () => [...(pid === null ? [] : [pid]), ...extraPlayers];
+      const SUBJECT = 'afltables:players/I/I419_A.html';
+      const ledgerFor = async (subject: string) => (await sql<{
+        id: string; decision: string; reason: string; adminUserId: number; supersedesId: string | null;
+        evidence: Record<string, unknown>; fingerprintOk: boolean;
+      }[]>`
+        SELECT id::text AS id, decision, reason, admin_user_id AS "adminUserId", supersedes_id::text AS "supersedesId",
+               evidence, evidence_fingerprint = md5(evidence::text) AS "fingerprintOk"
+          FROM data_issue_adjudications WHERE issue_type = 'dob_conflict' AND subject_key = ${subject} ORDER BY id`);
       try {
         const filed = stage('file', null);
         pid = filed.pid;
         expect(filed).toMatchObject({ counts: { filed: 1, updated: 0, removed: 0 }, open: 1, dob: '1990-01-01', disputed: true });
+
         const [row0] = await sql<{ id: string; details: { disputed_by: unknown } }[]>`
           SELECT id::text AS id, details FROM data_issues
            WHERE entity_type = 'player' AND entity_id = ${pid} AND issue_type = 'dob_conflict' AND resolved_at IS NULL`;
@@ -1477,6 +1492,14 @@ print(json.dumps(out, sort_keys=True))
           SELECT count(*)::int AS n FROM data_edits WHERE table_name = 'players' AND row_id = ${pid}`;
         expect(editsBefore).toBe(0);
 
+        // AFLDB-ISSUE-421: the decision is keyed on the player's durable identity; a player with none is refused
+        // (nothing changes), because the acceptance could not be carried across a promotion.
+        expect(await accept()).toMatchObject({ ok: false, error: expect.stringContaining('no durable identity') });
+        await unchanged();
+        await sql`
+          INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
+          VALUES ((SELECT id FROM sources WHERE key = 'afltables'), 'players/I/I419_A.html', ${pid}, 'unique', 'afltables_profile_url')`;
+
         const accepted = await accept();
         expect(accepted).toMatchObject({ ok: true, issueId: open.id, resolution: `accepted: ${reason}` });
         const [row] = await sql<{ resolved: boolean; resolution: string; details: Record<string, unknown> }[]>`
@@ -1484,8 +1507,17 @@ print(json.dumps(out, sort_keys=True))
         expect(row.resolved).toBe(true);
         expect(row.details.disputed_by).toEqual(open.details.disputed_by);   // the adjudicated assertions, untouched
         expect(row.details.acceptance).toEqual({
-          version: 1, workflow: 'AFLDB-ISSUE-419', admin_user_id: admin.id, reason, stored_dob: '1990-01-01',
+          version: 2, workflow: 'AFLDB-ISSUE-419', adjudication_id: Number(accepted.ok && accepted.adjudicationId),
+          admin_user_id: admin.id, reason, stored_dob: '1990-01-01',
         });
+        // AFLDB-ISSUE-421: the durable decision, keyed on the identity and the exact evidence, in the same transaction.
+        const ledger0 = await ledgerFor(SUBJECT);
+        expect(ledger0).toEqual([{
+          id: accepted.ok ? accepted.adjudicationId : '', decision: 'accepted', reason, adminUserId: admin.id, supersedesId: null,
+          evidence: { stored_dob: '1990-01-01', assertions: [{ pass_key: 'afltables_club_list', external_id: 'players/I/I419_A.html',
+            asserted: '1990-02-02', existing_at_detection: '1990-01-01' }] },
+          fingerprintOk: true,
+        }]);
         const [player] = await sql<{ dob: string; disputed: boolean }[]>`
           SELECT dob::text AS dob, dob_disputed AS disputed FROM players WHERE id = ${pid}`;
         expect(player).toEqual({ dob: '1990-01-01', disputed: false });
@@ -1495,7 +1527,8 @@ print(json.dumps(out, sort_keys=True))
         expect(edits).toEqual([{
           fieldGroup: 'dob_conflict_accepted', adminUserId: admin.id, note: reason,
           oldValues: { data_issue_id: open.id, resolved: false, dob_disputed: true, dob: '1990-01-01' },
-          newValues: { data_issue_id: open.id, resolved: true, resolution: `accepted: ${reason}`, dob_disputed: false, dob: '1990-01-01' },
+          newValues: { data_issue_id: open.id, adjudication_id: accepted.ok ? accepted.adjudicationId : '', resolved: true,
+            resolution: `accepted: ${reason}`, dob_disputed: false, dob: '1990-01-01' },
         }]);
         expect(await accept()).toMatchObject({ ok: false, error: expect.stringContaining('already resolved') });
 
@@ -1512,13 +1545,186 @@ print(json.dumps(out, sort_keys=True))
                     AND issue_type = 'dob_conflict' AND resolved_at IS NULL) AS open,
                  (SELECT dob_disputed FROM players WHERE id = ${pid}) AS disputed`;
         expect(after).toEqual({ open: 0, disputed: false });
+
+        // ---- AFLDB-ISSUE-421: the acceptance survives a rebuild of data_issues ---------------------------------
+        const adjudicationId = accepted.ok ? accepted.adjudicationId : '';
+        const audits = async () => {
+          const [n] = await sql<{ edits: number; activity: number; ledger: number }[]>`
+            SELECT (SELECT count(*)::int FROM data_edits WHERE table_name = 'players' AND row_id = ANY(${playerIds()})) AS edits,
+                   (SELECT count(*)::int FROM auth_audit_log) AS activity,
+                   (SELECT count(*)::int FROM data_issue_adjudications WHERE subject_key LIKE 'afltables:players/I/I419_%') AS ledger`;
+          return n;
+        };
+        const replay = async () => {
+          const report = await importSql.begin((tx) => replayDataIssueAdjudications(tx));
+          return report.results.filter((r) => r.subjectKey.startsWith('afltables:players/I/I419_'));
+        };
+        const issuesOf = (playerId: number) => sql<{ open: boolean; resolution: string | null; details: Record<string, unknown> }[]>`
+          SELECT resolved_at IS NULL AS open, resolution, details FROM data_issues
+           WHERE entity_type = 'player' AND entity_id = ${playerId} AND issue_type = 'dob_conflict' ORDER BY id`;
+        const disputed = async (playerId: number) =>
+          (await sql<{ d: boolean }[]>`SELECT dob_disputed AS d FROM players WHERE id = ${playerId}`)[0].d;
+        // A rebuild replaces data_issues with the writers' output: the human resolution is gone, the issue is filed open.
+        const rebuildIssues = async (playerId: number) => {
+          await sql`DELETE FROM data_issues WHERE entity_type = 'player' AND entity_id = ${playerId} AND issue_type = 'dob_conflict'`;
+          await sql`UPDATE players SET dob_disputed = false WHERE id = ${playerId}`;
+        };
+        const before421 = await audits();
+
+        // (a) The rebuilt copy re-files the issue open (the defect); the replay puts the acceptance back on it, with the
+        // original reason and administrator, and writes no audit row (the decision was audited when it was made).
+        await rebuildIssues(pid);
+        expect(stage('file', pid)).toMatchObject({ counts: { filed: 1 }, open: 1, rows: 1, disputed: true });
+        expect(await replay()).toEqual([{ adjudicationId, issueType: 'dob_conflict', subjectKey: SUBJECT, outcome: 'applied',
+          issueId: expect.any(String), playerId: pid }]);
+        const [replayed] = await issuesOf(pid);
+        expect(replayed).toMatchObject({ open: false, resolution: `accepted: ${reason}` });
+        expect(replayed.details.acceptance).toMatchObject({ version: 2, adjudication_id: Number(adjudicationId),
+          admin_user_id: admin.id, reason, stored_dob: '1990-01-01',
+          replayed: { tool: 'tools/migration/replay_data_issue_adjudications.ts' } });
+        expect(await disputed(pid)).toBe(false);
+        expect(await audits()).toEqual(before421);
+        // (b) Idempotent: a second replay and an unchanged writer run change nothing, and nothing is duplicated.
+        expect((await replay()).map((r) => r.outcome)).toEqual(['already_applied']);
+        expect(stage('rerun', pid)).toMatchObject({ counts: { filed: 0, updated: 0, removed: 0 }, open: 0, rows: 1, disputed: false });
+        expect(await audits()).toEqual(before421);
+
+        // (c) Changed source evidence: re-evaluated, never auto-accepted; the acceptance stays in the ledger as history.
+        await rebuildIssues(pid);
+        expect(stage('changed_commit', pid)).toMatchObject({ counts: { filed: 1 }, open: 1, disputed: true });
+        expect((await replay()).map((r) => r.outcome)).toEqual(['evidence_changed']);
+        expect((await issuesOf(pid)).map((r) => r.open)).toEqual([true]);
+        expect(await disputed(pid)).toBe(true);
+        // The same date asserted by ANOTHER source record of the same person is not the record that was accepted.
+        await rebuildIssues(pid);
+        expect(stage('file', pid, 'players/I/I419_A_other.html')).toMatchObject({ counts: { filed: 1 }, open: 1 });
+        expect((await replay()).map((r) => r.outcome)).toEqual(['evidence_changed']);
+        expect(await disputed(pid)).toBe(true);
+        // The stored date moved (another baseline): not the evidence that was accepted either.
+        await rebuildIssues(pid);
+        await sql`UPDATE players SET dob = '1990-01-05' WHERE id = ${pid}`;
+        expect(stage('file', pid)).toMatchObject({ counts: { filed: 1 }, open: 1 });
+        expect((await replay()).map((r) => r.outcome)).toEqual(['evidence_changed']);
+        await sql`UPDATE players SET dob = '1990-01-01' WHERE id = ${pid}`;
+        expect(await audits()).toEqual(before421);
+
+        // (d) A different person never receives it, even presenting identical evidence (same record path, same date).
+        await rebuildIssues(pid);
+        const other = stage('file', null, 'players/I/I419_A.html', 'B');
+        await sql`
+          INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
+          VALUES ((SELECT id FROM sources WHERE key = 'afltables'), 'players/I/I419_B.html', ${other.pid}, 'unique', 'afltables_profile_url')`;
+        extraPlayers.push(other.pid);
+        // (e) The person's durable identity now resolves to a RENUMBERED row (what a rebuild does to players.id):
+        // the acceptance follows the identity, not the id.
+        const renumbered = stage('file', null, 'players/I/I419_A.html', 'R');
+        extraPlayers.push(renumbered.pid);
+        await sql`UPDATE external_identities SET player_id = ${renumbered.pid}
+                   WHERE external_id = 'players/I/I419_A.html' AND player_id = ${pid}`;
+        const applied = await replay();
+        expect(applied).toEqual([expect.objectContaining({ subjectKey: SUBJECT, outcome: 'applied', playerId: renumbered.pid })]);
+        expect((await issuesOf(renumbered.pid)).map((r) => [r.open, r.resolution])).toEqual([[false, `accepted: ${reason}`]]);
+        expect((await issuesOf(other.pid)).map((r) => r.open)).toEqual([true]);   // untouched
+        expect(await disputed(other.pid)).toBe(true);
+        expect(await disputed(renumbered.pid)).toBe(false);
+
+        // (f) Missing and conflicting identities: reported, never guessed.
+        await sql`UPDATE external_identities SET player_id = ${pid}
+                   WHERE external_id = 'players/I/I419_A.html' AND player_id = ${renumbered.pid}`;
+        await sql`DELETE FROM external_identities WHERE external_id = 'players/I/I419_A.html'`;
+        expect((await replay()).map((r) => r.outcome)).toEqual(['unresolved_identity']);
+        // The person now holds two AFL Tables profiles (an unreconciled merge): which person was meant is not settled.
+        await sql`
+          INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
+          VALUES ((SELECT id FROM sources WHERE key = 'afltables'), 'players/I/I419_A.html', ${pid}, 'unique', 'afltables_profile_url'),
+                 ((SELECT id FROM sources WHERE key = 'afltables'), 'players/I/I419_A2.html', ${pid}, 'resolved', 'afltables_profile_url')`;
+        expect((await replay()).map((r) => r.outcome)).toEqual(['ambiguous_identity']);
+        await sql`DELETE FROM external_identities WHERE external_id = 'players/I/I419_A2.html'`;
+        expect(await audits()).toEqual(before421);
+
+        // (g) Rollback and recovery: a replay that fails part-way commits nothing.
+        await rebuildIssues(pid);
+        stage('file', pid);
+        await expect(importSql.begin(async (tx) => {
+          await replayDataIssueAdjudications(tx);
+          throw new Error('simulated failure after the replay');
+        })).rejects.toThrow('simulated failure');
+        expect((await issuesOf(pid)).map((r) => r.open)).toEqual([true]);
+        expect((await replay()).map((r) => r.outcome)).toEqual(['applied']);       // recovery: simply run it again
+        expect(await disputed(pid)).toBe(false);
+
+        // ---- AFLDB-ISSUE-419 Q2: the audited reopen ----------------------------------------------------------
+        const [resolvedRow] = await sql<{ id: string }[]>`
+          SELECT id::text AS id FROM data_issues WHERE entity_type = 'player' AND entity_id = ${pid} AND issue_type = 'dob_conflict'`;
+        const reopenReason = 'The register entry was misread; this needs a fresh look (AFLDB-ISSUE-419 fixture).';
+        const reopened = await importSql.begin((tx) => reopenDiscrepancyLocked(tx, {
+          issueType: 'dob_conflict', issueId: resolvedRow.id, reason: reopenReason, adminUserId: admin.id }));
+        expect(reopened).toMatchObject({ ok: true, resolvedIssueId: resolvedRow.id });
+        const rows = await issuesOf(pid);
+        expect(rows.map((r) => r.open)).toEqual([false, true]);                    // the acceptance row is KEPT
+        expect(rows[0].details.reopened).toMatchObject({ admin_user_id: admin.id, reason: reopenReason });
+        expect(rows[1].details.disputed_by).toEqual(rows[0].details.disputed_by);
+        expect(rows[1].details.acceptance).toBeUndefined();
+        expect(await disputed(pid)).toBe(true);
+        const ledger1 = await ledgerFor(SUBJECT);
+        expect(ledger1.map((l) => [l.decision, l.supersedesId])).toEqual([['accepted', null], ['reopened', adjudicationId]]);
+        expect(ledger1[1]).toMatchObject({ reason: reopenReason, adminUserId: admin.id, evidence: ledger1[0].evidence });
+        // The writer keeps the reopened assertion open (no refile, no removal, no duplicate); the replay leaves it open.
+        expect(stage('rerun', pid)).toMatchObject({ counts: { filed: 0, removed: 0 }, open: 1, rows: 2, disputed: true });
+        expect((await replay()).map((r) => r.outcome)).toEqual(['reopened']);
+        // A reopened acceptance cannot be reopened twice.
+        expect(await importSql.begin((tx) => reopenDiscrepancyLocked(tx, {
+          issueType: 'dob_conflict', issueId: resolvedRow.id, reason: reopenReason, adminUserId: admin.id })))
+          .toMatchObject({ ok: false });
+        // And after a rebuild the reopen holds: the issue stays open.
+        await rebuildIssues(pid);
+        stage('file', pid);
+        expect((await replay()).map((r) => r.outcome)).toEqual(['reopened']);
+        expect(await disputed(pid)).toBe(true);
+
+        // Review RP LOW-1: an acceptance recorded under an administrator token stays reopenable after the player later
+        // gains an AFL Tables identity. The reopen follows the subject the ledger recorded for that acceptance; before
+        // the fix it derived today's key (the AFL Tables path), found no decision there and refused.
+        {
+          const token = 'i419-low1-token';
+          const tokenSubject = `manual_admin_edit:${token}`;
+          const tokenPlayer = stage('file', null, 'players/I/I419_T.html', 'T');
+          extraPlayers.push(tokenPlayer.pid);
+          await sql`
+            INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
+            VALUES ((SELECT id FROM sources WHERE key = 'manual_admin_edit'), ${token}, ${tokenPlayer.pid}, 'resolved', 'manual_admin_edit')`;
+          const [openT] = await sql<{ id: string }[]>`
+            SELECT id::text AS id FROM data_issues
+             WHERE entity_type = 'player' AND entity_id = ${tokenPlayer.pid} AND issue_type = 'dob_conflict' AND resolved_at IS NULL`;
+          const shownT = (await listBirthDateDisagreements({ filter: 'open', limit: 1000 }, sql)).rows.find((r) => r.issueId === openT.id);
+          const acceptedT = await importSql.begin((tx) => acceptBirthDateDiscrepancyLocked(tx, {
+            issueId: openT.id, evidenceToken: shownT!.evidenceToken, reason, adminUserId: admin.id }));
+          expect(acceptedT).toMatchObject({ ok: true, issueId: openT.id, subjectKey: tokenSubject });
+          await sql`
+            INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
+            VALUES ((SELECT id FROM sources WHERE key = 'afltables'), 'players/I/I419_T.html', ${tokenPlayer.pid}, 'unique', 'afltables_profile_url')`;
+          const reopenedT = await importSql.begin((tx) => reopenDiscrepancyLocked(tx, {
+            issueType: 'dob_conflict', issueId: openT.id, reason: reopenReason, adminUserId: admin.id }));
+          expect(reopenedT).toMatchObject({ ok: true, resolvedIssueId: openT.id, subjectKey: tokenSubject });
+          expect((await ledgerFor(tokenSubject)).map((l) => l.decision)).toEqual(['accepted', 'reopened']);
+          expect(await ledgerFor('afltables:players/I/I419_T.html')).toEqual([]);
+          expect(await disputed(tokenPlayer.pid)).toBe(true);
+        }
       } finally {
         await importSql.end({ timeout: 5 });
-        if (pid !== null) await sql`DELETE FROM data_edits WHERE table_name = 'players' AND row_id = ${pid}`;
+        // Append-only for every role (review RP LOW-3): the owner lifts the trigger for this fixture cleanup only.
+        await sql.begin(async (tx) => {
+          await tx`ALTER TABLE data_issue_adjudications DISABLE TRIGGER data_issue_adjudications_append_only`;
+          await tx`DELETE FROM data_issue_adjudications
+                    WHERE subject_key LIKE 'afltables:players/I/I419_%' OR subject_key LIKE 'manual_admin_edit:i419-%'`;
+          await tx`ALTER TABLE data_issue_adjudications ENABLE TRIGGER data_issue_adjudications_append_only`;
+        });
+        if (pid !== null) await sql`DELETE FROM data_edits WHERE table_name = 'players' AND row_id = ANY(${playerIds()})`;
+        await sql`DELETE FROM external_identities WHERE external_id LIKE 'players/I/I419_%' OR external_id LIKE 'i419-%'`;
         await cleanupIssue090Fixtures();
         await sql`DELETE FROM auth_users WHERE id = ${admin.id}`;
       }
-    }, 120_000);
+    }, 240_000);
   });
 
   describe('harness integrity', () => {

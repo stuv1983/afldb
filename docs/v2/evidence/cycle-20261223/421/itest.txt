@@ -1,0 +1,59 @@
+== itest pf 2026-12-22T21:18:22Z head 777f9d45fb44725d1b6742c5bd975048091de19a node v22.23.2 status 0
+pf-copy rc=0 2s 2026-12-22T21:18:24Z
+pf-run rc=1 1577s 2026-12-22T21:44:41Z
+    [90m   |[39m       [31m^[39m
+    [90m845|[39m   })[33m;[39m
+    [90m846|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (7)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m261 passed[39m[22m[2m | [22m[33m7 skipped[39m[90m (271)[39m
+[2m   Start at [22m 08:18:25
+[2m   Duration [22m 1575.46s[2m (transform 1.81s, setup 10.92s, import 3.24s, tests 1559.50s, environment 2ms)[22m
+
+JSON report written to /mnt/ssd/afldb-cycle-20261223/P/evidence/reports/focused-integration-r1.json
+per-file databases: reaped afldb_v2_pf_20261222214435_912579_0dafd44d_test (its file did not run its teardown)
+pf-drop rc=0 0s 2026-12-22T21:44:41Z
+== itest pf done 2026-12-22T21:44:41Z
+== itest pf 2026-12-22T22:34:42Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2 status 0
+pf-copy rc=0 3s 2026-12-22T22:34:45Z
+pf-run rc=0 1662s 2026-12-22T23:02:27Z
+
+[90mstdout[2m | tests/integration/draft-linkage.test.ts[2m > [22m[2mGrid Solver draft criteria on the real linked population (read-only, production compiler)[2m > [22m[2mthe ISSUE-221 "No data" square is gone: national top-10 × any career is a populated cell
+[22m[39m[draft-linkage] cell national top-10 x career>=0: eligible 399, emptyAxis null, top {"id":3302,"slug":"danny-roach","displayName":"Danny Roach","debutSeason":2001,"finalSeason":2001,"games":1}
+
+ [32m✓[39m tests/integration/draft-linkage.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 695[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/integration/db-promotion-receipts.test.ts [2m([22m[2m7 tests[22m[2m | [22m[33m7 skipped[39m[2m)[22m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (7)[39m
+[2m      Tests [22m [1m[32m265 passed[39m[22m[2m | [22m[33m7 skipped[39m[90m (272)[39m
+[2m   Start at [22m 09:36:17
+[2m   Duration [22m 1570.03s[2m (transform 2.19s, setup 11.24s, import 3.79s, tests 1553.15s, environment 2ms)[22m
+
+JSON report written to /mnt/ssd/afldb-cycle-20261223/P/evidence/reports/focused-integration-r2.json
+per-file databases: reaped afldb_v2_pf_20261222230225_1133771_1e909f48_test (its file did not run its teardown)
+pf-drop rc=0 0s 2026-12-22T23:02:27Z
+== itest pf done 2026-12-22T23:02:27Z
+== receipts 2026-12-22T23:03:18Z head 4348de60209c10d054cd8f241f608e4c0849346a node v22.23.2 status 0
+refused: afldb_v2_i322_pre_test does not exist
+refused: afldb_v2_i322_cand_test does not exist
+refused: afldb_v2_i322_live_test does not exist
+refused: afldb_v2_i322_nonempty_test does not exist
+refused: afldb_v2_i322_base_test does not exist
+rc-create rc=0 0s 2026-12-22T23:03:21Z
+rc-migrate rc=0 3s 2026-12-22T23:03:24Z
+rc-privileges rc=0 1s 2026-12-22T23:03:25Z
+rc-tpl-nonempty rc=0 1s 2026-12-22T23:03:26Z
+rc-tpl-live rc=0 1s 2026-12-22T23:03:27Z
+rc-tpl-cand rc=0 0s 2026-12-22T23:03:27Z
+rc-run rc=0 964s 2026-12-22T23:19:31Z
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+refused: afldb_v2_i322_pre_test does not exist
+drop-db: afldb_v2_i322_cand_test dropped
+drop-db: afldb_v2_i322_live_test dropped
+drop-db: afldb_v2_i322_nonempty_test dropped
+drop-db: afldb_v2_i322_base_test dropped
+== receipts done 2026-12-22T23:19:34Z

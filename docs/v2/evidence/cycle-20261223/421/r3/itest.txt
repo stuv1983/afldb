@@ -1,0 +1,40 @@
+== itest pf 2026-12-23T00:49:35Z head efe3a3d8259884162cb24070c27085da26c465d7 node v22.23.2 status 0
+pf-copy rc=0 2s 2026-12-23T00:49:37Z
+pf-run rc=0 1587s 2026-12-23T01:16:04Z
+[90mstdout[2m | tests/integration/draft-linkage.test.ts[2m > [22m[2mGrid Solver draft criteria on the real linked population (read-only, production compiler)[2m > [22m[2mthe ISSUE-221 "No data" square is gone: national top-10 × any career is a populated cell
+[22m[39m[draft-linkage] cell national top-10 x career>=0: eligible 399, emptyAxis null, top {"id":3302,"slug":"danny-roach","displayName":"Danny Roach","debutSeason":2001,"finalSeason":2001,"games":1}
+
+ [32m✓[39m tests/integration/draft-linkage.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 606[2mms[22m[39m
+ [32m✓[39m tests/integration/privileges.test.ts [2m([22m[2m46 tests[22m[2m)[22m[33m 308[2mms[22m[39m
+ [2m[90m↓[39m[22m tests/integration/db-promotion-receipts.test.ts [2m([22m[2m7 tests[22m[2m | [22m[33m7 skipped[39m[2m)[22m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (7)[39m
+[2m      Tests [22m [1m[32m266 passed[39m[22m[2m | [22m[33m7 skipped[39m[90m (273)[39m
+[2m   Start at [22m 11:49:39
+[2m   Duration [22m 1585.43s[2m (transform 2.34s, setup 11.28s, import 3.70s, tests 1568.62s, environment 2ms)[22m
+
+JSON report written to /mnt/ssd/afldb-cycle-20261223/P/evidence-r3/reports/focused-integration-r3.json
+per-file databases: reaped afldb_v2_pf_20261223011602_1524174_143398e8_test (its file did not run its teardown)
+pf-drop rc=0 1s 2026-12-23T01:16:05Z
+== itest pf done 2026-12-23T01:16:05Z
+== receipts 2026-12-23T01:16:05Z head efe3a3d8259884162cb24070c27085da26c465d7 node v22.23.2 status 0
+refused: afldb_v2_i322_pre_test does not exist
+refused: afldb_v2_i322_cand_test does not exist
+refused: afldb_v2_i322_live_test does not exist
+refused: afldb_v2_i322_nonempty_test does not exist
+refused: afldb_v2_i322_base_test does not exist
+rc-create rc=0 1s 2026-12-23T01:16:08Z
+rc-migrate rc=0 2s 2026-12-23T01:16:10Z
+rc-privileges rc=0 1s 2026-12-23T01:16:11Z
+rc-tpl-nonempty rc=0 1s 2026-12-23T01:16:12Z
+rc-tpl-live rc=0 0s 2026-12-23T01:16:12Z
+rc-tpl-cand rc=0 1s 2026-12-23T01:16:13Z
+rc-run rc=0 4s 2026-12-23T01:16:17Z
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+refused: afldb_v2_i322_pre_test does not exist
+drop-db: afldb_v2_i322_cand_test dropped
+drop-db: afldb_v2_i322_live_test dropped
+drop-db: afldb_v2_i322_nonempty_test dropped
+drop-db: afldb_v2_i322_base_test dropped
+== receipts done 2026-12-23T01:16:20Z

@@ -810,6 +810,11 @@ describe('afldb_import is confined to the statistical tables', () => {
     // fourteenth: the append-only provenance ledger of projecting a published derivation into
     // award_winners (same shape). Neither is registered import-writable, for the same reason;
     // their shapes are asserted in the two Launch F tests below.
+    //
+    // data_issue_adjudications (migration 120, AFLDB-ISSUE-421) is the fifteenth: the append-only
+    // ledger of administrator acceptances and reopens of data_issues (SELECT, INSERT and sequence
+    // USAGE only), not registered import-writable for the same reason. Its shape is asserted in the
+    // ISSUE-421 test below.
     const rows = await sql<{ name: string; registered: boolean; writable: boolean }[]>`
       SELECT c.relname AS name,
              (w.name IS NOT NULL) AS registered,
@@ -828,7 +833,8 @@ describe('afldb_import is confined to the statistical tables', () => {
                                'award_proposals', 'award_proposal_decisions',
                                'derived_award_results',
                                'brownlow_eligibility_decisions',
-                               'derived_award_projections')
+                               'derived_award_projections',
+                               'data_issue_adjudications')
        ORDER BY 1
     `;
     expect(rows.length).toBeGreaterThan(0);
@@ -1286,6 +1292,114 @@ describe('afldb_import is confined to the statistical tables', () => {
     expect(others.authWrites).toBe(false);
     expect(others.appAny).toBe(false);
     expect(others.appRegistered).toBe(false);
+  });
+
+  // AFLDB-ISSUE-421 (migration 120). The data_issues adjudication ledger: afldb_import appends an acceptance or a
+  // reopen and can never rewrite or delete one; afldb_app reads it (the decision history on the discrepancies page,
+  // registered through grant_app_read: app read is fail-closed); afldb_auth holds nothing.
+  it('appends data_issues adjudications and can never rewrite or delete one (migration 120)', async () => {
+    const [results] = await sql<{
+      selects: boolean; inserts: boolean; updates: boolean; deletes: boolean;
+      truncates: boolean; registered: boolean; sequenceUsage: boolean;
+    }[]>`
+      SELECT has_table_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'SELECT')   AS selects,
+             has_table_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'INSERT')   AS inserts,
+             (has_table_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'UPDATE')
+              OR has_any_column_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'UPDATE')) AS updates,
+             has_table_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'DELETE')   AS deletes,
+             has_table_privilege(${IMPORT_ROLE}, 'data_issue_adjudications', 'TRUNCATE') AS truncates,
+             EXISTS (SELECT 1 FROM afldb_meta.import_writable_tables
+                      WHERE name = 'data_issue_adjudications') AS registered,
+             has_sequence_privilege(${IMPORT_ROLE}, 'data_issue_adjudications_id_seq', 'USAGE') AS "sequenceUsage"
+    `;
+    expect(results).toEqual({
+      selects: true, inserts: true, updates: false, deletes: false,
+      truncates: false, registered: false, sequenceUsage: true,
+    });
+
+    const [others] = await sql<{
+      appSelect: boolean; appWrites: boolean; appRegistered: boolean; authAny: boolean;
+    }[]>`
+      SELECT has_table_privilege(${APP_ROLE}, 'data_issue_adjudications', 'SELECT') AS "appSelect",
+             (has_any_column_privilege(${APP_ROLE}, 'data_issue_adjudications', 'INSERT')
+              OR has_any_column_privilege(${APP_ROLE}, 'data_issue_adjudications', 'UPDATE')
+              OR has_table_privilege(${APP_ROLE}, 'data_issue_adjudications', 'DELETE')
+              OR has_table_privilege(${APP_ROLE}, 'data_issue_adjudications', 'TRUNCATE')) AS "appWrites",
+             EXISTS (SELECT 1 FROM afldb_meta.app_readable_tables
+                      WHERE name = 'data_issue_adjudications') AS "appRegistered",
+             (has_any_column_privilege(${AUTH_ROLE}, 'data_issue_adjudications', 'SELECT')
+              OR has_any_column_privilege(${AUTH_ROLE}, 'data_issue_adjudications', 'INSERT')
+              OR has_table_privilege(${AUTH_ROLE}, 'data_issue_adjudications', 'DELETE')) AS "authAny"
+    `;
+    expect(others).toEqual({ appSelect: true, appWrites: false, appRegistered: true, authAny: false });
+  });
+
+  // Review RP LOW-3: append-only for EVERY role, the owner included (migration 116's pattern), and a reopen must reverse
+  // an acceptance. TRUNCATE stays possible for the owner: the promotion empties the candidate's copy in its one TRUNCATE.
+  it('refuses UPDATE and DELETE on data_issues adjudications even to the owner, and a reopen of a non-acceptance (migration 120)', async () => {
+    const triggers = await sql<{ def: string }[]>`
+      SELECT pg_get_triggerdef(t.oid) AS def FROM pg_trigger t
+       WHERE t.tgrelid = 'public.data_issue_adjudications'::regclass AND NOT t.tgisinternal ORDER BY t.tgname`;
+    expect(triggers.map((t) => t.def)).toEqual([
+      'CREATE TRIGGER data_issue_adjudications_append_only BEFORE DELETE OR UPDATE ON public.data_issue_adjudications '
+        + 'FOR EACH STATEMENT EXECUTE FUNCTION refuse_data_issue_adjudication_mutation()',
+      'CREATE TRIGGER data_issue_adjudications_reopen_supersedes_acceptance AFTER INSERT ON public.data_issue_adjudications '
+        + 'FOR EACH ROW EXECUTE FUNCTION check_data_issue_adjudication_reopen()',
+    ]);
+
+    class Rollback extends Error {}
+    const outcomes: Record<string, string> = {};
+    try {
+      await sql.begin(async (tx) => {
+        const [admin] = await tx<{ id: number }[]>`
+          INSERT INTO auth_users (email, role) VALUES ('i421-trigger-fixture@example.invalid', 'super_admin') RETURNING id`;
+        const insert = (decision: string, supersedes: string | null, subject = 'draftguru-person:/players/i421-trigger') => tx<{ id: string }[]>`
+          INSERT INTO data_issue_adjudications
+            (issue_type, subject_key, decision, reason, evidence, evidence_fingerprint, supersedes_id, admin_user_id, workflow)
+          VALUES ('unlinked_player_with_games', ${subject}, ${decision}, 'Trigger fixture reason (AFLDB-ISSUE-421).',
+                  '{"reported_games": 3}'::jsonb, md5('{"reported_games": 3}'::jsonb::text), ${supersedes}::bigint, ${admin.id},
+                  'AFLDB-ISSUE-419')
+          RETURNING id::text AS id`;
+        const refused = async (name: string, run: () => Promise<unknown>) => {
+          try {
+            await tx.savepoint(async () => { await run(); });
+            outcomes[name] = 'allowed';
+          } catch (error) {
+            outcomes[name] = (error as Error).message;
+          }
+        };
+        const [accepted] = await insert('accepted', null);
+        await refused('update', () => tx`UPDATE data_issue_adjudications SET reason = 'Rewritten reason, never allowed.' WHERE id = ${accepted.id}::bigint`);
+        await refused('delete', () => tx`DELETE FROM data_issue_adjudications WHERE id = ${accepted.id}::bigint`);
+        const [reopened] = await insert('reopened', accepted.id);
+        // Reopening the reopen: the CHECK and both unique indexes admit it; only the trigger refuses it.
+        await refused('reopen-a-reopen', () => insert('reopened', reopened.id));
+        await refused('accept-again', () => insert('accepted', reopened.id));
+        // pg_restore (the promotion's data-only reinstatement) runs with an EMPTY search_path: the reopen check must
+        // still find its table. A reopen of a fresh acceptance on another subject, inserted the way a restore would.
+        await refused('restore-search-path', async () => {
+          const subject = 'draftguru-person:/players/i421-trigger-restore';
+          const [first] = await insert('accepted', null, subject);
+          await tx.unsafe("SELECT set_config('search_path', '', true)");
+          await tx`
+            INSERT INTO public.data_issue_adjudications
+              (issue_type, subject_key, decision, reason, evidence, evidence_fingerprint, supersedes_id, admin_user_id, workflow)
+            VALUES ('unlinked_player_with_games', ${subject}, 'reopened', 'Trigger fixture reason (AFLDB-ISSUE-421).',
+                    '{"reported_games": 3}'::pg_catalog.jsonb, pg_catalog.md5('{"reported_games": 3}'::pg_catalog.jsonb::pg_catalog.text),
+                    ${first.id}::pg_catalog.int8, ${admin.id}, 'AFLDB-ISSUE-419')`;
+        });
+        throw new Rollback('always rolled back');
+      });
+    } catch (error) {
+      if (!(error instanceof Rollback)) throw error;
+    }
+    expect(outcomes).toEqual({
+      update: expect.stringContaining('append-only'),
+      delete: expect.stringContaining('append-only'),
+      'reopen-a-reopen': expect.stringContaining('which is not an acceptance'),
+      'accept-again': 'allowed',                                 // a later acceptance after a reopen is the normal line
+      'restore-search-path': 'allowed',
+    });
   });
 
   // AFLDB V2 Launch F (migration 114). The award projection provenance ledger: afldb_import inserts a row per

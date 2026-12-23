@@ -10,6 +10,10 @@
  *         --compare ~/backups/afldb/promotion-<stamp>.json --expect-super-admin <email>
  *     npm run db:promotion:check -- --phase production  --database afldb_prod \
  *         --compare ~/backups/afldb/promotion-<stamp>.json --expect-super-admin <email>
+ *     npm run db:promotion:check -- --phase adjudications --database afldb_prod
+ *         (AFLDB-ISSUE-421: after section 8's post-promotion replays; refuses while a standing discrepancy
+ *         acceptance is replayable but unapplied. --phase pre-cutover lists the unledgered human resolutions a
+ *         promotion would lose and refuses on any unless --acknowledge-unledgered-resolutions <n> matches.)
  *
  *     npm run db:promotion:check -- --plan --database afldb_prod_candidate_<stamp> \
  *         --old-database afldb_prod --pre-cutover-dump <file> --rebuilt-dump <file> \
@@ -151,6 +155,9 @@ import {
 // AFLDB-ISSUE-238 S6: the ONE shared CORRECTION SATISFACTION (Q2) implementation. Importing this
 // module is side-effect free: its CLI runs only under its own `invokedDirectly` guard.
 import type { TransactionSql } from 'postgres';
+import {
+  ADJUDICATION_LEDGER, REPLAYABLE_ACCEPTANCES_SQL, REPLAY_TOOL, UNLEDGERED_RESOLUTIONS_SQL,
+} from '../../src/lib/data-issue-adjudication';
 import { deriveCorrectedPromotionSet, type CpcResult } from '../../src/lib/acquisition/afl-api-identity-correction';
 // AFLDB-ISSUE-233 D-233-3: the ONE ownership census (queries, scope and judgement), shared with
 // the rebuild, the census CLI and the rollover. Pure: no filesystem, no database, no clock.
@@ -439,6 +446,12 @@ export type Options = {
   sourceDependencyProof?: string;
   sourceDependencyProofSha256?: string;
   sourceDependencyProofOut?: string;
+  /**
+   * AFLDB-ISSUE-421 (review RP MED-3), `--phase pre-cutover` only: the exact number of unledgered human resolutions on
+   * the target the owner has decided to LOSE in this promotion (each listed by the gate). Without it any such row
+   * refuses; with it, the count must match exactly.
+   */
+  acknowledgeUnledgeredResolutions?: number;
 };
 
 /** AFLDB-ISSUE-250: the phases that read or replace the live target under a production freeze. */
@@ -511,6 +524,13 @@ export function parseArgs(argv: readonly string[]): Options {
           throw new PromotionRefused('--expect-fingerprint needs a 64-character lowercase sha256 digest.');
         }
         out.expectFingerprint = value; i += 1; break;
+      }
+      case '--acknowledge-unledgered-resolutions': {
+        const value = need(i, arg);
+        if (!/^(0|[1-9][0-9]{0,5})$/.test(value)) {
+          throw new PromotionRefused('--acknowledge-unledgered-resolutions needs a whole number (the count the gate listed).');
+        }
+        out.acknowledgeUnledgeredResolutions = Number(value); i += 1; break;
       }
       case '--plan': out.plan = true; break;
       case '--plan-dir': out.planDir = need(i, arg); i += 1; break;
@@ -707,6 +727,9 @@ export function parseArgs(argv: readonly string[]): Options {
     throw new PromotionRefused(
       "--lineage-remap-out is only meaningful with --phase restored: the remap is computed by "
       + 'reading the candidate and the database it replaces in the same pass.');
+  }
+  if (out.acknowledgeUnledgeredResolutions !== undefined && out.phase !== 'pre-cutover') {
+    throw new PromotionRefused('--acknowledge-unledgered-resolutions is only meaningful with --phase pre-cutover.');
   }
   if (out.compare && !['candidate', 'production'].includes(out.phase)) {
     throw new PromotionRefused('--compare is only meaningful in the candidate and production phases.');
@@ -3757,6 +3780,85 @@ function loadEnv(): void {
   } catch { /* CI supplies the variables directly */ }
 }
 
+/** Lines listing at most `limit` rows, then a count of the rest. */
+function listedRows(rows: readonly Row[], render: (row: Row) => string, limit = 50): string[] {
+  const lines = rows.slice(0, limit).map(render);
+  if (rows.length > limit) lines.push(`... and ${rows.length - limit} more`);
+  return lines;
+}
+
+export const ADJUDICATION_REPLAY_GATE = 'data_issue adjudications replayed: no standing acceptance left unapplied (AFLDB-ISSUE-421)';
+
+/**
+ * AFLDB-ISSUE-421, review RP MED-2: every standing ledger acceptance that the replay would apply now is a skipped (or
+ * not yet run) replay. `enforce` (`--phase adjudications`): FAIL while there is one. Otherwise (`--phase production`,
+ * which runs before §8's replays): INFO, naming the step that must follow.
+ */
+export async function gateAdjudicationReplay(
+  q: Query, present: readonly string[], database: string, enforce: boolean, report: Report,
+): Promise<number> {
+  if (!present.includes(ADJUDICATION_LEDGER)) {
+    report.add(ADJUDICATION_REPLAY_GATE, enforce ? 'FAIL' : 'INFO',
+      [`public.${ADJUDICATION_LEDGER} is absent (migration 120 not applied?); the replay cannot be proven.`]);
+    return 0;
+  }
+  const rows = await q(REPLAYABLE_ACCEPTANCES_SQL);
+  const lines = listedRows(rows, (r) =>
+    `ledger ${String(r.adjudicationId)} ${String(r.issueType)} ${String(r.subjectKey)} -> open issue ${String(r.issueId)}`);
+  const step = `run, as the import role: node --import tsx ${REPLAY_TOOL} --expect-database ${database} (dry run), then --apply `
+    + '(docs/production-promotion.md section 8 step 1), then npm run db:promotion:check -- --phase adjudications';
+  if (rows.length === 0) {
+    report.add(ADJUDICATION_REPLAY_GATE, 'PASS', ['no standing acceptance is replayable but unapplied']);
+  } else if (enforce) {
+    report.add(ADJUDICATION_REPLAY_GATE, 'FAIL', [
+      `${rows.length} standing acceptance(s) are replayable but not applied: the discrepancy replay was skipped.`,
+      ...lines, step]);
+  } else {
+    report.add(ADJUDICATION_REPLAY_GATE, 'INFO', [
+      `${rows.length} standing acceptance(s) await the post-promotion replay (expected here: it runs after the players `
+        + 'override replay).', step]);
+  }
+  return rows.length;
+}
+
+export const UNLEDGERED_RESOLUTIONS_GATE =
+  'unledgered human data_issues resolutions a promotion would lose (AFLDB-ISSUE-421 residual)';
+
+/**
+ * AFLDB-ISSUE-421, review RP MED-3, `--phase pre-cutover` on the live target: the resolved `unlinked_player_with_games`
+ * and `dob_conflict` rows carrying a human decision but no ledger link. The promotion keeps the rebuilt data_issues, so
+ * each one is LOST (the writers file it open again). FAIL while any exist unless the owner's acknowledged count is
+ * passed (`--acknowledge-unledgered-resolutions <n>`, exact); the rows are listed either way. The remedy before the
+ * freeze is to re-accept each through /admin/player-links/discrepancies, which records it in the ledger.
+ */
+export async function gateUnledgeredResolutions(
+  q: Query, present: readonly string[], acknowledged: number | undefined, report: Report,
+): Promise<number> {
+  if (!present.includes('data_issues')) {
+    report.add(UNLEDGERED_RESOLUTIONS_GATE, 'INFO', ['public.data_issues is absent: nothing to lose.']);
+    return 0;
+  }
+  const rows = await q(UNLEDGERED_RESOLUTIONS_SQL);
+  const lines = listedRows(rows, (r) =>
+    `${String(r.issueType)} issue ${String(r.issueId)} (${String(r.subject)}): ${JSON.stringify(String(r.resolutionStart))}`);
+  if (rows.length === 0) {
+    report.add(UNLEDGERED_RESOLUTIONS_GATE, 'PASS', ['0 rows: every human resolution of the two types is in the ledger']);
+  } else if (acknowledged === rows.length) {
+    report.add(UNLEDGERED_RESOLUTIONS_GATE, 'WARN', [
+      `${rows.length} row(s), acknowledged by the owner as an accepted loss (--acknowledge-unledgered-resolutions ${acknowledged}):`,
+      ...lines]);
+  } else {
+    report.add(UNLEDGERED_RESOLUTIONS_GATE, 'FAIL', [
+      `${rows.length} row(s) carry a human resolution and no ledger link; the promotion would lose each one`
+        + (acknowledged === undefined ? '.' : ` (acknowledged count ${acknowledged} does not match).`),
+      ...lines,
+      'Re-accept each through /admin/player-links/discrepancies before the freeze (it records the decision in the '
+        + 'ledger), or the owner records them as an accepted loss and the check is re-run with '
+        + `--acknowledge-unledgered-resolutions ${rows.length}.`]);
+  }
+  return rows.length;
+}
+
 async function openReadOnly(dsn: string, name: string): Promise<{ q: Query; end: () => Promise<void> }> {
   const postgres = (await import('postgres')).default;
   const sql = postgres(dsn, { max: 1, onnotice: () => {}, connection: { application_name: `afldb-promotion-check:${name}` } });
@@ -3967,6 +4069,22 @@ async function main(): Promise<number> {
     return 1;
   }
 
+  // AFLDB-ISSUE-421 (review RP MED-2) — the standalone post-replay phase on the live database.
+  if (phase === 'adjudications') {
+    const report = new Report();
+    const conn = await openReadOnly(dsn, phase);
+    try {
+      await gateIdentity(conn.q, opts.database!, report);
+      await gateMigrationParity(conn.q, report);
+      const present = (await conn.q(`SELECT c.relname AS name FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+                                      WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p')`)).map((r) => String(r.name));
+      await gateAdjudicationReplay(conn.q, present, opts.database!, true, report);
+    } finally {
+      await conn.end();
+    }
+    return concludeReport(report, opts.environment, phase);
+  }
+
   // AFLDB-ISSUE-250 — the two standalone freeze phases.
   if (phase === 'frozen' || phase === 'freeze-dump') {
     const out = phase === 'frozen' ? opts.freezeRecordOut! : opts.freezeDumpProofOut!;
@@ -4124,6 +4242,15 @@ async function main(): Promise<number> {
       await gateAflApiOwnership(conn.q, `target ${opts.database}`, opts.database!, ownershipScope!, report);
       // AFLDB-ISSUE-252: the frozen dependency set, re-derived here, must be the one the source proved.
       if (boundProof) await gateFrozenDependencyRecheck(conn.q, opts, boundProof, report, freezeRecord);
+    }
+    // AFLDB-ISSUE-421 (review RP MED-3): the human resolutions this promotion would lose, listed; refused unless the
+    // owner's exact count is acknowledged. (MED-2) At production the unapplied acceptances are reported; the enforcing
+    // check is --phase adjudications, after section 8's replays.
+    if (phase === 'pre-cutover') {
+      await gateUnledgeredResolutions(conn.q, present, opts.acknowledgeUnledgeredResolutions, report);
+    }
+    if (phase === 'production') {
+      await gateAdjudicationReplay(conn.q, present, opts.database!, false, report);
     }
 
     if (phase === 'restored') {

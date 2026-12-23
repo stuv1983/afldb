@@ -1,0 +1,58 @@
+== e2e live start 2026-12-23T00:13:03Z head b267710970eaba3992f1b1127f24f5dd0cbe350b node v22.23.2 status 0 club-list label club-lists-20260905
+drop-db: afldb_v2_p421live_test dropped
+live-copy rc=0 2s 2026-12-23T00:13:07Z
+live-state0 rc=0 1s 2026-12-23T00:13:08Z
+live-accept rc=0 1s 2026-12-23T00:13:09Z
+live-state1 rc=0 1s 2026-12-23T00:13:10Z
+live-import-dg rc=0 42s 2026-12-23T00:13:52Z
+live-import-dob rc=0 2s 2026-12-23T00:13:54Z
+live-state2 rc=0 1s 2026-12-23T00:13:55Z
+live-replay-dry rc=0 1s 2026-12-23T00:13:56Z
+data_issue adjudications (dry run, rolled back): 7 subject(s); applied 0, already_applied 6, evidence_changed 0, no_open_issue 0, reopened 1, unresolved_identity 0, ambiguous_identity 0, superseded 0
+live-gates rc=0 2s 2026-12-23T00:13:58Z
+{"db":"afldb_v2_p421live_test","replay":{"verdict":"PASS","pending":0,"lines":["no standing acceptance is replayable but unapplied"]},"unledgered":{"verdict":"PASS","count":0,"lines":["0 rows: every human resolution of the two types is in the ledger"]}}
+== e2e live done 2026-12-23T00:13:58Z
+== e2e rebuild start 2026-12-23T00:13:58Z head b267710970eaba3992f1b1127f24f5dd0cbe350b node v22.23.2 status 0 club-list label club-lists-20260905
+drop-db: afldb_v2_rb_p421b_test dropped
+rb-create rc=0 0s 2026-12-23T00:14:00Z
+rb-run rc=0 601s 2026-12-23T00:24:01Z
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION first_kick_goal_rows_missing_provenance = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION PASSED: 91 checks
+
+Rebuild complete.
+WARNING: NO BRIDGE (--draftguru-bridge not given) — draft picks will be UNLINKED; Grid Solver draft builders will be near-empty (AFLDB-ISSUE-379)
+rb-state rc=0 1s 2026-12-23T00:24:02Z
+== e2e rebuild done 2026-12-23T00:24:02Z
+== e2e promote start 2026-12-23T00:24:02Z head b267710970eaba3992f1b1127f24f5dd0cbe350b node v22.23.2 status 0 club-list label club-lists-20260905
+dump-live rc=0 7s 2026-12-23T00:24:10Z
+dump-rebuilt rc=0 8s 2026-12-23T00:24:18Z
+1d67bdcf4dbd47dbb5f427434ad096a06c94c39c149b0e881e96d3384bccdf4c  /mnt/ssd/afldb-cycle-20261223/P/e2e/live.dump
+b26e6eb3ecfff10a13d2ed46ab26a275397dff9e60618924d5933aa731a9e0f3  /mnt/ssd/afldb-cycle-20261223/P/e2e/rebuilt.dump
+plan rc=0 0s 2026-12-23T00:24:18Z
+77:           --single-transaction --exit-on-error --table=data_issue_adjudications '/mnt/ssd/afldb-cycle-20261223/P/e2e/live.dump'
+drop-db: afldb_v2_p421cand_test dropped
+cand-create rc=0 1s 2026-12-23T00:24:21Z
+24
+cand-truncate rc=0 1s 2026-12-23T00:24:22Z
+cand-reinstate rc=1 1s 2026-12-23T00:24:23Z
+cand-resync rc=0 1s 2026-12-23T00:24:24Z
+cand-privileges rc=0 1s 2026-12-23T00:24:25Z
+cand-overrides rc=0 0s 2026-12-23T00:24:25Z
+cand-state0 rc=0 1s 2026-12-23T00:24:26Z
+drop-db: afldb_v2_p421pre_test dropped
+pre-copy rc=0 2s 2026-12-23T00:24:30Z
+cand-gates-before rc=0 1s 2026-12-23T00:24:31Z
+{"db":"afldb_v2_p421cand_test","replay":{"verdict":"PASS","pending":0,"lines":["no standing acceptance is replayable but unapplied"]},"unledgered":{"verdict":"PASS","count":0,"lines":["0 rows: every human resolution of the two types is in the ledger"]}}
+cand-replay-wrongdb rc=1 (must be non-zero)
+replay: database afldb_v2_p421cand_test as afldb_import (workflow AFLDB-ISSUE-419)
+replay failed (nothing committed): connected to afldb_v2_p421cand_test, not the expected afldb_prod; nothing was read or written
+cand-replay-dry rc=0 0s 2026-12-23T00:24:32Z
+data_issue adjudications (dry run, rolled back): 0 subject(s); applied 0, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 0, unresolved_identity 0, ambiguous_identity 0, superseded 0
+cand-replay rc=0 1s 2026-12-23T00:24:33Z
+data_issue adjudications (APPLIED): 0 subject(s); applied 0, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 0, unresolved_identity 0, ambiguous_identity 0, superseded 0
+cand-gates-after rc=0 1s 2026-12-23T00:24:34Z
+{"db":"afldb_v2_p421cand_test","replay":{"verdict":"PASS","pending":0,"lines":["no standing acceptance is replayable but unapplied"]},"unledgered":{"verdict":"PASS","count":0,"lines":["0 rows: every human resolution of the two types is in the ledger"]}}
+cand-state1 rc=0 1s 2026-12-23T00:24:35Z
+cand-replay2 rc=0 1s 2026-12-23T00:24:36Z
+data_issue adjudications (APPLIED): 0 subject(s); applied 0, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 0, unresolved_identity 0, ambiguous_identity 0, superseded 0
+cand-state2 rc=0 1s 2026-12-23T00:24:37Z

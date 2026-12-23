@@ -1,0 +1,6 @@
+chain6 start 2026-12-23T00:02:11Z head b267710970eaba3992f1b1127f24f5dd0cbe350b
+waiting for server to start.... done
+server started
+drop-db: afldb_v2_p421base_test dropped
+drop-db: afldb_v2_rb_p421_test dropped
+drop-db: afldb_v2_p421ui_test dropped
