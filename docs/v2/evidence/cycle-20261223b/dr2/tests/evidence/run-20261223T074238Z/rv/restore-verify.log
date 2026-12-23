@@ -1,0 +1,7 @@
+2026-12-23T07:43:09Z RESTORE-VERIFY PASS dump=afldb_prod-20261223-182250.dump sha256=52e156bc63ca4701a9404648c31aec040ccf38f0e58c37fd43f24eaf68829516 ledger_rows=3 ledger_head=119_synthetic.sql tables=3 rows=1004 seconds=3
+2026-12-23T07:43:12Z RESTORE-VERIFY PASS dump=afldb_prod-20261223-181242.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 ledger_rows=3 ledger_head=119_synthetic.sql tables=3 rows=1004 seconds=2
+2026-12-23T07:43:14Z RESTORE-VERIFY FAIL dump=afldb_prod-20261223-181242.dump reason=sha256 of the copy 9eea2ca2f5d63ec7743659fd4b055b141361775f44b1416e0a4cec6ecf6bd267 differs from the sidecar 7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839
+2026-12-23T07:43:14Z RESTORE-VERIFY FAIL dump=afldb_prod-20261223-181242.dump reason=pg_restore failed: pg_restore: error: could not read from input file: end of file 
+2026-12-23T07:43:17Z RESTORE-VERIFY FAIL dump=afldb_prod-20261223-181242.dump reason=dump or sidecar is not a regular file
+2026-12-23T07:43:23Z RESTORE-VERIFY FAIL dump=afldb_prod-20261223-181242.dump reason=sha256 of the copy 9eea2ca2f5d63ec7743659fd4b055b141361775f44b1416e0a4cec6ecf6bd267 differs from the sidecar 7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839
+2026-12-23T07:43:27Z RESTORE-VERIFY FAIL dump=afldb_prod-20261223-181242.dump reason=sha256 of the copy 9eea2ca2f5d63ec7743659fd4b055b141361775f44b1416e0a4cec6ecf6bd267 differs from the sidecar 7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839

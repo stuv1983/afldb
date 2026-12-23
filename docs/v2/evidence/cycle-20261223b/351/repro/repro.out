@@ -1,0 +1,106 @@
+packet script: /mnt/ssd/afldb-cycle-20261223b/R/r1-m119-migrate.sh sha256 0b7a3aea023f2f214146828adfd16fdd70ff96a1468c31763cf8a214b336a2b4 (main 79c755ae blob)
+node v22.23.2; git 2.43.0; host streamanator; 2026-12-23T07:16:23Z
+
+===== T1 sitting shape: origin/main = PREP (current main, contains 120)
+HEAD=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 branch=main origin/main=79c755ae62f650f020f22576d0c638261da2b0f9
+checkout migrations: 119, last 119_draftguru_gate_app_read.sql
+origin/main migrations: 120, last 120_data_issue_adjudications.sql
+git status porcelain lines: 0
+  finding|missing-base-migration|worktree:/mnt/ssd/afldb-cycle-20261223b/R/prodco is missing 120_data_issue_adjudications.sql from ref:refs/remotes/origin/main; update the branch before continuing.
+  inventory|refs/remotes/origin/main|3|1
+STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+packet m119_inventory exit=1
+  runner| ERROR: migration set is not safe to apply to target 'prod':
+  runner|   - worktree:/mnt/ssd/afldb-cycle-20261223b/R/prodco is missing 120_data_issue_adjudications.sql from ref:refs/remotes/origin/main; update the branch before continuing.
+runner (apply mode) exit=1
+  runner| connect ECONNREFUSED 127.0.0.1:1
+runner (--status) exit=1
+
+===== T2 control: origin/main = CAND (as when the packet was rehearsed, before 120 was on main)
+HEAD=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 branch=main origin/main=3439bb3f3c5ebb369deb05b47315a0f8be7c8310
+checkout migrations: 119, last 119_draftguru_gate_app_read.sql
+origin/main migrations: 119, last 119_draftguru_gate_app_read.sql
+git status porcelain lines: 0
+  inventory|refs/remotes/origin/main|3|0
+PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+packet m119_inventory exit=0
+  runner| connect ECONNREFUSED 127.0.0.1:1
+runner (apply mode) exit=1
+
+===== T3 candidate fix A (bracket): origin/main moved to CAND only for row 5a with old-value checks, then restored
+bracket: origin/main 79c755ae62f650f020f22576d0c638261da2b0f9 -> 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (old value checked)
+  inventory|refs/remotes/origin/main|3|0
+PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+packet m119_inventory exit=0
+  runner| connect ECONNREFUSED 127.0.0.1:1
+runner (apply mode) exit=1
+bracket: origin/main restored to PREP (old value checked)
+HEAD=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 branch=main origin/main=79c755ae62f650f020f22576d0c638261da2b0f9
+checkout migrations: 119, last 119_draftguru_gate_app_read.sql
+origin/main migrations: 120, last 120_data_issue_adjudications.sql
+git status porcelain lines: 0
+
+===== T4 candidate fix B: remote-tracking origin/main absent during row 5a (runner falls back to refs/heads/main = CAND)
+origin/main deleted (old value checked)
+HEAD=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 branch=main origin/main=refs/remotes/origin/main
+ABSENT
+checkout migrations: 119, last 119_draftguru_gate_app_read.sql
+git status porcelain lines: 0
+  inventory|refs/heads/main|2|0
+STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+packet m119_inventory exit=1
+  runner| connect ECONNREFUSED 127.0.0.1:1
+runner (apply mode) exit=1
+origin/main recreated at PREP
+HEAD=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 branch=main origin/main=79c755ae62f650f020f22576d0c638261da2b0f9
+checkout migrations: 119, last 119_draftguru_gate_app_read.sql
+origin/main migrations: 120, last 120_data_issue_adjudications.sql
+git status porcelain lines: 0
+synthetic commits: 120 647cef4501c750c91ff1c4504ea6bde389d4d7ed, 119 fe2bf6178ce168c31a1791ae3283dca3cbcf1d65
+
+===== T5 fix A (origin/main -> CAND only): PREP's migrations leave the inventory, so a different 120 on another branch is NOT seen
+  inventory|refs/remotes/origin/main|4|0
+PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+packet m119_inventory exit=0
+
+===== T6 fix A' (origin/main -> CAND and PREP kept visible as refs/remotes/r1-hold/prep): plain, then with the different 120
+  inventory|refs/remotes/origin/main|4|0
+PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's
+packet m119_inventory exit=0
+  runner| connect ECONNREFUSED 127.0.0.1:1
+runner (apply mode) exit=1
+(+ unmerged branch with 120_synthetic_other.sql)
+  finding|duplicate-number|migration number 120 is claimed by: 120_data_issue_adjudications.sql [ref:refs/remotes/r1-hold/prep]; 120_synthetic_other.sql [ref:refs/remotes/origin/zz-synthetic]
+  inventory|refs/remotes/origin/main|5|1
+STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+packet m119_inventory exit=1
+  runner| ERROR: migration collision across relevant refs/worktrees:
+  runner|   - migration number 120 is claimed by: 120_data_issue_adjudications.sql [ref:refs/remotes/r1-hold/prep]; 120_synthetic_other.sql [ref:refs/remotes/origin/zz-synthetic]
+  runner| Reserve a unique migration number/name before touching a shared database.
+runner (apply mode) exit=1
+(+ unmerged branch with 119_synthetic_other.sql)
+  finding|duplicate-number|migration number 119 is claimed by: 119_draftguru_gate_app_read.sql [ref:refs/heads/main, ref:refs/remotes/origin/main, ref:refs/remotes/origin/zz-synthetic, ref:refs/remotes/r1-hold/prep, worktree:/mnt/ssd/afldb-cycle-20261223b/R/prodco]; 119_synthetic_other.sql [ref:refs/remotes/origin/zz-synthetic]
+  inventory|refs/remotes/origin/main|5|1
+STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+packet m119_inventory exit=1
+  runner| ERROR: migration collision across relevant refs/worktrees:
+  runner|   - migration number 119 is claimed by: 119_draftguru_gate_app_read.sql [ref:refs/heads/main, ref:refs/remotes/origin/main, ref:refs/remotes/origin/zz-synthetic, ref:refs/remotes/r1-hold/prep, worktree:/mnt/ssd/afldb-cycle-20261223b/R/prodco]; 119_synthetic_other.sql [ref:refs/remotes/origin/zz-synthetic]
+  runner| Reserve a unique migration number/name before touching a shared database.
+runner (apply mode) exit=1
+
+===== T7 sitting shape without any fix, plus an unmerged branch with a different 120 (the collision is reported too)
+  finding|duplicate-number|migration number 120 is claimed by: 120_data_issue_adjudications.sql [ref:refs/remotes/origin/main]; 120_synthetic_other.sql [ref:refs/remotes/origin/zz-synthetic]
+  finding|missing-base-migration|worktree:/mnt/ssd/afldb-cycle-20261223b/R/prodco is missing 120_data_issue_adjudications.sql from ref:refs/remotes/origin/main; update the branch before continuing.
+  inventory|refs/remotes/origin/main|4|2
+STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner
+packet m119_inventory exit=1
+
+===== END
+HEAD=3439bb3f3c5ebb369deb05b47315a0f8be7c8310 branch=main origin/main=79c755ae62f650f020f22576d0c638261da2b0f9
+checkout migrations: 119, last 119_draftguru_gate_app_read.sql
+origin/main migrations: 120, last 120_data_issue_adjudications.sql
+git status porcelain lines: 0
+refs/heads/main 3439bb3f
+refs/remotes/origin/HEAD 79c755ae
+refs/remotes/origin/candm-pin 3439bb3f
+refs/remotes/origin/main 79c755ae

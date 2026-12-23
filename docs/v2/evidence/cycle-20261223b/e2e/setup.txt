@@ -1,0 +1,12 @@
+== start 2026-12-23T06:51:16Z head 79c755ae62f650f020f22576d0c638261da2b0f9 status 0
+copy rc=0 status after staging: 0
+afl_api/fixtures absent (withheld inputs not staged)
+== npm ci node v22.23.2 npm 10.9.8
+npm-ci rc=0 13s
+venv pip rc=0
+python Python 3.12.3 psycopg 3.3.4
+Version 1.62.1
+pw-install rc=0 chromium-1234 chromium_headless_shell-1234 ffmpeg-1011 firefox-1538 
+status at end: 0
+== SETUP-DONE 2026-12-23T06:52:16Z
+SETUP-EXIT rc=0

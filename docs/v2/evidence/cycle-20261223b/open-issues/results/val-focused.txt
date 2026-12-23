@@ -1,0 +1,10 @@
+== db-test-rebuild rev=eab7508c node=v22.23.2 host=streamanator at=2026-12-23T19:01:38+11:00 load=3.81 4.37 5.68
+       ✓ owns a provider namespace, a profile path and a notes marker no tracked source carries  2039ms
+ ✓ tests/query-builder-spec.test.ts (25 tests) 68ms
+
+ Test Files  2 passed (2)
+      Tests  1246 passed | 1 skipped (1247)
+   Start at  19:01:38
+   Duration  60.29s (transform 2.66s, setup 280ms, import 3.24s, tests 56.08s, environment 1ms)
+
+EXIT=0

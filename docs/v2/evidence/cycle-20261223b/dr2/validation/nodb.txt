@@ -1,0 +1,11 @@
+== start 2026-12-23T07:46:48Z head cc5b4a7f058b4a971dde3420817baf92ae756b46 node v22.23.2 npm 10.9.8 python Python 3.12.3 .env:absent uid=1000
+preflight rc=0 2s 2026-12-23T07:46:50Z
+focused rc=0 7s 2026-12-23T07:46:57Z
+focused-fb1 rc=0 2s 2026-12-23T07:46:59Z
+typecheck rc=0 1137s 2026-12-23T08:05:56Z
+unit-noroot rc=0 827s 2026-12-23T08:19:43Z
+status: 0
+== done 2026-12-23T08:19:43Z
+negative: offhost-pull.sh now d9544e2638865e2a
+negative-prefix rc=1 2s 2026-12-23T08:19:45Z
+negative: restored bdd734a044c6e25e status 0

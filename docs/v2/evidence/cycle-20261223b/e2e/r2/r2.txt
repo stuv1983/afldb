@@ -1,0 +1,40 @@
+== r2 start 2026-12-23T09:32:15Z rev 63103f02846a7ac44704fdbb57eef415b4955107
+start-cluster rc=0 1s 2026-12-23T09:32:16Z
+app2 tests at 63103f02846a7ac44704fdbb57eef415b4955107 status 0; src/ and packages/ unchanged since build fe508ff4: 0 diff lines
+neg-seed-base rc=1 1s 2026-12-23T09:32:19Z
+neg-seed-outside rc=1 1s 2026-12-23T09:32:20Z
+neg-seed-redirected rc=1 2s 2026-12-23T09:32:22Z
+seed-app2 rc=0 1s 2026-12-23T09:32:23Z
+  neg-seed-base: [e2e:seed] The E2E seed (a writer) refused: seeded_base (afldb_v2_e23bbase_test is a seeded base; use a disposable copy (IR create-db <copy> --template afldb_v2_e23bbase_test)).
+  neg-seed-outside: [e2e:seed] The E2E seed (a writer) refused: runner (not run under tools/v2/isolated-pg.ts run (AFLDB_V2_ISOLATED_PG=1)); port (port is not the isolated cluster port NaN).
+  neg-seed-redirected: [e2e:seed] The E2E seed (a writer) refused: port (port is not the isolated cluster port 55840).
+  seed-app2: [e2e:seed] afldb_v2_e23bapp2_test: grid_solver.audience = "public"
+server port 3731 pgid 3064438 health 200 2026-12-23T09:32:26Z
+rows-before rc=0 0s 2026-12-23T09:32:26Z
+guard-control rc=1 15s 2026-12-23T09:32:41Z
+control spec removed: yes; app2 status 0
+rows-after rc=0 1s 2026-12-23T09:32:42Z
+  rows: {"health":0,"nl":4}
+  rows: {"health":0,"nl":4}
+  guard:   ✘  1 [desktop] › tests/e2e/zz-guard-control.spec.ts:6:5 › control: a client health beacon is blocked and fails the test (2.4s)
+  guard:   ✘  2 [desktop] › tests/e2e/zz-guard-control.spec.ts:12:5 › control: a search answer navigation is blocked and fails the test (354ms)
+  guard:   ✘  3 [desktop] › tests/e2e/zz-guard-control.spec.ts:16:5 › control: a POST through the request fixture is refused (61ms)
+  guard:   ✓  4 [desktop] › tests/e2e/zz-guard-control.spec.ts:20:5 › control: the home page (with a prefetched search link) passes (3.2s)
+  guard:     Error: The dev-smoke lane is read-only; blocked: POST /api/health-event (a client error reported itself).
+  guard:       37 |       testInfo.annotations.push({ type: 'read-only-violation', description: violations.join('; ') });
+  guard:     > 38 |       throw new Error(`The ${laneOf(testInfo)} lane is read-only; blocked: ${violations.join('; ')}.`);
+  guard:     test-results/zz-guard-control-control-a-7ae3a--blocked-and-fails-the-test-desktop/test-failed-1.png
+  guard:     Error: The dev-smoke lane is read-only; blocked: /search?q= (every answer is logged to nl_search_log).
+  guard:       37 |       testInfo.annotations.push({ type: 'read-only-violation', description: violations.join('; ') });
+  guard:     > 38 |       throw new Error(`The ${laneOf(testInfo)} lane is read-only; blocked: ${violations.join('; ')}.`);
+  guard:     test-results/zz-guard-control-control-a-92bac--blocked-and-fails-the-test-desktop/test-failed-1.png
+  guard:     Error: The dev-smoke lane is read-only; refused: POST /api/health-event (a client error reported itself).
+  guard:     > 56 |     if (verdict) throw new Error(`The ${laneOf(testInfo)} lane is read-only; refused: ${verdict.reason}.`);
+  guard:   3 failed
+  guard:   1 passed (12.0s)
+e2e-br2 rc=1 314s 2026-12-23T09:37:56Z
+E2E br2 {"startTime":"2026-12-23T09:36:44.812Z","duration":71552.65299999999,"expected":187,"skipped":3,"unexpected":2,"flaky":0}
+[e2e] lane seeded at http://127.0.0.1:3731: scottPendlebury=/players/scott-pendlebury-11797 bobSkilton=/players/bob-skilton-1986 haydnBunton=/players/haydn-bunton-5767 matches={"adelaideStKilda2026":16887} counts={"playersGames200to249Finals16":120} in-progress=2027 complete=2026
+stopped pgid 3064438; listener: 0
+stop-cluster rc=0 1s 2026-12-23T10:12:14Z
+== r2 done 2026-12-23T10:12:14Z

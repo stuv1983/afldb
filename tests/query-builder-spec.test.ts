@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { decodeUrlState } from '@/lib/urlState';
 import {
   ANCHOR_ALIASES,
+  FK_PARTNER_LEFT_JOINS,
   QB_LIMITS,
   QUERYABLE_TABLES,
   RELATIONSHIPS,
@@ -163,6 +164,25 @@ describe('query builder relationship catalogue (AFLDB-ISSUE-115)', () => {
     }
     // The one curated relational predicate in V1 is where it was designed to be.
     expect(RELATIONSHIPS['match.player_stats'].columns.club_is_participant.kind).toBe('boolean');
+  });
+
+  it('T-A5 (ISSUE-422 follow-up): the player_match_stats-target relationships reach every partner by a listed FK LEFT JOIN', () => {
+    // The integration cost gate proves each listed column NOT NULL and a foreign key to the partner's primary key,
+    // and that the planner drops an unreferenced partner. Here: the list and the catalogue text agree exactly.
+    const pmsTargets = RELATIONSHIP_KEYS.filter((key) => RELATIONSHIPS[key].targetTable === 'player_match_stats').sort();
+    expect(pmsTargets).toEqual(['match.player_stats', 'player.match_stats']);
+    expect([...new Set(FK_PARTNER_LEFT_JOINS.map((j) => j.relationship))].sort()).toEqual(pmsTargets);
+    for (const key of pmsTargets) {
+      const from = RELATIONSHIPS[key].subqueryFrom;
+      expect(from, `${key} base table`).toMatch(/^player_match_stats r_pms\b/);
+      const left = [...from.matchAll(/\bLEFT JOIN\s+(\w+)\s+(\w+)\s+ON\s+(\w+)\.id = r_pms\.(\w+)/g)]
+        .map((m) => { expect(m[3], `${key} joins ${m[2]} on its own id`).toBe(m[2]); return `${m[1]} ${m[2]} ${m[4]}`; })
+        .sort();
+      const listed = FK_PARTNER_LEFT_JOINS.filter((j) => j.relationship === key)
+        .map((j) => `${j.partner} ${j.alias} ${j.column}`).sort();
+      expect(left, key).toEqual(listed);
+      expect(from.match(/\bJOIN\b/g)?.length, `${key}: no other join`).toBe(listed.length);
+    }
   });
 
   it('T-B7: relationship depth is exactly one and no relationship names another', () => {

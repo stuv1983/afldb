@@ -1,0 +1,6 @@
+STATS {"startTime":"2026-12-23T08:44:11.450Z","duration":168148.763,"expected":175,"skipped":3,"unexpected":2,"flaky":0}
+skipped	desktop	journeys.spec.ts:447	statistical tables stay usable on mobile	skip:mobile-only check	
+skipped	desktop	journeys.spec.ts:723	the comparison stays inside the viewport on mobile	skip:mobile-only check	
+skipped	mobile	journeys.spec.ts:755	the comparison controls are labelled and keyboard-operable	skip:keyboard traversal is a pointer-free check	
+unexpected	desktop	journeys.spec.ts:157	a pending Brownlow reads by season state, never as zero or as an award claim		Error: expect(locator).toHaveText(expected) failed
+unexpected	mobile	journeys.spec.ts:157	a pending Brownlow reads by season state, never as zero or as an award claim		Error: expect(locator).toHaveText(expected) failed

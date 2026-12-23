@@ -1,0 +1,341 @@
+{
+ "read_utc": "2026-12-23T06:52Z",
+ "vultr": {
+  "source": [
+   "https://api.vultr.com/v2/plans?per_page=500",
+   "https://api.vultr.com/v2/regions"
+  ],
+  "plans": [
+   {
+    "id": "vc2-1c-1gb",
+    "vcpu_count": 1,
+    "ram": 1024,
+    "disk": 25,
+    "disk_type": "SSD",
+    "disk_count": 1,
+    "bandwidth": 1024,
+    "monthly_cost": 5,
+    "hourly_cost": 0.007,
+    "monthly_cost_preemptible": 5,
+    "hourly_cost_preemptible": 0.007,
+    "invoice_type": "monthly",
+    "type": "vc2",
+    "locations": [
+     "ewr",
+     "ord",
+     "dfw",
+     "sea",
+     "lax",
+     "atl",
+     "ams",
+     "lhr",
+     "fra",
+     "sjc",
+     "syd",
+     "yto",
+     "cdg",
+     "nrt",
+     "waw",
+     "mad",
+     "icn",
+     "mia",
+     "sgp",
+     "sto",
+     "mex",
+     "sao",
+     "mel",
+     "bom",
+     "jnb",
+     "tlv",
+     "blr",
+     "del",
+     "scl",
+     "itm",
+     "man"
+    ],
+    "cpu_vendor": "Intel",
+    "storage_type": "local_storage",
+    "vcpu_type": "thread",
+    "deploy_ondemand": true,
+    "deploy_preemptible": false,
+    "location_cost": {
+     "sao": {
+      "monthly_cost": 7.5,
+      "hourly_cost": 0.01,
+      "monthly_cost_preemptible": 7.5,
+      "hourly_cost_preemptible": 0.01
+     }
+    },
+    "gpu_brand": "none"
+   },
+   {
+    "id": "vhf-1c-1gb",
+    "vcpu_count": 1,
+    "ram": 1024,
+    "disk": 32,
+    "disk_type": "HIGHFREQUENCY",
+    "disk_count": 1,
+    "bandwidth": 1024,
+    "monthly_cost": 6,
+    "hourly_cost": 0.008,
+    "monthly_cost_preemptible": 6,
+    "hourly_cost_preemptible": 0.008,
+    "invoice_type": "monthly",
+    "type": "vhf",
+    "locations": [
+     "ewr",
+     "ord",
+     "dfw",
+     "sea",
+     "lax",
+     "atl",
+     "ams",
+     "lhr",
+     "fra",
+     "sjc",
+     "syd",
+     "yto",
+     "cdg",
+     "nrt",
+     "waw",
+     "mad",
+     "icn",
+     "mia",
+     "sgp",
+     "sto",
+     "mex",
+     "sao",
+     "mel",
+     "bom",
+     "jnb",
+     "tlv",
+     "blr",
+     "del",
+     "scl",
+     "itm",
+     "man"
+    ],
+    "cpu_vendor": "Intel",
+    "storage_type": "local_storage",
+    "vcpu_type": "thread",
+    "deploy_ondemand": true,
+    "deploy_preemptible": false,
+    "location_cost": {
+     "sao": {
+      "monthly_cost": 9,
+      "hourly_cost": 0.012,
+      "monthly_cost_preemptible": 9,
+      "hourly_cost_preemptible": 0.012
+     }
+    },
+    "gpu_brand": "none"
+   },
+   {
+    "id": "vhp-1c-1gb-amd",
+    "vcpu_count": 1,
+    "ram": 1024,
+    "disk": 25,
+    "disk_type": "AMDHIGHPERF",
+    "disk_count": 1,
+    "bandwidth": 2048,
+    "monthly_cost": 6,
+    "hourly_cost": 0.008,
+    "monthly_cost_preemptible": 6,
+    "hourly_cost_preemptible": 0.008,
+    "invoice_type": "monthly",
+    "type": "vhp",
+    "locations": [
+     "ewr",
+     "ord",
+     "dfw",
+     "sea",
+     "lax",
+     "atl",
+     "ams",
+     "lhr",
+     "fra",
+     "sjc",
+     "syd",
+     "yto",
+     "cdg",
+     "nrt",
+     "waw",
+     "mad",
+     "mxp",
+     "icn",
+     "mia",
+     "sgp",
+     "sto",
+     "mex",
+     "sao",
+     "mel",
+     "bom",
+     "jnb",
+     "tlv",
+     "blr",
+     "del",
+     "scl",
+     "itm",
+     "man"
+    ],
+    "cpu_vendor": "AMD",
+    "storage_type": "local_storage",
+    "vcpu_type": "thread",
+    "deploy_ondemand": true,
+    "deploy_preemptible": false,
+    "location_cost": {
+     "sao": {
+      "monthly_cost": 9,
+      "hourly_cost": 0.012,
+      "monthly_cost_preemptible": 9,
+      "hourly_cost_preemptible": 0.012
+     }
+    },
+    "gpu_brand": "none"
+   }
+  ],
+  "au_regions": [
+   {
+    "id": "mel",
+    "city": "Melbourne",
+    "country": "AU",
+    "continent": "Australia",
+    "options": [
+     "ddos_protection",
+     "block_storage_storage_opt",
+     "load_balancers",
+     "kubernetes"
+    ],
+    "connectivity": [
+     "public_ip",
+     "nat_gateway"
+    ]
+   },
+   {
+    "id": "syd",
+    "city": "Sydney",
+    "country": "AU",
+    "continent": "Australia",
+    "options": [
+     "ddos_protection",
+     "block_storage_high_perf",
+     "load_balancers",
+     "kubernetes"
+    ],
+    "connectivity": [
+     "public_ip",
+     "nat_gateway"
+    ]
+   }
+  ]
+ },
+ "akamai_linode": {
+  "source": [
+   "https://api.linode.com/v4/linode/types",
+   "https://api.linode.com/v4/regions"
+  ],
+  "types": [
+   {
+    "id": "g6-nanode-1",
+    "label": "Nanode 1GB",
+    "price": {
+     "hourly": 0.0075,
+     "monthly": 5
+    },
+    "region_prices": [
+     {
+      "id": "id-cgk",
+      "hourly": 0.009,
+      "monthly": 6
+     },
+     {
+      "id": "br-gru",
+      "hourly": 0.0105,
+      "monthly": 7
+     }
+    ],
+    "addons": {
+     "backups": {
+      "price": {
+       "hourly": 0.003,
+       "monthly": 2
+      },
+      "region_prices": [
+       {
+        "id": "id-cgk",
+        "hourly": 0.0036,
+        "monthly": 2.4
+       },
+       {
+        "id": "br-gru",
+        "hourly": 0.004,
+        "monthly": 2.8
+       }
+      ]
+     }
+    },
+    "memory": 1024,
+    "disk": 25600,
+    "transfer": 1000,
+    "vcpus": 1,
+    "gpus": 0,
+    "network_out": 1000,
+    "class": "nanode",
+    "successor": null,
+    "capabilities": [],
+    "accelerated_devices": 0
+   }
+  ],
+  "au_regions": [
+   {
+    "id": "au-mel",
+    "label": "Melbourne, AU",
+    "status": "ok",
+    "site_type": "core",
+    "capabilities": [
+     "Linodes",
+     "Block Storage Encryption",
+     "Disk Encryption",
+     "Backups",
+     "NodeBalancers",
+     "Block Storage",
+     "Kubernetes",
+     "Cloud Firewall",
+     "Vlans",
+     "VPCs",
+     "Managed Databases",
+     "Metadata",
+     "Premium Plans",
+     "Placement Group",
+     "StackScripts",
+     "Maintenance Policy",
+     "Linode Interfaces"
+    ]
+   },
+   {
+    "id": "ap-southeast",
+    "label": "Sydney, AU",
+    "status": "ok",
+    "site_type": "core",
+    "capabilities": [
+     "Linodes",
+     "Block Storage Encryption",
+     "Disk Encryption",
+     "Backups",
+     "NodeBalancers",
+     "Block Storage",
+     "Kubernetes",
+     "Cloud Firewall",
+     "Vlans",
+     "Block Storage Migrations",
+     "Managed Databases",
+     "Metadata",
+     "Placement Group",
+     "StackScripts",
+     "Maintenance Policy",
+     "Linode Interfaces"
+    ]
+   }
+  ]
+ }
+}

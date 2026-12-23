@@ -1,0 +1,10 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261223b/B/val/src
+
+ ✓ tests/deploy-web-unit.test.ts (47 tests | 46 skipped) 293ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 46 skipped (47)
+   Start at  18:46:58
+   Duration  1.49s (transform 608ms, setup 247ms, import 513ms, tests 293ms, environment 0ms)
+

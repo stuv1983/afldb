@@ -1,0 +1,15 @@
+isolated-pg: afldb_v2_e23bapp2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55840); running bash
+[e2e] lane seeded at http://127.0.0.1:3734: scottPendlebury=/players/scott-pendlebury-11797 bobSkilton=/players/bob-skilton-1986 haydnBunton=/players/haydn-bunton-5767 matches={"adelaideStKilda2026":16887} counts={"playersGames200to249Finals16":120} in-progress=2027 complete=2026
+
+Running 8 tests using 2 workers
+
+  ✓  2 [desktop] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (5.2s)
+  ✓  1 [desktop] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (5.5s)
+  ✓  3 [desktop] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.2s)
+  ✓  4 [desktop] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.3s)
+  ✓  5 [mobile] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.5s)
+  ✓  6 [mobile] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.5s)
+  ✓  7 [mobile] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.5s)
+  ✓  8 [mobile] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.6s)
+
+  8 passed (18.1s)

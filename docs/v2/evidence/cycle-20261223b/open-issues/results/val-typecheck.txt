@@ -1,0 +1,8 @@
+== typecheck rev=eab7508c node=v22.23.2 host=streamanator at=2026-12-23T18:56:34+11:00 load=4.51 4.83 6.24
+
+> afldb@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+EXIT=0

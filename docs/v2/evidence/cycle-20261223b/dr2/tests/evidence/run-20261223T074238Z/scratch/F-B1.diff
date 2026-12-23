@@ -1,0 +1,2 @@
+55a56
+> chmod 700 "$DEST"   # F-B1 (c23b proposal): rsync -a copied the source root's mode onto DEST

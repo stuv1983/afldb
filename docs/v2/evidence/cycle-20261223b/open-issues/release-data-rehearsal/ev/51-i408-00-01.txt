@@ -1,0 +1,152 @@
+## 00 actor
+Pager usage is off.
+BEGIN
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/00-actor-PROD-apply.sql:85: NOTICE:  ACTOR CREATED: auth_users.id 5 (system-data-corrections@afldb.com), role super_admin, disabled, no password, no TOTP; 1 write
+DO
+ id |               email               |    role     | disabled | no_password | no_totp | no_totp_counter | no_temp_flag | no_delegated_power | sessions 
+----+-----------------------------------+-------------+----------+-------------+---------+-----------------+--------------+--------------------+----------
+  5 | system-data-corrections@afldb.com | super_admin | t        | t           | t       | t               | t            | t                  |        0
+(1 row)
+
+COMMIT
+rc=0
+## 01 HoF
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 10
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-PROD-apply.sql:186: NOTICE:  state by spec row (ord:id:state): 1:42:before 2:47:before 3:48:before 4:64:before 5:87:before 6:263:before 7:287:before 8:313:before 9:317:before 10:327:before 
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-PROD-apply.sql:186: NOTICE:  APPLIED: 10 hall_of_fame rows updated (row count unchanged at 343), 6 overrides, 10 audit rows, 1 link decision, actor auth_users.id 5
+DO
+ id  |         name          | year | player_id |   link    | legend | legend_yr | status |                   club                   |                         career                         
+-----+-----------------------+------+-----------+-----------+--------+-----------+--------+------------------------------------------+--------------------------------------------------------
+  42 | Graham 'Polly' Farmer | 1996 |      5335 | resolved  | t      |      1996 | active | East Perth | Geelong | West Perth        | 1953-1961, 1962-1967, 1968-1971
+  47 | Haydn Bunton Jr       | 1996 |           | unmatched | f      |           | active | Norwood | Launceston | Swan Districts |  | 
+  48 | Haydn Bunton Sr       | 1996 |      5744 | unique    | t      |      1996 | active | Fitzroy | Subiaco | Port Adelaide        | 1931-1937, 1942, 1938-1941, 1945
+  64 | John Kennedy Sr       | 1996 |      7600 | resolved  | t      |      2020 | active | Hawthorn | North Melbourne               | 
+  87 | Peter Hudson          | 1996 |     10545 | unique    | t      |      1999 | active | Hawthorn | New Norfolk | Glenorchy       | 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981
+ 263 | Debbie Lee            | 2021 |           | unmatched | f      |           | active | East Brunswick Scorpions (VWFL) | St Alb | 1991-2014
+ 287 | Erin Phillips         | 2025 |           | unmatched | f      |           | active | Adelaide (AFLW) | Port Adelaide (AFLW)   | 2017-2022 (S6), 2022 (S7)-2023
+ 313 | Graham Farmer         |      |      5335 | unique    | t      |      1996 | void   |                                          | 
+ 317 | Haydn Bunton Sr.      |      |      5744 | unique    | t      |      1996 | void   |                                          | 
+ 327 | John Kennedy Sr.      |      |      7600 | resolved  | t      |      2020 | void   |                                          | 
+(10 rows)
+
+ status | rows | legend_flagged 
+--------+------+----------------
+ active |  340 |             34
+ void   |    3 |              3
+(2 rows)
+
+COMMIT
+rc=0
+## 01 verify
+Pager usage is off.
+BEGIN
+DO
+== target
+     db     | read_only 
+------------+-----------
+ afldb_prod | on
+(1 row)
+
+== the ten target rows by natural key
+ ord | id  |         name          | year | player_id |   link    | legend | legend_year | status |                              club_name_raw                               |                     playing_career                     |                       notes                        |                                 reason                                 | batch 
+-----+-----+-----------------------+------+-----------+-----------+--------+-------------+--------+--------------------------------------------------------------------------+--------------------------------------------------------+----------------------------------------------------+------------------------------------------------------------------------+-------
+   1 |  42 | Graham 'Polly' Farmer | 1996 |      5335 | resolved  | t      |        1996 | active | East Perth | Geelong | West Perth                                        | 1953-1961, 1962-1967, 1968-1971                        | no player with this name                           |                                                                        |    21
+   2 |  47 | Haydn Bunton Jr       | 1996 |           | unmatched | f      |             | active | Norwood | Launceston | Swan Districts | Subiaco | South Adelaide | Sturt |                                                        |                                                    |                                                                        |    21
+   3 |  48 | Haydn Bunton Sr       | 1996 |      5744 | unique    | t      |        1996 | active | Fitzroy | Subiaco | Port Adelaide                                        | 1931-1937, 1942, 1938-1941, 1945                       | 119 (207), 72 (190), 17 (30)                       |                                                                        |    21
+   4 |  64 | John Kennedy Sr       | 1996 |      7600 | resolved  | t      |        2020 | active | Hawthorn | North Melbourne                                               |                                                        | John Kennedy (1979-1991); John Kennedy (1950-1959) |                                                                        |    21
+   5 |  87 | Peter Hudson          | 1996 |     10545 | unique    | t      |        1999 | active | Hawthorn | New Norfolk | Glenorchy                                       | 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981 |                                                    |                                                                        |    21
+   6 | 263 | Debbie Lee            | 2021 |           | unmatched | f      |             | active | East Brunswick Scorpions (VWFL) | St Albans Spurs (VWFL)                 | 1991-2014                                              | no player with this name · 302                     |                                                                        |    21
+   7 | 287 | Erin Phillips         | 2025 |           | unmatched | f      |             | active | Adelaide (AFLW) | Port Adelaide (AFLW)                                   | 2017-2022 (S6), 2022 (S7)-2023                         | no player with this name · 46 (50), 20 (3)         |                                                                        |    21
+   8 | 313 | Graham Farmer         |      |      5335 | unique    | t      |        1996 | void   |                                                                          |                                                        |                                                    | AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Graha |    21
+   9 | 317 | Haydn Bunton Sr.      |      |      5744 | unique    | t      |        1996 | void   |                                                                          |                                                        |                                                    | AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Haydn |    21
+  10 | 327 | John Kennedy Sr.      |      |      7600 | resolved  | t      |        2020 | void   |                                                                          |                                                        | John Kennedy (1979-1991); John Kennedy (1950-1959) | AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee John  |    21
+(10 rows)
+
+== counts
+ total | active | void | active_legend_flagged | active_linked | active_unlinked | active_category_legend 
+-------+--------+------+-----------------------+---------------+-----------------+------------------------
+   343 |    340 |    3 |                    34 |           240 |             100 |                      0
+(1 row)
+
+== active hall_of_fame rows sharing one player_id (expected after repair: none)
+ player_id | rows | names 
+-----------+------+-------
+(0 rows)
+
+== overrides, audit rows and link decision written by this repair (empty before apply)
+ id  |              entity_key              | field_group | is_active | admin_user_id |                                                                                                                                  override_values                                                                                                                                  
+-----+--------------------------------------+-------------+-----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 166 | wikipedia:Graham 'Polly' Farmer|1996 | correction  | t         |             5 | {"is_legend": true, "legend_year": 1996}
+ 167 | wikipedia:Haydn Bunton Sr|1996       | correction  | t         |             5 | {"is_legend": true, "legend_year": 1996}
+ 168 | wikipedia:John Kennedy Sr|1996       | correction  | t         |             5 | {"is_legend": true, "legend_year": 2020}
+ 169 | wikipedia:Graham Farmer|             | lifecycle   | t         |             5 | {"status": "void", "status_reason": "AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Graham 'Polly' Farmer; his Legend elevation (1996) is now recorded on the inductee row. Source: Wikipedia, Australian Football Hall of Fame (Players and Legends tables)."}
+ 170 | wikipedia:Haydn Bunton Sr.|          | lifecycle   | t         |             5 | {"status": "void", "status_reason": "AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Haydn Bunton Sr; his Legend elevation (1996) is now recorded on the inductee row. Source: Wikipedia, Australian Football Hall of Fame (Players and Legends tables)."}
+ 171 | wikipedia:John Kennedy Sr.|          | lifecycle   | t         |             5 | {"status": "void", "status_reason": "AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee John Kennedy Sr; his Legend elevation (2020) is now recorded on the inductee row. Source: Wikipedia, Australian Football Hall of Fame (Players and Legends tables)."}
+(6 rows)
+
+ id  | row_id |      field_group       | admin_user_id |                             note                             
+-----+--------+------------------------+---------------+--------------------------------------------------------------
+ 208 |     42 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): Graham 'Po
+ 209 |     47 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4A): Haydn Bunt
+ 210 |     48 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): Haydn Bunt
+ 211 |     64 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): John Kenne
+ 212 |     87 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4E): added the 
+ 213 |    263 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4C): restored t
+ 214 |    287 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4C/4F): restore
+ 215 |    313 | hall_of_fame_voided    |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): voided the
+ 216 |    317 | hall_of_fame_voided    |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): voided the
+ 217 |    327 | hall_of_fame_voided    |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): voided the
+(10 rows)
+
+ id | target_id |       action       | player_id | previous_status | admin_user_id |                             note                             
+----+-----------+--------------------+-----------+-----------------+---------------+--------------------------------------------------------------
+  1 |        47 | confirmed_unlinked |           | unmatched       |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4A): Haydn Bunt
+(1 row)
+
+== actor
+ id |               email               |    role     | disabled | no_password | no_totp | no_totp_counter | no_temp_flag | no_delegated_power | sessions 
+----+-----------------------------------+-------------+----------+-------------+---------+-----------------+--------------+--------------------+----------
+  5 | system-data-corrections@afldb.com | super_admin | t        | t           | t       | t               | t            | t                  |        0
+(1 row)
+
+== fingerprints of everything OUTSIDE the target keys (must be identical before and after apply and after rollback)
+                 what                  | rows |               md5                
+---------------------------------------+------+----------------------------------
+ hall_of_fame excluding the 10 targets |  333 | 415b79f367a890dc1a492acd80a6829e
+(1 row)
+
+                    what                    | rows |               md5                
+--------------------------------------------+------+----------------------------------
+ data_overrides excluding the 6 target keys |  165 | ea3f040c3ab038fba967723fa2f6671e
+(1 row)
+
+                              what                              | rows |               md5                
+----------------------------------------------------------------+------+----------------------------------
+ player_link_resolutions excluding hall_of_fame Haydn Bunton Jr |    0 | d41d8cd98f00b204e9800998ecf8427e
+(1 row)
+
+                             what                              | rows |               md5                
+---------------------------------------------------------------+------+----------------------------------
+ data_edits excluding hall_of_fame rows written by this repair |  206 | f5e0d25ff728fa5546f9002717516eba
+(1 row)
+
+                               what                               | rows |               md5                
+------------------------------------------------------------------+------+----------------------------------
+ auth_users excluding the actor (credential presence, not values) |    4 | [redacted after capture: equal at P0b and P1, compared before redaction]
+(1 row)
+
+        what         | rows |               md5                
+---------------------+------+----------------------------------
+ auth_sessions (all) |   34 | [redacted after capture: equal at P0b and P1, compared before redaction]
+(1 row)
+
+                   what                    | coaches | match_coaches 
+-------------------------------------------+---------+---------------
+ coaches + match_coaches (row counts only) |     386 |         32470
+(1 row)
+
+COMMIT
+rc=0

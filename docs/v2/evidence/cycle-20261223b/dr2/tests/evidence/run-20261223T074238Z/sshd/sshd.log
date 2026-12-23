@@ -1,0 +1,183 @@
+Server listening on 127.0.0.1 port 2275.
+Connection from 127.0.0.1 port 49554 on 127.0.0.1 port 2275 rdomain ""
+Connection closed by 127.0.0.1 port 49554 [preauth]
+Connection from 127.0.0.1 port 49558 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 49558 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 49558 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2417909
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 49558 id 0
+Close session: user arm from 127.0.0.1 port 49558 id 0
+Received disconnect from 127.0.0.1 port 49558:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 49558
+Connection from 127.0.0.1 port 49570 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 49570 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 49570 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2417938
+Connection closed by 127.0.0.1 port 49570
+Transferred: sent 3356, received 3396 bytes
+Closing connection to 127.0.0.1 port 49570
+Connection from 127.0.0.1 port 49576 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 49576 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 49576 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2417948
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 49576 id 0
+Close session: user arm from 127.0.0.1 port 49576 id 0
+Received disconnect from 127.0.0.1 port 49576:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 49576
+Connection from 127.0.0.1 port 49580 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 49580 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 49580 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2417967
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 49580 id 0
+Close session: user arm from 127.0.0.1 port 49580 id 0
+Received disconnect from 127.0.0.1 port 49580:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 49580
+Connection from 127.0.0.1 port 49584 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 49584 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 49584 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2417998
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 49584 id 0
+Close session: user arm from 127.0.0.1 port 49584 id 0
+Received disconnect from 127.0.0.1 port 49584:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 49584
+Connection from 127.0.0.1 port 49596 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 49596 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 49596 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2418033
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 49596 id 0
+Close session: user arm from 127.0.0.1 port 49596 id 0
+Received disconnect from 127.0.0.1 port 49596:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 49596
+Connection from 127.0.0.1 port 49604 on 127.0.0.1 port 2275 rdomain ""
+/mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:2: Authentication tried for arm with correct key but not from a permitted host (host=127.0.0.1, ip=127.0.0.1, required=192.0.2.1).
+Refused by key options
+Failed publickey for arm from 127.0.0.1 port 49604 ssh2: ED25519 SHA256:mrbVdyE12TRjj/hif6zQVh0GxgPYtNfcZpfpFQiuMyk
+Connection closed by authenticating user arm 127.0.0.1 port 49604 [preauth]
+Connection from 127.0.0.1 port 49608 on 127.0.0.1 port 2275 rdomain ""
+Failed publickey for arm from 127.0.0.1 port 49608 ssh2: ED25519 SHA256:VhRhdXCRo7l9gEf3pAlBVtyRNHTaFpYksCJXYo1tSvM
+Connection closed by authenticating user arm 127.0.0.1 port 49608 [preauth]
+Connection from 127.0.0.1 port 49614 on 127.0.0.1 port 2275 rdomain ""
+Connection closed by 127.0.0.1 port 49614 [preauth]
+Connection from 127.0.0.1 port 49630 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 49630 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 49630 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2418263
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 49630 id 0
+Close session: user arm from 127.0.0.1 port 49630 id 0
+Received disconnect from 127.0.0.1 port 49630:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 49630
+Connection from 127.0.0.1 port 40246 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 40246 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 40246 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2418657
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 40246 id 0
+Close session: user arm from 127.0.0.1 port 40246 id 0
+Received disconnect from 127.0.0.1 port 40246:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 40246
+Connection from 127.0.0.1 port 40262 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 40262 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 40262 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2418944
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 40262 id 0
+Close session: user arm from 127.0.0.1 port 40262 id 0
+Received disconnect from 127.0.0.1 port 40262:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 40262
+Connection from 127.0.0.1 port 40268 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 40268 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 40268 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2419230
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 40268 id 0
+Close session: user arm from 127.0.0.1 port 40268 id 0
+Received disconnect from 127.0.0.1 port 40268:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 40268
+Connection from 127.0.0.1 port 40270 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 40270 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 40270 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2419525
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 40270 id 0
+Close session: user arm from 127.0.0.1 port 40270 id 0
+Received disconnect from 127.0.0.1 port 40270:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 40270
+Connection from 127.0.0.1 port 34062 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 34062 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 34062 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2419906
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 34062 id 0
+Close session: user arm from 127.0.0.1 port 34062 id 0
+Received disconnect from 127.0.0.1 port 34062:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 34062
+Connection from 127.0.0.1 port 34076 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 34076 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 34076 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2420302
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 34076 id 0
+Close session: user arm from 127.0.0.1 port 34076 id 0
+Received disconnect from 127.0.0.1 port 34076:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 34076
+Connection from 127.0.0.1 port 34092 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 34092 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 34092 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2420626
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 34092 id 0
+Close session: user arm from 127.0.0.1 port 34092 id 0
+Received disconnect from 127.0.0.1 port 34092:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 34092
+Connection from 127.0.0.1 port 34062 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 34062 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 34062 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2422050
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 34062 id 0
+Close session: user arm from 127.0.0.1 port 34062 id 0
+Received disconnect from 127.0.0.1 port 34062:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 34062
+Connection from 127.0.0.1 port 34072 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 34072 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 34072 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2422297
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 34072 id 0
+Close session: user arm from 127.0.0.1 port 34072 id 0
+Received disconnect from 127.0.0.1 port 34072:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 34072
+Connection from 127.0.0.1 port 34086 on 127.0.0.1 port 2275 rdomain ""
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Postponed publickey for arm from 127.0.0.1 port 34086 ssh2 [preauth]
+Accepted key ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8 found at /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:1
+Accepted publickey for arm from 127.0.0.1 port 34086 ssh2: ED25519 SHA256:hbtwZMI08yLId1zbGd/wWbmlcHD0rni21uXHAUhlPt8
+User child is on pid 2422914
+Starting session: forced-command (key-option) '/usr/bin/rrsync -ro /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/prod/published' for arm from 127.0.0.1 port 34086 id 0
+Close session: user arm from 127.0.0.1 port 34086 id 0
+Received disconnect from 127.0.0.1 port 34086:11: disconnected by user
+Disconnected from user arm 127.0.0.1 port 34086
+Received signal 15; terminating.

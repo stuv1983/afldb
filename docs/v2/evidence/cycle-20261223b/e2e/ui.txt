@@ -1,0 +1,2 @@
+app /mnt/ssd/afldb-cycle-20261223b/E/app head 79c755ae62f650f020f22576d0c638261da2b0f9 status 0
+app npm-ci rc=0

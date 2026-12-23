@@ -1,0 +1,10 @@
+app2 tests at 4c0377fd38e2297f9967ed7567a48a1a6a9c060a status 0; src/packages diff vs build fe508ff4: 0 lines
+start-cluster rc=0 0s 2026-12-23T10:12:24Z
+server port 3731 pgid 3263931 health 200 2026-12-23T10:12:26Z
+e2e-br3 rc=0 50s 2026-12-23T10:13:16Z
+E2E br3 {"startTime":"2026-12-23T10:12:28.466Z","duration":47606.224,"expected":189,"skipped":3,"unexpected":0,"flaky":0}
+[e2e] lane seeded at http://127.0.0.1:3731: scottPendlebury=/players/scott-pendlebury-11797 bobSkilton=/players/bob-skilton-1986 haydnBunton=/players/haydn-bunton-5767 matches={"adelaideStKilda2026":16887} counts={"playersGames200to249Finals16":120} in-progress=2027 complete=2026
+server cell timeouts: 0
+stopped pgid 3263931; listener: 0
+stop-cluster rc=0 0s 2026-12-23T10:13:19Z
+BR3-EXIT 2026-12-23T10:13:19Z

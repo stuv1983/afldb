@@ -1,0 +1,2049 @@
+#### mig 2026-12-23T19:13:17+11:00
+  applied  118_fixtures_unconfirmed_participants.sql
+  PENDING  119_draftguru_gate_app_read.sql
+
+1 pending.
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55881/afldb_v2_orel_test)
+  119 migration file(s), 118 already applied
+
+  applying 119_draftguru_gate_app_read.sql ... ok (9 ms)
+
+Applied 1 migration(s).
+rc=0
+rc=0
+
+Nothing to apply — schema is up to date.
+rc=0
+snap S1-migrated: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 136
+== S0-restored -> S1-migrated
+table afldb_meta.app_readable_tables: 55 -> 57 rows (content differs)
+table afldb_meta.schema_migrations: 118 -> 119 rows (content differs)
+ledger: [118, '118_fixtures_unconfirmed_participants.sql'] -> [119, '119_draftguru_gate_app_read.sql']
+app_select: {'data_overrides': False, 'draft_picks': True, 'player_link_resolutions': False, 'players': True} -> {'data_overrides': True, 'draft_picks': True, 'player_link_resolutions': True, 'players': True}
+#### r383 2026-12-23T19:14:05+11:00
+## check
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1987,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": null
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 0,
+    "rows_old_keys": 11
+  },
+  "database": "afldb_v2_orel_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "pending",
+  "user": "afldb_owner"
+}
+rc=0
+## apply, wrong database (must refuse, exit 2)
+REFUSED: connected to 'afldb_v2_orel_test', expected 'afldb_prod'; nothing was read. No data was changed.
+rc=2
+## apply --dry-run
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1987,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": null
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 0,
+    "rows_old_keys": 11
+  },
+  "database": "afldb_v2_orel_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "pending",
+  "user": "afldb_owner"
+}
+{
+  "dry_run": true,
+  "would_write": {
+    "awards": [
+      {
+        "slug": "bf-brisbane-bears",
+        "id": 49,
+        "action": "inserted"
+      },
+      {
+        "slug": "bf-brisbane",
+        "id": 5,
+        "first_season": 1997
+      }
+    ],
+    "award_winners": [
+      {
+        "id": 1645,
+        "from": "bf-brisbane:1987:1054",
+        "to": "bf-brisbane-bears:1987:1054"
+      },
+      {
+        "id": 1646,
+        "from": "bf-brisbane:1988:1055",
+        "to": "bf-brisbane-bears:1988:1055"
+      },
+      {
+        "id": 1647,
+        "from": "bf-brisbane:1989:1056",
+        "to": "bf-brisbane-bears:1989:1056"
+      },
+      {
+        "id": 1648,
+        "from": "bf-brisbane:1990:1057",
+        "to": "bf-brisbane-bears:1990:1057"
+      },
+      {
+        "id": 1649,
+        "from": "bf-brisbane:1990:1058",
+        "to": "bf-brisbane-bears:1990:1058"
+      },
+      {
+        "id": 1650,
+        "from": "bf-brisbane:1991:1059",
+        "to": "bf-brisbane-bears:1991:1059"
+      },
+      {
+        "id": 1651,
+        "from": "bf-brisbane:1992:1060",
+        "to": "bf-brisbane-bears:1992:1060"
+      },
+      {
+        "id": 1652,
+        "from": "bf-brisbane:1993:1061",
+        "to": "bf-brisbane-bears:1993:1061"
+      },
+      {
+        "id": 1653,
+        "from": "bf-brisbane:1994:1062",
+        "to": "bf-brisbane-bears:1994:1062"
+      },
+      {
+        "id": 1654,
+        "from": "bf-brisbane:1995:1063",
+        "to": "bf-brisbane-bears:1995:1063"
+      },
+      {
+        "id": 1655,
+        "from": "bf-brisbane:1996:1064",
+        "to": "bf-brisbane-bears:1996:1064"
+      }
+    ],
+    "data_overrides": []
+  }
+}
+APPLY: DRY RUN, rolled back; nothing written
+rc=0
+snap S2a-dryrun: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 136
+== S1-migrated -> S2a-dryrun
+tables: none changed (stamps excluded)
+## apply
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1987,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": null
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 0,
+    "rows_old_keys": 11
+  },
+  "database": "afldb_v2_orel_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "pending",
+  "user": "afldb_owner"
+}
+{
+  "written": {
+    "awards": [
+      {
+        "slug": "bf-brisbane-bears",
+        "id": 50,
+        "action": "inserted"
+      },
+      {
+        "slug": "bf-brisbane",
+        "id": 5,
+        "first_season": 1997
+      }
+    ],
+    "award_winners": [
+      {
+        "id": 1645,
+        "from": "bf-brisbane:1987:1054",
+        "to": "bf-brisbane-bears:1987:1054"
+      },
+      {
+        "id": 1646,
+        "from": "bf-brisbane:1988:1055",
+        "to": "bf-brisbane-bears:1988:1055"
+      },
+      {
+        "id": 1647,
+        "from": "bf-brisbane:1989:1056",
+        "to": "bf-brisbane-bears:1989:1056"
+      },
+      {
+        "id": 1648,
+        "from": "bf-brisbane:1990:1057",
+        "to": "bf-brisbane-bears:1990:1057"
+      },
+      {
+        "id": 1649,
+        "from": "bf-brisbane:1990:1058",
+        "to": "bf-brisbane-bears:1990:1058"
+      },
+      {
+        "id": 1650,
+        "from": "bf-brisbane:1991:1059",
+        "to": "bf-brisbane-bears:1991:1059"
+      },
+      {
+        "id": 1651,
+        "from": "bf-brisbane:1992:1060",
+        "to": "bf-brisbane-bears:1992:1060"
+      },
+      {
+        "id": 1652,
+        "from": "bf-brisbane:1993:1061",
+        "to": "bf-brisbane-bears:1993:1061"
+      },
+      {
+        "id": 1653,
+        "from": "bf-brisbane:1994:1062",
+        "to": "bf-brisbane-bears:1994:1062"
+      },
+      {
+        "id": 1654,
+        "from": "bf-brisbane:1995:1063",
+        "to": "bf-brisbane-bears:1995:1063"
+      },
+      {
+        "id": 1655,
+        "from": "bf-brisbane:1996:1064",
+        "to": "bf-brisbane-bears:1996:1064"
+      }
+    ],
+    "data_overrides": []
+  }
+}
+APPLY: COMMITTED 11 rows, 0 override(s); import_batches.id = 137
+rc=0
+## verify
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1997,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": {
+      "club_id": 2,
+      "first_season": 1987,
+      "id": 50,
+      "last_season": 1996
+    }
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 11,
+    "rows_old_keys": 0
+  },
+  "database": "afldb_v2_orel_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "done",
+  "user": "afldb_owner"
+}
+VERIFY: PASS
+rc=0
+## re-apply (must be a no-op)
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1997,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": {
+      "club_id": 2,
+      "first_season": 1987,
+      "id": 50,
+      "last_season": 1996
+    }
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 11,
+    "rows_old_keys": 0
+  },
+  "database": "afldb_v2_orel_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "done",
+  "user": "afldb_owner"
+}
+APPLY: state is done; nothing to do, nothing written
+rc=0
+snap S2b-stepped: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 137
+== S1-migrated -> S2b-stepped
+table public.award_winners: 3712 -> 3712 rows (content differs)
+table public.awards: 47 -> 48 rows (content differs)
+table public.import_batches: 129 -> 130 rows (content differs)
+import_batches_max: 136 -> 137
+awards id 5: first_season 1987 -> 1997
+awards id 50: added {"category": "club_best_and_fairest", "club_id": 2, "competition": null, "description": null, "first_season": 1987, "id": 50, "last_season": 1996, "name": "Brisbane Bears Club Champion", "slug": "bf-brisbane-bears"}
+award_winners_brisbane id 1645: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1987:1054' -> 'bf-brisbane-bears:1987:1054'
+award_winners_brisbane id 1646: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1988:1055' -> 'bf-brisbane-bears:1988:1055'
+award_winners_brisbane id 1647: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1989:1056' -> 'bf-brisbane-bears:1989:1056'
+award_winners_brisbane id 1648: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1990:1057' -> 'bf-brisbane-bears:1990:1057'
+award_winners_brisbane id 1649: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1990:1058' -> 'bf-brisbane-bears:1990:1058'
+award_winners_brisbane id 1650: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1991:1059' -> 'bf-brisbane-bears:1991:1059'
+award_winners_brisbane id 1651: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1992:1060' -> 'bf-brisbane-bears:1992:1060'
+award_winners_brisbane id 1652: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1993:1061' -> 'bf-brisbane-bears:1993:1061'
+award_winners_brisbane id 1653: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1994:1062' -> 'bf-brisbane-bears:1994:1062'
+award_winners_brisbane id 1654: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1995:1063' -> 'bf-brisbane-bears:1995:1063'
+award_winners_brisbane id 1655: award_id 5 -> 50; slug 'bf-brisbane' -> 'bf-brisbane-bears'; source_record_id 'bf-brisbane:1996:1064' -> 'bf-brisbane-bears:1996:1064'
+## club_bf --dry-run
+  groups        : club_bf
+  dry run — source counts only
+    Club best-and-fairest source             752  (46 seasons, 20 awards)
+rc=0
+## club_bf
+  groups        : club_bf
+  target        : afldb_import@127.0.0.1:55881/afldb_v2_orel_test
+  club_bf — Club best-and-fairest awards and winners
+    club best-and-fairest                    752  (46 seasons, 744 linked, 20 awards)
+  done in 0 s
+rc=0
+snap S2c-reloaded: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 138
+== S2b-stepped -> S2c-reloaded
+table public.award_winners: 3712 -> 3712 rows (content differs)
+table public.import_batches: 130 -> 131 rows (content differs)
+import_batches_max: 137 -> 138
+award_winners_brisbane id 1648: link_status_value 'unmatched' -> 'resolved'; player_id None -> 3468
+award_winners_brisbane id 1649: link_status_value 'unmatched' -> 'resolved'; player_id None -> 9175
+## club_bf again
+  groups        : club_bf
+  target        : afldb_import@127.0.0.1:55881/afldb_v2_orel_test
+  club_bf — Club best-and-fairest awards and winners
+    club best-and-fairest                    752  (46 seasons, 744 linked, 20 awards)
+  done in 0 s
+rc=0
+## verify after reload
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1997,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": {
+      "club_id": 2,
+      "first_season": 1987,
+      "id": 50,
+      "last_season": 1996
+    }
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 11,
+    "rows_old_keys": 0
+  },
+  "database": "afldb_v2_orel_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "done",
+  "user": "afldb_owner"
+}
+VERIFY: PASS
+rc=0
+snap S2d-reloaded2: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 139
+== S2c-reloaded -> S2d-reloaded2
+table public.import_batches: 131 -> 132 rows (content differs)
+import_batches_max: 138 -> 139
+#### f384 2026-12-23T19:17:09+11:00
+## dry run
+Pinned source data/records/first-kick-goal.source.json:
+  extract   /mnt/ssd/afldb-cycle-20261223b/O/rel/co/data/records/first-kick-goal.csv  sha256 8f234f3b76ce… OK, 334 rows
+  manifest  /mnt/ssd/afldb-cycle-20261223b/O/rel/co/data/records/first-kick-goal-ids.csv  sha256 72e348a24b53… OK, 334 active ids
+  join      exact: every extract row has an active id and every active id a row
+Parsed 334 rows from /mnt/ssd/afldb-cycle-20261223b/O/rel/co/data/records/first-kick-goal.csv
+  annotated rows:            74
+  goals with first n kicks:  n=2:33 n=3:8 n=4:2 n=6:1
+  no further career goals:   23
+  no further career kicks:   4
+  kickless matches before:   5
+  season range:              1911-2026
+  names with corrupt text:   1
+    line 189: "Setanta Ã hAilpÃ­n" -> override "Setanta OhAilpin"
+
+Resolution
+  imported           334
+  matched            334
+  ambiguous          0
+  unmatched          0
+  clubsResolved      334
+  clubsUnresolved    0
+  matchesResolved    332
+  matchesUnresolved  2
+
+  18 match(es) resolved one round later than the source's label:
+  the source numbers Opening Round separately, AFLDB counts it as round 1.
+
+Cross-check findings (4) -- recorded as data_issues:
+  career_kicks_contradicts_source: Gerald O'Loughlin -- Source marks "no further career kicks" (implying 1 career kick); AFLDB has 5.
+  first_kick_match_unresolved: Jason Heatley -- Source says round 4, 1995, but AFLDB records no game for this player in that round.
+  first_kick_match_unresolved: Jeff Farmer -- Source says round 6, 1995, but AFLDB records no game for this player in that round.
+  career_goals_contradicts_source: Archer Day-Wicks -- Source marks "no further career goals" (implying 1 career goal); AFLDB has 8.
+
+Dry run. Nothing was written. Re-run with --apply to write.
+rc=0
+snap S3pre-dry: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 139
+== S2d-reloaded2 -> S3pre-dry
+tables: none changed (stamps excluded)
+## apply
+Pinned source data/records/first-kick-goal.source.json:
+  extract   /mnt/ssd/afldb-cycle-20261223b/O/rel/co/data/records/first-kick-goal.csv  sha256 8f234f3b76ce… OK, 334 rows
+  manifest  /mnt/ssd/afldb-cycle-20261223b/O/rel/co/data/records/first-kick-goal-ids.csv  sha256 72e348a24b53… OK, 334 active ids
+  join      exact: every extract row has an active id and every active id a row
+Parsed 334 rows from /mnt/ssd/afldb-cycle-20261223b/O/rel/co/data/records/first-kick-goal.csv
+  annotated rows:            74
+  goals with first n kicks:  n=2:33 n=3:8 n=4:2 n=6:1
+  no further career goals:   23
+  no further career kicks:   4
+  kickless matches before:   5
+  season range:              1911-2026
+  names with corrupt text:   1
+    line 189: "Setanta Ã hAilpÃ­n" -> override "Setanta OhAilpin"
+
+Resolution
+  imported           334
+  matched            334
+  ambiguous          0
+  unmatched          0
+  clubsResolved      334
+  clubsUnresolved    0
+  matchesResolved    332
+  matchesUnresolved  2
+
+  18 match(es) resolved one round later than the source's label:
+  the source numbers Opening Round separately, AFLDB counts it as round 1.
+
+Cross-check findings (4) -- recorded as data_issues:
+  career_kicks_contradicts_source: Gerald O'Loughlin -- Source marks "no further career kicks" (implying 1 career kick); AFLDB has 5.
+  first_kick_match_unresolved: Jason Heatley -- Source says round 4, 1995, but AFLDB records no game for this player in that round.
+  first_kick_match_unresolved: Jeff Farmer -- Source says round 6, 1995, but AFLDB records no game for this player in that round.
+  career_goals_contradicts_source: Archer Day-Wicks -- Source marks "no further career goals" (implying 1 career goal); AFLDB has 8.
+
+Reconciled 334 rows as import batch 140: 334 updated, 0 inserted, 0 deleted.
+rc=0
+snap S3-fkg: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 140
+== S2d-reloaded2 -> S3-fkg
+table public.data_issues: 41 -> 41 rows (content differs)
+table public.import_batches: 132 -> 133 rows (content differs)
+table public.player_achievements: 334 -> 334 rows (content differs)
+import_batches_max: 139 -> 140
+player_achievements id 320: match_id 16829 -> 16626
+## apply again
+Pinned source data/records/first-kick-goal.source.json:
+  extract   /mnt/ssd/afldb-cycle-20261223b/O/rel/co/data/records/first-kick-goal.csv  sha256 8f234f3b76ce… OK, 334 rows
+  manifest  /mnt/ssd/afldb-cycle-20261223b/O/rel/co/data/records/first-kick-goal-ids.csv  sha256 72e348a24b53… OK, 334 active ids
+  join      exact: every extract row has an active id and every active id a row
+Parsed 334 rows from /mnt/ssd/afldb-cycle-20261223b/O/rel/co/data/records/first-kick-goal.csv
+  annotated rows:            74
+  goals with first n kicks:  n=2:33 n=3:8 n=4:2 n=6:1
+  no further career goals:   23
+  no further career kicks:   4
+  kickless matches before:   5
+  season range:              1911-2026
+  names with corrupt text:   1
+    line 189: "Setanta Ã hAilpÃ­n" -> override "Setanta OhAilpin"
+
+Resolution
+  imported           334
+  matched            334
+  ambiguous          0
+  unmatched          0
+  clubsResolved      334
+  clubsUnresolved    0
+  matchesResolved    332
+  matchesUnresolved  2
+
+  18 match(es) resolved one round later than the source's label:
+  the source numbers Opening Round separately, AFLDB counts it as round 1.
+
+Cross-check findings (4) -- recorded as data_issues:
+  career_kicks_contradicts_source: Gerald O'Loughlin -- Source marks "no further career kicks" (implying 1 career kick); AFLDB has 5.
+  first_kick_match_unresolved: Jason Heatley -- Source says round 4, 1995, but AFLDB records no game for this player in that round.
+  first_kick_match_unresolved: Jeff Farmer -- Source says round 6, 1995, but AFLDB records no game for this player in that round.
+  career_goals_contradicts_source: Archer Day-Wicks -- Source marks "no further career goals" (implying 1 career goal); AFLDB has 8.
+
+Reconciled 334 rows as import batch 141: 334 updated, 0 inserted, 0 deleted.
+rc=0
+snap S3b-fkg2: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 141
+== S3-fkg -> S3b-fkg2
+table public.data_issues: 41 -> 41 rows (content differs)
+table public.import_batches: 133 -> 134 rows (content differs)
+import_batches_max: 140 -> 141
+#### rb 2026-12-23T19:19:27+11:00
+create-db: afldb_v2_orelrb383_test created from afldb_v2_orel_test and marked
+## rollback --dry-run
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1997,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": {
+      "club_id": 2,
+      "first_season": 1987,
+      "id": 50,
+      "last_season": 1996
+    }
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 11,
+    "rows_old_keys": 0
+  },
+  "database": "afldb_v2_orelrb383_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "done",
+  "user": "afldb_owner"
+}
+{
+  "dry_run": true,
+  "would_write": {
+    "awards": [
+      {
+        "slug": "bf-brisbane",
+        "id": 5,
+        "first_season": 1987
+      },
+      {
+        "slug": "bf-brisbane-bears",
+        "id": 50,
+        "action": "deleted"
+      }
+    ],
+    "award_winners": [
+      {
+        "id": 1645,
+        "from": "bf-brisbane-bears:1987:1054",
+        "to": "bf-brisbane:1987:1054"
+      },
+      {
+        "id": 1646,
+        "from": "bf-brisbane-bears:1988:1055",
+        "to": "bf-brisbane:1988:1055"
+      },
+      {
+        "id": 1647,
+        "from": "bf-brisbane-bears:1989:1056",
+        "to": "bf-brisbane:1989:1056"
+      },
+      {
+        "id": 1648,
+        "from": "bf-brisbane-bears:1990:1057",
+        "to": "bf-brisbane:1990:1057"
+      },
+      {
+        "id": 1649,
+        "from": "bf-brisbane-bears:1990:1058",
+        "to": "bf-brisbane:1990:1058"
+      },
+      {
+        "id": 1650,
+        "from": "bf-brisbane-bears:1991:1059",
+        "to": "bf-brisbane:1991:1059"
+      },
+      {
+        "id": 1651,
+        "from": "bf-brisbane-bears:1992:1060",
+        "to": "bf-brisbane:1992:1060"
+      },
+      {
+        "id": 1652,
+        "from": "bf-brisbane-bears:1993:1061",
+        "to": "bf-brisbane:1993:1061"
+      },
+      {
+        "id": 1653,
+        "from": "bf-brisbane-bears:1994:1062",
+        "to": "bf-brisbane:1994:1062"
+      },
+      {
+        "id": 1654,
+        "from": "bf-brisbane-bears:1995:1063",
+        "to": "bf-brisbane:1995:1063"
+      },
+      {
+        "id": 1655,
+        "from": "bf-brisbane-bears:1996:1064",
+        "to": "bf-brisbane:1996:1064"
+      }
+    ],
+    "data_overrides": []
+  }
+}
+ROLLBACK: DRY RUN, rolled back; nothing written
+rc=0
+## rollback
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1997,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": {
+      "club_id": 2,
+      "first_season": 1987,
+      "id": 50,
+      "last_season": 1996
+    }
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 11,
+    "rows_old_keys": 0
+  },
+  "database": "afldb_v2_orelrb383_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "done",
+  "user": "afldb_owner"
+}
+{
+  "written": {
+    "awards": [
+      {
+        "slug": "bf-brisbane",
+        "id": 5,
+        "first_season": 1987
+      },
+      {
+        "slug": "bf-brisbane-bears",
+        "id": 50,
+        "action": "deleted"
+      }
+    ],
+    "award_winners": [
+      {
+        "id": 1645,
+        "from": "bf-brisbane-bears:1987:1054",
+        "to": "bf-brisbane:1987:1054"
+      },
+      {
+        "id": 1646,
+        "from": "bf-brisbane-bears:1988:1055",
+        "to": "bf-brisbane:1988:1055"
+      },
+      {
+        "id": 1647,
+        "from": "bf-brisbane-bears:1989:1056",
+        "to": "bf-brisbane:1989:1056"
+      },
+      {
+        "id": 1648,
+        "from": "bf-brisbane-bears:1990:1057",
+        "to": "bf-brisbane:1990:1057"
+      },
+      {
+        "id": 1649,
+        "from": "bf-brisbane-bears:1990:1058",
+        "to": "bf-brisbane:1990:1058"
+      },
+      {
+        "id": 1650,
+        "from": "bf-brisbane-bears:1991:1059",
+        "to": "bf-brisbane:1991:1059"
+      },
+      {
+        "id": 1651,
+        "from": "bf-brisbane-bears:1992:1060",
+        "to": "bf-brisbane:1992:1060"
+      },
+      {
+        "id": 1652,
+        "from": "bf-brisbane-bears:1993:1061",
+        "to": "bf-brisbane:1993:1061"
+      },
+      {
+        "id": 1653,
+        "from": "bf-brisbane-bears:1994:1062",
+        "to": "bf-brisbane:1994:1062"
+      },
+      {
+        "id": 1654,
+        "from": "bf-brisbane-bears:1995:1063",
+        "to": "bf-brisbane:1995:1063"
+      },
+      {
+        "id": 1655,
+        "from": "bf-brisbane-bears:1996:1064",
+        "to": "bf-brisbane:1996:1064"
+      }
+    ],
+    "data_overrides": []
+  }
+}
+ROLLBACK: COMMITTED 11 rows, 0 override(s); import_batches.id = 142
+rc=0
+## rollback again (must be a no-op)
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1987,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": null
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 0,
+    "rows_old_keys": 11
+  },
+  "database": "afldb_v2_orelrb383_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "pending",
+  "user": "afldb_owner"
+}
+ROLLBACK: state is pending; nothing to do, nothing written
+rc=0
+## check after rollback
+{
+  "awards": {
+    "bf-brisbane": {
+      "club_id": 3,
+      "first_season": 1987,
+      "id": 5,
+      "last_season": 2025
+    },
+    "bf-brisbane-bears": null
+  },
+  "counts": {
+    "link_decisions": 0,
+    "overrides_active": 0,
+    "overrides_new_keys": 0,
+    "overrides_old_keys": 0,
+    "rows_new_keys": 0,
+    "rows_old_keys": 11
+  },
+  "database": "afldb_v2_orelrb383_test",
+  "overrides": [],
+  "problems": [],
+  "rows": [
+    {
+      "id": 1645,
+      "new": "bf-brisbane-bears:1987:1054",
+      "old": "bf-brisbane:1987:1054",
+      "season": 1987
+    },
+    {
+      "id": 1646,
+      "new": "bf-brisbane-bears:1988:1055",
+      "old": "bf-brisbane:1988:1055",
+      "season": 1988
+    },
+    {
+      "id": 1647,
+      "new": "bf-brisbane-bears:1989:1056",
+      "old": "bf-brisbane:1989:1056",
+      "season": 1989
+    },
+    {
+      "id": 1648,
+      "new": "bf-brisbane-bears:1990:1057",
+      "old": "bf-brisbane:1990:1057",
+      "season": 1990
+    },
+    {
+      "id": 1649,
+      "new": "bf-brisbane-bears:1990:1058",
+      "old": "bf-brisbane:1990:1058",
+      "season": 1990
+    },
+    {
+      "id": 1650,
+      "new": "bf-brisbane-bears:1991:1059",
+      "old": "bf-brisbane:1991:1059",
+      "season": 1991
+    },
+    {
+      "id": 1651,
+      "new": "bf-brisbane-bears:1992:1060",
+      "old": "bf-brisbane:1992:1060",
+      "season": 1992
+    },
+    {
+      "id": 1652,
+      "new": "bf-brisbane-bears:1993:1061",
+      "old": "bf-brisbane:1993:1061",
+      "season": 1993
+    },
+    {
+      "id": 1653,
+      "new": "bf-brisbane-bears:1994:1062",
+      "old": "bf-brisbane:1994:1062",
+      "season": 1994
+    },
+    {
+      "id": 1654,
+      "new": "bf-brisbane-bears:1995:1063",
+      "old": "bf-brisbane:1995:1063",
+      "season": 1995
+    },
+    {
+      "id": 1655,
+      "new": "bf-brisbane-bears:1996:1064",
+      "old": "bf-brisbane:1996:1064",
+      "season": 1996
+    }
+  ],
+  "state": "pending",
+  "user": "afldb_owner"
+}
+rc=0
+snap R383: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 142
+== S1-migrated -> R383
+table public.award_winners: 3712 -> 3712 rows (content differs)
+table public.data_issues: 41 -> 41 rows (content differs)
+table public.import_batches: 129 -> 135 rows (content differs)
+table public.player_achievements: 334 -> 334 rows (content differs)
+import_batches_max: 136 -> 142
+award_winners_brisbane id 1648: link_status_value 'unmatched' -> 'resolved'; player_id None -> 3468
+award_winners_brisbane id 1649: link_status_value 'unmatched' -> 'resolved'; player_id None -> 9175
+player_achievements id 320: match_id 16829 -> 16626
+create-db: afldb_v2_orelrb384_test created from afldb_v2_orel_test and marked
+## 384 targeted rollback
+id 320: match_id 16626 -> 16829
+COMMITTED 1 row(s)
+rc=0
+snap R384: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 141
+== S2d-reloaded2 -> R384
+table public.data_issues: 41 -> 41 rows (content differs)
+table public.import_batches: 132 -> 134 rows (content differs)
+import_batches_max: 139 -> 141
+#### i408 2026-12-23T19:21:05+11:00
+snap P0-standin: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 141
+## gate: 00 without production_packet_approved (must quit, nothing written)
+Pager usage is off.
+STOP: production_packet_approved is not set. This packet is not executed without the owner's approval.
+rc=0
+## gate: 01 with production_packet_approved=no (must quit)
+Pager usage is off.
+STOP: production_packet_approved is not true.
+rc=0
+## pre-check 01-hof-verify (read-only)
+Pager usage is off.
+BEGIN
+DO
+== target
+     db     | read_only 
+------------+-----------
+ afldb_prod | on
+(1 row)
+
+== the ten target rows by natural key
+ ord | id  |         name          | year | player_id |   link    | legend | legend_year | status |                              club_name_raw                               |                  playing_career                  |                       notes                        | reason | batch 
+-----+-----+-----------------------+------+-----------+-----------+--------+-------------+--------+--------------------------------------------------------------------------+--------------------------------------------------+----------------------------------------------------+--------+-------
+   1 |  42 | Graham 'Polly' Farmer | 1996 |      5335 | resolved  | f      |             | active | East Perth | Geelong | West Perth                                        | 1953-1961, 1962-1967, 1968-1971                  | no player with this name                           |        |    21
+   2 |  47 | Haydn Bunton Jr       | 1996 |      5744 | unique    | f      |             | active | Norwood | Launceston | Swan Districts | Subiaco | South Adelaide | Sturt |                                                  |                                                    |        |    21
+   3 |  48 | Haydn Bunton Sr       | 1996 |      5744 | unique    | f      |             | active | Fitzroy | Subiaco | Port Adelaide                                        | 1931-1937, 1942, 1938-1941, 1945                 | 119 (207), 72 (190), 17 (30)                       |        |    21
+   4 |  64 | John Kennedy Sr       | 1996 |      7600 | resolved  | f      |             | active | Hawthorn | North Melbourne                                               |                                                  | John Kennedy (1979-1991); John Kennedy (1950-1959) |        |    21
+   5 |  87 | Peter Hudson          | 1996 |     10545 | unique    | t      |        1999 | active | Hawthorn | New Norfolk | Glenorchy                                       | 1967-1974, 1963-1966, 1975-1976, 1978-1979, 1981 |                                                    |        |    21
+   6 | 263 | Debbie Lee            | 2021 |           | unmatched | f      |             | active | East Brunswick Scorpions (VWFL) St Albans Spurs (VWFL)                   | 1991-2014                                        | no player with this name · 302                     |        |    21
+   7 | 287 | Erin Phillips         | 2025 |           | unmatched | f      |             | active | Adelaide (AFLW) Port Adelaide (AFLW)                                     | 2017-2022 (S6) 2022 (S7)-2023                    | no player with this name · 46 (50) 20 (3)          |        |    21
+   8 | 313 | Graham Farmer         |      |      5335 | unique    | t      |        1996 | active |                                                                          |                                                  |                                                    |        |    21
+   9 | 317 | Haydn Bunton Sr.      |      |      5744 | unique    | t      |        1996 | active |                                                                          |                                                  |                                                    |        |    21
+  10 | 327 | John Kennedy Sr.      |      |      7600 | resolved  | t      |        2020 | active |                                                                          |                                                  | John Kennedy (1979-1991); John Kennedy (1950-1959) |        |    21
+(10 rows)
+
+== counts
+ total | active | void | active_legend_flagged | active_linked | active_unlinked | active_category_legend 
+-------+--------+------+-----------------------+---------------+-----------------+------------------------
+   343 |    343 |    0 |                    34 |           244 |              99 |                      3
+(1 row)
+
+== active hall_of_fame rows sharing one player_id (expected after repair: none)
+ player_id | rows |                        names                         
+-----------+------+------------------------------------------------------
+      5335 |    2 | Graham 'Polly' Farmer / Graham Farmer
+      5744 |    3 | Haydn Bunton Jr / Haydn Bunton Sr / Haydn Bunton Sr.
+      7600 |    2 | John Kennedy Sr / John Kennedy Sr.
+(3 rows)
+
+== overrides, audit rows and link decision written by this repair (empty before apply)
+ id | entity_key | field_group | is_active | admin_user_id | override_values 
+----+------------+-------------+-----------+---------------+-----------------
+(0 rows)
+
+ id | row_id | field_group | admin_user_id | note 
+----+--------+-------------+---------------+------
+(0 rows)
+
+ id | target_id | action | player_id | previous_status | admin_user_id | note 
+----+-----------+--------+-----------+-----------------+---------------+------
+(0 rows)
+
+== actor
+ id | email | role | disabled | no_password | no_totp | no_totp_counter | no_temp_flag | no_delegated_power | sessions 
+----+-------+------+----------+-------------+---------+-----------------+--------------+--------------------+----------
+(0 rows)
+
+== fingerprints of everything OUTSIDE the target keys (must be identical before and after apply and after rollback)
+                 what                  | rows |               md5                
+---------------------------------------+------+----------------------------------
+ hall_of_fame excluding the 10 targets |  333 | 415b79f367a890dc1a492acd80a6829e
+(1 row)
+
+                    what                    | rows |               md5                
+--------------------------------------------+------+----------------------------------
+ data_overrides excluding the 6 target keys |  165 | ea3f040c3ab038fba967723fa2f6671e
+(1 row)
+
+                              what                              | rows |               md5                
+----------------------------------------------------------------+------+----------------------------------
+ player_link_resolutions excluding hall_of_fame Haydn Bunton Jr |    0 | d41d8cd98f00b204e9800998ecf8427e
+(1 row)
+
+                             what                              | rows |               md5                
+---------------------------------------------------------------+------+----------------------------------
+ data_edits excluding hall_of_fame rows written by this repair |  206 | f5e0d25ff728fa5546f9002717516eba
+(1 row)
+
+                               what                               | rows |               md5                
+------------------------------------------------------------------+------+----------------------------------
+ auth_users excluding the actor (credential presence, not values) |    4 | [redacted after capture: equal at P0b and P1, compared before redaction]
+(1 row)
+
+        what         | rows |               md5                
+---------------------+------+----------------------------------
+ auth_sessions (all) |   34 | [redacted after capture: equal at P0b and P1, compared before redaction]
+(1 row)
+
+                   what                    | coaches | match_coaches 
+-------------------------------------------+---------+---------------
+ coaches + match_coaches (row counts only) |     386 |         32470
+(1 row)
+
+COMMIT
+rc=0
+## pre-check 02-coach-verify (read-only)
+Pager usage is off.
+BEGIN
+ section | id | email | role | disabled | no_password | no_totp | no_sessions 
+---------+----+-------+------+----------+-------------+---------+-------------
+(0 rows)
+
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+SET
+     db     |    role     | read_only | database_ok 
+------------+-------------+-----------+-------------
+ afldb_prod | afldb_owner | on        | t
+(1 row)
+
+ section | ord | match_id | round | match_date | coach_id | coach | source | no_batch | record_is_override_key | active_overrides | audit_rows 
+---------+-----+----------+-------+------------+----------+-------+--------+----------+------------------------+------------------+------------
+ D side  |   1 |     3815 | 8     | 1940-06-15 |          |       |        | t        |                        |                0 |          0
+ D side  |   2 |     3818 | 9     | 1940-06-22 |          |       |        | t        |                        |                0 |          0
+ D side  |   3 |     3828 | 10    | 1940-06-29 |          |       |        | t        |                        |                0 |          0
+ D side  |   4 |     3830 | 11    | 1940-07-06 |          |       |        | t        |                        |                0 |          0
+ D side  |   5 |     3840 | 12    | 1940-07-13 |          |       |        | t        |                        |                0 |          0
+ D side  |   6 |     3843 | 13    | 1940-07-20 |          |       |        | t        |                        |                0 |          0
+ D side  |   7 |     3851 | 14    | 1940-07-27 |          |       |        | t        |                        |                0 |          0
+ D side  |   8 |     3854 | 15    | 1940-08-10 |          |       |        | t        |                        |                0 |          0
+ D side  |   9 |     3862 | 16    | 1940-08-17 |          |       |        | t        |                        |                0 |          0
+ D side  |  10 |     3870 | 17    | 1940-08-24 |          |       |        | t        |                        |                0 |          0
+ D side  |  11 |     3876 | 18    | 1940-08-31 |          |       |        | t        |                        |                0 |          0
+(11 rows)
+
+   section   | id  |   afltables_coach_path   | display_name | games | first_season | last_season 
+-------------+-----+--------------------------+--------------+-------+--------------+-------------
+ coach games | 236 | coaches/Len_Thomas.html  | Len Thomas   |    25 |         1939 |        1940
+ coach games | 243 | coaches/Josh_Carr.html   | Josh Carr    |    23 |         2026 |        2026
+ coach games | 293 | coaches/Josh_Fraser.html | Josh Fraser  |    16 |         2026 |        2026
+ coach games | 315 | coaches/Jim_Adamson.html | Jim Adamson  |       |              |            
+(4 rows)
+
+    section     | rows 
+----------------+------
+ thomas 1940 NM |    7
+(1 row)
+
+           section           | n 
+-----------------------------+---
+ coaches without a match row | 1
+(1 row)
+
+ section  | ord | coach_id |    name_key     |    afltables_coach_path     | given_name | surname  | coach_display  | player_id |      slug      | player_display |  search_name   |    sort_name    |    norm_new    |    norm_old    | player_search_matches_new | player_search_matches_old | coach_overrides | player_overrides 
+----------+-----+----------+-----------------+-----------------------------+------------+----------+----------------+-----------+----------------+----------------+----------------+-----------------+----------------+----------------+---------------------------+---------------------------+-----------------+------------------
+ G person |   1 |      270 | ODonohue, Peter | coaches/Peter_ODonohue.html | Peter      | ODonohue | Peter ODonohue |     10597 | peter-odonohue | Peter ODonohue | peter odonohue | ODonohue, Peter | peter odonohue | peter odonohue | t                         | t                         |               0 |                0
+ G person |   2 |      350 | OBrien, Paddy   | coaches/Paddy_OBrien.html   | Paddy      | OBrien   | Paddy OBrien   |     10180 | paddy-obrien   | Paddy OBrien   | paddy obrien   | OBrien, Paddy   | paddy obrien   | paddy obrien   | t                         | t                         |               0 |                0
+ G person |   3 |      363 | ONeil, John     | coaches/John_ONeil.html     | John       | ONeil    | John ONeil     |      7673 | john-oneill    | John ONeill    | john oneill    | ONeill, John    | john oneill    | john oneil     | t                         | t                         |               0 |                0
+ G person |   4 |      368 | ODonnell, Gary  | coaches/Gary_ODonnell.html  | Gary       | ODonnell | Gary ODonnell  |      4738 | gary-odonnell  | Gary ODonnell  | gary odonnell  | ODonnell, Gary  | gary odonnell  | gary odonnell  | t                         | t                         |               0 |                0
+(4 rows)
+
+   section   |                   what                   |   n   |               md5                
+-------------+------------------------------------------+-------+----------------------------------
+ fingerprint | auth_users full                          |     4 | [redacted after capture: auth table digest]
+ fingerprint | coaches excluding the target rows        |   382 | 03c799d4aa16c4361b852bfb0a7628ac
+ fingerprint | coaches full                             |   386 | 4424fa046b4afa3eb7c3a76485bdc0b1
+ fingerprint | data_edits excluding the 19 repair rows  |   206 | cda413b232e1f9898ac7414c7ccc4929
+ fingerprint | data_edits full                          |   206 | cda413b232e1f9898ac7414c7ccc4929
+ fingerprint | data_overrides excluding the target rows |   165 | c30694769df02e9541f21be654d196fb
+ fingerprint | data_overrides full                      |   165 | c30694769df02e9541f21be654d196fb
+ fingerprint | match_coaches excluding the target rows  | 32470 | 098180c1597a35e9243c1a3a0e866886
+ fingerprint | match_coaches full                       | 32470 | 098180c1597a35e9243c1a3a0e866886
+ fingerprint | players excluding the target rows        | 13361 | ac423d5d7700095085e938894d882df3
+ fingerprint | players full                             | 13365 | 2a7b8ae2c3e8a88be840c6f827d0ecf4
+(11 rows)
+
+ROLLBACK
+rc=0
+snap P0b-gates: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 141
+== P0-standin -> P0b-gates
+tables: none changed (stamps excluded)
+## 00 actor
+Pager usage is off.
+BEGIN
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/00-actor-PROD-apply.sql:85: NOTICE:  ACTOR CREATED: auth_users.id 5 (system-data-corrections@afldb.com), role super_admin, disabled, no password, no TOTP; 1 write
+DO
+ id |               email               |    role     | disabled | no_password | no_totp | no_totp_counter | no_temp_flag | no_delegated_power | sessions 
+----+-----------------------------------+-------------+----------+-------------+---------+-----------------+--------------+--------------------+----------
+  5 | system-data-corrections@afldb.com | super_admin | t        | t           | t       | t               | t            | t                  |        0
+(1 row)
+
+COMMIT
+rc=0
+## 01 HoF
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 10
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-PROD-apply.sql:186: NOTICE:  state by spec row (ord:id:state): 1:42:before 2:47:before 3:48:before 4:64:before 5:87:before 6:263:before 7:287:before 8:313:before 9:317:before 10:327:before 
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-PROD-apply.sql:186: NOTICE:  APPLIED: 10 hall_of_fame rows updated (row count unchanged at 343), 6 overrides, 10 audit rows, 1 link decision, actor auth_users.id 5
+DO
+ id  |         name          | year | player_id |   link    | legend | legend_yr | status |                   club                   |                         career                         
+-----+-----------------------+------+-----------+-----------+--------+-----------+--------+------------------------------------------+--------------------------------------------------------
+  42 | Graham 'Polly' Farmer | 1996 |      5335 | resolved  | t      |      1996 | active | East Perth | Geelong | West Perth        | 1953-1961, 1962-1967, 1968-1971
+  47 | Haydn Bunton Jr       | 1996 |           | unmatched | f      |           | active | Norwood | Launceston | Swan Districts |  | 
+  48 | Haydn Bunton Sr       | 1996 |      5744 | unique    | t      |      1996 | active | Fitzroy | Subiaco | Port Adelaide        | 1931-1937, 1942, 1938-1941, 1945
+  64 | John Kennedy Sr       | 1996 |      7600 | resolved  | t      |      2020 | active | Hawthorn | North Melbourne               | 
+  87 | Peter Hudson          | 1996 |     10545 | unique    | t      |      1999 | active | Hawthorn | New Norfolk | Glenorchy       | 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981
+ 263 | Debbie Lee            | 2021 |           | unmatched | f      |           | active | East Brunswick Scorpions (VWFL) | St Alb | 1991-2014
+ 287 | Erin Phillips         | 2025 |           | unmatched | f      |           | active | Adelaide (AFLW) | Port Adelaide (AFLW)   | 2017-2022 (S6), 2022 (S7)-2023
+ 313 | Graham Farmer         |      |      5335 | unique    | t      |      1996 | void   |                                          | 
+ 317 | Haydn Bunton Sr.      |      |      5744 | unique    | t      |      1996 | void   |                                          | 
+ 327 | John Kennedy Sr.      |      |      7600 | resolved  | t      |      2020 | void   |                                          | 
+(10 rows)
+
+ status | rows | legend_flagged 
+--------+------+----------------
+ active |  340 |             34
+ void   |    3 |              3
+(2 rows)
+
+COMMIT
+rc=0
+## 01 verify
+Pager usage is off.
+BEGIN
+DO
+== target
+     db     | read_only 
+------------+-----------
+ afldb_prod | on
+(1 row)
+
+== the ten target rows by natural key
+ ord | id  |         name          | year | player_id |   link    | legend | legend_year | status |                              club_name_raw                               |                     playing_career                     |                       notes                        |                                 reason                                 | batch 
+-----+-----+-----------------------+------+-----------+-----------+--------+-------------+--------+--------------------------------------------------------------------------+--------------------------------------------------------+----------------------------------------------------+------------------------------------------------------------------------+-------
+   1 |  42 | Graham 'Polly' Farmer | 1996 |      5335 | resolved  | t      |        1996 | active | East Perth | Geelong | West Perth                                        | 1953-1961, 1962-1967, 1968-1971                        | no player with this name                           |                                                                        |    21
+   2 |  47 | Haydn Bunton Jr       | 1996 |           | unmatched | f      |             | active | Norwood | Launceston | Swan Districts | Subiaco | South Adelaide | Sturt |                                                        |                                                    |                                                                        |    21
+   3 |  48 | Haydn Bunton Sr       | 1996 |      5744 | unique    | t      |        1996 | active | Fitzroy | Subiaco | Port Adelaide                                        | 1931-1937, 1942, 1938-1941, 1945                       | 119 (207), 72 (190), 17 (30)                       |                                                                        |    21
+   4 |  64 | John Kennedy Sr       | 1996 |      7600 | resolved  | t      |        2020 | active | Hawthorn | North Melbourne                                               |                                                        | John Kennedy (1979-1991); John Kennedy (1950-1959) |                                                                        |    21
+   5 |  87 | Peter Hudson          | 1996 |     10545 | unique    | t      |        1999 | active | Hawthorn | New Norfolk | Glenorchy                                       | 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981 |                                                    |                                                                        |    21
+   6 | 263 | Debbie Lee            | 2021 |           | unmatched | f      |             | active | East Brunswick Scorpions (VWFL) | St Albans Spurs (VWFL)                 | 1991-2014                                              | no player with this name · 302                     |                                                                        |    21
+   7 | 287 | Erin Phillips         | 2025 |           | unmatched | f      |             | active | Adelaide (AFLW) | Port Adelaide (AFLW)                                   | 2017-2022 (S6), 2022 (S7)-2023                         | no player with this name · 46 (50), 20 (3)         |                                                                        |    21
+   8 | 313 | Graham Farmer         |      |      5335 | unique    | t      |        1996 | void   |                                                                          |                                                        |                                                    | AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Graha |    21
+   9 | 317 | Haydn Bunton Sr.      |      |      5744 | unique    | t      |        1996 | void   |                                                                          |                                                        |                                                    | AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Haydn |    21
+  10 | 327 | John Kennedy Sr.      |      |      7600 | resolved  | t      |        2020 | void   |                                                                          |                                                        | John Kennedy (1979-1991); John Kennedy (1950-1959) | AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee John  |    21
+(10 rows)
+
+== counts
+ total | active | void | active_legend_flagged | active_linked | active_unlinked | active_category_legend 
+-------+--------+------+-----------------------+---------------+-----------------+------------------------
+   343 |    340 |    3 |                    34 |           240 |             100 |                      0
+(1 row)
+
+== active hall_of_fame rows sharing one player_id (expected after repair: none)
+ player_id | rows | names 
+-----------+------+-------
+(0 rows)
+
+== overrides, audit rows and link decision written by this repair (empty before apply)
+ id  |              entity_key              | field_group | is_active | admin_user_id |                                                                                                                                  override_values                                                                                                                                  
+-----+--------------------------------------+-------------+-----------+---------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 166 | wikipedia:Graham 'Polly' Farmer|1996 | correction  | t         |             5 | {"is_legend": true, "legend_year": 1996}
+ 167 | wikipedia:Haydn Bunton Sr|1996       | correction  | t         |             5 | {"is_legend": true, "legend_year": 1996}
+ 168 | wikipedia:John Kennedy Sr|1996       | correction  | t         |             5 | {"is_legend": true, "legend_year": 2020}
+ 169 | wikipedia:Graham Farmer|             | lifecycle   | t         |             5 | {"status": "void", "status_reason": "AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Graham 'Polly' Farmer; his Legend elevation (1996) is now recorded on the inductee row. Source: Wikipedia, Australian Football Hall of Fame (Players and Legends tables)."}
+ 170 | wikipedia:Haydn Bunton Sr.|          | lifecycle   | t         |             5 | {"status": "void", "status_reason": "AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee Haydn Bunton Sr; his Legend elevation (1996) is now recorded on the inductee row. Source: Wikipedia, Australian Football Hall of Fame (Players and Legends tables)."}
+ 171 | wikipedia:John Kennedy Sr.|          | lifecycle   | t         |             5 | {"status": "void", "status_reason": "AFLDB-ISSUE-404: duplicate Legend-only row for the 1996 inductee John Kennedy Sr; his Legend elevation (2020) is now recorded on the inductee row. Source: Wikipedia, Australian Football Hall of Fame (Players and Legends tables)."}
+(6 rows)
+
+ id  | row_id |      field_group       | admin_user_id |                             note                             
+-----+--------+------------------------+---------------+--------------------------------------------------------------
+ 208 |     42 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): Graham 'Po
+ 209 |     47 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4A): Haydn Bunt
+ 210 |     48 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): Haydn Bunt
+ 211 |     64 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): John Kenne
+ 212 |     87 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4E): added the 
+ 213 |    263 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4C): restored t
+ 214 |    287 | hall_of_fame_corrected |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4C/4F): restore
+ 215 |    313 | hall_of_fame_voided    |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): voided the
+ 216 |    317 | hall_of_fame_voided    |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): voided the
+ 217 |    327 | hall_of_fame_voided    |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4B): voided the
+(10 rows)
+
+ id | target_id |       action       | player_id | previous_status | admin_user_id |                             note                             
+----+-----------+--------------------+-----------+-----------------+---------------+--------------------------------------------------------------
+  1 |        47 | confirmed_unlinked |           | unmatched       |             5 | AFLDB-ISSUE-404 (owner decision 20 Dec 2026, 4A): Haydn Bunt
+(1 row)
+
+== actor
+ id |               email               |    role     | disabled | no_password | no_totp | no_totp_counter | no_temp_flag | no_delegated_power | sessions 
+----+-----------------------------------+-------------+----------+-------------+---------+-----------------+--------------+--------------------+----------
+  5 | system-data-corrections@afldb.com | super_admin | t        | t           | t       | t               | t            | t                  |        0
+(1 row)
+
+== fingerprints of everything OUTSIDE the target keys (must be identical before and after apply and after rollback)
+                 what                  | rows |               md5                
+---------------------------------------+------+----------------------------------
+ hall_of_fame excluding the 10 targets |  333 | 415b79f367a890dc1a492acd80a6829e
+(1 row)
+
+                    what                    | rows |               md5                
+--------------------------------------------+------+----------------------------------
+ data_overrides excluding the 6 target keys |  165 | ea3f040c3ab038fba967723fa2f6671e
+(1 row)
+
+                              what                              | rows |               md5                
+----------------------------------------------------------------+------+----------------------------------
+ player_link_resolutions excluding hall_of_fame Haydn Bunton Jr |    0 | d41d8cd98f00b204e9800998ecf8427e
+(1 row)
+
+                             what                              | rows |               md5                
+---------------------------------------------------------------+------+----------------------------------
+ data_edits excluding hall_of_fame rows written by this repair |  206 | f5e0d25ff728fa5546f9002717516eba
+(1 row)
+
+                               what                               | rows |               md5                
+------------------------------------------------------------------+------+----------------------------------
+ auth_users excluding the actor (credential presence, not values) |    4 | [redacted after capture: equal at P0b and P1, compared before redaction]
+(1 row)
+
+        what         | rows |               md5                
+---------------------+------+----------------------------------
+ auth_sessions (all) |   34 | [redacted after capture: equal at P0b and P1, compared before redaction]
+(1 row)
+
+                   what                    | coaches | match_coaches 
+-------------------------------------------+---------+---------------
+ coaches + match_coaches (row counts only) |     386 |         32470
+(1 row)
+
+COMMIT
+rc=0
+snap P1-hof: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 141
+== P0b-gates -> P1-hof
+table public.auth_users: 4 -> 5 rows (content differs)
+table public.data_edits: 206 -> 216 rows (content differs)
+table public.data_overrides: 165 -> 171 rows (content differs)
+table public.hall_of_fame: 343 -> 343 rows (content differs)
+table public.player_link_resolutions: 0 -> 1 rows (content differs)
+player_link_resolutions: 0 -> 1
+## 02 coach
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql:352: NOTICE:  D APPLIED: 11 match_coaches + 11 data_overrides + 11 data_edits rows (actor auth_users.id 5, coach 315, club 16)
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql:352: NOTICE:  G APPLIED: 4 coaches + 4 players display_name updates, 8 data_overrides + 8 data_edits rows
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql:352: NOTICE:  COACH REPAIR VERIFIED IN TRANSACTION: match_coaches 32470 -> 32481, data_overrides 171 -> 190, data_edits 216 -> 235; every untouched row of match_coaches, coaches, players, data_overrides, data_edits and auth_users is byte-identical
+DO
+COMMIT
+rc=0
+## 02 verify
+Pager usage is off.
+BEGIN
+ section | id |               email               |    role     | disabled | no_password | no_totp | no_sessions 
+---------+----+-----------------------------------+-------------+----------+-------------+---------+-------------
+ actor   |  5 | system-data-corrections@afldb.com | super_admin | t        | t           | t       | t
+(1 row)
+
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+SET
+     db     |    role     | read_only | database_ok 
+------------+-------------+-----------+-------------
+ afldb_prod | afldb_owner | on        | t
+(1 row)
+
+ section | ord | match_id | round | match_date | coach_id |    coach    |      source       | no_batch | record_is_override_key | active_overrides | audit_rows 
+---------+-----+----------+-------+------------+----------+-------------+-------------------+----------+------------------------+------------------+------------
+ D side  |   1 |     3815 | 8     | 1940-06-15 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   2 |     3818 | 9     | 1940-06-22 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   3 |     3828 | 10    | 1940-06-29 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   4 |     3830 | 11    | 1940-07-06 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   5 |     3840 | 12    | 1940-07-13 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   6 |     3843 | 13    | 1940-07-20 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   7 |     3851 | 14    | 1940-07-27 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   8 |     3854 | 15    | 1940-08-10 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   9 |     3862 | 16    | 1940-08-17 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |  10 |     3870 | 17    | 1940-08-24 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |  11 |     3876 | 18    | 1940-08-31 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+(11 rows)
+
+   section   | id  |   afltables_coach_path   | display_name | games | first_season | last_season 
+-------------+-----+--------------------------+--------------+-------+--------------+-------------
+ coach games | 236 | coaches/Len_Thomas.html  | Len Thomas   |    25 |         1939 |        1940
+ coach games | 243 | coaches/Josh_Carr.html   | Josh Carr    |    23 |         2026 |        2026
+ coach games | 293 | coaches/Josh_Fraser.html | Josh Fraser  |    16 |         2026 |        2026
+ coach games | 315 | coaches/Jim_Adamson.html | Jim Adamson  |    11 |         1940 |        1940
+(4 rows)
+
+    section     | rows 
+----------------+------
+ thomas 1940 NM |    7
+(1 row)
+
+           section           | n 
+-----------------------------+---
+ coaches without a match row | 0
+(1 row)
+
+ section  | ord | coach_id |    name_key     |    afltables_coach_path     | given_name | surname  |  coach_display  | player_id |      slug      | player_display  |  search_name   |    sort_name    |    norm_new    |    norm_old    | player_search_matches_new | player_search_matches_old | coach_overrides | player_overrides 
+----------+-----+----------+-----------------+-----------------------------+------------+----------+-----------------+-----------+----------------+-----------------+----------------+-----------------+----------------+----------------+---------------------------+---------------------------+-----------------+------------------
+ G person |   1 |      270 | ODonohue, Peter | coaches/Peter_ODonohue.html | Peter      | ODonohue | Peter O'Donohue |     10597 | peter-odonohue | Peter O'Donohue | peter odonohue | ODonohue, Peter | peter odonohue | peter odonohue | t                         | t                         |               1 |                1
+ G person |   2 |      350 | OBrien, Paddy   | coaches/Paddy_OBrien.html   | Paddy      | OBrien   | Paddy O'Brien   |     10180 | paddy-obrien   | Paddy O'Brien   | paddy obrien   | OBrien, Paddy   | paddy obrien   | paddy obrien   | t                         | t                         |               1 |                1
+ G person |   3 |      363 | ONeil, John     | coaches/John_ONeil.html     | John       | ONeil    | John O'Neill    |      7673 | john-oneill    | John O'Neill    | john oneill    | ONeill, John    | john oneill    | john oneil     | t                         | t                         |               1 |                1
+ G person |   4 |      368 | ODonnell, Gary  | coaches/Gary_ODonnell.html  | Gary       | ODonnell | Gary O'Donnell  |      4738 | gary-odonnell  | Gary O'Donnell  | gary odonnell  | ODonnell, Gary  | gary odonnell  | gary odonnell  | t                         | t                         |               1 |                1
+(4 rows)
+
+   section   |                   what                   |   n   |               md5                
+-------------+------------------------------------------+-------+----------------------------------
+ fingerprint | auth_users full                          |     5 | [redacted after capture: auth table digest]
+ fingerprint | coaches excluding the target rows        |   382 | 03c799d4aa16c4361b852bfb0a7628ac
+ fingerprint | coaches full                             |   386 | 5856e73712051227f592ea9fb2a076a3
+ fingerprint | data_edits excluding the 19 repair rows  |   216 | 0181901ba14896c919bbf3c83f96a6c2
+ fingerprint | data_edits full                          |   235 | 55e629edecd06018d341e83e4d0920f9
+ fingerprint | data_overrides excluding the target rows |   171 | ec61f24d38274cb22c8522557c07508e
+ fingerprint | data_overrides full                      |   190 | 376d602365d0cb7452a4b41b7b4d96a8
+ fingerprint | match_coaches excluding the target rows  | 32470 | 098180c1597a35e9243c1a3a0e866886
+ fingerprint | match_coaches full                       | 32481 | 304bc6d9591bce95807d010c564cbfe2
+ fingerprint | players excluding the target rows        | 13361 | ac423d5d7700095085e938894d882df3
+ fingerprint | players full                             | 13365 | 6cd57a2ab6d6e411925cb4e49c73e8ca
+(11 rows)
+
+ROLLBACK
+rc=0
+snap P2-coach: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 141
+== P1-hof -> P2-coach
+table public.coaches: 386 -> 386 rows (content differs)
+table public.data_edits: 216 -> 235 rows (content differs)
+table public.data_overrides: 171 -> 190 rows (content differs)
+table public.match_coaches: 32470 -> 32481 rows (content differs)
+table public.players: 13365 -> 13365 rows (content differs)
+## repeat 00, 01, 02 (must be no-ops)
+Pager usage is off.
+BEGIN
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/00-actor-PROD-apply.sql:85: NOTICE:  ACTOR VERIFIED, UNCHANGED: auth_users.id 5 (system-data-corrections@afldb.com), role super_admin, disabled, no password, no TOTP; 0 writes
+DO
+ id |               email               |    role     | disabled | no_password | no_totp | no_totp_counter | no_temp_flag | no_delegated_power | sessions 
+----+-----------------------------------+-------------+----------+-------------+---------+-----------------+--------------+--------------------+----------
+  5 | system-data-corrections@afldb.com | super_admin | t        | t           | t       | t               | t            | t                  |        0
+(1 row)
+
+COMMIT
+rc=0
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 10
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-PROD-apply.sql:186: NOTICE:  state by spec row (ord:id:state): 1:42:after 2:47:after 3:48:after 4:64:after 5:87:after 6:263:after 7:287:after 8:313:after 9:317:after 10:327:after 
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-PROD-apply.sql:186: NOTICE:  ALREADY APPLIED: all 10 rows, 6 overrides, 10 audit rows and the link decision are in the after-state; nothing written
+DO
+ id  |         name          | year | player_id |   link    | legend | legend_yr | status |                   club                   |                         career                         
+-----+-----------------------+------+-----------+-----------+--------+-----------+--------+------------------------------------------+--------------------------------------------------------
+  42 | Graham 'Polly' Farmer | 1996 |      5335 | resolved  | t      |      1996 | active | East Perth | Geelong | West Perth        | 1953-1961, 1962-1967, 1968-1971
+  47 | Haydn Bunton Jr       | 1996 |           | unmatched | f      |           | active | Norwood | Launceston | Swan Districts |  | 
+  48 | Haydn Bunton Sr       | 1996 |      5744 | unique    | t      |      1996 | active | Fitzroy | Subiaco | Port Adelaide        | 1931-1937, 1942, 1938-1941, 1945
+  64 | John Kennedy Sr       | 1996 |      7600 | resolved  | t      |      2020 | active | Hawthorn | North Melbourne               | 
+  87 | Peter Hudson          | 1996 |     10545 | unique    | t      |      1999 | active | Hawthorn | New Norfolk | Glenorchy       | 1967-1974, 1977, 1963-1966, 1975-1976, 1978-1979, 1981
+ 263 | Debbie Lee            | 2021 |           | unmatched | f      |           | active | East Brunswick Scorpions (VWFL) | St Alb | 1991-2014
+ 287 | Erin Phillips         | 2025 |           | unmatched | f      |           | active | Adelaide (AFLW) | Port Adelaide (AFLW)   | 2017-2022 (S6), 2022 (S7)-2023
+ 313 | Graham Farmer         |      |      5335 | unique    | t      |      1996 | void   |                                          | 
+ 317 | Haydn Bunton Sr.      |      |      5744 | unique    | t      |      1996 | void   |                                          | 
+ 327 | John Kennedy Sr.      |      |      7600 | resolved  | t      |      2020 | void   |                                          | 
+(10 rows)
+
+ status | rows | legend_flagged 
+--------+------+----------------
+ active |  340 |             34
+ void   |    3 |              3
+(2 rows)
+
+COMMIT
+rc=0
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql:352: NOTICE:  ALREADY APPLIED, 0 writes: D1:3815:after D2:3818:after D3:3828:after D4:3830:after D5:3840:after D6:3843:after D7:3851:after D8:3854:after D9:3862:after D10:3870:after D11:3876:after G1:coach270/after:player10597/after G2:coach350/after:player10180/after G3:coach363/after:player7673/after G4:coach368/after:player4738/after 
+DO
+COMMIT
+rc=0
+snap P2b-repeat: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 141
+== P2-coach -> P2b-repeat
+tables: none changed (stamps excluded)
+## rollback 02, 01, 00
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-rollback.sql:339: NOTICE:  D ROLLED BACK: 11 match_coaches + 11 data_overrides + 11 data_edits rows removed
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-rollback.sql:339: NOTICE:  G ROLLED BACK: 4 coaches + 4 players restored, 8 data_overrides + 8 data_edits rows removed
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-rollback.sql:339: NOTICE:  COACH ROLLBACK VERIFIED IN TRANSACTION; every row outside the 11 + 4 + 4 targets and their 27 override and 27 audit rows is byte-identical (the audit rows the repair added are deleted, not reversed)
+DO
+COMMIT
+rc=0
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 10
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-PROD-rollback.sql:185: NOTICE:  state by spec row (ord:id:state): 1:42:after 2:47:after 3:48:after 4:64:after 5:87:after 6:263:after 7:287:after 8:313:after 9:317:after 10:327:after 
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-PROD-rollback.sql:185: NOTICE:  ROLLED BACK: 10 hall_of_fame rows restored (updated_at is the one column that differs from the original), 6 overrides, 10 audit rows and 1 link decision removed
+DO
+ id  |         name          | year | player_id |   link    | legend | legend_yr | status |                   club                   |                      career                      
+-----+-----------------------+------+-----------+-----------+--------+-----------+--------+------------------------------------------+--------------------------------------------------
+  42 | Graham 'Polly' Farmer | 1996 |      5335 | resolved  | f      |           | active | East Perth | Geelong | West Perth        | 1953-1961, 1962-1967, 1968-1971
+  47 | Haydn Bunton Jr       | 1996 |      5744 | unique    | f      |           | active | Norwood | Launceston | Swan Districts |  | 
+  48 | Haydn Bunton Sr       | 1996 |      5744 | unique    | f      |           | active | Fitzroy | Subiaco | Port Adelaide        | 1931-1937, 1942, 1938-1941, 1945
+  64 | John Kennedy Sr       | 1996 |      7600 | resolved  | f      |           | active | Hawthorn | North Melbourne               | 
+  87 | Peter Hudson          | 1996 |     10545 | unique    | t      |      1999 | active | Hawthorn | New Norfolk | Glenorchy       | 1967-1974, 1963-1966, 1975-1976, 1978-1979, 1981
+ 263 | Debbie Lee            | 2021 |           | unmatched | f      |           | active | East Brunswick Scorpions (VWFL) St Alban | 1991-2014
+ 287 | Erin Phillips         | 2025 |           | unmatched | f      |           | active | Adelaide (AFLW) Port Adelaide (AFLW)     | 2017-2022 (S6) 2022 (S7)-2023
+ 313 | Graham Farmer         |      |      5335 | unique    | t      |      1996 | active |                                          | 
+ 317 | Haydn Bunton Sr.      |      |      5744 | unique    | t      |      1996 | active |                                          | 
+ 327 | John Kennedy Sr.      |      |      7600 | resolved  | t      |      2020 | active |                                          | 
+(10 rows)
+
+ status | rows | legend_flagged 
+--------+------+----------------
+ active |  343 |             34
+(1 row)
+
+COMMIT
+rc=0
+Pager usage is off.
+BEGIN
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/00-actor-PROD-rollback.sql:59: NOTICE:  ACTOR REMOVED: auth_users.id 5 (system-data-corrections@afldb.com); 1 write
+DO
+COMMIT
+rc=0
+## rollback repeat 02 (must write nothing)
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-rollback.sql:339: ERROR:  STOP: 0 auth_users rows match system-data-corrections@afldb.com; run the actor step first (00-actor-apply.sql). Nothing written.
+CONTEXT:  PL/pgSQL function inline_code_block line 26 at RAISE
+rc=3
+snap P3-rolledback: 97 tables, ledger [119, '119_draftguru_gate_app_read.sql'], batches max 141
+== P0-standin -> P3-rolledback
+tables: none changed (stamps excluded)
+STEPS-DONE

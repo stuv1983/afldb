@@ -1,0 +1,76 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261223b/B/val/src
+
+ ❯ tests/deploy-web-unit.test.ts (47 tests | 1 failed | 46 skipped) 143ms
+     ↓ .env.example defines DSNs beyond the three the web process keeps
+     ↓ loads .env, then keeps exactly app, auth and import
+     ↓ has at least one DSN left to deny
+     ↓ unsets AFLDB_OWNER_DATABASE_URL
+     ↓ unsets AFLDB_TEST_DATABASE_URL
+     ↓ unsets AFLDB_TEST_IMPORT_DATABASE_URL
+     ↓ unsets AFLDB_TEST_AUTH_DATABASE_URL
+     ↓ unsets AFLDB_DEV_DATABASE_URL
+     ↓ unsets AFLDB_DEV_IMPORT_DATABASE_URL
+     ↓ unsets AFLDB_CODE_TEST_DATABASE_URL
+     ↓ unsets AFLDB_CODE_TEST_IMPORT_DATABASE_URL
+     ↓ unsets AFLDB_BACKUP_DATABASE_URL
+     ↓ unsets AFLDB_PROD_DATABASE_URL
+     ↓ unsets AFLDB_PROD_IMPORT_DATABASE_URL
+     ↓ unsets AFLDB_PROD_AUTH_DATABASE_URL
+     ↓ removes .env files copied into the standalone tree and leaves everything else
+     ↓ prepare-standalone.mjs refuses to ship if a .env file survives removal
+     ↓ detects a nested credential file that top-level cleanup leaves, and deletes nothing nested
+     ↓ reports sorted relative POSIX paths, deterministically
+     ↓ never follows a symlinked directory
+     ↓ works from names only: the helper never opens a file
+     ↓ prepare-standalone.mjs refuses to ship if a .env-named file survives anywhere in the tree
+     ↓ src/lib/rollover/ is imported by no other src/ module, so its repository paths never run in the server
+     ↓ lists every data/ and tools/ JSON file a src/ loader reads, and the Coleman contract among them
+     ↓ every listed file exists in the repository
+     ↓ copies the files into a standalone-shaped tree, where the Coleman and season loaders read them
+     ↓ reports a bundle file that differs from the repository copy
+     ↓ names a file missing from the repository instead of failing the copy
+     ↓ prepare-standalone.mjs copies, then refuses to ship unless every file checks out
+     ↓ documents the current three-DSN web process boundary, not the pre-066 one
+     ↓ lists every DSN name .env.example defines
+     ↓ refuses to guess its target: no AFLDB_BACKUP_DIR, or a relative one, is a configuration error and writes nothing
+     ↓ backup: writes a verifiable sha256 sidecar and state, logs the resolved target first, drops orphaned sidecars
+     ↓ a failing backup exits 1 and leaves a FAILED marker naming the step; the next success clears it
+     ↓ verify: restores the FRESH dump itself, retries a failed parity check once, and fails loudly after the second
+     ↓ a backup success does not erase a failed verification; only a verify success does (review A-02)
+     ↓ an unwritable state record is a failure, never "backup ok": nonzero, prior record and marker kept, then a clean retry (review)
+     ↓ verify: an unwritable verification record (or backup record) fails, keeps the prior record and the FAILED marker, then a retry succeeds (review)
+     ↓ status: AFLDB_BACKUP_SEALED_STATE_DIR (absolute, opt-in) is where the backup check reads last-backup.json (R6 r7)
+     ↓ offhost-pull: binds each sidecar to its dump, refuses future stamps, and a flood cannot evict genuine copies (review A-03)
+     × offhost-pull: the copy directory stays 0700 after a pull from a 0750 source root, good run or failed (c23b F-B1) 139ms
+     ↓ off-host: copies, re-hashes and prunes at the destination; a missing destination keeps the local dump and fails the run
+     ↓ status is the monitor probe: ok after a recent backup and verification, failing on staleness or a never-verified restore
+     ↓ the prepared units sit outside the settle and apt windows, carry no credentials, and use a dedicated directory
+     ↓ a percent-encoded password reaches pg_dump decoded in PGPASSWORD, and appears in no argv or output
+     ↓ an ordinary password and an encoded backslash are passed through exactly; no password leaves PGPASSWORD unset
+     ↓ a password that cannot be decoded exactly is refused before pg_dump runs, without printing it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/deploy-web-unit.test.ts > AFLDB-ISSUE-352 — scheduled backup wrapper and units > offhost-pull: the copy directory stays 0700 after a pull from a 0750 source root, good run or failed (c23b F-B1)
+AssertionError: expected '750' to be '700' // Object.is equality
+
+Expected: "700"
+Received: "750"
+
+ ❯ tests/deploy-web-unit.test.ts:633:20
+    631|     expect(good.status, `${good.stdout}${good.stderr}`).toBe(0);
+    632|     expect(good.stdout).toMatch(/RECEIVED afldb_prod-20261201-022000\.…
+    633|     expect(mode()).toBe('700');
+       |                    ^
+    634|     // A failed pull (one unreadable source file: rsync exits 23) also…
+    635|     put('afldb_prod-20261202-022000.dump');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 46 skipped (47)
+   Start at  19:19:44
+   Duration  1.09s (transform 423ms, setup 155ms, import 406ms, tests 143ms, environment 0ms)
+
