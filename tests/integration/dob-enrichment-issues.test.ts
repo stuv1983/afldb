@@ -1703,8 +1703,45 @@ print(json.dumps(out, sort_keys=True))
           await sql`
             INSERT INTO external_identities (source_id, external_id, player_id, status, match_method)
             VALUES ((SELECT id FROM sources WHERE key = 'afltables'), 'players/I/I419_T.html', ${tokenPlayer.pid}, 'unique', 'afltables_profile_url')`;
-          const reopenedT = await importSql.begin((tx) => reopenDiscrepancyLocked(tx, {
-            issueType: 'dob_conflict', issueId: openT.id, reason: reopenReason, adminUserId: admin.id }));
+          // Review RP round 2 R2-LOW-2, a real lock collision. Another session holds the player row, as a birth-date
+          // acceptance or the replay does just before it takes the per-subject advisory lock, when the reopen starts.
+          // The reopen must wait on the player row WITHOUT holding the subject lock, so that session can still take the
+          // subject lock and finish. Before the fix the reopen took the subject lock first and then waited for the
+          // player: the other session's subject lock then deadlocked (40P01).
+          let reopenPid: number | undefined;
+          let heldPlayer!: () => void;
+          let releaseHolder!: () => void;
+          const playerHeld = new Promise<void>((resolve) => { heldPlayer = resolve; });
+          const holderGate = new Promise<void>((resolve) => { releaseHolder = resolve; });
+          let subjectLockTaken = false;
+          const holder = sql.begin(async (t) => {
+            await t`SELECT id FROM players WHERE id = ${tokenPlayer.pid} FOR UPDATE`;
+            heldPlayer();
+            await holderGate;
+            await t`SELECT set_config('lock_timeout', '3s', true)`;
+            await t`SELECT pg_advisory_xact_lock(hashtextextended(${'data_issue_adjudications:dob_conflict:' + tokenSubject}, 421))::text AS locked`;
+            subjectLockTaken = true;
+          });
+          await playerHeld;
+          const reopenDone = importSql.begin(async (tx) => {
+            reopenPid = (await tx<{ pid: number }[]>`SELECT pg_backend_pid() AS pid`)[0].pid;
+            return reopenDiscrepancyLocked(tx, { issueType: 'dob_conflict', issueId: openT.id, reason: reopenReason, adminUserId: admin.id });
+          });
+          let waiting = false;
+          for (let i = 0; i < 300 && !waiting; i += 1) {
+            const [w] = reopenPid === undefined ? [{ n: 0 }] : await sql<{ n: number }[]>`
+              SELECT count(*)::int AS n FROM pg_locks WHERE pid = ${reopenPid} AND NOT granted`;
+            waiting = w.n > 0;
+            if (!waiting) await new Promise((resolve) => setTimeout(resolve, 100));
+          }
+          expect(waiting, 'the reopen waits on the held player row').toBe(true);
+          const [advisory] = await sql<{ n: number }[]>`
+            SELECT count(*)::int AS n FROM pg_locks WHERE pid = ${reopenPid!} AND locktype = 'advisory' AND granted`;
+          expect(advisory.n, 'the waiting reopen holds no subject lock').toBe(0);
+          releaseHolder();
+          await holder;                                                         // took the subject lock: no deadlock
+          expect(subjectLockTaken).toBe(true);
+          const reopenedT = await reopenDone;
           expect(reopenedT).toMatchObject({ ok: true, resolvedIssueId: openT.id, subjectKey: tokenSubject });
           expect((await ledgerFor(tokenSubject)).map((l) => l.decision)).toEqual(['accepted', 'reopened']);
           expect(await ledgerFor('afltables:players/I/I419_T.html')).toEqual([]);
