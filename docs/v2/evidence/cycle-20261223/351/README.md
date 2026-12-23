@@ -13,7 +13,7 @@ Branch `claude/c23-351` from `main` `8aaf8be0`. **Documents and analysis only.**
 | `RELEASE-PREP-REFRESH.md` | what changed since the overnight pack; the latest date for every prerequisite for Wed 30 19:30 / Thu 31 13:30 / the Thu 31 fallback; endpoint-dependent items versus OD-1..OD-15-dependent items; the reference check at `main` and CAND-M; checklist delta |
 | `MIGRATION-119-PRIVILEGES.md` | exactly what production `afldb_app` can read after 119 (every column, type, sensitivity); every application read of both tables traced to its role; the DEV/test gate need; confirmations (no write, default-privilege or role change); narrower alternatives; the OD-12 acceptance text |
 | `REFERENCE-CHECK.tsv`, `REFERENCE-BLOBS.txt` | the reference resolution output (`tools/refcheck.mjs`) and blob identity between `main` and CAND-M |
-| `READERS-CANDM.tsv`, `READERS-MAIN.tsv` | every `FROM`/`JOIN` of `player_link_resolutions` / `data_overrides` in `src/`, with executor and enclosing function (`tools/readers.mjs`) |
+| `READERS-CANDM.tsv`, `READERS-MAIN.tsv` | every same-line `FROM`/`JOIN` of `player_link_resolutions` / `data_overrides` in `src/`, with executor and enclosing function (`tools/readers.mjs`) |
 | `tools/` | the three read-only Node scripts used (Git object reads only); `expand-quotes.mjs` inserted the exact quotations into `D-R2-ASSESSMENT.md` from `main` blobs |
 
 Key findings:

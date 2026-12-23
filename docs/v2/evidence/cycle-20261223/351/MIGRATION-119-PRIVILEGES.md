@@ -84,14 +84,15 @@ executor comes from. The script is in `tools/readers.mjs` in this directory, and
 
 That regex cannot see a table name passed through an identifier helper or split across lines. So every other non-comment
 mention of either table in `src/` at CAND-M was also listed (`git grep`, 23 Dec, after review RR L-6). It adds only:
-- `INSERT`/`UPDATE` statements, all inside the import transactions in the table below (`afldb_app` holds no write privilege at
-  all);
+- `INSERT`/`UPDATE` statements, all inside import-role transactions (`afldb_app` holds no write privilege at all);
 - `pg_constraint` catalogue reads keyed on `'public.data_overrides'::regclass` (`src/lib/acquisition/manual-authority.ts`:645,
   :709), which need no table privilege;
 - one dynamic reference: the AFL API player-reference manifest entry for `player_link_resolutions`
   (`src/lib/acquisition/afl-api-adjudication.ts`:592). It is class `NOT_SOURCE_BEARING`, and `proveNonUse`
   (`src/db/queries/afl-api-player-links.ts`:973-974) queries only `LINK_DEPENDENT` entries, on the import connection. It is not
-  an `afldb_app` read.
+  an `afldb_app` read;
+- four string literals that are not SQL (`src/app/admin/operations/consequences.ts`:223, :265, :274;
+  `src/db/queries/player-links.ts`:538).
 
 | Reader (CAND-M `file:line` of the query) | Pool / role | Evidence of the pool |
 |---|---|---|
