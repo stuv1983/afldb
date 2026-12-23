@@ -66,6 +66,10 @@ rm -f /run/streamanator-maintenance/hold
 sudo /usr/local/sbin/streamanator-maintenance-gate reboot; echo "exit $?"   # 0 = would reboot, 1 = skips
 ```
 
+The release host gate does not read the hold: with a reboot pending, a promote within the gate window (120 min for the DEV
+deploy) before 03:00 is still refused even while a hold would skip that night's reboot. That is deliberate (the gate cannot
+prove the host change is installed); take the pending reboot first, or deploy outside that window.
+
 Until the host change is installed there is **no** hold: plan sittings, restores and long runs so they finish before 03:00,
 or take a pending reboot first; the DEV deploy preflight refuses a promote whose window contains a reboot it can see.
 
