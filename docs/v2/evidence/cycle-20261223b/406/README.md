@@ -97,6 +97,54 @@ fixed before any before/after measurement was taken.
   - **Not changed (listed, section 3):** best-practice `landmark-unique` in the three designs (a unique label on several
     regions per design, in several components each: not a one-line change).
 
+- **Amendment A4 (review RA round 1: RA-01..RA-05, RA-08..RA-10).** Coordinator direction 23 Dec (b), after review RA of
+  `2f37c5b5` (MERGE-WITH-FIXES). Timing, stated exactly: written after review RA and before any of the changes below was
+  drafted, built or measured. The tested tree is this branch merged with `origin/main` `0c03e241` (normal merge commit).
+  Changes:
+  1. **RA-01** `src/styles/globals.css`, the A1 inline-link underline rule: `main:not(.ds-main) p a` becomes
+     `main:not(.ds-main) p a:not(.btn)`. The link-buttons inside a paragraph lose the underline A1 gave them and get
+     their base look back: the profile's "View all N matches ->", the not-found and error pages, and 4 admin primary
+     buttons. No other link changes.
+  2. **RA-08** same file, `--text-faint`: light #6a6257 -> #61594f, dark #85827b -> #8a8780 (both dark blocks). Both
+     themes then pass 4.5:1 on all four surfaces (light: `--bg` 5.38, `--bg-raised` 5.89, `--bg-subtle` 4.85,
+     `--bg-hover` 4.54; dark 5.53 / 5.01 / 5.19 / 4.57). Faint text does sit on those surfaces: the draft group rows'
+     counts and the per-table filter help (`--bg-subtle`), and any faint text in a hovered table row (`--bg-hover`).
+     Visible: light faint labels slightly darker, and now close to `--text-muted` (5.38 vs 5.50 on `--bg`); dark faint
+     labels slightly lighter. Designs set their own token and are unchanged.
+  3. **RA-02** `PinnedFocusReveal.tsx`, `revealEdgesPastFixedBars`: up to 3 passes, re-reading the box each pass. A bar
+     already cleared is not probed again, and the rule stops if the direction would reverse (the room between the bars
+     is smaller than the box). For stacked bars: the unanswered consent banner sits on top of the 390 px tab bar.
+  4. **RA-03** same function: the ancestor guard skips only a fixed ancestor or a sticky one stuck on the block axis
+     (`top` or `bottom` not `auto`). A link in a left-only pinned cell (the `/players` name column, a design's pinned
+     name column) moves with page scroll and is now cleared past fixed bars. The admin rail (`top: var(--header-h)`), the
+     sticky header and sticky table heads are still skipped.
+  5. **RA-04** `DESIGN_FOCUS_SCOPE` gains `fixedBarEdges: true` (the same edge rule; no `stickyBars`). This is for Stats
+     Desk's fixed tab bar `.ds-sd-tabs`, where Firefox leaves `/draft` cards 50-75 % under the bar and both engines leave
+     focus rings partly under it. The design centre rule is kept. In the other two designs it only acts on a fixed
+     element (the consent banner).
+  6. **RA-05/RA-09/RA-10**: `playwright.a11y.config.ts` refuses a base URL whose host is not loopback, and the spec
+     aborts `/api/health-event`. `npm run test:a11y` and a `docs/testing.md` entry. A behavioural test of the scope's
+     `exclude`. No visible change.
+  7. Evidence tooling: `tools/a-probe.cjs` counts a target in a left-only pinned cell (RA-03). Base is re-measured with
+     the same probe, so before and after compare like with like.
+  - **Viewports/screens:**
+    - Classic walks: 320/390/1024/1440, Chromium and Firefox, consent declined AND unanswered, base `79c755ae` vs the
+      merged fix, the same probe.
+    - Design walks (Footy Record, Stats Desk, Club Archive): 390/1440, both engines, base vs fix.
+    - Windows Firefox 390: public routes, and admin including `/admin/settings`.
+    - axe on all four designs.
+    - Captures, before and after, viewed: the profile "View all" button (1440, 390); faint text on the `/draft` group
+      rows and in the footer, light and dark; the banner-open Chromium `/` 390 "Players" step; a Stats Desk `/draft`
+      card at 390 in Firefox.
+  - **Pass criteria (added):**
+    11. No route x width cell rises, base -> fix, for wholly covered, partly under chrome or cell clipped, in either
+        consent state, on Classic and in the designs.
+    12. axe passes 40/40 for all four designs on the merged tree.
+    13. With the banner unanswered, Chromium 390 `/` "Players" is visible.
+    14. `/players` pinned-name steps under the tab bar: 0 with consent declined.
+    15. The "View all" button computes `text-decoration-line: none`.
+    16. The faint token passes 4.5:1 on the four surfaces (unit test).
+
 ## 1. Before (isolated build of `79c755ae`)
 
 Build `base-classic-b0` (`AFLDB_SITE_DESIGN=classic`, production `next build`, standalone server on loopback) over a
@@ -324,6 +372,42 @@ pass's declared scope; recommendation only, for an owner decision):**
   `#players`, `#records`; 28 pages, 110 nodes): several landmarks of one role share no distinguishing name.
   Recommendation (LOW): give each such region a unique `aria-label`.
 
+## 3a. Amendment A3 results (isolated builds of `fa84e959`: `fix-<design>-f4`, all four designs)
+
+Changes as declared in section 0 (A3): Club Archive dark `--ds-ca-rule` #8a7a5c -> #8f7f60; one selector joins
+F-R3l-ca-01 (`.ds-table td > a:has(+ .ds-ca-era)`); the tab bar "More" button's `aria-controls` only while open.
+Commit `fa84e959` (declaration `2d858784`, before it).
+
+**axe, after (`axe/f4-<design>/`):**
+
+| design | before this amendment (`7b1ffb87`) | after (`fa84e959`) | needs-review `aria-valid-attr-value` pages |
+|---|---|---|---|
+| Classic | 40 / 40 pass | **40 / 40 pass** | 20 -> **0** |
+| Footy Record | 40 / 40 pass | **40 / 40 pass** | 2 -> **0** (its `/admin/login`) |
+| Stats Desk | 40 / 40 pass | **40 / 40 pass** | 2 -> **0** (its `/admin/login`) |
+| Club Archive | 34 / 40 pass (club page `link-in-text-block` 12 nodes on 4 pages; search, dark, `color-contrast` 2 pages) | **40 / 40 pass** | 2 -> **0** (its `/admin/login` uses the staff chrome) |
+
+0 WCAG violations at any impact in any design. Best-practice `landmark-unique` (advice, not gated) unchanged:
+Club Archive 28 pages, Footy Record and Stats Desk 8 each (section 3; listed, not fixed).
+
+**Club Archive keyboard walks, `f3` -> `f4`** (390 and 1440, both engines, 9 routes, `results/f4-club-archive-*.json.gz`):
+identical in every route x width cell (Chromium 2,060 steps: 0 / 0 / 0, centre off-screen 6 = 6; Firefox 2,060 steps:
+0 / 0 / 0, centre off-screen 31 = 31). Criterion 9 MET. An underline and a 3.5 % lighter fill change no geometry.
+
+**Computed check (Chromium, dark, `/search?q=Marcus%20Bontempelli`):** the submit button is `rgb(24, 21, 16)` on
+`rgb(138, 122, 92)` in `f3` and `rgb(24, 21, 16)` on `rgb(143, 127, 96)` (#8f7f60, 4.66:1) in `f4`.
+
+**Screenshots viewed (`shots/a3/`, Chromium):** `/clubs/footscray` premiership players at 1440 light: before, every
+player link is plain navy; after, the 1954 links followed by "· Footscray" are underlined and the 2016 links (no era
+label) are unchanged. Also captured at 390 and in dark. Search, dark, 1440: the submit button before and after (the
+lift is not visible by eye; the computed fill above is the evidence).
+
+**Tests:** `tests/site-design.test.ts` +2 cases (the dark token's contrast under `--bg` in both dark blocks, light
+unchanged, and every fill of the token using `--bg` text; the "More" button's `aria-controls` only while open) and a
+recorded supersession of R-5's selector list (one selector added). Red: against the old `club-archive.css` 2 failed
+(R-5, the token case); against the old `SiteNav.tsx` 1 failed; at `fa84e959` 509/509 (Windows, Node 26,
+non-authoritative). Gates on Linux at `fa84e959` (streamanator, Node v22.23.2, `heavy.sh`): test preflight exit 0; full DB-free suite 221 files (220 passed, 1 skipped), **14,800 passed / 0 failed / 24 skipped, exit 0**; typecheck exit 0; lint gate exit 0, PASSED (ratchet, 338/43 = baseline).
+
 ## 4. Candidates found, not fixed (outside this scope; no issue ID allocated)
 
 - **Home `.try-chips` (both engines, 320/390):** the horizontal chip scroller under the home search clips its first or
@@ -334,7 +418,8 @@ pass's declared scope; recommendation only, for an owner decision):**
   table). Left to the browser by design (scrolling a 900 px region to fit is not possible); unchanged from base.
 - **Firefox desktop viewport bottom:** focus moving along a row of `/draft` cards half below the viewport is not
   scrolled (no chrome involved; unchanged).
-- **Tab bar "More" `aria-controls`** (axe needs-review) and the design findings in section 3.
+- **Design landmarks:** best-practice `landmark-unique` in the three designs (section 3; not a one-line change). The
+  tab bar "More" `aria-controls` and the two Club Archive findings were fixed by amendment A3 (section 3a).
 - **Not covered:** real Safari (WebKit was not run in this pass; Stream O's WebKit emulation is not Safari), assistive
   technology, touch hardware, signed-in admin pages under axe.
 
