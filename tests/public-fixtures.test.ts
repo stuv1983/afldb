@@ -698,6 +698,17 @@ describe('/seasons/[year]/fixtures?club=: the club view in Classic and the three
     expect('generateStaticParams' in byClub).toBe(false);
   });
 
+  it('a link into a club view is a document link, never next/link (the client router would reuse the all-clubs page)', () => {
+    // Isolated build, 23 Dec 2026: with the all-clubs page prefetched (the panel's "All clubs" link scrolled into view),
+    // a next/link navigation to `?club=` rendered the all-clubs page under the club URL. The form is a plain GET form.
+    const columns = readFileSync('src/components/site-design/primitives/fixture-columns.tsx', 'utf8');
+    expect(columns).toContain('<a href={s.clubHref}>');
+    expect(columns).not.toMatch(/<Link[^>]*href=\{s\.clubHref\}/);
+    const filter = readFileSync('src/components/fixtures/FixtureClubFilter.tsx', 'utf8');
+    expect(filter).toMatch(/<form method="get" action=\{view\.action\}/);
+    expect(filter).not.toContain("from 'next/form'");
+  });
+
   it('next.config.ts sends only a non-empty club parameter on the fixture path to the club view, before the filesystem', async () => {
     const { createRequire } = await import('node:module');
     const req = createRequire(import.meta.url);

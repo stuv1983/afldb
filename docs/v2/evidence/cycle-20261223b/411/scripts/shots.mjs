@@ -131,7 +131,10 @@ try {
     const homeAway = /(\d+) home and (\d+) away/.exec(status ?? '');
     check('Richmond: home + away = total', homeAway && Number(homeAway[1]) + Number(homeAway[2]) === n, status);
     await page.goBack({ waitUntil: 'networkidle' });
-    check('Back returns to all clubs', /\/seasons\/2027\/fixtures$/.test(page.url()) && (await page.locator('#fx-club-select').inputValue()) === '', { url: page.url(), value: await page.locator('#fx-club-select').inputValue() });
+    // The form submit is a document navigation, so Back restores the all-clubs document as the user left it: the
+    // browser restores the select's unsubmitted value (Richmond) with the page; the page itself is all clubs.
+    const backH1 = await page.locator('h1').first().textContent();
+    check('Back returns to all clubs (URL, heading, no club status, every fixture)', /\/seasons\/2027\/fixtures$/.test(page.url()) && !/:/.test(backH1 ?? '') && (await page.locator('[data-fx-filter-status]').count()) === 0 && (await visibleStates(page).count()) > 200, { url: page.url(), h1: backH1, restoredSelect: await page.locator('#fx-club-select').inputValue(), rows: await visibleStates(page).count() });
     await page.goForward({ waitUntil: 'networkidle' });
     check('Forward returns to Richmond', /club=richmond/.test(page.url()) && /Richmond/.test((await page.locator('h1').first().textContent()) ?? ''), page.url());
     check('Richmond view keeps the select on Richmond', (await page.locator('#fx-club-select').inputValue()) === 'richmond', await page.locator('#fx-club-select').inputValue());
@@ -139,7 +142,8 @@ try {
     await shot(page, 'richmond-1440-light');
     const reset = page.getByRole('link', { name: 'Show all clubs' }).first();
     await Promise.all([page.waitForURL(/\/seasons\/2027\/fixtures$/), reset.click()]);
-    check('Reset link returns to all clubs', /\/seasons\/2027\/fixtures$/.test(page.url()), page.url());
+    await page.waitForLoadState('networkidle');
+    check('Reset link returns to all clubs, and the select reads All clubs', /\/seasons\/2027\/fixtures$/.test(page.url()) && (await page.locator('[data-fx-filter-status]').count()) === 0 && (await page.locator('#fx-club-select').inputValue()) === '', { url: page.url(), select: await page.locator('#fx-club-select').inputValue() });
     await context.close();
   }
   for (const [w, scheme] of [[390, 'light'], [390, 'dark'], [1440, 'dark']]) {
@@ -147,6 +151,8 @@ try {
     await goto(page, '/seasons/2027/fixtures?club=richmond');
     await scrollTo(page, 'form[data-fx-filter]', 120);
     await shot(page, `richmond-${w}-${scheme}`);
+    await scrollTo(page, '#round-5', 80);
+    await shot(page, `richmond-rows-${w}-${scheme}`);
     await context.close();
   }
 
@@ -209,6 +215,9 @@ try {
     if (w === 1440) check('2026 Richmond: every fixture links to its played match', n > 20 && links === n, { status, links });
     await scrollTo(page, 'form[data-fx-filter]', 120);
     await shot(page, `completed-richmond-2026-${w}-${scheme}`);
+    // the rows themselves: played fixtures with their match links
+    await scrollTo(page, 'main [data-fx-state="played"]', 260);
+    await shot(page, `completed-richmond-2026-rows-${w}-${scheme}`);
     if (w === 1440) {
       const first = page.locator('main [data-fx-state="played"] a[href^="/matches/"]').first();
       const href = await first.getAttribute('href');
