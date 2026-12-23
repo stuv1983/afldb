@@ -1,0 +1,4 @@
+repo main 4930000b: sha256sum -c SHA256SUMS (docs/v2/evidence/closeout-20261208/i357)
+assess-phase-a.sh: OK
+fixtures-test.sh: OK
+fixtures-test.out: OK
