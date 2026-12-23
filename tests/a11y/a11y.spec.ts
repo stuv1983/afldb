@@ -92,8 +92,9 @@ for (const route of ROUTES) {
         wcag: v.tags.filter((t) => WCAG_TAGS.includes(t) || /^wcag\d{3,}$/.test(t)),
         help: v.help,
         nodes: v.nodes.length,
-        targets: v.nodes.slice(0, 8).map((n) => n.target.join(' ')),
-        sample: v.nodes[0]?.failureSummary?.split('\n').slice(0, 3).join(' | '),
+        targets: v.nodes.slice(0, 25).map((n) => n.target.join(' ')),
+        // the distinct reasons (for colour contrast: each foreground / background pair), not just the first node's
+        reasons: [...new Set(v.nodes.map((n) => (n.failureSummary ?? '').split('\n').slice(1).join(' ').trim()))].slice(0, 12),
       });
       const record = {
         route: route.name,

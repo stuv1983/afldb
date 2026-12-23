@@ -4622,6 +4622,56 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(frame.slice(0, frame.indexOf('className={`site-design ds-root'))).toContain('{after}');
   });
 
+  // ---- automated accessibility (axe-core, cycle 23 Dec 2026 (b)): the three Classic WCAG findings fixed in place ----
+  it('axe Classic fixes: faint text meets 4.5:1 on the page colour, inline links are underlined (Classic main and footer only), the Career table region takes focus', () => {
+    const css = sdRead('src/styles/globals.css');
+    const root: Record<string, string> = {};
+    parseCss(css).walkRules((rule) => {
+      if (rule.parent?.type !== 'root' || rule.selector.trim() !== ':root') return;
+      rule.each((child) => { if (child.type === 'decl') root[child.prop] = child.value; });
+    });
+    const lum = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a: string, b: string) => {
+      const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+      return (x + 0.05) / (y + 0.05);
+    };
+    // axe measured #746c61 on #e8e3d8 at 4.04:1 on 20 of 20 light pages (466 nodes)
+    expect(root['--bg']).toBe('#e8e3d8');
+    expect(root['--text-faint']).toBe('#6a6257');
+    expect(ratio(root['--text-faint'], root['--bg'])).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(root['--text-faint'], root['--bg-raised'])).toBeGreaterThanOrEqual(4.5);
+    // still lighter than muted text: the hierarchy faint < muted < text is kept
+    expect(lum(root['--text-faint'])).toBeGreaterThan(lum(root['--text-muted']));
+    const underline: string[] = [];
+    parseCss(css).walkRules((rule) => {
+      let deco = '';
+      rule.each((child) => { if (child.type === 'decl' && child.prop === 'text-decoration') deco = child.value; });
+      if (deco === 'underline' && rule.parent?.type === 'root') underline.push(...rule.selectors.map((s) => s.trim()));
+    });
+    // the new rule's four selectors, in one rule, next to the global link rules (`.meter-more a` predates it)
+    const at = underline.indexOf('main:not(.ds-main) p a');
+    expect(underline.slice(at - 1, at + 4)).toEqual([
+      'a:hover',
+      'main:not(.ds-main) p a',
+      'main:not(.ds-main) .ruled-list li a',
+      'main:not(.ds-main) .breadcrumbs a',
+      'body > .site-footer a',
+    ]);
+    expect(underline.filter((s) => !s.startsWith('main:not(.ds-main)') && s !== 'body > .site-footer a')).toEqual(['a:hover', '.meter-more a']);
+    // a design page's main is `.ds-main` and its footer sits inside `.ds-root`, so none of these reach a design
+    const frame = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteFrame.tsx'), 'utf8');
+    expect(frame).toContain('<main id="main" className="ds-main">');
+    const profile = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/players/[slug]/page.tsx'), 'utf8');
+    expect(profile).toContain('<CollapsibleTable title="Career & Biography">');
+    expect(profile.slice(profile.indexOf('<CollapsibleTable title="Career & Biography">'))).toMatch(
+      /^<CollapsibleTable title="Career & Biography">[\s\S]*?<div className="table-wrap" tabIndex=\{0\} role="region" aria-label="Career and biography">/,
+    );
+  });
+
   it('F-502: a sort control keeps a visible focus ring although its inline `all: unset` resets outline (only outline is !important)', () => {
     const rules: { decls: Record<string, string>; important: string[] }[] = [];
     parseCss(sdRead('src/styles/globals.css')).walkRules((rule) => {

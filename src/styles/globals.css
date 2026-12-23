@@ -20,7 +20,8 @@
 
   --text:          #211f1b;
   --text-muted:    #5e584f;
-  --text-faint:    #746c61;
+  /* 4.69:1 on --bg (was #746c61, 4.04:1; WCAG 2.1 1.4.3 needs 4.5:1 for its small labels; cycle 23 Dec 2026 (b)). */
+  --text-faint:    #6a6257;
   --text-invert:   #f3efe6;
 
   /* Edge cue for a table that scrolls sideways inside .table-wrap: a soft
@@ -142,6 +143,18 @@ body {
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
+/* A link inside running text is underlined, so it is not told apart from the words around it by colour alone
+   (WCAG 2.1 1.4.1, axe `link-in-text-block`; cycle 23 Dec 2026 (b)). Classic only: `main:not(.ds-main)` is the Classic
+   (and staff) main, `body > .site-footer` the Classic footer; a design page's main and footer sit in `.ds-root`. Links
+   that stand alone (navigation, cards, table cells, tabs) keep today's look. */
+main:not(.ds-main) p a,
+main:not(.ds-main) .ruled-list li a,
+main:not(.ds-main) .breadcrumbs a,
+body > .site-footer a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
 
 :focus-visible {
   outline: 2px solid var(--focus);
