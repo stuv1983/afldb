@@ -39,7 +39,8 @@ asks whether a release sitting, deploy, restore or long test is running.
 4. **Advance notice.** Every DEV deploy preflight (`deploy/sync-dev-remote.sh` gate item 4, `release.mjs host-gate
    --window-min 120`) reports a pending reboot with its age, the next reboot-capable timer, any reboot logind already has
    scheduled and the predicted unattended-upgrades reboot, and **refuses** when one of them falls inside the window. Any
-   time, read-only: `node deploy/release.mjs host-gate --window-min 1440` gives the next 24 hours.
+   time, read-only: `node deploy/release.mjs host-gate --window-min 1440` lists the next 24 hours (it exits 1 then, because
+   the daily apt run always falls inside 24 hours; read its lines, not its exit code).
 5. **Controlled maintenance window.** 03:00 daily is the window. To take a pending reboot at a time you choose instead,
    reboot by hand in a window you own (`sudo systemctl reboot`), after checking nothing long is running.
 6. **Overdue restarts are detected.** The host gate warns when the running kernel is older than the newest installed one,

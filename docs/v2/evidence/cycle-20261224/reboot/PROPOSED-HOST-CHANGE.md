@@ -235,7 +235,7 @@ printf 'until=%s reason=%s\n' "$(( $(date +%s) + 600 ))" 'install check' > /run/
 /usr/local/sbin/streamanator-maintenance-gate upgrade; echo "exit $?"   # -> "SKIP: maintenance hold until …", 1
 rm -f /run/streamanator-maintenance/hold
 # the AFLDB gate, from any checkout of the branch (read-only), PATH with Node 22 first:
-node deploy/release.mjs host-gate --window-min 1440                     # fact: "unattended-upgrades Automatic-Reboot is off"
+node deploy/release.mjs host-gate --window-min 1440                     # fact "unattended-upgrades Automatic-Reboot is off" (exit 1: the daily apt run is inside 24 h)
 ```
 
 After the next unattended-upgrades run that finds a pending reboot, `/var/log/unattended-upgrades/unattended-upgrades.log`
