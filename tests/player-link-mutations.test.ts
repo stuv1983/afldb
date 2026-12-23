@@ -70,6 +70,9 @@ import {
   acceptBirthDateDiscrepancy,
   isAcceptanceResolution,
   labelAdjudications,
+  listBacklogDiscrepancies,
+  listConfirmedUnlinkedIdentities,
+  readConfirmedUnlinkedPickIds,
   reopenDiscrepancy,
   validateAcceptanceReason,
   WRITER_FIXED_RESOLUTIONS,
@@ -4860,5 +4863,117 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
       expect(body.indexOf('stillHead(tx, head)'), fn).toBeLessThan(body.indexOf('RESOLVE_SQL'));
     }
     expect(tool).toMatch(/NOT EXISTS \(SELECT 1 FROM data_issue_adjudications n WHERE n\.supersedes_id = a\.id\)/);
+  });
+});
+
+// AFLDB-ISSUE-425: the discrepancy page's read model takes curator linking decisions (player_link_resolutions,
+// with the administrator id and note) from the decisions executor (the auth pool), never through the public client,
+// so the page works whether or not afldb_app can read that table (migration 119's grant, or a later revoke).
+describe('discrepancy read model keeps curator decisions off the public client (AFLDB-ISSUE-425)', () => {
+  const squash = (text: string) => text.replace(/\s+/g, ' ').trim();
+  /** The auth pool's `unsafe`, answering every statement with `rows`. */
+  const decisionsExecutor = (rows: unknown[]) => {
+    const seen: SeenQuery[] = [];
+    const exec = { unsafe: vi.fn((text: string, values: unknown[] = []) => {
+      seen.push({ text: squash(text), values });
+      return Promise.resolve(rows);
+    }) };
+    return { seen, exec: exec as unknown as NonNullable<Parameters<typeof readConfirmedUnlinkedPickIds>[0]> };
+  };
+  /** A public client whose begin() runs the callback on a transaction with a scripted unsafe(). */
+  const publicClient = (respond: (text: string, values: unknown[]) => unknown[]) => {
+    const seen: SeenQuery[] = [];
+    const tx = { unsafe: vi.fn((text: string, values: unknown[] = []) => {
+      const t = squash(text);
+      seen.push({ text: t, values });
+      return Promise.resolve(respond(t, values));
+    }) };
+    const client = { begin: vi.fn((cb: (t: typeof tx) => unknown) => cb(tx)) };
+    return { seen, client: client as unknown as NonNullable<Parameters<typeof listBacklogDiscrepancies>[1]>, begin: client.begin };
+  };
+  const PICKS_SQL = 'SELECT k.id::text AS "pickId", p.id AS "draftPersonId"';
+  const STATE_SQL = 'SELECT p.id AS "draftPersonId", (SELECT o.id::text FROM data_issues o';
+
+  it('names player_link_resolutions in one statement, behind the decisions executor, and reads no data_overrides', () => {
+    const text = readFileSync(join(process.cwd(), 'src', 'db', 'queries', 'player-discrepancies.ts'), 'utf8');
+    expect(text.match(/\bFROM\s+player_link_resolutions\b/g)).toHaveLength(1);
+    expect(text.match(/\b(FROM|JOIN)\s+player_link_resolutions\b/g)).toHaveLength(1);
+    expect(text).not.toMatch(/\b(FROM|JOIN)\s+data_overrides\b/);
+    const statement = text.slice(text.indexOf('const LATEST_PICK_DECISION_SQL'), text.indexOf('export async function readConfirmedUnlinkedPickIds'));
+    expect(statement).toContain('FROM player_link_resolutions r');
+    // Both page readers and the id reader default the decisions executor to the auth pool.
+    expect(text.match(/decisions: LinkDecisionExecutor = authSql/g)).toHaveLength(2);
+    expect(text).toContain('export async function readConfirmedUnlinkedPickIds(executor: LinkDecisionExecutor = authSql)');
+  });
+
+  it('reads confirmed-unlinked picks without note or administrator, and hands the public client only their ids', async () => {
+    const ids = decisionsExecutor([{ pickId: '12' }, { pickId: '40' }]);
+    expect(await readConfirmedUnlinkedPickIds(ids.exec)).toEqual(['12', '40']);
+    expect(ids.seen[0].text).not.toMatch(/note|admin_user_id/);
+    expect(ids.seen[0].text).toContain("WHERE r.target_table = 'draft_picks'");
+    expect(ids.seen[0].text).toContain('ORDER BY r.target_id, r.created_at DESC, r.id DESC');
+    expect(ids.seen[0].text).toContain("WHERE latest.action = 'confirmed_unlinked'");
+
+    const decisions = decisionsExecutor([{ pickId: '12' }, { pickId: '40' }]);
+    const pub = publicClient(() => []);
+    const page = await listBacklogDiscrepancies({ filter: 'all', after: null }, pub.client, decisions.exec);
+    expect(page.rows).toEqual([]);
+    expect(decisions.exec.unsafe).toHaveBeenCalledTimes(1);
+    for (const q of pub.seen) expect(q.text).not.toMatch(/player_link_resolutions|data_overrides/);
+    const read = pub.seen.find((q) => q.text.includes('AS "confirmedUnlinked"'));
+    expect(read?.text).toContain('k.id = ANY(string_to_array($4::text, \',\')::bigint[])) AS "confirmedUnlinked"');
+    expect(read?.values).toEqual(['open,accepted,reopen_pending,not_recorded', null, 101, '12,40']);
+    // The read stays one read-only, repeatable-read snapshot on the public client.
+    expect(pub.seen[0].text).toBe('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
+  });
+
+  it('refuses a decisions row that is not a decimal id before the public client runs', async () => {
+    const decisions = decisionsExecutor([{ pickId: '1) OR (1=1' }]);
+    const pub = publicClient(() => []);
+    await expect(listBacklogDiscrepancies({ filter: 'open', after: null }, pub.client, decisions.exec))
+      .rejects.toThrow('not a positive decimal id');
+    expect(pub.begin).not.toHaveBeenCalled();
+  });
+
+  it('builds the identity view from the decisions: latest per person, newest first, bounded, counted over all', async () => {
+    const decisions = decisionsExecutor([
+      { pickId: '1', decidedAtPrecise: '2026-01-01T00:00:00.000001Z', decidedBy: 5, note: 'n1' },
+      { pickId: '2', decidedAtPrecise: '2026-02-01T10:20:30.500000Z', decidedBy: 6, note: 'n2' },
+      { pickId: '3', decidedAtPrecise: '2026-01-15T00:00:00.000000Z', decidedBy: 5, note: null },
+      { pickId: '4', decidedAtPrecise: '2026-03-01T00:00:00.000000Z', decidedBy: 7, note: 'n4' },
+      // A pick whose person is not a DraftGuru person: the public client does not return it.
+      { pickId: '9', decidedAtPrecise: '2026-04-01T00:00:00.000000Z', decidedBy: 8, note: 'n9' },
+      // Same instant as pick 4 for person 300: the lower pick id is kept, deterministically.
+      { pickId: '8', decidedAtPrecise: '2026-03-01T00:00:00.000000Z', decidedBy: 9, note: 'n8' },
+    ]);
+    const person = (pickId: string, id: number) => ({
+      pickId, draftPersonId: id, playerUrl: `/players/p-${id}`, displayName: `P ${id}`, reportedGames: id / 100, isMatchingBacklog: id !== 200,
+    });
+    const pub = publicClient((text, values) => {
+      if (text.startsWith(PICKS_SQL)) return [person('1', 100), person('2', 100), person('3', 200), person('4', 300), person('8', 300)];
+      if (text.startsWith(STATE_SQL)) {
+        expect(values).toEqual(['300,100']);
+        return [{ draftPersonId: 100, openIssueId: '41', latestResolution: null }, { draftPersonId: 300, openIssueId: null, latestResolution: 'accepted: x' }];
+      }
+      return [];
+    });
+    const result = await listConfirmedUnlinkedIdentities(pub.client, 2, decisions.exec);
+    expect(result.total).toBe(3);
+    expect(result.rows).toEqual([
+      { draftPersonId: 300, playerUrl: '/players/p-300', displayName: 'P 300', reportedGames: 3, isMatchingBacklog: true,
+        decidedAt: '2026-03-01T00:00:00Z', decidedBy: 7, note: 'n4', openIssueId: null, latestResolution: 'accepted: x' },
+      { draftPersonId: 100, playerUrl: '/players/p-100', displayName: 'P 100', reportedGames: 1, isMatchingBacklog: true,
+        decidedAt: '2026-02-01T10:20:30Z', decidedBy: 6, note: 'n2', openIssueId: '41', latestResolution: null },
+    ]);
+    expect(decisions.seen[0].text).toContain('latest.admin_user_id AS "decidedBy", latest.note');
+    const picks = pub.seen.find((q) => q.text.startsWith(PICKS_SQL));
+    expect(picks?.values).toEqual(['1,2,3,4,9,8']);
+    for (const q of pub.seen) expect(q.text).not.toMatch(/player_link_resolutions|admin_user_id|data_overrides/);
+    expect(pub.seen[0].text).toBe('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
+
+    // No decisions: no state read, an empty view.
+    const none = publicClient(() => []);
+    expect(await listConfirmedUnlinkedIdentities(none.client, 100, decisionsExecutor([]).exec)).toEqual({ rows: [], total: 0 });
+    expect(none.seen.some((q) => q.text.startsWith(STATE_SQL))).toBe(false);
   });
 });

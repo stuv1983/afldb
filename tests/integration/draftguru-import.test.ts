@@ -11,7 +11,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { sql } from '@/db/client';
 import {
-  acceptBacklogDiscrepancyLocked, listBacklogDiscrepancies, reopenDiscrepancyLocked,
+  acceptBacklogDiscrepancyLocked, listBacklogDiscrepancies, listConfirmedUnlinkedIdentities,
+  readConfirmedUnlinkedPickIds, reopenDiscrepancyLocked,
 } from '@/db/queries/player-discrepancies';
 import { confirmUnlinked, resolveLink, resolveLockedLink } from '@/db/queries/player-links';
 
@@ -1263,6 +1264,20 @@ describe.skipIf(!canRun)(
           note: 'B2-6 live confirmed_unlinked fixture',
         });
         expect(vetoed.ok, `confirmUnlinked failed: ${JSON.stringify(vetoed)}`).toBe(true);
+
+        // AFLDB-ISSUE-425: the discrepancy page reads these curator decisions on the AUTH pool (its default executor,
+        // afldb_auth under isolated-pg), never through the public client: the confirmed-unlinked pick and its
+        // administrator and note are reported, the linked person is not.
+        const confirmedPicks = await readConfirmedUnlinkedPickIds();
+        expect(confirmedPicks).toContain(String(other.pickId));
+        expect(confirmedPicks).not.toContain(String(person.pickId));
+        const identities = await listConfirmedUnlinkedIdentities(sql, 1000);
+        expect(identities.rows.find((r) => r.playerUrl === other.url)).toMatchObject({
+          decidedBy: admin.id, note: 'B2-6 live confirmed_unlinked fixture',
+          decidedAt: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/),
+        });
+        expect(identities.rows.find((r) => r.playerUrl === person.url)).toBeUndefined();
+        expect(identities.total).toBeGreaterThanOrEqual(1);
 
         const [linked] = await sql<{ playerId: number | null }[]>`
           SELECT player_id AS "playerId" FROM draft_persons
