@@ -103,7 +103,7 @@ Sections marked **PENDING (coordinator)** are completed by the coordinator.
   `AdminFocusReveal` (admin only; public captures byte-identical 16/16).
 - WebKit 26.5 (not Safari): 0 covered steps on public Classic. Widths 320-1024 probed.
 - Owner: public Classic Firefox residual (recommended: apply `revealEdgesPastFixedBars` as a Classic change), Chromium
-  sideways public tables, Safari on hardware. DEV Firefox 390 smoke of `/admin/settings`: PENDING (coordinator, §6).
+  sideways public tables, Safari on hardware, Windows Firefox 390 Tab through `/admin/settings` (owner eyeball; see §6).
 
 ### 4.7 ISSUE-351: open (Medium, release)
 - Independent D-R2 assessment (§8), release-prep latest-date table for 27 prerequisites, reference check (73 forms; 0 out of
@@ -141,8 +141,21 @@ Sections marked **PENDING (coordinator)** are completed by the coordinator.
 
 ## 6. DEV browser results
 
-**PENDING (coordinator).** Probes (ISSUE-407 scrollbar, trail, menus, search; Firefox and Chromium) were running at the time
-of writing. Still owed by the owner or coordinator: Windows Firefox 390 Tab through `/admin/settings` (ISSUE-406).
+Against live DEV (release `AQCXt31AyXDW5E09JghCr`, loopback 3100, beta claim, consent declined), Firefox 153 and Chromium 151 at
+390 and 1440 px (`dev-deploy/out/br/`):
+
+- **ISSUE-407 search:** `/search` Tab walk forward and back, 0 focus rings covered, partial or under the list (Firefox 30
+  steps, Chromium 18 / 22); typed list opens, Escape closes, Enter and option click go to the player. Suggestions-list
+  scrollbar press keeps the list open with focus in the field (Chromium; Firefox has 0-px overlay scrollbars, so the list
+  edge press is checked instead, also PASS).
+- **ISSUE-406 / 420 public:** 0 covered focus steps on the search walk; the trail routes return their expected status in
+  both engines; Classic has no design menu toggles (expected).
+- **ISSUE-411:** Classic `/seasons/{2027,2026,1990}/fixtures` screenshots at 1280×800 and 390×844
+  (`dev-deploy/screens/`), reviewed: correct heading, summary and plan notice, round chips, round tables, unconfirmed
+  "Date TBC" / "TBC", cancelled status with reason; the mobile tables scroll sideways with the edge fade.
+- **Not done on DEV:** admin pages (406 G-1/G-2 and `/admin/settings` Firefox 390). They need an admin sign-in, and no
+  admin enablement is authorised. Covered on isolated builds by Stream O and Stream V; a Windows Firefox 390 Tab
+  through `/admin/settings` stays an owner eyeball item.
 
 ## 7. Test totals
 
