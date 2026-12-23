@@ -35,7 +35,10 @@ as root, **[M-ADM]** an SSH session as `afldb-admin` from [WS], **[M-ROOT]** a r
 2. **The account review is on the critical path.** **[BL]** Outbound TCP 22 stays blocked until BinaryLane's review completes
    (PROVIDER-COMPARISON W4).
 3. **The provider's written answer to W1 (host-local storage) must be in hand before M-3 (plan choice)** for BinaryLane or
-   Linode. For Vultr, record the documented wording and any reply you have.
+   Linode. For Vultr, a written "yes" to W1 is needed for an unconditional Q2. Without it, Q2 rests on Vultr's published wording
+   and API label only. Whether that is enough is a backup-independence judgement for the owner, **not made here**. **M-3 for
+   Vultr without a W1 "yes" needs that owner decision first.** The decision, and the absent reply, go into the qualification
+   record for the second reader.
 4. **The first qualifying 03:10 night** needs M-12 (production authorises M's key, and production's firewall admits M's address:
    CHECKLIST B7). After it come QUALIFY-OFFHOST §3a (candidate evidence), §4 (record, second reader, pin) and the R8 §A blocks.
 
@@ -63,7 +66,7 @@ Start the qualification record now, from `docs/v2/evidence/open-issues-pass-2026
 
 - the provider and plan name;
 - the documented storage wording with its URL and read date (PROVIDER-COMPARISON §2, §6);
-- every written answer to W1–W8, verbatim, with date and sender;
+- every written answer to W1–W9, verbatim, with date and sender;
 - every unanswered question, marked "open".
 
 ### M-1. Keys [WS]
@@ -204,7 +207,10 @@ sshd -t && systemctl reload ssh
 sshd -T | grep -E '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication) '
 ```
 
-`PermitRootLogin no` comes into force only after M-8 step 5 removes root's key. Until then, keep the console open.
+`PermitRootLogin no` takes effect at the `systemctl reload ssh` above. Root's key stays in `/root/.ssh/authorized_keys` until
+M-8 step 6 empties it, but root can no longer log in over SSH, so M-8 uses the console. Keep the console open throughout. The
+firewall admits one workstation IPv4: if that address changes, SSH is locked out until the rule is edited at the console ([CON])
+and in the provider firewall ([PC]).
 
 ### M-8. Admin account `afldb-admin`: OWNER-PROCEDURE Phase 1, steps 1.4–1.13, with M in place of production
 
@@ -239,17 +245,19 @@ install -d -o arm -g arm -m 0700 /home/arm/afldb-ops /home/arm/afldb-ops/state /
 findmnt -n -o SOURCE,FSTYPE -T /mnt/ssd/afldb-offhost-prod                # Q2: the same local device as M-4
 ```
 
-**F-B1 (found by this cycle's tests, §9).** `offhost-pull.sh` sets the copy directory to 0700 **before** rsync. `rsync -a <src>/
-<dest>/` then copies the mode of production's published directory (0750, `install-backup.sh`:121) onto it. So after the first pull
-the copy directory is `arm:arm 0750`, not QUALIFY-OFFHOST §3's 0700. The group is `arm`'s own private group, which has no other
-member, so no other account can read it. The mode still differs from the written requirement. Until a reviewed fix lands, do
-three things:
+**F-B1 (found by this cycle's tests, §9).** QUALIFY-OFFHOST §3 requires the copy directory to be `arm` 0700. The `offhost-pull.sh`
+at `main` `79c755ae` and CAND-M (`d9544e26…`) sets 0700 **before** rsync. `rsync -a <src>/ <dest>/` then copies the mode of
+production's published directory (0750, `install-backup.sh`:121) onto it, so after the first pull the copy directory would be
+`arm:arm 0750`.
 
-- record the observed mode in the qualification record, for the second reader;
-- check after each install that the group `arm` has no member: `getent group arm` ends in `:`;
-- **do not** "fix" it by hand with a cron `chmod`, because that is an unreviewed change to M's evidence path.
-
-The proposed fix is one line, tested in §9 T36–T37.
+- **The fix is on branch `claude/c23b-dr2`:** one `chmod 700 "$DEST"` straight after the rsync, before any exit, so failed runs
+  are covered too, with a regression case in `tests/deploy-web-unit.test.ts`. **It must be merged to `main` before M-11, and M
+  installs the fixed script (hash in M-11).**
+- Qualifying M with the old script, and so with a 0750 copy directory, would be a deviation from QUALIFY §3. It needs an explicit
+  owner decision, which is **not made here**, recorded in the qualification record for the second reader.
+- **Never** "fix" the mode by hand or with a cron `chmod`: that is an unreviewed change to M's evidence path.
+- After the first night, record `stat -c '%U:%G %a' /mnt/ssd/afldb-offhost-prod` (expected `arm:arm 700`), and check that the
+  group `arm` has no member: `getent group arm` ends in `:`.
 
 ### M-10. Pull key, generated on M [M-ROOT]
 
@@ -270,15 +278,21 @@ runuser -u arm -- mv /home/arm/.ssh/known_hosts.new /home/arm/.ssh/known_hosts  
 
 ### M-11. The reviewed scripts and the alarm sender [WS] → [M-ROOT]
 
-1. On [WS], make **one** `git archive` of the reviewed revision `REV` that QUALIFY §2.5 names. It contains `$R7/verify`,
-   `$R9/offhost`, `tools/maintenance/offhost-pull.sh`, `docs/v2/evidence/backlog-20261121/kits/afldb-offhost-pull-daily.sh` and,
-   once reviewed and merged, this directory's `kit/`. Then `sha256sum` the tar and carry it over [M-ADM]
+1. On [WS], make **one** `git archive` of **one** reviewed `main` revision, called `MREV` here. It is **not** OWNER-PROCEDURE's `REV`
+   (`c911a53e…`, OWNER-PROCEDURE:113), which predates `kit/` and the F-B1 fix. `MREV` must:
+   - contain `$R7/verify`, `$R9/offhost`, the F-B1-fixed `tools/maintenance/offhost-pull.sh`,
+     `docs/v2/evidence/backlog-20261121/kits/afldb-offhost-pull-daily.sh` and, if the owner adopts them, this directory's `kit/`;
+   - have a `$R7/verify/SHA256SUMS` whose sha256 still equals `P_VERIFY` (QUALIFY §2.5). If it does not, stop.
+
+   Record `MREV` in the qualification record. Then `sha256sum` the tar and carry it over [M-ADM]
    (`MADM 'umask 077; set -C; cat > ~/stage.tar' < stage.tar`). In [M-ROOT], re-hash it and extract it to `/root/afldb-stage`.
 2. Install:
    - `install -o arm -g arm -m 0755` the two pull scripts into `/home/arm/afldb-ops/`;
-   - compare each installed file with `git show <REV>:<path> | sha256sum`. At `main` `79c755ae` and CAND-M `3439bb3f` they are
-     `offhost-pull.sh` `d9544e26…49f8` and `afldb-offhost-pull-daily.sh` `fd81ca85…6792`. **Never** use the historical
-     `a2-cron-install.sh` pins (QUALIFY §3).
+   - compare each installed file with `git show <MREV>:<path> | sha256sum`, and record the hashes. With the F-B1 fix
+     (`claude/c23b-dr2`), `offhost-pull.sh` is `bdd734a0…359b` (`bdd734a044c6e25e1552d3554565aa72b9c04901efe4b6b8a176d78a7021359b`).
+     `afldb-offhost-pull-daily.sh` is unchanged, `fd81ca85…6792`. The pre-fix `d9544e26…49f8` (`main` `79c755ae`, CAND-M) is
+     **not** to be installed on M without the owner deviation in M-9. **Never** use the historical `a2-cron-install.sh` pins
+     (QUALIFY §3).
 3. Alarm sender for `arm`: `install -o arm -g arm -m 0755 kit/alarm-email.sh /home/arm/afldb-ops/alarm-email.sh`. Its first line is
    `#!/usr/bin/env bash`, and the crontab runs it by path (the dash lesson: CHANGELOG, ISSUE-357).
 4. Write `/home/arm/afldb-ops/alarm-smtp.env` (owner `arm`, mode 0600): six `KEY=VALUE` lines (`kit/alarm-email.sh` header). Use
@@ -361,7 +375,7 @@ Exactly QUALIFY-OFFHOST, with nothing changed:
 3. §3: the first scheduled 03:10 night. On the next morning, in [M-ROOT]:
    - `journalctl -t CRON --since '03:09' --until '03:12'` shows `(arm) CMD`;
    - `tail -n 20 /home/arm/afldb-ops/state/offhost-pull.log` shows BEGIN, RECEIVED, HELD, `END … rc=0` and RECEIPT;
-   - record `stat -c '%U:%G %a' /mnt/ssd/afldb-offhost-prod` (F-B1).
+   - record `stat -c '%U:%G %a' /mnt/ssd/afldb-offhost-prod`: `arm:arm 700` with the fixed script (F-B1, M-9).
 4. §3a: `ws-vars`, `ws-kh`, `q-vc`, `q-enrol` (with `M_HOST=afldb-offhost-1`, `M_ADDR`, `M_FP` from the paper), then `q-candidate`.
    Both calls must exit **3** with `CANDIDATE EVIDENCE … COMPLETE`.
 5. §4: the record (§8 below lists its contents), the second reader, and the pin commit `QREV`. Then the R8 §A `ws-v7` and
@@ -431,6 +445,7 @@ Tested in §9: T38–T44, T47, T55.
 | Restore verification failed | `afldb-endpoint-restore-verify` | root's copy of the sender (T40, T47, T55) |
 | Disk at 80% | root's daily check | root's copy of the sender |
 | **M silent or dead** (destroyed, suspended, network loss, cron stopped) | M cannot report its own death. (1) The **Monday heartbeat** email: its absence is the signal. (2) The owner's weekly `candidate-version`/`version` call from [WS] (QUALIFY §3a) proves the verifier answers. (3) Optionally, read-only in [P-ADM]: `journalctl -u ssh --since -2d \| grep '<M_ADDR>'` shows the nightly pull connection | the owner |
+| **Open (review RB L-6): a silently missed night** (cron did not fire, or `arm`'s sender failed: wrapper exit 4) | Nothing alarms today: only a person who reads the Monday heartbeat finds it, and the heartbeat's subject is the generic "AFLDB alarm from …". Proposed, **not implemented**: a daily root line that alarms when the newest RECEIPT is older than about 26 h, on the model of `deploy/afldb-settle-check.sh` (`AFLDB_PULL_STALE_MAX_S`, default 93600), and a distinct heartbeat subject | open item, to resolve before the kit is adopted |
 | Provider maintenance | Vultr live-migrates without notice [V4]; **[LN]** 7 days' notice by ticket and email [L3]; **[BL]** undocumented | the account email; check the next morning's RECEIPT |
 
 The relay credential is M's own, and Q3 forbids reusing streamanator's. The relay must accept submission on 587 or 465. Vultr
@@ -483,7 +498,7 @@ From QUALIFY-OFFHOST §4.1, in the template's order. Every item comes **from M's
 | Q5 | the full R8 owner-check output and `OWNER CHECKS RESULT` line, with group D accepted in writing | M-15.2 |
 | Q6 | the `install-verify.sh` and `verify-verify-install.sh` output | M-15.1 |
 | Q7 | the §3a `candidate-version` and `candidate-g0` outputs with their exit lines (3, COMPLETE) for the first night | M-15.4 |
-| Extras (advice, not Q) | provider ≠ DigitalOcean; Melbourne; MFA methods; backups off; the provider's W2–W8 answers; the restore-verify PASS line; the alarm test the owner confirmed | M-0, M-2, M-11, M-14 |
+| Extras (advice, not Q) | provider ≠ DigitalOcean; Melbourne; MFA methods; backups off; the provider's W2–W9 answers; the restore-verify PASS line; the alarm test the owner confirmed | M-0, M-2, M-11, M-14 |
 
 The second reader checks the record against Q1–Q7 and the diff (record and pin only), as QUALIFY §4.4 requires.
 
@@ -511,5 +526,10 @@ wrong host key refused); the wrapper end to end (T13–T20, including F-B1 at T1
 - the R8 owner checks;
 - `runuser` as `afldb-restore` (only the test mode `AFLDB_RV_SELF=1` ran);
 - TLS to a real relay (the test relay is plaintext on 127.0.0.1; TLS is required by default, T50);
+- **open (review RB L-7):** a production-shaped dump (extensions, role references, the full schema) through
+  `pg_restore --exit-on-error --no-owner --no-acl` on a bare cluster. Only the three-table synthetic dump was restored. Rehearse
+  once on a DEV-shaped dump in a disposable workspace before `endpoint-restore-verify.sh` is adopted;
+- the F-B1 fix itself in this harness. The harness ran the pre-fix bytes `d9544e26…`, where T16 records the finding. The fix is
+  proven by the regression case in `tests/deploy-web-unit.test.ts` and by T36–T37 on a scratch copy;
 - the provider's console, firewall and storage;
 - production's forced command on production itself.

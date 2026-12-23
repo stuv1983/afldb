@@ -1,0 +1,60 @@
+AUTH user=t-endpoint-relay-user
+From: alarm@example.invalid
+To: owner@example.invalid
+Subject: AFLDB alarm from streamanator
+Date: Wed, 23 Dec 2026 07:43:24 -0000
+Message-ID: <179801180467.2422643.11646092482318759759@streamanator>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Host: streamanator
+Time (UTC): 2026-12-23T07:43:24Z
+
+relay body
+=====END
+AUTH user=t-endpoint-relay-user
+From: alarm@example.invalid
+To: owner@example.invalid
+Subject: AFLDB alarm from streamanator
+Date: Wed, 23 Dec 2026 07:43:27 -0000
+Message-ID: <179801180767.2422975.4908624341311651003@streamanator>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Host: streamanator
+Time (UTC): 2026-12-23T07:43:27Z
+
+AFLDB off-host pull failed rc=3D1 at 2026-12-23T07:43:27Z
+2026-12-23T07:43:27Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cyc=
+le-20261223b/B/runs/run-20261223T074238Z/m/dest/ keep=3D30
+2026-12-23T07:43:27Z offhost-pull: transferred afldb_prod-20261223-183217.dum=
+p item=3D>f+++++++++ size=3D11761 bytes=3D11801
+2026-12-23T07:43:27Z offhost-pull: transferred afldb_prod-20261223-183217.dum=
+p.sha256 item=3D>f+++++++++ size=3D98 bytes=3D138
+2026-12-23T07:43:27Z offhost-pull: pending (no sidecar yet): afldb_prod-20261=
+223-183117.dump
+2026-12-23T07:43:27Z offhost-pull: FAILED verification (hash or archive check=
+), quarantined: afldb_prod-20261223-183217.dump
+2026-12-23T07:43:27Z offhost-pull: done: 0 newly verified, 1 pending, 1 faile=
+d; 3 dump(s) held
+=====END
+AUTH user=t-endpoint-relay-user
+From: alarm@example.invalid
+To: owner@example.invalid
+Subject: AFLDB alarm from streamanator
+Date: Wed, 23 Dec 2026 07:43:27 -0000
+Message-ID: <179801180792.2423011.4287058070643665623@streamanator>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Host: streamanator
+Time (UTC): 2026-12-23T07:43:27Z
+
+AFLDB endpoint restore verification FAILED on streamanator at 2026-12-23T07:4=
+3:27Z: dump=3Dafldb_prod-20261223-181242.dump reason=3Dsha256 of the copy 9ee=
+a2ca2f5d63ec7743659fd4b055b141361775f44b1416e0a4cec6ecf6bd267 differs from th=
+e sidecar 7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839
+=====END

@@ -25,8 +25,9 @@ or that it is not network or replicated storage, counts.
      as blocked.
    - It offers TOTP and WebAuthn (FIDO2) second factors and emergency backup codes [V7] (search for the factor list).
    - Q2 is still **COND**. "Directly attached to the instance" is the strongest wording found, but it does not literally say
-     "a disk in the hypervisor host, not network block storage". Written confirmation is recommended (§5, W1) and the provider's
-     wording goes into the qualification record.
+     "a disk in the hypervisor host, not network block storage". Written confirmation (§5, W1) is **needed for an unconditional Q2**.
+     Without it, Q2 rests on Vultr's published wording and API label only. Whether Vultr's published wording and API label are enough for Q2 without a written "yes" is a backup-independence judgement for the owner, **not made here**. If the owner accepts it, the decision is
+     recorded in the qualification record for the second reader. Without that decision, Q2 stays open.
    - Residual points for the owner: Vultr is a US company (residency and CLOUD Act, §3, row X5). It is billed in USD. It
      live-migrates hosts without notice [V4].
 2. **Runner-up: BinaryLane, Melbourne (NextDC M2), Standard 1 GB / 20 GB NVMe.** **AUD 4.90 ex GST, AUD 5.39 incl. GST** [S1].
@@ -37,7 +38,7 @@ or that it is not network or replicated storage, counts.
      only explicit statement found is a 2016 customer email reposted on a forum (Ceph moving to direct-attached RAID-10)
      [S15] (unofficial, ten years old); it is not evidence.
    - **New and unreviewed accounts have "Port Blocking", which blocks outbound TCP 22, 25 and 3389.** It cannot be turned off
-     until the account review is complete, "typically 24–48 business hours" [S8, S12]. M's 03:10 pull is an outbound SSH connection
+     until the account review is complete, "typically completed within 24–48 hours on business days" [S8, S12]. M's 03:10 pull is an outbound SSH connection
      to production, so **Q7 cannot even be attempted until the review completes.** With the 24 Dec–4 Jan holidays, that is an
      unbounded schedule risk for 30/31 Dec.
    - Only Google Authenticator (TOTP) is documented as a second factor [S2].
@@ -57,8 +58,9 @@ or that it is not network or replicated storage, counts.
      official text today.
    - **Hetzner** has **no Australian location**. Its six cloud locations are in Germany, Finland, the USA and Singapore [H1].
    - **DigitalOcean** is production's provider, which the refinement excludes (D-R2-ASSESSMENT §3.1, §8).
-5. **Which requirements need written provider confirmation:** W1–W8 in §5. **W1 (host-local storage) is the only one that blocks
-   Q2.** Its status per provider: BinaryLane required, Linode required, Vultr recommended. W4 (account review and outbound SSH) is
+5. **Which requirements need written provider confirmation:** W1–W9 in §5. **W1 (host-local storage) is the only one that blocks
+   Q2.** Its status per provider: BinaryLane required, Linode required, Vultr needed for an unconditional Q2 (without a "yes",
+   Q2 for Vultr needs an owner decision on the published wording, not made here). W4 (account review and outbound SSH) is
    the one that blocks the schedule. `PROVIDER-ENQUIRY.md` asks exactly these questions, with a Vultr text and a BinaryLane text.
 
 ## 1. Requirements applied (no new requirement, none weakened)
@@ -82,7 +84,7 @@ the provider, and the provider can neither help nor prevent it.
 | Recovery / out-of-band console | "a noVNC terminal in the Vultr Console that provides direct access to an instance" [V5]; boot the SystemRescue ISO from the console [V5 family] (search) | "Rescue Console … NoVNC-based framebuffer stream"; a "Recovery" tab boots the Finnix Recovery CD [S12]; the console needs an mPanel login [S4] | Lish web console in Cloud Manager; for accounts on the new IAM service, SSH Lish is disabled and only web Lish remains [L5, L6] (search) | no hypervisor or serial console in the pages read |
 | Provider backups and snapshots | automatic backups +20% of the plan price; snapshots US$0.05/GB-month, manual [V9] (search) | optional automated backups "stored separately from the server in the same data centre", A$0.05/GB per retained backup per month; optional offsite copies in BinaryLane-managed Amazon S3, Sydney; not encrypted at rest; "BinaryLane does not take snapshots of servers"; "There are no other platform-level copies" [S3] | backups add-on US$2/month for this plan [L1] | snapshots US$0.05/GB-month [A1] |
 | Maintenance | migrations are "handled automatically using live migration technology", "zero downtime"; no banners or notice in the console [V4] | the SLA excludes "scheduled maintenance" [S6]; live migration and notice are **not documented** | policy "Migrate" or "Power off / power on", per account or per Linode; 7 days' notice for power off/on; 3 hours for live migration; live migration falls back to power off/on when not possible; no email for live migrations; emergency maintenance best-effort [L3] | not read |
-| Network restrictions on new accounts | outbound port 25 blocked on all new instances; use 465 or 587 [V10] (search); account limits on instances and spend [V12] (search) | **Port Blocking: outbound TCP 22, 25 and 3389, one switch; cannot be turned off while the account is under review, typically 24–48 business hours** [S8, S12] | outbound 25, 465 and 587 restricted on new accounts [L9] (unofficial) | not read |
+| Network restrictions on new accounts | outbound port 25 blocked on all new instances; use 465 or 587 [V10] (search); account limits on instances and spend [V12] (search) | **Port Blocking: outbound TCP 22, 25 and 3389, one switch; cannot be turned off while the account is under review, typically completed within 24–48 hours on business days** [S8, S12] | outbound 25, 465 and 587 restricted on new accounts [L9] (unofficial) | not read |
 | Provider firewall | firewall groups with inbound IPv4 **and** IPv6 rules, filtered by source address [V11] (search) | Cloud Firewall, IPv4 only ("It does not provide IPv6 support"), free [S11] | Cloud Firewall listed for both AU regions [L2] | not read |
 | Image defaults that touch SSH | the console logs in with a default user password shown in the instance's Overview tab [V5] | `/etc/ssh/sshd_config.d/10-binarylane.conf` sets `PermitRootLogin without-password` and `PasswordAuthentication yes` when deployed with a key; override with a lower-numbered drop-in such as `01-custom.conf` [S7] | not read | not read |
 | Ownership and jurisdiction | US company (not stated in the pages read) | "fully Australian-owned and operated"; "hosts services entirely within Australia"; not subject to the US CLOUD Act for that reason (BinaryLane's own claim); the optional offsite backups are in Amazon S3 Sydney, "operated by a U.S. company" [S6] | Akamai, US company | AWS, US company |
@@ -102,7 +104,7 @@ not satisfiable. N/A = not assessable from official text. "Proc." = established 
 | # | Requirement | Vultr `mel` `vc2-1c-1gb` | BinaryLane Melbourne Standard 1 GB | Linode `au-mel` Nanode 1 GB | Lightsail Sydney US$7 | OVHcloud Sydney | Hetzner |
 |---|---|---|---|---|---|---|---|
 | Q1 | not on streamanator; hypervisor credentials never held by streamanator | PASS, proc.: a new account created from the workstation; record the instance list (M only), the account's users (owner only) and API keys (none, API access off) | PASS, proc.: as Vultr; no API token created (mPanel shows tokens [S12]) | PASS, proc.: no personal access tokens | PASS, proc. | N/A | no AU location |
-| Q2 | only local devices for every mount; copy directory on one | **COND**: documented local and not replicated [V1, V3]; no Block Storage attached; written confirmation recommended (W1); `findmnt`/`lsblk` on M plus Vultr's wording in the record | **COND, blocking until W1 is answered**: storage architecture undocumented [S1, S6]; do not choose the plan before written confirmation | **COND, W1 required**: "local storage" [L4] without direct-attach wording | **FAIL as evidenced**: no statement that the system disk is host-local [A2] | N/A | — |
+| Q2 | only local devices for every mount; copy directory on one | **COND**: documented local and not replicated [V1, V3]; no Block Storage attached; W1 needed for an unconditional Q2; without it, Q2 rests on the published wording and needs an owner decision (not made here); `findmnt`/`lsblk` on M plus Vultr's wording in the record | **COND, blocking until W1 is answered**: storage architecture undocumented [S1, S6]; do not choose the plan before written confirmation | **COND, W1 required**: "local storage" [L4] without direct-attach wording | **FAIL as evidenced**: no statement that the system disk is host-local [A2] | N/A | — |
 | Q3 | every key and password created on the workstation or on M | PASS, proc., after replacing the provider-shown default password at the console before anything else [V5] (runbook §2 M-4) | PASS, proc.: deploy with the workstation key; override `10-binarylane.conf` with `01-afldb.conf` [S7] | PASS, proc.: the owner types the root password at deploy | PASS, proc. | N/A | — |
 | Q4 | no administrative route from streamanator; firewall allows the workstation only | PASS, proc.: firewall group IPv4 and IPv6 [V11] plus host nftables | PASS, proc., **but** the cloud firewall is IPv4-only [S11], so the host firewall must also cover IPv6 (runbook M-7) | PASS, proc.: Cloud Firewall [L2] plus host nftables | PASS, proc. | N/A | — |
 | Q5 | local pull account `arm` not root-equivalent; R8 owner checks PASS (group D UNKNOWN) | PASS, proc. (Ubuntu 24.04 image to be confirmed in the deploy screen) | PASS, proc. | PASS, proc. | PASS, proc. | N/A | — |
@@ -115,11 +117,11 @@ not satisfiable. N/A = not assessable from official text. "Proc." = established 
 | X5 | data stays in Australia, provider under Australian law | data in Melbourne; US company | **Australian-owned**, Australian law [S6] | data in Melbourne; US company | data in Sydney; US company | data in Sydney; French company | — |
 | X6 | a maintenance reboot cannot silently cost a 03:10 night | live migration, no notice [V4] (a failed migration's behaviour is undocumented: W3) | undocumented (W3) | 7 days' notice; selectable policy [L3] | (not read) | N/A | — |
 | X7 | outbound mail for the alarm relay (port 587, 465 or 2525) | 25 blocked, 465/587 usable [V10] (search) | 25 blocked under Port Blocking; 587/465/2525 not stated [S8] (W7) | 25/465/587 restricted on new accounts [L9] (unofficial) (W7) | (not read) | N/A | — |
-| | **Verdict as M** | **PASS subject to the Q2 condition (documented); preferred** | **PASS subject to W1 (blocking) and the account review; runner-up** | **PASS subject to W1; alternate** | **not recommended** | **not assessable** | **no AU location** |
+| | **Verdict as M** | **preferred; Q2 open until W1 is answered "yes" or the owner decides the published wording suffices (not decided here)** | **PASS subject to W1 (blocking) and the account review; runner-up** | **PASS subject to W1; alternate** | **not recommended** | **not assessable** | **no AU location** |
 
 ## 4. Monthly cost (list prices read 23 Dec 2026)
 
-Conversion: **1 USD = AUD 1.5416**, the inverse of the Reserve Bank of Australia rate of **0.6487 USD per AUD for 23 Dec 2026**
+Conversion: **1 USD = AUD 1.5415** (1 / 0.6487 = 1.541545; review RB I-1 corrected an earlier 1.5416, which changes no AUD figure), the inverse of the Reserve Bank of Australia rate of **0.6487 USD per AUD for 23 Dec 2026**
 [R1]. GST 10% as each provider states (§2). These figures exclude card foreign-currency fees and exchange movement for the
 USD-billed providers. No add-on (backups, snapshots, extra IPv4) is included, because the runbook recommends none.
 
@@ -141,7 +143,7 @@ The owner records each answer, verbatim with its date and the sender, in the qua
 
 | # | Question | Q / X | Vultr | BinaryLane | Linode |
 |---|---|---|---|---|---|
-| W1 | Is the chosen plan's disk physically in the hypervisor host that runs the VM (direct-attached or host RAID), and never network block storage (Ceph, iSCSI, SAN, NFS or similar)? | **Q2** | recommended (documented [V3]) | **required: blocks the plan choice** | **required** |
+| W1 | Is the chosen plan's disk physically in the hypervisor host that runs the VM (direct-attached or host RAID), and never network block storage (Ceph, iSCSI, SAN, NFS or similar)? | **Q2** | needed for an unconditional Q2 (published wording only [V3]; without a reply, an owner decision, not made here) | **required: blocks the plan choice** | **required** |
 | W2 | With backups and snapshots off, does the provider keep any other copy of the disk (replicas, platform backups, migration leftovers), and where? | X4, confidentiality | ask | documented "no other platform-level copies" [S3]; confirm it still applies | ask |
 | W3 | How is maintenance done for this plan: live migration of the local disk, or reboot? With what notice? What happens when a live migration fails? | X6, Q7 risk | ask (live migration documented [V4]) | ask (undocumented) | documented [L3] |
 | W4 | For a new account opened on 23–24 Dec: how long does the review or verification take over the holidays, and is any outbound port (in particular TCP 22) blocked until it completes? | Q7, schedule | ask | **ask: Port Blocking blocks outbound 22 until the review [S8]** | ask |
@@ -149,6 +151,7 @@ The owner records each answer, verbatim with its date and the sender, in the qua
 | W6 | Can provider staff, or a panel feature (password reset, console, rescue boot), read or change the VM's disk or credentials? Is any agent installed in the image, and is the initial root password retained anywhere after it is changed? | Q1, Q3 records | ask (the default password is shown in the portal [V5]) | ask | ask |
 | W7 | Are outbound TCP 587, 465 and 2525 open for authenticated mail submission to a third-party relay? | X7 (the alarm route) | 465/587 documented [V10] (search) | ask | ask |
 | W8 | Do the disk, and any copy under W2, stay in the chosen city and in Australia? | X5 | ask | documented in Australia [S6] | ask |
+| W9 | Does the instance's public IPv4 address stay the same for the life of the instance, including across migration, maintenance, stop/start, reinstall and resize? | Q4, Q7 (production's `from=` and firewall rule for M, the pin's `address=`) | ask | ask | ask |
 
 ## 6. Sources (all read 23 Dec 2026)
 

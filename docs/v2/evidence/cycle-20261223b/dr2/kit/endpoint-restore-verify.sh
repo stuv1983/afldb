@@ -52,10 +52,11 @@ fi
 
 STAMP=$(date -u +%FT%TZ)
 say() { printf '%s %s\n' "$STAMP" "$*" | tee -a "$LOG"; }
-W=''; STARTED=0
+W=''; LOGD=''; STARTED=0
 cleanup() {
   if [[ "$STARTED" == 1 ]]; then "${RUNAS[@]}" "$PGBIN/pg_ctl" -D "$W/data" -m immediate -w stop > /dev/null 2>&1 || true; fi
   [[ -n "$W" && -d "$W" ]] && rm -rf -- "$W"
+  [[ -n "$LOGD" && -d "$LOGD" ]] && rm -rf -- "$LOGD"
 }
 trap cleanup EXIT
 fail() {
@@ -72,14 +73,20 @@ if [[ -z "$NAME" ]]; then
   [[ -n "$marker" ]] || fail "no .verified-<dump> marker in $DEST"
   NAME=$(basename "$marker"); NAME=${NAME#.verified-}
 fi
-[[ "$NAME" =~ ^[A-Za-z0-9_]+-[0-9]{8}-[0-9]{6}\.dump$ ]] || fail "unexpected dump name"
+# An unexpected name is never printed (review RB I-5): it may come from a marker the pull account wrote.
+[[ "$NAME" =~ ^[A-Za-z0-9_]+-[0-9]{8}-[0-9]{6}\.dump$ ]] || { NAME=invalid-name; fail "unexpected dump name"; }
 [[ -f "$DEST/$NAME" && -f "$DEST/$NAME.sha256" ]] || fail "dump or sidecar missing"
 
 umask 077
 mkdir -p "$WORK_ROOT" || fail "cannot create $WORK_ROOT"
-[[ "$(stat -c %U "$WORK_ROOT")" == "$RV_USER" ]] || fail "$WORK_ROOT is not owned by $RV_USER (install step R-3 creates it)"
+[[ "$(stat -c %U "$WORK_ROOT")" == "$RV_USER" ]] || fail "$WORK_ROOT is not owned by $RV_USER (ENDPOINT-RUNBOOK M-14 creates it)"
 W=$(mktemp -d "$WORK_ROOT/rv.XXXXXX") || fail "mktemp failed"
 chmod 700 "$W"
+# Review RB L-5: once $W belongs to the restore user, a hostile dump's SQL (run as the throwaway superuser) can act as that user
+# inside $W. Root therefore never opens, writes or reads a file in $W after the chown: the logs root writes go to LOGD, a
+# directory of root's own, and the server's own log in $W is read only through the restore user.
+LOGD=$(mktemp -d) || fail "mktemp (log dir) failed"
+chmod 700 "$LOGD"
 # The copy directory belongs to the pull account, which root does not trust (QUALIFY-OFFHOST Q5). Root therefore copies the
 # dump and its sidecar WITHOUT following links (cp -P), refuses anything that is not then a regular file, reads the sidecar only
 # from its copy, and hashes the COPY: the hash proven is the hash of the bytes restored, and no file the pull account points at
@@ -89,24 +96,25 @@ cp -P -- "$DEST/$NAME" "$W/$NAME" && cp -P -- "$DEST/$NAME.sha256" "$W/$NAME.sha
 [[ "$(wc -l < "$W/$NAME.sha256")" -eq 1 ]] || fail "sidecar is not one line"
 want=$(awk 'NR==1 {print $1}' "$W/$NAME.sha256"); named=$(awk 'NR==1 {sub(/^\*/, "", $2); print $2}' "$W/$NAME.sha256")
 [[ "$want" =~ ^[0-9a-f]{64}$ && "$named" == "$NAME" ]] || fail "sidecar does not name this dump"
-[[ -z "${RUNAS[*]}" ]] || chown -R "$RV_USER": "$W" || fail "chown work dir"
 got=$(sha256sum < "$W/$NAME" | cut -d' ' -f1)
 [[ "$got" == "$want" ]] || fail "sha256 of the copy $got differs from the sidecar $want"
+# Hashed above while root alone owns $W (review RB L-5); only now is it handed to the restore user.
+[[ -z "${RUNAS[*]}" ]] || chown -R "$RV_USER": "$W" || fail "chown work dir"
 
 T0=$(date +%s)
 "${RUNAS[@]}" mkdir -m 700 "$W/sock" || fail "socket dir"
-"${RUNAS[@]}" "$PGBIN/initdb" -D "$W/data" -U "$RV_USER" --auth-local=peer --auth-host=reject -E UTF8 --locale=C.UTF-8 > "$W/initdb.log" 2>&1 \
-  || fail "initdb failed: $(tail -n 3 "$W/initdb.log" | tr '\n' ' ')"
+"${RUNAS[@]}" "$PGBIN/initdb" -D "$W/data" -U "$RV_USER" --auth-local=peer --auth-host=reject -E UTF8 --locale=C.UTF-8 > "$LOGD/initdb.log" 2>&1 \
+  || fail "initdb failed: $(tail -n 3 "$LOGD/initdb.log" | tr '\n' ' ')"
 "${RUNAS[@]}" "$PGBIN/pg_ctl" -D "$W/data" -l "$W/pg.log" -w -t 60 \
   -o "-c listen_addresses='' -c unix_socket_directories='$W/sock' -p $PORT -c fsync=off" start > /dev/null 2>&1 \
-  || fail "cluster did not start: $(tail -n 3 "$W/pg.log" 2> /dev/null | tr '\n' ' ')"
+  || fail "cluster did not start: $("${RUNAS[@]}" tail -n 3 "$W/pg.log" 2> /dev/null | tr '\n' ' ')"
 STARTED=1
 PSQL=("${RUNAS[@]}" "$PGBIN/psql" -X -q -A -t -v ON_ERROR_STOP=1 -h "$W/sock" -p "$PORT" -U "$RV_USER")
 "${RUNAS[@]}" "$PGBIN/createdb" -h "$W/sock" -p "$PORT" -U "$RV_USER" rv || fail "createdb failed"
 # --no-owner --no-acl: the dump's roles (afldb_app, afldb_owner, ...) do not exist here and are not the subject of this check.
 # --exit-on-error: any other error fails the verification; nothing is ignored.
-"${RUNAS[@]}" "$PGBIN/pg_restore" --exit-on-error --no-owner --no-acl -h "$W/sock" -p "$PORT" -U "$RV_USER" -d rv "$W/$NAME" > "$W/restore.log" 2>&1 \
-  || fail "pg_restore failed: $(tail -n 3 "$W/restore.log" | tr '\n' ' ')"
+"${RUNAS[@]}" "$PGBIN/pg_restore" --exit-on-error --no-owner --no-acl -h "$W/sock" -p "$PORT" -U "$RV_USER" -d rv "$W/$NAME" > "$LOGD/restore.log" 2>&1 \
+  || fail "pg_restore failed: $(tail -n 3 "$LOGD/restore.log" | tr '\n' ' ')"
 tables=$("${PSQL[@]}" -d rv -c "SELECT count(*) FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema')") || fail "table count query"
 [[ "$tables" =~ ^[0-9]+$ && "$tables" -ge 1 ]] || fail "restored database has no user tables"
 # Exact row count over every user table (count(*), not planner estimates).

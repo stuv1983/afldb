@@ -1,14 +1,14 @@
-RUN /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z host=streamanator user=arm date=2026-12-23T07:25:15Z
+RUN /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074042Z host=streamanator user=arm date=2026-12-23T07:40:42Z
 BYTES UNDER TEST:
 d9544e2638865e2acc8b1e5cc2effc2d08413395fc1e1eff4769b2c3229649f8  offhost-pull.sh
 fd81ca851561b977f0d580ba1a2bfdc75a1cb7612958e215f32fec5e1e746792  afldb-offhost-pull-daily.sh
-606c7cf9ac6ed31aa60ccbc2a70fa958fddd8356754d8c65f794d4fc26f0d020  endpoint-restore-verify.sh
+d80ea6f28683fb007304b89ced7d4e206834ab3a555a67859f7495c6cc9f4260  endpoint-restore-verify.sh
 ba3f2d4a5805bf01590a28597a8e8f90aa0f310fb4f106a55d302d50ff7fc666  alarm-email.sh
 cf664620fee95632904de9e164157fec177c68451c024a14df123a0e846bcda2  fake-smtp.py
 TOOLS: OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024 | rsync  version 3.2.8  protocol version 31 | postgres (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
-TEST PRODUCTION HOST KEY SHA256:Qbz2N5Cw22xzGuey5A7/sxb26GI5riaUeJ65pwSMWzo
+TEST PRODUCTION HOST KEY SHA256:AHVDV+aKOukIp3HYJWzbprPlgow8g78oTabQ19Niu04
 SYNTHETIC SOURCE rows=1004 (3 ledger + 1000 players + 1 auth_users)
-SOURCE DUMP afldb_prod-20261223-175518.dump sha256=7a1629bfd5cb7e8ec859d35ce82b34b6e08b99208ee094d756f07a9482ebfd41 bytes=11761
+SOURCE DUMP afldb_prod-20261223-181113.dump sha256=ca28aad2ef738a31a0f7254622a9fdd3091a1c7d99fa2de525b197f8bc31d83e bytes=11761
 T01 PASS sshd config test (sshd -t) (rc=0)
 T02 PASS sshd listening on 127.0.0.1:2275 with its own host key (rc=0)
 T03 PASS host key pinned: ssh-keyscan key equals the test host key (rc=0)
@@ -47,7 +47,7 @@ T35 PASS retention: after the operator removes the hold, normal retention resume
 T36 PASS F-B1 proposal: the patch is exactly one added line (rc=0)
 T37 PASS F-B1 proposal: with the added line the copy directory stays 0700 after a pull from a 0750 root (exit 0) (rc=0)
 T38 PASS restore-verify: newest verified copy restores; ledger, tables and exact rows match the source (rc=0)
-T39 PASS restore-verify: the named dump afldb_prod-20261223-175518.dump restores (sha256 printed is the source's) (rc=0)
+T39 PASS restore-verify: the named dump afldb_prod-20261223-181113.dump restores (sha256 printed is the source's) (rc=0)
 T40 PASS restore-verify negative: a corrupted copy FAILs on sha256 before any restore (exit 1, alarm) (rc=1)
 T41 PASS restore-verify negative: a truncated archive with a matching sidecar FAILs in pg_restore (exit 1) (rc=1)
 T42 PASS restore-verify negative: a dump that is a symlink is refused, never followed (exit 1) (rc=1)
@@ -64,4 +64,4 @@ T52 PASS alarm sender: delivers to the relay (test plaintext, 127.0.0.1), logs i
 T53 PASS alarm sender: relay unreachable, not sent (exit 1) (rc=1)
 T54 PASS end to end: a failed pull (corrupt dump) reaches the relay through AFLDB_ALARM_CMD=<ops>/alarm-email.sh (wrapper exit 1) (rc=1)
 T55 PASS end to end: a failed restore verification reaches the relay (exit 1) (rc=1)
-SUMMARY pass=55 fail=0 run=/mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T072515Z
+SUMMARY pass=55 fail=0 run=/mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074042Z
