@@ -34,6 +34,15 @@ function LIB() {
     }
     return null;
   };
+  // the z-index of the nearest positioned ancestor with one (0 for ordinary in-flow content): an element painted above a
+  // bar is not covered by it, although elementFromPoint at its (non-hit-testable) focus ring returns the bar
+  const zOf = (el) => {
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+      const s = getComputedStyle(n); const z = parseInt(s.zIndex, 10);
+      if (s.position !== 'static' && !Number.isNaN(z)) return z;
+    }
+    return 0;
+  };
   const scrollRegionOf = (a) => {
     for (let n = a.parentElement; n && n !== document.body; n = n.parentElement) {
       const s = getComputedStyle(n);
@@ -73,6 +82,7 @@ function LIB() {
         const h = document.elementFromPoint(x, y); if (!h || mine(h)) continue;
         const c = chromeOf(h); if (!c || (c.cell && region && region.contains(c.el))) continue;
         if (c.el.contains(a)) continue;
+        if (zOf(a) > zOf(c.el)) continue;
         ringChrome += 1; ringBy[c.name] = (ringBy[c.name] || 0) + 1;
       }
     }
@@ -85,7 +95,7 @@ function LIB() {
       tag: a.tagName.toLowerCase(), text: (a.innerText || a.getAttribute('aria-label') || a.id || '').trim().replace(/\s+/g, ' ').slice(0, 40),
       top: R(r.top), bottom: R(r.bottom), left: R(r.left), right: R(r.right), y: R(scrollY),
       vis: R(vis / tot * 100) / 100, chrome, pin, clip, off, other, ringChrome, by, ringBy, centre,
-      inChrome: own ? own.name : '', inRegion: !!region,
+      inChrome: own ? own.name : '', inRegion: !!region, regionName: region ? nm(region) : '', inCell: !!cell,
     };
   };
   const frames = () => new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(res, 80))));
@@ -185,7 +195,8 @@ function totp(secret) {
         ...key, steps: rs.length,
         covered: content.filter((r) => r.covered).length,
         partChrome: content.filter((r) => r.partChrome).length,
-        partClip: content.filter((r) => r.partClip).length,
+        partClip: content.filter((r) => r.partClip && r.inCell).length,
+        partClipOther: content.filter((r) => r.partClip && !r.inCell).length,
         centreOff: content.filter((r) => r.centre === 'offscreen').length,
         chromeBy: content.filter((r) => r.partChrome).map((r) => Object.keys({ ...r.by, ...r.ringBy }).filter((n) => /\((fixed|sticky)\)/.test(n)).join('+')),
       });

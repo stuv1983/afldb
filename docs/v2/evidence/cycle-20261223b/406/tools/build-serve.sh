@@ -22,7 +22,8 @@ case "${1:?}" in
     out=$A/out/$ws-$design-$tag; [ -e "$out" ] && { echo "REFUSE $out exists"; exit 4; }
     cd $A/$ws/src || exit 4
     rm -rf .next site-design.build.json
-    export AFLDB_SITE_DESIGN=$design AFLDB_BASE_URL=http://127.0.0.1:3750
+    # Build only: the shared host is under load from parallel streams; a 5 s prerender query timeout failed one build.
+    export AFLDB_SITE_DESIGN=$design AFLDB_BASE_URL=http://127.0.0.1:3750 AFLDB_STATEMENT_TIMEOUT_MS=30000
     echo "build $ws $design $tag start $(date -Is) head $(git rev-parse --short HEAD)"
     $H A:build-$ws-$design-$tag -- bash -c "cd $A/$ws/src && $IRB run $DB -- npm run build > $A/logs/build-$ws-$design-$tag.log 2>&1"; rc=$?
     echo "build $ws $design $tag end $(date -Is) rc=$rc $(tr -d '\n ' < site-design.build.json 2>/dev/null)"
