@@ -17,6 +17,7 @@ const STEPS = Number(flag('--steps', '30')); const MODE = flag('--mode', 'search
 const SHOTK = (flag('--shot-steps', '') || '').split(',').filter(Boolean).map(Number);
 const SHOTT = (flag('--shot-texts', '') || '').split(',').filter(Boolean);
 const TOGGLES = (flag('--toggles', '') || '').split(',').filter(Boolean);
+const KEYMOD = flag('--key-mod', ''); const FOCUSWALK = flag('--focus-walk', '') === '1'; // WebKit (Safari default skips links on Tab): step by element.focus() in document order instead // WebKit: 'Alt' makes Tab include links (Safari's Option+Tab)
 const engine = flag('--engine', 'chromium'); const TERM = flag('--term', 'Marcus Bontempelli'); const TYPE = flag('--type', 'Bontemp');
 
 function LIB() {
@@ -127,7 +128,7 @@ function totp(secret) {
       return { text: a.innerText.trim().slice(0, 24), linkLeft: Math.round(r.left * 10) / 10, railPadLeft: Math.round(padLeft * 10) / 10, clips, accentClipped: clips && r.left < padLeft - 0.5, shadow: getComputedStyle(a).boxShadow.slice(0, 60), textLeft: Math.round((r.left + parseFloat(getComputedStyle(a).paddingLeft)) * 10) / 10 };
     }); let first = null; let shotDone = false; const textShots = new Set();
     for (let k = 0; k < STEPS; k += 1) {
-      if (key === 'Shift+Tab' && k === 0) { await page.evaluate(`(${focusables.toString()})().slice(-1)[0]?.focus()`); } else await page.keyboard.press(key);
+      if (key === 'Shift+Tab' && k === 0) { await page.evaluate(`(${focusables.toString()})().slice(-1)[0]?.focus()`); } else if (FOCUSWALK) await page.evaluate((rev) => { const t = [...document.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter((x) => !x.disabled && x.tabIndex >= 0 && x.getClientRects().length && !x.closest('[hidden]') && getComputedStyle(x).visibility !== 'hidden'); if (!t.length) return; const i = t.indexOf(document.activeElement); const n = rev ? (i <= 0 ? t.length - 1 : i - 1) : (i + 1) % t.length; t[n].focus(); }, key === 'Shift+Tab'); else await page.keyboard.press(KEYMOD ? `${KEYMOD}+${key}` : key);
       await settle(page); const s = await page.evaluate(() => window.__a.state());
       if (s.none) { if (k === 0) continue; break; }
       const id = `${s.tag}|${s.text}|${s.left}`; if (first === null) first = id; else if (id === first && k > 2) break;

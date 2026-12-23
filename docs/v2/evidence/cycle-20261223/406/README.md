@@ -80,9 +80,104 @@ grid plus the focus-rect centre at every step), port range changed only (`tools/
 - Rail metrics at 1440 (from the ISSUE-406 admin fix): Chromium ring bottom clipped 13 steps (max 1.8 px), Firefox rail
   partly clipped 14 (max 19 px) and ring bottom 14 (max 1.3 px): the R2-D2 overhang at page scroll 0, recorded before.
 
-## 2. Change
+## 2. Change and after-measurement
 
-See the declaration above; the code and tests are in the commit after this one.
+**Code** (commits `eea1ca11`, lint fix `9b856dc6`, amendment A1 `9a392f6a`):
+
+- `src/components/AdminFocusReveal.tsx` (new) is a client island that renders nothing. It runs
+  `usePinnedFocusReveal(ADMIN_FOCUS_SCOPE)`.
+- `src/app/admin/layout.tsx` mounts it once, inside the signed-in `.admin-shell`.
+- `src/components/site-design/primitives/PinnedFocusReveal.tsx` changes:
+  - new `ADMIN_FOCUS_SCOPE` (`pastFixedBars: false`, `fixedBarEdges: true`);
+  - new `revealEdgesPastFixedBars` (the edge rule, probed inside the viewport, boxes up to half the viewport);
+  - a new optional `fixedBarEdges` scope flag.
+- `DESIGN_FOCUS_SCOPE`, `PLAYERS_PIN_FOCUS_SCOPE`, `revealPastFixedBars` and `revealPinnedFocus` are unchanged.
+- No CSS changed.
+
+**Tests:** `tests/site-design.test.ts` has three new cases:
+
+- the G-2 table-edge scroll through the admin region selector;
+- the G-1 edge rule: bottom bar, top bar, past either viewport edge, and the cases where it does not act (clear box,
+  tall region, box inside the bar). It also covers the measured `/admin/audit` region and shows why the admin scope
+  does not use the centre rule;
+- the scope, the island and the single mount point.
+
+Red results:
+
+- Without the layout mount: 1 failed.
+- Against the `eea1ca11` hook (before A1): 2 failed.
+
+**After-measurement: build `fix-f2`** (isolated Classic build of the branch with A1, same database and method as §1).
+
+| Engine, width | Steps | Wholly covered | Partly covered | Centre off-screen | Rail metrics |
+|---|---|---|---|---|---|
+| Chromium 390 | 750 | 0 | 0 | **2** (was 30: `/admin/nl-search` 30 -> **0**; the 2 are `/admin/audit`'s table region, below) | unchanged |
+| Chromium 1440 | 1,092 | 0 | 0 | 0 | ring bottom 12 (13 before; the R2-D2 overhang) |
+| Firefox 390 | 1,440 | 1 (a tall table region, below) | **0** (was 7) | 7 (tall table regions, below) | unchanged |
+| Firefox 1440 | 1,440 | 0 | 0 | 1 (`/admin/admins` sessions, below) | rail clip 13, ring bottom 13 (14 and 14 before) |
+
+The step counts and the remaining region steps move because two admin pages grow by one row per probe sign-in:
+`/admin` "Recent activity" with `/admin/audit`, and `/admin/admins` live sessions. Every run adds one row, so g0
+(before) and a2 (after) do not see the same data on those pages. Two measurements isolate the code from the data:
+
+- **Sandwich** (`tools/run-sandwich.sh`): base, fix and base again, back to back, on `/admin`, `/admin/audit` and
+  `/admin/admins`, both engines, 390 and 1440 (`results/sw1-3-*`).
+  - The fix is at or below the base on every metric. Firefox 390 partly covered: base 2 / fix 0 / base 2. Wholly
+    covered: 1 / 1 / 2. Centre off-screen: 5 / 5 / 5. Firefox 1440 rail clip: 5 / 5 / 4. Chromium: equal throughout.
+  - The one wholly covered step in base and fix alike is `/admin` "Last 15 events". Firefox makes the table's
+    `.table-wrap` a tab stop and leaves it at top 683 px, the same position in base and fix. Its top border, focus ring
+    and first two rows show above the tab bar (`shots/after/a2-admin-firefox-_admin-390-fwd-badk9.png`). The probe's
+    6x4 sample grid misses that 64 px strip. This is browser behaviour for a scroll region taller than half the
+    viewport, which the declaration leaves to the browser.
+- **Geometry** (`tools/audit-geom.cjs`, `results/audit-geom-f2-vs-base.txt`): Firefox 390 `/admin/audit` Tab 6, the
+  audit table region. Base: top 417.7, scrollY 0. Fix f2: top 417.7, scrollY 0. Fix f1 (before A1): top -910.3,
+  scrollY 1,328. A1 removed the f1 jump.
+
+**G-1 steps (Firefox 390), same data, base then fix** (`tools/run-s.sh`, `results/s0|s2-admin-firefox.json`):
+
+- `/admin/settings` and `/admin/data-editor`: base 6 steps partly under the tab bar (testTo, Send test, Match
+  sheet, Edit details); fix 0.
+
+**Public control** (`results/p0|p2-public-*.json`): `/players`, `/clubs`, `/seasons/2019` and `/draft` at 390 and
+1440, both engines. All 16 full-page captures are byte-identical (sha256) between base and fix.
+
+- `/` differs in every pair, base against base included (`p0`, `p0b`, `p0c`). The home page's "From the vault"
+  draws earlier meetings at random. Viewed: same layout, different meetings
+  (`shots/before/p0b-public-chromium-public-390_.png`, `shots/after-f1/p1-public-chromium-public-390_.png`).
+- `adminNavInDom` is 0 on every public capture.
+
+**Screenshots viewed** (Read; `shots/before/`, `shots/after/`):
+
+- Chromium 390 `/admin/nl-search`, Tab onto the first "Marcus Bontempelli" link.
+  - Before: only a sliver of its ring at the table's left edge; the table scrolled to Reason/Confidence/Review.
+  - After: the link is at the table's left edge with its whole focus ring.
+- Firefox 390 `/admin/settings` "Send test".
+  - Before: its lower quarter is under the tab bar.
+  - After: fully above the bar with its whole ring.
+- Firefox 390 `/admin/data-editor` "Match sheet".
+  - Before: under the bar.
+  - After: clear of the bar with its ring.
+- `shots/after-f1/` keeps the f1 captures:
+  - `/admin/audit`, the measurement that led to A1;
+  - f1's "Send test", the same as f2's.
+
+**Pass criteria:**
+
+1. **Met.** Chromium 390 `/admin/nl-search` off-screen goes from 30 to 0. The capture shows the whole ring.
+2. **Met for the G-1 controls; one qualification.**
+   - Steps partly covered by the tab bar: 7 to 0. Same-data pair 6 to 0. The "Send test" capture is clear.
+   - Firefox 390 still has 1 wholly covered tall-region step. It sits at the same position in base and fix (sandwich),
+     and the declaration and A1 leave tall regions to the browser.
+3. **Met against same-data base runs.** In the sandwich the fix is never above the base.
+   - g0 against a2 differ only on the row-growing pages.
+   - The rail metrics are equal or lower: Chromium ring bottom 13 to 12; Firefox rail clip and ring bottom 14 to 13,
+     with base-to-base variation of 4-5 on the sandwich routes.
+4. **Met on `/players`, and on `/clubs`, `/seasons/2019` and `/draft` as well.** `/` is non-deterministic on the
+   base build itself.
+5. **Met.** The screenshots above were viewed.
+
+WebKit 26.5 after: see §3b.
+
 
 ## 3. Other ISSUE-406 residuals measured in this cycle (no code change)
 
@@ -126,6 +221,10 @@ through an SSH tunnel to 127.0.0.1:3663. This is WebKit, not Safari: no macOS/iO
   the cover when it is absent.
 - **Admin pages, WebKit, focus walk, base:** 390: 942 steps, 0 wholly, 9 partly covered by the fixed tab bar, 3 of them
   with the centre covered (form fields and textareas on `/admin/settings` and others: WebKit reveals a text field's
-  caret, not the whole field); 1440: 0 covered. After-figures in section 4.
+  caret, not the whole field); 1440: 0 covered.
+- **Admin pages, WebKit, focus walk, after (`fix-f2`, `results/wk-admin-fix2-fw.json`):** 390: partly covered 9 -> **0**,
+  centre covered 3 -> **0** (`/admin/settings` 5 -> 0, `/admin/data-editor` 3 -> 0, `/admin/admins` 1 -> 0); 1440
+  unchanged (0 covered; the 2 off-screen-centre steps are `/admin/settings` textareas at top 773.6 px in base and fix;
+  ring bottom 10 -> 10). The f1 build gave the same figures at 390 (`results/wk-admin-fixf1-fw.json`).
 
 Results: `results/wk-*.json`; probes `tools/o-val-probe.cjs`, `tools/o-probe.cjs`.

@@ -1,0 +1,33 @@
+{
+ "label": "p0b-public-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3665",
+ "mode": "public",
+ "at": "2026-12-22T23:05:38.923Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/",
+   "status": 200,
+   "sha256": "a0f12ddc9a9424b882f3217971abcabb3e676813c23517ba00727f5de2ec750e",
+   "bytes": 208252,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1440,
+   "route": "/",
+   "status": 200,
+   "sha256": "77ebba3b0f7fc00fc921440401326bb6a6066999a34d1793a66cdd20f14fcc43",
+   "bytes": 234172,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  }
+ ],
+ "errors": []
+}

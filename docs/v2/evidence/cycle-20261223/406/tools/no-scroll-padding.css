@@ -1,0 +1,1 @@
+html, html:has(.site-header), html:has(.tab-bar) { scroll-padding: 0 !important; }
