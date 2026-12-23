@@ -15,7 +15,31 @@ commit.
 
 ## [Unreleased]
 
+### Player discrepancy decisions survive a rebuild and promotion (ISSUE-421, ISSUE-419) (23 December 2026; PR #115, merge `85b96b41`; migration 120; not on DEV or production)
+
+- **Player discrepancy decisions survive a rebuild and promotion (AFLDB-ISSUE-421, AFLDB-ISSUE-419).**
+  - Migration 120 adds the append-only `data_issue_adjudications` ledger:
+    - it is keyed on stable identity with an evidence fingerprint;
+    - it is reinstated on promotion;
+    - triggers refuse UPDATE and DELETE, and refuse a reopen that does not reverse an acceptance.
+  - The new `tools/migration/replay_data_issue_adjudications.ts` re-applies each standing acceptance after a promotion, keeping the original administrator and reason.
+    - It leaves changed evidence open, and it never undoes a concurrent reopen.
+    - The new `--phase adjudications` promotion check refuses while a replay is outstanding.
+    - `--phase pre-cutover` lists and refuses the human resolutions a promotion would lose.
+  - The discrepancies page:
+    - gains an audited reopen and a per-row decision history;
+    - shows a "not yet replayed" state and banner;
+    - no longer hides the decision text behind the table scroll at 390 px.
+  - A birth-date acceptance needs the player to hold exactly one durable identity.
+
+### Brownlow reader performance and rehearsal-guard engine lock (ISSUE-422, ISSUE-414) (23 December 2026; PR #112; on DEV)
+
+- ISSUE-422: the accepted Brownlow reader behind every public Brownlow figure (club comparison, Brownlow pages, awards, player pages, seasons, Grid Solver Brownlow axes) applies the season acceptance decision once per season instead of once per vote row. The same rows are returned; the plan no longer crosses PostgreSQL's JIT threshold, and the club comparison's Brownlow history query fell from ~200 ms to ~40 ms (streamanator, isolated seeded test database). A load-independent test pins the planned cost below the JIT threshold.
+- ISSUE-414: the rehearsal resolution guard also refuses OpenSSL engines through the deprecated `process.binding('crypto').setEngine` (review R414 N-1). Node 22 remains the only qualified runtime.
+
 ### Search suggestions, design menus, admin side navigation and first-kick-goal links (ISSUE-407, 420, 406, 384) (23 December 2026)
+
+- ISSUE-406 (cycle 23 Dec, PR #114; on DEV): on admin pages, keyboard focus is kept clear of the fixed bottom tab bar (Firefox on phones) and of the consent banner, and a link focused inside a sideways-scrolling admin table is scrolled fully into the table (for example `/admin/nl-search` on phones).
 
 - ISSUE-407: the search box's suggestions list no longer opens on its own on `/search?q=` pages and closes when keyboard focus leaves the box, so it never covers the focused control (all designs); Escape closes it without clearing the field, and Down reopens it.
 - ISSUE-384 (B2-006): linking a first-kick-goal row in `/admin/player-links` takes the season's Opening Round from the declared round table, so a 2027 row linked during rounds 1-2 gets its match instead of none.
@@ -25,6 +49,7 @@ commit.
 ### Public season fixtures page and club upcoming fixtures (ISSUE-411) (23 December 2026)
 
 - Public AFL fixtures (AFLDB-ISSUE-411): `/seasons/[year]/fixtures` lists a season's stored fixture by round with date, venue-local time, venue and status (to be confirmed, cancelled with reason, played with a link to the match); season pages link to it and current clubs show their next six upcoming fixtures. All four site designs. A cancellation shows its reason only when an administrator wrote it; provider cancellations read "Cancelled" or "Abandoned". Admin fixture edits revalidate these pages on every worker (where the revalidation secret is configured); the AFL API settles still post nothing (D-232-3), so a club page's upcoming panel can be up to 24 h stale. The Caddy path-shape allow-list admits `/seasons/<year>/fixtures` (install and reload Caddy with the release).
+- Public fixtures (AFLDB-ISSUE-411, cycle 23 Dec, PR #113; on DEV, which needs no Caddy change): on a phone, a fixture with a provider label ("1st", "Winner of QF1") no longer widens the page; in Footy Record, Stats Desk and Club Archive the fixture round tables keep each date on one line and no longer slide the status under a pinned home team, and the status wraps; the Stats Desk and Club Archive club "Upcoming fixtures" panels keep the date on one line; in Club Archive a hovered fixture row is shaded across every cell, the home team included.
 
 ### Player discrepancies: review and accept without SQL (ISSUE-419) (23 December 2026)
 
@@ -34,7 +59,7 @@ commit.
   - birth-date disagreements with their source evidence, status and proposed resolution.
 - **Acceptance:** an administrator can accept a discrepancy with a required reason. The acceptance is audited (the issue row, the activity log, and for birth dates the data-edit log). The importers keep it on an unchanged re-run and reopen it when the source evidence changes.
 - **What it never does:** acceptance never links or creates a player and never changes a stored birth date.
-- No schema change. Not in CAND-M; DEV and production gain it with a later release.
+- No schema change. Not in CAND-M; on DEV since 23 Dec 2026 (`a46d891799eb-AQCXt31AyXDW5E09JghCr`; reopen and history follow with migration 120); production gains it with a later release.
 
 ### Ladder label contract bounded to its measured span (ISSUE-418) (23 December 2026)
 

@@ -1,0 +1,2 @@
+isolated-pg: afldb_v2_vc23app_test verified (cluster afldb_v2_isolated, 127.0.0.1:55772); running bash
+{"design":"classic","source":"db"}

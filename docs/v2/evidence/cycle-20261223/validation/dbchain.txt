@@ -1,0 +1,81 @@
+== start 2026-12-23T02:33:52Z head 570c90cc23c6686b668acface1d8c20ac2a8e6ac node v22.23.2
+init rc=0 2s 2026-12-23T02:33:54Z
+start rc=0 0s 2026-12-23T02:33:54Z
+roles rc=0 1s 2026-12-23T02:33:55Z
+create-rb rc=0 1s 2026-12-23T02:33:56Z
+rebuild-plan rc=0 2s 2026-12-23T02:33:58Z
+rebuild rc=0 876s 2026-12-23T02:48:34Z
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION PASSED: 91 checks
+  applying 120_data_issue_adjudications.sql ... ok (29 ms)
+gates421-rb rc=1 1s 2026-12-23T02:48:35Z
+isolated-pg: afldb_v2_rb_vc23_test verified (cluster afldb_v2_isolated, 127.0.0.1:55772); running node
+node:internal/modules/package_json_reader:314
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'postgres' imported from /mnt/ssd/afldb-cycle-20261223/M/V/scripts/gates421.mts
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+    at packageResolve (node:internal/modules/esm/resolve:768:81)
+    at moduleResolve (node:internal/modules/esm/resolve:855:18)
+    at defaultResolve (node:internal/modules/esm/resolve:985:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///mnt/ssd/afldb-cycle-20261223/M/V/src/node_modules/tsx/dist/register-C4vWVmug.mjs:2:10932)
+    at resolveDirectorySync (file:///mnt/ssd/afldb-cycle-20261223/M/V/src/node_modules/tsx/dist/register-C4vWVmug.mjs:2:12238)
+    at resolveTsPathsSync (file:///mnt/ssd/afldb-cycle-20261223/M/V/src/node_modules/tsx/dist/register-C4vWVmug.mjs:2:13445) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v22.23.2
+bridge-export rc=0 1s 2026-12-23T02:48:36Z
+bridge child sha256 3a500873d3840e52ad14e2d1b20045f9216523572aeb3a22d6ca765552cb33df
+create-base rc=0 2s 2026-12-23T02:48:38Z
+dg-import rc=0 35s 2026-12-23T02:49:13Z
+analyze-base rc=0 3s 2026-12-23T02:49:16Z
+gates421-base rc=1 0s 2026-12-23T02:49:16Z
+isolated-pg: afldb_v2_vc23base_test verified (cluster afldb_v2_isolated, 127.0.0.1:55772); running node
+node:internal/modules/package_json_reader:314
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'postgres' imported from /mnt/ssd/afldb-cycle-20261223/M/V/scripts/gates421.mts
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+    at packageResolve (node:internal/modules/esm/resolve:768:81)
+    at moduleResolve (node:internal/modules/esm/resolve:855:18)
+    at defaultResolve (node:internal/modules/esm/resolve:985:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveBaseSync (file:///mnt/ssd/afldb-cycle-20261223/M/V/src/node_modules/tsx/dist/register-C4vWVmug.mjs:2:10932)
+    at resolveDirectorySync (file:///mnt/ssd/afldb-cycle-20261223/M/V/src/node_modules/tsx/dist/register-C4vWVmug.mjs:2:12238)
+    at resolveTsPathsSync (file:///mnt/ssd/afldb-cycle-20261223/M/V/src/node_modules/tsx/dist/register-C4vWVmug.mjs:2:13445) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v22.23.2
+status after base: 0
+BASE-READY
+create-ov rc=0 3s 2026-12-23T02:49:19Z
+tierp-dry rc=0 1s 2026-12-23T02:49:20Z
+tierp-apply rc=0 6s 2026-12-23T02:49:26Z
+tier P built on afldb_v2_rb_vc23p_overlay_test: report /mnt/ssd/afldb-cycle-20261223/M/V/tierp/tier-p-report.json; content fingerprint c39bd74a5f94ffec853ef441f5c33098a535647b4d2ae00ac268a6add4186745
+analyze-ov rc=0 3s 2026-12-23T02:49:29Z
+OVERLAY-READY
+create-schema rc=0 0s 2026-12-23T02:49:29Z
+migrate-schema rc=0 3s 2026-12-23T02:49:32Z
+priv-schema rc=0 1s 2026-12-23T02:49:33Z
+SCHEMA-READY
+cli-adjudications-refusal rc=1 1s 2026-12-23T02:49:34Z
+cli-precutover-refusal rc=1 1s 2026-12-23T02:49:35Z
+list rc=0 1s 2026-12-23T02:49:36Z
+afldb_v2_rb_vc23_test	marked	365599767
+afldb_v2_rb_vc23p_overlay_test	marked	377330711
+afldb_v2_vc23base_test	marked	376618007
+afldb_v2_vc23schema_test	marked	17030167
+postgres	unmarked	7756823
+== done 2026-12-23T02:49:36Z
+DBCHAIN-EXIT rc=0
+gates421-afldb_v2_rb_vc23_test-r2 rc=0 2s 2026-12-23T02:51:41Z
+gates421-afldb_v2_vc23base_test-r2 rc=0 1s 2026-12-23T02:51:42Z
+gates421-afldb_v2_rb_vc23p_overlay_test-r2 rc=0 1s 2026-12-23T02:51:43Z

@@ -1,0 +1,34 @@
+isolated-pg: afldb_v2_vc23intp_test verified (cluster afldb_v2_isolated, 127.0.0.1:55772); running npm
+
+> afldb@0.1.0 test:preflight
+> tsx tools/dev/preflight.ts --mode test --expect-base tier-p
+
+AFLDB read-only preflight: test / dev
+No Git fetch, database write, migration, plan write, deploy, or service action will run.
+
+PASS Node v22.23.2 (major 22, as the hosts run)
+PASS platform linux (the authoritative test platform)
+PASS node_modules has vitest
+PASS the test Python (/mnt/ssd/afldb-cycle-20261223/M/V/src/.venv/bin/python, 3.12.3) imports psycopg
+PASS source snapshot data/sources/afltables/fitzroy_core/full-history-20260902
+PASS source snapshot data/sources/draftguru/annual-html-20260826
+PASS source snapshot data/sources/draftguru/person-html-20260826/raw/persons
+PASS source snapshot data/sources/draftguru/full-history-20260826
+PASS source snapshot data/sources/afltables/coaches/coaches-20260905/coaches-20260905-raw.tar
+PASS withheld input data/sources/afl_api/fixtures/afl-api-2025-2026-10-20-014218 absent (expected; no test reads it, AFLDB-ISSUE-413)
+PASS withheld input data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-10-20-014218 absent (expected; no test reads it, AFLDB-ISSUE-413)
+PASS AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT not set (the seven AFLDB-ISSUE-413 Brownlow cases are declared blocked)
+PASS AFLDB_TEST_IMPORT_DATABASE_URL is set
+     value intentionally not printed
+PASS AFLDB_AUTH_DATABASE_URL is set
+     value intentionally not printed
+PASS database reachable via AFLDB_TEST_DATABASE_URL
+     database: afldb_v2_vc23intp_test
+     role: afldb_owner
+PASS migration parity (120/120)
+PASS integration database base tier: seeded
+     clubs=24 organizations=21 afltables_source=1 seasons=131 players=13365 matches=17056 draft_picks=6818 award_winners=3713
+PASS tier P overlay present (seeded base plus the GAP-029 labels and Rookie selections)
+     label_overrides=64 rookie_overrides=8 labelled_matches=64
+
+Test preflight result: READY (0 blocker(s), 0 warning(s)).

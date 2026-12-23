@@ -1,0 +1,63 @@
+app head 570c90cc23c6686b668acface1d8c20ac2a8e6ac status 0
+app npm-ci rc=0
+Version 1.62.1
+pw-install rc=0 chromium-1234 chromium_headless_shell-1234 ffmpeg-1011 firefox-1538 
+create-app rc=0 2s 2026-12-23T02:51:53Z
+design-rows rc=0 1s 2026-12-23T02:51:54Z
+isolated-pg: afldb_v2_vc23app_test verified (cluster afldb_v2_isolated, 127.0.0.1:55772); running node
+stored design rows 0
+resolve-check rc=0 1s 2026-12-23T02:51:55Z
+{"design":"classic","source":"db"}
+build rc=0 297s 2026-12-23T02:56:52Z
+build record: {"design":"classic","source":"db","readAt":"2026-12-23T02:51:56.345Z"} BUILD_ID jkeG0dVCCFQNwEcVUKM43
+⚠ Compiled with warnings in 2.5s
+✓ Compiled successfully in 59s
+  Generating static pages using 4 workers (0/1520) ...
+  Generating static pages using 4 workers (380/1520) 
+  Generating static pages using 4 workers (760/1520) 
+  Generating static pages using 4 workers (1140/1520) 
+✓ Generating static pages using 4 workers (1520/1520) in 65s
+UI-BUILD-EXIT rc=0
+server port 3672 pgid 1918590 health 200 2026-12-23T02:58:45Z
+SMOKE / -> 200  45529 0.024005 
+SMOKE /api/health -> 200  45 0.011304 
+SMOKE /seasons -> 200  158918 0.103584 
+SMOKE /seasons/2026 -> 200  860915 0.041713 
+SMOKE /seasons/2027 -> 200  35266 0.013982 
+SMOKE /seasons/2026/fixtures -> 200  27088 0.104374 
+SMOKE /seasons/2027/fixtures -> 200  27045 0.045641 
+SMOKE /players/scott-pendlebury-11797 -> 200  173124 0.017227 
+SMOKE /players/haydn-bunton-1466 -> 308 http://127.0.0.1:3672/players/bill-henderson-1466 16396 0.067442 
+SMOKE /clubs/footscray -> 200  1107240 0.036624 
+SMOKE /clubs/fitzroy -> 200  1251712 0.036270 
+SMOKE /search?q= -> 200  23751 0.067950 
+SMOKE /search?q=Bontempelli -> 200  25935 0.271277 
+SMOKE /records -> 200  28928 0.014134 
+SMOKE /admin -> 307 http://127.0.0.1:3672/admin/login 12 0.004812 
+SMOKE /admin/login -> 200  24845 0.031215 
+SMOKE /no-such-page-v23 -> 404  24369 0.012698 
+server log error lines: 0
+create-admin rc=0
+ADMIN READY (synthetic, disposable DB afldb_v2_vc23app_test; secret captured 0600, not printed)
+probe-search-chromium rc=0 77s 2026-12-23T03:00:22Z
+probe-walk-chromium rc=0 116s 2026-12-23T03:02:18Z
+probe-admin-chromium rc=0 226s 2026-12-23T03:06:04Z
+probe-search-firefox rc=0 38s 2026-12-23T03:06:42Z
+probe-walk-firefox rc=0 80s 2026-12-23T03:08:02Z
+probe-admin-firefox rc=0 143s 2026-12-23T03:10:25Z
+UI-PROBES-EXIT rc=1
+e2e rc=1 59s 2026-12-23T03:11:24Z
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T03:10:27.661Z",
+    "duration": 56322.090000000004,
+    "expected": 163,
+    "skipped": 3,
+    "unexpected": 24,
+    "flaky": 0
+  }
+}
+UI-E2E-EXIT rc=0
+stopped pgid 1918590; listener: 0

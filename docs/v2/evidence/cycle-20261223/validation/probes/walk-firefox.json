@@ -1,0 +1,208 @@
+{
+ "label": "walk-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3672",
+ "mode": "walk",
+ "at": "2026-12-23T03:06:43.681Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/",
+   "status": 200,
+   "fwd": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  },
+  {
+   "w": 390,
+   "route": "/seasons/2026",
+   "status": 200,
+   "fwd": {
+    "steps": 40,
+    "full": 0,
+    "partial": 1,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 15,
+      "tag": "summary",
+      "text": "Ladder after Round 4",
+      "top": 721.4,
+      "vis": 0.75,
+      "cov": 0.25,
+      "by": "nav.tab-bar(fixed)",
+      "centre": "visible"
+     }
+    ]
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  },
+  {
+   "w": 390,
+   "route": "/clubs/footscray",
+   "status": 200,
+   "fwd": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 28,
+      "tag": "a",
+      "text": "Western Oval",
+      "top": 559.2,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 31,
+      "tag": "a",
+      "text": "Western Oval",
+      "top": 595.6,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 34,
+      "tag": "a",
+      "text": "Western Oval",
+      "top": 632,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 37,
+      "tag": "a",
+      "text": "Western Oval",
+      "top": 668.4,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "offCentre": 4,
+    "offTexts": [
+     "Western Oval@349.1,559.2",
+     "Western Oval@349.1,595.6",
+     "Western Oval@349.1,632",
+     "Western Oval@349.1,668.4"
+    ]
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/",
+   "status": 200,
+   "fwd": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/seasons/2026",
+   "status": 200,
+   "fwd": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/clubs/footscray",
+   "status": 200,
+   "fwd": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  }
+ ],
+ "errors": []
+}

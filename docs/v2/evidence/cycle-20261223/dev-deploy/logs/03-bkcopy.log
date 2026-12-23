@@ -1,0 +1,5 @@
+copy equal: 11 files
+afldb_dev-20261222T233336Z.dump: OK
+live-counts.json: OK
+dump.json: OK
+BACKUP COPY /home/arm/backups/afldb-c1223-devdeploy-20261222T2332Z

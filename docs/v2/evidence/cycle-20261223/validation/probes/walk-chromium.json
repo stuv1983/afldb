@@ -1,0 +1,202 @@
+{
+ "label": "walk-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3672",
+ "mode": "walk",
+ "at": "2026-12-23T03:00:23.661Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/",
+   "status": 200,
+   "fwd": {
+    "steps": 35,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 39,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 32,
+      "tag": "a",
+      "text": "The 1989 season",
+      "top": 105.6,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "offCentre": 1,
+    "offTexts": [
+     "The 1989 season@-65,105.6"
+    ]
+   }
+  },
+  {
+   "w": 390,
+   "route": "/seasons/2026",
+   "status": 200,
+   "fwd": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  },
+  {
+   "w": 390,
+   "route": "/clubs/footscray",
+   "status": 200,
+   "fwd": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 12,
+      "tag": "button",
+      "text": "VENUE\n↕",
+      "top": 490.6,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 16,
+      "tag": "a",
+      "text": "Melbourne Cricket Ground",
+      "top": 522,
+      "vis": 0.16699999999999998,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 18,
+      "tag": "a",
+      "text": "Melbourne Cricket Ground",
+      "top": 558.3,
+      "vis": 0.16699999999999998,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "offCentre": 3,
+    "offTexts": [
+     "VENUE\n↕@365,490.6",
+     "Melbourne Cricket Ground@365,522",
+     "Melbourne Cricket Ground@365,558.3"
+    ]
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/",
+   "status": 200,
+   "fwd": {
+    "steps": 30,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/seasons/2026",
+   "status": 200,
+   "fwd": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/clubs/footscray",
+   "status": 200,
+   "fwd": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 40,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   }
+  }
+ ],
+ "errors": [],
+ "idleTimeouts": 6
+}

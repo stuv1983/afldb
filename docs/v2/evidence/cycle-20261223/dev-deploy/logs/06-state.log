@@ -1,0 +1,14 @@
+2026-12-23T02:51:07Z
+host streamanator
+checkout dev-v2-main a46d891799eb69085b356267f7af5a4382fc7925
+current -> /home/arm/afldb-releases/releases/a46d891799eb-AQCXt31AyXDW5E09JghCr; BUILD_ID AQCXt31AyXDW5E09JghCr; release.json {"schema":"afldb-release/1","id":"a46d891799eb-AQCXt31AyXDW5E09JghCr","revision":"a46d891799eb69085b356267f7af5a4382fc7925","buildId":"AQCXt31AyXDW5E09JghCr","afldbEnv":"development","createdBy":"build","migrationHead":"119_draftguru_gate_app_read.sql","migrationLedger":{"status":"ok","rows":119,"last":"119_draftguru_gate_app_read.sql","namesDigest":"e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf","baseRows":118,"baseLast":"118_fixtures_unconfirmed_participants.sql","baseNamesDigest":"e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b","pending":["119_draftguru_gate_app_read.sql"],"problems":[]},"siteDesign":{"design":"classic","source":"env"},"createdAt":"2026-12-23T02:50:26.626Z","host":"streamanator","node":"v22.23.2","build":{"heapMb":3072,"workers":1,"typecheck":"in-build","typecheckEvidence":null,"minAvailableMb":23365,"peakBuildRssMb":2357,"phases":{"npmci":{"seconds":14,"minAvailableMb":25117,"peakRssMb":943},"build":{"seconds":354,"minAvailableMb":23365,"peakRssMb":2357}},"memTotalMb":32018,"memAvailableAtStartMb":26213,"swapTotalMb":8191,"buildLogSha256":"f47ac30ee8681e61b9e001c64d80074a3427253cf5db35a3cc891290b764bbaa"},"smoke":{"authenticated":true,"health":"ok","buildManifest":200,"css":"/_next/static/css/665db194f3942a84.css","pages":{"/":"200HIT"},"serverOutputWritten":[]},"manifest":{"sha256":"7ac67bf6f86ec7c4139893f9cfaa5f0162a6a654496dc386d3286851cb421bc3","files":13082}}
+previous -> /home/arm/afldb-releases/releases/210ebdc6e781-5U-E3z1ZQ8rxgktERSecF
+expected revision a46d891799eb69085b356267f7af5a4382fc7925: live checkout HEAD equals it: yes; release.json names it: yes
+MainPID=1832536 ExecMainStartTimestamp=Wed 2026-12-23 13:50:48 AEDT ActiveState=active SubState=running FragmentPath=/etc/systemd/system/afldb.service 
+service node: /home/arm/.nvm/versions/node/v22.23.2/bin/node deploy/server-cluster.mjs 
+service node version: v22.23.2
+health: {"status":"ok","database":"ok","latencyMs":2}
+      4 x-afldb-worker: 1 x-afldb-build: AQCXt31AyXDW5E09JghCr 
+      4 x-afldb-worker: 2 x-afldb-build: AQCXt31AyXDW5E09JghCr 
+      4 x-afldb-worker: 3 x-afldb-build: AQCXt31AyXDW5E09JghCr 
+      4 x-afldb-worker: 4 x-afldb-build: AQCXt31AyXDW5E09JghCr 
