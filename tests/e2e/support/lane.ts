@@ -34,6 +34,9 @@ export const TAGS = {
 
 const DEFAULT_SEEDED_BASE_URL = 'http://127.0.0.1:3100';
 
+/** The environment a lane reads: `process.env`, or a plain record in the unit tests. */
+export type E2eEnv = Readonly<Record<string, string | undefined>>;
+
 export function isLoopbackUrl(raw: string): boolean {
   let url: URL;
   try { url = new URL(raw); } catch { return false; }
@@ -67,7 +70,7 @@ export type LaneSettings = {
 /**
  * The seeded lane: loopback only. With no base URL the config starts the standalone build on 3100.
  */
-export function seededLane(env: NodeJS.ProcessEnv): LaneSettings {
+export function seededLane(env: E2eEnv): LaneSettings {
   const given = env.AFLDB_E2E_BASE_URL;
   const baseURL = given ?? DEFAULT_SEEDED_BASE_URL;
   if (!isLoopbackUrl(baseURL)) {
@@ -82,7 +85,7 @@ export function seededLane(env: NodeJS.ProcessEnv): LaneSettings {
 /**
  * DEV smoke: an explicit loopback base URL (DEV's 127.0.0.1:3100 on the host, or a local SSH tunnel to it).
  */
-export function devSmokeLane(env: NodeJS.ProcessEnv): LaneSettings {
+export function devSmokeLane(env: E2eEnv): LaneSettings {
   const baseURL = env.AFLDB_E2E_BASE_URL;
   if (!baseURL || !isLoopbackUrl(baseURL)) {
     throw new Error(
@@ -99,7 +102,7 @@ export function devSmokeLane(env: NodeJS.ProcessEnv): LaneSettings {
 /**
  * Production parity: refuses unless BOTH the explicit flag and an https production base URL are given.
  */
-export function productionParityLane(env: NodeJS.ProcessEnv): LaneSettings {
+export function productionParityLane(env: E2eEnv): LaneSettings {
   const flag = env.AFLDB_E2E_PRODUCTION_PARITY;
   const baseURL = env.AFLDB_E2E_BASE_URL;
   if (flag !== PRODUCTION_PARITY_FLAG_VALUE) {
@@ -122,7 +125,7 @@ export function productionParityLane(env: NodeJS.ProcessEnv): LaneSettings {
   return { lane: 'prod-parity', baseURL: url.origin, startServer: false };
 }
 
-export function laneSettings(lane: E2eLane, env: NodeJS.ProcessEnv): LaneSettings {
+export function laneSettings(lane: E2eLane, env: E2eEnv): LaneSettings {
   if (lane === 'seeded') return seededLane(env);
   if (lane === 'dev-smoke') return devSmokeLane(env);
   return productionParityLane(env);
