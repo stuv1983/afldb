@@ -292,7 +292,9 @@ Decide the stamp now and use it everywhere: `STAMP=$(date +%Y%m%d-%H%M%S)`.
 **AFLDB-ISSUE-421: count the human resolutions this promotion would lose, BEFORE the freeze.** The
 promotion keeps the rebuilt `data_issues`, so a resolved `unlinked_player_with_games` or
 `dob_conflict` row carrying a human decision survives only through the `data_issue_adjudications`
-ledger (migration 120). A row with a human resolution but no ledger link
+ledger (migration 120). A resolved `dob_internal_conflict` row (the legacy register pass,
+AFLDB-ISSUE-426) has no ledger type under migration 120 and is counted too: the canonical rebuild
+never files that type, so the decision is simply gone after the promotion. A row with a human resolution but no ledger link
 (`details.acceptance.adjudication_id`: operator SQL, a version-1 acceptance from before the ledger) is
 **lost**: the writers file it open again. Count them now, read-only, while the site can still
 record a fix (`--phase pre-cutover` refuses on the same rows under the freeze, when re-accepting is
@@ -314,10 +316,10 @@ BEGIN READ ONLY;
          left(coalesce(d.resolution, ''), 60) AS resolution_start
     FROM data_issues d
    WHERE d.resolved_at IS NOT NULL
-     AND d.issue_type IN ('unlinked_player_with_games', 'dob_conflict')
+     AND d.issue_type IN ('unlinked_player_with_games', 'dob_conflict', 'dob_internal_conflict')
      AND NOT coalesce(d.details ? 'reopened', false)
      AND (d.details -> 'acceptance' ->> 'adjudication_id') IS NULL
-     AND (d.issue_type = 'dob_conflict'
+     AND (d.issue_type IN ('dob_conflict', 'dob_internal_conflict')
           OR (d.resolution IS NOT NULL AND btrim(d.resolution) <> ''
               AND NOT starts_with(d.resolution, 'linked to player ')
               AND d.resolution NOT IN ('no longer reported as having played a senior game',

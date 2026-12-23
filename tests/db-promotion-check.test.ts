@@ -551,6 +551,10 @@ describe('the contract covers every non-football table the migrations create', (
       expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("(d.details -> 'acceptance' ->> 'adjudication_id') IS NULL");
       expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("NOT coalesce(d.details ? 'reopened', false)");
       expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("NOT starts_with(d.resolution, 'linked to player ')");
+      // AFLDB-ISSUE-426: a resolved dob_internal_conflict is a human resolution the promotion loses (no ledger type).
+      expect(UNLEDGERED_RESOLUTIONS_SQL).toContain(
+        "AND d.issue_type IN ('unlinked_player_with_games', 'dob_conflict', 'dob_internal_conflict')");
+      expect(UNLEDGERED_RESOLUTIONS_SQL).toContain("AND (d.issue_type IN ('dob_conflict', 'dob_internal_conflict')");
       for (const writer of ['no longer reported as having played a senior game', 'no longer carried by the DraftGuru source',
         'superseded by keyed tracking (AFLDB-ISSUE-416)']) {
         expect(UNLEDGERED_RESOLUTIONS_SQL).toContain(`'${writer}'`);

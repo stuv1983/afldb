@@ -25,6 +25,13 @@
 
 export const BACKLOG_ISSUE_TYPE = 'unlinked_player_with_games';
 export const DOB_ISSUE_TYPE = 'dob_conflict';
+/**
+ * AFLDB-ISSUE-426: the club register itself asserts more than one date of birth for one player
+ * (tools/migration/enrich_birth_dates.py, the legacy register pass only; the canonical rebuild never files it). Not a
+ * ledger type under migration 120: a human resolution of one is counted by {@link UNLEDGERED_RESOLUTIONS_SQL} as a
+ * resolution a promotion would lose.
+ */
+export const DOB_INTERNAL_ISSUE_TYPE = 'dob_internal_conflict';
 export const BACKLOG_ISSUE_KEY_PREFIX = 'draftguru-person:';
 /** Every acceptance's resolution starts with this, so it can never collide with a writer's own resolution. */
 export const ACCEPTANCE_PREFIX = 'accepted: ';
@@ -227,11 +234,12 @@ export const BACKLOG_LINK_RESOLUTION_PREFIX = 'linked to player ';
 
 /**
  * Review RP MED-3: READ-ONLY count of the human resolutions a promotion would LOSE: resolved `data_issues` rows of the
- * two ledger types that carry a human decision but no ledger link (`details.acceptance.adjudication_id`), so nothing
- * reinstates them (operator-SQL adjudications, settle or other acknowledgements, version 1 acceptances made before the
- * ledger). Backlog: a non-blank resolution that is not one of the writer's own (above). Birth date: every resolved
- * row (the birth-date passes delete, never resolve, a row they file), unless an administrator reopened it. Reopened
- * rows are excluded for both. Columns: issueType, issueId, subject (issue key or player id), resolutionStart.
+ * player-discrepancy types that carry a human decision but no ledger link (`details.acceptance.adjudication_id`), so
+ * nothing reinstates them (operator-SQL adjudications, settle or other acknowledgements, version 1 acceptances made
+ * before the ledger). Backlog: a non-blank resolution that is not one of the writer's own (above). Birth date
+ * (`dob_conflict`, and since AFLDB-ISSUE-426 `dob_internal_conflict`): every resolved row (the birth-date passes
+ * delete, never resolve, a row they file), unless an administrator reopened it. Reopened rows are excluded for all.
+ * Columns: issueType, issueId, subject (issue key or player id), resolutionStart.
  * The pre-cutover promotion check lists them; docs/production-promotion.md §4 carries this text for a manual read.
  */
 export const UNLEDGERED_RESOLUTIONS_SQL = `
@@ -240,10 +248,10 @@ export const UNLEDGERED_RESOLUTIONS_SQL = `
          left(coalesce(d.resolution, ''), 60) AS "resolutionStart"
     FROM data_issues d
    WHERE d.resolved_at IS NOT NULL
-     AND d.issue_type IN ('${BACKLOG_ISSUE_TYPE}', '${DOB_ISSUE_TYPE}')
+     AND d.issue_type IN ('${BACKLOG_ISSUE_TYPE}', '${DOB_ISSUE_TYPE}', '${DOB_INTERNAL_ISSUE_TYPE}')
      AND NOT coalesce(d.details ? '${REOPENED_DETAILS_KEY}', false)
      AND (d.details -> 'acceptance' ->> 'adjudication_id') IS NULL
-     AND (d.issue_type = '${DOB_ISSUE_TYPE}'
+     AND (d.issue_type IN ('${DOB_ISSUE_TYPE}', '${DOB_INTERNAL_ISSUE_TYPE}')
           OR (d.resolution IS NOT NULL AND btrim(d.resolution) <> ''
               AND NOT starts_with(d.resolution, '${BACKLOG_LINK_RESOLUTION_PREFIX}')
               AND d.resolution NOT IN (${BACKLOG_WRITER_RESOLUTIONS.map((r) => `'${r}'`).join(', ')})))

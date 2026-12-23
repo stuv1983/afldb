@@ -13,6 +13,7 @@ import {
   ADJUDICATION_SUBJECT_LOCK_SQL,
   BACKLOG_ISSUE_KEY_PREFIX,
   BACKLOG_ISSUE_TYPE,
+  DOB_INTERNAL_ISSUE_TYPE,
   DOB_ISSUE_TYPE,
   REOPENED_DETAILS_KEY,
   REOPENED_FROM_DETAILS_KEY,
@@ -24,7 +25,7 @@ import {
 } from '@/lib/data-issue-adjudication';
 
 export {
-  ACCEPTANCE_PREFIX, ACCEPTANCE_WORKFLOW, BACKLOG_ISSUE_KEY_PREFIX, BACKLOG_ISSUE_TYPE, DOB_ISSUE_TYPE,
+  ACCEPTANCE_PREFIX, ACCEPTANCE_WORKFLOW, BACKLOG_ISSUE_KEY_PREFIX, BACKLOG_ISSUE_TYPE, DOB_INTERNAL_ISSUE_TYPE, DOB_ISSUE_TYPE,
 } from '@/lib/data-issue-adjudication';
 
 /**
@@ -692,6 +693,103 @@ export async function listBirthDateDisagreements(
     return {
       filter: input.filter, rows, counts: counts ?? { open: 0, accepted: 0, resolvedOther: 0 }, awaitingReplay: awaiting.size,
     };
+  });
+}
+
+/* ------------------------------------------------------------------ *
+ * Read model: internal birth-date conflicts (AFLDB-ISSUE-426)
+ * ------------------------------------------------------------------ */
+
+export const INTERNAL_DOB_STATUS_FILTERS = ['open', 'resolved'] as const;
+export type InternalDobStatusFilter = (typeof INTERNAL_DOB_STATUS_FILTERS)[number];
+
+/** One date the club register asserts; `registerRows` null = not recorded (a version-1 row), never zero. */
+export type InternalDobAssertion = { date: string; registerRows: number | null };
+
+export type InternalDobConflictRow = {
+  issueId: string;
+  playerId: number;
+  playerName: string;
+  playerSlug: string | null;
+  /** The stored (canonical) date; null = unknown (never shown as a date). */
+  storedDob: string | null;
+  dobConfidence: string | null;
+  dobDisputed: boolean;
+  detectedAt: string;
+  resolvedAt: string | null;
+  resolution: string | null;
+  /** 2 for the AFLDB-ISSUE-426 evidence shape; null for a version-1 row, which records the dates only. */
+  detailsVersion: number | null;
+  /** The AFL Tables profile the register rows were matched on (the source record key); null = not recorded. */
+  externalId: string | null;
+  asserted: InternalDobAssertion[];
+  /** The stored date when the writer last recorded the conflict; null = none recorded then (or a version-1 row). */
+  existingAtDetection: string | null;
+  evidence: DobEvidenceRow[];
+  /** A resolved row with no AFLDB-ISSUE-421 ledger link: a promotion loses it (the residual-loss gate counts it). */
+  unledgered: boolean;
+};
+
+/**
+ * `dob_internal_conflict` rows (tools/migration/enrich_birth_dates.py, the legacy register pass): the register itself
+ * asserts more than one date of birth for one player, and no date was applied. Every asserted date with its register
+ * row count, the profile path, the stored date and the player's recorded birth evidence. Read only; bounded to
+ * {@link DISCREPANCY_PAGE_SIZE}.
+ */
+export async function listInternalBirthDateConflicts(
+  input: { filter: InternalDobStatusFilter; limit?: number },
+  executor: postgres.Sql = sql,
+): Promise<{ filter: InternalDobStatusFilter; rows: InternalDobConflictRow[]; counts: { open: number; resolved: number } }> {
+  if (!(INTERNAL_DOB_STATUS_FILTERS as readonly string[]).includes(input.filter)) {
+    throw new Error(`unknown internal birth-date status filter: ${String(input.filter)}`);
+  }
+  const limit = input.limit ?? DISCREPANCY_PAGE_SIZE;
+  return executor.begin(async (tx) => {
+    await tx.unsafe('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY');
+    const [counts] = await tx.unsafe<{ open: number; resolved: number }[]>(`
+      SELECT count(*) FILTER (WHERE resolved_at IS NULL)::int AS open,
+             count(*) FILTER (WHERE resolved_at IS NOT NULL)::int AS resolved
+        FROM data_issues WHERE entity_type = 'player' AND issue_type = '${DOB_INTERNAL_ISSUE_TYPE}'`);
+    const raw = await tx.unsafe<(Omit<InternalDobConflictRow, 'asserted' | 'evidence'> & { asserted: unknown; evidence: unknown })[]>(`
+      SELECT d.id::text AS "issueId", d.entity_id::int AS "playerId", p.display_name AS "playerName", p.slug AS "playerSlug",
+             p.dob::text AS "storedDob", p.dob_confidence::text AS "dobConfidence", coalesce(p.dob_disputed, false) AS "dobDisputed",
+             to_char(d.detected_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "detectedAt",
+             to_char(d.resolved_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "resolvedAt",
+             d.resolution,
+             CASE WHEN jsonb_typeof(d.details -> 'version') = 'number' THEN (d.details ->> 'version')::int END AS "detailsVersion",
+             CASE WHEN jsonb_typeof(d.details -> 'external_id') = 'string' THEN d.details ->> 'external_id' END AS "externalId",
+             CASE WHEN jsonb_typeof(d.details -> 'existing_at_detection') = 'string'
+                  THEN d.details ->> 'existing_at_detection' END AS "existingAtDetection",
+             (d.resolved_at IS NOT NULL AND (d.details -> 'acceptance' ->> 'adjudication_id') IS NULL
+               AND NOT coalesce(d.details ? '${REOPENED_DETAILS_KEY}', false)) AS unledgered,
+             coalesce((
+               SELECT jsonb_agg(jsonb_build_object(
+                        'date', x.value,
+                        'registerRows', CASE WHEN jsonb_typeof(d.details -> 'occurrences' -> x.value) = 'number'
+                                             THEN d.details -> 'occurrences' -> x.value END)
+                      ORDER BY x.value)
+                 FROM jsonb_array_elements_text(CASE WHEN jsonb_typeof(d.details -> 'dates') = 'array'
+                                                     THEN d.details -> 'dates' ELSE '[]'::jsonb END) AS x(value)), '[]'::jsonb) AS asserted,
+             coalesce((
+               SELECT jsonb_agg(jsonb_build_object(
+                        'source', s.key, 'evidenceType', e.evidence_type, 'dob', e.dob::text, 'externalId', e.external_id,
+                        'occurrences', e.occurrences, 'notes', e.notes, 'isStored', e.id = p.dob_evidence_id)
+                      ORDER BY e.dob, s.key, e.id)
+                 FROM player_birth_evidence e JOIN sources s ON s.id = e.source_id
+                WHERE e.player_id = p.id), '[]'::jsonb) AS evidence
+        FROM data_issues d
+        LEFT JOIN players p ON p.id = d.entity_id
+       WHERE d.entity_type = 'player' AND d.issue_type = '${DOB_INTERNAL_ISSUE_TYPE}'
+         AND (CASE WHEN $1::text = 'open' THEN d.resolved_at IS NULL ELSE d.resolved_at IS NOT NULL END)
+       ORDER BY CASE WHEN $1::text = 'open' THEN d.id END ASC, d.resolved_at DESC NULLS LAST, d.id DESC
+       LIMIT $2`, [input.filter, limit]);
+    const rows: InternalDobConflictRow[] = raw.map((r) => ({
+      ...r,
+      playerName: r.playerName ?? `player ${r.playerId}`,
+      asserted: Array.isArray(r.asserted) ? r.asserted as InternalDobAssertion[] : [],
+      evidence: Array.isArray(r.evidence) ? r.evidence as DobEvidenceRow[] : [],
+    }));
+    return { filter: input.filter, rows, counts: counts ?? { open: 0, resolved: 0 } };
   });
 }
 

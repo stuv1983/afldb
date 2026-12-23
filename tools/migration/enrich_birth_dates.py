@@ -169,11 +169,68 @@ def _describe_dob_conflict(existing_dob, disputed_by: dict) -> str:
     )
 
 
+# AFLDB-ISSUE-426: dob_internal_conflict -- the club register itself asserts
+# more than one date for one player. Version 2 of its details records the
+# evidence an administrator adjudicates: the AFL Tables profile the register
+# rows were matched on (external_id), every asserted date with its number of
+# register rows, and the stored date at detection (JSON null = no recorded
+# date: unknown, never a date). Version 1 was {"dates": [...]} only.
+INTERNAL_DETAILS_VERSION = 2
+INTERNAL_EVIDENCE_TYPE = "club_player_register"
+
+
+def _internal_payload(external_id: str | None, dates: dict, stored) -> dict:
+    ordered = sorted(dates)
+    return {
+        "version": INTERNAL_DETAILS_VERSION,
+        "source": SOURCE_KEY,
+        "evidence_type": INTERNAL_EVIDENCE_TYPE,
+        "external_id": external_id,
+        "dates": [str(d) for d in ordered],
+        "occurrences": {str(d): int(dates[d]) for d in ordered},
+        "existing_at_detection": None if stored is None else str(stored),
+    }
+
+
+def _internal_fingerprint(details) -> tuple | None:
+    """The adjudicable evidence of a dob_internal_conflict row, or None.
+
+    (profile, asserted dates, rows per date, the stored date the decision
+    kept). For a resolved row the kept date is the one its acceptance
+    recorded (``details.acceptance.stored_dob``, written by the AFLDB-ISSUE-426
+    acceptance and replay), otherwise the date at detection; for a payload
+    this run builds it is the date the player holds now. So an adjudication
+    holds exactly while the register asserts the same dates, from the same
+    profile, in the same numbers, and the stored date is unchanged; any other
+    change files the conflict again. A version-1 row (dates only) records too
+    little to be matched and never holds: it is filed again once, in full.
+    """
+    if not isinstance(details, dict) or details.get("version") != INTERNAL_DETAILS_VERSION:
+        return None
+    dates, occurrences = details.get("dates"), details.get("occurrences")
+    if not isinstance(dates, list) or not isinstance(occurrences, dict) or len(dates) < 2:
+        return None
+    acceptance = details.get("acceptance")
+    kept = acceptance.get("stored_dob") if isinstance(acceptance, dict) and "stored_dob" in acceptance \
+        else details.get("existing_at_detection")
+    return (details.get("external_id"), tuple(dates), tuple(sorted(occurrences.items())), kept)
+
+
+def _describe_internal_conflict(payload: dict) -> str:
+    asserted = "; ".join(
+        f"{d} ({n} register row{'s' if n != 1 else ''})" for d, n in payload["occurrences"].items())
+    stored = payload["existing_at_detection"] or "no recorded date"
+    return (
+        "The club register asserts more than one date of birth for this player across its rows: "
+        f"{asserted}. No date has been applied; the stored value ({stored}) is retained pending adjudication."
+    )
+
+
 def reconcile_register_conflicts(
     pg,
     to_fill: list[tuple[int, date, int, str]],
     source_conflicts: list[tuple[int, date, date, str | None]],
-    internal_conflicts: list[tuple[int, list[date]]],
+    internal_conflicts: list[tuple[int, dict[date, int], str | None]],
     agreements: list[tuple[int, date, str | None]],
 ) -> set[int]:
     """Sec 8/10 reconciliation, scoped to this run's resolved population.
@@ -270,28 +327,65 @@ def reconcile_register_conflicts(
                 )
             affected.add(pid)
 
-        # dob_internal_conflict: scoped delete-then-refile over the same
-        # owned population (Sec 10 step 6 / Sec 9) -- single writer, no
-        # aggregation need, the import-first-kick-goal.ts:1305-1312 idiom.
+        # dob_internal_conflict: reconciled over the same owned population
+        # (Sec 10 step 6 / Sec 9), single writer. AFLDB-ISSUE-426: the open
+        # row is refreshed IN PLACE (one per player, migration 072's unique
+        # index), so an unchanged run writes nothing and the issue keeps its
+        # id; a conflict that cleared is withdrawn; and an ADJUDICATED
+        # conflict (a resolved row presenting exactly this evidence, see
+        # _internal_fingerprint) is not filed again. No date is ever applied.
         cur.execute(
-            """DELETE FROM data_issues
+            """SELECT entity_id, details FROM data_issues
                 WHERE entity_type = 'player' AND issue_type = 'dob_internal_conflict'
-                  AND resolved_at IS NULL AND entity_id = ANY(%s)""",
+                  AND resolved_at IS NOT NULL AND entity_id = ANY(%s)
+                  AND NOT coalesce(details ? 'reopened', false)""",  # an audited reopen is not an adjudication
             (list(owned),),
         )
-        for pid, dates in internal_conflicts:
-            cur.execute(
-                """INSERT INTO data_issues
-                     (entity_type, entity_id, issue_type, severity, description, details)
-                   VALUES ('player', %s, 'dob_internal_conflict', 'warning', %s, %s)""",
-                (
-                    pid,
-                    "The club register asserts more than one date of birth for this "
-                    "player across its rows. No date has been applied.",
-                    json.dumps({"dates": [str(d) for d in dates]}, sort_keys=True),
-                ),
-            )
+        held: dict[int, set[tuple]] = defaultdict(set)
+        for entity_id, details in cur.fetchall():
+            fp = _internal_fingerprint(details)
+            if fp is not None:
+                held[entity_id].add(fp)
+        cur.execute(
+            """SELECT id, entity_id, details FROM data_issues
+                WHERE entity_type = 'player' AND issue_type = 'dob_internal_conflict'
+                  AND resolved_at IS NULL AND entity_id = ANY(%s)
+                FOR UPDATE""",
+            (list(owned),),
+        )
+        open_internal = {entity_id: (issue_id, details) for issue_id, entity_id, details in cur.fetchall()}
+
+        desired: dict[int, dict] = {}
+        for pid, dates, external_id in internal_conflicts:
             affected.add(pid)
+            payload = _internal_payload(external_id, dates, current_dob.get(pid))
+            if _internal_fingerprint(payload) in held.get(pid, set()):
+                continue  # adjudicated: this exact evidence was accepted and the stored date it kept still stands
+            desired[pid] = payload
+
+        for pid in owned:
+            issue_id, details = open_internal.get(pid, (None, None))
+            want = desired.get(pid)
+            if want is None:
+                if issue_id is not None:
+                    cur.execute("DELETE FROM data_issues WHERE id = %s", (issue_id,))
+                    affected.add(pid)
+                continue
+            description = _describe_internal_conflict(want)
+            if issue_id is None:
+                cur.execute(
+                    """INSERT INTO data_issues
+                         (entity_type, entity_id, issue_type, severity, description, details)
+                       VALUES ('player', %s, 'dob_internal_conflict', 'warning', %s, %s)""",
+                    (pid, description, json.dumps(want, sort_keys=True)),
+                )
+            elif {k: v for k, v in (details or {}).items() if k != "reopened_from"} != want:
+                # Changed evidence (or a legacy-shape row): the row now records the current evidence. A
+                # `reopened_from` marker is kept only while the evidence it was reopened with is unchanged.
+                cur.execute(
+                    "UPDATE data_issues SET details = %s, description = %s WHERE id = %s",
+                    (json.dumps(want, sort_keys=True), description, issue_id),
+                )
 
     return affected
 
@@ -427,7 +521,7 @@ def main() -> int:
         source_id = source_row[0]
 
     # Classify before writing anything.
-    internal_conflicts: list[tuple[int, list[date]]] = []
+    internal_conflicts: list[tuple[int, dict[date, int], str | None]] = []  # afldb_id, {date: rows}, profile
     to_fill: list[tuple[int, date, int, str]] = []      # afldb_id, dob, occurrences, key
     source_conflicts: list[tuple[int, date, date, str | None]] = []  # afldb_id, existing, asserted, external_id
     agreements: list[tuple[int, date, str | None]] = []  # afldb_id, asserted, external_id
@@ -442,8 +536,8 @@ def main() -> int:
         external_id = profile_urls.get(legacy_id)
 
         if len(dates) > 1:
-            # The register itself disagrees. Do not choose.
-            internal_conflicts.append((afldb_id, sorted(dates)))
+            # The register itself disagrees. Do not choose (never adopt a date).
+            internal_conflicts.append((afldb_id, dict(dates), external_id))
             continue
 
         asserted, occurrences = next(iter(dates.items()))
