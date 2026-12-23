@@ -56,6 +56,15 @@ Classic filter and search fields measured above); Stats Desk sets one token, `--
 Classic 35 %. A design's own fields (Footy Record's search, Stats Desk's header search, Club Archive's fields) keep their own
 rules and do not change. C4e (field colours for untyped, email and password inputs) stays Classic-only.
 
+**Amendment D2c (declared before any D2c code was drafted; found by the Stats Desk after-measurement of `bb520b44`).** The
+`/players` filter selects in Stats Desk sit inside `.ds-reused`, whose own Stats Desk rule sets their border to
+`--border-strong`, so the D rule (at the Classic field specificity) does not reach them: still 1.34:1 (light) and 1.84:1
+(dark) after D.
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **D2c** Stats Desk `.ds-reused select` border: the design's `--border-strong` mixed `--ds-field-edge-mix` (45 %) towards its `--text`, the same edge as D2a | The `/players` filter selects ("Any club", "Any season") take the same darker light / lighter dark 1 px edge as the filter text boxes next to them (after: 3.40 light, 5.17 dark on `--bg-subtle`). Nothing else in the rule changes. | 390, 1440 | Stats Desk `/players` filters, light and dark | Stats Desk as it is now; the D2a text boxes beside them |
+
 **Amendment D, Club Archive entry (written after the Club Archive base measurement, which finished after the D code commit
 `447ede9e`; no Club Archive code was written).** The D mechanism declared above (the zero-specificity placeholder rule reaches
 the reused Classic fields a design does not style itself) already covers the one Club Archive failure, so nothing further
