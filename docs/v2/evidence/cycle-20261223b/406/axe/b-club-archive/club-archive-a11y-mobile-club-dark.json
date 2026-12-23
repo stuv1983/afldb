@@ -1,0 +1,64 @@
+{
+  "route": "club",
+  "path": "/clubs/footscray",
+  "theme": "dark",
+  "project": "a11y-mobile",
+  "design": "club-archive",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3753/clubs/footscray",
+  "wcag": [
+    {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "wcag": [
+        "wcag2a",
+        "wcag141"
+      ],
+      "help": "Links must be distinguishable without relying on color",
+      "nodes": 3,
+      "targets": [
+        "td[data-ds-col=\"player\"][data-ds-align=\"start\"][data-ds-kind=\"text\"] > a[href$=\"don-ross-3906\"]",
+        "td[data-ds-col=\"player\"][data-ds-align=\"start\"][data-ds-kind=\"text\"] > a[href$=\"peter-box-10530\"]",
+        "td[data-ds-col=\"player\"][data-ds-align=\"start\"][data-ds-kind=\"text\"] > a[href$=\"john-kerr-7637\"]"
+      ],
+      "reasons": [
+        "The link has insufficient color contrast of 1.76:1 with the surrounding text. (Minimum contrast is 3:1, link text: #8fb0dc, surrounding text: #ece4d2)   The link has no styling (such as underline) to distinguish it from the surrounding text"
+      ]
+    }
+  ],
+  "bestPractice": [
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "wcag": [],
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+      "nodes": 9,
+      "targets": [
+        "#ca-premierships",
+        "#ca-club-records",
+        "#ca-games-leaders",
+        "#ca-goalkicking-leaders",
+        "#ca-players",
+        "#ca-premiership-players",
+        "#ca-best-and-fairest",
+        "#ca-captains",
+        "#ca-coaches"
+      ],
+      "reasons": [
+        "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 4097
+    },
+    {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "nodes": 3
+    }
+  ]
+}

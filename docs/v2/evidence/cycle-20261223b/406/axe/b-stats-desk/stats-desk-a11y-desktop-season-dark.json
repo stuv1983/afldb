@@ -1,0 +1,18 @@
+{
+  "route": "season",
+  "path": "/seasons/2025",
+  "theme": "dark",
+  "project": "a11y-desktop",
+  "design": "stats-desk",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3753/seasons/2025",
+  "wcag": [],
+  "bestPractice": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 342
+    }
+  ]
+}

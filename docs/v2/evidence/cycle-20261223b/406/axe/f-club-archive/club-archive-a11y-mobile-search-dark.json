@@ -1,0 +1,49 @@
+{
+  "route": "search",
+  "path": "/search?q=Marcus%20Bontempelli",
+  "theme": "dark",
+  "project": "a11y-mobile",
+  "design": "club-archive",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3756/search?q=Marcus%20Bontempelli",
+  "wcag": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 1,
+      "targets": [
+        ".btn"
+      ],
+      "reasons": [
+        "Element has insufficient color contrast of 4.35 (foreground color: #181510, background color: #8a7a5c, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ]
+    }
+  ],
+  "bestPractice": [
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "wcag": [],
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+      "nodes": 1,
+      "targets": [
+        "#players"
+      ],
+      "reasons": [
+        "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 4
+    }
+  ]
+}

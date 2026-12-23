@@ -152,6 +152,13 @@ Totals per engine x width x direction, **before -> after**:
 Per route x width (both directions summed), both engines and both hosts: [`results/route-tables.md`](results/route-tables.md).
 No cell rises.
 
+**Admin, Linux, 390 (synthetic super admin; `/admin/settings`, `/admin`, `/admin/nl-search`; forward and reverse, 268 steps
+per engine; base and fix run back to back on the same data; `results/adm-*.json.gz`):** Chromium partly under chrome
+**7 -> 0** (`/admin/settings` 4, `/admin` 1, `/admin/nl-search` 2: box bottoms at 743.1-743.4 px put the 2 + 2 px ring
+0.1-0.4 px under the tab bar at 747; amendment A2 is what clears them, since the admin scope shares the edge rule);
+Firefox 0 -> 0 (centre off-screen 1 = 1, the tall `/admin` events region). So on base the earlier admin G-1 fix
+still left sub-pixel ring overlaps in Chromium on this host; A2 removes them.
+
 Against the pass criteria (section 0):
 1. **Firefox, partly under chrome -> 0 except declared tall boxes: MET.** What remains at every width is a `.table-wrap`
    that Firefox makes a tab stop of its own and that is taller than half the viewport, so the declared rule leaves it to
@@ -167,7 +174,8 @@ Against the pass criteria (section 0):
    `/clubs/footscray` 390 fwd k16 ("Melbourne Cricket Ground" scrolled out to the right -> table scrolled, link and
    ring visible) and `/seasons/2026` 390 fwd k15 (ring over the tab bar -> clear).
 5. **Windows Firefox 390 `/admin/settings`, forward and reverse: 0 partly covered steps: MET** (57 + 57 steps, before
-   and after; the earlier Stream O G-1 fix holds and the Classic scope leaves `.admin-shell` alone).
+   and after; the earlier Stream O G-1 fix holds and the Classic scope leaves `.admin-shell` alone). Linux Firefox 390:
+   0 -> 0; Linux Chromium 390: 4 -> 0 on `/admin/settings` (A2).
 
 Residual "centre off-screen" counts, identical before and after, row by row:
 - **Firefox, 1024 and 1440 forward (6 and 8 steps):** focus moves along a row of `/draft` cards (107 px tall) whose lower
@@ -179,6 +187,27 @@ Residual "centre off-screen" counts, identical before and after, row by row:
   (`/players` 2,123 px, the match player table 909 px, the player season table 840 px, `/records/most-games` 4,893 px;
   centre off-screen when they take focus), and at 320 one home `.try-chips` chip.
 - **Chromium (1 step):** home `.try-chips` (section 4).
+
+## 2a. Designs: no-change control (base `79c755ae` vs fix `7b1ffb87`)
+
+Six further isolated builds (`AFLDB_SITE_DESIGN` = footy-record, stats-desk, club-archive; base and fix), same database,
+routes and probe, 390 and 1440, both engines. The Classic scope does not run under a design (the `TabBar` that mounts
+it is Classic chrome only, and `.ds-root` is excluded); A1's token reaches design pages only where a design inherits the
+root `--text-faint`, and its underline selectors exclude `.ds-main`.
+
+| design | engine | steps (base = fix) | wholly covered | partly under chrome | table cell clipped | other clipped | centre off-screen |
+|---|---|---|---|---|---|---|---|
+| Footy Record | Chromium 151 | 2,064 | 0 = 0 | 0 = 0 | 0 = 0 | 0 = 0 | 4 = 4 |
+| | Firefox 153 | 2,064 | 0 = 0 | 1 = 1 | 0 = 0 | 0 = 0 | 34 = 34 |
+| Stats Desk | Chromium 151 | 2,088 | 0 = 0 | 18 = 18 | 0 = 0 | 0 = 0 | 4 = 4 |
+| | Firefox 153 | 2,088 | 0 = 0 | 3 = 3 | 0 = 0 | 0 = 0 | 12 = 12 |
+| Club Archive | Chromium 151 | 2,060 | 0 = 0 | 0 = 0 | 0 = 0 | 0 = 0 | 6 = 6 |
+| | Firefox 153 | 2,060 | 0 = 0 | 0 = 0 | 0 = 0 | 0 = 0 | 31 = 31 |
+
+**Identical in every route x width cell, both engines, all three designs** ([`results/design-route-tables.md`](results/design-route-tables.md)):
+criterion 3's "designs unchanged" is MET. The designs' own residual counts (Stats Desk Chromium 18 partly under chrome,
+the designs' Firefox centre-off-screen counts) are pre-existing design behaviour, outside this change and not
+investigated here.
 
 ## 3. Automated accessibility (axe-core)
 
@@ -246,3 +275,41 @@ Career region focused at 390 with a full ring, clear of the tab bar.
 - `color-contrast` needs review on 26 pages (text over images, gradients or overlapping boxes axe cannot resolve), and
   `link-in-text-block` on the club page (links whose surrounding text colour axe cannot resolve); before: the same 26
   pages, and 8 pages for `link-in-text-block`. Not machine-decidable; owner eyeball if wanted.
+
+**Designs, before -> after (`axe/b-<design>`, `axe/f-<design>`; per page: [`axe/design-pages.md`](axe/design-pages.md)):**
+
+| design | before (79c755ae) | after (7b1ffb87) |
+|---|---|---|
+| Footy Record | 4 of 40 pages fail: `/admin/login` only (staff Classic chrome: `color-contrast` 13 nodes light, `link-in-text-block` 4) | **40 of 40 pass** |
+| Stats Desk | 4 of 40 fail: `/admin/login` only (the same 13 + 4 nodes) | **40 of 40 pass** |
+| Club Archive | 10 of 40 fail: `/admin/login` (4 pages, as above) + the club page (4 pages) + search, dark (2 pages) | 6 of 40 fail: the club page and search, dark (unchanged) |
+
+No critical, moderate or minor WCAG finding in any design. The admin login page renders in the staff (Classic) chrome
+under every design, so A1 fixed it everywhere. **Not fixed, design CSS (owner-accepted READY designs; outside this
+pass's declared scope; recommendation only, for an owner decision):**
+- **Club Archive, `/clubs/<club>`, both themes, `link-in-text-block` (serious, 1.4.1 A), 3 nodes per page:** player links
+  in a table cell that also holds other text (`td[data-ds-col="player"] > a`; axe measured the cell text around them)
+  differ from that text by colour alone (1.3:1 light, 1.76:1 dark; 3:1 needed). Recommendation (MED): underline these cell links in
+  `src/styles/designs/club-archive.css` (or Club Archive table links generally); needs a design declaration and builds.
+- **Club Archive, search, dark, `color-contrast` (serious, 1.4.3 AA), 1 node:** the `.btn` text `--text-invert` #181510
+  on `--ds-ca-rule` #8a7a5c is 4.35:1 (4.5:1 needed). Recommendation (LOW, trivial): give the dark `.btn` a background
+  token a few percent lighter than `--ds-ca-rule` (`club-archive.css` lines 169/228 define it).
+- **best-practice `landmark-unique` (moderate, advice, not WCAG):** Footy Record (`#match-log`, `.ds-fr-search`; 8
+  pages), Stats Desk (`.ds-sd-search`, `#ds-sd-rail`; 8 pages), Club Archive (named sections such as `#ca-premierships`,
+  `#players`, `#records`; 28 pages, 110 nodes): several landmarks of one role share no distinguishing name.
+  Recommendation (LOW): give each such region a unique `aria-label`.
+
+## 4. Candidates found, not fixed (outside this scope; no issue ID allocated)
+
+- **Home `.try-chips` (both engines, 320/390):** the horizontal chip scroller under the home search clips its first or
+  last chip when Tab reaches it (17-83 % visible). It is not a table (`.table-wrap`), so the region rule does not cover it;
+  extending the region selector to it would be a small Classic change for a later owner decision.
+- **Firefox tall table regions:** a scrollable `.table-wrap` that Firefox makes a tab stop and that is taller than half
+  the viewport can take focus partly under the 390 px tab bar (match player table, player season table, admin telemetry
+  table). Left to the browser by design (scrolling a 900 px region to fit is not possible); unchanged from base.
+- **Firefox desktop viewport bottom:** focus moving along a row of `/draft` cards half below the viewport is not
+  scrolled (no chrome involved; unchanged).
+- **Tab bar "More" `aria-controls`** (axe needs-review) and the design findings in section 3.
+- **Not covered:** real Safari (WebKit was not run in this pass; Stream O's WebKit emulation is not Safari), assistive
+  technology, touch hardware, signed-in admin pages under axe.
+
