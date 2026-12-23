@@ -1,0 +1,6 @@
+#!/bin/sh
+# AFLDB-ISSUE-362: refuse a commit that adds an authentication digest, e-mail, credential, token,
+# password hash or private address. Installed by `npm run hooks:install` (git config core.hooksPath .githooks;
+# note: that setting is shared by every worktree of this clone). Never prints a matched value.
+root=$(git rev-parse --show-toplevel) || exit 1
+exec node "$root/tools/dev/evidence-check.mjs" --staged

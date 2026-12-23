@@ -9,12 +9,19 @@
  *
  * Row content is hashed as `row::text` ordered by id, so a jsonb, timestamp or NULL difference is a
  * different hash. The output holds counts and digests only (no row values).
+ *
+ * AFLDB-ISSUE-362 (the repository is public): the authentication tables (auth_audit_log, auth_users) are
+ * recorded in <out.json> as { rows, digest: 'host-only' }; their real digests go to the 0600 sidecar
+ * <out>.host-only.json, which must stay on the host. --compare compares the sidecars when both exist and
+ * prints only "host-only <table>: EQUAL|DIFFER".
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 import postgres from 'postgres';
 
 import { checkIsolatedTestDsn } from '@afldb/domain';
+
+import { HOST_ONLY_FILE, isSensitiveTable } from '../dev/evidence-check.mjs';
 
 const LEDGERS = [
   { table: 'award_proposals', references: ['revision_of_id', 'created_by'] },
@@ -27,6 +34,18 @@ const MARKER = 'rb-pop';
 
 type Digest = { rows: number; digest: string };
 const digestOf = (rows: Digest[]): Digest => rows[0] ?? { rows: 0, digest: 'absent' };
+
+/** Real digests of the sensitive tables of the last fingerprint() call; written only to the host-only sidecar. */
+const hostOnly: Record<string, Digest> = {};
+
+/** The sidecar beside an output path: a.json -> a.host-only.json. */
+export const hostOnlyPath = (out: string): string => `${out.replace(/\.json$/i, '')}.host-only.json`;
+
+/** EQUAL/DIFFER per sensitive table; never a value. */
+export function compareHostOnly(a: Record<string, Digest>, b: Record<string, Digest>): string[] {
+  return [...new Set([...Object.keys(a), ...Object.keys(b)])].sort().map((table) =>
+    `host-only ${table}: ${JSON.stringify(a[table]) === JSON.stringify(b[table]) ? 'EQUAL' : 'DIFFER'}`);
+}
 
 async function fingerprint(): Promise<Record<string, unknown>> {
   const url = process.env.AFLDB_OWNER_DATABASE_URL ?? '';
@@ -55,7 +74,15 @@ async function fingerprint(): Promise<Record<string, unknown>> {
     out.ledgers = ledgers;
 
     const canonical: Record<string, Digest> = {};
-    const q = async (name: string, query: string) => { canonical[name] = await hash(query); };
+    const q = async (name: string, query: string) => {
+      const value = await hash(query);
+      if (isSensitiveTable(name) && /^[0-9a-f]{32}$/.test(value.digest)) {
+        hostOnly[name] = value;
+        canonical[name] = { rows: value.rows, digest: 'host-only' };
+      } else {
+        canonical[name] = value;
+      }
+    };
     await q('awards', `SELECT count(*)::int AS rows, md5(coalesce(string_agg(t::text, '|' ORDER BY t.id), '')) AS digest FROM awards t`);
     await q('award_winners', `SELECT count(*)::int AS rows, md5(coalesce(string_agg(t::text, '|' ORDER BY t.id), '')) AS digest FROM award_winners t`);
     await q('data_overrides_award_winners', `SELECT count(*)::int AS rows, md5(coalesce(string_agg(t::text, '|' ORDER BY t.id), '')) AS digest FROM data_overrides t WHERE entity_type = 'award_winners'`);
@@ -121,7 +148,14 @@ async function main(): Promise<void> {
   const [first, a, b] = process.argv.slice(2);
   if (first === '--compare') {
     const differences = diff(JSON.parse(readFileSync(a, 'utf8')), JSON.parse(readFileSync(b, 'utf8')));
-    for (const line of differences) console.log(line);
+    if (existsSync(hostOnlyPath(a)) && existsSync(hostOnlyPath(b))) {
+      const lines = compareHostOnly(JSON.parse(readFileSync(hostOnlyPath(a), 'utf8')), JSON.parse(readFileSync(hostOnlyPath(b), 'utf8')));
+      for (const line of lines) console.log(line);
+      differences.push(...lines.filter((line) => line.endsWith('DIFFER')));
+    } else {
+      console.log('host-only digests: not compared (a .host-only.json sidecar is missing)');
+    }
+    for (const line of differences.filter((line) => !line.startsWith('host-only '))) console.log(line);
     console.log(differences.length === 0 ? 'IDENTICAL' : `${differences.length} DIFFERENCES`);
     process.exitCode = differences.length === 0 ? 0 : 1;
     return;
@@ -129,7 +163,10 @@ async function main(): Promise<void> {
   if (!first) throw new Error('usage: rollback-fingerprint.ts <out.json> | --compare <a.json> <b.json>');
   const result = await fingerprint();
   writeFileSync(first, `${JSON.stringify(result, null, 2)}\n`, { flag: 'wx', mode: 0o600 });
-  console.log(`fingerprint written: ${first}`);
+  const sidecar = hostOnlyPath(first);
+  if (!HOST_ONLY_FILE.test(sidecar)) throw new Error('internal: host-only sidecar name');
+  writeFileSync(sidecar, `${JSON.stringify(hostOnly, null, 2)}\n`, { flag: 'wx', mode: 0o600 });
+  console.log(`fingerprint written: ${first} (authentication digests host-only in ${sidecar}; never commit it)`);
 }
 
 main().catch((error: unknown) => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 2; });

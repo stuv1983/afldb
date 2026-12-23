@@ -44,6 +44,8 @@
     "preflight": "tsx tools/dev/preflight.ts",
     "worktree:bootstrap": "tsx tools/dev/bootstrap-worktree.ts",
     "merge:ready": "tsx tools/dev/merge-readiness.ts",
+    "evidence:check": "node tools/dev/evidence-check.mjs",
+    "hooks:install": "git config core.hooksPath .githooks",
     "current-season:update": "tsx tools/v2/retired-entry.ts current-season:update",
     "settle:afltables": "tsx tools/current-season/settle-afltables.ts",
     "acquire:afl-api": "tsx tools/current-season/acquire-afl-api.ts",

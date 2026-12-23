@@ -10,6 +10,7 @@ import {
   findMigrationConflicts,
   type MigrationFinding,
 } from '../db/migration-safety';
+import { evidenceGateFindings } from './evidence-check.mjs';
 import { lintGateFindings } from './lint-gate';
 
 type Status = 'PASS' | 'WARN' | 'FAIL' | 'INFO';
@@ -44,6 +45,7 @@ The command is read-only: it does not fetch, stage, commit, merge, push, migrate
 It runs the lint ratchet gate (npm run lint:gate; ESLint, a minute or two): a ratchet against the recorded
 existing errors, not clean lint. An increase in any file's error count, a new file with errors, or a gate
 that cannot reach a verdict makes the result BLOCKED.
+It runs the sensitive-evidence check (ISSUE-362) over every commit in main..HEAD; a new finding is BLOCKED.
 It ends with Merge readiness: READY or BLOCKED.`);
 }
 
@@ -241,6 +243,10 @@ export function runMergeReadiness(argv: readonly string[], cwd = process.cwd()):
     // AFLDB-ISSUE-364 (O-2): a ratchet against recorded existing errors, not clean lint. A rise, a
     // new file with errors, or no verdict at all blocks the merge.
     for (const finding of lintGateFindings(root)) report.add(finding.status, finding.label, finding.details);
+
+    // AFLDB-ISSUE-362: no new authentication digest, e-mail, credential or private address in the branch's
+    // commits (each commit, so a value added and later removed still blocks: it would stay in history).
+    for (const finding of evidenceGateFindings(root)) report.add(finding.status, finding.label, finding.details);
 
     let record: ReadinessRecord | undefined;
     const runbook = locateRunbook(root, options);

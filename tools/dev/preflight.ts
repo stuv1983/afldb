@@ -49,6 +49,7 @@ import {
   type SeedCounts,
 } from './test-preflight-core';
 import { resolveTestPython } from '../../tests/python-interpreter';
+import { evidenceGateStep } from './evidence-check.mjs';
 import { rehearsalSourceProblem } from './brownlow-2025-rehearsal-pin';
 
 const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -432,6 +433,10 @@ async function main(): Promise<void> {
   // AFLDB-ISSUE-364: implementation and merge only; a rise in any file's error count, a new file
   // with errors, or a gate that cannot reach a verdict is a FAIL (BLOCKED, exit 1).
   for (const finding of lintGateStep(options.mode, PROJECT_ROOT)) {
+    report.add(finding.status, finding.label, finding.details);
+  }
+  // AFLDB-ISSUE-362: implementation and merge; a new sensitive-evidence finding is a FAIL.
+  for (const finding of evidenceGateStep(options.mode, PROJECT_ROOT)) {
     report.add(finding.status, finding.label, finding.details);
   }
 
