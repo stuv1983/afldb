@@ -4905,6 +4905,12 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(flat.indexOf('input:focus-visible, select:focus-visible { border-color: var(--focus); }')).toBeGreaterThan(flat.indexOf(':where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }'));
     // the edge rule sits after the Classic field rule it overrides (same specificity, later wins)
     expect(flat.indexOf("input:is([type='text'], [type='search'], [type='number']), select { border-color")).toBeGreaterThan(flat.indexOf("input[type='text'], input[type='search'], input[type='number'], select {"));
+    // C4g: the two staff fields the edge rule could not reach
+    expect(flat).toMatch(/\.audit-filters input\[type='date'\] \{[^}]*border: 1px solid color-mix\(in srgb, var\(--border-strong\), var\(--text\) 35%\);/);
+    const links = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/player-links/page.tsx'), 'utf8');
+    const search = links.slice(links.indexOf('type="search"'), links.indexOf('/>', links.indexOf('type="search"')));
+    expect(search).toContain('placeholder=');
+    expect(search).not.toMatch(/\bborder:/);
     // no new root token (the designs' token-completeness contract is unchanged)
     expect(css).not.toContain('--field-border');
   });

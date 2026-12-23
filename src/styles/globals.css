@@ -724,7 +724,8 @@ td.audit-wrap code, td.audit-payload code { font-size: 0.75rem; }
   font-family: var(--font-sans);
   color: var(--text);
   background: var(--bg-raised);
-  border: 1px solid var(--border-strong);
+  /* the same 3:1 edge as the other Classic fields (C4f; was --border-strong, 1.84:1; cycle 24 Dec 2026, amendment C4g) */
+  border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%);
   border-radius: var(--radius);
   min-height: 42px;
   padding: 0.55rem 0.7rem;
