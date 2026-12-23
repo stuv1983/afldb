@@ -613,6 +613,9 @@ test('the match filter and the history page are shareable state', async ({ page 
  * to this stage (its own exit note); FR-3 then reordered the page around
  * it. This is that deferred pass, against the finished FR-3 layout.
  */
+/** Bound for an era-chip client navigation on /clubs/compare (inside the 30 s test timeout). */
+const ERA_NAVIGATION_MS = 15_000;
+
 test('the era explorer narrows rivalry records and match history, resets pagination, and is shareable', async ({ page }) => {
   // Carlton/Collingwood long-history decade witness recorded in the
   // runbook: the 1990s alone carries 19 of the pair's 268 all-time meetings
@@ -626,7 +629,10 @@ test('the era explorer narrows rivalry records and match history, resets paginat
   // Choosing an era is a new population: it drops the page the reader was
   // on, exactly as changing the match-type filter already does.
   await eraNav.getByRole('link', { name: /^1990s/ }).click();
-  await expect(page).toHaveURL(/era=1990/);
+  // A client navigation: the URL changes only once the era's server payload (every rivalry section, re-queried)
+  // has arrived, which on a loaded host has taken longer than the 5 s default (stream V 23 Dec, stream E 23 Dec (b)).
+  // The bound is the navigation's, not the assertion's: what must hold once it lands is unchanged.
+  await expect(page).toHaveURL(/era=1990/, { timeout: ERA_NAVIGATION_MS });
   await expect(page).not.toHaveURL(/page=/);
   await expect(eraNav.getByRole('link', { name: /^1990s/ }))
     .toHaveAttribute('aria-current', 'true');
@@ -674,7 +680,7 @@ test('the era explorer narrows rivalry records and match history, resets paginat
 
   // Choosing "All time" again clears the era from the URL and the chips.
   await eraNav.getByRole('link', { name: 'All time', exact: true }).click();
-  await expect(page).not.toHaveURL(/era=/);
+  await expect(page).not.toHaveURL(/era=/, { timeout: ERA_NAVIGATION_MS });
 });
 
 test('era and match type combine, and both are shareable together', async ({ page }) => {
