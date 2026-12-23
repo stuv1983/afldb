@@ -1,0 +1,4 @@
+{"label":"desktop","consent":false,"rect":[33,373,46,15],"vw":320,"vh":568,"topIsSelf":false,"top":"P.","banner":[290,512],"clicked":"locator.click: Timeout 3000ms exceeded."}
+{"label":"desktop","consent":true,"rect":[33,373,46,15],"vw":320,"vh":568,"topIsSelf":false,"top":"SPAN.sort-content","banner":null,"clicked":"ok"}
+{"label":"mobile","consent":false,"rect":[33,373,46,15],"vw":320,"vh":568,"topIsSelf":false,"top":"P.","banner":[290,512],"clicked":"locator.click: Timeout 3000ms exceeded."}
+{"label":"mobile","consent":true,"rect":[33,373,46,15],"vw":320,"vh":568,"topIsSelf":false,"top":"SPAN.sort-content","banner":null,"clicked":"ok"}

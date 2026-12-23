@@ -497,3 +497,68 @@ A `[tracked gap: …]` skip is never silent: its title names the missing writer 
 So with every dedicated step run and the re-pinned source root set, the only tests that never execute on Linux are the
 complement case, the D-257-9 runtime skip, the two opt-in oracles and the
 real-archive variant. On Windows, more are declared (section 7).
+
+## 10. Browser E2E lanes (`tests/e2e`)
+
+The repo E2E suite runs in three lanes (`tests/e2e/support/lane.ts`). Each is a production build, never `next dev`, and
+each declines analytics consent up front (the fixed cookie banner is not under test here). Identities and counts are
+never hard-coded from one base: `tests/e2e/support/fixtures.ts` names each entity by natural key (name and debut season,
+match date and clubs) and global setup resolves them once per run. Tags route tests: `@seeded-only` (needs the seeded
+database), `@parity` (a pinned historic production value), `@writes` (the server writes, for example every `/search`
+answer is logged). Every spec imports `test` and `expect` from `tests/e2e/support/test.ts`: in the two read-only lanes
+its auto fixture aborts the client health beacon (`/api/health-event`), every non-GET/HEAD request and every
+`/search?q=` answer, and fails the test that attempted one (a Next prefetch of a search link is aborted silently).
+
+| Lane | Config | Target | Fixtures from | Runs |
+|---|---|---|---|---|
+| Seeded (the supported suite) | `playwright.config.ts` (`npm run test:e2e`) | a loopback build on a disposable copy of the seeded base, E2E seed applied | the same database, read-only session; counts from an independent oracle over raw appearances | everything except `@parity` |
+| DEV smoke | `playwright.dev-smoke.config.ts` (`npm run test:e2e:dev-smoke`) | DEV on loopback, read-only | the public autocomplete API | everything except `@parity`, `@seeded-only`, `@writes` |
+| Production parity | `playwright.prod-parity.config.ts` | production, read-only, **future authorised runs only** | the autocomplete API, compared with the pins | `@parity` plus everything except `@seeded-only`, `@writes` |
+
+**Seeded lane (streamanator).** From `$W/src` with the section 4 exports and `IR()`, a seeded base built, and a SEPARATE
+build clone `$W/app` at the revision under test (`npm ci` in it). The E2E seed sets the one thing a rebuilt base lacks
+(the Grid Solver audience `public`, as DEV and production serve it); global setup refuses to run without it. Both the
+seed and global setup prove the target is an isolated disposable copy, as `tests/integration/guard.ts` does: under
+`IR run` (`AFLDB_V2_ISOLATED_PG=1`), an `afldb_v2_*_test` name on loopback at the isolated port, the cluster name and
+marker comment on the connection, and never a `*base_test` database. Global setup also refuses a non-loopback base
+URL, a server that resolves the fixture players to other ids (it reads another database), and a zero oracle count.
+
+```bash
+APP=afldb_v2_<label>app_test PORT=<free port>
+IR create-db $APP --template afldb_v2_<label>base_test          # a disposable copy; the base is never written
+IR run $APP -- bash -c "cd $W/app && npm run e2e:seed"           # BEFORE the build and the server
+export AFLDB_SESSION_SECRET="$(cat <a 0600 file of random hex>)" AFLDB_ENV=development AFLDB_BETA_GATE=off NEXT_TELEMETRY_DISABLED=1
+AFLDB_BASE_URL=http://127.0.0.1:$PORT IR run $APP -- bash -c "cd $W/app && npm run build"
+( export NODE_ENV=production HOSTNAME=127.0.0.1 PORT=$PORT AFLDB_BASE_URL=http://127.0.0.1:$PORT
+  IR run $APP -- bash -c "cd $W/app/.next/standalone && exec node server.js" & )
+IR run $APP -- bash -c "cd $W/app && AFLDB_E2E_BASE_URL=http://127.0.0.1:$PORT npx playwright test"
+```
+
+Global setup prints the resolved fixtures (`[e2e] lane seeded …`). Without `AFLDB_E2E_BASE_URL` the config starts
+`.next/standalone/server.js` on 127.0.0.1:3100 itself (the runner's environment must then carry the server's too).
+
+**DEV smoke (read-only).** On the DEV host against the service's loopback port, or from the workstation through an SSH
+tunnel. `AFLDB_E2E_BETA_ENV_FILE` names an env file holding `AFLDB_SESSION_SECRET` (and `AFLDB_BETA_EPOCH`); global
+setup reads it in-process and mints a 4-hour beta claim into `.playwright/e2e-state/dev-smoke.json` (0600, git-ignored).
+The secret is never printed or passed in argv. No admin sign-in, no database connection, no `@writes` or
+`@seeded-only` test, and the read-only fixture above blocks (and fails on) any write attempt. Traces are off in this
+lane (a trace would hold the claim). Two workers keep the load on shared DEV, and on the autocomplete rate limit, low.
+
+```bash
+AFLDB_E2E_BASE_URL=http://127.0.0.1:3100 AFLDB_E2E_BETA_ENV_FILE=/home/arm/projects/afldb/.env \
+  npx playwright test --config playwright.dev-smoke.config.ts --workers=2   # from a clone at the revision DEV serves
+rm -f .playwright/e2e-state/dev-smoke.json                           # afterwards
+```
+
+**Production parity (do not run without explicit owner authorisation).** Loading the config throws, so nothing runs,
+unless `AFLDB_E2E_PRODUCTION_PARITY=read-only` and `AFLDB_E2E_BASE_URL=https://<production origin>` are both given; it
+also refuses a private or loopback host and a set `AFLDB_TEST_DATABASE_URL`. `tests/e2e/production-parity.spec.ts` holds
+the pins (players 4182, 3702, 1466; match 16887; 117 players for games 200-249 with 16+ finals, recorded Aug-Sep 2026).
+A parity failure is a finding for the operator, never a cue to edit the pin. When authorised, run it with
+`--workers=1`; the read-only fixture applies as in DEV smoke.
+
+**Skips.** Three, by design: two mobile-only checks skip on the desktop project and one keyboard check skips on mobile.
+Expected totals (cycle 23 Dec 2026 (b), Linux Node 22): seeded 192 tests = 189 passed, 0 failed, 3 skipped; DEV smoke 178
+tests = 175 passed, 0 failed, 3 skipped (DEV publishes the 2026 Brownlow count, so the pending-Brownlow journey is
+`@seeded-only`). A skip is never a pass; any other skip or failure is a finding. Evidence:
+`docs/v2/evidence/cycle-20261223b/e2e/`.

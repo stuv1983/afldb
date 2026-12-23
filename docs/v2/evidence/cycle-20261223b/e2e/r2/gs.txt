@@ -1,0 +1,17 @@
+server port 3734 pgid 3092556 health 200 2026-12-23T09:40:16Z
+gs1 rc=0 20s 2026-12-23T09:40:36Z
+    ✓  2 [desktop] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (5.2s)
+    ✓  1 [desktop] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (5.5s)
+    ✓  3 [desktop] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.2s)
+    ✓  4 [desktop] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.3s)
+    ✓  5 [mobile] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.5s)
+    ✓  6 [mobile] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.5s)
+    ✓  7 [mobile] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.5s)
+    ✓  8 [mobile] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (2.6s)
+    8 passed (18.1s)
+stopped pgid 3092556; listener: 0
+server port 3734 pgid 3096109 health 200 2026-12-23T09:41:28Z
+gs2 rc=0 400s 2026-12-23T09:48:08Z
+    306 passed (1.5m)
+  server cell timeouts: 0
+stopped pgid 3096109; listener: 0

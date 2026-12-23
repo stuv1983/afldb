@@ -1,0 +1,171 @@
+[e2e] lane seeded at http://127.0.0.1:3733: scottPendlebury=/players/scott-pendlebury-11797 bobSkilton=/players/bob-skilton-1986 haydnBunton=/players/haydn-bunton-5767 matches={"adelaideStKilda2026":16887} counts={"playersGames200to249Finals16":120} in-progress=2027
+
+Running 4 tests using 4 workers
+
+  ✘  1 [desktop] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only (6.4s)
+  ✘  4 [desktop] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only (6.6s)
+  ✘  3 [mobile] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only (6.6s)
+  ✘  2 [mobile] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only (6.7s)
+
+
+  1) [desktop] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.subtitle')
+    Expected pattern: /(^|[^\d,])120 players\b/
+    Received string:  "119 players · Games 200–249 · Finals ≥ 16"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('.subtitle')
+        14 × locator resolved to <p class="subtitle">…</p>
+           - unexpected value "119 players · Games 200–249 · Finals ≥ 16"
+
+
+      92 |   // the independent oracle (raw appearances, fixtures.ts COUNT_ORACLES), not the page's own query; the
+      93 |   // historic production 117 is asserted in production-parity.spec.ts.
+    > 94 |   await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
+         |                                           ^
+      95 | });
+      96 |
+      97 | test('the old advanced-search URL still resolves, filters intact', { tag: TAGS.seededOnly }, async ({ page }) => {
+        at /mnt/ssd/afldb-cycle-20261223b/E/app2/tests/e2e/journeys.spec.ts:94:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journeys-player-search-state-is-shareable-via-URL-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journeys-player-search-state-is-shareable-via-URL-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-player-search-state-is-shareable-via-URL-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-player-search-state-is-shareable-via-URL-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.subtitle')
+    Expected pattern: /(^|[^\d,])120 players\b/
+    Received string:  "119 players · Games 200–249 · Finals ≥ 16"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('.subtitle')
+        14 × locator resolved to <p class="subtitle">…</p>
+           - unexpected value "119 players · Games 200–249 · Finals ≥ 16"
+
+
+       98 |   await page.goto('/advanced-search?games_min=200&games_max=249&finals_min=16');
+       99 |   await expect(page).toHaveURL('/players?games_min=200&games_max=249&finals_min=16');
+    > 100 |   await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
+          |                                           ^
+      101 | });
+      102 |
+      103 | test('records → category', async ({ page }) => {
+        at /mnt/ssd/afldb-cycle-20261223b/E/app2/tests/e2e/journeys.spec.ts:100:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [mobile] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.subtitle')
+    Expected pattern: /(^|[^\d,])120 players\b/
+    Received string:  "119 players · Games 200–249 · Finals ≥ 16"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('.subtitle')
+        14 × locator resolved to <p class="subtitle">…</p>
+           - unexpected value "119 players · Games 200–249 · Finals ≥ 16"
+
+
+      92 |   // the independent oracle (raw appearances, fixtures.ts COUNT_ORACLES), not the page's own query; the
+      93 |   // historic production 117 is asserted in production-parity.spec.ts.
+    > 94 |   await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
+         |                                           ^
+      95 | });
+      96 |
+      97 | test('the old advanced-search URL still resolves, filters intact', { tag: TAGS.seededOnly }, async ({ page }) => {
+        at /mnt/ssd/afldb-cycle-20261223b/E/app2/tests/e2e/journeys.spec.ts:94:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journeys-player-search-state-is-shareable-via-URL-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journeys-player-search-state-is-shareable-via-URL-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-player-search-state-is-shareable-via-URL-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-player-search-state-is-shareable-via-URL-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [mobile] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.subtitle')
+    Expected pattern: /(^|[^\d,])120 players\b/
+    Received string:  "119 players · Games 200–249 · Finals ≥ 16"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('.subtitle')
+        14 × locator resolved to <p class="subtitle">…</p>
+           - unexpected value "119 players · Games 200–249 · Finals ≥ 16"
+
+
+       98 |   await page.goto('/advanced-search?games_min=200&games_max=249&finals_min=16');
+       99 |   await expect(page).toHaveURL('/players?games_min=200&games_max=249&finals_min=16');
+    > 100 |   await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
+          |                                           ^
+      101 | });
+      102 |
+      103 | test('records → category', async ({ page }) => {
+        at /mnt/ssd/afldb-cycle-20261223b/E/app2/tests/e2e/journeys.spec.ts:100:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [desktop] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only 
+    [desktop] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only 
+    [mobile] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only 
+    [mobile] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only 

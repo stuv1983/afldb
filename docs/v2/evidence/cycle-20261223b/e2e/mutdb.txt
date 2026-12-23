@@ -1,0 +1,10 @@
+create-afldb_v2_e23bmut_test rc=0 5s 2026-12-23T09:06:03Z
+seed-afldb_v2_e23bmut_test rc=0 1s 2026-12-23T09:06:04Z
+corrupt-afldb_v2_e23bmut_test rc=0 1s 2026-12-23T09:06:05Z
+M3 corrupted player 977 finals 16 -> 15 in player_career_stats only; derived count now 119
+server port 3733 pgid 2965014 health 200 2026-12-23T09:06:06Z
+e2e-mutdb rc=1 291s 2026-12-23T09:10:57Z
+E2E mutdb {"startTime":"2026-12-23T09:10:49.125Z","duration":8329.262,"expected":0,"skipped":0,"unexpected":4,"flaky":0}
+MUTDB-CHAIN-EXIT rc=0
+stopped pgid 2965014; listener: 0
+drop-afldb_v2_e23bmut_test rc=0 1s 2026-12-23T09:12:23Z

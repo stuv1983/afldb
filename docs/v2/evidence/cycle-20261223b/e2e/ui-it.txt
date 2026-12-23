@@ -1,0 +1,2 @@
+e2e-it1 rc=1 2026-12-23T07:39:04Z
+STATS {"startTime":"2026-12-23T07:38:18.038Z","duration":46401.575,"expected":185,"skipped":3,"unexpected":2,"flaky":0}

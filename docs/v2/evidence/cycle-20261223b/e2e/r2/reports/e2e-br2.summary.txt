@@ -1,0 +1,6 @@
+STATS {"startTime":"2026-12-23T09:36:44.812Z","duration":71552.65299999999,"expected":187,"skipped":3,"unexpected":2,"flaky":0}
+skipped	desktop	journeys.spec.ts:457	statistical tables stay usable on mobile	skip:mobile-only check	
+skipped	desktop	journeys.spec.ts:739	the comparison stays inside the viewport on mobile	skip:mobile-only check	
+skipped	mobile	journeys.spec.ts:771	the comparison controls are labelled and keyboard-operable	skip:keyboard traversal is a pointer-free check	
+unexpected	desktop	grid-solver.spec.ts:3	Grid Solver Validation		Error: expect(locator).toBeVisible() failed
+unexpected	mobile	grid-solver.spec.ts:3	Grid Solver Validation		Error: expect(locator).toContainText(expected) failed

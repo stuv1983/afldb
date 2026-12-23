@@ -67,6 +67,8 @@
     "test:integration": "vitest run tests/integration/ tests/fitzroy-core-import.test.ts tests/special-records-replay-parity.test.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:e2e:dev-smoke": "playwright test --config playwright.dev-smoke.config.ts",
+    "e2e:seed": "node --import tsx tests/e2e/support/seed.ts",
     "nl:ui": "playwright test --config playwright.nl-stress.config.ts"
   },
   "dependencies": {

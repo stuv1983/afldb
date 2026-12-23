@@ -1,0 +1,1 @@
+Error: The seeded E2E lane runs only against a loopback build (http://127.0.0.1:<port>); got http://10.0.40.100:3100. Use playwright.dev-smoke.config.ts for DEV and playwright.prod-parity.config.ts for production parity.

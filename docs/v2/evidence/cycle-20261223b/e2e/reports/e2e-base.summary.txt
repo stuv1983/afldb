@@ -1,0 +1,28 @@
+STATS {"startTime":"2026-12-23T07:24:08.856Z","duration":72168.57800000001,"expected":163,"skipped":3,"unexpected":24,"flaky":0}
+skipped	desktop	journeys.spec.ts:417	statistical tables stay usable on mobile	skip:mobile-only check	
+skipped	desktop	journeys.spec.ts:693	the comparison stays inside the viewport on mobile	skip:mobile-only check	
+skipped	mobile	journeys.spec.ts:725	the comparison controls are labelled and keyboard-operable	skip:keyboard traversal is a pointer-free check	
+unexpected	desktop	grid-solver.spec.ts:3	Grid Solver Validation		Error: expect(locator).toHaveText(expected) failed
+unexpected	desktop	journeys.spec.ts:110	a mid-century career shows authoritative Brownlow votes		Error: expect(locator).toHaveText(expected) failed
+unexpected	desktop	journeys.spec.ts:119	an unfinished season is visibly provisional		Error: expect(locator).toBeVisible() failed
+unexpected	desktop	journeys.spec.ts:366	a merged club is discoverable by outcome and names its successor		Error: expect(locator).toHaveCount(expected) failed
+unexpected	desktop	journeys.spec.ts:7	home → search → player		Error: expect(page).toHaveURL(expected) failed
+unexpected	desktop	journeys.spec.ts:71	player search state is shareable via URL		Error: expect(locator).toContainText(expected) failed
+unexpected	desktop	journeys.spec.ts:78	the old advanced-search URL still resolves, filters intact		Error: expect(locator).toContainText(expected) failed
+unexpected	desktop	journeys.spec.ts:84	records → category		Error: locator.click: Error: strict mode violation: getByRole('link', { name: 'Most Games' }) resolved to 3 elements:
+unexpected	desktop	journeys.spec.ts:98	stale slug redirects to the canonical URL		Error: expect(page).toHaveURL(expected) failed
+unexpected	desktop	responsive-nav.spec.ts:181	a wide table scrolls inside its own region, not the page		TimeoutError: locator.click: Timeout 10000ms exceeded.
+unexpected	desktop	seo.spec.ts:216	a stale player slug redirects once, permanently		Error: expect(received).toContain(expected) // indexOf
+unexpected	desktop	seo.spec.ts:82	a player page carries valid Person and BreadcrumbList data		Error: expect(received).toBe(expected) // Object.is equality
+unexpected	mobile	grid-solver.spec.ts:3	Grid Solver Validation		Error: expect(locator).toHaveText(expected) failed
+unexpected	mobile	journeys.spec.ts:110	a mid-century career shows authoritative Brownlow votes		Error: expect(locator).toHaveText(expected) failed
+unexpected	mobile	journeys.spec.ts:119	an unfinished season is visibly provisional		Error: expect(locator).toBeVisible() failed
+unexpected	mobile	journeys.spec.ts:366	a merged club is discoverable by outcome and names its successor		Error: expect(locator).toHaveCount(expected) failed
+unexpected	mobile	journeys.spec.ts:7	home → search → player		Error: expect(page).toHaveURL(expected) failed
+unexpected	mobile	journeys.spec.ts:71	player search state is shareable via URL		Error: expect(locator).toContainText(expected) failed
+unexpected	mobile	journeys.spec.ts:78	the old advanced-search URL still resolves, filters intact		Error: expect(locator).toContainText(expected) failed
+unexpected	mobile	journeys.spec.ts:84	records → category		Error: locator.click: Error: strict mode violation: getByRole('link', { name: 'Most Games' }) resolved to 3 elements:
+unexpected	mobile	journeys.spec.ts:98	stale slug redirects to the canonical URL		Error: expect(page).toHaveURL(expected) failed
+unexpected	mobile	responsive-nav.spec.ts:181	a wide table scrolls inside its own region, not the page		TimeoutError: locator.click: Timeout 10000ms exceeded.
+unexpected	mobile	seo.spec.ts:216	a stale player slug redirects once, permanently		Error: expect(received).toContain(expected) // indexOf
+unexpected	mobile	seo.spec.ts:82	a player page carries valid Person and BreadcrumbList data		Error: expect(received).toBe(expected) // Object.is equality

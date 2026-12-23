@@ -1,0 +1,32 @@
+app /mnt/ssd/afldb-cycle-20261223b/E/app2 head e133f327bce0cd5c46a0bc3f3e3436b65ff3e6eb status 0
+app npm-ci rc=0
+create-afldb_v2_e23bapp2_test rc=0 34s 2026-12-23T07:17:49Z
+seed-afldb_v2_e23bapp2_test rc=0 4s 2026-12-23T07:17:53Z
+isolated-pg: afldb_v2_e23bapp2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55840); running bash
+
+> afldb@0.1.0 e2e:seed
+> node --import tsx tests/e2e/support/seed.ts
+
+[e2e:seed] afldb_v2_e23bapp2_test: grid_solver.audience = "public"
+seed-again-afldb_v2_e23bapp2_test rc=0 2s 2026-12-23T07:17:55Z
+[e2e:seed] afldb_v2_e23bapp2_test: grid_solver.audience = "public"
+seed-refuse-base rc=1 1s 2026-12-23T07:17:56Z
+[e2e:seed] Refusing the shared afldb_test: use a disposable copy of the seeded base.
+isolated-pg: afldb_v2_e23bapp2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55840); running node
+## SELECT key, value, value::text AS raw, updated_by FROM site_settings
+{"key":"grid_solver.audience","value":"\"public\"","raw":"\"\\\"public\\\"\"","updated_by":null}
+build-3731 rc=1 2543s 2026-12-23T08:00:26Z
+build record: {"design":"classic","source":"db","readAt":"2026-12-23T07:56:21.354Z"} BUILD_ID  rev 4b8f264a5fa30cfeda1b74c493f0cfb908fa981b
+server port 3731 pgid 2504299 health 000 2026-12-23T08:02:27Z
+e2e-br1 rc=1 47s 2026-12-23T08:03:14Z
+E2E br1 {"startTime":"2026-12-23T08:02:44.645Z","duration":29883.129999999997,"expected":0,"skipped":3,"unexpected":187,"flaky":0}
+BR-CHAIN-EXIT rc=0
+NOTE: e2e-br1 above is VOID: build-3731 failed (typecheck), ui.sh build returned 0, the server never started; files renamed *-VOID-no-server
+app2 now fe508ff4be5056f51cd8d430c02f6c6268d8b71e status 0
+build-3731 rc=0 473s 2026-12-23T08:55:09Z
+build record: {"design":"classic","source":"db","readAt":"2026-12-23T08:50:17.379Z"} BUILD_ID 2eguhBjCRUTlITvN7Cc-i rev fe508ff4be5056f51cd8d430c02f6c6268d8b71e
+server port 3731 pgid 2849338 health 200 2026-12-23T08:55:11Z
+app2 tests moved to 04b0acec9d1b5e72747cd6493ff0632de351d364 before e2e-br1 started (fe508ff4..04b0acec touches tests/e2e/journeys.spec.ts only; served build fe508ff4 BUILD_ID 2eguhBjCRUTlITvN7Cc-i)
+e2e-br1 rc=0 645s 2026-12-23T09:05:56Z
+E2E br1 {"startTime":"2026-12-23T09:05:04.124Z","duration":52078.558000000005,"expected":187,"skipped":3,"unexpected":0,"flaky":0}
+BR-CHAIN2-EXIT rc=0

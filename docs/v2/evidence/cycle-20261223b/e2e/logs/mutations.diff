@@ -1,0 +1,43 @@
+diff --git a/src/app/players/[slug]/page.tsx b/src/app/players/[slug]/page.tsx
+index 627ce950..6e1ace8c 100644
+--- a/src/app/players/[slug]/page.tsx
++++ b/src/app/players/[slug]/page.tsx
+@@ -1,6 +1,6 @@
+ import type { Metadata } from 'next';
+ import Link from 'next/link';
+-import { notFound, permanentRedirect } from 'next/navigation';
++import { notFound, permanentRedirect, redirect } from 'next/navigation';
+ 
+ import { Breadcrumbs } from '@/components/Breadcrumbs';
+ import { CollapsiblePanel } from '@/components/CollapsiblePanel';
+@@ -172,7 +172,7 @@ export default async function PlayerPage({
+ 
+   // One canonical URL per player: a stale slug redirects to the current one.
+   if (parsed.slug !== player.slug) {
+-    permanentRedirect(playerPath(player.slug, player.id));
++    redirect(playerPath(player.slug, player.id));
+   }
+ 
+   const [
+diff --git a/src/db/queries/players.ts b/src/db/queries/players.ts
+index 1b82db10..64be2d8d 100644
+--- a/src/db/queries/players.ts
++++ b/src/db/queries/players.ts
+@@ -35,7 +35,7 @@ export const PLAYER_SORTS: Record<string, string> = {
+   debut: 'c.debut_season',
+   final_game: 'c.final_season',
+   brownlow_votes: 'c.brownlow_votes',
+-  finals: 'c.finals',
++  finals: '(c.finals + 1)',
+   premierships: 'c.premierships',
+ };
+ 
+@@ -62,7 +62,7 @@ export function isPlayerSortDir(value: string | undefined): value is PlayerSortD
+ export const PLAYER_FILTER_COLUMNS: Record<string, string> = {
+   games: 'c.games',
+   goals: 'c.goals',
+-  finals: 'c.finals',
++  finals: '(c.finals + 1)',
+   premierships: 'c.premierships',
+   brownlow_votes: 'c.brownlow_votes',
+   brownlow_medals: 'c.brownlow_medals',

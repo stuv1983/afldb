@@ -1,0 +1,76 @@
+[e2e] lane dev-smoke at http://127.0.0.1:3731: scottPendlebury=/players/scott-pendlebury-11797 bobSkilton=/players/bob-skilton-1986 haydnBunton=/players/haydn-bunton-5767 matches={} counts={} in-progress=null complete=null
+
+Running 4 tests using 1 worker
+
+  ✘  1 [desktop] › tests/e2e/zz-guard-control.spec.ts:6:5 › control: a client health beacon is blocked and fails the test (2.4s)
+  ✘  2 [desktop] › tests/e2e/zz-guard-control.spec.ts:12:5 › control: a search answer navigation is blocked and fails the test (354ms)
+  ✘  3 [desktop] › tests/e2e/zz-guard-control.spec.ts:16:5 › control: a POST through the request fixture is refused (61ms)
+  ✓  4 [desktop] › tests/e2e/zz-guard-control.spec.ts:20:5 › control: the home page (with a prefetched search link) passes (3.2s)
+
+
+  1) [desktop] › tests/e2e/zz-guard-control.spec.ts:6:5 › control: a client health beacon is blocked and fails the test 
+
+    Error: The dev-smoke lane is read-only; blocked: POST /api/health-event (a client error reported itself).
+
+       at support/test.ts:38
+
+      36 |     if (violations.length > 0) {
+      37 |       testInfo.annotations.push({ type: 'read-only-violation', description: violations.join('; ') });
+    > 38 |       throw new Error(`The ${laneOf(testInfo)} lane is read-only; blocked: ${violations.join('; ')}.`);
+         |             ^
+      39 |     }
+      40 |   }, { auto: true }],
+      41 |
+        at Object.exports.test._test.test.extend.readOnlyGuard.auto (/mnt/ssd/afldb-cycle-20261223b/E/app2/tests/e2e/support/test.ts:38:13)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/zz-guard-control-control-a-7ae3a--blocked-and-fails-the-test-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/zz-guard-control-control-a-7ae3a--blocked-and-fails-the-test-desktop/error-context.md
+
+  2) [desktop] › tests/e2e/zz-guard-control.spec.ts:12:5 › control: a search answer navigation is blocked and fails the test 
+
+    Error: The dev-smoke lane is read-only; blocked: /search?q= (every answer is logged to nl_search_log).
+
+       at support/test.ts:38
+
+      36 |     if (violations.length > 0) {
+      37 |       testInfo.annotations.push({ type: 'read-only-violation', description: violations.join('; ') });
+    > 38 |       throw new Error(`The ${laneOf(testInfo)} lane is read-only; blocked: ${violations.join('; ')}.`);
+         |             ^
+      39 |     }
+      40 |   }, { auto: true }],
+      41 |
+        at Object.exports.test._test.test.extend.readOnlyGuard.auto (/mnt/ssd/afldb-cycle-20261223b/E/app2/tests/e2e/support/test.ts:38:13)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/zz-guard-control-control-a-92bac--blocked-and-fails-the-test-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/zz-guard-control-control-a-92bac--blocked-and-fails-the-test-desktop/error-context.md
+
+  3) [desktop] › tests/e2e/zz-guard-control.spec.ts:16:5 › control: a POST through the request fixture is refused 
+
+    Error: The dev-smoke lane is read-only; refused: POST /api/health-event (a client error reported itself).
+
+       at support/test.ts:56
+
+      54 |   const refuse = (method: string, target: string) => {
+      55 |     const verdict = readOnlyVerdict(method, new URL(target, baseURL).toString());
+    > 56 |     if (verdict) throw new Error(`The ${laneOf(testInfo)} lane is read-only; refused: ${verdict.reason}.`);
+         |                        ^
+      57 |   };
+      58 |   return new Proxy(request, {
+      59 |     get(target, prop, receiver) {
+        at refuse (/mnt/ssd/afldb-cycle-20261223b/E/app2/tests/e2e/support/test.ts:56:24)
+        at Proxy.post (/mnt/ssd/afldb-cycle-20261223b/E/app2/tests/e2e/support/test.ts:63:33)
+        at /mnt/ssd/afldb-cycle-20261223b/E/app2/tests/e2e/zz-guard-control.spec.ts:17:17
+
+    Error Context: test-results/zz-guard-control-control-a-02bd4--request-fixture-is-refused-desktop/error-context.md
+
+  3 failed
+    [desktop] › tests/e2e/zz-guard-control.spec.ts:6:5 › control: a client health beacon is blocked and fails the test 
+    [desktop] › tests/e2e/zz-guard-control.spec.ts:12:5 › control: a search answer navigation is blocked and fails the test 
+    [desktop] › tests/e2e/zz-guard-control.spec.ts:16:5 › control: a POST through the request fixture is refused 
+  1 passed (12.0s)
