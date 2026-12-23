@@ -161,6 +161,8 @@ const DSN = /\b[a-z][a-z0-9+.-]{1,20}:\/\/[^\s:/@'"`<>]+:([^\s@/'"`<>]+)@/gi;
 const PG_PASSWORD_ASSIGNMENT = /\bPGPASSWORD\s*=\s*["']?([^\s"'$`;]+)/g;
 const PLACEHOLDER = /^(?:<[^>]*>|\$\{?[A-Za-z_][A-Za-z0-9_]*\}?|%[A-Za-z_]+%|\{[^}]*\}|\*+|x+|X+|\.\.\.|…|REDACTED|redacted|PASSWORD|password|pass|pw|secret|changeme|\[[^\]]*\])$/;
 
+/** A value that is an expression in code ("+q(u.password)+", ${pw}), not a literal secret. */
+const CODE_VALUE = /[()${}+]/;
 const PRIVATE_KEY = /-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----/;
 const TOKENS = [
   /\bgh[pousr]_[A-Za-z0-9]{36,}\b/,
@@ -218,9 +220,9 @@ export function scanLine(line, policy = EMPTY_POLICY) {
   }
 
   DSN.lastIndex = 0;
-  for (const m of line.matchAll(DSN)) if (!PLACEHOLDER.test(m[1])) rules.add('dsn-credential');
+  for (const m of line.matchAll(DSN)) if (!PLACEHOLDER.test(m[1]) && !CODE_VALUE.test(m[1])) rules.add('dsn-credential');
   PG_PASSWORD_ASSIGNMENT.lastIndex = 0;
-  for (const m of line.matchAll(PG_PASSWORD_ASSIGNMENT)) if (!PLACEHOLDER.test(m[1])) rules.add('dsn-credential');
+  for (const m of line.matchAll(PG_PASSWORD_ASSIGNMENT)) if (!PLACEHOLDER.test(m[1]) && !CODE_VALUE.test(m[1])) rules.add('dsn-credential');
 
   if (PRIVATE_KEY.test(line)) rules.add('private-key');
   if (TOKENS.some((re) => re.test(line))) rules.add('token');
@@ -494,6 +496,8 @@ function isTextFile(abs) {
 }
 
 const SELF_EXEMPT = new Set([BASELINE_FILE]);
+/** Commits per `git log -p` call in --range mode. */
+const RANGE_BATCH = 50;
 
 function scanFiles(root, paths, policy) {
   const findings = [];
@@ -596,12 +600,23 @@ export function runEvidenceCheck(argv, { cwd = process.cwd(), log = console.log 
       ({ findings, renames } = r);
       scanned = 'staged changes';
     } else if (o.mode === 'range') {
-      const patch = git(root, ['log', '-p', '-U0', '--no-color', '--no-ext-diff', '-M', '--no-merges', '--format=%x00COMMIT %H', o.range]);
-      const r = scanAdded(root, parseUnifiedDiff(patch), policy, (commit) => commit);
-      ({ findings, renames } = r);
+      // One batch of commits at a time, so a long history never builds one huge patch string.
+      const shas = git(root, ['rev-list', '--no-merges', '--reverse', o.range]).split('\n').map((x) => x.trim()).filter(Boolean);
+      const scanBatch = (batch) => {
+        const patch = git(root, ['log', '-p', '-U0', '--no-color', '--no-ext-diff', '-M', '--no-walk=unsorted', '--format=%x00COMMIT %H', ...batch]);
+        const r = scanAdded(root, parseUnifiedDiff(patch), policy, (commit) => commit);
+        findings.push(...r.findings);
+        for (const [to, from] of r.renames) renames.set(to, from);
+      };
+      for (let i = 0; i < shas.length; i += RANGE_BATCH) {
+        const batch = shas.slice(i, i + RANGE_BATCH);
+        try { scanBatch(batch); } catch (error) {
+          if (batch.length === 1 || !/string longer|ENOBUFS|maxBuffer/i.test(String(error?.message))) throw error;
+          for (const sha of batch) scanBatch([sha]);
+        }
+      }
       findings.push(...scanMessages(root, o.range, policy));
-      const commits = git(root, ['rev-list', '--no-merges', '--count', o.range]).trim();
-      scanned = `${commits} commit(s) in ${o.range} (added lines and messages)`;
+      scanned = `${shas.length} commit(s) in ${o.range} (added lines and messages)`;
     } else if (o.mode === 'all') {
       const paths = git(root, ['ls-files', '-z']).split('\u0000').filter(Boolean);
       findings = scanFiles(root, paths, policy);
@@ -642,10 +657,17 @@ export function runEvidenceCheck(argv, { cwd = process.cwd(), log = console.log 
   return { exitCode: fresh.length ? 1 : 0, fresh, pinned, scanned };
 }
 
+/** @typedef {{ status: 'PASS' | 'FAIL', label: string, details: string[] }} EvidenceGateFinding */
+/** @typedef {(argv: string[], options?: { cwd?: string, log?: (line: string) => void }) => { exitCode: number }} EvidenceRunner */
+
 /**
  * The gate as merge:ready and preflight (implementation, merge) run it: the branch's commits since
  * `base` (added lines and messages, one commit at a time), plus the staged diff when `staged` is set.
  * Returns report findings { status: 'PASS' | 'FAIL', label, details }; a refusal is a FAIL, never a pass.
+ *
+ * @param {string} root
+ * @param {{ base?: string, staged?: boolean, run?: EvidenceRunner }} [options]
+ * @returns {EvidenceGateFinding[]}
  */
 export function evidenceGateFindings(root, { base = 'refs/heads/main', staged = false, run = runEvidenceCheck } = {}) {
   const findings = [];
@@ -672,7 +694,14 @@ export function evidenceGateFindings(root, { base = 'refs/heads/main', staged = 
 }
 
 export const EVIDENCE_GATE_MODES = Object.freeze(['implementation', 'merge']);
-/** preflight's step: implementation and merge modes only; implementation also checks the staged diff. */
+/**
+ * preflight's step: implementation and merge modes only; implementation also checks the staged diff.
+ *
+ * @param {string} mode
+ * @param {string} root
+ * @param {EvidenceRunner} [run]
+ * @returns {EvidenceGateFinding[]}
+ */
 export function evidenceGateStep(mode, root, run) {
   if (!EVIDENCE_GATE_MODES.includes(mode)) return [];
   return evidenceGateFindings(root, { staged: mode === 'implementation', run });

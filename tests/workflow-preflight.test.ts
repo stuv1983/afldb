@@ -1524,6 +1524,9 @@ describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
       const pw = hex(12);
       expect(rules(`postgresql://afldb_owner:${pw}@127.0.0.1:55432/afldb_v2_x_test`)).toContain('dsn-credential');
       expect(rules(`PGPASSWORD=${pw} psql`)).toContain('dsn-credential');
+      // A value that is code (a kit deriving PGPASSWORD from a DSN at run time) is not a literal secret.
+      expect(rules('console.log("export PGPASSWORD="+q(decodeURIComponent(u.password)))')).not.toContain('dsn-credential');
+      expect(rules('export PGPASSWORD="$(cat "$SECRET_FILE")"')).not.toContain('dsn-credential');
       for (const placeholder of ['<password>', '${PW}', '$PW', 'REDACTED', '***']) {
         expect(rules(`postgresql://afldb_owner:${placeholder}@localhost/afldb`)).not.toContain('dsn-credential');
       }
@@ -1657,7 +1660,7 @@ describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
       commit('README.md', 'clean\n');
       git(repo, 'checkout', '-q', '-b', 'topic');
       commit('e.txt', `admin_invites|2|${hex(32)}\n`);
-      const quiet = (argv: string[], o: { cwd?: string }) => evidence.runEvidenceCheck(argv, { ...o, log: () => {} });
+      const quiet = (argv: string[], o: { cwd?: string } = {}) => evidence.runEvidenceCheck(argv, { ...o, log: () => {} });
       const gate = evidence.evidenceGateFindings(repo, { run: quiet });
       expect(gate).toHaveLength(1);
       expect(gate[0].status).toBe('FAIL');
