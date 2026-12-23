@@ -19,6 +19,12 @@ the code commit they cover.
 
 Further changes for measured failures are declared as amendments below before their code commit.
 
+**Amendment C3 (declared before any C3 code was drafted).**
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **C3** viewport-edge reveal (declared residuals: the designs' Firefox centre off-screen steps, Footy Record 34, Stats Desk 12, Club Archive 33-34; Classic Firefox desktop `/draft` cards at the viewport bottom) | On keyboard focus only, a focused control left partly past the top or bottom edge of the viewport is scrolled until it is wholly inside it, with the 4 px ring gap. Firefox leaves such a control where it is; Chromium already scrolls it, so Chromium should not change. Controls taller than half the viewport, and controls inside fixed or block-sticky chrome, are left alone. No style change. Classic public pages and the three designs; the admin shell is unchanged. | 390x800, 1024x800, 1440x800 | Footy Record, Stats Desk and Club Archive `/`, `/draft`, `/clubs/footscray` (Shift+Tab and Tab); Classic `/draft` at 1024/1440 | The same steps in Chromium, which already scrolls them into view |
+
 ## 1. Before (base `4930000b`)
 
 (pending)
