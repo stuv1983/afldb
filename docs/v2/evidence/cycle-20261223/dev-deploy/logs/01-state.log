@@ -1,0 +1,13 @@
+2026-12-22T23:33:36Z
+host streamanator
+checkout dev-v2-main 210ebdc6e7813d421fb902a7c4127571bb49e282
+current -> /home/arm/afldb-releases/releases/210ebdc6e781-5U-E3z1ZQ8rxgktERSecF; BUILD_ID 5U-E3z1ZQ8rxgktERSecF; release.json {"schema":"afldb-release/1","id":"210ebdc6e781-5U-E3z1ZQ8rxgktERSecF","revision":"210ebdc6e7813d421fb902a7c4127571bb49e282","buildId":"5U-E3z1ZQ8rxgktERSecF","afldbEnv":"development","createdBy":"build","migrationHead":"119_draftguru_gate_app_read.sql","migrationLedger":{"status":"ok","rows":119,"last":"119_draftguru_gate_app_read.sql","namesDigest":"e8692e64e5224fef1d191fd6a4551b303f0387cbf05627f53fd1cd72816003cf","baseRows":118,"baseLast":"118_fixtures_unconfirmed_participants.sql","baseNamesDigest":"e3ffb49ed6c57416d7d8773be318c0087edd4a0777a9efccf865e700363d8a0b","pending":["119_draftguru_gate_app_read.sql"],"problems":[]},"siteDesign":{"design":"classic","source":"env"},"createdAt":"2026-12-22T06:24:56.497Z","host":"streamanator","node":"v22.23.2","build":{"heapMb":3072,"workers":1,"typecheck":"in-build","typecheckEvidence":null,"minAvailableMb":21972,"peakBuildRssMb":2316,"phases":{"npmci":{"seconds":14,"minAvailableMb":25161,"peakRssMb":896},"build":{"seconds":377,"minAvailableMb":21972,"peakRssMb":2316}},"memTotalMb":32018,"memAvailableAtStartMb":26682,"swapTotalMb":8191,"buildLogSha256":"df86a1b5850e5c273f20415bb8edde003dddee8fc0b522fc7cce10d3d3dd9e43"},"smoke":{"authenticated":true,"health":"ok","buildManifest":200,"css":"/_next/static/css/3f0eb6199974483d.css","pages":{"/":"200HIT"},"serverOutputWritten":[]},"manifest":{"sha256":"0f2ec2b0e5698c40e52abe406647e77067a82277093091d5f8ba0722a9dabd82","files":13055}}
+previous -> /home/arm/afldb-releases/releases/3d3b89fbe0e7-Q8qYIkKA_0Wq6fSlsaJt6
+MainPID=3103309 ExecMainStartTimestamp=Tue 2026-12-22 17:25:18 AEDT ActiveState=active SubState=running FragmentPath=/etc/systemd/system/afldb.service 
+service node: /home/arm/.nvm/versions/node/v22.23.2/bin/node deploy/server-cluster.mjs 
+service node version: v22.23.2
+health: {"status":"ok","database":"ok","latencyMs":10}
+      4 x-afldb-worker: 1 x-afldb-build: 5U-E3z1ZQ8rxgktERSecF 
+      4 x-afldb-worker: 2 x-afldb-build: 5U-E3z1ZQ8rxgktERSecF 
+      4 x-afldb-worker: 3 x-afldb-build: 5U-E3z1ZQ8rxgktERSecF 
+      4 x-afldb-worker: 4 x-afldb-build: 5U-E3z1ZQ8rxgktERSecF 

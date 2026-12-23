@@ -1,0 +1,31 @@
+{
+ "label": "dev-menus-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3100",
+ "mode": "menus",
+ "at": "2026-12-23T02:54:07.044Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/",
+   "toggle": null
+  },
+  {
+   "w": 390,
+   "route": "/players",
+   "toggle": null
+  },
+  {
+   "w": 1440,
+   "route": "/",
+   "toggle": null
+  },
+  {
+   "w": 1440,
+   "route": "/players",
+   "toggle": null
+  }
+ ],
+ "errors": []
+}

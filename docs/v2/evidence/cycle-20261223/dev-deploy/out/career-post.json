@@ -1,0 +1,884 @@
+{
+ "at": "2026-12-23T02:51:20.909Z",
+ "base": "http://127.0.0.1:3100",
+ "reference": {
+  "R": 2026,
+  "Rcomplete": true,
+  "seasons": [
+   {
+    "year": 2025,
+    "status": "complete"
+   },
+   {
+    "year": 2026,
+    "status": "complete"
+   }
+  ],
+  "O": 2027
+ },
+ "lists": {
+  "bySeason": [
+   {
+    "season": 2027,
+    "n": 4,
+    "clubs": 1
+   }
+  ],
+  "nextSeasonByClub": [
+   {
+    "name": "Adelaide",
+    "n": 4
+   }
+  ]
+ },
+ "players": [
+  {
+   "slugId": "jordan-dawson-7826",
+   "exists": true,
+   "dbSlug": "jordan-dawson",
+   "name": "Jordan Dawson",
+   "games": 178,
+   "debut": 2017,
+   "final": 2026,
+   "memberships": [
+    {
+     "season": 2027,
+     "club": "Adelaide"
+    }
+   ],
+   "group": "listed-if-2027-lists",
+   "prerendered": false,
+   "expected": {
+    "years": "2017–2026",
+    "status": "Listed with Adelaide for 2027",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/jordan-dawson-7826",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "3",
+    "cache": "MISS",
+    "location": "",
+    "bytes": 153499,
+    "years": "2017–2026",
+    "statusKind": "listed",
+    "statusText": "Listed with Adelaide for 2027",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Jordan Dawson"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "rory-laird-11386",
+   "exists": true,
+   "dbSlug": "rory-laird",
+   "name": "Rory Laird",
+   "games": 289,
+   "debut": 2013,
+   "final": 2026,
+   "memberships": [
+    {
+     "season": 2027,
+     "club": "Adelaide"
+    }
+   ],
+   "group": "listed-if-2027-lists",
+   "prerendered": true,
+   "expected": {
+    "years": "2013–2026",
+    "status": "Listed with Adelaide for 2027",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/rory-laird-11386",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "4",
+    "cache": "HIT",
+    "location": "",
+    "bytes": 155547,
+    "years": "2013–2026",
+    "statusKind": "listed",
+    "statusText": "Listed with Adelaide for 2027",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Rory Laird"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "izak-rankine-6113",
+   "exists": true,
+   "dbSlug": "izak-rankine",
+   "name": "Izak Rankine",
+   "games": 127,
+   "debut": 2020,
+   "final": 2026,
+   "memberships": [
+    {
+     "season": 2027,
+     "club": "Adelaide"
+    }
+   ],
+   "group": "listed-if-2027-lists",
+   "prerendered": false,
+   "expected": {
+    "years": "2020–2026",
+    "status": "Listed with Adelaide for 2027",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/izak-rankine-6113",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "2",
+    "cache": "MISS",
+    "location": "",
+    "bytes": 147327,
+    "years": "2020–2026",
+    "statusKind": "listed",
+    "statusText": "Listed with Adelaide for 2027",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Izak Rankine"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "jake-soligo-6693",
+   "exists": true,
+   "dbSlug": "jake-soligo",
+   "name": "Jake Soligo",
+   "games": 107,
+   "debut": 2022,
+   "final": 2026,
+   "memberships": [
+    {
+     "season": 2027,
+     "club": "Adelaide"
+    }
+   ],
+   "group": "listed-if-2027-lists",
+   "prerendered": false,
+   "expected": {
+    "years": "2022–2026",
+    "status": "Listed with Adelaide for 2027",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/jake-soligo-6693",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "1",
+    "cache": "MISS",
+    "location": "",
+    "bytes": 136318,
+    "years": "2022–2026",
+    "statusKind": "listed",
+    "statusText": "Listed with Adelaide for 2027",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Jake Soligo"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "scott-pendlebury-11724",
+   "exists": true,
+   "dbSlug": "scott-pendlebury",
+   "name": "Scott Pendlebury",
+   "games": 442,
+   "debut": 2006,
+   "final": 2026,
+   "memberships": [],
+   "group": "2027-not-recorded-if-unlisted",
+   "prerendered": true,
+   "expected": {
+    "years": "2006–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/scott-pendlebury-11724",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "3",
+    "cache": "HIT",
+    "location": "",
+    "bytes": 172924,
+    "years": "2006–2026",
+    "statusKind": "unknown",
+    "statusText": "2027 status not recorded",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Scott Pendlebury"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "steele-sidebottom-11982",
+   "exists": true,
+   "dbSlug": "steele-sidebottom",
+   "name": "Steele Sidebottom",
+   "games": 375,
+   "debut": 2009,
+   "final": 2026,
+   "memberships": [],
+   "group": "2027-not-recorded-if-unlisted",
+   "prerendered": true,
+   "expected": {
+    "years": "2009–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/steele-sidebottom-11982",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "4",
+    "cache": "HIT",
+    "location": "",
+    "bytes": 162655,
+    "years": "2009–2026",
+    "statusKind": "unknown",
+    "statusText": "2027 status not recorded",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Steele Sidebottom"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "patrick-dangerfield-10244",
+   "exists": true,
+   "dbSlug": "patrick-dangerfield",
+   "name": "Patrick Dangerfield",
+   "games": 379,
+   "debut": 2008,
+   "final": 2026,
+   "memberships": [],
+   "group": "2027-not-recorded-if-unlisted",
+   "prerendered": true,
+   "expected": {
+    "years": "2008–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/patrick-dangerfield-10244",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "2",
+    "cache": "HIT",
+    "location": "",
+    "bytes": 174168,
+    "years": "2008–2026",
+    "statusKind": "unknown",
+    "statusText": "2027 status not recorded",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Patrick Dangerfield"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "jack-darling-6219",
+   "exists": true,
+   "dbSlug": "jack-darling",
+   "name": "Jack Darling",
+   "games": 342,
+   "debut": 2011,
+   "final": 2026,
+   "memberships": [],
+   "group": "2027-not-recorded-if-unlisted",
+   "prerendered": true,
+   "expected": {
+    "years": "2011–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/jack-darling-6219",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "1",
+    "cache": "HIT",
+    "location": "",
+    "bytes": 162512,
+    "years": "2011–2026",
+    "statusKind": "unknown",
+    "statusText": "2027 status not recorded",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Jack Darling"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "corey-wagner-3064",
+   "exists": true,
+   "dbSlug": "corey-wagner",
+   "name": "Corey Wagner",
+   "games": 73,
+   "debut": 2016,
+   "final": 2026,
+   "memberships": [],
+   "group": "gaps",
+   "prerendered": false,
+   "expected": {
+    "years": "2016–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/corey-wagner-3064",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "3",
+    "cache": "MISS",
+    "location": "",
+    "bytes": 141503,
+    "years": "2016–2026",
+    "statusKind": "unknown",
+    "statusText": "2027 status not recorded",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Corey Wagner"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "lincoln-mccarthy-8817",
+   "exists": true,
+   "dbSlug": "lincoln-mccarthy",
+   "name": "Lincoln McCarthy",
+   "games": 159,
+   "debut": 2012,
+   "final": 2026,
+   "memberships": [],
+   "group": "gaps",
+   "prerendered": false,
+   "expected": {
+    "years": "2012–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/lincoln-mccarthy-8817",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "4",
+    "cache": "MISS",
+    "location": "",
+    "bytes": 149831,
+    "years": "2012–2026",
+    "statusKind": "unknown",
+    "statusText": "2027 status not recorded",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Lincoln McCarthy"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "flynn-perez-4284",
+   "exists": true,
+   "dbSlug": "flynn-perez",
+   "name": "Flynn Perez",
+   "games": 31,
+   "debut": 2020,
+   "final": 2026,
+   "memberships": [],
+   "group": "gaps",
+   "prerendered": false,
+   "expected": {
+    "years": "2020–2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/flynn-perez-4284",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "2",
+    "cache": "MISS",
+    "location": "",
+    "bytes": 104611,
+    "years": "2020–2026",
+    "statusKind": "unknown",
+    "statusText": "2027 status not recorded",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Flynn Perez"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "jagga-smith-13290",
+   "exists": true,
+   "dbSlug": "jagga-smith",
+   "name": "Jagga Smith",
+   "games": 25,
+   "debut": 2026,
+   "final": 2026,
+   "memberships": [],
+   "group": "debut-2026",
+   "prerendered": false,
+   "expected": {
+    "years": "2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/jagga-smith-13290",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "1",
+    "cache": "MISS",
+    "location": "",
+    "bytes": 91211,
+    "years": "2026",
+    "statusKind": "unknown",
+    "statusText": "2027 status not recorded",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Jagga Smith"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "michael-sellwood-13354",
+   "exists": true,
+   "dbSlug": "michael-sellwood",
+   "name": "Michael Sellwood",
+   "games": 24,
+   "debut": 2026,
+   "final": 2026,
+   "memberships": [],
+   "group": "debut-2026",
+   "prerendered": false,
+   "expected": {
+    "years": "2026",
+    "status": "2027 status not recorded",
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/michael-sellwood-13354",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "3",
+    "cache": "MISS",
+    "location": "",
+    "bytes": 84356,
+    "years": "2026",
+    "statusKind": "unknown",
+    "statusText": "2027 status not recorded",
+    "statusCount": 1,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Michael Sellwood"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "travis-boak-12808",
+   "exists": true,
+   "dbSlug": "travis-boak",
+   "name": "Travis Boak",
+   "games": 387,
+   "debut": 2007,
+   "final": 2025,
+   "memberships": [],
+   "group": "last-2025",
+   "prerendered": true,
+   "expected": {
+    "years": "2007–2025",
+    "status": null,
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/travis-boak-12808",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "4",
+    "cache": "HIT",
+    "location": "",
+    "bytes": 164346,
+    "years": "2007–2025",
+    "statusKind": null,
+    "statusText": null,
+    "statusCount": 0,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Travis Boak"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "todd-goldstein-12457",
+   "exists": true,
+   "dbSlug": "todd-goldstein",
+   "name": "Todd Goldstein",
+   "games": 345,
+   "debut": 2008,
+   "final": 2025,
+   "memberships": [],
+   "group": "last-2025",
+   "prerendered": true,
+   "expected": {
+    "years": "2008–2025",
+    "status": null,
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/todd-goldstein-12457",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "2",
+    "cache": "HIT",
+    "location": "",
+    "bytes": 165010,
+    "years": "2008–2025",
+    "statusKind": null,
+    "statusText": null,
+    "statusCount": 0,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Todd Goldstein"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "kevin-bartlett-8193",
+   "exists": true,
+   "dbSlug": "kevin-bartlett",
+   "name": "Kevin Bartlett",
+   "games": 403,
+   "debut": 1965,
+   "final": 1983,
+   "memberships": [],
+   "group": "historical",
+   "prerendered": true,
+   "expected": {
+    "years": "1965–1983",
+    "status": null,
+    "debutNote": null
+   },
+   "observed": {
+    "path": "/players/kevin-bartlett-8193",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "1",
+    "cache": "HIT",
+    "location": "",
+    "bytes": 188783,
+    "years": "1965–1983",
+    "statusKind": null,
+    "statusText": null,
+    "statusCount": 0,
+    "debutNote": null,
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Kevin Bartlett"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "fred-rodriguez-13364",
+   "exists": true,
+   "dbSlug": "fred-rodriguez",
+   "name": "Fred Rodriguez",
+   "games": 0,
+   "debut": null,
+   "final": null,
+   "memberships": [],
+   "group": "zero-games",
+   "prerendered": false,
+   "expected": {
+    "years": "—",
+    "status": null,
+    "debutNote": "No senior VFL/AFL match is recorded for this player."
+   },
+   "observed": {
+    "path": "/players/fred-rodriguez-13364",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "3",
+    "cache": "MISS",
+    "location": "",
+    "bytes": 45462,
+    "years": "—",
+    "statusKind": null,
+    "statusText": null,
+    "statusCount": 0,
+    "debutNote": "No senior VFL/AFL match is recorded for this player.",
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Fred Rodriguez"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  },
+  {
+   "slugId": "riley-onley-13365",
+   "exists": true,
+   "dbSlug": "riley-onley",
+   "name": "Riley Onley",
+   "games": 0,
+   "debut": null,
+   "final": null,
+   "memberships": [],
+   "group": "zero-games",
+   "prerendered": false,
+   "expected": {
+    "years": "—",
+    "status": null,
+    "debutNote": "No senior VFL/AFL match is recorded for this player."
+   },
+   "observed": {
+    "path": "/players/riley-onley-13365",
+    "status": 200,
+    "build": "AQCXt31AyXDW5E09JghCr",
+    "worker": "4",
+    "cache": "MISS",
+    "location": "",
+    "bytes": 45207,
+    "years": "—",
+    "statusKind": null,
+    "statusText": null,
+    "statusCount": 0,
+    "debutNote": "No senior VFL/AFL match is recorded for this player.",
+    "forbidden": [],
+    "inSeasonPhrase": false,
+    "designAttr": null,
+    "h1": "Riley Onley"
+   },
+   "verdict": "PASS",
+   "checks": {
+    "okYears": true,
+    "okStatus": true,
+    "okDebut": true,
+    "forbidden": 0
+   }
+  }
+ ],
+ "aflw": {
+  "slug": "Alexandra_Anderson",
+  "name": "Ally Anderson",
+  "games": 108,
+  "observed": {
+   "path": "/aflw/players/Alexandra_Anderson",
+   "status": 200,
+   "build": "AQCXt31AyXDW5E09JghCr",
+   "worker": "1",
+   "cache": "",
+   "location": "",
+   "bytes": 98345,
+   "years": null,
+   "statusKind": null,
+   "statusText": null,
+   "statusCount": 0,
+   "debutNote": null,
+   "forbidden": [],
+   "inSeasonPhrase": false,
+   "designAttr": null,
+   "h1": "Ally Anderson"
+  },
+  "verdict": "PASS"
+ },
+ "r005": {
+  "slugId": "aidan-schubert-13284",
+  "exists": true,
+  "dbSlug": "aidan-schubert",
+  "name": "Aidan Schubert",
+  "games": 1,
+  "debut": 2026,
+  "final": 2026,
+  "memberships": [],
+  "group": "R-005 cold",
+  "prerendered": false,
+  "expected": {
+   "years": "2026",
+   "status": "2027 status not recorded",
+   "debutNote": null
+  },
+  "observed": {
+   "path": "/players/aidan-schubert-13284",
+   "status": 200,
+   "build": "AQCXt31AyXDW5E09JghCr",
+   "worker": "2",
+   "cache": "MISS",
+   "location": "",
+   "bytes": 49520,
+   "years": "2026",
+   "statusKind": "unknown",
+   "statusText": "2027 status not recorded",
+   "statusCount": 1,
+   "debutNote": null,
+   "forbidden": [],
+   "inSeasonPhrase": false,
+   "designAttr": null,
+   "h1": "Aidan Schubert"
+  },
+  "verdict": "PASS",
+  "checks": {
+   "okYears": true,
+   "okStatus": true,
+   "okDebut": true,
+   "forbidden": 0
+  }
+ },
+ "counts": {
+  "pass": 19,
+  "fail": 0,
+  "na": 0,
+  "aflw": "PASS"
+ }
+}

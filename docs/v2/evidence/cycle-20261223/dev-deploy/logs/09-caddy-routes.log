@@ -1,0 +1,27 @@
+2026-12-23T03:04:57Z
+bff32c85854903372a5b12ea3e1e708503f7ac0e4e851e8dd999cabaf5c9e702  /etc/caddy/Caddyfile
+active
+/seasons/2027/fixtures     proxy=307 http://10.0.40.100:8090/beta?from=%2Fseasons%2F2027%2Ffixtures direct=307 http://10.0.40.100:8090/beta?from=%2Fseasons%2F2027%2Ffixtures
+/seasons/2026/fixtures     proxy=307 http://10.0.40.100:8090/beta?from=%2Fseasons%2F2026%2Ffixtures direct=307 http://10.0.40.100:8090/beta?from=%2Fseasons%2F2026%2Ffixtures
+/seasons/2099/fixtures     proxy=307 http://10.0.40.100:8090/beta?from=%2Fseasons%2F2099%2Ffixtures direct=307 http://10.0.40.100:8090/beta?from=%2Fseasons%2F2099%2Ffixtures
+/seasons/2026              proxy=307 http://10.0.40.100:8090/beta?from=%2Fseasons%2F2026 direct=307 http://10.0.40.100:8090/beta?from=%2Fseasons%2F2026
+/clubs/carlton             proxy=307 http://10.0.40.100:8090/beta?from=%2Fclubs%2Fcarlton direct=307 http://10.0.40.100:8090/beta?from=%2Fclubs%2Fcarlton
+/api/health                proxy=200  direct=200 
+/                          proxy=307 http://10.0.40.100:8090/beta direct=307 http://10.0.40.100:8090/beta
+/seasons                   proxy=307 http://10.0.40.100:8090/beta?from=%2Fseasons direct=307 http://10.0.40.100:8090/beta?from=%2Fseasons
+/admin                     proxy=307 http://10.0.40.100:8090/admin/login direct=307 http://10.0.40.100:8090/admin/login
+POST-revalidate-anon 307 http://10.0.40.100:8090/admin/login
+== headers /seasons/2027/fixtures
+Referrer-Policy: strict-origin-when-cross-origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+== headers /seasons/2026
+Referrer-Policy: strict-origin-when-cross-origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+== headers /api/health
+Cache-Control: no-store
+Cache-Control: no-store
+Referrer-Policy: strict-origin-when-cross-origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY

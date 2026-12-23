@@ -1,0 +1,7 @@
+{"role":"afldb_backup","database":"afldb_dev","host":"loopback","exit":0,"seconds":12,"stderr":[]}
+; Archive created at 2026-12-23 10:33:36 AEDT
+ledger 119 119_draftguru_gate_app_read.sql
+11e6cde344164271394290d478dbaae889cf13f6c15c2f2295d8b9c83a7967f4  afldb_dev-20261222T233336Z.dump
+83e185854a9a7e5d64b9a124aec87efeddc91e184eeb96bccc210565a9519b55  live-counts.json
+def537dca824b4067e4aec296e5a90c662268c083da441c22d1653c1572025a5  dump.json
+BACKUP-DUMPED

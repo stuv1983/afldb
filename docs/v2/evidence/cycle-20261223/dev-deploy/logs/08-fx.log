@@ -1,0 +1,19 @@
+200 | app | beta | /seasons/2027/fixtures |  | AQCXt31AyXDW5E09JghCr | noindex
+200 | app | beta | /seasons/2026/fixtures |  | AQCXt31AyXDW5E09JghCr | noindex
+200 | app | beta | /seasons/1990/fixtures |  | AQCXt31AyXDW5E09JghCr | noindex
+404 | app | beta | /seasons/2027 |  | AQCXt31AyXDW5E09JghCr | 
+200 | app | beta | /seasons/2026 |  | AQCXt31AyXDW5E09JghCr | noindex
+200 | app | beta | /clubs/adelaide |  | AQCXt31AyXDW5E09JghCr | noindex
+200 | app | beta | /aflw |  | AQCXt31AyXDW5E09JghCr | noindex
+200 | app | beta | /players |  | AQCXt31AyXDW5E09JghCr | noindex
+200 | app | beta | / |  | AQCXt31AyXDW5E09JghCr | noindex
+307 | caddy | anon | /seasons/2027/fixtures | http://10.0.40.100:8090/beta?from=%2Fseasons%2F2027%2Ffixtures | AQCXt31AyXDW5E09JghCr | 
+307 | caddy | anon | /players | http://10.0.40.100:8090/beta?from=%2Fplayers | AQCXt31AyXDW5E09JghCr | 
+307 | caddy | anon | /admin | http://10.0.40.100:8090/admin/login | AQCXt31AyXDW5E09JghCr | 
+307 | caddy | anon | /admin/fixtures | http://10.0.40.100:8090/admin/login | AQCXt31AyXDW5E09JghCr | 
+405 | caddy | anon | /api/internal/revalidate-season |  | AQCXt31AyXDW5E09JghCr | 
+200 | caddy | beta | /seasons/2027/fixtures |  | AQCXt31AyXDW5E09JghCr | 
+307 | caddy | beta | /admin | http://10.0.40.100:8090/admin/login | AQCXt31AyXDW5E09JghCr | 
+307 | caddy | beta | /admin/fixtures | http://10.0.40.100:8090/admin/login | AQCXt31AyXDW5E09JghCr | 
+307 | caddy | beta | /admin/player-links/discrepancies | http://10.0.40.100:8090/admin/login | AQCXt31AyXDW5E09JghCr | 
+401 | caddy | beta | POST /api/internal/revalidate-season (no secret, via proxy) |  |  | 

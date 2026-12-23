@@ -1,0 +1,258 @@
+{
+ "label": "dev-search-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3100",
+ "mode": "search",
+ "at": "2026-12-23T02:55:31.806Z",
+ "rows": [
+  {
+   "w": 390,
+   "path": "/search?q=Marcus%20Bontempelli",
+   "onLoad": {
+    "open": 0,
+    "expanded": "false",
+    "activedescendant": null,
+    "value": "Marcus Bontempelli",
+    "focused": false,
+    "options": 0
+   },
+   "fwd": {
+    "steps": 18,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 18,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "typed": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": null,
+    "value": "Bontemp",
+    "focused": true,
+    "options": 1
+   },
+   "afterTab": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": null,
+    "value": "Bontemp",
+    "focused": false,
+    "options": 1,
+    "focus": {
+     "tag": "button",
+     "role": "",
+     "text": "Search",
+     "top": 175.4,
+     "bottom": 217.4,
+     "left": 16,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 1
+    }
+   },
+   "afterTab2": {
+    "open": 0,
+    "expanded": "false",
+    "activedescendant": null,
+    "value": "Bontemp",
+    "focused": false,
+    "options": 0,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "Search AFLW only →",
+     "top": 225.4,
+     "bottom": 242.4,
+     "left": 16,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "down1": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_4lubstb_-opt-0",
+    "value": "Bontemp",
+    "focused": true,
+    "options": 1
+   },
+   "down2": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_4lubstb_-opt-0",
+    "value": "Bontemp",
+    "focused": true,
+    "options": 1
+   },
+   "escape": {
+    "open": 0,
+    "expanded": "false",
+    "activedescendant": null,
+    "value": "Bontemp",
+    "focused": true,
+    "options": 0
+   },
+   "reopen": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_4lubstb_-opt-0",
+    "value": "Bontemp",
+    "focused": true,
+    "options": 1
+   },
+   "enterTo": "/players/marcus-bontempelli-9025",
+   "click": {
+    "option": "Marcus BontempelliWestern Bulldogs · 2014–2026 · 282 games P",
+    "to": "/players/marcus-bontempelli-9025"
+   }
+  },
+  {
+   "w": 1440,
+   "path": "/search?q=Marcus%20Bontempelli",
+   "onLoad": {
+    "open": 0,
+    "expanded": "false",
+    "activedescendant": null,
+    "value": "Marcus Bontempelli",
+    "focused": false,
+    "options": 0
+   },
+   "fwd": {
+    "steps": 22,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "rev": {
+    "steps": 22,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": []
+   },
+   "typed": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": null,
+    "value": "Bontemp",
+    "focused": true,
+    "options": 1
+   },
+   "afterTab": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": null,
+    "value": "Bontemp",
+    "focused": false,
+    "options": 1,
+    "focus": {
+     "tag": "button",
+     "role": "",
+     "text": "Search",
+     "top": 157.4,
+     "bottom": 202.6,
+     "left": 844.7,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 1
+    }
+   },
+   "afterTab2": {
+    "open": 0,
+    "expanded": "false",
+    "activedescendant": null,
+    "value": "Bontemp",
+    "focused": false,
+    "options": 0,
+    "focus": {
+     "tag": "a",
+     "role": "",
+     "text": "Search AFLW only →",
+     "top": 210.6,
+     "bottom": 227.6,
+     "left": 288,
+     "visFrac": 1,
+     "covFrac": 0,
+     "offFrac": 0,
+     "byListbox": 0,
+     "by": "",
+     "centre": "visible",
+     "y": 0,
+     "listboxOpen": 0
+    }
+   },
+   "down1": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_4lubstb_-opt-0",
+    "value": "Bontemp",
+    "focused": true,
+    "options": 1
+   },
+   "down2": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_4lubstb_-opt-0",
+    "value": "Bontemp",
+    "focused": true,
+    "options": 1
+   },
+   "escape": {
+    "open": 0,
+    "expanded": "false",
+    "activedescendant": null,
+    "value": "Bontemp",
+    "focused": true,
+    "options": 0
+   },
+   "reopen": {
+    "open": 1,
+    "expanded": "true",
+    "activedescendant": "_R_4lubstb_-opt-0",
+    "value": "Bontemp",
+    "focused": true,
+    "options": 1
+   },
+   "enterTo": "/players/marcus-bontempelli-9025",
+   "click": {
+    "option": "Marcus BontempelliWestern Bulldogs · 2014–2026 · 282 games P",
+    "to": "/players/marcus-bontempelli-9025"
+   }
+  }
+ ],
+ "errors": [],
+ "idleTimeouts": 8
+}

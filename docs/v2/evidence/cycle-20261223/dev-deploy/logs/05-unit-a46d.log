@@ -1,0 +1,75 @@
+
+> afldb@0.1.0 test:unit
+> vitest run --exclude "tests/integration/**" --reporter=json --outputFile=/mnt/ssd/afldb-c1223-devdeploy-20261222T2332Z/out/unit-a46d.json
+
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-i4nMcy/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-bMgDEn/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-Ey7yWt/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M2: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-jF1dXq/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-4qvxhz/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-iR6nFm/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000-2
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-iR6nFm/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000-2/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000-2
+  season feed: 2 match(es); selected: 1
+  CD_M1: player-stats + match-roster acquired
+  manifest: /tmp/afldb-issue-228-acquire-JFFDUZ/data/sources/afl_api/matches/afl-api-2026-2026-09-19-143000-2/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000 [--fixtures-only: season fixture feed only, no CFS/token, no playerStats/matchRoster]
+  season feed: 2 match(es); selected: 1
+  CD_M1: fixture acquired (--fixtures-only — no playerStats/matchRoster requested)
+  manifest: /tmp/afldb-issue-228-acquire-AXGh6t/data/sources/afl_api/fixtures/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000-2 [--fixtures-only: season fixture feed only, no CFS/token, no playerStats/matchRoster]
+  season feed: 2 match(es); selected: 1
+  CD_M1: fixture acquired (--fixtures-only — no playerStats/matchRoster requested)
+  manifest: /tmp/afldb-issue-228-acquire-AXGh6t/data/sources/afl_api/fixtures/afl-api-2026-2026-09-19-143000-2/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000 [--fixtures-only: season fixture feed only, no CFS/token, no playerStats/matchRoster]
+  season feed: 2 match(es); selected: 1
+  CD_M1: fixture acquired (--fixtures-only — no playerStats/matchRoster requested)
+  manifest: /tmp/afldb-issue-228-acquire-lfT6B2/data/sources/afl_api/fixtures/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 acquire — season 2026 (compSeasonId 85), label afl-api-2026-2026-09-19-143000 [--fixtures-only: season fixture feed only, no CFS/token, no playerStats/matchRoster]
+  season feed: 2 match(es); selected: 1
+  CD_M2: fixture acquired (--fixtures-only — no playerStats/matchRoster requested)
+  manifest: /tmp/afldb-issue-228-acquire-nTerQY/data/sources/afl_api/fixtures/afl-api-2026-2026-09-19-143000/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-RrAEpV/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800-2
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-RrAEpV/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800-2/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800-2
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-O5QVG1/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800-2/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-xDUGwO/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-KHXFgd/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800-2
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+  manifest: /tmp/afldb-issue-228-brownlow-acquire-LFDBTA/data/sources/afl_api/brownlow/afl-api-brownlow-2025-2026-09-20-100800/manifest.json
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+AFLDB-ISSUE-228 S7 Brownlow acquire — season 2025 (CD_S2025014), label afl-api-brownlow-2025-2026-09-20-100800
+JSON report written to /mnt/ssd/afldb-c1223-devdeploy-20261222T2332Z/out/unit-a46d.json

@@ -8,15 +8,15 @@ answered "not yet" by the owner's 23 Dec instruction (quoted in §4.5).
 
 ## 1. Executive summary
 
-- **Five PRs**, each merged at its reviewed head after an independent review: #111 (ISSUE-351 records), #112 (ISSUE-422 fix,
+- **Five PRs**, each independently reviewed (#112-#114 merged at the reviewed head; #111 at its fix head after RR's single MERGE-WITH-FIXES round; #115 at `1cba58ad`, RP having passed `c68b4591`, the later commits documentation and evidence only): #111 (ISSUE-351 records), #112 (ISSUE-422 fix,
   ISSUE-414 N-1), #113 (ISSUE-411 verification and fixes), #114 (ISSUE-406 admin focus, open-issue triage), #115 (ISSUE-421
   + ISSUE-419, migration 120; merged after the consolidated validation, `origin/main` `85b96b41`).
-- **Consolidated validation PASS** (Stream V, Linux, Node 22.23.2): every lane exit 0 or its documented by-design refusal; no candidate defect (§7.1).
+- **Consolidated validation PASS** (Stream V, Linux, Node 22.23.2): every lane exit 0 or its documented by-design refusal, except the repo E2E suite (163 / 24 / 3, exit 1; its 24 failures are a subset of the base build's 25 on the same data); no candidate defect (§7.1).
 - **Resolved:** ISSUE-422 (a real regression: the per-row accepted Brownlow reader crossed PostgreSQL's JIT threshold; now
   per season, ~200 ms → ~40 ms) and ISSUE-421 (append-only adjudication ledger, replay and promotion gates; one owner item
   open: the production residual-loss count before the next promotion).
 - **Still open, advanced:** 351 (D-R2 Option 2 confirmed and refined; migration 119 privilege review; OD-12 text), 406
-  (admin G-1/G-2 fixed), 411 (all four designs verified; four layout fixes; DEV needs no Caddy change), 414 (N-1 locked),
+  (admin G-1/G-2 fixed), 411 (all four designs verified on isolated builds; four layout fixes; DEV needs no Caddy change), 414 (N-1 locked),
   419 (audited reopen and decision history; owner Q1/Q5, confirm Q2–Q4).
 - **DEV deployed once** to `a46d891799eb-AQCXt31AyXDW5E09JghCr` (`main` `a46d8917`), with DB fingerprints and the admin census
   byte-identical before and after. Migration 120 is **not** on DEV.
@@ -48,7 +48,7 @@ answered "not yet" by the owner's 23 Dec instruction (quoted in §4.5).
 - **Cause (traced, reproduced end to end):** `data_issues` is import-writable with no promotion-inventory entry, and the
   writers honour only resolutions in the same database, so every human resolution reopened after a rebuild and promotion
   and `players.dob_disputed` was set again.
-- **Fix (owner option (a)):** migration 120 `data_issue_adjudications`, an append-only ledger keyed on the stable subject
+- **Fix (option (a), chosen by stream P to meet the owner's 23 Dec requirement; no formal owner choice among (a)/(b)/(c)):** migration 120 `data_issue_adjudications`, an append-only ledger keyed on the stable subject
   with an evidence fingerprint; triggers refuse UPDATE/DELETE for every role; reinstated on promotion;
   `tools/migration/replay_data_issue_adjudications.ts` re-applies standing acceptances and never undoes a concurrent reopen;
   new read-only gates `--phase adjudications` (replay outstanding) and `--phase pre-cutover` (lists and refuses unledgered
@@ -134,7 +134,7 @@ answered "not yet" by the owner's 23 Dec instruction (quoted in §4.5).
 | Execute | exit 0: `/mnt/ssd/afldb/records/deploy-preflight/20261223T024146Z-streamanator-210ebdc6e781-execute-1800877.txt`; MainPID 1832536 |
 | Backup before | `afldb_dev-20261222T233336Z.dump`, BACKUP-VERIFIED (isolated restore), `/home/arm/backups/afldb-c1223-devdeploy-20261222T2332Z` |
 | Migrations | 119 → 119 (none applied) |
-| Site design | stored Classic (`updatedAt` unchanged); build bakes classic (db); in-script and cold site-design checks PASS Classic; Footy Record, Stats Desk, Club Archive READY |
+| Site design | stored Classic (`updatedAt` unchanged); build bakes classic (db; `release.json` records the source the build read, `env`); in-script and cold site-design checks PASS Classic; Footy Record, Stats Desk, Club Archive READY |
 | After checks | BUILD_ID on all 4 workers (16 requests); health ok; readiness all true; DB fingerprints and admin census byte-identical before and after; telemetry 2295/73 unchanged; ISSUE-410 career 19/0 + AFLW PASS; fixtures routes and protections (§4.3) |
 | Caddy | no change needed, none made |
 | Migration 120 | NOT on DEV; the next DEV deploy needs the owner's approved 119 → 120 transition (`-ExpectedLedgerBefore 119 -ExpectedLedgerAfter 120`) |
@@ -259,6 +259,7 @@ Unchanged in order from the overnight report §10, with this cycle's refinements
 | ISSUE-406 | Public Classic Firefox residual; Chromium sideways public tables; Safari on hardware | Apply `revealEdgesPastFixedBars` as a Classic change, decided together (O) |
 | ISSUE-384 | A release with `bcc49760` before 17 Mar 2027, or accept B2-006 for 2027 rounds 1-2? | List it in the 351 release decision set (O) |
 | ISSUE-357 | Read the production prune journal, or authorise a production read, for the overdue assessment | — |
+| Follow-up (Low, no ID) | `query-builder` relationship-shape case: 1,000 ms bound on one wall-clock sample, 5 % headroom under load (recorded in ISSUE-422) | Allocate an ID if it ever fails; median of samples or a plan-shape assertion (T) |
 | DEV proxy | Qualify `docs/deployment.md` for DEV, or add the three `header_up` lines to DEV's Caddyfile | Either (X) |
 
 ## 11. Open issues by severity (16)

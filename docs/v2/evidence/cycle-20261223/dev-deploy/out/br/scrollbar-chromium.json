@@ -1,0 +1,89 @@
+{
+ "label": "dev-scrollbar-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3100",
+ "mode": "scrollbar",
+ "at": "2026-12-23T02:54:57.094Z",
+ "rows": [
+  {
+   "w": 1440,
+   "geo": {
+    "options": 8,
+    "scrollH": 342,
+    "clientH": 318,
+    "scrollbarW": 15,
+    "right": 928,
+    "top": 206.5625,
+    "bottom": 526.5625
+   },
+   "pressAt": {
+    "x": 920,
+    "y": 237,
+    "scrollbarW": 15
+   },
+   "pressTarget": "ul[role=listbox]",
+   "after": {
+    "open": true,
+    "scrollTop": 24,
+    "focusInField": true,
+    "expanded": "true"
+   },
+   "edge": {
+    "target": "ul[role=listbox]",
+    "borderLeft": "1px",
+    "at": [
+     288,
+     236.56
+    ],
+    "after": {
+     "open": true,
+     "focusInField": true,
+     "expanded": "true"
+    }
+   },
+   "option": "Rohan SmithFootscray, Western Bulldogs · 1992–2006",
+   "clickTo": "/players/rohan-smith-11227"
+  },
+  {
+   "w": 390,
+   "geo": {
+    "options": 8,
+    "scrollH": 472,
+    "clientH": 318,
+    "scrollbarW": 15,
+    "right": 359,
+    "top": 221.359375,
+    "bottom": 541.359375
+   },
+   "pressAt": {
+    "x": 351,
+    "y": 251,
+    "scrollbarW": 15
+   },
+   "pressTarget": "ul[role=listbox]",
+   "after": {
+    "open": true,
+    "scrollTop": 100,
+    "focusInField": true,
+    "expanded": "true"
+   },
+   "edge": {
+    "target": "ul[role=listbox]",
+    "borderLeft": "1px",
+    "at": [
+     16,
+     251.36
+    ],
+    "after": {
+     "open": true,
+     "focusInField": true,
+     "expanded": "true"
+    }
+   },
+   "option": "Rohan SmithFootscray, Western Bulldogs · 1992–2006",
+   "clickTo": "/players/rohan-smith-11227"
+  }
+ ],
+ "errors": []
+}

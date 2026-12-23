@@ -1,0 +1,8 @@
+source SITE_DESIGN_READINESS at the live checkout:
+36:export const SITE_DESIGN_READINESS: Record<SiteDesign, boolean> = {
+37-  classic: true,
+38-  'footy-record': true,
+39-  'stats-desk': true,
+40-  'club-archive': true,
+release.json siteDesign: {"design":"classic","source":"env"}
+site-design.build.json in release: 

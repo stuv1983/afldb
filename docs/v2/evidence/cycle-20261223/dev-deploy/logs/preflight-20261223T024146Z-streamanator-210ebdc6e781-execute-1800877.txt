@@ -1,0 +1,45 @@
+# AFLDB deploy gate (AFLDB-ISSUE-339) phase=execute utc=20261223T024146Z host=streamanator dir=/home/arm/projects/afldb head=210ebdc6e7813d421fb902a7c4127571bb49e282
+INFO phase -- execute
+INFO planned mutation steps -- checkout install migrate build restart:auto health
+PASS expected host -- streamanator
+PASS expected repository (primary checkout at the project directory) -- /home/arm/projects/afldb
+PASS expected origin -- git@github.com-afldb-deploy:stuv1983/afldb.git
+PASS working tree holds only permitted operational files -- exact allowlist
+PASS branch namespace and existence -- dev-v2-main (current: dev-v2-main)
+PASS expected upstream -- origin/main at a46d8917
+PASS target revision -- a46d891799eb69085b356267f7af5a4382fc7925 on dev-v2-main; 0 commit(s) behind the published tip of origin/main
+INFO local main is preserved, not deployed -- main at 242fa276b7b0fcb2613918984e82791faa1143d6 (diverged from the target)
+INFO preserved state digest -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=12/66ca75b1126eceaa env=a714ee77b44cff6e
+PASS migration target is the assessed database -- db:migrate --target dev reads AFLDB_OWNER_DATABASE_URL from the same single .env line
+PASS migration set is one db:migrate accepts -- 119 well-formed, unique-numbered name(s), the same set as origin/main
+INFO checkout change outside src/db/migrations -- 1682 file(s)
+PASS required configuration present in .env (names only) -- 9 name(s)
+PASS free disk space -- 58 GiB >= 10 GiB
+PASS available memory -- 26492 MiB >= 3300 MiB
+PASS runtime matches the service -- build and service both v22.23.2
+PASS no running job or writer timer inside the deploy window -- 45 min; timers: afldb-settle-afl-api afldb-settle-afltables afldb-email-intake
+PASS approval window -- open until 2026-12-23T05:40:42Z
+PASS acceptance address reachable from the workstation -- HTTP 200; owner sign-in is still a manual step
+PASS database identity -- afldb_dev afldb_owner via AFLDB_OWNER_DATABASE_URL (read-only session)
+PASS applied migrations match the target revision -- 119 applied, names and checksums equal (ledger sha 18a27a8595d7b016)
+PASS approved migration transition -- 119 -> 119
+PASS verified database backup -- /home/arm/backups/afldb-c1223-devdeploy-20261222T2332Z (ledger 119/119_draftguru_gate_app_read.sql, read 2026-12-22T23:33:48Z)
+PASS release tool from the pinned commit -- a46d891799eb69085b356267f7af5a4382fc7925 (never the working tree)
+PASS release route state -- MainPID 3103309 runs current 210ebdc6e781-5U-E3z1ZQ8rxgktERSecF
+PASS current release was verified -- 210ebdc6e781-5U-E3z1ZQ8rxgktERSecF: status-pass after its promote, rollback or adopt
+PASS current release verifies -- release: VERIFY PASS 210ebdc6e781-5U-E3z1ZQ8rxgktERSecF (revision 210ebdc6e7813d421fb902a7c4127571bb49e282, BUILD_ID 5U-E3z1ZQ8rxgktERSecF, 13055 files)
+PASS release host gate -- release: HOST GATE PASS
+PASS free space on the release root -- 58 GiB >= 10 GiB
+PASS .env leaves the build to the gate and traces requests (names only) -- util.parseEnv
+PASS release script at the pinned commit -- AFLDB_RR_API=1
+PASS release-route files unmodified in the checkout -- release.mjs, env-in-standalone.mjs, sync-dev-release.sh
+INFO retained releases -- 15 release(s), 13G; builds/ 344K (manual retention)
+PASS route tripwire -- .afldb-release-route present, untracked and not ignored
+INFO gate result -- READY: target a46d891799eb69085b356267f7af5a4382fc7925 on dev-v2-main
+PASS checkout revalidation -- dev-v2-main at a46d891799eb69085b356267f7af5a4382fc7925; main and stashes as expected
+PASS pre-migration revalidation -- ledger unchanged since the gate; no running job
+PASS post-migration parity -- 119/119, names and checksums equal
+PASS approval window -- open until 2026-12-23T05:40:42Z
+PASS pre-restart revalidation -- no running job or due writer timer; approval window open
+PASS preserved state after deploy -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=12/66ca75b1126eceaa env=a714ee77b44cff6e
+RESULT exit=0 utc=2026-12-23T02:50:53Z head=a46d891799eb69085b356267f7af5a4382fc7925

@@ -1,0 +1,10 @@
+2026-12-22T23:33:35Z
+afldb-settle-afl-api: Wed 2026-12-23 05:07:47 AEDT inactive  next: Thu 2026-12-24 05:06:58 AEDT timer: active
+afldb-settle-afltables:  inactive  next:  timer: inactive
+afldb-email-intake:  inactive  next:  timer: inactive
+afldb-settle-afl-api-brownlow: Wed 2026-12-23 10:30:03 AEDT inactive  next: Wed 2026-12-23 10:35:00 AEDT timer: active
+afldb-backup:  inactive  next:  timer: inactive
+afldb-backup-verify:  inactive  next:  timer: inactive
+afldb-isr-prune:  inactive  next:  timer: inactive
+Wed 2026-12-23 10:35:00 AEDT      1min 23s Wed 2026-12-23 10:30:03 AEDT 3min 33s ago afldb-settle-afl-api-brownlow.timer afldb-settle-afl-api-brownlow.service
+Thu 2026-12-24 05:06:58 AEDT           18h Wed 2026-12-23 05:07:47 AEDT 5h 25min ago afldb-settle-afl-api.timer          afldb-settle-afl-api.service

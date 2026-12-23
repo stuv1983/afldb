@@ -1,0 +1,5 @@
+127.0.0.1:3100 users:(("node",pid=3103309,fd=25))
+127.0.0.1:55730 users:(("postgres",pid=1134915,fd=7))
+127.0.0.1:55760 users:(("postgres",pid=675863,fd=7))
+127.0.0.1:55810 users:(("postgres",pid=1327839,fd=7))
+chromium/playwright processes: 6

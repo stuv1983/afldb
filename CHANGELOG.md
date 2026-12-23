@@ -59,7 +59,7 @@ commit.
   - birth-date disagreements with their source evidence, status and proposed resolution.
 - **Acceptance:** an administrator can accept a discrepancy with a required reason. The acceptance is audited (the issue row, the activity log, and for birth dates the data-edit log). The importers keep it on an unchanged re-run and reopen it when the source evidence changes.
 - **What it never does:** acceptance never links or creates a player and never changes a stored birth date.
-- No schema change. Not in CAND-M; DEV and production gain it with a later release.
+- No schema change. Not in CAND-M; on DEV since 23 Dec 2026 (`a46d891799eb-AQCXt31AyXDW5E09JghCr`; reopen and history follow with migration 120); production gains it with a later release.
 
 ### Ladder label contract bounded to its measured span (ISSUE-418) (23 December 2026)
 
