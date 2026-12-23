@@ -12,6 +12,9 @@
 # its refs, size and sha256 are printed, and the host asserts them again. The run prints every path it creates (workspace, dump copy, cluster, backups), so
 # the orchestrator can delete them; the workspace and the dump copy are LEFT IN PLACE, and this driver never deletes anything on the host.
 # The production dump is read from /mnt/ssd/afldb-offhost-prod/ (see m119-host.sh); this driver ships no data and no credential.
+# C8 FIX A-PRIME (24 Dec 2026, cycle c24 stream R; owner decision OD-R1: remediation and isolated qualification only; the text above is history):
+# the workspace is /mnt/ssd/afldb-cycle-20261224/R/repin-c8-m119-<UTC> (mode 700, stream R's own directory) and the host script runs under the
+# cycle's heavy-job semaphore (/mnt/ssd/afldb-cycle-20261224/heavy.sh R:m119 -- ...). <T> descends from main 4930000b (it carries migration 120).
 set -uo pipefail; export LC_ALL=C
 T=${1:?T}; RID=${2:?RID}
 [[ $T =~ ^[0-9a-f]{40}$ ]] && [[ $RID =~ ^[A-Za-z0-9-]{1,24}$ ]] || { echo "STOP usage: m119-run.sh <T 40 hex> <RID>"; exit 2; }
@@ -32,15 +35,15 @@ OBJ=$(git -C "$WT" rev-parse --path-format=absolute --git-path objects) && [ -d 
 SCR=$KD/scratch.git; git init -q --bare "$SCR" && printf '%s\n' "$OBJ" > "$SCR/objects/info/alternates" || { echo "STOP scratch repository"; exit 2; }
 git -C "$SCR" update-ref refs/heads/main "$T" && git -C "$SCR" update-ref refs/heads/candm "$CANDM" || { echo "STOP update-ref"; exit 2; }
 git -C "$SCR" bundle create "$KD/ship/m119.bundle" refs/heads/main refs/heads/candm > /dev/null 2>&1 && git -C "$SCR" bundle verify "$KD/ship/m119.bundle" > /dev/null 2>&1 || { echo "STOP bundle create/verify failed"; exit 2; }
-WSN=repin-candm-m119-$(date -u +%Y%m%dT%H%M%SZ)
+WSN=repin-c8-m119-$(date -u +%Y%m%dT%H%M%SZ); WSD=/mnt/ssd/afldb-cycle-20261224/R; HVY=/mnt/ssd/afldb-cycle-20261224/heavy.sh
 { echo "== m119-run $RID $(date -u +%FT%TZ) workstation $(hostname); T $T; CAND-M $CANDM"
   echo "[SHIP] scripts manifest sha256 $(sha256sum < "$KD/ship/scripts/SHA256SUMS" | cut -c1-64) ($(ls "$KD/ship/scripts" | wc -l) entries); m119-host.sh sha256 $(sha256sum < "$KD/ship/m119-host.sh" | cut -c1-64)"
   echo "[BUNDLE] refs: $(git -C "$SCR" bundle list-heads "$KD/ship/m119.bundle" | sed 's/ refs\/heads\// /' | awk '{print $2"="substr($1,1,8)}' | tr '\n' ' '): $(wc -c < "$KD/ship/m119.bundle") bytes, sha256 $(sha256sum < "$KD/ship/m119.bundle" | cut -c1-64) (made from git objects of T; the DEV checkout is not read)"
-  echo "[WORKSPACE] streamanator:/mnt/ssd/afldb/workspaces/$WSN (mode 700; left in place; delete it after the run; every other path the run creates is printed below as 'CREATED')"; } | tee "$OUT"
+  echo "[WORKSPACE] streamanator:$WSD/$WSN (mode 700; left in place; delete it after the run; every other path the run creates is printed below as 'CREATED')"; } | tee "$OUT"
 tar -C "$KD/ship" -cf - . | ssh -o BatchMode=yes -o ServerAliveInterval=30 -i "$HOME/.ssh/afldb_dev" arm@10.0.40.100 \
-  "W=/mnt/ssd/afldb/workspaces/$WSN && mkdir -m 700 \"\$W\" && tar --no-overwrite-dir -C \"\$W\" -xf - && exec bash \"\$W/m119-host.sh\" \"\$W\" $T" 2>&1 | tee -a "$OUT"
+  "W=$WSD/$WSN && [ -d $WSD ] && [ -x $HVY ] && mkdir -m 700 \"\$W\" && tar --no-overwrite-dir -C \"\$W\" -xf - && exec $HVY R:m119 -- bash \"\$W/m119-host.sh\" \"\$W\" $T" 2>&1 | tee -a "$OUT"
 RC=${PIPESTATUS[1]}
 SEC=$(grep -ciE 'PRIVATE KEY|postgres(ql)?://|password=|PGPASSWORD=' "$OUT")
 echo "== ssh exit $RC; secret scan of $RID-run.txt: $SEC match(es) for private key blocks, DSNs or password assignments" | tee -a "$OUT"
-echo "== to delete what this run left (the orchestrator, after reading the evidence): ssh arm@10.0.40.100 'rm -rf /mnt/ssd/afldb/workspaces/$WSN'   (the dump copy and the stopped cluster are inside it)" | tee -a "$OUT"
+echo "== to delete what this run left (the orchestrator, after reading the evidence): ssh arm@10.0.40.100 'rm -rf $WSD/$WSN'   (the dump copy and the stopped cluster are inside it)" | tee -a "$OUT"
 [ "$RC" = 0 ] && [ "$SEC" = 0 ] && grep -q '^M119REH RESULT PASS ' "$OUT"

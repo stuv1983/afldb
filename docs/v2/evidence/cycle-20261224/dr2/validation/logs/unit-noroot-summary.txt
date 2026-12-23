@@ -1,0 +1,8 @@
+numTotalTests 14886 passed 14861 failed 1 pending 24 todo 0 suites 2294
+1 tests/db-test-rebuild.test.ts | skipped
+1 tests/external-grids-import.test.ts | skipped
+1 tests/fitzroy-core-import.test.ts | skipped
+19 tests/special-records-replay-parity.test.ts | skipped
+2 tests/v2-brownlow-production-correction.test.ts | skipped
+1 tests/v2-module-boundaries.test.ts | failed
+FILE failed tests/v2-module-boundaries.test.ts

@@ -1,0 +1,13 @@
+# Stream O, 24 Dec 2026 ~07:45 AEDT. DraftGuru gary_stevens/1 link rows (columns: kind | id | player_id | status | match_method | ...).
+# afldb_dev: read-only (afldb_backup, default_transaction_read_only=on). Copy: afldb_v2_o419dev_test after W1-W4 (private).
+# confidence_notes shown as length / text only (no digest).
+== afldb_dev (unchanged since the 7 Dec admin decision, ISSUE-382)
+person   | 1685  | 4745 | resolved  | -                                  | is_matching_backlog f | confidence_notes empty
+pick     | 482   | 4745 | resolved  | -                                  | confidence_notes empty
+identity | 15144 |      | unmatched | -
+player_link_resolutions rows (all targets): 54
+== copy after the real link-only run (W1c) and the re-runs
+person   | 1685  | 4745 | resolved  | draftguru_explicit_admin_decision  | is_matching_backlog f | confidence_notes "explicit human decision: linked" (31 chars)
+pick     | 482   | 4745 | resolved  | draftguru_explicit_admin_decision  | same note
+identity | 15144 | 4745 | resolved  | draftguru_explicit_admin_decision
+player_link_resolutions rows (all targets): 54

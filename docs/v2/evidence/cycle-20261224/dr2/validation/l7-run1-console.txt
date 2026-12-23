@@ -1,0 +1,23 @@
+L7-RUN host=streamanator user=arm date=2026-12-23T20:24:38Z postgres (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+L7-BYTES offhost-pull.sh=bdd734a044c6e25e backup.sh=df609046a6a322db endpoint-restore-verify.sh=d80ea6f28683fb00
+L7-INPUT bytes=39250947 toc_entries=1672 acl=211 extensions=pg_trgm,unaccent
+L7 PASS extension pg_trgm is shipped by the postgresql-16 package (no contrib install needed)
+L7 PASS extension unaccent is shipped by the postgresql-16 package (no contrib install needed)
+L7-A restore-verify rc=0 wall_s=81: 2026-12-23T20:24:41Z RESTORE-VERIFY PASS dump=afldb_dev-20261224-062438.dump sha256=<host-only> ledger_rows=120 ledger_head=120_data_issue_adjudications.sql tables=106 rows=1699850 seconds=77
+L7 PASS A: the DEV-shaped dump (owners, 211 ACLs, pg_trgm, unaccent) restores through --exit-on-error --no-owner --no-acl (exit 0, PASS line)
+L7 PASS A: work directory removed and no throwaway cluster left
+L7-A-CONTROL plain pg_restore --exit-on-error (owners and ACLs kept) on a bare cluster rc=1: ERROR:  role "afldb_owner" does not exist
+L7 PASS A control: WITHOUT --no-owner --no-acl the same restore fails on the missing roles (so the flags are required)
+L7 PASS B: the DEV dump restores WITH owners and ACLs into a source that has the application roles (production-shaped source)
+L7-B-SOURCE tables=106 rows=1699850 ledger_rows=120 ledger_head=120_data_issue_adjudications.sql acl_grants=548
+L7 PASS B: the repository backup.sh dumps the source as the read-only role under production's name (exit 0, afldb_prod-20261224-072653.dump)
+L7 FAIL B: production's dump format: custom, no OWNER entries, ACL entries kept
+L7-B-DUMP name=afldb_prod-20261224-072653.dump bytes=39251764 acl=211
+L7 PASS B: offhost-pull.sh receives and verifies it (exit 0, one RECEIVED on fd 3, copy 0600, copy directory 0700)
+L7-B restore-verify rc=0 wall_s=44: 2026-12-23T20:27:08Z RESTORE-VERIFY PASS dump=afldb_prod-20261224-072653.dump sha256=<host-only> ledger_rows=120 ledger_head=120_data_issue_adjudications.sql tables=106 rows=1699850 seconds=43
+L7 PASS B: restore-verify PASSes on M's copy of the production-format dump (exit 0)
+L7 PASS B: restored tables, exact rows and ledger equal the source (tables=106 rows=1699850 ledger_rows=120 ledger_head=120_data_issue_adjudications.sql)
+L7 PASS B: the sha256 restore-verify proved equals the sidecar production published (compared host-only)
+L7 PASS A/B: the DEV dump as written and production's re-dump restore to the same tables and exact row total
+L7 PASS B: work directory removed and no throwaway cluster left
+L7-SUMMARY pass=13 fail=1 work=/mnt/ssd/afldb-cycle-20261224/K/l7/run1

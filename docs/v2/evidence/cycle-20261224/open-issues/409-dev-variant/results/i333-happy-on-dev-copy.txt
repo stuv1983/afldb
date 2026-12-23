@@ -1,0 +1,37 @@
+# Stream O, 24 Dec 2026 08:29-08:31 AEDT: scn.sh i333_happy on afldb_v2_o409dev_test (private restore of the 23 Dec DEV backup), main 4930000b, clean checkout.
+# CHECK and OUTCOME lines verbatim; digest values redacted (<hex>); full JSON stays on the host.
+<hex>  core.tar
+--- plan: $O/w/co/.venv/bin/python tools/v2/issue333-coach-assignments-production.py plan --target $O/w/ev409/scn/i333_happy/target.json --core-tar $W/in/core.tar --staging-dir $O/w/ev409/scn/i333_happy/staging-plan --rehearsal --out $O/w/ev409/scn/i333_happy/plan.json
+Review plan <hex>; no writes (read-only session, SELECT-only cursor); 436 new assignments over 218 matches; operation digest <hex>; new rows <hex>; batches appended since backup 0
+    (exit 0)
+CHECK PASS i333_happy plan exit=0
+--- apply: $O/w/co/.venv/bin/python tools/v2/issue333-coach-assignments-production.py apply --plan $O/w/ev409/scn/i333_happy/plan.json --rehearsal --out $O/w/ev409/scn/i333_happy/apply.json
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the writer committed and an independent read-only check of the committed state passed.
+    (exit 0)
+CHECK PASS i333_happy apply exit=0
+CHECK PASS i333_happy apply says 'COMMITTED_VERIFIED'
+--- state: $O/w/co/.venv/bin/python tools/v2/issue333-coach-assignments-production.py state --plan $O/w/ev409/scn/i333_happy/plan.json --out $O/w/ev409/scn/i333_happy/state.json
+    (exit 0)
+CHECK PASS i333_happy state exit=0
+CHECK PASS i333_happy state says 'PLANNED RESULT PRESENT'
+CHECK PASS digests unchanged match_coaches_not_2026,coaches,import_batches_le_82,import_rejections,data_issues_41_76_unresolved,data_issues_other
+--- apply-second: $O/w/co/.venv/bin/python tools/v2/issue333-coach-assignments-production.py apply --plan $O/w/ev409/scn/i333_happy/plan.json --rehearsal --out $O/w/ev409/scn/i333_happy/apply-second.json
+OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+detail: Refused: the new set is not exactly the reviewed 436 season-2026 assignments (both sides of all 218 matches): 0 new, seasons [], matches 0 of 218
+    (exit 1)
+CHECK PASS i333_happy second apply of the same plan exit=1
+CHECK PASS i333_happy apply-second says 'REFUSED_BEFORE_MUTATION'
+CHECK PASS second apply wrote nothing
+
+## counts (digests-before -> digests-after)
+match_coaches_2026 0 -> 436
+sides_2026_without_coach 436 -> 0
+import_batches_gt_82 104 -> 105
+
+## coach figures through the application queries (coach-figures.mts, app role)
+figures-before 243 Josh Carr   games 0  W-D-L 0-0-0  clubs []
+figures-before 293 Josh Fraser games 0  W-D-L 0-0-0  clubs []
+figures-after  243 Josh Carr   games 23 W-D-L 7-0-16 clubs ['Port Adelaide']
+figures-after  293 Josh Fraser games 16 W-D-L 12-1-3 clubs ['Carlton']
+## writer (apply.json writerSaid): inserted 436, one import_batches row (batch id 199 on this copy), committed true

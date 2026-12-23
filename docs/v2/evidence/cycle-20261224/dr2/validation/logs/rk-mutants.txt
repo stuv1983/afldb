@@ -1,0 +1,15 @@
+-- (a) pre-fix script bytes (d00547b8)
+     × usage: a relative log path, an unknown option, a limit under one hour and a bad test clock exit 2 51ms
+     × a log over the 4 MiB window: a cut first line can never become a RECEIPT (review RK L-1), a real one still counts 181ms
+      Tests  2 failed | 9 passed | 47 skipped (58)
+-- (b) boundary mutant: age > MAX became age >= MAX
+1
+     × the 26 h limit is inclusive: exactly 93,600 s old is OK, one second more is STALE (review RK I-1 boundary) 45ms
+      Tests  1 failed | 10 passed | 47 skipped (58)
+-- (c) window mutant: the partial first line is kept
+1
+     × a log over the 4 MiB window: a cut first line can never become a RECEIPT (review RK L-1), a real one still counts 212ms
+      Tests  1 failed | 10 passed | 47 skipped (58)
+-- (d) restored: 1 changes
+      Tests  11 passed | 47 skipped (58)
+worktree removed; clone status 0

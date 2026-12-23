@@ -1,0 +1,41 @@
+## REO reopen dob_conflict issue 2471 (admin 41)
+REOPEN dob_conflict 2471: {"ok":true,"resolvedIssueId":"2471","openIssueId":"2473","adjudicationId":"3","subjectKey":"afltables:players/J/Jack_Hayes1.html","dataEditId":"42"}
+rc=0
+## REO birth-date stage after the reopen
+AFLDB birth-date enrichment (AFL Tables all-time club lists)
+  club-lists-20260905: 21 club artefacts verified, 16,731 rows
+  distinct profile paths 13,364; blank DOB rows 5; paths with two dates across clubs 0
+  target: afldb_import@127.0.0.1:55975/afldb_v2_o419dev_test
+  canonical afltables identities: 13,367
+  paths resolved 13,352 (0 through the contract's continuity rules); unresolved 12 (reported, never matched by name)
+    unresolved: players/A/Archie_Roberts0.html
+    unresolved: players/C/Charlie_West0.html
+    unresolved: players/G/Glenn_Scanlon.html
+    unresolved: players/J/Jack_Dalton0.html
+    unresolved: players/J/Jack_Patterson.html
+    unresolved: players/J/Jack_Williamson3.html
+    unresolved: players/J/Jonathon_Ross.html
+    unresolved: players/L/Luke_Trainor0.html
+    unresolved: players/L/Lyle_Anderson.html
+    unresolved: players/N/Norman_Paternoster.html
+    unresolved: players/S/Steven_Icke.html
+    unresolved: players/W/Will_Hayes0.html
+  players reached 13,352: fill 0 (dob NULL), existing agree 13,345, existing disagree 2 (kept, reported), page-conflict players 0 (not filled)
+    disagree: player 11043 has 2002-09-19, the club list says 2001-10-22
+    disagree: player 6330 has 1997-03-06, the club list says 1996-03-06
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+  dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 1; dob_disputed recomputed for 0 player(s)
+  batch 206: evidence rows 13,347, filled 0 (write 3.3s); players with dob 13,347 / 13,365; done in 3.8s
+rc=0
+## REO counts
+database=afldb_v2_o419dev_test | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=1 resolved_accepted=2 resolved_other=0
+ledger dob_conflict accepted=2
+ledger dob_conflict reopened=1
+ledger_rows_total=3
+unledgered_resolutions=0
+players_dob_disputed=1
+data_edits_dob_conflict_accepted=2
+draftguru_batches=13 latest_id=204
+draftguru_backlog_people=0
+rc=0

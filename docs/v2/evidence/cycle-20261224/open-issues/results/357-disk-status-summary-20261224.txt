@@ -1,0 +1,14 @@
+host=streamanator at=2026-12-24T07:17:05+11:00 file sha256 97c47fdf4a025beebd22bec574a8cc4c1067224e032c40318c22e92b1261b691
+status lines 423 (2026-12-06T02:23:13Z .. 2026-12-23T19:47:01Z)
+status AFLDB_DISK_STATUS 423
+rc=0 423
+prune_result success/0 423
+prune_age_min max 10; samples with age > 20 min: 0
+hourly gaps > 90 min: 1
+  gap 6.0 h before 2026-12-07T20:47:01Z
+free_gib first 39.1 last 37.8 min 37.8
+app_files first 13406 last 14428; app_mib first 875 last 915 max 915
+non-status lines 2
+  2026-12-06T02:23:27Z rc=255 ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
+  2026-12-06T02:24:33Z rc=255 ssh: Could not resolve hostname afldb-disk-test.invalid: Name or service not known
+uptime: 2026-12-24 03:01:20 (boot time, host local AEDT)
