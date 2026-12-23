@@ -33,6 +33,9 @@
 #   * CAND5 re-pin (8 Dec 2026): row 5a (migration 119) prints two arm commands, A1 backup <HOLD_ID> and A2 apply <HOLD_ID> <BACKUP_DIR>;
 #     each as printed must send exactly r1-m119-migrate.sh at SREV4 with those arguments (A2 under MSYS_NO_PATHCONV=1, as row 7), and
 #     each is refused in a shell without SUCC4. Release ids were 24a21815706d-<BUILD_ID> (CAND5; history).
+#   * C8 FIX A-PRIME (24 Dec 2026; owner decision OD-R1, remediation and qualification only): row 5a's A1 and A2 carry ': "${PREP:?}"' and send the
+#     section 0a PREP as their first argument after the mode (backup <PREP> <HOLD_ID>, apply <PREP> <HOLD_ID> <BACKUP_DIR>); each is checked as printed
+#     after PREP VERIFIED, and refused with nothing sent in a shell where section 0 passed but section 0a did not run. Row 0 also prints READY refs.
 #   * CAND-M RE-PIN (22 Dec 2026; owner decision D-R1b): release ids are 3439bb3f3c5e-<BUILD_ID> and the build log 3439bb3f; every printed arm command is
 #     checked to carry no CAND5 literal (24a21815); rows 5w and 5b (the GAP-029 wrapper's `prep` and `ledger` commands, RUNBOOK-only: no arm script is sent, so
 #     there are no bytes to compare) are checked to exist and to name CAND-M in full with the right verbs. What each script prints on a refusal (P1/P2/P3/P3b
@@ -126,14 +129,19 @@ grep -qF "$PT" <<< "$(rowpass 6)" && grep -qF "echo \"$PT\"" <<< "$P6" && ok "ro
 grep -qF 'go to row 5b, then row 6' <<< "$(rowpass 5a)" && ok "row 5a's ALREADY APPLIED path passes through row 5b (review 2 G-001)" || no "row 5a ALREADY APPLIED skips 5b"
 # CAND5 re-pin: row 5a, A1 backup and A2 apply (the cell holds both; take the two arm commands)
 AC=$(row 5a); A1=$(sed -n 's/^A1: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS); A2=$(sed -n 's/.* A2: `\([^`]*\)`.*/\1/p' <<< "$AC" | SUBS)
-ACMD=("$A1" "$A2"); AARG=("backup 0123456789abcdef0123456789abcdef" "apply 0123456789abcdef0123456789abcdef /home/arm/backups/afldb-r1-m119-pre-20261208T000000Z")
+# C8 fix A-prime (24 Dec 2026): A1 and A2 now send the section 0a PREP first (r1-m119-migrate.sh's bracket needs it) and carry ": ${PREP:?}"
+ACMD=("$A1" "$A2"); AARG=("backup $T 0123456789abcdef0123456789abcdef" "apply $T 0123456789abcdef0123456789abcdef /home/arm/backups/afldb-r1-m119-pre-20261208T000000Z")
 want=$(git -C "$WT" show "$SREV4:$P/scripts/r1-m119-migrate.sh" | tr -d '\r' | sha256sum | cut -c1-64)
 for i in 0 1; do
-  c=${ACMD[$i]}; : > "$W/ssh.log"; o1=$(printf '%s\n' "$BLOCK" "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o1"
-  if [ -n "$c" ] && grep -qF ': "${SUCC4:?}" && ' <<< "$c" && grep -qF '"$SUCC4/r1-m119-migrate.sh"' <<< "$c" && { [ $i = 0 ] || grep -qF 'MSYS_NO_PATHCONV=1 $S bash -s --' <<< "$c"; } \
-    && grep -qx 'ROW-EXIT=0' <<< "$o1" && grep -qx "SSH-ARGS bash -s -- ${AARG[$i]}" "$W/ssh.log" && grep -qx "SSH-STDIN $want" "$W/ssh.log" && [ "$(grep -c '^SSH-ARGS' "$W/ssh.log")" = 1 ]
-  then ok "row 5a A$((i+1)) as printed: sends exactly r1-m119-migrate.sh at SREV4 (sha256 ${want:0:16}) with 'bash -s -- ${AARG[$i]}'"
+  c=${ACMD[$i]}; : > "$W/ssh.log"; o1=$(printf '%s\n' "$BLOCK" "$(pblock)" "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o1"
+  if [ -n "$c" ] && grep -qF ': "${SUCC4:?}" && : "${PREP:?}" && ' <<< "$c" && grep -qF '"$SUCC4/r1-m119-migrate.sh"' <<< "$c" && { [ $i = 0 ] || grep -qF 'MSYS_NO_PATHCONV=1 $S bash -s --' <<< "$c"; } \
+    && grep -qx "PREP VERIFIED $T" <<< "$o1" && grep -qx 'ROW-EXIT=0' <<< "$o1" && grep -qx "SSH-ARGS bash -s -- ${AARG[$i]}" "$W/ssh.log" && grep -qx "SSH-STDIN $want" "$W/ssh.log" && [ "$(grep -c '^SSH-ARGS' "$W/ssh.log")" = 1 ]
+  then ok "row 5a A$((i+1)) as printed: after SUCC4 VERIFIED and PREP VERIFIED sends exactly r1-m119-migrate.sh at SREV4 (sha256 ${want:0:16}) with 'bash -s -- ${AARG[$i]}'"
   else no "row 5a A$((i+1)): [$c] $(tr '\n' '|' <<< "$o1" | tail -c 200) $(tr '\n' '|' < "$W/ssh.log")"; fi
+  : > "$W/ssh.log"; o4=$(printf '%s\n' "$BLOCK" "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o4"
+  if [ -n "$c" ] && grep -q '^SUCC4 VERIFIED ' <<< "$o4" && grep -q 'PREP' <<< "$o4" && ! grep -qx 'ROW-EXIT=0' <<< "$o4" && [ ! -s "$W/ssh.log" ]
+  then ok "row 5a A$((i+1)) in a shell with SUCC4 but WITHOUT section 0a: refused by the PREP prefix, the fake ssh was never called (C8)"
+  else no "row 5a A$((i+1)) without PREP: $(tr '\n' '|' <<< "$o4" | tail -c 200) ssh.log: $(tr '\n' '|' < "$W/ssh.log")"; fi
   : > "$W/ssh.log"; o2=$(printf '%s\n' "S='$W/fakessh'" "$c" 'echo ROW-EXIT=$?' | run_shell 2>&1)
   if [ -n "$c" ] && grep -q 'SUCC4' <<< "$o2" && ! grep -qx 'ROW-EXIT=0' <<< "$o2" && [ ! -s "$W/ssh.log" ]; then ok "row 5a A$((i+1)) in a shell WITHOUT SUCC4: refused by the prefix, the fake ssh was never called"
   else no "row 5a A$((i+1)) without SUCC4: $(tr '\n' '|' <<< "$o2" | tail -c 200)"; fi
@@ -158,7 +166,8 @@ if [ "$SLIT" = PENDING ]; then R0WANT='^READY RESULT STOP: 5 input(s) pending (s
 o0=$(printf '%s\n' "$BLOCK" "$(pblock)" "$C0" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o0"; printf '%s\n' "$o0" | grep -E '^(READY|PENDING|ROW-EXIT|PREP)' | sed 's/^/    | /'
 grep -qx 'ROW-EXIT=1' <<< "$o0" && grep -q "$R0WANT" <<< "$o0" && grep -q '^READY type-check PASS' <<< "$o0" && [ ! -s "$W/net.log" ] && grep -qx "PREP VERIFIED $T" <<< "$o0" \
   && grep -q "^READY packet PASS staged scripts verify; manifest $MAN = SHA256SUMS at SREV4 ${SREV4:0:12}" <<< "$o0" && grep -q '^READY next-morning PASS ' <<< "$o0" \
-  && ok "row 0 as printed (staged SITTING_DATE '$SLIT'): PREP VERIFIED, READY packet PASS (the section 0 block's SREV4 and manifest), next-morning PASS, type-check PASS, '${R0WANT#^}' (exit 1), no curl call" || no "row 0: $(tr '\n' '|' <<< "$o0" | tail -c 300)"
+  && grep -q "^READY refs PASS the migration delta CAND..${T:0:12} is exactly the excluded A 120_data_issue_adjudications.sql" <<< "$o0" \
+  && ok "row 0 as printed (staged SITTING_DATE '$SLIT'): PREP VERIFIED, READY packet PASS (the section 0 block's SREV4 and manifest), next-morning PASS, refs PASS (C8 input 8), type-check PASS, '${R0WANT#^}' (exit 1), no curl call" || no "row 0: $(tr '\n' '|' <<< "$o0" | tail -c 300)"
 # dated packet: row 0 in a shell where section 0a did not run, and with the clone HEAD moved off PREP after section 0a: r1-ready.sh never runs
 o0b=$(printf '%s\n' "$BLOCK" "$C0" 'echo ROW-EXIT=$?' | run_shell 2>&1); unstage "$o0b"
 grep -qF ': "${PREP:?}" && [ "$(git -C' <<< "$C0" && grep -q 'PREP' <<< "$o0b" && ! grep -qx 'ROW-EXIT=0' <<< "$o0b" && ! grep -q '^== R1 READY' <<< "$o0b" \

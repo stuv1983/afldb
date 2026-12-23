@@ -1,0 +1,17 @@
+6b1d57c53f1718644e2d01c20825a974e2ff0dc4fa35fdc362b3869267dcbf2a *C8-CHANGE-RECORD.md
+68cf094c009e5443598f28913e38eec10f0b7edae0101cb3fde72fde5cf71f16 *C8-r2.diff
+cca33fec876b4d9fd057f0f4c64c28f818c64bfe0fbe1343417e9ee0ad45feb6 *C8.diff
+abe7a2b5669ead9c8309ff926786902fa5a90cc4b39ac31bb1529bc1953db89a *INTERACTION.md
+8d93db727939f2a837b01f1da0ae9e4391715c7a04f90ee121d29c31e9b9722d *README.md
+8b1f8af60cb8d7b58ec33fe9896751336d516b96fe219b7447dcea5a47b15724 *RELEASE-READINESS.md
+97dcb97a7e0fd7bb4c9e84e9e417b70a6fdbf3afdbc29f2d2730eee616e38515 *../../release-18a018d6-successor-20261201/evidence/m119/c8-t1-run.txt
+bc1086b50e54d62507ef741baa18619cc50e1974c134581c4e7fdc832215a0cd *../../release-18a018d6-successor-20261201/evidence/m119/c8-t2-run.txt
+f90252b181f6bef689e723daf2c7238e2ef7b9759b0a02909c779034574832b7 *../../release-18a018d6-successor-20261201/evidence/m119/c8r2-t1-run.txt
+5ce3dc7cad1b1620e51b9101c70a54913d9118b5e62ed8f8c3573291680196f1 *../../release-18a018d6-successor-20261201/evidence/printed/c8-pc-1-run.txt
+9552d50098b199921b20522c3f06816e818743a9383f11bf770a661500fa51ee *../../release-18a018d6-successor-20261201/evidence/printed/c8-pc-2-run.txt
+b881dc2f6879ac9e4ce64d50df88089c972c1f84e45ba189c4a38bec3e34af96 *../../release-18a018d6-successor-20261201/evidence/printed/c8r2-pc-1-run.txt
+a021b4a6ab9ce4971bffbb260811e73f009dfcc22655059dc3157c203ab84a52 *../../release-18a018d6-successor-20261201/evidence/printed/c8r2-pc-2-run.txt
+96917dd87c176bfb74fcd39f0016a4641c0c25a456466a4ea00703d6334b26de *../../release-18a018d6-successor-20261201/evidence/succ4/c8-s4-1-run.txt
+d8c98e8eb93395dc935b29436b9206bd9860b38a6eebdbb5fee226f15688ff04 *../../release-18a018d6-successor-20261201/evidence/succ4/c8-s4-2-run.txt
+b198046ae908f1ea7934e4ba74e27efe569984f9be916ded1a9e300ae1187ae3 *../../release-18a018d6-successor-20261201/evidence/succ4/c8r2-s4-1-run.txt
+908feda1a02a9a47f5484b6ba4ea07903ad792fa85e6dd5ffdb4bdeb834990cb *../../release-18a018d6-successor-20261201/evidence/succ4/c8r2-s4-2-run.txt

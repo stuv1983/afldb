@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): NEW member.
 # CAND-M RE-PIN FORM (22 Dec 2026; owner decision D-R1b: CAND 3439bb3f replaces 24a21815; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 0da4fe66. Changes: the CAND literal; the shared migration 119 state block now also reads and pins the ledger names digest (the 118 state requires e3ffb49e..., the 119 state e8692e64..., the digest expression of tools/v2/gap029-ops/prod-stage.sh); comments name CAND-M.
+# C8 FIX A-PRIME FORM (24 Dec 2026; owner decision OD-R1 of 24 Dec, quoted in the C8 change record: implementation and isolated qualification only, NOT production release approval; UNDATED; PREPARED, NOT RUN, NOT APPROVED FOR RELEASE): predecessor this file at SREV4 bb6bcb24. Changes: backup and apply take the section 0a PREP (first argument after the mode) and run the inventory and the runner inside the A-prime ref bracket (the C8 blocks below; docs/v2/evidence/cycle-20261224/351/C8-CHANGE-RECORD.md); RESULT lines are printed only after the bracket closed and the final refs were asserted; the PASS text of m119_inventory names its base; the header no longer says 119 is P2's only class change (review G-012). C8 r2 (24 Dec, review RR): the EXIT trap closes the bracket even when the session's output is dead (M-1); the bracket is marked open before its transaction (L-1); one row 5a at a time (L-3). The lease, D4 checks and migration 119 state blocks, verify mode and every database check are unchanged.
 # Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal; never a release target; CAND = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (release id prefix 3439bb3f3c5e-); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target, migration head 118).
 # Release 3439bb3f, RUNBOOK section 4 row 5a: migration 119_draftguru_gate_app_read.sql, the ONE schema change SERVE..CAND (P2 checks
-# that it is the only migration, dependency, Next config, unit or drop-in change, and pins its bytes). PRODUCTION, as arm, inside the
+# that the migration, dependency, Next config, unit and drop-in changes are exactly its five pinned entries, this one among them, and pins its bytes). PRODUCTION, as arm, inside the
 # ACTIVE r12 access hold (HOLD_ID), after P2 (the checkout is a clean CAND, so the runner and the migration are CAND's bytes) and
 # before P3; P4 promotes only at the 119 state, so the release cannot be promoted without this row.
 # What 119 does (src/db/migrations/119_draftguru_gate_app_read.sql): afldb_meta.grant_app_read() for player_link_resolutions and
@@ -11,13 +12,15 @@
 # no down path; a rollback leaves it applied (r1-rollback.sh passes --accept-schema-ahead 119_draftguru_gate_app_read.sql).
 # Modes (ALL THREE STOP on a PENDING or other-day SITTING_DATE before any lease, .env read or database connection; backup and apply
 # also STOP on a checkout that is not a clean CAND):
-#   backup <HOLD_ID>   the runner's own migration-safety inventory (read-only); one read-only state read as afldb_backup; at the 119
+#   (C8) backup and apply first open the A-prime bracket (refs/remotes/origin/main PREP -> CAND, PREP held as refs/remotes/r1-hold/prep,
+#                      after the CAND..PREP migration delta is proved to be exactly the excluded 120) and close it before any RESULT line.
+#   backup <PREP> <HOLD_ID>   the runner's own migration-safety inventory (read-only); one read-only state read as afldb_backup; at the 119
 #                      state (an earlier sitting applied it) prints `M119 RESULT ALREADY APPLIED` and does nothing else; at EXACTLY
 #                      the 118 state (ledger 118, no 119 row, app_readable_tables 55 without the two tables, afldb_app without SELECT
 #                      on them) a fresh backup by the checkout's tools/maintenance/backup.sh into a NEW directory
 #                      /home/arm/backups/afldb-r1-m119-pre-<UTC> (--keep 1000: nothing else pruned), pg_restore --list naming
 #                      afldb_prod, SHA256SUMS and the ledger digest written beside it -> `M119 RESULT BACKUP PASS`. Any other state STOPs.
-#   apply <HOLD_ID> <BACKUP_DIR>   the inventory again; the 118 state again; the backup verified, at most 60 minutes old and taken at
+#   apply <PREP> <HOLD_ID> <BACKUP_DIR>   the inventory again; the 118 state again; the backup verified, at most 60 minutes old and taken at
 #                      the current ledger digest; the owner DSN (AFLDB_OWNER_DATABASE_URL, exactly one line, identity
 #                      afldb_owner@localhost:5432/afldb_prod) given ONLY to the runner's environment as AFLDB_PROD_DATABASE_URL;
 #                      `migrate.ts --target prod --status` must name that target and exactly 119 pending; the lease re-checked;
@@ -27,12 +30,14 @@
 #   verify             read-only: the 119 state -> `M119 RESULT VERIFIED` (no lease; after a STOP, and for the record). Gated on the
 #                      sitting date like the other modes (review-fixes 8 Dec, B-01): on the undated packet, or on another day, it
 #                      STOPs before its one read-only connection; a state read outside a sitting is an owner step, not this script.
-# Writes: the backup directory (backup mode) and the migration (apply mode). Nothing else: no service, link, release or .env change.
-# Run: tr -d '\r' < "$SUCC4/r1-m119-migrate.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- backup <HOLD_ID>
-#      tr -d '\r' < "$SUCC4/r1-m119-migrate.sh" | MSYS_NO_PATHCONV=1 C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- apply <HOLD_ID> <BACKUP_DIR>
+# Writes: the backup directory (backup mode) and the migration (apply mode); (C8) for the row's duration only, the two refs of the A-prime
+# bracket in the production checkout's .git (restored before RESULT). Nothing else: no service, link, release or .env change.
+# Run: tr -d '\r' < "$SUCC4/r1-m119-migrate.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- backup "$PREP" <HOLD_ID>
+#      tr -d '\r' < "$SUCC4/r1-m119-migrate.sh" | MSYS_NO_PATHCONV=1 C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- apply "$PREP" <HOLD_ID> <BACKUP_DIR>
 #      tr -d '\r' < "$SUCC4/r1-m119-migrate.sh" | C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes afldb bash -s -- verify
 #      (MSYS_NO_PATHCONV=1 on ssh.exe: Git Bash would otherwise rewrite the /home/arm/... argument; Sunday defect D2)
-# Test seam: R1_LIB_ONLY=1 when sourced; M_DB, M_HOST, M_PORT, M_NODE and M_BK may then be set to an isolated fixture's identity.
+# Test seam: R1_LIB_ONLY=1 when sourced; M_DB, M_HOST, M_PORT, M_NODE and M_BK may then be set to an isolated fixture's identity,
+# and (C8) M_CAND and M_PREP to the bracket's two commits (main sets them from CAND and the PREP argument).
 # --- R6 r12 use lease (Astra release case 3): byte-identical in r1-p2-ff.sh, r1-p3-build.sh, r1-p4-gate-promote.sh, r1-p5-accept.sh, r1-m119-migrate.sh
 # afldb_lease HOLD_ID takes the access hold's use lease SHARED on fd 9 and keeps it until this script exits (node and git children
 # inherit it), then checks UNDER the lease that HOLD_ID is the ACTIVE hold on the live access epoch and boot. While any process
@@ -204,7 +209,7 @@ console.log("inventory|" + inv.baseRef + "|" + inv.sources.length + "|" + p.leng
   printf '%s\n' "$out" | sed 's/^/  /'
   grep -qE '^inventory\|refs/remotes/origin/main\|[0-9]+\|0$' <<< "$out" \
     || { echo "STOP the migration inventory has findings (above) or its base is not origin/main: the runner refuses to apply in this state; nothing was changed; owner"; return 1; }
-  echo "PASS migration inventory (the runner's own check, read-only): base origin/main, no collision across refs and worktrees, the checkout's set = origin/main's"
+  echo "PASS migration inventory (the runner's own check, read-only): base refs/remotes/origin/main = $(git -C "$1" rev-parse --verify --quiet refs/remotes/origin/main || echo unreadable) (inside the C8 bracket: CAND), no collision across refs and worktrees (PREP held as an unmerged ref), the checkout's set = the base's"
 }
 m119_backup() { # CHECKOUT ENVFILE PARENT: a fresh backup by the checkout's tools/maintenance/backup.sh into a NEW directory
   local chk=$1 envf=$2 bd out n dump toc
@@ -257,21 +262,135 @@ m119_apply() { # CHECKOUT ENVFILE BACKUP_DIR [HOOK]: migration 119 by the reposi
     echo "PASS runner: $M119 applied as afldb_owner, 0 pending"
   ) || return 1
   m119_state "$envf" 119 || return 1
-  echo "M119 RESULT PASS ledger 118 -> 119, app_readable_tables 55 -> 57, afldb_app SELECT on player_link_resolutions and data_overrides (backup $bd)"
+  M_RES="PASS ledger 118 -> 119, app_readable_tables 55 -> 57, afldb_app SELECT on player_link_resolutions and data_overrides (backup $bd)"   # C8: printed by m119_row_apply after the bracket closed
 }
-m119_row_backup() { # CHECKOUT ENVFILE PARENT: the inventory, then a backup at the 118 state, or ALREADY APPLIED at the 119 state (a re-sit)
+m119_in_backup() { # CHECKOUT ENVFILE PARENT (C8: called inside the bracket only): the inventory, then a backup at the 118 state, or ALREADY APPLIED at the 119 state (a re-sit)
   m119_inventory "$1" || return 1
   m119_classify "$2" || return 1
-  if [ "$M_STATE" = 119 ]; then echo "PASS the 119 state (verified above)"; echo "M119 RESULT ALREADY APPLIED: an earlier sitting's row 5a applied 119; no backup and no apply: continue with P3"; return 0; fi
+  if [ "$M_STATE" = 119 ]; then echo "PASS the 119 state (verified above)"; M_RES="ALREADY APPLIED: an earlier sitting's row 5a applied 119; no backup and no apply: continue with row 5b, then P3"; return 0; fi
   [ "$M_STATE" = 118 ] || { echo "STOP the database is neither the 118 nor the 119 state (it reads as '$M_STATE'): nothing was changed; owner"; return 1; }
   m119_backup "$1" "$2" "$3" || return 1
-  echo "M119 RESULT BACKUP PASS: next, in this sitting and within 60 minutes of the dump: row 5a apply <HOLD_ID> <the directory above>"
+  M_RES="BACKUP PASS: next, in this sitting and within 60 minutes of the dump: row 5a apply <PREP> <HOLD_ID> <the directory above>"
 }
-m119_row_apply() { # CHECKOUT ENVFILE BACKUP_DIR [HOOK]: the inventory again, then the apply
-  m119_inventory "$1" || return 1
-  m119_apply "$1" "$2" "$3" "${4:-}"
+m119_row_backup() { # CHECKOUT ENVFILE PARENT: C8: inside the A-prime bracket, m119_in_backup; the RESULT line only after the bracket closed
+  local rc=0; M_RES=
+  m119_bracket_open "$1" || { [ "$M_BRK" != open ] || m119_bracket_close "$1"; return 1; }
+  m119_in_backup "$1" "$2" "$3" || rc=1
+  m119_bracket_close "$1" || rc=1
+  [ "$rc" = 0 ] && [ -n "$M_RES" ] || return 1
+  echo "M119 RESULT $M_RES"
+}
+m119_row_apply() { # CHECKOUT ENVFILE BACKUP_DIR [HOOK]: C8: inside the A-prime bracket, the inventory again, then the apply; the RESULT line only after the bracket closed
+  local rc=0; M_RES=
+  m119_bracket_open "$1" || { [ "$M_BRK" != open ] || m119_bracket_close "$1"; return 1; }
+  { m119_inventory "$1" && m119_apply "$1" "$2" "$3" "${4:-}"; } || rc=1
+  m119_bracket_close "$1" || rc=1
+  [ "$rc" = 0 ] && [ -n "$M_RES" ] || return 1
+  echo "M119 RESULT $M_RES"
 }
 # --- end of the CAND5 migration 119 operations
+
+# --- C8 excluded migration (24 Dec 2026, fix A-prime): byte-identical in r1-m119-migrate.sh and r1-ready.sh
+# main carries a migration CAND does not ship. The release excludes EXACTLY one, pinned by name, Git blob and sha256: the migration
+# delta CAND..REF (git diff-tree -r --name-status, src/db/migrations) must be exactly the one line `A <path>` with these bytes. Any
+# other difference STOPs and is never accepted: a 121 (or any migration) merged to main after C8, a missing, renamed or deleted
+# migration, a changed 119 or earlier file, a 120 with other bytes. A different exclusion is new bytes: a new SREV4, manifest and review.
+R1_X_NAME=120_data_issue_adjudications.sql; R1_X_PATH=src/db/migrations/120_data_issue_adjudications.sql
+R1_X_BLOB=db11d48da3a8aecf12cda86f2fc5fe796e320131; R1_X_SHA=8b28942ea99337c9a753de7f8bf551ef4dd8ce39779619b8129fb207021b4ccf   # 120 at main 85b96b41 onwards (cycle-20261223b/351)
+r1_excluded() { # CHECKOUT CAND REF: 0 only when REF is a commit that descends from CAND and CAND..REF changes src/db/migrations by exactly the excluded migration
+  local r d b s
+  r=$(git -C "$1" rev-parse --verify --quiet "$3^{commit}") || { echo "STOP $3 is not a commit in $1; nothing was changed"; return 1; }
+  git -C "$1" merge-base --is-ancestor "$2" "$r" 2> /dev/null || { echo "STOP CAND $2 is not an ancestor of $r; nothing was changed"; return 1; }
+  d=$(git -C "$1" diff-tree -r --no-renames --name-status "$2" "$r" -- src/db/migrations 2> /dev/null) || { echo "STOP git diff-tree CAND..${r:0:12} failed; nothing was changed"; return 1; }
+  [ "$d" = $'A\t'"$R1_X_PATH" ] || { echo "STOP the migration delta CAND..${r:0:12} is not exactly the one excluded migration (A $R1_X_PATH); it is:"; printf '%s\n' "${d:-(empty)}" | head -n 20 | sed 's/^/  /'
+    echo "  nothing was changed; a migration added to, removed from or changed on main since C8 needs a new reviewed revision (owner)"; return 1; }
+  b=$(git -C "$1" rev-parse --verify --quiet "$r:$R1_X_PATH") || b=none
+  s=$(git -C "$1" cat-file blob "$r:$R1_X_PATH" 2> /dev/null | sha256sum | cut -c1-64) || s=unreadable
+  [ "$b" = "$R1_X_BLOB" ] && [ "$s" = "$R1_X_SHA" ] || { echo "STOP $R1_X_NAME at ${r:0:12} is blob $b sha256 $s, not the pinned blob $R1_X_BLOB sha256 $R1_X_SHA; nothing was changed"; return 1; }
+  echo "PASS the migration delta CAND..${r:0:12} is exactly the excluded A $R1_X_NAME (blob ${R1_X_BLOB:0:12}, sha256 ${R1_X_SHA:0:12}): this release does not ship it"
+}
+# --- end of the C8 excluded migration
+
+# --- C8 fix A-prime bracket (24 Dec 2026; r1-m119-migrate.sh only; docs/v2/evidence/cycle-20261224/351/C8-CHANGE-RECORD.md)
+# Why: the runner's inventory takes refs/remotes/origin/main as its base and refuses every base migration the checkout lacks (CAND-M
+# tools/db/migration-safety.ts:133-137, :287-289; tools/db/migrate.ts:240-250, no override). P2 leaves origin/main = PREP = main on the
+# day, which carries the excluded 120, so without this bracket A1 and A2 STOP (cycle-20261223b/351/MIGRATION-120-VS-CANDM.md section 1).
+# Open (backup and apply only, after r1_at_cand and m119_bytes): repair an interrupted bracket of an earlier run; require origin/main =
+# PREP (the section 0a value P2 verified); r1_excluded CAND PREP; then ONE atomic `git update-ref --stdin` transaction creates
+# refs/remotes/r1-hold/prep = PREP (it must not exist) and moves refs/remotes/origin/main PREP -> CAND (old value checked). The base is
+# then CAND, the release's own migration set, and PREP stays visible as an unmerged ref, so a colliding 119/120 on PREP or on any other
+# ref is still refused by the inventory AND the runner. The runner, every migration and database check, the backup and the apply are
+# unchanged. Only these two refs of the production checkout change, for the row's duration: never HEAD, the index, the working tree,
+# the remote or the database.
+# Close (always, after a PASS or a STOP; from main's EXIT trap after SIGHUP, SIGINT, SIGTERM (each trapped to an exit), an errexit, or
+# a write to a dead session (an ssh drop or Ctrl-C on `| ssh ... bash -s`: SIGPIPE/EPIPE). The trap turns errexit off and ignores SIGPIPE,
+# and when its first write fails it sends the rest of its output to /dev/null, so the close runs even with no session (review RR M-1,
+# C8 r2)): origin/main must be CAND or PREP (a
+# fetch during the row puts it back at PREP) and the hold PREP; one transaction sets origin/main to PREP and deletes the hold; then
+# m119_refs_assert: origin/main = PREP and no ref under refs/remotes/r1-hold/. Only then does a row print its RESULT line.
+# Repair (SIGKILL, power loss, or a close that failed): the next backup or apply first restores an interrupted bracket
+# (origin/main = CAND with the hold present: origin/main := the held value, hold deleted) or deletes a stale hold (origin/main was
+# fetched since: the held value is a former PREP and only ever added refs to the collision check); every check then runs as usual.
+# Widening (review RR3 MED-2): with base CAND every ref pointing into CAND..PREP counts as unmerged; a head left at a commit whose
+# migration file differs from PREP's (120 at b2677109) makes the inventory and the runner STOP (duplicate-name). That fails safe;
+# r1-ready.sh (row 0, and before the tag move) checks it before the sitting.
+# One row 5a at a time (review RR L-3): a second backup or apply started while one runs would "repair" the first one's bracket; the
+# first then fails safe (its runner sees base PREP and refuses; one close STOPs), but never start a second row 5a (RUNBOOK section 4a).
+M_CAND=; M_PREP=; M_BRK=closed; M_RES=; M_HOLD=refs/remotes/r1-hold/prep; M_OM=refs/remotes/origin/main
+m119_ref() { git -C "$1" rev-parse --verify --quiet "$2" 2> /dev/null || echo none; }   # CHECKOUT REF: the ref's value, or none
+m119_holds() { git -C "$1" for-each-ref --format='%(refname)' refs/remotes/r1-hold/ 2> /dev/null | paste -sd' '; }   # CHECKOUT: every ref under refs/remotes/r1-hold/
+m119_refs_assert() { # CHECKOUT: read-only: origin/main = M_PREP and no ref under refs/remotes/r1-hold/
+  local om hs
+  om=$(m119_ref "$1" "$M_OM"); hs=$(m119_holds "$1")
+  [ "$om" = "$M_PREP" ] && [ -z "$hs" ] || { echo "STOP the refs are not restored: $M_OM = $om (want PREP $M_PREP), refs/remotes/r1-hold/: ${hs:-none}; owner (the next backup or apply repairs an interrupted bracket)"; return 1; }
+  echo "PASS refs: $M_OM = PREP $M_PREP, no ref under refs/remotes/r1-hold/"
+}
+m119_bracket_open() { # CHECKOUT: repair, then require origin/main = PREP and the pinned delta, then open (M_BRK=open)
+  local c=$1 om h hs
+  [[ $M_CAND =~ ^[0-9a-f]{40}$ && $M_PREP =~ ^[0-9a-f]{40}$ ]] && [ "$M_CAND" != "$M_PREP" ] || { echo "STOP bracket: CAND and PREP must be two different 40-hex commits; nothing was changed"; return 1; }
+  hs=$(m119_holds "$c"); om=$(m119_ref "$c" "$M_OM")
+  [ -z "$hs" ] || [ "$hs" = "$M_HOLD" ] || { echo "STOP unexpected ref(s) under refs/remotes/r1-hold/: $hs; nothing was changed; owner"; return 1; }
+  if [ -n "$hs" ]; then
+    h=$(m119_ref "$c" "$M_HOLD")
+    if [ "$om" = "$M_CAND" ]; then
+      printf 'update %s %s %s\ndelete %s %s\n' "$M_OM" "$h" "$M_CAND" "$M_HOLD" "$h" | git -C "$c" update-ref --stdin -m 'r1-m119 bracket repair' \
+        || { echo "STOP an interrupted bracket could not be repaired (git update-ref refused; nothing was changed); owner"; return 1; }
+      echo "REPAIR an interrupted bracket of an earlier run: $M_OM CAND -> $h (the held value), $M_HOLD deleted"
+    else
+      printf 'delete %s %s\n' "$M_HOLD" "$h" | git -C "$c" update-ref --stdin -m 'r1-m119 bracket repair' \
+        || { echo "STOP a stale $M_HOLD could not be deleted (git update-ref refused; nothing was changed); owner"; return 1; }
+      echo "REPAIR a stale $M_HOLD ($h) deleted: $M_OM is $om (fetched since); it is checked below like any other value"
+    fi
+    om=$(m119_ref "$c" "$M_OM")
+  fi
+  [ "$om" = "$M_PREP" ] || { echo "STOP $M_OM is $om, not PREP $M_PREP (the section 0a value P2 verified); nothing was changed; owner"; return 1; }
+  r1_excluded "$c" "$M_CAND" "$M_PREP" || return 1
+  M_BRK=open   # before the transaction (review RR L-1): a signal during it then still reaches the close; a refused open closes as "nothing to restore"
+  printf 'create %s %s\nupdate %s %s %s\n' "$M_HOLD" "$M_PREP" "$M_OM" "$M_CAND" "$M_PREP" | git -C "$c" update-ref --stdin -m 'r1-m119 bracket open' \
+    || { echo "STOP the bracket could not be opened (git update-ref refused; one transaction, so nothing was changed)"; return 1; }
+  [ "$(m119_ref "$c" "$M_OM")" = "$M_CAND" ] && [ "$(m119_ref "$c" "$M_HOLD")" = "$M_PREP" ] || { echo "STOP the bracket refs do not read back as opened"; return 1; }
+  echo "BRACKET OPEN $M_OM PREP ${M_PREP:0:12} -> CAND ${M_CAND:0:12}; PREP held as $M_HOLD (an unmerged ref: it stays in the collision check)"
+}
+m119_bracket_close() { # CHECKOUT: restore origin/main = PREP and delete the hold (origin/main may be CAND or, after a fetch, PREP), then m119_refs_assert
+  local c=$1 om h hs
+  om=$(m119_ref "$c" "$M_OM"); hs=$(m119_holds "$c"); h=$(m119_ref "$c" "$M_HOLD")
+  if [ "$hs" = "$M_HOLD" ] && [ "$h" = "$M_PREP" ] && { [ "$om" = "$M_CAND" ] || [ "$om" = "$M_PREP" ]; }; then
+    [ "$om" != "$M_PREP" ] || echo "RECORD $M_OM was already back at PREP (a fetch during the row)"
+    printf 'update %s %s %s\ndelete %s %s\n' "$M_OM" "$M_PREP" "$om" "$M_HOLD" "$M_PREP" | git -C "$c" update-ref --stdin -m 'r1-m119 bracket close' \
+      || { M_BRK=stuck; echo "STOP the bracket could not be closed (git update-ref refused): $M_OM = $om, $M_HOLD = $h; owner (the next backup or apply repairs it)"; return 1; }
+  elif [ -n "$hs" ] || [ "$om" != "$M_PREP" ]; then
+    M_BRK=stuck; echo "STOP the bracket cannot be closed safely: $M_OM = $om, refs/remotes/r1-hold/: ${hs:-none} ($h); want the hold = PREP ${M_PREP:0:12} and $M_OM CAND or PREP; nothing more was changed; owner"; return 1
+  fi
+  m119_refs_assert "$c" || { M_BRK=stuck; return 1; }
+  M_BRK=closed
+}
+m119_bracket_trap() { # CHECKOUT: main's EXIT trap: close a bracket that an abnormal exit (SIGHUP, SIGINT, SIGTERM, SIGPIPE, errexit) left open
+  [ "$M_BRK" = open ] || return 0
+  set +e; trap '' PIPE   # review RR M-1: under main's errexit a failed write to a dead session (EPIPE) would end the trap here, refs open
+  echo "TRAP the row ended with the bracket open: closing it" 2> /dev/null || exec > /dev/null 2>&1   # dead session: the close runs silently
+  m119_bracket_close "$1" || exit 1
+}
+# --- end of the C8 fix A-prime bracket
 
 # The sitting date. PENDING until the owner (Stu) approves a sitting date and window; row 5a then STOPs before the lease and before
 # anything is read. A value is new bytes: a new tested commit, a new manifest pin and a new review. Never an argument or an environment variable.
@@ -288,25 +407,31 @@ MODE=${1:-}
 echo "== R1 M119 ${MODE:-?} $(date -u +%FT%TZ)"
 case $MODE in
   backup)
-    HOLD_ID=${2:?HOLD_ID}
+    PREP=${2:?PREP}; HOLD_ID=${3:?HOLD_ID}
+    [[ $PREP =~ ^[0-9a-f]{40}$ ]] || { echo "STOP <PREP> must be the 40-hex value RUNBOOK section 0a printed as PREP VERIFIED; nothing was read or changed"; exit 2; }
     r1_sitting_date "$SITTING_DATE" || exit 1
     afldb_lease "$HOLD_ID" || exit 1
     r1_at_cand "$CHK" "$CAND" || exit 1
     m119_bytes "$CHK" "$CAND" || exit 1
-    m119_row_backup "$CHK" "$ENVF" "$BK" || exit 1;;
+    M_CAND=$CAND; M_PREP=$PREP; trap 'm119_bracket_trap "$CHK"' EXIT; trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
+    m119_row_backup "$CHK" "$ENVF" "$BK" || exit 1
+    m119_refs_assert "$CHK" || exit 1;;
   apply)
-    HOLD_ID=${2:?HOLD_ID}; BD=${3:?BACKUP_DIR}
+    PREP=${2:?PREP}; HOLD_ID=${3:?HOLD_ID}; BD=${4:?BACKUP_DIR}
+    [[ $PREP =~ ^[0-9a-f]{40}$ ]] || { echo "STOP <PREP> must be the 40-hex value RUNBOOK section 0a printed as PREP VERIFIED; nothing was read or changed"; exit 2; }
     r1_sitting_date "$SITTING_DATE" || exit 1
     afldb_lease "$HOLD_ID" || exit 1
     r1_at_cand "$CHK" "$CAND" || exit 1
     m119_bytes "$CHK" "$CAND" || exit 1
+    M_CAND=$CAND; M_PREP=$PREP; trap 'm119_bracket_trap "$CHK"' EXIT; trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
     m119_row_apply "$CHK" "$ENVF" "$BD" "afldb_lease_check $HOLD_ID before-migrate" || exit 1
-    r1_at_cand "$CHK" "$CAND" || exit 1;;
+    r1_at_cand "$CHK" "$CAND" || exit 1
+    m119_refs_assert "$CHK" || exit 1;;
   verify)
     r1_sitting_date "$SITTING_DATE" || exit 1
     m119_state "$ENVF" 119 || exit 1
     echo "M119 RESULT VERIFIED: the 119 state, read-only; nothing was changed";;
-  *) echo "usage: backup <HOLD_ID> | apply <HOLD_ID> <BACKUP_DIR> | verify"; exit 2;;
+  *) echo "usage: backup <PREP> <HOLD_ID> | apply <PREP> <HOLD_ID> <BACKUP_DIR> | verify"; exit 2;;
 esac
 }
 if [ "${R1_LIB_ONLY:-0}" = 1 ]; then return 0 2>/dev/null || exit 0; fi
