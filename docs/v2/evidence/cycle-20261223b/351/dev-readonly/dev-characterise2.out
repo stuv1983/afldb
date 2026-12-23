@@ -1,13 +1,13 @@
 BEGIN
 session|afldb_app|afldb_dev|ro=on
-family_term|father|target=hall_of_fame|method=null
-family_term|father|target=hall_of_fame|method=null
+family_term|[term removed after capture, review RR3 LOW-2]|target=hall_of_fame|method=null
+family_term|[term removed after capture, review RR3 LOW-2]|target=hall_of_fame|method=null
 lead|52|O~-a~ D~ r~
 lead|1|A~-I~-404 (o~ d~
 pairs|total=20|player=7|club=2|vocab=6|unexplained=5|unexplained_notes=5
-unexplained_shape|3|F~ J~
-unexplained_shape|1|L~ R~
-unexplained_shape|1|T~ M~
+unexplained_shape|3|[masked initials removed after capture, review RR3 LOW-2]
+unexplained_shape|1|[masked initials removed after capture, review RR3 LOW-2]
+unexplained_shape|1|[masked initials removed after capture, review RR3 LOW-2]
 do_text|note|n=4|email=0|url=0|phone_like=0|family=0|death_health=0
 do_text|notes|n=97|email=0|url=0|phone_like=0|family=0|death_health=0
 do_text|pick_note|n=1|email=0|url=0|phone_like=0|family=0|death_health=0

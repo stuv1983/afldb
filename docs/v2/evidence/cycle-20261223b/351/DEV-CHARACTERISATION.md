@@ -17,7 +17,9 @@ not read and may differ.**
   `dev-characterise2.out` (rc 0). Three earlier attempts stopped on query errors before reading any content (afldb_meta is not
   readable by `afldb_app`, by design; a NULL `match_method`; two GROUP BY mistakes); the files kept are the final runs.
 - **One edit after capture:** in `dev-characterise.out` line 55 a lower-case `name_name` URL token that the shape mask did not cover
-  was replaced by `w_w/9 [masked after capture]`. Nothing else was changed.
+  was replaced by `w_w/9 [masked after capture]`. After review RR3 LOW-2, `dev-characterise2.out` lines 3-4 (the matched family
+  term) and 8-10 (masked initials of the unexplained pairs) were replaced by placeholders, keeping counts and categories only.
+  Nothing else was changed.
 
 ## Privileges, as the role sees them
 
@@ -36,8 +38,8 @@ table grant (`col|…|colselect=true`), types as in `OD-12-DECISION.md` §2.3.
 | Leading phrase (masked) | 52 × `O~-a~ D~ r~` (an owner-decision provenance phrase); 1 × `A~-I~-404 (o~ d~` (an issue reference) |
 | e-mail / URL / phone-like / contact-address / death-health terms | 0 / 0 / 0 / 0 / 0 |
 | date-like / source terms / identity reasoning / workflow terms | 53 / 48 / 6 / 1 |
-| family terms | 1 note (hall_of_fame, confirmed_unlinked): "father" twice; not read further |
-| Capitalised word pairs | 20: 7 player names, 2 club names, 6 football vocabulary, **5 unexplained in 5 notes** (masked `F~ J~` ×3, `L~ R~`, `T~ M~`): possibly personal names of non-players; not read |
+| family terms | 1 note (2 matches); not read further |
+| Capitalised word pairs | 20: 7 player names, 2 club names, 6 football vocabulary, **5 unexplained in 5 notes**: possibly personal names of non-players; not read |
 
 ## `data_overrides` (147 rows; 4 retired)
 
@@ -54,6 +56,7 @@ table grant (`col|…|colselect=true`), types as in `OD-12-DECISION.md` §2.3.
 ## Reading
 
 DEV's curator notes are provenance text written by the operator under owner decisions, with no contact details. The one clear
-case of unpublished personal data readable by `afldb_app` is a retired override (a date of birth). Five unexplained name-like
+case of personal data readable by `afldb_app` that the site does not publish is a retired coach override with a date of birth,
+whose display name matches no published coach name. Five unexplained name-like
 pairs and one family-relationship mention are the residue that only a reading of the text could classify. Production's notes are
 written on production and were not readable this cycle.

@@ -85,7 +85,7 @@ re-grants the registry).
 - `player_link_resolutions`: 54 rows, 2 distinct admin ids. 53 notes are non-blank, all longer than 200 characters (max 313) and
   only 9 distinct texts. **52 begin with the same owner-decision provenance phrase** (masked shape `O~-a~ D~ r~`) and 1 with an
   issue reference (`A~-I~-404 …`). None contains an e-mail address, a URL, a phone-like number, a contact/address term or a
-  death/health term. One `confirmed_unlinked` Hall of Fame note mentions a family relationship ("father", twice; content not read).
+  death/health term. One note mentions a family relationship (content not read).
   Of 20 capitalised word pairs, 7 are player names, 2 club names, 6 football vocabulary and **5 (in 5 notes) are unexplained**
   (possible personal names, e.g. of non-players; not read).
 - `data_overrides`: 147 rows (22 entity-type/field-group/active groups), 2 distinct admin ids, 4 retired. The free-text keys
@@ -138,7 +138,7 @@ operational set, **main** `tools/maintenance/privileges.sql`:526-702); (c) migra
 - **What accepting costs.** If an attacker could run SQL as `afldb_app` (SQL injection in a public page, or the site's database
   credentials), they could also read curators' notes, retired correction payloads and which admin id did what. They could not
   read admin names or e-mail, change anything, or reach operational tables. The public site renders neither table. On DEV the
-  notes hold no contact details. One retired override holds an unpublished identity with a date of birth. Production is
+  notes hold no contact details. One retired coach override holds a date of birth and a display name matching no published coach name. Production is
   unverified.
 - **What declining costs.** A new candidate, a new release review and requalification, and no release before 1 Jan 2027
   (ISSUE-410 then needs OD-11).

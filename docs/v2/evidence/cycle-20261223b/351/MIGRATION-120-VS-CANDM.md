@@ -55,18 +55,45 @@ The dated revision C8 already makes a new `SREV4`, manifest and `P_VERIFY` and g
 **Recommended (fix A′):** in `r1-m119-migrate.sh`, around `m119_inventory` and the runner in both `backup` and `apply`:
 1. Require `refs/remotes/origin/main` to descend from CAND, and `git diff --name-status CAND origin/main -- src/db/migrations` to
    be **exactly** the pinned set the release deliberately does not ship. Today that is `A src/db/migrations/120_data_issue_adjudications.sql`
-   with blob `db11d48da3a8aecf12cda86f2fc5fe796e320131`. Any other difference STOPs (for example a 121 merged before the
-   freeze, which then needs a re-pin).
+   with blob `db11d48da3a8aecf12cda86f2fc5fe796e320131` and sha256 `8b28942ea99337c9a753de7f8bf551ef4dd8ce39779619b8129fb207021b4ccf`
+   (the packet's convention is sha256; pin both, review RR3 I-2). Any other difference STOPs. For example, a 121 merged after C8
+   needs a re-pin, so **no migration ≥ 121 may merge to `main` between C8 and row N** (RR3 I-4; none is on any head today).
 2. Under an EXIT trap: `git update-ref refs/remotes/r1-hold/prep <origin/main> ""`, then
-   `git update-ref refs/remotes/origin/main <CAND> <origin/main>` (both with old-value checks).
+   `git update-ref refs/remotes/origin/main <CAND> <origin/main>` (both with old-value checks). A bash EXIT trap also runs on
+   SIGHUP/SIGTERM, so an ssh drop restores the refs. SIGKILL or a power loss does not, which step 4's repair covers (RR3 I-1).
 3. Run `m119_inventory` and the runner unchanged. The base is CAND. PREP's migrations stay in the inventory as an unmerged ref,
-   so collisions with PREP (T6) or any other branch are still refused.
-4. Restore with old-value checks: `origin/main` back to PREP, `r1-hold/prep` deleted. Print both. A re-run first repairs a
-   bracket left by an interrupted run (origin/main = CAND and `r1-hold/prep` present) before doing anything else.
+   so collisions with PREP (T6) or any other branch are still refused. Reword `m119_inventory`'s PASS line
+   (`r1-m119-migrate.sh`:207, "the checkout's set = origin/main's"): inside the bracket the base is CAND (RR3 I-3).
+4. Restore, tolerating a fetch made during the row (RR3 LOW-1):
+   - accept `origin/main` in {CAND, PREP}, set it to PREP, and delete `r1-hold/prep`. An old-value-checked restore from CAND alone
+     exits 128 when `origin/main` is already back at PREP;
+   - end by asserting `origin/main` = PREP and that no `refs/remotes/r1-hold/*` ref exists, and print both;
+   - repeat that assertion in `apply`'s final check or in P4, because no later packet script reads `origin/main`, so an
+     unrepaired bracket would otherwise go unnoticed;
+   - a re-run first repairs a bracket left by an interrupted run (`origin/main` = CAND and `r1-hold/prep` present) before doing
+     anything else.
+
+**What the bracket widens (review RR3 MED-2).** With base PREP, a ref already merged into `main` is ignored. With base CAND, every
+ref pointing into `CAND..PREP` counts as unmerged and enters the collision check. `main`'s own history between CAND and `79c755ae`
+holds **three** different contents of `120_data_issue_adjudications.sql`:
+- `2c7ab702` at `b2677109` (1 commit);
+- `c8abe4d3` (9 commits, from `15435116`);
+- the final `db11d48d` (11 commits).
+
+A remote head left at, say, `b2677109` is harmless today. Inside the bracket, though, it makes both the packet and the runner
+STOP with `duplicate-name … has different contents` (reproduced by RR3, `returns/RR3/rr3-run.out` X1). That is a further way for
+the sitting to go NO-GO after P2. It fails safe, and no head on `origin` triggers it today: all heads read about 18:30 AEDT on
+23 Dec give one blob per migration name under a CAND base, consistent with this stream's scan of every unmerged ref (§1). Two
+consequences for C8:
+- **a read-only pre-freeze ref check**, run before the tag move (C11) and again in §0a on the day: no head on `origin` may point at a
+  commit in `CAND..PREP` whose `src/db/migrations` differs from PREP's. Remedy before the sitting: delete or advance such a branch;
+- **a third harness case** (below).
 
 It changes only two refs in the production checkout's `.git` for the duration of the row. It never touches the working tree,
-HEAD, the database or the remote. The harness reruns of C8 need two new cases: the m119 rehearsal with an `origin/main` carrying
-120 (expect `PASS` with the bracket and the original STOP without it) and an interrupted bracket.
+HEAD, the database or the remote. The harness reruns of C8 need **three** new cases:
+- the m119 rehearsal with an `origin/main` carrying 120: expect `PASS` with the bracket and the original STOP without it;
+- an interrupted bracket, plus a restore after a mid-row fetch: expect repair and the final ref assertion;
+- the A′ bracket plus a ref at `b2677109`: expect STOP, `duplicate-name`.
 
 **Rejected alternatives:**
 - **Fix A** (move `origin/main` only; T5) loses PREP's migrations from the collision check.
@@ -78,8 +105,8 @@ HEAD, the database or the remote. The harness reruns of C8 need two new cases: t
 - **A new candidate from `main`** brings 120 and ISSUE-419/421 into the release. That needs re-pin, requalification and
   review, and leaves no release before 1 Jan.
 
-**Owner/coordinator choice needed (new, OD-R1 in `RELEASE-BLOCKERS-20261223b.md`):** approve fix A′ as part of C8 and Astra's
-C10 scope. It is new packet logic, not only re-dated literals, so Astra's review takes longer.
+**Owner/coordinator choice needed (new, OD-R1 in `RELEASE-BLOCKERS-20261223b.md`):** approve fix A′ (with the pre-freeze ref check)
+as part of C8 and Astra's C10 scope. It is new packet logic, not only re-dated literals, so Astra's review takes longer.
 
 ## 3. Everything else checked: unaffected (or affected only after the release)
 
