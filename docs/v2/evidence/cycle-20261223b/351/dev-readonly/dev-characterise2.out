@@ -1,0 +1,23 @@
+BEGIN
+session|afldb_app|afldb_dev|ro=on
+family_term|father|target=hall_of_fame|method=null
+family_term|father|target=hall_of_fame|method=null
+lead|52|O~-a~ D~ r~
+lead|1|A~-I~-404 (o~ d~
+pairs|total=20|player=7|club=2|vocab=6|unexplained=5|unexplained_notes=5
+unexplained_shape|3|F~ J~
+unexplained_shape|1|L~ R~
+unexplained_shape|1|T~ M~
+do_text|note|n=4|email=0|url=0|phone_like=0|family=0|death_health=0
+do_text|notes|n=97|email=0|url=0|phone_like=0|family=0|death_health=0
+do_text|pick_note|n=1|email=0|url=0|phone_like=0|family=0|death_health=0
+do_text|reason|n=11|email=0|url=0|phone_like=0|family=0|death_health=0
+do_text|source|n=11|email=0|url=11|phone_like=6|family=0|death_health=0
+do_text|status_reason|n=10|email=0|url=0|phone_like=0|family=0|death_health=0
+do_players_names|identity|active=false|n=1|display_name_published=0
+do_players_names|identity|active=true|n=4|display_name_published=4
+do_players_names|identity|active=true|n=92|display_name_published=92
+do_players_names|name|active=true|n=4|display_name_published=4
+do_coaches_names|active=false|n=1|display_name_published=0
+do_coaches_names|active=true|n=4|display_name_published=4
+ROLLBACK
