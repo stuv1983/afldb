@@ -105,7 +105,7 @@ satisfy any row below (rehearsal n5d).
 SREV4=b924365b74e92c3d3907be04c87581b750e22299
 SD4=docs/v2/evidence/release-18a018d6-successor-20261201/scripts
 unset SUCC4 SU4 SM4 SN4
-if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 5fac15907c886d2dbfd47b0ed374b7e5d82e3e32dc0ad3b36f98971c266b267e ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
+if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 004d081482deb3029f070f9294a934dec598cee0547c64feb3021a9520753adb ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
 ```
 
 STOP before row 0 unless the fourteen member lines say `OK` and the last line is `SUCC4 VERIFIED <path>`: the manifest digest is
