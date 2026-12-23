@@ -1,0 +1,7 @@
+2026-12-23T07:17:25Z chain start sha 517331bda5abbf98eaf3496cad6c1726cf5c6476
+2026-12-23T07:31:52Z chain stopped by hand (it waited on the slow restore2); replaced by chain2
+2026-12-23T07:31:58Z chain2 start sha 517331bda5abbf98eaf3496cad6c1726cf5c6476 (a46d template afldb_v2_q120reh_test)
+2026-12-23T07:33:02Z a46d-prep rc=0
+2026-12-23T07:33:27Z a46d-run rc=0
+2026-12-23T07:33:50Z fetch rc=0 head 517331bda5abbf98eaf3496cad6c1726cf5c6476
+2026-12-23T07:34:24Z br-prep rc=0

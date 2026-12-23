@@ -1,0 +1,17 @@
+Redaction note (review RQ HIGH-1 / MED-1, cycle 23 Dec 2026 b). The repository is public.
+
+- The auth_users-digest line was removed from every admins-*.txt file. The per-account lines (id, role, disabled, active
+  sessions) are unchanged and are what the census compares.
+- The fingerprint lanes of public.admin_invites, auth_audit_log, auth_sessions, auth_users, beta_access_codes,
+  beta_allowed_emails, beta_join_requests and beta_login_tokens are replaced by "<count>|REDACTED" in every fp-*.txt file
+  and in the DIFF lines of reh.txt and detfp.txt. Row counts are kept, so the 103 equal / 3 different arithmetic still
+  reads. The comparisons were made on the host before redaction: on DEV those eight rows were identical across
+  fp-pre-det, fp-pre2-det and fp-post-det. The 48-table
+  difference in reh.txt (DEV fp-pre at 06:58 vs the restored 119 copy) is the session-timezone effect that the
+  deterministic Q_DET=1 fingerprints in detfp.txt remove; the deterministic comparisons are the ones that count.
+- The whole-file "sha256 <16 hex>" of each fingerprint, the sha256 of the DEV dump, and the gate's env= digest of the DEV
+  .env are replaced by a note. The equalities they showed were read on the host before redaction: fp-pre-det = fp-r119
+  = fp-rb, and fp-m120 = fp-m120priv. The dump sha256 is in the backup manifest on the host.
+- The login address of DEV auth_users.id 21 (a disabled ISSUE-388 fixture admin) and the synthetic administrator address
+  of a disposable copy are replaced by a description.
+- scripts/devro.sh no longer writes an auth_users digest, and its fp phase prints only the row count for these eight tables.
