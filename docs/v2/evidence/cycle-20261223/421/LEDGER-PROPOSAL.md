@@ -3,7 +3,7 @@
 The coordinator integrates this text. Stream P edited none of the three files and allocated no issue ID. Nothing here
 records an owner decision as made.
 
-**AFLDB-ISSUE-421: proposed RESOLVED on merge of `claude/c23-421` (code head `4cdafe8c`).** This follows review RP section 4,
+**AFLDB-ISSUE-421: proposed RESOLVED on merge of `claude/c23-421` (head `92d50ef5`; review RP round 2: MERGE).** This follows review RP section 4,
 whose three conditions now hold on the branch:
 1. MED-1 (a replay racing a reopen) is fixed.
 2. MED-2 is fixed: the replay is enforced by `--phase adjudications`.
@@ -22,7 +22,7 @@ because it carries migration 120.
 
 ## issues.md: AFLDB-ISSUE-421 (replace the status line and add below "Next")
 
-**Resolved on merge (proposed) · Medium · Data / promotion · opened 23 December 2026**
+**Resolved on merge (proposed) · Medium · Data / promotion · opened 23 December 2026 · owner item open: the production residual-loss count (`docs/production-promotion.md` §3), not yet run, due before the next production promotion**
 - Source: independent review RE of AFLDB-ISSUE-419, finding MED-1.
 - Fixed by cycle stream P on branch `claude/c23-421`, migration 120. Not in CAND-M.
 - Review RP: MERGE-WITH-FIXES. Every MED and LOW finding is dispositioned in the stream P RETURN.md.
@@ -82,6 +82,22 @@ because it carries migration 120.
   - The new race test reproduces a reopen that overlaps a replay. It fails on the pre-fix code path and passes on the
     branch.
   - Focused integration 266/0/7 (the 7 run as the receipts suite); receipts 7/0/0; DB-free 14,780/0/24; typecheck and the lint gate pass.
+- **Owner item (open): the production residual-loss count.**
+  - The owner runs the §3 read-only query on production before the next production promotion.
+  - Each row found is re-accepted through the page, or the owner records it as an accepted loss and passes the exact count to `--phase pre-cutover`.
+  - Not yet run. Shared DEV held 0 rows of either type (review RP).
+- **Follow-up (review RP round 2, R2-LOW-2, not done):** in `reopenDiscrepancyLocked`
+  (`src/db/queries/player-discrepancies.ts`), take the birth-date player row lock (`players … FOR UPDATE`) before the
+  per-subject advisory lock. The acceptance and the replay then share one lock order, and the possible deadlock in
+  the next bullet goes away.
+  - **Today:** the DOB reopen locks issue, then subject, then player; the acceptance and replay lock player, then
+    subject.
+  - **Effect now:** a detected deadlock (40P01). It rolls back whole, and the admin path maps it to the retryable
+    "busy" message. Nothing is written incorrectly.
+  - **Suggested home:** a small follow-up under AFLDB-ISSUE-419, or a new ID the coordinator allocates.
+- **Runbook credential handling (review RP round 2, R2-LOW-1, fixed in docs):** the §3 query no longer puts the
+  password DSN in psql's argv. It sources `.env` in a subshell, exports `PGPASSWORD` and passes a password-free DSN,
+  in the style of the existing owner prechecks.
 - **Known limits (documented in `docs/production-promotion.md` §8, no change):**
   - an `evidence_changed` after a promotion needs a person to look at it. Example: a Data Editor date override can
     change an assertion's date at detection;

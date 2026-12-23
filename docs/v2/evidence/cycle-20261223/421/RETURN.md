@@ -1,7 +1,7 @@
 # Stream P return: AFLDB-ISSUE-421 (data_issues decisions across rebuild and promotion) + AFLDB-ISSUE-419 (Q1-Q5)
 
 **Status: DONE, after review RP rework** (23 Dec 2026).
-- Pushed head: code `4cdafe8c`, plus one evidence commit on top (its SHA is in the handback) on `claude/c23-421`.
+- Pushed head on `claude/c23-421`: the last code commit is `4cdafe8c`, followed by the round 2 doc fix `92d50ef5` and an evidence commit (its SHA is in the handback). Review RP round 2: MERGE.
 - Previous handback head: `7a957ba4`.
 - Review RP of `7a957ba4`: MERGE-WITH-FIXES (0 CRIT/HIGH, 3 MED, 6 LOW). Its findings are dispositioned in section 0.
 - There is no PR; the coordinator opens it.
@@ -45,6 +45,21 @@ Known residual, not a finding: the DOB acceptance (issue, then player, then subj
 then subject lock, then player) take their locks in different orders. Both already existed. A collision needs a writer
 to file a new open row in between, and ends in a detected deadlock (40P01), which the admin path maps to the retryable
 "busy" message and which rolls a replay back whole. Nothing is silently written.
+
+### 0a. Review RP round 2 (MERGE): doc and ledger fixes only, no code change
+
+- **R2-LOW-1, fixed** in `docs/production-promotion.md` §3.
+  - **Problem:** the residual-count query ran `psql "$AFLDB_BACKUP_DATABASE_URL"`, which put the password DSN in
+    psql's argv.
+  - **Fix:** it now sources `.env` in a subshell, splits the DSN without echoing it, exports `PGPASSWORD` and gives
+    psql a password-free DSN, with the SQL in a quoted heredoc. This is the style of the existing owner prechecks
+    (e.g. `docs/v2/evidence/backlog-20261121/a1a2-20261124/a1-p1-precheck.sh`).
+  - The sentence now states what does reach argv (host, port, user and database name) and what does not (the
+    password).
+  - The SQL text is unchanged, so the test that pins the runbook SQL to the code still passes (§4.6).
+- **R2-LOW-2, recorded as a follow-up** in LEDGER-PROPOSAL.md: move the player row lock above the subject lock in
+  `reopenDiscrepancyLocked`. It is not changed in this round.
+- **ISSUE-421 status line** now names the open owner item: the production residual-loss count.
 
 ## 1. Findings
 
@@ -131,7 +146,9 @@ Against `8aaf8be0`: 84 files changed, +5,780 / -175 at `4cdafe8c` (this includes
 | `b2677109` | review RP fixes: MED-1, MED-2, MED-3, LOW-1/2/3/5, docs |
 | `efe3a3d8` | F-4: reopen trigger schema-qualified, search_path pinned; restore-path test |
 | `4cdafe8c` | banner command wraps at 390 px (found by the MED-2 capture) |
-| (evidence commit, SHA in the handback) | docs: cycle evidence r3 (`421/r3/`, `421/r3-attempt1/`, `419/ui-r3/`), harness, RETURN and LEDGER-PROPOSAL copies |
+| `c68b4591` | docs: cycle evidence r3 (`421/r3/`, `421/r3-attempt1/`, `419/ui-r3/`), harness, RETURN and LEDGER-PROPOSAL copies |
+| `92d50ef5` | docs: §3 residual count keeps the password out of psql's argv (R2-LOW-1) |
+| (evidence commit, SHA in the handback) | round 2 doc-check evidence, RETURN and LEDGER-PROPOSAL copies |
 
 ## 4. Tests
 
@@ -224,6 +241,24 @@ It then ran `tests/integration/draftguru-import.test.ts` on a private copy of th
 - the file was restored from git: status 0, head `efe3a3d8`.
 
 The unmutated run passes it (35/0/0, §4.1). Log: `421/r3/mutation.txt`; report `421/r3/reports/mutation-draftguru-import.json`.
+
+### 4.6 Round 2 doc fix (R2-LOW-1)
+
+Host streamanator, Node v22.23.2, revision `92d50ef5` (the doc fix).
+- **The §3 block, run verbatim** (`r2check.sh`, extracted to `r2-runbook-block.sh`). It used a FAKE `psql` and a
+  throwaway `.env` with a test DSN whose password needs URL-decoding (`s3cr%2Ft`); no database was involved.
+  - psql argv was `-X -v ON_ERROR_STOP=1 -d postgresql://afldb_backup@127.0.0.1:5432/afldb_prod`. **No password
+    appears in argv: PASS.**
+  - `PGPASSWORD` was decoded and exported: PASS.
+  - `PGOPTIONS=-c default_transaction_read_only=on`.
+  - The SQL arrived on stdin, from `BEGIN READ ONLY;` to `ROLLBACK;` (16 lines).
+  - The block exited with rc 0, and the parent shell has no `PGPASSWORD` afterwards.
+  - The fake directory was removed.
+- **DB-free doc tests:** `db-promotion-check` (including the runbook-SQL pin), `current-season-import`,
+  `data-overrides-source-contract` and `issue246-retire-issue109-fixture`, which are every test that reads
+  `docs/production-promotion.md`. Result: **4 files, 1,013 passed / 0 failed / 0 skipped, rc 0.**
+- Evidence: `421/r3/r2-doc.txt`, `logs/r2-doc-tests.log`, `reports/r2-doc-tests.json`.
+- Everything else in §4.1 is unchanged: `92d50ef5` changes only `docs/production-promotion.md`.
 
 ## 5. Blockers and owner decisions (none recorded as made)
 
