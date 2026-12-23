@@ -950,8 +950,8 @@ describe('gate: draft links', () => {
     // The per-person "latest resolved row" lookup inside `accepted` (alias r) is the expensive inner work.
     const latestLookups = (nodes: Located[]) =>
       nodes.filter((n) => n.node['Relation Name'] === 'data_issues' && n.node.Alias === 'r');
+    // The control is the same text with the fence removed (identical to the writer if the writer has none).
     const inlined = BACKLOG_ISSUES_SQL.replace('accepted AS MATERIALIZED (', 'accepted AS (');
-    expect(inlined, 'the writer declares accepted AS MATERIALIZED').not.toBe(BACKLOG_ISSUES_SQL);
 
     const result = await inRolledBackTransaction(async (tx) => {
       const q = tx as unknown as Q;
@@ -980,6 +980,7 @@ describe('gate: draft links', () => {
     const reads = result.shape.filter((n) => n.node['CTE Name'] === 'accepted');
     expect(reads.length).toBeGreaterThan(0);
     expect(reads.every((n) => n.node['Node Type'] === 'CTE Scan' && n.cte === 'desired')).toBe(true);
+    expect(inlined, 'the control differs from the writer only by the fence').not.toBe(BACKLOG_ISSUES_SQL);
 
     // Executed (rolled back) in that worst-case shape: the accepted CTE runs once and its lookup once per backlog
     // person (linear), never once per pair; and the writer files one issue per backlog person.
