@@ -1638,8 +1638,9 @@ fixture-page request that carries a non-empty `club` parameter to the internal
 force-dynamic route `/seasons/<yyyy>/fixtures/by-club`, so the cached fixture
 page is unchanged and no ISR entry is written per parameter value
 (AFLDB-ISSUE-357). The production path-shape deny answers 404 to the internal
-path if it is requested directly; DEV, with no path matcher, serves it as the
-same page (`noindex`). Verify with
+path if it is requested directly; DEV, with no path matcher, serves it, and the
+application redirects a request there that selects no club (no `club`, or a
+blank one) to the cached fixture page. Verify with
 `curl -s -o /dev/null -w '%{http_code}\n' 'https://<host>/seasons/2027/fixtures?club=richmond'`
 (200).
 

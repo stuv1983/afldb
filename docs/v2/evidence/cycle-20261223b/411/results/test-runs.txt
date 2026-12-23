@@ -6,17 +6,20 @@ Full DB-free suite (npm run test:unit), scripts/unit.sh
   r4  4cf11cbf  Test Files 220 passed | 1 skipped (221); Tests 14826 passed | 0 failed | 24 skipped (14850); rc 0
   r5  d49d41a5  Test Files 220 passed | 1 skipped (221); Tests 14827 passed | 0 failed | 24 skipped (14851); rc 0
       (+1 = the new "a link into a club view is a document link, never next/link" source test)
+  r6  940fc465  Test Files 220 passed | 1 skipped (221); Tests 14842 passed | 0 failed | 24 skipped (14866); rc 0
+      (after review RF and the merge of origin/main af29c653: +3 new tests in tests/public-fixtures.test.ts, keyed
+      select, no client navigation to a club path, no-selection redirect; the rest from main)
   r1/r2 (e9361b7e, environment not yet complete) failed for environment reasons only: r1 119 failed (no
   AFLDB_PYTHON, Python dependencies), r2 20 failed (source snapshots missing from the app checkout). Both fixed in
   the environment (unit.sh exports AFLDB_PYTHON; snapshots hard-linked), not in tests.
   The 24 skipped are existing skips (test.skip/skipIf in suites this branch does not touch); the branch adds none.
 
 Typecheck (npm run typecheck)
-  r3 e9361b7e rc 0; r4 4cf11cbf rc 0.
+  r3 e9361b7e rc 0; r4 4cf11cbf rc 0; r6 940fc465 rc 0.
   r5 d49d41a5 rc 2: 140 errors, every one TS6053 "File .next/types/... not found", because the design builds were
   rebuilding .next in the same checkout at the same time. Rerun after the builds (r5b) at d49d41a5: rc 0.
 
-Lint gate (npm run lint:gate), r3, r4, r5: rc 0, "338 error(s) in 43 file(s) now; the ratchet baseline allows 338
+Lint gate (npm run lint:gate), r3, r4, r5, r6: rc 0, "338 error(s) in 43 file(s) now; the ratchet baseline allows 338
   in 43 (existing debt, not clean lint)". No new lint debt.
 
 Focused integration suites (scripts/integ.sh) on a fresh copy of the seeded tier S base
@@ -25,12 +28,15 @@ Focused integration suites (scripts/integ.sh) on a fresh copy of the seeded tier
   r2 d49d41a5  Test Files 4 passed (4); Tests 101 passed | 0 failed | 0 skipped (101); rc 0 (fresh copy; an earlier
               r2 attempt ran on the leftover r1 copy and I stopped it unfinished, result discarded: the
               script's drop lacked --acknowledge-destroy; integ.sh now drops correctly and refuses a reused copy)
+  r3 940fc465  Test Files 4 passed (4); Tests 101 passed | 0 failed | 0 skipped (101); rc 0 (fresh copy)
 
 Browser checks + screenshots (scripts/run.sh -> scripts/shots.mjs), production build per design, d49d41a5 (r3)
   classic       77 checks, 0 failed; build rc 0; shots rc 0
   footy-record  76 checks, 0 failed; build rc 0; shots rc 0
   stats-desk    76 checks, 0 failed; build rc 0; shots rc 0
   club-archive  76 checks, 0 failed; build rc 0; shots rc 0
+  r4 940fc465, Classic only, no screenshots (after review RF): 84 checks, 0 failed; build rc 0; shots rc 0
+      (RSC payloads fetched with Next's 307 followed: all 200 text/x-component; no-selection redirects 307)
   Earlier rounds found the two defects fixed in 4cf11cbf and d49d41a5 (README "Defects the builds found"); their
   failing checks were not weakened: the Back check was made precise (it asserts URL, heading, absence of the club
   status and all 216 rows; the select value the browser restores is recorded, not asserted, because it is the

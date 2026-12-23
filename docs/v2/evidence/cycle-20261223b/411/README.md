@@ -41,14 +41,30 @@ other designs carry no row key, and duplicate suppression is covered for every d
 suites). Each design is checked for: status codes; robots
 (`noindex, follow` and canonical to the unfiltered page on every club view; the unfiltered page adds nothing to the
 site default); ISR (`x-nextjs-cache: HIT` on the cached page and on `?club=` (empty); no cache header on any club
-view); no cancellation reason in the HTML or RSC payload of the fixture pages, the season page, six club pages and
-`/seasons`; hostile, 5000-character and repeated `club` values (200, never markup; the value appears only inside
+view); no cancellation reason in the HTML of the fixture pages, the season page, six club pages and `/seasons`
+(the RSC payload embedded in that HTML included; see the correction below for the separate RSC requests); hostile, 5000-character and repeated `club` values (200, never markup; the value appears only inside
 Next's own escaped router state, see `contexts` in the JSON); filter options (All clubs + 18 clubs); a JavaScript
 submit, the count against the rows shown, each row naming the club, the unconfirmed opponent kept, home + away =
 total; Back, Forward and the reset link; the form without JavaScript; three interstate clubs' counts; finals labels;
 2026 completed fixtures each linking to their match, and one link opened; Fitzroy (known club, no fixture) and an
 unknown value; round navigation on a phone, including a round jump inside a club view; keyboard order and visible
 focus; the `/seasons` fixture-only line and its link; the club panel's link, clicked from a scrolled page.
+
+**Correction (review RF L-1):** in the r3 runs the separate `RSC: 1` requests were made without following
+redirects, and Next 16 answers them with 307 to the `_rsc`-keyed URL, so their bodies were empty (`"rsc": 307` in
+every r3 checks JSON). The r3 "HTML and RSC payload" checks therefore prove the HTML only. `shots.mjs` now follows the
+redirect and requires a 200 `text/x-component` body; the post-review Classic run (r4, below) checks the RSC payloads
+that way. The reviewer's own redirect-following fetches also found no reason in them.
+
+### Post-review run (r4, Classic, after review RF and the merge of `origin/main` `af29c653`)
+
+Revision `940fc465` (merge of `origin/main` `af29c653` plus the review fixes), Classic production build, checks without
+screenshots: **84 checks, 0 failed** (`results/classic-checks-r4-940fc465.json`). It contains the r3 checks plus:
+- the RSC payloads, fetched with the redirect followed: every one a 200 `text/x-component` body (17 KB to 968 KB;
+  the club view 61 KB, naming Richmond), with no reason in any of them;
+- a club parameter that selects no club (`?club=%20`, `?club=&club=`, `?club=%20&club=richmond`, which takes the
+  first value) and the internal `/seasons/2027/fixtures/by-club` all answer 307 to `/seasons/2027/fixtures`;
+- `?club=richmond`, an unknown value and the hostile value are not redirected (200, their own views).
 
 ### Defects the builds found (fixed on the branch)
 
@@ -77,7 +93,7 @@ what each proves:
 | `richmond-rows-…` | Richmond's rows, home and away, one per round, venue-local times labelled "local time" |
 | `unconfirmed-opponent-richmond-1440-light` | the unconfirmed opponent kept in the club view (italic label, TBC time, Venue TBC, "To be confirmed") |
 | `west-coast-1440-light`, `west-coast-times-1440-light` | an interstate club's whole season (24 fixtures, 12 home, 12 away; its own unconfirmed opponent); Perth Stadium times stay venue-local "local time" (no zone guessed) |
-| `unconfirmed-finals-1440-light`, `-390-dark` | finals with ladder-position labels both sides, Date known, time TBC, Venue TBC, "To be confirmed" |
+| `unconfirmed-finals-1440-light`, `-390-dark` | finals with ladder-position labels both sides, Date known, time TBC, Venue TBC, "To be confirmed" (at 390 the status column is scrolled off to the right in some designs, e.g. Club Archive dark; the 1440 captures show it) |
 | `completed-richmond-2026-…` (and `-rows-`) | 2026 club view: "Richmond: 23 fixtures, 11 home and 12 away"; every row "Played: Match result" linking to `/matches/<id>` |
 | `empty-fitzroy-1440-light`, `-390-dark` | a known club with no fixture: "No 2027 fixture is recorded for Fitzroy.", "No fixtures to show", a link back to every club; breadcrumb "Club" |
 | `empty-unknown-1440-light` | a hostile value: the generic "No club in the 2027 fixture matches that selection."; nothing echoed; no script ran |
