@@ -56,6 +56,17 @@ Classic filter and search fields measured above); Stats Desk sets one token, `--
 Classic 35 %. A design's own fields (Footy Record's search, Stats Desk's header search, Club Archive's fields) keep their own
 rules and do not change. C4e (field colours for untyped, email and password inputs) stays Classic-only.
 
+**Amendment C4g (declared before any C4g code was drafted): two staff fields the C4f rule cannot reach** (base admin pass,
+synthetic super admin on the isolated build only, Chromium 151, 320/390/1440):
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **C4g** `/admin/player-links` search box: the inline `border: 1px solid var(--border, #ccc)` is dropped so the Classic field rule (C4f edge) applies; `/admin/audit` date inputs: `.audit-filters input[type='date']` takes the same C4f edge | The player-links search edge measured 1.35:1 (light) and 1.43:1 (dark) and the audit date edge 1.84:1 / 2.01:1, against 3:1; after, the C4f values (at least 3.12 light, 4.06 dark). The search box keeps its inline size, padding and radius. | 320, 390, 1440 | `/admin/player-links`, `/admin/audit` (signed in, isolated build) | the other Classic fields |
+
+Not in this cycle (recorded as follow-up, section 4): other admin fields with inline borders on routes this pass did not measure
+(`src/app/admin/player-links/afl-api/AflApiAdjudicationForm.tsx` textareas, `src/app/admin/content/*`, `src/app/admin/data-editor/*`
+inline `--border-subtle` panels and fields).
+
 Not changed (judgement, recorded in section 4): the inactive sort glyph `↕` (opacity 0.2, `aria-hidden`; the header text is the
 control and `aria-sort` carries the state); disabled pagination buttons (inactive components, exempt from 1.4.3 and 1.4.11).
 
