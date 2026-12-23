@@ -287,16 +287,31 @@ export function needrestartHold(confText) {
 /**
  * c24 stream H (DEV host automatic reboots): logind's pending scheduled shutdown, from
  * `busctl get-property org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager ScheduledShutdown`
- * (`(st) "reboot" 1766505600000000`; `(st) "" 0` when none) or the file logind keeps, /run/systemd/shutdown/scheduled
- * (`USEC=`, `MODE=`). unattended-upgrades' Automatic-Reboot-Time is exactly such a schedule (`shutdown -r 03:00`).
- * `{present: false}` when none is scheduled; null when the text is neither form (unknown, never "none").
+ * (`(st) "reboot" 1766505600000000`; when none, an empty mode: `(st) "" 18446744073709551615` (USEC_INFINITY) on systemd
+ * 255, the DEV host's, `(st) "" 0` on older ones) or the file logind keeps, /run/systemd/shutdown/scheduled (`USEC=`,
+ * `MODE=`). unattended-upgrades' Automatic-Reboot-Time is exactly such a schedule (`shutdown -r 03:00`).
+ * `{present: false}` when none is scheduled; null when the text is neither form, or names a schedule whose time is not a
+ * real date (USEC_INFINITY with a mode, say): unknown, never "none", and never a throw further on.
  */
 export function parseScheduledShutdown(text) {
   const s = String(text ?? '');
+  const toMs = (digits) => {
+    if (digits.length > 19) return null; // 2^63 µs and beyond: not a time
+    const ms = Number(BigInt(digits) / 1000n);
+    return Number.isFinite(new Date(ms).getTime()) ? ms : null;
+  };
   const bus = /^\(st\)\s+"([^"]*)"\s+(\d+)\s*$/m.exec(s);
-  if (bus) return bus[1] && Number(bus[2]) > 0 ? { present: true, mode: bus[1], atMs: Math.floor(Number(bus[2]) / 1000) } : { present: false };
+  if (bus) {
+    if (!bus[1]) return { present: false };
+    if (/^0+$/.test(bus[2])) return { present: false };
+    const atMs = toMs(bus[2]);
+    return atMs === null ? null : { present: true, mode: bus[1], atMs };
+  }
   const usec = /^USEC=(\d+)\s*$/m.exec(s);
-  if (usec) return { present: true, mode: /^MODE=(\S+)\s*$/m.exec(s)?.[1] ?? 'unknown', atMs: Math.floor(Number(usec[1]) / 1000) };
+  if (usec) {
+    const atMs = toMs(usec[1]);
+    return atMs === null ? null : { present: true, mode: /^MODE=(\S+)\s*$/m.exec(s)?.[1] ?? 'unknown', atMs };
+  }
   return null;
 }
 
@@ -384,15 +399,17 @@ export function evaluateHostGate(state, { windowMin = 90, strict = false, mode =
     facts.push(`next apt-daily-upgrade in ${inMin} min`);
     if (inMin <= windowMin) problem(`apt-daily-upgrade is due in ${inMin} min (gate window ${windowMin} min); it may restart the service`);
   }
+  // A time that is not a real date prints as such; it never throws (a parse failure must not block rollback).
+  const isoOf = (ms) => (Number.isFinite(new Date(ms ?? NaN).getTime()) ? new Date(ms).toISOString() : 'an unreadable time');
   const pending = Boolean(state.rebootRequired?.present);
   if (pending) {
-    const since = state.rebootRequired.sinceMs ? ` since ${new Date(state.rebootRequired.sinceMs).toISOString()}` : '';
+    const since = state.rebootRequired.sinceMs ? ` since ${isoOf(state.rebootRequired.sinceMs)}` : '';
     warnings.push(`reboot pending (${(state.rebootRequired.pkgs ?? []).filter((p) => p.startsWith('linux-image')).length} kernel package(s))${since}; `
       + 'a reboot is a separate owner operation (docs/deployment.md §3a)');
   }
   // c24 stream H: what could reboot the host inside the window, with advance notice of what is due later.
   const inMinOf = (ms) => Math.round((ms - nowMs) / 60_000);
-  const at = (ms) => `${new Date(ms).toISOString()}, in ${inMinOf(ms)} min`;
+  const at = (ms) => `${isoOf(ms)}, in ${inMinOf(ms)} min`;
   const kernel = state.kernel;
   if (kernel === null || (kernel && kernel.overdue === null)) {
     warnings.push('installed kernels could not be compared with the running one: an overdue kernel restart cannot be ruled out');
@@ -401,11 +418,14 @@ export function evaluateHostGate(state, { windowMin = 90, strict = false, mode =
   } else if (kernel) facts.push(`running kernel ${kernel.running} is the newest installed`);
   const shutdown = state.scheduledShutdown;
   if (shutdown === null) warnings.push('the scheduled shutdown (logind ScheduledShutdown) could not be read');
-  else if (shutdown?.present) {
+  else if (shutdown?.present && !Number.isFinite(new Date(shutdown.atMs ?? NaN).getTime())) {
+    warnings.push(`a ${shutdown.mode} is scheduled at a time that could not be read: it may fall inside the gate window; \`shutdown -c\` cancels it (owner)`);
+  } else if (shutdown?.present) {
     const text = `a ${shutdown.mode} is scheduled (${at(shutdown.atMs)})`;
     if (inMinOf(shutdown.atMs) <= windowMin) problem(`${text}, inside the gate window (${windowMin} min); \`shutdown -c\` cancels it (owner)`);
     else warnings.push(`advance notice: ${text}`);
   } else if (shutdown) facts.push('no shutdown or reboot is scheduled');
+  if (state.timers === null) warnings.push('the reboot/upgrade timers could not be read (systemctl list-timers)');
   for (const timer of state.timers ?? []) {
     if (timer.nextMs === null || timer.nextMs === undefined) continue;
     const inMin = inMinOf(timer.nextMs);

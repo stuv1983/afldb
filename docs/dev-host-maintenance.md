@@ -30,10 +30,12 @@ asks whether a release sitting, deploy, restore or long test is running.
    own `Automatic-Reboot` is turned off so it cannot schedule a second, ungated reboot.
 3. **No unplanned reboot during an active sitting, deploy or release operation.** Before the window acts, a root-owned
    gate (`ExecCondition=`) skips it while:
-   - an operator **maintenance hold** is active (`/run/streamanator-maintenance/hold`, `until=<epoch> reason=<text>`;
-     at most 24 h after it was written; tmpfs, so it ends at boot), or
+   - an operator **maintenance hold** is active (`/run/streamanator-maintenance/hold`, a line starting
+     `until=<epoch>`; the `reason=<text>` after it is shown, sanitised and truncated, and never makes a hold invalid; at
+     most 24 h after it was written and at most 24 h from the gate's own clock, and never if it is dated in the future;
+     tmpfs, so it ends at boot), or
    - an AFLDB release operation holds `build.lock`/`links.lock` in the DEV release root (a lock older than 6 h is a crashed
-     tool's leftover and is reported, not obeyed), or
+     tool's leftover, and one dated in the future would never age: both are reported, not obeyed), or
    - a package manager is running.
    The same hold also skips the owner-made 48-hourly dist-upgrade (the run that restarts `afldb` and PostgreSQL).
 4. **Advance notice.** Every DEV deploy preflight (`deploy/sync-dev-remote.sh` gate item 4, `release.mjs host-gate
@@ -45,7 +47,10 @@ asks whether a release sitting, deploy, restore or long test is running.
    reboot by hand in a window you own (`sudo systemctl reboot`), after checking nothing long is running.
 6. **Overdue restarts are detected.** The host gate warns when the running kernel is older than the newest installed one,
    and shows how long `/var/run/reboot-required` has existed. The window's gate logs `WARNING reboot pending since …` each
-   night a hold defers it. A hold cannot be written for more than 24 h ahead; each renewal is a new, logged decision.
+   night a hold defers it. No single write can hold for more than 24 h, whatever modification time the file carries; each renewal is a new,
+   logged decision. If the gate itself cannot run (removed, not executable), systemd skips both units silently: the
+   signs are a missing gate line in `journalctl -u apt-auto-reboot-if-required.service` and a pending-reboot age that
+   keeps growing in the host gate (proposal §5).
 7. **Host security is preserved.** A hold defers a kernel reboot (the host keeps running a kernel with fixed
    vulnerabilities) for at most 24 h per write, and only by someone who can already write as the operator account. Prefer
    short holds that cover the sitting only, and take a pending reboot in an owned window before a long sitting.

@@ -15,7 +15,7 @@ covered (its configuration was not read this cycle). Evidence: `README.md` besid
   `dist-upgrade` restarts `afldb` and PostgreSQL via needrestart. None of them can be held for a release sitting, deploy,
   restore or long test.
 - **Effect:** security updates keep installing daily, unchanged. A pending reboot still happens automatically at the next
-  03:00, unless an operator hold (at most 24 h per write), an AFLDB release lock or a running package manager defers it;
+  03:00, unless an operator hold (at most 24 h per write, whatever the file's modification time), an AFLDB release lock or a running package manager defers it;
   the dist-upgrade is skipped only while a hold or release lock is active.
 - **Recommended:** approve (option A below). **If deferred:** the 03:00 reboots stay ungated; the repository-side gate
   (already on this branch) only refuses a DEV promote whose window contains a reboot it can see, and cannot protect a long
@@ -51,13 +51,17 @@ Options considered (detail: `docs/dev-host-maintenance.md` §2 and `README.md` �
 # It never reboots, upgrades or writes anything itself. It skips the unit when:
 #   - an operator maintenance hold is active: /run/streamanator-maintenance/hold, one line
 #       until=<epoch seconds> reason=<text>
-#     honoured only while `until` is in the future and at most 24 h after the file was last written (so one write cannot
-#     postpone security reboots indefinitely; every renewal is a new, logged decision). /run is tmpfs: holds end at boot.
+#     Only `until=` decides validity; any text after it is shown, sanitised and truncated, never required. The hold is
+#     honoured only while `until` is in the future, at most 24 h after the file was last written, at most 24 h from the
+#     gate's own clock, and only if the file was not written in the future. So no single write can hold for more than
+#     24 h, whatever modification time it carries; every renewal is a new, logged decision. /run is tmpfs: holds end at
+#     boot.
 #   - an AFLDB release operation is in progress (deploy/release.mjs build.lock / links.lock in the DEV release root),
-#     unless the lock is older than 6 h (a crashed tool's leftover, reported, not obeyed);
+#     unless the lock is older than 6 h or has a modification time in the future (reported, not obeyed);
 #   - reboot only: no reboot is required, or a package manager is running.
 # The hold file is parsed, never sourced or executed.
 set -u
+export LC_ALL=C # the same parsing under systemd and in an operator's shell, whatever their locale
 mode="${1:-}"
 root="${STREAMANATOR_MG_TEST_ROOT:-}" # tests only: a fake filesystem root
 hold="$root/run/streamanator-maintenance/hold"
@@ -65,8 +69,10 @@ flag="$root/var/run/reboot-required"
 releases="$root/home/arm/afldb-releases"
 max_hold_s=86400
 stale_lock_s=21600
+skew_s=60
 say() { echo "streamanator-maintenance-gate($mode): $*"; }
 iso() { date -d "@$1" -Iseconds; }
+mtime() { local t; t="$(stat -c %Y "$1" 2>/dev/null)" && [[ "$t" =~ ^[0-9]+$ ]] && echo "$t"; }
 case "$mode" in
   reboot|upgrade) ;;
   *) echo "usage: streamanator-maintenance-gate reboot|upgrade" >&2; exit 255 ;;
@@ -74,7 +80,7 @@ esac
 now="$(date +%s)"
 pending_note() {
   if [[ -f "$flag" ]]; then
-    local since; since="$(stat -c %Y "$flag")"
+    local since; since="$(mtime "$flag")" || return 0
     say "WARNING reboot pending since $(iso "$since") ($(( (now - since) / 3600 )) h)"
   fi
 }
@@ -84,13 +90,21 @@ if [[ -e "$hold" || -L "$hold" ]]; then
   if [[ -L "$hold" || ! -f "$hold" ]]; then
     say "IGNORED hold: $hold is not a regular file"
   else
-    line="$(head -c 512 "$hold" | head -n 1)"
-    if [[ "$line" =~ ^until=([0-9]{9,11})([[:space:]]+reason=([[:print:]]{0,200}))?[[:space:]]*$ ]]; then
+    line="$(head -c 512 "$hold" 2>/dev/null | head -n 1)"
+    if [[ "$line" =~ ^until=([0-9]{9,11})([[:space:]]+(.*))?$ ]]; then
       until="${BASH_REMATCH[1]}"
       reason="${BASH_REMATCH[3]:-}"
-      written="$(stat -c %Y "$hold")"
-      if (( until > written + max_hold_s )); then
+      reason="${reason#reason=}"
+      reason="${reason//[^[:print:]]/?}"
+      (( ${#reason} > 200 )) && reason="${reason:0:200}..."
+      if ! written="$(mtime "$hold")"; then
+        say "IGNORED hold: its modification time could not be read"
+      elif (( written > now + skew_s )); then
+        say "IGNORED hold until $(iso "$until"): written in the future ($(iso "$written"))"
+      elif (( until > written + max_hold_s )); then
         say "IGNORED hold until $(iso "$until"): more than 24 h after it was written ($(iso "$written"))"
+      elif (( until > now + max_hold_s )); then
+        say "IGNORED hold until $(iso "$until"): more than 24 h from now"
       elif (( until > now )); then
         say "SKIP: maintenance hold until $(iso "$until") (${reason:-no reason given})"
         [[ "$mode" == reboot ]] && pending_note
@@ -107,10 +121,12 @@ fi
 # 2. An AFLDB release operation in progress.
 for name in build links; do
   lock="$releases/$name.lock"
-  if [[ -e "$lock" ]]; then
-    age=$(( now - $(stat -c %Y "$lock") ))
+  if [[ -e "$lock" ]] && lock_mtime="$(mtime "$lock")"; then
+    age=$(( now - lock_mtime ))
     if (( age > stale_lock_s )); then
       say "WARNING $lock is $(( age / 3600 )) h old: treated as a crashed tool's leftover, not obeyed"
+    elif (( age < -skew_s )); then
+      say "WARNING $lock has a modification time in the future ($(iso "$lock_mtime")): not obeyed"
     else
       say "SKIP: AFLDB release operation in progress ($lock)"
       [[ "$mode" == reboot ]] && pending_note
@@ -258,7 +274,20 @@ apt-config dump | grep -E '^Unattended-Upgrade::Automatic-Reboot "'     # -> "tr
 
 ## 5. Residual risks
 
-- A hold defers a kernel reboot (security) by up to 24 h per write; renewals are possible and logged.
+- A hold defers a kernel reboot (security) by up to 24 h per write; renewals are possible and logged. The cap is judged
+  against the gate's own clock as well as the file's modification time, so a forged or clock-ahead modification time
+  cannot stretch it; a release lock dated in the future is likewise reported, not obeyed.
+- **The gate cannot run.** systemd treats any `ExecCondition=` exit of 1-254 as "skip, not failed", and its own exec
+  failure (script missing or not executable: exit 203) and a bash syntax error (exit 2) fall in that range. If the script
+  is later removed, loses its exec bit or is damaged while the drop-ins remain, both owner-made units are skipped every
+  night with no failed unit: no automatic reboot and no dist-upgrade, indefinitely (security updates via
+  unattended-upgrades still install; their kernel never loads). A second `ExecCondition=` cannot catch it: any non-zero
+  exit skips the same way. Detection: `journalctl -u apt-auto-reboot-if-required.service --since -2d` shows no
+  `streamanator-maintenance-gate(reboot):` line for a night the timer fired, and the release host gate's
+  `reboot pending … since <time>` warning (and "overdue kernel restart") keeps ageing across deploys. Mitigation: the §3
+  checks after install (both `ExecCondition` paths shown, the gate run by hand with exit 1 and its line); remove the
+  drop-ins before the script, never the script alone (§4 does so); a reinstall or edit of the script is followed by
+  `bash -n /usr/local/sbin/streamanator-maintenance-gate` and one manual run.
 - unattended-upgrades' needrestart can still restart `afldb`/PostgreSQL at 06:00-07:00 when a library update lands; the
   release host gate refuses a promote inside that window, but a long job crossing it is not protected (option E).
 - A crashed `release.mjs` that leaves a lock younger than 6 h defers that night's reboot (reported in the journal).
