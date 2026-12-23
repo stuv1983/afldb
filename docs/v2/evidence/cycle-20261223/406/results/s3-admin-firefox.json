@@ -1,0 +1,245 @@
+{
+ "label": "s3-admin-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3664",
+ "mode": "admin",
+ "at": "2026-12-23T01:48:51.592Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/admin/settings",
+   "status": 200,
+   "at": "/admin/settings",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 55
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "static",
+     "top": 75,
+     "h": 42
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "fixed",
+     "top": 747,
+     "h": 53
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Settings",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "ringSteps": 1,
+    "ringShown": 1
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Settings",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "ringSteps": 1,
+    "ringShown": 1
+   },
+   "rail": {
+    "position": "static",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 75,
+    "h": 42,
+    "scrollH": 42,
+    "collapsed": true
+   },
+   "railPos": {
+    "top": {
+     "railBox": [
+      16,
+      75,
+      374
+     ],
+     "first": [
+      16,
+      75
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8
+    },
+    "stuck": {
+     "railBox": [
+      16,
+      -325,
+      374
+     ],
+     "first": [
+      16,
+      -325
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8,
+     "scrollY": 400
+    }
+   }
+  },
+  {
+   "w": 390,
+   "route": "/admin/data-editor",
+   "status": 200,
+   "at": "/admin/data-editor",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 55
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "static",
+     "top": 75,
+     "h": 42
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "fixed",
+     "top": 747,
+     "h": 53
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 22,
+      "tag": "div",
+      "text": "ROUND\tDATE\tMATCH & SCORES\tVENU",
+      "top": 699,
+      "vis": 0,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "current": {
+     "text": "Data editor",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "ringSteps": 1,
+    "ringShown": 1,
+    "offCentre": 1,
+    "offTexts": [
+     "ROUND\tDATE\tMATCH & SCORES\tVENU@16,699"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Data editor",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    }
+   },
+   "rail": {
+    "position": "static",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 75,
+    "h": 42,
+    "scrollH": 42,
+    "collapsed": true
+   },
+   "railPos": {
+    "top": {
+     "railBox": [
+      16,
+      75,
+      374
+     ],
+     "first": [
+      16,
+      75
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8
+    },
+    "stuck": {
+     "railBox": [
+      16,
+      -325,
+      374
+     ],
+     "first": [
+      16,
+      -325
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8,
+     "scrollY": 400
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "login": "/admin"
+}

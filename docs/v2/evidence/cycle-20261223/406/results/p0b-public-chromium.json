@@ -1,0 +1,33 @@
+{
+ "label": "p0b-public-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3665",
+ "mode": "public",
+ "at": "2026-12-22T23:05:32.282Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/",
+   "status": 200,
+   "sha256": "82b3d1b1e1f11e06c9c49410e15c20cfdbcec12e4a3cbe4248b9ae2deaeca1cf",
+   "bytes": 151931,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1440,
+   "route": "/",
+   "status": 200,
+   "sha256": "f5a22542877662e35a9126d789bfbdd7d47e692a9755b3734a34fa5295354962",
+   "bytes": 155806,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  }
+ ],
+ "errors": []
+}

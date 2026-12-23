@@ -1,0 +1,884 @@
+{
+ "label": "sw3-admin-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3664",
+ "mode": "admin",
+ "at": "2026-12-23T00:05:22.819Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/admin",
+   "status": 200,
+   "at": "/admin",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 55
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "static",
+     "top": 75,
+     "h": 42
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "fixed",
+     "top": 747,
+     "h": 53
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 1,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 9,
+      "tag": "div",
+      "text": "2026-12-23 00:05\tadmin.login\tp",
+      "top": 683.1,
+      "vis": 0,
+      "cov": 0.25,
+      "by": "nav.tab-bar(fixed)",
+      "centre": "offscreen"
+     }
+    ],
+    "current": {
+     "text": "Dashboard",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "ringSteps": 1,
+    "ringShown": 1,
+    "offCentre": 1,
+    "offTexts": [
+     "2026-12-23 00:05\tadmin.login\tp@16,683.1"
+    ],
+    "geoBad": [
+     {
+      "k": 9,
+      "tag": "div",
+      "cls": "table-wrap",
+      "h": 547,
+      "top": 683,
+      "bottom": 1230,
+      "scrollY": 0,
+      "docH": 1572,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "auto/auto",
+      "header": 55
+     }
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Dashboard",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "ringSteps": 1,
+    "ringShown": 1
+   },
+   "rail": {
+    "position": "static",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 75,
+    "h": 42,
+    "scrollH": 42,
+    "collapsed": true
+   },
+   "railPos": {
+    "top": {
+     "railBox": [
+      16,
+      75,
+      374
+     ],
+     "first": [
+      16,
+      75
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8
+    },
+    "stuck": {
+     "railBox": [
+      16,
+      -325,
+      374
+     ],
+     "first": [
+      16,
+      -325
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8,
+     "scrollY": 400
+    }
+   }
+  },
+  {
+   "w": 390,
+   "route": "/admin/audit",
+   "status": 200,
+   "at": "/admin/audit",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 55
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "static",
+     "top": 75,
+     "h": 42
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "fixed",
+     "top": 747,
+     "h": 53
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 1,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 6,
+      "tag": "div",
+      "text": "WHEN (UTC)\tACTION\tACTOR\tDETAIL",
+      "top": 417.7,
+      "vis": 0,
+      "cov": 0.25,
+      "by": "nav.tab-bar(fixed)",
+      "centre": "offscreen"
+     }
+    ],
+    "current": {
+     "text": "Audit trail",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "ringSteps": 1,
+    "ringShown": 1,
+    "offCentre": 1,
+    "offTexts": [
+     "WHEN (UTC)\tACTION\tACTOR\tDETAIL@16,417.7"
+    ],
+    "geoBad": [
+     {
+      "k": 6,
+      "tag": "div",
+      "cls": "table-wrap",
+      "h": 2811,
+      "top": 418,
+      "bottom": 3229,
+      "scrollY": 0,
+      "docH": 3571,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "auto/auto",
+      "header": 55
+     }
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 7,
+      "tag": "div",
+      "text": "WHEN (UTC)\tACTION\tACTOR\tDETAIL",
+      "top": -2353.3,
+      "vis": 0.25,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "current": {
+     "text": "Audit trail",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "offCentre": 1,
+    "offTexts": [
+     "WHEN (UTC)\tACTION\tACTOR\tDETAIL@16,-2353.3"
+    ],
+    "ringSteps": 1,
+    "ringShown": 1
+   },
+   "rail": {
+    "position": "static",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 75,
+    "h": 42,
+    "scrollH": 42,
+    "collapsed": true
+   },
+   "railPos": {
+    "top": {
+     "railBox": [
+      16,
+      75,
+      374
+     ],
+     "first": [
+      16,
+      75
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8
+    },
+    "stuck": {
+     "railBox": [
+      16,
+      -325,
+      374
+     ],
+     "first": [
+      16,
+      -325
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8,
+     "scrollY": 400
+    }
+   }
+  },
+  {
+   "w": 390,
+   "route": "/admin/admins",
+   "status": 200,
+   "at": "/admin/admins",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 55
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "static",
+     "top": 75,
+     "h": 42
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "fixed",
+     "top": 747,
+     "h": 53
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 2,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 5,
+      "tag": "div",
+      "text": "SIGNED IN\tEXPIRES\tIP\tDEVICE\t\n2",
+      "top": 388,
+      "vis": 0.25,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     },
+     {
+      "k": 19,
+      "tag": "button",
+      "text": "Sign out",
+      "top": 723.8,
+      "vis": 0.5,
+      "cov": 0.5,
+      "by": "nav.tab-bar(fixed)",
+      "centre": "visible"
+     },
+     {
+      "k": 24,
+      "tag": "button",
+      "text": "Sign out",
+      "top": 723.8,
+      "vis": 0.5,
+      "cov": 0.5,
+      "by": "nav.tab-bar(fixed)",
+      "centre": "visible"
+     }
+    ],
+    "current": {
+     "text": "Administrators",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "ringSteps": 1,
+    "ringShown": 1,
+    "offCentre": 1,
+    "offTexts": [
+     "SIGNED IN\tEXPIRES\tIP\tDEVICE\t\n2@16,388"
+    ],
+    "geoBad": [
+     {
+      "k": 19,
+      "tag": "button",
+      "cls": "btn btn-secondary",
+      "h": 42,
+      "top": 724,
+      "bottom": 766,
+      "scrollY": 755,
+      "docH": 3202,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 55
+     },
+     {
+      "k": 24,
+      "tag": "button",
+      "cls": "btn btn-secondary",
+      "h": 42,
+      "top": 724,
+      "bottom": 766,
+      "scrollY": 1156,
+      "docH": 3202,
+      "inner": 800,
+      "spt": "80px",
+      "overflow": "visible/visible",
+      "header": 55
+     }
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 36,
+      "tag": "div",
+      "text": "SIGNED IN\tEXPIRES\tIP\tDEVICE\t\n2",
+      "top": 260,
+      "vis": 0.25,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "current": {
+     "text": "Administrators",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "offCentre": 1,
+    "offTexts": [
+     "SIGNED IN\tEXPIRES\tIP\tDEVICE\t\n2@16,260"
+    ],
+    "ringSteps": 1,
+    "ringShown": 1
+   },
+   "rail": {
+    "position": "static",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 75,
+    "h": 42,
+    "scrollH": 42,
+    "collapsed": true
+   },
+   "railPos": {
+    "top": {
+     "railBox": [
+      16,
+      75,
+      374
+     ],
+     "first": [
+      16,
+      75
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8
+    },
+    "stuck": {
+     "railBox": [
+      16,
+      -325,
+      374
+     ],
+     "first": [
+      16,
+      -325
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8,
+     "scrollY": 400
+    }
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin",
+   "status": 200,
+   "at": "/admin",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 91,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Dashboard",
+     "linkLeft": 24,
+     "railPadLeft": 20,
+     "clips": true,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 32
+    },
+    "railClip": 1,
+    "railClipMax": 19,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/19px el 91-819 rail 91-819 st 0/408"
+    ],
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringB": 1,
+    "ringBmax": 1.3,
+    "ringBTexts": [
+     "Sign out"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Dashboard",
+     "linkLeft": 24,
+     "railPadLeft": 20,
+     "clips": true,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 32
+    },
+    "ringSteps": 26,
+    "ringShown": 26
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 91,
+    "h": 728,
+    "scrollH": 1136,
+    "collapsed": false
+   },
+   "railPos": {
+    "top": {
+     "railBox": [
+      20,
+      91,
+      272
+     ],
+     "first": [
+      32,
+      95
+     ],
+     "firstLink": [
+      24,
+      155
+     ],
+     "firstLinkText": 32
+    },
+    "stuck": {
+     "railBox": [
+      20,
+      72,
+      272
+     ],
+     "first": [
+      32,
+      76
+     ],
+     "firstLink": [
+      24,
+      136
+     ],
+     "firstLinkText": 32,
+     "scrollY": 400
+    }
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/audit",
+   "status": 200,
+   "at": "/admin/audit",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 91,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Audit trail",
+     "linkLeft": 24,
+     "railPadLeft": 20,
+     "clips": true,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 32
+    },
+    "railClip": 1,
+    "railClipMax": 19,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/19px el 91-819 rail 91-819 st 0/408"
+    ],
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringB": 1,
+    "ringBmax": 1.3,
+    "ringBTexts": [
+     "Sign out"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Audit trail",
+     "linkLeft": 24,
+     "railPadLeft": 20,
+     "clips": true,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 32
+    },
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringB": 1,
+    "ringBmax": 1.3,
+    "ringBTexts": [
+     "Sign out"
+    ],
+    "railClip": 1,
+    "railClipMax": 19,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/19px el 91-819 rail 91-819 st 0/408"
+    ]
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 91,
+    "h": 728,
+    "scrollH": 1136,
+    "collapsed": false
+   },
+   "railPos": {
+    "top": {
+     "railBox": [
+      20,
+      91,
+      272
+     ],
+     "first": [
+      32,
+      95
+     ],
+     "firstLink": [
+      24,
+      155
+     ],
+     "firstLinkText": 32
+    },
+    "stuck": {
+     "railBox": [
+      20,
+      72,
+      272
+     ],
+     "first": [
+      32,
+      76
+     ],
+     "firstLink": [
+      24,
+      136
+     ],
+     "firstLinkText": 32,
+     "scrollY": 400
+    }
+   }
+  },
+  {
+   "w": 1440,
+   "route": "/admin/admins",
+   "status": 200,
+   "at": "/admin/admins",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 59
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "sticky",
+     "top": 91,
+     "h": 728
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "static",
+     "top": 0,
+     "h": 0
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 47,
+      "tag": "button",
+      "text": "Sign out",
+      "top": 780.2,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "current": {
+     "text": "Administrators",
+     "linkLeft": 24,
+     "railPadLeft": 20,
+     "clips": true,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 32
+    },
+    "railClip": 1,
+    "railClipMax": 19,
+    "railClipTexts": [
+     "«\nCollapse the admin menu\nADMI:0/19px el 91-819 rail 91-819 st 0/408"
+    ],
+    "ringSteps": 26,
+    "ringShown": 26,
+    "ringB": 1,
+    "ringBmax": 1.3,
+    "ringBTexts": [
+     "Sign out"
+    ],
+    "offCentre": 1,
+    "offTexts": [
+     "Sign out@1306.3,780.2"
+    ]
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Administrators",
+     "linkLeft": 24,
+     "railPadLeft": 20,
+     "clips": true,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 32
+    },
+    "ringSteps": 26,
+    "ringShown": 26
+   },
+   "rail": {
+    "position": "sticky",
+    "maxHeight": "728px",
+    "overflowY": "auto",
+    "top": 91,
+    "h": 728,
+    "scrollH": 1136,
+    "collapsed": false
+   },
+   "railPos": {
+    "top": {
+     "railBox": [
+      20,
+      91,
+      272
+     ],
+     "first": [
+      32,
+      95
+     ],
+     "firstLink": [
+      24,
+      155
+     ],
+     "firstLinkText": 32
+    },
+    "stuck": {
+     "railBox": [
+      20,
+      72,
+      272
+     ],
+     "first": [
+      32,
+      76
+     ],
+     "firstLink": [
+      24,
+      136
+     ],
+     "firstLinkText": 32,
+     "scrollY": 400
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "login": "/admin"
+}

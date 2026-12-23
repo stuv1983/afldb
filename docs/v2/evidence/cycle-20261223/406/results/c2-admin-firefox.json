@@ -1,0 +1,137 @@
+{
+ "label": "c2-admin-firefox",
+ "engine": "firefox",
+ "version": "153.0",
+ "url": "http://127.0.0.1:3664",
+ "mode": "admin",
+ "at": "2026-12-22T23:07:57.197Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/admin/audit",
+   "status": 200,
+   "at": "/admin/audit",
+   "chrome": [
+    {
+     "n": "header.site-header",
+     "pos": "sticky",
+     "top": 0,
+     "h": 55
+    },
+    {
+     "n": "nav.admin-nav",
+     "pos": "static",
+     "top": 75,
+     "h": 42
+    },
+    {
+     "n": "nav.tab-bar",
+     "pos": "fixed",
+     "top": 747,
+     "h": 53
+    }
+   ],
+   "fwd": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [],
+    "current": {
+     "text": "Audit trail",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "ringSteps": 1,
+    "ringShown": 1
+   },
+   "rev": {
+    "steps": 90,
+    "full": 0,
+    "partial": 0,
+    "centreCovered": 0,
+    "listboxCovered": 0,
+    "listboxOpenSteps": 0,
+    "bad": [
+     {
+      "k": 7,
+      "tag": "div",
+      "text": "WHEN (UTC)\tACTION\tACTOR\tDETAIL",
+      "top": -615.3,
+      "vis": 0.5,
+      "cov": 0,
+      "by": "",
+      "centre": "offscreen"
+     }
+    ],
+    "current": {
+     "text": "Audit trail",
+     "linkLeft": 0,
+     "railPadLeft": 16,
+     "clips": false,
+     "accentClipped": false,
+     "shadow": "rgb(118, 89, 19) 2px 0px 0px 0px inset",
+     "textLeft": 8
+    },
+    "offCentre": 1,
+    "offTexts": [
+     "WHEN (UTC)\tACTION\tACTOR\tDETAIL@16,-615.3"
+    ],
+    "ringSteps": 1,
+    "ringShown": 1
+   },
+   "rail": {
+    "position": "static",
+    "maxHeight": "none",
+    "overflowY": "visible",
+    "top": 75,
+    "h": 42,
+    "scrollH": 42,
+    "collapsed": true
+   },
+   "railPos": {
+    "top": {
+     "railBox": [
+      16,
+      75,
+      374
+     ],
+     "first": [
+      16,
+      75
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8
+    },
+    "stuck": {
+     "railBox": [
+      16,
+      -325,
+      374
+     ],
+     "first": [
+      16,
+      -325
+     ],
+     "firstLink": [
+      0,
+      0
+     ],
+     "firstLinkText": 8,
+     "scrollY": 400
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "login": "/admin"
+}

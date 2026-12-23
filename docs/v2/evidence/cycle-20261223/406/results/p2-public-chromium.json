@@ -1,0 +1,121 @@
+{
+ "label": "p2-public-chromium",
+ "engine": "chromium",
+ "version": "151.0.7922.34",
+ "url": "http://127.0.0.1:3662",
+ "mode": "public",
+ "at": "2026-12-22T23:50:13.276Z",
+ "rows": [
+  {
+   "w": 390,
+   "route": "/",
+   "status": 200,
+   "sha256": "b784ea14e27d00ba492204d4b377fe26021ca4751551f53f890d58c29b2ceb9d",
+   "bytes": 151271,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 390,
+   "route": "/players",
+   "status": 200,
+   "sha256": "3f6b3209f75b36135b1d844d871a1640fbcf1b11adb5bf8f966e9b6108769e86",
+   "bytes": 219557,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 390,
+   "route": "/clubs",
+   "status": 200,
+   "sha256": "30472dd6350a3419f60667b8f7169e6dbd0771003d5c245bbaf456d86a206de1",
+   "bytes": 113162,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 390,
+   "route": "/seasons/2019",
+   "status": 200,
+   "sha256": "2655baed71af95a5da23a53bd768b64c0e4616272085675c365e49c34797c6f4",
+   "bytes": 205956,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 390,
+   "route": "/draft",
+   "status": 200,
+   "sha256": "74d038d09ccc87694b8790865b3d9c3f1f33f987d0f75748f096dcc419546a7d",
+   "bytes": 281351,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1440,
+   "route": "/",
+   "status": 200,
+   "sha256": "f8fede00c72ee117522ffea65f22ddb02580ef11ac66eb4e1ea08e6c7a035a7e",
+   "bytes": 155172,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1440,
+   "route": "/players",
+   "status": 200,
+   "sha256": "620927bb7f6b5dc5af40b0f1a84598d8708b581f27d4344fcd641568a67478ad",
+   "bytes": 315358,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1440,
+   "route": "/clubs",
+   "status": 200,
+   "sha256": "87af9cc93aa5f7fec48f4b4261f1a377a946bf8a8739a6291f518146ad48d9fb",
+   "bytes": 87525,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1440,
+   "route": "/seasons/2019",
+   "status": 200,
+   "sha256": "360ae32eef8edaaf31a9896b2ddfab8dc2b8448978eeb4c5bc12af290d61af29",
+   "bytes": 234866,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  },
+  {
+   "w": 1440,
+   "route": "/draft",
+   "status": 200,
+   "sha256": "906cd70160d2086eb9c1d028d5c35a09b6051e7061866d81d390112bf0f161c6",
+   "bytes": 178328,
+   "adminNavRules": [
+    ".admin-nav"
+   ],
+   "adminNavInDom": 0
+  }
+ ],
+ "errors": []
+}

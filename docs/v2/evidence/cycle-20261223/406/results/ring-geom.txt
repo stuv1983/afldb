@@ -1,0 +1,1080 @@
+base-b0 firefox /admin/admins 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 4 {"tag":"summary","cls":"","text":"probe-o-cycle@example.in","h":57,"top":255.6,"bottom":312.6,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 5 {"tag":"div","cls":"table-wrap","text":"Signed inExpiresIPDevice","h":3558.2,"top":388,"bottom":3946.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 6 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":432.6,"bottom":474.6,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 7 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":502,"bottom":544,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 8 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":571.4,"bottom":613.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 9 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":640.8,"bottom":682.8,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 10 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.2,"bottom":434.2,"scrollY":336,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 11 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":497.6,"bottom":539.6,"scrollY":336,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 12 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":603,"bottom":645,"scrollY":336,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 13 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":690.4,"bottom":732.4,"scrollY":336,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 14 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.8,"bottom":434.8,"scrollY":703,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 15 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":480.2,"bottom":522.2,"scrollY":703,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 16 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":585.6,"bottom":627.6,"scrollY":703,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 17 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":673,"bottom":715,"scrollY":703,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 18 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.4,"bottom":434.4,"scrollY":1053,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 19 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.8,"bottom":521.8,"scrollY":1053,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 20 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":567.2,"bottom":609.2,"scrollY":1053,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 21 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.6,"bottom":678.6,"scrollY":1053,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 22 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":724,"bottom":766,"scrollY":1053,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 23 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.4,"bottom":434.4,"scrollY":1490,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 24 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.8,"bottom":521.8,"scrollY":1490,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 25 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":567.2,"bottom":609.2,"scrollY":1490,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 26 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":654.6,"bottom":696.6,"scrollY":1490,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 27 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392,"bottom":434,"scrollY":1840,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 28 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.4,"bottom":521.4,"scrollY":1840,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 29 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":548.8,"bottom":590.8,"scrollY":1840,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 30 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":618.2,"bottom":660.2,"scrollY":1840,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 31 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":687.6,"bottom":729.6,"scrollY":1840,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 32 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392,"bottom":434,"scrollY":2205,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 33 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.4,"bottom":521.4,"scrollY":2205,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 34 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":566.8,"bottom":608.8,"scrollY":2205,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 35 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.2,"bottom":678.2,"scrollY":2205,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 36 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":723.6,"bottom":765.6,"scrollY":2205,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 37 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392,"bottom":434,"scrollY":2624,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 38 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":461.4,"bottom":503.4,"scrollY":2624,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 39 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":530.8,"bottom":572.8,"scrollY":2624,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 40 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":618.2,"bottom":660.2,"scrollY":2624,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 41 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":705.6,"bottom":747.6,"scrollY":2624,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 42 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392,"bottom":434,"scrollY":3025,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 43 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.4,"bottom":521.4,"scrollY":3025,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 44 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":566.8,"bottom":608.8,"scrollY":3025,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 45 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":672.2,"bottom":714.2,"scrollY":3025,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 46 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.6,"bottom":434.6,"scrollY":3392,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 47 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":480,"bottom":522,"scrollY":3392,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 48 {"tag":"a","cls":"","text":"Change your password →","h":17,"top":595.5,"bottom":612.5,"scrollY":3392,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 49 {"tag":"input","cls":"","text":"","h":23,"top":402.1,"bottom":425.1,"scrollY":3834,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 50 {"tag":"select","cls":"","text":"AdminSuper admin","h":42,"top":451.1,"bottom":493.1,"scrollY":3834,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 51 {"tag":"input","cls":"","text":"","h":14,"top":526.1,"bottom":540.1,"scrollY":3834,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 52 {"tag":"button","cls":"btn","text":"Create invite","h":42,"top":501.1,"bottom":543.1,"scrollY":3834,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 53 {"tag":"a","cls":"","text":"About this data →","h":15,"top":686.6,"bottom":701.6,"scrollY":3834,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 54 {"tag":"a","cls":"","text":"admin@afldb.com","h":15,"top":705.4,"bottom":720.4,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 55 {"tag":"a","cls":"","text":"Home","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 56 {"tag":"a","cls":"","text":"Players","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 57 {"tag":"a","cls":"","text":"Clubs","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 58 {"tag":"a","cls":"","text":"Seasons","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 59 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 60 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 61 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 62 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 63 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 64 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 65 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 66 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 67 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 68 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 69 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 70 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 71 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 72 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 73 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 74 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 75 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 76 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 77 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 78 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 79 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 80 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 81 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 82 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 83 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 84 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 85 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 86 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 87 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 88 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/admins 89 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":3940,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 4 {"tag":"summary","cls":"","text":"Appearance","h":30.1,"top":280.6,"bottom":310.7,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 5 {"tag":"input","cls":"","text":"","h":14,"top":434.9,"bottom":448.9,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 6 {"tag":"summary","cls":"","text":"Layout","h":30.1,"top":398.2,"bottom":428.3,"scrollY":414,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 7 {"tag":"input","cls":"","text":"","h":14,"top":552.5,"bottom":566.5,"scrollY":414,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 8 {"tag":"summary","cls":"","text":"Home page","h":30.1,"top":398,"bottom":428.1,"scrollY":791,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 9 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":558.6,"bottom":581,"scrollY":791,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 10 {"tag":"input","cls":"","text":"","h":14,"top":561.6,"bottom":575.6,"scrollY":791,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 11 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":641.1,"bottom":663.5,"scrollY":791,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 12 {"tag":"input","cls":"","text":"","h":14,"top":644.1,"bottom":658.1,"scrollY":791,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 13 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":402.6,"bottom":425,"scrollY":1130,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 14 {"tag":"input","cls":"","text":"","h":14,"top":405.6,"bottom":419.6,"scrollY":1130,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 15 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":485.1,"bottom":507.5,"scrollY":1130,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 16 {"tag":"input","cls":"","text":"","h":14,"top":488.1,"bottom":502.1,"scrollY":1130,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 17 {"tag":"select","cls":"","text":"Most GoalsMost GamesMost","h":42,"top":588.4,"bottom":630.4,"scrollY":1130,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 18 {"tag":"select","cls":"","text":"Most career goalsMost ga","h":42,"top":665.4,"bottom":707.4,"scrollY":1130,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 19 {"tag":"summary","cls":"","text":"Grid solver","h":30.1,"top":398.4,"bottom":428.5,"scrollY":1467,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 20 {"tag":"input","cls":"","text":"","h":14,"top":532.7,"bottom":546.7,"scrollY":1467,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 21 {"tag":"summary","cls":"","text":"Search box placeholders ","h":30.1,"top":398.3,"bottom":428.4,"scrollY":1803,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 22 {"tag":"button","cls":"btn btn-small btn-primary","text":"AFL Preview","h":42,"top":527.2,"bottom":569.2,"scrollY":1803,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 23 {"tag":"button","cls":"btn btn-small btn-secondary","text":"AFLW Preview","h":42,"top":527.2,"bottom":569.2,"scrollY":1803,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 24 {"tag":"input","cls":"","text":"","h":45.6,"top":581.3,"bottom":626.9,"scrollY":1803,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 25 {"tag":"textarea","cls":"","text":"Search players, clubs, v","h":134.2,"top":346.3,"bottom":480.5,"scrollY":2206,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 26 {"tag":"textarea","cls":"","text":"Search AFLW players and ","h":134.2,"top":559,"bottom":693.2,"scrollY":2206,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 27 {"tag":"input","cls":"","text":"","h":42,"top":392.7,"bottom":434.7,"scrollY":2549,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 28 {"tag":"input","cls":"","text":"","h":14,"top":492.7,"bottom":506.7,"scrollY":2549,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 29 {"tag":"summary","cls":"","text":"Early access requests","h":30.1,"top":398.5,"bottom":428.6,"scrollY":2940,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 30 {"tag":"a","cls":"","text":"Access","h":17,"top":480.9,"bottom":497.9,"scrollY":2940,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 31 {"tag":"input","cls":"","text":"","h":14,"top":532.8,"bottom":546.8,"scrollY":2940,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 32 {"tag":"textarea","cls":"","text":"AFLDB is in closed beta ","h":53,"top":585.2,"bottom":638.2,"scrollY":2940,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 33 {"tag":"summary","cls":"","text":"Suggested questions1 of ","h":43.2,"top":392.3,"bottom":435.5,"scrollY":3391,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 34 {"tag":"button","cls":"btn btn-secondary","text":"Remove","h":42,"top":471.9,"bottom":513.9,"scrollY":3391,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 35 {"tag":"input","cls":"","text":"","h":23,"top":521.9,"bottom":544.9,"scrollY":3391,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 36 {"tag":"input","cls":"","text":"","h":23,"top":552.9,"bottom":575.9,"scrollY":3391,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 37 {"tag":"select","cls":"","text":"Short textLong textChoic","h":42,"top":604.9,"bottom":646.9,"scrollY":3391,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 38 {"tag":"input","cls":"","text":"","h":14,"top":663.9,"bottom":677.9,"scrollY":3391,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 39 {"tag":"button","cls":"btn btn-secondary","text":"Add question","h":42,"top":706.6,"bottom":748.6,"scrollY":3391,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 40 {"tag":"input","cls":"","text":"","h":23,"top":402.3,"bottom":425.3,"scrollY":3885,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 41 {"tag":"button","cls":"btn","text":"Save settings","h":42,"top":453.3,"bottom":495.3,"scrollY":3885,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 42 {"tag":"input","cls":"","text":"","h":14,"top":671.7,"bottom":685.7,"scrollY":3885,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 43 {"tag":"button","cls":"btn","text":"Save for next release","h":42,"top":392.9,"bottom":434.9,"scrollY":4424,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 44 {"tag":"button","cls":"btn btn-secondary","text":"Preview Classic","h":42,"top":505.2,"bottom":547.2,"scrollY":4424,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 45 {"tag":"button","cls":"btn btn-secondary","text":"Preview Footy Record","h":42,"top":505.2,"bottom":547.2,"scrollY":4424,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 46 {"tag":"button","cls":"btn btn-secondary","text":"Preview Stats Desk","h":42,"top":547.2,"bottom":589.2,"scrollY":4424,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 47 {"tag":"button","cls":"btn btn-secondary","text":"Preview Club Archive","h":42,"top":547.2,"bottom":589.2,"scrollY":4424,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 48 {"tag":"input","cls":"","text":"","h":43.8,"top":712.4,"bottom":756.2,"scrollY":4424,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 49 {"tag":"button","cls":"btn btn-secondary","text":"Send test","h":43.8,"top":712.4,"bottom":756.2,"scrollY":4424,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 50 {"tag":"a","cls":"","text":"About this data →","h":15,"top":580.7,"bottom":595.7,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 51 {"tag":"a","cls":"","text":"admin@afldb.com","h":15,"top":705.5,"bottom":720.5,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 52 {"tag":"a","cls":"","text":"Home","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 53 {"tag":"a","cls":"","text":"Players","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 54 {"tag":"a","cls":"","text":"Clubs","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 55 {"tag":"a","cls":"","text":"Seasons","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 56 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 57 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 58 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 59 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 60 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 61 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 62 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 63 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 64 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 65 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 66 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 67 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 68 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 69 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 70 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 71 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 72 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 73 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 74 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 75 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 76 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 77 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 78 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 79 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 80 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 81 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 82 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 83 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 84 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 85 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 86 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 87 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 88 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/settings 89 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 4 {"tag":"input","cls":"","text":"","h":42,"top":262.6,"bottom":304.6,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 5 {"tag":"button","cls":"btn btn-secondary","text":"+ Add new player","h":42,"top":328.6,"bottom":370.6,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 6 {"tag":"a","cls":"","text":"Awards & honours","h":18,"top":494.1,"bottom":512.1,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 7 {"tag":"button","cls":"btn btn-secondary","text":"+ Add new match","h":42,"top":656.1,"bottom":698.1,"scrollY":0,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 8 {"tag":"input","cls":"","text":"","h":42,"top":392.1,"bottom":434.1,"scrollY":362,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 9 {"tag":"button","cls":"","text":"Open details","h":40,"top":394.1,"bottom":434.1,"scrollY":362,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 10 {"tag":"input","cls":"","text":"","h":42,"top":502.1,"bottom":544.1,"scrollY":362,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 11 {"tag":"button","cls":"btn btn-primary","text":"Open match sheet","h":42,"top":502.1,"bottom":544.1,"scrollY":362,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 12 {"tag":"a","cls":"","text":"Draft administration","h":39,"top":614.6,"bottom":653.6,"scrollY":362,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 13 {"tag":"a","cls":"btn btn-secondary","text":"2026","h":42,"top":392.6,"bottom":434.6,"scrollY":743,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 14 {"tag":"a","cls":"btn btn-secondary","text":"2025","h":42,"top":392.6,"bottom":434.6,"scrollY":743,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 15 {"tag":"a","cls":"btn btn-secondary","text":"2024","h":42,"top":392.6,"bottom":434.6,"scrollY":743,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 16 {"tag":"a","cls":"btn btn-secondary","text":"2023","h":42,"top":392.6,"bottom":434.6,"scrollY":743,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 17 {"tag":"select","cls":"","text":"All seasons2027 (AFL)202","h":42,"top":487.8,"bottom":529.8,"scrollY":743,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 18 {"tag":"select","cls":"","text":"All clubsAdelaideBrisban","h":42,"top":487.8,"bottom":529.8,"scrollY":743,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 19 {"tag":"input","cls":"","text":"","h":42,"top":569.4,"bottom":611.4,"scrollY":743,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 20 {"tag":"input","cls":"","text":"","h":42,"top":569.4,"bottom":611.4,"scrollY":743,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 21 {"tag":"button","cls":"btn btn-primary","text":"Filter games","h":42,"top":627.4,"bottom":669.4,"scrollY":743,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 22 {"tag":"div","cls":"table-wrap","text":"RoundDateMatch & ScoresV","h":2429,"top":699,"bottom":3128,"scrollY":743,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 23 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.8,"bottom":434.8,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 24 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.8,"bottom":434.8,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 25 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404.2,"bottom":423.4,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 26 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":456.6,"bottom":498.6,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 27 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":456.6,"bottom":498.6,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 28 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":468,"bottom":487.2,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 29 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":519.5,"bottom":561.5,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 30 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":519.5,"bottom":561.5,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 31 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":530.9,"bottom":550.1,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 32 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":582.4,"bottom":624.4,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 33 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":582.4,"bottom":624.4,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 34 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":593.8,"bottom":613,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 35 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":646.2,"bottom":688.2,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 36 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":646.2,"bottom":688.2,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 37 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":657.6,"bottom":676.8,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 38 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":710,"bottom":752,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 39 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":710,"bottom":752,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 40 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":721.4,"bottom":740.6,"scrollY":1091,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 41 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.6,"bottom":434.6,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 42 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.6,"bottom":434.6,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 43 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404,"bottom":423.2,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 44 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":468.3,"bottom":510.3,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 45 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":468.3,"bottom":510.3,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 46 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":479.7,"bottom":498.9,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 47 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":531.2,"bottom":573.2,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 48 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":531.2,"bottom":573.2,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 49 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":542.6,"bottom":561.8,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 50 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":595,"bottom":637,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 51 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":595,"bottom":637,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 52 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":606.4,"bottom":625.6,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 53 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":658.8,"bottom":700.8,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 54 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":658.8,"bottom":700.8,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 55 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":670.2,"bottom":689.4,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 56 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":722.6,"bottom":764.6,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 57 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":722.6,"bottom":764.6,"scrollY":1485,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 58 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404,"bottom":423.2,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 59 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":469.2,"bottom":511.2,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 60 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":469.2,"bottom":511.2,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 61 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":480.6,"bottom":499.8,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 62 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":545.8,"bottom":587.8,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 63 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":545.8,"bottom":587.8,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 64 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":557.2,"bottom":576.4,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 65 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":622.4,"bottom":664.4,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 66 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":622.4,"bottom":664.4,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 67 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":633.8,"bottom":653,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 68 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":699,"bottom":741,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 69 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":699,"bottom":741,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 70 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":710.4,"bottom":729.6,"scrollY":1815,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 71 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.8,"bottom":434.8,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 72 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.8,"bottom":434.8,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 73 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404.2,"bottom":423.4,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 74 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":479.9,"bottom":521.9,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 75 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":479.9,"bottom":521.9,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 76 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":491.3,"bottom":510.5,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 77 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":579.8,"bottom":621.8,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 78 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":579.8,"bottom":621.8,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 79 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":591.2,"bottom":610.4,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 80 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":656.4,"bottom":698.4,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 81 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":656.4,"bottom":698.4,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 82 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":667.8,"bottom":687,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 83 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":720.2,"bottom":762.2,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 84 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":720.2,"bottom":762.2,"scrollY":2185,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 85 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":403.6,"bottom":422.8,"scrollY":2513,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 86 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":466.5,"bottom":508.5,"scrollY":2513,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 87 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":466.5,"bottom":508.5,"scrollY":2513,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 88 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":477.9,"bottom":497.1,"scrollY":2513,"barTop":747,"vh":800}
+base-b0 firefox /admin/data-editor 89 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":540.8,"bottom":582.8,"scrollY":2513,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 4 {"tag":"summary","cls":"","text":"probe-o-cycle@example.in","h":57,"top":255.6,"bottom":312.6,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 5 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":450,"bottom":492,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 6 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":537.4,"bottom":579.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 7 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":606.8,"bottom":648.8,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 8 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":676.2,"bottom":718.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 9 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":704.5,"bottom":746.5,"scrollY":41,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 10 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.9,"bottom":434.9,"scrollY":422,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 11 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":462.3,"bottom":504.3,"scrollY":422,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 12 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549.7,"bottom":591.7,"scrollY":422,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 13 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":655,"bottom":697,"scrollY":422,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 14 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.4,"bottom":434.4,"scrollY":790,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 15 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.8,"bottom":521.8,"scrollY":790,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 16 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549.2,"bottom":591.2,"scrollY":790,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 17 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.5,"bottom":678.5,"scrollY":790,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 18 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":704.9,"bottom":746.9,"scrollY":827,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 19 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.3,"bottom":434.3,"scrollY":1227,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 20 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":461.7,"bottom":503.7,"scrollY":1227,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 21 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549,"bottom":591,"scrollY":1227,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 22 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.4,"bottom":678.4,"scrollY":1227,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 23 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":704.8,"bottom":746.8,"scrollY":1228,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 24 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.2,"bottom":434.2,"scrollY":1628,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 25 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":497.5,"bottom":539.5,"scrollY":1628,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 26 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":584.9,"bottom":626.9,"scrollY":1628,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 27 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":672.3,"bottom":714.3,"scrollY":1628,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 28 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.7,"bottom":434.7,"scrollY":1995,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 29 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":480,"bottom":522,"scrollY":1995,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 30 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":567.4,"bottom":609.4,"scrollY":1995,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 31 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.8,"bottom":678.8,"scrollY":1995,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 32 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":705.2,"bottom":747.2,"scrollY":1996,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 33 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.5,"bottom":434.5,"scrollY":2378,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 34 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":461.9,"bottom":503.9,"scrollY":2378,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 35 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549.3,"bottom":591.3,"scrollY":2378,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 36 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.7,"bottom":678.7,"scrollY":2378,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 37 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":705,"bottom":747,"scrollY":2379,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 38 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.4,"bottom":434.4,"scrollY":2779,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 39 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.8,"bottom":521.8,"scrollY":2779,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 40 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549.2,"bottom":591.2,"scrollY":2779,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 41 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":618.5,"bottom":660.5,"scrollY":2779,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 42 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":704.9,"bottom":746.9,"scrollY":2780,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 43 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.3,"bottom":434.3,"scrollY":3180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 44 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.7,"bottom":521.7,"scrollY":3180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 45 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":567,"bottom":609,"scrollY":3180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 46 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":654.4,"bottom":696.4,"scrollY":3180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 47 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.8,"bottom":434.8,"scrollY":3547,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 48 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":480.2,"bottom":522.2,"scrollY":3547,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 49 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":567.5,"bottom":609.5,"scrollY":3547,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 50 {"tag":"a","cls":"","text":"Change your password →","h":17,"top":682.8,"bottom":699.8,"scrollY":3547,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 51 {"tag":"input","cls":"","text":"","h":21,"top":402.6,"bottom":423.6,"scrollY":4076,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 52 {"tag":"select","cls":"","text":"AdminSuper admin","h":42,"top":449.6,"bottom":491.6,"scrollY":4076,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 53 {"tag":"input","cls":"","text":"","h":13,"top":525.6,"bottom":538.6,"scrollY":4076,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 54 {"tag":"button","cls":"btn","text":"Create invite","h":42,"top":499.6,"bottom":541.6,"scrollY":4076,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 55 {"tag":"a","cls":"","text":"About this data →","h":15,"top":684.6,"bottom":699.6,"scrollY":4076,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 56 {"tag":"a","cls":"","text":"admin@afldb.com","h":15,"top":705.4,"bottom":720.4,"scrollY":4180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 57 {"tag":"a","cls":"","text":"Home","h":52,"top":748,"bottom":800,"scrollY":4180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 58 {"tag":"a","cls":"","text":"Players","h":52,"top":748,"bottom":800,"scrollY":4180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 59 {"tag":"a","cls":"","text":"Clubs","h":52,"top":748,"bottom":800,"scrollY":4180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 60 {"tag":"a","cls":"","text":"Seasons","h":52,"top":748,"bottom":800,"scrollY":4180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 61 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 62 {"tag":"body","cls":"","text":"Skip to contentAFLDB1897","h":4980,"top":-4180,"bottom":800,"scrollY":4180,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 63 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 64 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 65 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 66 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 67 {"tag":"summary","cls":"","text":"probe-o-cycle@example.in","h":57,"top":255.6,"bottom":312.6,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 68 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":450,"bottom":492,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 69 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":537.4,"bottom":579.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 70 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":606.8,"bottom":648.8,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 71 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":676.2,"bottom":718.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 72 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":704.5,"bottom":746.5,"scrollY":41,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 73 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.9,"bottom":434.9,"scrollY":422,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 74 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":462.3,"bottom":504.3,"scrollY":422,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 75 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549.7,"bottom":591.7,"scrollY":422,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 76 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":655,"bottom":697,"scrollY":422,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 77 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.4,"bottom":434.4,"scrollY":790,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 78 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.8,"bottom":521.8,"scrollY":790,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 79 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549.2,"bottom":591.2,"scrollY":790,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 80 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.5,"bottom":678.5,"scrollY":790,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 81 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":704.9,"bottom":746.9,"scrollY":827,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 82 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.3,"bottom":434.3,"scrollY":1227,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 83 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":461.7,"bottom":503.7,"scrollY":1227,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 84 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549,"bottom":591,"scrollY":1227,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 85 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.4,"bottom":678.4,"scrollY":1227,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 86 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":704.8,"bottom":746.8,"scrollY":1228,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 87 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.2,"bottom":434.2,"scrollY":1628,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 88 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":497.5,"bottom":539.5,"scrollY":1628,"barTop":747,"vh":800}
+base-b0 chromium /admin/admins 89 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":584.9,"bottom":626.9,"scrollY":1628,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 4 {"tag":"summary","cls":"","text":"Appearance","h":30.2,"top":280.6,"bottom":310.8,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 5 {"tag":"input","cls":"","text":"","h":13,"top":435.5,"bottom":448.5,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 6 {"tag":"summary","cls":"","text":"Layout","h":30.2,"top":398.6,"bottom":428.8,"scrollY":434,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 7 {"tag":"input","cls":"","text":"","h":13,"top":553.4,"bottom":566.4,"scrollY":434,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 8 {"tag":"summary","cls":"","text":"Home page","h":30.2,"top":398.4,"bottom":428.6,"scrollY":811,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 9 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":559,"bottom":581.4,"scrollY":811,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 10 {"tag":"input","cls":"","text":"","h":13,"top":562,"bottom":575,"scrollY":811,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 11 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":642,"bottom":664.4,"scrollY":811,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 12 {"tag":"input","cls":"","text":"","h":13,"top":645,"bottom":658,"scrollY":811,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 13 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":725,"bottom":747.4,"scrollY":829,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 14 {"tag":"input","cls":"","text":"","h":13,"top":728,"bottom":741,"scrollY":829,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 15 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":402,"bottom":424.4,"scrollY":1235,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 16 {"tag":"input","cls":"","text":"","h":13,"top":405,"bottom":418,"scrollY":1235,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 17 {"tag":"select","cls":"","text":"Most GoalsMost GamesMost","h":42,"top":505.8,"bottom":547.8,"scrollY":1235,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 18 {"tag":"select","cls":"","text":"Most career goalsMost ga","h":42,"top":582.8,"bottom":624.8,"scrollY":1235,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 19 {"tag":"summary","cls":"","text":"Grid solver","h":30.2,"top":652.8,"bottom":683,"scrollY":1235,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 20 {"tag":"input","cls":"","text":"","h":13,"top":407.2,"bottom":420.2,"scrollY":1615,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 21 {"tag":"summary","cls":"","text":"Search box placeholders ","h":30.2,"top":611.3,"bottom":641.5,"scrollY":1615,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 22 {"tag":"button","cls":"btn btn-small btn-primary","text":"AFL Preview","h":42,"top":705.3,"bottom":747.3,"scrollY":1650,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 23 {"tag":"button","cls":"btn btn-small btn-secondary","text":"AFLW Preview","h":42,"top":705.3,"bottom":747.3,"scrollY":1650,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 24 {"tag":"input","cls":"","text":"","h":45.6,"top":390.4,"bottom":436,"scrollY":2019,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 25 {"tag":"textarea","cls":"","text":"Search players, clubs, v","h":132.2,"top":558.4,"bottom":690.6,"scrollY":2019,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 26 {"tag":"textarea","cls":"","text":"Search AFLW players and ","h":132.2,"top":395.6,"bottom":527.8,"scrollY":2397,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 27 {"tag":"input","cls":"","text":"","h":42,"top":574.8,"bottom":616.8,"scrollY":2397,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 28 {"tag":"input","cls":"","text":"","h":13,"top":674.8,"bottom":687.8,"scrollY":2397,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 29 {"tag":"summary","cls":"","text":"Early access requests","h":30.2,"top":398.5,"bottom":428.7,"scrollY":2990,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 30 {"tag":"a","cls":"","text":"Access","h":17,"top":480.7,"bottom":497.7,"scrollY":2990,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 31 {"tag":"input","cls":"","text":"","h":13,"top":532.9,"bottom":545.9,"scrollY":2990,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 32 {"tag":"textarea","cls":"","text":"AFLDB is in closed beta ","h":51,"top":585.9,"bottom":636.9,"scrollY":2990,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 33 {"tag":"summary","cls":"","text":"Suggested questions1 of ","h":43.2,"top":391.5,"bottom":434.7,"scrollY":3445,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 34 {"tag":"button","cls":"btn btn-secondary","text":"Remove","h":42,"top":471.1,"bottom":513.1,"scrollY":3445,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 35 {"tag":"input","cls":"","text":"","h":21,"top":521.1,"bottom":542.1,"scrollY":3445,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 36 {"tag":"input","cls":"","text":"","h":21,"top":550.1,"bottom":571.1,"scrollY":3445,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 37 {"tag":"select","cls":"","text":"Short textLong textChoic","h":42,"top":600.1,"bottom":642.1,"scrollY":3445,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 38 {"tag":"input","cls":"","text":"","h":13,"top":659.1,"bottom":672.1,"scrollY":3445,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 39 {"tag":"button","cls":"btn btn-secondary","text":"Add question","h":42,"top":702.3,"bottom":744.3,"scrollY":3445,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 40 {"tag":"input","cls":"","text":"","h":21,"top":403.4,"bottom":424.4,"scrollY":3934,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 41 {"tag":"button","cls":"btn","text":"Save settings","h":42,"top":452.4,"bottom":494.4,"scrollY":3934,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 42 {"tag":"input","cls":"","text":"","h":13,"top":670.8,"bottom":683.8,"scrollY":3934,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 43 {"tag":"button","cls":"btn","text":"Save for next release","h":42,"top":392.9,"bottom":434.9,"scrollY":4474,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 44 {"tag":"button","cls":"btn btn-secondary","text":"Preview Classic","h":42,"top":505.2,"bottom":547.2,"scrollY":4474,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 45 {"tag":"button","cls":"btn btn-secondary","text":"Preview Footy Record","h":42,"top":505.2,"bottom":547.2,"scrollY":4474,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 46 {"tag":"button","cls":"btn btn-secondary","text":"Preview Stats Desk","h":42,"top":547.2,"bottom":589.2,"scrollY":4474,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 47 {"tag":"button","cls":"btn btn-secondary","text":"Preview Club Archive","h":42,"top":589.2,"bottom":631.2,"scrollY":4474,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 48 {"tag":"input","cls":"","text":"","h":43.8,"top":414.4,"bottom":458.2,"scrollY":4814,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 49 {"tag":"button","cls":"btn btn-secondary","text":"Send test","h":43.8,"top":414.4,"bottom":458.2,"scrollY":4814,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 50 {"tag":"a","cls":"","text":"About this data →","h":15,"top":580.2,"bottom":595.2,"scrollY":4814,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 51 {"tag":"a","cls":"","text":"admin@afldb.com","h":15,"top":705,"bottom":720,"scrollY":4814,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 52 {"tag":"a","cls":"","text":"Home","h":52,"top":748,"bottom":800,"scrollY":4814,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 53 {"tag":"a","cls":"","text":"Players","h":52,"top":748,"bottom":800,"scrollY":4814,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 54 {"tag":"a","cls":"","text":"Clubs","h":52,"top":748,"bottom":800,"scrollY":4814,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 55 {"tag":"a","cls":"","text":"Seasons","h":52,"top":748,"bottom":800,"scrollY":4814,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 56 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4814,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 57 {"tag":"body","cls":"","text":"Skip to contentAFLDB1897","h":5613.6,"top":-4814,"bottom":799.6,"scrollY":4814,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 58 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 59 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 60 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 61 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 62 {"tag":"summary","cls":"","text":"Appearance","h":30.2,"top":280.6,"bottom":310.8,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 63 {"tag":"input","cls":"","text":"","h":13,"top":435.5,"bottom":448.5,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 64 {"tag":"summary","cls":"","text":"Layout","h":30.2,"top":398.6,"bottom":428.8,"scrollY":434,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 65 {"tag":"input","cls":"","text":"","h":13,"top":553.4,"bottom":566.4,"scrollY":434,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 66 {"tag":"summary","cls":"","text":"Home page","h":30.2,"top":398.4,"bottom":428.6,"scrollY":811,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 67 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":559,"bottom":581.4,"scrollY":811,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 68 {"tag":"input","cls":"","text":"","h":13,"top":562,"bottom":575,"scrollY":811,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 69 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":642,"bottom":664.4,"scrollY":811,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 70 {"tag":"input","cls":"","text":"","h":13,"top":645,"bottom":658,"scrollY":811,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 71 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":725,"bottom":747.4,"scrollY":829,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 72 {"tag":"input","cls":"","text":"","h":13,"top":728,"bottom":741,"scrollY":829,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 73 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":402,"bottom":424.4,"scrollY":1235,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 74 {"tag":"input","cls":"","text":"","h":13,"top":405,"bottom":418,"scrollY":1235,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 75 {"tag":"select","cls":"","text":"Most GoalsMost GamesMost","h":42,"top":505.8,"bottom":547.8,"scrollY":1235,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 76 {"tag":"select","cls":"","text":"Most career goalsMost ga","h":42,"top":582.8,"bottom":624.8,"scrollY":1235,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 77 {"tag":"summary","cls":"","text":"Grid solver","h":30.2,"top":652.8,"bottom":683,"scrollY":1235,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 78 {"tag":"input","cls":"","text":"","h":13,"top":407.2,"bottom":420.2,"scrollY":1615,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 79 {"tag":"summary","cls":"","text":"Search box placeholders ","h":30.2,"top":611.3,"bottom":641.5,"scrollY":1615,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 80 {"tag":"button","cls":"btn btn-small btn-primary","text":"AFL Preview","h":42,"top":705.3,"bottom":747.3,"scrollY":1650,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 81 {"tag":"button","cls":"btn btn-small btn-secondary","text":"AFLW Preview","h":42,"top":705.3,"bottom":747.3,"scrollY":1650,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 82 {"tag":"input","cls":"","text":"","h":45.6,"top":390.4,"bottom":436,"scrollY":2019,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 83 {"tag":"textarea","cls":"","text":"Search players, clubs, v","h":132.2,"top":558.4,"bottom":690.6,"scrollY":2019,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 84 {"tag":"textarea","cls":"","text":"Search AFLW players and ","h":132.2,"top":395.6,"bottom":527.8,"scrollY":2397,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 85 {"tag":"input","cls":"","text":"","h":42,"top":574.8,"bottom":616.8,"scrollY":2397,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 86 {"tag":"input","cls":"","text":"","h":13,"top":674.8,"bottom":687.8,"scrollY":2397,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 87 {"tag":"summary","cls":"","text":"Early access requests","h":30.2,"top":398.5,"bottom":428.7,"scrollY":2990,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 88 {"tag":"a","cls":"","text":"Access","h":17,"top":480.7,"bottom":497.7,"scrollY":2990,"barTop":747,"vh":800}
+base-b0 chromium /admin/settings 89 {"tag":"input","cls":"","text":"","h":13,"top":532.9,"bottom":545.9,"scrollY":2990,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 4 {"tag":"input","cls":"","text":"","h":42,"top":262.6,"bottom":304.6,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 5 {"tag":"button","cls":"btn btn-secondary","text":"+ Add new player","h":42,"top":328.6,"bottom":370.6,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 6 {"tag":"a","cls":"","text":"Awards & honours","h":18,"top":493.6,"bottom":511.6,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 7 {"tag":"button","cls":"btn btn-secondary","text":"+ Add new match","h":42,"top":656.1,"bottom":698.1,"scrollY":0,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 8 {"tag":"input","cls":"","text":"","h":42,"top":392,"bottom":434,"scrollY":362,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 9 {"tag":"button","cls":"","text":"Open details","h":36,"top":398,"bottom":434,"scrollY":362,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 10 {"tag":"input","cls":"","text":"","h":42,"top":502,"bottom":544,"scrollY":362,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 11 {"tag":"button","cls":"btn btn-primary","text":"Open match sheet","h":42,"top":502,"bottom":544,"scrollY":362,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 12 {"tag":"a","cls":"","text":"Draft administration","h":39,"top":614,"bottom":653,"scrollY":362,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 13 {"tag":"a","cls":"btn btn-secondary","text":"2026","h":42,"top":392.5,"bottom":434.5,"scrollY":743,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 14 {"tag":"a","cls":"btn btn-secondary","text":"2025","h":42,"top":392.5,"bottom":434.5,"scrollY":743,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 15 {"tag":"a","cls":"btn btn-secondary","text":"2024","h":42,"top":392.5,"bottom":434.5,"scrollY":743,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 16 {"tag":"a","cls":"btn btn-secondary","text":"2023","h":42,"top":392.5,"bottom":434.5,"scrollY":743,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 17 {"tag":"select","cls":"","text":"All seasons2027 (AFL)202","h":42,"top":487.7,"bottom":529.7,"scrollY":743,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 18 {"tag":"select","cls":"","text":"All clubsAdelaideBrisban","h":42,"top":487.7,"bottom":529.7,"scrollY":743,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 19 {"tag":"input","cls":"","text":"","h":42,"top":569.2,"bottom":611.2,"scrollY":743,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 20 {"tag":"input","cls":"","text":"","h":42,"top":569.2,"bottom":611.2,"scrollY":743,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 21 {"tag":"button","cls":"btn btn-primary","text":"Filter games","h":42,"top":627.2,"bottom":669.2,"scrollY":743,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 22 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":704.6,"bottom":746.6,"scrollY":779,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 23 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":704.6,"bottom":746.6,"scrollY":779,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 24 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":716,"bottom":735.2,"scrollY":779,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 25 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.3,"bottom":434.3,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 26 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.3,"bottom":434.3,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 27 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":403.8,"bottom":422.9,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 28 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":455.2,"bottom":497.2,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 29 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":455.2,"bottom":497.2,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 30 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":466.6,"bottom":485.8,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 31 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":518.1,"bottom":560.1,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 32 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":518.1,"bottom":560.1,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 33 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":529.5,"bottom":548.7,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 34 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":581.8,"bottom":623.8,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 35 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":581.8,"bottom":623.8,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 36 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":593.2,"bottom":612.4,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 37 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":645.6,"bottom":687.6,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 38 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":645.6,"bottom":687.6,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 39 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":657,"bottom":676.2,"scrollY":1155,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 40 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":705.2,"bottom":747.2,"scrollY":1172,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 41 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":705.2,"bottom":747.2,"scrollY":1172,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 42 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":716.6,"bottom":735.8,"scrollY":1172,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 43 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.8,"bottom":434.8,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 44 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.8,"bottom":434.8,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 45 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404.2,"bottom":423.4,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 46 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":455.7,"bottom":497.7,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 47 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":455.7,"bottom":497.7,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 48 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":467.1,"bottom":486.3,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 49 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":519.4,"bottom":561.4,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 50 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":519.4,"bottom":561.4,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 51 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":530.8,"bottom":550,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 52 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":583.2,"bottom":625.2,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 53 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":583.2,"bottom":625.2,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 54 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":594.6,"bottom":613.8,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 55 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":647,"bottom":689,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 56 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":647,"bottom":689,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 57 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":658.4,"bottom":677.5,"scrollY":1560,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 58 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":704.5,"bottom":746.5,"scrollY":1579,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 59 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":704.5,"bottom":746.5,"scrollY":1579,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 60 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":715.9,"bottom":735.1,"scrollY":1579,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 61 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.1,"bottom":434.1,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 62 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.1,"bottom":434.1,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 63 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":403.5,"bottom":422.7,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 64 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":468.6,"bottom":510.6,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 65 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":468.6,"bottom":510.6,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 66 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":480,"bottom":499.2,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 67 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":545.2,"bottom":587.2,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 68 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":545.2,"bottom":587.2,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 69 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":556.6,"bottom":575.8,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 70 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":608.9,"bottom":650.9,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 71 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":608.9,"bottom":650.9,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 72 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":620.3,"bottom":639.5,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 73 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":696,"bottom":738,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 74 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":696,"bottom":738,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 75 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":707.4,"bottom":726.6,"scrollY":1968,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 76 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.8,"bottom":434.8,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 77 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.8,"bottom":434.8,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 78 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404.3,"bottom":423.4,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 79 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":469.4,"bottom":511.4,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 80 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":469.4,"bottom":511.4,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 81 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":480.8,"bottom":500,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 82 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":533.2,"bottom":575.2,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 83 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":533.2,"bottom":575.2,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 84 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":544.6,"bottom":563.8,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 85 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":607.4,"bottom":649.4,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 86 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":607.4,"bottom":649.4,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 87 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":618.8,"bottom":638,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 88 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":681.7,"bottom":723.7,"scrollY":2371,"barTop":747,"vh":800}
+base-b0 chromium /admin/data-editor 89 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":681.7,"bottom":723.7,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 4 {"tag":"summary","cls":"","text":"probe-o-cycle@example.in","h":57,"top":255.6,"bottom":312.6,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 5 {"tag":"div","cls":"table-wrap","text":"Signed inExpiresIPDevice","h":4082.6,"top":388,"bottom":4470.6,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 6 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":432.6,"bottom":474.6,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 7 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":520,"bottom":562,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 8 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":625.4,"bottom":667.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 9 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.8,"bottom":434.8,"scrollY":338,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 10 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":480.2,"bottom":522.2,"scrollY":338,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 11 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549.6,"bottom":591.6,"scrollY":338,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 12 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":619,"bottom":661,"scrollY":338,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 13 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":688.4,"bottom":730.4,"scrollY":338,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 14 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.8,"bottom":434.8,"scrollY":703,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 15 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":462.2,"bottom":504.2,"scrollY":703,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 16 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549.6,"bottom":591.6,"scrollY":703,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 17 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":655,"bottom":697,"scrollY":703,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 18 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.4,"bottom":434.4,"scrollY":1071,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 19 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.8,"bottom":521.8,"scrollY":1071,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 20 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549.2,"bottom":591.2,"scrollY":1071,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 21 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.6,"bottom":678.6,"scrollY":1071,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 22 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392,"bottom":434,"scrollY":1421,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 23 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.4,"bottom":521.4,"scrollY":1421,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 24 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":548.8,"bottom":590.8,"scrollY":1421,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 25 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.2,"bottom":678.2,"scrollY":1421,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 26 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":700.6,"bottom":742.6,"scrollY":1444,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 27 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392,"bottom":434,"scrollY":1822,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 28 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.4,"bottom":521.4,"scrollY":1822,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 29 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":584.8,"bottom":626.8,"scrollY":1822,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 30 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":672.2,"bottom":714.2,"scrollY":1822,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 31 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.6,"bottom":434.6,"scrollY":2189,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 32 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":480,"bottom":522,"scrollY":2189,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 33 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":567.4,"bottom":609.4,"scrollY":2189,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 34 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":654.8,"bottom":696.8,"scrollY":2189,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 35 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":701.2,"bottom":743.2,"scrollY":2212,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 36 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.6,"bottom":434.6,"scrollY":2590,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 37 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":462,"bottom":504,"scrollY":2590,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 38 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":531.4,"bottom":573.4,"scrollY":2590,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 39 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":618.8,"bottom":660.8,"scrollY":2590,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 40 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":701.2,"bottom":743.2,"scrollY":2595,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 41 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.6,"bottom":434.6,"scrollY":2973,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 42 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":480,"bottom":522,"scrollY":2973,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 43 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":567.4,"bottom":609.4,"scrollY":2973,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 44 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.8,"bottom":678.8,"scrollY":2973,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 45 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":701.2,"bottom":743.2,"scrollY":2978,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 46 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.6,"bottom":434.6,"scrollY":3374,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 47 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":480,"bottom":522,"scrollY":3374,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 48 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":567.4,"bottom":609.4,"scrollY":3374,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 49 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":654.8,"bottom":696.8,"scrollY":3374,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 50 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.2,"bottom":434.2,"scrollY":3724,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 51 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":497.6,"bottom":539.6,"scrollY":3724,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 52 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":585,"bottom":627,"scrollY":3724,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 53 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":672.4,"bottom":714.4,"scrollY":3724,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 54 {"tag":"a","cls":"","text":"Change your password →","h":17,"top":406,"bottom":423,"scrollY":4106,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 55 {"tag":"input","cls":"","text":"","h":23,"top":654.5,"bottom":677.5,"scrollY":4106,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 56 {"tag":"select","cls":"","text":"AdminSuper admin","h":42,"top":701.5,"bottom":743.5,"scrollY":4108,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 57 {"tag":"input","cls":"","text":"","h":14,"top":420.5,"bottom":434.5,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 58 {"tag":"button","cls":"btn","text":"Create invite","h":42,"top":395.5,"bottom":437.5,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 59 {"tag":"a","cls":"","text":"About this data →","h":15,"top":581,"bottom":596,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 60 {"tag":"a","cls":"","text":"admin@afldb.com","h":15,"top":705.8,"bottom":720.8,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 61 {"tag":"a","cls":"","text":"Home","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 62 {"tag":"a","cls":"","text":"Players","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 63 {"tag":"a","cls":"","text":"Clubs","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 64 {"tag":"a","cls":"","text":"Seasons","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 65 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 66 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 67 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 68 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 69 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 70 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 71 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 72 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 73 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 74 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 75 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 76 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 77 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 78 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 79 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 80 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 81 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 82 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 83 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 84 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 85 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 86 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 87 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 88 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/admins 89 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4464,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 4 {"tag":"summary","cls":"","text":"Appearance","h":30.1,"top":280.6,"bottom":310.7,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 5 {"tag":"input","cls":"","text":"","h":14,"top":434.9,"bottom":448.9,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 6 {"tag":"summary","cls":"","text":"Layout","h":30.1,"top":398.2,"bottom":428.3,"scrollY":414,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 7 {"tag":"input","cls":"","text":"","h":14,"top":552.5,"bottom":566.5,"scrollY":414,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 8 {"tag":"summary","cls":"","text":"Home page","h":30.1,"top":398,"bottom":428.1,"scrollY":791,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 9 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":558.6,"bottom":581,"scrollY":791,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 10 {"tag":"input","cls":"","text":"","h":14,"top":561.6,"bottom":575.6,"scrollY":791,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 11 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":641.1,"bottom":663.5,"scrollY":791,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 12 {"tag":"input","cls":"","text":"","h":14,"top":644.1,"bottom":658.1,"scrollY":791,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 13 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":402.6,"bottom":425,"scrollY":1130,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 14 {"tag":"input","cls":"","text":"","h":14,"top":405.6,"bottom":419.6,"scrollY":1130,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 15 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":485.1,"bottom":507.5,"scrollY":1130,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 16 {"tag":"input","cls":"","text":"","h":14,"top":488.1,"bottom":502.1,"scrollY":1130,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 17 {"tag":"select","cls":"","text":"Most GoalsMost GamesMost","h":42,"top":588.4,"bottom":630.4,"scrollY":1130,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 18 {"tag":"select","cls":"","text":"Most career goalsMost ga","h":42,"top":665.4,"bottom":707.4,"scrollY":1130,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 19 {"tag":"summary","cls":"","text":"Grid solver","h":30.1,"top":398.4,"bottom":428.5,"scrollY":1467,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 20 {"tag":"input","cls":"","text":"","h":14,"top":532.7,"bottom":546.7,"scrollY":1467,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 21 {"tag":"summary","cls":"","text":"Search box placeholders ","h":30.1,"top":398.3,"bottom":428.4,"scrollY":1803,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 22 {"tag":"button","cls":"btn btn-small btn-primary","text":"AFL Preview","h":42,"top":527.2,"bottom":569.2,"scrollY":1803,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 23 {"tag":"button","cls":"btn btn-small btn-secondary","text":"AFLW Preview","h":42,"top":527.2,"bottom":569.2,"scrollY":1803,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 24 {"tag":"input","cls":"","text":"","h":45.6,"top":581.3,"bottom":626.9,"scrollY":1803,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 25 {"tag":"textarea","cls":"","text":"Search players, clubs, v","h":134.2,"top":346.3,"bottom":480.5,"scrollY":2206,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 26 {"tag":"textarea","cls":"","text":"Search AFLW players and ","h":134.2,"top":559,"bottom":693.2,"scrollY":2206,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 27 {"tag":"input","cls":"","text":"","h":42,"top":392.7,"bottom":434.7,"scrollY":2549,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 28 {"tag":"input","cls":"","text":"","h":14,"top":492.7,"bottom":506.7,"scrollY":2549,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 29 {"tag":"summary","cls":"","text":"Early access requests","h":30.1,"top":398.5,"bottom":428.6,"scrollY":2940,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 30 {"tag":"a","cls":"","text":"Access","h":17,"top":480.9,"bottom":497.9,"scrollY":2940,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 31 {"tag":"input","cls":"","text":"","h":14,"top":532.8,"bottom":546.8,"scrollY":2940,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 32 {"tag":"textarea","cls":"","text":"AFLDB is in closed beta ","h":53,"top":585.2,"bottom":638.2,"scrollY":2940,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 33 {"tag":"summary","cls":"","text":"Suggested questions1 of ","h":43.2,"top":392.3,"bottom":435.5,"scrollY":3391,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 34 {"tag":"button","cls":"btn btn-secondary","text":"Remove","h":42,"top":471.9,"bottom":513.9,"scrollY":3391,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 35 {"tag":"input","cls":"","text":"","h":23,"top":521.9,"bottom":544.9,"scrollY":3391,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 36 {"tag":"input","cls":"","text":"","h":23,"top":552.9,"bottom":575.9,"scrollY":3391,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 37 {"tag":"select","cls":"","text":"Short textLong textChoic","h":42,"top":604.9,"bottom":646.9,"scrollY":3391,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 38 {"tag":"input","cls":"","text":"","h":14,"top":663.9,"bottom":677.9,"scrollY":3391,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 39 {"tag":"button","cls":"btn btn-secondary","text":"Add question","h":42,"top":700.6,"bottom":742.6,"scrollY":3397,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 40 {"tag":"input","cls":"","text":"","h":23,"top":402.3,"bottom":425.3,"scrollY":3885,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 41 {"tag":"button","cls":"btn","text":"Save settings","h":42,"top":453.3,"bottom":495.3,"scrollY":3885,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 42 {"tag":"input","cls":"","text":"","h":14,"top":671.7,"bottom":685.7,"scrollY":3885,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 43 {"tag":"button","cls":"btn","text":"Save for next release","h":42,"top":392.9,"bottom":434.9,"scrollY":4424,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 44 {"tag":"button","cls":"btn btn-secondary","text":"Preview Classic","h":42,"top":505.2,"bottom":547.2,"scrollY":4424,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 45 {"tag":"button","cls":"btn btn-secondary","text":"Preview Footy Record","h":42,"top":505.2,"bottom":547.2,"scrollY":4424,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 46 {"tag":"button","cls":"btn btn-secondary","text":"Preview Stats Desk","h":42,"top":547.2,"bottom":589.2,"scrollY":4424,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 47 {"tag":"button","cls":"btn btn-secondary","text":"Preview Club Archive","h":42,"top":547.2,"bottom":589.2,"scrollY":4424,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 48 {"tag":"input","cls":"","text":"","h":43.8,"top":699.4,"bottom":743.2,"scrollY":4437,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 49 {"tag":"button","cls":"btn btn-secondary","text":"Send test","h":43.8,"top":699.4,"bottom":743.2,"scrollY":4437,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 50 {"tag":"a","cls":"","text":"About this data →","h":15,"top":580.7,"bottom":595.7,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 51 {"tag":"a","cls":"","text":"admin@afldb.com","h":15,"top":705.5,"bottom":720.5,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 52 {"tag":"a","cls":"","text":"Home","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 53 {"tag":"a","cls":"","text":"Players","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 54 {"tag":"a","cls":"","text":"Clubs","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 55 {"tag":"a","cls":"","text":"Seasons","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 56 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 57 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 58 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 59 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 60 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 61 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 62 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 63 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 64 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 65 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 66 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 67 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 68 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 69 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 70 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 71 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 72 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 73 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 74 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 75 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 76 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 77 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 78 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 79 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 80 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 81 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 82 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 83 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 84 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 85 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 86 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 87 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 88 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/settings 89 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4722,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 4 {"tag":"input","cls":"","text":"","h":42,"top":262.6,"bottom":304.6,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 5 {"tag":"button","cls":"btn btn-secondary","text":"+ Add new player","h":42,"top":328.6,"bottom":370.6,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 6 {"tag":"a","cls":"","text":"Awards & honours","h":18,"top":494.1,"bottom":512.1,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 7 {"tag":"button","cls":"btn btn-secondary","text":"+ Add new match","h":42,"top":656.1,"bottom":698.1,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 8 {"tag":"input","cls":"","text":"","h":42,"top":392.1,"bottom":434.1,"scrollY":362,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 9 {"tag":"button","cls":"","text":"Open details","h":40,"top":394.1,"bottom":434.1,"scrollY":362,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 10 {"tag":"input","cls":"","text":"","h":42,"top":502.1,"bottom":544.1,"scrollY":362,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 11 {"tag":"button","cls":"btn btn-primary","text":"Open match sheet","h":42,"top":502.1,"bottom":544.1,"scrollY":362,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 12 {"tag":"a","cls":"","text":"Draft administration","h":39,"top":614.6,"bottom":653.6,"scrollY":362,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 13 {"tag":"a","cls":"btn btn-secondary","text":"2026","h":42,"top":392.6,"bottom":434.6,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 14 {"tag":"a","cls":"btn btn-secondary","text":"2025","h":42,"top":392.6,"bottom":434.6,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 15 {"tag":"a","cls":"btn btn-secondary","text":"2024","h":42,"top":392.6,"bottom":434.6,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 16 {"tag":"a","cls":"btn btn-secondary","text":"2023","h":42,"top":392.6,"bottom":434.6,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 17 {"tag":"select","cls":"","text":"All seasons2027 (AFL)202","h":42,"top":487.8,"bottom":529.8,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 18 {"tag":"select","cls":"","text":"All clubsAdelaideBrisban","h":42,"top":487.8,"bottom":529.8,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 19 {"tag":"input","cls":"","text":"","h":42,"top":569.4,"bottom":611.4,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 20 {"tag":"input","cls":"","text":"","h":42,"top":569.4,"bottom":611.4,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 21 {"tag":"button","cls":"btn btn-primary","text":"Filter games","h":42,"top":627.4,"bottom":669.4,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 22 {"tag":"div","cls":"table-wrap","text":"RoundDateMatch & ScoresV","h":2429,"top":699,"bottom":3128,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 23 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.8,"bottom":434.8,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 24 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.8,"bottom":434.8,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 25 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404.2,"bottom":423.4,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 26 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":456.6,"bottom":498.6,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 27 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":456.6,"bottom":498.6,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 28 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":468,"bottom":487.2,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 29 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":519.5,"bottom":561.5,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 30 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":519.5,"bottom":561.5,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 31 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":530.9,"bottom":550.1,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 32 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":582.4,"bottom":624.4,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 33 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":582.4,"bottom":624.4,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 34 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":593.8,"bottom":613,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 35 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":646.2,"bottom":688.2,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 36 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":646.2,"bottom":688.2,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 37 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":657.6,"bottom":676.8,"scrollY":1091,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 38 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":701,"bottom":743,"scrollY":1100,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 39 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":701,"bottom":743,"scrollY":1100,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 40 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":712.4,"bottom":731.6,"scrollY":1100,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 41 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.6,"bottom":434.6,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 42 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.6,"bottom":434.6,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 43 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404,"bottom":423.2,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 44 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":468.3,"bottom":510.3,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 45 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":468.3,"bottom":510.3,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 46 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":479.7,"bottom":498.9,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 47 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":531.2,"bottom":573.2,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 48 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":531.2,"bottom":573.2,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 49 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":542.6,"bottom":561.8,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 50 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":595,"bottom":637,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 51 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":595,"bottom":637,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 52 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":606.4,"bottom":625.6,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 53 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":658.8,"bottom":700.8,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 54 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":658.8,"bottom":700.8,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 55 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":670.2,"bottom":689.4,"scrollY":1485,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 56 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":700.6,"bottom":742.6,"scrollY":1507,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 57 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":700.6,"bottom":742.6,"scrollY":1507,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 58 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":712,"bottom":731.2,"scrollY":1507,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 59 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.2,"bottom":434.2,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 60 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.2,"bottom":434.2,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 61 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":403.6,"bottom":422.8,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 62 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":468.8,"bottom":510.8,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 63 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":468.8,"bottom":510.8,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 64 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":480.2,"bottom":499.4,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 65 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":545.4,"bottom":587.4,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 66 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":545.4,"bottom":587.4,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 67 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":556.8,"bottom":576,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 68 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":622,"bottom":664,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 69 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":622,"bottom":664,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 70 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":633.4,"bottom":652.6,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 71 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":685.8,"bottom":727.8,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 72 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":685.8,"bottom":727.8,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 73 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":697.2,"bottom":716.4,"scrollY":1892,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 74 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.9,"bottom":434.9,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 75 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.9,"bottom":434.9,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 76 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404.3,"bottom":423.5,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 77 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":492.8,"bottom":534.8,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 78 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":492.8,"bottom":534.8,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 79 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":504.2,"bottom":523.4,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 80 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":569.4,"bottom":611.4,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 81 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":569.4,"bottom":611.4,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 82 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":580.8,"bottom":600,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 83 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":633.2,"bottom":675.2,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 84 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":633.2,"bottom":675.2,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 85 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":644.6,"bottom":663.8,"scrollY":2272,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 86 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":701.5,"bottom":743.5,"scrollY":2278,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 87 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":701.5,"bottom":743.5,"scrollY":2278,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 88 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":712.9,"bottom":732.1,"scrollY":2278,"barTop":747,"vh":800}
+fix-f3 firefox /admin/data-editor 89 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.8,"bottom":434.8,"scrollY":2661,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 4 {"tag":"summary","cls":"","text":"probe-o-cycle@example.in","h":57,"top":255.6,"bottom":312.6,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 5 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":450,"bottom":492,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 6 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":537.4,"bottom":579.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 7 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":606.8,"bottom":648.8,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 8 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":676.2,"bottom":718.2,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 9 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.5,"bottom":434.5,"scrollY":371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 10 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":497.9,"bottom":539.9,"scrollY":371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 11 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":603.3,"bottom":645.3,"scrollY":371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 12 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":690.7,"bottom":732.7,"scrollY":371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 13 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392,"bottom":434,"scrollY":739,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 14 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":461.4,"bottom":503.4,"scrollY":739,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 15 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":530.8,"bottom":572.8,"scrollY":739,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 16 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":600.2,"bottom":642.2,"scrollY":739,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 17 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":669.5,"bottom":711.5,"scrollY":739,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 18 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.9,"bottom":434.9,"scrollY":1103,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 19 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":498.3,"bottom":540.3,"scrollY":1103,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 20 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":603.7,"bottom":645.7,"scrollY":1103,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 21 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":691,"bottom":733,"scrollY":1103,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 22 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.4,"bottom":434.4,"scrollY":1471,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 23 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.8,"bottom":521.8,"scrollY":1471,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 24 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":585.2,"bottom":627.2,"scrollY":1471,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 25 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":672.5,"bottom":714.5,"scrollY":1471,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 26 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":700.9,"bottom":742.9,"scrollY":1512,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 27 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.3,"bottom":434.3,"scrollY":1908,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 28 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.7,"bottom":521.7,"scrollY":1908,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 29 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549,"bottom":591,"scrollY":1908,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 30 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":636.4,"bottom":678.4,"scrollY":1908,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 31 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":700.8,"bottom":742.8,"scrollY":1949,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 32 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.2,"bottom":434.2,"scrollY":2345,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 33 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":479.5,"bottom":521.5,"scrollY":2345,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 34 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":566.9,"bottom":608.9,"scrollY":2345,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 35 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":654.3,"bottom":696.3,"scrollY":2345,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 36 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":700.7,"bottom":742.7,"scrollY":2386,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 37 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392,"bottom":434,"scrollY":2764,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 38 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":461.4,"bottom":503.4,"scrollY":2764,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 39 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":530.8,"bottom":572.8,"scrollY":2764,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 40 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":600.2,"bottom":642.2,"scrollY":2764,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 41 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":687.5,"bottom":729.5,"scrollY":2764,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 42 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.9,"bottom":434.9,"scrollY":3146,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 43 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":462.3,"bottom":504.3,"scrollY":3146,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 44 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":549.7,"bottom":591.7,"scrollY":3146,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 45 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":637,"bottom":679,"scrollY":3146,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 46 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":701.4,"bottom":743.4,"scrollY":3151,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 47 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.8,"bottom":434.8,"scrollY":3529,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 48 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":480.2,"bottom":522.2,"scrollY":3529,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 49 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":567.5,"bottom":609.5,"scrollY":3529,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 50 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":654.9,"bottom":696.9,"scrollY":3529,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 51 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":701.3,"bottom":743.3,"scrollY":3570,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 52 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.7,"bottom":434.7,"scrollY":3966,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 53 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":498,"bottom":540,"scrollY":3966,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 54 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":585.4,"bottom":627.4,"scrollY":3966,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 55 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":672.8,"bottom":714.8,"scrollY":3966,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 56 {"tag":"a","cls":"","text":"Change your password →","h":17,"top":405,"bottom":422,"scrollY":4349,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 57 {"tag":"input","cls":"","text":"","h":21,"top":653.8,"bottom":674.8,"scrollY":4349,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 58 {"tag":"select","cls":"","text":"AdminSuper admin","h":42,"top":700.8,"bottom":742.8,"scrollY":4349,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 59 {"tag":"input","cls":"","text":"","h":13,"top":421.8,"bottom":434.8,"scrollY":4704,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 60 {"tag":"button","cls":"btn","text":"Create invite","h":42,"top":395.8,"bottom":437.8,"scrollY":4704,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 61 {"tag":"a","cls":"","text":"About this data →","h":15,"top":580.8,"bottom":595.8,"scrollY":4704,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 62 {"tag":"a","cls":"","text":"admin@afldb.com","h":15,"top":705.6,"bottom":720.6,"scrollY":4704,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 63 {"tag":"a","cls":"","text":"Home","h":52,"top":748,"bottom":800,"scrollY":4704,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 64 {"tag":"a","cls":"","text":"Players","h":52,"top":748,"bottom":800,"scrollY":4704,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 65 {"tag":"a","cls":"","text":"Clubs","h":52,"top":748,"bottom":800,"scrollY":4704,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 66 {"tag":"a","cls":"","text":"Seasons","h":52,"top":748,"bottom":800,"scrollY":4704,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 67 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4704,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 68 {"tag":"body","cls":"","text":"Skip to contentAFLDB1897","h":5504.2,"top":-4704,"bottom":800.2,"scrollY":4704,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 69 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 70 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 71 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 72 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 73 {"tag":"summary","cls":"","text":"probe-o-cycle@example.in","h":57,"top":255.6,"bottom":312.6,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 74 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":450,"bottom":492,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 75 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":537.4,"bottom":579.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 76 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":606.8,"bottom":648.8,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 77 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":676.2,"bottom":718.2,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 78 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.5,"bottom":434.5,"scrollY":371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 79 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":497.9,"bottom":539.9,"scrollY":371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 80 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":603.3,"bottom":645.3,"scrollY":371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 81 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":690.7,"bottom":732.7,"scrollY":371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 82 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392,"bottom":434,"scrollY":739,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 83 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":461.4,"bottom":503.4,"scrollY":739,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 84 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":530.8,"bottom":572.8,"scrollY":739,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 85 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":600.2,"bottom":642.2,"scrollY":739,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 86 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":669.5,"bottom":711.5,"scrollY":739,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 87 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":392.9,"bottom":434.9,"scrollY":1103,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 88 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":498.3,"bottom":540.3,"scrollY":1103,"barTop":747,"vh":800}
+fix-f3 chromium /admin/admins 89 {"tag":"button","cls":"btn btn-secondary","text":"Sign out","h":42,"top":603.7,"bottom":645.7,"scrollY":1103,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 4 {"tag":"summary","cls":"","text":"Appearance","h":30.2,"top":280.6,"bottom":310.8,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 5 {"tag":"input","cls":"","text":"","h":13,"top":435.5,"bottom":448.5,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 6 {"tag":"summary","cls":"","text":"Layout","h":30.2,"top":398.6,"bottom":428.8,"scrollY":434,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 7 {"tag":"input","cls":"","text":"","h":13,"top":553.4,"bottom":566.4,"scrollY":434,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 8 {"tag":"summary","cls":"","text":"Home page","h":30.2,"top":398.4,"bottom":428.6,"scrollY":811,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 9 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":559,"bottom":581.4,"scrollY":811,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 10 {"tag":"input","cls":"","text":"","h":13,"top":562,"bottom":575,"scrollY":811,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 11 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":642,"bottom":664.4,"scrollY":811,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 12 {"tag":"input","cls":"","text":"","h":13,"top":645,"bottom":658,"scrollY":811,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 13 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":721,"bottom":743.4,"scrollY":833,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 14 {"tag":"input","cls":"","text":"","h":13,"top":724,"bottom":737,"scrollY":833,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 15 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":402,"bottom":424.4,"scrollY":1235,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 16 {"tag":"input","cls":"","text":"","h":13,"top":405,"bottom":418,"scrollY":1235,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 17 {"tag":"select","cls":"","text":"Most GoalsMost GamesMost","h":42,"top":505.8,"bottom":547.8,"scrollY":1235,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 18 {"tag":"select","cls":"","text":"Most career goalsMost ga","h":42,"top":582.8,"bottom":624.8,"scrollY":1235,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 19 {"tag":"summary","cls":"","text":"Grid solver","h":30.2,"top":652.8,"bottom":683,"scrollY":1235,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 20 {"tag":"input","cls":"","text":"","h":13,"top":407.2,"bottom":420.2,"scrollY":1615,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 21 {"tag":"summary","cls":"","text":"Search box placeholders ","h":30.2,"top":611.3,"bottom":641.5,"scrollY":1615,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 22 {"tag":"button","cls":"btn btn-small btn-primary","text":"AFL Preview","h":42,"top":701.3,"bottom":743.3,"scrollY":1654,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 23 {"tag":"button","cls":"btn btn-small btn-secondary","text":"AFLW Preview","h":42,"top":701.3,"bottom":743.3,"scrollY":1654,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 24 {"tag":"input","cls":"","text":"","h":45.6,"top":390.4,"bottom":436,"scrollY":2019,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 25 {"tag":"textarea","cls":"","text":"Search players, clubs, v","h":132.2,"top":558.4,"bottom":690.6,"scrollY":2019,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 26 {"tag":"textarea","cls":"","text":"Search AFLW players and ","h":132.2,"top":395.6,"bottom":527.8,"scrollY":2397,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 27 {"tag":"input","cls":"","text":"","h":42,"top":574.8,"bottom":616.8,"scrollY":2397,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 28 {"tag":"input","cls":"","text":"","h":13,"top":674.8,"bottom":687.8,"scrollY":2397,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 29 {"tag":"summary","cls":"","text":"Early access requests","h":30.2,"top":398.5,"bottom":428.7,"scrollY":2990,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 30 {"tag":"a","cls":"","text":"Access","h":17,"top":480.7,"bottom":497.7,"scrollY":2990,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 31 {"tag":"input","cls":"","text":"","h":13,"top":532.9,"bottom":545.9,"scrollY":2990,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 32 {"tag":"textarea","cls":"","text":"AFLDB is in closed beta ","h":51,"top":585.9,"bottom":636.9,"scrollY":2990,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 33 {"tag":"summary","cls":"","text":"Suggested questions1 of ","h":43.2,"top":391.5,"bottom":434.7,"scrollY":3445,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 34 {"tag":"button","cls":"btn btn-secondary","text":"Remove","h":42,"top":471.1,"bottom":513.1,"scrollY":3445,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 35 {"tag":"input","cls":"","text":"","h":21,"top":521.1,"bottom":542.1,"scrollY":3445,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 36 {"tag":"input","cls":"","text":"","h":21,"top":550.1,"bottom":571.1,"scrollY":3445,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 37 {"tag":"select","cls":"","text":"Short textLong textChoic","h":42,"top":600.1,"bottom":642.1,"scrollY":3445,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 38 {"tag":"input","cls":"","text":"","h":13,"top":659.1,"bottom":672.1,"scrollY":3445,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 39 {"tag":"button","cls":"btn btn-secondary","text":"Add question","h":42,"top":701.3,"bottom":743.3,"scrollY":3446,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 40 {"tag":"input","cls":"","text":"","h":21,"top":403.4,"bottom":424.4,"scrollY":3934,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 41 {"tag":"button","cls":"btn","text":"Save settings","h":42,"top":452.4,"bottom":494.4,"scrollY":3934,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 42 {"tag":"input","cls":"","text":"","h":13,"top":670.8,"bottom":683.8,"scrollY":3934,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 43 {"tag":"button","cls":"btn","text":"Save for next release","h":42,"top":392.9,"bottom":434.9,"scrollY":4474,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 44 {"tag":"button","cls":"btn btn-secondary","text":"Preview Classic","h":42,"top":505.2,"bottom":547.2,"scrollY":4474,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 45 {"tag":"button","cls":"btn btn-secondary","text":"Preview Footy Record","h":42,"top":505.2,"bottom":547.2,"scrollY":4474,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 46 {"tag":"button","cls":"btn btn-secondary","text":"Preview Stats Desk","h":42,"top":547.2,"bottom":589.2,"scrollY":4474,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 47 {"tag":"button","cls":"btn btn-secondary","text":"Preview Club Archive","h":42,"top":589.2,"bottom":631.2,"scrollY":4474,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 48 {"tag":"input","cls":"","text":"","h":43.8,"top":414.4,"bottom":458.2,"scrollY":4814,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 49 {"tag":"button","cls":"btn btn-secondary","text":"Send test","h":43.8,"top":414.4,"bottom":458.2,"scrollY":4814,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 50 {"tag":"a","cls":"","text":"About this data →","h":15,"top":580.2,"bottom":595.2,"scrollY":4814,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 51 {"tag":"a","cls":"","text":"admin@afldb.com","h":15,"top":705,"bottom":720,"scrollY":4814,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 52 {"tag":"a","cls":"","text":"Home","h":52,"top":748,"bottom":800,"scrollY":4814,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 53 {"tag":"a","cls":"","text":"Players","h":52,"top":748,"bottom":800,"scrollY":4814,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 54 {"tag":"a","cls":"","text":"Clubs","h":52,"top":748,"bottom":800,"scrollY":4814,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 55 {"tag":"a","cls":"","text":"Seasons","h":52,"top":748,"bottom":800,"scrollY":4814,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 56 {"tag":"button","cls":"tab-more","text":"More","h":52,"top":748,"bottom":800,"scrollY":4814,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 57 {"tag":"body","cls":"","text":"Skip to contentAFLDB1897","h":5613.6,"top":-4814,"bottom":799.6,"scrollY":4814,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 58 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 59 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 60 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 61 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 62 {"tag":"summary","cls":"","text":"Appearance","h":30.2,"top":280.6,"bottom":310.8,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 63 {"tag":"input","cls":"","text":"","h":13,"top":435.5,"bottom":448.5,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 64 {"tag":"summary","cls":"","text":"Layout","h":30.2,"top":398.6,"bottom":428.8,"scrollY":434,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 65 {"tag":"input","cls":"","text":"","h":13,"top":553.4,"bottom":566.4,"scrollY":434,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 66 {"tag":"summary","cls":"","text":"Home page","h":30.2,"top":398.4,"bottom":428.6,"scrollY":811,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 67 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":559,"bottom":581.4,"scrollY":811,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 68 {"tag":"input","cls":"","text":"","h":13,"top":562,"bottom":575,"scrollY":811,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 69 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":642,"bottom":664.4,"scrollY":811,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 70 {"tag":"input","cls":"","text":"","h":13,"top":645,"bottom":658,"scrollY":811,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 71 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":721,"bottom":743.4,"scrollY":833,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 72 {"tag":"input","cls":"","text":"","h":13,"top":724,"bottom":737,"scrollY":833,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 73 {"tag":"span","cls":"","text":"⠿⠿","h":22.4,"top":402,"bottom":424.4,"scrollY":1235,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 74 {"tag":"input","cls":"","text":"","h":13,"top":405,"bottom":418,"scrollY":1235,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 75 {"tag":"select","cls":"","text":"Most GoalsMost GamesMost","h":42,"top":505.8,"bottom":547.8,"scrollY":1235,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 76 {"tag":"select","cls":"","text":"Most career goalsMost ga","h":42,"top":582.8,"bottom":624.8,"scrollY":1235,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 77 {"tag":"summary","cls":"","text":"Grid solver","h":30.2,"top":652.8,"bottom":683,"scrollY":1235,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 78 {"tag":"input","cls":"","text":"","h":13,"top":407.2,"bottom":420.2,"scrollY":1615,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 79 {"tag":"summary","cls":"","text":"Search box placeholders ","h":30.2,"top":611.3,"bottom":641.5,"scrollY":1615,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 80 {"tag":"button","cls":"btn btn-small btn-primary","text":"AFL Preview","h":42,"top":701.3,"bottom":743.3,"scrollY":1654,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 81 {"tag":"button","cls":"btn btn-small btn-secondary","text":"AFLW Preview","h":42,"top":701.3,"bottom":743.3,"scrollY":1654,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 82 {"tag":"input","cls":"","text":"","h":45.6,"top":390.4,"bottom":436,"scrollY":2019,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 83 {"tag":"textarea","cls":"","text":"Search players, clubs, v","h":132.2,"top":558.4,"bottom":690.6,"scrollY":2019,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 84 {"tag":"textarea","cls":"","text":"Search AFLW players and ","h":132.2,"top":395.6,"bottom":527.8,"scrollY":2397,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 85 {"tag":"input","cls":"","text":"","h":42,"top":574.8,"bottom":616.8,"scrollY":2397,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 86 {"tag":"input","cls":"","text":"","h":13,"top":674.8,"bottom":687.8,"scrollY":2397,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 87 {"tag":"summary","cls":"","text":"Early access requests","h":30.2,"top":398.5,"bottom":428.7,"scrollY":2990,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 88 {"tag":"a","cls":"","text":"Access","h":17,"top":480.7,"bottom":497.7,"scrollY":2990,"barTop":747,"vh":800}
+fix-f3 chromium /admin/settings 89 {"tag":"input","cls":"","text":"","h":13,"top":532.9,"bottom":545.9,"scrollY":2990,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 4 {"tag":"input","cls":"","text":"","h":42,"top":262.6,"bottom":304.6,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 5 {"tag":"button","cls":"btn btn-secondary","text":"+ Add new player","h":42,"top":328.6,"bottom":370.6,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 6 {"tag":"a","cls":"","text":"Awards & honours","h":18,"top":493.6,"bottom":511.6,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 7 {"tag":"button","cls":"btn btn-secondary","text":"+ Add new match","h":42,"top":656.1,"bottom":698.1,"scrollY":0,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 8 {"tag":"input","cls":"","text":"","h":42,"top":392,"bottom":434,"scrollY":362,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 9 {"tag":"button","cls":"","text":"Open details","h":36,"top":398,"bottom":434,"scrollY":362,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 10 {"tag":"input","cls":"","text":"","h":42,"top":502,"bottom":544,"scrollY":362,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 11 {"tag":"button","cls":"btn btn-primary","text":"Open match sheet","h":42,"top":502,"bottom":544,"scrollY":362,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 12 {"tag":"a","cls":"","text":"Draft administration","h":39,"top":614,"bottom":653,"scrollY":362,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 13 {"tag":"a","cls":"btn btn-secondary","text":"2026","h":42,"top":392.5,"bottom":434.5,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 14 {"tag":"a","cls":"btn btn-secondary","text":"2025","h":42,"top":392.5,"bottom":434.5,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 15 {"tag":"a","cls":"btn btn-secondary","text":"2024","h":42,"top":392.5,"bottom":434.5,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 16 {"tag":"a","cls":"btn btn-secondary","text":"2023","h":42,"top":392.5,"bottom":434.5,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 17 {"tag":"select","cls":"","text":"All seasons2027 (AFL)202","h":42,"top":487.7,"bottom":529.7,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 18 {"tag":"select","cls":"","text":"All clubsAdelaideBrisban","h":42,"top":487.7,"bottom":529.7,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 19 {"tag":"input","cls":"","text":"","h":42,"top":569.2,"bottom":611.2,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 20 {"tag":"input","cls":"","text":"","h":42,"top":569.2,"bottom":611.2,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 21 {"tag":"button","cls":"btn btn-primary","text":"Filter games","h":42,"top":627.2,"bottom":669.2,"scrollY":743,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 22 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":700.6,"bottom":742.6,"scrollY":783,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 23 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":700.6,"bottom":742.6,"scrollY":783,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 24 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":712,"bottom":731.2,"scrollY":783,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 25 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.3,"bottom":434.3,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 26 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.3,"bottom":434.3,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 27 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":403.8,"bottom":422.9,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 28 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":455.2,"bottom":497.2,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 29 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":455.2,"bottom":497.2,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 30 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":466.6,"bottom":485.8,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 31 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":518.1,"bottom":560.1,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 32 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":518.1,"bottom":560.1,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 33 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":529.5,"bottom":548.7,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 34 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":581.8,"bottom":623.8,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 35 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":581.8,"bottom":623.8,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 36 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":593.2,"bottom":612.4,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 37 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":645.6,"bottom":687.6,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 38 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":645.6,"bottom":687.6,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 39 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":657,"bottom":676.2,"scrollY":1155,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 40 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":701.2,"bottom":743.2,"scrollY":1176,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 41 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":701.2,"bottom":743.2,"scrollY":1176,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 42 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":712.6,"bottom":731.8,"scrollY":1176,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 43 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.8,"bottom":434.8,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 44 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.8,"bottom":434.8,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 45 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404.2,"bottom":423.4,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 46 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":455.7,"bottom":497.7,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 47 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":455.7,"bottom":497.7,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 48 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":467.1,"bottom":486.3,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 49 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":519.4,"bottom":561.4,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 50 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":519.4,"bottom":561.4,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 51 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":530.8,"bottom":550,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 52 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":583.2,"bottom":625.2,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 53 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":583.2,"bottom":625.2,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 54 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":594.6,"bottom":613.8,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 55 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":647,"bottom":689,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 56 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":647,"bottom":689,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 57 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":658.4,"bottom":677.5,"scrollY":1560,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 58 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":700.5,"bottom":742.5,"scrollY":1583,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 59 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":700.5,"bottom":742.5,"scrollY":1583,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 60 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":711.9,"bottom":731.1,"scrollY":1583,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 61 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.1,"bottom":434.1,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 62 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.1,"bottom":434.1,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 63 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":403.5,"bottom":422.7,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 64 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":468.6,"bottom":510.6,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 65 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":468.6,"bottom":510.6,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 66 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":480,"bottom":499.2,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 67 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":545.2,"bottom":587.2,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 68 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":545.2,"bottom":587.2,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 69 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":556.6,"bottom":575.8,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 70 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":608.9,"bottom":650.9,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 71 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":608.9,"bottom":650.9,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 72 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":620.3,"bottom":639.5,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 73 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":696,"bottom":738,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 74 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":696,"bottom":738,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 75 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":707.4,"bottom":726.6,"scrollY":1968,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 76 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":392.8,"bottom":434.8,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 77 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":392.8,"bottom":434.8,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 78 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":404.3,"bottom":423.4,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 79 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":469.4,"bottom":511.4,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 80 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":469.4,"bottom":511.4,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 81 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":480.8,"bottom":500,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 82 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":533.2,"bottom":575.2,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 83 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":533.2,"bottom":575.2,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 84 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":544.6,"bottom":563.8,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 85 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":607.4,"bottom":649.4,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 86 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":607.4,"bottom":649.4,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 87 {"tag":"a","cls":"muted","text":"↗","h":19.2,"top":618.8,"bottom":638,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 88 {"tag":"a","cls":"btn btn-primary","text":"📋 Match sheet","h":42,"top":681.7,"bottom":723.7,"scrollY":2371,"barTop":747,"vh":800}
+fix-f3 chromium /admin/data-editor 89 {"tag":"a","cls":"btn btn-secondary","text":"Edit details","h":42,"top":681.7,"bottom":723.7,"scrollY":2371,"barTop":747,"vh":800}
