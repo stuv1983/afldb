@@ -1,0 +1,31 @@
+## B1 pre-check after the first runs
+database | role | transaction_read_only | latest_migration
+afldb_v2_o419dev_test | afldb_owner | on | 120_data_issue_adjudications.sql
+(1 row)
+f005_open_unkeyed_backlog_issues
+0
+(1 row)
+id | entity_type | entity_id | description | detected_at
+(0 rows)
+r04_resolved_dob_conflict_rows | players
+0 | 0
+(1 row)
+pass_keys | rows | players
+(0 rows)
+backlog_people | open_keyed | accepted_keyed | open_dob_conflict | open_dob_conflict_canonical_key | players_dob_disputed
+0 | 0 | 0 | 2 | 2 | 2
+(1 row)
+flag_without_open_issue | open_issue_without_flag
+0 | 0
+(1 row)
+rc=0
+## B1 counts
+database=afldb_v2_o419dev_test | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=2 resolved_accepted=0 resolved_other=0
+ledger_rows_total=0
+unledgered_resolutions=0
+players_dob_disputed=2
+data_edits_dob_conflict_accepted=0
+draftguru_batches=11 latest_id=200
+draftguru_backlog_people=0
+rc=0

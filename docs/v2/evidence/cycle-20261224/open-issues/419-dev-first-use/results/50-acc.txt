@@ -1,0 +1,22 @@
+## ACC synthetic admin (copy only)
+ADMIN synthetic fixture id=41
+rc=0
+## ACC accept up to 2 dob_conflict (admin 41)
+ACCEPT-DOB candidates 2
+ACCEPT-DOB issue 2471: {"ok":true,"issueId":"2471","resolution":"accepted: Stream O c24 rehearsal on a private copy of the DEV backup: accepted to prove the writers honour it unchanged.","adjudicationId":"1","subjectKey":"afltables:players/J/Jack_Hayes1.html","dataEditId":"40"}
+ACCEPT-DOB issue 2472: {"ok":true,"issueId":"2472","resolution":"accepted: Stream O c24 rehearsal on a private copy of the DEV backup: accepted to prove the writers honour it unchanged.","adjudicationId":"2","subjectKey":"afltables:players/R/Roan_Steele.html","dataEditId":"41"}
+rc=0
+## ACC accept up to 2 backlog (admin 41)
+ACCEPT-BACKLOG candidates 0
+rc=0
+## ACC counts
+database=afldb_v2_o419dev_test | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=0 resolved_accepted=2 resolved_other=0
+ledger dob_conflict accepted=2
+ledger_rows_total=2
+unledgered_resolutions=0
+players_dob_disputed=0
+data_edits_dob_conflict_accepted=2
+draftguru_batches=12 latest_id=202
+draftguru_backlog_people=0
+rc=0
