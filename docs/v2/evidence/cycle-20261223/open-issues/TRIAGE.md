@@ -11,7 +11,7 @@ no issue ID was allocated.
 
 | Issue | Sev | State at `8aaf8be0` | Independently actionable now (in scope) | Blocked by |
 |---|---|---|---|---|
-| 332 AFL API 2027 operations | Medium | G0, G0b, G0c MET (21-22 Dec); G1–G7 outstanding | Nothing | Date: G1–G7 are seasonal gates from Opening Round, Wed 17 Mar 2027 |
+| 332 AFL API 2027 operations | Medium | G0, G0b, G0c MET (21-22 Dec); G1–G7 outstanding | Nothing | Date: G1–G7 are seasonal gates from the first 2027 match (Round 1, Wed 17 Mar 2027; 2027 declares no Opening Round) |
 | 352 backup / off-host recovery | Medium | Scheduled backup, weekly verification, off-host pull verified; D-HO-7 open | Nothing for this stream: **owned by Stream R this cycle** (351/352 release and backup analysis) | Owner: D-HO-7 at R7, on or after Thu 7 Jan 2027; endpoint qualification is ISSUE-351's (Stream R) |
 | 357 ISR cache limits | Medium | Phase A (dry-run prune timer, disk alarm) installed on production 6 Dec; beta gate ON; the 14-day assessment has been due since Sun 20 Dec 13:37 AEDT | Done here: the assessment helper re-run on its own fixtures on streamanator (gawk 5.2.1) reproduces its recorded output; nothing else | Production access: the assessment needs the production prune journal (`journalctl -u afldb-isr-prune …`), read by the owner or under a production-read authorisation; then Phase B deletion and any beta-gate change are separate owner decisions |
 | 362 auth / log hygiene | Low | R4 live; R5 retained logs; disposal approved (Option 1) for the first attended sitting on or after Thu 7 Jan 2027 | Done here: the review helper `r5-retained-paths.sh` still matches its pin `ba5ccc17…` at `8aaf8be0` | Date + production `sudo`: the disposal sitting (owner) on or after 7 Jan 2027 |
@@ -31,7 +31,7 @@ no issue ID was allocated.
   the owner 21 Dec) and G0c (first nightly after the opening, 22 Dec, batch 136 `completed`) are MET
   (`docs/v2/evidence/issue350-g0c-20261222/README.md`). The hourly settle check and its alarm route are live.
 - **Actionable now:** nothing. Every remaining gate observes a real 2027 round.
-- **Blocked by:** date. G1–G7 run from Opening Round, Wed 17 Mar 2027.
+- **Blocked by:** date. G1–G7 run from the first 2027 match (Round 1, Wed 17 Mar 2027; 2027 declares no Opening Round).
 
 ### AFLDB-ISSUE-352 — Scheduled backup, restore verification, off-host copy
 - **Current state:** the scheduled backup, the weekly restore verification and the daily off-host pull are verified
@@ -95,7 +95,7 @@ no issue ID was allocated.
 - **Observation (for the coordinator / owner; no new issue proposed):** the production first-kick-goal reload only needs
   CAND-M (it re-derives completed 2026 rows). But a production build without `bcc49760` keeps B2-006: during 2027 rounds
   1–2 (from 17 Mar 2027), a first-kick-goal row linked in `/admin/player-links` gets `match_id` NULL until a later import.
-  So a release carrying `bcc49760` should be live before Opening Round 2027, or the owner accepts B2-006 for that window.
+  So a release carrying `bcc49760` should be live before the first 2027 match (Round 1, 17 Mar 2027), or the owner accepts B2-006 for that window.
   This is already implied by the CAND-M review (B2-006) but is not stated as a date in the ledger.
 - **Owner choice still open:** B-1 (a postponed 2027 round-1 game makes the loaded shape contradict the declaration, so
   the season derives NULL): let the declaration decide outright, or keep NULL and surface the contradiction. Either way
@@ -161,6 +161,6 @@ All on streamanator, Node v22.23.2, unless stated.
 | Integration: `awards-reload-links`, `brownlow-pending-projection`, `brownlow-season-attachment` (`AFLDB_TEST_PER_FILE_DB=all`, private PG16 cluster, fresh seeded base `afldb_v2_otriage_test`, final validation 91 checks PASSED) | `8aaf8be0` | 132 passed, 0 failed, 0 skipped (110 + 17 + 5) | 0 |
 | ISSUE-357 `assess-phase-a.sh` fixtures (`fixtures-test.sh`, GNU Awk 5.2.1); both scripts match `SHA256SUMS` | issue-357 kit at `8aaf8be0` | output identical to the recorded `fixtures-test.out` except line 1 (a sha256 of the temporary path) | 0 |
 | ISSUE-362 `r5-retained-paths.sh` pin | `8aaf8be0` | sha256 `ba5ccc178387849a846063040952dbccf922aeddae3b435b23218949da7398ed` = pin | n/a |
-| Full DB-free suite `npm run test:unit` (includes 376 `settle-season-revalidation`; `git archive` of `eea1ca11` with the later `src`/`tests` commits applied as patches, own `npm ci`; changed files sha256-checked against the branch) | `claude/c23-406` sources at `9a392f6a` | 220 files passed, 1 skipped; 14,770 tests passed, 0 failed, 24 skipped | 0 |
-| `npm run typecheck`; `npm run lint:gate` (ratchet 338/338); `npm run test:preflight` (READY, 1 warning: no test database URL, DB-free run) | `9a392f6a` | pass | 0 / 0 / 0 |
+| Full DB-free suite `npm run test:unit` (includes 376 `settle-season-revalidation`; `git archive` of `eea1ca11` with the later `src`/`tests` commits applied as patches, own `npm ci`; changed files sha256-checked against the branch) | `claude/c23-406` sources at `490849db` (also at `9a392f6a`: same counts) | 220 files passed, 1 skipped; 14,770 tests passed, 0 failed, 24 skipped | 0 |
+| `npm run typecheck`; `npm run lint:gate` (ratchet 338/338); `npm run test:preflight` (READY, 1 warning: no test database URL, DB-free run) | `490849db` | pass | 0 / 0 / 0 |
 | Ancestry (`git merge-base --is-ancestor`, workstation) | `8aaf8be0`, `3439bb3f` | in both: 3d3b89fb, a34e20df, 6a580aa5, d4ed3c6d, 1e2b30a2, 17822b29, 2bec8060, c0696402, 174588d5, 805c55fd, 2ebfb2da, 295c55c4; in `main` only: bcc49760, 32b5dbbd | 0 / 1 as stated |

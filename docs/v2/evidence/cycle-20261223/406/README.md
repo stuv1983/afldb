@@ -133,7 +133,7 @@ Red results:
 | Chromium 390 | 750 | 0 | 0 | **2** (was 30: `/admin/nl-search` 30 -> **0**; the 2 are `/admin/audit`'s table region, below) | unchanged |
 | Chromium 1440 | 1,092 | 0 | 0 | 0 | ring bottom 12 (13 before; the R2-D2 overhang) |
 | Firefox 390 | 1,440 | 1 (a tall table region, below) | **0** (was 7) | 7 (tall table regions, below) | unchanged |
-| Firefox 1440 | 1,440 | 0 | 0 | 1 (`/admin/admins` sessions, below) | rail clip 13, ring bottom 13 (14 and 14 before) |
+| Firefox 1440 | 1,440 | 0 | 0 | 1 (the rail's "Sign out" at top 780.2 px on `/admin/admins`, the R2-D2 overhang; also in base runs sw1 and sw3) | rail clip 13, ring bottom 13 (14 and 14 before) |
 
 The step counts and the remaining region steps move because two admin pages grow by one row per probe sign-in:
 `/admin` "Recent activity" with `/admin/audit`, and `/admin/admins` live sessions. Every run adds one row, so g0
@@ -195,7 +195,52 @@ The step counts and the remaining region steps move because two admin pages grow
    base build itself.
 5. **Met.** The screenshots above were viewed.
 
-WebKit 26.5 after: see §3b.
+WebKit 26.5 after: see §3b. (The WebKit run was on `fix-f2`; A2 below changes only sticky/fixed-contained and sub-pixel cases.)
+
+### 2a. After review RO: amendment A2 (build `fix-f3`, commit `490849db`)
+
+Fixes from review RO, measured on `fix-f3` against the same database:
+
+- **RO-01, criterion 6.** Consent cookie absent (banner up). `/admin`, `/admin/settings` and `/admin/nl-search`, 70 Tab
+  steps each. Tool: `tools/consent-walk.cjs`; results: `results/cw-*.json`.
+
+  | Engine | Viewport | Page scrolls on steps whose focus is inside the sticky rail: base / `fix-f2` / `fix-f3` | Short content controls left under the banner: base / `fix-f2` / `fix-f3` |
+  |---|---|---|---|
+  | Firefox 153 | 1440x800 | 0 / 12 (255 px per route) / **0** | 17 / 1 / 1 |
+  | Firefox 153 | 1440x600 | 0 / not run / **0** | 18 / - / 1 |
+  | Chromium 151 | 1440x800 | 0 / 12 (278 px per route) / **0** | 17 / 1 / 1 |
+  | Chromium 151 | 1440x600 | 0 / not run / **0** | 20 / - / 1 |
+
+  - The rail links stay under the banner in all three builds: Firefox 5 at 800 and 7 at 600; Chromium 4 at 800 and 8
+    at 600. Page scroll cannot move them, and the fix no longer tries.
+  - The extra page scrolls the fix makes on these walks all land on content controls, and none of those is still
+    covered after the scroll.
+  - The one content control left covered is the footer's `admin@afldb.com` link at the end of `/admin`: the page
+    cannot scroll further, so the base build leaves it covered too.
+- **RO-02.** Exact geometry per Tab step at 390x800 on `/admin/admins`, `/admin/settings` and `/admin/data-editor`,
+  90 steps each, controls up to half the viewport tall. Tool: `tools/run-ring.sh`; results:
+  `results/ring-geom.txt`.
+
+  | Build | Firefox: box under the tab bar / only the ring under it | Chromium: box / ring only |
+  |---|---|---|
+  | base | 12 / 0 (includes "Sign out" at bottom 747.6 px, 0.6 px under) | 9 / 13 |
+  | `fix-f3` | **0 / 0** | **0 / 0** |
+
+- **G-1/G-2 and the rest, re-measured on `fix-f3` (consent declined).** Tool: `run-g`; results:
+  `results/a3-*`, `results/s3-*`.
+  - Equal to `fix-f2` on every metric in both engines at 390 and 1440.
+    - Chromium 390 `/admin/nl-search`: 0.
+    - Firefox 390 partly covered: 0.
+    - Wholly covered: 1, the tall "Last 15 events" region (base too).
+  - `/admin/settings` and `/admin/data-editor` G-1 steps: 0.
+  - `/admin/audit` region: top 417.7, scrollY 0, as base (`results/audit-geom-f3.txt`).
+  - Public captures (`results/p3-*`): byte-identical to base for the same 16 of 16 (`/` excluded, as above).
+- **Screenshots viewed** (`shots/after-f3/`):
+  - nl-search link with its whole ring at the table edge;
+  - "Send test" clear of the tab bar;
+  - "Match sheet" clear of the tab bar.
+- **Criterion 6: met.**
+
 
 
 ## 3. Other ISSUE-406 residuals measured in this cycle (no code change)

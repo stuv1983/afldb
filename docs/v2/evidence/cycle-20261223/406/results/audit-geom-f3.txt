@@ -1,0 +1,10 @@
+== audit fix-f3
+0 {"tag":"a","cls":"skip-link","text":"Skip to content","h":40.2,"top":0,"bottom":40.2,"scrollY":0,"barTop":747,"vh":800}
+1 {"tag":"a","cls":"brand","text":"AFLDB","h":22.8,"top":15.6,"bottom":38.4,"scrollY":0,"barTop":747,"vh":800}
+2 {"tag":"button","cls":"theme-toggle","text":"Switch to dark modeSwitc","h":34,"top":10,"bottom":44,"scrollY":0,"barTop":747,"vh":800}
+3 {"tag":"button","cls":"admin-nav-toggle","text":"»Expand the admin menu","h":28,"top":75,"bottom":103,"scrollY":0,"barTop":747,"vh":800}
+4 {"tag":"a","cls":"","text":"Data edits","h":18,"top":303.1,"bottom":321.1,"scrollY":0,"barTop":747,"vh":800}
+5 {"tag":"summary","cls":"","text":"FilterAll rows","h":37.1,"top":351.6,"bottom":388.7,"scrollY":0,"barTop":747,"vh":800}
+6 {"tag":"div","cls":"table-wrap","text":"When (UTC)ActionActorDet","h":4780.6,"top":417.7,"bottom":5198.3,"scrollY":0,"barTop":747,"vh":800}
+7 {"tag":"a","cls":"","text":"About this data →","h":15,"top":580.8,"bottom":595.8,"scrollY":4740,"barTop":747,"vh":800}
+stopped pgid 1622458
