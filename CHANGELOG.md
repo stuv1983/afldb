@@ -15,6 +15,39 @@ commit.
 
 ## [Unreleased]
 
+### Keyboard focus clears sticky and fixed chrome on Classic; axe-core accessibility lane (ISSUE-406) (23 December 2026; PR #123, merge `1dd26324`; not on production; on DEV `1dd263245056-vjr5_HaCN44E-TEZNYNLH`, 24 Dec 2026)
+
+- On Classic pages, keyboard focus now scrolls clear of the sticky header and the mobile tab bar in Firefox, and table cells left partly scrolled out of a sideways table are scrolled into view. Focus also clears stacked fixed bars (the consent banner over the mobile tab bar), the `/players` pinned name column and Stats Desk's tab bar.
+- Classic faint text meets WCAG AA contrast on every page surface in both themes; links inside running text are underlined (link-buttons excepted); the player profile's Career & Biography table can be reached and scrolled by keyboard. Club Archive player links beside an era label are underlined, and its dark-theme search button meets WCAG AA contrast. The tab bar "More" button sets `aria-controls` only while its sheet is open.
+- Testing: automated accessibility checks with axe-core (`npm run test:a11y`, `playwright.a11y.config.ts`, loopback only; `@axe-core/playwright` is a development dependency only). All four designs pass all 40 checks (10 routes, light and dark, 1440 and 390 px) with 0 WCAG violations.
+
+### Player discrepancy reopen lock order and validation; migration 120 on DEV (ISSUE-419, ISSUE-421) (23 December 2026; PR #122, merge `0c03e241`; not on production)
+
+- Reopening a birth-date acceptance now takes the player row lock before the per-subject decision lock, the order the acceptance and the replay use, so a reopen racing an acceptance no longer deadlocks (review RP R2-LOW-2).
+- Integration coverage for two concurrent replays, identity isolation under an identical name, and NULL evidence and fingerprint semantics in PostgreSQL.
+- DEV: migration 120 (`data_issue_adjudications`) applied to `afldb_dev` through the gated migration-only route on 23 Dec 07:40Z (owner-approved, DEV only); ledger 119 → 120.
+
+### Public fixtures: club filter, generic cancellation status, fixture-only seasons (ISSUE-411) (23 December 2026; PR #121, merge `121fb046`; not on production; on DEV `1dd263245056-vjr5_HaCN44E-TEZNYNLH`, 24 Dec 2026)
+
+- The season fixture page gains a club filter: `/seasons/<year>/fixtures?club=<slug>` shows one club's whole season, home and away, with a count. It is a plain form that works without JavaScript, the URL is shareable, and an unknown club shows an empty state. Club pages link to the club's full season fixture.
+- Cancelled fixtures show only "Cancelled" or "Abandoned"; an administrator's cancellation reason is no longer shown publicly.
+- `/seasons` links a season's fixture when the season has fixtures but no season summary yet.
+- The unfiltered page stays cached; club views are rendered on request and are not indexed.
+
+### E2E suite lanes: seeded, DEV smoke, production parity (ISSUE-423) (23 December 2026; PR #120, merge `af29c653`)
+
+- The repo E2E suite runs in three lanes: `npm run test:e2e` (seeded: a loopback build on a disposable copy of the seeded base, with the E2E seed applied by `npm run e2e:seed` and identities and counts resolved from that database), `npm run test:e2e:dev-smoke` (read-only DEV smoke; writes are blocked and fail the test) and `playwright.prod-parity.config.ts` (production parity; refuses without an explicit flag and an https production origin; not run).
+- The 24 data-pinned failures on a seeded base are fixed (seeded 189 / 0 / 3); pinned production values moved to the parity lane.
+
+### Query builder `player_match_stats` relationships skip unreferenced partners (ISSUE-424) (23 December 2026; PR #119, merge `a19b50a6`; not on production)
+
+- The Query Builder's `match.player_stats` and `player.match_stats` relationships reach their partner tables by LEFT JOIN over NOT NULL foreign keys, so PostgreSQL drops a partner no condition reads. Results are unchanged; the flagged shape's single-sample time fell from 620–857 ms to 418–632 ms on a loaded host, with load-independent plan tests.
+- ISSUE-414: the rehearsal resolution guard passes a literal `true` for the public `setEngine` argument; behaviour is unchanged (RT round 2 LOW-5). `docs/deployment.md` qualifies the DEV `X-Forwarded-For` overwrite as Caddy's default.
+
+### Off-host pull keeps the copy directory private (ISSUE-352, F-B1) (23 December 2026; PR #118, merge `1acb2405`)
+
+- `tools/maintenance/offhost-pull.sh` now restores mode 0700 on the copy directory straight after rsync, after a good run and after a failed one. Before, `rsync -a` gave it the source root's mode (0750 for production's published directory). The receipt logic is unchanged. Regression case in `tests/deploy-web-unit.test.ts`. CAND-M is unaffected.
+
 ### Player discrepancy decisions survive a rebuild and promotion (ISSUE-421, ISSUE-419) (23 December 2026; PR #115, merge `85b96b41`; migration 120; not on DEV or production)
 
 - **Player discrepancy decisions survive a rebuild and promotion (AFLDB-ISSUE-421, AFLDB-ISSUE-419).**
