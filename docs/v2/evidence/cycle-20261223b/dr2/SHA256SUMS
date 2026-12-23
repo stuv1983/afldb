@@ -5,6 +5,7 @@ dfc0a123d186d29a9b096dc25aaaf0035b47b0bd7d9b4699f4f56bc14abadca4 *./README.md
 ba3f2d4a5805bf01590a28597a8e8f90aa0f310fb4f106a55d302d50ff7fc666 *./kit/alarm-email.sh
 606c7cf9ac6ed31aa60ccbc2a70fa958fddd8356754d8c65f794d4fc26f0d020 *./kit/endpoint-restore-verify.sh
 4c03866298b5a45bda7857586d599e82ef540455b430a9054bae924a7acd1984 *./sources/provider-api-extract-20261223.json
+50e98a50e09f0d563bd54ca6c83baffc6785600c4b517cf0a889a563ba8b7157 *./tests/evidence/.gitattributes
 b6228805be4a8b49c9563f84d3da3d39b960fce3f52666d442beda50e854785f *./tests/evidence/console-10.txt
 1fdaeb03828f857fd108d3f737d5a9df1cedfe1b415591c4d4b97308bb73dbb3 *./tests/evidence/console-9.txt
 fd6aacafd72027f27c0543f370b10bb12e5562587363202c9a32fdba69c20ac3 *./tests/evidence/run-20261223T072515Z/alarm/captured.txt

@@ -1,0 +1,2 @@
+# c23b stream B: captured run output is kept byte-for-byte (sshd and rrsync messages contain CR); SHA256SUMS hashes these bytes.
+* -text
