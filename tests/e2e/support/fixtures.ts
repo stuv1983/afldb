@@ -20,11 +20,15 @@ import type { E2eLane } from './lane';
 
 export type PlayerKey = 'scottPendlebury' | 'bobSkilton' | 'haydnBunton';
 
-export const PLAYERS: Record<PlayerKey, { name: string; debutSeason: number; productionId: number }> = {
-  scottPendlebury: { name: 'Scott Pendlebury', debutSeason: 2006, productionId: 4182 },
-  bobSkilton: { name: 'Bob Skilton', debutSeason: 1956, productionId: 3702 },
+/**
+ * `slug` is the literal canonical slug: global setup refuses a resolved player whose slug differs, so the
+ * canonical-URL tests still pin `scott-pendlebury` (only the numeric id varies by base).
+ */
+export const PLAYERS: Record<PlayerKey, { name: string; slug: string; debutSeason: number; productionId: number }> = {
+  scottPendlebury: { name: 'Scott Pendlebury', slug: 'scott-pendlebury', debutSeason: 2006, productionId: 4182 },
+  bobSkilton: { name: 'Bob Skilton', slug: 'bob-skilton', debutSeason: 1956, productionId: 3702 },
   // Haydn Bunton Sr (1931-1942); his son of the same name debuted in 1955.
-  haydnBunton: { name: 'Haydn Bunton', debutSeason: 1931, productionId: 1466 },
+  haydnBunton: { name: 'Haydn Bunton', slug: 'haydn-bunton', debutSeason: 1931, productionId: 1466 },
 };
 
 export type MatchKey = 'adelaideStKilda2026';
@@ -71,6 +75,8 @@ export type ResolvedFixtures = {
   counts: Partial<Record<CountKey, number>>;
   /** The AFL season the data marks in progress (seeded lane), or null when none is. */
   inProgressSeason: number | null;
+  /** The latest AFL season the data marks complete (seeded lane), or null. */
+  completeSeason?: number | null;
 };
 
 export const FIXTURES_ENV = 'AFLDB_E2E_FIXTURES';
@@ -114,6 +120,12 @@ export function count(key: CountKey): number {
 export function inProgressSeason(): number {
   const year = fixtures().inProgressSeason;
   if (year === null) throw new Error(`The ${fixtures().lane} lane resolved no in-progress season.`);
+  return year;
+}
+
+export function completeSeason(): number {
+  const year = fixtures().completeSeason ?? null;
+  if (year === null) throw new Error(`The ${fixtures().lane} lane resolved no complete season.`);
   return year;
 }
 

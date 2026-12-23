@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -13,10 +13,13 @@ import { betaClaimFromEnvFile } from './e2e/support/global-setup';
 import {
   devSmokeLane,
   laneGrepInvert,
+  laneIsReadOnly,
   parseLane,
   productionParityLane,
+  readOnlyVerdict,
   seededDatabaseName,
   seededLane,
+  seededTargetFindings,
 } from './e2e/support/lane';
 import {
   DEFAULT_NL_UI_OPERATION_TIMEOUT_MS,
@@ -155,6 +158,66 @@ describe('E2E lanes', () => {
     expect(() => seededDatabaseName('postgres://u@h/afldb_dev')).toThrow(/\*_test/);
     expect(() => seededDatabaseName('postgres://u@h/afldb')).toThrow(/\*_test/);
     expect(() => seededDatabaseName('postgres://u@h/afldb_test')).toThrow(/shared afldb_test/);
+  });
+
+  it('the E2E seed and the seeded lane require the isolated-target proof, and never the seeded base', () => {
+    const ok = {
+      AFLDB_V2_ISOLATED_PG: '1',
+      AFLDB_V2_ISOLATED_PORT: '55840',
+      AFLDB_TEST_DATABASE_URL: 'postgres://u@127.0.0.1:55840/afldb_v2_e23bapp_test',
+    };
+    const checks = (env: Record<string, string | undefined>) => seededTargetFindings(env).map((f) => f.check);
+    expect(checks(ok)).toEqual([]);
+    // Not under tools/v2/isolated-pg.ts run.
+    expect(checks({ ...ok, AFLDB_V2_ISOLATED_PG: undefined })).toEqual(['runner']);
+    // A *_test database that is not isolated: another host, another port, a non afldb_v2_* name, a libpq redirect.
+    expect(checks({ ...ok, AFLDB_TEST_DATABASE_URL: 'postgres://u@10.0.40.100:55840/afldb_v2_e23bapp_test' })).toEqual(['loopback_host']);
+    expect(checks({ ...ok, AFLDB_TEST_DATABASE_URL: 'postgres://u@127.0.0.1:5432/afldb_v2_e23bapp_test' })).toEqual(['port']);
+    expect(checks({ ...ok, AFLDB_TEST_DATABASE_URL: 'postgres://u@127.0.0.1:55840/afldb_other_test' })).toEqual(['database_name']);
+    expect(checks({ ...ok, AFLDB_TEST_DATABASE_URL: 'postgres://u@127.0.0.1:55840/afldb_v2_e23bapp_test?host=/tmp' }))
+      .toEqual(['libpq_redirect']);
+    // The seeded base itself is never written: only a disposable copy of it.
+    expect(checks({ ...ok, AFLDB_TEST_DATABASE_URL: 'postgres://u@127.0.0.1:55840/afldb_v2_e23bbase_test' })).toEqual(['seeded_base']);
+    // The name rules still come first (seededDatabaseName).
+    expect(() => seededTargetFindings({ ...ok, AFLDB_TEST_DATABASE_URL: 'postgres://u@127.0.0.1:55840/afldb_test' }))
+      .toThrow(/shared afldb_test/);
+  });
+
+  it('the read-only lanes abort the health beacon, every write-capable request and search answers', () => {
+    const base = 'http://127.0.0.1:3100';
+    expect(laneIsReadOnly('seeded')).toBe(false);
+    expect(laneIsReadOnly('dev-smoke')).toBe(true);
+    expect(laneIsReadOnly('prod-parity')).toBe(true);
+    const verdict = (method: string, path: string, headers: Record<string, string> = {}) => readOnlyVerdict(method, base + path, headers);
+    // Reads proceed: pages, RSC payloads, autocomplete (not logged), static assets, HEAD.
+    expect(verdict('GET', '/players/scott-pendlebury-11797')).toBeNull();
+    expect(verdict('GET', '/players?games_min=200&_rsc=1')).toBeNull();
+    expect(verdict('GET', '/api/search/autocomplete?q=pendlebury&scope=players')).toBeNull();
+    expect(verdict('HEAD', '/')).toBeNull();
+    expect(verdict('get', '/search')).toBeNull();
+    // The client health beacon inserts into app_health_events: blocked and a violation, whatever the method.
+    expect(verdict('POST', '/api/health-event')).toMatchObject({ block: true, violation: true });
+    expect(verdict('GET', '/api/health-event/')).toMatchObject({ block: true, violation: true });
+    // Any other write-capable method: form posts, server actions, beacons.
+    for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'post']) {
+      expect(verdict(method, '/')).toMatchObject({ block: true, violation: true });
+    }
+    // A search answer is logged: blocked; a violation unless it is a router prefetch the page issued by itself.
+    expect(verdict('GET', '/search?q=ablett')).toMatchObject({ block: true, violation: true });
+    expect(verdict('GET', '/search?q=Michael+Tuck&_rsc=x', { 'next-router-prefetch': '1' }))
+      .toMatchObject({ block: true, violation: false });
+    expect(verdict('GET', '/search/?q=')).toMatchObject({ block: true, violation: true });
+  });
+
+  it('every E2E spec takes test and expect from the read-only guard, never from @playwright/test', () => {
+    const dir = join(__dirname, 'e2e');
+    const specs = readdirSync(dir).filter((f) => f.endsWith('.spec.ts'));
+    expect(specs.length).toBeGreaterThanOrEqual(5);
+    for (const spec of specs) {
+      const text = readFileSync(join(dir, spec), 'utf8');
+      expect(text, spec).toMatch(/from '\.\/support\/test'/);
+      expect(text, spec).not.toMatch(/from '@playwright\/test'/);
+    }
   });
 
   it('the DEV smoke beta claim verifies with the application verifier, and needs a secret', async () => {

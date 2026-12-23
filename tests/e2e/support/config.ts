@@ -32,7 +32,8 @@ export function e2eConfig(settings: LaneSettings): PlaywrightTestConfig {
       baseURL,
       actionTimeout: 10_000,
       navigationTimeout: 30_000,
-      trace: 'retain-on-failure',
+      // Off outside the seeded lane: a DEV smoke trace would hold the beta claim cookie.
+      trace: lane === 'seeded' ? 'retain-on-failure' : 'off',
       screenshot: 'only-on-failure',
       storageState: storageStatePath(lane),
     },

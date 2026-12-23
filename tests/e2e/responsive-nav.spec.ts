@@ -1,6 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './support/test';
 
 import { player } from './support/fixtures';
+import { TAGS } from './support/lane';
 
 /**
  * AFLDB-ISSUE-147 — the public responsive navigation contract.
@@ -210,6 +211,29 @@ test.describe('data and controls stay reachable on a phone', () => {
     await expect(goals).toBeVisible();
     await goals.click();
     await expect(page).toHaveURL(/sort=goals/);
+  });
+
+  // Every lane declines consent up front (a returning reader), so this is the one first-visit case: the banner is
+  // shown, the page still fits the small phone, and after Decline the wide table's sort controls are reachable.
+  // @seeded-only: answering the banner posts a server action, which the read-only lanes refuse.
+  test.describe('on a first visit, with the consent banner showing', () => {
+    test.use({ storageState: { cookies: [], origins: [] } });
+
+    test('the banner fits a small phone and, once answered, uncovers the table', { tag: TAGS.seededOnly }, async ({ page }) => {
+      await page.setViewportSize(SMALL_PHONE);
+      await page.goto('/players', { waitUntil: 'networkidle' });
+      const banner = page.getByRole('region', { name: 'Cookies' });
+      await expect(banner).toBeVisible();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `the page overflows by ${overflow}px with the banner showing`).toBeLessThanOrEqual(1);
+
+      await banner.getByRole('button', { name: 'Decline' }).click();
+      await expect(banner).toBeHidden();
+      const goals = page.getByRole('link', { name: 'Goals', exact: true });
+      await goals.scrollIntoViewIfNeeded();
+      await goals.click();
+      await expect(page).toHaveURL(/sort=goals/);
+    });
   });
 
   test('the players filter panel opens and applies at 320px', async ({ page }) => {

@@ -17,8 +17,9 @@ import {
   type PlayerKey,
   type ResolvedFixtures,
 } from './fixtures';
-import { parseLane, seededDatabaseName, type E2eLane } from './lane';
+import { parseLane, type E2eLane } from './lane';
 import { storageStatePath } from './state';
+import { seededTargetName, verifySeededServer } from './target';
 
 /**
  * Resolves the run's fixtures once (tests/e2e/support/fixtures.ts) and writes the lane's browser state: analytics
@@ -42,23 +43,42 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   const resolved = lane === 'seeded'
     ? await resolveFromDatabase()
     : await resolveFromApi(lane, baseURL, cookies);
+  if (lane === 'seeded') {
+    // The server under test must read the database the fixtures came from: resolve the players again through the
+    // server's own API and refuse on any difference (a server on another copy, or DEV on the same loopback port).
+    const served = await resolveFromApi(lane, baseURL, cookies);
+    for (const key of Object.keys(PLAYERS) as PlayerKey[]) {
+      if (served.players[key]?.id !== resolved.players[key]?.id) {
+        throw new Error(
+          `The server at ${baseURL} does not read the database the fixtures came from: ${PLAYERS[key].name} is `
+          + `${served.players[key]?.id} there and ${resolved.players[key]?.id} in AFLDB_TEST_DATABASE_URL. `
+          + 'Serve the build from the same disposable copy (docs/testing.md section 10).',
+        );
+      }
+    }
+  }
   process.env[FIXTURES_ENV] = JSON.stringify(resolved);
   console.log(`[e2e] lane ${lane} at ${baseURL}: ${describe(resolved)}`);
 }
 
 function describe(r: ResolvedFixtures): string {
   const players = Object.entries(r.players).map(([k, v]) => `${k}=${v!.path}`).join(' ');
-  return `${players} matches=${JSON.stringify(r.matches)} counts=${JSON.stringify(r.counts)} in-progress=${r.inProgressSeason}`;
+  return `${players} matches=${JSON.stringify(r.matches)} counts=${JSON.stringify(r.counts)} in-progress=${r.inProgressSeason} complete=${r.completeSeason ?? null}`;
 }
 
 /* -------------------------------------------------------------------------------------------- seeded lane */
 
 async function resolveFromDatabase(): Promise<ResolvedFixtures> {
-  const dsn = process.env.AFLDB_TEST_DATABASE_URL;
-  const name = seededDatabaseName(dsn);
+  // The isolated-target proof, both halves: the server under test writes this database (search logs), so it must
+  // be a disposable isolated copy, exactly as for the E2E seed.
+  const purpose = 'The seeded E2E lane';
+  const name = seededTargetName(process.env, purpose);
   // Read-only session: the resolver can never write the database the server under test reads.
-  const sql = postgres(dsn!, { max: 1, onnotice: () => {}, connection: { default_transaction_read_only: true } });
+  const sql = postgres(process.env.AFLDB_TEST_DATABASE_URL!, {
+    max: 1, onnotice: () => {}, connection: { default_transaction_read_only: true },
+  });
   try {
+    await verifySeededServer(sql, name, purpose);
     const players: ResolvedFixtures['players'] = {};
     for (const key of Object.keys(PLAYERS) as PlayerKey[]) {
       const { name: displayName, debutSeason } = PLAYERS[key];
@@ -68,7 +88,7 @@ async function resolveFromDatabase(): Promise<ResolvedFixtures> {
       if (rows.length !== 1) {
         throw new Error(`Seeded fixture ${displayName} (debut ${debutSeason}) matched ${rows.length} players in ${name}; expected 1.`);
       }
-      players[key] = { id: rows[0].id, slug: rows[0].slug, path: `/players/${rows[0].slug}-${rows[0].id}` };
+      players[key] = resolvedPlayer(key, rows[0]);
     }
 
     const matches: ResolvedFixtures['matches'] = {};
@@ -85,11 +105,15 @@ async function resolveFromDatabase(): Promise<ResolvedFixtures> {
     const counts: ResolvedFixtures['counts'] = {};
     for (const key of Object.keys(COUNTS) as CountKey[]) {
       const [row] = await sql.unsafe<{ n: number }[]>(COUNT_ORACLES[key]);
+      // A floor: an empty or half-built base would give 0 on both sides and pass.
+      if (!(row?.n > 0)) throw new Error(`Seeded oracle ${key} (${COUNTS[key].describe}) is ${row?.n} in ${name}; expected > 0.`);
       counts[key] = row.n;
     }
 
     const [season] = await sql<{ year: number | null }[]>`
       SELECT max(year)::int AS year FROM seasons WHERE status = 'in_progress' AND league = 'AFL'`;
+    const [complete] = await sql<{ year: number | null }[]>`
+      SELECT max(year)::int AS year FROM seasons WHERE status = 'complete' AND league = 'AFL'`;
 
     const seeded = await sql<{ key: string; value: unknown }[]>`
       SELECT key, value FROM site_settings WHERE key = ANY(${Object.keys(E2E_SEED_SETTINGS)})`;
@@ -104,10 +128,21 @@ async function resolveFromDatabase(): Promise<ResolvedFixtures> {
       }
     }
 
-    return { lane: 'seeded', players, matches, counts, inProgressSeason: season?.year ?? null };
+    return {
+      lane: 'seeded', players, matches, counts,
+      inProgressSeason: season?.year ?? null, completeSeason: complete?.year ?? null,
+    };
   } finally {
     await sql.end({ timeout: 5 });
   }
+}
+
+/** A resolved player, refused unless its slug is the literal canonical slug in fixtures.ts. */
+function resolvedPlayer(key: PlayerKey, row: { id: number; slug: string }) {
+  if (row.slug !== PLAYERS[key].slug) {
+    throw new Error(`Fixture ${PLAYERS[key].name} resolved to slug "${row.slug}" (id ${row.id}); expected "${PLAYERS[key].slug}".`);
+  }
+  return { id: row.id, slug: row.slug, path: `/players/${row.slug}-${row.id}` };
 }
 
 function safeJson(text: string): unknown {
@@ -135,7 +170,7 @@ async function resolveFromApi(
     const body = await response.json() as { results: { id: number; slug: string; title: string; subtitle: string | null }[] };
     const hits = body.results.filter((r) => r.title === name && (r.subtitle ?? '').includes(` · ${debutSeason}–`));
     if (hits.length !== 1) throw new Error(`${name} (debut ${debutSeason}) matched ${hits.length} autocomplete results; expected 1.`);
-    players[key] = { id: hits[0].id, slug: hits[0].slug, path: `/players/${hits[0].slug}-${hits[0].id}` };
+    players[key] = resolvedPlayer(key, hits[0]);
   }
   // Matches, counts and the in-progress season need the database; tests that use them are @seeded-only, and
   // the parity lane asserts the pinned production values directly (production-parity.spec.ts).

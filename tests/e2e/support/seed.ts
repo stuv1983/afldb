@@ -1,21 +1,25 @@
 import postgres from 'postgres';
 
 import { E2E_SEED_SETTINGS } from './fixtures';
-import { seededDatabaseName } from './lane';
+import { seededTargetName, verifySeededServer } from './target';
 
 /**
  * The E2E seed: `npm run e2e:seed`, under `tools/v2/isolated-pg.ts run <copy-of-seeded-base> --`.
  *
  * Applies what the seeded lane needs that a rebuilt base does not carry (E2E_SEED_SETTINGS in fixtures.ts) to a
  * DISPOSABLE copy, before the build and the server start (a running server may already hold the old setting).
- * Idempotent. Refuses any database that is not `*_test`, and the shared `afldb_test`. It never touches players,
- * matches or any other data; global-setup.ts refuses to run the seeded lane until the seed is present.
+ * Idempotent. Before any write it proves the target is an isolated disposable copy, both halves (target.ts, the
+ * tests/integration/guard.ts standard): run under tools/v2/isolated-pg.ts, an `afldb_v2_*_test` database on loopback
+ * at the isolated port, not the seeded base itself, and a server reporting the isolated cluster name, the marker
+ * comment and that database. It never touches players, matches or any other data; global-setup.ts refuses to run
+ * the seeded lane until the seed is present.
  */
 async function main(): Promise<void> {
-  const dsn = process.env.AFLDB_TEST_DATABASE_URL;
-  const name = seededDatabaseName(dsn);
-  const sql = postgres(dsn!, { max: 1, onnotice: () => {} });
+  const purpose = 'The E2E seed (a writer)';
+  const name = seededTargetName(process.env, purpose);
+  const sql = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
   try {
+    await verifySeededServer(sql, name, purpose);
     await sql.begin(async (tx) => {
       for (const [key, value] of Object.entries(E2E_SEED_SETTINGS)) {
         // The same binding as the admin writer (src/app/admin/settings/actions.ts), so the stored row has the form a

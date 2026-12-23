@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './support/test';
 
 import { player } from './support/fixtures';
 import { TAGS } from './support/lane';
@@ -229,7 +229,7 @@ test('a stale player slug redirects once, permanently', async ({ request }) => {
   // one); Playwright joins repeated headers with ", ". Every value must be the canonical path: one target, one hop.
   const targets = response.headers().location.split(', ');
   for (const target of targets) {
-    expect(new URL(target, 'http://base.invalid').pathname).toBe(pendlebury.path);
+    expect(new URL(target, 'http://base.invalid').pathname).toBe(`/players/scott-pendlebury-${pendlebury.id}`);
   }
 });
 

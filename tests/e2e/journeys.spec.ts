@@ -1,6 +1,6 @@
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator } from './support/test';
 
-import { count, formatCount, inProgressSeason, matchId, player } from './support/fixtures';
+import { completeSeason, count, formatCount, inProgressSeason, matchId, player } from './support/fixtures';
 import { TAGS } from './support/lane';
 
 /**
@@ -122,6 +122,8 @@ test('stale slug redirects to the canonical URL', async ({ page }) => {
   const pendlebury = player('scottPendlebury');
   await page.goto(`/players/some-old-name-${pendlebury.id}`);
   await expect(page).toHaveURL(exactPath(pendlebury.path));
+  // The literal canonical slug (global setup also refuses a fixture whose slug differs); only the id varies by base.
+  expect(pendlebury.path).toBe(`/players/scott-pendlebury-${pendlebury.id}`);
 });
 
 test('unrecorded statistics render as an em dash, not zero', async ({ page }) => {
@@ -152,6 +154,12 @@ test('an unfinished season is visibly provisional', { tag: TAGS.seededOnly }, as
   await expect(notice).toContainText('provisional');
   // No premier may be claimed while the season is still being played.
   await expect(page.locator('.subtitle')).not.toContainText('Premiers:');
+
+  // That negative means something only if the label exists: the latest complete season (from the database) names
+  // its premier in the same subtitle. Without this, a renamed label (or an opened season with no matches, as 2027
+  // is on the seeded base) would let the check above pass vacuously.
+  await page.goto(`/seasons/${completeSeason()}`);
+  await expect(page.locator('.subtitle')).toContainText('Premiers:');
 });
 
 test('a pending Brownlow reads by season state, never as zero or as an award claim', { tag: TAGS.seededOnly }, async ({ page }) => {

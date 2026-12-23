@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './support/test';
 
 test('Grid Solver Validation', async ({ page }) => {
   await page.goto('/grid-solver');

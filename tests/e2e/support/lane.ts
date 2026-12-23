@@ -16,6 +16,8 @@
  * Pure: no I/O. The refusals are unit-tested in tests/playwright-timeout-policy.test.ts.
  */
 
+import { checkIsolatedTestDsn, type IsolatedTargetFinding } from '@afldb/domain';
+
 export const E2E_LANES = ['seeded', 'dev-smoke', 'prod-parity'] as const;
 export type E2eLane = typeof E2E_LANES[number];
 
@@ -143,6 +145,91 @@ export function laneGrepInvert(lane: E2eLane): RegExp {
  * `_test` (tests/integration/guard.ts); the shared `afldb_test` is refused because the E2E seed writes a site
  * setting and the seeded lane needs the seeded base, which a shared database is not guaranteed to be.
  */
+/**
+ * The seeded base a lane's copy is made from (`afldb_v2_<label>base_test`, docs/testing.md section 10) is never
+ * written: the E2E seed writes a site setting and the server under test writes search logs, so both go to a copy.
+ */
+export const SEEDED_BASE_NAME_PATTERN = /base_test$/;
+
+/**
+ * The first half of the seeded lane's isolated-target proof (the DSN, before any connection), for the E2E seed
+ * (a writer) and for global setup (whose database the server under test also writes). Same standard as
+ * tests/integration/guard.ts: run under tools/v2/isolated-pg.ts (AFLDB_V2_ISOLATED_PG=1), an `afldb_v2_*_test`
+ * database on loopback at the isolated cluster's port, no libpq redirection; and never the seeded base itself.
+ * The second half (cluster name, marker comment, current database) is checked on the connection
+ * (tests/e2e/support/target.ts). Findings name checks only, never a host, role or password.
+ */
+export function seededTargetFindings(env: E2eEnv): IsolatedTargetFinding[] {
+  const name = seededDatabaseName(env.AFLDB_TEST_DATABASE_URL);
+  const findings: IsolatedTargetFinding[] = [];
+  if (env.AFLDB_V2_ISOLATED_PG !== '1') {
+    findings.push({ check: 'runner', detail: 'not run under tools/v2/isolated-pg.ts run (AFLDB_V2_ISOLATED_PG=1)' });
+  }
+  findings.push(...checkIsolatedTestDsn(env.AFLDB_TEST_DATABASE_URL!, Number(env.AFLDB_V2_ISOLATED_PORT)));
+  if (SEEDED_BASE_NAME_PATTERN.test(name)) {
+    findings.push({ check: 'seeded_base', detail: `${name} is a seeded base; use a disposable copy (IR create-db <copy> --template ${name})` });
+  }
+  return findings;
+}
+
+/** Throws, naming every failed check, when {@link seededTargetFindings} finds anything. */
+export function assertSeededTarget(env: E2eEnv, purpose: string): string {
+  const findings = seededTargetFindings(env);
+  if (findings.length > 0) {
+    throw new Error(`${purpose} refused: ${findings.map((f) => `${f.check} (${f.detail})`).join('; ')}.`);
+  }
+  return seededDatabaseName(env.AFLDB_TEST_DATABASE_URL);
+}
+
+/* ------------------------------------------------------------------------------ read-only lanes, enforced */
+
+/** The lanes that must never make the server write. The seeded lane writes only to its own disposable copy. */
+export function laneIsReadOnly(lane: E2eLane): boolean {
+  return lane !== 'seeded';
+}
+
+export type ReadOnlyVerdict = {
+  /** Abort the request. */
+  block: boolean;
+  /** Also fail the test: the test (or the page under it) attempted a write. False for framework prefetches. */
+  violation: boolean;
+  reason: string;
+};
+
+/**
+ * The routing rule the read-only lanes enforce on every browser request (tests/e2e/support/test.ts):
+ *
+ *   - `/api/health-event` (the client health beacon inserts into app_health_events) is aborted and is a violation:
+ *     it fires only on a client error, which is itself a finding;
+ *   - any method other than GET and HEAD (form posts, server actions, beacons) is aborted and is a violation;
+ *   - a `/search` answer (`?q=`: every answer is logged to nl_search_log) is aborted; it is a violation unless it
+ *     is a Next router PREFETCH (`Next-Router-Prefetch: 1`), which a link on the page issues by itself and which
+ *     aborting is enough to make harmless.
+ *
+ * Returns null for a request that may proceed.
+ */
+export function readOnlyVerdict(method: string, rawUrl: string, headers: Readonly<Record<string, string>> = {}): ReadOnlyVerdict | null {
+  const verb = method.toUpperCase();
+  let url: URL;
+  try { url = new URL(rawUrl); } catch { return null; }
+  const path = url.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/api/health-event') {
+    return { block: true, violation: true, reason: `${verb} /api/health-event (a client error reported itself)` };
+  }
+  if (verb !== 'GET' && verb !== 'HEAD') {
+    return { block: true, violation: true, reason: `${verb} ${path} (a write-capable request)` };
+  }
+  if (path === '/search' && url.searchParams.has('q')) {
+    const prefetch = headers['next-router-prefetch'] === '1';
+    return {
+      block: true,
+      violation: !prefetch,
+      reason: `${prefetch ? 'prefetch of ' : ''}/search?q= (every answer is logged to nl_search_log)`,
+    };
+  }
+  return null;
+}
+
 export function seededDatabaseName(dsn: string | undefined): string {
   if (!dsn) {
     throw new Error(

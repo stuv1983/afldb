@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/test';
 
 import { COUNTS, MATCHES, PLAYERS, formatCount, player, type PlayerKey } from './support/fixtures';
 import { TAGS } from './support/lane';
