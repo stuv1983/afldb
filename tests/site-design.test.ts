@@ -4131,6 +4131,7 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
 // ---- P6 F-002 (owner 19 Dec 2026): keyboard focus in a design table is kept clear of its pinned cells ----
 import {
   ADMIN_FOCUS_SCOPE,
+  CLASSIC_FOCUS_SCOPE,
   DESIGN_FOCUS_SCOPE,
   PINNED_FOCUS_GAP,
   PINNED_FOCUS_REGION,
@@ -4476,7 +4477,9 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     const hook = bfs.readFileSync(
       bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
     );
-    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target\);/);
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406 residual 2, cycle 23 Dec 2026 (b)): the edge rule now also receives the
+    // scope's optional `stickyBars`. The admin scope sets none (asserted above), so the admin call is unchanged in effect.
+    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target, stickyBars\);/);
     expect(sdRenderToStaticMarkup(createElement(AdminFocusReveal))).toBe('');
     const layout = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/layout.tsx'), 'utf8');
     expect(layout.match(/<AdminFocusReveal \/>/g)).toHaveLength(1);
@@ -4499,6 +4502,124 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     };
     walk(bpath.resolve(__dirname, '..', 'src'));
     expect(mounts).toEqual(['src/app/admin/layout.tsx']);
+  });
+
+  // ---- ISSUE-406 residual 2 and public sideways tables (owner-approved, cycle 23 Dec 2026 (b)): Classic public pages ----
+  it('ISSUE-406 residual 2: the edge rule treats sticky chrome named by `stickyBars` as a bar (Shift+Tab under the sticky header), and no other sticky element', () => {
+    type Node = { fixed?: boolean; sticky?: boolean; header?: boolean; parentElement: Node | null; inside?: Node[]; box?: { top: number; bottom: number } };
+    const g = globalThis as Record<string, unknown>;
+    const saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle };
+    const scrolls: number[] = [];
+    const page: Node = { parentElement: null };
+    // Classic `.site-header`: sticky, top 0, 59 px high at 390 (measured 55-59 px)
+    const header: Node = { sticky: true, header: true, parentElement: page, box: { top: 0, bottom: 59 } };
+    const inHeader: Node = { parentElement: header };
+    // a sticky element that is not page chrome: a pinned table cell, or the expanded table's sticky toolbar
+    const pinnedCell: Node = { sticky: true, parentElement: page, box: { top: 0, bottom: 40 } };
+    const inPinned: Node = { parentElement: pinnedCell };
+    let over: Node = inHeader;
+    const contains = (n: Node) => (other: Node) => other === n || (n.inside ?? []).includes(other);
+    for (const n of [header, pinnedCell]) Object.assign(n, { getBoundingClientRect: () => n.box, contains: contains(n) });
+    for (const n of [page, header, inHeader, pinnedCell, inPinned]) {
+      Object.assign(n, { matches: (sel: string) => sel === CLASSIC_FOCUS_SCOPE.stickyBars && n.header === true });
+    }
+    g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => scrolls.push(y) };
+    g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : n.sticky ? 'sticky' : 'static' })) as never;
+    g.document = { elementFromPoint: (_x: number, y: number) => (y < 59 ? over : page) };
+    const targetAt = (top: number, bottom: number) => {
+      const t = { getBoundingClientRect: () => ({ left: 40, right: 200, top, bottom }), contains: (o: unknown) => o === t, parentElement: page };
+      return t;
+    };
+    try {
+      // Firefox 153, Shift+Tab: a link left with its top 25 px under the header, its centre (52) showing below it (59)
+      const link = targetAt(34, 70);
+      revealEdgesPastFixedBars(link as never);
+      expect(scrolls, 'no stickyBars (the admin scope): a sticky element is never a bar').toEqual([]);
+      revealEdgesPastFixedBars(link as never, CLASSIC_FOCUS_SCOPE.stickyBars);
+      expect(scrolls).toEqual([34 - 59 - G]);
+      // a sticky element that does not match is still not a bar, even with stickyBars set
+      over = inPinned;
+      revealEdgesPastFixedBars(targetAt(20, 60) as never, CLASSIC_FOCUS_SCOPE.stickyBars);
+      expect(scrolls).toHaveLength(1);
+      // a control inside the header itself (its nav links, the theme toggle) is never moved: the A2 sticky-ancestor skip
+      over = inHeader;
+      const navLink = Object.assign(targetAt(10, 40), { parentElement: header });
+      revealEdgesPastFixedBars(navLink as never, CLASSIC_FOCUS_SCOPE.stickyBars);
+      // a link clear of the header (its ring 4 px above its box is still below 59) is left alone
+      revealEdgesPastFixedBars(targetAt(64, 90) as never, CLASSIC_FOCUS_SCOPE.stickyBars);
+      expect(scrolls).toHaveLength(1);
+    } finally {
+      g.window = saved.window;
+      g.document = saved.document;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
+  });
+
+  it('ISSUE-406 public sideways tables: the Classic scope scrolls a public `.table-wrap` so a cell link left partly scrolled out is in view, and leaves /players to its own island', () => {
+    withSticky(() => {
+      // Chromium 151 at 390: Tab along a season round table leaves the next cell link partly past the wrap's right edge
+      const region = fakeRegion({ left: 16, right: 374 }, { width: 760, client: 358 });
+      const row = { children: [] as unknown[] };
+      const cell = fakeCell({ left: 330, right: 420 }, false, row);
+      row.children.push(cell);
+      const link = (box: Box, c: unknown, wrap: unknown) => ({
+        getBoundingClientRect: () => box,
+        closest: (sel: string) => (sel === CLASSIC_FOCUS_SCOPE.region ? wrap : sel === 'td, th' ? c : null),
+      });
+      revealPinnedFocus(link({ left: 336, right: 410 }, cell, region) as never, CLASSIC_FOCUS_SCOPE.region);
+      expect(region.scrollLeft).toBe(100 + (410 - 374 + G));
+      revealPinnedFocus(link({ left: 100, right: 170 }, cell, region) as never, CLASSIC_FOCUS_SCOPE.region);
+      expect(region.scrollLeft, 'a link already in view does not move the table').toBe(100 + (410 - 374 + G));
+    });
+    // /players: `.table-wrap players-pin` is left to PLAYERS_PIN_FOCUS_SCOPE, so its table is moved by one listener only
+    expect(CLASSIC_FOCUS_SCOPE.region).toBe('.table-wrap:not(.players-pin)');
+    expect(PLAYERS_PIN_FOCUS_SCOPE.region).toBe('.players-pin');
+  });
+
+  it('ISSUE-406 Classic scope: edge rule only, header as the one sticky bar, admin shell and design root excluded; run from TabBar (Classic chrome) without a new element', () => {
+    expect(CLASSIC_FOCUS_SCOPE).toEqual({
+      within: 'body',
+      exclude: '.admin-shell, .ds-root',
+      region: '.table-wrap:not(.players-pin)',
+      pastFixedBars: false,
+      fixedBarEdges: true,
+      stickyBars: '.site-header',
+    });
+    // the other scopes set neither new field: their behaviour is unchanged
+    for (const scope of [DESIGN_FOCUS_SCOPE, PLAYERS_PIN_FOCUS_SCOPE, ADMIN_FOCUS_SCOPE]) {
+      expect(scope).not.toHaveProperty('exclude');
+      expect(scope).not.toHaveProperty('stickyBars');
+    }
+    const hook = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    // the exclusion is tested before the keyboard test and the scheduled reveal
+    expect(hook).toContain('if (exclude && target.closest(exclude)) return;');
+    expect(hook.indexOf('if (exclude && target.closest(exclude)) return;')).toBeLessThan(hook.indexOf('requestAnimationFrame(() =>'));
+    // used once, in the TabBar component (Classic chrome: the root layout's Classic body and the staff-path frame)
+    const nav = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteNav.tsx'), 'utf8');
+    expect(nav.match(/usePinnedFocusReveal\(CLASSIC_FOCUS_SCOPE\);/g)).toHaveLength(1);
+    const tabBar = nav.slice(nav.indexOf('export function TabBar()'));
+    expect(tabBar).toContain('usePinnedFocusReveal(CLASSIC_FOCUS_SCOPE);');
+    const users: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of bfs.readdirSync(dir, { withFileTypes: true })) {
+        const full = bpath.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.tsx?$/.test(entry.name) && /usePinnedFocusReveal\(CLASSIC_FOCUS_SCOPE\)/.test(bfs.readFileSync(full, 'utf8'))) {
+          users.push(bpath.relative(bpath.resolve(__dirname, '..'), full).split(bpath.sep).join('/'));
+        }
+      }
+    };
+    walk(bpath.resolve(__dirname, '..', 'src'));
+    expect(users).toEqual(['src/components/SiteNav.tsx']);
+    // a design's public frame never renders TabBar (Classic's `after`, staff paths only; the design shell draws its own
+    // bars), so the Classic scope cannot run on a design page
+    const frame = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteFrame.tsx'), 'utf8');
+    const designBranch = frame.slice(frame.indexOf('className={`site-design ds-root'));
+    expect(designBranch).not.toContain('{after}');
+    expect(designBranch).not.toContain('TabBar');
+    expect(frame.slice(0, frame.indexOf('className={`site-design ds-root'))).toContain('{after}');
   });
 
   it('F-502: a sort control keeps a visible focus ring although its inline `all: unset` resets outline (only outline is !important)', () => {

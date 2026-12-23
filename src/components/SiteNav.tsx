@@ -5,6 +5,10 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import {
+  CLASSIC_FOCUS_SCOPE,
+  usePinnedFocusReveal,
+} from '@/components/site-design/primitives/PinnedFocusReveal';
+import {
   AFLW_PRIMARY_NAV,
   AFLW_QUICK_TABS,
   PRIMARY_NAV,
@@ -62,6 +66,10 @@ export function TabBar() {
   const panelRef = useRef<HTMLDivElement>(null);
   const restoreFocus = useRef(false);
   const panelId = useId();
+  // AFLDB-ISSUE-406: keyboard focus on a Classic page clears the sticky header, this bar and the sideways tables.
+  // A hook here rather than a new element: the Classic <body> keeps its children, so React's tree ids do not move.
+  // TabBar is Classic chrome only (a design's public frame renders its own bars), and the scope skips the admin shell.
+  usePinnedFocusReveal(CLASSIC_FOCUS_SCOPE);
 
   const close = useCallback((restore: boolean) => {
     restoreFocus.current = restore;
