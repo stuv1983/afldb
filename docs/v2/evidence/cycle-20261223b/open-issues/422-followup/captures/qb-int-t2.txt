@@ -1,0 +1,119 @@
+ws=t db=afldb_v2_oqbt2_test node=v22.23.2 host=streamanator at=2026-12-23T18:22:04+11:00 load=8.34 10.58 7.65
+isolated-pg: afldb_v2_oqbt2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55880); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261223b/O/t/src
+
+stdout | tests/integration/query-builder.test.ts > query builder compiler -- cost gate (ISSUE-115 T-C11) > cost: every reachable anchor x relationship pair as a bare related card, EXISTS and NOT EXISTS
+    10.1 ms  total=  13363  players x player.career EXISTS
+     9.9 ms  total=      2  players x player.career NOT EXISTS
+    25.3 ms  total=  13363  players x player.match_stats EXISTS
+    51.1 ms  total=      2  players x player.match_stats NOT EXISTS
+    13.7 ms  total=  13363  players x player.clubs EXISTS
+    12.0 ms  total=      2  players x player.clubs NOT EXISTS
+     7.1 ms  total=   3564  players x player.draft_picks EXISTS
+     6.4 ms  total=   9801  players x player.draft_picks NOT EXISTS
+     8.3 ms  total=    240  players x player.hall_of_fame EXISTS
+     5.8 ms  total=  13125  players x player.hall_of_fame NOT EXISTS
+     9.8 ms  total=    591  players x player.captaincies EXISTS
+     6.6 ms  total=  12774  players x player.captaincies NOT EXISTS
+    10.6 ms  total=   1094  players x player.awards EXISTS
+     9.1 ms  total=  12271  players x player.awards NOT EXISTS
+     2.3 ms  total=      0  players x player.link_candidates EXISTS
+     4.9 ms  total=  13365  players x player.link_candidates NOT EXISTS
+    31.2 ms  total=  13363  player_career_stats x player.match_stats EXISTS
+    66.6 ms  total=      0  player_career_stats x player.match_stats NOT EXISTS
+    19.5 ms  total=  13363  player_career_stats x player.clubs EXISTS
+    11.0 ms  total=      0  player_career_stats x player.clubs NOT EXISTS
+    10.6 ms  total=   3562  player_career_stats x player.draft_picks EXISTS
+    12.4 ms  total=   9801  player_career_stats x player.draft_picks NOT EXISTS
+     9.5 ms  total=    240  player_career_stats x player.hall_of_fame EXISTS
+    11.3 ms  total=  13123  player_career_stats x player.hall_of_fame NOT EXISTS
+    14.3 ms  total=    591  player_career_stats x player.captaincies EXISTS
+    12.5 ms  total=  12772  player_career_stats x player.captaincies NOT EXISTS
+    11.1 ms  total=   1094  player_career_stats x player.awards EXISTS
+    15.8 ms  total=  12269  player_career_stats x player.awards NOT EXISTS
+     2.0 ms  total=      0  player_career_stats x player.link_candidates EXISTS
+    10.3 ms  total=  13363  player_career_stats x player.link_candidates NOT EXISTS
+     2.4 ms  total=     24  clubs x club.club_seasons EXISTS
+     1.8 ms  total=      0  clubs x club.club_seasons NOT EXISTS
+     4.4 ms  total=     24  clubs x club.matches EXISTS
+     4.1 ms  total=      0  clubs x club.matches NOT EXISTS
+    43.8 ms  total=  17056  matches x match.player_stats EXISTS
+    33.6 ms  total=      0  matches x match.player_stats NOT EXISTS
+    47.3 ms  total=  17056  matches x match.clubs EXISTS
+    35.5 ms  total=      0  matches x match.clubs NOT EXISTS
+
+stdout | tests/integration/query-builder.test.ts > query builder compiler -- cost gate (ISSUE-115 T-C11) > cost: the player_match_stats-target shapes with a related condition, and the partial-index relationships
+     5.7 ms  total=  13365  players (anchor alone)
+    12.8 ms  total=  17056  matches (anchor alone)
+   183.8 ms  total= 695499  player_match_stats (anchor alone)
+   151.6 ms  total=    318  players x player.match_stats EXISTS goals>=8
+    19.6 ms  total=  13047  players x player.match_stats NOT EXISTS goals>=8
+   118.2 ms  total=    318  player_career_stats x player.match_stats EXISTS goals>=8
+    47.7 ms  total=  13045  player_career_stats x player.match_stats NOT EXISTS goals>=8
+   632.4 ms  total=      0  matches x match.player_stats EXISTS club_is_participant IS FALSE
+   426.5 ms  total=  17056  matches x match.player_stats NOT EXISTS club_is_participant IS FALSE
+    38.6 ms  total=   7437  matches x match.player_stats EXISTS disposals>=30
+    46.0 ms  total=   9619  matches x match.player_stats NOT EXISTS disposals>=30
+    15.2 ms  total=   9806  players x player.draft_picks NOT EXISTS link_status=unique
+    13.9 ms  total=  12797  players x player.captaincies NOT EXISTS link_status=unique
+
+stdout | tests/integration/query-builder.test.ts > query builder compiler -- cost gate (ISSUE-115 T-C11) > cost: QB_LIMITS.maxRelatedCards concurrent related cards over player_match_stats-target relationships
+    68.6 ms  total=   2462  players x 4 related player.match_stats cards
+    78.9 ms  total=      9  player_career_stats x 2 anchor cards + 4 related player.match_stats cards
+
+ ❯ tests/integration/query-builder.test.ts (29 tests) 39329ms
+     ✓ reproduces the "debuted in the 1960s, exactly two clubs" regression case (110 players) 34ms
+     ✓ a card's AND vs OR match rule changes the result set as expected 9ms
+     ✓ joins two cards with OR and matches a direct SQL count 10ms
+     ✓ folds three cards left-to-right, so an OR join before an AND join binds first 10ms
+     ✓ an empty card (no conditions yet) filters nothing rather than erroring 4ms
+     ✓ rejects an unknown table 3ms
+     ✓ rejects a column that is not in the table's catalogue 1ms
+     ✓ rejects an operator not valid for the column's kind 1ms
+     ✓ escapes LIKE wildcards in a "contains" match 3ms
+     ✓ T-C1: two-domain AND matches an independent JOIN-based count 12ms
+     ✓ T-C2: two-domain OR matches an independent IN-based count 19ms
+     ✓ T-C3: three-domain composition (Players + career + match stats) matches an independent count 54ms
+     ✓ T-C4: "no such row" compiles as NOT EXISTS and equals an independent absence oracle 116ms
+     ✓ T-C5: a one-to-many card produces no duplicate anchor rows 121ms
+     ✓ T-C6: an unreachable anchor/domain pair fails closed at runQueryBuilder 2ms
+     ✓ T-C7: a column from another domain inside a card is rejected 2ms
+     ✓ T-C8: LIKE wildcards are still escaped inside a related-domain subquery 83ms
+     ✓ T-C9: the anchor alone decides the returned grain and columns for the same card set 173ms
+     ✓ T-C10: the curated club_is_participant predicate under the Matches anchor equals an independent oracle  1061ms
+     ✓ T-C12: a self-equivalent domain fails closed at runQueryBuilder, not only at parse 20ms
+     ✓ T-E1: the total is the whole match count on every page, including a page past the end 19ms
+     ✓ T-E2: the pages partition the ordered result set exactly, in the same order 17ms
+     ✓ T-E3: a related-domain NOT EXISTS total equals an independent count, and the page is its ordered head 30ms
+     ✓ T-E4: the count statement binds its values too, so nothing typed reaches it as SQL 5ms
+     ✓ cost: every reachable anchor x relationship pair as a bare related card, EXISTS and NOT EXISTS  612ms
+     ✓ cost: the player_match_stats-target shapes with a related condition, and the partial-index relationships  1714ms
+     ✓ cost: QB_LIMITS.maxRelatedCards concurrent related cards over player_match_stats-target relationships 149ms
+       ✓ every listed column is NOT NULL and a foreign key to its partner primary key (the equivalence premise)  4969ms
+       ✓ an r_pms-only predicate plans without the partners; the inner-join form (control) still joins them 36ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/query-builder.test.ts [ tests/integration/query-builder.test.ts ]
+Error: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/setup.ts:69:3
+     67|   redirectEnvToDatabase(process.env, baseDsn, database.name);
+     68|   const auditPath = process.env[PER_FILE_AUDIT_ENV];
+     69|   afterAll(async () => {
+       |   ^
+     70|     try {
+     71|       if (auditPath) await auditPerFileResidue(database, { env: proces…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  29 passed (29)
+   Start at  18:22:06
+   Duration  48.81s (transform 648ms, setup 8.47s, import 546ms, tests 39.33s, environment 0ms)
+
+per-file databases: reaped afldb_v2_pf_20261223072206_2297131_e80945bc_test (its file did not run its teardown)
+EXIT=1
+load_after=11.75 11.46 8.19

@@ -1,0 +1,33 @@
+== npm ci 2026-12-23T18:53:37+11:00
+== venv 2026-12-23T18:53:54+11:00
+python 3.12.3 psycopg 3.3.4
+fkg extract crlf-normalised sha256: 8f234f3b76ce78c18e6d0bc7f30ef8f64ec125b4b646f4cd15577a32f0e5a036 (pin 8f234f3b76ce...)
+afldb_prod-20261223-022301.dump: OK
+dump afldb_prod-20261223-022301.dump sha256 ea237dbb5a03f4659fc741e674ce5a23f702428bc325dea70e6d9a348e9bd420
+2026-12-22T16:10:09Z VERIFIED run=2026-12-22T16:10:01Z-306415 dump=afldb_prod-20261223-022301.dump sha256=ea237dbb5a03f4659fc741e674ce5a23f702428bc325dea70e6d9a348e9bd420
+pg_restore --list rc 0
+The files belonging to this database system will be owned by user "arm".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /mnt/ssd/afldb-cycle-20261223b/O/rel/pg/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Australia/Melbourne
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+init: cluster initialised
+waiting for server to start...... done
+server started
+create-db: afldb_v2_orel_test created and marked
+pg_restore exit=0 seconds=44 stderrLines=0
+snap S0-restored: 97 tables, ledger [118, '118_fixtures_unconfirmed_participants.sql'], batches max 136
+SETUP-DONE 2026-12-23T18:56:16+11:00

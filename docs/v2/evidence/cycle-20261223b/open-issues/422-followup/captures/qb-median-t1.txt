@@ -1,0 +1,24 @@
+ws=t db=afldb_v2_oqbmt1_test node=v22.23.2 host=streamanator at=2026-12-23T18:39:08+11:00 load=14.72 9.15 8.38
+isolated-pg: afldb_v2_oqbmt1_test verified (cluster afldb_v2_isolated, 127.0.0.1:55880); running node
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261223b/O/t/src
+
+stdout | tests/integration/zz-o-qb-scratch.test.ts > scratch: query-builder relationship-shape timing > samples
+SHAPE EXISTS club_is_participant IS FALSE total=0 samples=478.1,435.0,431.6,432.2,435.9,474.9,442.0,473.3,481.1,445.9,450.9,458.8,447.2,481.1,504.5 first=478.1 median=450.9 min=431.6 max=504.5
+
+stdout | tests/integration/zz-o-qb-scratch.test.ts > scratch: query-builder relationship-shape timing > samples
+SHAPE NOT EXISTS club_is_participant IS FALSE total=17056 samples=317.5,311.5,321.8,304.6,308.9,326.3,351.4,328.4,326.9,300.2,322.0,369.7,401.1,299.9,303.9 first=317.5 median=321.8 min=299.9 max=401.1
+
+stdout | tests/integration/zz-o-qb-scratch.test.ts > scratch: query-builder relationship-shape timing > samples
+SHAPE EXISTS disposals>=30 total=7437 samples=34.3,28.1,29.7,28.3,28.4,31.6,29.5,29.5,28.0,32.0,28.1,29.4,28.4,28.7,28.3 first=34.3 median=28.7 min=28.0 max=34.3
+
+ ✓ tests/integration/zz-o-qb-scratch.test.ts (1 test) 12233ms
+     ✓ samples  12230ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  18:39:09
+   Duration  13.58s (transform 408ms, setup 322ms, import 303ms, tests 12.23s, environment 0ms)
+
+EXIT=0
+load_after=13.41 9.12 8.38

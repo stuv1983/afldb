@@ -1,0 +1,4 @@
+## 384 targeted rollback
+id 320: match_id 16626 -> 16829
+COMMITTED 1 row(s)
+rc=0

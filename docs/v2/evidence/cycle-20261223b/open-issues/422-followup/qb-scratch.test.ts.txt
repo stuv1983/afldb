@@ -1,0 +1,40 @@
+// SCRATCH (stream O, cycle 23 Dec 2026 b; never committed as a test): repeated timing of the ISSUE-422 follow-up
+// shape and its siblings, on a disposable copy of the seeded base. Prints one line per sample.
+import './guard';
+import { describe, it } from 'vitest';
+import { sql } from '@/db/client';
+import { runQueryBuilder } from '@/db/queries/query-builder';
+import type { CardGroup, ConditionSpec, QueryBuilderState } from '@/search/query-builder-spec';
+
+const N = Number(process.env.QB_SAMPLES ?? 15);
+const rel = (domain: string, quantifier: 'any' | 'none', conditions: ConditionSpec[]): CardGroup => ({
+  join: 'AND',
+  card: quantifier === 'none' ? { domain, quantifier, match: 'AND', conditions } : { domain, match: 'AND', conditions },
+});
+const one = (table: string, g: CardGroup): QueryBuilderState => ({ table, cards: [g], page: 1 });
+const notParticipant: ConditionSpec = { column: 'club_is_participant', op: 'is false' };
+const disposals30: ConditionSpec = { column: 'disposals', op: '>=', value: 30 };
+const shapes: [string, QueryBuilderState][] = [
+  ['EXISTS club_is_participant IS FALSE', one('matches', rel('match.player_stats', 'any', [notParticipant]))],
+  ['NOT EXISTS club_is_participant IS FALSE', one('matches', rel('match.player_stats', 'none', [notParticipant]))],
+  ['EXISTS disposals>=30', one('matches', rel('match.player_stats', 'any', [disposals30]))],
+];
+
+describe('scratch: query-builder relationship-shape timing', () => {
+  it('samples', async () => {
+    await sql`SELECT 1`;
+    for (const [label, state] of shapes) {
+      const ms: number[] = [];
+      let total: number | null = null;
+      for (let i = 0; i < N; i++) {
+        const t = performance.now();
+        const r = await runQueryBuilder(state);
+        ms.push(performance.now() - t);
+        total = r.total;
+      }
+      const sorted = [...ms].sort((a, b) => a - b);
+      console.info(`SHAPE ${label} total=${total} samples=${ms.map((v) => v.toFixed(1)).join(',')} `
+        + `first=${ms[0].toFixed(1)} median=${sorted[Math.floor(N / 2)].toFixed(1)} min=${sorted[0].toFixed(1)} max=${sorted[N - 1].toFixed(1)}`);
+    }
+  }, 600_000);
+});

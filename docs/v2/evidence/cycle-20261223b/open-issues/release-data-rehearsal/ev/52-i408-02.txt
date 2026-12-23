@@ -1,0 +1,89 @@
+## 02 coach
+Pager usage is off.
+BEGIN
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql:352: NOTICE:  D APPLIED: 11 match_coaches + 11 data_overrides + 11 data_edits rows (actor auth_users.id 5, coach 315, club 16)
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql:352: NOTICE:  G APPLIED: 4 coaches + 4 players display_name updates, 8 data_overrides + 8 data_edits rows
+psql:/mnt/ssd/afldb-cycle-20261223b/O/rel/co/docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql:352: NOTICE:  COACH REPAIR VERIFIED IN TRANSACTION: match_coaches 32470 -> 32481, data_overrides 171 -> 190, data_edits 216 -> 235; every untouched row of match_coaches, coaches, players, data_overrides, data_edits and auth_users is byte-identical
+DO
+COMMIT
+rc=0
+## 02 verify
+Pager usage is off.
+BEGIN
+ section | id |               email               |    role     | disabled | no_password | no_totp | no_sessions 
+---------+----+-----------------------------------+-------------+----------+-------------+---------+-------------
+ actor   |  5 | system-data-corrections@afldb.com | super_admin | t        | t           | t       | t
+(1 row)
+
+CREATE TABLE
+INSERT 0 11
+CREATE TABLE
+INSERT 0 4
+SET
+     db     |    role     | read_only | database_ok 
+------------+-------------+-----------+-------------
+ afldb_prod | afldb_owner | on        | t
+(1 row)
+
+ section | ord | match_id | round | match_date | coach_id |    coach    |      source       | no_batch | record_is_override_key | active_overrides | audit_rows 
+---------+-----+----------+-------+------------+----------+-------------+-------------------+----------+------------------------+------------------+------------
+ D side  |   1 |     3815 | 8     | 1940-06-15 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   2 |     3818 | 9     | 1940-06-22 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   3 |     3828 | 10    | 1940-06-29 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   4 |     3830 | 11    | 1940-07-06 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   5 |     3840 | 12    | 1940-07-13 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   6 |     3843 | 13    | 1940-07-20 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   7 |     3851 | 14    | 1940-07-27 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   8 |     3854 | 15    | 1940-08-10 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |   9 |     3862 | 16    | 1940-08-17 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |  10 |     3870 | 17    | 1940-08-24 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+ D side  |  11 |     3876 | 18    | 1940-08-31 |      315 | Jim Adamson | manual_admin_edit | t        | t                      |                1 |          1
+(11 rows)
+
+   section   | id  |   afltables_coach_path   | display_name | games | first_season | last_season 
+-------------+-----+--------------------------+--------------+-------+--------------+-------------
+ coach games | 236 | coaches/Len_Thomas.html  | Len Thomas   |    25 |         1939 |        1940
+ coach games | 243 | coaches/Josh_Carr.html   | Josh Carr    |    23 |         2026 |        2026
+ coach games | 293 | coaches/Josh_Fraser.html | Josh Fraser  |    16 |         2026 |        2026
+ coach games | 315 | coaches/Jim_Adamson.html | Jim Adamson  |    11 |         1940 |        1940
+(4 rows)
+
+    section     | rows 
+----------------+------
+ thomas 1940 NM |    7
+(1 row)
+
+           section           | n 
+-----------------------------+---
+ coaches without a match row | 0
+(1 row)
+
+ section  | ord | coach_id |    name_key     |    afltables_coach_path     | given_name | surname  |  coach_display  | player_id |      slug      | player_display  |  search_name   |    sort_name    |    norm_new    |    norm_old    | player_search_matches_new | player_search_matches_old | coach_overrides | player_overrides 
+----------+-----+----------+-----------------+-----------------------------+------------+----------+-----------------+-----------+----------------+-----------------+----------------+-----------------+----------------+----------------+---------------------------+---------------------------+-----------------+------------------
+ G person |   1 |      270 | ODonohue, Peter | coaches/Peter_ODonohue.html | Peter      | ODonohue | Peter O'Donohue |     10597 | peter-odonohue | Peter O'Donohue | peter odonohue | ODonohue, Peter | peter odonohue | peter odonohue | t                         | t                         |               1 |                1
+ G person |   2 |      350 | OBrien, Paddy   | coaches/Paddy_OBrien.html   | Paddy      | OBrien   | Paddy O'Brien   |     10180 | paddy-obrien   | Paddy O'Brien   | paddy obrien   | OBrien, Paddy   | paddy obrien   | paddy obrien   | t                         | t                         |               1 |                1
+ G person |   3 |      363 | ONeil, John     | coaches/John_ONeil.html     | John       | ONeil    | John O'Neill    |      7673 | john-oneill    | John O'Neill    | john oneill    | ONeill, John    | john oneill    | john oneil     | t                         | t                         |               1 |                1
+ G person |   4 |      368 | ODonnell, Gary  | coaches/Gary_ODonnell.html  | Gary       | ODonnell | Gary O'Donnell  |      4738 | gary-odonnell  | Gary O'Donnell  | gary odonnell  | ODonnell, Gary  | gary odonnell  | gary odonnell  | t                         | t                         |               1 |                1
+(4 rows)
+
+   section   |                   what                   |   n   |               md5                
+-------------+------------------------------------------+-------+----------------------------------
+ fingerprint | auth_users full                          |     5 | [redacted after capture: auth table digest]
+ fingerprint | coaches excluding the target rows        |   382 | 03c799d4aa16c4361b852bfb0a7628ac
+ fingerprint | coaches full                             |   386 | 5856e73712051227f592ea9fb2a076a3
+ fingerprint | data_edits excluding the 19 repair rows  |   216 | 0181901ba14896c919bbf3c83f96a6c2
+ fingerprint | data_edits full                          |   235 | 55e629edecd06018d341e83e4d0920f9
+ fingerprint | data_overrides excluding the target rows |   171 | ec61f24d38274cb22c8522557c07508e
+ fingerprint | data_overrides full                      |   190 | 376d602365d0cb7452a4b41b7b4d96a8
+ fingerprint | match_coaches excluding the target rows  | 32470 | 098180c1597a35e9243c1a3a0e866886
+ fingerprint | match_coaches full                       | 32481 | 304bc6d9591bce95807d010c564cbfe2
+ fingerprint | players excluding the target rows        | 13361 | ac423d5d7700095085e938894d882df3
+ fingerprint | players full                             | 13365 | 6cd57a2ab6d6e411925cb4e49c73e8ca
+(11 rows)
+
+ROLLBACK
+rc=0
