@@ -50,6 +50,25 @@ ID: **G-1** (Firefox 390: the fixed public `.tab-bar` covers focused admin contr
   criteria 1-5 are unchanged. Criteria 2 and 3 are judged on a build with this change, with `/admin/audit`'s
   first-row step checked explicitly at 390 in Firefox: the region's top stays where the base build leaves it.
 
+- **Amendment A2 (23 Dec, after review RO, written before the third change):**
+  - **RO-01 (MED).** At desktop width, with the consent banner unanswered, the edge rule scrolled the page 13-92 px per
+    Tab onto the lower links of the sticky admin rail. Page scroll cannot move those links, so they stayed covered. The
+    base build makes no such scroll.
+    - Change: the edge rule returns when the focused element or any ancestor is `position: sticky` or `fixed`.
+  - **RO-02 (LOW).** A control whose box or focus ring overlapped the bar by less than 1 px was not moved.
+    - Change: the edge probes sit 1 px inside the focus ring's outer edge (`PINNED_FOCUS_GAP`, 4 px, past each box
+      edge), not 1 px inside the box.
+  - **Added screens and states:**
+    - consent cookie absent (banner up);
+    - 1440x800 and 1440x600;
+    - `/admin`, `/admin/settings` and `/admin/nl-search`;
+    - 70 Tab steps;
+    - Firefox and Chromium, base and fix.
+  - **Added pass criterion 6:** with the banner up, the fix makes no page scroll on a step whose focused control sits
+    inside the sticky rail.
+  - **Criteria 1-5 stay as declared:** G-1/G-2 at 390 with consent declined (the run-g walk), and the
+    public-capture control. The RO-02 `/admin/admins` "Sign out" steps (Firefox 390) are also expected to move clear.
+
 ## 1. Reproduction (before; isolated build of `8aaf8be0`, 23 Dec 2026)
 
 Build: `next build` (Classic, `AFLDB_SITE_DESIGN=classic`) of `8aaf8be0` on streamanator against a private seeded
