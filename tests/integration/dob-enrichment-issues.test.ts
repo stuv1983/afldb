@@ -1935,7 +1935,7 @@ print(json.dumps(out, sort_keys=True))
       expect(await playerState(known.id)).toEqual({ dob: '1950-03-03', disputed: true, confidence: 'sourced' });
       // Every asserted date is kept as evidence; none justifies the stored date.
       const evidence = await sql<{ dob: string; occurrences: number; justifies: boolean }[]>`
-        SELECT e.dob::text AS dob, e.occurrences, e.id = p.dob_evidence_id AS justifies
+        SELECT e.dob::text AS dob, e.occurrences, e.id IS NOT DISTINCT FROM p.dob_evidence_id AS justifies
           FROM player_birth_evidence e JOIN players p ON p.id = e.player_id
          WHERE e.player_id = ${unknown.id} ORDER BY e.dob`;
       expect(evidence).toEqual([{ dob: '1951-01-01', occurrences: 1, justifies: false }, { dob: '1951-02-02', occurrences: 2, justifies: false }]);
@@ -2046,7 +2046,7 @@ print(json.dumps(out, sort_keys=True))
       expect(await playerState(unknown.id)).toMatchObject({ dob: null });
       expect((await internalRows(old.id)).map((x) => x.open)).toEqual([false, true]);   // too little evidence to match
       // The unknown date became known (another source, another decision): the acceptance no longer covers it.
-      await sql`UPDATE players SET dob = '1951-01-01' WHERE id = ${unknown.id}`;
+      await sql`UPDATE players SET dob = '1951-01-01', dob_confidence = 'sourced' WHERE id = ${unknown.id}`;
       runWith([...nullRows, ...oldRows], 'register run (date now known)');
       expect((await internalRows(unknown.id)).map((x) => x.open)).toEqual([false, true]);
       expect((await playerState(unknown.id)).dob).toBe('1951-01-01');
