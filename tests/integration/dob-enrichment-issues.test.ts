@@ -2054,7 +2054,9 @@ print(json.dumps(out, sort_keys=True))
       // The residual-loss gate counts every human resolution of the type that no ledger carries (AFLDB-ISSUE-421 §3).
       const residual = (await sql.unsafe<{ issueType: string; issueId: string }[]>(UNLEDGERED_RESOLUTIONS_SQL))
         .filter((x) => x.issueId === u.id || x.issueId === o.id).map((x) => [x.issueType, x.issueId]);
-      expect(residual).toEqual([['dob_internal_conflict', u.id], ['dob_internal_conflict', o.id]]);
+      // The gate lists in its own order: compare as a set (each row exactly once).
+      const byId = (a: string[], b: string[]) => Number(a[1]) - Number(b[1]);
+      expect(residual.sort(byId)).toEqual([['dob_internal_conflict', u.id], ['dob_internal_conflict', o.id]].sort(byId));
       const page = await listInternalBirthDateConflicts({ filter: 'resolved', limit: 1000 }, sql);
       expect(page.rows.find((x) => x.issueId === o.id)).toMatchObject({
         detailsVersion: null, externalId: null, unledgered: true,
