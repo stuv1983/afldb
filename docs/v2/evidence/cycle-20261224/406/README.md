@@ -48,6 +48,14 @@ fails). Each change is the smallest token or rule that clears a measured failure
 | **D2a** Stats Desk border of the reused Classic fields (`.filter-grid`, `.filter-range`, `.search-box-form` inputs and selects), unfocused only: the design's `--border-strong` mixed 45 % towards its `--text` | The filter boxes', selects' and the `/search` box's 1 px edge darker in light (`#7e8782`) and lighter in dark (`#87948d`). The edge is what marks these fields (white fill on near-white): measured 1.34:1 (light) and 1.84:1 (dark) against 3:1 for SC 1.4.11; after 3.40-3.70 (light) and 5.17-5.86 (dark). Focused fields keep the `--focus` border; the design's own header search is not touched. | 390, 1440 | Stats Desk `/players`, `/records/*` filters, `/search` | Stats Desk as it is now |
 | **D2b** Stats Desk placeholder in the same reused fields at the design's `--text-faint`, opacity 1 | Placeholder text darker in light, lighter in dark. Measured 3.55:1 (Chromium dark); after 5.90 (light) and 6.17 (dark). | 390, 1440 | as D2a | as above |
 
+Mechanism of D1b, D2a and D2b (revised before any D code was committed): design CSS may not name Classic classes such as
+`.filter-grid` (the scoping contract in `tests/site-design.test.ts`), so the rules live in `globals.css` at the Classic field
+rule's own specificity, where every design rule (prefixed, so at least four classes) still wins. In effect: the C4d placeholder
+rule and the C4f border rule apply inside the designs too, but only to fields that a design does not style itself (the reused
+Classic filter and search fields measured above); Stats Desk sets one token, `--ds-field-edge-mix: 45%`, and the others keep the
+Classic 35 %. A design's own fields (Footy Record's search, Stats Desk's header search, Club Archive's fields) keep their own
+rules and do not change. C4e (field colours for untyped, email and password inputs) stays Classic-only.
+
 Not changed (judgement, recorded in section 4): the inactive sort glyph `↕` (opacity 0.2, `aria-hidden`; the header text is the
 control and `aria-sort` carries the state); disabled pagination buttons (inactive components, exempt from 1.4.3 and 1.4.11).
 
