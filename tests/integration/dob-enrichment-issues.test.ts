@@ -1403,8 +1403,8 @@ print(json.dumps(out, sort_keys=True))
       const assertion = { external_id: 'players/I/I419_N.html', asserted: '1990-01-02' };
       const rows = await sql.unsafe<{ label: string; evidence: string; fingerprint: string | null; covered: boolean | null }[]>(`
         WITH cases(label, details, dob) AS (VALUES
-               ('null-dob',         $1::jsonb, NULL::date),
-               ('real-dob',         $1::jsonb, DATE '1990-01-01'),
+               ('null-dob',         $1::text::jsonb, NULL::date),
+               ('real-dob',         $1::text::jsonb, DATE '1990-01-01'),
                ('no-disputed-by',   '{}'::jsonb, NULL::date),
                ('disputed-by-text', '{"disputed_by": "x"}'::jsonb, NULL::date)),
              ev AS (SELECT label, ${dobEvidenceSql('d', 'p')} AS evidence
