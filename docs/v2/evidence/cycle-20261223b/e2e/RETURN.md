@@ -1,9 +1,38 @@
 # Stream E return: repo E2E suite (24 failures) and reproducible browser-testing workflow
 
-Status: **COMPLETE** (23 Dec 2026 20:20 AEDT). Branch `claude/c23b-e2e` pushed. Head and evidence commit: see section 3.
-Seeded lane on the branch build: **187 passed / 0 failed / 3 skipped (by design), exit 0.** DEV smoke (read-only):
-**175 / 0 / 3, exit 0.** DB-free: **14,802 / 0 / 22, exit 0.** Three deliberate mutations were each detected and reverted.
-Production was not contacted. The parity lane was not run.
+Status: **COMPLETE, round 2** (review RE fixes; 23 Dec 2026 21:20 AEDT). Branch `claude/c23b-e2e` pushed, head
+`HEAD_SHA` (round 1 head was `0ac4fd19`).
+Round 2: seeded lane **189 passed / 0 failed / 3 skipped (by design), exit 0**; DEV smoke (read-only, with the guard
+fixture) **175 / 0 / 3, exit 0**; DB-free **14,805 / 0 / 22, exit 0**. Round 1: seeded 187 / 0 / 3, DEV smoke
+175 / 0 / 3, DB-free 14,802 / 0 / 22, all exit 0. Three deliberate mutations were each detected and reverted (round
+1). Production was not contacted. The parity lane was not run.
+
+## 0. Round 2: review RE (MERGE-WITH-FIXES) addressed
+
+| Finding | Fix | Proof |
+|---|---|---|
+| MED-1 seed guard name-only | `seededTargetFindings`/`assertSeededTarget` (lane.ts) and `verifySeededServer` (new `target.ts`): `AFLDB_V2_ISOLATED_PG=1`, `checkIsolatedTestDsn` at `AFLDB_V2_ISOLATED_PORT`, `checkIsolatedTestServer` on the same connection (the `tests/integration/guard.ts` standard), and refusal of any `*base_test` name. Used by `e2e:seed` before any write and by seeded global setup | unit test (runner, loopback host, port, non-`afldb_v2_*` name, libpq redirect, seeded base, `afldb_test`); live controls `r2/r2.txt`: seed refused on the base (`seeded_base`), outside isolated-pg (`runner`, `port`), with a DSN redirected inside it (`port`); seed on the copy ok |
+| MED-2 read-only by tag only | new `tests/e2e/support/test.ts`: auto fixture, outside the seeded lane, aborts `/api/health-event`, any non-GET/HEAD request and `/search?q=` (a Next prefetch of a search link is aborted silently) and FAILS the test naming the attempt; the `request` fixture refuses the same. All five specs import `test`/`expect` from it; traces off outside the seeded lane (INFO-6) | unit tests: the routing rule, and "every spec imports from ./support/test"; negative control against my OWN server 3731 in the dev-smoke lane: beacon, `/search?q=` navigation and `request.post` all failed with the read-only error, the home page (prefetched search link) passed, `app_health_events` 0 -> 0 and `nl_search_log` 4 -> 4 (`r2/r2.txt`); DEV smoke dev3 with the guard 175/0/3 |
+| DEV writes fact | `r2/dev-writes-check.txt`: coordinator's read-only check, 0 `app_health_events` rows since 06:00Z (total 73 = previous baseline), covering dev1 and dev2; dev3 ran guarded | |
+| LOW-1 server reads another DB | seeded global setup re-resolves the players through the server's autocomplete and refuses on any id difference | every round-2 seeded run passed the check |
+| LOW-2 no oracle floor | global setup throws when an oracle count is 0 | |
+| LOW-3 literal slug | `PLAYERS[*].slug`; global setup refuses another slug; the stale-slug tests assert `/players/scott-pendlebury-<id>` | |
+| LOW-4 first visit | `responsive-nav`: "the banner fits a small phone and, once answered, uncovers the table" (`@seeded-only`, empty storage state): banner visible, no overflow at 320x568, Decline hides it, Goals sort works | passed on both projects in br3 |
+| LOW-5 vacuous negative | the unfinished-season test adds a positive control: the latest complete season (from the DB, 2026) shows `Premiers:` in the same subtitle | |
+| LOW-6 docs | section 10: `--workers=2` for DEV smoke, `--workers=1` for parity, the session-secret wording, the enforced read-only wording, the isolated-target rules, expected totals 192 = 189/0/3 | |
+| Follow-up items | LEDGER-PROPOSAL Follow-up: "as at —" wording, duplicate Location on an uncached 308, the consent banner's 40% coverage (stream A), the dead `succession` filter (INFO-3) | |
+
+**New failure found in round 2 and reconciled (timing/environment):** the first round-2 seeded run (br2, tests
+`63103f02`) gave **187 / 2 / 3, exit 1**: "Grid Solver Validation" on both projects. Mechanism, from the server log
+(`r2/logs/server-3731-br2.log`): the application's own per-cell statement timeout (`AFLDB_STATEMENT_TIMEOUT_MS`,
+5 s) fired on a cold server on a host at load average about 13: all nine default squares on the desktop run
+("9 of 9 squares solved" absent: the app rendered "Timed out" squares, as designed), and one square of the mobile
+solve. The mobile test then read the PREVIOUS board (its row 2 x 2010s square is the default board's "Reece Conca,
+555 eligible"), because it waited only for the URL to change, not for the solved board. Not reproduced in isolation
+(`gs1`, 8/8) or under a parallel three-spec load (`gs2`, 306/306, 0 server timeouts). Fix (`4c0377fd`): after Solve,
+wait up to 15 s for row 2's header to name Archie Roberts before asserting the square; the assertions are unchanged.
+The desktop part is the host, not the test: nothing a test can do makes a timed-out square solved without weakening
+it. The formal re-run br3 at `4c0377fd` passed 189/0/3 with 0 server cell timeouts.
 
 ## 1. Findings
 
@@ -66,6 +95,8 @@ contract.
 - `tests/e2e/support/seed.ts`
 - `tests/e2e/support/state.ts`
 - `tests/e2e/support/config.ts`
+- `tests/e2e/support/target.ts` (round 2: the isolated-target server check)
+- `tests/e2e/support/test.ts` (round 2: the read-only guard fixture; every spec imports `test`/`expect` from it)
 - `tests/e2e/production-parity.spec.ts`
 - `docs/v2/evidence/cycle-20261223b/e2e/**` (evidence)
 
@@ -75,7 +106,8 @@ contract.
 - `tests/e2e/seo.spec.ts`
 - `tests/e2e/responsive-nav.spec.ts`
 - `tests/e2e/grid-solver.spec.ts`
-- `tests/playwright-timeout-policy.test.ts`: 7 new lane tests.
+- `tests/playwright-timeout-policy.test.ts`: 10 new lane tests (7 in round 1, 3 in round 2). Coordinator note: one
+  trivial textual conflict with stream A here is expected (both add imports and tests); keep both sides.
 - `package.json`: two scripts only, `test:e2e:dev-smoke` and `e2e:seed`. No dependency change.
 - `docs/testing.md`: new section 10, "Browser E2E lanes".
 
@@ -83,7 +115,7 @@ contract.
 - Stream A (consent banner, dependencies): `package.json` scripts only.
 - Stream F (site designs): if F touches `tests/e2e/*` or `playwright.config.ts`, the config is now
   `e2eConfig(seededLane(process.env))`. New specs should resolve identities through `player()`, `matchId()` and
-  `count()`, never pin ids.
+  `count()`, never pin ids, and import `test`/`expect` from `./support/test` (a unit test enforces it).
 - The `grid_solver.audience` seed is required. Any other stream running this suite on a rebuilt base must run
   `npm run e2e:seed` on its copy before the build.
 
@@ -103,7 +135,10 @@ Branch `claude/c23b-e2e` (base `79c755ae`), pushed to origin. No PR (no `gh`), n
 | `fe508ff4be5056f51cd8d430c02f6c6268d8b71e` | lane functions take a plain env record (`next build` type-checks tests) |
 | `d9cb08eb2bd324a47f20876f2971766ec905a54c` | the pending-Brownlow journey is `@seeded-only` |
 | `04b0acec9d1b5e72747cd6493ff0632de351d364` | bound the era-explorer client navigation at 15 s |
-| EVIDENCE_SHA | evidence + testing.md expected totals (docs only) |
+| `0ac4fd19089ac96a0d438b8edb9ecb87c28a839a` | evidence + testing.md expected totals (docs only); round 1 head |
+| `63103f02846a7ac44704fdbb57eef415b4955107` | round 2: enforce the read-only lanes and the isolated seeded target (review RE MED-1, MED-2, LOW-1..6) |
+| `4c0377fd38e2297f9967ed7567a48a1a6a9c060a` | round 2: Grid Solver waits for the solved board, not only the URL |
+| `HEAD_SHA` | round 2 evidence, RETURN/ledger copies (docs only); branch head |
 
 ## 4. Tests
 
@@ -120,12 +155,24 @@ Host: streamanator, Linux, Node v22.23.2, Playwright 1.62.1 (chromium-1234). Clu
 | M3 (data mutation) | `-g "player search state\|old advanced-search URL"` on copy `afldb_v2_e23bmut_test`, port 3733 | build fe508ff4 | 0 | 4 | 0 | 1 (expected) |
 | Negative controls | seed missing / no `AFLDB_TEST_DATABASE_URL` / non-loopback URL / parity without flag | fe508ff4 | refused, all 4 | | | 1 each |
 | **DB-free** | `scripts/nodb.sh`: preflight, focused, typecheck, lint:gate, `vitest` full (ROOT413) | fe508ff4 | **14,802** (13/13 focused) | **0** | **22** | **0** (all steps) |
+| *Round 2* | | | | | | |
+| Seed controls | `e2e:seed` on the base / outside isolated-pg / DSN redirected inside it / on the copy | 63103f02 | 3 refused (`seeded_base`; `runner`+`port`; `port`), copy seeded | | | 1, 1, 1, 0 |
+| Guard control | throwaway `zz-guard-control.spec.ts` (never committed; `scripts/`), dev-smoke config against my OWN server 3731 | 63103f02 | 1 (home with prefetch) | 3 (beacon, `/search?q=`, `request.post`: as intended) | 0 | 1 (expected) |
+| br2 (seeded) | as br1 | build fe508ff4, tests 63103f02 | 187 | 2 (Grid Solver, both projects: host load, see section 0) | 3 | 1 |
+| gs1 / gs2 (diagnosis) | grid-solver `--repeat-each=4`; grid-solver + responsive-nav + journeys `--repeat-each=2`, own server 3734 | 63103f02 | 8; 306 | 0; 0 | 0; 0 | 0; 0 |
+| **br3 (seeded, formal)** | as br1 | build fe508ff4 (src/packages unchanged), tests 4c0377fd | **189** | **0** | **3** | **0** |
+| **dev3 (DEV smoke, with the guard)** | as dev1, `--workers=2` | tests 63103f02 | **175** | **0** | **3** | **0** |
+| **DB-free** | `scripts/nodb.sh` | 63103f02 | **14,805** (16/16 focused) | **0** | **22** | **0** (all steps) |
 
 **The three skips** are by design. Two mobile-only checks skip on desktop: "statistical tables stay usable on mobile"
 and "the comparison stays inside the viewport on mobile". One pointer-free keyboard check skips on mobile: "the
 comparison controls are labelled and keyboard-operable". The same three skips appear at the base revision.
 
-**DB-free:** 14,802 = the expected 14,795 at base + my 7 new lane tests. The lint gate held at 338 errors in 43 files,
+**DB-free:** round 2 14,805 = 14,802 + 3 new lane tests (round 1: 14,795 at base + 7). `4c0377fd` touches only
+`tests/e2e/grid-solver.spec.ts` (Playwright, not vitest); `tsc --noEmit` and eslint on Windows: rc 0, clean. DEV
+smoke was not re-run after `4c0377fd` (the coordinator asked for one run; the change only adds a wait to a test that
+passed on DEV in dev3).
+Round 1: The lint gate held at 338 errors in 43 files,
 unchanged (the ratchet). `d9cb08eb` and `04b0acec` touch only `tests/e2e/journeys.spec.ts`, which vitest does not run.
 `tsc --noEmit` and eslint were re-run on it on Windows: rc 0 and clean.
 
@@ -145,8 +192,10 @@ unchanged (the ratchet). `d9cb08eb` and `04b0acec` touch only `tests/e2e/journey
 dummy flag and `https://afldb.example.org` lists 194 tests in 5 files at the head (196 before `d9cb08eb`). The flag value `1` is refused, and the unit
 tests cover the remaining refusals.
 
-**DEV writes:** none by design. The DEV smoke lane excludes `@writes`, so there are no `/search` answers (which log to
-`nl_search_log`) and no admin sign-in. Autocomplete does not log. I did not query DEV tables for this.
+**DEV writes:** none. The coordinator verified read-only that `afldb_dev` holds 0 `app_health_events` rows since
+06:00Z (total 73, the previous baseline), covering dev1 and dev2 (`r2/dev-writes-check.txt`); dev3 ran with the guard
+fixture, which blocks and fails any write attempt, and passed. The lane excludes `@writes` and has no admin sign-in;
+autocomplete does not log. Stream E did not query DEV tables.
 
 ## 5. Blockers and owner decisions
 
@@ -164,8 +213,10 @@ None blocking.
   - `reports/`: `*.summary.txt` for every run, plus JSON for base, br1 and dev2.
   - `scripts/`: the exact scripts used.
   - Copies of this RETURN and the ledger proposal.
-- **Host:** `/mnt/ssd/afldb-cycle-20261223b/E/evidence/` (full set, including the large JSON, the unit report and the
-  VOID run).
+  - `r2/`: round 2 records (`r2.txt` seed and guard controls with row counts, `br3.txt`, `gs.txt`, `dev-smoke.txt`,
+    `nodb.txt`, `dev-writes-check.txt`), `logs/` (incl. `server-3731-br2.log` with the cell timeouts) and `reports/`.
+- **Host:** `/mnt/ssd/afldb-cycle-20261223b/E/evidence/` and `evidence-r2/` (full sets, including the large JSON, the
+  unit reports and the VOID run); `E/br3-results/` (br3 test-results), `E/gs-results-gs1`, `E/gs-results-gs2`.
 - **Return directory:** `D:\tmp\cycle-20261223b\returns\E\` (`RETURN.md`, `LEDGER-PROPOSAL.md`, `scripts/`,
   `evidence-e2e.tgz`).
 
@@ -174,15 +225,17 @@ None blocking.
 | Resource | State |
 |---|---|
 | `/mnt/ssd/afldb-cycle-20261223b/E/` (src, app, app2, pg, bridge, capture-root, pw-browsers, evidence, scripts, `*.out`, `evidence-e2e.tgz`, `session.secret` 0600; 13 GiB) | retained, idle; deletable by the coordinator (all stream E) |
-| Isolated cluster `E/pg` on 127.0.0.1:55840: `afldb_v2_rb_e23b_test`, `afldb_v2_e23bbase_test` (seeded base), `afldb_v2_e23bapp_test`, `afldb_v2_e23bapp2_test` | **STOPPED** (data retained) |
+| Isolated cluster `E/pg` on 127.0.0.1:55840: `afldb_v2_rb_e23b_test`, `afldb_v2_e23bbase_test` (seeded base), `afldb_v2_e23bapp_test`, `afldb_v2_e23bapp2_test` | **STOPPED** (data retained; restarted for round 2 and stopped again at 10:13Z) |
 | `afldb_v2_e23bmut_test` | dropped |
 | `E/app3` (mutation clone) | deleted |
-| App servers 3730, 3731, 3732, 3733 | **STOPPED** (0 listeners) |
+| App servers 3730, 3731, 3732, 3733, 3734 | **STOPPED** (0 listeners, checked after round 2) |
+| Round 2 host files: `E/evidence-r2/`, `E/evidence-r2.tgz`, `E/br3-results/`, `E/gs-results-gs1/`, `E/gs-results-gs2/`, `E/*.out` | retained, idle (stream E) |
 | `app2/.playwright/e2e-state/dev-smoke.json` (beta claim) | removed after each DEV run; `seeded.json` (consent cookie only) remains in the git-ignored dir |
 | `D:\dev\afldb-c23b-e2e\node_modules` (npm ci) | present |
 | `D:\tmp\cycle-20261223b\returns\E\` | files |
 
-No stray files from the Read hook were observed. Nothing outside stream E's paths was created or deleted.
+No stray files from the Read hook were observed. One process slip, recorded: a `pgrep -f` used to restart my own
+waiter matched (and killed) my own SSH shell; only stream E processes were involved and the waiter was restarted. Nothing outside stream E's paths was created or deleted.
 
 ## 8. LEDGER-PROPOSAL.md
 

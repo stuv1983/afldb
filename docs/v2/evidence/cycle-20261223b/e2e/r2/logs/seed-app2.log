@@ -1,0 +1,6 @@
+isolated-pg: afldb_v2_e23bapp2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55840); running bash
+
+> afldb@0.1.0 e2e:seed
+> node --import tsx tests/e2e/support/seed.ts
+
+[e2e:seed] afldb_v2_e23bapp2_test: grid_solver.audience = "public"

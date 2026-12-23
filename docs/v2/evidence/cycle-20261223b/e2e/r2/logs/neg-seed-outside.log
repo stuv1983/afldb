@@ -1,0 +1,5 @@
+
+> afldb@0.1.0 e2e:seed
+> node --import tsx tests/e2e/support/seed.ts
+
+[e2e:seed] The E2E seed (a writer) refused: runner (not run under tools/v2/isolated-pg.ts run (AFLDB_V2_ISOLATED_PG=1)); port (port is not the isolated cluster port NaN).

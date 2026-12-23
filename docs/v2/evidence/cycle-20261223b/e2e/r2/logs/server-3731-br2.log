@@ -1,0 +1,50 @@
+isolated-pg: afldb_v2_e23bapp2_test verified (cluster afldb_v2_isolated, 127.0.0.1:55840); running bash
+▲ Next.js 16.3.1
+- Local:         http://127.0.0.1:3731
+- Network:       http://127.0.0.1:3731
+✓ Ready in 0ms
+✓ Running next.config took 7ms
+[grid-solver] cell 0-0 timed out: career_games_min x played_in_decade
+[grid-solver] cell 0-1 timed out: career_games_min x played_in_decade
+[grid-solver] cell 0-2 timed out: career_games_min x played_in_decade
+[grid-solver] cell 1-0 timed out: career_games_min x played_in_decade
+[grid-solver] cell 1-1 timed out: career_games_min x played_in_decade
+[grid-solver] cell 1-2 timed out: career_games_min x played_in_decade
+[grid-solver] cell 2-0 timed out: career_games_min x played_in_decade
+[grid-solver] cell 2-1 timed out: career_games_min x played_in_decade
+[grid-solver] cell 2-2 timed out: career_games_min x played_in_decade
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '861728567'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '861728567'
+}
+[grid-solver] cell 1-0 timed out: teammate_of x played_in_decade
+[grid-solver] cell 1-1 timed out: teammate_of x played_in_decade
+[grid-solver] cell 1-2 timed out: teammate_of x played_in_decade
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '861728567'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '861728567'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '861728567'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '861728567'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '861728567'
+}
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '861728567'
+}

@@ -1,0 +1,8 @@
+== dev3 start 2026-12-23T09:37:59Z tests rev 63103f02846a7ac44704fdbb57eef415b4955107 DEV health {"status":"ok","database":"ok","latencyMs":13}
+e2e-dev3 rc=0 2026-12-23T09:40:02Z
+state file removed: yes
+STATS {"startTime":"2026-12-23T09:38:01.514Z","duration":120504.565,"expected":175,"skipped":3,"unexpected":0,"flaky":0}
+skipped	desktop	journeys.spec.ts:457	statistical tables stay usable on mobile	skip:mobile-only check	
+skipped	desktop	journeys.spec.ts:739	the comparison stays inside the viewport on mobile	skip:mobile-only check	
+skipped	mobile	journeys.spec.ts:771	the comparison controls are labelled and keyboard-operable	skip:keyboard traversal is a pointer-free check	
+[e2e] lane dev-smoke at http://127.0.0.1:3100: scottPendlebury=/players/scott-pendlebury-11724 bobSkilton=/players/bob-skilton-1979 haydnBunton=/players/haydn-bunton-5744 matches={} counts={} in-progress=null complete=null
