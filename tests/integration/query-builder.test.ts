@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { sql } from '@/db/client';
 import { runQueryBuilder } from '@/db/queries/query-builder';
 import {
-  QB_LIMITS, QUERYABLE_TABLES, RELATIONSHIP_KEYS, relationshipForCard, relationshipsForAnchor,
+  FK_PARTNER_LEFT_JOINS, QB_LIMITS, QUERYABLE_TABLES, RELATIONSHIPS, RELATIONSHIP_KEYS, relationshipForCard, relationshipsForAnchor,
   type CardGroup, type CardQuantifier, type ConditionSpec, type QueryBuilderState,
 } from '@/search/query-builder-spec';
 
@@ -818,4 +818,70 @@ describe('query builder compiler -- cost gate (ISSUE-115 T-C11)', () => {
       await timed(`player_career_stats x 2 anchor cards + ${n} related player.match_stats cards`, careerMax),
     ]);
   }, HARNESS_TIMEOUT_MS);
+
+  // ISSUE-422 follow-up (cycle 23 Dec 2026 b). "matches x match.player_stats EXISTS club_is_participant IS FALSE"
+  // measured 618-948 ms against the 1,000 ms bound on one sample: with inner joins, every one of the 695k
+  // player_match_stats rows was joined to players and clubs before the predicate (which reads only r_pms) ran.
+  // The two player_match_stats-target relationships now reach their partners by LEFT JOIN over NOT NULL foreign
+  // keys (FK_PARTNER_LEFT_JOINS), which PostgreSQL removes when no column uses the partner. These two checks are
+  // load-independent: they read the catalogue and EXPLAIN, never the clock. The timing gate above is unchanged.
+  describe('FK partner LEFT JOINs (ISSUE-422 follow-up, load-independent)', () => {
+    // The compiler's related-card body (src/db/queries/query-builder.ts compileRelatedCard), built from the same
+    // catalogue constants; `subqueryFrom` can be swapped for its inner-join form as the relative control.
+    const body = (key: string, from: string, predicate: string) =>
+      `SELECT 1 FROM ${from} WHERE ${RELATIONSHIPS[key].correlation} AND ${predicate}`;
+    const innerForm = (from: string) => from.replace(/\bLEFT JOIN\b/g, 'JOIN');
+    const anchorFrom = (key: string) => QUERYABLE_TABLES[RELATIONSHIPS[key].subject === 'match' ? 'matches' : 'players'].from;
+    const planRelations = async (statement: string): Promise<string[]> => {
+      const [row] = await sql.unsafe<{ 'QUERY PLAN': unknown }[]>(`EXPLAIN (FORMAT JSON) ${statement}`);
+      const text = typeof row['QUERY PLAN'] === 'string' ? row['QUERY PLAN'] : JSON.stringify(row['QUERY PLAN']);
+      return [...text.matchAll(/"Relation Name":\s*"(\w+)"/g)].map((m) => m[1]).sort();
+    };
+
+    it('every listed column is NOT NULL and a foreign key to its partner primary key (the equivalence premise)', async () => {
+      for (const j of FK_PARTNER_LEFT_JOINS) {
+        const rows = await sql<{ notnull: boolean; fk: number }[]>`
+          SELECT a.attnotnull AS notnull,
+                 (SELECT count(*)::int FROM pg_constraint c
+                    JOIN pg_constraint pk ON pk.conrelid = c.confrelid AND pk.contype = 'p' AND pk.conkey = c.confkey
+                   WHERE c.contype = 'f' AND c.conrelid = 'player_match_stats'::regclass
+                     AND c.conkey = ARRAY[a.attnum]::int2[] AND c.confrelid = ${j.partner}::regclass
+                     AND c.convalidated) AS fk
+            FROM pg_attribute a
+           WHERE a.attrelid = 'player_match_stats'::regclass AND a.attname = ${j.column} AND NOT a.attisdropped`;
+        expect(rows, `${j.relationship} ${j.column}`).toHaveLength(1);
+        expect(rows[0].notnull, `${j.column} NOT NULL`).toBe(true);
+        expect(rows[0].fk, `${j.column} REFERENCES ${j.partner}(pk)`).toBe(1);
+      }
+      // A validated NOT NULL foreign key to a primary key gives every row exactly one partner, so the LEFT JOIN and the
+      // inner join yield the same rows. (Measured once on the seeded base, 23 Dec 2026: EXCEPT ALL in both directions
+      // between the two forms of each relationship, 0 rows; docs/v2/evidence/cycle-20261223b/open-issues/422-followup/.)
+    });
+
+    it('an r_pms-only predicate plans without the partners; the inner-join form (control) still joins them', async () => {
+      const cases: [string, string, string[]][] = [
+        ['match.player_stats', '(r_pms.club_id IN (m.home_club_id, m.away_club_id)) IS FALSE', ['players', 'clubs']],
+        ['player.match_stats', 'r_pms.goals >= 8', ['matches', 'clubs']],
+      ];
+      for (const [key, predicate, partners] of cases) {
+        const from = RELATIONSHIPS[key].subqueryFrom;
+        for (const quantifier of ['EXISTS', 'NOT EXISTS']) {
+          const statement = (f: string) => `SELECT 1 FROM ${anchorFrom(key)} WHERE ${quantifier} (${body(key, f, predicate)})`;
+          const reshaped = await planRelations(statement(from));
+          const control = await planRelations(statement(innerForm(from)));
+          expect(reshaped, `${key} ${quantifier}`).toContain('player_match_stats');
+          for (const partner of partners) {
+            // The anchor's own FROM may name the partner table (matches); count the subquery's use only.
+            const anchorUses = (await planRelations(`SELECT 1 FROM ${anchorFrom(key)}`)).filter((r) => r === partner).length;
+            expect(reshaped.filter((r) => r === partner).length, `${key} ${quantifier}: ${partner} removed`).toBe(anchorUses);
+            expect(control.filter((r) => r === partner).length, `${key} ${quantifier}: control joins ${partner}`).toBeGreaterThan(anchorUses);
+          }
+        }
+      }
+      // A predicate that does use a partner keeps that partner: the LEFT JOIN is not dropped blindly.
+      const kept = await planRelations(`SELECT 1 FROM ${anchorFrom('match.player_stats')} WHERE EXISTS (${
+        body('match.player_stats', RELATIONSHIPS['match.player_stats'].subqueryFrom, "r_p.display_name = 'x'")})`);
+      expect(kept, 'a partner column keeps its join').toContain('players');
+    });
+  });
 });
