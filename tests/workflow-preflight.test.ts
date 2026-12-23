@@ -1852,12 +1852,20 @@ describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
       const extra = `beta_login_tokens|1|${hex(32)}`;
       commit({ 'e/more.txt': `${extra}\n`, [evidence.BASELINE_FILE]: baselineFor([{ path: 'e/old.txt', line: pinned }, { path: 'e/more.txt', line: extra }]) });
       const unapproved = evidence.evidenceGateFindings(repo, { run: quiet });
-      expect(unapproved[0]).toMatchObject({ status: 'FAIL', label: expect.stringContaining('without an approval trailer') });
+      expect(unapproved[0]).toMatchObject({ status: 'FAIL', label: expect.stringContaining('without an owner approval trailer') });
       expect(unapproved.find((f: { label: string }) => f.label.includes('..HEAD'))?.status).toBe('FAIL');
       commit({ 'note.txt': 'x\n', [evidence.BASELINE_FILE]: `${baselineFor([{ path: 'e/old.txt', line: pinned }, { path: 'e/more.txt', line: extra }])}\n` },
         `pin more\n\n${evidence.POLICY_APPROVAL_TRAILER}: owner decision D-TEST-1`);
       const approved = evidence.evidenceGateFindings(repo, { run: quiet });
       expect(approved[0]).toMatchObject({ status: 'WARN', details: [expect.stringContaining('owner decision D-TEST-1')] });
+      // A PENDING trailer is not an approval; an approval on a later (empty) commit is.
+      commit({ [evidence.BASELINE_FILE]: `${baselineFor([{ path: 'e/old.txt', line: pinned }, { path: 'e/more.txt', line: extra }])}\n\n` },
+        `touch baseline\n\n${evidence.POLICY_APPROVAL_TRAILER}: PENDING owner decision D-TEST-2`);
+      const pending = evidence.evidenceGateFindings(repo, { run: quiet });
+      expect(pending[0]).toMatchObject({ status: 'FAIL', details: expect.arrayContaining([expect.stringContaining('approval pending')]) });
+      git(repo, '-c', 'user.name=t', '-c', `user.email=${mailbox('t', 'example.test')}`, 'commit', '-q', '--no-verify', '--allow-empty', '-m',
+        `approve\n\n${evidence.POLICY_APPROVAL_TRAILER}: owner decision D-TEST-2`);
+      expect(evidence.evidenceGateFindings(repo, { run: quiet })[0]).toMatchObject({ status: 'WARN' });
       expect(evidence.POLICY_FILES).toEqual(expect.arrayContaining([evidence.BASELINE_FILE, evidence.ALLOWLIST_FILE]));
     });
   });

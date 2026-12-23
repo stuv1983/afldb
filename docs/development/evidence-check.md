@@ -116,14 +116,16 @@ EQUAL/DIFFER) and import `isSensitiveTable` from `tools/dev/evidence-check.mjs` 
   address). Every entry needs a non-empty `reason`.
 
 **A change to either file, or to `tools/dev/evidence-check.mjs`, is itself a finding.** In `merge:ready` and
-`preflight` the last commit on the branch that changes each of those files must carry a trailer
+`preflight`, the commit on the branch that last changes each of those files, or any later commit (an empty
+`git commit --allow-empty` will do), must carry a trailer
 
 ```text
 Evidence-Policy-Approval: <owner approval reference, e.g. AFLDB-ISSUE-362 decision D-362-1>
 ```
 
-With every trailer present the gate reports a `WARN` that quotes them, for a reviewer to confirm they are the
-owner's; without one it is a `FAIL`, and the check runs with the **base ref's** baseline and allowlist, so a
+A value starting `PENDING` records that approval is still awaited and is **not** an approval. With an approval
+for every changed file the gate reports a `WARN` that quotes them, for a reviewer to confirm they are the
+owner's; without one it is a `FAIL` (BLOCKED), and the check runs with the **base ref's** baseline and allowlist, so a
 branch cannot approve its own findings. (`--policy-ref REV` runs the CLI with the policy committed at REV.)
 
 To change either file:
@@ -133,7 +135,8 @@ To change either file:
    `node tools/dev/evidence-check.mjs --all --write-baseline --approval "<owner decision reference>"`.
    That records the approval text in the file. Review the diff: it must only add or remove the approved
    entries.
-3. Commit it on its own with the `Evidence-Policy-Approval:` trailer, and record it in the ISSUE-362 entry.
+3. Commit it on its own with the `Evidence-Policy-Approval:` trailer (the owner's reference), and record it in
+   the ISSUE-362 entry.
 
 Redacting a pinned finding needs no baseline change: the pin simply stops matching. Regenerate the baseline
 afterwards (with the redaction's owner approval as the reference) so stale pins do not accumulate.

@@ -1023,31 +1023,43 @@ export function runEvidenceCheck(argv, { cwd = process.cwd(), log = console.log 
 /** @typedef {(argv: string[], options?: { cwd?: string, log?: (line: string) => void }) => { exitCode: number }} EvidenceRunner */
 
 /**
- * A change to the check's own policy (baseline, allowlist, the checker) in base...HEAD. The LAST commit that
- * changes each policy file must carry an `Evidence-Policy-Approval: <owner approval reference>` trailer, which
- * covers that file's cumulative change. With every trailer present it is a WARN that quotes them (a reviewer
- * confirms they are the owner's) and the branch's policy is used; otherwise it is a FAIL and the check runs
- * with the base ref's policy, so a branch cannot approve its own findings.
+ * A change to the check's own policy (baseline, allowlist, the checker) in base...HEAD. For each changed policy
+ * file, the commit that last changed it, or any later commit of the branch (an empty commit will do), must carry
+ * an `Evidence-Policy-Approval: <owner approval reference>` trailer. A value starting "PENDING" is not an
+ * approval. With an approval for every file it is a WARN that quotes them (a reviewer confirms they are the
+ * owner's) and the branch's policy is used; otherwise it is a FAIL and the check runs with the base ref's
+ * policy (when the base has one), so a branch cannot approve its own findings.
  *
  * @returns {{ finding: EvidenceGateFinding | null, policyRef: string | null }}
  */
 export function policyChange(root, base) {
   const changed = git(root, ['diff', '--name-only', `${base}...HEAD`, '--', ...POLICY_FILES]).split('\n').map((l) => l.trim()).filter(Boolean);
   if (!changed.length) return { finding: null, policyRef: null };
+  // Newest first: every commit of the branch with its approval trailer values.
+  const commits = git(root, ['log', `--format=%H%x00%(trailers:key=${POLICY_APPROVAL_TRAILER},valueonly,separator=%x1F)%x1E`, `${base}..HEAD`])
+    .split('\u001e').map((chunk) => chunk.replace(/^\n/, '')).filter(Boolean).map((chunk) => {
+      const [sha = '', values = ''] = chunk.split('\u0000');
+      return { sha: sha.trim(), values: values.split('\u001f').map((v) => v.trim()).filter(Boolean) };
+    });
   const approved = [];
   const missing = [];
   for (const file of changed) {
-    const [sha = '', value = ''] = git(root, ['log', '-1', `--format=%H%x00%(trailers:key=${POLICY_APPROVAL_TRAILER},valueonly,separator=%x3B )`, `${base}..HEAD`, '--', file]).trim().split('\u0000');
-    if (value.trim()) approved.push(`${file}: "${value.trim()}" (commit ${sha.slice(0, 12)})`);
-    else missing.push(`${file} (last changed in ${sha.slice(0, 12) || 'an uncommitted change'})`);
+    const last = git(root, ['log', '-1', '--format=%H', `${base}..HEAD`, '--', file]).trim();
+    const upTo = commits.findIndex((c) => c.sha === last);
+    const window = upTo < 0 ? commits : commits.slice(0, upTo + 1);
+    const values = window.flatMap((c) => c.values.map((value) => ({ value, sha: c.sha })));
+    const ok = values.filter((v) => !/^PENDING\b/i.test(v.value));
+    const pending = values.filter((v) => /^PENDING\b/i.test(v.value));
+    if (ok.length) approved.push(`${file}: ${ok.map((v) => `"${v.value}" (commit ${v.sha.slice(0, 12)})`).join('; ')}`);
+    else missing.push(`${file} (last changed in ${last.slice(0, 12) || 'an uncommitted change'})${pending.length ? `: approval pending ("${pending[0].value}")` : ''}`);
   }
   if (missing.length) {
     const baseHasPolicy = [BASELINE_FILE, ALLOWLIST_FILE].every((f) => gitOk(root, ['cat-file', '-e', `${base}:${f}`]));
     return {
       policyRef: baseHasPolicy ? base : null,
-      finding: { status: 'FAIL', label: `sensitive-evidence policy changed in ${base}...HEAD without an approval trailer`, details: [
+      finding: { status: 'FAIL', label: `sensitive-evidence policy changed in ${base}...HEAD without an owner approval trailer`, details: [
         ...missing,
-        `The last commit that changes each policy file needs a "${POLICY_APPROVAL_TRAILER}: <owner approval reference>" trailer (docs/development/evidence-check.md).`,
+        `The commit that last changes each policy file, or a later one (an empty commit will do), needs a "${POLICY_APPROVAL_TRAILER}: <owner approval reference>" trailer; "PENDING ..." is not an approval (docs/development/evidence-check.md).`,
         baseHasPolicy ? `The check below runs with the policy of ${base}, not the branch's.` : `${base} has no policy yet; the branch's policy is used.`,
       ] },
     };
