@@ -9,10 +9,44 @@ not production release approval** (verbatim in [C8-CHANGE-RECORD.md](C8-CHANGE-R
 | [C8-CHANGE-RECORD.md](C8-CHANGE-RECORD.md) | what changed, RR3's conditions and where each is met, the re-dating procedure, residual risks |
 | [INTERACTION.md](INTERACTION.md) | the four migration sets (serving, candidate, excluded on `main`, the live ledger) with `file:line`; the runner's inventory; release staging and the wrapper; identity pins; rollback with a schema-ahead database; release-base pins |
 | [RELEASE-READINESS.md](RELEASE-READINESS.md) | every remaining blocker with owner, dependency, earliest realistic date and critical path; Astra's C10 scope; the ISSUE-410 deadline |
-| [C8.diff](C8.diff) | `git diff bb6bcb24 659f92e3 -- docs/v2/evidence/release-18a018d6-successor-20261201/scripts/` |
+| [C8.diff](C8.diff) | `git diff bb6bcb24 b924365b -- docs/v2/evidence/release-18a018d6-successor-20261201/scripts/` (the whole C8 logic at r2) |
+| [C8-r2.diff](C8-r2.diff) | `git diff 659f92e3 b924365b -- …/scripts/` (review RR's fixes only) |
 | [SHA256SUMS](SHA256SUMS) | this directory's files and the run transcripts below |
 
-## 1. Revisions
+## 0. C8 r2 (24 Dec, after the internal review RR): the current revision
+
+The independent internal review RR (not Astra) returned MERGE-WITH-FIXES: 0 CRIT/HIGH, 2 MED, 3 LOW. All applied in C8 r2
+([C8-CHANGE-RECORD.md](C8-CHANGE-RECORD.md) §4a). **Current pins: `SREV4` `b924365b74e92c3d3907be04c87581b750e22299`, manifest
+`004d081482deb3029f070f9294a934dec598cee0547c64feb3021a9520753adb`, `r1-m119-migrate.sh` `febcfd0e…`; tested commit `T2`
+`e44e50a2828b268b14fa825cd3fb6ac200240976`.** Sitting preconditions added: B21 (review RR I-4, migration collisions on origin; the
+c24 schema branches for ISSUE-425 and ISSUE-426) and B22 (stream H, the owner's read-only production reboot pre-check) in
+[RELEASE-READINESS.md](RELEASE-READINESS.md).
+
+| Role | Commit | Notes |
+|---|---|---|
+| SREV4 C8 r2 | `b924365b74e92c3d3907be04c87581b750e22299` | scripts only: the trap survives a dead session (M-1), `M_BRK=open` before the transaction (L-1), one row 5a at a time (L-3) |
+| r2 candidate | `cfa0219a8802523df1b95c93cba6a712ae037e0b` | RUNBOOK/PINS r2 pins, harness M-2 cases, records; **its §0 block still checked the r1 manifest literal** (found by succ4 and printed-check, below) |
+| **T2 (tested commit)** | **`e44e50a2828b268b14fa825cd3fb6ac200240976`** | cfa0219a plus that one RUNBOOK literal (`git diff cfa0219a e44e50a2` = one line of `RUNBOOK.md`) |
+
+| Harness | Host | Revision | Result | Exit | Transcript |
+|---|---|---|---|---|---|
+| m119 (run `c8r2-t1`, semaphore `R:m119`, 22:39Z) | streamanator, Node v22.23.2, psql 16.16; isolated PG 16 on :55900, a copy of the 22 Dec dump | `cfa0219a` (scripts, harness and driver byte-identical to T2; the m119 harness reads no RUNBOOK text) | **180 passed, 0 failed** | 0 (ssh 0, secret scan 0) | `PKT/evidence/m119/c8r2-t1-run.txt` |
+| printed-check `c8r2-pc-2` | workstation | T2 | **78 passed, 0 failed** | 0 | `PKT/evidence/printed/c8r2-pc-2-run.txt` |
+| succ4-block-test `c8r2-s4-2` | workstation | T2 | **13 of 13** | 0 | `PKT/evidence/succ4/c8r2-s4-2-run.txt` |
+| printed-check `c8r2-pc-1`, succ4 `c8r2-s4-1` | workstation | `cfa0219a` | 21/53 and 12 of 13: the §0 block's stale manifest literal (`SUCC4 STOP`), fixed in T2 | 1, 1 | `PKT/evidence/printed/c8r2-pc-1-run.txt`, `PKT/evidence/succ4/c8r2-s4-1-run.txt` |
+| row 0's ref check (`r1_excluded`, `r1_refscan`) against GitHub, read-only scratch repository | workstation | the shipped functions; `origin/main` `1c9dc445` | **PASS**: delta exactly 120; 17 refs (CAND, PREP, 15 unmerged branches, including `claude/c24-425` with 121 and `claude/c24-426-schema` with 122) | 0 | this README (counts only) |
+
+**m119 c8r2-t1 by section** (passed/failed): before §1 3/0, §1 17/0, §2 9/0, §3 6/0, §3a 18/0, §4 7/0, §5 9/0, §6 1/0, §6a 26/0, §6b 8/0,
+§6c 10/0, **§6d 35/0** (22 before; 13 new for M-2), §6e 9/0, §7 22/0. The new §6d cases, in the child run as main runs (`set -euo
+pipefail`, main's trap line): the control file is the r1 member (`407a7bf9…`, from `659f92e3`); then for each of "stdout dead, stderr
+alive, the row writes", "stdout and stderr dead, the row writes" and "both dead, then SIGHUP": **the r1 bytes leave the refs OPEN** (exit
+141, 141, 1: the trap dies on its first write; the case discriminates) and the harness puts them back, then **the r2 bytes restore them**
+(exit 141, 141, 129). The existing SIGTERM and SIGHUP cases (live output) now also run under errexit: both still close (143, 129). A
+scratch pre-check on streamanator before the run gave the same six outcomes.
+
+**C8 r1 (below) is kept as history.** Its results stand for its bytes; r2 supersedes its pins.
+
+## 1. Revisions (C8 r1)
 
 | Role | Commit | Notes |
 |---|---|---|
@@ -84,7 +118,8 @@ application, library or test file changed, and no test reads the packet or these
 
 ## 3. Resources
 
-Created and **deleted** by this stream on streamanator: the two harness workspaces
-`/mnt/ssd/afldb-cycle-20261224/R/repin-c8-m119-20261223T203317Z` and `…-20261223T205448Z` (each with a dump copy and a stopped
+Created and **deleted** by this stream on streamanator: the three harness workspaces
+`/mnt/ssd/afldb-cycle-20261224/R/repin-c8-m119-20261223T203317Z`, `…-20261223T205448Z` and (r2) `…-20261223T221423Z`, and the r2 scratch
+trap pre-check directory `…/R/scratch-trapt` (no cluster) (each with a dump copy and a stopped
 cluster; deleted after the transcripts were copied, clusters confirmed stopped, port 55900 free). Workstation scratch clones were made
 and removed in the session's private scratch directory. Nothing else was created outside the worktree.

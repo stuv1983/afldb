@@ -118,6 +118,8 @@ The C8 logic is complete and testable now; only the date-dependent literals rema
    `P_VERIFY` is the sha256 of `verify/SHA256SUMS`. Put it at every `P_VERIFY` pin site in `review-fixes-r8-20261128/OWNER-PROCEDURE.md`
    (:115, :188 at `659f92e3`) with a history note. `P_BUNDLE` and the installed bundle stay unless the bundle bytes change (they do not
    for a release-rule change). The owner reinstalls the verify packet (OWNER-PROCEDURE Phase 3) before G0.
+4a. **Sitting preconditions into the RUNBOOK:** B21's ref check is already row 0 input 8; add B22's read-only reboot pre-check and its
+   STOP rule (RELEASE-READINESS §3a) to the row 0 and row 7 text.
 5. **Pins commit (the tested commit):** RUNBOOK §0 `SREV4` and the manifest; §2 dated text; PINS.md §5; record the dated diff
    (`git diff b924365b <dated SREV4> -- …/scripts/` must show exactly the seven literal lines).
 6. **Harnesses at the dated revision** (streamanator, through the cycle's semaphore): m119 (its DATED verify branch), printed-check
@@ -138,4 +140,11 @@ The C8 logic is complete and testable now; only the date-dependent literals rema
   deletes (rehearsed). Never delete the hold by hand while `origin/main` = CAND (RUNBOOK §4a).
 * **The bracket writes two refs in the production checkout's `.git`** for the duration of the row. That is a new production write
   class (reviewed by RR3 as acceptable in form); it must be in Astra's C10 scope.
+* **Reboots during the sitting (stream H, c24).** CAND-M's frozen host gate does not see logind scheduled shutdowns, unattended-upgrades
+  `Automatic-Reboot`, reboot timers or an overdue kernel, and production's reboot settings have not been read since 2026-11-14. Sitting
+  precondition B22 ([RELEASE-READINESS.md](RELEASE-READINESS.md) §3a): the owner's read-only pre-check at sitting start and before the
+  promote, with its STOP rule. CAND-M is not changed; the dated revision (§5) should carry the commands into RUNBOOK row 0 / row 7 text.
+* **Migration collision on origin (review RR I-4).** Sitting precondition B21 ([RELEASE-READINESS.md](RELEASE-READINESS.md) §3): no
+  colliding unmerged branch at the freeze and no further migration merged to `main` before row N (the ISSUE-425 / ISSUE-426 schema
+  branches named there).
 * **The rollback's ledger literal** (`r1-rollback.sh`:167) is not read from the database ([INTERACTION.md](INTERACTION.md) §6, INFO).

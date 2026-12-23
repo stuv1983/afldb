@@ -58,6 +58,26 @@ the first time and no step waits on a holiday; slip any one and every later row 
 | B19 | Row N the next morning (closes the freeze) | owner | B18 | X+7 |
 | B20 | After the release: D-R4 records commit (and N4: `main`'s pending list cut to `120_…` only), OD-9 data steps, ISSUE-410 production check | coordinator / owner | B19 | after X+7 |
 | B21 | **Sitting precondition: no migration collision on origin** (review RR I-4). Inside the row 5a bracket every `origin` branch not merged into CAND-M is in the runner's collision check, and row 5a's delta pin requires `CAND..PREP` to be exactly the excluded 120. So at the freeze: (a) no unmerged `origin` branch may carry a different file under a migration name that CAND-M, PREP or another branch has, or a second name for one migration number (each STOPs row 5a; `duplicate-name` / `duplicate-number`); (b) no further migration may be merged to `main` before row N (the delta pin STOPs; a new reviewed C8 revision would be needed). **This cycle has unmerged schema branches:** `claude/c24-425` (`121_narrow_app_read_curator_decisions.sql`, provisional) and `claude/c24-426-schema` (`122_data_issue_adjudications_internal_dob.sql`, provisional). On 24 Dec (`origin/main` `1c9dc445`) row 0's ref check reads PASS over 17 refs (CAND, PREP and 15 unmerged origin branches): the two do not collide today. Before the sitting they must be deleted from `origin` or reconciled (kept unmerged and unique per number until row N, or merged only after row N); row 0 input 8 shows any collision before the freeze | coordinator / owner | the ISSUE-425 and ISSUE-426 decisions | before B16 (the freeze) |
+| B22 | **Sitting precondition: no reboot or upgrade in the window, read on production by the owner (READ-ONLY)** (stream H, c24, relayed by the coordinator). CAND-M `3439bb3f`'s frozen `deploy/release.mjs` host gate has none of stream H's new checks (logind scheduled shutdown, unattended-upgrades `Automatic-Reboot`, reboot timers, overdue kernel). DEV's reboots came from three mechanisms (u-u `Automatic-Reboot` 03:00, an owner-made `apt-auto-upgrade.timer` with `NEEDRESTART_MODE=a`, `apt-auto-reboot-if-required.timer`). Production's reboot settings have **not been read since 2026-11-14**. The owner runs, in the attended session, at sitting start and again immediately before the promote (row 7), the read-only commands of §3a; STOP rule there. CAND-M is not changed | owner (production session; Claude may not contact production) | none (stream H's DEV evidence: `docs/v2/evidence/cycle-20261224/reboot/`) | D (sitting start) and before row 7; a first read on any owner day before B16 is recommended, so a finding can be fixed in an owned window |
+
+### 3a. B22: the owner's read-only production reboot pre-check (stream H's proposal, recorded, not run)
+
+Run in the owner's attended production session, READ-ONLY, at sitting start and again immediately before the promote:
+
+```
+ls -l /var/run/reboot-required /var/run/reboot-required.pkgs 2>&1; cat /var/run/reboot-required.pkgs 2>/dev/null
+busctl get-property org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager ScheduledShutdown
+apt-config dump | grep -E '^Unattended-Upgrade::Automatic-Reboot'
+systemctl list-timers --all --no-pager | grep -E -i 'reboot|upgrade'
+uname -r; ls /boot/vmlinuz-*
+```
+
+**STOP rule:** do not start (or do not promote) if a shutdown or reboot is scheduled; or `/var/run/reboot-required` exists while
+`Automatic-Reboot` is "true" or a `*reboot*` timer is enabled; or any `*reboot*`/`*upgrade*` timer other than `apt-daily-upgrade`
+(already gated by CAND-M's host gate) is due before the sitting's end. The owner then reschedules or cancels (`shutdown -c`), or
+reboots first in an owned window. An overdue kernel (running older than the newest installed) is the owner's choice to reboot before
+the sitting. Source: stream H's return, §5 item 3 (DEV evidence; production state unread since 2026-11-14). These commands are not in
+the frozen packet or the RUNBOOK; adding them to RUNBOOK row 0 or row 7 text belongs to the dated C8 revision (C8-CHANGE-RECORD §5).
 
 **Critical path:** B1 -> B2 -> B3 -> B5 -> B6 -> B7 -> B11 (pin part) -> B16 -> B18 -> B19, with B8 -> B9 -> B10 -> B11 joining at
 Astra. B4 and B12 are on the path only if they are not done earlier: both can be done in owner sessions before B1. **Earliest
