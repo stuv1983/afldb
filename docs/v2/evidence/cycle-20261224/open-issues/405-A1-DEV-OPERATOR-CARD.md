@@ -63,8 +63,20 @@ workers on one BUILD_ID; `site.frontend_design` (READ ONLY session) decodes to `
 
 Owner saves `classic` in `/admin/settings`; then `sync-dev.ps1 -Phase assess`/`execute` with `-AcceptSiteDesign classic
 -SiteDesignPlayer <slug-id>`. PASS: exit 0 and `SITE DESIGN CHECK PASS classic` on 4 workers; `site.frontend_design`
-`classic`. Separately rehearsed (A6 second half): `release.mjs rollback --attended` to `previous` and a
-`--expect classic` check, only if the owner also authorises it.
+`classic`.
+
+**A6 second half, the fast-restore rehearsal: order matters.** Run it only if the owner authorises it separately, and only
+**from the switched state**, that is, directly after §4 and **instead of** the forward restore above, or after a second §4
+switch. In that state `current` is the design release and `previous` is the Classic release. The steps
+(`docs/deployment.md` §3b "Fast restore"):
+1. `node deploy/release.mjs rollback --attended` to the Classic `previous`, then the attended restart;
+2. `node deploy/release.mjs site-design-check --url http://127.0.0.1:3100 --expect classic --season 1964 --club fitzroy
+   --player <slug-id> --workers 4`. PASS: `SITE DESIGN CHECK PASS classic`;
+3. re-save `classic` in `/admin/settings`, or the next release republishes the design selection.
+
+**Never run `rollback` after the forward restore.** After the forward restore, `previous` is the **design** release.
+`rollback` is deliberately not gated by a design change (`deploy/release.mjs`:2218–2243). Run then, it would put the
+non-Classic design back on DEV, and `--expect classic` would fail.
 
 ## 6. Record
 
