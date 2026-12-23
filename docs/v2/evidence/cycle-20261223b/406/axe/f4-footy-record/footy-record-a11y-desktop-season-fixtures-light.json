@@ -1,0 +1,12 @@
+{
+  "route": "season-fixtures",
+  "path": "/seasons/2025/fixtures",
+  "theme": "light",
+  "project": "a11y-desktop",
+  "design": "footy-record",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3754/seasons/2025/fixtures",
+  "wcag": [],
+  "bestPractice": [],
+  "incomplete": []
+}

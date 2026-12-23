@@ -1,0 +1,12 @@
+{
+  "route": "home",
+  "path": "/",
+  "theme": "light",
+  "project": "a11y-desktop",
+  "design": "classic",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3754/",
+  "wcag": [],
+  "bestPractice": [],
+  "incomplete": []
+}

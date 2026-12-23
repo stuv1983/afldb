@@ -289,7 +289,11 @@ export default async function PlayerPage({
           </p>
         )}
         <CollapsibleTable title="Career & Biography">
-        <div className="table-wrap">
+        {/* No link or control inside, so the region itself takes focus: a keyboard can scroll it sideways on a
+            narrow screen (WCAG 2.1.1, axe `scrollable-region-focusable`; Firefox and recent Chromium do this
+            unasked, the attribute makes it explicit and names the region). */}
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Career and biography">
+
           <table>
             <tbody>
               {/* Identity facts first: who this person is, independent of

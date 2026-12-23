@@ -1,0 +1,33 @@
+{
+  "route": "home",
+  "path": "/",
+  "theme": "light",
+  "project": "a11y-desktop",
+  "design": "stats-desk",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3754/",
+  "wcag": [],
+  "bestPractice": [
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "wcag": [],
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+      "nodes": 2,
+      "targets": [
+        ".ds-sd-search",
+        "#ds-sd-rail"
+      ],
+      "reasons": [
+        "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 1
+    }
+  ]
+}

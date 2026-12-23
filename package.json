@@ -68,6 +68,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:dev-smoke": "playwright test --config playwright.dev-smoke.config.ts",
+    "test:a11y": "playwright test --config playwright.a11y.config.ts",
     "e2e:seed": "node --import tsx tests/e2e/support/seed.ts",
     "nl:ui": "playwright test --config playwright.nl-stress.config.ts"
   },
@@ -81,6 +82,7 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "~4.13.0",
     "@electric-sql/pglite": "0.2.17",
     "@playwright/test": "^1.62.1",
     "@types/node": "^26.2.0",

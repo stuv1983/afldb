@@ -1,0 +1,71 @@
+{
+  "route": "player-profile",
+  "path": "/players/scott-pendlebury-11797",
+  "theme": "dark",
+  "project": "a11y-mobile",
+  "design": "classic",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3751/players/scott-pendlebury-11797",
+  "wcag": [
+    {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "wcag": [
+        "wcag2a",
+        "wcag141"
+      ],
+      "help": "Links must be distinguishable without relying on color",
+      "nodes": 8,
+      "targets": [
+        "span:nth-child(1) > a[href$=\"collingwood\"]",
+        "a[href=\"/awards/all-australian/2010\"]",
+        "a[href=\"/awards/all-australian/2011\"]",
+        "a[href=\"/awards/all-australian/2012\"]",
+        "a[href=\"/awards/all-australian/2013\"]",
+        "a[href=\"/awards/all-australian/2014\"]",
+        "a[href=\"/awards/all-australian/2019\"]",
+        "a[href$=\"about\"]"
+      ],
+      "reasons": [
+        "The link has insufficient color contrast of 1.13:1 with the surrounding text. (Minimum contrast is 3:1, link text: #d1ad55, surrounding text: #aaa69d)   The link has no styling (such as underline) to distinguish it from the surrounding text",
+        "The link has insufficient color contrast of 1.7:1 with the surrounding text. (Minimum contrast is 3:1, link text: #d1ad55, surrounding text: #e8e5de)   The link has no styling (such as underline) to distinguish it from the surrounding text",
+        "The link has insufficient color contrast of 1.79:1 with the surrounding text. (Minimum contrast is 3:1, link text: #d1ad55, surrounding text: #85827b)   The link has no styling (such as underline) to distinguish it from the surrounding text"
+      ]
+    },
+    {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "wcag": [
+        "wcag2a",
+        "wcag211",
+        "wcag213"
+      ],
+      "help": "Scrollable region must have keyboard access",
+      "nodes": 1,
+      "targets": [
+        ".reorderable-section:nth-child(6) > .reorderable-section-content > section > details > .table-wrap"
+      ],
+      "reasons": [
+        "Element should have focusable content   Element should be focusable"
+      ]
+    }
+  ],
+  "bestPractice": [],
+  "incomplete": [
+    {
+      "id": "aria-valid-attr-value",
+      "impact": "critical",
+      "nodes": 1
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 954
+    },
+    {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "nodes": 2
+    }
+  ]
+}

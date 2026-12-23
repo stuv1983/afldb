@@ -4116,7 +4116,9 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
       const link = rules(design).filter((h) => value(h, 'text-decoration') !== undefined);
       expect(link).toHaveLength(1);
       // Footy Record underlines the links of a search answer through its plain link rule (`.ds-main a:not([class])`); Club Archive needs it named
-      expect(link[0].selectors).toEqual([`${sdPrefix(design)} .ds-page[data-ds-page] .ds-table tbody th a`, ...(design === 'club-archive' ? [`${sdPrefix(design)} .ds-page[data-ds-page="search"] .table-wrap tbody td.wide a`] : [])]);
+      // RECORDED SUPERSESSION (cycle 23 Dec 2026 (b), amendment A3): Club Archive's rule also names a cell link followed by
+      // an era label (axe link-in-text-block on the club page); no other selector joins it
+      expect(link[0].selectors).toEqual([`${sdPrefix(design)} .ds-page[data-ds-page] .ds-table tbody th a`, ...(design === 'club-archive' ? [`${sdPrefix(design)} .ds-page[data-ds-page="search"] .table-wrap tbody td.wide a`, `${sdPrefix(design)} .ds-page[data-ds-page] .ds-table td > a:has(+ .ds-ca-era)`] : [])]);
       expect(value(link[0], 'text-decoration')).toBe('underline');
       expect(link[0].media).toBeNull();
     }
@@ -4149,13 +4151,16 @@ describe('P6 consolidated remediation, P1 to P6 pages (owner, 17 Dec 2026, secon
 // ---- P6 F-002 (owner 19 Dec 2026): keyboard focus in a design table is kept clear of its pinned cells ----
 import {
   ADMIN_FOCUS_SCOPE,
+  CLASSIC_FOCUS_SCOPE,
   DESIGN_FOCUS_SCOPE,
+  FIXED_BAR_EDGE_PASSES,
   PINNED_FOCUS_GAP,
   PINNED_FOCUS_REGION,
   PLAYERS_PIN_FOCUS_SCOPE,
   POINTER_FOCUS_WINDOW_MS,
   PinnedFocusReveal,
   fixedBarDelta,
+  inFocusScope,
   isKeyboardFocus,
   pinnedBandEnd,
   pinnedFocusDelta,
@@ -4323,7 +4328,8 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(source).toContain('target.closest(within)');
     expect(source).toContain("within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true");
     expect(source).toMatch(/export function PinnedFocusReveal\(\) \{\s*usePinnedFocusReveal\(DESIGN_FOCUS_SCOPE\);/);
-    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true });
+    // RECORDED SUPERSESSION (review RA-04, amendment A4, cycle 23 Dec 2026 (b)): plus the edge rule (fixedBarEdges)
+    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true });
   });
 
   // ---- ISSUE-396 F-501 (shared-fixes 19 Dec 2026): Classic /players pin, keyboard focus never under the pinned column ----
@@ -4463,8 +4469,17 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
       scrolls.length = 0;
       revealEdgesPastFixedBars(targetAt(700.8, 744.8) as never);
       revealEdgesPastFixedBars(targetAt(700, 742) as never);
-      expect(scrolls[0]).toBeCloseTo(744.8 - 744 + G, 5);
+      // RECORDED SUPERSESSION (amendment A2, cycle 23 Dec 2026 (b)): the scroll is the delta rounded away from zero to
+      // whole pixels (Chromium applied 4.15 as 4 and left the ring 0.15 px under the tab bar); the delta is unchanged
+      expect(744.8 - 744 + G).toBeCloseTo(4.8, 5);
+      expect(scrolls[0]).toBe(Math.ceil(744.8 - 744 + G));
       expect(scrolls[1]).toBe(742 - 744 + G);
+      // a fractional upward delta is floored (moves at least as far as asked)
+      scrolls.length = 0;
+      bars = [topBar];
+      revealEdgesPastFixedBars(targetAt(60.5, 90) as never);
+      expect(scrolls).toEqual([Math.floor(60.5 - 60 - G)]);
+      bars = [bottomBar];
       // RO-01: a control inside a sticky or fixed element (the admin rail at desktop width under the unanswered consent
       // banner) is not carried past the bar by page scroll, so the page is left alone
       scrolls.length = 0;
@@ -4488,13 +4503,17 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
   it('ISSUE-406 G-1/G-2: the admin island is scoped to `.admin-shell` (tables and fixed bars), renders nothing and is mounted only by the signed-in admin layout', () => {
     // edge rule only: the centre rule would scroll past a tall admin table region (amendment A1)
     expect(ADMIN_FOCUS_SCOPE).toEqual({ within: '.admin-shell', region: '.admin-shell .table-wrap', pastFixedBars: false, fixedBarEdges: true });
-    // the designs and Classic /players keep their scopes: no edge test there
-    expect(DESIGN_FOCUS_SCOPE).not.toHaveProperty('fixedBarEdges');
+    // Classic /players keeps its island scope: no edge test there (the Classic page scope covers the page)
+    // RECORDED SUPERSESSION (review RA-04, amendment A4, cycle 23 Dec 2026 (b)): the design scope now also runs the edge
+    // rule (Stats Desk's fixed tab bar), keeping its centre rule, with no sticky bars
+    expect(DESIGN_FOCUS_SCOPE).toEqual({ within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true });
     expect(PLAYERS_PIN_FOCUS_SCOPE).not.toHaveProperty('fixedBarEdges');
     const hook = bfs.readFileSync(
       bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
     );
-    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target\);/);
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406 residual 2, cycle 23 Dec 2026 (b)): the edge rule now also receives the
+    // scope's optional `stickyBars`. The admin scope sets none (asserted above), so the admin call is unchanged in effect.
+    expect(hook).toMatch(/if \(pastFixedBars\) revealPastFixedBars\(target\);\s*if \(fixedBarEdges\) revealEdgesPastFixedBars\(target, stickyBars\);/);
     expect(sdRenderToStaticMarkup(createElement(AdminFocusReveal))).toBe('');
     const layout = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/layout.tsx'), 'utf8');
     expect(layout.match(/<AdminFocusReveal \/>/g)).toHaveLength(1);
@@ -4517,6 +4536,405 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     };
     walk(bpath.resolve(__dirname, '..', 'src'));
     expect(mounts).toEqual(['src/app/admin/layout.tsx']);
+  });
+
+  // ---- ISSUE-406 residual 2 and public sideways tables (owner-approved, cycle 23 Dec 2026 (b)): Classic public pages ----
+  it('ISSUE-406 residual 2: the edge rule treats sticky chrome named by `stickyBars` as a bar (Shift+Tab under the sticky header), and no other sticky element', () => {
+    type Node = { fixed?: boolean; sticky?: boolean; header?: boolean; parentElement: Node | null; inside?: Node[]; box?: { top: number; bottom: number } };
+    const g = globalThis as Record<string, unknown>;
+    const saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle };
+    const scrolls: number[] = [];
+    const page: Node = { parentElement: null };
+    // Classic `.site-header`: sticky, top 0, 59 px high at 390 (measured 55-59 px)
+    const header: Node = { sticky: true, header: true, parentElement: page, box: { top: 0, bottom: 59 } };
+    const inHeader: Node = { parentElement: header };
+    // a sticky element that is not page chrome: a pinned table cell, or the expanded table's sticky toolbar
+    const pinnedCell: Node = { sticky: true, parentElement: page, box: { top: 0, bottom: 40 } };
+    const inPinned: Node = { parentElement: pinnedCell };
+    let over: Node = inHeader;
+    const contains = (n: Node) => (other: Node) => other === n || (n.inside ?? []).includes(other);
+    for (const n of [header, pinnedCell]) Object.assign(n, { getBoundingClientRect: () => n.box, contains: contains(n) });
+    for (const n of [page, header, inHeader, pinnedCell, inPinned]) {
+      Object.assign(n, { matches: (sel: string) => sel === CLASSIC_FOCUS_SCOPE.stickyBars && n.header === true });
+    }
+    g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => scrolls.push(y) };
+    g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : n.sticky ? 'sticky' : 'static' })) as never;
+    g.document = { elementFromPoint: (_x: number, y: number) => (y < 59 ? over : page) };
+    const targetAt = (top: number, bottom: number) => {
+      const t = { getBoundingClientRect: () => ({ left: 40, right: 200, top, bottom }), contains: (o: unknown) => o === t, parentElement: page };
+      return t;
+    };
+    try {
+      // Firefox 153, Shift+Tab: a link left with its top 25 px under the header, its centre (52) showing below it (59)
+      const link = targetAt(34, 70);
+      revealEdgesPastFixedBars(link as never);
+      expect(scrolls, 'no stickyBars (the admin scope): a sticky element is never a bar').toEqual([]);
+      revealEdgesPastFixedBars(link as never, CLASSIC_FOCUS_SCOPE.stickyBars);
+      expect(scrolls).toEqual([34 - 59 - G]);
+      // a sticky element that does not match is still not a bar, even with stickyBars set
+      over = inPinned;
+      revealEdgesPastFixedBars(targetAt(20, 60) as never, CLASSIC_FOCUS_SCOPE.stickyBars);
+      expect(scrolls).toHaveLength(1);
+      // a control inside the header itself (its nav links, the theme toggle) is never moved: the A2 sticky-ancestor skip
+      over = inHeader;
+      const navLink = Object.assign(targetAt(10, 40), { parentElement: header });
+      revealEdgesPastFixedBars(navLink as never, CLASSIC_FOCUS_SCOPE.stickyBars);
+      // a link clear of the header (its ring 4 px above its box is still below 59) is left alone
+      revealEdgesPastFixedBars(targetAt(64, 90) as never, CLASSIC_FOCUS_SCOPE.stickyBars);
+      expect(scrolls).toHaveLength(1);
+    } finally {
+      g.window = saved.window;
+      g.document = saved.document;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
+  });
+
+  // ---- Amendment A4 (review RA round 1, cycle 23 Dec 2026 (b)) ----
+  it('A4 RA-02: stacked bottom bars (the unanswered consent banner on the 390 px tab bar): the box is re-checked after each scroll and ends above both; bounded, never twice for one bar, never back', () => {
+    type Node = { fixed?: boolean; parentElement: Node | null; box?: { top: number; bottom: number } };
+    const g = globalThis as Record<string, unknown>;
+    const saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle };
+    const page: Node = { parentElement: null };
+    // measured shapes at 390x800: the tab bar 744-800, the banner directly above it (200 px), the sticky header 0-59
+    const tabBar: Node = { fixed: true, parentElement: null, box: { top: 744, bottom: 800 } };
+    const banner: Node = { fixed: true, parentElement: null, box: { top: 544, bottom: 744 } };
+    const topBar: Node = { fixed: true, parentElement: null, box: { top: 0, bottom: 59 } };
+    const inTab: Node = { parentElement: tabBar };
+    const inBanner: Node = { parentElement: banner };
+    const inTop: Node = { parentElement: topBar };
+    for (const bar of [tabBar, banner, topBar]) {
+      Object.assign(bar, { getBoundingClientRect: () => bar.box, contains: (o: unknown) => o === bar });
+    }
+    let scrollY = 0;
+    const scrolls: number[] = [];
+    let bars: Node[] = [tabBar, banner];
+    g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => { scrolls.push(y); scrollY += y; } };
+    g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : 'static', top: 'auto', bottom: 'auto' })) as never;
+    const inner = new Map<Node, Node>([[tabBar, inTab], [banner, inBanner], [topBar, inTop]]);
+    g.document = { elementFromPoint: (_x: number, y: number) => {
+      const bar = bars.find((b) => y >= b.box!.top && y < b.box!.bottom);
+      return bar ? inner.get(bar) : page;
+    } };
+    // a target that moves with page scroll (document position minus scrollY)
+    const targetAt = (top: number, bottom: number) => {
+      const t = {
+        getBoundingClientRect: () => ({ left: 40, right: 350, top: top - scrollY, bottom: bottom - scrollY }),
+        contains: (o: unknown) => o === t, parentElement: page,
+      };
+      return t;
+    };
+    try {
+      expect(FIXED_BAR_EDGE_PASSES).toBe(3);
+      // Chromium `/` forward step 18 on the fix build (review RA): the "Players" card, top 666, bottom 743 (wholly under
+      // the banner) after the browser's own focus scroll; its ring's lower edge (747) touches the tab bar
+      const card = targetAt(666, 743);
+      revealEdgesPastFixedBars(card as never);
+      // first the tab bar (743 + G - 744), then, re-read, the banner over the moved box: two scrolls, the box above both
+      expect(scrolls).toEqual([743 - 744 + G, Math.ceil(743 - (743 - 744 + G) - 544 + G)]);
+      const box = card.getBoundingClientRect();
+      expect(box.bottom + G).toBeLessThanOrEqual(544);
+      expect(box.top).toBeGreaterThanOrEqual(0);
+      // the single-bar case is unchanged: one scroll
+      scrolls.length = 0; scrollY = 0; bars = [tabBar];
+      revealEdgesPastFixedBars(targetAt(712, 758) as never);
+      expect(scrolls).toEqual([758 - 744 + G]);
+      // a page that cannot scroll further (scrollBy has no effect): the same bar is never probed twice, so one call
+      scrolls.length = 0; scrollY = 0; bars = [tabBar, banner];
+      const stuck = { getBoundingClientRect: () => ({ left: 40, right: 350, top: 750, bottom: 790 }), contains: (o: unknown) => o === stuck, parentElement: page };
+      revealEdgesPastFixedBars(stuck as never);
+      expect(scrolls).toHaveLength(1);
+      // 390x600: the room between the header (0-59) and the stacked bars (from 344) is 285 px, less than a 290 px box
+      // (under half the viewport). After clearing both bottom bars its top is under the header; the rule does not scroll
+      // back the other way (that would put it under the banner again)
+      scrolls.length = 0; scrollY = 0; bars = [tabBar, banner, topBar];
+      (g.window as { innerHeight: number }).innerHeight = 600;
+      tabBar.box = { top: 544, bottom: 600 };
+      banner.box = { top: 344, bottom: 544 };
+      const tall = targetAt(300, 590);
+      revealEdgesPastFixedBars(tall as never);
+      expect(scrolls).toEqual([590 - 544 + G, 540 - 344 + G]);
+      expect(tall.getBoundingClientRect().top).toBe(50);
+    } finally {
+      g.window = saved.window;
+      g.document = saved.document;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
+  });
+
+  it('A5: the edge rule also probes the centre, so a box under the unanswered banner is cleared when both edge probes miss it (the 3 px gap above the tab bar)', () => {
+    type Node = { fixed?: boolean; parentElement: Node | null; box?: { top: number; bottom: number } };
+    const g = globalThis as Record<string, unknown>;
+    const saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle };
+    const page: Node = { parentElement: null };
+    // measured on build f5 at 390x800 (Chromium): the banner 543-744, the tab bar from 747
+    const banner: Node = { fixed: true, parentElement: null, box: { top: 543, bottom: 744 } };
+    const tabBar: Node = { fixed: true, parentElement: null, box: { top: 747, bottom: 800 } };
+    for (const bar of [banner, tabBar]) Object.assign(bar, { getBoundingClientRect: () => bar.box, contains: (o: unknown) => o === bar });
+    const inBanner: Node = { parentElement: banner };
+    const inTab: Node = { parentElement: tabBar };
+    let scrollY = 0;
+    const scrolls: number[] = [];
+    g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => { scrolls.push(y); scrollY += y; } };
+    g.getComputedStyle = ((n: Node) => ({ position: n.fixed ? 'fixed' : 'static', top: 'auto', bottom: 'auto' })) as never;
+    // the profile's Career region after the browser's own focus scroll: top 522, bottom 742 (220 px), wholly under the banner
+    const region = {
+      getBoundingClientRect: () => ({ left: 16, right: 374, top: 522 - scrollY, bottom: 742 - scrollY }),
+      contains: (o: unknown) => o === region, parentElement: page,
+    };
+    g.document = { elementFromPoint: (_x: number, y: number) => {
+      if (y >= 747) return inTab;
+      if (y >= 543 && y < 744) return inBanner;
+      const r = region.getBoundingClientRect();
+      return y >= r.top && y < r.bottom ? region : page; // the gap 744-747 shows the region itself
+    } };
+    try {
+      revealEdgesPastFixedBars(region as never);
+      // lower probe (745) finds the region in the gap, upper (519) the page; the centre (632) finds the banner
+      expect(scrolls).toEqual([742 - 543 + G]);
+      expect(region.getBoundingClientRect().bottom + G).toBeLessThanOrEqual(543);
+      // a box already clear of both is still left alone
+      scrolls.length = 0;
+      revealEdgesPastFixedBars(region as never);
+      expect(scrolls).toEqual([]);
+    } finally {
+      g.window = saved.window;
+      g.document = saved.document;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
+  });
+
+  it('A4 RA-03: a link in a cell pinned only sideways (left) moves with the page and is cleared past a fixed bar; a block-axis sticky ancestor (the admin rail, the header) still stops the rule', () => {
+    type Node = { fixed?: boolean; sticky?: { top: string; bottom: string }; parentElement: Node | null; box?: { top: number; bottom: number } };
+    const g = globalThis as Record<string, unknown>;
+    const saved = { window: g.window, document: g.document, getComputedStyle: g.getComputedStyle };
+    const scrolls: number[] = [];
+    const page: Node = { parentElement: null };
+    const tabBar: Node = { fixed: true, parentElement: null, box: { top: 744, bottom: 800 } };
+    Object.assign(tabBar, { getBoundingClientRect: () => tabBar.box, contains: (o: unknown) => o === tabBar });
+    const inTab: Node = { parentElement: tabBar };
+    g.window = { innerWidth: 390, innerHeight: 800, scrollBy: (_x: number, y: number) => scrolls.push(y) };
+    g.getComputedStyle = ((n: Node) => (n.fixed ? { position: 'fixed', top: '0px', bottom: '0px' }
+      : n.sticky ? { position: 'sticky', ...n.sticky } : { position: 'static', top: 'auto', bottom: 'auto' })) as never;
+    g.document = { elementFromPoint: (_x: number, y: number) => (y >= 744 ? inTab : page) };
+    const linkIn = (parent: Node) => {
+      const t = { getBoundingClientRect: () => ({ left: 10, right: 130, top: 712, bottom: 748 }), contains: (o: unknown) => o === t, parentElement: parent };
+      return t;
+    };
+    try {
+      // `/players` name cell: `position: sticky; left: 0` only (globals.css), so top and bottom compute to auto
+      const nameCell: Node = { sticky: { top: 'auto', bottom: 'auto' }, parentElement: page };
+      revealEdgesPastFixedBars(linkIn(nameCell) as never);
+      expect(scrolls).toEqual([748 - 744 + G]);
+      // RO-01 kept: the admin rail (`top: var(--header-h)`) and a sticky header or table head (`top: 0`), and a bottom-stuck bar
+      for (const sticky of [{ top: '57px', bottom: 'auto' }, { top: '0px', bottom: 'auto' }, { top: 'auto', bottom: '0px' }]) {
+        revealEdgesPastFixedBars(linkIn({ sticky, parentElement: page }) as never);
+      }
+      expect(scrolls).toHaveLength(1);
+    } finally {
+      g.window = saved.window;
+      g.document = saved.document;
+      g.getComputedStyle = saved.getComputedStyle;
+    }
+  });
+
+  it('A4 RA-10: a scope\'s `exclude` drops focus inside it (the Classic scope and the admin shell or a design root), by behaviour', () => {
+    const el = (inside: string[]) => ({
+      closest: (sel: string) => (sel.split(',').map((s) => s.trim()).some((s) => inside.includes(s)) ? {} : null),
+    });
+    const { within, exclude } = CLASSIC_FOCUS_SCOPE;
+    expect(inFocusScope(el(['body']) as never, within, exclude)).toBe(true);
+    expect(inFocusScope(el(['body', '.admin-shell']) as never, within, exclude)).toBe(false);
+    expect(inFocusScope(el(['body', '.ds-root']) as never, within, exclude)).toBe(false);
+    // no exclude: only `within` decides
+    expect(inFocusScope(el(['.ds-root']) as never, DESIGN_FOCUS_SCOPE.within, DESIGN_FOCUS_SCOPE.exclude)).toBe(true);
+    expect(inFocusScope(el([]) as never, DESIGN_FOCUS_SCOPE.within)).toBe(false);
+    expect(inFocusScope(el(['.admin-shell']) as never, ADMIN_FOCUS_SCOPE.within, ADMIN_FOCUS_SCOPE.exclude)).toBe(true);
+  });
+
+  it('ISSUE-406 public sideways tables: the Classic scope scrolls a public `.table-wrap` so a cell link left partly scrolled out is in view, and leaves /players to its own island', () => {
+    withSticky(() => {
+      // Chromium 151 at 390: Tab along a season round table leaves the next cell link partly past the wrap's right edge
+      const region = fakeRegion({ left: 16, right: 374 }, { width: 760, client: 358 });
+      const row = { children: [] as unknown[] };
+      const cell = fakeCell({ left: 330, right: 420 }, false, row);
+      row.children.push(cell);
+      const link = (box: Box, c: unknown, wrap: unknown) => ({
+        getBoundingClientRect: () => box,
+        closest: (sel: string) => (sel === CLASSIC_FOCUS_SCOPE.region ? wrap : sel === 'td, th' ? c : null),
+      });
+      revealPinnedFocus(link({ left: 336, right: 410 }, cell, region) as never, CLASSIC_FOCUS_SCOPE.region);
+      expect(region.scrollLeft).toBe(100 + (410 - 374 + G));
+      revealPinnedFocus(link({ left: 100, right: 170 }, cell, region) as never, CLASSIC_FOCUS_SCOPE.region);
+      expect(region.scrollLeft, 'a link already in view does not move the table').toBe(100 + (410 - 374 + G));
+    });
+    // /players: `.table-wrap players-pin` is left to PLAYERS_PIN_FOCUS_SCOPE, so its table is moved by one listener only
+    expect(CLASSIC_FOCUS_SCOPE.region).toBe('.table-wrap:not(.players-pin)');
+    expect(PLAYERS_PIN_FOCUS_SCOPE.region).toBe('.players-pin');
+  });
+
+  it('ISSUE-406 Classic scope: edge rule only, header as the one sticky bar, admin shell and design root excluded; run from TabBar (Classic chrome) without a new element', () => {
+    expect(CLASSIC_FOCUS_SCOPE).toEqual({
+      within: 'body',
+      exclude: '.admin-shell, .ds-root',
+      region: '.table-wrap:not(.players-pin)',
+      pastFixedBars: false,
+      fixedBarEdges: true,
+      stickyBars: '.site-header',
+    });
+    // the other scopes set neither new field: their behaviour is unchanged
+    for (const scope of [DESIGN_FOCUS_SCOPE, PLAYERS_PIN_FOCUS_SCOPE, ADMIN_FOCUS_SCOPE]) {
+      expect(scope).not.toHaveProperty('exclude');
+      expect(scope).not.toHaveProperty('stickyBars');
+    }
+    const hook = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    // the exclusion is tested before the keyboard test and the scheduled reveal. RECORDED SUPERSESSION (review RA-10,
+    // amendment A4): the test is now the exported `inFocusScope`, pinned by behaviour in its own case below
+    expect(hook).toContain('!inFocusScope(target, within, exclude)) return;');
+    expect(hook.indexOf('!inFocusScope(target, within, exclude)) return;')).toBeLessThan(hook.indexOf('isKeyboardFocus(target, performance.now()'));
+    expect(hook.indexOf('!inFocusScope(target, within, exclude)) return;')).toBeLessThan(hook.indexOf('requestAnimationFrame(() =>'));
+    // used once, in the TabBar component (Classic chrome: the root layout's Classic body and the staff-path frame)
+    const nav = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteNav.tsx'), 'utf8');
+    expect(nav.match(/usePinnedFocusReveal\(CLASSIC_FOCUS_SCOPE\);/g)).toHaveLength(1);
+    const tabBar = nav.slice(nav.indexOf('export function TabBar()'));
+    expect(tabBar).toContain('usePinnedFocusReveal(CLASSIC_FOCUS_SCOPE);');
+    const users: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of bfs.readdirSync(dir, { withFileTypes: true })) {
+        const full = bpath.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.tsx?$/.test(entry.name) && /usePinnedFocusReveal\(CLASSIC_FOCUS_SCOPE\)/.test(bfs.readFileSync(full, 'utf8'))) {
+          users.push(bpath.relative(bpath.resolve(__dirname, '..'), full).split(bpath.sep).join('/'));
+        }
+      }
+    };
+    walk(bpath.resolve(__dirname, '..', 'src'));
+    expect(users).toEqual(['src/components/SiteNav.tsx']);
+    // a design's public frame never renders TabBar (Classic's `after`, staff paths only; the design shell draws its own
+    // bars), so the Classic scope cannot run on a design page
+    const frame = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteFrame.tsx'), 'utf8');
+    const designBranch = frame.slice(frame.indexOf('className={`site-design ds-root'));
+    expect(designBranch).not.toContain('{after}');
+    expect(designBranch).not.toContain('TabBar');
+    expect(frame.slice(0, frame.indexOf('className={`site-design ds-root'))).toContain('{after}');
+  });
+
+  // ---- automated accessibility (axe-core, cycle 23 Dec 2026 (b)): the three Classic WCAG findings fixed in place ----
+  it('axe Classic fixes: faint text meets 4.5:1 on the page colour, inline links are underlined (Classic main and footer only), the Career table region takes focus', () => {
+    const css = sdRead('src/styles/globals.css');
+    const root: Record<string, string> = {};
+    parseCss(css).walkRules((rule) => {
+      if (rule.parent?.type !== 'root' || rule.selector.trim() !== ':root') return;
+      rule.each((child) => { if (child.type === 'decl') root[child.prop] = child.value; });
+    });
+    const lum = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a: string, b: string) => {
+      const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+      return (x + 0.05) / (y + 0.05);
+    };
+    // axe measured #746c61 on #e8e3d8 at 4.04:1 on 20 of 20 light pages (466 nodes)
+    expect(root['--bg']).toBe('#e8e3d8');
+    // RECORDED SUPERSESSION (review RA-08, amendment A4, cycle 23 Dec 2026 (b)): A1's #6a6257 passed on --bg and
+    // --bg-raised only (4.23:1 on --bg-subtle, 3.96:1 on --bg-hover, where faint text also sits); now all four surfaces
+    expect(root['--text-faint']).toBe('#61594f');
+    for (const surface of ['--bg', '--bg-raised', '--bg-subtle', '--bg-hover']) {
+      expect(ratio(root['--text-faint'], root[surface]), `light faint on ${surface}`).toBeGreaterThanOrEqual(4.5);
+    }
+    // the dark theme's faint token, in both dark blocks (system preference and stored choice), on the same four surfaces
+    const darkBlocks: Record<string, string>[] = [];
+    parseCss(css).walkRules((rule) => {
+      const decls: Record<string, string> = {};
+      rule.each((child) => { if (child.type === 'decl') decls[child.prop] = child.value; });
+      if (decls['--text-faint'] && decls['--bg'] && decls['--bg'] !== root['--bg']) darkBlocks.push(decls);
+    });
+    expect(darkBlocks).toHaveLength(2);
+    for (const dark of darkBlocks) {
+      expect(dark['--text-faint']).toBe('#8a8780');
+      for (const surface of ['--bg', '--bg-raised', '--bg-subtle', '--bg-hover']) {
+        expect(ratio(dark['--text-faint'], dark[surface]), `dark faint on ${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(lum(dark['--text-faint'])).toBeLessThan(lum(dark['--text-muted']));
+    }
+    // still lighter than muted text: the hierarchy faint < muted < text is kept
+    expect(lum(root['--text-faint'])).toBeGreaterThan(lum(root['--text-muted']));
+    const underline: string[] = [];
+    parseCss(css).walkRules((rule) => {
+      let deco = '';
+      rule.each((child) => { if (child.type === 'decl' && child.prop === 'text-decoration') deco = child.value; });
+      if (deco === 'underline' && rule.parent?.type === 'root') underline.push(...rule.selectors.map((s) => s.trim()));
+    });
+    // the new rule's four selectors, in one rule, next to the global link rules (`.meter-more a` predates it)
+    // RECORDED SUPERSESSION (review RA-01, amendment A4): the paragraph selector leaves link-buttons (`.btn`: "View all N
+    // matches", the not-found and error pages, admin primary buttons) to their own look
+    const at = underline.indexOf('main:not(.ds-main) p a:not(.btn)');
+    expect(at).toBeGreaterThan(0);
+    expect(underline).not.toContain('main:not(.ds-main) p a');
+    expect(underline.filter((s) => /\bp a\b/.test(s) && !s.endsWith(':not(.btn)'))).toEqual([]);
+    expect(underline.slice(at - 1, at + 4)).toEqual([
+      'a:hover',
+      'main:not(.ds-main) p a:not(.btn)',
+      'main:not(.ds-main) .ruled-list li a',
+      'main:not(.ds-main) .breadcrumbs a',
+      'body > .site-footer a',
+    ]);
+    expect(underline.filter((s) => !s.startsWith('main:not(.ds-main)') && s !== 'body > .site-footer a')).toEqual(['a:hover', '.meter-more a']);
+    // a design page's main is `.ds-main` and its footer sits inside `.ds-root`, so none of these reach a design
+    const frame = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteFrame.tsx'), 'utf8');
+    expect(frame).toContain('<main id="main" className="ds-main">');
+    const profile = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/players/[slug]/page.tsx'), 'utf8');
+    expect(profile).toContain('<CollapsibleTable title="Career & Biography">');
+    expect(profile.slice(profile.indexOf('<CollapsibleTable title="Career & Biography">'))).toMatch(
+      /^<CollapsibleTable title="Career & Biography">[\s\S]*?<div className="table-wrap" tabIndex=\{0\} role="region" aria-label="Career and biography">/,
+    );
+  });
+
+  it('axe A3 (Club Archive): the dark rule token clears 4.5:1 under --bg text (search submit and the other token fills); one token, both dark blocks; light unchanged', () => {
+    const css = sdRead('src/styles/designs/club-archive.css');
+    const lum = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a: string, b: string) => {
+      const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+      return (x + 0.05) / (y + 0.05);
+    };
+    // the token blocks that define --ds-ca-rule: light, dark (system preference), dark (stored choice)
+    const blocks: { media: string | null; tokens: Record<string, string> }[] = [];
+    parseCss(css).walkRules((rule) => {
+      const tokens: Record<string, string> = {};
+      rule.each((child) => { if (child.type === 'decl' && child.prop.startsWith('--')) tokens[child.prop] = child.value; });
+      if (tokens['--ds-ca-rule'] === undefined) return;
+      blocks.push({ media: rule.parent?.type === 'atrule' ? (rule.parent as { params: string }).params : null, tokens });
+    });
+    expect(blocks.map((b) => b.tokens['--ds-ca-rule'])).toEqual(['#2a2622', '#8f7f60', '#8f7f60']);
+    for (const b of blocks.slice(1)) {
+      // axe measured #181510 on #8a7a5c at 4.35:1 (search submit, dark, 1440 and 390)
+      expect(b.tokens['--bg']).toBe('#181510');
+      expect(ratio(b.tokens['--bg'], b.tokens['--ds-ca-rule'])).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(ratio(blocks[0].tokens['--bg'], blocks[0].tokens['--ds-ca-rule'])).toBeGreaterThanOrEqual(4.5);
+    // every rule that fills with the token sets --bg as its text colour (never --text, which a lighter fill would weaken)
+    parseCss(css).walkRules((rule) => {
+      const decl: Record<string, string> = {};
+      rule.each((child) => { if (child.type === 'decl') decl[child.prop] = child.value; });
+      if (decl.background !== 'var(--ds-ca-rule)' || decl.color === undefined) return;
+      expect(decl.color, rule.selector).toBe('var(--bg)');
+    });
+  });
+
+  it('axe A3 (tab bar): the "More" button names the sheet in aria-controls only while it is open (the sheet is rendered only then)', () => {
+    const nav = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/components/SiteNav.tsx'), 'utf8');
+    const tabBar = nav.slice(nav.indexOf('export function TabBar()'));
+    expect(tabBar).toContain('aria-expanded={open}');
+    expect(tabBar).toContain('aria-controls={open ? panelId : undefined}');
+    expect(tabBar).not.toContain('aria-controls={panelId}');
+    expect(tabBar).toMatch(/\{open && \([\s\S]*?id=\{panelId\}/);
   });
 
   it('F-502: a sort control keeps a visible focus ring although its inline `all: unset` resets outline (only outline is !important)', () => {

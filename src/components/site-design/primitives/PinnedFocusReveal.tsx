@@ -1,4 +1,4 @@
-// components | Client hooks keeping keyboard focus in scrolling tables (design root, Classic /players pin, admin shell) clear of pinned cells
+// components | Client hooks keeping keyboard focus in scrolling tables and clear of pinned cells and page chrome (design root, Classic pages, /players pin, admin shell)
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 'use client';
 
@@ -107,47 +107,100 @@ export function revealPastFixedBars(target: Element): void {
  * lower quarter sat under the 390 px tab bar kept its focus ring partly hidden). Checked at the horizontal centre, 1 px
  * inside the outer edge of the focus ring (`PINNED_FOCUS_GAP` past each edge of the box, so a sub-pixel overlap counts),
  * within the viewport, so it also covers the centre rule's case for such a box. Left alone: a box taller than half the
- * viewport (a scroll region; the browser's own focus scroll shows its top), and a box inside a sticky or fixed element
- * (the admin rail at desktop width): page scroll cannot carry it past a fixed bar, so scrolling would only jump.
+ * viewport (a scroll region; the browser's own focus scroll shows its top), and a box inside a fixed element or one
+ * stuck on the block axis (the admin rail at desktop width, the sticky header, a sticky table head): page scroll cannot
+ * carry it past a fixed bar, so scrolling would only jump. A cell pinned only sideways (`left`, the `/players` name
+ * column) moves with the page and is handled (review RA-03, cycle 23 Dec 2026 (b), amendment A4).
+ * `stickyBars` names sticky page chrome that also counts as a bar while it is stuck (Classic's `.site-header`,
+ * AFLDB-ISSUE-406 residual 2: Firefox leaves a control partly under it on Shift+Tab); other sticky elements (pinned
+ * table cells, a sticky toolbar inside an overlay) never do.
+ * Bars can be stacked (the unanswered consent banner sits on the 390 px tab bar), so clearing one can leave the box
+ * under the next: the box is re-read and re-checked, at most `FIXED_BAR_EDGE_PASSES` scrolls, never twice for the same
+ * bar, and never back the other way (the room between the bars is then smaller than the box; review RA-02, A4).
  */
-export function revealEdgesPastFixedBars(target: Element): void {
+export function revealEdgesPastFixedBars(target: Element, stickyBars?: string): void {
   const box = target.getBoundingClientRect();
   if (box.bottom - box.top > window.innerHeight / 2) return;
   for (let el: Element | null = target; el; el = el.parentElement) {
-    const position = getComputedStyle(el).position;
-    if (position === 'sticky' || position === 'fixed') return;
+    const style = getComputedStyle(el);
+    if (style.position === 'fixed' || (style.position === 'sticky' && isBlockSticky(style))) return;
   }
+  const cleared: Element[] = [];
+  let direction = 0;
+  for (let pass = 0; pass < FIXED_BAR_EDGE_PASSES; pass += 1) {
+    const found = edgeBarDelta(target, stickyBars, cleared);
+    if (!found) return;
+    // Whole pixels, rounded away from zero: Chromium applies a fractional scrollBy as the whole pixels below it, which
+    // left the ring 0.15 px under the 390 px tab bar on every such step (cycle 23 Dec 2026 (b), amendment A2).
+    const step = found.delta > 0 ? Math.ceil(found.delta) : Math.floor(found.delta);
+    if (direction !== 0 && Math.sign(step) !== direction) return;
+    direction = Math.sign(step);
+    cleared.push(found.bar);
+    window.scrollBy(0, step);
+  }
+}
+
+/** At most this many page scrolls per focus for the edge rule (stacked bars; see `revealEdgesPastFixedBars`). */
+export const FIXED_BAR_EDGE_PASSES = 3;
+
+/** Sticky on the block axis: stuck to the top or bottom of its scroll container, so page scroll does not move it. */
+function isBlockSticky(style: CSSStyleDeclaration): boolean {
+  return style.top !== 'auto' || style.bottom !== 'auto';
+}
+
+/**
+ * The first bar, not already cleared, over the box's bottom or top edge (ring included) or its vertical centre, and the
+ * scroll that clears it. The centre counts too: the unanswered consent banner can cover a box whose edge probes both miss
+ * it (its lower probe in the 3 px between the banner and the 390 px tab bar, its upper one above the banner; amendment A5).
+ */
+function edgeBarDelta(target: Element, stickyBars: string | undefined, cleared: readonly Element[]): { bar: Element; delta: number } | null {
+  const box = target.getBoundingClientRect();
   const x = Math.min(Math.max((box.left + box.right) / 2, 0), window.innerWidth - 1);
   const below = Math.min(box.bottom + PINNED_FOCUS_GAP, window.innerHeight) - 1;
   const above = Math.max(box.top - PINNED_FOCUS_GAP, 0) + 1;
-  for (const y of [below, above]) {
+  const centre = (box.top + box.bottom) / 2;
+  for (const y of [below, above, centre]) {
     if (y < 0 || y >= window.innerHeight) continue;
     const hit = document.elementFromPoint(x, y);
     if (!hit || target.contains(hit)) continue;
     let bar: Element | null = hit;
-    while (bar && getComputedStyle(bar).position !== 'fixed') bar = bar.parentElement;
-    if (!bar || bar.contains(target)) continue;
+    while (bar && !isBar(bar, stickyBars)) bar = bar.parentElement;
+    if (!bar || bar.contains(target) || cleared.includes(bar)) continue;
     const delta = fixedBarDelta(box, bar.getBoundingClientRect(), window.innerHeight);
-    if (delta !== 0) {
-      window.scrollBy(0, delta);
-      return;
-    }
+    if (delta !== 0) return { bar, delta };
   }
+  return null;
+}
+
+/** A fixed element, or a sticky one matching `stickyBars` (page chrome that stays on screen as the page scrolls). */
+function isBar(el: Element, stickyBars: string | undefined): boolean {
+  const position = getComputedStyle(el).position;
+  if (position === 'fixed') return true;
+  return position === 'sticky' && stickyBars !== undefined && el.matches(stickyBars);
 }
 
 /**
- * Where a keyboard-focus reveal listens (`within`), which scrolling region it moves, whether it also clears fixed bars
- * (tested at the element's centre), and whether it also clears them at the element's top and bottom edges.
+ * Where a keyboard-focus reveal listens (`within`, minus anything inside `exclude`), which scrolling region it moves,
+ * whether it also clears fixed bars (tested at the element's centre), whether it also clears them at the element's top
+ * and bottom edges, and which sticky chrome the edge rule treats as a bar (`stickyBars`).
  */
 export interface PinnedFocusScope {
   readonly within: string;
+  readonly exclude?: string;
   readonly region: string;
   readonly pastFixedBars: boolean;
   readonly fixedBarEdges?: boolean;
+  readonly stickyBars?: string;
 }
 
-/** The design root: the design table regions and the fixed bars (Stats Desk's bottom tab bar). */
-export const DESIGN_FOCUS_SCOPE: PinnedFocusScope = { within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true };
+/**
+ * The design root: the design table regions and the fixed bars (Stats Desk's bottom tab bar), at the element's centre
+ * and, since amendment A4 (review RA-04, cycle 23 Dec 2026 (b)), at its edges too: Firefox left `/draft` cards 50-75 %
+ * under Stats Desk's `.ds-sd-tabs`, and both engines left focus rings partly under it.
+ */
+export const DESIGN_FOCUS_SCOPE: PinnedFocusScope = {
+  within: '.ds-root', region: PINNED_FOCUS_REGION, pastFixedBars: true, fixedBarEdges: true,
+};
 
 /** Classic's `/players` pinned table only (AFLDB-ISSUE-396 F-501): its own wrapper, and no fixed-bar handling. */
 export const PLAYERS_PIN_FOCUS_SCOPE: PinnedFocusScope = { within: '.players-pin', region: '.players-pin', pastFixedBars: false };
@@ -163,13 +216,37 @@ export const ADMIN_FOCUS_SCOPE: PinnedFocusScope = {
 };
 
 /**
+ * Classic's public pages (AFLDB-ISSUE-406 residual 2 and the sideways-table case, owner-approved 23 Dec 2026): every
+ * page wearing the Classic chrome except the signed-in admin shell (its own scope above) and a design root. Its
+ * sideways-scrolling `.table-wrap` tables (Chromium leaves a partly visible cell link where it is), the fixed 390 px tab
+ * bar and consent banner, and the sticky `.site-header` (Firefox does not scroll for a control already inside the raw
+ * viewport), by the edge rule only, as in the admin shell (the centre rule would scroll past a tall table region that
+ * Firefox makes a tab stop). `/players` keeps its own pinned-column island for the table (its `.players-pin` wrapper
+ * is left out of this region, so the table is moved once); the edge rule covers it like any other page.
+ */
+export const CLASSIC_FOCUS_SCOPE: PinnedFocusScope = {
+  within: 'body',
+  exclude: '.admin-shell, .ds-root',
+  region: '.table-wrap:not(.players-pin)',
+  pastFixedBars: false,
+  fixedBarEdges: true,
+  stickyBars: '.site-header',
+};
+
+/** Whether a focus target belongs to a scope: inside `within` and not inside `exclude` (when the scope sets one). */
+export function inFocusScope(target: Element, within: string, exclude?: string): boolean {
+  if (!target.closest(within)) return false;
+  return !(exclude && target.closest(exclude));
+}
+
+/**
  * The shared keyboard-focus listener: after the browser's own focus scroll (next animation frame) the scope's table
  * region, and for the designs the page, are scrolled just enough to clear pinned cells and fixed bars. Keyboard focus
  * only (`isKeyboardFocus`): nothing moves within a second of a pointer press, so a tap or click is never moved under the
  * pointer. Focus outside `scope.within` is ignored.
  */
 export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
-  const { within, region, pastFixedBars, fixedBarEdges = false } = scope;
+  const { within, exclude, region, pastFixedBars, fixedBarEdges = false, stickyBars } = scope;
   useEffect(() => {
     let frame = 0;
     let lastPointer = Number.NEGATIVE_INFINITY;
@@ -178,14 +255,14 @@ export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
     };
     const onFocusIn = (event: FocusEvent) => {
       const target = event.target;
-      if (!(target instanceof Element) || !target.closest(within)) return;
+      if (!(target instanceof Element) || !inFocusScope(target, within, exclude)) return;
       if (!isKeyboardFocus(target, performance.now() - lastPointer)) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (document.activeElement !== target) return;
         revealPinnedFocus(target, region);
         if (pastFixedBars) revealPastFixedBars(target);
-        if (fixedBarEdges) revealEdgesPastFixedBars(target);
+        if (fixedBarEdges) revealEdgesPastFixedBars(target, stickyBars);
       });
     };
     document.addEventListener('pointerdown', onPointerDown, true);
@@ -195,7 +272,7 @@ export function usePinnedFocusReveal(scope: PinnedFocusScope): void {
       document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('focusin', onFocusIn);
     };
-  }, [within, region, pastFixedBars, fixedBarEdges]);
+  }, [within, exclude, region, pastFixedBars, fixedBarEdges, stickyBars]);
 }
 
 /**

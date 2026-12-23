@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import { verifyClaim } from '@/lib/auth/tokens';
 
+import a11yConfig, { a11yBaseURL } from '../playwright.a11y.config';
 import adminNavConfig from '../playwright.admin-nav.config';
 import ordinaryConfig from '../playwright.config';
 import nlStressConfig from '../playwright.nl-stress.config';
@@ -65,6 +66,30 @@ describe('Playwright timeout policy', () => {
     expectFinitePositive(nlStressConfig.workers);
   });
 
+  it('bounds the separate accessibility (axe) harness, outside the E2E testDir, with a loopback-only switch', () => {
+    expect(a11yConfig.testDir).toBe('./tests/a11y');
+    expect(a11yConfig.testDir).not.toBe(ordinaryConfig.testDir);
+    expect(a11yConfig.timeout).toBe(90_000);
+    expect(a11yConfig.expect?.timeout).toBe(5_000);
+    expect(a11yConfig.use?.actionTimeout).toBe(15_000);
+    expect(a11yConfig.use?.navigationTimeout).toBe(45_000);
+    expect(a11yConfig.globalTimeout).toBe(30 * 60_000);
+    expect(a11yConfig.retries).toBe(0);
+    expect(a11yConfig.projects?.map((p) => p.name)).toEqual(['a11y-desktop', 'a11y-mobile']);
+  });
+
+  it('the accessibility harness runs only against loopback (its search writes nl_search_log) and aborts the health beacon', () => {
+    expect(a11yBaseURL({})).toBe('http://127.0.0.1:3100');
+    for (const ok of ['http://127.0.0.1:3750', 'http://localhost:3100', 'http://[::1]:3100']) {
+      expect(a11yBaseURL({ AFLDB_E2E_BASE_URL: ok })).toBe(ok);
+    }
+    for (const refused of ['https://afldb.com.au', 'https://dev.afldb.example', 'http://10.0.40.100:3100', 'https://127.0.0.1:3100', 'not a url']) {
+      expect(() => a11yBaseURL({ AFLDB_E2E_BASE_URL: refused }), refused).toThrow(/only against a loopback build/);
+    }
+    const spec = readFileSync(join(__dirname, 'a11y', 'a11y.spec.ts'), 'utf8');
+    expect(spec).toContain("await page.route('**/api/health-event', (route) => route.abort());");
+  });
+
   it('rejects zero, negative, non-integral and non-finite timeout overrides', () => {
     for (const raw of ['0', '-1', '1.5', 'Infinity', 'not-a-number']) {
       expect(() => positiveTimeout('NL_UI_TIMEOUT_MS', raw, 15_000)).toThrow(
@@ -79,7 +104,7 @@ describe('Playwright timeout policy', () => {
   });
 
   it('contains no zero timeout in the imported live configs', () => {
-    for (const config of [ordinaryConfig, adminNavConfig, nlStressConfig]) {
+    for (const config of [ordinaryConfig, adminNavConfig, nlStressConfig, a11yConfig]) {
       for (const timeout of [
         config.timeout,
         config.expect?.timeout,

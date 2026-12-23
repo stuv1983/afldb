@@ -1,0 +1,95 @@
+{
+  "route": "club",
+  "path": "/clubs/footscray",
+  "theme": "light",
+  "project": "a11y-mobile",
+  "design": "classic",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3751/clubs/footscray",
+  "wcag": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 90,
+      "targets": [
+        "span[aria-current=\"page\"]",
+        ".strip-heading",
+        ".stat:nth-child(1) > .label",
+        ".stat:nth-child(2) > .label",
+        ".stat:nth-child(3) > .label",
+        ".stat:nth-child(4) > .label",
+        ".stat:nth-child(5) > .label",
+        ".stat:nth-child(6) > .label",
+        ".reorderable-section:nth-child(9) > .reorder-handle[role=\"button\"][draggable=\"true\"]",
+        ".reorderable-section:nth-child(9) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[aria-sort=\"descending\"][scope=\"col\"] > .sort-control > .sort-content",
+        ".reorderable-section:nth-child(9) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[aria-sort=\"none\"][scope=\"col\"]:nth-child(2) > .sort-control > .sort-content",
+        ".reorderable-section:nth-child(9) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[aria-sort=\"none\"][scope=\"col\"]:nth-child(3) > .sort-control > .sort-content",
+        ".reorderable-section:nth-child(9) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[aria-sort=\"none\"][scope=\"col\"]:nth-child(4) > .sort-control > .sort-content",
+        ".reorderable-section:nth-child(9) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[aria-sort=\"none\"][scope=\"col\"]:nth-child(5) > .sort-control > .sort-content",
+        ".reorderable-section:nth-child(9) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[aria-sort=\"none\"][scope=\"col\"]:nth-child(6) > .sort-control > .sort-content",
+        ".reorderable-section:nth-child(10) > .reorder-handle[role=\"button\"][draggable=\"true\"]",
+        ".reorderable-section:nth-child(10) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[scope=\"col\"]:nth-child(1)",
+        ".reorderable-section:nth-child(10) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[scope=\"col\"]:nth-child(2)",
+        ".reorderable-section:nth-child(10) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[scope=\"col\"]:nth-child(3)",
+        ".reorderable-section:nth-child(10) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[scope=\"col\"]:nth-child(4)",
+        ".reorderable-section:nth-child(10) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[scope=\"col\"]:nth-child(5)",
+        ".reorderable-section:nth-child(10) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[scope=\"col\"]:nth-child(6)",
+        ".reorderable-section:nth-child(10) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap > table > thead > tr > th[scope=\"col\"]:nth-child(7)",
+        ".reorderable-section:nth-child(11) > .reorder-handle[role=\"button\"][draggable=\"true\"]",
+        ".reorderable-section:nth-child(11) > .reorderable-section-content > section > details[open=\"\"] > .table-wrap:nth-child(2) > table > thead > tr > th[scope=\"col\"]:nth-child(1)"
+      ],
+      "reasons": [
+        "Element has insufficient color contrast of 4.04 (foreground color: #746c61, background color: #e8e3d8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "Element has insufficient color contrast of 4.04 (foreground color: #746c61, background color: #e8e3d8, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "Element has insufficient color contrast of 4.04 (foreground color: #746c61, background color: #e8e3d8, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "Element has insufficient color contrast of 4.04 (foreground color: #746c61, background color: #e8e3d8, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ]
+    },
+    {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "wcag": [
+        "wcag2a",
+        "wcag141"
+      ],
+      "help": "Links must be distinguishable without relying on color",
+      "nodes": 6,
+      "targets": [
+        "span:nth-child(1) > a[href=\"/\"]",
+        "span:nth-child(2) > a[href$=\"clubs\"]",
+        "span > a[href$=\"western-bulldogs\"]",
+        "a[href$=\"bf-western-bulldogs\"]",
+        ".reorderable-section:nth-child(20) > .reorderable-section-content > section > .section-note > a[href$=\"western-bulldogs\"]",
+        "a[href$=\"about\"]"
+      ],
+      "reasons": [
+        "The link has insufficient color contrast of 1.36:1 with the surrounding text. (Minimum contrast is 3:1, link text: #5e584f, surrounding text: #746c61)   The link has no styling (such as underline) to distinguish it from the surrounding text",
+        "The link has insufficient color contrast of 1.07:1 with the surrounding text. (Minimum contrast is 3:1, link text: #765913, surrounding text: #5e584f)   The link has no styling (such as underline) to distinguish it from the surrounding text",
+        "The link has insufficient color contrast of 1.26:1 with the surrounding text. (Minimum contrast is 3:1, link text: #765913, surrounding text: #746c61)   The link has no styling (such as underline) to distinguish it from the surrounding text"
+      ]
+    }
+  ],
+  "bestPractice": [],
+  "incomplete": [
+    {
+      "id": "aria-valid-attr-value",
+      "impact": "critical",
+      "nodes": 1
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 1943
+    },
+    {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "nodes": 6
+    }
+  ]
+}

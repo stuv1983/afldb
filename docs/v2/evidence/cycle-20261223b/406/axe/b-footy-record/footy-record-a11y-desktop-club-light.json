@@ -1,0 +1,18 @@
+{
+  "route": "club",
+  "path": "/clubs/footscray",
+  "theme": "light",
+  "project": "a11y-desktop",
+  "design": "footy-record",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3753/clubs/footscray",
+  "wcag": [],
+  "bestPractice": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 1518
+    }
+  ]
+}

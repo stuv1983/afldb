@@ -166,7 +166,7 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
     --loss:          #d98a6a;
     --draw:          #cfaa55;
 
-    --ds-ca-rule:         #8a7a5c;
+    --ds-ca-rule:         #8f7f60; /* was #8a7a5c: 4.35:1 under --bg text (search submit); 4.66:1 (axe, cycle 23 Dec b, A3) */
     --ds-ca-chrome-bg:    #2f2920;
     --ds-ca-chrome-ink:   #f3ecdc;
     --ds-ca-chrome-label: #c8b898;
@@ -225,7 +225,7 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
   --loss:          #d98a6a;
   --draw:          #cfaa55;
 
-  --ds-ca-rule:         #8a7a5c;
+  --ds-ca-rule:         #8f7f60; /* was #8a7a5c: 4.35:1 under --bg text (search submit); 4.66:1 (axe, cycle 23 Dec b, A3) */
   --ds-ca-chrome-bg:    #2f2920;
   --ds-ca-chrome-ink:   #f3ecdc;
   --ds-ca-chrome-label: #c8b898;
@@ -3195,7 +3195,9 @@ body:has(> .site-design.ds-root.ds-club-archive[data-site-design="club-archive"]
 
 /* F-R3l-ca-01, F-R3v-z-03: a linked name is underlined, so it is told from a plain name by more than a shade of blue. */
 .site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] .ds-table tbody th a,
-.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap tbody td.wide a {
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page="search"] .table-wrap tbody td.wide a,
+/* axe link-in-text-block (cycle 23 Dec b, A3): a cell link followed by an era label ("Don Ross · Footscray") is running text */
+.site-design.ds-root.ds-club-archive[data-site-design="club-archive"] .ds-page[data-ds-page] .ds-table td > a:has(+ .ds-ca-era) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;

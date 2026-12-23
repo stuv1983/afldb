@@ -1,0 +1,23 @@
+{
+  "route": "search",
+  "path": "/search?q=Marcus%20Bontempelli",
+  "theme": "dark",
+  "project": "a11y-mobile",
+  "design": "classic",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3751/search?q=Marcus%20Bontempelli",
+  "wcag": [],
+  "bestPractice": [],
+  "incomplete": [
+    {
+      "id": "aria-valid-attr-value",
+      "impact": "critical",
+      "nodes": 1
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 8
+    }
+  ]
+}

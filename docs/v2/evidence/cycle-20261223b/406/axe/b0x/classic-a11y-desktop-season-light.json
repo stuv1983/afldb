@@ -1,0 +1,56 @@
+{
+  "route": "season",
+  "path": "/seasons/2025",
+  "theme": "light",
+  "project": "a11y-desktop",
+  "design": "classic",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3751/seasons/2025",
+  "wcag": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 9,
+      "targets": [
+        "span[aria-current=\"page\"]",
+        ".reorderable-section:nth-child(5) > .reorder-handle[role=\"button\"][draggable=\"true\"]",
+        ".reorderable-section:nth-child(6) > .reorder-handle[role=\"button\"][draggable=\"true\"]",
+        ".reorderable-section:nth-child(7) > .reorder-handle[role=\"button\"][draggable=\"true\"]",
+        ".reorderable-section:nth-child(8) > .reorder-handle[role=\"button\"][draggable=\"true\"]",
+        "p:nth-child(1)",
+        ".colophon > p:nth-child(2)",
+        "p:nth-child(3)",
+        "p:nth-child(4)"
+      ],
+      "reasons": [
+        "Element has insufficient color contrast of 4.04 (foreground color: #746c61, background color: #e8e3d8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+        "Element has insufficient color contrast of 4.04 (foreground color: #746c61, background color: #e8e3d8, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ]
+    },
+    {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "wcag": [
+        "wcag2a",
+        "wcag141"
+      ],
+      "help": "Links must be distinguishable without relying on color",
+      "nodes": 2,
+      "targets": [
+        ".subtitle > a[href$=\"brisbane-lions\"]",
+        "a[href$=\"about\"]"
+      ],
+      "reasons": [
+        "The link has insufficient color contrast of 1.07:1 with the surrounding text. (Minimum contrast is 3:1, link text: #765913, surrounding text: #5e584f)   The link has no styling (such as underline) to distinguish it from the surrounding text",
+        "The link has insufficient color contrast of 1.26:1 with the surrounding text. (Minimum contrast is 3:1, link text: #765913, surrounding text: #746c61)   The link has no styling (such as underline) to distinguish it from the surrounding text"
+      ]
+    }
+  ],
+  "bestPractice": [],
+  "incomplete": []
+}
