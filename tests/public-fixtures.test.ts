@@ -9,7 +9,7 @@
  * The SQL (void excluded, played resolution, AFL only) is proven against PostgreSQL in
  * `tests/integration/public-fixtures.test.ts`.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { prerender } from 'react-dom/static';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -38,6 +38,8 @@ const mockState = vi.hoisted(() => ({
   /** `getClub` (club filter: a known club with no fixture this season). */
   knownClubs: {} as Record<string, { name: string }>,
   getClubCalls: [] as string[],
+  /** `redirect()` targets (the by-club page sends a no-selection parameter to the cached page). */
+  redirects: [] as string[],
   fixtureOnly: [] as { season: number; count: number }[],
 }));
 
@@ -65,7 +67,7 @@ vi.mock('@/db/queries/advanced-search', () => ({ getClubOptions: async () => [] 
 vi.mock('next/navigation', () => ({
   notFound: () => { mockState.notFound += 1; throw new Error('NEXT_NOT_FOUND'); },
   permanentRedirect: () => { throw new Error('NEXT_REDIRECT'); },
-  redirect: () => { throw new Error('NEXT_REDIRECT'); },
+  redirect: (url: string) => { mockState.redirects.push(url); throw new Error('NEXT_REDIRECT'); },
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
   usePathname: () => '/',
@@ -707,6 +709,56 @@ describe('/seasons/[year]/fixtures?club=: the club view in Classic and the three
     const filter = readFileSync('src/components/fixtures/FixtureClubFilter.tsx', 'utf8');
     expect(filter).toMatch(/<form method="get" action=\{view\.action\}/);
     expect(filter).not.toContain("from 'next/form'");
+  });
+
+  it('the select is keyed by the selection, so a client navigation never leaves it on the previous club', () => {
+    // Isolated build, 23 Dec 2026 (4cf11cbf): `defaultValue` applies only at mount; after "Show all clubs", Back or
+    // Forward through client-rendered views the select kept the old club while the page showed another.
+    const filter = readFileSync('src/components/fixtures/FixtureClubFilter.tsx', 'utf8').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+    const select = filter.match(/<select\b[^>]*>/)?.[0] ?? '';
+    expect(select).toContain("key={view.selectedSlug ?? ''}");
+    expect(select).toContain("defaultValue={view.selectedSlug ?? ''}");
+  });
+
+  it('no client navigation anywhere in src/ targets a club view (next/link, router.push/replace, redirect to ?club=)', () => {
+    // The rule on `fixturesPath`: the client router would render the prefetched all-clubs page under the club URL.
+    const offenders: string[] = [];
+    const clubTarget = /fixturesPath\([^()]*,[^()]*\)|clubHref|\?club=/;
+    for (const entry of readdirSync('src', { recursive: true }) as string[]) {
+      const file = `src/${entry.replace(/\\/g, '/')}`;
+      if (!/\.(ts|tsx)$/.test(file)) continue;
+      const source = readFileSync(file, 'utf8');
+      for (const m of source.matchAll(/<Link\b[^>]*>/g)) if (clubTarget.test(m[0])) offenders.push(`${file}: ${m[0]}`);
+      for (const m of source.matchAll(/router\.(?:push|replace|prefetch)\(([^)]*)\)/g)) {
+        if (clubTarget.test(m[1])) offenders.push(`${file}: ${m[0]}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+    // The rule is written where a future caller will read it.
+    expect(readFileSync('src/lib/fixtures/public.ts', 'utf8')).toContain('never navigate to a club path');
+  });
+
+  it('a parameter that selects no club redirects to the cached page; a selection, even an unknown one, does not', async () => {
+    const byClub = await import('@/app/seasons/[year]/fixtures/by-club/page');
+    const call = async (year: string, query: Record<string, string | string[] | undefined>) => {
+      mockState.redirects = [];
+      const props = { params: Promise.resolve({ year }), searchParams: Promise.resolve(query) };
+      const outcome = { page: 'rendered', metadata: 'returned' };
+      await byClub.default(props).catch((e: Error) => { outcome.page = e.message; });
+      await byClub.generateMetadata(props).catch((e: Error) => { outcome.metadata = e.message; });
+      return { ...outcome, targets: mockState.redirects };
+    };
+    // `?club=%20`, `?club=&club=` (both reach this route through the rewrite) and this path with no parameter.
+    for (const query of [{ club: ' ' }, { club: ['', ''] }, { club: ['  ', 'richmond'] }, {}]) {
+      expect(await call('2027', query), JSON.stringify(query)).toEqual({
+        page: 'NEXT_REDIRECT', metadata: 'NEXT_REDIRECT', targets: ['/seasons/2027/fixtures', '/seasons/2027/fixtures'],
+      });
+    }
+    for (const query of [{ club: 'richmond' }, { club: 'no-such-club' }, { club: '<x>' }, { club: 'fitzroy' }]) {
+      expect(await call('2027', query), JSON.stringify(query)).toEqual({ page: 'rendered', metadata: 'returned', targets: [] });
+    }
+    // An out-of-range year is not redirected; it is left to the shared view's own 404 (notFound()).
+    expect(await call('1800', { club: ' ' })).toEqual({ page: 'rendered', metadata: 'returned', targets: [] });
   });
 
   it('next.config.ts sends only a non-empty club parameter on the fixture path to the club view, before the filesystem', async () => {

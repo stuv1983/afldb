@@ -135,6 +135,12 @@ export const FIXTURE_NOTE = 'The schedule as recorded in AFLDB. Each time is loc
  * The season's fixture page, or one club's whole season on it (`?club=<slug>`, owner decision A). The club form is
  * served by a force-dynamic child route through a `beforeFiles` rewrite (`next.config.ts`), so the cached page
  * without the parameter is unchanged and no ISR entry is ever written per parameter value (AFLDB-ISSUE-357).
+ *
+ * **Rule: never navigate to a club path (`fixturesPath(season, slug)`) with `next/link`, `router.push` or any other
+ * client navigation; use a plain `<a href>` or the GET form.** The client router assumes a search parameter does not
+ * change which route answers, so with the all-clubs page already prefetched it renders that page under the club URL
+ * and never asks the server (isolated build, 23 Dec 2026; `tests/public-fixtures.test.ts` guards it). Links from a club
+ * view back to `fixturesPath(season)` may use `next/link`.
  */
 export function fixturesPath(season: number, clubSlug?: string): string {
   const path = `${seasonPath(season)}/fixtures`;

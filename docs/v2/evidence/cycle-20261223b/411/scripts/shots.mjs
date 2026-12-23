@@ -18,6 +18,14 @@ async function get(path, headers = {}) {
   const r = await fetch(base + path, { headers, redirect: 'manual' });
   return { status: r.status, headers: r.headers, body: await r.text() };
 }
+// RSC payload: Next 16 answers a bare `RSC: 1` request with 307 to the `_rsc`-keyed URL, so follow it (review RF L-1;
+// the r3 evidence recorded the 307 and an empty body). A check passes only on a 200 flight response with a body.
+async function getRsc(path) {
+  const r = await fetch(base + path, { headers: { RSC: '1' }, redirect: 'follow' });
+  const body = await r.text();
+  return { status: r.status, type: r.headers.get('content-type'), bytes: body.length, url: r.url.replace(base, ''), body };
+}
+const rscOk = (x) => x.status === 200 && (x.type ?? '').includes('text/x-component') && x.bytes > 1000;
 const metaRobots = (html) => /<meta name="robots" content="([^"]*)"/.exec(html)?.[1] ?? null;
 const canonical = (html) => /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1] ?? null;
 
@@ -53,11 +61,20 @@ const canonical = (html) => /<link rel="canonical" href="([^"]*)"/.exec(html)?.[
   check('season with no fixture + ?club= is 404', nf.status === 404, nf.status);
   for (const p of ['/seasons/2027/fixtures', '/seasons/2026/fixtures', '/seasons/2027', '/clubs/richmond', '/clubs/west-coast', '/clubs/adelaide', '/clubs/carlton', '/clubs/geelong', '/clubs/brisbane-lions', '/seasons']) {
     const r = await get(p);
-    const rsc = await get(p, { RSC: '1' });
-    check(`${p} HTML and RSC payload carry no cancellation reason`, r.status === 200 && !SECRET.test(r.body) && !SECRET.test(rsc.body), { status: r.status, rsc: rsc.status });
+    const rsc = await getRsc(p);
+    check(`${p} HTML and RSC payload carry no cancellation reason`, r.status === 200 && rscOk(rsc) && !SECRET.test(r.body) && !SECRET.test(rsc.body), { status: r.status, rsc: rsc.status, type: rsc.type, bytes: rsc.bytes, url: rsc.url });
   }
-  const rich = await get('/seasons/2027/fixtures?club=richmond', { RSC: '1' });
-  check('?club=richmond RSC payload carries no cancellation reason', !SECRET.test(rich.body), rich.status);
+  const rich = await getRsc('/seasons/2027/fixtures?club=richmond');
+  check('?club=richmond RSC payload carries no cancellation reason', rscOk(rich) && !SECRET.test(rich.body) && rich.body.includes('Richmond'), { status: rich.status, type: rich.type, bytes: rich.bytes, url: rich.url });
+  // Review RF L-4/L-5: a parameter that selects no club, or the internal path itself, redirects to the cached page.
+  for (const q of ['/seasons/2027/fixtures?club=%20', '/seasons/2027/fixtures?club=&club=', '/seasons/2027/fixtures?club=%20&club=richmond', '/seasons/2027/fixtures/by-club']) {
+    const r = await get(q);
+    check(`${q} redirects to the cached all-clubs page`, [307, 308].includes(r.status) && (r.headers.get('location') ?? '').replace(base, '') === '/seasons/2027/fixtures', { status: r.status, location: r.headers.get('location') });
+  }
+  for (const q of ['/seasons/2027/fixtures?club=richmond', '/seasons/2027/fixtures?club=not-a-club', `/seasons/2027/fixtures?club=${encodeURIComponent(HOSTILE)}`]) {
+    const r = await get(q);
+    check(`${q.slice(0, 60)} is not redirected (a selection keeps its own view)`, r.status === 200, r.status);
+  }
   const idxRaw = await get('/seasons');
   const idx = { ...idxRaw, body: idxRaw.body.replaceAll('<!-- -->', '') };
   check('/seasons lists the fixture-only 2028 season (no 2028 seasons row)', /href="\/seasons\/2028\/fixtures"/.test(idx.body) && /no 2028 season summary yet/.test(idx.body), null);
