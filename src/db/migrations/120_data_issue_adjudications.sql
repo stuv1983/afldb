@@ -112,11 +112,14 @@ CREATE TRIGGER data_issue_adjudications_append_only BEFORE UPDATE OR DELETE
 
 -- A reopen reverses an ACCEPTANCE: the decision it supersedes must be an `accepted` one (the composite foreign key
 -- already holds it to the same subject). AFTER ROW, so it fires at the end of the statement, like the foreign key, and
--- a data-only restore (COPY) in any row order is checked against the complete table.
-CREATE FUNCTION check_data_issue_adjudication_reopen() RETURNS trigger LANGUAGE plpgsql AS $$
+-- a data-only restore (COPY) in any row order is checked against the complete table. The table is schema-qualified and
+-- the search_path pinned: pg_restore runs with an EMPTY search_path, so an unqualified name fails the promotion's
+-- data-only reinstatement of this table (found by the stream P end-to-end run, cycle 23 Dec 2026).
+CREATE FUNCTION check_data_issue_adjudication_reopen() RETURNS trigger LANGUAGE plpgsql
+  SET search_path = pg_catalog, pg_temp AS $$
 BEGIN
   IF NEW.decision = 'reopened' AND NOT EXISTS (
-       SELECT 1 FROM data_issue_adjudications s WHERE s.id = NEW.supersedes_id AND s.decision = 'accepted') THEN
+       SELECT 1 FROM public.data_issue_adjudications s WHERE s.id = NEW.supersedes_id AND s.decision = 'accepted') THEN
     RAISE EXCEPTION 'data_issue_adjudications % reopens decision %, which is not an acceptance (AFLDB-ISSUE-421)',
       NEW.id, NEW.supersedes_id;
   END IF;

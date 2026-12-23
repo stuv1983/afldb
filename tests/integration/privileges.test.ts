@@ -1375,6 +1375,19 @@ describe('afldb_import is confined to the statistical tables', () => {
         // Reopening the reopen: the CHECK and both unique indexes admit it; only the trigger refuses it.
         await refused('reopen-a-reopen', () => insert('reopened', reopened.id));
         await refused('accept-again', () => insert('accepted', reopened.id));
+        // pg_restore (the promotion's data-only reinstatement) runs with an EMPTY search_path: the reopen check must
+        // still find its table. A reopen of a fresh acceptance on another subject, inserted the way a restore would.
+        await refused('restore-search-path', async () => {
+          const subject = 'draftguru-person:/players/i421-trigger-restore';
+          const [first] = await insert('accepted', null, subject);
+          await tx.unsafe("SELECT set_config('search_path', '', true)");
+          await tx`
+            INSERT INTO public.data_issue_adjudications
+              (issue_type, subject_key, decision, reason, evidence, evidence_fingerprint, supersedes_id, admin_user_id, workflow)
+            VALUES ('unlinked_player_with_games', ${subject}, 'reopened', 'Trigger fixture reason (AFLDB-ISSUE-421).',
+                    '{"reported_games": 3}'::pg_catalog.jsonb, pg_catalog.md5('{"reported_games": 3}'::pg_catalog.jsonb::pg_catalog.text),
+                    ${first.id}::pg_catalog.int8, ${admin.id}, 'AFLDB-ISSUE-419')`;
+        });
         throw new Rollback('always rolled back');
       });
     } catch (error) {
@@ -1385,6 +1398,7 @@ describe('afldb_import is confined to the statistical tables', () => {
       delete: expect.stringContaining('append-only'),
       'reopen-a-reopen': expect.stringContaining('which is not an acceptance'),
       'accept-again': 'allowed',                                 // a later acceptance after a reopen is the normal line
+      'restore-search-path': 'allowed',
     });
   });
 
