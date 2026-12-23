@@ -1,0 +1,56 @@
+== ui prep 2026-12-23T01:58:07Z head efe3a3d8259884162cb24070c27085da26c465d7 node v22.23.2
+refused: afldb_v2_p421ui_test does not exist
+ui-copy rc=0 2s 2026-12-23T01:58:10Z
+ui-seed rc=0 1s 2026-12-23T01:58:11Z
+seeded synthetic admin 2
+== ui prep done 2026-12-23T01:58:11Z
+== ui build 2026-12-23T01:58:11Z head efe3a3d8259884162cb24070c27085da26c465d7 node v22.23.2
+ui-build rc=0 193s 2026-12-23T02:01:24Z
+BUILD_ID Jr2-4Xk5XSGa62uIrHBAo
+94:├ ƒ /admin/player-links/discrepancies
+== ui build done 2026-12-23T02:01:24Z
+== ui run 2026-12-23T02:01:24Z head efe3a3d8259884162cb24070c27085da26c465d7 node v22.23.2
+health 200
+unauthenticated GET discrepancies -> 307 http://127.0.0.1:3640/admin/login
+ui-capture rc=0 9s 2026-12-23T02:01:35Z
+2026-12-23T02:01:29.392Z banner banner @1440px present=true box=304.0,1104.0
+2026-12-23T02:01:29.545Z banner shot 10-banner-1440-view
+2026-12-23T02:01:30.787Z banner banner @390px present=true box=16.0,358.0
+2026-12-23T02:01:30.893Z banner shot 10-banner-390-view
+2026-12-23T02:01:31.986Z banner labels not-yet-replayed=0 changed-evidence=0
+2026-12-23T02:01:35.001Z banner shot 11-awaiting-replay-1440-full
+2026-12-23T02:01:35.001Z banner console errors 0; aborted off-host requests 0
+ui-state rc=0 0s 2026-12-23T02:01:35Z
+== ui run done 2026-12-23T02:01:35Z
+== ui stop 2026-12-23T02:01:35Z head efe3a3d8259884162cb24070c27085da26c465d7 node v22.23.2
+3640 free
+== ui stop done 2026-12-23T02:01:48Z
+== ui prep 2026-12-23T02:19:34Z head 4cdafe8c09f135c638efc5ef1b61d516966275ce node v22.23.2
+drop-db: afldb_v2_p421ui_test dropped
+ui-copy rc=0 3s 2026-12-23T02:19:38Z
+ui-seed rc=0 1s 2026-12-23T02:19:39Z
+seeded synthetic admin 2
+== ui prep done 2026-12-23T02:19:39Z
+== ui build 2026-12-23T02:19:39Z head 4cdafe8c09f135c638efc5ef1b61d516966275ce node v22.23.2
+ui-build rc=0 187s 2026-12-23T02:22:46Z
+BUILD_ID UjYNHWYbxXlzeUd1838lt
+94:├ ƒ /admin/player-links/discrepancies
+== ui build done 2026-12-23T02:22:46Z
+== ui run 2026-12-23T02:22:46Z head 4cdafe8c09f135c638efc5ef1b61d516966275ce node v22.23.2
+health 200
+unauthenticated GET discrepancies -> 307 http://127.0.0.1:3640/admin/login
+ui-capture rc=0 6s 2026-12-23T02:22:54Z
+2026-12-23T02:22:51.941Z banner banner @1440px present=true box=304.0,1104.0
+2026-12-23T02:22:52.095Z banner shot 10-banner-1440-view
+2026-12-23T02:22:53.261Z banner banner @390px present=true box=16.0,358.0
+2026-12-23T02:22:53.326Z banner shot 10-banner-390-view
+2026-12-23T02:22:54.459Z banner labels not-yet-replayed=6 changed-evidence=0
+2026-12-23T02:22:54.657Z banner shot 11-awaiting-replay-1440-view
+2026-12-23T02:22:54.868Z banner label @390px box=25.6,342.0
+2026-12-23T02:22:54.942Z banner shot 12-awaiting-replay-390-view
+2026-12-23T02:22:54.942Z banner console errors 0; aborted off-host requests 0
+ui-state rc=0 0s 2026-12-23T02:22:55Z
+== ui run done 2026-12-23T02:22:55Z
+== ui stop 2026-12-23T02:22:55Z head 4cdafe8c09f135c638efc5ef1b61d516966275ce node v22.23.2
+3640 free
+== ui stop done 2026-12-23T02:23:07Z

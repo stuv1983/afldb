@@ -12,7 +12,8 @@ echo "== ui $phase $(date -u +%FT%TZ) head $(git rev-parse HEAD) node $(node -v)
 runin() { node --import tsx tools/v2/isolated-pg.ts run $DB -- "$@"; }
 case "$phase" in
 prep)
-  step ui.txt ui-copy IR create-db $DB --template afldb_v2_rb_p421_test
+  IR drop-db $DB --acknowledge-destroy $DB >> $O 2>&1 || true
+  step ui.txt ui-copy IR create-db $DB --template ${P421_UITPL:-afldb_v2_rb_p421_test}
   step ui.txt ui-seed runin env NODE_PATH=$NP node $P/scripts/ui-p.cjs seed $U
   tail -1 $E/logs/ui-seed.log >> $O
   ;;
@@ -29,7 +30,7 @@ run)
   for i in $(seq 1 90); do curl -s -m 3 -o /dev/null -w '%{http_code}' http://127.0.0.1:$PORTAPP/api/health 2>/dev/null | grep -q 200 && break; sleep 1; done
   echo "health $(curl -s -m 5 -o /dev/null -w '%{http_code}' http://127.0.0.1:$PORTAPP/api/health)" >> $O
   echo "unauthenticated GET discrepancies -> $(curl -s -m 20 -o /dev/null -w '%{http_code} %{redirect_url}' http://127.0.0.1:$PORTAPP/admin/player-links/discrepancies)" >> $O
-  step ui.txt ui-capture env NODE_PATH=$NP node $P/scripts/ui-p.cjs capture $U http://127.0.0.1:$PORTAPP
+  step ui.txt ui-capture env NODE_PATH=$NP node $P/scripts/ui-p.cjs ${P421_UIMODE:-capture} $U http://127.0.0.1:$PORTAPP
   cat $U/ui-capture.log >> $O
   step ui.txt ui-state runin node --import tsx $P/scripts/e2e-state.mts
   tail -1 $E/logs/ui-state.log > $E/e2e/state-ui.json

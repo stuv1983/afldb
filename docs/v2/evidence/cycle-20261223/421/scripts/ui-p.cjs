@@ -163,4 +163,64 @@ async function capture() {
   }
 }
 
-(mode === 'seed' ? seed() : capture()).catch((e) => { log(`FAILED ${e && e.stack ? e.stack.split('\n').slice(0, 3).join(' / ') : e}`); process.exit(1); });
+// Review RP MED-2: on a copy of the PRE-REPLAY candidate (ledger reinstated, acceptances not yet replayed) the page must
+// show the "not yet applied" banner and label each such acceptance "not yet replayed", never "changed evidence".
+async function banner() {
+  if (!/^http:\/\/127\.0\.0\.1:364[0-9]$/.test(base)) throw new Error('refusing: base must be loopback 3640-3649');
+  const { chromium } = require('@playwright/test');
+  const who = JSON.parse(readFileSync(join(out, 'admin.json'), 'utf8'));
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  let aborted = 0;
+  await context.route((url) => !['127.0.0.1', 'localhost'].includes(new URL(url).hostname), (r) => { aborted += 1; return r.abort(); });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  const results = {};
+  try {
+    await page.goto(`${base}/admin/login`);
+    const decline = page.getByRole('button', { name: 'Decline' });
+    if (await decline.count() > 0) await decline.click();
+    await page.locator('input[name="email"]').fill(who.email);
+    await page.locator('input[name="password"]').fill(who.password);
+    await page.locator('input[name="totp"]').fill(totp(who.secret));
+    await page.getByRole('button', { name: 'Sign in' }).click();
+    await page.waitForURL(/\/admin(?!\/login)/, { timeout: 20_000 });
+    for (const [width, height] of [[1440, 1000], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(`${base}${PAGE}`); await page.waitForSelector('h1');
+      const note = page.locator('p.notice[role="status"]');
+      const text = (await note.count()) > 0 ? await note.first().innerText() : '';
+      const box = (await note.count()) > 0 ? await note.first().boundingBox() : null;
+      results[`banner${width}`] = { present: text.includes('not yet applied'), text, box };
+      log(`banner @${width}px present=${text.includes('not yet applied')} box=${box && `${box.x.toFixed(1)},${box.width.toFixed(1)}`}`);
+      await page.screenshot({ path: join(out, `10-banner-${width}-view.png`) }); log(`shot 10-banner-${width}-view`);
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(`${base}${PAGE}`); await page.waitForSelector('h1');
+    // The decision history is a collapsed <details>: open every one so its labels are rendered text.
+    results.historiesOpened = await page.evaluate(() => { const d = [...document.querySelectorAll('main details')]; d.forEach((x) => { x.open = true; }); return d.length; });
+    const body = await page.locator('main').innerText();
+    results.labels = {
+      notYetReplayed: (body.match(/not yet replayed on this database/g) || []).length,
+      changedEvidence: (body.match(/does not cover the current evidence/g) || []).length,
+    };
+    log(`labels not-yet-replayed=${results.labels.notYetReplayed} changed-evidence=${results.labels.changedEvidence}`);
+    const first = page.locator('main details', { hasText: 'not yet replayed on this database' }).first();
+    if (await first.count() > 0) {
+      await first.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(out, '11-awaiting-replay-1440-view.png') }); log('shot 11-awaiting-replay-1440-view');
+      await page.setViewportSize({ width: 390, height: 844 });
+      await first.scrollIntoViewIfNeeded();
+      const box = await first.boundingBox();
+      results.label390 = box; log(`label @390px box=${box && `${box.x.toFixed(1)},${box.width.toFixed(1)}`}`);
+      await page.screenshot({ path: join(out, '12-awaiting-replay-390-view.png') }); log('shot 12-awaiting-replay-390-view');
+    }
+  } finally {
+    log(`console errors ${errors.length}${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}; aborted off-host requests ${aborted}`);
+    writeFileSync(join(out, 'ui-banner-results.json'), JSON.stringify(results, null, 2));
+    await browser.close();
+  }
+}
+
+(mode === 'seed' ? seed() : mode === 'banner' ? banner() : capture()).catch((e) => { log(`FAILED ${e && e.stack ? e.stack.split('\n').slice(0, 3).join(' / ') : e}`); process.exit(1); });

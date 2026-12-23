@@ -16,7 +16,9 @@ LABEL=$(node --import tsx -e "import('./tools/db/rebuild-test.ts').then((m) => c
 TSXR="node --conditions=react-server --import tsx"
 state() { IR run $1 -- node --import tsx $S/e2e-state.mts > $E/e2e/state-$2.json; }
 withpg() { local db=$1; shift; IR run $db -- bash -c "eval \"\$(node $S/pgenv.cjs)\"; $*"; }
-replay() { IR run $1 -- node --import tsx tools/migration/replay_data_issue_adjudications.ts ${2:+$2} --json $E/e2e/replay-$3.json; }
+replay() { IR run $1 -- node --import tsx tools/migration/replay_data_issue_adjudications.ts ${2:+$2} --expect-database $1 --json $E/e2e/replay-$3.json; }
+# review RP MED-2/MED-3: the checker's new gates, read-only, on one database
+gates() { IR run $1 -- node --import tsx $S/e2e-gates.mts > $E/e2e/gates-$2.json; }
 overrides() { IR run $1 -- $AFLDB_PYTHON -c "import os, sys; sys.path.insert(0, 'tools/migration'); import common, psycopg
 c = psycopg.connect(os.environ['AFLDB_IMPORT_DATABASE_URL']); common.replay_admin_overrides(c, 'players'); c.commit(); c.close(); print('players overrides replayed')"; }
 phase=$1
@@ -37,6 +39,8 @@ live)
   step e2e.txt live-state2 state $LIVE live2
   step e2e.txt live-replay-dry replay $LIVE "" live-dry
   tail -1 $E/logs/live-replay-dry.log >> $O
+  step e2e.txt live-gates gates $LIVE live
+  cat $E/e2e/gates-live.json >> $O
   ;;
 rebuild)
   IR drop-db $RB --acknowledge-destroy $RB >> $O 2>&1 || true
@@ -69,10 +73,18 @@ promote)
   step e2e.txt cand-state0 state $CAND cand0
   IR drop-db $PRE --acknowledge-destroy $PRE >> $O 2>&1 || true
   step e2e.txt pre-copy IR create-db $PRE --template $CAND
+  step e2e.txt cand-gates-before gates $CAND cand-before
+  cat $E/e2e/gates-cand-before.json >> $O
+  # review RP LOW-5: a replay pointed at the wrong database refuses before reading anything
+  IR run $CAND -- node --import tsx tools/migration/replay_data_issue_adjudications.ts --apply --expect-database afldb_prod > $E/logs/cand-replay-wrongdb.log 2>&1
+  echo "cand-replay-wrongdb rc=$? (must be non-zero)" >> $O
+  tail -2 $E/logs/cand-replay-wrongdb.log >> $O
   step e2e.txt cand-replay-dry replay $CAND "" cand-dry
   tail -1 $E/logs/cand-replay-dry.log >> $O
   step e2e.txt cand-replay replay $CAND --apply cand-apply
   tail -1 $E/logs/cand-replay.log >> $O
+  step e2e.txt cand-gates-after gates $CAND cand-after
+  cat $E/e2e/gates-cand-after.json >> $O
   step e2e.txt cand-state1 state $CAND cand1
   step e2e.txt cand-replay2 replay $CAND --apply cand-apply2
   tail -1 $E/logs/cand-replay2.log >> $O
@@ -95,6 +107,8 @@ changed)
   step e2e.txt chg-replay replay $CHG --apply chg-apply
   tail -3 $E/logs/chg-replay.log >> $O
   step e2e.txt chg-state state $CHG chg
+  step e2e.txt chg-gates gates $CHG chg
+  cat $E/e2e/gates-chg.json >> $O
   ;;
 *) echo "unknown phase"; exit 2 ;;
 esac

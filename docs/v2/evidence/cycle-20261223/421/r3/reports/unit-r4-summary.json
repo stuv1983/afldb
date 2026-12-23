@@ -1,0 +1,16 @@
+{
+ "numTotalTestSuites": 2289,
+ "numPassedTestSuites": 2289,
+ "numFailedTestSuites": 0,
+ "numPendingTestSuites": 0,
+ "numTotalTests": 14804,
+ "numPassedTests": 14780,
+ "numFailedTests": 0,
+ "numPendingTests": 24,
+ "numTodoTests": 0,
+ "success": true,
+ "startTime": 1797991554071,
+ "skippedFiles": [
+  "tests/special-records-replay-parity.test.ts"
+ ]
+}

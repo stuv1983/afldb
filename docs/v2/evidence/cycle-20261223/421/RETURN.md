@@ -1,389 +1,273 @@
 # Stream P return: AFLDB-ISSUE-421 (data_issues decisions across rebuild and promotion) + AFLDB-ISSUE-419 (Q1-Q5)
 
-Status: **DONE** (23 Dec 2026). Final head on `claude/c23-421`, pushed: the commit after `daf11ba2` that adds this RETURN and the LEDGER-PROPOSAL to `docs/v2/evidence/cycle-20261223/421/`. There is no PR; the coordinator
-opens it. Nothing is merged and no shared database, service or production system was touched.
+**Status: DONE, after review RP rework** (23 Dec 2026).
+- Pushed head: code `4cdafe8c`, plus one evidence commit on top (its SHA is in the handback) on `claude/c23-421`.
+- Previous handback head: `7a957ba4`.
+- Review RP of `7a957ba4`: MERGE-WITH-FIXES (0 CRIT/HIGH, 3 MED, 6 LOW). Its findings are dispositioned in section 0.
+- There is no PR; the coordinator opens it.
+- Nothing is merged, and no shared database, service or production system was touched.
 
-Worktree `D:\dev\afldb-c23-421`, branch `claude/c23-421`, from origin/main `8aaf8be0`. Linux workspace
-`/mnt/ssd/afldb-cycle-20261223/P`, with a private cluster on 127.0.0.1:55710 and an app on port 3640.
+**Workspaces:**
+- Windows worktree `D:\dev\afldb-c23-421`, branch `claude/c23-421`, from origin/main `8aaf8be0`.
+- Linux workspace `/mnt/ssd/afldb-cycle-20261223/P`, with a private cluster on 127.0.0.1:55710 and an app on port 3640.
 
-**Migration: 120, `src/db/migrations/120_data_issue_adjudications.sql`.**
+**Migration: 120, `src/db/migrations/120_data_issue_adjudications.sql`.** It is kept, and changed in this round: two
+triggers (LOW-3).
+- **DEV deploy:** a normal DEV deploy of a main that contains 120 is refused at the ISSUE-339 gate unless approved with
+  `-ExpectedLedgerBefore N -ExpectedLedgerAfter 120`. With that approval it applies 120 through `db:migrate` and then
+  runs `db:privileges`.
+- **CAND-M:** 120 is not in CAND-M `3439bb3f`, which is unchanged.
 
-**Does a normal DEV deploy of a main containing 120 auto-apply it to afldb_dev?**
-- **Not by default.** `deploy/sync-dev.ps1` runs `db:migrate`, but the ISSUE-339 preflight gate refuses an unapproved
-  pending migration (`deploy/sync-dev-remote.sh:1113`, "unapproved pending: 120_data_issue_adjudications.sql
-  (approve with -ExpectedLedgerBefore N -ExpectedLedgerAfter 120)").
-- **With that approval it does.** Given `-ExpectedLedgerBefore <afldb_dev's current count> -ExpectedLedgerAfter 120`,
-  the same deploy applies 120 to afldb_dev automatically through `db:migrate`, and then runs `db:privileges`.
-- 120 is not in CAND-M `3439bb3f`, which is unchanged.
-
-**Proposal:** resolve ISSUE-421 on merge (the E2E supports it). Keep ISSUE-419 open for owner Q1 and Q5. See
-LEDGER-PROPOSAL.md.
+**Proposal: resolve ISSUE-421 on merge.** All three of review RP §4's conditions now hold: MED-1 is fixed, MED-2 is
+enforced, and the MED-3 gate exists. ISSUE-419 stays open, for the owner to confirm Q2-Q4, answer Q1 and Q5, and run
+the production residual count. See LEDGER-PROPOSAL.md.
 
 ---
 
+## 0. Review RP: disposition per finding
+
+| Finding | Disposition | Where |
+|---|---|---|
+| **MED-1** replay vs concurrent reopen | **Fixed.**<br>- `replayBacklog` and `replayDob` take their row locks (the mutations' order), then `ADJUDICATION_SUBJECT_LOCK_SQL`, then re-read `ADJUDICATION_HEAD_SQL` (`stillHead`). If the head is no longer the same `accepted` id they apply nothing, with the new outcome **`superseded`**.<br>- `RESOLVE_SQL` adds `a.decision = 'accepted' AND NOT EXISTS (… n.supersedes_id = a.id)`; 0 rows is `superseded`, not a throw.<br>- **Race test:** a held, uncommitted import-role reopen; the replay is proven blocked on its lock through `pg_locks`; then the reopen commits. Expected outcome `superseded`, with the reopened row left open. **It fails on the pre-fix code:** mutation run §4.5. | `tools/migration/replay_data_issue_adjudications.ts`; `src/lib/data-issue-adjudication.ts`; `tests/integration/draftguru-import.test.ts` |
+| **MED-2** replay documented, not enforced | **Fixed. The enforcement is a new read-only promotion-check phase, `--phase adjudications`** (live database only, both environments, no freeze record).<br>- It refuses while any standing acceptance is replayable but unapplied. The rule is `REPLAYABLE_ACCEPTANCES_SQL`, the replay's own `applied` rule, read-only.<br>- **Why not `--phase production`:** it runs BEFORE §8's post-promotion replays (the `players` override replay must precede the discrepancy replay, because a replayed date is part of the evidence). So `--phase production` reports the count as **INFO**, naming the step, and the new phase is the gate after the replays.<br>- **Procedure:** `docs/production-promotion.md` §8 step 1 and §13 (DEV), and the acceptance checklist.<br>- **Page:** a banner ("N recorded acceptance(s) are not yet applied on this database …"), and a distinct state `awaiting_replay` ("not yet replayed on this database"), which wins over "changed evidence".<br>- Tests: DB-free gate, phase, wiring and label tests; an integration case where the prediction names the acceptance before the replay and nothing after; E2E gates before and after the replay; a UI capture (§4.4). | `tools/db/promotion-check.ts`, `tools/db/promotion-inventory.ts`, `src/db/queries/player-discrepancies.ts`, `page.tsx`, `docs/production-promotion.md`, `tests/db-promotion-check.test.ts`, `tests/player-link-mutations.test.ts` |
+| **MED-3** residual-loss gate | **Fixed.** `--phase pre-cutover` runs `gateUnledgeredResolutions` (`UNLEDGERED_RESOLUTIONS_SQL`):<br>- it lists every resolved `unlinked_player_with_games` / `dob_conflict` row with a human resolution and no `details.acceptance.adjudication_id`. Excluded: writer resolutions, `linked to player …`, and reopened rows. Every resolved `dob_conflict` counts, because the birth-date passes delete and never resolve;<br>- it **REFUSES** while there is one, unless `--acknowledge-unledgered-resolutions <n>` matches exactly. It is then a WARN that still lists the rows;<br>- the same read-only SQL is in `docs/production-promotion.md` §3, to run **before** the freeze, while re-accepting through the page is still possible; a DB-free test pins the runbook's predicate to the code;<br>- **no backfill in migration 120**;<br>- production has not been read. That count is the owner's open item. | same files |
+| **LOW-1** reopen after a token-only player gains an AFL Tables identity | **Fixed.** The reopen reads the subject from the ledger row named by `details.acceptance.adjudication_id`, and requires that it still resolves to exactly this player (`subjectPlayersSql`, now shared with the replay). Otherwise it refuses with an accurate message.<br>Integration case: token acceptance, then an AFL Tables profile is attached, then the reopen succeeds under the recorded `manual_admin_edit:` subject. Unit refusal cases are included. | `player-discrepancies.ts`; `tests/integration/dob-enrichment-issues.test.ts`; `tests/player-link-mutations.test.ts` |
+| **LOW-2** database-local audit ids | **Fixed.** `auth_audit_log` details now carry `subjectKey` on accept and reopen, and the mutations return it. §8 states that `data_issue_id` / `issueId` name a row only in the database they were written in. | `actions.ts`, `player-discrepancies.ts`, docs §8 |
+| **LOW-3** append-only by grants only | **Fixed.**<br>- `data_issue_adjudications_append_only`: BEFORE UPDATE OR DELETE, FOR EACH STATEMENT, refusing every role including the owner (migration 116's pattern). TRUNCATE stays allowed, because the promotion's one TRUNCATE empties the candidate copy.<br>- `data_issue_adjudications_reopen_supersedes_acceptance`: AFTER INSERT, FOR EACH ROW. A reopen must supersede an `accepted` row. It fires at end of statement, so a COPY in any order is checked.<br>- Rollback note in the migration.<br>- **The E2E found a defect in the first version** (`b2677109`): pg_restore runs with an empty search_path and the check named the table unqualified, so the promotion's reinstatement failed. Fixed in `efe3a3d8`: the table is schema-qualified and the search_path pinned. A test inserts a reopen under an empty search_path (§4.2).<br>- Test cleanups lift the trigger inside one owner transaction. | migration 120; `tests/integration/privileges.test.ts` |
+| **LOW-4** two unchanged-evidence paths reopen | **Documented, not changed.** Both fail safe. §8 now states that every `evidence_changed` after a promotion needs a human look, and describes both paths. No integration case was added for them (time); they are listed as known limits. | docs §8 |
+| **LOW-5** replay CLI guards | **Fixed.**<br>- `--expect-database <name>` refuses a mismatch before anything is read. Proven in the E2E: `--expect-database afldb_prod` on the candidate gave rc 1, "nothing was read or written".<br>- `lock_timeout` 5 s and `statement_timeout` 300 s.<br>- `parseReplayArgs` is exported and unit-tested.<br>- The runbook commands use the flag. | replay tool; docs §8; `tests/player-link-mutations.test.ts` |
+| **LOW-6** evidence shown but not bound | **Documented as a stated decision** in §8: it matches the writers' own rule. | docs §8 |
+| INFO-5 comment | Fixed (`ADJUDICATION_HEAD_SQL` is not a row lock). | lib |
+| Ledger wording | **Softened.**<br>- Q2, Q3 and Q4 are "addressed by the implementation, owner to confirm".<br>- "Caution lifted" is removed; the caution stands until 120 is deployed and the owner confirms Q3.<br>- No owner question is recorded as settled. | LEDGER-PROPOSAL.md |
+| Migration 120 | Kept. Changed only by the two triggers. | |
+
+Known residual, not a finding: the DOB acceptance (issue, then player, then subject lock) and the DOB reopen (issue,
+then subject lock, then player) take their locks in different orders. Both already existed. A collision needs a writer
+to file a new open row in between, and ends in a detected deadlock (40P01), which the admin path maps to the retryable
+"busy" message and which rolls a replay back whole. Nothing is silently written.
+
 ## 1. Findings
 
-### ISSUE-421 root cause (traced, then reproduced end to end)
+Unchanged from the first handback, except where section 0 says otherwise.
 
-1. `data_issues` is import-writable (migration 001, registered by 045). `tools/db/promotion-inventory.ts` has no entry
-   for it, so a promotion keeps the **rebuilt** copy.
-2. Each writer honours a human decision only when it is a resolved row in the **same** database:
-   - `tools/rebuild/draftguru/backlog_issues.sql` reads the latest resolved non-writer resolution for the issue key;
-   - the three birth-date passes read the adjudicated `(external_id, asserted, existing_at_detection)` fingerprints
-     of the same `entity_id`.
+**Root cause:**
+- `data_issues` is import-writable, and a promotion keeps the rebuilt copy.
+- The writers honour a human decision only as a resolved row in the same database.
+- So every acceptance came back open, and `dob_disputed` was set again.
+- Reproduced end to end again in this round: the rebuild holds every row open, with 0 accepted and 0 ledger rows.
 
-   A rebuilt database has neither, so every acceptance comes back open, and `players.dob_disputed` is set again.
-   Nothing reports the loss.
-3. Reproduced. The second real rebuild (`afldb_v2_rb_p421b_test`) holds 3,523 `data_issues`, all open, with 0 accepted,
-   0 ledger rows and 2 disputed players. The live copy it would replace held 7 acceptances and 1 reopen.
-4. A secondary hazard, now closed: the DOB adjudicated set was keyed on `entity_id` (a player id). Carrying it across a
-   rebuild by id would let an acceptance land on a different person if the ids were renumbered.
+**Design:**
+- an append-only, production-owned ledger, keyed on stable identity and the adjudicated evidence by value;
+- reinstated on promotion;
+- replayed after the `players` override replay;
+- an acceptance is applied only to the same subject presenting covered evidence;
+- an audited reopen.
 
-### Design choice (owner principles, established mechanisms)
+**Found and fixed during validation:**
+- F-1 (`777f9d45`, advisory lock instead of FOR UPDATE);
+- F-2 (`4348de60`, `->`/`@>` precedence);
+- F-3 (inventories moved to 120);
+- **F-4 (`efe3a3d8`, this round):** the new reopen trigger failed the pg_restore reinstatement under an empty
+  search_path.
 
-The fix follows the existing production-owned human ledgers that already survive promotion
-(`afl_api_identity_adjudications`, 104; `award_proposals`, 111):
+Coordinator note (stream R, the `player-discrepancies.ts` header) was addressed in the first round.
 
-- **Append-only ledger.** `data_issue_adjudications` grants SELECT and INSERT only; no role holds UPDATE, DELETE or
-  TRUNCATE.
-- **Reinstated from the pre-cutover backup.** The inventory entry is `reinstate`, `compare: equal`, order 20, after
-  `auth_users`.
-- **Keyed on stable identity only**, so there is no lineage remap:
-  - backlog: `draftguru-person:<player_url>`, which is the writer's own issue key;
-  - birth date: the player's durable identity from `resolvePlayerIdentity`, either `afltables:<profile path>` or
-    `manual_admin_edit:<token>`.
-- **Bound to the adjudicated evidence by value**, with a CHECK that `evidence_fingerprint = md5(evidence::text)`:
-  - backlog: `{"reported_games": n}`;
-  - birth date: every assertion (pass key, source record, asserted date, date at detection), plus the stored date.
-- **Replayed after promotion** by `tools/migration/replay_data_issue_adjudications.ts`, after the `players` override
-  replay. The latest decision per subject decides.
-  - An acceptance is re-applied only when the same subject still presents covered evidence:
-    - backlog: the same games, and the person is still unlinked and in the backlog;
-    - birth date: the identity resolves to exactly one player; every current assertion is among the accepted ones
-      (jsonb containment of complete four-field objects); the stored date is the same.
-  - Otherwise the row is left open and listed as `evidence_changed`, `no_open_issue`, `unresolved_identity` or
-    `ambiguous_identity`.
-  - A `reopened` head applies nothing.
-  - The replay writes no ledger, `data_edits` or `auth_audit_log` row. It keeps the original administrator and reason
-    in `details.acceptance`, adding the ledger id and a `replayed` marker.
-- **Per-person safeguards:**
-  - an acceptance can never move to another person (the subject is the durable identity, and the coverage check
-    names the source record);
-  - a birth-date acceptance is **refused** for a player without exactly one durable identity;
-  - nothing links, unlinks, creates a player or writes `players.dob`.
+**ISSUE-419 Q1-Q5:**
+- Q1: not built (owner).
+- Q2: audited reopen implemented.
+- Q3: equals ISSUE-421.
+- Q4: transactional ledger record.
+- Q5: not covered (owner).
+- Q2-Q4 are addressed by the implementation, owner to confirm.
+- R2-L1 fixed (first round, 4 of 4 at 390 px).
 
-### Found and fixed during validation (invisible to the DB-free fakes)
+## 2. Changes
 
-- **F-1 (`777f9d45`):** every acceptance on a real database failed with "permission denied for table
-  data_issue_adjudications".
-  - Cause: the head read used `SELECT ... FOR UPDATE`, which needs UPDATE, and the append-only grant deliberately
-    withholds it.
-  - Fix: a transaction-scoped advisory lock on (type, subject) before the head read. Migration 120's unique indexes
-    remain the backstop: one first decision per subject, and no decision superseded twice.
-- **F-2 (`4348de60`):** every applied birth-date replay failed with "operator does not exist: boolean -> unknown".
-  - Cause: `->` and `@>` share one precedence level and associate left, so `a -> 'assertions' @> b -> 'assertions'`
-    parsed as `((a -> 'assertions') @> b) -> 'assertions'`.
-  - Fix: every operand is parenthesised.
-- **F-3 (`6ceea84c`, `4348de60`):** inventories that pin "the latest migration" were moved per their own procedures:
-  - `tools/v2/gap029-ops/profile.production.env` expects 120 (digest `3f4392a1…`) and the pending list
-    `119_draftguru_gate_app_read.sql 120_data_issue_adjudications.sql`; the release base stays production's 118;
-  - the gap029-ops test literals moved with it, and the simulated future migration is now 121;
-  - the reference-data post-045 list now includes `data_issue_adjudications`;
-  - the season-seal call-site count went from 58 to 59 (the reopen's `data_edits` call);
-  - `privileges.test` records the fifteenth registry exception and adds a dedicated shape test.
-
-### Coordinator note (Stream R), addressed
-
-The `src/db/queries/player-discrepancies.ts` header no longer credits migrations 039/056 for afldb_app read on
-`player_link_resolutions`. It now says:
-- 039/056 cover `data_issues`, `draft_persons`, `draft_picks` and `player_birth_evidence`;
-- **119** covers `player_link_resolutions`, including its note;
-- **120** covers the ledger, through `grant_app_read()` in the migration. App read is fail-closed, and the new
-  `privileges.test` case pins app SELECT and its `app_readable_tables` registration.
-
-### ISSUE-419 Q1-Q5, under the owner principles
-
-| Q | Answer on this branch |
-|---|---|
-| Q1: adopt the source date? | **Not built** (owner decision; see section 5). Corrections stay in the Data Editor with its evidence rules. |
-| Q2: manual reopen? | **Implemented, audited.** "Reopen this acceptance" requires a reason (10-1,000 characters) and the same permission as accepting (`data.playerLinks` for backlog, `data.dataEditor` for birth dates). It appends a `reopened` ledger row superseding the acceptance, marks the accepted row `details.reopened` and opens a fresh row (birth date: `reopened_from`; `data_edits` `dob_conflict_reopened`; `dob_disputed` recomputed). It writes `auth_audit_log` `data_issue.reopened`. A reopen is refused unless the row is a ledger-backed acceptance whose head is that acceptance, the subject still resolves, and no open row exists. The birth-date passes stop treating a reopened adjudication as adjudicated. |
-| Q3: promotion carry-over | **= ISSUE-421, fixed** (above). |
-| Q4: transactional record of a backlog acceptance | **Closed.** The ledger row commits in the same transaction as the resolution; `auth_audit_log` remains the activity log. |
-| Q5: `dob_internal_conflict` | **Not covered** (owner decision; see section 5). |
-
-Owner principles, as now enforced:
-- an explicit reason is required (DB CHECK, non-blank and at most 1,000 characters, plus server validation);
-- only authorised admins act (server-action permission checks);
-- every acceptance and reopen is audited (ledger row in the same transaction, plus `auth_audit_log`);
-- accepted items stay visible in history (per-row "Decision history", read from the ledger and labelled standing,
-  evidence changed, reopened or superseded);
-- changed evidence is distinguishable from unchanged (fingerprint and coverage; the replay outcome
-  `evidence_changed`; the history label);
-- no auto-linking and no DOB replacement;
-- every decision is reversible through the audited reopen.
-
-**R2-L1 fixed:** `DecisionBlock` is `position: sticky; left: 0`, capped at `min(48rem, calc(100vw - 3rem))`, with normal
-wrapping. At 390 px it measured x=25.6, width 342.0, right edge 367.6, PASS in all 4 states captured (section 4.4).
-
-## 2. Changes (23 files, +1,891/-169 against `8aaf8be0`)
-
-- **New:**
-  - `src/db/migrations/120_data_issue_adjudications.sql`
-  - `src/lib/data-issue-adjudication.ts` (constants plus SQL fragments: evidence, fingerprint, coverage, head, subject
-    lock)
-  - `tools/migration/replay_data_issue_adjudications.ts` (CLI: dry run by default, `--apply`, `--json` written 0600;
-    usage errors return rc 2)
-- **Application:**
-  - `src/db/queries/player-discrepancies.ts`:
-    - ledger writes in both acceptances;
-    - identity refusal;
-    - `reopenDiscrepancy`;
-    - read models (`adjudications`, `reopenable`, `labelAdjudications`);
-    - lock, timeout and deadlock mapping to the retryable "busy" message;
-    - corrected header.
-  - `src/app/admin/player-links/discrepancies/{actions.ts, AcceptForm.tsx, page.tsx}`: reopen action and form,
-    history, badges, R2-L1 layout.
-- **Writers:** `tools/migration/enrich_birth_dates{,_afltables,_from_club_lists}.py` exclude reopened adjudications.
-- **Promotion and privileges:**
-  - `tools/db/promotion-inventory.ts` (entry plus acceptance checklist);
-  - `tools/maintenance/privileges.sql` (import re-grant);
-  - `docs/production-promotion.md` (§1 row; §8 replay step with commands).
-- **Profile:** `tools/v2/gap029-ops/profile.production.env` (ledger 120).
+Against `8aaf8be0`: 84 files changed, +5,780 / -175 at `4cdafe8c` (this includes the round-1 evidence already committed). This round (`7a957ba4..4cdafe8c`): 15 source and test files.
+- `src/lib/data-issue-adjudication.ts`:
+  - outcome `superseded`;
+  - `subjectPlayersSql` and `playerProfileCountSql` (shared);
+  - `REPLAYABLE_ACCEPTANCES_SQL` (MED-2), and `UNLEDGERED_RESOLUTIONS_SQL` with its writer-resolution constants (MED-3);
+  - INFO-5 comment.
+- `tools/migration/replay_data_issue_adjudications.ts`:
+  - `stillHead` re-check and the guarded `RESOLVE_SQL` (MED-1);
+  - `parseReplayArgs`, `--expect-database`, lock and statement timeouts (LOW-5).
+- `src/db/migrations/120_data_issue_adjudications.sql`: the two triggers and their functions (LOW-3, F-4), and the
+  rollback note.
+- `src/db/queries/player-discrepancies.ts`:
+  - `awaiting_replay` state and `awaitingReplay` counts (MED-2);
+  - the reopen follows the ledger subject (LOW-1);
+  - `subjectKey` in results (LOW-2).
+- `src/app/admin/player-links/discrepancies/{page.tsx, actions.ts}`: banner and label (MED-2); `subjectKey` in audit
+  details (LOW-2).
+- `tools/db/promotion-check.ts`:
+  - `gateAdjudicationReplay`, `gateUnledgeredResolutions`;
+  - the standalone `--phase adjudications`;
+  - `--acknowledge-unledgered-resolutions` (pre-cutover only);
+  - production INFO;
+  - usage header.
+- `tools/db/promotion-inventory.ts`: the `adjudications` phase (live only) and two acceptance-checklist items.
+- `docs/production-promotion.md`:
+  - §3: the before-freeze residual count with the exact read-only SQL;
+  - §5: the pre-cutover gate;
+  - §8: `--expect-database`, `--phase adjudications`, locks, and the known limits (LOW-2, LOW-4, LOW-6);
+  - §13: the DEV command.
 - **Tests (extended, no new files):**
-  - `tests/player-link-mutations.test.ts`
-  - `tests/db-promotion-check.test.ts`
-  - `tests/gap029-ops.test.ts`
-  - `tests/reference-data.test.ts`
-  - `tests/v2-season-seal.test.ts`
-  - `tests/integration/{dob-enrichment-issues, draftguru-import, release-gates, privileges}.test.ts`
-- **Evidence:** `docs/v2/evidence/cycle-20261223/421/` and `.../419/`.
-
-Regression cases mapped to the brief:
-
-| Brief case | Where |
-|---|---|
-| acceptance → import | draftguru-import (real importer after the acceptance); dob-enrichment (real reconcile); E2E live phase (real imports) |
-| acceptance → complete rebuild | dob-enrichment `rebuildIssues` simulation + replay; draftguru-import rolled-back rebuild + replay; release-gates; E2E real rebuild |
-| acceptance → promotion | db-promotion-check (inventory and plan reinstate everywhere); E2E real plan truncate/reinstate/resync + replay |
-| repeated unchanged imports | draftguru-import (writer rerun all zero); dob-enrichment (idempotent replay, unchanged writer); E2E (live imports, imports after promotion, replay ×3) |
-| changed source evidence | draftguru-import (games changed after rebuild → `evidence_changed`); dob-enrichment (changed date, other source record, moved stored date); E2E changed phase |
-| missing / conflicting identity | dob-enrichment (refusal before an identity exists; `unresolved_identity`; `ambiguous_identity` for a second profile); mutations (identity refusal none or ambiguous) |
-| duplicate prevention | migration unique indexes; mutations (supersede); E2E (0 duplicate open keys in every state; replay never inserts) |
-| rollback and recovery | mutations (rollback); dob-enrichment (rolled back, then recovery); 40P01/55P03/57014 → busy |
-| audit attribution | replay keeps the original `admin_user_id` (dob-enrichment, draftguru-import, E2E); audit delta 0 on replay |
-| negative: other person / record | dob-enrichment: person B untouched, other source record path not covered, renumbered player R found by identity only |
+  - `tests/db-promotion-check.test.ts`: new describe, 4 cases;
+  - `tests/player-link-mutations.test.ts`: reopen mock, LOW-1 refusals, `subjectKey`, label states, CLI guards;
+  - `tests/integration/draftguru-import.test.ts`: MED-1 race test; MED-2/MED-3 SQL checks in the rebuilt case;
+    trigger-aware cleanup;
+  - `tests/integration/dob-enrichment-issues.test.ts`: LOW-1 case; trigger-aware cleanup;
+  - `tests/integration/privileges.test.ts`: trigger definitions, owner UPDATE/DELETE refused, reopen-of-reopen refused,
+    restore search_path.
 
 ## 3. Commits and branch
 
-`claude/c23-421`, from `8aaf8be0`, pushed with `git push -u origin claude/c23-421`. No force push, nothing to main.
+`claude/c23-421`, pushed with `git push` (no force, nothing to main).
 
 | Commit | Content |
 |---|---|
-| `15435116` | fix: ISSUE-421 ledger, replay and audited reopen |
-| `edd0b9f6` | feat: ISSUE-419 decision history, reopen form, R2-L1 |
-| `196a3e80` | test: ISSUE-421/419 coverage |
-| `9a63d66f` | fix: replay CLI main-module check |
-| `777f9d45` | fix: subject advisory lock, not FOR UPDATE (F-1) |
-| `6ceea84c` | chore: production ledger profile and inventories to 120 (F-3) |
-| `4348de60` | fix: coverage SQL precedence (F-2); privileges shape test |
-| `daf11ba2` | docs: cycle evidence 421/419 |
-| (final) | docs: RETURN + LEDGER-PROPOSAL copies into the evidence directory |
+| `15435116` … `7a957ba4` | first round (see the earlier RETURN in `421/RETURN-round1.md`) |
+| `b2677109` | review RP fixes: MED-1, MED-2, MED-3, LOW-1/2/3/5, docs |
+| `efe3a3d8` | F-4: reopen trigger schema-qualified, search_path pinned; restore-path test |
+| `4cdafe8c` | banner command wraps at 390 px (found by the MED-2 capture) |
+| (evidence commit, SHA in the handback) | docs: cycle evidence r3 (`421/r3/`, `421/r3-attempt1/`, `419/ui-r3/`), harness, RETURN and LEDGER-PROPOSAL copies |
 
 ## 4. Tests
 
-Host streamanator, Node v22.23.2, `.venv` Python. Every run below is on revision `4348de60` unless stated otherwise.
+Host streamanator, Node v22.23.2, `.venv` Python 3.12. Final code head **`4cdafe8c`**; the DB-backed runs are at `efe3a3d8` (see the revision note). Harness: `421/scripts/` (`chain-all.sh`, which runs `chain6.sh`,
+`chain8.sh` and `chain7.sh`). Every database is a disposable `afldb_v2_*_test` on the private cluster.
 
-### 4.1 Final runs (revision `4348de60`, all on streamanator, Node v22.23.2)
+### 4.1 Final runs
 
-| Run | Command (wrapped in `heavy.sh`; harness in `421/scripts/`) | Passed / failed / skipped | Exit |
-|---|---|---|---|
-| Full DB-free suite | `node node_modules/vitest/vitest.mjs run --exclude "tests/integration/**"`, via `checks.sh r2` | **14,775 / 0 / 24** (221 files: 220 passed, 1 skipped) | 0 |
-| Typecheck | `npx tsc --noEmit -p tsconfig.json` | clean | 0 |
-| Lint gate | `npm run lint:gate` | PASSED: 338 errors in 43 files, at the ratchet baseline; no new debt | 0 |
-| Focused integration, per-file mode | `isolated-pg run afldb_v2_p421pf_test -- env AFLDB_TEST_PER_FILE_DB=all … vitest run` over draftguru-import, dob-enrichment-issues, admin-draft, draft-linkage, release-gates, privileges and db-promotion-receipts; seeded + bridged base copy | **265 / 0 / 7** | 0 |
-| Promotion receipts suite (real `swapSql()` and `rollbackSql()` on migrated databases, including 120) | `isolated-pg run afldb_v2_i322_base_test -- vitest run tests/integration/db-promotion-receipts.test.ts`, after migrate, privileges and the three templates | **7 / 0 / 0** | 0 |
+| Check | Command (harness) | Passed / failed / skipped | Exit | Revision |
+|---|---|---|---|---|
+| DB-free suite | `vitest run --exclude "tests/integration/**"` (`checks.sh r4`) | **14,780 / 0 / 24** (files 220 passed, 1 skipped: `special-records-replay-parity`, the known 24) | 0 (820 s) | `4cdafe8c` |
+| Typecheck | `npx tsc --noEmit -p tsconfig.json` | clean | 0 | `4cdafe8c` |
+| Lint gate | `npm run lint:gate` | PASSED (ratchet: 338 errors in 43 files = baseline; existing debt, not clean lint) | 0 | `4cdafe8c` |
+| Focused integration | per-file DBs on a copy of the bridged base (`itest.sh pf r3`): draftguru-import 35, dob-enrichment-issues 31, privileges 46, admin-draft 56, draft-linkage 11, release-gates 87 | **266 / 0 / 7** (the 7 are `db-promotion-receipts`, which needs its own templates and runs as the receipts row) | 0 (1,587 s) | `efe3a3d8` |
+| Receipts | `db-promotion-receipts.test.ts` with its i322 templates (`receipts.sh r3`) | **7 / 0 / 0** | 0 | `efe3a3d8` |
+| E2E survival | `e2e.sh` live, rebuild, promote, changed + `compare.cjs` (§4.3) | **12 / 12** checks true; every stage rc 0 except the intended negative | 0 | `efe3a3d8` |
+| MED-1 mutation | `chain8.sh` (§4.5) | **34 / 1 / 0**: the one failure is the target | 1 (expected) | `efe3a3d8` mutated, then restored (status 0) |
+| UI | `ui.sh` banner mode, production build (§4.4) | banner and label present, 0 console errors | 0 | `4cdafe8c` |
 
-About the skips:
-- **Focused integration:** the 7 skips are `db-promotion-receipts`, which runs only under its own `afldb_v2_i322_base_test`
-  launcher. It was then run under that launcher (the next row): 7 / 0 / 0.
-- **DB-free:** the 24 skips are pre-existing environment gates (a non-22 Node, `AFLDB_LEGACY_SQLITE`, and similar). They
-  are listed one by one in `421/reports/unit-r2-summary.json`. The total of 14,799 tests is unchanged from the r1 run.
+**Revision note.** The DB-backed rows ran at `efe3a3d8`. `4cdafe8c` changes one JSX attribute only (`style={{ overflowWrap: 'anywhere' }}` on the banner's command span). It touches no SQL, no query and no tool, so the DB-free, typecheck, lint and UI rows were re-run at `4cdafe8c` and the integration, receipts and E2E rows were not. The DB-free suite gave the same counts at `efe3a3d8` (`unit-r3`: 14,780 / 0 / 24).
 
-### 4.2 Earlier runs (failures found and fixed, not hidden)
+### 4.2 Earlier runs in this round (failures found and fixed, not hidden)
 
-- **r1 DB-free on `196a3e80`: 14,767 / 8 / 24, exit 1.** The 8 failures were all "latest migration" inventories:
-  - gap029-ops (6);
-  - reference-data post-045 list (1);
-  - season-seal call sites (1).
+- **Chain6 attempt 1 at `b2677109`:**
+  - bases rebuilt (rc 0), E2E live (rc 0), E2E second rebuild (rc 0, 601 s);
+  - promote failed: **`cand-reinstate` rc 1**, `pg_restore: COPY failed for table "data_issue_adjudications": relation
+    "data_issue_adjudications" does not exist … PL/pgSQL function public.check_data_issue_adjudication_reopen()`;
+  - the candidate's ledger stayed empty, so the replay and both gates saw 0 subjects;
+  - stopped by PID, and the evidence was kept as `421/r3-attempt1/`;
+  - fixed in `efe3a3d8` (F-4), then everything re-run from the bases.
+- **Local Windows (non-authoritative):** typecheck clean. `db-promotion-check`, `player-link-mutations` and
+  `gap029-ops`: 843 passed. The 5 `reference-data` Python cases fail because psycopg is missing locally.
 
-  Each was moved by its own procedure in `6ceea84c` (F-3).
-- **r1 typecheck and lint gate on `196a3e80`:** both exit 0.
-- **pf r1 on `777f9d45`: 261 / 3 / 7, exit 1.** Causes:
-  - release-gates and dob-enrichment failed with "operator does not exist: boolean -> unknown" (F-2);
-  - privileges failed with "data_issue_adjudications: WRITABLE BUT NOT REGISTERED", now a documented exception with a
-    shape test.
+### 4.3 E2E (real rebuild, real promotion plan, replay, gates, changed evidence)
 
-  Fixed in `4348de60`.
-- **First E2E on `196a3e80`:** every acceptance was refused with "permission denied" (F-1, fixed in `777f9d45`). An
-  earlier E2E attempt targeted the bridged base, which has no backlog, and was abandoned. A rebuild target name outside
-  `afldb_v2_rb_*_test` was refused by the isolated-name rule and renamed. All are recorded in `421/e2e.txt` and
-  `421/chain.txt`.
-- **Local Windows (non-authoritative):** the 5 `reference-data` Python contract cases fail locally because psycopg is
-  missing there. They pass on Linux.
+Fresh, from scratch, at `efe3a3d8`:
+- Bases were rebuilt from scratch, because migration 120 changed (`base.sh resume`: real rebuild, then the bridged base).
+- **live:**
+  - 7 acceptances plus 1 audited reopen;
+  - re-imports (DraftGuru, DOB) left the ledger byte-identical;
+  - the dry-run replay gave already_applied 6, reopened 1;
+  - **gates: replay PASS (pending 0), unledgered PASS (0)**.
+- **rebuild:** a real unbridged rebuild (601 s, AFLDB-FINAL-VALIDATION PASSED 91 checks). It has 0 ledger rows and 0 accepted rows, which is the ISSUE-421 loss.
+- **promote:**
+  - steps: real plan, dumps, then the plan's line 77 `pg_restore --data-only --single-transaction --table=data_issue_adjudications` (rc 0 after F-4), resync, privileges, overrides;
+  - **`gates-before`: replay FAIL, pending 6** ("6 standing acceptance(s) are replayable but not applied: the discrepancy replay was skipped", listing ledger ids 1-6);
+  - **`--expect-database afldb_prod` on the candidate: rc 1**, "connected to afldb_v2_p421cand_test, not the expected afldb_prod; nothing was read or written";
+  - dry run, then apply: applied 6, reopened 1, superseded 0;
+  - **`gates-after`: replay PASS (0), unledgered PASS (0)**;
+  - second replay already_applied 6; re-imports then replay already_applied 6.
+- **changed** (a mutated DraftGuru count and DOB assertion): applied 4, **evidence_changed 2**, reopened 1. Gates PASS: the changed ones are not counted as pending, by design.
+- **compare: 12/12 true.** Among the checks:
+  - ledger reinstated byte-for-byte, and appended to by nothing;
+  - every fingerprint verifies;
+  - the candidate's decisions equal live's;
+  - birth dates and `dob_disputed` equal;
+  - idempotent second replay;
+  - no duplicate open issues;
+  - `data_edits` and `auth_audit_log` unchanged by the replay.
+- Files: `421/r3/e2e.txt`, `421/r3/e2e/gates-*.json`, `421/r3/e2e-compare.json`.
 
-### 4.3 E2E: real rebuild, real promotion plan, replay, changed evidence (revision `4348de60`)
+### 4.4 UI (MED-2 banner and "not yet replayed" label)
 
-Everything ran on the private cluster 127.0.0.1:55710 (`afldb_v2_isolated`). Every database is a disposable
-`afldb_v2_*_test`. Stage log with rc, duration and timestamps: `421/e2e.txt`. Survival checks:
-`421/e2e-compare.json`, **12 of 12 true**.
+Production build at `4cdafe8c`, on a copy of the PRE-REPLAY candidate (`afldb_v2_p421pre_test`), with a synthetic admin. Viewports 1440 and 390 px, the discrepancies page.
+- **Banner present at both widths:**
+  - 6 acceptances "not yet applied on this database";
+  - box at 390 px: x=16, w=358, within the 390 px viewport.
+- **Labels, with every decision history opened:**
+  - "not yet replayed on this database" × 6;
+  - "does not cover the current evidence" (changed evidence) × 0;
+  - the label box at 390 px: x=25.6, w=342.
+- Console errors 0; off-host requests 0; the unauthenticated GET is redirected to login (307).
+- **The first capture, at `efe3a3d8`, found a defect:** the banner's command path ran past the right edge at 390 px (`419/ui-r3/before-wrap-fix/10-banner-390-view.png`). Fixed in `4cdafe8c`. The re-capture shows it wrapping inside the notice (`419/ui-r3/10-banner-390-view.png`).
+- Seen, not changed: the long DraftGuru URL under a person's name is clipped at the row edge at 390 px. This is the existing table behaviour from round 1, not part of this change.
+- Images:
+  - `419/ui-r3/10-banner-1440-view.png`, `10-banner-390-view.png`;
+  - `11-awaiting-replay-1440-view.png`, `12-awaiting-replay-390-view.png`;
+  - `ui-banner-results.json`.
 
-1. **Live** (`afldb_v2_p421live_test`, a copy of the unbridged real rebuild `afldb_v2_rb_p421_test` at `196a3e80`):
-   - accepted 5 backlog people and 2 birth dates, then reopened 1 backlog acceptance, all through the real mutation
-     functions (`e2e-accept.mts`, synthetic super admin id 1). Result: 8 ledger rows, 7 accepted `data_issues` rows,
-     `dob_disputed` 2 → 0, 2 `data_edits`;
-   - ran the real DraftGuru import (`import_draftguru.py --label annual-html-20260826`, rc 0) and the real birth-date
-     stage (`enrich_birth_dates_afltables.py --label club-lists-20260905`, rc 0; "filed 0, updated 0, removed 0,
-     unchanged 0"). The backlog writer reported opened 0, refreshed 0, resolved 0, superseded 0;
-   - the `data_issues` md5 (`daa14fec…`) and the ledger md5 (`6af48888…`) were unchanged, with 0 duplicate open issues;
-   - dry-run replay: applied 0, already_applied 6, reopened 1.
-2. **Rebuild** (`afldb_v2_rb_p421b_test`): the real
-   `tools/db/rebuild-test.ts --target isolated --acknowledge-destroy afldb_v2_rb_p421b_test` (rc 0, 1,803 s, at
-   `777f9d45`; the later fix touches no rebuild code).
-   - Result: 3,523 `data_issues`, **all open, 0 accepted, 0 ledger rows, 2 disputed players**. This is the ISSUE-421
-     loss, reproduced.
-3. **Promotion** (`afldb_v2_p421cand_test`):
-   - `pg_dump -Fc` of live and rebuilt (PG* environment, no DSN in argv);
-   - the real `tools/db/promotion-check.ts --plan --environment dev …` (rc 0). Its `promotion-reinstate.sh` §2 carries
-     `--table=data_issue_adjudications`;
-   - candidate = template copy of the rebuild;
-   - the plan's `promotion-truncate.sql`, its 24 direct §2 `pg_restore` lines, and `promotion-resync-identity.sql`;
-   - `tools/db/privileges.ts`, then the `players` override replay;
-   - all rc 0;
-   - the ledger came back byte-identical (md5 `6af48888…`, 8 rows, every fingerprint verifies), with 0 accepted rows
-     before the replay.
-4. **Replay** (`tools/migration/replay_data_issue_adjudications.ts`, as afldb_import):
-   - dry run: applied 6, reopened 1;
-   - `--apply`: **applied 6, reopened 1**, rc 0;
-   - second `--apply`: **applied 0, already_applied 6**, rc 0, with `data_issues` md5 unchanged (`7fc2a558…`).
-   - Per subject, the current decision, resolution text, ledger id, original admin, stored date and `dob_disputed` equal
-     the live database's. Open 3,517 = live. Accepted rows 6 = live's 7 minus the reopened one, whose superseded
-     acceptance stays in the ledger.
-   - `data_edits` and `auth_audit_log` were unchanged by the replay.
-5. **Unchanged imports after promotion:**
-   - the real DraftGuru import and birth-date stage on the candidate (rc 0; the logged 2,384 s includes about 38 min
-     waiting for a heavy slot), then a third `--apply`: already_applied 6, reopened 1;
-   - `data_issues` md5 unchanged, the ledger unchanged, 0 duplicate open issues.
-6. **Changed evidence** (`afldb_v2_p421chg_test`, a pre-replay candidate copy):
-   - aaron_black reports one more game (then the real `backlog_issues.sql`: refreshed 1);
-   - Jack Hayes' first club-list assertion moves by one day;
-   - `--apply`: **applied 4, evidence_changed 2, reopened 1**;
-   - both changed subjects stay open for a new decision, and Jack Hayes is `dob_disputed` again;
-   - the unchanged subjects are re-applied;
-   - the earlier acceptances stay in the ledger (8 rows, unchanged).
+### 4.5 MED-1 mutation check (the race test fails without the fix)
 
-Not covered by the E2E, recorded rather than claimed:
-- the staged lineage tables (§2b-2e: `data_edits` and the other id-bearing tables), because their remap file cannot
-  address isolated database names;
-- the swap itself. The real `swapSql()` and `rollbackSql()` are exercised, with migration 120 present, by the receipts
-  suite in 4.1;
-- the per-subject negative cases (another person, another source record, renumbering, missing or ambiguous identity),
-  which are proven by the integration cases in section 2.
+`chain8.sh` mutated the replay back to the pre-fix behaviour:
+- `stillHead` returns `true`;
+- the `NOT EXISTS (… supersedes_id = a.id)` guard is removed from `RESOLVE_SQL`;
+- diff: `421/r3/logs/mutation.diff`.
 
-### 4.4 UI (ISSUE-419, R2-L1): isolated production build, synthetic admin
+It then ran `tests/integration/draftguru-import.test.ts` on a private copy of the base:
+- **34 passed, 1 failed, rc 1**;
+- the failure is `keeps an administrator acceptance through an unchanged re-import and reopens on changed games (AFLDB-ISSUE-419)`, which holds the race case: `AssertionError: expected [ 'applied' ] to deeply equal [ 'superseded' ]`. Without the fix, the replay re-resolves a subject an administrator has just reopened;
+- the file was restored from git: status 0, head `efe3a3d8`.
 
-- **Build and server:**
-  - `ui.sh build`: `npm run build` with `AFLDB_ENV=production` against the private copy `afldb_v2_p421ui_test` (from the
-    unbridged rebuild). rc 0, BUILD_ID `lazzHUqrBJbNKXjq-IJSg`, `/admin/player-links/discrepancies` dynamic;
-  - `ui.sh run`: `deploy/server-cluster.mjs` on 127.0.0.1:3640. Health 200; an unauthenticated GET of the page gives
-    307 to `/admin/login`.
-- **Playwright (Chromium; synthetic super admin with password and TOTP, created in the private copy only):**
-  - accept a birth date and a backlog person through the forms;
-  - view the history;
-  - reopen the birth date.
-- **Results:**
-  - R2-L1 at 390 px: **PASS in 4 of 4 states** (open birth date, open backlog, accepted plus history plus reopen form,
-    reopened open row). Every time the block measured x=25.6, width 342.0, right edge 367.6 against a 390 viewport;
-  - console errors 0;
-  - after the run: 3 ledger rows (2 accepted, 1 reopened superseding id 1) and 4 `auth_audit_log` rows.
-- **Fixture artefact:** the backlog acceptance shows "TIMEOUT" in the capture log. Its "row left the list" probe uses
-  `.first()`, which then matches the next backlog row. The database confirms that the acceptance committed (ledger
-  id 2), and the accepted view offers 2 reopens. The product is not at fault.
-- **Server stopped:** port 3640 free.
-- **Screenshots:** `419/ui/01…07`.
+The unmutated run passes it (35/0/0, §4.1). Log: `421/r3/mutation.txt`; report `421/r3/reports/mutation-draftguru-import.json`.
 
 ## 5. Blockers and owner decisions (none recorded as made)
 
-1. **Deploying migration 120.** This needs the approved DEV transition (`-ExpectedLedgerBefore N -ExpectedLedgerAfter
-   120`). Order: migration 120 plus `db:privileges` before the application code (ISSUE-027). In production it ships
-   with the release that carries it. Production's pending list is now 119 and 120 over its recorded 118. If CAND-M
-   (119) is released first, a follow-up commit moves `RELEASE_BASE_*` to 119 and the pending list to 120 alone (the
-   profile's own procedure).
-2. **Migration-number collision.** 120 is taken here. Any other stream adding a migration must renumber, or this one
-   must. The coordinator should check the other streams' returns before merge.
-3. **Resolutions outside the ledger.** Not covered: operator-SQL resolutions, settle or afl_api acknowledgements, and
-   v1 acceptances made before the ledger.
-   - Options: (a) a one-time read-only count on production before the next promotion (recommended), and if any matter
-     (b) backfill them as ledger rows through an owner-approved script.
-   - Recommended: (a) now; (b) only if (a) finds human resolutions.
-4. **Q1 "adopt the source date" action.**
-   - Options: (a) no action, corrections stay in the Data Editor (recommended); (b) an audited adopt action on this
-     page.
-   - Recommended (a): adopting is a DOB write, which the owner principles exclude here, and the Data Editor already
-     carries the evidence rules.
-5. **Q5 `dob_internal_conflict`.**
-   - Options: (a) defer until its writer has an adjudication rule (recommended); (b) extend the ledger's CHECK and
-     replay to it (a new migration).
-   - Recommended (a).
-6. **Accepting the ledger privilege shape.** App read is granted because the history is shown on the page; the same
-   reason text is already app-readable in `data_issues.details`. The owner may prefer no app read and a read through
-   the import pool; that is a one-line change plus the test.
+1. **Deploying migration 120** (unchanged): the approved DEV transition; 120 plus `db:privileges` before the code. If
+   CAND-M (119) is released first, a follow-up moves the profile base to 119 and the pending list to 120 (review RP
+   INFO-1: put that in the CAND-M release record).
+2. **Migration number:** 120 is taken here. The coordinator confirmed T and X add none; O is still to be checked.
+3. **The residual-loss count on production** (MED-3), before the next promotion: the §3 read-only SQL. Re-accept each
+   row found, or the owner records an accepted loss and passes the count to `--phase pre-cutover`.
+4. **Q1:** recommended (a), no adopt action.
+5. **Q5:** recommended (a), defer.
+6. **Q2-Q4:** owner to confirm the implementation.
+7. **Ledger privilege shape** (app read of the ledger): unchanged, owner may prefer no app read.
 
 ## 6. Evidence
 
 Committed under `docs/v2/evidence/cycle-20261223/`:
-- `421/e2e.txt`: the stage log, with every step's rc, duration and timestamp;
-- `421/chain.txt`;
-- `421/e2e-compare.json`;
-- `421/e2e/`: every state JSON and replay JSON;
-- `421/logs/`: per-step logs, plus the rebuild log tail;
-- `421/plan/`: the real promotion plan for the E2E dumps;
-- `421/scripts/`: the exact harness;
-- `421/reports/`: vitest JSON reports;
-- `419/ui/`: 8 screenshots, the capture log and `ui-results.json`.
+- `421/r3/`: this round's chain logs, stage files, state, replay and gate JSON, reports, and the mutation log and diff;
+- `421/r3-attempt1/`: the failed attempt (F-4);
+- `419/ui-r3/`: the banner screenshots and `ui-banner-results.json`;
+- `421/scripts/`: the harness, updated;
+- `421/RETURN-round1.md`: the first-round RETURN.
 
-Not committed: the synthetic admin credentials file and the dumps.
+The first round's evidence is unchanged. Not committed: dumps and the synthetic admin credentials.
 
 ## 7. Resources (all created by stream P this cycle)
 
-All on streamanator unless noted. Nothing shared was touched. No process of stream P is running.
+**Windows:**
+- worktree `D:\dev\afldb-c23-421`, branch `claude/c23-421` (pushed);
+- `D:\tmp\cycle-20261223\returns\P\`: RETURN.md, LEDGER-PROPOSAL.md, `scripts/`, bundles `p4.bundle` … `p6.bundle`, `ui-r3/`, and `r3/` (with `out-r3.tgz`). All created this cycle.
 
-- **Private cluster `afldb_v2_isolated`**, data under `/mnt/ssd/afldb-cycle-20261223/P/pg` (4.3 GB), port 55710.
-  **STOPPED** with `isolated-pg stop`; port 55710 is free. Its databases are kept on disk for inspection, and all are
-  disposable:
-  - `afldb_v2_rb_p421_test`: unbridged real rebuild at `196a3e80`; the live source;
-  - `afldb_v2_p421base_test`: seeded + bridged base; the integration template;
-  - `afldb_v2_rb_p421b_test`: the E2E second rebuild;
-  - `afldb_v2_p421live_test`, `afldb_v2_p421cand_test`, `afldb_v2_p421pre_test`, `afldb_v2_p421chg_test`;
-  - `afldb_v2_p421ui_test`: holds the synthetic admin.
+**Linux, `/mnt/ssd/afldb-cycle-20261223/P/`:**
+- `src` (detached at `4cdafe8c`, clean), `in/*.bundle`, `scripts/`, `bridge/`, `e2e/` (dumps, not committed), `evidence*/` (incl. `evidence-r3`, `evidence-r3-attempt1`), `out-r3.tgz`;
+- the private cluster `afldb_v2_isolated` on 127.0.0.1:55710 is **stopped**. Its disposable databases are all `afldb_v2_*p421*_test`: live, cand, pre, chg, rb_p421b, ui, plus the round-1 ones. `p421base` and `rb_p421` were dropped and rebuilt this round; `p421mut` was created and dropped.
 
-  That makes 8 databases, listed after the last run. The harness already dropped `afldb_v2_p421rb2_test`,
-  `afldb_v2_p421pf_test` (both runs), the per-file databases and every `afldb_v2_i322_*_test`. To remove everything: delete
-  `/mnt/ssd/afldb-cycle-20261223/P` after the coordinator no longer needs it. It also holds:
-  - `src`: a checkout at `4348de60` with its `.next` build and `.venv`;
-  - `e2e/`: `live.dump`, `rebuilt.dump`, the plan;
-  - `in/`: bundles `base.bundle`, `p1.bundle`, `p2.bundle`, `p3.bundle`;
-  - `bridge/`, `capture-root/`;
-  - `evidence/`: logs, reports, and `ui/admin.json`, the synthetic admin's credentials (0600, valid only in
-    `afldb_v2_p421ui_test`).
-- **App server** on 127.0.0.1:3640: stopped (port free).
-- **Windows:**
-  - worktree `D:\dev\afldb-c23-421` (branch `claude/c23-421`);
-  - `D:\tmp\cycle-20261223\returns\P\`: RETURN.md, LEDGER-PROPOSAL.md, `scripts/` (harness copies plus `q421.mts`,
-    `listdb.sh`, `chain*.sh`);
-  - scratchpad bundles `p2.bundle` and `p3.bundle`, plus `dig.mts`, under
-    `C:\Users\stuar\AppData\Local\Temp\claude\s\809767335173\scratchpad\`.
+**Stopped and verified:** port 3640 is free, no P server is running, and the chain processes have ended. The chain6 attempt 1 and the queued chain were stopped by PID (`killtree.sh`).
+
+**Not touched:** shared `afldb_dev`, `afldb_test`, DEV services, production, CAND-M, and every quarantined path.
+
+**Cleanup:** the owner or coordinator may drop the `afldb_v2_*p421*_test` databases and remove `/mnt/ssd/afldb-cycle-20261223/P` after the merge. Stream P deleted nothing it did not create.
 
 ## 8. LEDGER-PROPOSAL
 
-`D:\tmp\cycle-20261223\returns\P\LEDGER-PROPOSAL.md`. It proposes resolving ISSUE-421 on merge, keeping ISSUE-419 open
-for Q1 and Q5, the IssuesIndex lines and the CHANGELOG entry.
+`D:\tmp\cycle-20261223\returns\P\LEDGER-PROPOSAL.md`, with a copy in `421/`. It proposes:
+- ISSUE-421 RESOLVED on merge;
+- ISSUE-419 open, with the residual count as its open item and Q2-Q4 for the owner to confirm;
+- the IssuesIndex lines and the CHANGELOG entry.
