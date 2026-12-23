@@ -56,6 +56,19 @@ Classic filter and search fields measured above); Stats Desk sets one token, `--
 Classic 35 %. A design's own fields (Footy Record's search, Stats Desk's header search, Club Archive's fields) keep their own
 rules and do not change. C4e (field colours for untyped, email and password inputs) stays Classic-only.
 
+**Amendment D, Club Archive entry (written after the Club Archive base measurement, which finished after the D code commit
+`447ede9e`; no Club Archive code was written).** The D mechanism declared above (the zero-specificity placeholder rule reaches
+the reused Classic fields a design does not style itself) already covers the one Club Archive failure, so nothing further
+changes:
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **D3** Club Archive placeholder in the reused Classic fields (`.filter-grid`, `.filter-range`) at the design's `--text-faint` (by the D rule, no Club Archive CSS) | Placeholder text ("Search players", "Min", "Max") darker in light, lighter in dark. Measured 4.34:1 (Chromium light, `#757575`), 3.40:1 (Firefox light, `#8a8680`) and 3.72:1 (Chromium dark); after 6.26 (light) and 6.19 (dark). | 390, 1440 | Club Archive `/players`, `/records/*` filters | Club Archive as it is now |
+
+Not a failure (judgement): Club Archive's header search hides its placeholder at narrow widths on purpose (its colour equals
+the field, 1.00:1) because the visible label carries the same words (`club-archive.css`, V-2); a hidden placeholder is not
+text content. Unchanged.
+
 **Amendment C4g (declared before any C4g code was drafted): two staff fields the C4f rule cannot reach** (base admin pass,
 synthetic super admin on the isolated build only, Chromium 151, 320/390/1440):
 
