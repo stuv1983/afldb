@@ -22,8 +22,10 @@ test('Grid Solver Validation', async ({ page }) => {
   const playerInput = page.locator('legend:has-text("Row 2")').locator('..').locator('input[type="search"]').first();
   await playerInput.fill('Archie Roberts');
   
-  // Wait for dropdown
-  const suggestion = page.locator('li:has-text("Archie Roberts")').first();
+  // Wait for dropdown. Two players share the name: the 1930s Archie Roberts (debut 1932), whose teammates never
+  // played in the 2010s, and the Essendon Archie Roberts (debut 2024), whose teammates did. The empty cell below
+  // is the 1932 player's, so pick him by his career span rather than by suggestion order, which ranking decides.
+  const suggestion = page.locator('li:has-text("Archie Roberts")').filter({ hasText: ' · 1932–' }).first();
   await suggestion.waitFor();
   await suggestion.click();
 
