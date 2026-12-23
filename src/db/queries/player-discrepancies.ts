@@ -1023,14 +1023,19 @@ export async function reopenDiscrepancyLocked(tx: Tx, input: {
     if (open) return { ok: false, error: `Issue ${open.id} is already open for this player; decide that one instead. Nothing was changed.` };
   }
 
+  // Review RP round 2 R2-LOW-2: one lock order for every decision on a subject — the issue row, then (birth date) the
+  // player row, then the per-subject advisory lock — the order the acceptance and the replay take. Locking the player
+  // only after the subject lock let a concurrent acceptance (player, then subject) and this reopen (subject, then
+  // player) deadlock (40P01).
+  const [before] = playerId === null ? [null] : await tx<{ disputed: boolean; dob: string | null }[]>`
+    SELECT dob_disputed AS disputed, dob::text AS dob FROM players WHERE id = ${playerId} FOR UPDATE`;
+  if (playerId !== null && !before) return { ok: false, error: 'The player no longer exists. Nothing was changed.' };
+
   await tx.unsafe(ADJUDICATION_SUBJECT_LOCK_SQL, [input.issueType, subjectKey]);
   const [head] = await tx.unsafe<{ id: string; decision: string }[]>(ADJUDICATION_HEAD_SQL, [input.issueType, subjectKey]);
   if (!head || head.id !== row.adjudicationId || head.decision !== 'accepted') {
     return { ok: false, error: 'A later decision has been recorded for this discrepancy; reload the page. Nothing was changed.' };
   }
-  const [before] = playerId === null ? [null] : await tx<{ disputed: boolean; dob: string | null }[]>`
-    SELECT dob_disputed AS disputed, dob::text AS dob FROM players WHERE id = ${playerId} FOR UPDATE`;
-  if (playerId !== null && !before) return { ok: false, error: 'The player no longer exists. Nothing was changed.' };
 
   const ledger = await appendAdjudication(tx, {
     issueType: input.issueType, subjectKey, decision: 'reopened', reason: checked.reason,

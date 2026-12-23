@@ -1,0 +1,22 @@
+2026-12-23T09:38:45.418Z capture console errors 0; aborted off-host requests 0
+2026-12-23T09:38:45.461Z capture FAILED page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3711/admin/login / Call log: /   - navigating to "http://127.0.0.1:3711/admin/login", waiting until "load"
+2026-12-23T10:09:31.089Z capture shot 01-open-1440-full
+2026-12-23T10:09:31.153Z capture dob row player 6356
+2026-12-23T10:09:31.620Z capture whitespace-only reason: ERROR A resolution reason is required. Nothing was changed.
+2026-12-23T10:09:31.766Z capture shot 02-whitespace-reason-refused-1440-view
+2026-12-23T10:09:32.971Z capture accept dob 6356: row left the list after refresh
+2026-12-23T10:09:59.994Z capture accept backlog "Aaron Black": TIMEOUT
+2026-12-23T10:10:00.453Z capture fit accepted birth-date decision + history + reopen @1440px: block x=316.0 w=768.0 -> PASS
+2026-12-23T10:10:00.605Z capture shot 03-accepted-history-1440-view
+2026-12-23T10:10:00.909Z capture shot 03-accepted-history-1440-full
+2026-12-23T10:10:01.382Z capture fit accepted birth-date decision + history + reopen @390px: block x=25.6 w=342.0 -> PASS
+2026-12-23T10:10:01.473Z capture shot 03-accepted-history-390-view
+2026-12-23T10:10:02.172Z capture reopen dob 6356: row left the list after refresh
+2026-12-23T10:10:03.078Z capture shot 04-after-reopen-history-1440-view
+2026-12-23T10:10:03.930Z capture fit reopened open row @1440px: block x=316.0 w=768.0 -> PASS
+2026-12-23T10:10:04.079Z capture shot 05-reopened-open-1440-view
+2026-12-23T10:10:05.060Z capture shot 04-after-reopen-history-390-view
+2026-12-23T10:10:05.820Z capture fit reopened open row @390px: block x=25.6 w=342.0 -> PASS
+2026-12-23T10:10:05.882Z capture shot 05-reopened-open-390-view
+2026-12-23T10:10:05.882Z capture reopened marker 1440=1 390=1; open row naming origin 1440=1 390=1
+2026-12-23T10:10:05.882Z capture console errors 0; aborted off-host requests 0

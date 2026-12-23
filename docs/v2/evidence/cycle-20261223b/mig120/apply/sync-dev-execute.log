@@ -1,0 +1,128 @@
+﻿Deploy target: arm@10.0.40.100
+Project dir:   /home/arm/projects/afldb
+Service:       afldb
+Health URL:    http://127.0.0.1:3100/api/health
+Readiness:     120 s timeout / 2 s interval
+ISSUE-107 gate: off
+Remote ref:    dev-v2-main
+Pinned to:     79c755ae62f650f020f22576d0c638261da2b0f9 (fast-forward only; no git pull)
+
+Phase:         execute (gate, then mutation)
+Steps:         checkout install migrate health (migration-only route, AFLDB-ISSUE-346; build and restart skipped)
+Acceptance:    ok:200
+Evidence:      /mnt/ssd/afldb/records/deploy-preflight
+
+[deploy] >>> enter project directory
+[deploy] >>> show host
+[deploy] host: streamanator
+[deploy] >>> show directory
+[deploy] directory: /home/arm/projects/afldb
+[deploy] >>> select nvm-managed Node when present
+[deploy] node binary: /home/arm/.nvm/versions/node/v22.23.2/bin/node
+[deploy] >>> show node version
+[deploy] node: v22.23.2
+[deploy] >>> enforce Next.js Node floor
+[deploy] >>> show npm version
+[deploy] npm: 10.9.8
+[deploy] >>> show current revision
+[deploy] before: a46d8917 dev-v2-main
+[deploy] >>> fetch Git refs with prune
+[deploy] >>> deploy gate (readiness to mutate)
+[preflight] INFO phase -- execute
+[preflight] INFO planned mutation steps -- checkout install migrate health (migration-only route, AFLDB-ISSUE-346; build and restart skipped)
+[preflight] PASS expected host -- streamanator
+[preflight] PASS expected repository (primary checkout at the project directory) -- /home/arm/projects/afldb
+[preflight] PASS expected origin -- git@github.com-afldb-deploy:stuv1983/afldb.git
+[deploy] Remote working tree:
+[deploy] - tracked modifications: 0
+[deploy] - known operational untracked: 12
+[deploy] - unknown untracked: 0
+[deploy] known operational artifact path(s) (preserved):
+[deploy]   .afldb-release-route
+[deploy]   .env.bak-issue272-u1b-20261010-191158
+[deploy]   .env.bak-pre385-20261207T232429Z
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-15-2201.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-15-2203.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-22-0444.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-09-26-0941.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-01-1936.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2019.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2044.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-03-2047.json
+[deploy]   docs/rebuild-manifests/afltables_fitzroy_core/settle-2026-2026-10-06-1334.json
+[preflight] PASS working tree holds only permitted operational files -- exact allowlist
+[preflight] PASS branch namespace and existence -- dev-v2-main (current: dev-v2-main)
+[preflight] PASS expected upstream -- origin/main at 082994d6
+[preflight] PASS target revision -- 79c755ae62f650f020f22576d0c638261da2b0f9 on dev-v2-main; 4 commit(s) behind the published tip of origin/main
+[preflight] INFO local main is preserved, not deployed -- main at 242fa276b7b0fcb2613918984e82791faa1143d6 (diverged from the target)
+[preflight] INFO preserved state digest -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=12/66ca75b1126eceaa env=<redacted: digest of the DEV .env>
+[preflight] PASS migration target is the assessed database -- db:migrate --target dev reads AFLDB_OWNER_DATABASE_URL from the same single .env line
+[preflight] PASS migration set is one db:migrate accepts -- 120 well-formed, unique-numbered name(s), the same set as origin/main
+[preflight] INFO checkout change outside src/db/migrations -- 297 file(s)
+[preflight] PASS required configuration present in .env (names only) -- 9 name(s)
+[preflight] PASS free disk space -- 56 GiB >= 10 GiB
+[preflight] PASS available memory -- 21802 MiB >= 2100 MiB
+[preflight] PASS runtime matches the service -- build and service both v22.23.2
+[preflight] PASS no running job or writer timer inside the deploy window -- 45 min; timers: afldb-settle-afl-api afldb-settle-afltables afldb-email-intake
+[preflight] PASS approval window -- open until 2026-12-23T09:39:00Z
+[preflight] PASS acceptance address reachable from the workstation -- HTTP 200; owner sign-in is still a manual step
+[preflight] PASS database identity -- afldb_dev afldb_owner via AFLDB_OWNER_DATABASE_URL (read-only session)
+[preflight] PASS applied migrations match the target revision -- 119 applied, names and checksums equal (ledger sha 18a27a8595d7b016)
+[preflight] PASS approved migration transition -- 119 -> 120 (pending 120_data_issue_adjudications.sql)
+[preflight] PASS verified database backup -- /home/arm/backups/afldb-c23b-mig120-20261223T0659Z (ledger 119/119_draftguru_gate_app_read.sql, read 2026-12-23T06:59:15Z)
+[preflight] INFO recoverable application artifact -- not evaluated: migration-only run (nothing is built or restarted)
+[preflight] INFO release route -- not evaluated: migration-only run (no build, no restart)
+[preflight] INFO gate result -- READY: target 79c755ae62f650f020f22576d0c638261da2b0f9 on dev-v2-main
+[deploy] >>> switch to the target branch if needed
+[deploy] >>> fast-forward to the assessed revision
+[deploy] pinned revision: dev-v2-main at 79c755ae62f650f020f22576d0c638261da2b0f9 (upstream origin/main at 082994d6)
+[deploy] >>> revalidate the checkout
+[preflight] PASS checkout revalidation -- dev-v2-main at 79c755ae62f650f020f22576d0c638261da2b0f9; main and stashes as expected
+[deploy] >>> show deployed revision
+[deploy] after: 79c755ae dev-v2-main
+[deploy] >>> install dependencies
+powershell : npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see 
+https://eslint.org/version-support for other options.
+At line:1 char:651
++ ... ecute.log'; powershell -NoProfile -ExecutionPolicy Bypass -File D:\de ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn deprec... other options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+added 427 packages, and audited 428 packages in 19s
+
+160 packages are looking for funding
+  run `npm fund` for details
+
+19 vulnerabilities (10 moderate, 6 high, 3 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+[deploy] >>> revalidate before migration
+[preflight] PASS pre-migration revalidation -- ledger unchanged since the gate; no running job
+[deploy] >>> run database migrations
+
+> afldb@0.1.0 db:migrate
+> tsx tools/db/migrate.ts --target dev
+
+AFLDB migrations -> dev (afldb_owner@127.0.0.1:5432/afldb_dev)
+  120 migration file(s), 119 already applied
+
+  applying 120_data_issue_adjudications.sql ... ok (258 ms)
+
+Applied 1 migration(s).
+[deploy] >>> post-migration parity
+[preflight] PASS post-migration parity -- 120/120, names and checksums equal
+[deploy] >>> capture serving build identity (build skipped)
+[deploy] serving BUILD_ID (not rebuilt): AQCXt31AyXDW5E09JghCr
+[deploy] >>> wait for healthy service readiness
+[deploy] health ready after 0s and 1 probe(s): {"status":"ok","database":"ok","latencyMs":13}
+[deploy] >>> verify preserved state
+[preflight] PASS preserved state after deploy -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=12/66ca75b1126eceaa env=<redacted: digest of the DEV .env>
+[preflight] evidence: /mnt/ssd/afldb/records/deploy-preflight/20261223T074029Z-streamanator-a46d891799eb-execute-2403467.txt (exit 0)

@@ -1,0 +1,21 @@
+isolated-pg: afldb_v2_i322_base_test verified (cluster afldb_v2_isolated, 127.0.0.1:55810); running node
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-cycle-20261223b/Q/src[39m
+
+[90mstdout[2m | tests/integration/db-promotion-receipts.test.ts[2m > [22m[2mAFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases[2m > [22m[2mthe REAL swapSql() renames production aside and promotes the candidate; every receipt digest is unchanged
+[22m[39m[ISSUE-322 superuser rename step: swap] SELECT pg_terminate_backend(pid) | ALTER DATABASE "afldb_v2_i322_live_test" RENAME TO "afldb_v2_i322_pre_test"; | ALTER DATABASE "afldb_v2_i322_cand_test" RENAME TO "afldb_v2_i322_live_test";
+
+[90mstdout[2m | tests/integration/db-promotion-receipts.test.ts[2m > [22m[2mAFLDB-ISSUE-322 receipts promotion: real swap and rollback on disposable migrated databases[2m > [22m[2mthe REAL rollbackSql() restores the original names; every receipt digest is unchanged and the roles are untouched
+[22m[39m[ISSUE-322 superuser rename step: rollback] SELECT pg_terminate_backend(pid) | ALTER DATABASE "afldb_v2_i322_live_test" RENAME TO "afldb_v2_i322_cand_test"; | ALTER DATABASE "afldb_v2_i322_pre_test" RENAME TO "afldb_v2_i322_live_test";
+
+ [32m✓[39m tests/integration/db-promotion-receipts.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1593[2mms[22m[39m
+     [33m[2m✓[22m[39m the generated LOCK holds the receipts table against another session until the transaction ends [33m 527[2mms[22m[39m
+     [33m[2m✓[22m[39m "production" holds receipts and is dumped in full (pg_dump --format=custom) as the owner [33m 320[2mms[22m[39m
+     [33m[2m✓[22m[39m an empty candidate passes the promotion transaction; the receipts trigger is untouched [33m 326[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 21:05:40
+[2m   Duration [22m 2.77s[2m (transform 593ms, setup 166ms, import 638ms, tests 1.59s, environment 0ms)[22m
+
+JSON report written to /mnt/ssd/afldb-cycle-20261223b/Q/evidence/reports/receipts-r1.json

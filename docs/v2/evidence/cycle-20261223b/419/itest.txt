@@ -1,0 +1,55 @@
+fetched; head 517331bda5abbf98eaf3496cad6c1726cf5c6476 status 0
+== fetch 517331bda5abbf98eaf3496cad6c1726cf5c6476 done 2026-12-23T07:33:50Z
+== itest r1 2026-12-23T07:34:24Z head 517331bda5abbf98eaf3496cad6c1726cf5c6476 node v22.23.2 status 0
+pf-copy-r1 rc=0 44s 2026-12-23T07:35:08Z
+drop-db: afldb_v2_q419pf_test dropped
+== itest r2 2026-12-23T08:50:51Z head 517331bda5abbf98eaf3496cad6c1726cf5c6476 node v22.23.2 status 0
+pf-copy-r2 rc=0 4s 2026-12-23T08:50:55Z
+pf-run-r2 rc=1 2417s 2026-12-23T09:31:12Z
+       × evidence, fingerprint and cover are defined and stable on NULL stored dates and missing fields 22ms
+stdout | tests/integration/draft-linkage.test.ts > Grid Solver draft criteria on the real linked population (read-only, production compiler) > the ISSUE-221 "No data" square is gone: national top-10 × any career is a populated cell
+ FAIL  tests/integration/draftguru-import.test.ts > DraftGuru reload guard, AFLDB-ISSUE-348 (afldb_test)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/dob-enrichment-issues.test.ts > DOB enrichment issue reconciliation (AFLDB-ISSUE-090) > administrator acceptance is an adjudication for the canonical stage (AFLDB-ISSUE-419) > evidence, fingerprint and cover are defined and stable on NULL stored dates and missing fields
+ Test Files  2 failed | 4 passed (6)
+      Tests  1 failed | 266 passed (267)
+pf-drop-r2 rc=0 1s 2026-12-23T09:31:13Z
+== pf r2 done 2026-12-23T09:31:13Z
+fetched; head a0792de9510438dec30dc45eb1caeccb22146ff1 status 0
+== fetch a0792de9510438dec30dc45eb1caeccb22146ff1 done 2026-12-23T09:32:03Z
+== itest-rerun r3 2026-12-23T09:32:03Z head a0792de9510438dec30dc45eb1caeccb22146ff1 node v22.23.2 status 0
+pf-copy-r3 rc=0 4s 2026-12-23T09:32:07Z
+pf-run-r3 rc=0 1895s 2026-12-23T10:03:42Z
+ Test Files  2 passed (2)
+      Tests  67 passed (67)
+pf-drop-r3 rc=0 1s 2026-12-23T10:03:43Z
+== rerun r3 done 2026-12-23T10:03:43Z
+== checks r1 done 2026-12-23T10:05:31Z
+== receipts r1 2026-12-23T10:05:31Z head a0792de9510438dec30dc45eb1caeccb22146ff1 node v22.23.2 status 0
+refused: afldb_v2_i322_pre_test does not exist
+refused: afldb_v2_i322_cand_test does not exist
+refused: afldb_v2_i322_live_test does not exist
+refused: afldb_v2_i322_nonempty_test does not exist
+refused: afldb_v2_i322_base_test does not exist
+rc-create-r1 rc=0 1s 2026-12-23T10:05:34Z
+rc-migrate-r1 rc=0 2s 2026-12-23T10:05:36Z
+rc-privileges-r1 rc=0 1s 2026-12-23T10:05:37Z
+rc-tpl-nonempty-r1 rc=0 1s 2026-12-23T10:05:38Z
+rc-tpl-live-r1 rc=0 1s 2026-12-23T10:05:39Z
+rc-tpl-cand-r1 rc=0 0s 2026-12-23T10:05:39Z
+rc-run-r1 rc=0 4s 2026-12-23T10:05:43Z
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+refused: afldb_v2_i322_pre_test does not exist
+drop-db: afldb_v2_i322_cand_test dropped
+drop-db: afldb_v2_i322_live_test dropped
+drop-db: afldb_v2_i322_nonempty_test dropped
+drop-db: afldb_v2_i322_base_test dropped
+== receipts r1 done 2026-12-23T10:05:46Z
+== itest-dob r4 2026-12-23T10:48:00Z head 9b524a460ad0903e35ad75c4fbb9b259a7247d5b node v22.23.2 status 0
+pf-copy-r4 rc=0 3s 2026-12-23T10:48:03Z
+pf-run-r4 rc=0 41s 2026-12-23T10:48:44Z
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+pf-drop-r4 rc=0 1s 2026-12-23T10:48:45Z
+== dob r4 done 2026-12-23T10:48:45Z

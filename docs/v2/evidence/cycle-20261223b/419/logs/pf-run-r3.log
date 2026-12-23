@@ -1,0 +1,61 @@
+isolated-pg: afldb_v2_q419rr_test verified (cluster afldb_v2_isolated, 127.0.0.1:55810); running env
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/mnt/ssd/afldb-cycle-20261223b/Q/src[39m
+
+ [32m✓[39m tests/integration/draftguru-import.test.ts [2m([22m[2m35 tests[22m[2m)[22m[33m 1623977[2mms[22m[39m
+       [33m[2m✓[22m[39m imports the accepted Stage A population [33m 41609[2mms[22m[39m
+       [33m[2m✓[22m[39m is idempotent over identical inputs [33m 52889[2mms[22m[39m
+       [33m[2m✓[22m[39m records the unbridged matching backlog as one open issue per person, and a re-run adds none (AFLDB-ISSUE-416) [33m 52252[2mms[22m[39m
+       [33m[2m✓[22m[39m keeps an administrator acceptance through an unchanged re-import and reopens on changed games (AFLDB-ISSUE-419) [33m 108519[2mms[22m[39m
+       [33m[2m✓[22m[39m does not touch an admin-created pick it does not own [33m 44499[2mms[22m[39m
+       [33m[2m✓[22m[39m links a person through an admissible bridge [33m 93614[2mms[22m[39m
+       [33m[2m✓[22m[39m halts and rolls back when a bridge contradicts an explicit decision [33m 21018[2mms[22m[39m
+       [33m[2m✓[22m[39m is idempotent when the same bridge dataset is loaded twice [33m 146771[2mms[22m[39m
+       [33m[2m✓[22m[39m halts and creates no replacement when a bridge names an unregistered afltables target [33m 68254[2mms[22m[39m
+       [33m[2m✓[22m[39m export_person_bridge --resolve-against withholds an unregistered identity, and the filtered deployment dataset imports with 0 HALTs [33m 111264[2mms[22m[39m
+       [33m[2m✓[22m[39m halts, creates no replacement player, and changes nothing [33m 56870[2mms[22m[39m
+       [33m[2m✓[22m[39m leaves an admin-owned row sharing a source row's natural key untouched [33m 37877[2mms[22m[39m
+       [33m[2m✓[22m[39m preserves an admin link across a source reload [33m 75994[2mms[22m[39m
+       [33m[2m✓[22m[39m halts when one person carries contradictory decisions across two picks [33m 64595[2mms[22m[39m
+       [33m[2m✓[22m[39m replays a durable admin override after a destructive DraftGuru reload [33m 89554[2mms[22m[39m
+       [33m[2m✓[22m[39m replays a real selection_facts correction, and leaves every other source field alone [33m 137491[2mms[22m[39m
+       [33m[2m✓[22m[39m leaves an administrator-created player and selection standing through a reload [33m 46986[2mms[22m[39m
+       [33m[2m✓[22m[39m rolls back partial source mutations and records a failed batch [33m 82251[2mms[22m[39m
+     [33m[2m✓[22m[39m an identity reload that carries the audited pick (NULL pick_number) unchanged is not refused [33m 36876[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses an audited pick the snapshot does not carry — normal run and --dry-run — and writes nothing [33m 49589[2mms[22m[39m
+     [33m[2m✓[22m[39m a changed dg_person_id on an audited person is a refused rewrite (D-5) [33m 16986[2mms[22m[39m
+     [33m[2m✓[22m[39m a reviewed reconciliation naming the exact keys and digest is the only way past; REPLACE_CLUB needs an owner ruling [33m 71451[2mms[22m[39m
+     [33m[2m✓[22m[39m a column an active override covers is not an effect: the replay restores it (ISSUE-160) [33m 52520[2mms[22m[39m
+     [33m[2m✓[22m[39m matches a reload key with a NULL component NULL-safely, as reload_keyed does [33m 464[2mms[22m[39m
+ [32m✓[39m tests/integration/dob-enrichment-issues.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 35154[2mms[22m[39m
+   [33m[2m✓[22m[39m AFLDB-ISSUE-412: the resolved Python imports psycopg (absence fails, never skips) [33m 307[2mms[22m[39m
+       [33m[2m✓[22m[39m tests 1/2: rerunning is idempotent and the issue identity is stable [33m 752[2mms[22m[39m
+       [33m[2m✓[22m[39m test 3: two club files retain distinct assertions for one player [33m 392[2mms[22m[39m
+       [33m[2m✓[22m[39m test 6: an unprocessed file's scope is untouched by a partial run [33m 745[2mms[22m[39m
+       [33m[2m✓[22m[39m test 7: an authoritative agreement removes the assertion [33m 732[2mms[22m[39m
+       [33m[2m✓[22m[39m test 8: a present but unmatchable record is retained, not treated as cessation [33m 753[2mms[22m[39m
+       [33m[2m✓[22m[39m test 9: a record deleted from a processed file is cleaned up [33m 723[2mms[22m[39m
+       [33m[2m✓[22m[39m test 4: an existing register assertion survives a club-list run untouched [33m 375[2mms[22m[39m
+       [33m[2m✓[22m[39m test 5: an existing club-list assertion survives a real register run untouched [33m 451[2mms[22m[39m
+       [33m[2m✓[22m[39m test 24: a fixture-source run cannot touch the real afltables population [33m 458[2mms[22m[39m
+       [33m[2m✓[22m[39m test 25: an empty asserted population is refused unconditionally (§4 check 1) [33m 777[2mms[22m[39m
+       [33m[2m✓[22m[39m test 26: an over-threshold drop is refused, then permitted only with --acknowledge-population-drop (§4 check 2) [33m 810[2mms[22m[39m
+       [33m[2m✓[22m[39m test 27: an equal-or-larger asserted population passes with no false positive (§11.5, recovery direction) [33m 831[2mms[22m[39m
+       [33m[2m✓[22m[39m test 28: an external_identity_conflict is refiled, never duplicated (D4) [33m 1522[2mms[22m[39m
+       [33m[2m✓[22m[39m test 10: an identical legacy-shape (B) resolved assertion is not refiled [33m 387[2mms[22m[39m
+       [33m[2m✓[22m[39m test 11: an identical v2 resolved assertion is not refiled [33m 376[2mms[22m[39m
+       [33m[2m✓[22m[39m test 12: a materially changed assertion (different asserted date) is filed as new [33m 392[2mms[22m[39m
+       [33m[2m✓[22m[39m test 13: a changed baseline (players.dob moved) is filed as new [33m 377[2mms[22m[39m
+       [33m[2m✓[22m[39m test 14: suppression is assertion-specific -- a resolved register conflict does not suppress a new club-list one [33m 381[2mms[22m[39m
+       [33m[2m✓[22m[39m test 19: clears when no unresolved DOB issue remains [33m 774[2mms[22m[39m
+       [33m[2m✓[22m[39m test 20: stays true when another unresolved DOB issue remains [33m 748[2mms[22m[39m
+       [33m[2m✓[22m[39m test 21: becomes true when a new unresolved DOB issue appears [33m 366[2mms[22m[39m
+       [33m[2m✓[22m[39m files, refreshes nothing, preserves other passes, honours adjudication, removes a vanished dispute and never writes a date [33m 367[2mms[22m[39m
+       [33m[2m✓[22m[39m accepts through the admin path, survives an unchanged re-run, refiles a changed assertion, never writes the date [33m 12133[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m67 passed[39m[22m[90m (67)[39m
+[2m   Start at [22m 20:35:39
+[2m   Duration [22m 1683.42s[2m (transform 1.02s, setup 21.58s, import 2.04s, tests 1659.13s, environment 1ms)[22m
+
+JSON report written to /mnt/ssd/afldb-cycle-20261223b/Q/evidence/reports/integration-r3.json

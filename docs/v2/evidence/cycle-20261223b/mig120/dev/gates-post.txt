@@ -1,0 +1,24 @@
+2026-12-23T07:41:35Z
+--- gates.mts (Q_DEV=1)
+{"db":"afldb_dev","sessionReadOnly":"on","ledger":{"n":120,"last":"120_data_issue_adjudications.sql","has120":true},"adjudicationRows":0,"adjudicationTriggers":["data_issue_adjudications_append_only","data_issue_adjudications_reopen_supersedes_acceptance"],"dataIssues":[],"replayablePrediction":0,"unledgeredRows":0,"replay":{"gate":"data_issue adjudications replayed: no standing acceptance left unapplied (AFLDB-ISSUE-421)","verdict":"PASS","pending":0,"lines":["no standing acceptance is replayable but unapplied"]},"unledgered":{"gate":"unledgered human data_issues resolutions a promotion would lose (AFLDB-ISSUE-421 residual)","verdict":"PASS","count":0,"lines":["0 rows: every human resolution of the two types is in the ledger"]}}
+rc=0
+--- npm run db:promotion:check -- --environment dev --phase adjudications --database afldb_dev
+AFLDB-ISSUE-125 promotion check — environment 'dev' (live afldb_dev), phase 'adjudications'
+  mode      : READ-ONLY (server-enforced), no DDL, no DML, no restore path
+  target    : afldb_dev via AFLDB_OWNER_DATABASE_URL (database name replaced; DSN host/role unchanged: afldb_dev -> afldb_dev)
+
+[PASS] Database identity
+       database : afldb_dev
+       role     : afldb_owner
+       server   : 127.0.0.1/32
+       version  : PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu
+
+[PASS] Migration parity with this checkout
+       120 migration file(s) in this checkout, 120 applied, latest 120_data_issue_adjudications.sql
+
+[PASS] data_issue adjudications replayed: no standing acceptance left unapplied (AFLDB-ISSUE-421)
+       no standing acceptance is replayable but unapplied
+
+==============================================================================
+PROMOTION CHECK (dev/adjudications): PASS — 3 gate(s) evaluated, none failed.
+rc=0

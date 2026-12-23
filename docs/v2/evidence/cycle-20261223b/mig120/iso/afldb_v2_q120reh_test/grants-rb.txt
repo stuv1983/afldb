@@ -1,0 +1,15 @@
+2026-12-23T07:15:28Z
+BEGIN
+db|afldb_v2_q120reh_test|on
+ledger|119|119_draftguru_gate_app_read.sql
+rows|0
+app_readable_tables|0
+import_writable_tables|0
+app-column-write-anywhere|0
+acl-digest-excluding-120|627|ad8625ac77635a3c9bbb22032316bf9b
+schema-acl-digest|31a284230959e7d15931f7df0fa0763e
+default-acl-digest|0|d41d8cd98f00b204e9800998ecf8427e
+role-digest|f1456832dcd11c7b0c701bbdd31aa0e2
+membership-digest|4b866845c13500e3f347016311e45e6c
+objects-excluding-120|678|93e39164cd095b5ca28b3f36c1040830
+ROLLBACK

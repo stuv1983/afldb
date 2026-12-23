@@ -1,0 +1,127 @@
+== reh verify 2026-12-23T07:02:24Z co 79c755ae62f650f020f22576d0c638261da2b0f9 node v22.23.2 dump afldb_dev-20261223T065906Z.dump sha256 <redacted: recorded on the host in the backup manifest>
+bk-verify rc=0 106s 2026-12-23T07:04:10Z
+pg_restore exit=0 seconds=51 stderrLines=0
+same ledger live=119/119_draftguru_gate_app_read.sql restored=119/119_draftguru_gate_app_read.sql
+  applying 120_data_issue_adjudications.sql ... ok (232 ms)
+Nothing to apply — schema is up to date.
+after migrate: ledger 120 120_data_issue_adjudications.sql
+BACKUP-VERIFIED
+== reh verify done 2026-12-23T07:04:10Z
+== reh reh 2026-12-23T07:04:10Z co 79c755ae62f650f020f22576d0c638261da2b0f9 node v22.23.2 dump afldb_dev-20261223T065906Z.dump sha256 <redacted: recorded on the host in the backup manifest>
+reh-create rc=0 4s 2026-12-23T07:04:14Z
+reh-restore rc=0 618s 2026-12-23T07:14:32Z
+pg_restore exit=0 seconds=92 stderrLines=0
+fp r119: 107 tables -> /mnt/ssd/afldb-cycle-20261223b/Q/evidence/iso/afldb_v2_q120reh_test/fp-r119.txt; sha256 <redacted: whole-file digest covered the auth-table lanes>
+gates afldb_v2_q120reh_test r119: {"db":"afldb_v2_q120reh_test","sessionReadOnly":"on","ledger":{"n":119,"last":"119_draftguru_gate_app_read.sql","has120":false},"adjudicationRows":null,"adjudicationTriggers":[],"dataIssues":[],"replayablePrediction":"table absent","unledgeredRows":0,"replay":{"gate":"data_issue adjudications replayed: no standing acceptance left unapplied (AFLDB-ISSUE-421)","verdict":"FAIL","pending":0,"lines":["public.data_issue_adjudications is absent (migration 120 not applied?); the replay cannot be proven."]},"unledgered":{"gate":"unledgered human data_issues resolutions a promotion would lose (AFLDB-ISS
+fp-compare DEV-pre(06:58) vs restored-119: 57 equal, 48 different
+  DIFF afldb_meta.app_readable_tables: 57|34044770025945002034|34193037173593518101 -> 57|32621396246552090640|36148425303899610848
+  DIFF afldb_meta.import_writable_tables: 47|23941836122419948050|23842250003403702520 -> 47|30177490537554531448|28642084533132221276
+  DIFF afldb_meta.schema_migrations: 119|64086283276667735182|70118216709576290147 -> 119|70460340042933117173|68329015850941370988
+  DIFF public.admin_invites: 2|REDACTED -> 2|REDACTED
+  DIFF public.after_siren_kicks: 126|75805119149009940480|67889325105445955912 -> 126|73708359051877096751|69051296997306773034
+  DIFF public.app_health_events: 73|40098340147252332976|40035388422314341757 -> 73|44699079020310784872|37212076715831741742
+  DIFF public.auth_audit_log: 1553|REDACTED -> 1553|REDACTED
+  DIFF public.auth_sessions: 152|REDACTED -> 152|REDACTED
+  DIFF public.auth_users: 6|REDACTED -> 6|REDACTED
+  DIFF public.award_winners: 3715|2117323139918189929594|2129259200174458550449 -> 3715|2148145916878091790562|2130068425658716904923
+  DIFF public.beta_access_codes: 2|REDACTED -> 2|REDACTED
+  DIFF public.beta_allowed_emails: 2|REDACTED -> 2|REDACTED
+  DIFF public.beta_login_tokens: 1|REDACTED -> 1|REDACTED
+  DIFF public.brownlow_round_votes: 330383|190362055897565675569281|190466243744187130049290 -> 330383|190447690300284644107191|190554327736529430060880
+  DIFF public.brownlow_season_authority: 1|484397237596563674|741757939256747023 -> 1|831338843711975810|62953591541392231
+  DIFF public.brownlow_vote_entry_state: 3|1330755771253851562|2529675042206175025 -> 3|1809210860026430836|1422551938708479331
+  DIFF public.canonical_applications: 19987|11517409588315030004097|11624387349515436190695 -> 19987|11472493213171706720719|11479239919024614128664
+  DIFF public.club_leadership: 4|3827474651629242264|3255788477248487918 -> 4|1044179619218213956|719538922985104724
+  DIFF public.data_edits: 37|25356175152503242510|19894488553977259699 -> 37|18670583349627547311|19860799607166341407
+  DIFF public.data_issues: 70|36613629979122317829|38379055532596973625 -> 70|40013891110324214105|35812058911850314670
+  DIFF public.data_overrides: 147|84137247920002001739|83484712035791758867 -> 147|82046163580915023845|87555454079517106072
+  DIFF public.data_submissions: 49|27141460164544343259|25885198125226832914 -> 49|26986258767103286058|24340609945436765849
+  DIFF public.derived_rebuilds: 7|4752331771227440521|2586686540984781119 -> 7|3606797130189035935|4299266900880890004
+  DIFF public.external_grid_sources: 1|259203232191900093|343656079865367710 -> 1|1002699477157152682|1136614942009657793
+  DIFF public.external_grids: 2266|1308386766252375111846|1303848338838304903113 -> 2266|1285985549751479064241|1302739025300844088828
+  DIFF public.fixtures: 3|1982422454906132189|2363268360807562132 -> 3|2180434352597883193|1941241999091334873
+  DIFF public.hall_of_fame: 343|199764369278684574343|187289122297873394974 -> 343|199795739858734715138|191775452460392848948
+  DIFF public.honour_team_members: 113|65145549206321713067|63457469753362287436 -> 113|58586167402282248749|58634049179756660977
+  DIFF public.import_batches: 131|73532362091162387850|73906697784443065782 -> 131|82333282902652610496|75455077884760246859
+  DIFF public.import_rejections: 681|388230463900758551338|399753925224492894759 -> 681|378348308374207661610|377734388975360580835
+  DIFF public.match_period_scores: 136448|78623125944251048267581|78692580347343646757071 -> 136448|78606129090834125575738|78701627149310478335288
+  DIFF public.matches: 17056|9876251589438882591412|9901513910207874189330 -> 17056|9849059381706755202286|9899103960445446579651
+  DIFF public.nl_search_log: 2312|1356232271725126457533|1320287931595290627185 -> 2312|1330653611007849880260|1331829868116101532198
+  DIFF public.player_achievements: 335|194056964314930675481|195090527455079702464 -> 335|182884408483764485069|193458626002467167507
+  DIFF public.player_birth_evidence: 14110|8134606195847299176411|8092735356680881556131 -> 14110|8162278298740295569791|8130813874511536178081
+  DIFF public.player_career_stats: 13363|7712650768966419214846|7785276114270841161547 -> 13363|7773640285161752942964|7715916590479343921334
+  DIFF public.player_height_evidence: 14395|8215521784787524314496|8335784063046728180755 -> 14395|8229761649018390546879|8255545000741735055333
+  DIFF public.player_link_match_candidates: 10472|6033835703562612948174|6117114188085538407805 -> 10472|6026510836067298181746|6009942176900976337774
+  DIFF public.player_link_resolutions: 54|29746314887088704365|34154893482361555860 -> 54|24607330904496228812|29825961018309919122
+  DIFF public.season_list_members: 4|2336942181267687249|2853414734633017378 -> 4|3183783298817334375|2173591058857745273
+  DIFF public.site_settings: 18|11064348564331198311|10940949071273354740 -> 18|8091842597680371841|9268940913754513756
+  DIFF public.sources: 14|6377244396844563885|7397186915053473642 -> 14|8583433260879744541|7182477746227619400
+  DIFF staging.afl_api_player_match: 10028|5756366907049800235858|5783815296845312704335 -> 10028|5798089103181113299758|5763524557849000373372
+  DIFF staging.afltables_match: 218|129353359156101273066|127132388417123171875 -> 218|125548378629226892558|129556939980471451063
+  DIFF staging.afltables_player_match: 10028|5733228366275310030899|5856768766849047688739 -> 10028|5773575156527406456659|5779522105817904141181
+  DIFF staging.source_payloads: 39388|22674158537939603638192|22705020736045442106956 -> 39388|22663500199155290734249|22721586659343248397046
+  DIFF staging.source_record_versions: 39389|22772048183242726277083|22685929910475269829285 -> 39389|22781969333116751794950|22762888135206992769617
+  DIFF staging.source_records: 20711|11920349174900515689129|11982547210202758843242 -> 20711|11968143932933266773519|11979483225390087039267
+reh-migrate-status rc=0 1s 2026-12-23T07:14:52Z
+  applied  117_brownlow_provider_eligibility_unknown.sql
+  applied  118_fixtures_unconfirmed_participants.sql
+  applied  119_draftguru_gate_app_read.sql
+  PENDING  120_data_issue_adjudications.sql
+
+1 pending.
+reh-migrate rc=0 2s 2026-12-23T07:14:54Z
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55810/afldb_v2_q120reh_test)
+  120 migration file(s), 119 already applied
+
+  applying 120_data_issue_adjudications.sql ... ok (892 ms)
+
+Applied 1 migration(s).
+fp m120: 108 tables -> /mnt/ssd/afldb-cycle-20261223b/Q/evidence/iso/afldb_v2_q120reh_test/fp-m120.txt; sha256 <redacted: whole-file digest covered the auth-table lanes>
+gates afldb_v2_q120reh_test m120: {"db":"afldb_v2_q120reh_test","sessionReadOnly":"on","ledger":{"n":120,"last":"120_data_issue_adjudications.sql","has120":true},"adjudicationRows":0,"adjudicationTriggers":["data_issue_adjudications_append_only","data_issue_adjudications_reopen_supersedes_acceptance"],"dataIssues":[],"replayablePrediction":0,"unledgeredRows":0,"replay":{"gate":"data_issue adjudications replayed: no standing acceptance left unapplied (AFLDB-ISSUE-421)","verdict":"PASS","pending":0,"lines":["no standing acceptance is replayable but unapplied"]},"unledgered":{"gate":"unledgered human data_issues resolutions a pro
+fp-compare restored-119 vs migrated-120: 103 equal, 3 different
+  DIFF afldb_meta.app_readable_tables: 57|32621396246552090640|36148425303899610848 -> 58|33441523645535013107|36250766042026391837
+  DIFF afldb_meta.schema_migrations: 119|70460340042933117173|68329015850941370988 -> 120|71581310312027358186|69101226816286310052
+  DIFF public.data_issue_adjudications: ABSENT -> 0|0|0
+reh-migrate-rerun rc=0 1s 2026-12-23T07:15:10Z
+  120 migration file(s), 120 already applied
+
+Nothing to apply — schema is up to date.
+reh-privileges rc=0 1s 2026-12-23T07:15:11Z
+DO
+psql:tools/maintenance/privileges.sql:912: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+DO
+fp m120priv: 108 tables -> /mnt/ssd/afldb-cycle-20261223b/Q/evidence/iso/afldb_v2_q120reh_test/fp-m120priv.txt; sha256 <redacted: whole-file digest covered the auth-table lanes>
+grants m120 vs m120+privileges: diff lines 4
+grants r119 vs m120: diff lines 92
+admins r119 == m120
+gates afldb_v2_q120reh_test m120priv: {"db":"afldb_v2_q120reh_test","sessionReadOnly":"on","ledger":{"n":120,"last":"120_data_issue_adjudications.sql","has120":true},"adjudicationRows":0,"adjudicationTriggers":["data_issue_adjudications_append_only","data_issue_adjudications_reopen_supersedes_acceptance"],"dataIssues":[],"replayablePrediction":0,"unledgeredRows":0,"replay":{"gate":"data_issue adjudications replayed: no standing acceptance left unapplied (AFLDB-ISSUE-421)","verdict":"PASS","pending":0,"lines":["no standing acceptance is replayable but unapplied"]},"unledgered":{"gate":"unledgered human data_issues resolutions a pro
+reh-replay-dry rc=0 1s 2026-12-23T07:15:25Z
+replay: database afldb_v2_q120reh_test as afldb_import (workflow AFLDB-ISSUE-419)
+data_issue adjudications (dry run, rolled back): 0 subject(s); applied 0, already_applied 0, evidence_changed 0, no_open_issue 0, reopened 0, unresolved_identity 0, ambiguous_identity 0, superseded 0
+reh-replay-wrongdb rc=1 1s 2026-12-23T07:15:26Z
+replay: database afldb_v2_q120reh_test as afldb_import (workflow AFLDB-ISSUE-419)
+replay failed (nothing committed): connected to afldb_v2_q120reh_test, not the expected afldb_dev; nothing was read or written
+== reh reh done 2026-12-23T07:15:26Z
+== reh rollback 2026-12-23T07:15:26Z co 79c755ae62f650f020f22576d0c638261da2b0f9 node v22.23.2 dump afldb_dev-20261223T065906Z.dump sha256 <redacted: recorded on the host in the backup manifest>
+rb-apply rc=0 1s 2026-12-23T07:15:27Z
+BEGIN
+DROP TABLE
+DROP FUNCTION
+DROP FUNCTION
+DELETE 1
+DELETE 1
+COMMIT
+fp rb: 107 tables -> /mnt/ssd/afldb-cycle-20261223b/Q/evidence/iso/afldb_v2_q120reh_test/fp-rb.txt; sha256 <redacted: whole-file digest covered the auth-table lanes>
+fp-compare restored-119 vs rolled-back: 105 equal, 0 different
+grants r119 vs rolled-back: diff lines 4
+gates afldb_v2_q120reh_test rb: {"db":"afldb_v2_q120reh_test","sessionReadOnly":"on","ledger":{"n":119,"last":"119_draftguru_gate_app_read.sql","has120":false},"adjudicationRows":null,"adjudicationTriggers":[],"dataIssues":[],"replayablePrediction":"table absent","unledgeredRows":0,"replay":{"gate":"data_issue adjudications replayed: no standing acceptance left unapplied (AFLDB-ISSUE-421)","verdict":"FAIL","pending":0,"lines":["public.data_issue_adjudications is absent (migration 120 not applied?); the replay cannot be proven."]},"unledgered":{"gate":"unledgered human data_issues resolutions a promotion would lose (AFLDB-ISS
+rb-remigrate rc=0 10s 2026-12-23T07:15:54Z
+  applying 120_data_issue_adjudications.sql ... ok (8636 ms)
+
+Applied 1 migration(s).
+fp-compare migrated-120 vs rolled-back+re-migrated: 104 equal, 2 different
+  DIFF afldb_meta.app_readable_tables: 58|33441523645535013107|36250766042026391837 -> 58|33178500031483755800|37027701816506151977
+  DIFF afldb_meta.schema_migrations: 120|71581310312027358186|69101226816286310052 -> 120|71587820539791106125|68421919655557773484
+== reh rollback done 2026-12-23T07:16:07Z
+== reh restore2 2026-12-23T07:16:07Z co 79c755ae62f650f020f22576d0c638261da2b0f9 node v22.23.2 dump afldb_dev-20261223T065906Z.dump sha256 <redacted: recorded on the host in the backup manifest>
+rec-create rc=0 8s 2026-12-23T07:16:15Z
