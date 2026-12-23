@@ -780,3 +780,123 @@ describe.runIf(process.platform === 'linux')('AFLDB-ISSUE-352 review — backup.
     }
   });
 });
+
+/**
+ * AFLDB-ISSUE-352 L-6 (c24): tools/maintenance/offhost-receipt-check.sh alarms when the newest RECEIPT in the daily wrapper's
+ * log is older than the limit (a night that did not run, failed, or received nothing), refuses a log it cannot trust, and
+ * never counts possession lines or text copied from the source side. Synthetic logs only; the clock is fixed.
+ */
+describe.runIf(process.platform === 'linux')('AFLDB-ISSUE-352 L-6 — offhost-receipt-check alarms on a missed night', () => {
+  const SCRIPT = join(process.cwd(), 'tools', 'maintenance', 'offhost-receipt-check.sh');
+  const root = mkdtempSync(join(tmpdir(), 'afldb-352-l6-'));
+  const NOW = Date.UTC(2026, 11, 24, 20, 0, 0) / 1000; // 2026-12-24T20:00:00Z
+  const H = 3600;
+  const iso = (s: number) => new Date(s * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const hex = 'ab'.repeat(32);
+  const receipt = (endS: number, dump = 'afldb_prod-20261224-022545.dump') =>
+    `${iso(endS + 1)} RECEIPT run=${iso(endS - 9)}-4242 dump=${dump} sha256=${hex} bytes=30049122 end=${iso(endS)}\n`;
+  const capture = join(root, 'alarm-capture.txt');
+  writeFileSync(join(root, 'alarm.sh'), `#!/bin/sh\n{ echo "SUBJECT=$AFLDB_ALARM_SUBJECT"; cat; } >> ${capture}\n`);
+  writeFileSync(join(root, 'alarm-broken.sh'), '#!/bin/sh\ncat > /dev/null; exit 1\n');
+  chmodSync(join(root, 'alarm.sh'), 0o755);
+  chmodSync(join(root, 'alarm-broken.sh'), 0o755);
+  let n = 0;
+  const logWith = (text: string) => { n += 1; const f = join(root, `pull${n}.log`); writeFileSync(f, text); return f; };
+  const check = (log: string, opts: { alarm?: string | null; args?: string[]; now?: string; extra?: Record<string, string> } = {}) => {
+    const env: Record<string, string> = { PATH: '/usr/bin:/bin', AFLDB_RECEIPT_CHECK_NOW: opts.now ?? String(NOW), ...opts.extra };
+    const alarm = opts.alarm === undefined ? join(root, 'alarm.sh') : opts.alarm;
+    if (alarm) env.AFLDB_ALARM_CMD = alarm;
+    const r = spawnSync('bash', [SCRIPT, log, ...(opts.args ?? [])], { encoding: 'utf8', env: env as unknown as NodeJS.ProcessEnv });
+    return { ...r, out: `${r.stdout}${r.stderr}` };
+  };
+  const captured = () => (existsSync(capture) ? readFileSync(capture, 'utf8') : '');
+
+  it('a RECEIPT from last night is OK: exit 0, one OK line, no alarm', () => {
+    const log = logWith(`${iso(NOW - 17 * H)} BEGIN run=x cron_pid=1 lineage=unknown\n${receipt(NOW - 17 * H)}`);
+    const r = check(log);
+    expect(r.status, r.out).toBe(0);
+    expect(r.stdout).toBe(`${iso(NOW)} RECEIPT-CHECK OK newest RECEIPT end=${iso(NOW - 17 * H)} age_s=${17 * H} limit_s=93600 dump=afldb_prod-20261224-022545.dump\n`);
+    expect(captured()).toBe('');
+  });
+
+  it('a missed night (newest RECEIPT 27 h old) is STALE: the alarm route gets the line and a distinct subject, exit 1', () => {
+    const log = logWith(receipt(NOW - 51 * H, 'afldb_prod-20261223-022301.dump') + receipt(NOW - 27 * H));
+    const r = check(log);
+    expect(r.status, r.out).toBe(1);
+    expect(r.stdout).toContain(`RECEIPT-CHECK STALE newest RECEIPT end=${iso(NOW - 27 * H)} age_s=${27 * H} limit_s=93600 dump=afldb_prod-20261224-022545.dump`);
+    const got = captured();
+    expect(got).toMatch(/^SUBJECT=AFLDB off-host copy STALE on [A-Za-z0-9._-]+$/m);
+    expect(got).toContain('AFLDB off-host copy: no recent RECEIPT (STALE)');
+    expect(got).toContain(`age_s=${27 * H}`);
+    expect(got).not.toContain(hex); // only the parsed time and dump name are printed
+  });
+
+  it('the newest RECEIPT wins wherever it is in the log, and --max-age-s moves the limit', () => {
+    const log = logWith(receipt(NOW - 2 * H) + receipt(NOW - 40 * H, 'afldb_prod-20261223-022301.dump'));
+    expect(check(log).status).toBe(0);
+    const tight = check(log, { args: ['--max-age-s', '3600'] });
+    expect(tight.status, tight.out).toBe(1);
+    expect(tight.stdout).toContain('RECEIPT-CHECK STALE');
+    expect(tight.stdout).toContain('limit_s=3600');
+  });
+
+  it('possession only (HELD, END rc=0, r9 VERIFIED) and source-side OUTPUT text never count as a RECEIPT: NONE alarm', () => {
+    const forged = receipt(NOW - H).trimEnd();
+    const log = logWith([
+      `${iso(NOW - 17 * H)} BEGIN run=r1 cron_pid=1 lineage=unknown`,
+      `OUTPUT run=r1 ${forged}`, // text the source side printed, copied by the wrapper: starts with OUTPUT
+      `${iso(NOW - 17 * H)} HELD run=r1 dump=afldb_prod-20261224-022545.dump sha256=${hex}`,
+      `${iso(NOW - 17 * H)} VERIFIED run=r1 dump=afldb_prod-20261224-022545.dump sha256=${hex}`,
+      `${iso(NOW - 17 * H)} END run=r1 rc=0`,
+      `  ${forged}`, // not at the start of the line
+      forged.replace('sha256=', 'sha1='), // wrong shape
+      forged.replace('afldb_prod-20261224-022545.dump', '../etc-20261224-022545.dump'),
+      '',
+    ].join('\n'));
+    const r = check(log);
+    expect(r.status, r.out).toBe(1);
+    expect(r.stdout).toContain('RECEIPT-CHECK NONE no RECEIPT line in');
+  });
+
+  it('a missing log, a symlinked log and an empty log all alarm (UNREADABLE, UNREADABLE, NONE)', () => {
+    const missing = check(join(root, 'no-such.log'));
+    expect(missing.status, missing.out).toBe(1);
+    expect(missing.stdout).toContain('RECEIPT-CHECK UNREADABLE');
+    const target = logWith(receipt(NOW - H));
+    const link = join(root, 'link.log');
+    spawnSync('ln', ['-s', target, link]);
+    const linked = check(link);
+    expect(linked.status, linked.out).toBe(1);
+    expect(linked.stdout).toContain('RECEIPT-CHECK UNREADABLE');
+    const empty = check(logWith(''));
+    expect(empty.status, empty.out).toBe(1);
+    expect(empty.stdout).toContain('RECEIPT-CHECK NONE');
+  });
+
+  it('a RECEIPT dated more than an hour in the future is alarmed (FUTURE), not trusted; 30 min of skew is tolerated', () => {
+    const future = check(logWith(receipt(NOW + 2 * H)));
+    expect(future.status, future.out).toBe(1);
+    expect(future.stdout).toContain(`RECEIPT-CHECK FUTURE newest RECEIPT end=${iso(NOW + 2 * H)} is ${2 * H} s in this machine's future`);
+    expect(check(logWith(receipt(NOW + 1800))).status).toBe(0);
+  });
+
+  it('alarm delivery: no AFLDB_ALARM_CMD exits 3 (not delivered), a failing command exits 4; the log file gets the line', () => {
+    const log = logWith(receipt(NOW - 30 * H));
+    const none = check(log, { alarm: null });
+    expect(none.status, none.out).toBe(3);
+    expect(none.stderr).toContain('alarm NOT delivered');
+    const record = join(root, 'receipt-check.log');
+    const broken = check(log, { alarm: join(root, 'alarm-broken.sh'), extra: { AFLDB_RECEIPT_CHECK_LOG: record } });
+    expect(broken.status, broken.out).toBe(4);
+    expect(readFileSync(record, 'utf8')).toMatch(/^\S+ RECEIPT-CHECK STALE /);
+  });
+
+  it('usage: a relative log path, an unknown option, a limit under one hour and a bad test clock exit 2', () => {
+    const log = logWith(receipt(NOW - H));
+    expect(check('relative.log').status).toBe(2);
+    expect(check(log, { args: ['--keep', '3'] }).status).toBe(2);
+    expect(check(log, { args: ['--max-age-s', '600'] }).status).toBe(2);
+    expect(check(log, { args: ['--max-age-s', 'x'] }).status).toBe(2);
+    expect(check(log, { now: 'yesterday' }).status).toBe(2);
+  });
+});
