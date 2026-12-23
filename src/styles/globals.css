@@ -988,25 +988,27 @@ input[type='text'], input[type='search'], input[type='number'], select {
   padding: 0.55rem 0.7rem;
   width: 100%;
 }
-/* Classic and staff fields only (cycle 24 Dec 2026, amendment C4): a design root styles its own fields.
-   C4f: the edge that marks a field (its fill is 1.1:1 against the page, so the border is the only thing that does) meets
-   3:1 (SC 1.4.11): --border-strong mixed 35 % towards --text, light #797267 (3.12-4.06:1 on the four surfaces; was
-   1.72-2.23) and dark #7c7f7f (4.06-4.91; was 1.76-2.14). No new root token, so the designs' token sets are untouched;
-   --border-strong stays for rules and other borders.
-   C4e: untyped, email and password inputs and textareas (the sign-in form, admin forms) were left to the browser's own
-   field colours, which in dark mode are a grey #3b3b3b box whose placeholder measured 2.43:1. They take the Classic
-   field colours and the same 1px border; their size, padding and font are unchanged.
-   C4d: placeholder text at --text-faint, at least 4.5:1 on the field (the browsers' defaults measured 3.94:1 in
-   Chromium and 3.49:1 in Firefox). `:where()` keeps each rule at or below the specificity of the field rule above, so
-   the focused border below still wins. */
-input:is([type='text'], [type='search'], [type='number']):where(:not(.ds-root *)),
-select:where(:not(.ds-root *)) { border-color: color-mix(in srgb, var(--border-strong), var(--text) 35%); }
+/* Field edge and placeholder (cycle 24 Dec 2026, amendments C4 and D).
+   C4f: the edge that marks a field (its fill is about 1.1:1 against the page, so the border is the only thing that does)
+   meets 3:1 (SC 1.4.11): --border-strong mixed 35 % towards --text, Classic light #797267 (3.12-4.06:1 on the four
+   surfaces; was 1.72-2.23) and dark #7c7f7f (4.06-4.91; was 1.76-2.14). --border-strong itself stays for rules and other
+   borders. D2a: at the field rule's own specificity, so inside a design this reaches only the reused Classic fields the
+   design does not style itself (every design rule is prefixed and wins); Stats Desk, whose --border-strong is lighter,
+   sets --ds-field-edge-mix: 45% (1.34 and 1.84:1 measured; after 3.40-3.70 light, 5.17-5.86 dark).
+   C4e: untyped, email and password inputs and textareas outside a design root (the sign-in form, admin forms) were left
+   to the browser's own field colours, which in dark mode are a grey #3b3b3b box whose placeholder measured 2.43:1. They
+   take the Classic field colours and the same 1px edge; their size, padding and font are unchanged.
+   C4d and D1b/D2b: placeholder text at --text-faint, at least 4.5:1 on the field in Classic and in each design (browser
+   defaults measured 3.94:1 Chromium, 3.49:1 Firefox, 2.01:1 WebKit in Classic light). Zero-specificity, so a design's own
+   placeholder rules win. The focused border below still wins over all of these. */
+input:is([type='text'], [type='search'], [type='number']),
+select { border-color: color-mix(in srgb, var(--border-strong), var(--text) var(--ds-field-edge-mix, 35%)); }
 :where(input:not([type]), input[type='email'], input[type='password'], textarea):where(:not(.ds-root *)) {
   color: var(--text);
   background-color: var(--bg-raised);
   border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%);
 }
-:where(input, textarea):where(:not(.ds-root *))::placeholder { color: var(--text-faint); opacity: 1; }
+:where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }
 input:focus-visible, select:focus-visible { border-color: var(--focus); }
 
 label {

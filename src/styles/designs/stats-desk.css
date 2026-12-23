@@ -49,6 +49,9 @@
   --bg-hover:      #e6efe9;
   --border:        #e1e6e3;
   --border-strong: #cfd8d3;
+  /* The reused Classic fields' edge, --border-strong mixed this far towards --text (globals.css): 3:1 needs 45 % here,
+     not Classic's 35 % (c24 amendment D2a). Read by globals.css only; theme-independent, so declared once per light block. */
+  --ds-field-edge-mix: 45%;
 
   --text:          #1c2420;
   --text-muted:    #4b5650;
@@ -113,6 +116,9 @@ body:has(> .site-design.ds-root.ds-stats-desk[data-site-design="stats-desk"]) > 
   --bg-hover:      #e6efe9;
   --border:        #e1e6e3;
   --border-strong: #cfd8d3;
+  /* The reused Classic fields' edge, --border-strong mixed this far towards --text (globals.css): 3:1 needs 45 % here,
+     not Classic's 35 % (c24 amendment D2a). Read by globals.css only; theme-independent, so declared once per light block. */
+  --ds-field-edge-mix: 45%;
 
   --text:          #1c2420;
   --text-muted:    #4b5650;

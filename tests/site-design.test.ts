@@ -4876,7 +4876,7 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(banner).toContain('<aside ref={ref} className="consent-banner" role="region" aria-label="Cookies">');
   });
 
-  it('ISSUE-406 (cycle 24 Dec 2026, amendment C4): Classic light accent, win and draw meet 4.5:1 on all four surfaces; Classic fields get a 3:1 border and a 4.5:1 placeholder; design roots and design token sets untouched', () => {
+  it('ISSUE-406 (cycle 24 Dec 2026, amendment C4): Classic light accent, win and draw meet 4.5:1 on all four surfaces; Classic fields get a 3:1 border and a 4.5:1 placeholder; no new root token', () => {
     const css = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/styles/globals.css'), 'utf8').replace(/\r\n/g, '\n');
     const lightRoot = css.slice(css.indexOf(':root {'), css.indexOf('}', css.indexOf(':root {')));
     const tok = (name: string) => new RegExp(`${name}:\\s*(#[0-9a-f]{6});`).exec(lightRoot)?.[1];
@@ -4898,13 +4898,45 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     const edge = mix(tok('--border-strong') as string, tok('--text') as string, 0.35);
     for (const bg of surfaces) expect(ratio(edge, bg), `field border on ${bg}`).toBeGreaterThanOrEqual(3);
     const flat = css.replace(/\s+/g, ' ');
-    expect(flat).toContain("input:is([type='text'], [type='search'], [type='number']):where(:not(.ds-root *)), select:where(:not(.ds-root *)) { border-color: color-mix(in srgb, var(--border-strong), var(--text) 35%); }");
+    expect(flat).toContain("input:is([type='text'], [type='search'], [type='number']), select { border-color: color-mix(in srgb, var(--border-strong), var(--text) var(--ds-field-edge-mix, 35%)); }");
     expect(flat).toContain(":where(input:not([type]), input[type='email'], input[type='password'], textarea):where(:not(.ds-root *)) { color: var(--text); background-color: var(--bg-raised); border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%); }");
-    expect(flat).toContain(':where(input, textarea):where(:not(.ds-root *))::placeholder { color: var(--text-faint); opacity: 1; }');
+    expect(flat).toContain(':where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }');
     // the focused field border still wins: it comes after the new rules at the same or higher specificity
-    expect(flat.indexOf('input:focus-visible, select:focus-visible { border-color: var(--focus); }')).toBeGreaterThan(flat.indexOf('::placeholder { color: var(--text-faint); opacity: 1; }'));
+    expect(flat.indexOf('input:focus-visible, select:focus-visible { border-color: var(--focus); }')).toBeGreaterThan(flat.indexOf(':where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }'));
+    // the edge rule sits after the Classic field rule it overrides (same specificity, later wins)
+    expect(flat.indexOf("input:is([type='text'], [type='search'], [type='number']), select { border-color")).toBeGreaterThan(flat.indexOf("input[type='text'], input[type='search'], input[type='number'], select {"));
     // no new root token (the designs' token-completeness contract is unchanged)
     expect(css).not.toContain('--field-border');
+  });
+
+  it('ISSUE-406 (cycle 24 Dec 2026, amendment D): Footy Record draw and the reused Classic fields inside Footy Record and Stats Desk meet their ratios; only one design token added', () => {
+    const read = (f: string) => bfs.readFileSync(bpath.resolve(__dirname, '..', f), 'utf8').replace(/\r\n/g, '\n');
+    const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const lum = (h: string) => { const [r, g, b] = hex(h).map((x) => { const v = x / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a: string, b: string) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const mix = (a: string, b: string, p: number) => `#${hex(a).map((x, i) => Math.round(x * (1 - p) + hex(b)[i] * p).toString(16).padStart(2, '0')).join('')}`;
+    // the first block of each file is the light wrapper; the system-dark block is the first inside the prefers-color-scheme media rule
+    const block = (css: string, at: number) => css.slice(at, css.indexOf('}', at));
+    const tok = (b: string, name: string) => new RegExp(`${name}:\\s*(#[0-9a-f]{6})`).exec(b)?.[1] as string;
+    const fr = read('src/styles/designs/footy-record.css');
+    const frLight = block(fr, fr.indexOf('{'));
+    expect(fr.match(/--draw:\s+#805e0f;/g)?.length, 'both Footy Record light blocks').toBe(2);
+    expect(fr).not.toMatch(/--draw:\s+#8a6410/);
+    for (const bg of ['--bg', '--bg-subtle', '--bg-hover']) expect(ratio(tok(frLight, '--draw'), tok(frLight, bg)), `FR draw on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    const sd = read('src/styles/designs/stats-desk.css');
+    expect(sd.match(/--ds-field-edge-mix:\s*45%;/g)?.length, 'both Stats Desk light blocks').toBe(2);
+    for (const design of ['footy-record', 'club-archive', 'frame']) expect(read(`src/styles/designs/${design}.css`)).not.toContain('--ds-field-edge-mix');
+    const sdLight = block(sd, sd.indexOf('{'));
+    const sdDarkAt = sd.indexOf('{', sd.indexOf('@media (prefers-color-scheme: dark)') + 40);
+    const sdDark = block(sd, sdDarkAt);
+    const edgeLight = mix(tok(sdLight, '--border-strong'), tok(sdLight, '--text'), 0.45);
+    const edgeDark = mix(tok(sdDark, '--border-strong'), tok(sdDark, '--text'), 0.45);
+    for (const bg of ['--bg', '--bg-subtle', '--bg-raised']) {
+      expect(ratio(edgeLight, tok(sdLight, bg)), `SD light edge on ${bg}`).toBeGreaterThanOrEqual(3);
+      expect(ratio(edgeDark, tok(sdDark, bg)), `SD dark edge on ${bg}`).toBeGreaterThanOrEqual(3);
+    }
+    // the placeholder token each design's reused fields now read, on their fill (--bg-raised)
+    for (const b of [frLight, sdLight, sdDark]) expect(ratio(tok(b, '--text-faint'), tok(b, '--bg-raised'))).toBeGreaterThanOrEqual(4.5);
   });
 
   it('ISSUE-406 Classic scope: edge rule only, header as the one sticky bar, admin shell and design root excluded; run from TabBar (Classic chrome) without a new element', () => {
