@@ -1837,7 +1837,7 @@ describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
       commit({ 'side.txt': 'side\n' });
       git(repo, 'checkout', '-q', 'topic');
       commit({ 'topic.txt': 'topic\n' });
-      git(repo, 'merge', '-q', '--no-ff', '--no-commit', 'side');
+      git(repo, '-c', 'user.name=t', '-c', `user.email=${mailbox('t', 'example.test')}`, 'merge', '-q', '--no-ff', '--no-commit', 'side');
       writeFileSync(join(repo, 'e/old.txt'), `header\n${pinned}\n${pinned}\n`);
       git(repo, 'add', '-A');
       git(repo, '-c', 'user.name=t', '-c', `user.email=${mailbox('t', 'example.test')}`, 'commit', '-q', '--no-verify', '-m', 'evil merge');
