@@ -85,6 +85,14 @@ synthetic super admin on the isolated build only, Chromium 151, 320/390/1440):
 |---|---|---|---|---|
 | **C4g** `/admin/player-links` search box: the inline `border: 1px solid var(--border, #ccc)` is dropped so the Classic field rule (C4f edge) applies; `/admin/audit` date inputs: `.audit-filters input[type='date']` takes the same C4f edge | The player-links search edge measured 1.35:1 (light) and 1.43:1 (dark) and the audit date edge 1.84:1 / 2.01:1, against 3:1; after, the C4f values (at least 3.12 light, 4.06 dark). The search box keeps its inline size, padding and radius. | 320, 390, 1440 | `/admin/player-links`, `/admin/audit` (signed in, isolated build) | the other Classic fields |
 
+**Amendment C4h (declared before any C4h code was drafted; found by the admin after-measurement of `736412d4`).** The
+`/admin/settings` search-placeholder preview box (a read-only, focusable text input) has an inline
+`border: 1px solid var(--border-strong)`, so it kept the 1.84:1 (light) and 2.01:1 (dark) edge.
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **C4h** `/admin/settings` placeholder preview input: the inline border is dropped so the Classic field rule (C4f edge) applies | The preview box's 1 px edge is darker in light and lighter in dark (after at least 3.12 / 4.06). Its padding, radius, fill and size are unchanged. | 320, 390, 1440 | `/admin/settings`, search placeholder section (signed in, isolated build) | the other Classic fields |
+
 Not in this cycle (recorded as follow-up, section 4): other admin fields with inline borders on routes this pass did not measure
 (`src/app/admin/player-links/afl-api/AflApiAdjudicationForm.tsx` textareas, `src/app/admin/content/*`, `src/app/admin/data-editor/*`
 inline `--border-subtle` panels and fields).
@@ -92,6 +100,37 @@ inline `--border-subtle` panels and fields).
 Not changed (judgement, recorded in section 4): the inactive sort glyph `↕` (opacity 0.2, `aria-hidden`; the header text is the
 control and `aria-sort` carries the state); disabled pagination buttons (inactive components, exempt from 1.4.3 and 1.4.11).
 
-## 1. Before (base `4930000b`)
+## 1. Method
 
-(pending)
+- **Builds.** Base `4930000b` (`b0`) and fix builds (`f1` = `bb520b44` for Footy Record and Club Archive, `447ede9e` for the
+  Classic public pass; `f2` = `736412d4` for Classic admin and Stats Desk) of each design, `AFLDB_SITE_DESIGN=<design>` at
+  build time, one loopback worker each. Each build's compiled head is recorded in `A/out/<build>/HEAD` on the host and
+  quoted below.
+- **Engines.** Playwright 1.62.1: Chromium 151 and Firefox 153 on streamanator (Linux); WebKit 26.5 from the Windows
+  workstation through an SSH tunnel to the same loopback port (WebKit cannot start on the Linux host). **Playwright WebKit
+  is not Safari**; nothing here is a Safari result. Windows Firefox could not be launched (its bundled build is missing
+  `msvcp140_1.dll` on this workstation; no global install was allowed), so the Windows Firefox 390 eyeball stays an owner
+  item.
+- **Colour probe `tools/c-probe.cjs`** (new this cycle). For every text node group it takes the computed colour and
+  composites the paint stack under the text (`elementsFromPoint`, plus table rows and row groups, which hit testing
+  skips, so a hovered `tr` background counts), applying opacity and alpha. It reports per category (body, chrome,
+  control, link, note, secondary label, table header, table cell, and the same in a row under the pointer), with the
+  tokens that produced each colour. It also measures placeholders, the edge or fill that marks each field against its
+  surroundings (SC 1.4.11), the focus ring of one control per Tab signature against the colour next to it (SC 1.4.11,
+  2.4.7; ring width noted for 2.4.13, AAA, note only), link hover colours, `:visited` rules (none exist), scroll regions
+  and how a keyboard reaches them (SC 2.1.1), page-level horizontal scroll at 320 px and at 640 px (= 1280 px at 200 %
+  zoom, SC 1.4.10), and new clipping under the SC 1.4.12 text-spacing override. 13 public routes (home, players, a
+  player, season 2026, fixtures, a club, a match, draft, a record, a search, coaches, admin sign-in, not-found) at 390
+  and 1440 in light and dark, plus 320 and 640 for reflow and spacing. Disabled controls are reported apart (exempt).
+  Native checkboxes and radios are drawn by the browser, so their edge is not measurable from CSS (excluded).
+- **Keyboard walks `tools/a-probe.cjs`** (the cycle 23 Dec (b) probe, port check changed to 381x): 60 Tab and 60
+  Shift+Tab steps per route; consent declined at 320/390/1024/1440 x 800 (WebKit 390/1440 by `element.focus()` in tab
+  order, because WebKit's default Tab skips links), and the banner unanswered at 1440x800, 390x600 and 320x568.
+  "Covered" means none of the target's 24 sample points is visible; for those rows `tools/strip-check.cjs` measures the
+  exact visible strip between the fixed or sticky chrome (SC 2.4.11 fails only when the strip is 0 px).
+- **Admin.** A synthetic super admin in the private database only (no shared account touched), signed in by TOTP;
+  8 admin routes at 320/390/1440 light and dark, plus a 390 walk (`tools/run-admin.sh`).
+- **axe-core** lane (`npm run test:a11y` config, `playwright.a11y.config.ts`, loopback only) on every fix build.
+- **Screenshots** `tools/shots.cjs`: the same named states on the base and fix builds (before/after pairs).
+
+<!-- RESULTS -->
