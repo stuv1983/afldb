@@ -63,6 +63,15 @@ fixed before any before/after measurement was taken.
   - **Pass criteria (added):** 6. axe on the fixed Classic build: 0 WCAG A/AA violations on every route x theme x
     width. 7. Keyboard-walk criteria 1-3 still hold, the extra Career tab stop counted as a new step.
 
+- **Amendment A2 (whole-pixel edge scroll).** Timing, stated exactly: found in the after-measurement of build `f2`
+  (`36a391d4`); the one-line change was drafted in the working tree before this text, which is committed before it is
+  built or measured. Finding: Chromium 390 still showed 40 forward steps whose focus ring overlapped the tab bar. The
+  edge rule had run (each box moved up 4 px), but `fixedBarDelta` asked for 4.15 px and Chromium applied 4, leaving the
+  ring's outer edge 0.15 px under the bar (`bar-check.cjs`: box bottom 743.16, ring edge 747.16, bar top 747).
+  Change: `revealEdgesPastFixedBars` scrolls by the delta rounded away from zero to whole pixels. Shared by the admin
+  and Classic scopes (at most 1 px more scroll); the centre rule and the design scope are unchanged. No visible change
+  beyond that pixel. Pass criteria unchanged; re-measured on build `f3`.
+
 ## 1. Before (isolated build of `79c755ae`)
 
 (pending)
