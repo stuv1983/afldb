@@ -921,6 +921,96 @@ describe('gate: draft links', () => {
     expect((await backlogIssueViolations(sql)).join(' | ')).toBe('');
   });
 
+  // AFLDB-ISSUE-427 (cycle 24 Dec 2026). The importer runs the writer inside its batch transaction, before it ANALYZEs
+  // draft_persons, so on a base whose committed statistics show no backlog (this bridged base) an unbridged import is
+  // planned for 1 backlog row while thousands exist. The single-reference `accepted` CTE was inlined, and one such plan
+  // (a nested-loop anti join) re-ran it, with its per-person data_issues scan, for every outer backlog row: 74 min.
+  // `accepted AS MATERIALIZED` computes it once whatever the estimate. Load-independent: plan shape and loop counts,
+  // never the clock. The planner is pushed to its worst case (nested loops only, SET LOCAL in this rolled-back
+  // transaction), and the inlined form of the same text is the in-test control that proves the check can fail.
+  it('computes the accepted set once, even on pre-import statistics and a nested-loop plan (AFLDB-ISSUE-427)', async () => {
+    type PlanNode = {
+      'Node Type': string; 'Subplan Name'?: string; 'CTE Name'?: string; 'Relation Name'?: string; Alias?: string;
+      'Actual Loops'?: number; 'Actual Rows'?: number; Plans?: PlanNode[];
+    };
+    type Located = { node: PlanNode; cte: string | null };
+    // Every node, with the CTE whose plan contains it (null: the main query).
+    const walk = (node: PlanNode, cte: string | null, out: Located[]): Located[] => {
+      const name = node['Subplan Name'];
+      const here = name?.startsWith('CTE ') ? name.slice(4) : cte;
+      out.push({ node, cte: here });
+      for (const child of node.Plans ?? []) walk(child, here, out);
+      return out;
+    };
+    const plan = async (q: Q, options: string, text: string): Promise<Located[]> => {
+      const [row] = await (q as unknown as postgres.Sql).unsafe<{ 'QUERY PLAN': unknown }[]>(`EXPLAIN (${options}) ${text}`);
+      const doc = (typeof row['QUERY PLAN'] === 'string' ? JSON.parse(row['QUERY PLAN']) : row['QUERY PLAN']) as { Plan: PlanNode }[];
+      return walk(doc[0].Plan, null, []);
+    };
+    // The per-person "latest resolved row" lookup inside `accepted` (alias r) is the expensive inner work.
+    const latestLookups = (nodes: Located[]) =>
+      nodes.filter((n) => n.node['Relation Name'] === 'data_issues' && n.node.Alias === 'r');
+    const inlined = BACKLOG_ISSUES_SQL.replace('accepted AS MATERIALIZED (', 'accepted AS (');
+    expect(inlined, 'the writer declares accepted AS MATERIALIZED').not.toBe(BACKLOG_ISSUES_SQL);
+
+    const result = await inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      // The unbridged import's in-transaction state: every reviewed, played, linked person is unlinked and in the
+      // backlog, with no ANALYZE, so the planner still sees the committed "no backlog" statistics.
+      const unlinked = await q`
+        UPDATE draft_persons SET player_id = NULL, link_status = 'unmatched', is_matching_backlog = true
+         WHERE source_id = (SELECT id FROM sources WHERE key = 'draftguru')
+           AND player_id IS NOT NULL AND coalesce(reported_games, 0) > 0`;
+      // Production runs the writer with no statement timeout (the importer); this pool has one. Planner settings are
+      // transaction-local: they force the nested-loop shape that hung, they change no configuration.
+      await q`SET LOCAL statement_timeout = 0`;
+      await q`SET LOCAL enable_hashjoin = off`;
+      await q`SET LOCAL enable_mergejoin = off`;
+      const control = await plan(q, 'FORMAT JSON', inlined);
+      const shape = await plan(q, 'FORMAT JSON', BACKLOG_ISSUES_SQL);
+      return { backlog: unlinked.count, control, shape };
+    });
+    expect(result.backlog, 'the bridged base has reviewed, played, linked people to unlink').toBeGreaterThan(1_000);
+    // Control: the inlined text has no accepted CTE, and its lookup runs inside `desired`, under the anti join.
+    expect(result.control.filter((n) => n.node['Subplan Name'] === 'CTE accepted')).toHaveLength(0);
+    expect(latestLookups(result.control).map((n) => n.cte)).toEqual(['desired']);
+    // The writer: one materialized accepted CTE that owns the lookup, read by `desired` through CTE Scans only.
+    expect(result.shape.filter((n) => n.node['Subplan Name'] === 'CTE accepted')).toHaveLength(1);
+    expect(latestLookups(result.shape).map((n) => n.cte)).toEqual(['accepted']);
+    const reads = result.shape.filter((n) => n.node['CTE Name'] === 'accepted');
+    expect(reads.length).toBeGreaterThan(0);
+    expect(reads.every((n) => n.node['Node Type'] === 'CTE Scan' && n.cte === 'desired')).toBe(true);
+
+    // Executed (rolled back) in that worst-case shape: the accepted CTE runs once and its lookup once per backlog
+    // person (linear), never once per pair; and the writer files one issue per backlog person.
+    const executed = await inRolledBackTransaction(async (tx) => {
+      const q = tx as unknown as Q;
+      const unlinked = await q`
+        UPDATE draft_persons SET player_id = NULL, link_status = 'unmatched', is_matching_backlog = true
+         WHERE source_id = (SELECT id FROM sources WHERE key = 'draftguru')
+           AND player_id IS NOT NULL AND coalesce(reported_games, 0) > 0`;
+      await q`SET LOCAL statement_timeout = 0`;
+      await q`SET LOCAL enable_hashjoin = off`;
+      await q`SET LOCAL enable_mergejoin = off`;
+      const nodes = await plan(q, 'ANALYZE, FORMAT JSON', BACKLOG_ISSUES_SQL);
+      const [opened] = await q<{ n: number }[]>`
+        SELECT count(*)::int AS n FROM data_issues
+         WHERE issue_type = 'unlinked_player_with_games' AND resolved_at IS NULL AND starts_with(issue_key, 'draftguru-person:')`;
+      const [backlog] = await q<{ n: number }[]>`
+        SELECT count(*)::int AS n FROM draft_persons
+         WHERE source_id = (SELECT id FROM sources WHERE key = 'draftguru') AND is_matching_backlog`;
+      return { unlinked: unlinked.count, nodes, open: opened.n, backlog: backlog.n };
+    });
+    const [acceptedRoot] = executed.nodes.filter((n) => n.node['Subplan Name'] === 'CTE accepted');
+    expect(acceptedRoot.node['Actual Loops']).toBe(1);
+    const lookups = latestLookups(executed.nodes);
+    expect(lookups).toHaveLength(1);
+    expect(lookups[0].node['Actual Loops']).toBeLessThanOrEqual(executed.backlog);
+    expect(executed.backlog).toBeGreaterThanOrEqual(executed.unlinked);
+    // One open issue per backlog person, except a person with a standing documented acceptance (OD-G6).
+    expect(executed.open + (acceptedRoot.node['Actual Rows'] ?? Number.NaN)).toBe(executed.backlog);
+  }, 300_000);
+
   it('opens one issue per backlog person, refreshes nothing on a re-run, and resolves it when the person is linked (the real writer)', async () => {
     const expected = expectedDraftLinks();
     const [played] = await sql<{ id: number; url: string; playerId: number; method: string }[]>`

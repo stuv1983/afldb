@@ -601,6 +601,9 @@ describe("DraftGuru importer — bridge interface", () => {
     expect(backlogSql).toContain("'draftguru-person:' || dp.player_url AS issue_key");
     expect(backlogSql).toContain("ON CONFLICT (issue_type, issue_key) WHERE issue_key IS NOT NULL AND resolved_at IS NULL");
     expect(backlogSql).not.toMatch(/DELETE\s+FROM\s+data_issues/i);
+    // AFLDB-ISSUE-427: the single-reference accepted CTE stays materialized (computed once), so a pre-import estimate
+    // cannot make a nested loop re-run it per backlog person. The plan itself is checked in release-gates.test.ts.
+    expect(backlogSql).toMatch(/^accepted AS MATERIALIZED \(\r?$/m);
   });
 
   it("refuses ambiguous or double-claimed bridges", () => {

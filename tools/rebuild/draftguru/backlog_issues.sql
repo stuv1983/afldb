@@ -30,6 +30,13 @@
 -- played: the backlog rule needs a positive recorded figure, so they get no issue either. A ledger `confirmed_unlinked`
 -- person is a linking decision, not a data-quality one: with recorded games they stay backlog and keep an issue.
 -- Nothing here links, unlinks or creates a player.
+--
+-- AFLDB-ISSUE-427: `accepted` is MATERIALIZED on purpose. It is referenced once, so since PostgreSQL 12 it would
+-- otherwise be inlined into `desired`. The importer runs this statement inside its batch transaction, before it
+-- ANALYZEs draft_persons, so the planner can estimate 1 backlog row while thousands exist; it may then put the inlined
+-- `accepted` (one data_issues scan per backlog row) on the inner side of a nested-loop anti join and re-run it for
+-- every outer backlog row, which is quadratic (74 min observed). Materialized, it is computed exactly once whatever the
+-- estimate. Same rows, same result: the fence changes only the plan.
 WITH backlog AS (
   SELECT dp.id, dp.player_url, dp.display_name_raw, dp.reported_games, dp.reported_goals,
          'draftguru-person:' || dp.player_url AS issue_key,
@@ -41,7 +48,7 @@ WITH backlog AS (
    WHERE dp.source_id = (SELECT id FROM sources WHERE key = 'draftguru')
      AND dp.is_matching_backlog
 ),
-accepted AS (
+accepted AS MATERIALIZED (
   SELECT b.issue_key
     FROM backlog b
    WHERE NOT EXISTS (SELECT 1 FROM data_issues o
