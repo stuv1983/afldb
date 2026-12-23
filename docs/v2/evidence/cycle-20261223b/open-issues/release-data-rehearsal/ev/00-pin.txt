@@ -1,0 +1,13 @@
+pin 3439bb3f (git archive of 3439bb3f from the stream worktree)
+fe3f6f5a50a82907abc16e6069d7d09ac48d0760f5072c2aa87b3e2d7f0c2414  tools/migration/rekey_brisbane_bears_bf.py
+26d7b50fe9d64745dc486f22465e4739dc0b131ae9f7f438bf75c72d87e43c2b  tools/migration/import_awards.py
+0d3e290bf533ee7f2fe0cb80a3b65defd0682dd415adee4f6a045513c29e41d7  tools/records/import-first-kick-goal.ts
+1f250baff4fd8c83309519ddf6951ffd9893cdf7bee84a63deb8d8b10e4a997d  src/lib/ingest/resolve-names.ts
+fccedcfc357787d4434cb0133f47467c104539eae0a747b1067c43a53b67d7c0  docs/v2/evidence/issue-404-406-20261220/data-repair/00-actor-PROD-apply.sql
+d5b1af6fb750426869884a4c88aaff2f9e9ea8be8c4d25037de260dda21a7cd3  docs/v2/evidence/issue-404-406-20261220/data-repair/00-actor-PROD-rollback.sql
+cbb6f6ba4a26535ffb199f45a4e23a69ab5352e057a599a06a772f82c4900fa9  docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-PROD-apply.sql
+dfbaaec6e31a7ac8499e361d5b0295ab935a57236858a214966356311e49e45d  docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-PROD-rollback.sql
+823082764677e7a4b22d2929c570f8d02665fd73ea2f123fd071651c3df46d49  docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-apply.sql
+14265d3ceb392b6751ddd84a2111e7c5846d11c782c502f63e75f88d6c6fa3bb  docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-PROD-rollback.sql
+0526aec822acd61724f45b14d19ab4b6d8c9f2fa7df51d9fb273a1799137acf3  docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-verify.sql
+063ce2d48dc81bcbdcce1f9df07e1b963db6df9150902de79a9f2c6afddd1ee1  docs/v2/evidence/issue-404-406-20261220/data-repair/02-coach-verify.sql

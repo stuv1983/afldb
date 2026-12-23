@@ -1,0 +1,52 @@
+2026-12-23 07:05:29.725 UTC [2244435] LOG:  duration: 886.974 ms  plan:
+	Query Text: 
+	        SELECT m.season AS "season", m.round_code AS "round_code", m.match_date AS "match_date", m.home_score AS "home_score", m.away_score AS "away_score", m.venue_raw AS "venue_raw"
+	          FROM matches m JOIN clubs hc ON hc.id = m.home_club_id JOIN clubs ac ON ac.id = m.away_club_id
+	         WHERE EXISTS (SELECT 1 FROM player_match_stats r_pms JOIN players r_p ON r_p.id = r_pms.player_id JOIN clubs r_cl ON r_cl.id = r_pms.club_id WHERE r_pms.match_id = m.id AND (r_pms.club_id IN (m.home_club_id, m.away_club_id)) IS FALSE)
+	         ORDER BY m.match_date DESC
+	         LIMIT $1 OFFSET $2
+	      
+	Query Parameters: $1 = '50', $2 = '0'
+	Limit  (cost=29132.85..29132.86 rows=1 width=22) (actual time=886.964..886.971 rows=0 loops=1)
+	  Buffers: shared hit=2555 read=6144
+	  ->  Sort  (cost=29132.85..29132.86 rows=1 width=22) (actual time=886.962..886.969 rows=0 loops=1)
+	        Sort Key: m.match_date DESC
+	        Sort Method: quicksort  Memory: 25kB
+	        Buffers: shared hit=2555 read=6144
+	        ->  Nested Loop  (cost=28485.43..29132.84 rows=1 width=22) (actual time=886.943..886.950 rows=0 loops=1)
+	              Join Filter: (ac.id = m.away_club_id)
+	              Buffers: shared hit=2552 read=6144
+	              ->  Nested Loop  (cost=28485.43..29130.30 rows=1 width=26) (actual time=886.942..886.949 rows=0 loops=1)
+	                    Join Filter: (hc.id = m.home_club_id)
+	                    Buffers: shared hit=2552 read=6144
+	                    ->  Hash Semi Join  (cost=28485.43..29127.76 rows=1 width=30) (actual time=886.942..886.947 rows=0 loops=1)
+	                          Hash Cond: (m.id = r_pms.match_id)
+	                          Join Filter: ((r_pms.club_id = ANY (ARRAY[m.home_club_id, m.away_club_id])) IS FALSE)
+	                          Rows Removed by Join Filter: 695499
+	                          Buffers: shared hit=2552 read=6144
+	                          ->  Seq Scan on matches m  (cost=0.00..597.56 rows=17056 width=34) (actual time=0.018..1.880 rows=17056 loops=1)
+	                                Buffers: shared hit=427
+	                          ->  Hash  (cost=19791.69..19791.69 rows=695499 width=8) (actual time=704.141..704.145 rows=695499 loops=1)
+	                                Buckets: 1048576  Batches: 1  Memory Usage: 35360kB
+	                                Buffers: shared hit=2125 read=6144
+	                                ->  Hash Join  (cost=670.36..19791.69 rows=695499 width=8) (actual time=4.598..557.950 rows=695499 loops=1)
+	                                      Hash Cond: (r_pms.club_id = r_cl.id)
+	                                      Buffers: shared hit=2125 read=6144
+	                                      ->  Hash Join  (cost=667.82..17641.08 rows=695499 width=8) (actual time=4.561..380.351 rows=695499 loops=1)
+	                                            Hash Cond: (r_pms.player_id = r_p.id)
+	                                            Buffers: shared hit=2123 read=6144
+	                                            ->  Seq Scan on player_match_stats r_pms  (cost=0.00..15146.99 rows=695499 width=12) (actual time=0.035..139.911 rows=695499 loops=1)
+	                                                  Buffers: shared hit=2048 read=6144
+	                                            ->  Hash  (cost=500.76..500.76 rows=13365 width=4) (actual time=4.431..4.432 rows=13365 loops=1)
+	                                                  Buckets: 16384  Batches: 1  Memory Usage: 598kB
+	                                                  Buffers: shared hit=75
+	                                                  ->  Index Only Scan using players_pkey on players r_p  (cost=0.29..500.76 rows=13365 width=4) (actual time=0.021..1.953 rows=13365 loops=1)
+	                                                        Heap Fetches: 0
+	                                                        Buffers: shared hit=75
+	                                      ->  Hash  (cost=2.24..2.24 rows=24 width=4) (actual time=0.023..0.024 rows=24 loops=1)
+	                                            Buckets: 1024  Batches: 1  Memory Usage: 9kB
+	                                            Buffers: shared hit=2
+	                                            ->  Seq Scan on clubs r_cl  (cost=0.00..2.24 rows=24 width=4) (actual time=0.008..0.012 rows=24 loops=1)
+	                                                  Buffers: shared hit=2
+	                    ->  Seq Scan on clubs hc  (cost=0.00..2.24 rows=24 width=4) (never executed)
+	              ->  Seq Scan on clubs ac  (cost=0.00..2.24 rows=24 width=4) (never executed)

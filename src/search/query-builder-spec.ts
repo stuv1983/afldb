@@ -311,6 +311,26 @@ export const TABLE_KEYS = Object.keys(QUERYABLE_TABLES);
  * trust level as an anchor's `from`; the compiler splices them with
  * sql.unsafe and binds every user value as a parameter.
  */
+/**
+ * PMS_FK_JOINS_NOTE (ISSUE-422 follow-up, cycle 23 Dec 2026 b). The two
+ * relationships whose target is player_match_stats (695k rows) reach their
+ * label tables with LEFT JOIN, not JOIN. Each listed column is NOT NULL and
+ * a foreign key to the partner's primary key, so every row has exactly one
+ * partner row: the LEFT JOIN yields the same rows as the inner join for every
+ * predicate, and PostgreSQL removes a LEFT JOIN whose partner no column uses.
+ * With inner joins a card that names only r_pms columns (for example
+ * club_is_participant) joined all 695k rows to players and clubs first:
+ * ~0.8 s for 0 rows. The integration cost gate asserts every entry against
+ * the live catalogue (NOT NULL, foreign key to that primary key), so a
+ * dropped constraint fails a test instead of changing a result.
+ */
+export const FK_PARTNER_LEFT_JOINS: readonly { relationship: string; alias: string; column: string; partner: string }[] = [
+  { relationship: 'player.match_stats', alias: 'r_m', column: 'match_id', partner: 'matches' },
+  { relationship: 'player.match_stats', alias: 'r_cl', column: 'club_id', partner: 'clubs' },
+  { relationship: 'match.player_stats', alias: 'r_p', column: 'player_id', partner: 'players' },
+  { relationship: 'match.player_stats', alias: 'r_cl', column: 'club_id', partner: 'clubs' },
+];
+
 export const RELATIONSHIPS: Record<string, RelationshipDef> = {
   // ---- subject: player (anchor alias p) ---------------------------------
   'player.career': {
@@ -347,9 +367,12 @@ export const RELATIONSHIPS: Record<string, RelationshipDef> = {
     subject: 'player',
     label: 'Player match stats',
     hint: 'Matches this player appeared in, one row per game.',
+    // LEFT JOIN on purpose (see PMS_FK_JOINS_NOTE): match_id and club_id are NOT NULL foreign keys to primary keys,
+    // so each row has exactly one partner and the result equals the inner join; PostgreSQL then drops an
+    // unreferenced partner instead of joining all 695k rows to it.
     subqueryFrom: 'player_match_stats r_pms '
-      + 'JOIN matches r_m ON r_m.id = r_pms.match_id '
-      + 'JOIN clubs r_cl ON r_cl.id = r_pms.club_id',
+      + 'LEFT JOIN matches r_m ON r_m.id = r_pms.match_id '
+      + 'LEFT JOIN clubs r_cl ON r_cl.id = r_pms.club_id',
     correlation: 'r_pms.player_id = p.id',
     targetTable: 'player_match_stats',
     cardinality: 'many',
@@ -562,9 +585,11 @@ export const RELATIONSHIPS: Record<string, RelationshipDef> = {
     subject: 'match',
     label: 'Player match stats',
     hint: 'Player rows recorded for this match.',
+    // LEFT JOIN on purpose (see PMS_FK_JOINS_NOTE): player_id and club_id are NOT NULL foreign keys to primary
+    // keys, so the result equals the inner join, and an unreferenced partner is dropped by the planner.
     subqueryFrom: 'player_match_stats r_pms '
-      + 'JOIN players r_p ON r_p.id = r_pms.player_id '
-      + 'JOIN clubs r_cl ON r_cl.id = r_pms.club_id',
+      + 'LEFT JOIN players r_p ON r_p.id = r_pms.player_id '
+      + 'LEFT JOIN clubs r_cl ON r_cl.id = r_pms.club_id',
     correlation: 'r_pms.match_id = m.id',
     targetTable: 'player_match_stats',
     cardinality: 'many',

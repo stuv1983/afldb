@@ -1,0 +1,42 @@
+== test:unit rev=eab7508c node=v22.23.2 host=streamanator at=2026-12-23T18:42:33+11:00 load=9.46 9.38 8.63
+    at Object.<anonymous> (/mnt/ssd/afldb-cycle-20261223b/O/v/src/tests/search-rate-limit.test.ts:90:13)
+    at Object.Mock [as check] (file:///mnt/ssd/afldb-cycle-20261223b/O/v/src/node_modules/@vitest/spy/dist/index.js:332:34)
+    at RateLimiter.check (/mnt/ssd/afldb-cycle-20261223b/O/v/src/tests/search-rate-limit.test.ts:18:20)
+    at Module.runNlSearchWithRateLimit (/mnt/ssd/afldb-cycle-20261223b/O/v/src/src/app/search/rate-limit.ts:17:25)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at /mnt/ssd/afldb-cycle-20261223b/O/v/src/tests/search-rate-limit.test.ts:94:20
+
+ ✓ tests/search-rate-limit.test.ts (6 tests) 25ms
+ ✓ tests/advanced-spec.test.ts (13 tests) 19ms
+ ✓ tests/player-compare.test.ts (8 tests) 14ms
+ ✓ tests/health-event-route.test.ts (3 tests) 25ms
+ ✓ tests/playwright-timeout-policy.test.ts (6 tests) 22ms
+ ✓ tests/coach-slug.test.ts (10 tests) 15ms
+ ✓ tests/expandable-table-frame.test.ts (3 tests) 25ms
+ ✓ tests/indexing.test.ts (4 tests) 11ms
+ ✓ tests/afl-api-adjudication-actions-contract.test.ts (4 tests) 10ms
+ ✓ tests/unit/NlAnswerSection.test.ts (3 tests) 64ms
+ ✓ tests/rate-limit.test.ts (6 tests) 27ms
+ ✓ tests/afl-api-page-table-wrap-contract.test.ts (4 tests) 8ms
+ ✓ tests/after-siren-format.test.ts (9 tests) 12ms
+ ✓ tests/award-stat-line.test.ts (7 tests) 12ms
+ ✓ tests/nl-head-to-head-describe.test.ts (2 tests) 36ms
+ ✓ tests/nl-answer-feedback-boundary.test.ts (2 tests) 42ms
+ ✓ tests/unit/sorting.test.ts (4 tests) 10ms
+ ✓ tests/import-role-parity.test.ts (4 tests) 12ms
+ ✓ tests/coach-comparison-url.test.ts (6 tests) 11ms
+stderr | tests/census-afl-api-brownlow-identities.test.ts
+ENOENT: no such file or directory, open '/mnt/ssd/afldb-cycle-20261223b/O/v/src/data/sources/AFLWebsite/BrownlowSamples/brownlow-samples/2025/01-brownlow-season.raw.json'
+
+ ✓ tests/census-afl-api-brownlow-identities.test.ts (4 tests) 9ms
+ ✓ tests/aflw-match-outcome-guard.test.ts (2 tests) 11ms
+ ✓ tests/grid-solver-under22.test.ts (2 tests) 11ms
+ ✓ tests/nl-expanded-ui-corpus-generator.test.ts (2 tests) 22ms
+ ✓ tests/admin-match-input.test.ts (9 tests) 12ms
+
+ Test Files  220 passed | 1 skipped (221)
+      Tests  14794 passed | 24 skipped (14818)
+   Start at  18:42:34
+   Duration  840.50s (transform 27.78s, setup 13.22s, import 136.86s, tests 636.29s, environment 58ms)
+
+EXIT=0
