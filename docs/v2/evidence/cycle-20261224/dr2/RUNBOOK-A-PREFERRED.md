@@ -130,7 +130,7 @@ restrict,from="<M_ADDR>",command="/usr/bin/rrsync -ro /var/lib/afldb-backup/publ
 ```
 
 - The production firewall must admit `M_ADDR` on 22 (CHECKLIST B7).
-- The restricted-key behaviour was re-tested this cycle (§10, harness T04–T12): no shell, no forwarding, no push, no escape
+- The restricted-key behaviour was re-tested this cycle (`tests/t-c24-components.sh` T04–T12): no shell, no forwarding, no push, no escape
   from the rrsync root, `from=` refusal logged, unlisted key and wrong host key refused.
 - `from=` needs M's address to stay fixed: W9 asks for that.
 
@@ -235,12 +235,16 @@ sha256sum /usr/local/sbin/afldb-offhost-receipt-check /usr/local/sbin/afldb-alar
 | Event | Detected by | When the owner hears |
 |---|---|---|
 | A pull failed (rsync, verification, quarantine, retention hold, flood) | the wrapper, through `arm`'s sender | 03:10–03:40 the same night |
-| **A missed or silent night**: cron did not fire, the host was down, the wrapper was refused by its lock (no BEGIN and no alarm, proved by harness T60–T61), `arm`'s sender failed (exit 4), or production made no new dump | **the receipt check**, root's cron at 06:30, root's sender. The subject is `AFLDB off-host copy STALE on <host>` (or NONE, FUTURE, UNREADABLE) | **06:30 the same morning**: the newest RECEIPT is then about 27 h old, beyond the 26 h limit |
+| **A missed or silent night**: cron did not fire, the host was down, the wrapper was refused by its lock (no BEGIN and no alarm, proved by harness T61–T62), `arm`'s sender failed (exit 4), or production made no new dump | **the receipt check**, root's cron at 06:30, root's sender. The subject is `AFLDB off-host copy STALE on <host>` (or NONE, FUTURE, UNREADABLE) | **06:30 the same morning**: the newest RECEIPT is then about 27 h old, beyond the 26 h limit |
 | The restore check failed | the weekly check, root's sender | Sunday 05:40 |
 | The disk is at 80 % | the daily check, which has its own subject | 06:15 |
 | **M is silent or dead** (destroyed, suspended, cron stopped altogether, the network lost) | the **absence** of the Monday heartbeat, which now has its own subject, `AFLDB endpoint heartbeat (weekly, not an alarm)`; the owner's weekly `candidate-version` call (QUALIFY §3a); optionally production's ssh log for `M_ADDR` | Monday 07:30 |
 
-What was tested (harness §10):
+**Limit:** the receipt check reads `arm`'s own log, so it detects failure and silence, not a compromised `arm` writing false
+RECEIPT lines. Forged possession is caught where it matters: by G0's root re-hash under the nonce and by the weekly restore
+check (§9). The check refuses a symlinked or non-regular log and never follows one.
+
+What was tested (`tests/t-c24-components.sh` §J, T66–T73):
 - the receipt check on the REAL wrapper log: OK; STALE 27 h later, through the sender to the relay with the distinct subject;
   exit 4 when the relay is down; a symlinked log refused;
 - the heartbeat subject;
