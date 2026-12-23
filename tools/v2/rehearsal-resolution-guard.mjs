@@ -162,7 +162,12 @@ function lockNativeAndThreads() {
   // The binding is a per-process singleton, so locking its property here covers every later process.binding call.
   // Its DEP0111 warning is silenced for this one call only. Fail closed (review RT LOW-3): only an absent
   // process.binding or the permission model's ERR_ACCESS_DENIED (unreachable for everyone) leave nothing to lock.
-  const rawCrypto = nativeCryptoBinding(process.binding, typeof crypto.setEngine === 'function');
+  // `true` is a literal on purpose (review RT round 2 LOW-5). `crypto.setEngine` is locked above, so testing it here
+  // always said true; and Node 22 defines the public function unconditionally anyway (it throws
+  // ERR_CRYPTO_CUSTOM_ENGINE_NOT_SUPPORTED when the binding lacks `setEngine`). So a Node built against an OpenSSL
+  // without engine support (a binding without its own `setEngine`) is REFUSED: fail closed, never a bypass. The
+  // qualified runtime (nvm v22.23.2 on the hosts) has engine support, and the binding's own `setEngine` is locked.
+  const rawCrypto = nativeCryptoBinding(process.binding, true);
   if (rawCrypto) lockRefused(rawCrypto, 'setEngine');
   const threads = builtin('node:worker_threads');
   const refusedWorker = class Worker { constructor() { refuse(); } };
