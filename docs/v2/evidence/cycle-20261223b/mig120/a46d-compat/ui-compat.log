@@ -1,0 +1,20 @@
+2026-12-23T07:33:09.575Z compat GET /api/health -> 200
+2026-12-23T07:33:09.697Z compat GET / -> 200
+2026-12-23T07:33:10.089Z compat GET /seasons -> 200
+2026-12-23T07:33:10.198Z compat GET /seasons/2026 -> 200
+2026-12-23T07:33:11.217Z compat GET /clubs/carlton -> 200
+2026-12-23T07:33:11.536Z compat GET /search?q=Bontempelli -> 200
+2026-12-23T07:33:11.657Z compat GET /players/compare -> 200
+2026-12-23T07:33:11.684Z compat GET /records -> 200
+2026-12-23T07:33:11.938Z compat anonymous GET /admin/player-links/discrepancies -> 307 /admin/login
+2026-12-23T07:33:13.923Z compat admin GET /admin @1440 -> 200 h1="Administration" errorText=0
+2026-12-23T07:33:14.872Z compat admin GET /admin/player-links @1440 -> 200 h1="Player links" errorText=0
+2026-12-23T07:33:15.247Z compat admin GET /admin/player-links/discrepancies @1440 -> 200 h1="Player discrepancies" errorText=0
+2026-12-23T07:33:15.571Z compat admin GET /admin/player-links/discrepancies?backlog=all&dob=accepted @1440 -> 200 h1="Player discrepancies" errorText=0
+2026-12-23T07:33:16.154Z compat shot compat-discrepancies-1440-full
+2026-12-23T07:33:16.851Z compat admin GET /admin @390 -> 200 h1="Administration" errorText=0
+2026-12-23T07:33:17.585Z compat admin GET /admin/player-links @390 -> 200 h1="Player links" errorText=0
+2026-12-23T07:33:18.085Z compat admin GET /admin/player-links/discrepancies @390 -> 200 h1="Player discrepancies" errorText=0
+2026-12-23T07:33:18.407Z compat admin GET /admin/player-links/discrepancies?backlog=all&dob=accepted @390 -> 200 h1="Player discrepancies" errorText=0
+2026-12-23T07:33:18.824Z compat shot compat-discrepancies-390-full
+2026-12-23T07:33:18.829Z compat console errors 0; aborted off-host requests 0

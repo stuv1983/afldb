@@ -1,0 +1,6 @@
+retention hold set 2026-12-23T07:43:09Z: 4 new dumps verified in one run (limit 3)
+remove this file only after deciding what the batch below is; until then no copy is deleted
+afldb_prod-20261223-180409.dump
+afldb_prod-20261223-180509.dump
+afldb_prod-20261223-180609.dump
+afldb_prod-20261223-180709.dump

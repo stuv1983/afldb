@@ -1,0 +1,11 @@
+STATS {"startTime":"2026-12-23T08:47:02.186Z","duration":53072.549000000006,"expected":180,"skipped":3,"unexpected":7,"flaky":0}
+skipped	desktop	journeys.spec.ts:447	statistical tables stay usable on mobile	skip:mobile-only check	
+skipped	desktop	journeys.spec.ts:723	the comparison stays inside the viewport on mobile	skip:mobile-only check	
+skipped	mobile	journeys.spec.ts:755	the comparison controls are labelled and keyboard-operable	skip:keyboard traversal is a pointer-free check	
+unexpected	desktop	journeys.spec.ts:614	the era explorer narrows rivalry records and match history, resets pagination, and is shareable		Error: expect(page).toHaveURL(expected) failed
+unexpected	desktop	journeys.spec.ts:89	player search state is shareable via URL		Error: expect(locator).toContainText(expected) failed
+unexpected	desktop	journeys.spec.ts:97	the old advanced-search URL still resolves, filters intact		Error: expect(locator).toContainText(expected) failed
+unexpected	desktop	seo.spec.ts:222	a stale player slug redirects once, permanently		Error: expect(received).toBe(expected) // Object.is equality
+unexpected	mobile	journeys.spec.ts:89	player search state is shareable via URL		Error: expect(locator).toContainText(expected) failed
+unexpected	mobile	journeys.spec.ts:97	the old advanced-search URL still resolves, filters intact		Error: expect(locator).toContainText(expected) failed
+unexpected	mobile	seo.spec.ts:222	a stale player slug redirects once, permanently		Error: expect(received).toBe(expected) // Object.is equality

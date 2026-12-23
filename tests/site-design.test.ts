@@ -487,7 +487,7 @@ describe('site design coverage manifest (plan 3.3 (1))', () => {
       '/venues', '/venues/[slug]', '/coaches', '/coaches/[slug]', '/coaches/compare',
     ];
     // AFLDB-ISSUE-411: the fixture route lands with all three designs in one change.
-    const ISSUE411 = ['/seasons/[year]/fixtures'];
+    const ISSUE411 = ['/seasons/[year]/fixtures', '/seasons/[year]/fixtures/by-club'];
     const converted = [...P2, ...P3, ...ISSUE411];
     // P4: each design's fourteen routes join the manifest when that design lands (P4 plan section 7, Manifest row).
     const P4 = [
@@ -2671,8 +2671,11 @@ const P6_PAGES = [
   'src/app/about/page.tsx',
   'src/app/privacy/page.tsx',
 ] as const;
-// AFLDB-ISSUE-411: the public fixture route (one branch, the P3 shape: data, guard, branch, Classic).
-const FIXTURE_PAGES = ['src/app/seasons/[year]/fixtures/page.tsx'] as const;
+// AFLDB-ISSUE-411: the public fixture route (one branch, the P3 shape: data, guard, branch, Classic). Since owner decision A
+// (23 Dec 2026 evening) the cached page and its force-dynamic club view (`by-club`, reached by the `?club=` rewrite) render
+// one shared module, which holds the single branch; both `page.tsx` files only delegate to it (pinned below).
+const FIXTURE_PAGES = ['src/app/seasons/[year]/fixtures/season-fixtures.tsx'] as const;
+const FIXTURE_ROUTE_FILES = ['src/app/seasons/[year]/fixtures/page.tsx', 'src/app/seasons/[year]/fixtures/by-club/page.tsx'] as const;
 const BRANCH_PAGES: readonly string[] = [...P2_PAGES, ...P3_PAGES, ...P4_PAGES, ...P5_PAGES, ...P6_PAGES, ...FIXTURE_PAGES];
 // `/players/compare` is the one page with three branches (P5-I-4 option b, plan 15.4).
 const COMPARE_PAGE = 'src/app/players/compare/page.tsx';
@@ -2836,8 +2839,9 @@ const NO_SEARCH_PARAMS_PAGES: readonly string[] = [
   'src/app/honour-teams/[slug]/page.tsx',
   // P5: the match page is ISR and has no query state
   'src/app/matches/[id]/page.tsx',
-  // AFLDB-ISSUE-411: the ISR fixture page navigates rounds by anchor, never by a query parameter
-  'src/app/seasons/[year]/fixtures/page.tsx',
+  // AFLDB-ISSUE-411: the fixture page navigates rounds by anchor; its one query parameter (`club`) reaches the shared
+  // module as a plain value from the dynamic `by-club` route only (the ISR `page.tsx` reads none, pinned below)
+  'src/app/seasons/[year]/fixtures/season-fixtures.tsx',
   // P6: the ISR front page, the AFLW match page (params only) and the two static pages
   'src/app/aflw/page.tsx',
   'src/app/aflw/matches/[key]/page.tsx',
@@ -2940,6 +2944,20 @@ describe('page branch invariants (P2 plan 12.1 (a), P3 review 3.2, P4 review 3.5
       });
     });
   }
+
+  it('AFLDB-ISSUE-411: both fixture route files delegate to the shared module and resolve no design; only by-club reads the query', () => {
+    for (const rel of FIXTURE_ROUTE_FILES) {
+      const src = p2Strip(sdRead(rel));
+      expect(src, rel).toContain(rel.includes('by-club') ? "from '../season-fixtures';" : "from './season-fixtures';");
+      expect(src, rel).toContain('<SeasonFixturesView ');
+      expect(src, rel).not.toContain('getEffectiveSiteDesign');
+      expect(src, rel).not.toContain('@/components/site-design');
+      expect(src.includes('cookies(') || src.includes('headers(') || src.includes('draftMode('), rel).toBe(false);
+    }
+    expect(p2Strip(sdRead(FIXTURE_ROUTE_FILES[0]))).not.toContain('searchParams');
+    expect(p2Strip(sdRead(FIXTURE_ROUTE_FILES[0]))).toContain('export const revalidate = 3600;');
+    expect(p2Strip(sdRead(FIXTURE_ROUTE_FILES[1]))).toContain("export const dynamic = 'force-dynamic';");
+  });
 
   // ---- P5 (plan 15.4, launch review 3.3): where each branch sits, by token ----
   for (const rel of P5_PAGES) {

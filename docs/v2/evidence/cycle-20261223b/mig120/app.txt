@@ -1,0 +1,45 @@
+== app a46d-prep 2026-12-23T07:31:58Z node v22.23.2
+release copy of a46d891799eb-AQCXt31AyXDW5E09JghCr: {"schema":"afldb-release/1","id":"a46d891799eb-AQCXt31AyXDW5E09JghCr","revision":"a46d891799eb69085b356267f7af5a4382fc7925","buildId":"AQCXt31AyXDW5E09JghCr","afldbEnv":"development","createdBy":"buil
+MANIFEST verify OK
+a46d-db rc=0 40s 2026-12-23T07:33:00Z
+a46d-migrate rc=0 0s 2026-12-23T07:33:01Z
+  120 migration file(s), 120 already applied
+
+Nothing to apply — schema is up to date.
+a46d-roleprobe rc=0 0s 2026-12-23T07:33:01Z
+{"db":"afldb_v2_q120app_test","results":{"afldb_app":{"connectedAs":"afldb_app","select":"ALLOWED (rolled back)","insert":"refused 42501 permission denied for table data_issue_adjudications","update":"refused 42501 permission denied for table data_issue_adjudications","delete":"refused 42501 permission denied for table data_issue_adjudications","truncate":"refused 42501 permission denied for table data_issue_adjudications","sequence":"refused 42501 permission denied for sequence data_issue_adjudications_id_seq","resolveIssue":"refused 42501 permission denied for table data_issues","writePlayerDob":"refused 42501 permission denied for table players"},"afldb_auth":{"connectedAs":"afldb_auth","select":"refused 42501 permission denied for table data_issue_adjudications","insert":"refused 42501 permission denied for table data_issue_adjudications","update":"refused 42501 permission denied for table data_issue_adjudications","delete":"refused 42501 permission denied for table data_issue_adjudications","truncate":"refused 42501 permission denied for table data_issue_adjudications","sequence":"refused 42501 permission denied for sequence data_issue_adjudications_id_seq","resolveIssue":"refused 42501 permission denied for table data_issues","writePlayerDob":"refused 42501 permission denied for table players"},"afldb_import":{"connectedAs":"afldb_import","select":"ALLOWED (rolled back)","insert":"ALLOWED (rolled back)","update":"refused 42501 permission denied for table data_issue_adjudications","delete":"refused 42501 permission denied for table data_issue_adjudications","truncate":"refused 42501 permission denied for table data_issue_adjudications","sequence":"ALLOWED (rolled back)","resolveIssue":"ALLOWED (rolled back)","writePlayerDob":"ALLOWED (rolled back)"}},"ledgerRowsAfter":0}
+a46d-seed rc=0 1s 2026-12-23T07:33:02Z
+seeded synthetic admin 41 in afldb_v2_q120app_test
+== app a46d-prep done 2026-12-23T07:33:02Z
+== app a46d-run 2026-12-23T07:33:02Z node v22.23.2
+a46d health {"status":"ok","database":"ok","latencyMs":1}
+a46d-compat rc=0 13s 2026-12-23T07:33:18Z
+2026-12-23T07:33:09.575Z compat GET /api/health -> 200
+2026-12-23T07:33:09.697Z compat GET / -> 200
+2026-12-23T07:33:10.089Z compat GET /seasons -> 200
+2026-12-23T07:33:10.198Z compat GET /seasons/2026 -> 200
+2026-12-23T07:33:11.217Z compat GET /clubs/carlton -> 200
+2026-12-23T07:33:11.536Z compat GET /search?q=Bontempelli -> 200
+2026-12-23T07:33:11.657Z compat GET /players/compare -> 200
+2026-12-23T07:33:11.684Z compat GET /records -> 200
+2026-12-23T07:33:11.938Z compat anonymous GET /admin/player-links/discrepancies -> 307 /admin/login
+2026-12-23T07:33:13.923Z compat admin GET /admin @1440 -> 200 h1="Administration" errorText=0
+2026-12-23T07:33:14.872Z compat admin GET /admin/player-links @1440 -> 200 h1="Player links" errorText=0
+2026-12-23T07:33:15.247Z compat admin GET /admin/player-links/discrepancies @1440 -> 200 h1="Player discrepancies" errorText=0
+2026-12-23T07:33:15.571Z compat admin GET /admin/player-links/discrepancies?backlog=all&dob=accepted @1440 -> 200 h1="Player discrepancies" errorText=0
+2026-12-23T07:33:16.154Z compat shot compat-discrepancies-1440-full
+2026-12-23T07:33:16.851Z compat admin GET /admin @390 -> 200 h1="Administration" errorText=0
+2026-12-23T07:33:17.585Z compat admin GET /admin/player-links @390 -> 200 h1="Player links" errorText=0
+2026-12-23T07:33:18.085Z compat admin GET /admin/player-links/discrepancies @390 -> 200 h1="Player discrepancies" errorText=0
+2026-12-23T07:33:18.407Z compat admin GET /admin/player-links/discrepancies?backlog=all&dob=accepted @390 -> 200 h1="Player discrepancies" errorText=0
+2026-12-23T07:33:18.824Z compat shot compat-discrepancies-390-full
+2026-12-23T07:33:18.829Z compat console errors 0; aborted off-host requests 0
+server log error-ish lines: 0
+stopping 3710 tree: 2343896 2343889 2343859 2343858 
+3710 free
+== app a46d-run done 2026-12-23T07:33:27Z
+== app br-prep 2026-12-23T07:33:50Z node v22.23.2
+br-db rc=0 33s 2026-12-23T07:34:23Z
+br-seed rc=0 1s 2026-12-23T07:34:24Z
+seeded synthetic admin 1 in afldb_v2_q419ui_test
+== app br-prep done 2026-12-23T07:34:24Z

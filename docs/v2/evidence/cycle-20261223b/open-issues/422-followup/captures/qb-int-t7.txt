@@ -1,0 +1,76 @@
+ws=t db=afldb_v2_oqbt7_test node=v22.23.2 host=streamanator at=2026-12-23T18:36:17+11:00 load=7.67 8.11 8.11
+isolated-pg: afldb_v2_oqbt7_test verified (cluster afldb_v2_isolated, 127.0.0.1:55880); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261223b/O/t/src
+
+stdout | tests/integration/query-builder.test.ts > query builder compiler -- cost gate (ISSUE-115 T-C11) > cost: every reachable anchor x relationship pair as a bare related card, EXISTS and NOT EXISTS
+    10.4 ms  total=  13363  players x player.career EXISTS
+     9.7 ms  total=      2  players x player.career NOT EXISTS
+    24.8 ms  total=  13363  players x player.match_stats EXISTS
+    41.2 ms  total=      2  players x player.match_stats NOT EXISTS
+    12.7 ms  total=  13363  players x player.clubs EXISTS
+    12.1 ms  total=      2  players x player.clubs NOT EXISTS
+     9.3 ms  total=   3564  players x player.draft_picks EXISTS
+     6.4 ms  total=   9801  players x player.draft_picks NOT EXISTS
+     8.0 ms  total=    240  players x player.hall_of_fame EXISTS
+     5.7 ms  total=  13125  players x player.hall_of_fame NOT EXISTS
+     9.7 ms  total=    591  players x player.captaincies EXISTS
+     6.9 ms  total=  12774  players x player.captaincies NOT EXISTS
+    15.3 ms  total=   1094  players x player.awards EXISTS
+     9.2 ms  total=  12271  players x player.awards NOT EXISTS
+     2.3 ms  total=      0  players x player.link_candidates EXISTS
+     4.9 ms  total=  13365  players x player.link_candidates NOT EXISTS
+    35.3 ms  total=  13363  player_career_stats x player.match_stats EXISTS
+    80.1 ms  total=      0  player_career_stats x player.match_stats NOT EXISTS
+    19.6 ms  total=  13363  player_career_stats x player.clubs EXISTS
+    11.0 ms  total=      0  player_career_stats x player.clubs NOT EXISTS
+    14.5 ms  total=   3562  player_career_stats x player.draft_picks EXISTS
+    17.4 ms  total=   9801  player_career_stats x player.draft_picks NOT EXISTS
+    13.8 ms  total=    240  player_career_stats x player.hall_of_fame EXISTS
+    14.1 ms  total=  13123  player_career_stats x player.hall_of_fame NOT EXISTS
+    14.4 ms  total=    591  player_career_stats x player.captaincies EXISTS
+    15.4 ms  total=  12772  player_career_stats x player.captaincies NOT EXISTS
+    16.0 ms  total=   1094  player_career_stats x player.awards EXISTS
+    19.1 ms  total=  12269  player_career_stats x player.awards NOT EXISTS
+     2.1 ms  total=      0  player_career_stats x player.link_candidates EXISTS
+    12.4 ms  total=  13363  player_career_stats x player.link_candidates NOT EXISTS
+     2.4 ms  total=     24  clubs x club.club_seasons EXISTS
+     1.7 ms  total=      0  clubs x club.club_seasons NOT EXISTS
+     4.4 ms  total=     24  clubs x club.matches EXISTS
+     4.5 ms  total=      0  clubs x club.matches NOT EXISTS
+    58.5 ms  total=  17056  matches x match.player_stats EXISTS
+    49.2 ms  total=      0  matches x match.player_stats NOT EXISTS
+    56.6 ms  total=  17056  matches x match.clubs EXISTS
+    41.7 ms  total=      0  matches x match.clubs NOT EXISTS
+
+stdout | tests/integration/query-builder.test.ts > query builder compiler -- cost gate (ISSUE-115 T-C11) > cost: the player_match_stats-target shapes with a related condition, and the partial-index relationships
+     6.9 ms  total=  13365  players (anchor alone)
+    13.2 ms  total=  17056  matches (anchor alone)
+   170.2 ms  total= 695499  player_match_stats (anchor alone)
+   112.6 ms  total=    318  players x player.match_stats EXISTS goals>=8
+    11.8 ms  total=  13047  players x player.match_stats NOT EXISTS goals>=8
+    66.6 ms  total=    318  player_career_stats x player.match_stats EXISTS goals>=8
+    28.5 ms  total=  13045  player_career_stats x player.match_stats NOT EXISTS goals>=8
+   418.5 ms  total=      0  matches x match.player_stats EXISTS club_is_participant IS FALSE
+   301.0 ms  total=  17056  matches x match.player_stats NOT EXISTS club_is_participant IS FALSE
+    28.7 ms  total=   7437  matches x match.player_stats EXISTS disposals>=30
+    31.2 ms  total=   9619  matches x match.player_stats NOT EXISTS disposals>=30
+    11.7 ms  total=   9806  players x player.draft_picks NOT EXISTS link_status=unique
+    14.1 ms  total=  12797  players x player.captaincies NOT EXISTS link_status=unique
+
+stdout | tests/integration/query-builder.test.ts > query builder compiler -- cost gate (ISSUE-115 T-C11) > cost: QB_LIMITS.maxRelatedCards concurrent related cards over player_match_stats-target relationships
+    86.4 ms  total=   2462  players x 4 related player.match_stats cards
+    97.0 ms  total=      9  player_career_stats x 2 anchor cards + 4 related player.match_stats cards
+
+ ✓ tests/integration/query-builder.test.ts (29 tests) 15245ms
+     ✓ T-C10: the curated club_is_participant predicate under the Matches anchor equals an independent oracle  1085ms
+     ✓ cost: every reachable anchor x relationship pair as a bare related card, EXISTS and NOT EXISTS  700ms
+     ✓ cost: the player_match_stats-target shapes with a related condition, and the partial-index relationships  1218ms
+
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  18:36:19
+   Duration  25.61s (transform 399ms, setup 9.64s, import 333ms, tests 15.24s, environment 0ms)
+
+EXIT=0
+load_after=6.38 7.75 7.99

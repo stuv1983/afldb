@@ -9,17 +9,20 @@
  * The SQL (void excluded, played resolution, AFL only) is proven against PostgreSQL in
  * `tests/integration/public-fixtures.test.ts`.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { prerender } from 'react-dom/static';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PublicFixtureRow } from '@/lib/fixtures/public';
+import {
+  clubFilterStatus, clubFilterView, filterFixturesByClub, fixtureClubOptions, parseClubParam,
+} from '@/lib/fixtures/club-filter';
 import { transitionReason } from '@/lib/acquisition/afl-api-fixture-writer';
 import {
   CLUB_PANEL_LIMIT, DATE_TBC, LOCAL_TIME, TIME_TBC, VENUE_TBC,
-  clubUpcomingPanel, fixtureState, formatFixtureDate, formatFixtureTime, formatRecordedDate, groupFixtureRounds,
-  publicStatusReason, roundAnchor, selectClubUpcoming, toFixtureView, venueTimeZone, zoneAbbreviation,
+  clubUpcomingPanel, fixtureState, fixturesPath, formatFixtureDate, formatFixtureTime, formatRecordedDate, groupFixtureRounds,
+  roundAnchor, selectClubUpcoming, toFixtureView, venueTimeZone, zoneAbbreviation,
 } from '@/lib/fixtures/public';
 
 import { clean, closest, findAll, parseHtml, textOf, type HNode } from './site-design-parity/html';
@@ -32,6 +35,12 @@ const mockState = vi.hoisted(() => ({
   recordedOn: null as string | null,
   season: { year: 2027, league: 'AFL' } as Record<string, unknown> | null,
   notFound: 0,
+  /** `getClub` (club filter: a known club with no fixture this season). */
+  knownClubs: {} as Record<string, { name: string }>,
+  getClubCalls: [] as string[],
+  /** `redirect()` targets (the by-club page sends a no-selection parameter to the cached page). */
+  redirects: [] as string[],
+  fixtureOnly: [] as { season: number; count: number }[],
 }));
 
 vi.mock('@/lib/site-design', () => ({ getEffectiveSiteDesign: async () => mockState.design }));
@@ -41,12 +50,24 @@ vi.mock('@/db/queries/fixtures', () => ({
   listFixtureSeasons: async () => [2027],
   getSeasonFixtureCount: async () => mockState.rows.length,
   getClubFixtures: async () => mockState.rows,
+  listFixtureSeasonsWithoutSummary: async () => mockState.fixtureOnly,
 }));
-vi.mock('@/db/queries/seasons', () => ({ getSeason: async () => mockState.season }));
+vi.mock('@/db/queries/seasons', () => ({
+  getSeason: async () => mockState.season,
+  getSeasonLeagues: async () => ['AFL', 'VFL'],
+  listSeasons: async () => [],
+}));
+vi.mock('@/db/queries/clubs', () => ({
+  getClub: async (slug: string) => {
+    mockState.getClubCalls.push(slug);
+    return mockState.knownClubs[slug] ?? null;
+  },
+}));
+vi.mock('@/db/queries/advanced-search', () => ({ getClubOptions: async () => [] }));
 vi.mock('next/navigation', () => ({
   notFound: () => { mockState.notFound += 1; throw new Error('NEXT_NOT_FOUND'); },
   permanentRedirect: () => { throw new Error('NEXT_REDIRECT'); },
-  redirect: () => { throw new Error('NEXT_REDIRECT'); },
+  redirect: (url: string) => { mockState.redirects.push(url); throw new Error('NEXT_REDIRECT'); },
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
   usePathname: () => '/',
@@ -78,13 +99,12 @@ function row(over: Partial<PublicFixtureRow> = {}): PublicFixtureRow {
     awayClubName: 'Richmond',
     awayPlaceholder: null,
     status: 'scheduled',
-    statusReason: null,
+    abandoned: false,
     confirmation: 'confirmed',
     exactCount: 0,
     exactMatchId: null,
     swappedCount: 0,
     swappedMatchId: null,
-    sourceKey: 'manual_admin_edit',
     ...over,
   };
 }
@@ -106,7 +126,8 @@ function edgeCaseSeason(): PublicFixtureRow[] {
     row({ matchTime: null }),
     row({ venueSlug: null, venueName: null }),
     row({ venueSlug: null, venueName: 'Barossa Park' }),
-    row({ status: 'cancelled', statusReason: 'Postponed indefinitely by the AFL' }),
+    // An administrator's cancellation: its reason stays in the database (the public row has no reason field).
+    row({ status: 'cancelled' }),
     row({ exactCount: 1, exactMatchId: 9001, matchDate: '2027-03-11', matchTime: '19:30' }),
     row({ swappedCount: 1, swappedMatchId: 9002, matchDate: '2027-03-13' }),
     row({ exactCount: 1, exactMatchId: 9003, swappedCount: 1, swappedMatchId: 9004 }),
@@ -125,9 +146,9 @@ function edgeCaseSeason(): PublicFixtureRow[] {
     row({ roundCode: 'EF', roundNumber: null, roundType: 'elimination_final', matchDate: '2027-09-03' }),
     row({ venueState: 'VIC', matchDate: '2027-03-12', matchTime: '19:40' }),
     row({ venueState: 'QLD', venueSlug: 'gabba', venueName: 'Gabba', matchDate: '2027-03-12', matchTime: '19:40' }),
-    // AFLDB-ISSUE-411 review M-1: provider cancellations carry the writer's own provenance reason.
-    row({ roundCode: '2', roundNumber: 2, status: 'cancelled', sourceKey: 'afl_api', statusReason: PROVIDER_CANCELLED }),
-    row({ roundCode: '2', roundNumber: 2, status: 'cancelled', sourceKey: 'afl_api', statusReason: PROVIDER_ABANDONED }),
+    // Provider cancellations: the reader turns the writer's `abandoned:` marker into a boolean (owner decision B).
+    row({ roundCode: '2', roundNumber: 2, status: 'cancelled' }),
+    row({ roundCode: '2', roundNumber: 2, status: 'cancelled', abandoned: true }),
   ];
 }
 
@@ -194,11 +215,12 @@ describe('fixture model: time zones come only from stored data, never assumed', 
 });
 
 describe('fixture model: states (played only by the §18 resolution)', () => {
-  it('distinguishes scheduled, unconfirmed and cancelled (with its reason)', () => {
+  it('distinguishes scheduled, unconfirmed and cancelled (a generic status, never a reason: owner decision B)', () => {
     expect(fixtureState(row()).state).toBe('scheduled');
     expect(fixtureState(row({ confirmation: 'unconfirmed', matchDate: null, matchTime: null })).state).toBe('unconfirmed');
-    const cancelled = toFixtureView(row({ status: 'cancelled', statusReason: 'Venue unavailable' }));
-    expect([cancelled.state, cancelled.statusText, cancelled.statusDetail]).toEqual(['cancelled', 'Cancelled', 'Venue unavailable']);
+    const cancelled = toFixtureView(row({ status: 'cancelled' }));
+    expect([cancelled.state, cancelled.statusText]).toEqual(['cancelled', 'Cancelled']);
+    expect(cancelled).not.toHaveProperty('statusDetail');
     expect(cancelled.resultHref).toBeNull();
   });
 
@@ -219,7 +241,7 @@ describe('fixture model: states (played only by the §18 resolution)', () => {
   });
 
   it('precedence: its own single result > cancelled > ambiguous result > unconfirmed > scheduled (review L-1)', () => {
-    const cancelled = { status: 'cancelled' as const, statusReason: 'Venue unavailable' };
+    const cancelled = { status: 'cancelled' as const };
     expect(fixtureState(row({ ...cancelled, exactCount: 1, exactMatchId: 5, swappedCount: 1, swappedMatchId: 6 })).state)
       .toBe('cancelled');
     expect(fixtureState(row({ ...cancelled, confirmation: 'unconfirmed', matchDate: null, matchTime: null })).state)
@@ -228,26 +250,26 @@ describe('fixture model: states (played only by the §18 resolution)', () => {
       homePlaceholder: 'Winner of SF1', confirmation: 'unconfirmed' })).state).toBe('cancelled');
     // The result is the authority: a cancelled row whose own game was later played (D-289-1) links its match.
     expect(toFixtureView(row({ ...cancelled, exactCount: 1, exactMatchId: 5 })))
-      .toMatchObject({ state: 'played', resultHref: '/matches/5', statusDetail: null });
+      .toMatchObject({ state: 'played', resultHref: '/matches/5', statusText: 'Played' });
   });
 
-  it('never publishes the provider writer\'s reason; an administrator\'s reason is shown (review M-1)', () => {
+  it('no cancellation reason is public, whoever wrote it: the reader never selects it (owner decision B, D-411-12)', () => {
+    // The writer's own strings stay as they were; only their public reading changed.
     expect(PROVIDER_CANCELLED).toBe('AFL API status CANCELLED (provider match CD_M20270140101)');
     expect(PROVIDER_ABANDONED).toBe('abandoned: AFL API status ABANDONED (provider match CD_M20270140102)');
-    const provider = toFixtureView(row({ status: 'cancelled', sourceKey: 'afl_api', statusReason: PROVIDER_CANCELLED }));
-    expect([provider.statusText, provider.statusDetail]).toEqual(['Cancelled', null]);
-    const abandoned = toFixtureView(row({ status: 'cancelled', sourceKey: 'afl_api', statusReason: PROVIDER_ABANDONED }));
-    expect([abandoned.statusText, abandoned.statusDetail]).toEqual(['Abandoned', null]);
-    // Provider wording is withheld even on a manual row, and any reason on a provider row is withheld.
-    for (const reason of [PROVIDER_CANCELLED, PROVIDER_ABANDONED, 'see provider match CD_M1']) {
-      expect(publicStatusReason({ status: 'cancelled', sourceKey: 'manual_admin_edit', statusReason: reason }), reason).toBeNull();
-    }
-    expect(publicStatusReason({ status: 'cancelled', sourceKey: 'afl_api', statusReason: 'Venue unavailable' })).toBeNull();
-    expect(publicStatusReason({ status: 'cancelled', sourceKey: null, statusReason: 'Venue unavailable' })).toBeNull();
-    expect(publicStatusReason({ status: 'cancelled', sourceKey: 'manual_admin_edit', statusReason: '  Venue unavailable ' }))
-      .toBe('Venue unavailable');
-    expect(publicStatusReason({ status: 'scheduled', sourceKey: 'manual_admin_edit', statusReason: 'x' })).toBeNull();
-    expect(publicStatusReason({ status: 'void', sourceKey: 'manual_admin_edit', statusReason: 'Entered in error' })).toBeNull();
+    expect([toFixtureView(row({ status: 'cancelled' })).statusText, toFixtureView(row({ status: 'cancelled', abandoned: true })).statusText])
+      .toEqual(['Cancelled', 'Abandoned']);
+    // `abandoned` means nothing on a row that is not cancelled.
+    expect(toFixtureView(row({ status: 'scheduled', abandoned: true })).statusText).toBe('Scheduled');
+    // The public reader selects no reason text and no writer identity (the integration suite proves it on PostgreSQL).
+    const reader = readFileSync('src/db/queries/fixtures.ts', 'utf8');
+    const columns = reader.slice(reader.indexOf('const PUBLIC_FIXTURE_COLUMNS'), reader.indexOf('const PUBLIC_FIXTURE_FROM'));
+    expect(columns).toContain("COALESCE(f.status_reason ~* '^[[:space:]]*abandoned:', false)) AS abandoned");
+    expect(columns.replace("COALESCE(f.status_reason ~* '^[[:space:]]*abandoned:', false)", '')).not.toContain('status_reason');
+    expect(reader).not.toMatch(/"statusReason"|"sourceKey"|JOIN sources/);
+    // And no presentation module can print one: the view type has no reason field and the status cell prints none.
+    const parts = readFileSync('src/components/fixtures/FixtureParts.tsx', 'utf8');
+    expect(parts).not.toMatch(/statusDetail|statusReason/);
   });
 
   it('keeps a provider label verbatim and never turns it into a club', () => {
@@ -314,7 +336,7 @@ describe('fixture model: the club panel', () => {
       row({ matchDate: '2027-03-11', fixtureKey: 'yesterday' }),
       row({ matchDate: '2027-03-12', matchTime: '19:40', fixtureKey: 'tonight' }),
       row({ matchDate: '2027-03-20', exactCount: 1, exactMatchId: 5, fixtureKey: 'played' }),
-      row({ matchDate: '2027-03-21', status: 'cancelled', statusReason: 'x', fixtureKey: 'cancelled' }),
+      row({ matchDate: '2027-03-21', status: 'cancelled', fixtureKey: 'cancelled' }),
       row({ matchDate: null, matchTime: null, fixtureKey: 'undated', roundCode: '5', roundNumber: 5 }),
       row({ matchDate: null, matchTime: null, season: 2026, fixtureKey: 'undated-old' }),
       row({ homeClubId: 3, homeClubSlug: 'geelong', homeClubName: 'Geelong', awayClubId: 4, awayClubSlug: 'essendon',
@@ -337,7 +359,8 @@ describe('fixture model: the club panel', () => {
     const panel = clubUpcomingPanel(rows, 1, today);
     expect(panel.fixtures).toHaveLength(CLUB_PANEL_LIMIT);
     expect(panel.total).toBe(9);
-    expect(panel.seasons).toEqual([{ season: 2027, href: '/seasons/2027/fixtures' }]);
+    // Owner decision A: the panel links the club's complete season (the fixture page filtered to the club) and every club's.
+    expect(panel.seasons).toEqual([{ season: 2027, href: '/seasons/2027/fixtures', clubHref: '/seasons/2027/fixtures?club=carlton' }]);
     expect(clubUpcomingPanel(rows, 99, today).total).toBe(0);
   });
 });
@@ -408,7 +431,7 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
     expect(cells['fx-002']).toMatchObject({ date: DATE_TBC, time: TIME_TBC, status: 'To be confirmed' });
     expect(cells['fx-003'].time).toBe(TIME_TBC);
     expect(cells['fx-004'].venue).toBe(VENUE_TBC);
-    expect(cells['fx-006'].status).toBe('Cancelled (Postponed indefinitely by the AFL)');
+    expect(cells['fx-006'].status).toBe('Cancelled');
     expect(cells['fx-007'].status).toBe('Played: Match result');
     expect(cells['fx-009'].status).toBe('Result recorded: Season results');
     expect(cells['fx-011']).toMatchObject({ home: '1st (not yet decided)', away: '4th (not yet decided)' });
@@ -522,6 +545,380 @@ describe('/seasons/[year]/fixtures: Classic and the three designs print the same
   });
 });
 
+// ---- AFLDB-ISSUE-411 owner decision A: one club's whole season -------------------------------------------------
+
+type ClubRef = { id: number; slug: string; name: string };
+const RICHMOND: ClubRef = { id: 2, slug: 'richmond', name: 'Richmond' };
+const CARLTON: ClubRef = { id: 1, slug: 'carlton', name: 'Carlton' };
+const WEST_COAST: ClubRef = { id: 7, slug: 'west-coast', name: 'West Coast' };
+const ADELAIDE: ClubRef = { id: 8, slug: 'adelaide', name: 'Adelaide' };
+
+function sides(home: ClubRef | string, away: ClubRef | string): Partial<PublicFixtureRow> {
+  const one = (s: ClubRef | string, side: 'home' | 'away') => (typeof s === 'string'
+    ? { [`${side}ClubId`]: null, [`${side}ClubSlug`]: null, [`${side}ClubName`]: null, [`${side}Placeholder`]: s }
+    : { [`${side}ClubId`]: s.id, [`${side}ClubSlug`]: s.slug, [`${side}ClubName`]: s.name, [`${side}Placeholder`]: null });
+  return { ...one(home, 'home'), ...one(away, 'away') } as Partial<PublicFixtureRow>;
+}
+
+/** Richmond plays c1 (H), c3 (A, Perth), c5 (A, played), c7 (H, cancelled), c8 (A, undated), c9 (H, EF v a label). */
+function clubSeason(): PublicFixtureRow[] {
+  seq = 0;
+  const r = (key: string, over: Partial<PublicFixtureRow>) => ({ ...row(over), fixtureKey: key });
+  const perth = { venueSlug: 'perth-stadium', venueName: 'Perth Stadium' };
+  return [
+    r('c1', { ...sides(RICHMOND, CARLTON), matchDate: '2027-03-18', matchTime: '19:20' }),
+    r('c2', { ...sides(WEST_COAST, ADELAIDE), ...perth, matchDate: '2027-03-20', matchTime: '18:10' }),
+    r('c3', { ...sides(WEST_COAST, RICHMOND), ...perth, roundCode: '2', roundNumber: 2, matchDate: '2027-03-27' }),
+    r('c4', { ...sides(CARLTON, ADELAIDE), roundCode: '2', roundNumber: 2, matchDate: '2027-03-26' }),
+    r('c5', { ...sides(ADELAIDE, RICHMOND), roundCode: '3', roundNumber: 3, matchDate: '2027-04-03', exactCount: 1, exactMatchId: 501 }),
+    r('c6', { ...sides(CARLTON, WEST_COAST), roundCode: '3', roundNumber: 3, matchDate: '2027-04-04' }),
+    r('c7', { ...sides(RICHMOND, ADELAIDE), roundCode: '4', roundNumber: 4, matchDate: '2027-04-10', status: 'cancelled' }),
+    r('c8', { ...sides(CARLTON, RICHMOND), roundCode: '5', roundNumber: 5, matchDate: null, matchTime: null, confirmation: 'unconfirmed' }),
+    r('c9', { ...sides(RICHMOND, '5th'), roundCode: 'EF', roundNumber: null, roundType: 'elimination_final', matchDate: null,
+      matchTime: null, confirmation: 'unconfirmed' }),
+    r('c10', { ...sides('1st', '4th'), roundCode: 'QF', roundNumber: null, roundType: 'qualifying_final', matchDate: null,
+      matchTime: null, confirmation: 'unconfirmed' }),
+  ];
+}
+const RICHMOND_KEYS = ['c1', 'c3', 'c5', 'c7', 'c8', 'c9'];
+
+async function renderClubView(design: string, club: string | string[] | undefined): Promise<{ root: HNode; html: string }> {
+  mockState.design = design;
+  const { default: Page } = await import('@/app/seasons/[year]/fixtures/by-club/page');
+  const element = await Page({
+    params: Promise.resolve({ year: '2027' }),
+    searchParams: Promise.resolve(club === undefined ? {} : { club }),
+  });
+  const { prelude } = await prerender(element);
+  const html = await new Response(prelude).text();
+  return { root: parseHtml(html), html };
+}
+
+/** The filter form as a reader meets it: action, method, the select's name, its options and the selected one. */
+function filterForm(root: HNode) {
+  const forms = findAll(root, (n) => n.tag === 'form' && 'data-fx-filter' in n.attrs);
+  expect(forms).toHaveLength(1);
+  const [form] = forms;
+  const select = findAll(form, (n) => n.tag === 'select')[0];
+  const options = findAll(select, (n) => n.tag === 'option');
+  const label = findAll(form, (n) => n.tag === 'label')[0];
+  return {
+    action: form.attrs.action,
+    method: form.attrs.method,
+    name: select.attrs.name,
+    labelled: label.attrs.for === select.attrs.id,
+    options: options.map((o) => [o.attrs.value, clean(textOf(o))]),
+    selected: options.filter((o) => 'selected' in o.attrs).map((o) => o.attrs.value),
+    submit: findAll(form, (n) => n.tag === 'button').map((b) => [b.attrs.type, clean(textOf(b))]),
+    reset: findAll(form, (n) => n.tag === 'a').map((a) => [a.attrs.href, clean(textOf(a))]),
+    status: findAll(form, (n) => 'data-fx-filter-status' in n.attrs).map((n) => clean(textOf(n))),
+  };
+}
+
+const rowsOf = (design: string, root: HNode) => (design === 'classic' ? classicCells(root, 'round-') : designCells(root, 'fixtures-'));
+
+describe('club filter model (owner decision A)', () => {
+  it('reads the parameter strictly: absent or blank is none, the first value counts, only a slug shape is a slug', () => {
+    expect(parseClubParam(undefined)).toEqual({ kind: 'none' });
+    expect(parseClubParam('')).toEqual({ kind: 'none' });
+    expect(parseClubParam('   ')).toEqual({ kind: 'none' });
+    expect(parseClubParam(' Richmond ')).toEqual({ kind: 'slug', slug: 'richmond' });
+    expect(parseClubParam(['west-coast', 'richmond'])).toEqual({ kind: 'slug', slug: 'west-coast' });
+    for (const bad of ['<script>alert(1)</script>', '../clubs', 'west coast', 'a--b', '-a', 'richmond;drop', '%27', 'x'.repeat(65)]) {
+      expect(parseClubParam(bad), bad).toEqual({ kind: 'malformed' });
+    }
+    expect(parseClubParam('x'.repeat(64))).toEqual({ kind: 'slug', slug: 'x'.repeat(64) });
+  });
+
+  it('offers every participating club once, by name, and never a provider label', () => {
+    const options = fixtureClubOptions(clubSeason());
+    expect(options.map((o) => o.name)).toEqual(['Adelaide', 'Carlton', 'Richmond', 'West Coast']);
+    expect(options.map((o) => o.slug)).toEqual(['adelaide', 'carlton', 'richmond', 'west-coast']);
+  });
+
+  it('a club: every fixture naming it, home and away, once each, in the full page\'s order, labels kept, count exact', () => {
+    const rows = clubSeason();
+    const filter = filterFixturesByClub(rows, parseClubParam('richmond'));
+    expect(filter.rows.map((r) => r.fixtureKey)).toEqual(RICHMOND_KEYS);
+    expect(new Set(filter.rows).size).toBe(filter.rows.length);
+    expect(filter.selection).toEqual({ kind: 'club', club: RICHMOND, home: 3, away: 3 });
+    // Round grouping and order are the full page's, restricted to the club.
+    const full = groupFixtureRounds(rows).flatMap((g) => g.fixtures.map((f) => f.key)).filter((k) => RICHMOND_KEYS.includes(k));
+    expect(groupFixtureRounds(filter.rows).flatMap((g) => g.fixtures.map((f) => f.key))).toEqual(full);
+    expect(groupFixtureRounds(filter.rows).map((g) => g.roundCode)).toEqual(['1', '2', '3', '4', '5', 'EF']);
+    // The EF against a label is Richmond's real fixture with an unconfirmed opponent.
+    expect(toFixtureView(filter.rows.find((r) => r.fixtureKey === 'c9')!).away).toEqual({ kind: 'label', label: '5th' });
+    expect(clubFilterStatus(filter.selection, 2027)).toBe('Richmond: 6 fixtures, 3 home and 3 away');
+    const wce = filterFixturesByClub(rows, parseClubParam('west-coast'));
+    expect([wce.rows.map((r) => r.fixtureKey), clubFilterStatus(wce.selection, 2027)])
+      .toEqual([['c2', 'c3', 'c6'], 'West Coast: 3 fixtures, 2 home and 1 away']);
+    // Every option's own count: the rows naming it, and the union covers every fixture with a club.
+    const counted = fixtureClubOptions(rows).map((o) => filterFixturesByClub(rows, { kind: 'slug', slug: o.slug }).rows.length);
+    expect(counted).toEqual([4, 4, 6, 3]);
+  });
+
+  it('nothing selected, an unknown club, a club with no fixture this season and a malformed value', () => {
+    const rows = clubSeason();
+    expect(filterFixturesByClub(rows, { kind: 'none' })).toMatchObject({ selection: { kind: 'all' } });
+    expect(filterFixturesByClub(rows, { kind: 'none' }).rows).toHaveLength(rows.length);
+    const named = filterFixturesByClub(rows, parseClubParam('fitzroy'), (slug) => (slug === 'fitzroy' ? 'Fitzroy' : null));
+    expect([named.rows, clubFilterStatus(named.selection, 2027)]).toEqual([[], 'No 2027 fixture is recorded for Fitzroy.']);
+    const unknown = filterFixturesByClub(rows, parseClubParam('no-such-club'));
+    expect(clubFilterStatus(unknown.selection, 2027)).toBe('No club in the 2027 fixture matches that selection.');
+    const lookups: string[] = [];
+    const malformed = filterFixturesByClub(rows, parseClubParam('<b>x</b>'), (slug) => { lookups.push(slug); return 'X'; });
+    expect([malformed.rows, malformed.selection, lookups]).toEqual([[], { kind: 'none-recorded', clubName: null }, []]);
+    const view = clubFilterView(named, 2027, '/seasons/2027/fixtures');
+    expect(view).toMatchObject({ selectedSlug: null, resetHref: '/seasons/2027/fixtures', param: 'club' });
+    expect(clubFilterView(filterFixturesByClub(rows, { kind: 'none' }), 2027, '/seasons/2027/fixtures'))
+      .toMatchObject({ selectedSlug: null, resetHref: null, status: null });
+  });
+
+  it('the club URL is the fixture page with ?club=, encoded', () => {
+    expect(fixturesPath(2027)).toBe('/seasons/2027/fixtures');
+    expect(fixturesPath(2027, 'west-coast')).toBe('/seasons/2027/fixtures?club=west-coast');
+    expect(fixturesPath(2027, 'a b')).toBe('/seasons/2027/fixtures?club=a%20b');
+  });
+});
+
+describe('/seasons/[year]/fixtures?club=: the club view in Classic and the three designs', () => {
+  beforeEach(() => {
+    mockState.rows = clubSeason();
+    mockState.recordedOn = '2026-12-22';
+    mockState.season = { year: 2027, league: 'AFL' };
+    mockState.knownClubs = { fitzroy: { name: 'Fitzroy' } };
+    mockState.getClubCalls = [];
+  });
+
+  it('the cached page reads no search parameter and stays ISR; the club view is force-dynamic (AFLDB-ISSUE-357)', async () => {
+    const page = readFileSync('src/app/seasons/[year]/fixtures/page.tsx', 'utf8');
+    expect(page.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/searchParams|cookies\(|headers\(/);
+    const isr = await import('@/app/seasons/[year]/fixtures/page');
+    expect(isr.revalidate).toBe(3600);
+    const byClub = await import('@/app/seasons/[year]/fixtures/by-club/page');
+    expect(byClub.dynamic).toBe('force-dynamic');
+    expect('generateStaticParams' in byClub).toBe(false);
+  });
+
+  it('a link into a club view is a document link, never next/link (the client router would reuse the all-clubs page)', () => {
+    // Isolated build, 23 Dec 2026: with the all-clubs page prefetched (the panel's "All clubs" link scrolled into view),
+    // a next/link navigation to `?club=` rendered the all-clubs page under the club URL. The form is a plain GET form.
+    const columns = readFileSync('src/components/site-design/primitives/fixture-columns.tsx', 'utf8');
+    expect(columns).toContain('<a href={s.clubHref}>');
+    expect(columns).not.toMatch(/<Link[^>]*href=\{s\.clubHref\}/);
+    const filter = readFileSync('src/components/fixtures/FixtureClubFilter.tsx', 'utf8');
+    expect(filter).toMatch(/<form method="get" action=\{view\.action\}/);
+    expect(filter).not.toContain("from 'next/form'");
+  });
+
+  it('the select is keyed by the selection, so a client navigation never leaves it on the previous club', () => {
+    // Isolated build, 23 Dec 2026 (4cf11cbf): `defaultValue` applies only at mount; after "Show all clubs", Back or
+    // Forward through client-rendered views the select kept the old club while the page showed another.
+    const filter = readFileSync('src/components/fixtures/FixtureClubFilter.tsx', 'utf8').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+    const select = filter.match(/<select\b[^>]*>/)?.[0] ?? '';
+    expect(select).toContain("key={view.selectedSlug ?? ''}");
+    expect(select).toContain("defaultValue={view.selectedSlug ?? ''}");
+  });
+
+  it('no client navigation anywhere in src/ targets a club view (next/link, router.push/replace, redirect to ?club=)', () => {
+    // The rule on `fixturesPath`: the client router would render the prefetched all-clubs page under the club URL.
+    const offenders: string[] = [];
+    const clubTarget = /fixturesPath\([^()]*,[^()]*\)|clubHref|\?club=/;
+    for (const entry of readdirSync('src', { recursive: true }) as string[]) {
+      const file = `src/${entry.replace(/\\/g, '/')}`;
+      if (!/\.(ts|tsx)$/.test(file)) continue;
+      const source = readFileSync(file, 'utf8');
+      for (const m of source.matchAll(/<Link\b[^>]*>/g)) if (clubTarget.test(m[0])) offenders.push(`${file}: ${m[0]}`);
+      for (const m of source.matchAll(/router\.(?:push|replace|prefetch)\(([^)]*)\)/g)) {
+        if (clubTarget.test(m[1])) offenders.push(`${file}: ${m[0]}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+    // The rule is written where a future caller will read it.
+    expect(readFileSync('src/lib/fixtures/public.ts', 'utf8')).toContain('never navigate to a club path');
+  });
+
+  it('a parameter that selects no club redirects to the cached page; a selection, even an unknown one, does not', async () => {
+    const byClub = await import('@/app/seasons/[year]/fixtures/by-club/page');
+    const call = async (year: string, query: Record<string, string | string[] | undefined>) => {
+      mockState.redirects = [];
+      const props = { params: Promise.resolve({ year }), searchParams: Promise.resolve(query) };
+      const outcome = { page: 'rendered', metadata: 'returned' };
+      await byClub.default(props).catch((e: Error) => { outcome.page = e.message; });
+      await byClub.generateMetadata(props).catch((e: Error) => { outcome.metadata = e.message; });
+      return { ...outcome, targets: mockState.redirects };
+    };
+    // `?club=%20`, `?club=&club=` (both reach this route through the rewrite) and this path with no parameter.
+    for (const query of [{ club: ' ' }, { club: ['', ''] }, { club: ['  ', 'richmond'] }, {}]) {
+      expect(await call('2027', query), JSON.stringify(query)).toEqual({
+        page: 'NEXT_REDIRECT', metadata: 'NEXT_REDIRECT', targets: ['/seasons/2027/fixtures', '/seasons/2027/fixtures'],
+      });
+    }
+    for (const query of [{ club: 'richmond' }, { club: 'no-such-club' }, { club: '<x>' }, { club: 'fitzroy' }]) {
+      expect(await call('2027', query), JSON.stringify(query)).toEqual({ page: 'rendered', metadata: 'returned', targets: [] });
+    }
+    // An out-of-range year is not redirected; it is left to the shared view's own 404 (notFound()).
+    expect(await call('1800', { club: ' ' })).toEqual({ page: 'rendered', metadata: 'returned', targets: [] });
+  });
+
+  it('next.config.ts sends only a non-empty club parameter on the fixture path to the club view, before the filesystem', async () => {
+    const { createRequire } = await import('node:module');
+    const req = createRequire(import.meta.url);
+    const { matchHas } = req('next/dist/shared/lib/router/utils/prepare-destination');
+    const { getPathMatch } = req('next/dist/shared/lib/router/utils/path-match');
+    const { default: config } = await import('../next.config');
+    const rewrites = await config('phase-development-server').rewrites!() as { beforeFiles: { source: string; destination: string; has?: unknown[] }[] };
+    const rule = rewrites.beforeFiles.find((r) => r.destination.includes('by-club'))!;
+    expect(rule).toEqual({
+      source: '/seasons/:year(\\d{4})/fixtures', has: [{ type: 'query', key: 'club' }], destination: '/seasons/:year/fixtures/by-club',
+    });
+    const path = getPathMatch(rule.source);
+    expect(path('/seasons/2027/fixtures')).toEqual({ year: '2027' });
+    for (const other of ['/seasons/2027', '/seasons/27/fixtures', '/seasons/2027/fixtures/by-club', '/clubs/richmond']) {
+      expect(path(other), other).toBe(false);
+    }
+    const has = (query: Record<string, string | string[]>) => matchHas({ headers: {} }, query, rule.has) !== false;
+    expect(has({ club: 'richmond' })).toBe(true);
+    expect(has({ club: ['richmond', 'carlton'] })).toBe(true);
+    expect(has({ club: '<script>' })).toBe(true);
+    // Empty or absent: the cached page answers (the All clubs submission is `?club=`).
+    expect(has({ club: '' })).toBe(false);
+    expect(has({})).toBe(false);
+    expect(has({ season: '2027' })).toBe(false);
+  });
+
+  for (const design of ['classic', ...DESIGNS]) {
+    it(`${design}: the cached page offers every club, All clubs selected, as a plain GET form (no script needed)`, async () => {
+      const root = await renderFixturesPage(design);
+      const form = filterForm(root);
+      expect(form).toEqual({
+        action: '/seasons/2027/fixtures', method: 'get', name: 'club', labelled: true,
+        options: [['', 'All clubs'], ['adelaide', 'Adelaide'], ['carlton', 'Carlton'], ['richmond', 'Richmond'], ['west-coast', 'West Coast']],
+        selected: [''], submit: [['submit', 'Show fixture']], reset: [], status: [],
+      });
+      expect(rowsOf(design, root).order).toHaveLength(10);
+    });
+
+    it(`${design}: ?club=richmond lists Richmond's six fixtures, home and away, with its count, reset and selection`, async () => {
+      const { root } = await renderClubView(design, 'richmond');
+      expect(h1Of(root)).toEqual(['2027 AFL Fixture: Richmond']);
+      const { order, cells } = rowsOf(design, root);
+      expect(order).toEqual(RICHMOND_KEYS);
+      expect(cells.c3).toMatchObject({ home: 'West Coast', away: 'Richmond', venue: 'Perth Stadium' });
+      expect(cells.c5.status).toBe('Played: Match result');
+      expect(cells.c7.status).toBe('Cancelled');
+      expect(cells.c8).toMatchObject({ date: DATE_TBC, status: 'To be confirmed' });
+      expect(cells.c9).toMatchObject({ home: 'Richmond', away: '5th (not yet decided)' });
+      expect(hrefsOf(root, '/matches/')).toEqual(['/matches/501']);
+      const form = filterForm(root);
+      expect([form.selected, form.reset, form.status]).toEqual([
+        ['richmond'], [['/seasons/2027/fixtures', 'Show all clubs']], ['Richmond: 6 fixtures, 3 home and 3 away'],
+      ]);
+      expect(clean(textOf(root))).toContain('6 fixtures · 6 rounds');
+      // Round navigation lists only the club's rounds.
+      const nav = findAll(root, (n) => n.tag === 'nav' && n.attrs['aria-label'] === 'Rounds')[0];
+      expect(findAll(nav, (n) => n.tag === 'a').map((a) => a.attrs.href))
+        .toEqual(['#round-1', '#round-2', '#round-3', '#round-4', '#round-5', '#round-ef']);
+      expect(mockState.getClubCalls).toEqual([]);
+    });
+
+    it(`${design}: ?club=fitzroy (a club with no fixture this season) shows the filtered empty state, named from clubs`, async () => {
+      const { root } = await renderClubView(design, 'fitzroy');
+      const text = clean(textOf(root));
+      expect(text).toContain('No fixtures to show');
+      expect(text).toContain('No 2027 fixture is recorded for Fitzroy.');
+      expect(text).not.toContain('No fixture recorded');
+      expect(rowsOf(design, root).order).toEqual([]);
+      // The way back three times: the trail's Fixture crumb, the form's reset and the empty state's link.
+      expect(hrefsOf(root, '/seasons/2027/fixtures')).toEqual(Array(3).fill('/seasons/2027/fixtures'));
+      expect(filterForm(root).selected).toEqual(['']);
+      expect(h1Of(root)).toEqual(['2027 AFL Fixture']);
+      expect(mockState.getClubCalls).toEqual(['fitzroy']);
+    });
+
+    it(`${design}: a hostile or malformed value is never echoed and never looked up`, async () => {
+      const { html, root } = await renderClubView(design, '"><script>alert(1)</script>');
+      expect(html).not.toContain('alert(1)');
+      expect(html).not.toContain('<script>alert');
+      expect(filterForm(root).status).toEqual(['No club in the 2027 fixture matches that selection.']);
+      expect(mockState.getClubCalls).toEqual([]);
+      const upper = await renderClubView(design, ['WEST-COAST', 'richmond']);
+      expect(rowsOf(design, upper.root).order).toEqual(['c2', 'c3', 'c6']);
+    });
+  }
+
+  for (const design of DESIGNS) {
+    it(`${design}: the club view prints Classic's cells, order and status`, async () => {
+      const classic = await renderClubView('classic', 'west-coast');
+      const view = await renderClubView(design, 'west-coast');
+      expect(designCells(view.root, 'fixtures-')).toEqual(classicCells(classic.root, 'round-'));
+      expect(filterForm(view.root)).toEqual(filterForm(classic.root));
+      expect(h1Of(view.root)).toEqual(h1Of(classic.root));
+    });
+  }
+
+  it('a season with no fixture ignores the parameter: the season\'s own empty state, no form', async () => {
+    mockState.rows = [];
+    const { root } = await renderClubView('classic', 'richmond');
+    expect(clean(textOf(root))).toContain('No fixture recorded');
+    expect(findAll(root, (n) => n.tag === 'form')).toEqual([]);
+  });
+
+  it('metadata: the club view is noindex, follow with the unfiltered page as canonical; the cached page is indexable', async () => {
+    const isr = await import('@/app/seasons/[year]/fixtures/page');
+    const byClub = await import('@/app/seasons/[year]/fixtures/by-club/page');
+    const plain = await isr.generateMetadata({ params: Promise.resolve({ year: '2027' }) });
+    expect(plain.robots).toBeUndefined();
+    expect(plain.alternates?.canonical).toBe('/seasons/2027/fixtures');
+    const club = await byClub.generateMetadata({
+      params: Promise.resolve({ year: '2027' }), searchParams: Promise.resolve({ club: 'richmond' }),
+    });
+    expect(club.robots).toEqual({ index: false, follow: true });
+    expect(club.alternates?.canonical).toBe('/seasons/2027/fixtures');
+    expect(String(club.title)).toContain('2027 AFL Fixture: Richmond');
+    const junk = await byClub.generateMetadata({
+      params: Promise.resolve({ year: '2027' }), searchParams: Promise.resolve({ club: '<x>' }),
+    });
+    expect([junk.robots, String(junk.title)]).toEqual([{ index: false, follow: true }, '2027 AFL Fixture — Rounds, Dates, Times & Venues']);
+  });
+});
+
+describe('/seasons: a fixture season with no season summary is linked in every design (owner decision D)', () => {
+  const fixtureOnly = [{ season: 2027, href: '/seasons/2027/fixtures', count: 218 }];
+
+  async function renderIndex(design: string, seasons: typeof fixtureOnly): Promise<HNode> {
+    if (design === 'classic') {
+      mockState.design = 'classic';
+      mockState.fixtureOnly = seasons.map(({ season, count }) => ({ season, count }));
+      const { default: Page } = await import('@/app/seasons/page');
+      const { prelude } = await prerender(await Page({ searchParams: Promise.resolve({}) }));
+      return parseHtml(await new Response(prelude).text());
+    }
+    const modules = {
+      'footy-record': async () => (await import('@/components/site-design/footy-record/pages/SeasonsIndex')).FootyRecordSeasonsIndex,
+      'stats-desk': async () => (await import('@/components/site-design/stats-desk/pages/SeasonsIndex')).StatsDeskSeasonsIndex,
+      'club-archive': async () => (await import('@/components/site-design/club-archive/pages/SeasonsIndex')).ClubArchiveSeasonsIndex,
+    } as const;
+    const Component = await modules[design as keyof typeof modules]();
+    const props = { design, seasons: [], described: [], errors: [], filters: null, fixtureOnlySeasons: seasons };
+    const { prelude } = await prerender(createElement(Component as (p: typeof props) => React.ReactNode, props as never));
+    return parseHtml(await new Response(prelude).text());
+  }
+
+  for (const design of ['classic', ...DESIGNS]) {
+    it(`${design}: one line per such season, linking its fixture; nothing when there is none`, async () => {
+      const root = await renderIndex(design, fixtureOnly);
+      const lines = findAll(root, (n) => 'data-fx-upcoming-season' in n.attrs);
+      expect(lines.map((n) => [n.attrs['data-fx-upcoming-season'], clean(textOf(n))])).toEqual([[
+        '2027', '2027 fixture · 218 fixtures by round, with dates, venue-local times and venues. AFLDB has no 2027 season summary yet.',
+      ]]);
+      expect(findAll(lines[0], (n) => n.tag === 'a').map((a) => a.attrs.href)).toEqual(['/seasons/2027/fixtures']);
+      const none = await renderIndex(design, []);
+      expect(findAll(none, (n) => 'data-fx-upcoming-season' in n.attrs)).toEqual([]);
+    });
+  }
+});
+
 describe('club page upcoming-fixtures panel: Classic and the three designs print the same rows', () => {
   async function renderPanel(design: string): Promise<HNode> {
     seq = 0;
@@ -559,7 +956,7 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
       const d = designCells(root, 'club-upcoming-fixtures');
       expect(d.order).toEqual(c.order);
       expect(d.cells).toEqual(c.cells);
-      expect(hrefsOf(root, '/seasons/')).toEqual(['/seasons/2027/fixtures']);
+      expect(hrefsOf(root, '/seasons/')).toEqual(['/seasons/2027/fixtures', '/seasons/2027/fixtures?club=carlton']);
       expect(findAll(root, (n) => n.tag === 'h2').map((n) => clean(textOf(n)))).toEqual(['Upcoming fixtures']);
       expect(clean(textOf(root))).not.toContain('means not recorded');
     });

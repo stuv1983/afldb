@@ -1,0 +1,7 @@
+Host *
+  Port 2275
+  UserKnownHostsFile /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/m/known_hosts
+  GlobalKnownHostsFile /dev/null
+  StrictHostKeyChecking yes
+  BatchMode yes
+  IdentitiesOnly yes

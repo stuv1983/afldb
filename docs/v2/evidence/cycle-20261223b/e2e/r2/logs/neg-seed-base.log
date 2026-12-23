@@ -1,0 +1,6 @@
+isolated-pg: afldb_v2_e23bbase_test verified (cluster afldb_v2_isolated, 127.0.0.1:55840); running bash
+
+> afldb@0.1.0 e2e:seed
+> node --import tsx tests/e2e/support/seed.ts
+
+[e2e:seed] The E2E seed (a writer) refused: seeded_base (afldb_v2_e23bbase_test is a seeded base; use a disposable copy (IR create-db <copy> --template afldb_v2_e23bbase_test)).

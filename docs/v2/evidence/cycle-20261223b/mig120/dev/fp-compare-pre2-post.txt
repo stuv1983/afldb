@@ -1,0 +1,5 @@
+fp-compare DEV pre2-det(07:39) vs post-det: 103 equal, 3 different
+  DIFF afldb_meta.app_readable_tables: 57|32621396246552090640|36148425303899610848 -> 58|32957777511557644560|36444346383030536184
+  DIFF afldb_meta.schema_migrations: 119|70460340042933117173|68329015850941370988 -> 120|71547413878929173640|69194575359249946957
+  DIFF public.data_issue_adjudications: ABSENT -> 0|0|0
+  NOTE: the eight auth and beta tables (admin_invites, auth_audit_log, auth_sessions, auth_users, beta_access_codes, beta_allowed_emails, beta_join_requests, beta_login_tokens) compared EQUAL pre2 vs post on the host, before their lanes were redacted from the published files (review RQ HIGH-1).

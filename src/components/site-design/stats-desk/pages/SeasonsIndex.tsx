@@ -14,6 +14,7 @@ import {
 } from '@/components/site-design/stats-desk/pages/sd-p3-parts';
 import type { SeasonSummary } from '@/db/queries/seasons';
 import { clubPath, formatNumber, seasonPath } from '@/lib/format';
+import { FixtureSeasonsWithoutSummary } from '@/components/fixtures/FixtureParts';
 
 const COLUMNS: SdColumn<SeasonSummary>[] = [
   sdText('season', 'Season', (s: SeasonSummary) => <Link href={seasonPath(s.year)}>{s.year}</Link>, { rowHeader: true }),
@@ -33,7 +34,7 @@ const COLUMNS: SdColumn<SeasonSummary>[] = [
  * one table, newest season first (Classic's default order, applied to a copy). Match and club counts are statistics:
  * a season with no recorded count shows `n/r`, a recorded zero shows 0. Classic emits no breadcrumb here.
  */
-export function StatsDeskSeasonsIndex({ seasons, described, errors, filters }: SeasonsIndexDesignProps) {
+export function StatsDeskSeasonsIndex({ seasons, described, errors, filters, fixtureOnlySeasons }: SeasonsIndexDesignProps) {
   return (
     <div className="ds-page" data-ds-page="seasons-index">
       <header className="ds-page-head">
@@ -45,6 +46,8 @@ export function StatsDeskSeasonsIndex({ seasons, described, errors, filters }: S
           </p>
         </div>
       </header>
+
+      <FixtureSeasonsWithoutSummary seasons={fixtureOnlySeasons} className="ds-fx-back" />
 
       <FilterErrors errors={errors} />
 

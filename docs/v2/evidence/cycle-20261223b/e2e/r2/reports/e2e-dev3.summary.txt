@@ -1,0 +1,4 @@
+STATS {"startTime":"2026-12-23T09:38:01.514Z","duration":120504.565,"expected":175,"skipped":3,"unexpected":0,"flaky":0}
+skipped	desktop	journeys.spec.ts:457	statistical tables stay usable on mobile	skip:mobile-only check	
+skipped	desktop	journeys.spec.ts:739	the comparison stays inside the viewport on mobile	skip:mobile-only check	
+skipped	mobile	journeys.spec.ts:771	the comparison controls are labelled and keyboard-operable	skip:keyboard traversal is a pointer-free check	

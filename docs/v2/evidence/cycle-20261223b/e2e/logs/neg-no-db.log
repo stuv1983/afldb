@@ -1,0 +1,5 @@
+Error: The seeded E2E lane needs AFLDB_TEST_DATABASE_URL: run it under `tools/v2/isolated-pg.ts run <copy-of-seeded-base> --` (docs/testing.md section 10), the same database the server under test reads.
+
+
+  146 | export function seededDatabaseName(dsn: string | undefined): string {
+  147 |   if (!dsn) {

@@ -1,0 +1,6 @@
+== P1-hof -> P2-coach
+table public.coaches: 386 -> 386 rows (content differs)
+table public.data_edits: 216 -> 235 rows (content differs)
+table public.data_overrides: 171 -> 190 rows (content differs)
+table public.match_coaches: 32470 -> 32481 rows (content differs)
+table public.players: 13365 -> 13365 rows (content differs)

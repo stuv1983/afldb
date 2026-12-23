@@ -4399,6 +4399,16 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
   };
   const writes = (seen: SeenQuery[]) => seen.filter((q) => /^(UPDATE|INSERT|DELETE)/.test(q.text));
   const verbs = (seen: SeenQuery[]) => writes(seen).map((q) => q.text.split(' ').slice(0, 3).join(' '));
+  /** Where a birth-date decision takes its locks: the issue row (`issuePrefix`), the player row, the subject lock. */
+  const dobLockOrder = (seen: SeenQuery[], issuePrefix: string) => {
+    const at = (prefix: string) => seen.findIndex((q) => q.text.startsWith(prefix));
+    const issue = at(issuePrefix);
+    const player = at('SELECT dob_disputed AS disputed');
+    const subject = at('SELECT pg_advisory_xact_lock(hashtextextended(');
+    for (const i of [issue, player]) expect(seen[i]?.text).toContain('FOR UPDATE');
+    expect(subject).toBeGreaterThanOrEqual(0);
+    return { issueBeforePlayer: issue >= 0 && issue < player, playerBeforeSubject: player >= 0 && player < subject };
+  };
 
   it('accepts a backlog issue by resolving only that data_issues row, locking the person first', async () => {
     const { tx, seen } = backlogTx();
@@ -4519,6 +4529,9 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
     expect(audit.values[3]).toEqual({ json: { data_issue_id: '88', resolved: false, dob_disputed: true, dob: '1997-03-06' } });
     expect(audit.values[4]).toEqual({ json: { data_issue_id: '88', adjudication_id: '501', resolved: true, resolution: `accepted: ${REASON}`, dob_disputed: false, dob: '1997-03-06' } });
     expect(audit.values.slice(5)).toEqual([5, REASON]);
+    // Review RP round 2 R2-LOW-2: the one lock order every birth-date decision takes (the reopen below pins the same):
+    // the issue row, then the player row, then the per-subject advisory lock.
+    expect(dobLockOrder(seen, 'SELECT entity_id::int AS "playerId"')).toEqual({ issueBeforePlayer: true, playerBeforeSubject: true });
   });
 
   it('refuses a birth-date acceptance for a player with no durable identity, or an ambiguous one, writing nothing', async () => {
@@ -4744,6 +4757,9 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
     expect(w.some((q) => /\bSET dob\b|\bdob =/.test(q.text.replace('dob_disputed', '')))).toBe(false);
     expect(w[4].values.slice(0, 3)).toEqual(['players', 6356, 'dob_conflict_reopened']);
     expect(w[4].values[4]).toMatchObject({ json: { data_issue_id: '120', adjudication_id: '502', resolved: false, reopened_from: '88', dob_disputed: true } });
+    // Review RP round 2 R2-LOW-2: the acceptance's and the replay's lock order (issue row, player row, subject lock). The
+    // reopen used to lock the player only after the subject lock, so it could deadlock (40P01) with an acceptance.
+    expect(dobLockOrder(seen, 'SELECT resolved_at::text AS "resolvedAt", resolution')).toEqual({ issueBeforePlayer: true, playerBeforeSubject: true });
   });
 
   it('refuses a reopen that is not a standing ledger acceptance, or whose subject is already open, writing nothing', async () => {

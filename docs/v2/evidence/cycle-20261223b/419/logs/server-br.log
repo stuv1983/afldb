@@ -1,0 +1,15 @@
+isolated-pg: afldb_v2_q419ui_test verified (cluster afldb_v2_isolated, 127.0.0.1:55810); running env
+[afldb] primary 3255921 starting 1 worker(s)
+[afldb] serving build JjneFPsYSrhdEdVICdJjU release in-place revision unknown
+▲ Next.js 16.3.1
+- Local:         http://127.0.0.1:3711
+- Network:       http://127.0.0.1:3711
+✓ Ready in 0ms
+✓ Running next.config took 8ms
+[afldb] SIGTERM received, stopping workers
+[afldb] worker 3255958 (id 1) exited (143); restarting in 1000ms
+▲ Next.js 16.3.1
+- Local:         http://127.0.0.1:3711
+- Network:       http://127.0.0.1:3711
+✓ Ready in 0ms
+✓ Running next.config took 7ms

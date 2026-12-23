@@ -1,0 +1,26 @@
+2026-12-23T07:17:25Z chain start sha 517331bda5abbf98eaf3496cad6c1726cf5c6476
+2026-12-23T07:31:52Z chain stopped by hand (it waited on the slow restore2); replaced by chain2
+2026-12-23T07:31:58Z chain2 start sha 517331bda5abbf98eaf3496cad6c1726cf5c6476 (a46d template afldb_v2_q120reh_test)
+2026-12-23T07:33:02Z a46d-prep rc=0
+2026-12-23T07:33:27Z a46d-run rc=0
+2026-12-23T07:33:50Z fetch rc=0 head 517331bda5abbf98eaf3496cad6c1726cf5c6476
+2026-12-23T07:34:24Z br-prep rc=0
+2026-12-23T08:50:33Z chain2 stopped by hand at the coordinator request (semaphore v2); pf waiter 2351533 never started its command
+2026-12-23T08:50:50Z chain3 start head 517331bda5abbf98eaf3496cad6c1726cf5c6476
+2026-12-23T08:50:51Z pf copy dropped rc=0
+2026-12-23T09:31:13Z pf rc=0
+2026-12-23T09:36:39Z br-build rc=0
+2026-12-23T09:38:53Z br-run rc=0
+2026-12-23T09:39:33Z br-build at 09:36Z FAILED (rc 1: prerender /clubs/adelaide statement timeout; app.sh did not propagate rc so chain3 logged rc=0 and br-run found no server); chain4 queued to retry after chain3
+2026-12-23T10:05:31Z checks rc=0
+2026-12-23T10:05:46Z receipts rc=0
+2026-12-23T10:05:46Z chain3 done
+2026-12-23T10:05:53Z chain4 start head a0792de9510438dec30dc45eb1caeccb22146ff1
+2026-12-23T10:09:21Z br-build b2 rc=0
+2026-12-23T10:10:14Z br-run rc=0
+2026-12-23T10:10:14Z chain4 done
+2026-12-23T10:47:59Z chain5 start head 9b524a460ad0903e35ad75c4fbb9b259a7247d5b status 0
+2026-12-23T10:48:00Z cluster start rc=0
+2026-12-23T10:48:45Z dob r4 rc=0
+2026-12-23T10:48:45Z cluster stop rc=0
+2026-12-23T10:48:45Z chain5 done

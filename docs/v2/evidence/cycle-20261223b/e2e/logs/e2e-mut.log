@@ -1,0 +1,451 @@
+[e2e] lane seeded at http://127.0.0.1:3732: scottPendlebury=/players/scott-pendlebury-11797 bobSkilton=/players/bob-skilton-1986 haydnBunton=/players/haydn-bunton-5767 matches={"adelaideStKilda2026":16887} counts={"playersGames200to249Finals16":120} in-progress=2027
+
+Running 190 tests using 12 workers
+
+  ✓    6 [desktop] › tests/e2e/journeys.spec.ts:136:5 › a mid-century career shows authoritative Brownlow votes (1.7s)
+  ✓    1 [desktop] › tests/e2e/journeys.spec.ts:116:5 › unknown player returns HTTP 404 (2.2s)
+  ✓   10 [desktop] › tests/e2e/journeys.spec.ts:121:5 › stale slug redirects to the canonical URL (2.4s)
+  ✓   13 [desktop] › tests/e2e/journeys.spec.ts:146:5 › an unfinished season is visibly provisional @seeded-only (1.4s)
+  ✓    8 [desktop] › tests/e2e/journeys.spec.ts:19:5 › home → search → player (3.6s)
+  ✓    2 [desktop] › tests/e2e/journeys.spec.ts:103:5 › records → category (3.8s)
+  ✓   17 [desktop] › tests/e2e/journeys.spec.ts:206:5 › health endpoint reports database reachability (123ms)
+  ✓   18 [desktop] › tests/e2e/journeys.spec.ts:215:5 › robots.txt matches the deployment it is serving (235ms)
+  ✓    4 [desktop] › tests/e2e/journeys.spec.ts:127:5 › unrecorded statistics render as an em dash, not zero (4.2s)
+  ✓    7 [desktop] › tests/e2e/journeys.spec.ts:50:5 › season → match (4.1s)
+  ✓    3 [desktop] › tests/e2e/journeys.spec.ts:38:5 › players → sort → player profile (4.3s)
+  ✓   19 [desktop] › tests/e2e/journeys.spec.ts:234:5 › the sitemap index resolves to segments that have URLs in them (391ms)
+  ✓   12 [desktop] › tests/e2e/journeys.spec.ts:70:5 › player search → results → player (4.1s)
+  ✓   15 [desktop] › tests/e2e/journeys.spec.ts:181:5 › a club page names each era by the identity of the time (2.9s)
+  ✓   16 [desktop] › tests/e2e/journeys.spec.ts:197:5 › a merger is presented as a link, not a merged record (2.4s)
+  ✓   21 [desktop] › tests/e2e/journeys.spec.ts:279:5 › match search describes the search it actually ran (2.0s)
+  ✓   24 [desktop] › tests/e2e/journeys.spec.ts:339:5 › venues is reachable from the primary navigation (2.0s)
+  ✓   22 [desktop] › tests/e2e/journeys.spec.ts:286:5 › match search shows every active club filter (2.1s)
+  ✓   23 [desktop] › tests/e2e/journeys.spec.ts:316:5 › match search is no longer in primary navigation, but is reachable from the home browse grid (AFLDB-ISSUE-172) (2.1s)
+  ✓   20 [desktop] › tests/e2e/journeys.spec.ts:266:5 › match search → results → match (2.9s)
+  ✓   25 [desktop] › tests/e2e/journeys.spec.ts:345:5 › clubs is reachable from the primary navigation (2.6s)
+  -   33 [desktop] › tests/e2e/journeys.spec.ts:447:5 › statistical tables stay usable on mobile
+  ✘    9 [desktop] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only (7.0s)
+  ✓   28 [desktop] › tests/e2e/journeys.spec.ts:375:5 › a home win is not described as a defeat @seeded-only (1.3s)
+  ✓   29 [desktop] › tests/e2e/journeys.spec.ts:383:5 › a shared Brownlow names every winner (1.5s)
+  ✓   26 [desktop] › tests/e2e/journeys.spec.ts:352:5 › the AFLW landing is reachable from site navigation (2.3s)
+  ✓   27 [desktop] › tests/e2e/journeys.spec.ts:365:5 › a drawn match reads as a draw, not as a defeat (2.7s)
+  ✓   31 [desktop] › tests/e2e/journeys.spec.ts:414:5 › a page past the last one lands on a page that exists (1.9s)
+  ✓   14 [desktop] › tests/e2e/journeys.spec.ts:157:5 › a pending Brownlow reads by season state, never as zero or as an award claim (6.5s)
+  ✓    5 [desktop] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (8.7s)
+  -   42 [desktop] › tests/e2e/journeys.spec.ts:723:5 › the comparison stays inside the viewport on mobile
+  ✘   11 [desktop] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only (8.7s)
+  ✓   32 [desktop] › tests/e2e/journeys.spec.ts:424:5 › the reader can choose light or dark, and the choice survives navigation (2.6s)
+  ✓   34 [desktop] › tests/e2e/journeys.spec.ts:469:5 › clubs → compare clubs (3.2s)
+  ✓   30 [desktop] › tests/e2e/journeys.spec.ts:394:5 › a merged club is discoverable from the index and names its successor (4.5s)
+  ✓   38 [desktop] › tests/e2e/journeys.spec.ts:481:5 › a club page seeds a comparison with that club (2.8s)
+  ✓   44 [desktop] › tests/e2e/journeys.spec.ts:847:5 › the Coaches table expands to fill the viewport, keeps its sort, and restores focus on close (AFLDB-ISSUE-172) (2.1s)
+  ✓   46 [desktop] › tests/e2e/responsive-nav.spec.ts:48:7 › primary navigation is the same set on phone and desktop › every masthead destination is reachable from the phone "More" sheet (1.5s)
+  ✓   35 [desktop] › tests/e2e/journeys.spec.ts:490:5 › a rivalry renders every section of the comparison (4.8s)
+  ✓   47 [desktop] › tests/e2e/responsive-nav.spec.ts:68:7 › primary navigation is the same set on phone and desktop › the quick bar plus the sheet cover every destination, Clubs included (2.3s)
+  ✓   49 [desktop] › tests/e2e/responsive-nav.spec.ts:97:7 › primary navigation is the same set on phone and desktop › under /aflw the sheet carries the AFLW set, not the AFL one (1.9s)
+  ✓   48 [desktop] › tests/e2e/responsive-nav.spec.ts:81:7 › primary navigation is the same set on phone and desktop › the desktop masthead still carries the full set on one screen (2.6s)
+  ✓   36 [desktop] › tests/e2e/journeys.spec.ts:565:5 › reversing the pair in the URL reverses the presentation, not the canonical (6.0s)
+  ✓   51 [desktop] › tests/e2e/responsive-nav.spec.ts:141:7 › the "More" sheet behaves as a dialog › the sheet scrolls when it is taller than the screen (1.7s)
+  ✓   50 [desktop] › tests/e2e/responsive-nav.spec.ts:110:7 › the "More" sheet behaves as a dialog › opens, traps nothing, closes on Escape, backdrop and link (3.1s)
+  ✓   43 [desktop] › tests/e2e/journeys.spec.ts:755:5 › the comparison controls are labelled and keyboard-operable (6.3s)
+  ✓   45 [desktop] › tests/e2e/journeys.spec.ts:808:5 › coaches → a coach who also played → coach profile, then his playing career (6.1s)
+  ✓   52 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: / @ 320 (3.1s)
+  ✓   55 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players/<Scott Pendlebury> @ 320 (2.5s)
+  ✓   40 [desktop] › tests/e2e/journeys.spec.ts:678:5 › era and match type combine, and both are shareable together (8.1s)
+  ✓   41 [desktop] › tests/e2e/journeys.spec.ts:704:5 › every invalid comparison state answers 200 with an explanation (8.2s)
+  ✓   54 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players?games_min=200&games_max=249&finals_min=16 @ 320 (3.0s)
+  ✓   56 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /clubs @ 320 (3.7s)
+  ✘   39 [desktop] › tests/e2e/journeys.spec.ts:614:5 › the era explorer narrows rivalry records and match history, resets pagination, and is shareable (9.5s)
+  ✓   58 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /seasons/1989 @ 320 (3.3s)
+  ✓   53 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players @ 320 (4.9s)
+  ✓   61 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /match-search @ 320 (2.1s)
+  ✓   57 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /clubs/compare?club1=carlton&club2=collingwood @ 320 (3.9s)
+  ✓   62 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /grid-solver @ 320 (2.4s)
+  ✓   63 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: / @ 375 (2.1s)
+  ✓   59 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /records/most-games @ 320 (2.7s)
+  ✓   64 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players @ 375 (2.3s)
+  ✓   65 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players?games_min=200&games_max=249&finals_min=16 @ 375 (1.6s)
+  ✓   37 [desktop] › tests/e2e/journeys.spec.ts:591:5 › the match filter and the history page are shareable state (11.7s)
+  ✓   60 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /brownlow/2003 @ 320 (3.5s)
+  ✓   68 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /seasons/1989 @ 375 (1.5s)
+  ✓   66 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /clubs @ 375 (1.8s)
+  ✓   72 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /match-search @ 375 (1.6s)
+  ✓   71 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /brownlow/2003 @ 375 (2.3s)
+  ✓   70 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players/<Scott Pendlebury> @ 375 (2.1s)
+  ✓   75 [desktop] › tests/e2e/responsive-nav.spec.ts:215:7 › data and controls stay reachable on a phone › the players filter panel opens and applies at 320px (2.0s)
+  ✓   78 [desktop] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on / (1.2s)
+  ✓   69 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /records/most-games @ 375 (2.6s)
+  ✓   67 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /clubs/compare?club1=carlton&club2=collingwood @ 375 (3.1s)
+  ✓   73 [desktop] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /grid-solver @ 375 (2.7s)
+  ✓   76 [desktop] › tests/e2e/responsive-nav.spec.ts:226:7 › data and controls stay reachable on a phone › pagination is usable at 320px (2.1s)
+  ✓   79 [desktop] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /players (1.5s)
+  ✓   85 [desktop] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /clubs/compare (997ms)
+  ✓   74 [desktop] › tests/e2e/responsive-nav.spec.ts:186:7 › data and controls stay reachable on a phone › a wide table scrolls inside its own region, not the page (3.4s)
+  ✓   84 [desktop] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /aflw (1.2s)
+  ✓   83 [desktop] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /brownlow/2024 (1.4s)
+  ✓   82 [desktop] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /records/most-games (1.6s)
+  ✓   86 [desktop] › tests/e2e/seo.spec.ts:85:5 › a player page carries valid Person and BreadcrumbList data (1.2s)
+  ✓   89 [desktop] › tests/e2e/seo.spec.ts:140:5 › a filtered list is noindex, follow while the bare list is not (1.4s)
+  ✓   77 [desktop] › tests/e2e/responsive-nav.spec.ts:237:7 › data and controls stay reachable on a phone › the club comparison is reachable and legible at 320px (3.4s)
+  ✘   93 [desktop] › tests/e2e/seo.spec.ts:222:5 › a stale player slug redirects once, permanently (585ms)
+  ✓   95 [desktop] › tests/e2e/seo.spec.ts:283:5 › an invalid comparison is followable, never a soft 404 (989ms)
+  ✓   92 [desktop] › tests/e2e/seo.spec.ts:180:5 › robots.txt and the page metadata agree about indexing (1.4s)
+  ✓   90 [desktop] › tests/e2e/seo.spec.ts:154:5 › search results are never indexable @writes (1.7s)
+  ✓   88 [desktop] › tests/e2e/seo.spec.ts:127:5 › a club page carries valid SportsTeam data (2.4s)
+  ✓   81 [desktop] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /seasons/1989 (3.3s)
+  ✓   87 [desktop] › tests/e2e/seo.spec.ts:107:5 › a match page carries valid SportsEvent data (3.6s)
+  ✓   80 [desktop] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /clubs/carlton (4.8s)
+  ✓   97 [mobile] › tests/e2e/journeys.spec.ts:19:5 › home → search → player (2.4s)
+  ✓   91 [desktop] › tests/e2e/seo.spec.ts:164:5 › invalid entities answer 404, not 200 (5.2s)
+  ✓  104 [mobile] › tests/e2e/journeys.spec.ts:116:5 › unknown player returns HTTP 404 (1.5s)
+  ✓  103 [mobile] › tests/e2e/journeys.spec.ts:103:5 › records → category (2.5s)
+  ✓  105 [mobile] › tests/e2e/journeys.spec.ts:121:5 › stale slug redirects to the canonical URL (1.7s)
+  ✓  106 [mobile] › tests/e2e/journeys.spec.ts:127:5 › unrecorded statistics render as an em dash, not zero (1.5s)
+  ✓   98 [mobile] › tests/e2e/journeys.spec.ts:38:5 › players → sort → player profile (4.1s)
+  ✓  111 [mobile] › tests/e2e/journeys.spec.ts:206:5 › health endpoint reports database reachability (118ms)
+  ✓  100 [mobile] › tests/e2e/journeys.spec.ts:70:5 › player search → results → player (3.7s)
+  ✓  113 [mobile] › tests/e2e/journeys.spec.ts:215:5 › robots.txt matches the deployment it is serving (109ms)
+  ✓  114 [mobile] › tests/e2e/journeys.spec.ts:234:5 › the sitemap index resolves to segments that have URLs in them (112ms)
+  ✓   94 [desktop] › tests/e2e/seo.spec.ts:251:5 › a club comparison canonicalises to its ordered pair alone (6.5s)
+  ✓   96 [mobile] › tests/e2e/grid-solver.spec.ts:3:5 › Grid Solver Validation (5.0s)
+  ✓  107 [mobile] › tests/e2e/journeys.spec.ts:146:5 › an unfinished season is visibly provisional @seeded-only (1.5s)
+  ✓  116 [mobile] › tests/e2e/journeys.spec.ts:279:5 › match search describes the search it actually ran (751ms)
+  ✓   99 [mobile] › tests/e2e/journeys.spec.ts:50:5 › season → match (5.0s)
+  ✓  112 [mobile] › tests/e2e/journeys.spec.ts:136:5 › a mid-century career shows authoritative Brownlow votes (1.3s)
+  ✓  117 [mobile] › tests/e2e/journeys.spec.ts:316:5 › match search is no longer in primary navigation, but is reachable from the home browse grid (AFLDB-ISSUE-172) (1.4s)
+  ✓  118 [mobile] › tests/e2e/journeys.spec.ts:339:5 › venues is reachable from the primary navigation (1.3s)
+  ✓  110 [mobile] › tests/e2e/journeys.spec.ts:197:5 › a merger is presented as a link, not a merged record (2.7s)
+  ✓  115 [mobile] › tests/e2e/journeys.spec.ts:266:5 › match search → results → match (2.2s)
+  ✓  109 [mobile] › tests/e2e/journeys.spec.ts:181:5 › a club page names each era by the identity of the time (3.1s)
+  ✓  119 [mobile] › tests/e2e/journeys.spec.ts:345:5 › clubs is reachable from the primary navigation (1.6s)
+  ✓  122 [mobile] › tests/e2e/journeys.spec.ts:286:5 › match search shows every active club filter (1.6s)
+  ✓  123 [mobile] › tests/e2e/journeys.spec.ts:375:5 › a home win is not described as a defeat @seeded-only (1.5s)
+  ✓  120 [mobile] › tests/e2e/journeys.spec.ts:352:5 › the AFLW landing is reachable from site navigation (2.2s)
+  ✓  124 [mobile] › tests/e2e/journeys.spec.ts:383:5 › a shared Brownlow names every winner (1.7s)
+  ✘  101 [mobile] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only (6.9s)
+  ✓  108 [mobile] › tests/e2e/journeys.spec.ts:157:5 › a pending Brownlow reads by season state, never as zero or as an award claim (4.3s)
+  ✓  121 [mobile] › tests/e2e/journeys.spec.ts:365:5 › a drawn match reads as a draw, not as a defeat (2.4s)
+  ✘  102 [mobile] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only (7.1s)
+  ✓  128 [mobile] › tests/e2e/journeys.spec.ts:447:5 › statistical tables stay usable on mobile (1.8s)
+  ✓  126 [mobile] › tests/e2e/journeys.spec.ts:414:5 › a page past the last one lands on a page that exists (2.1s)
+  -  136 [mobile] › tests/e2e/journeys.spec.ts:755:5 › the comparison controls are labelled and keyboard-operable
+  ✓  127 [mobile] › tests/e2e/journeys.spec.ts:424:5 › the reader can choose light or dark, and the choice survives navigation (2.2s)
+  ✓  129 [mobile] › tests/e2e/journeys.spec.ts:469:5 › clubs → compare clubs (2.7s)
+  ✓  130 [mobile] › tests/e2e/journeys.spec.ts:481:5 › a club page seeds a comparison with that club (3.4s)
+  ✓  125 [mobile] › tests/e2e/journeys.spec.ts:394:5 › a merged club is discoverable from the index and names its successor (4.6s)
+  ✓  141 [mobile] › tests/e2e/responsive-nav.spec.ts:48:7 › primary navigation is the same set on phone and desktop › every masthead destination is reachable from the phone "More" sheet (1.6s)
+  ✓  135 [mobile] › tests/e2e/journeys.spec.ts:723:5 › the comparison stays inside the viewport on mobile (3.3s)
+  ✓  139 [mobile] › tests/e2e/journeys.spec.ts:847:5 › the Coaches table expands to fill the viewport, keeps its sort, and restores focus on close (AFLDB-ISSUE-172) (3.2s)
+  ✓  142 [mobile] › tests/e2e/responsive-nav.spec.ts:68:7 › primary navigation is the same set on phone and desktop › the quick bar plus the sheet cover every destination, Clubs included (1.7s)
+  ✓  131 [mobile] › tests/e2e/journeys.spec.ts:490:5 › a rivalry renders every section of the comparison (5.3s)
+  ✓  132 [mobile] › tests/e2e/journeys.spec.ts:565:5 › reversing the pair in the URL reverses the presentation, not the canonical (5.6s)
+  ✓  146 [mobile] › tests/e2e/responsive-nav.spec.ts:141:7 › the "More" sheet behaves as a dialog › the sheet scrolls when it is taller than the screen (1.7s)
+  ✓  144 [mobile] › tests/e2e/responsive-nav.spec.ts:97:7 › primary navigation is the same set on phone and desktop › under /aflw the sheet carries the AFLW set, not the AFL one (2.2s)
+  ✓  143 [mobile] › tests/e2e/responsive-nav.spec.ts:81:7 › primary navigation is the same set on phone and desktop › the desktop masthead still carries the full set on one screen (3.1s)
+  ✓  134 [mobile] › tests/e2e/journeys.spec.ts:678:5 › era and match type combine, and both are shareable together (6.5s)
+  ✓  145 [mobile] › tests/e2e/responsive-nav.spec.ts:110:7 › the "More" sheet behaves as a dialog › opens, traps nothing, closes on Escape, backdrop and link (2.6s)
+  ✓  137 [mobile] › tests/e2e/journeys.spec.ts:808:5 › coaches → a coach who also played → coach profile, then his playing career (6.2s)
+  ✓  147 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: / @ 320 (2.6s)
+  ✓  149 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players?games_min=200&games_max=249&finals_min=16 @ 320 (2.2s)
+  ✓  150 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players/<Scott Pendlebury> @ 320 (2.1s)
+  ✓  148 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players @ 320 (3.4s)
+  ✓  153 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /seasons/1989 @ 320 (1.8s)
+  ✓  151 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /clubs @ 320 (2.4s)
+  ✓  156 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /match-search @ 320 (1.5s)
+  ✓  152 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /clubs/compare?club1=carlton&club2=collingwood @ 320 (2.6s)
+  ✓  138 [mobile] › tests/e2e/journeys.spec.ts:591:5 › the match filter and the history page are shareable state (8.0s)
+  ✓  154 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /records/most-games @ 320 (2.6s)
+  ✓  157 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /grid-solver @ 320 (1.7s)
+  ✓  158 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: / @ 375 (2.0s)
+  ✓  140 [mobile] › tests/e2e/journeys.spec.ts:704:5 › every invalid comparison state answers 200 with an explanation (8.8s)
+  ✓  155 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /brownlow/2003 @ 320 (3.5s)
+  ✓  160 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players?games_min=200&games_max=249&finals_min=16 @ 375 (2.5s)
+  ✓  161 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players/<Scott Pendlebury> @ 375 (2.6s)
+  ✓  159 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /players @ 375 (3.0s)
+  ✓  162 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /clubs @ 375 (2.8s)
+  ✓  133 [mobile] › tests/e2e/journeys.spec.ts:614:5 › the era explorer narrows rivalry records and match history, resets pagination, and is shareable (11.9s)
+  ✓  165 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /records/most-games @ 375 (2.6s)
+  ✓  167 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /match-search @ 375 (1.8s)
+  ✓  166 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /brownlow/2003 @ 375 (2.5s)
+  ✓  168 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /grid-solver @ 375 (1.8s)
+  ✓  163 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /clubs/compare?club1=carlton&club2=collingwood @ 375 (3.2s)
+  ✓  164 [mobile] › tests/e2e/responsive-nav.spec.ts:171:11 › representative pages stay inside the viewport on a phone › no document-level horizontal scroll: /seasons/1989 @ 375 (3.0s)
+  ✓  170 [mobile] › tests/e2e/responsive-nav.spec.ts:215:7 › data and controls stay reachable on a phone › the players filter panel opens and applies at 320px (2.0s)
+  ✓  171 [mobile] › tests/e2e/responsive-nav.spec.ts:226:7 › data and controls stay reachable on a phone › pagination is usable at 320px (1.8s)
+  ✓  173 [mobile] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on / (1.4s)
+  ✓  169 [mobile] › tests/e2e/responsive-nav.spec.ts:186:7 › data and controls stay reachable on a phone › a wide table scrolls inside its own region, not the page (2.7s)
+  ✓  180 [mobile] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /clubs/compare (1.3s)
+  ✓  179 [mobile] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /aflw (1.4s)
+  ✓  174 [mobile] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /players (1.8s)
+  ✓  177 [mobile] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /records/most-games (1.7s)
+  ✓  178 [mobile] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /brownlow/2024 (1.7s)
+  ✘  188 [mobile] › tests/e2e/seo.spec.ts:222:5 › a stale player slug redirects once, permanently (345ms)
+  ✓  181 [mobile] › tests/e2e/seo.spec.ts:85:5 › a player page carries valid Person and BreadcrumbList data (1.6s)
+  ✓  172 [mobile] › tests/e2e/responsive-nav.spec.ts:237:7 › data and controls stay reachable on a phone › the club comparison is reachable and legible at 320px (3.4s)
+  ✓  185 [mobile] › tests/e2e/seo.spec.ts:154:5 › search results are never indexable @writes (1.4s)
+  ✓  187 [mobile] › tests/e2e/seo.spec.ts:180:5 › robots.txt and the page metadata agree about indexing (1.3s)
+  ✓  184 [mobile] › tests/e2e/seo.spec.ts:140:5 › a filtered list is noindex, follow while the bare list is not (1.5s)
+  ✓  176 [mobile] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /seasons/1989 (4.0s)
+  ✓  183 [mobile] › tests/e2e/seo.spec.ts:127:5 › a club page carries valid SportsTeam data (3.1s)
+  ✓  186 [mobile] › tests/e2e/seo.spec.ts:164:5 › invalid entities answer 404, not 200 (2.8s)
+  ✓  190 [mobile] › tests/e2e/seo.spec.ts:283:5 › an invalid comparison is followable, never a soft 404 (991ms)
+  ✓  182 [mobile] › tests/e2e/seo.spec.ts:107:5 › a match page carries valid SportsEvent data (3.8s)
+  ✓  175 [mobile] › tests/e2e/seo.spec.ts:46:7 › metadata is complete and self-consistent on /clubs/carlton (5.3s)
+  ✓  189 [mobile] › tests/e2e/seo.spec.ts:251:5 › a club comparison canonicalises to its ordered pair alone (4.3s)
+
+
+  1) [desktop] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.subtitle')
+    Expected pattern: /(^|[^\d,])120 players\b/
+    Received string:  "146 players · Games 200–249 · Finals ≥ 16"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('.subtitle')
+        14 × locator resolved to <p class="subtitle">…</p>
+           - unexpected value "146 players · Games 200–249 · Finals ≥ 16"
+
+
+      92 |   // the independent oracle (raw appearances, fixtures.ts COUNT_ORACLES), not the page's own query; the
+      93 |   // historic production 117 is asserted in production-parity.spec.ts.
+    > 94 |   await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
+         |                                           ^
+      95 | });
+      96 |
+      97 | test('the old advanced-search URL still resolves, filters intact', { tag: TAGS.seededOnly }, async ({ page }) => {
+        at /mnt/ssd/afldb-cycle-20261223b/E/app3/tests/e2e/journeys.spec.ts:94:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journeys-player-search-state-is-shareable-via-URL-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journeys-player-search-state-is-shareable-via-URL-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-player-search-state-is-shareable-via-URL-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-player-search-state-is-shareable-via-URL-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [desktop] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.subtitle')
+    Expected pattern: /(^|[^\d,])120 players\b/
+    Received string:  "146 players · Games 200–249 · Finals ≥ 16"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('.subtitle')
+        14 × locator resolved to <p class="subtitle">…</p>
+           - unexpected value "146 players · Games 200–249 · Finals ≥ 16"
+
+
+       98 |   await page.goto('/advanced-search?games_min=200&games_max=249&finals_min=16');
+       99 |   await expect(page).toHaveURL('/players?games_min=200&games_max=249&finals_min=16');
+    > 100 |   await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
+          |                                           ^
+      101 | });
+      102 |
+      103 | test('records → category', async ({ page }) => {
+        at /mnt/ssd/afldb-cycle-20261223b/E/app3/tests/e2e/journeys.spec.ts:100:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop] › tests/e2e/journeys.spec.ts:614:5 › the era explorer narrows rivalry records and match history, resets pagination, and is shareable 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /era=1990/
+    Received string:  "http://127.0.0.1:3732/clubs/compare?club1=carlton&club2=collingwood&page=2"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        12 × locator resolved to <html lang="en-AU" data-site-theme="classic" data-site-layout="classic" class="__variable_c4a81b __variable_283fea __variable_c46a1b">…</html>
+           - unexpected value "http://127.0.0.1:3732/clubs/compare?club1=carlton&club2=collingwood&page=2"
+
+
+      625 |   // on, exactly as changing the match-type filter already does.
+      626 |   await eraNav.getByRole('link', { name: /^1990s/ }).click();
+    > 627 |   await expect(page).toHaveURL(/era=1990/);
+          |                      ^
+      628 |   await expect(page).not.toHaveURL(/page=/);
+      629 |   await expect(eraNav.getByRole('link', { name: /^1990s/ }))
+      630 |     .toHaveAttribute('aria-current', 'true');
+        at /mnt/ssd/afldb-cycle-20261223b/E/app3/tests/e2e/journeys.spec.ts:627:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journeys-the-era-explorer--6122c-pagination-and-is-shareable-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journeys-the-era-explorer--6122c-pagination-and-is-shareable-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-the-era-explorer--6122c-pagination-and-is-shareable-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-the-era-explorer--6122c-pagination-and-is-shareable-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [desktop] › tests/e2e/seo.spec.ts:222:5 › a stale player slug redirects once, permanently ─────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 308
+    Received: 307
+
+      225 |     maxRedirects: 0,
+      226 |   });
+    > 227 |   expect(response.status()).toBe(308);
+          |                             ^
+      228 |   // On an ISR miss Next 16 sends the page-level permanentRedirect's Location twice, identically (a cache hit sends
+      229 |   // one); Playwright joins repeated headers with ", ". Every value must be the canonical path: one target, one hop.
+      230 |   const targets = response.headers().location.split(', ');
+        at /mnt/ssd/afldb-cycle-20261223b/E/app3/tests/e2e/seo.spec.ts:227:29
+
+    Error Context: test-results/seo-a-stale-player-slug-redirects-once-permanently-desktop/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/seo-a-stale-player-slug-redirects-once-permanently-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/seo-a-stale-player-slug-redirects-once-permanently-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [mobile] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.subtitle')
+    Expected pattern: /(^|[^\d,])120 players\b/
+    Received string:  "146 players · Games 200–249 · Finals ≥ 16"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('.subtitle')
+        14 × locator resolved to <p class="subtitle">…</p>
+           - unexpected value "146 players · Games 200–249 · Finals ≥ 16"
+
+
+      92 |   // the independent oracle (raw appearances, fixtures.ts COUNT_ORACLES), not the page's own query; the
+      93 |   // historic production 117 is asserted in production-parity.spec.ts.
+    > 94 |   await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
+         |                                           ^
+      95 | });
+      96 |
+      97 | test('the old advanced-search URL still resolves, filters intact', { tag: TAGS.seededOnly }, async ({ page }) => {
+        at /mnt/ssd/afldb-cycle-20261223b/E/app3/tests/e2e/journeys.spec.ts:94:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journeys-player-search-state-is-shareable-via-URL-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journeys-player-search-state-is-shareable-via-URL-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-player-search-state-is-shareable-via-URL-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-player-search-state-is-shareable-via-URL-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [mobile] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.subtitle')
+    Expected pattern: /(^|[^\d,])120 players\b/
+    Received string:  "146 players · Games 200–249 · Finals ≥ 16"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('.subtitle')
+        14 × locator resolved to <p class="subtitle">…</p>
+           - unexpected value "146 players · Games 200–249 · Finals ≥ 16"
+
+
+       98 |   await page.goto('/advanced-search?games_min=200&games_max=249&finals_min=16');
+       99 |   await expect(page).toHaveURL('/players?games_min=200&games_max=249&finals_min=16');
+    > 100 |   await expect(page.locator('.subtitle')).toContainText(playersCount(count('playersGames200to249Finals16')));
+          |                                           ^
+      101 | });
+      102 |
+      103 | test('records → category', async ({ page }) => {
+        at /mnt/ssd/afldb-cycle-20261223b/E/app3/tests/e2e/journeys.spec.ts:100:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-the-old-advanced--208b4-ill-resolves-filters-intact-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [mobile] › tests/e2e/seo.spec.ts:222:5 › a stale player slug redirects once, permanently ──────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 308
+    Received: 307
+
+      225 |     maxRedirects: 0,
+      226 |   });
+    > 227 |   expect(response.status()).toBe(308);
+          |                             ^
+      228 |   // On an ISR miss Next 16 sends the page-level permanentRedirect's Location twice, identically (a cache hit sends
+      229 |   // one); Playwright joins repeated headers with ", ". Every value must be the canonical path: one target, one hop.
+      230 |   const targets = response.headers().location.split(', ');
+        at /mnt/ssd/afldb-cycle-20261223b/E/app3/tests/e2e/seo.spec.ts:227:29
+
+    Error Context: test-results/seo-a-stale-player-slug-redirects-once-permanently-mobile/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/seo-a-stale-player-slug-redirects-once-permanently-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/seo-a-stale-player-slug-redirects-once-permanently-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7 failed
+    [desktop] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only 
+    [desktop] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only 
+    [desktop] › tests/e2e/journeys.spec.ts:614:5 › the era explorer narrows rivalry records and match history, resets pagination, and is shareable 
+    [desktop] › tests/e2e/seo.spec.ts:222:5 › a stale player slug redirects once, permanently ──────
+    [mobile] › tests/e2e/journeys.spec.ts:89:5 › player search state is shareable via URL @seeded-only 
+    [mobile] › tests/e2e/journeys.spec.ts:97:5 › the old advanced-search URL still resolves, filters intact @seeded-only 
+    [mobile] › tests/e2e/seo.spec.ts:222:5 › a stale player slug redirects once, permanently ───────
+  3 skipped
+  180 passed (53.1s)

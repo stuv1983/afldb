@@ -1,0 +1,30 @@
+# AFLDB deploy gate (AFLDB-ISSUE-339) phase=assess utc=20261223T074009Z host=streamanator dir=/home/arm/projects/afldb head=a46d891799eb69085b356267f7af5a4382fc7925
+INFO phase -- assess
+INFO planned mutation steps -- none (assessment)
+PASS expected host -- streamanator
+PASS expected repository (primary checkout at the project directory) -- /home/arm/projects/afldb
+PASS expected origin -- git@github.com-afldb-deploy:stuv1983/afldb.git
+PASS working tree holds only permitted operational files -- exact allowlist
+PASS branch namespace and existence -- dev-v2-main (current: dev-v2-main)
+PASS expected upstream -- origin/main at 082994d6
+PASS target revision -- 79c755ae62f650f020f22576d0c638261da2b0f9 on dev-v2-main; 4 commit(s) behind the published tip of origin/main
+INFO local main is preserved, not deployed -- main at 242fa276b7b0fcb2613918984e82791faa1143d6 (diverged from the target)
+INFO preserved state digest -- main=242fa276b7b0fcb2613918984e82791faa1143d6 stashes=2/8c2918ac47aa5817 untracked=12/66ca75b1126eceaa env=<redacted: digest of the DEV .env>
+PASS migration target is the assessed database -- db:migrate --target dev reads AFLDB_OWNER_DATABASE_URL from the same single .env line
+PASS migration set is one db:migrate accepts -- 120 well-formed, unique-numbered name(s), the same set as origin/main
+INFO checkout change outside src/db/migrations -- 297 file(s)
+PASS required configuration present in .env (names only) -- 9 name(s)
+PASS free disk space -- 57 GiB >= 10 GiB
+PASS available memory -- 21663 MiB >= 2100 MiB
+PASS runtime matches the service -- build and service both v22.23.2
+PASS no running job or writer timer inside the deploy window -- 45 min; timers: afldb-settle-afl-api afldb-settle-afltables afldb-email-intake
+PASS approval window -- open until 2026-12-23T09:39:00Z
+PASS acceptance address reachable from the workstation -- HTTP 200; owner sign-in is still a manual step
+PASS database identity -- afldb_dev afldb_owner via AFLDB_OWNER_DATABASE_URL (read-only session)
+PASS applied migrations match the target revision -- 119 applied, names and checksums equal (ledger sha 18a27a8595d7b016)
+PASS approved migration transition -- 119 -> 120 (pending 120_data_issue_adjudications.sql)
+PASS verified database backup -- /home/arm/backups/afldb-c23b-mig120-20261223T0659Z (ledger 119/119_draftguru_gate_app_read.sql, read 2026-12-23T06:59:15Z)
+INFO recoverable application artifact -- not evaluated: migration-only run (nothing is built or restarted)
+INFO release route -- not evaluated: migration-only run (no build, no restart)
+INFO gate result -- READY: target 79c755ae62f650f020f22576d0c638261da2b0f9 on dev-v2-main
+RESULT exit=0 utc=2026-12-23T07:40:14Z head=a46d891799eb69085b356267f7af5a4382fc7925

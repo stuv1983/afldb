@@ -1,0 +1,100 @@
+{
+  "routes": [
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/seasons",
+      "status": 200
+    },
+    {
+      "path": "/seasons/2026",
+      "status": 200
+    },
+    {
+      "path": "/clubs/carlton",
+      "status": 200
+    },
+    {
+      "path": "/search?q=Bontempelli",
+      "status": 200
+    },
+    {
+      "path": "/players/compare",
+      "status": 200
+    },
+    {
+      "path": "/records",
+      "status": 200
+    },
+    {
+      "path": "/admin",
+      "width": 1440,
+      "status": 200,
+      "h1": "Administration",
+      "errorText": 0
+    },
+    {
+      "path": "/admin/player-links",
+      "width": 1440,
+      "status": 200,
+      "h1": "Player links",
+      "errorText": 0
+    },
+    {
+      "path": "/admin/player-links/discrepancies",
+      "width": 1440,
+      "status": 200,
+      "h1": "Player discrepancies",
+      "errorText": 0
+    },
+    {
+      "path": "/admin/player-links/discrepancies?backlog=all&dob=accepted",
+      "width": 1440,
+      "status": 200,
+      "h1": "Player discrepancies",
+      "errorText": 0
+    },
+    {
+      "path": "/admin",
+      "width": 390,
+      "status": 200,
+      "h1": "Administration",
+      "errorText": 0
+    },
+    {
+      "path": "/admin/player-links",
+      "width": 390,
+      "status": 200,
+      "h1": "Player links",
+      "errorText": 0
+    },
+    {
+      "path": "/admin/player-links/discrepancies",
+      "width": 390,
+      "status": 200,
+      "h1": "Player discrepancies",
+      "errorText": 0
+    },
+    {
+      "path": "/admin/player-links/discrepancies?backlog=all&dob=accepted",
+      "width": 390,
+      "status": 200,
+      "h1": "Player discrepancies",
+      "errorText": 0
+    }
+  ],
+  "anonymousDiscrepancies": {
+    "status": 307,
+    "location": "/admin/login"
+  },
+  "main1440": "«\nCollapse the admin menu\nADMIN\nOVERVIEW\nDashboard\nOperations centre\nDATA\nData editor\nBrownlow\nPlayer links\nCoaches\nDraft administration\nSeason lists\nFixtures\nAwards & honours\nSpecial records\nACQUISITION\nCurrent season\nPEOPLE & ACCESS\nBeta access\nAdministrators\nSITE\nPage content\nSettings\nOPERATIONS\nData QA search\nDatabase health\nApplication health\nSearch telemetry\nReader feedback\nAudit trail\nACCOUNT\nChange password\n\n<redacted: synthetic administrator of a disposable copy>\nSuper admin\n\nView site\nSign out\n\n← Player links\n\nPlayer discrepancies\n\nSource evidence that disagrees with AFLDB, recorded by the importers as data issues. Accepting one records a reviewed decision with your reason; it never links, unlinks or creates a player and never changes a stored date of birth. An accepted discrepancy stays accepted across re-imports until the source evidence changes, which reopens it.\n\nSource-reported games for unlinked players\n\nDraftGuru people the source reports with senior games who are linked to no AFLDB player (unlinked_player_with_games, written by the DraftGuru importer). Source: DraftGuru; latest completed import 7 Dec 2026. Evidence type: reported senior games. Games not recorded are unknown, never zero.\n\nOpen: 0 · Accepted: 0 · Evidence changed: reopens on next import: 0 · Not yet recorded: next import opens an issue: 0\n\nShow: open · accepted · all\n\nNo people in this view.\n\nConfirmed-unlinked identities\n\nDraftGuru people an administrator vetted in Player links as genuinely not an AFLDB",
+  "main390": "»\nExpand the admin menu\n\n← Player links\n\nPlayer discrepancies\n\nSource evidence that disagrees with AFLDB, recorded by the importers as data issues. Accepting one records a reviewed decision with your reason; it never links, unlinks or creates a player and never changes a stored date of birth. An accepted discrepancy stays accepted across re-imports until the source evidence changes, which reopens it.\n\nSource-reported games for unlinked players\n\nDraftGuru people the source reports with senior games who are linked to no AFLDB player (unlinked_player_with_games, written by the DraftGuru importer). Source: DraftGuru; latest completed import 7 Dec 2026. Evidence type: reported senior games. Games not recorded are unknown, never zero.\n\nOpen: 0 · Accepted: 0 · Evidence changed: reopens on next import: 0 · Not yet recorded: next import opens an issue: 0\n\nShow: open · accepted · all\n\nNo people in this view.\n\nConfirmed-unlinked identities\n\nDraftGuru people an administrator vetted in Player links as genuinely not an AFLDB player. That is a linking decision; a data-quality issue for reported games is separate and stays until it is accepted (owner decision OD-G6). Showing 0 of 0, newest decision first.\n\nNo confirmed-unlinked DraftGuru identities.\n\nBirth-date disagreements\n\nA source reports a date of birth that differs from the stored one (dob_conflict, written by the birth-date passes). The stored date is always retained. Accepting keeps it and adjudicates exactly the assertions shown; a ",
+  "consoleErrors": [],
+  "abortedOffHost": 0
+}

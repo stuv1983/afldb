@@ -25,7 +25,8 @@ import type { SiteDesign } from '@/lib/site-design-names';
  * `/about` and `/privacy` in all three designs (not-found and error are CSS-only boundaries, not routes here). Since
  * ISSUE-388 P6 (`c0696402`) all three designs are ready in `SITE_DESIGN_READINESS`; Classic is the only live design,
  * and activation is tracked by AFLDB-ISSUE-405. AFLDB-ISSUE-411 adds `/seasons/[year]/fixtures` with all three designs
- * in the same change, so no ready design gains an uncovered route.
+ * in the same change, so no ready design gains an uncovered route; its club view (`by-club`, the internal target of the
+ * `?club=` rewrite, owner decision A) renders the same shared module and lands with all three designs too.
  */
 export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]>> = {
   '/': ['footy-record', 'stats-desk', 'club-archive'],
@@ -76,6 +77,7 @@ export const SITE_DESIGN_COVERAGE: Readonly<Record<string, readonly SiteDesign[]
   '/seasons': ['footy-record', 'stats-desk', 'club-archive'],
   '/seasons/[year]': ['footy-record', 'stats-desk', 'club-archive'],
   '/seasons/[year]/fixtures': ['footy-record', 'stats-desk', 'club-archive'],
+  '/seasons/[year]/fixtures/by-club': ['footy-record', 'stats-desk', 'club-archive'],
   '/venues': ['footy-record', 'stats-desk', 'club-archive'],
   '/venues/[slug]': ['footy-record', 'stats-desk', 'club-archive'],
   '/venues/[slug]/matches': ['footy-record', 'stats-desk', 'club-archive'],

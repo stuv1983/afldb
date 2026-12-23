@@ -1,0 +1,180 @@
+===== sshd config test (sshd -t) (expected rc 0, got 0)
+===== sshd listening on 127.0.0.1:2275 with its own host key (expected rc 0, got 0)
+===== host key pinned: ssh-keyscan key equals the test host key (expected rc 0, got 0)
+# 127.0.0.1:2275 SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+[127.0.0.1]:2275 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIwsd1+7qzRzO/KQ1lMCjbMIzwbT0x4wjeD/4d8QWh4X
+===== restricted key: a shell command is refused by rrsync (no uid= output) (expected rc nz, got 1)
+/usr/bin/rrsync error: SSH_ORIGINAL_COMMAND does not run rsync
+===== restricted key: remote port forwarding is refused (restrict) (expected rc 255, got 255)
+Error: remote port forwarding failed for listen port 2279
+===== restricted key: an rsync PUSH is refused by rrsync -ro, nothing written (expected rc nz, got 12)
+/usr/bin/rrsync error: sending to read-only server is not allowed
+rsync: connection unexpectedly closed (0 bytes received so far) [sender]
+rsync error: error in rsync protocol data stream (code 12) at io.c(262) [sender=3.2.8]
+===== restricted key: '..' cannot leave the forced-command root (expected rc 0, got 0)
+/usr/bin/rrsync error: do not use .. in arg (anchor the path at the root of your restricted dir)
+rsync: connection unexpectedly closed (0 bytes received so far) [Receiver]
+rsync error: error in rsync protocol data stream (code 12) at io.c(262) [Receiver=3.2.8]
+/usr/bin/rrsync error: do not use .. in arg (anchor the path at the root of your restricted dir)
+rsync: connection unexpectedly closed (0 bytes received so far) [Receiver]
+rsync error: error in rsync protocol data stream (code 12) at io.c(262) [Receiver=3.2.8]
+===== restricted key: listing the published root works (fetch is allowed) (expected rc 0, got 0)
+drwxr-x---          4,096 2026/12/23 18:42:42 .
+-rw-rw-r--         11,761 2026/12/23 18:42:42 afldb_prod-20261223-181242.dump
+-rw-rw-r--             98 2026/12/23 18:42:42 afldb_prod-20261223-181242.dump.sha256
+===== from= mismatch: a listed key used from a non-listed source is refused (expected rc 255, got 255)
+arm@127.0.0.1: Permission denied (publickey).
+===== unlisted key is refused (expected rc 255, got 255)
+arm@127.0.0.1: Permission denied (publickey).
+===== sshd log records the from= refusal (expected rc 0, got 0)
+/mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/sshd/authorized_keys:2: Authentication tried for arm with correct key but not from a permitted host (host=127.0.0.1, ip=127.0.0.1, required=192.0.2.1).
+===== wrong host key is refused (known_hosts pinning) (expected rc 255, got 255)
+No ED25519 host key is known for [127.0.0.1]:2275 and you have requested strict checking.
+Host key verification failed.
+===== daily wrapper pulls the new dump: exit 0 (expected rc 0, got 0)
+===== log: RECEIVED with the source sha256, then END rc=0, then RECEIPT (expected rc 0, got 0)
+===== copy is 0600 and re-hashes to the source sha256 (expected rc 0, got 0)
+===== FINDING F-B1: after a pull the copy directory carries the source root's mode (750), not 0700 (expected rc 0, got 0)
+===== second run with nothing new: exit 0 (expected rc 0, got 0)
+===== second run: HELD only (possession), no RECEIVED and no RECEIPT (expected rc 0, got 0)
+===== pre-placed dump (already in the copy directory before the run): exit 0 (expected rc 0, got 0)
+===== pre-placed dump is never a receipt (no RECEIVED/RECEIPT for it) (expected rc 0, got 0)
+===== corrupted dump (one byte flipped after the sidecar was written): wrapper fails (alarm route called, exit 1) (expected rc 1, got 1)
+===== corrupted dump (one byte flipped after the sidecar was written): quarantined (hash or archive check), never RECEIVED, END rc=1, no RECEIPT (expected rc 0, got 0)
+===== sidecar naming a different file: wrapper fails (alarm route called, exit 1) (expected rc 1, got 1)
+===== sidecar naming a different file: quarantined (sidecar does not name this dump), never RECEIVED, END rc=1, no RECEIPT (expected rc 0, got 0)
+===== truncated archive with a matching sidecar: wrapper fails (alarm route called, exit 1) (expected rc 1, got 1)
+===== truncated archive with a matching sidecar: quarantined (hash or archive check), never RECEIVED, END rc=1, no RECEIPT (expected rc 0, got 0)
+===== dump stamped two hours in the future: wrapper fails (alarm route called, exit 1) (expected rc 1, got 1)
+===== dump stamped two hours in the future: quarantined (stamped in the future), never RECEIVED, END rc=1, no RECEIPT (expected rc 0, got 0)
+===== alarm route received one message per failed run (4) (expected rc 0, got 0)
+===== after the bad dumps leave the source, the next run is clean (exit 0) (expected rc 0, got 0)
+===== retention: seeding pull of 5 dumps with --keep 3 prunes to 3 (exit 0) (expected rc 0, got 0)
+2026-12-23T07:43:07Z offhost-pull: pull /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/src/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/dest keep=3
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-175307.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-175307.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-175407.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-175407.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-175507.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-175507.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-175607.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-175607.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-175707.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-175707.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:07Z offhost-pull: verified afldb_prod-20261223-175307.dump
+2026-12-23T07:43:07Z offhost-pull: RECEIVED afldb_prod-20261223-175307.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:07Z offhost-pull: verified afldb_prod-20261223-175407.dump
+2026-12-23T07:43:07Z offhost-pull: RECEIVED afldb_prod-20261223-175407.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:07Z offhost-pull: verified afldb_prod-20261223-175507.dump
+2026-12-23T07:43:07Z offhost-pull: RECEIVED afldb_prod-20261223-175507.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:07Z offhost-pull: verified afldb_prod-20261223-175607.dump
+2026-12-23T07:43:07Z offhost-pull: RECEIVED afldb_prod-20261223-175607.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:07Z offhost-pull: verified afldb_prod-20261223-175707.dump
+2026-12-23T07:43:07Z offhost-pull: RECEIVED afldb_prod-20261223-175707.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:07Z offhost-pull: retention: removed afldb_prod-20261223-175407.dump
+2026-12-23T07:43:07Z offhost-pull: retention: removed afldb_prod-20261223-175307.dump
+2026-12-23T07:43:07Z offhost-pull: done: 5 newly verified, 0 pending, 0 failed; 3 dump(s) held
+===== retention: one new dump verified, the dump verified longest ago is removed (exit 0) (expected rc 0, got 0)
+2026-12-23T07:43:07Z offhost-pull: pull /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/src/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/dest keep=3
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-180307.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:07Z offhost-pull: transferred afldb_prod-20261223-180307.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:07Z offhost-pull: verified afldb_prod-20261223-180307.dump
+2026-12-23T07:43:07Z offhost-pull: RECEIVED afldb_prod-20261223-180307.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:07Z offhost-pull: retention: removed afldb_prod-20261223-175507.dump
+2026-12-23T07:43:07Z offhost-pull: done: 1 newly verified, 0 pending, 0 failed; 3 dump(s) held
+===== retention: a flood of 4 new dumps (limit 3) sets .retention-hold, deletes nothing, exit 1 (expected rc 1, got 1)
+2026-12-23T07:43:09Z offhost-pull: pull /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/src/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/dest keep=3
+2026-12-23T07:43:09Z offhost-pull: transferred afldb_prod-20261223-180409.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:09Z offhost-pull: transferred afldb_prod-20261223-180409.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:09Z offhost-pull: transferred afldb_prod-20261223-180509.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:09Z offhost-pull: transferred afldb_prod-20261223-180509.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:09Z offhost-pull: transferred afldb_prod-20261223-180609.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:09Z offhost-pull: transferred afldb_prod-20261223-180609.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:09Z offhost-pull: transferred afldb_prod-20261223-180709.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:09Z offhost-pull: transferred afldb_prod-20261223-180709.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:09Z offhost-pull: verified afldb_prod-20261223-180409.dump
+2026-12-23T07:43:09Z offhost-pull: RECEIVED afldb_prod-20261223-180409.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:09Z offhost-pull: verified afldb_prod-20261223-180509.dump
+2026-12-23T07:43:09Z offhost-pull: RECEIVED afldb_prod-20261223-180509.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:09Z offhost-pull: verified afldb_prod-20261223-180609.dump
+2026-12-23T07:43:09Z offhost-pull: RECEIVED afldb_prod-20261223-180609.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:09Z offhost-pull: verified afldb_prod-20261223-180709.dump
+2026-12-23T07:43:09Z offhost-pull: RECEIVED afldb_prod-20261223-180709.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:09Z offhost-pull: ALERT: 4 new dumps verified in one run (limit 3); retention hold set, nothing deleted
+2026-12-23T07:43:09Z offhost-pull: done: 4 newly verified, 0 pending, 1 failed; 7 dump(s) held
+===== retention: the hold persists on the next unchanged run (exit 1, nothing deleted) (expected rc 1, got 1)
+2026-12-23T07:43:09Z offhost-pull: pull /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/src/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/dest keep=3
+2026-12-23T07:43:09Z offhost-pull: ALERT: retention hold in force (/mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/dest/.retention-hold); nothing deleted until an operator reviews and removes it
+2026-12-23T07:43:09Z offhost-pull: done: 0 newly verified, 0 pending, 1 failed; 7 dump(s) held
+----- .retention-hold as the operator finds it
+retention hold set 2026-12-23T07:43:09Z: 4 new dumps verified in one run (limit 3)
+remove this file only after deciding what the batch below is; until then no copy is deleted
+afldb_prod-20261223-180409.dump
+afldb_prod-20261223-180509.dump
+afldb_prod-20261223-180609.dump
+afldb_prod-20261223-180709.dump
+===== retention: after the operator removes the hold, normal retention resumes (3 kept, exit 0) (expected rc 0, got 0)
+2026-12-23T07:43:09Z offhost-pull: pull /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/src/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/ret/dest keep=3
+2026-12-23T07:43:09Z offhost-pull: retention: removed afldb_prod-20261223-180409.dump
+2026-12-23T07:43:09Z offhost-pull: retention: removed afldb_prod-20261223-180307.dump
+2026-12-23T07:43:09Z offhost-pull: retention: removed afldb_prod-20261223-175707.dump
+2026-12-23T07:43:09Z offhost-pull: retention: removed afldb_prod-20261223-175607.dump
+2026-12-23T07:43:09Z offhost-pull: done: 0 newly verified, 0 pending, 0 failed; 3 dump(s) held
+===== F-B1 proposal: the patch is exactly one added line (expected rc 0, got 0)
+55a56
+> chmod 700 "$DEST"   # F-B1 (c23b proposal): rsync -a copied the source root's mode onto DEST
+===== F-B1 proposal: with the added line the copy directory stays 0700 after a pull from a 0750 root (exit 0) (expected rc 0, got 0)
+2026-12-23T07:43:09Z offhost-pull: pull /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/scratch/fb1-src/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/scratch/fb1-dest keep=30
+2026-12-23T07:43:09Z offhost-pull: transferred afldb_prod-20261223-180809.dump item=>f+++++++++ size=11761 bytes=11804
+2026-12-23T07:43:09Z offhost-pull: transferred afldb_prod-20261223-180809.dump.sha256 item=>f+++++++++ size=98 bytes=141
+2026-12-23T07:43:09Z offhost-pull: verified afldb_prod-20261223-180809.dump
+2026-12-23T07:43:09Z offhost-pull: RECEIVED afldb_prod-20261223-180809.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 bytes=11804 size=11761
+2026-12-23T07:43:09Z offhost-pull: done: 1 newly verified, 0 pending, 0 failed; 1 dump(s) held
+===== restore-verify: newest verified copy restores; ledger, tables and exact rows match the source (expected rc 0, got 0)
+2026-12-23T07:43:09Z RESTORE-VERIFY PASS dump=afldb_prod-20261223-182250.dump sha256=52e156bc63ca4701a9404648c31aec040ccf38f0e58c37fd43f24eaf68829516 ledger_rows=3 ledger_head=119_synthetic.sql tables=3 rows=1004 seconds=3
+===== restore-verify: the named dump afldb_prod-20261223-181242.dump restores (sha256 printed is the source's) (expected rc 0, got 0)
+2026-12-23T07:43:12Z RESTORE-VERIFY PASS dump=afldb_prod-20261223-181242.dump sha256=7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839 ledger_rows=3 ledger_head=119_synthetic.sql tables=3 rows=1004 seconds=2
+===== restore-verify negative: a corrupted copy FAILs on sha256 before any restore (exit 1, alarm) (expected rc 1, got 1)
+2026-12-23T07:43:14Z RESTORE-VERIFY FAIL dump=afldb_prod-20261223-181242.dump reason=sha256 of the copy 9eea2ca2f5d63ec7743659fd4b055b141361775f44b1416e0a4cec6ecf6bd267 differs from the sidecar 7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839
+===== restore-verify negative: a truncated archive with a matching sidecar FAILs in pg_restore (exit 1) (expected rc 1, got 1)
+2026-12-23T07:43:14Z RESTORE-VERIFY FAIL dump=afldb_prod-20261223-181242.dump reason=pg_restore failed: pg_restore: error: could not read from input file: end of file 
+===== restore-verify negative: a dump that is a symlink is refused, never followed (exit 1) (expected rc 1, got 1)
+2026-12-23T07:43:17Z RESTORE-VERIFY FAIL dump=afldb_prod-20261223-181242.dump reason=dump or sidecar is not a regular file
+===== restore-verify: refuses to run as a non-root user outside test mode (exit 2) (expected rc 2, got 2)
+run as root on M (or AFLDB_RV_SELF=1 on disposable test infrastructure)
+===== restore-verify: every work directory removed and no throwaway cluster left running (expected rc 0, got 0)
+===== alarm hook that itself fails: wrapper exits 4 (alarm delivery failure is visible) (expected rc 4, got 4)
+===== no alarm route configured: wrapper exits 3 and still writes state/alarms.log (6th entry) (expected rc 3, got 3)
+===== restore-verify alarm hook that fails: exit 4 (expected rc 4, got 4)
+2026-12-23T07:43:23Z RESTORE-VERIFY FAIL dump=afldb_prod-20261223-181242.dump reason=sha256 of the copy 9eea2ca2f5d63ec7743659fd4b055b141361775f44b1416e0a4cec6ecf6bd267 differs from the sidecar 7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839
+===== alarm sender: an env file that is not 0600 is refused, nothing sent (exit 1) (expected rc 1, got 1)
+alarm-email: NOT sent: /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/m/ops/alarm-smtp.env must be a regular file owned by uid 1000 with mode 0600
+===== alarm sender: dry run composes the message, sends nothing, never prints the password (exit 0) (expected rc 0, got 0)
+alarm-email: DRY RUN, nothing sent; relay 127.0.0.1:2276 user t-endpoint-relay-user; message follows
+From: alarm@example.invalid
+To: owner@example.invalid
+Subject: AFLDB alarm from streamanator
+Date: Wed, 23 Dec 2026 07:43:24 -0000
+Message-ID: <179801180430.2422546.11605573467037112704@streamanator>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Host: streamanator
+Time (UTC): 2026-12-23T07:43:24Z
+
+dry-run body
+
+===== alarm sender: TLS is required by default (the relay offers no STARTTLS: not sent, exit 1) (expected rc 1, got 1)
+alarm-email: NOT sent: SMTPNotSupportedError: STARTTLS extension not supported by server.
+===== alarm sender: the plaintext test switch is refused for any host but 127.0.0.1 (exit 2) (expected rc 2, got 2)
+alarm-email: NOT sent: AFLDB_ALARM_TEST_PLAINTEXT=1 is allowed only for 127.0.0.1
+===== alarm sender: delivers to the relay (test plaintext, 127.0.0.1), logs in, exit 0 (expected rc 0, got 0)
+alarm-email: sent to owner@example.invalid via 127.0.0.1:2276
+===== alarm sender: relay unreachable, not sent (exit 1) (expected rc 1, got 1)
+alarm-email: NOT sent: ConnectionRefusedError: [Errno 111] Connection refused
+===== end to end: a failed pull (corrupt dump) reaches the relay through AFLDB_ALARM_CMD=<ops>/alarm-email.sh (wrapper exit 1) (expected rc 1, got 1)
+alarm-email: sent to owner@example.invalid via 127.0.0.1:2276
+===== end to end: a failed restore verification reaches the relay (exit 1) (expected rc 1, got 1)
+2026-12-23T07:43:27Z RESTORE-VERIFY FAIL dump=afldb_prod-20261223-181242.dump reason=sha256 of the copy 9eea2ca2f5d63ec7743659fd4b055b141361775f44b1416e0a4cec6ecf6bd267 differs from the sidecar 7d27f046bfc04c886dd69e04ede8903928f5c267192aafa25561634c1fed7839
+alarm-email: sent to owner@example.invalid via 127.0.0.1:2276

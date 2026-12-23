@@ -1,0 +1,53 @@
+AFLDB off-host pull failed rc=1 at 2026-12-23T07:42:55Z
+2026-12-23T07:42:55Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/m/dest/ keep=30
+2026-12-23T07:42:56Z offhost-pull: transferred afldb_prod-20261223-182753.dump item=>f+++++++++ size=11761 bytes=11801
+2026-12-23T07:42:56Z offhost-pull: transferred afldb_prod-20261223-182753.dump.sha256 item=>f+++++++++ size=98 bytes=138
+2026-12-23T07:42:56Z offhost-pull: FAILED verification (hash or archive check), quarantined: afldb_prod-20261223-182753.dump
+2026-12-23T07:42:56Z offhost-pull: done: 0 newly verified, 0 pending, 1 failed; 2 dump(s) held
+---
+AFLDB off-host pull failed rc=1 at 2026-12-23T07:42:58Z
+2026-12-23T07:42:58Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/m/dest/ keep=30
+2026-12-23T07:42:58Z offhost-pull: transferred afldb_prod-20261223-182856.dump item=>f+++++++++ size=11761 bytes=11801
+2026-12-23T07:42:58Z offhost-pull: transferred afldb_prod-20261223-182856.dump.sha256 item=>f+++++++++ size=77 bytes=117
+2026-12-23T07:42:58Z offhost-pull: FAILED verification (sidecar does not name this dump), quarantined: afldb_prod-20261223-182856.dump
+2026-12-23T07:42:58Z offhost-pull: done: 0 newly verified, 0 pending, 1 failed; 2 dump(s) held
+---
+AFLDB off-host pull failed rc=1 at 2026-12-23T07:43:01Z
+2026-12-23T07:43:01Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/m/dest/ keep=30
+2026-12-23T07:43:01Z offhost-pull: transferred afldb_prod-20261223-182958.dump item=>f+++++++++ size=2000 bytes=2040
+2026-12-23T07:43:01Z offhost-pull: transferred afldb_prod-20261223-182958.dump.sha256 item=>f+++++++++ size=98 bytes=138
+2026-12-23T07:43:01Z offhost-pull: FAILED verification (hash or archive check), quarantined: afldb_prod-20261223-182958.dump
+2026-12-23T07:43:01Z offhost-pull: done: 0 newly verified, 0 pending, 1 failed; 2 dump(s) held
+---
+AFLDB off-host pull failed rc=1 at 2026-12-23T07:43:04Z
+2026-12-23T07:43:04Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/m/dest/ keep=30
+2026-12-23T07:43:04Z offhost-pull: transferred afldb_prod-20261223-204301.dump item=>f+++++++++ size=11761 bytes=11801
+2026-12-23T07:43:04Z offhost-pull: transferred afldb_prod-20261223-204301.dump.sha256 item=>f+++++++++ size=98 bytes=138
+2026-12-23T07:43:04Z offhost-pull: FAILED verification (stamped in the future), quarantined: afldb_prod-20261223-204301.dump
+2026-12-23T07:43:04Z offhost-pull: done: 0 newly verified, 0 pending, 1 failed; 2 dump(s) held
+---
+AFLDB off-host pull failed rc=1 at 2026-12-23T07:43:19Z
+2026-12-23T07:43:19Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/m/dest/ keep=30
+2026-12-23T07:43:20Z offhost-pull: transferred afldb_prod-20261223-183117.dump item=>f+++++++++ size=11761 bytes=11801
+2026-12-23T07:43:20Z offhost-pull: transferred afldb_prod-20261223-183217.dump item=>f+++++++++ size=11761 bytes=11801
+2026-12-23T07:43:20Z offhost-pull: transferred afldb_prod-20261223-183217.dump.sha256 item=>f+++++++++ size=98 bytes=138
+2026-12-23T07:43:20Z offhost-pull: pending (no sidecar yet): afldb_prod-20261223-183117.dump
+2026-12-23T07:43:20Z offhost-pull: FAILED verification (hash or archive check), quarantined: afldb_prod-20261223-183217.dump
+2026-12-23T07:43:20Z offhost-pull: done: 0 newly verified, 1 pending, 1 failed; 3 dump(s) held
+---
+AFLDB off-host pull failed rc=1 at 2026-12-23T07:43:22Z
+2026-12-23T07:43:22Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/m/dest/ keep=30
+2026-12-23T07:43:22Z offhost-pull: transferred afldb_prod-20261223-183217.dump item=>f+++++++++ size=11761 bytes=11801
+2026-12-23T07:43:22Z offhost-pull: transferred afldb_prod-20261223-183217.dump.sha256 item=>f+++++++++ size=98 bytes=138
+2026-12-23T07:43:23Z offhost-pull: pending (no sidecar yet): afldb_prod-20261223-183117.dump
+2026-12-23T07:43:23Z offhost-pull: FAILED verification (hash or archive check), quarantined: afldb_prod-20261223-183217.dump
+2026-12-23T07:43:23Z offhost-pull: done: 0 newly verified, 1 pending, 1 failed; 3 dump(s) held
+---
+AFLDB off-host pull failed rc=1 at 2026-12-23T07:43:27Z
+2026-12-23T07:43:27Z offhost-pull: pull arm@127.0.0.1:/ -> /mnt/ssd/afldb-cycle-20261223b/B/runs/run-20261223T074238Z/m/dest/ keep=30
+2026-12-23T07:43:27Z offhost-pull: transferred afldb_prod-20261223-183217.dump item=>f+++++++++ size=11761 bytes=11801
+2026-12-23T07:43:27Z offhost-pull: transferred afldb_prod-20261223-183217.dump.sha256 item=>f+++++++++ size=98 bytes=138
+2026-12-23T07:43:27Z offhost-pull: pending (no sidecar yet): afldb_prod-20261223-183117.dump
+2026-12-23T07:43:27Z offhost-pull: FAILED verification (hash or archive check), quarantined: afldb_prod-20261223-183217.dump
+2026-12-23T07:43:27Z offhost-pull: done: 0 newly verified, 1 pending, 1 failed; 3 dump(s) held
+---

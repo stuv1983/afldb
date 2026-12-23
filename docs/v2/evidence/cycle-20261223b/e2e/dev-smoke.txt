@@ -1,0 +1,18 @@
+== dev1 start 2026-12-23T07:42:23Z tests rev 4b8f264a5fa30cfeda1b74c493f0cfb908fa981b DEV health {"status":"ok","database":"ok","latencyMs":13}
+e2e-dev1 rc=1 2026-12-23T08:46:59Z
+state file removed: yes
+STATS {"startTime":"2026-12-23T08:44:11.450Z","duration":168148.763,"expected":175,"skipped":3,"unexpected":2,"flaky":0}
+skipped	desktop	journeys.spec.ts:447	statistical tables stay usable on mobile	skip:mobile-only check	
+skipped	desktop	journeys.spec.ts:723	the comparison stays inside the viewport on mobile	skip:mobile-only check	
+skipped	mobile	journeys.spec.ts:755	the comparison controls are labelled and keyboard-operable	skip:keyboard traversal is a pointer-free check	
+unexpected	desktop	journeys.spec.ts:157	a pending Brownlow reads by season state, never as zero or as an award claim		Error: expect(locator).toHaveText(expected) failed
+unexpected	mobile	journeys.spec.ts:157	a pending Brownlow reads by season state, never as zero or as an award claim		Error: expect(locator).toHaveText(expected) failed
+[e2e] lane dev-smoke at http://127.0.0.1:3100: scottPendlebury=/players/scott-pendlebury-11724 bobSkilton=/players/bob-skilton-1979 haydnBunton=/players/haydn-bunton-5744 matches={} counts={} in-progress=null
+== dev2 start 2026-12-23T09:06:11Z tests rev 04b0acec9d1b5e72747cd6493ff0632de351d364 DEV health {"status":"ok","database":"ok","latencyMs":11}
+e2e-dev2 rc=0 2026-12-23T09:13:37Z
+state file removed: yes
+STATS {"startTime":"2026-12-23T09:11:03.134Z","duration":154512.705,"expected":175,"skipped":3,"unexpected":0,"flaky":0}
+skipped	desktop	journeys.spec.ts:449	statistical tables stay usable on mobile	skip:mobile-only check	
+skipped	desktop	journeys.spec.ts:731	the comparison stays inside the viewport on mobile	skip:mobile-only check	
+skipped	mobile	journeys.spec.ts:763	the comparison controls are labelled and keyboard-operable	skip:keyboard traversal is a pointer-free check	
+[e2e] lane dev-smoke at http://127.0.0.1:3100: scottPendlebury=/players/scott-pendlebury-11724 bobSkilton=/players/bob-skilton-1979 haydnBunton=/players/haydn-bunton-5744 matches={} counts={} in-progress=null

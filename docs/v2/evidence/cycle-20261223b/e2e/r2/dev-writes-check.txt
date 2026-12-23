@@ -1,0 +1,20 @@
+DEV write check for stream E's DEV smoke runs (cycle 23 Dec 2026 (b))
+
+Runs (DEV loopback 127.0.0.1:3100, read-only lane, beta claim, consent declined, --workers=2):
+  dev1  2026-12-23 08:44:09Z - 08:46:59Z (tests 4b8f264a; queued from 07:42:23Z)
+  dev2  2026-12-23 09:11:01Z - 09:13:37Z (tests 04b0acec)
+  dev3  2026-12-23 09:37:59Z - 09:40:02Z (tests 63103f02, with the read-only guard fixture)
+
+app_health_events (the only table a client-side error can make DEV write on the visited routes):
+  Verified by the COORDINATOR, read-only, on afldb_dev with a role permitted to SELECT the table (stream E's app role
+  and the reviewer's were denied, 42501): 0 rows with created time since 2026-12-23 06:00Z; table total 73, equal to
+  the previous cycle's baseline. That window covers dev1 and dev2. (dev3 ran after that check; it ran with the guard
+  fixture, which aborts /api/health-event and would have failed the test that attempted one: none did, 175/0/3.)
+  Method and DSN are the coordinator's; stream E did not query it.
+
+nl_search_log: by design no run issued a /search?q= answer (the @writes test is excluded from the DEV lane; dev3 also
+  enforced it). Not queried on DEV by stream E.
+
+Guard negative control (against stream E's OWN isolated server 127.0.0.1:3731, copy afldb_v2_e23bapp2_test, never DEV):
+  see r2.txt (this directory): beacon, search-answer navigation and request.post all blocked and failed their tests; the home
+  page with a prefetched search link passed; app_health_events 0 -> 0 and nl_search_log 4 -> 4 across the control.

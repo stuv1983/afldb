@@ -1,0 +1,13 @@
+== detfp 2026-12-23T07:32:15Z
+fp pre-det: 105 tables -> /mnt/ssd/afldb-cycle-20261223b/Q/evidence/dev/fp-pre-det.txt; sha256 <redacted: whole-file digest covered the auth-table lanes>
+write CONNECT_TIMEOUT 127.0.0.1:55810
+admins (Q_DET) DEV vs copy: DIFFERENT
+== detfp 2026-12-23T07:33:57Z
+fp pre-det: 105 tables -> /mnt/ssd/afldb-cycle-20261223b/Q/evidence/dev/fp-pre-det.txt; sha256 <redacted: whole-file digest covered the auth-table lanes>
+isolated-pg: afldb_v2_q120reh_test verified (cluster afldb_v2_isolated, 127.0.0.1:55810); running env
+fp m120-det: 106 tables -> /mnt/ssd/afldb-cycle-20261223b/Q/evidence/iso/afldb_v2_q120reh_test/fp-m120-det.txt; sha256 <redacted: whole-file digest covered the auth-table lanes>
+fp-compare (Q_DET) DEV-now(119) vs rehearsal copy (restored 06:59 dump, migrated 120): 103 equal, 3 different
+  DIFF afldb_meta.app_readable_tables: 57|32621396246552090640|36148425303899610848 -> 58|33178500031483755800|37027701816506151977
+  DIFF afldb_meta.schema_migrations: 119|70460340042933117173|68329015850941370988 -> 120|71587820539791106125|68421919655557773484
+  DIFF public.data_issue_adjudications: ABSENT -> 0|0|0
+admins (Q_DET) DEV vs copy: IDENTICAL

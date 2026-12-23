@@ -1,0 +1,58 @@
+isolated-pg: afldb_v2_q419ui_test verified (cluster afldb_v2_isolated, 127.0.0.1:55810); running env
+
+> afldb@0.1.0 build
+> tsx tools/build/resolve-site-design.ts && next build --webpack && node tools/build/prepare-standalone.mjs
+
+resolve-site-design: design=classic source=db -> site-design.build.json
+▲ Next.js 16.3.1 (webpack)
+✓ Running next.config.ts took 225ms
+- Experiments (use with caution):
+  · cpus: 1
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+⚠ Compiled with warnings in 5.0s
+
+./node_modules/next/dist/esm/server/app-render/dynamic-rendering.js
+A Node.js API is used (process.cwd at line: 1044) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/next/dist/esm/server/app-render/dynamic-rendering.js
+./node_modules/next/dist/esm/server/request/connection.js
+./node_modules/next/dist/esm/server/web/exports/index.js
+./node_modules/next/dist/esm/api/server.js
+
+./node_modules/next/dist/esm/server/app-render/dynamic-rendering.js
+A Node.js API is used (process.cwd at line: 1044) which is not supported in the Edge Runtime.
+Learn more: https://nextjs.org/docs/api-reference/edge-runtime
+
+Import trace for requested module:
+./node_modules/next/dist/esm/server/app-render/dynamic-rendering.js
+./node_modules/next/dist/esm/server/request/connection.js
+./node_modules/next/dist/esm/server/web/exports/index.js
+./node_modules/next/dist/esm/api/server.js
+
+✓ Compiled successfully in 85s
+  Skipping validation of types
+  Finished TypeScript config validation in 90ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/1520) ...
+Error occurred prerendering page "/clubs/adelaide". Read more: https://nextjs.org/docs/messages/prerender-error
+Error [PostgresError]: canceling statement due to statement timeout
+    at w (.next/server/chunks/7778.js:250:38) {
+  severity_local: 'ERROR',
+  severity: 'ERROR',
+  code: '57014',
+  file: 'postgres.c',
+  line: '3418',
+  routine: 'ProcessInterrupts',
+  digest: '3174228323'
+}
+Export encountered an error on /clubs/[slug]/page: /clubs/adelaide, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null

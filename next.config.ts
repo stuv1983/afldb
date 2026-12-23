@@ -131,10 +131,26 @@ const nextConfig: NextConfig = {
    * Rewriting before the filesystem keeps the public URL, its body and its
    * headers exactly as they were. `beforeFiles` is required: in development
    * the metadata route owns `/sitemap.xml` and would otherwise win.
+   *
+   * AFLDB-ISSUE-411 (owner decision A): `/seasons/<yyyy>/fixtures?club=<slug>`
+   * is one club's season fixture. A request for the fixture page that carries
+   * a non-empty `club` parameter (Next's `has` without a `value` matches any
+   * non-empty value, including a repeated one) is served by the force-dynamic
+   * `by-club` child; without it the request reaches the cached (ISR) page as
+   * before. `beforeFiles` is required: the prerendered page would otherwise
+   * answer first and ignore the query. The public URL and the query string
+   * are unchanged, so the Caddy path shape needs nothing new.
    */
   async rewrites() {
     return {
-      beforeFiles: [{ source: '/sitemap.xml', destination: '/sitemap-index.xml' }],
+      beforeFiles: [
+        { source: '/sitemap.xml', destination: '/sitemap-index.xml' },
+        {
+          source: '/seasons/:year(\\d{4})/fixtures',
+          has: [{ type: 'query', key: 'club' }],
+          destination: '/seasons/:year/fixtures/by-club',
+        },
+      ],
       afterFiles: [],
       fallback: [],
     };

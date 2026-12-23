@@ -1630,6 +1630,20 @@ sudo systemctl reload caddy
 `curl -s -o /dev/null -w '%{http_code}\n' https://<host>/seasons/2027/fixtures`
 (200; 404 means the old Caddyfile is still loaded).
 
+**The club view (AFLDB-ISSUE-411 owner decision A) needs no further proxy
+step.** `/seasons/<yyyy>/fixtures?club=<slug>` is the same public path with a
+query string, which both repository Caddyfiles already admit
+(`(/fixtures)?([?].*)?$`). Inside the application, `next.config.ts` rewrites a
+fixture-page request that carries a non-empty `club` parameter to the internal
+force-dynamic route `/seasons/<yyyy>/fixtures/by-club`, so the cached fixture
+page is unchanged and no ISR entry is written per parameter value
+(AFLDB-ISSUE-357). The production path-shape deny answers 404 to the internal
+path if it is requested directly; DEV, with no path matcher, serves it, and the
+application redirects a request there that selects no club (no `club`, or a
+blank one) to the cached fixture page. Verify with
+`curl -s -o /dev/null -w '%{http_code}\n' 'https://<host>/seasons/2027/fixtures?club=richmond'`
+(200).
+
 **Why the internet cannot reach it.** The route serves a request only when its
 forwarded client address resolves to loopback, and that value is trustworthy
 because of two things this repository controls:
@@ -1640,6 +1654,28 @@ because of two things this repository controls:
   client that sends `X-Forwarded-For: 127.0.0.1` has it *replaced* with the
   address Caddy observed before Node sees it. `src/lib/auth/session.ts` already
   stakes the audit trail on the same property.
+  **DEV is different in mechanism, not in result.** DEV (`streamanator`) does
+  not run either tracked file: its `/etc/caddy/Caddyfile` (one `:8090` site,
+  `reverse_proxy 127.0.0.1:3100` with health options only; sha256
+  `bff32c85…c9e702`, Caddy v2.11.9, re-read 23 Dec 2026) has no `header_up`
+  line and no global `trusted_proxies`. There the overwrite comes from Caddy's
+  documented default: `reverse_proxy` sets or augments `X-Forwarded-For` and
+  ignores incoming `X-Forwarded-*` values unless the request comes from a
+  configured trusted proxy, and by default none is trusted. A forged
+  `X-Forwarded-For: 127.0.0.1` therefore still arrives as the one address
+  Caddy observed. Two differences: DEV passes `X-Real-IP` and `Forwarded`
+  through (the application reads neither; of the client-address headers,
+  `src/` reads only `x-forwarded-for`), and nothing in the repository asserts the live DEV file
+  (`tests/settle-season-revalidation.test.ts` reads the tracked files only).
+  **Adding `trusted_proxies` to DEV's Caddy, or putting another proxy in front
+  of it, removes this protection on DEV** for every consumer of the value: the
+  revalidate loopback gate (live on DEV, with the secret as its second
+  factor), the per-IP rate limits (`requestIp()`: admin login, invite
+  confirmation, beta redeem, magic link, search and the other public forms)
+  and the session IP audit trail. Before such a change, add the three
+  `header_up` lines of `deploy/Caddyfile` to DEV's file. This is a record of
+  the current DEV proxy, not a change to it (cycle 23 Dec 2026 b; nothing on
+  DEV was modified, and no forged request was sent to it).
 - **The application is bound to loopback.** `deploy/afldb.service` sets
   `HOSTNAME=127.0.0.1`, so the only way to the port without passing through
   Caddy is to already be on the host.
