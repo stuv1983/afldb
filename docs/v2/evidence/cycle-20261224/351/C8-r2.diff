@@ -1,0 +1,72 @@
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
+index 34f17863..92ef3a0b 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/SHA256SUMS
+@@ -1,5 +1,5 @@
+ 88b052a173bf76daf3cbd700fe53709e3bfe8d5d85402df2a490d87ceeea74d5  r1-browser.cjs
+-407a7bf980a265b1e23bb9ab77271eb5acd037043249cefc3c94d45912a6b592  r1-m119-migrate.sh
++febcfd0e293463d5d878d8198c7d9f8a3479ff344a11ab23263f275c81cd299f  r1-m119-migrate.sh
+ 04bca76797afa31750f1c7a3425b2d2bbf70e78bb0aebcb7fd7a7c6137774a52  r1-next-morning.sh
+ 5e584cd78008f8b521b6bafaffd1eeadde18821a302ae4b28bbabb2ba8fcdd14  r1-p1-precheck.sh
+ 3f18fde9de154e691d1ea995f830a0bf68e94d1848e233ffebb99230c77e48f3  r1-p2-ff.sh
+diff --git a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-m119-migrate.sh b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-m119-migrate.sh
+index 84ce14a2..d7361d92 100644
+--- a/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-m119-migrate.sh
++++ b/docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-m119-migrate.sh
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env bash
+ # CAND5 RE-PIN FORM (8 Dec 2026; owner decision D-R1: CAND 24a21815 replaces a21eeb05; UNDATED; PREPARED, NOT RUN, NOT APPROVED): NEW member.
+ # CAND-M RE-PIN FORM (22 Dec 2026; owner decision D-R1b: CAND 3439bb3f replaces 24a21815; UNDATED; PREPARED, NOT RUN, NOT APPROVED): predecessor this file at SREV4 0da4fe66. Changes: the CAND literal; the shared migration 119 state block now also reads and pins the ledger names digest (the 118 state requires e3ffb49e..., the 119 state e8692e64..., the digest expression of tools/v2/gap029-ops/prod-stage.sh); comments name CAND-M.
+-# C8 FIX A-PRIME FORM (24 Dec 2026; owner decision OD-R1 of 24 Dec, quoted in the C8 change record: implementation and isolated qualification only, NOT production release approval; UNDATED; PREPARED, NOT RUN, NOT APPROVED FOR RELEASE): predecessor this file at SREV4 bb6bcb24. Changes: backup and apply take the section 0a PREP (first argument after the mode) and run the inventory and the runner inside the A-prime ref bracket (the C8 blocks below; docs/v2/evidence/cycle-20261224/351/C8-CHANGE-RECORD.md); RESULT lines are printed only after the bracket closed and the final refs were asserted; the PASS text of m119_inventory names its base; the header no longer says 119 is P2's only class change (review G-012). The lease, D4 checks and migration 119 state blocks, verify mode and every database check are unchanged.
++# C8 FIX A-PRIME FORM (24 Dec 2026; owner decision OD-R1 of 24 Dec, quoted in the C8 change record: implementation and isolated qualification only, NOT production release approval; UNDATED; PREPARED, NOT RUN, NOT APPROVED FOR RELEASE): predecessor this file at SREV4 bb6bcb24. Changes: backup and apply take the section 0a PREP (first argument after the mode) and run the inventory and the runner inside the A-prime ref bracket (the C8 blocks below; docs/v2/evidence/cycle-20261224/351/C8-CHANGE-RECORD.md); RESULT lines are printed only after the bracket closed and the final refs were asserted; the PASS text of m119_inventory names its base; the header no longer says 119 is P2's only class change (review G-012). C8 r2 (24 Dec, review RR): the EXIT trap closes the bracket even when the session's output is dead (M-1); the bracket is marked open before its transaction (L-1); one row 5a at a time (L-3). The lease, D4 checks and migration 119 state blocks, verify mode and every database check are unchanged.
+ # Roles: PREP/main = origin/main = afldb-gate-reviewed^{} ON THE DAY, read and verified by RUNBOOK section 0a and never a packet literal; never a release target; CAND = 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (release id prefix 3439bb3f3c5e-); SERVE = 7d92042fd11010eaa20966e2f49ae7a93e286568 (serving, rollback target, migration head 118).
+ # Release 3439bb3f, RUNBOOK section 4 row 5a: migration 119_draftguru_gate_app_read.sql, the ONE schema change SERVE..CAND (P2 checks
+ # that the migration, dependency, Next config, unit and drop-in changes are exactly its five pinned entries, this one among them, and pins its bytes). PRODUCTION, as arm, inside the
+@@ -322,15 +322,20 @@ r1_excluded() { # CHECKOUT CAND REF: 0 only when REF is a commit that descends f
+ # ref is still refused by the inventory AND the runner. The runner, every migration and database check, the backup and the apply are
+ # unchanged. Only these two refs of the production checkout change, for the row's duration: never HEAD, the index, the working tree,
+ # the remote or the database.
+-# Close (always, after a PASS or a STOP; from main's EXIT trap after SIGHUP, SIGINT, SIGTERM (each trapped to an exit) or an errexit): origin/main must be CAND or PREP (a
++# Close (always, after a PASS or a STOP; from main's EXIT trap after SIGHUP, SIGINT, SIGTERM (each trapped to an exit), an errexit, or
++# a write to a dead session (an ssh drop or Ctrl-C on `| ssh ... bash -s`: SIGPIPE/EPIPE). The trap turns errexit off and ignores SIGPIPE,
++# and when its first write fails it sends the rest of its output to /dev/null, so the close runs even with no session (review RR M-1,
++# C8 r2)): origin/main must be CAND or PREP (a
+ # fetch during the row puts it back at PREP) and the hold PREP; one transaction sets origin/main to PREP and deletes the hold; then
+ # m119_refs_assert: origin/main = PREP and no ref under refs/remotes/r1-hold/. Only then does a row print its RESULT line.
+-# Repair (SIGKILL, power loss, an ssh drop the trap could not survive): the next backup or apply first restores an interrupted bracket
++# Repair (SIGKILL, power loss, or a close that failed): the next backup or apply first restores an interrupted bracket
+ # (origin/main = CAND with the hold present: origin/main := the held value, hold deleted) or deletes a stale hold (origin/main was
+ # fetched since: the held value is a former PREP and only ever added refs to the collision check); every check then runs as usual.
+ # Widening (review RR3 MED-2): with base CAND every ref pointing into CAND..PREP counts as unmerged; a head left at a commit whose
+ # migration file differs from PREP's (120 at b2677109) makes the inventory and the runner STOP (duplicate-name). That fails safe;
+ # r1-ready.sh (row 0, and before the tag move) checks it before the sitting.
++# One row 5a at a time (review RR L-3): a second backup or apply started while one runs would "repair" the first one's bracket; the
++# first then fails safe (its runner sees base PREP and refuses; one close STOPs), but never start a second row 5a (RUNBOOK section 4a).
+ M_CAND=; M_PREP=; M_BRK=closed; M_RES=; M_HOLD=refs/remotes/r1-hold/prep; M_OM=refs/remotes/origin/main
+ m119_ref() { git -C "$1" rev-parse --verify --quiet "$2" 2> /dev/null || echo none; }   # CHECKOUT REF: the ref's value, or none
+ m119_holds() { git -C "$1" for-each-ref --format='%(refname)' refs/remotes/r1-hold/ 2> /dev/null | paste -sd' '; }   # CHECKOUT: every ref under refs/remotes/r1-hold/
+@@ -360,9 +365,9 @@ m119_bracket_open() { # CHECKOUT: repair, then require origin/main = PREP and th
+   fi
+   [ "$om" = "$M_PREP" ] || { echo "STOP $M_OM is $om, not PREP $M_PREP (the section 0a value P2 verified); nothing was changed; owner"; return 1; }
+   r1_excluded "$c" "$M_CAND" "$M_PREP" || return 1
++  M_BRK=open   # before the transaction (review RR L-1): a signal during it then still reaches the close; a refused open closes as "nothing to restore"
+   printf 'create %s %s\nupdate %s %s %s\n' "$M_HOLD" "$M_PREP" "$M_OM" "$M_CAND" "$M_PREP" | git -C "$c" update-ref --stdin -m 'r1-m119 bracket open' \
+     || { echo "STOP the bracket could not be opened (git update-ref refused; one transaction, so nothing was changed)"; return 1; }
+-  M_BRK=open
+   [ "$(m119_ref "$c" "$M_OM")" = "$M_CAND" ] && [ "$(m119_ref "$c" "$M_HOLD")" = "$M_PREP" ] || { echo "STOP the bracket refs do not read back as opened"; return 1; }
+   echo "BRACKET OPEN $M_OM PREP ${M_PREP:0:12} -> CAND ${M_CAND:0:12}; PREP held as $M_HOLD (an unmerged ref: it stays in the collision check)"
+ }
+@@ -379,10 +384,10 @@ m119_bracket_close() { # CHECKOUT: restore origin/main = PREP and delete the hol
+   m119_refs_assert "$c" || { M_BRK=stuck; return 1; }
+   M_BRK=closed
+ }
+-m119_bracket_trap() { # CHECKOUT: main's EXIT trap: close a bracket that an abnormal exit (SIGHUP, SIGTERM, errexit) left open
++m119_bracket_trap() { # CHECKOUT: main's EXIT trap: close a bracket that an abnormal exit (SIGHUP, SIGINT, SIGTERM, SIGPIPE, errexit) left open
+   [ "$M_BRK" = open ] || return 0
+-  trap '' PIPE   # an ssh drop: a write to the dead session must not kill the shell before the refs are restored
+-  echo "TRAP the row ended with the bracket open: closing it" 2> /dev/null
++  set +e; trap '' PIPE   # review RR M-1: under main's errexit a failed write to a dead session (EPIPE) would end the trap here, refs open
++  echo "TRAP the row ended with the bracket open: closing it" 2> /dev/null || exec > /dev/null 2>&1   # dead session: the close runs silently
+   m119_bracket_close "$1" || exit 1
+ }
+ # --- end of the C8 fix A-prime bracket

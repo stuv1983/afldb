@@ -7,8 +7,8 @@ records and are unchanged.
 
 ## 1. What changed since 23 Dec (b)
 
-* **N1 (migration 120 makes row 5a STOP): fixed in the C8 logic revision and qualified on isolated copies** (`SREV4` `659f92e3`,
-  manifest `5fac1590…`; [README.md](README.md)). It still needs the dated revision, the remaining harnesses and Astra's review (C10).
+* **N1 (migration 120 makes row 5a STOP): fixed in the C8 logic revision and qualified on isolated copies** (`SREV4` `b924365b`,
+  manifest `004d0814…`, C8 r2 after the internal review RR; C8 r1 `659f92e3` / `5fac1590…` superseded; [README.md](README.md)). It still needs the dated revision, the remaining harnesses and Astra's review (C10).
 * **The owner's 24 Dec instruction (§9):** "I have not accepted the existing backup independence risk." "I have not authorised
   purchasing a VPS." "Do not assume the production release must occur before January if the mandatory safeguards cannot be
   satisfied." The off-host endpoint chain (rows 3-12 and 24 of the 23 Dec table) cannot start before a purchase authorisation.
@@ -52,11 +52,12 @@ the first time and no step waits on a holiday; slip any one and every later row 
 | B13 | OD-7 (`TREE_APP` self-pin) and OD-7a (RUNBOOK §5 item 10, DEV Classic evidence) recorded | owner | none | before B9 |
 | B14 | OD-12 (the 119 grant; CHECKLIST A18) recorded; the ISSUE-425 privilege work may change what is asked | owner | ISSUE-425's outcome | by B16 |
 | B15 | RUNBOOK §5 item 12 (G-011): the owner reads the serving `release.json` `migrationHead` (read-only) | owner | none | any day before B9 |
-| B16 | `APPROVAL-<D>.md`, merge commit, tag move, the owner's clone at it; row 0 (with its `refs` input) passes; **`main` frozen until row N** (C11, OD-15) | owner | B7, B11, B12, B13, B14 | X+6 |
+| B16 | `APPROVAL-<D>.md`, merge commit, tag move, the owner's clone at it; row 0 (with its `refs` input) passes; **`main` frozen until row N** (C11, OD-15) | owner | B7, B11, B12, B13, B14, B21 | X+6 |
 | B17 | OD-14 free-disk and memory reading the day before | owner | none | D-1 |
 | B18 | The sitting (rows 0-15), after D's own 03:10 receipt at the endpoint | owner + Claude | all above | **D = X+6 at the earliest** |
 | B19 | Row N the next morning (closes the freeze) | owner | B18 | X+7 |
 | B20 | After the release: D-R4 records commit (and N4: `main`'s pending list cut to `120_…` only), OD-9 data steps, ISSUE-410 production check | coordinator / owner | B19 | after X+7 |
+| B21 | **Sitting precondition: no migration collision on origin** (review RR I-4). Inside the row 5a bracket every `origin` branch not merged into CAND-M is in the runner's collision check, and row 5a's delta pin requires `CAND..PREP` to be exactly the excluded 120. So at the freeze: (a) no unmerged `origin` branch may carry a different file under a migration name that CAND-M, PREP or another branch has, or a second name for one migration number (each STOPs row 5a; `duplicate-name` / `duplicate-number`); (b) no further migration may be merged to `main` before row N (the delta pin STOPs; a new reviewed C8 revision would be needed). **This cycle has unmerged schema branches:** `claude/c24-425` (`121_narrow_app_read_curator_decisions.sql`, provisional) and `claude/c24-426-schema` (`122_data_issue_adjudications_internal_dob.sql`, provisional). On 24 Dec (`origin/main` `1c9dc445`) row 0's ref check reads PASS over 17 refs (CAND, PREP and 15 unmerged origin branches): the two do not collide today. Before the sitting they must be deleted from `origin` or reconciled (kept unmerged and unique per number until row N, or merged only after row N); row 0 input 8 shows any collision before the freeze | coordinator / owner | the ISSUE-425 and ISSUE-426 decisions | before B16 (the freeze) |
 
 **Critical path:** B1 -> B2 -> B3 -> B5 -> B6 -> B7 -> B11 (pin part) -> B16 -> B18 -> B19, with B8 -> B9 -> B10 -> B11 joining at
 Astra. B4 and B12 are on the path only if they are not done earlier: both can be done in owner sessions before B1. **Earliest
@@ -65,14 +66,15 @@ earliest, later if the provider, Astra or a qualifying night needs a second atte
 
 ## 4. Astra (external) review: what C10 must cover
 
-An internal review is never Astra approval. None of this cycle's work has been reviewed by Astra, and C8 has had **no independent
-internal review either** (recommended before C10, not instead of it).
+An internal review is never Astra approval. None of this cycle's work has been reviewed by Astra. C8 has had one independent
+**internal** review (RR, 24 Dec, MERGE-WITH-FIXES: 0 CRIT/HIGH, 2 MED, 3 LOW, all applied in C8 r2; [C8-CHANGE-RECORD.md](C8-CHANGE-RECORD.md)
+§4a). C8 r2 itself has not been re-reviewed; that review is not Astra's and does not replace C10.
 
 1. **8b (OD-6, requested since 23 Dec):** the CAND-M re-pin bytes, `bb6bcb24` against `0da4fe66` (P2's five-entry class rule,
    `TREE_APP_CAND`, P1's site-design and `migrationHead` checks, P3's design check, P3b, the state block's names digest, the bound tools,
    rollback `links`, rows 5w/5b).
-2. **C8 logic** ([C8.diff](C8.diff), `bb6bcb24..659f92e3`): the exclusion pin, the ref bracket (including the new production write
-   class: two refs in the production checkout's `.git` for the row's duration), the repair and trap paths, row 0's input 8, row 5a's
+2. **C8 logic** ([C8.diff](C8.diff), `bb6bcb24..b924365b`, C8 r2): the exclusion pin, the ref bracket (including the new production write
+   class: two refs in the production checkout's `.git` for the row's duration), the repair and trap paths (the dead-session trap of r2), row 0's input 8, row 5a's
    PREP argument, and the RUNBOOK §4a/§5 text.
 3. **The dated diff** (exactly the seven literals) and the verify packet: the 4 Dec qualify-before-sitting packet (`c911a53e`,
    "PREPARED, NOT REVIEWED, NOT INSTALLED"), the release-rule change and the new `P_VERIFY`.

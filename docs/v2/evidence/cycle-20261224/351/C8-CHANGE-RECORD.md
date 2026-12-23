@@ -26,7 +26,8 @@ interaction, with `file:line`: [INTERACTION.md](INTERACTION.md)).
 
 | Commit | Content |
 |---|---|
-| `659f92e3371eae2316517a09753122a08d0ca65e` (**new SREV4**) | `scripts/r1-m119-migrate.sh` (sha256 `407a7bf9…`), `scripts/r1-ready.sh` (`7db2265a…`), `scripts/SHA256SUMS` (manifest **`5fac15907c886d2dbfd47b0ed374b7e5d82e3e32dc0ad3b36f98971c266b267e`**, 14 members, 15 entries). Diff: [C8.diff](C8.diff) = `git diff bb6bcb24 659f92e3 -- …/scripts/` |
+| `659f92e3371eae2316517a09753122a08d0ca65e` (C8 r1, superseded by r2 below) | `scripts/r1-m119-migrate.sh` (sha256 `407a7bf9…`), `scripts/r1-ready.sh` (`7db2265a…`), `scripts/SHA256SUMS` (manifest **`5fac15907c886d2dbfd47b0ed374b7e5d82e3e32dc0ad3b36f98971c266b267e`**, 14 members, 15 entries). Diff: `git diff bb6bcb24 659f92e3 -- …/scripts/` |
+| `b924365b74e92c3d3907be04c87581b750e22299` (**C8 r2, the current SREV4**; review RR) | `scripts/r1-m119-migrate.sh` (sha256 `febcfd0e293463d5d878d8198c7d9f8a3479ff344a11ab23263f275c81cd299f`) and `scripts/SHA256SUMS` (manifest **`004d081482deb3029f070f9294a934dec598cee0547c64feb3021a9520753adb`**); `r1-ready.sh` unchanged. Diffs: [C8.diff](C8.diff) = `git diff bb6bcb24 b924365b -- …/scripts/` (the whole C8 logic, what Astra reviews), [C8-r2.diff](C8-r2.diff) = `git diff 659f92e3 b924365b -- …/scripts/` |
 | the tested commit T (see [README.md](README.md)) | RUNBOOK §0 (`SREV4`, manifest), row 5a (A1/A2 carry `: "${PREP:?}"` and send `"$PREP"`; the expected lines; the bracket), row 0 (input 8), §2 (C8 note), §4a (`5a bracket` stop boundary), §5 item 13, history; PINS.md §5; the m119 harness, its driver and printed-check (C8 revisions) |
 
 `P_VERIFY` (`f0b2da80…`), `P_BUNDLE`, `REV` and every other owner-path pin are unchanged: the verify packet is not touched. The old
@@ -44,7 +45,9 @@ historical record was rewritten.
 * **C8 bracket block** (this member only): `m119_bracket_open` (repair, `origin/main` = PREP, `r1_excluded`, one atomic `git
   update-ref --stdin` transaction creating `refs/remotes/r1-hold/prep` = PREP and moving `refs/remotes/origin/main` PREP -> CAND with
   the old value checked), `m119_bracket_close` (accepts `origin/main` CAND or PREP, one transaction back to PREP and the hold
-  deleted, otherwise STOP and leave everything for the owner), `m119_refs_assert`, `m119_bracket_trap` (EXIT; ignores SIGPIPE).
+  deleted, otherwise STOP and leave everything for the owner), `m119_refs_assert`, `m119_bracket_trap` (EXIT; C8 r2: `set +e; trap '' PIPE`, and when its first write fails the rest of its output goes to
+  `/dev/null`, so the close runs even when the session is dead; `M_BRK=open` is set before the open transaction, so a signal during it
+  still reaches the close).
 * **Rows:** `m119_row_backup` and `m119_row_apply` open the bracket, run the unchanged inventory, state, backup and apply bodies
   (`m119_in_backup`; `m119_apply` now sets the result text instead of printing it), close the bracket, and print `M119 RESULT …` only
   when everything passed and the refs were restored.
@@ -73,14 +76,27 @@ only STOP.
 | Exact allowlist of the one excluded migration by name + sha256 (+ blob, I-2); any other difference STOPs | `r1_excluded` | m119 §6a: 121 on PREP, 120 missing, 120 other bytes, historic 120 bytes, CRLF 120, 120 renamed, 119 changed, 118 deleted, PREP not descending from CAND; each STOPs and the bracket does not open |
 | Read-only pre-freeze ref check (before C11 and at §0a/row 0) | row 0 input 8 | printed-check row 0 `READY refs PASS`; m119 §6e (each fixture's verdict equals the runner's in-bracket inventory); GitHub's 21 branches today: PASS |
 | Harness: with and without the bracket | m119 §1 | without: inventory and runner refuse (`missing-base-migration`); with: PASS |
-| Harness: interrupted bracket plus mid-row fetch | m119 §6d | SIGTERM/SIGHUP through main's trap line; SIGKILL then repair; SIGKILL, fetch, stale-hold repair; a fetch during the row; `origin/main` moved elsewhere (STOP) |
+| Harness: interrupted bracket plus mid-row fetch | m119 §6d | SIGTERM/SIGHUP through main's trap line, the child under main's `set -euo pipefail` (C8 r2); a dead session in three forms (stdout dead with the row writing; stdout and stderr dead with the row writing; both dead then SIGHUP), each with a control on the C8 r1 bytes that must leave the refs OPEN (review RR M-1/M-2); SIGKILL then repair; SIGKILL, fetch, stale-hold repair; a fetch during the row; `origin/main` moved elsewhere (STOP) |
 | Harness: a ref at `b2677109` -> duplicate-name STOP | m119 §6b, §6e | inside the bracket the inventory and the runner refuse; without it the ref is merged and adds no finding |
 | Incorrect candidate selection (brief) | main's `CAND` literal, `r1_at_cand` and P2 (unchanged); the bracket refuses CAND = PREP and a CAND whose delta to PREP is not exactly 120 | m119 §6a: CAND = PREP and CAND = 7d92042f STOP; CAND5 `24a21815` carries 119 too, so CAND5..PREP is exactly 120 and the pin passes (it identifies the excluded set, not the candidate; first run c8-t1 expected a STOP here, a harness error, corrected); `r1_at_cand` with CAND5 against the CAND-M checkout STOPs |
 | No migration ≥ 121 merged to main between C8 and row N | row 0 input 8 and row 5a's delta pin STOP; RUNBOOK §5 item 13(c) | §6a (synthetic 121) |
 | I-3: reword the inventory PASS line | `m119_inventory` | §1 (the line names base = CAND-M) |
 | Date-dependent literals stay marked placeholders | the seven `PENDING` literals are untouched | m119 §5 (shipped `SITTING_DATE='PENDING'`, verify STOPs before any connection) |
-| Keep the old revision intact | `bb6bcb24` untouched; new commits only | `git diff bb6bcb24 659f92e3` touches only `scripts/r1-m119-migrate.sh`, `scripts/r1-ready.sh`, `scripts/SHA256SUMS` |
+| Keep the old revision intact | `bb6bcb24` and C8 r1 `659f92e3` untouched; new commits only | `git diff bb6bcb24 b924365b` touches only `scripts/r1-m119-migrate.sh`, `scripts/r1-ready.sh`, `scripts/SHA256SUMS` |
 | Preserve all existing release safety requirements (OD-R1) | no check removed or weakened; every earlier harness case still runs | printed-check 78/78 (was 76: two new refusals), succ4 13/13, m119 all earlier cases plus the new ones |
+
+### 4a. C8 r2: review RR (24 Dec, MERGE-WITH-FIXES, 0 CRIT/HIGH, 2 MED, 3 LOW) and what changed
+
+The independent internal review RR (not Astra) found the core sound and one real defect. Applied in C8 r2 (`b924365b`):
+
+| Finding | Change | Evidence |
+|---|---|---|
+| **M-1 (MED)** the EXIT trap did not close the bracket when the session's output was dead: under main's `set -e`, with SIGPIPE ignored, the trap's first `echo` returned EPIPE and errexit ended it, refs left open (fail-safe; the next run repaired). This is the usual shape of an ssh drop or Ctrl-C on `\| ssh … bash -s` | RR's validated form: `set +e; trap '' PIPE; echo … 2> /dev/null \|\| exec > /dev/null 2>&1; m119_bracket_close "$1" \|\| exit 1`; SIGPIPE is still not ignored for the row itself | m119 §6d dead-session cases: refs restored on the r2 bytes, left OPEN on the r1 bytes (control) |
+| **M-2 (MED)** §6d's signal cases ran without main's errexit and with live output, so they could not detect M-1 | `sigrun` now runs `set -euo pipefail` after sourcing, as main does; new `sigdead` (output to a pipe whose reader exits after `OPENED`) in three modes, each on the shipped bytes and on the C8 r1 bytes | same; a scratch pre-check on streamanator gave r1 OPEN / r2 restored in all three modes before the full run |
+| **L-1 (LOW)** a signal during the open transaction could leave the bracket open with `M_BRK=closed` | `M_BRK=open` before the transaction; a refused open closes as "nothing to restore" (`PASS refs:`) | by reading: no harness case makes `git update-ref` itself refuse; the close then finds no hold and `origin/main` = PREP and ends in `m119_refs_assert` (`PASS refs:`); every refused open in m119 §2/§6a stops before this line and still leaves the refs unchanged |
+| **L-2 (LOW)** RUNBOOK "Any STOP before `Applied` changed nothing" | row 5a: "changed nothing in the database, and the bracket's two refs are restored before that STOP is final (`PASS refs: …`), or see §4a" | printed-check |
+| **L-3 (LOW)** the repair cannot tell an interrupted bracket from a concurrent one | a note, not code: header, RUNBOOK row 5a and §4a "one row 5a at a time" | none needed (a sitting has one operator) |
+| **I-4 (INFO)** every unmerged origin branch is in the collision check inside the bracket | a sitting precondition in [RELEASE-READINESS.md](RELEASE-READINESS.md) (no unmerged origin branch carrying a different file of a migration name or number that CAND-M or PREP has, or a second file of one number; the c24 schema branches for ISSUE-425 and ISSUE-426 are named) | row 0 input 8 shows it before the sitting (m119 §6e) |
 
 ## 5. Re-dating procedure (the dated C8 revision; nothing here is done yet)
 
@@ -94,7 +110,7 @@ The C8 logic is complete and testable now; only the date-dependent literals rema
    a migration ≥ 121, or 120 changed, STOP: that is new design (a second exclusion is not "re-dating") and needs a reviewed revision.
 3. **The seven literals, exactly** (no other byte changes): `SITTING_DATE='D'` in `r1-p1-precheck.sh`:134, `r1-p2-ff.sh`:204,
    `r1-p3-build.sh`:121, `r1-rawhead.sh`:187 and `r1-m119-migrate.sh`:392; `CUTOFF_LOCAL='D HH:MM'` and
-   `RESTART_BY_LOCAL='D HH:MM'` in `r1-p4-gate-promote.sh`:81-82 (line numbers at `659f92e3`). Regenerate `scripts/SHA256SUMS`;
+   `RESTART_BY_LOCAL='D HH:MM'` in `r1-p4-gate-promote.sh`:81-82 (line numbers at `659f92e3`; unchanged in `b924365b` except `r1-m119-migrate.sh`, whose `SITTING_DATE` line moves: re-derive with `grep -n`). Regenerate `scripts/SHA256SUMS`;
    commit: the new `SREV4`; record the manifest digest.
 4. **G0 verify packet:** in `docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify/afldb-verify-call.sh`:394
    change the release rule `^(2026-12-02|2026-12-03)$` to `^(D|D+1)$` (the sitting date and the next morning; the core has been
@@ -103,7 +119,7 @@ The C8 logic is complete and testable now; only the date-dependent literals rema
    (:115, :188 at `659f92e3`) with a history note. `P_BUNDLE` and the installed bundle stay unless the bundle bytes change (they do not
    for a release-rule change). The owner reinstalls the verify packet (OWNER-PROCEDURE Phase 3) before G0.
 5. **Pins commit (the tested commit):** RUNBOOK §0 `SREV4` and the manifest; §2 dated text; PINS.md §5; record the dated diff
-   (`git diff 659f92e3 <dated SREV4> -- …/scripts/` must show exactly the seven literal lines).
+   (`git diff b924365b <dated SREV4> -- …/scripts/` must show exactly the seven literal lines).
 6. **Harnesses at the dated revision** (streamanator, through the cycle's semaphore): m119 (its DATED verify branch), printed-check
    (row 0's expected pending list becomes `approval endpoint` only), succ4-block-test, **rehearse-d4, d4p4 and g0date** (not run in
    c24: rehearse-d4 installs systemd user units and uses port 3272 and workspaces outside stream R's, which the c24 rules prohibit;

@@ -1,8 +1,9 @@
 # ISSUE-351 C8: the four migration sets and how the release procedure tells them apart (24 Dec 2026, stream R)
 
 Scope: work item 1 of the c24 stream R brief. Every reference is `file:line` at a named commit: CAND-M `3439bb3f` (frozen, read
-from a read-only checkout), main `4930000b`, and the C8 packet revision (`SREV4` `659f92e3`; RUNBOOK at the tested commit T, see
-[README.md](README.md)). Paths under `PKT/` are `docs/v2/evidence/release-18a018d6-successor-20261201/`. Nothing here was read
+from a read-only checkout), main `4930000b`, and the C8 packet revision (`SREV4` `659f92e3`, C8 r1; RUNBOOK at its tested commit, see
+[README.md](README.md)). C8 r2 (`b924365b`, review RR) changes only `r1-m119-migrate.sh`'s trap, the place of `M_BRK=open` and
+comments, so that member's line numbers after its header move by up to five lines; every statement here holds for r2. Paths under `PKT/` are `docs/v2/evidence/release-18a018d6-successor-20261201/`. Nothing here was read
 from production.
 
 ## 1. The four sets

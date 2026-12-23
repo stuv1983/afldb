@@ -359,9 +359,9 @@ t "  ... still EXACTLY the 119 state" st 119
 echo "-- 6d. interrupted brackets: signals through main's own trap line, SIGKILL and the repair, a stale or unexpected hold, a fetch during the row"
 TRAPL=$(grep -oF "trap 'm119_bracket_trap \"\$CHK\"' EXIT; trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM" "$S/r1-m119-migrate.sh" | sort -u)
 t "main sets one trap line, in backup and in apply (EXIT closes an open bracket; HUP, INT and TERM are turned into exits)" bash -c "[ -n \"\$1\" ] && [ \"\$(grep -cF -- \"\$1\" '$S/r1-m119-migrate.sh')\" = 2 ]" _ "$TRAPL"
-sigrun() { # SIGNAL: a child bash, main's trap line, the bracket opened, then SIGNAL while it waits (as an ssh drop or a kill during the runner)
-  local f=$WS/sig-$1.out p i=0; : > "$f"
-  R1_LIB_ONLY=1 bash -c '. "$1"; CHK=$2; M_CAND=$3; M_PREP=$4; eval "$5"; m119_bracket_open "$CHK" || exit 7; echo OPENED; while :; do sleep 0.2; done' _ "$S/r1-m119-migrate.sh" "$CO" "$CAND" "$T" "$TRAPL" > "$f" 2>&1 &
+sigrun() { # SIGNAL: a child bash run as main runs (main's set -euo pipefail, then main's trap line), the bracket opened, then SIGNAL while it waits
+  local f=$WS/sig-$1.out p i=0; : > "$f"   # (C8 r2, review RR M-2: the child now carries main's errexit; output alive here, dead below)
+  R1_LIB_ONLY=1 bash -c '. "$1"; set -euo pipefail; CHK=$2; M_CAND=$3; M_PREP=$4; eval "$5"; m119_bracket_open "$CHK" || exit 7; echo OPENED; while :; do sleep 0.2; done' _ "$S/r1-m119-migrate.sh" "$CO" "$CAND" "$T" "$TRAPL" > "$f" 2>&1 &
   p=$!; while ! grep -q '^OPENED' "$f" && [ $i -lt 150 ]; do sleep 0.1; i=$((i+1)); done
   SIGMID=$(git -C "$CO" rev-parse $OM); kill -"$1" "$p"; wait "$p"; SIGRC=$?; sed 's/^/    sig| /' "$f"; SIGOUT=$(cat "$f"); }
 for SG in TERM HUP; do
@@ -369,6 +369,44 @@ for SG in TERM HUP; do
   t "SIG$SG while the bracket is open (origin/main read CAND-M: $([ "$SIGMID" = "$CAND" ] && echo yes || echo NO)): the trap closes it ('TRAP ...', 'PASS refs:'), exit $SIGRC" \
     bash -c "[ '$SIGMID' = '$CAND' ] && grep -q '^TRAP the row ended with the bracket open' <<< \"\$1\" && grep -qF 'PASS refs: ' <<< \"\$1\" && [ $SIGRC -ge 129 ]" _ "$SIGOUT"
   t "  ... refs restored (origin/main = <T>, no r1-hold ref)" refsok
+done
+# C8 r2 (review RR M-1/M-2): the session's output dies mid-row, as on an ssh drop or Ctrl-C on `| ssh ... bash -s` (sshd closes the
+# pipes; the remote shell gets EPIPE/SIGPIPE on its next write, or a later SIGHUP with nowhere to write). The child runs as main runs
+# (set -euo pipefail, main's trap line); its stdout (and in two modes its stderr) is a pipe whose reader exits after OPENED. Each mode
+# runs on the shipped bytes (refs must be restored) and, as a control, on the 659f92e3 bytes (the M-1 defect: refs left OPEN), so the
+# case is shown to discriminate.
+SIGBODY='. "$1"; set -euo pipefail; CHK=$2; M_CAND=$3; M_PREP=$4; eval "$5"; echo $$ > "$7"; m119_bracket_open "$CHK" || exit 7; echo OPENED; while :; do sleep 0.2; [ -z "$6" ] || echo "$6"; done'
+sigreader() { local l; while IFS= read -r l; do printf '%s\n' "$l" >> "$1"; [ "$l" = OPENED ] && return 0; done; }
+OLD8=$WS/r1-m119-migrate-659f92e3.sh
+git -C "$CO" show "659f92e3371eae2316517a09753122a08d0ca65e:docs/v2/evidence/release-18a018d6-successor-20261201/scripts/r1-m119-migrate.sh" > "$OLD8" || exit 2
+echo "CREATED $OLD8 (the C8 r1 bytes, for the M-1 control)"
+t "the control script is the C8 r1 member (sha256 407a7bf9..., SREV4 659f92e3)" test "$(sha256sum < "$OLD8" | cut -c1-64)" = 407a7bf980a265b1e23bb9ab77271eb5acd037043249cefc3c94d45912a6b592
+sigdead() { # SCRIPT MODE: out = stdout dead (stderr to a file), the row writes next; both = stdout and stderr dead, the row writes next;
+            # hup = stdout and stderr dead, the row stays silent, then SIGHUP. Sets DRC (the child's status, or hung) and DOUT.
+  local sc=$1 m=$2 f=$WS/sigdead-$2-$(basename "$1").out pf w=tick i=0 p j; pf=$f.pid; : > "$f"; : > "$f.err"; rm -f -- "$pf" "$f.rc"
+  [ "$m" != hup ] || w=
+  if [ "$m" = out ]; then
+    ( R1_LIB_ONLY=1 bash -c "$SIGBODY" _ "$sc" "$CO" "$CAND" "$T" "$TRAPL" "$w" "$pf" 2> "$f.err"; echo $? > "$f.rc" ) | sigreader "$f" & j=$!
+  else
+    ( R1_LIB_ONLY=1 bash -c "$SIGBODY" _ "$sc" "$CO" "$CAND" "$T" "$TRAPL" "$w" "$pf" 2>&1; echo $? > "$f.rc" ) | sigreader "$f" & j=$!
+  fi
+  while ! grep -q '^OPENED' "$f" && [ $i -lt 150 ]; do sleep 0.1; i=$((i+1)); done
+  sleep 1; p=$(cat "$pf" 2> /dev/null)
+  [ "$m" != hup ] || kill -HUP "$p"
+  i=0; while [ ! -s "$f.rc" ] && [ $i -lt 150 ]; do sleep 0.1; i=$((i+1)); done
+  if [ -s "$f.rc" ]; then DRC=$(cat "$f.rc"); else DRC=hung; kill -KILL "$p" 2> /dev/null; sleep 0.5; fi
+  wait "$j" 2> /dev/null; sed 's/^/    dead| /' "$f" "$f.err"; DOUT=$(cat "$f" "$f.err"); }
+openleft() { [ "$(git -C "$CO" rev-parse $OM)" = "$CAND" ] && [ "$(git -C "$CO" rev-parse --verify --quiet refs/remotes/r1-hold/prep)" = "$T" ]; }
+for DM in out both hup; do
+  case $DM in out) DD="stdout dead, stderr alive, the row writes (SIGPIPE)";; both) DD="stdout and stderr dead, the row writes (SIGPIPE)";; hup) DD="stdout and stderr dead, then SIGHUP";; esac
+  sigdead "$OLD8" $DM
+  t "M-1 CONTROL at the 659f92e3 bytes, $DD: the trap dies on its first write under errexit and the refs are left OPEN (exit $DRC): the case discriminates" \
+    bash -c "grep -q '^OPENED' <<< \"\$1\" && [ '$DRC' != hung ] && [ '$DRC' != 0 ] && [ \"\$(git -C '$CO' rev-parse $OM)\" = '$CAND' ] && [ \"\$(git -C '$CO' rev-parse --verify --quiet refs/remotes/r1-hold/prep)\" = '$T' ]" _ "$DOUT"
+  openleft && printf 'update %s %s %s\ndelete %s %s\n' $OM "$T" "$CAND" refs/remotes/r1-hold/prep "$T" | git -C "$CO" update-ref --stdin; refsline
+  t "  ... the control's refs put back by the harness" refsok
+  sigdead "$S/r1-m119-migrate.sh" $DM
+  t "shipped bytes, $DD: the trap closes the bracket with no session (exit $DRC)" bash -c "grep -q '^OPENED' <<< \"\$1\" && [ '$DRC' != hung ] && [ '$DRC' != 0 ]" _ "$DOUT"
+  refsline; t "  ... refs restored (origin/main = <T>, no r1-hold ref)" refsok
 done
 sigrun KILL
 t "SIGKILL while the bracket is open (no trap can run): exit $SIGRC, the refs are left OPEN (origin/main = CAND-M, refs/remotes/r1-hold/prep = <T>)" \
