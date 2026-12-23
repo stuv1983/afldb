@@ -75,7 +75,7 @@ fixed before any before/after measurement was taken.
 - **Amendment A3 (Club Archive axe findings; tab bar "More" `aria-controls`).** Coordinator direction 23 Dec (b), under
   owner section 6 ("fix confirmed scoped accessibility defects"); supersedes this declaration's "Not in scope: any design
   CSS" for these two Club Archive findings only. Timing, stated exactly: written after the design axe runs (section 3)
-  and before any of the changes below were drafted, built or measured. Club Archive's stored readiness is not touched.
+  and committed before the code commit, build or measurement of the changes below. Club Archive's stored readiness is not touched.
   Changes:
   1. `src/styles/designs/club-archive.css`, dark `--ds-ca-rule` #8a7a5c -> #8f7f60, in both dark token blocks (system
      preference and stored choice; same hue, about 3.5 % lighter). The search submit button (`.ds-ca-enquiry`,
@@ -98,8 +98,8 @@ fixed before any before/after measurement was taken.
     regions per design, in several components each: not a one-line change).
 
 - **Amendment A4 (review RA round 1: RA-01..RA-05, RA-08..RA-10).** Coordinator direction 23 Dec (b), after review RA of
-  `2f37c5b5` (MERGE-WITH-FIXES). Timing, stated exactly: written after review RA and before any of the changes below was
-  drafted, built or measured. The tested tree is this branch merged with `origin/main` `0c03e241` (normal merge commit).
+  `2f37c5b5` (MERGE-WITH-FIXES). Timing, stated exactly: written after review RA and committed before the code commit, build or
+  measurement of the changes below. The tested tree is this branch merged with `origin/main` `0c03e241` (normal merge commit).
   Changes:
   1. **RA-01** `src/styles/globals.css`, the A1 inline-link underline rule: `main:not(.ds-main) p a` becomes
      `main:not(.ds-main) p a:not(.btn)`. The link-buttons inside a paragraph lose the underline A1 gave them and get
@@ -146,7 +146,7 @@ fixed before any before/after measurement was taken.
     16. The faint token passes 4.5:1 on the four surfaces (unit test).
 
 - **Amendment A5 (the edge rule also probes the box's centre).** Timing, stated exactly: found in the A4 after-measurement
-  (build `f5`, `e599a6c1`, consent unanswered) and written before the change was drafted, built or measured.
+  (build `f5`, `e599a6c1`, consent unanswered) and committed before the code commit, build or measurement.
   - **Finding.** With the banner unanswered at 390, a box can sit wholly or mostly under the banner while both edge
     probes miss it. The banner ends at 744 px and the tab bar starts at 747 px, so the lower probe lands in the 3 px gap
     between them and finds the box itself, and the upper probe lands above the banner. Measured on `f5`:

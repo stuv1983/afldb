@@ -1,7 +1,7 @@
 # ISSUE-422 follow-up: the `query-builder` 1,000 ms single sample (cycle 23 Dec 2026 b, stream O)
 
 **Proposed ID:** a new Low issue for the coordinator to allocate (the follow-up was kept inside ISSUE-422 with no ID; text in
-the stream return's `LEDGER-PROPOSAL.md`). Commit `a4dd7447` on `claude/c23b-open`.
+the stream return's `LEDGER-PROPOSAL.md`). Commit `8bbc759f` on `claude/c23b-open2` (merged in PR #119, `a19b50a6`; it supersedes `a4dd7447` on the deleted `claude/c23b-open`).
 
 ## 1. What ISSUE-422 left open
 `tests/integration/query-builder.test.ts` times one sample per shape against `BOUND_MS = 1000`. The ISSUE-422 record put
