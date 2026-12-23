@@ -1,0 +1,21 @@
+ISSUE-411 D-411-5 (Stream F, cycle c24, 24 Dec 2026): the provider's own reschedule evidence, and how AFLDB holds the same games.
+
+1. Public AFL API season feed 2025 (one unauthenticated GET from streamanator, 24 Dec 2026):
+   GET https://aflapi.afl.com.au/afl/v2/matches?competitionId=1&compSeasonId=73&pageSize=1000 -> HTTP 200, 333,692 bytes,
+   sha256 a78a926807418118aa8ca71ca787d82c23505c1107a047c0edfed6a2307b0f51 (raw feed kept host-only, not committed).
+   216 records, all CONCLUDED. metadata.prematch_label values: "Rescheduled Match" x2, plus the 8 finals labels.
+   The two records carrying "Rescheduled Match" (provider id, round, teams, utcStartTime, venue):
+     CD_M20250140308  Rd 3   BL v GEEL    2025-03-29T08:35:00.000+0000  Gabba
+     CD_M20250142410  Rd 24  GCFC v ESS   2025-08-27T09:20:00.000+0000  People First Stadium
+   Round 0 (Opening Round) lists 2 games only (SYD v HAW, GWS v COLL). Both labelled games were Opening Round games
+   postponed by Cyclone Alfred (March 2025). Their provider ids encode the NEW round (..0308, ..2410), so the provider
+   most likely re-identified them when it moved them (inference: no snapshot from March 2025 exists to prove it).
+   One record re-serialised as tests/fixtures/afl_api/match/09-season-feed-2025-rescheduled-match.record.json.
+
+2. AFLDB DEV (read-only, afldb_app, transaction_read_only on; scripts/m2025-ro.cjs):
+   matches 2025 brisbane-lions v geelong   round_code 1  round_number 1  2025-03-29
+   matches 2025 gold-coast v essendon      round_code 1  round_number 1  2025-08-27
+   AFLDB (AFL Tables numbering) keeps both games in their ORIGINAL round (Opening Round = round 1 in 2025), while the
+   provider lists them in rounds 3 and 24. A fixture written from a provider feed for such a cross-round move would be in
+   a different round_code from its match row, so the ISSUE-162 section 18 played resolution (season + round_code + club
+   pair) cannot bind them. Recorded as a follow-up (RETURN section 5); not changed by this stream.
