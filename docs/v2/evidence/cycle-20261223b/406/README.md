@@ -72,6 +72,31 @@ fixed before any before/after measurement was taken.
   and Classic scopes (at most 1 px more scroll); the centre rule and the design scope are unchanged. No visible change
   beyond that pixel. Pass criteria unchanged; re-measured on build `f3`.
 
+- **Amendment A3 (Club Archive axe findings; tab bar "More" `aria-controls`).** Coordinator direction 23 Dec (b), under
+  owner section 6 ("fix confirmed scoped accessibility defects"); supersedes this declaration's "Not in scope: any design
+  CSS" for these two Club Archive findings only. Timing, stated exactly: written after the design axe runs (section 3)
+  and before any of the changes below were drafted, built or measured. Club Archive's stored readiness is not touched.
+  Changes:
+  1. `src/styles/designs/club-archive.css`, dark `--ds-ca-rule` #8a7a5c -> #8f7f60, in both dark token blocks (system
+     preference and stored choice; same hue, about 3.5 % lighter). The search submit button (`.ds-ca-enquiry`,
+     `--bg` text on this token) goes from 4.35:1 to 4.66:1. The same token fills four more controls with `--bg` text
+     (current switch link, current sort link, the empty-state button, an AFLW fill), all of which get the same gain,
+     and draws Club Archive's dark rules and borders, which become a shade lighter. Light theme unchanged.
+  2. Same file, one selector added to the existing F-R3l-ca-01 underline rule: a table-cell link directly followed by
+     an era label (`.ds-table td > a:has(+ .ds-ca-era)`; the club page's premiership players, best and fairest and Hall
+     of Fame cells, and a draft-year club cell). Those links sit in running text ("Don Ross · Footscray") and are now
+     underlined (1 px, offset 2 px, as the rule's other links); every other table link is unchanged.
+  3. `src/components/SiteNav.tsx`, the tab bar "More" button: `aria-controls` is set only while the sheet is open (the
+     sheet is not rendered while closed). No visible change.
+  - **Viewports/screens:** Club Archive `/clubs/footscray` premiership players at 1440x900 and 390x844, light and dark;
+    `/search?q=Marcus%20Bontempelli` dark at 1440 (the submit button); before (`f3`) and after captures, viewed.
+  - **Pass criteria (added):** 8. axe: Club Archive 40/40 pass; Classic, Footy Record and Stats Desk stay 40/40.
+    9. Club Archive keyboard walks identical to `f3` in every route x width cell, both engines. 10. The tab bar "More"
+    button carries `aria-controls` only while expanded, and the axe needs-review `aria-valid-attr-value` result for it
+    disappears at 390.
+  - **Not changed (listed, section 3):** best-practice `landmark-unique` in the three designs (a unique label on several
+    regions per design, in several components each: not a one-line change).
+
 ## 1. Before (isolated build of `79c755ae`)
 
 Build `base-classic-b0` (`AFLDB_SITE_DESIGN=classic`, production `next build`, standalone server on loopback) over a
