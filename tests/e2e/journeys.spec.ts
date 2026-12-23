@@ -154,8 +154,10 @@ test('an unfinished season is visibly provisional', { tag: TAGS.seededOnly }, as
   await expect(page.locator('.subtitle')).not.toContainText('Premiers:');
 });
 
-test('a pending Brownlow reads by season state, never as zero or as an award claim', async ({ page }) => {
-  // ISSUE-370 owner decision (2026-11-21). Max Gawn's 2026 Brownlow is pending on every supported base.
+test('a pending Brownlow reads by season state, never as zero or as an award claim', { tag: TAGS.seededOnly }, async ({ page }) => {
+  // ISSUE-370 owner decision (2026-11-21). Max Gawn's 2026 Brownlow is pending on every seeded base. @seeded-only:
+  // DEV publishes the 2026 count (his 2026 row reads 28 votes, DEV smoke 23 Dec 2026), so the pending state this
+  // test needs exists only where the seeded data guarantees it.
   // The expected wording follows the season's own state as the season page shows it, not a hard-coded
   // assumption about the base: a completed season reads "Awaiting verification", an unfinished one
   // "Not yet available". Neither may claim the medal was (or was not) awarded or that results are unloaded.
