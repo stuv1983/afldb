@@ -51,6 +51,9 @@ const ROUTES: Route[] = [
 const THEMES = ['light', 'dark'] as const;
 
 async function prepare(page: Page, theme: (typeof THEMES)[number], baseURL: string) {
+  // The client health beacon inserts into app_health_events: never let a scan write it (review RA-05; as stream E's
+  // read-only lanes do). The config already refuses a non-loopback base URL.
+  await page.route('**/api/health-event', (route) => route.abort());
   await page.context().addCookies([{ name: 'afldb_consent', value: 'declined', url: baseURL }]);
   await page.emulateMedia({ colorScheme: theme });
   await page.addInitScript((t) => {

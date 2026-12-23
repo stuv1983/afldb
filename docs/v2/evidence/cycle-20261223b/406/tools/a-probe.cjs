@@ -34,6 +34,17 @@ function LIB() {
     }
     return null;
   };
+  // the chrome the focused element itself sits in: a fixed ancestor, or a sticky one stuck on the block axis. A cell pinned
+  // only sideways (`left: 0`, the /players name column) moves with the page, so its links are counted as content
+  // (review RA-03, amendment A4; earlier probe versions dropped them from the summary)
+  const ownChromeOf = (a) => {
+    for (let n = a; n && n !== document.documentElement; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (s.position === 'fixed') return { el: n, name: `${nm(n)}(fixed)` };
+      if (s.position === 'sticky' && (s.top !== 'auto' || s.bottom !== 'auto')) return { el: n, name: `${nm(n)}(sticky)` };
+    }
+    return null;
+  };
   // the z-index of the nearest positioned ancestor with one (0 for ordinary in-flow content): an element painted above a
   // bar is not covered by it, although elementFromPoint at its (non-hit-testable) focus ring returns the bar
   const zOf = (el) => {
@@ -90,12 +101,12 @@ function LIB() {
     const inView = cx >= 0 && cy >= 0 && cx < innerWidth && cy < innerHeight && !(clipBox && (cx < clipBox.left || cx > clipBox.right));
     const ch = inView ? document.elementFromPoint(cx, cy) : null;
     const centre = !inView ? 'offscreen' : (mine(ch) ? 'visible' : `covered:${nm(ch)}`);
-    const tot = N * M; const own = chromeOf(a);
+    const tot = N * M; const own = ownChromeOf(a);
     return {
       tag: a.tagName.toLowerCase(), text: (a.innerText || a.getAttribute('aria-label') || a.id || '').trim().replace(/\s+/g, ' ').slice(0, 40),
       top: R(r.top), bottom: R(r.bottom), left: R(r.left), right: R(r.right), y: R(scrollY),
       vis: R(vis / tot * 100) / 100, chrome, pin, clip, off, other, ringChrome, by, ringBy, centre,
-      inChrome: own ? own.name : '', inRegion: !!region, regionName: region ? nm(region) : '', inCell: !!cell,
+      inChrome: own ? own.name : '', inSideCell: !!(chromeOf(a) && !own), inRegion: !!region, regionName: region ? nm(region) : '', inCell: !!cell,
     };
   };
   const frames = () => new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(res, 80))));
@@ -115,7 +126,7 @@ function totp(secret) {
 (async () => {
   const pw = rq('@playwright/test'); const eng = pw[engine];
   const browser = await eng.launch();
-  const out = { label, engine, version: browser.version(), base, at: new Date().toISOString(), theme: THEME, consent: CONSENT, rows: [], summary: [], errors: [] };
+  const out = { label, engine, version: browser.version(), probe: 'a4-sidecell', base, at: new Date().toISOString(), theme: THEME, consent: CONSENT, rows: [], summary: [], errors: [] };
   const ctxOpts = (w) => ({ viewport: { width: w, height: HEIGHT }, colorScheme: THEME, deviceScaleFactor: 1 });
   let storage;
   if (ADMIN) {

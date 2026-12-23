@@ -20,8 +20,10 @@
 
   --text:          #211f1b;
   --text-muted:    #5e584f;
-  /* 4.69:1 on --bg (was #746c61, 4.04:1; WCAG 2.1 1.4.3 needs 4.5:1 for its small labels; cycle 23 Dec 2026 (b)). */
-  --text-faint:    #6a6257;
+  /* At least 4.5:1 (WCAG 2.1 1.4.3, its small labels) on all four surfaces: --bg 5.38, --bg-raised 5.89, --bg-subtle 4.85,
+     --bg-hover 4.54 (was #746c61, 4.04:1 on --bg; #6a6257 after amendment A1, 3.96:1 on --bg-hover; review RA-08,
+     amendment A4, cycle 23 Dec 2026 (b)). */
+  --text-faint:    #61594f;
   --text-invert:   #f3efe6;
 
   /* Edge cue for a table that scrolls sideways inside .table-wrap: a soft
@@ -80,7 +82,7 @@
 
     --text:          #e8e5de;
     --text-muted:    #aaa69d;
-    --text-faint:    #85827b;
+    --text-faint:    #8a8780; /* was #85827b, 4.27:1 on --bg-hover; now >= 4.57:1 on all four surfaces (RA-08, A4) */
     --text-invert:   #111214;
 
     --accent:        #d1ad55;
@@ -107,7 +109,7 @@
 
   --text:          #e8e5de;
   --text-muted:    #aaa69d;
-  --text-faint:    #85827b;
+  --text-faint:    #8a8780; /* was #85827b, 4.27:1 on --bg-hover; now >= 4.57:1 on all four surfaces (RA-08, A4) */
   --text-invert:   #111214;
 
   --accent:        #d1ad55;
@@ -146,8 +148,9 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 /* A link inside running text is underlined, so it is not told apart from the words around it by colour alone
    (WCAG 2.1 1.4.1, axe `link-in-text-block`; cycle 23 Dec 2026 (b)). Classic only: `main:not(.ds-main)` is the Classic
    (and staff) main, `body > .site-footer` the Classic footer; a design page's main and footer sit in `.ds-root`. Links
-   that stand alone (navigation, cards, table cells, tabs) keep today's look. */
-main:not(.ds-main) p a,
+   that stand alone (navigation, cards, table cells, tabs) keep today's look, and so does a link-button inside a paragraph
+   (`.btn`: "View all N matches", the not-found and error pages, admin primary buttons; review RA-01, amendment A4). */
+main:not(.ds-main) p a:not(.btn),
 main:not(.ds-main) .ruled-list li a,
 main:not(.ds-main) .breadcrumbs a,
 body > .site-footer a {

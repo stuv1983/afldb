@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import { verifyClaim } from '@/lib/auth/tokens';
 
-import a11yConfig from '../playwright.a11y.config';
+import a11yConfig, { a11yBaseURL } from '../playwright.a11y.config';
 import adminNavConfig from '../playwright.admin-nav.config';
 import ordinaryConfig from '../playwright.config';
 import nlStressConfig from '../playwright.nl-stress.config';
@@ -76,6 +76,18 @@ describe('Playwright timeout policy', () => {
     expect(a11yConfig.globalTimeout).toBe(30 * 60_000);
     expect(a11yConfig.retries).toBe(0);
     expect(a11yConfig.projects?.map((p) => p.name)).toEqual(['a11y-desktop', 'a11y-mobile']);
+  });
+
+  it('the accessibility harness runs only against loopback (its search writes nl_search_log) and aborts the health beacon', () => {
+    expect(a11yBaseURL({})).toBe('http://127.0.0.1:3100');
+    for (const ok of ['http://127.0.0.1:3750', 'http://localhost:3100', 'http://[::1]:3100']) {
+      expect(a11yBaseURL({ AFLDB_E2E_BASE_URL: ok })).toBe(ok);
+    }
+    for (const refused of ['https://afldb.com.au', 'https://dev.afldb.example', 'http://10.0.40.100:3100', 'https://127.0.0.1:3100', 'not a url']) {
+      expect(() => a11yBaseURL({ AFLDB_E2E_BASE_URL: refused }), refused).toThrow(/only against a loopback build/);
+    }
+    const spec = readFileSync(join(__dirname, 'a11y', 'a11y.spec.ts'), 'utf8');
+    expect(spec).toContain("await page.route('**/api/health-event', (route) => route.abort());");
   });
 
   it('rejects zero, negative, non-integral and non-finite timeout overrides', () => {

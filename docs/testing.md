@@ -562,3 +562,23 @@ Expected totals (cycle 23 Dec 2026 (b), Linux Node 22): seeded 192 tests = 189 p
 tests = 175 passed, 0 failed, 3 skipped (DEV publishes the 2026 Brownlow count, so the pending-Brownlow journey is
 `@seeded-only`). A skip is never a pass; any other skip or failure is a finding. Evidence:
 `docs/v2/evidence/cycle-20261223b/e2e/`.
+
+## 11. Accessibility scan (`tests/a11y`, axe-core)
+
+A separate Playwright config, `playwright.a11y.config.ts` (`npm run test:a11y`), runs `tests/a11y/a11y.spec.ts`: axe-core
+(`@axe-core/playwright`, devDependency) over 10 representative routes (home, search, players, a player profile, a season,
+its fixtures, a match, a club, a records table, `/admin/login`), light and dark, at 1440x900 and 390x844 (40 pages).
+WCAG 2.0-2.2 A/AA violations fail a page at any impact; best-practice results are written to the evidence JSON and do
+not fail it. No rule is disabled and nothing is excluded. Its `testDir` is outside `tests/e2e`, so the E2E lanes never
+pick it up.
+
+- **Target:** a production build on loopback only; the config throws for any other host, because the spec issues a
+  `/search?q=` (logged to `nl_search_log`). It aborts the client health beacon. Unset `AFLDB_E2E_BASE_URL` starts
+  `.next/standalone/server.js` on 127.0.0.1:3100.
+- **Designs:** the design is a build input (`AFLDB_SITE_DESIGN`), so run it once per design build.
+- **Options:** `AFLDB_E2E_LOOPBACK_ONLY=1` black-holes every non-loopback request; `AFLDB_A11Y_EVIDENCE_DIR` writes one
+  JSON per route x theme x viewport; `AFLDB_A11Y_SEASON` / `AFLDB_A11Y_CLUB` choose the season and club routes.
+
+```bash
+AFLDB_E2E_BASE_URL=http://127.0.0.1:3750 AFLDB_E2E_LOOPBACK_ONLY=1 npm run -s test:a11y   # one design build on loopback
+```
