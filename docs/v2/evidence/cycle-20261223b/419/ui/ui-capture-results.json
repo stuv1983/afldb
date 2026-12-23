@@ -1,0 +1,24 @@
+{
+  "fits": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "whitespaceReason": "ERROR A resolution reason is required. Nothing was changed.",
+  "acceptDob": "row left the list after refresh",
+  "acceptBacklog": "TIMEOUT",
+  "histories1440": 2,
+  "histories390": 2,
+  "reopen": "row left the list after refresh",
+  "reopenedMarker1440": 1,
+  "history1440": "Decision history (2)\nAccepted 23 Dec 2026 by admin 1 (1 assertion(s), keeping 1997-03-06): “Club records support the stored date (stream Q UI fixture, synthetic admin).” · decision 1 · superseded\nReopened 23 Dec 2026 by admin 1 (1 assertion(s), keeping 1997-03-06): “A second look is needed at the register entry (stream Q UI fixture, synthetic admin).” · decision 3 · reopened",
+  "reopenedOpen1440": 1,
+  "reopenedMarker390": 1,
+  "history390": "Decision history (2)\nAccepted 23 Dec 2026 by admin 1 (1 assertion(s), keeping 1997-03-06): “Club records support the stored date (stream Q UI fixture, synthetic admin).” · decision 1 · superseded\nReopened 23 Dec 2026 by admin 1 (1 assertion(s), keeping 1997-03-06): “A second look is needed at the register entry (stream Q UI fixture, synthetic admin).” · decision 3 · reopened",
+  "reopenedOpen390": 1,
+  "dobPlayer": "6356",
+  "backlog": "Aaron Black",
+  "consoleErrors": [],
+  "abortedOffHost": 0
+}
