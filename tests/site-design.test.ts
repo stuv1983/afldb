@@ -4962,6 +4962,42 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     for (const b of [frLight, sdLight, sdDark]) expect(ratio(tok(b, '--text-faint'), tok(b, '--bg-raised'))).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('ISSUE-406 J2 (owner, 24 Dec 2026): the focus ring of the Footy Record section bar controls is drawn wholly inside the bar, clear of the text, at 3:1 or more', () => {
+    const lum = (h: string) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a: string, b: string) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    // the shared ring every design draws: 3px wide, outside the control unless a longer selector says otherwise
+    const frame: Record<string, string> = {};
+    parseCss(sdRead('src/styles/designs/frame.css')).walkRules((rule) => {
+      if (rule.selector.trim() === '.site-design.ds-root[data-site-design] :focus-visible') rule.each((c) => { if (c.type === 'decl') frame[c.prop] = c.value; });
+    });
+    const ringWidth = Number(/^(\d+)px solid var\(--focus\)$/.exec(frame.outline)?.[1]);
+    expect(ringWidth).toBe(3);
+    const fr = sdRead('src/styles/designs/footy-record.css');
+    const scope = '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] ';
+    const declsOf = (selector: string) => {
+      const decls: Record<string, string> = {};
+      parseCss(fr).walkRules((rule) => {
+        if (!rule.selectors.map((s) => s.trim().replace(/\s+/g, ' ')).includes(scope + selector)) return;
+        rule.each((c) => { if (c.type === 'decl') decls[c.prop] = c.value; });
+      });
+      return decls;
+    };
+    // The controls are as tall as the bar, so any part of the ring outside them falls on the page (1.28:1 in light).
+    for (const selector of ['.ds-fr-more-button', '.ds-fr-bar > ul > li > a']) {
+      const d = declsOf(selector);
+      const inset = -parseFloat(d['outline-offset'] ?? frame['outline-offset']);
+      expect(inset, `${selector}: the ring's outer edge is inside the control`).toBeGreaterThanOrEqual(ringWidth);
+      expect(parseFloat(d['padding-inline'] ?? '0'), `${selector}: the ring's sides clear the text`).toBeGreaterThan(inset);
+      expect(parseFloat(d['margin-inline'] ?? '0'), `${selector}: the added padding moves nothing`).toBe(-parseFloat(d['padding-inline'] ?? '0'));
+    }
+    // the open panel's links have room for the shared ring and keep it
+    expect(declsOf('.ds-fr-more-panel a')).not.toHaveProperty('outline-offset');
+    const tokens = (name: string) => [...fr.matchAll(new RegExp(`${name}:\\s*(#[0-9a-f]{6})`, 'g'))].map((m) => m[1]);
+    const ink = tokens('--ds-fr-bar-bg'); const ring = tokens('--ds-fr-bar-focus');
+    expect([ink.length, ring.length]).toEqual([3, 3]); // light, system dark, chosen dark
+    ink.forEach((bg, i) => expect(ratio(ring[i], bg), `ring on ${bg}`).toBeGreaterThanOrEqual(3));
+  });
+
   it('ISSUE-406 Classic scope: edge rule only, header as the one sticky bar, admin shell and design root excluded; run from TabBar (Classic chrome) without a new element', () => {
     expect(CLASSIC_FOCUS_SCOPE).toEqual({
       within: 'body',
