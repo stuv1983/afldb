@@ -156,7 +156,7 @@ import {
 // module is side-effect free: its CLI runs only under its own `invokedDirectly` guard.
 import type { TransactionSql } from 'postgres';
 import {
-  ADJUDICATION_LEDGER, REPLAYABLE_ACCEPTANCES_SQL, REPLAY_TOOL, UNLEDGERED_RESOLUTIONS_SQL,
+  ADJUDICATION_LEDGER, DOB_INTERNAL_ISSUE_TYPE, REPLAYABLE_ACCEPTANCES_SQL, REPLAY_TOOL, UNLEDGERED_RESOLUTIONS_SQL,
 } from '../../src/lib/data-issue-adjudication';
 import { deriveCorrectedPromotionSet, type CpcResult } from '../../src/lib/acquisition/afl-api-identity-correction';
 // AFLDB-ISSUE-233 D-233-3: the ONE ownership census (queries, scope and judgement), shared with
@@ -3825,11 +3825,14 @@ export const UNLEDGERED_RESOLUTIONS_GATE =
   'unledgered human data_issues resolutions a promotion would lose (AFLDB-ISSUE-421 residual)';
 
 /**
- * AFLDB-ISSUE-421, review RP MED-3, `--phase pre-cutover` on the live target: the resolved `unlinked_player_with_games`
- * and `dob_conflict` rows carrying a human decision but no ledger link. The promotion keeps the rebuilt data_issues, so
- * each one is LOST (the writers file it open again). FAIL while any exist unless the owner's acknowledged count is
+ * AFLDB-ISSUE-421, review RP MED-3, `--phase pre-cutover` on the live target: the resolved `unlinked_player_with_games`,
+ * `dob_conflict` and (AFLDB-ISSUE-426) `dob_internal_conflict` rows carrying a human decision but no ledger link. The
+ * promotion keeps the rebuilt data_issues, so each one is LOST (the writers file the first two open again; the canonical
+ * rebuild never files `dob_internal_conflict` at all). FAIL while any exist unless the owner's acknowledged count is
  * passed (`--acknowledge-unledgered-resolutions <n>`, exact); the rows are listed either way. The remedy before the
- * freeze is to re-accept each through /admin/player-links/discrepancies, which records it in the ledger.
+ * freeze for the first two types is to re-accept each through /admin/player-links/discrepancies, which records it in
+ * the ledger. A `dob_internal_conflict` row cannot be re-accepted under ledger 120 (the ledger has no such type and the
+ * page shows it read-only): the only way through is the owner's accepted-loss acknowledgement.
  */
 export async function gateUnledgeredResolutions(
   q: Query, present: readonly string[], acknowledged: number | undefined, report: Report,
@@ -3842,19 +3845,31 @@ export async function gateUnledgeredResolutions(
   const lines = listedRows(rows, (r) =>
     `${String(r.issueType)} issue ${String(r.issueId)} (${String(r.subject)}): ${JSON.stringify(String(r.resolutionStart))}`);
   if (rows.length === 0) {
-    report.add(UNLEDGERED_RESOLUTIONS_GATE, 'PASS', ['0 rows: every human resolution of the two types is in the ledger']);
+    report.add(UNLEDGERED_RESOLUTIONS_GATE, 'PASS', ['0 rows: every human resolution of the player-discrepancy types is in the ledger']);
   } else if (acknowledged === rows.length) {
     report.add(UNLEDGERED_RESOLUTIONS_GATE, 'WARN', [
       `${rows.length} row(s), acknowledged by the owner as an accepted loss (--acknowledge-unledgered-resolutions ${acknowledged}):`,
       ...lines]);
   } else {
+    const internal = rows.filter((r) => String(r.issueType) === DOB_INTERNAL_ISSUE_TYPE).length;
+    const acknowledge = `--acknowledge-unledgered-resolutions ${rows.length}`;
+    const remedy = internal === 0
+      ? ['Re-accept each through /admin/player-links/discrepancies before the freeze (it records the decision in the '
+        + `ledger), or the owner records them as an accepted loss and the check is re-run with ${acknowledge}.`]
+      : internal === rows.length
+        ? [`None of these can be re-accepted: a ${DOB_INTERNAL_ISSUE_TYPE} row has no ledger type under migration 120 `
+          + '(the discrepancies page shows it read-only). The owner records them as an accepted loss and the check is '
+          + `re-run with ${acknowledge}.`]
+        : ['Re-accept each unlinked_player_with_games / dob_conflict row through /admin/player-links/discrepancies '
+          + 'before the freeze (it records the decision in the ledger) and re-run the check. '
+          + `The ${internal} ${DOB_INTERNAL_ISSUE_TYPE} row(s) cannot be re-accepted under migration 120 (no ledger `
+          + 'type; the page shows them read-only): the owner records those as an accepted loss, and the check is '
+          + `re-run with the count it then lists (${acknowledge} if nothing is re-accepted).`];
     report.add(UNLEDGERED_RESOLUTIONS_GATE, 'FAIL', [
       `${rows.length} row(s) carry a human resolution and no ledger link; the promotion would lose each one`
         + (acknowledged === undefined ? '.' : ` (acknowledged count ${acknowledged} does not match).`),
       ...lines,
-      'Re-accept each through /admin/player-links/discrepancies before the freeze (it records the decision in the '
-        + 'ledger), or the owner records them as an accepted loss and the check is re-run with '
-        + `--acknowledge-unledgered-resolutions ${rows.length}.`]);
+      ...remedy]);
   }
   return rows.length;
 }

@@ -4399,6 +4399,9 @@ cases = {
   "v1": fp({"dates": ["1950-01-01", "1950-02-02"]}),
   "not_dict": fp(None),
   "no_acceptance_uses_detection": fp(p_real) == fp(accepted(p_real, "1950-01-01")),
+  "unhashable_dates": fp({**p_null, "dates": [["1950-01-01"], "1950-02-02"]}),
+  "unhashable_occurrences": fp({**p_null, "occurrences": {"1950-01-01": [1], "1950-02-02": 2}}),
+  "unhashable_kept": fp(accepted(p_null, {"date": "1950-01-01"})),
   "description": m._describe_internal_conflict(p_null),
 }
 print(json.dumps(cases, sort_keys=True, default=list))
@@ -4414,13 +4417,23 @@ print(json.dumps(cases, sort_keys=True, default=list))
     expect(out).toMatchObject({
       same_held: true, null_not_held_by_real: false, real_not_held_by_null: false, occurrences_change: false,
       profile_change: false, v1: null, not_dict: null, no_acceptance_uses_detection: true,
+      // review RJ LOW-6: a hand-edited row holding a list or object where a scalar belongs matches nothing (it never
+      // holds) instead of aborting the run.
+      unhashable_dates: null, unhashable_occurrences: null, unhashable_kept: null,
     });
     expect(out.description).toContain('the stored value (no recorded date) is retained');
     // Source contract: the pass never fills (or otherwise applies) a date for a player whose register disagrees, and an
     // audited reopen is never read as an adjudication.
     const text = readFileSync(join(process.cwd(), 'tools', 'migration', 'enrich_birth_dates.py'), 'utf8');
     expect(text).toContain('internal_conflicts.append((afldb_id, dict(dates), external_id))\n            continue');
-    expect(text).toContain("AND resolved_at IS NOT NULL AND entity_id = ANY(%s)\n                  AND NOT coalesce(details ? 'reopened', false)");
+    // Review RJ LOW-3/LOW-10: only the player's latest resolution can hold (DISTINCT ON, newest first), a reopened
+    // latest resolution holds nothing, and the open rows are locked before the resolutions are read.
+    const reconcile = text.slice(text.indexOf('# dob_internal_conflict: reconciled'));
+    expect(reconcile).toContain("SELECT DISTINCT ON (entity_id) entity_id, details FROM data_issues");
+    expect(reconcile).toContain('ORDER BY entity_id, resolved_at DESC, id DESC');
+    expect(reconcile).toContain('if isinstance(details, dict) and "reopened" in details:\n                continue');
+    expect(reconcile.indexOf('FOR UPDATE')).toBeGreaterThan(-1);
+    expect(reconcile.indexOf('FOR UPDATE')).toBeLessThan(reconcile.indexOf('SELECT DISTINCT ON (entity_id)'));
   });
 
   // AFLDB-ISSUE-421: the ledger statements go through tx.unsafe (the evidence SQL is shared with the replay). `head` is

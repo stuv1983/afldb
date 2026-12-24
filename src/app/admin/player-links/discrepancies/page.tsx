@@ -483,8 +483,9 @@ function DobRow({ row }: { row: DobDiscrepancyRow }) {
 
 /**
  * AFLDB-ISSUE-426: `dob_internal_conflict`, the club register asserting more than one date of birth for one player.
- * Read only here: an acceptance must survive a rebuild and promotion through the AFLDB-ISSUE-421 ledger, which does not
- * admit this issue type yet (a separate, owner-approved ledger change). The stored date is never changed.
+ * Read only: an acceptance must survive a rebuild and promotion through the AFLDB-ISSUE-421 ledger, which has no such
+ * type, and the canonical rebuild never files this type (review RJ HIGH-1: the legacy register pass needs
+ * `players.legacy_player_id`, which a rebuilt database does not carry). The stored date is never changed.
  */
 function InternalBirthDateSection({ data, filter, href }: {
   data: Awaited<ReturnType<typeof listInternalBirthDateConflicts>>;
@@ -502,15 +503,22 @@ function InternalBirthDateSection({ data, filter, href }: {
         <strong>{formatNumber(data.counts.resolved)}</strong>
       </p>
       <p className="notice" role="note">
-        Accepting an internal conflict is not available yet. A decision must survive a rebuild and promotion through
-        the decision ledger, and the ledger does not admit this issue type until a separately approved ledger change
-        (AFLDB-ISSUE-426). Nothing in this section can be changed here.
+        For review only: accepting an internal conflict is not available. The decision ledger has no place for this
+        issue type, and the canonical rebuild never files it, so neither a decision nor the conflict itself survives a
+        rebuild and promotion (AFLDB-ISSUE-426). Nothing in this section can be changed here.
       </p>
       <p>
         Show:{' '}
         {INTERNAL_DOB_STATUS_FILTERS.map((f, i) => (
           <span key={f}>{i > 0 ? ' · ' : ''}{f === filter ? <strong>{f}</strong> : <Link href={href({ idob: f })}>{f}</Link>}</span>
         ))}
+        {data.rows.length > 0 && (
+          <>
+            {' '}· Showing {formatNumber(data.rows.length)} of{' '}
+            {formatNumber(filter === 'open' ? data.counts.open : data.counts.resolved)},{' '}
+            {filter === 'open' ? 'oldest first' : 'most recently resolved first'}.
+          </>
+        )}
       </p>
       {data.rows.length === 0 ? (
         <div className="empty"><p>No internal birth-date conflicts in this view.</p></div>

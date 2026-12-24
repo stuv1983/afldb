@@ -2027,6 +2027,38 @@ print(json.dumps(out, sort_keys=True))
       expect((await playerState(fp.id)).dob).toBe('1950-03-03');
     });
 
+    it('a plain resolution holds on its detection evidence; only the latest resolution holds (review RJ LOW-3, LOW-4)', async () => {
+      const legacyId = nextLegacyId();
+      const fp = await createFixturePlayer({ dob: '1950-03-03', legacyPlayerId: legacyId });
+      const base = register(legacyId, 'players/I/I426_L.html', ['1950-03-03', '1950-04-04']);
+      const openRows = async () => (await internalRows(fp.id)).filter((x) => x.open);
+      runWith(base, 'register run (file)');
+      const [a] = await openRows();
+      // LOW-4: the only resolution this branch has is operator SQL on a version-2 row (no `acceptance` key): it holds on
+      // the evidence recorded at detection, including the stored date then.
+      await sql`UPDATE data_issues SET resolved_at = now(), resolution = 'checked against the register by an operator'
+                 WHERE id = ${a.id}::bigint`;
+      runWith(base, 'register run (plainly resolved)');
+      expect(await openRows()).toEqual([]);
+      expect(await playerState(fp.id)).toEqual({ dob: '1950-03-03', disputed: false, confidence: 'sourced' });
+      // LOW-3: the stored date moves, the conflict is filed and resolved again with the new date...
+      await sql`UPDATE players SET dob = '1950-04-04' WHERE id = ${fp.id}`;
+      runWith(base, 'register run (stored moved)');
+      const [b] = await openRows();
+      expect(b.details).toMatchObject({ existing_at_detection: '1950-04-04' });
+      await sql`UPDATE data_issues SET resolved_at = now(), resolution = 'second operator decision' WHERE id = ${b.id}::bigint`;
+      runWith(base, 'register run (second decision holds)');
+      expect(await openRows()).toEqual([]);
+      // ...then the date is put back: the FIRST decision was replaced, so it no longer holds; the conflict is filed.
+      await sql`UPDATE players SET dob = '1950-03-03' WHERE id = ${fp.id}`;
+      runWith(base, 'register run (date back; first decision replaced)');
+      const [c] = await openRows();
+      expect(c.details).toMatchObject({ existing_at_detection: '1950-03-03' });
+      expect(await playerState(fp.id)).toEqual({ dob: '1950-03-03', disputed: true, confidence: 'sourced' });
+      // Every resolved row is kept as history; one open row; no date written by the pass.
+      expect((await internalRows(fp.id)).map((x) => [x.id, x.open])).toEqual([[a.id, false], [b.id, false], [c.id, true]]);
+    });
+
     it('a NULL stored date is held only by an acceptance that kept it unknown; a version-1 resolution never holds', async () => {
       const legacyNull = nextLegacyId();
       const legacyOld = nextLegacyId();

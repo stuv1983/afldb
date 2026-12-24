@@ -213,7 +213,12 @@ def _internal_fingerprint(details) -> tuple | None:
     acceptance = details.get("acceptance")
     kept = acceptance.get("stored_dob") if isinstance(acceptance, dict) and "stored_dob" in acceptance \
         else details.get("existing_at_detection")
-    return (details.get("external_id"), tuple(dates), tuple(sorted(occurrences.items())), kept)
+    fingerprint = (details.get("external_id"), tuple(dates), tuple(sorted(occurrences.items())), kept)
+    try:
+        hash(fingerprint)
+    except TypeError:
+        return None  # a hand-edited row (a list or object where a scalar belongs) records nothing matchable
+    return fingerprint
 
 
 def _describe_internal_conflict(payload: dict) -> str:
@@ -332,20 +337,12 @@ def reconcile_register_conflicts(
         # row is refreshed IN PLACE (one per player, migration 072's unique
         # index), so an unchanged run writes nothing and the issue keeps its
         # id; a conflict that cleared is withdrawn; and an ADJUDICATED
-        # conflict (a resolved row presenting exactly this evidence, see
-        # _internal_fingerprint) is not filed again. No date is ever applied.
-        cur.execute(
-            """SELECT entity_id, details FROM data_issues
-                WHERE entity_type = 'player' AND issue_type = 'dob_internal_conflict'
-                  AND resolved_at IS NOT NULL AND entity_id = ANY(%s)
-                  AND NOT coalesce(details ? 'reopened', false)""",  # an audited reopen is not an adjudication
-            (list(owned),),
-        )
-        held: dict[int, set[tuple]] = defaultdict(set)
-        for entity_id, details in cur.fetchall():
-            fp = _internal_fingerprint(details)
-            if fp is not None:
-                held[entity_id].add(fp)
+        # conflict (the player's LATEST resolution presents exactly this
+        # evidence, see _internal_fingerprint) is not filed again. An earlier
+        # resolution that a later one replaced never holds, and a latest
+        # resolution that an audited reopen reversed holds nothing (review RJ
+        # LOW-3). No date is ever applied. The open rows are locked first, so
+        # a reopen committing meanwhile is seen as its open row (RJ LOW-10).
         cur.execute(
             """SELECT id, entity_id, details FROM data_issues
                 WHERE entity_type = 'player' AND issue_type = 'dob_internal_conflict'
@@ -354,12 +351,26 @@ def reconcile_register_conflicts(
             (list(owned),),
         )
         open_internal = {entity_id: (issue_id, details) for issue_id, entity_id, details in cur.fetchall()}
+        cur.execute(
+            """SELECT DISTINCT ON (entity_id) entity_id, details FROM data_issues
+                WHERE entity_type = 'player' AND issue_type = 'dob_internal_conflict'
+                  AND resolved_at IS NOT NULL AND entity_id = ANY(%s)
+                ORDER BY entity_id, resolved_at DESC, id DESC""",
+            (list(owned),),
+        )
+        held: dict[int, tuple] = {}
+        for entity_id, details in cur.fetchall():
+            if isinstance(details, dict) and "reopened" in details:
+                continue  # the latest decision was reversed by an audited reopen: not an adjudication
+            fp = _internal_fingerprint(details)
+            if fp is not None:
+                held[entity_id] = fp
 
         desired: dict[int, dict] = {}
         for pid, dates, external_id in internal_conflicts:
             affected.add(pid)
             payload = _internal_payload(external_id, dates, current_dob.get(pid))
-            if _internal_fingerprint(payload) in held.get(pid, set()):
+            if pid in held and _internal_fingerprint(payload) == held[pid]:
                 continue  # adjudicated: this exact evidence was accepted and the stored date it kept still stands
             desired[pid] = payload
 
