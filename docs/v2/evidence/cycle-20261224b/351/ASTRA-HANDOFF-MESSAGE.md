@@ -13,10 +13,10 @@ Could you please review the AFLDB production release packet? This is part 1. Not
 Start with this one document, which lists everything else:
 
 - Repository: https://github.com/stuv1983/afldb.git
-- Revision: 09c3c411d8ee716b7c5a35968d3b1d54d414ef03
+- Revision: 9a903efa74eaf3a538336138ba75b6bff5c1c61e
 - File: docs/v2/evidence/cycle-20261224b/351/ASTRA-C10-PACKET.md
-- SHA-256: 5ef57b250e7aaadc1fcb3c8ef34c2931bd61872ccb4d73e6109f1532f1443623
-- File list, ASTRA-FILES.tsv, SHA-256: 2911e99a63f4ffbb45504c83d10edf693ab6149a622243d0ae04655ee2ecd6fe
+- SHA-256: c937b1525f54df61d9e8b20e3561b7bc4022b3cce9e507ada755b5495c61fff1
+- File list, ASTRA-FILES.tsv, SHA-256: 786fd911c362d4b817bf36e3244d22c5d99033fb6ce861122c00986aa3600932
 
 What is under review:
 
