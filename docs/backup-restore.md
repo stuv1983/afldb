@@ -24,7 +24,7 @@ wins over the caller's environment. Never point it at a directory holding dumps 
 `~/backups/afldb` holds per-operation dumps that release and promotion packets bind by hash); scheduled runs use the
 dedicated directory in §3.
 
-Custom format is used rather than plain SQL because it compresses, restores in parallel (`--jobs`), and supports selective restore. `--no-owner` keeps the dump restorable under a different role name.
+Custom format is used rather than plain SQL because it compresses, restores in parallel (`--jobs`), and supports selective restore. The dump still carries ownership and grants: `backup.sh` passes `--no-owner` to `pg_dump`, but `pg_dump` ignores that option for custom format. To restore under a different role name, pass `--no-owner` to `pg_restore`, as every restore command in this document and `restore-test.sh` do.
 
 The script verifies the archive's table of contents with `pg_restore --list` before reporting success, so a truncated dump fails immediately rather than at restore time. Old backups beyond the retention count are pruned.
 

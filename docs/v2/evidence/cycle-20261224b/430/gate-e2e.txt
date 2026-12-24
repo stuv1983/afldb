@@ -1,0 +1,70 @@
+PASS fixture: gate URL
+PASS fixture: hidden target after a wrong code
+PASS fixture: landing URL
+PASS fixture: club selected
+PASS fixture: the filtered rows are shown, not all clubs
+PASS fixture: "Show all clubs" then shows every club
+PASS fixture: no off-origin request
+INFO x-action-redirect: /seasons/2027/fixtures?club=richmond;push | state tree carries the target: false
+PASS admitted: /beta?from= goes to the target
+PASS admitted: from=/beta goes home, no loop
+PASS admitted: from=/beta?from=/beta goes home, no loop
+PASS admitted: from=//evil.example goes home, no loop
+PASS admitted: from=/admin/login goes home, no loop
+PASS client navigation after losing admission: gate
+PASS client navigation: target
+PASS search query: at the gate, no secret in the URL
+PASS search query: landing (decoded)
+INFO search query: /search?q=most+goals+caf%C3%A9+%26+a%2Bb
+PASS semicolon: at the gate, no secret in the URL
+PASS semicolon: landing (decoded)
+INFO semicolon: /players?q=a%3Bb&page=2
+PASS multiple and repeated parameters: at the gate, no secret in the URL
+PASS multiple and repeated parameters: landing (decoded)
+INFO multiple and repeated parameters: /match-search?season=2024&club=richmond&club=carlton
+PASS ordinary page: at the gate, no secret in the URL
+PASS ordinary page: landing (decoded)
+INFO ordinary page: /players
+PASS home: at the gate, no secret in the URL
+PASS home: landing (decoded)
+INFO home: /
+PASS credential and framework parameters: at the gate, no secret in the URL
+PASS credential and framework parameters: landing (decoded)
+INFO credential and framework parameters: /players?page=2
+PASS invalid from="//evil.example/a" lands home
+PASS   no off-origin request
+PASS invalid from="/\\evil.example" lands home
+PASS   no off-origin request
+PASS invalid from="/%2Fevil.example" lands home
+PASS   no off-origin request
+PASS invalid from="/%5Cevil.example" lands home
+PASS   no off-origin request
+PASS invalid from="/x/..//evil.example" lands home
+PASS   no off-origin request
+PASS invalid from="https://evil.example/" lands home
+PASS   no off-origin request
+PASS invalid from="https://user@evil.example/" lands home
+PASS   no off-origin request
+PASS invalid from="javascript:alert(1)" lands home
+PASS   no off-origin request
+PASS invalid from="/a\r\nX: 1" lands home
+PASS   no off-origin request
+PASS invalid from="/beta?from=/beta" lands home
+PASS   no off-origin request
+PASS invalid from="/admin/login" lands home
+PASS   no off-origin request
+PASS invalid from="/api/health" lands home
+PASS   no off-origin request
+PASS invalid from="/search?q=xxxxxxxxxxxxxxxxxxxxxxxxxxxxx lands home
+PASS   no off-origin request
+PASS tampered hidden field lands home
+PASS no JS: wrong then right code
+PASS magic link: landing URL
+PASS spent magic link: gate keeps the target, drops the token
+PASS raw: 307, private no-store
+INFO RSC: 307 /beta?from=%2Fseasons%2F2027%2Ffixtures%3Fclub%3Drichmond
+PASS raw RSC: from is clean
+INFO prefetch: 307 /beta?from=%2Fseasons%2F2027%2Ffixtures%3Fclub%3Drichmond
+PASS raw prefetch: from is clean
+PASS raw: /admin still goes to its own sign-in
+TOTAL pass 60 fail 0

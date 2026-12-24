@@ -268,7 +268,7 @@ export default async function FixtureSeasonPage(
                         <td>
                           <span className={
                             row.playedState === 'ambiguous' ? 'badge badge-danger'
-                              : row.playedState === 'played_home_away_differs' || row.scheduleDiffersFromResult ? 'badge badge-warn'
+                              : row.playedState === 'played_home_away_differs' || row.playedState === 'unresolved' || row.scheduleDiffersFromResult ? 'badge badge-warn'
                                 : undefined
                           }>
                             {PLAYED_STATE_LABELS[row.playedState]}
@@ -323,7 +323,7 @@ export default async function FixtureSeasonPage(
                         <dd>
                           <span className={
                             row.playedState === 'ambiguous' ? 'badge badge-danger'
-                              : row.playedState === 'played_home_away_differs' || row.scheduleDiffersFromResult ? 'badge badge-warn'
+                              : row.playedState === 'played_home_away_differs' || row.playedState === 'unresolved' || row.scheduleDiffersFromResult ? 'badge badge-warn'
                                 : undefined
                           }>
                             {PLAYED_STATE_LABELS[row.playedState]}

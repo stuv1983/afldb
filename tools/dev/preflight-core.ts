@@ -1,4 +1,6 @@
-import { isAbsolute } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
+import { isAbsolute, resolve } from 'node:path';
 
 import {
   compareAppliedMigrations,
@@ -180,6 +182,27 @@ export function branchPolicyProblems(mode: PreflightMode, branch: string): strin
     return [`Mode '${mode}' must run on main, not '${branch}'.`];
   }
   return [];
+}
+
+/**
+ * Which kind of checkout `root` is. Only implementation work requires one kind, a linked worktree. Merge work needs `main`,
+ * which branchPolicyProblems enforces and which Git allows in one checkout, primary or linked (the coordinator).
+ */
+export function checkoutFinding(mode: PreflightMode, root: string): PreflightFinding {
+  const directory = (flag: string): string => {
+    const result = spawnSync('git', ['rev-parse', flag], { cwd: root, encoding: 'utf8', windowsHide: true });
+    if (result.status !== 0) throw new Error(result.stderr?.trim() || `git rev-parse ${flag} failed`);
+    return realpathSync(resolve(root, result.stdout.trim()));
+  };
+  const primary = directory('--git-dir') === directory('--git-common-dir');
+  if (mode === 'implementation') {
+    return {
+      status: primary ? 'FAIL' : 'PASS',
+      label: 'implementation uses a linked worktree',
+      details: primary ? ['The primary checkout is merge-only; create a linked worktree.'] : [],
+    };
+  }
+  return { status: 'INFO', label: primary ? 'primary checkout' : 'linked worktree checkout', details: [] };
 }
 
 export function databaseTargetProblems(

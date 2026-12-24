@@ -7,6 +7,7 @@ import { generateToken, sha256Hex } from '@/lib/auth/crypto';
 import { RateLimiter } from '@/lib/auth/rate-limit';
 import { audit, grantBetaAccess, requestIp } from '@/lib/auth/session';
 import { sendEmail } from '@/lib/email/send';
+import { returnQuery, safeReturnPath } from '@/lib/return-path';
 
 /**
  * The two ways into the beta: an access code, or a magic link to an
@@ -41,26 +42,15 @@ const REDEEM_LIMIT = new RateLimiter(10, 15 * 60 * 1000);
 const MAGIC_LINK_LIMIT = new RateLimiter(5, 15 * 60 * 1000);
 const JOIN_REQUEST_LIMIT = new RateLimiter(5, 15 * 60 * 1000);
 
-/** Where to send an admitted visitor: only ever an internal path. */
-function safeDestination(from: FormDataEntryValue | null): string {
-  if (typeof from !== 'string') return '/';
-  // Must be an absolute same-origin path: a leading '/' whose next character
-  // is neither '/' nor '\'. Browsers fold '/\' (and '\/') into '//', so the
-  // old '//' check alone let `/\evil.com` through as a protocol-relative,
-  // off-origin redirect. Also reject control characters (header/redirect
-  // splitting).
-  if (!/^\/[^/\\]/.test(from)) return '/';
-  // eslint-disable-next-line no-control-regex
-  if (/[\x00-\x1f\x7f]/.test(from)) return '/';
-  return from;
-}
+/** Longest `&from=<encoded target>` the sign-in e-mail carries; the on-page flow keeps the full target. */
+const MAX_EMAILED_FROM_LENGTH = 1000;
 
 export async function redeemAccessCode(
   _previous: BetaFormState,
   formData: FormData,
 ): Promise<BetaFormState> {
   const code = String(formData.get('code') ?? '').trim();
-  const destination = safeDestination(formData.get('from'));
+  const destination = safeReturnPath(formData.get('from'));
 
   if (code.length < 8 || code.length > 100) {
     return { error: GENERIC_FAILURE };
@@ -125,7 +115,10 @@ export async function requestMagicLink(
     `;
 
     const base = process.env.AFLDB_BASE_URL ?? 'http://localhost:3100';
-    const link = `${base}/beta/verify?token=${token}`;
+    // The link may be opened on another device, so it carries the destination itself, unless that would make
+    // it long enough for a mail client or link rewriter to cut: then the sign-in lands on the home page.
+    const from = returnQuery(formData.get('from')).replace('?', '&');
+    const link = `${base}/beta/verify?token=${token}${from.length > MAX_EMAILED_FROM_LENGTH ? '' : from}`;
 
     const delivery = await sendEmail({
       to: email,

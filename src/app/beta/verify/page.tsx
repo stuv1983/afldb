@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 
 import { VerifyForm } from '@/app/beta/verify/VerifyForm';
 import { firstValue } from '@/lib/params';
+import { returnQuery, safeReturnPath } from '@/lib/return-path';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,10 +24,12 @@ export default async function BetaVerifyPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const token = firstValue((await searchParams).token) ?? '';
+  const params = await searchParams;
+  const token = firstValue(params.token) ?? '';
+  const from = safeReturnPath(firstValue(params.from));
 
   if (token.length < 20 || token.length > 100) {
-    redirect('/beta');
+    redirect(`/beta${returnQuery(from)}`);
   }
 
   return (
@@ -40,7 +43,7 @@ export default async function BetaVerifyPage({
         <div className="rule" />
       </div>
 
-      <VerifyForm token={token} />
+      <VerifyForm token={token} from={from} />
     </div>
   );
 }

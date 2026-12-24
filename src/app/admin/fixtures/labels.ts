@@ -27,7 +27,11 @@ export const PLAYED_STATE_LABELS: Record<PlayedState, string> = {
   played: 'Played',
   played_home_away_differs: 'Played (home/away reversed)',
   ambiguous: 'Ambiguous — unlinked',
+  unresolved: 'Unresolved — unlinked',
 };
+
+/** Why a fixture is ambiguous or unresolved (AFLDB-ISSUE-429). Shared by the fixture page and the season diagnostics. */
+export { PLAYED_REASON_TEXT } from '@/lib/fixtures/played';
 
 export const FIXTURE_STATUS_LABELS = {
   scheduled: 'Scheduled',

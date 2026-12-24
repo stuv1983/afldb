@@ -1,0 +1,12 @@
+{
+ "db": "app",
+ "matches": "17056 rows, rowhash-sum 78873739507418676723",
+ "player_match_stats": "695499 rows, rowhash-sum 4155745677521298225781",
+ "club_seasons": "1640 rows, rowhash-sum -33877078551134231807",
+ "brownlow_round_votes": "320861 rows, rowhash-sum 641327375162404231364",
+ "brownlow_season_votes": "16120 rows, rowhash-sum -333764140990038735703",
+ "brownlow_season_authority": "0 rows, rowhash-sum 0",
+ "seasons": "131 rows, rowhash-sum -37954015700830781870",
+ "team_match_stats": "absent",
+ "fixtures": "222 rows"
+}

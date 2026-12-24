@@ -24,11 +24,14 @@ import tls from 'node:tls';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { redeemAccessCode, requestJoin, requestMagicLink } from '@/app/beta/actions';
+import { BetaGateForm } from '@/app/beta/BetaGateForm';
+import BetaGatePage from '@/app/beta/page';
 import { confirmMagicLink } from '@/app/beta/verify/actions';
 import BetaVerifyPage from '@/app/beta/verify/page';
 import { VerifyForm } from '@/app/beta/verify/VerifyForm';
 import { sha256Hex } from '@/lib/auth/crypto';
 import { audit, grantBetaAccess } from '@/lib/auth/session';
+import { MAX_RETURN_PATH_LENGTH, returnQuery, safeReturnPath, SENSITIVE_PARAMS } from '@/lib/return-path';
 
 const state = vi.hoisted(() => ({
   statements: [] as { sql: string; values: unknown[] }[],
@@ -39,6 +42,8 @@ const state = vi.hoisted(() => ({
   ip: '203.0.113.1' as string | null,
   /** The row `UPDATE beta_access_codes ... RETURNING` yields; null = no live code. */
   codeRow: null as { id: number; label: string } | null,
+  gateOn: true,
+  admitted: false,
 }));
 
 vi.mock('next/navigation', () => ({
@@ -77,6 +82,8 @@ vi.mock('@/lib/auth/session', () => ({
   audit: vi.fn(async () => undefined),
   grantBetaAccess: vi.fn(async () => undefined),
   requestIp: vi.fn(async () => state.ip),
+  betaGateEnabled: () => state.gateOn,
+  hasBetaAccess: async () => state.admitted,
 }));
 
 // AFLDB-ISSUE-363 S-1: the REAL @/lib/email/send runs, but its transport is a stub. `nodemailer` is replaced, so
@@ -152,6 +159,8 @@ beforeEach(() => {
   state.tokens.set(sha256Hex(TOKEN), { email: EMAIL, unused: true });
   state.allowlisted = true;
   state.codeRow = null;
+  state.gateOn = true;
+  state.admitted = false;
   // The limiter is module state: a fresh caller per test keeps cases independent.
   ipCounter += 1;
   state.ip = `203.0.113.${ipCounter}`;
@@ -514,6 +523,168 @@ describe('requestMagicLink (the allowlisted-email door)', () => {
     expect(await requestMagicLink({}, codeForm({ email: 'reader@example.com' }))).toEqual({ error: TOO_MANY });
     expect(inserts('beta_login_tokens')).toHaveLength(5);
     expect(mail.sendMail).toHaveBeenCalledTimes(5);
+  });
+});
+
+/* ------------------------------------------------------------------ *
+ * AFLDB-ISSUE-430: the return destination, from the gate's `?from=` to the
+ * landing page. The door that writes it is tested in tests/auth.test.ts.
+ * ------------------------------------------------------------------ */
+
+describe('safeReturnPath (what a visitor may be returned to)', () => {
+  it.each([
+    '/seasons/2027/fixtures?club=richmond',
+    '/match-search?club=richmond&season=2024&page=2',
+    '/advanced-search?club=richmond&club=carlton',
+    '/search?q=most+goals&x=a%2Bb%26c%3Dd',
+    '/search?q=caf%C3%A9%20au%20lait',
+    '/search?q=100%25',
+    '/search?q=https%3A%2F%2Fexample.com%2Fa',
+    '/players/12-some-player',
+    '/aflw/players/Aasta_O%2527Connor',
+    '/seasons?from=1990&to=2000',
+    '/venues/mcg/matches?empty=&flag',
+    '/?club=richmond',
+    '/betabet',
+  ])('returns %s unchanged, however many times it is applied', (path) => {
+    expect(safeReturnPath(path)).toBe(path);
+    expect(safeReturnPath(safeReturnPath(path))).toBe(path);
+    // One encode, one decode: what the page reads back is what was asked for.
+    const query = returnQuery(path);
+    expect(new URLSearchParams(query).get('from')).toBe(path);
+  });
+
+  it('encodes a raw non-ASCII value or space rather than refusing it', () => {
+    expect(safeReturnPath('/search?q=café au lait')).toBe('/search?q=caf%C3%A9%20au%20lait');
+  });
+
+  it('encodes a ";", at which Next\'s client would cut the action redirect short', () => {
+    expect(safeReturnPath('/search?q=a;b&x=1#c;d')).toBe('/search?q=a%3Bb&x=1#c%3Bd');
+    expect(new URLSearchParams('q=a%3Bb').get('q')).toBe('a;b');
+  });
+
+  it.each([
+    '//evil.example/a', '///evil.example', '/\\evil.example', '\\\\evil.example', '/a\\..\\..\\evil.example',
+    '/%2Fevil.example', '/%2f%2fevil.example', '/%5Cevil.example', '/%252Fevil.example', '/%25252525252Fevil.example',
+    '/x/..//evil.example', '/x/%2e%2e//evil.example', '/./\\evil.example',
+    'https://evil.example/', 'https:/evil.example', 'javascript:alert(1)', 'data:text/html,x', 'user:pw@evil.example',
+    ' /players', '/a\r\nSet-Cookie: x=1', '/a\tb', '/\t/evil.example', '/a%0d%0aSet-Cookie:x', '/a%00', '/%zz',
+    '', 'players',
+  ])('refuses %j', (raw) => {
+    expect(safeReturnPath(raw)).toBe('/');
+    expect(returnQuery(raw)).toBe('');
+  });
+
+  it.each([
+    '/beta', '/beta?from=/beta', '/beta/verify?token=abc', '/BETA', '/%62eta', '/x/../beta',
+    '/admin', '/admin/login', '/admin/invite/abc', '/api/search/autocomplete?q=x', '/_next/static/x.js',
+  ])('never returns a visitor to the gate, an auth route or a non-page: %s', (raw) => {
+    expect(safeReturnPath(raw)).toBe('/');
+  });
+
+  it('refuses a non-string', () => {
+    for (const raw of [undefined, null, 7, ['/players'], new File(['/ok'], 'from.txt')]) expect(safeReturnPath(raw)).toBe('/');
+  });
+
+  it('drops every credential name in any spelling, and Next\'s own parameters, keeping the others', () => {
+    for (const name of [...SENSITIVE_PARAMS, 'TOKEN', 'access_code', 'new-password', '%74oken', '_rsc', 'nxtPslug', '__nextLocale']) {
+      expect(safeReturnPath(`/players?a=1&${name}=SECRETVALUE&b=2`), name).toBe('/players?a=1&b=2');
+      expect(safeReturnPath(`/players?${name}=SECRETVALUE`), name).toBe('/players');
+    }
+    expect(safeReturnPath('/players?tokens=1&barcode=2')).toBe('/players?tokens=1&barcode=2');
+  });
+
+  it('refuses a target over the length limit, before and after encoding', () => {
+    const atLimit = `/search?q=${'x'.repeat(MAX_RETURN_PATH_LENGTH - 10)}`;
+    expect(safeReturnPath(atLimit)).toBe(atLimit);
+    expect(safeReturnPath(`${atLimit}x`)).toBe('/');
+    expect(safeReturnPath(`/search?q=${'é'.repeat(MAX_RETURN_PATH_LENGTH / 2)}`)).toBe('/');
+  });
+});
+
+describe('the return destination through the gate (AFLDB-ISSUE-430)', () => {
+  const FILTERED = '/seasons/2027/fixtures?club=richmond';
+  const gatePage = (from?: string | string[]) =>
+    BetaGatePage({ searchParams: Promise.resolve(from === undefined ? {} : { from }) });
+  const formFrom = async (from?: string | string[]) =>
+    findElements(await gatePage(from), BetaGateForm).map((el) => el.props.from);
+
+  it('hands the form the filtered URL, and only a safe one', async () => {
+    expect(await formFrom(FILTERED)).toEqual([FILTERED]);
+    expect(await formFrom([FILTERED, '/players'])).toEqual([FILTERED]);
+    expect(await formFrom('//evil.example')).toEqual(['/']);
+    expect(await formFrom()).toEqual(['/']);
+  });
+
+  it('sends an already-admitted visitor, or one arriving with the gate off, straight there without looping', async () => {
+    state.admitted = true;
+    expect(await redirectOf(() => gatePage(FILTERED))).toBe(FILTERED);
+    expect(await redirectOf(() => gatePage('/beta?from=/beta'))).toBe('/');
+    expect(await redirectOf(() => gatePage('https://evil.example/'))).toBe('/');
+    expect(await redirectOf(() => gatePage())).toBe('/');
+    state.admitted = false;
+    state.gateOn = false;
+    expect(await redirectOf(() => gatePage(FILTERED))).toBe(FILTERED);
+  });
+
+  it('lands on the filtered URL when a wrong code is followed by the right one', async () => {
+    expect(await redeemAccessCode({}, codeForm({ code: CODE, from: FILTERED }))).toEqual({ error: GENERIC_FAILURE });
+    state.codeRow = { id: 5, label: 'x' };
+    expect(await redirectOf(() => redeemAccessCode({}, codeForm({ code: CODE, from: FILTERED })))).toBe(FILTERED);
+  });
+
+  it('carries the destination in the emailed link, through the confirmation form, to the landing page', async () => {
+    configureStubRelay();
+    vi.stubEnv('AFLDB_BASE_URL', 'https://site.example.test');
+    try {
+      await requestMagicLink({}, codeForm({ email: EMAIL, from: FILTERED }));
+      state.ip = '203.0.113.201';
+      await requestMagicLink({}, codeForm({ email: EMAIL, from: '//evil.example' }));
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    const [good, bad] = mail.sendMail.mock.calls.map(([m]) => new URL(/https:\S+/.exec(m.text)![0]));
+    expect([...good.searchParams.keys()]).toEqual(['token', 'from']);
+    expect(good.searchParams.get('from')).toBe(FILTERED);
+    expect([...bad.searchParams.keys()]).toEqual(['token']);
+
+    const tree = await BetaVerifyPage({ searchParams: Promise.resolve({ token: TOKEN, from: FILTERED }) });
+    expect(findElements(tree, VerifyForm).map((el) => el.props.from)).toEqual([FILTERED]);
+
+    const confirm = form(TOKEN);
+    confirm.set('from', FILTERED);
+    expect(await redirectOf(() => confirmMagicLink({}, confirm))).toBe(FILTERED);
+    // Spent now: back to the gate, which still knows where they were going.
+    expect(await redirectOf(() => confirmMagicLink({}, confirm))).toBe(`/beta${returnQuery(FILTERED)}`);
+  });
+
+  it('leaves a destination over 1,000 encoded characters out of the e-mail only, landing on /', async () => {
+    // `&from=` plus the target encoded once ('/', '?' and '=' are three characters each).
+    const target = (length: number) => `/players?q=${'x'.repeat(length - '&from=%2Fplayers%3Fq%3D'.length)}`;
+    configureStubRelay();
+    vi.stubEnv('AFLDB_BASE_URL', 'https://site.example.test');
+    try {
+      await requestMagicLink({}, codeForm({ email: EMAIL, from: target(1000) }));
+      await requestMagicLink({}, codeForm({ email: EMAIL, from: target(1001) }));
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    const [atLimit, over] = mail.sendMail.mock.calls.map(([m]) => new URL(/https:\S+/.exec(m.text)![0]));
+    expect(atLimit.search.slice(atLimit.search.indexOf('&'))).toHaveLength(1000);
+    expect(atLimit.searchParams.get('from')).toBe(target(1000));
+    expect([...over.searchParams.keys()]).toEqual(['token']);
+    // The link without a destination signs in to the home page.
+    expect(await redirectOf(() => confirmMagicLink({}, form(TOKEN)))).toBe('/');
+    // The same target is kept in full on the page and by the code door.
+    expect(await formFrom(target(1001))).toEqual([target(1001)]);
+    state.codeRow = { id: 5, label: 'x' };
+    expect(await redirectOf(() => redeemAccessCode({}, codeForm({ code: CODE, from: target(1001) })))).toBe(target(1001));
+  });
+
+  it('refuses an external destination on the magic-link path too', async () => {
+    const confirm = form(TOKEN);
+    confirm.set('from', '/\\evil.example');
+    expect(await redirectOf(() => confirmMagicLink({}, confirm))).toBe('/');
   });
 });
 
