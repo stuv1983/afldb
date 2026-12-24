@@ -77,6 +77,7 @@ import {
   voidFixture,
   voidReplacedFixture,
 } from '@/db/queries/admin-fixtures';
+import { LINEAGE_IDENTITY_SQL } from '../../tools/db/promotion-inventory';
 import { resolveTestPython } from '../python-interpreter';
 
 /*
@@ -1283,6 +1284,23 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
         await clearFixtureState();
         if (matchId) await admin`DELETE FROM matches WHERE id = ${matchId}`;
       }
+    });
+
+    it('its audit row follows the provider id across a rebuild that re-mints fixture_key; a manual row keeps its key', async () => {
+      const old = await providerFixture(OLD, 9, null, postponed);
+      const manual = await mustCreate({ season: seasonNow, roundNumber: 20, homeClubId: clubC.id, awayClubId: clubD.id, matchDate: null, matchTime: null });
+      try {
+        const { byId, byIdentity } = LINEAGE_IDENTITY_SQL.fixture_key;
+        const idOf = async (key: string) => String((await fixtureRow(key))!.id);
+        const ids = [await idOf(old), await idOf(manual)];
+        const identities = (await admin.unsafe(byId, [ids])).map((r) => r.identity as string);
+        expect(identities).toEqual([`afl_api|${OLD}`, manual]);
+        await admin`DELETE FROM fixtures WHERE fixture_key = ${old}`;
+        const again = await providerFixture(OLD, 9, null, postponed);
+        expect(again).not.toBe(old);
+        const candidate = await admin.unsafe(byIdentity, [identities]);
+        expect(candidate.map((r) => [String(r.id), r.identity])).toEqual([[ids[1], manual], [await idOf(again), `afl_api|${OLD}`]]);
+      } finally { await clearFixtureState(); }
     });
 
     it('refuses a stale page, and rolls the void back when the audit cannot be written', async () => {

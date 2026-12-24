@@ -2048,16 +2048,32 @@ export const LINEAGE_IDENTITY_SQL: Readonly<Record<
       + 'no match_key and no match_id column, so "played" is resolved at read time and this '
       + 'token is the only identity a fixture audit row can resolve through. Every fixture '
       + 'has one: the column is NOT NULL and a fixture is never deleted, so cancelled and '
-      + 'void rows resolve exactly as scheduled ones do',
+      + 'void rows resolve exactly as scheduled ones do. An AFL API-owned row is the exception '
+      + '(AFLDB-ISSUE-431): it has no override to replay, so a rebuild re-ingests it under a NEW '
+      + 'fixture_key (D-229-7). Its audit row, written only when a replaced fixture is voided, '
+      + "resolves through the provider identity 'afl_api|<source_record_id>' instead, and is "
+      + 'unresolved, never guessed, when the provider no longer lists that id',
     byId: `
-      SELECT id::bigint AS id, fixture_key AS identity
-        FROM public.fixtures
-       WHERE id = ANY ($1::bigint[])
+      SELECT f.id::bigint AS id, f.fixture_key AS identity
+        FROM public.fixtures f
+        JOIN public.sources s ON s.id = f.source_id
+       WHERE s.key <> 'afl_api' AND f.id = ANY ($1::bigint[])
+      UNION ALL
+      SELECT f.id::bigint AS id, s.key || '|' || f.source_record_id AS identity
+        FROM public.fixtures f
+        JOIN public.sources s ON s.id = f.source_id
+       WHERE s.key = 'afl_api' AND f.id = ANY ($1::bigint[])
        ORDER BY 1, 2`,
     byIdentity: `
-      SELECT id::bigint AS id, fixture_key AS identity
-        FROM public.fixtures
-       WHERE fixture_key = ANY ($1::text[])
+      SELECT f.id::bigint AS id, f.fixture_key AS identity
+        FROM public.fixtures f
+        JOIN public.sources s ON s.id = f.source_id
+       WHERE s.key <> 'afl_api' AND f.fixture_key = ANY ($1::text[])
+      UNION ALL
+      SELECT f.id::bigint AS id, s.key || '|' || f.source_record_id AS identity
+        FROM public.fixtures f
+        JOIN public.sources s ON s.id = f.source_id
+       WHERE s.key = 'afl_api' AND s.key || '|' || f.source_record_id = ANY ($1::text[])
        ORDER BY 1, 2`,
   },
   award_winner_key: {

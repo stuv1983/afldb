@@ -1986,6 +1986,11 @@ describe('lineage-safe reinstatement', () => {
     expect(fixture.entity).toBe('fixtures');
     expect(fixture.byId).toContain('fixture_key AS identity');
     expect(fixture.byIdentity).toContain('fixture_key = ANY ($1::text[])');
+    // AFLDB-ISSUE-431: a provider row's fixture_key is re-minted by a rebuild, so its audit resolves by the provider id.
+    for (const q of [fixture.byId, fixture.byIdentity]) {
+      expect(q).toContain("s.key <> 'afl_api'");
+      expect(q).toContain("s.key || '|' || f.source_record_id AS identity");
+    }
     const fixtureSql = `${fixture.byId}\n${fixture.byIdentity}`;
     expect(fixtureSql).not.toContain('match_key');
     expect(fixtureSql).not.toContain('match_id');
