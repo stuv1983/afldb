@@ -5081,6 +5081,24 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     );
   });
 
+  it('ISSUE-406 C5 (c24): admin tables with nothing focusable inside are keyboard scroll regions (SC 2.1.1), as the player career table', () => {
+    const read = (f: string) => bfs.readFileSync(bpath.resolve(__dirname, '..', f), 'utf8');
+    const dash = read('src/app/admin/page.tsx');
+    const recent = dash.slice(dash.indexOf('<CollapsibleTable title="Last 15 events">'));
+    expect(recent).toMatch(/^<CollapsibleTable title="Last 15 events">[\s\S]*?<div className="table-wrap" tabIndex=\{0\} role="region" aria-label="Recent activity">\s*<table>/);
+    const audit = read('src/app/admin/audit/page.tsx');
+    for (const [label, firstCols] of [['Audit events', 'Action'], ['Audit edits', 'Entity']] as const) {
+      const at = audit.indexOf(`aria-label="${label}"`);
+      expect(at).toBeGreaterThan(0);
+      expect(audit.slice(at - 60, at)).toContain('<div className="table-wrap" tabIndex={0} role="region" ');
+      const table = audit.slice(at, audit.indexOf('</table>', at));
+      expect(table).toContain(`<th scope="col">${firstCols}</th>`);
+      // the reason for the wrapper's own focus: nothing inside the table takes focus
+      expect(table).not.toMatch(/<Link\b|<a\b|<button\b|href=/);
+    }
+    expect(audit.match(/<div className="table-wrap">/g) ?? []).toEqual([]);
+  });
+
   it('axe A3 (Club Archive): the dark rule token clears 4.5:1 under --bg text (search submit and the other token fills); one token, both dark blocks; light unchanged', () => {
     const css = sdRead('src/styles/designs/club-archive.css');
     const lum = (hex: string) => {
