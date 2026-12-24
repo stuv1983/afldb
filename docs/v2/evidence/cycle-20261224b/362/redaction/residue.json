@@ -3,11 +3,9 @@
  "classes": {
    "B4": "tier B4, not approved: personal or fixture address in ledgers, closed issues, a test and two tools",
    "B5": "tier B5, not approved: DEV account, session and invite digests",
-   "B5-low": "tier B5, not approved: the same files hold the DEV LOW-ENTROPY account digest that B3 removed elsewhere (3 of the 5 lines)",
    "S0": "digest of one account made by a test on an isolated rebuild; no real account",
    "fixture": "fixture address (not personal) further down the four dp-proposal test copies",
-   "lint": "personal and fixture addresses in two one-line lint reports and one packed lint report (exception, owner decision)",
-   "run6r": "8-digit prefixes quoted in two checksum reports outside every approved cluster (exception, owner decision)"
+   "lint": "personal and fixture addresses in two one-line lint reports and one packed lint report (exception, owner decision)"
  },
  "residue": [
   {"path":"CHANGELOG.md","kind":"address","class":"B4","lines":2},
@@ -23,8 +21,7 @@
   {"path":"docs/v2/evidence/cycle-20261223/dev-deploy/logs/06-fp.log","kind":"digest","class":"B5","lines":1},
   {"path":"docs/v2/evidence/cycle-20261223/dev-deploy/out/fp-post.txt","kind":"digest","class":"B5","lines":1},
   {"path":"docs/v2/evidence/cycle-20261223/dev-deploy/out/fp-pre.txt","kind":"digest","class":"B5","lines":1},
-  {"path":"docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-REHEARSAL-transcript.txt","kind":"digest","class":"B5-low","lines":4},
-  {"path":"docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-REHEARSAL.md","kind":"digest","class":"B5-low","lines":1},
+  {"path":"docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-REHEARSAL-transcript.txt","kind":"digest","class":"B5","lines":2},
   {"path":"docs/v2/evidence/issue-404-406-20261220/validation/VALIDATION.md","kind":"digest","class":"B5","lines":2},
   {"path":"docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-importer-copy/fp-afterimport.txt","kind":"digest","class":"B5","lines":2},
   {"path":"docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-importer-copy/fp-post.txt","kind":"digest","class":"B5","lines":4},
@@ -60,8 +57,6 @@
   {"path":"docs/v2/evidence/remediation-20261114/qualification/broad-a119a999/eslint.json.gz","kind":"address","class":"lint","lines":1},
   {"path":"docs/v2/evidence/remediation-20261114/run4/fixup/raw/leftrb/summary.txt","kind":"digest","class":"S0","lines":1},
   {"path":"docs/v2/evidence/remediation-20261114/run4/fixup/raw/m1rb/summary.txt","kind":"digest","class":"S0","lines":1},
-  {"path":"docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-15aa89cb.tsv","kind":"digest","class":"run6r","lines":4},
-  {"path":"docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-9a68ad52.tsv","kind":"digest","class":"run6r","lines":4},
   {"path":"issues.md","kind":"address","class":"B4","lines":4},
   {"path":"issues/closed/AFLDB-ISSUE-122.md","kind":"address","class":"B4","lines":1},
   {"path":"issues/closed/AFLDB-ISSUE-127.md","kind":"address","class":"B4","lines":1},

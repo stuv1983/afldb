@@ -79,7 +79,7 @@ DO
 
                                what                               | rows |               md5                
 ------------------------------------------------------------------+------+----------------------------------
- auth_users excluding the actor (credential presence, not values) |    5 | 783b9f79555d89d147983aaeb9db57d5
+ auth_users excluding the actor (credential presence, not values) |    5 | REDACTED (ISSUE-362) equal in the runs before and after the apply (lines 82 and 272)
 (1 row)
 
         what         | rows |               md5                
@@ -269,7 +269,7 @@ DO
 
                                what                               | rows |               md5                
 ------------------------------------------------------------------+------+----------------------------------
- auth_users excluding the actor (credential presence, not values) |    5 | 783b9f79555d89d147983aaeb9db57d5
+ auth_users excluding the actor (credential presence, not values) |    5 | REDACTED (ISSUE-362) equal in the runs before and after the apply (lines 82 and 272)
 (1 row)
 
         what         | rows |               md5                
