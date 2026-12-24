@@ -88,7 +88,8 @@ earliest, later if the provider, Astra or a qualifying night needs a second atte
 
 An internal review is never Astra approval. None of this cycle's work has been reviewed by Astra. C8 has had one independent
 **internal** review (RR, 24 Dec, MERGE-WITH-FIXES: 0 CRIT/HIGH, 2 MED, 3 LOW, all applied in C8 r2; [C8-CHANGE-RECORD.md](C8-CHANGE-RECORD.md)
-§4a). C8 r2 itself has not been re-reviewed; that review is not Astra's and does not replace C10.
+§4a). RR's round 2 (24 Dec, MERGE, 0 findings) re-reviewed C8 r2 (`ef723207..4d6a8a34`); it too is internal, is not Astra's
+and does not replace C10 (records update, cycle c24 stream L).
 
 1. **8b (OD-6, requested since 23 Dec):** the CAND-M re-pin bytes, `bb6bcb24` against `0da4fe66` (P2's five-entry class rule,
    `TREE_APP_CAND`, P1's site-design and `migrationHead` checks, P3's design check, P3b, the state block's names digest, the bound tools,
