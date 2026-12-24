@@ -350,7 +350,12 @@ unchanged in each design.
 
 ### 7a. Full DB-free suite at the evidence head
 
-(recorded after the run, in the commit that follows the evidence commit)
+At `ae5f827278e47ac58d385512fdac6e845079e115` (streamanator, Node v22.23.2, `tools/a-tests.sh`, 24 Dec 01:22-01:40Z):
+preflight READY (0 blockers, 1 warning: `AFLDB_TEST_DATABASE_URL` unset, as designed for DB-free); `npm run -s test:unit`
+**14860 passed / 0 failed / 24 skipped (14884; test files 220 passed / 1 skipped), exit 0**; `npm run -s typecheck` exit 0;
+`npm run -s lint:gate` exit 0 (ratchet 338 errors in 43 files = the baseline). The commit after it changes only this
+paragraph. Evidence check (`tools/dev/evidence-check.mjs` from `origin/main` `78b9ee1f`, `--range 4930000b..HEAD`): PASS, 0 new
+findings, 5 baselined (all pre-existing lines of `tests/site-design.test.ts`); 346 binary files (the screenshots) not scanned.
 
 ## 8. Tools and files
 
