@@ -4,6 +4,9 @@ On 24 Dec 2026 the values listed below were replaced by the text "REDACTED (ISSU
 of 24 Dec 2026 (b), section 3, D-362-2. Nothing else in these files changed: no other byte, no line count, no line
 ending. The method, its proof and the exceptions are in docs/v2/evidence/cycle-20261224b/362/REDACTION.md.
 
+mech-b4-siren was also created from the production snapshot template (its run.log, line 1). The inventory of 24 Dec 2026
+had classed it as a synthetic rebuild, which was wrong.
+
 Counts are kept. In each digest.cumulative.diff and run.log the auth_users line still shows the count change (4 to 5).
 
 What this does not do: the values stay in the git history (the pre-redaction bytes are at commit 5ef8bff7 and
@@ -26,6 +29,10 @@ Changed files (path below this directory: lines):
   raw/dev/fam-snap-reversed/digest.last.tsv: 2
   raw/dev/fam-snap-shuffled/digest.0.tsv: 2
   raw/dev/fam-snap-shuffled/digest.last.tsv: 2
+  raw/dev/mech-b4-siren/digest.0.tsv: 2
+  raw/dev/mech-b4-siren/digest.cumulative.diff: 3, 6
+  raw/dev/mech-b4-siren/digest.last.tsv: 2
+  raw/dev/mech-b4-siren/run.log: 8, 13
   raw/dev/s1-snap-fixtures/digest.0.tsv: 2
   raw/dev/s1-snap-fixtures/digest.last.tsv: 2
   raw/dev/s1-snap-siren/digest.0.tsv: 2
@@ -54,6 +61,6 @@ Changed files (path below this directory: lines):
 Written before the redaction and NOT edited: the files below record the earlier sha256 (or git blob id) of some of the
 files above. A check against them now reports those files as changed; that is by design, and this note is the
 explanation. (n) is how many of the files above have a hash in it; identical copies are each counted.
-  SHA256SUMS (40)
-  docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-15aa89cb.tsv (40)
-  docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-9a68ad52.tsv (40)
+  SHA256SUMS (44)
+  docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-15aa89cb.tsv (44)
+  docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-9a68ad52.tsv (44)

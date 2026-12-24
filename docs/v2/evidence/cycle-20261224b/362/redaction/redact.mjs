@@ -6,7 +6,8 @@
  *   node redact.mjs                 dry run (default): what would change, by path and line
  *   node redact.mjs --apply         write; a second run changes nothing
  *   node redact.mjs --verify BASE   prove, against commit BASE: every target file equals BASE with the listed lines
- *                                   redacted and nothing else; nothing outside the declared set changed since BASE
+ *                                   redacted and nothing else; nothing outside the declared set changed since BASE;
+ *                                   and no removed value is left anywhere else, except as declared in residue.json
  *
  * Targets are in targets.json (paths, 1-based lines, kind; no value). Bytes are handled as latin1, so encodings and
  * line endings are preserved. Kinds:
@@ -118,7 +119,11 @@ try {
     const tracked = git('ls-tree', '-r', '--name-only', '-z', base).toString().split('\0').filter(Boolean).length;
     console.log(`verify against ${base}: ${targets.length} redacted file(s), ${lines} line(s) equal BASE plus the listed redactions; `
       + `${declared.length} declared other path(s) added or changed; ${tracked} path(s) at BASE, every one not named above byte-identical: ${bad.length ? 'FAIL' : 'PASS'}`);
-    process.exitCode = bad.length ? 1 : 0;
+    // The removed values, searched for in every tracked file, not only in the targets.
+    const { report } = await import(new URL('./residue.mjs', import.meta.url));
+    const clean = report(base);
+    console.log(`VERIFY: ${bad.length || !clean ? 'FAIL' : 'PASS'}`);
+    process.exitCode = bad.length || !clean ? 1 : 0;
   } else throw new Refused('usage: redact.mjs [--dry-run | --apply | --verify BASE]');
 } catch (e) {
   if (!(e instanceof Refused)) throw e;

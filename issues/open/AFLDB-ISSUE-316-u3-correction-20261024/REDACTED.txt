@@ -7,8 +7,8 @@ ending. The method, its proof and the exceptions are in docs/v2/evidence/cycle-2
 The replaced address is the production repair actor (auth_users id 1); id and role are kept. In the two production
 logs the sha256 of public.auth_audit_log is replaced too, with its row count kept; the other relations' digests are
 not authentication data and are unchanged. These packages were executed or superseded in October 2026: with
-binding.json, checks.sql and validate.cjs changed they no longer match their MANIFEST.json, so run.cjs refuses them.
-That is intended; they must not be run again.
+binding.json, checks.sql and validate.cjs changed they no longer match their MANIFEST.json, so run.cjs refuses them
+in every mode, including verify. That is intended; they must not be run again (which, why and the alternative: REDACTION.md).
 
 What this does not do: the values stay in the git history (the pre-redaction bytes are at commit 5ef8bff7 and
 earlier), in the production candidate 3439bb3f and in existing clones.
@@ -55,10 +55,13 @@ explanation. (n) is how many of the files above have a hash in it; identical cop
   SHA256SUMS.before-metadata-repair-v3 (9)
   SHA256SUMS.before-metadata-repair-v4 (13)
   SHA256SUMS.before-metadata-review (1)
+  METADATA-REPAIR-V5-RECORD.md (2, line 128, first 8 digits)
   metadata-repair-v2/ACTOR-EVIDENCE.json (1)
   metadata-repair-v2/MANIFEST.json (8)
+  metadata-repair-v2/REVIEW.md (1, line 108)
   metadata-repair-v3/ACTOR-EVIDENCE.json (1)
   metadata-repair-v3/MANIFEST.json (8)
+  metadata-repair-v3/V2-NO-GO.md (1, line 108)
   metadata-repair-v3/PG-TRANSPORT.attempt1.json (6)
   metadata-repair-v3/PG-TRANSPORT.attempt2.json (6)
   metadata-repair-v3/PG-TRANSPORT.attempt3.json (7)

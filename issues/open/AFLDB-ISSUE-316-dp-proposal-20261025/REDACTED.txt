@@ -23,4 +23,6 @@ files above. A check against them now reports those files as changed; that is by
 explanation. (n) is how many of the files above have a hash in it; identical copies are each counted.
   CHANGED-FILES.json (4)
   SHA256SUMS (4)
+  accepted-J2-restatements.patch (4, line 332, git blob id)
   readiness/APPROVED-PACKAGE.sha256 (4)
+  restatements/RESTATEMENT-MAP.json (4, lines 42 and 43)
