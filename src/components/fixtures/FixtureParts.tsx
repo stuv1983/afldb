@@ -33,9 +33,22 @@ export function FixtureSideName({ side, muted }: { side: FixtureSide; muted: str
   );
 }
 
-export function FixtureDate({ view, muted, long = false }: { view: FixtureView; muted: string; long?: boolean }) {
-  if (view.date === null) return <span className={muted}>{DATE_TBC}</span>;
-  return <time dateTime={view.date}>{long ? view.dateTextLong : view.dateText}</time>;
+/**
+ * The date, or "Date TBC". `withTag` (lists with no status column: the club panel) adds the fixture's schedule tag,
+ * "Postponed" or "Rescheduled" (AFLDB-ISSUE-411 D-411-5), so that indicator is shown wherever the fixture is listed.
+ */
+export function FixtureDate({
+  view, muted, long = false, withTag = false,
+}: { view: FixtureView; muted: string; long?: boolean; withTag?: boolean }) {
+  const date = view.date === null
+    ? <span className={muted}>{DATE_TBC}</span>
+    : <time dateTime={view.date}>{long ? view.dateTextLong : view.dateText}</time>;
+  if (!withTag || view.scheduleTag === null) return date;
+  return (
+    <>
+      {date} <span data-fx-schedule-tag={view.state}>· {view.scheduleTag}</span>
+    </>
+  );
 }
 
 /** "7:40 pm local time" / "7:40 pm AEDT"; "TBC" with no time. The zone words are never dropped. */

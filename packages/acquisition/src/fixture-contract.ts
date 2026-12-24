@@ -197,7 +197,26 @@ export type AflApiFixtureProjection = {
   awayTeamProviderId: string;
   awayClubHist: string | null;
   awayPlaceholderLabel: string | null;
+  /**
+   * AFLDB-ISSUE-411 D-411-5 (owner, 24 Dec 2026): the provider's own reschedule evidence, `metadata.prematch_label`
+   * exactly "Rescheduled Match" (case and surrounding space ignored; no other wording is interpreted). Observed on the
+   * public 2025 feed for the two Opening Round games Cyclone Alfred postponed. Never inferred from a missing or moved
+   * value; the writer adds its own observed-move evidence separately.
+   */
+  providerRescheduled: boolean;
 };
+
+/** The one `metadata.prematch_label` value that is the provider's reschedule indicator (AFLDB-ISSUE-411 D-411-5). */
+export const AFL_API_RESCHEDULED_PREMATCH_LABEL = 'Rescheduled Match';
+
+/** True exactly when a raw season-feed record carries the provider's reschedule label. */
+export function hasAflApiRescheduledLabel(record: unknown): boolean {
+  const row = asObject(record);
+  const metadata = row === null ? null : asObject(row.metadata);
+  const label = metadata === null ? null : metadata.prematch_label;
+  return typeof label === 'string'
+    && label.trim().toLowerCase() === AFL_API_RESCHEDULED_PREMATCH_LABEL.toLowerCase();
+}
 
 export type AflApiFixtureEvaluation =
   | { ok: true; projection: AflApiFixtureProjection }
@@ -460,6 +479,7 @@ export function evaluateAflApiFixtureProjection(
       awayTeamProviderId: awayTeamId,
       awayClubHist: awaySide.hist,
       awayPlaceholderLabel: awaySide.label,
+      providerRescheduled: hasAflApiRescheduledLabel(row),
     },
   };
 }

@@ -48,6 +48,11 @@ const PROVIDER_ABANDONED = transitionReason({
   kind: 'abandoned', providerId: 'CD_M20670140202', providerStatus: 'ABANDONED', season: SUITE_SEASON,
   homeClubHist: 'x', awayClubHist: 'y',
 })!;
+const PROVIDER_POSTPONED = transitionReason({
+  kind: 'postponed', providerId: 'CD_M20670140601', providerStatus: 'POSTPONED', season: SUITE_SEASON,
+  homeClubHist: 'x', awayClubHist: 'y',
+});
+const PROVIDER_RESCHEDULED = 'rescheduled: AFL API start changed (provider match CD_M20670140602)';
 let venueSa = 0;
 let venueOverseas = 0;
 const keys: Record<string, string> = {};
@@ -152,6 +157,21 @@ beforeAll(async () => {
     roundCode: 'GF', roundType: 'grand_final', home: null, away: null, homeLabel: 'Winner of PF1', awayLabel: 'Winner of PF2',
     confirmation: 'unconfirmed', date: null, time: null, venueId: null,
   });
+  // AFLDB-ISSUE-411 D-411-5 (owner, 24 Dec 2026): the AFL API writer's explicit markers on scheduled rows.
+  await fixture('postponed', {
+    roundCode: '6', roundNumber: 6, home: b, away: c, date: null, time: null, reason: PROVIDER_POSTPONED, source: aflApiSourceId,
+  });
+  await fixture('rescheduled', {
+    roundCode: '7', roundNumber: 7, home: c, away: f, date: `${SUITE_SEASON}-04-18`, time: '16:35', reason: PROVIDER_RESCHEDULED,
+    source: aflApiSourceId,
+  });
+  // A marker without a date is never "rescheduled"; a marker word on a cancelled row is never "postponed".
+  await fixture('rescheduled-undated', {
+    roundCode: '8', roundNumber: 8, home: b, away: f, date: null, time: null, reason: PROVIDER_RESCHEDULED, source: aflApiSourceId,
+  });
+  await fixture('cancelled-postponed-text', {
+    roundCode: '9', roundNumber: 9, home: c, away: b, status: 'cancelled', reason: 'postponed: then called off',
+  });
   // The results arrive after the fixtures (the §13 chronology).
   await played('exact', a, b, '1');
   await played('swapped', d, a, '3');
@@ -189,7 +209,7 @@ describe('getSeasonFixtures (AFLDB-ISSUE-411)', () => {
     expect(await listFixtureSeasons()).toContain(SUITE_SEASON);
     const groups = groupFixtureRounds(rows);
     expect(groups.map((g) => [g.roundCode, g.fixtures.length]))
-      .toEqual([['1', 3], ['2', 2], ['3', 3], ['4', 1], ['5', 1], ['GF', 1]]);
+      .toEqual([['1', 3], ['2', 2], ['3', 3], ['4', 1], ['5', 1], ['6', 1], ['7', 1], ['8', 1], ['9', 1], ['GF', 1]]);
   });
 
   it('resolves played exactly, swapped, and fails closed on two results', async () => {
@@ -214,7 +234,8 @@ describe('getSeasonFixtures (AFLDB-ISSUE-411)', () => {
       expect(Object.keys(row), row.fixtureKey).not.toEqual(expect.arrayContaining(['statusReason']));
       expect(Object.keys(row), row.fixtureKey).not.toEqual(expect.arrayContaining(['sourceKey']));
       const text = JSON.stringify(row);
-      for (const reason of ['Venue unavailable', PROVIDER_REASON, PROVIDER_ABANDONED, 'CD_M', 'Entered in error']) {
+      for (const reason of ['Venue unavailable', PROVIDER_REASON, PROVIDER_ABANDONED, PROVIDER_POSTPONED, PROVIDER_RESCHEDULED,
+        'CD_M', 'Entered in error', 'postponed:', 'rescheduled:', 'called off']) {
         expect(text.includes(reason), `${row.fixtureKey}: ${reason}`).toBe(false);
       }
     }
@@ -226,6 +247,25 @@ describe('getSeasonFixtures (AFLDB-ISSUE-411)', () => {
     // The same holds for the club reader, which shares the column list.
     const [, b] = clubs;
     for (const row of await getClubFixtures(b, SUITE_SEASON)) expect(JSON.stringify(row)).not.toMatch(/Venue unavailable|AFL API status/);
+  });
+
+  it('postponed and rescheduled come only from the writer\'s markers on scheduled rows, as booleans (D-411-5)', async () => {
+    const { rows } = await getSeasonFixtures(SUITE_SEASON);
+    const raw = (name: string) => rows.find((r) => r.fixtureKey === keys[name])!;
+    expect(rows.filter((r) => r.postponed).map((r) => r.fixtureKey)).toEqual([keys.postponed]);
+    expect(rows.filter((r) => r.rescheduled).map((r) => r.fixtureKey)).toEqual([keys.rescheduled]);
+    expect(toFixtureView(raw('postponed'))).toMatchObject({ state: 'postponed', statusText: 'Postponed', dateText: 'Date TBC' });
+    expect(toFixtureView(raw('rescheduled'))).toMatchObject({
+      state: 'rescheduled', statusText: 'Rescheduled', date: `${SUITE_SEASON}-04-18`, timeText: '4:35 pm', zoneText: 'ACST',
+    });
+    // An undated row with no marker (tbc, label) is never postponed; a marker with no date is never rescheduled.
+    expect(toFixtureView(raw('tbc')).state).toBe('unconfirmed');
+    expect(toFixtureView(raw('rescheduled-undated'))).toMatchObject({ state: 'scheduled', statusText: 'Scheduled' });
+    expect(toFixtureView(raw('cancelled-postponed-text'))).toMatchObject({ state: 'cancelled', statusText: 'Cancelled' });
+    // The club reader shares the column list.
+    const [, b] = clubs;
+    const club = await getClubFixtures(b, SUITE_SEASON);
+    expect(club.find((r) => r.fixtureKey === keys.postponed)).toMatchObject({ postponed: true, rescheduled: false });
   });
 
   it('keeps NULL as NULL, a typed venue as text, and the stored venue state', async () => {

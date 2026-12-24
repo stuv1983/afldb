@@ -31,6 +31,7 @@ import {
   type AflApiFixtureRefusalCode,
 } from '@afldb/acquisition';
 import { parseAflApiIdentities } from '@/lib/acquisition/afl-api-bundle';
+import { AFL_API_RESCHEDULED_PREMATCH_LABEL, hasAflApiRescheduledLabel } from '../packages/acquisition/src/fixture-contract';
 
 import { parseFixtureScheduleArgs, runFixtureScheduleCli } from '../tools/current-season/settle-afl-api-fixture-schedule';
 
@@ -53,6 +54,11 @@ const placeholderRealClubs = readJson('tests', 'fixtures', 'afl_api', 'match', '
 const placeholderLabels = readJson('tests', 'fixtures', 'afl_api', 'match', '07-season-feed-placeholder-labels.raw-slice.json') as Json;
 const placeholderGrandFinal = readJson('tests', 'fixtures', 'afl_api', 'match', '08-season-feed-placeholder-grand-final.raw-slice.json') as Json;
 const seasonFeed2027 = (readJson('tests', 'fixtures', 'afl_api', 'seasons', '01-season-matches-2027.raw.json') as { matches: Json[] }).matches;
+// AFLDB-ISSUE-411 D-411-5: one real record of the public 2025 season feed (GET /afl/v2/matches?competitionId=1&
+// compSeasonId=73, 24 Dec 2026, feed sha256 a78a9268...0f51), re-serialised with JSON.stringify(record, null, 2), so it
+// is the provider's record but not a byte-exact slice. Brisbane v Geelong, postponed from Opening Round by Cyclone
+// Alfred and played in Round 3, carries `metadata.prematch_label` "Rescheduled Match".
+const rescheduled2025 = readJson('tests', 'fixtures', 'afl_api', 'match', '09-season-feed-2025-rescheduled-match.record.json') as Json;
 
 /** SYNTHETIC mutation helper: a deep copy of a real record with `mutate` applied. */
 function mutated(base: Json, mutate: (copy: Json) => void): Json {
@@ -118,6 +124,7 @@ describe('evaluateAflApiFixtureProjection (D-229-5, D-229-7, D-229-8a)', () => {
       awayTeamProviderId: 'CD_T20',
       awayClubHist: 'Brisbane Lions',
       awayPlaceholderLabel: null,
+      providerRescheduled: false,
     });
   });
 
@@ -346,6 +353,46 @@ describe('PLACEHOLDER fixtures: unconfirmed scheduled, never a result (AFLDB-ISS
   it('the 2026 feed is unaffected: it has no unconfirmed fixture and no label participant', () => {
     const stage = stageAflApiFixtureFeed(seasonFeed, ctx, { season: 2026 });
     expect(stage.scheduled.every((p) => p.confirmation === 'confirmed' && p.homeClubHist !== null && p.awayClubHist !== null)).toBe(true);
+  });
+});
+
+describe('the provider reschedule label (AFLDB-ISSUE-411 D-411-5, owner 24 Dec 2026)', () => {
+  it('real 2025 record: the provider labels a game moved to another round "Rescheduled Match"', () => {
+    expect(rescheduled2025.providerId).toBe('CD_M20250140308');
+    expect(rescheduled2025.round.roundNumber).toBe(3);
+    expect(rescheduled2025.metadata.prematch_label).toBe(AFL_API_RESCHEDULED_PREMATCH_LABEL);
+    expect(hasAflApiRescheduledLabel(rescheduled2025)).toBe(true);
+    // A concluded record still belongs to the match path: the label never makes it a fixture.
+    expect(evaluateAflApiFixtureProjection(rescheduled2025, ctx).ok).toBe(false);
+  });
+
+  it('SYNTHETIC: the same record as a pre-match SCHEDULED entry projects with providerRescheduled', () => {
+    const preMatch = mutated(rescheduled2025, (r) => { r.status = 'SCHEDULED'; delete r.home.score; delete r.away.score; });
+    const result = evaluateAflApiFixtureProjection(preMatch, ctx);
+    expect(result.ok, JSON.stringify(result)).toBe(true);
+    if (!result.ok) return;
+    expect(result.projection).toMatchObject({ providerRescheduled: true, confirmation: 'confirmed', season: 2025 });
+    expect(result.projection.matchDate).not.toBeNull();
+  });
+
+  it('only the exact label counts (case and surrounding space ignored); nothing else is read as a reschedule', () => {
+    const withLabel = (label: unknown) => mutated(scheduled, (r) => { r.metadata = { ...(r.metadata ?? {}), prematch_label: label }; });
+    for (const label of ['Rescheduled Match', 'rescheduled match', '  RESCHEDULED MATCH ']) {
+      expect(hasAflApiRescheduledLabel(withLabel(label)), label).toBe(true);
+      const result = evaluateAflApiFixtureProjection(withLabel(label), ctx);
+      expect(result.ok && result.projection.providerRescheduled, label).toBe(true);
+    }
+    for (const label of ['Opening Round', 'Gather Round', 'Rescheduled', 'Rescheduled Match (from Opening Round)', 'Postponed', '', null, 7]) {
+      expect(hasAflApiRescheduledLabel(withLabel(label)), String(label)).toBe(false);
+    }
+    expect(hasAflApiRescheduledLabel(mutated(scheduled, (r) => { delete r.metadata; }))).toBe(false);
+    expect(hasAflApiRescheduledLabel(null)).toBe(false);
+  });
+
+  it('no record of the retained 2026 or 2027 feeds carries the label (DEV census, 24 Dec 2026: none in 90 snapshots)', () => {
+    for (const record of [...seasonFeed, ...seasonFeed2027]) expect(hasAflApiRescheduledLabel(record), record.providerId).toBe(false);
+    const stage = stageAflApiFixtureFeed(seasonFeed2027, ctx, { season: 2027 });
+    expect(stage.scheduled.every((p) => p.providerRescheduled === false)).toBe(true);
   });
 });
 

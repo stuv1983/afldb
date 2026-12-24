@@ -16,8 +16,13 @@ import type { PublicFixtureRow } from '@/lib/fixtures/public';
  * `void` rows are excluded in SQL: a row entered in error was never part of the schedule.
  *
  * `fixtures.status_reason` is never selected (owner decision B, 23 Dec 2026 evening: no free-text cancellation reason is
- * public). Only the boolean `abandoned` (the writer's `abandoned:` marker on a cancelled row) leaves the database, so a
- * reason cannot reach a public page, its RSC payload or its metadata by any later presentation change.
+ * public). Only booleans leave the database, so a reason cannot reach a public page, its RSC payload or its metadata
+ * by any later presentation change:
+ * - `abandoned`: the AFL API writer's `abandoned:` marker on a cancelled row;
+ * - `postponed` / `rescheduled` (AFLDB-ISSUE-411 D-411-5, owner 24 Dec 2026): the writer's `postponed:` and
+ *   `rescheduled:` markers on a SCHEDULED row. Only the AFL API fixture writer stores a reason on a scheduled row (the
+ *   admin contract writes one only on cancel and void, and reinstating clears it), so neither is ever inferred from a
+ *   missing date, time, venue or participant.
  */
 
 const PUBLIC_FIXTURE_COLUMNS = `
@@ -32,6 +37,9 @@ const PUBLIC_FIXTURE_COLUMNS = `
   f.away_placeholder AS "awayPlaceholder",
   f.status AS status, f.confirmation AS confirmation,
   (f.status = 'cancelled' AND COALESCE(f.status_reason ~* '^[[:space:]]*abandoned:', false)) AS abandoned,
+  (f.status = 'scheduled' AND COALESCE(f.status_reason ~* '^[[:space:]]*postponed:', false)) AS postponed,
+  (f.status = 'scheduled' AND f.match_date IS NOT NULL
+     AND COALESCE(f.status_reason ~* '^[[:space:]]*rescheduled:', false)) AS rescheduled,
   pl."exactCount", pl."exactMatchId", pl."swappedCount", pl."swappedMatchId"`;
 
 const PUBLIC_FIXTURE_FROM = `

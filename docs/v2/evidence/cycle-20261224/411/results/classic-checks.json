@@ -1,0 +1,308 @@
+{
+ "design": "classic",
+ "base": "http://127.0.0.1:3800",
+ "results": [
+  {
+   "name": "2027 all clubs 200",
+   "pass": true,
+   "detail": 200
+  },
+  {
+   "name": "/seasons/2027/fixtures: HTML and RSC payload carry no marker or reason text",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "rsc": 200,
+    "bytes": 238664,
+    "htmlHit": null,
+    "rscHit": null
+   }
+  },
+  {
+   "name": "/seasons/2027/fixtures?club=richmond: HTML and RSC payload carry no marker or reason text",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "rsc": 200,
+    "bytes": 58785,
+    "htmlHit": null,
+    "rscHit": null
+   }
+  },
+  {
+   "name": "/seasons/2026/fixtures: HTML and RSC payload carry no marker or reason text",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "rsc": 200,
+    "bytes": 252371,
+    "htmlHit": null,
+    "rscHit": null
+   }
+  },
+  {
+   "name": "/seasons/2026/fixtures?club=richmond: HTML and RSC payload carry no marker or reason text",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "rsc": 200,
+    "bytes": 60674,
+    "htmlHit": null,
+    "rscHit": null
+   }
+  },
+  {
+   "name": "/clubs/richmond: HTML and RSC payload carry no marker or reason text",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "rsc": 200,
+    "bytes": 911442,
+    "htmlHit": null,
+    "rscHit": null
+   }
+  },
+  {
+   "name": "/seasons: HTML and RSC payload carry no marker or reason text",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "rsc": 200,
+    "bytes": 96710,
+    "htmlHit": null,
+    "rscHit": null
+   }
+  },
+  {
+   "name": "2026 Richmond: completed fixtures link to their match record (distinct links; sample of 5 answers 200)",
+   "pass": true,
+   "detail": {
+    "links": 23,
+    "sample": [
+     [
+      "/matches/16844",
+      200
+     ],
+     [
+      "/matches/16857",
+      200
+     ],
+     [
+      "/matches/16863",
+      200
+     ],
+     [
+      "/matches/16870",
+      200
+     ],
+     [
+      "/matches/16882",
+      200
+     ]
+    ]
+   }
+  },
+  {
+   "name": "club panel /clubs/richmond marks its rescheduled fixtures beside the date",
+   "pass": true,
+   "detail": [
+    "rescheduled",
+    "rescheduled",
+    "rescheduled"
+   ]
+  },
+  {
+   "name": "club panel lists no cancelled fixture",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "empty selection (unknown club): 200, filtered empty state",
+   "pass": true,
+   "detail": 200
+  },
+  {
+   "name": "blank selection redirects to the cached page",
+   "pass": true,
+   "detail": {
+    "status": 307,
+    "location": "/seasons/2027/fixtures"
+   }
+  },
+  {
+   "name": "individual rounds: round anchors 1..24 and the finals are present",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "2027 entire competition: 218 fixtures shown; Postponed 1, Rescheduled 3, Cancelled 1, To be confirmed 83",
+   "pass": true,
+   "detail": {
+    "scheduled": 130,
+    "postponed": 1,
+    "rescheduled": 3,
+    "cancelled": 1,
+    "unconfirmed": 83
+   }
+  },
+  {
+   "name": "Richmond complete season: count line equals the rows shown, home + away = total",
+   "pass": true,
+   "detail": {
+    "status": "Richmond: 23 fixtures, 12 home and 11 away",
+    "rc": {
+     "scheduled": 10,
+     "postponed": 1,
+     "rescheduled": 3,
+     "cancelled": 1,
+     "unconfirmed": 8
+    }
+   }
+  },
+  {
+   "name": "Richmond: the controlled fixtures read Postponed 1, Rescheduled 3, Cancelled 1",
+   "pass": true,
+   "detail": {
+    "scheduled": 10,
+    "postponed": 1,
+    "rescheduled": 3,
+    "cancelled": 1,
+    "unconfirmed": 8
+   }
+  },
+  {
+   "name": "Richmond: its unconfirmed (finals) fixtures read To be confirmed, never Postponed",
+   "pass": true,
+   "detail": {
+    "scheduled": 10,
+    "postponed": 1,
+    "rescheduled": 3,
+    "cancelled": 1,
+    "unconfirmed": 8
+   }
+  },
+  {
+   "name": "Richmond: the postponed row shows Date TBC and no time",
+   "pass": true,
+   "detail": "Date TBCTBCGold CoastRichmondCarraraPostponed"
+  },
+  {
+   "name": "2026 Richmond: every fixture is Played (the rescheduled and postponed ones too), none upcoming",
+   "pass": true,
+   "detail": {
+    "played": 23
+   }
+  },
+  {
+   "name": "form submit gives a shareable ?club=richmond URL showing Richmond",
+   "pass": true,
+   "detail": {
+    "url": "/seasons/2027/fixtures?club=richmond",
+    "visible": 23
+   }
+  },
+  {
+   "name": "back returns to all clubs",
+   "pass": true,
+   "detail": "/seasons/2027/fixtures"
+  },
+  {
+   "name": "forward returns to the Richmond view with its indicators",
+   "pass": true,
+   "detail": {
+    "url": "/seasons/2027/fixtures?club=richmond",
+    "historyLength": 3
+   }
+  },
+  {
+   "name": "the shared URL opened fresh shows the same rows",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "round navigation: the Round 5 link moves to #round-5",
+   "pass": true,
+   "detail": "/seasons/2027/fixtures#round-5"
+  },
+  {
+   "name": "1280-light: the Postponed status is rendered and inside the viewport width",
+   "pass": true,
+   "detail": {
+    "x": 995.96875,
+    "y": 230.21875,
+    "width": 68,
+    "height": 18
+   }
+  },
+  {
+   "name": "1280-light: no page-level horizontal scroll on the fixture page",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "1280-dark: the Postponed status is rendered and inside the viewport width",
+   "pass": true,
+   "detail": {
+    "x": 995.96875,
+    "y": 230.21875,
+    "width": 68,
+    "height": 18
+   }
+  },
+  {
+   "name": "1280-dark: no page-level horizontal scroll on the fixture page",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "390-light: the Postponed status is rendered and inside the viewport width",
+   "pass": true,
+   "detail": {
+    "x": 389.34375,
+    "y": 228.0625,
+    "width": 68,
+    "height": 18
+   }
+  },
+  {
+   "name": "390-light: scrolled sideways, the Postponed status is inside the viewport",
+   "pass": true,
+   "detail": {
+    "x": 296.34375,
+    "y": 228.0625,
+    "width": 68,
+    "height": 18
+   }
+  },
+  {
+   "name": "390-light: no page-level horizontal scroll on the fixture page",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "390-dark: the Postponed status is rendered and inside the viewport width",
+   "pass": true,
+   "detail": {
+    "x": 389.34375,
+    "y": 228.0625,
+    "width": 68,
+    "height": 18
+   }
+  },
+  {
+   "name": "390-dark: scrolled sideways, the Postponed status is inside the viewport",
+   "pass": true,
+   "detail": {
+    "x": 296.34375,
+    "y": 228.0625,
+    "width": 68,
+    "height": 18
+   }
+  },
+  {
+   "name": "390-dark: no page-level horizontal scroll on the fixture page",
+   "pass": true,
+   "detail": 0
+  }
+ ]
+}

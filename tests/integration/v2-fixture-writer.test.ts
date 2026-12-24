@@ -212,11 +212,35 @@ describe('promotion: create, replay, reschedule (AFLDB-ISSUE-229)', () => {
     expect(outcome.status).toBe('applied');
     const action = outcome.actions.find((a) => a.providerId === R1)!;
     expect(action.kind).toBe('rescheduled');
-    expect(Object.keys(action.changes)).toEqual(['match_date']);
+    // AFLDB-ISSUE-411 D-411-5: a held confirmed start the provider states differently is reschedule evidence.
+    expect(Object.keys(action.changes)).toEqual(['match_date', 'status_reason']);
     const after = (await byId(R1))!;
     expect(after.fixtureKey).toBe(before.fixtureKey);
     expect(after.matchDate).not.toBe(before.matchDate);
     expect(after.batchId).toBe(outcome.batchId);
+    expect(after.statusReason).toBe(`rescheduled: AFL API start changed (provider match ${R1})`);
+    // The indicator is preserved: replaying the moved snapshot changes nothing.
+    const replay = await settle(stageOf(moved));
+    expect(replay.status).toBe('no_changes');
+    expect((await byId(R1))!.statusReason).toBe(after.statusReason);
+    expect((await byId(R2))!.statusReason).toBeNull();
+  });
+
+  it('D-411-5: the provider label "Rescheduled Match" marks a fixture rescheduled from its first observation', async () => {
+    const labelled = records().map((r) => (r.providerId === R2 ? { ...r, metadata: { ...(r.metadata ?? {}), prematch_label: 'Rescheduled Match' } } : r));
+    const outcome = await settle(stageOf(labelled));
+    expect(outcome.status).toBe('applied');
+    expect(await byId(R2)).toMatchObject({ status: 'scheduled', statusReason: `rescheduled: AFL API label "Rescheduled Match" (provider match ${R2})` });
+    expect((await byId(R1))!.statusReason).toBeNull();
+    expect((await settle(stageOf(labelled))).status).toBe('no_changes');
+  });
+
+  it('D-411-5: a time arriving or an unconfirmed fixture being confirmed is never a reschedule', async () => {
+    await settle(stageOf(records()));
+    await owner`UPDATE fixtures SET match_time = NULL WHERE source_record_id = ${R1}`;
+    const outcome = await settle(stageOf(records()));
+    expect(outcome.actions.find((a) => a.providerId === R1)!.changes).toEqual({ match_time: [null, expect.any(String)] });
+    expect((await byId(R1))!.statusReason).toBeNull();
   });
 
   it('dry-run executes the writes and keeps none of them', async () => {
@@ -250,11 +274,32 @@ describe('lifecycle: postponed, cancelled, abandoned, completed, reinstated', ()
     expect(await rows()).toEqual(before);
   });
 
-  it('postponed (acknowledged): stays scheduled with date and time TBC', async () => {
+  it('postponed (acknowledged): stays scheduled with date and time TBC and the explicit postponed: marker (D-411-5)', async () => {
     await settle(stageOf(records()));
     const outcome = await settle(stageOf(withStatus(R1, 'POSTPONED'), ['POSTPONED']));
     expect(outcome.actions.find((a) => a.providerId === R1)!.kind).toBe('postponed');
-    expect(await byId(R1)).toMatchObject({ status: 'scheduled', matchDate: null, matchTime: null });
+    expect(await byId(R1)).toMatchObject({
+      status: 'scheduled', matchDate: null, matchTime: null, statusReason: `postponed: AFL API status POSTPONED (provider match ${R1})`,
+    });
+    // Only the postponed fixture carries it.
+    expect((await rows()).filter((r) => r.statusReason !== null).map((r) => r.sourceRecordId)).toEqual([R1]);
+    // Idempotent while the provider still says POSTPONED.
+    expect((await settle(stageOf(withStatus(R1, 'POSTPONED'), ['POSTPONED']))).status).toBe('no_changes');
+  });
+
+  it('postponed, then dated again by the provider: the latest date with the rescheduled: marker (D-411-5)', async () => {
+    await settle(stageOf(records()));
+    await settle(stageOf(withStatus(R1, 'POSTPONED'), ['POSTPONED']));
+    const back = await settle(stageOf(records()));
+    const action = back.actions.find((a) => a.providerId === R1)!;
+    expect(action.kind).toBe('rescheduled');
+    const row = (await byId(R1))!;
+    expect(row.matchDate).not.toBeNull();
+    expect(row).toMatchObject({ status: 'scheduled', statusReason: `rescheduled: AFL API dated again after postponement (provider match ${R1})` });
+    expect((await settle(stageOf(records()))).status).toBe('no_changes');
+    // Cancelled afterwards: the cancellation replaces the indicator (the public row reads "Cancelled").
+    await settle(stageOf(withStatus(R1, 'CANCELLED'), ['CANCELLED']));
+    expect(await byId(R1)).toMatchObject({ status: 'cancelled', statusReason: `AFL API status CANCELLED (provider match ${R1})` });
   });
 
   it('cancelled (acknowledged), then reinstated by a later SCHEDULED observation', async () => {
