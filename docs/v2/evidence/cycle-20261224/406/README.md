@@ -93,6 +93,16 @@ synthetic super admin on the isolated build only, Chromium 151, 320/390/1440):
 |---|---|---|---|---|
 | **C4h** `/admin/settings` placeholder preview input: the inline border is dropped so the Classic field rule (C4f edge) applies | The preview box's 1 px edge is darker in light and lighter in dark (after at least 3.12 / 4.06). Its padding, radius, fill and size are unchanged. | 320, 390, 1440 | `/admin/settings`, search placeholder section (signed in, isolated build) | the other Classic fields |
 
+**Amendment C5 (declared before any C5 code was drafted; found by the admin after-measurement of `736412d4`, SC 2.1.1).**
+Two admin tables scroll sideways at 320 and 390 px but hold nothing focusable: "Recent activity" on `/admin` and the
+events table on `/admin/audit`. They were reached only because Chromium 151 and Firefox 153 make such a scroller
+focusable themselves; WebKit and Safari do not, so there a keyboard user could not scroll them. The repository's own
+pattern (`src/app/players/[slug]/page.tsx`, the designs' table scrollers) is `tabIndex={0} role="region" aria-label`.
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **C5** `/admin` "Recent activity" and `/admin/audit` events table wrappers (and, by inspection, the same page's edits table) take `tabIndex={0} role="region" aria-label` | Nothing at rest. On keyboard focus the table wrapper shows the Classic 2 px focus ring, as the player page's career table already does, and arrow keys scroll it. | 320, 390, 1440 | `/admin`, `/admin/audit` (signed in, isolated build), wrapper focused | the player page's "Career and biography" region |
+
 Not in this cycle (recorded as follow-up, section 4): other admin fields with inline borders on routes this pass did not measure
 (`src/app/admin/player-links/afl-api/AflApiAdjudicationForm.tsx` textareas, `src/app/admin/content/*`, `src/app/admin/data-editor/*`
 inline `--border-subtle` panels and fields).
