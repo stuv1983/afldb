@@ -1,0 +1,43 @@
+### capture
+== identity and ledger (read-only session) 2026-12-24T07:11:23Z
+afldb_dev	afldb_backup	202860	7673872117032104869	16/main	on	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+== pg_dump (single read-only snapshot) 2026-12-24T07:11:23Z
+dump $W/backup-dev/afldb_dev-20261224T071123Z.dump sha256 56868899b3a8e4a96af9065edcb86ed3509dd91b28fc1e42b7029aff2b20b6c9 toc 1672
+CAPTURE-OK
+== DONE capture 2026-12-24T07:11:36Z
+### verify
+init: cluster initialised
+waiting for server to start.... done
+server started
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+create-db: afldb_v2_i409vfy_20261224071123_test created and marked
+== restore 2026-12-24T07:11:47Z
+isolated-pg: afldb_v2_i409vfy_20261224071123_test verified (cluster afldb_v2_isolated, 127.0.0.1:55930); running node
+pg_restore exit=0 seconds=24 stderrLines=0
+counts equal on 18 tables; ledger 120
+== restore evidence and sealed I333 evidence 2026-12-24T07:12:12Z
+isolated-pg: afldb_v2_i409vfy_20261224071123_test verified (cluster afldb_v2_isolated, 127.0.0.1:55930); running node
+Restore evidence written (120 ledger rows, 1672 archive entries); sha256 a13eef37797c6b852e3e3407292718f4126e6cb0bcb4d3e71173622e24ad60b8
+isolated-pg: afldb_v2_i409vfy_20261224071123_test verified (cluster afldb_v2_isolated, 127.0.0.1:55930); running node
+Assembled I333 restore evidence at revision 5ef8bff7963c; backup sha256 56868899b3a8; seal a4da490d0eaa; sha256 5a0e141a0a1c2792032e134cab40fd33981b01e6554bcd345ed52187389ebd3b
+VERIFY-OK
+== DONE verify 2026-12-24T07:12:41Z
+### plan
+== target identity (read-only session) 2026-12-24T07:12:41Z
+afldb_dev	afldb_backup	202860	7673872117032104869	16/main	on	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+== ceremony plan (read-only, NON-rehearsal) 2026-12-24T07:12:41Z
+Review plan de1d4f828f6080caef830624183631229032ff20d1d1efc32aa5a948751bf7b1; no writes (read-only session, SELECT-only cursor); 436 new assignments over 218 matches; operation digest f32245f7821d8892; new rows 4e7ca699128b60af; batches appended since backup 0
+PLAN-FILE $W/evidence-dev/plan-20261224T071241Z.json
+PLAN-DIGEST de1d4f828f6080caef830624183631229032ff20d1d1efc32aa5a948751bf7b1
+EXPIRES 2026-12-25T07:12:42.001Z REVISION 5ef8bff7963cba1c97b2c1dedf727fb336c2be3e REHEARSAL False
+NEW-ROWS 436 MATCHES 218 NEW-ROWS-DIGEST 4e7ca699128b60afb6969f9f0d503ac118dd6a216a1d622755ba13a2cf12e808
+STORED match_coaches 32045 coaches 386 matches2026 218 coachOverrides 17
+READ-SESSION {"current_database": "afldb_dev", "default_transaction_read_only": "on", "isolation": "repeatable read", "selectOnlyCursor": true, "serverVersionNum": "160016", "temporarySchema": "none", "timezone": "UTC", "trackCounts": "on", "transaction_read_only": "on"}
+PER-COACH {"Beveridge, Luke": 25, "Carr, Josh": 23, "Clarkson, Alastair": 23, "Cox, Dean": 25, "Fagan, Chris": 27, "Fraser, Josh": 16, "Hardwick, Damien": 23, "King, Steven": 24, "Kingsley, Adam": 23, "Longmuir, Justin": 27, "Lyon, Ross": 23, "McQualter, Andrew": 23, "McRae, Craig": 24, "Mitchell, Sam": 25, "Nicks, Matthew": 25, "Scott, Brad": 11, "Scott, Chris": 25, "Solomon, Dean": 12, "Voss, Michael": 9, "Yze, Adem": 23}
+PLAN-OK
+== DONE plan 2026-12-24T07:13:11Z
+### state
+STATE BASELINE (the plan has not been applied)
+state exit 0
+VERDICT-OK baseline
+== DONE state 2026-12-24T07:13:58Z

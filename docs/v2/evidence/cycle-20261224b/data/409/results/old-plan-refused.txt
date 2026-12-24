@@ -1,0 +1,5 @@
+CHECK PASS apply of the old plan on a restored database exit=1
+    OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+    ISSUE-333 refused: live database identity differs from the reviewed target
+    apply exit 1 (0 COMMITTED_VERIFIED, 1 REFUSED_BEFORE_MUTATION, 2 ROLLED_BACK, 3-5 see the tool header). Always run state next; never re-run apply first.
+CHECK PASS nothing written

@@ -1,0 +1,135 @@
+### 1-capture.txt
+== identity and ledger (read-only session) 2026-12-24T07:14:29Z
+== pg_dump (single read-only snapshot) 2026-12-24T07:14:29Z
+CAPTURE-OK
+== DONE capture 2026-12-24T07:14:40Z
+### 2-verify.txt
+== restore 2026-12-24T07:14:44Z
+pg_restore exit=0 seconds=20 stderrLines=0
+counts equal on 18 tables; ledger 120
+== restore evidence and sealed I333 evidence 2026-12-24T07:15:05Z
+VERIFY-OK
+== DONE verify 2026-12-24T07:15:33Z
+### 3-plan.txt
+== target identity (read-only session) 2026-12-24T07:15:33Z
+== ceremony plan (read-only, NON-rehearsal) 2026-12-24T07:15:33Z
+PLAN-FILE $W/evidence-standin/plan-20261224T071533Z.json
+PLAN-DIGEST 04a38a67fcaa4e4a40eac3820eba11c4148c3273256aab17d8caefc641c4bfa0
+NEW-ROWS 436 MATCHES 218 NEW-ROWS-DIGEST 4e7ca699128b60afb6969f9f0d503ac118dd6a216a1d622755ba13a2cf12e808
+STORED match_coaches 32045 coaches 386 matches2026 218 coachOverrides 17
+PLAN-OK
+== DONE plan 2026-12-24T07:16:02Z
+### 4-state.txt
+STATE BASELINE (the plan has not been applied)
+state exit 0
+VERDICT-OK baseline
+== DONE state 2026-12-24T07:16:03Z
+### 5-apply-unapproved.txt
+STOP: no approval
+### 6-approve.txt
+APPROVAL-OK plan 04a38a67fcaa4e4a40eac3820eba11c4148c3273256aab17d8caefc641c4bfa0 expires 2026-12-24T10:16:03Z
+== DONE approve 2026-12-24T07:16:03Z
+### 7-rollback-before-apply.txt
+== ROLLBACK 2026-12-24T07:16:59Z
+ROLLBACK REFUSED, nothing written: the live state is not exactly this plan's applied result (unchanged): []
+rollback exit 2
+### 8-apply.txt
+== APPLY 2026-12-24T07:17:00Z
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the writer committed and an independent read-only check of the committed state passed.
+apply exit 0 (0 COMMITTED_VERIFIED, 1 REFUSED_BEFORE_MUTATION, 2 ROLLED_BACK, 3-5 see the tool header). Always run state next; never re-run apply first.
+### 9-state.txt
+STATE PLANNED RESULT PRESENT (exactly the reviewed 436 assignments were added)
+state exit 0
+VERDICT-OK present
+== DONE state 2026-12-24T07:17:57Z
+### 10-apply-again.txt
+== APPLY 2026-12-24T07:17:57Z
+OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+apply exit 1 (0 COMMITTED_VERIFIED, 1 REFUSED_BEFORE_MUTATION, 2 ROLLED_BACK, 3-5 see the tool header). Always run state next; never re-run apply first.
+### 11-rollback-check.txt
+== ROLLBACK 2026-12-24T07:19:20Z
+ROLLBACK CHECK OK (nothing written): would remove batch 200 and its 436 match_coaches rows
+rollback exit 0
+### 12-rollback-wrong-digest.txt
+== ROLLBACK 2026-12-24T07:19:22Z
+ROLLBACK REFUSED, nothing written: the digest given is not this plan's
+rollback exit 2
+### 13-rollback.txt
+== ROLLBACK 2026-12-24T07:19:22Z
+ROLLBACK COMMITTED: batch 200 and its 436 match_coaches rows removed; state equals the plan baseline; reference: stand-in rehearsal
+rollback exit 0
+### 14-state.txt
+STATE BASELINE (the plan has not been applied)
+state exit 0
+VERDICT-OK baseline
+== DONE state 2026-12-24T07:19:25Z
+### 15-rollback-again.txt
+== ROLLBACK 2026-12-24T07:19:25Z
+ROLLBACK REFUSED, nothing written: the live state is not exactly this plan's applied result (unchanged): []
+rollback exit 2
+### 16-reapply.txt
+== APPLY 2026-12-24T07:19:26Z
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the writer committed and an independent read-only check of the committed state passed.
+apply exit 0 (0 COMMITTED_VERIFIED, 1 REFUSED_BEFORE_MUTATION, 2 ROLLED_BACK, 3-5 see the tool header). Always run state next; never re-run apply first.
+### 17-state.txt
+STATE PLANNED RESULT PRESENT (exactly the reviewed 436 assignments were added)
+state exit 0
+VERDICT-OK present
+== DONE state 2026-12-24T07:20:22Z
+### digests
+-- 0
+match_coaches_not_2026 32045 edd7ae042764af480b8ba29e5c0b11fd
+match_coaches_2026 0 d41d8cd98f00b204e9800998ecf8427e
+coaches 386 f15811bb3a6e0e771ffcf260438b3fa8
+matches 17056 86503d7eb6cd6041e1dc51336ce75ff5
+import_batches 132 34a0c4a92307a28d869a5cd3f6b8c619
+data_overrides 147 83fe3615f0abf559ccf0d68e92a6554e
+data_issues 70 b8f5bc8ad41c518f4f1b500f6560c54f
+data_edits 37 7c338e4d3bd52c65a739357bdf169c41
+-- 1
+match_coaches_not_2026 32045 edd7ae042764af480b8ba29e5c0b11fd
+match_coaches_2026 0 d41d8cd98f00b204e9800998ecf8427e
+coaches 386 f15811bb3a6e0e771ffcf260438b3fa8
+matches 17056 86503d7eb6cd6041e1dc51336ce75ff5
+import_batches 132 34a0c4a92307a28d869a5cd3f6b8c619
+data_overrides 147 83fe3615f0abf559ccf0d68e92a6554e
+data_issues 70 b8f5bc8ad41c518f4f1b500f6560c54f
+data_edits 37 7c338e4d3bd52c65a739357bdf169c41
+-- 2
+match_coaches_not_2026 32045 edd7ae042764af480b8ba29e5c0b11fd
+match_coaches_2026 436 bcaf86724113a24f6a2cd1bb057cf623
+coaches 386 f15811bb3a6e0e771ffcf260438b3fa8
+matches 17056 86503d7eb6cd6041e1dc51336ce75ff5
+import_batches 133 3b79974643ac13ea77e7df41f34f5e22
+data_overrides 147 83fe3615f0abf559ccf0d68e92a6554e
+data_issues 70 b8f5bc8ad41c518f4f1b500f6560c54f
+data_edits 37 7c338e4d3bd52c65a739357bdf169c41
+-- 3
+match_coaches_not_2026 32045 edd7ae042764af480b8ba29e5c0b11fd
+match_coaches_2026 436 bcaf86724113a24f6a2cd1bb057cf623
+coaches 386 f15811bb3a6e0e771ffcf260438b3fa8
+matches 17056 86503d7eb6cd6041e1dc51336ce75ff5
+import_batches 133 3b79974643ac13ea77e7df41f34f5e22
+data_overrides 147 83fe3615f0abf559ccf0d68e92a6554e
+data_issues 70 b8f5bc8ad41c518f4f1b500f6560c54f
+data_edits 37 7c338e4d3bd52c65a739357bdf169c41
+-- 4
+match_coaches_not_2026 32045 edd7ae042764af480b8ba29e5c0b11fd
+match_coaches_2026 436 bcaf86724113a24f6a2cd1bb057cf623
+coaches 386 f15811bb3a6e0e771ffcf260438b3fa8
+matches 17056 86503d7eb6cd6041e1dc51336ce75ff5
+import_batches 133 3b79974643ac13ea77e7df41f34f5e22
+data_overrides 147 83fe3615f0abf559ccf0d68e92a6554e
+data_issues 70 b8f5bc8ad41c518f4f1b500f6560c54f
+data_edits 37 7c338e4d3bd52c65a739357bdf169c41
+-- 5
+match_coaches_not_2026 32045 edd7ae042764af480b8ba29e5c0b11fd
+match_coaches_2026 0 d41d8cd98f00b204e9800998ecf8427e
+coaches 386 f15811bb3a6e0e771ffcf260438b3fa8
+matches 17056 86503d7eb6cd6041e1dc51336ce75ff5
+import_batches 132 34a0c4a92307a28d869a5cd3f6b8c619
+data_overrides 147 83fe3615f0abf559ccf0d68e92a6554e
+data_issues 70 b8f5bc8ad41c518f4f1b500f6560c54f
+data_edits 37 7c338e4d3bd52c65a739357bdf169c41

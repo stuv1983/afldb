@@ -1,0 +1,42 @@
+### before
+1280 /coaches/josh-carr-243 status=200 overflow=0 consoleErrors=0 | (no row with "Port Adelaide")
+1280 /coaches/josh-fraser-293 status=200 overflow=0 consoleErrors=0 | (no row with "Carlton")
+1280 /coaches status=200 overflow=0 consoleErrors=0 | Josh Carr — not recorded
+1280 /clubs/port-adelaide status=200 overflow=0 consoleErrors=0 | 2004 Josh Carr 19 3 11
+1280 /records/coaches status=200 overflow=0 consoleErrors=0 | 10 Alastair Clarkson 2005–2025 449 239–205–5 53.8 26 5 4
+1280 off-host requests=0
+390 /coaches/josh-carr-243 status=200 overflow=0 consoleErrors=0 | (no row with "Port Adelaide")
+390 /coaches/josh-fraser-293 status=200 overflow=0 consoleErrors=0 | (no row with "Carlton")
+390 /coaches status=200 overflow=0 consoleErrors=0 | Josh Carr — not recorded
+390 /clubs/port-adelaide status=200 overflow=0 consoleErrors=0 | 2004 Josh Carr 19 3 11
+390 /records/coaches status=200 overflow=0 consoleErrors=0 | 10 Alastair Clarkson 2005–2025 449 239–205–5 53.8 26 5 4
+390 off-host requests=0
+SHOTS-OK
+### after-same-server
+1280 /coaches/josh-carr-243 status=200 overflow=0 consoleErrors=0 | Port Adelaide 2026 23 7–16–0 30.4 0 0 0
+1280 /coaches/josh-fraser-293 status=200 overflow=0 consoleErrors=0 | Carlton 2026 16 12–3–1 78.1 1 0 0
+1280 /coaches status=200 overflow=0 consoleErrors=0 | Josh Carr — not recorded
+1280 /clubs/port-adelaide status=200 overflow=0 consoleErrors=0 | 2004 Josh Carr 19 3 11
+1280 /records/coaches status=200 overflow=0 consoleErrors=0 | 10 Alastair Clarkson 2005–2025 449 239–205–5 53.8 26 5 4
+1280 off-host requests=0
+390 /coaches/josh-carr-243 status=200 overflow=0 consoleErrors=0 | Port Adelaide 2026 23 7–16–0 30.4 0 0 0
+390 /coaches/josh-fraser-293 status=200 overflow=0 consoleErrors=0 | Carlton 2026 16 12–3–1 78.1 1 0 0
+390 /coaches status=200 overflow=0 consoleErrors=0 | Josh Carr — not recorded
+390 /clubs/port-adelaide status=200 overflow=0 consoleErrors=0 | 2004 Josh Carr 19 3 11
+390 /records/coaches status=200 overflow=0 consoleErrors=0 | 10 Alastair Clarkson 2005–2025 449 239–205–5 53.8 26 5 4
+390 off-host requests=0
+SHOTS-OK
+### after-fresh
+1280 /coaches/josh-carr-243 status=200 overflow=0 consoleErrors=0 | Port Adelaide 2026 23 7–16–0 30.4 0 0 0
+1280 /coaches/josh-fraser-293 status=200 overflow=0 consoleErrors=0 | Carlton 2026 16 12–3–1 78.1 1 0 0
+1280 /coaches status=200 overflow=0 consoleErrors=0 | Josh Carr 2026 23
+1280 /clubs/port-adelaide status=200 overflow=0 consoleErrors=0 | 2004 Josh Carr 19 3 11 || Josh Carr 2026 23 7 0 16 30.4
+1280 /records/coaches status=200 overflow=0 consoleErrors=0 | 8 Alastair Clarkson 2005–2026 472 248–219–5 53.1 26 5 4
+1280 off-host requests=0
+390 /coaches/josh-carr-243 status=200 overflow=0 consoleErrors=0 | Port Adelaide 2026 23 7–16–0 30.4 0 0 0
+390 /coaches/josh-fraser-293 status=200 overflow=0 consoleErrors=0 | Carlton 2026 16 12–3–1 78.1 1 0 0
+390 /coaches status=200 overflow=0 consoleErrors=0 | Josh Carr 2026 23
+390 /clubs/port-adelaide status=200 overflow=0 consoleErrors=0 | 2004 Josh Carr 19 3 11 || Josh Carr 2026 23 7 0 16 30.4
+390 /records/coaches status=200 overflow=0 consoleErrors=0 | 8 Alastair Clarkson 2005–2026 472 248–219–5 53.1 26 5 4
+390 off-host requests=0
+SHOTS-OK

@@ -1,0 +1,49 @@
+# Restoring `afldb_dev`: DEV adaptation of Procedure A (cycle 24 Dec 2026 (b), stream data)
+
+`docs/backup-restore.md` §6 Procedure A is written for production. This is the same candidate-first order for the shared DEV database. It
+closes the gap in the ISSUE-419 packet (§3 item 2: "No restore procedure for `afldb_dev` is documented") and is the last-resort rollback for
+ISSUE-409. **Rehearsed on a private stand-in only. It has never been run on shared DEV, and using it there needs the owner's approval.**
+
+Tool: [`scripts/dev-restore.sh`](scripts/dev-restore.sh). No phase drops anything.
+
+```bash
+S=<this directory>/scripts/dev-restore.sh
+# 0. BEFORE the change this protects against, with both settle timers stopped, right after the dump:
+bash $S facts afldb_dev /home/arm/<ops dir>/facts-before.txt                     # PASS: FACTS-OK … ledger=120 120_data_issue_adjudications.sql
+# 1. To restore: stop every writer and prove none runs (the site is down from here to step 4).
+sudo systemctl stop afldb-settle-afl-api.timer afldb-settle-afl-api-brownlow.timer afldb.service
+systemctl is-active afldb.service afldb-settle-afl-api.service afldb-settle-afl-api-brownlow.service   # PASS: inactive three times
+# 2. Restore into a new database beside the live one. The live database is not touched.
+bash $S candidate <dump> <its sha256> /home/arm/<ops dir>/facts-before.txt       # PASS: CANDIDATE-OK <stamp> (fingerprint equal, … lines)
+# 3. Swap. Refuses while any session is connected to either database.
+bash $S swap <stamp>                                                             # PASS: SWAP-OK
+# 4. Start and check.
+sudo systemctl start afldb.service && curl -s http://127.0.0.1:3100/api/health   # PASS: "status":"ok","database":"ok"
+sudo systemctl start afldb-settle-afl-api.timer afldb-settle-afl-api-brownlow.timer
+# To go back: stop as in step 1, then: bash $S unswap <stamp>
+```
+
+STOP: any other output. `CANDIDATE-DIFFERS` lists the differing lines and leaves the live database alone; do not swap until every line is explained.
+Keep `afldb_dev_replaced_<stamp>` until the owner has accepted the result.
+
+**What it costs.** Everything written to `afldb_dev` after the dump is lost, administrator sessions and audit rows included. The restored database has
+a new OID, so an ISSUE-409 plan or approval made before it is refused (observed). `candidate` and `swap` need `sudo -u postgres psql`.
+
+**What the fingerprint covers.** Ledger; owners and grants of schemas and relations; row count of every table; constraints, triggers, functions and
+indexes; sequence values. It does **not** compare row contents (the dump's SHA-256 and `pg_restore --exit-on-error` carry that) and, as in Procedure A,
+`--no-comments` leaves table comments out of the restored database.
+
+## Rehearsal (24 Dec, private cluster `127.0.0.1:55931`, database named `afldb_dev`)
+
+Source: a fresh read-only dump of shared DEV (07:11:23Z, SHA-256 `56868899…20b6c9`). Expected fingerprint: read from shared DEV itself (read-only,
+308 lines), with one line adapted: the stand-in cluster's locale is `C`, DEV's `en_US.UTF-8`.
+
+| Case | Result | Evidence |
+|---|---|---|
+| Restore over a database carrying the 436 ISSUE-409 rows | candidate and swapped database equal to DEV's fingerprint; 2026 coach rows 436 → 0 | [`results/rehearsal.txt`](results/rehearsal.txt) |
+| `unswap` | the replaced database back, its fingerprint equal | same |
+| Wrong dump digest; swap with a session connected | refused, exit 2 | same |
+| Rollback of a complete ISSUE-419 writer run with decisions made on the page | 9 fingerprint lines differed before, none after | [`../419/results/verify.txt`](../419/results/verify.txt) |
+
+The first attempt reported 8 differing lines. They were sort-order differences between the two locales in this tool's own fingerprint, not data; every
+sort is now `COLLATE "C"`. Restore plus grants took under 40 s on the stand-in. `systemctl` steps were not rehearsed.
