@@ -4911,6 +4911,11 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     const search = links.slice(links.indexOf('type="search"'), links.indexOf('/>', links.indexOf('type="search"')));
     expect(search).toContain('placeholder=');
     expect(search).not.toMatch(/\bborder:/);
+    // C4h: the admin settings placeholder preview takes the same edge
+    const settings = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/settings/SearchPlaceholderSettings.tsx'), 'utf8');
+    const preview = settings.slice(settings.indexOf('readOnly'), settings.indexOf('/>', settings.indexOf('readOnly')));
+    expect(preview).toContain('placeholder=');
+    expect(preview).not.toMatch(/\bborder:/);
     // no new root token (the designs' token-completeness contract is unchanged)
     expect(css).not.toContain('--field-border');
   });
