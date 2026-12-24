@@ -1,7 +1,7 @@
 # ISSUE-351 C8 r3 and r4: production reboot pre-check (precondition B22), 24 Dec 2026, cycle c24b stream 351
 
 **PREPARED AND SIMULATED; UNDATED; NOT REVIEWED BY ASTRA; NOT RUN ON PRODUCTION; NOT APPROVED FOR RELEASE.** Authority: owner instruction of 24 Dec 2026, section 4 B22.
-CAND-M `3439bb3f` is unchanged. **§6 records what came later the same day (OD-16 decided; the current tested commit); §1 to §5 stand as written before it.**
+CAND-M `3439bb3f` is unchanged. **§6 and §7 record what came later the same day (OD-16 decided, then its review; §7 has the current tested commit); earlier sections stand as written.**
 
 ## 1. What changed
 
@@ -122,3 +122,25 @@ RUNBOOK §4b as history, not chosen. Nothing was run on production.
 **Limits.** `r1-reboot-check.sh` does not report a stopped timer, so a forgotten restart is visible only through `od16-state` and the closing checklist, which people must run. Late in
 the window row 7r may not name a timer that is running again; that is why `od16-state` comes first there. The stop and start commands were simulated, not run on a real unit.
 Production's installed timer has not been read; step 1 reads it on the day.
+
+## 7. Internal review of the OD-16 steps (rev-351 round 4, 24 Dec 2026)
+
+MERGE-WITH-FIXES: 1 MED, 4 LOW. All are in RUNBOOK §4c and rows 0p, 0r, 7r and Z, with simulation cases; `scripts/`, `SREV4` `f60ee471` and the manifest `f47ad693` are unchanged.
+
+| Found | Done |
+|---|---|
+| R4-M1: an update that installs a new version starts the timer again, so the pause was undone and a healthy sitting stopped | RUNNING after a pause: pause **once** more. Still RUNNING after the second pause: STOP, no third pause, the sitting ends. A later reappearance at row 0r or 7r also allows one repeat, once in a sitting |
+| R4-L1: which admin session | a second `[ADM-ROOT]` session while the hold is active; never the hold's terminal |
+| R4-L2: a failed last update blocked closing | the timer counts as running; record it, look again after the next hourly run, close then. Before row 8 it stays a STOP |
+| R4-L3: exits after row 8 | two rows added: a rollback that does not complete; a STOP at rows 9 to 15 where the release is kept or the decision deferred |
+| R4-L4: a missed check does not run at once | it gets the random delay, so it usually starts within about 15 minutes, after RUNNING was printed; after a reboot, pause again without delay |
+
+**Tested commit T is now `cd297d1e32412341f77f70d1f1ea08370741b02b`.**
+
+| Check at T | Where | Result | Exit |
+|---|---|---|---|
+| [reboot-check-test](../../release-18a018d6-successor-20261201/evidence/reboot-check/c8r4-t5-run.txt) | streamanator | **192 passed, 0 failed** | 0 |
+| [printed-check](../../release-18a018d6-successor-20261201/evidence/printed/c8r4-t5-run.txt) | workstation | **82 passed, 0 failed** | 0 |
+| [succ4-block-test](../../release-18a018d6-successor-20261201/evidence/succ4/c8r4-t5-run.txt) | workstation | **13 of 13** | 0 |
+
+The limits in §6 stand. That the package's install script restarts the timer comes from the public source; production's copy has not been read.
