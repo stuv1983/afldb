@@ -18,6 +18,12 @@ shared DEV and `afldb_test` were not contacted.
 | **E2** staff `type="date"` fields outside a design root join the C4e rule (Classic fill, text and 1 px C4f edge) | 14 staff date fields were left to the browser's own edge, which in Firefox light measures 2.49, 2.25, 2.73 and 2.10:1 on the four Classic surfaces (Chromium 2.99:1 on `--bg-hover`), against 3:1 for SC 1.4.11. `/admin/audit` already had its own rule (C4g) and does not change | 320, 390, 1440 | `/admin/coaches` create panel, `/admin/data-editor` create forms, `/admin/fixtures/2027/new` (the season the page administers), light and dark (synthetic admin, isolated build) | the other Classic fields |
 | **E3** (review RA24-01) the same C4e group gets `min-height: 24px` | The 1 px edge had made these single-line fields 2 px shorter (Chromium 21.3 to 19.3 px). They become 24 px high, so no field is smaller than the browser made it and each meets the 24 px target size of SC 2.5.8 by itself. Text areas are taller already and do not change | 320, 390, 1440 | `/admin/login`, the E2 screens | the fields as they were before C4e |
 
+**Amendment E4 (declared before any E4 code was drafted; owner, 24 December 2026: "fix the Footy Record More button focus ring now").**
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **E4** Footy Record section bar (761 px and wider): the "More" button, and the bar's own section links, which take their ring and padding from the same two rules and have the same fault | On keyboard focus only: the top and bottom of the 3 px yellow ring move inside the ink bar, instead of falling on the cream page above and below it. The ring's left and right sides, the text and the bar's layout stay where they are; the clickable area grows by 7 px on each side | 761, 768, 1024, 1440; the bar and the button do not show at 390 or 320, where the Menu button is measured | Header bar, light and dark, "More" closed and open, Firefox and Chromium, forced colours. Footy Record is not live | The ring in `shots/J2.png` |
+
 RA24-03 and RA24-04 change no rendering (documentation notes, two test assertions).
 
 ## 1. What was tested, exactly
