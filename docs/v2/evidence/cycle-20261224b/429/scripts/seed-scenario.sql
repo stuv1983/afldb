@@ -17,5 +17,15 @@ SELECT md5('c24b429-2025-' || m.id)::uuid::text, 2025, x.code::text, x.code, 'ho
   FROM (VALUES ('brisbane-lions', 'geelong', 4, 'CD_M20250140308'), ('gold-coast', 'essendon', 25, 'CD_M20250142410')) x(home, away, code, id)
   JOIN clubs hc ON hc.slug = x.home JOIN clubs ac ON ac.slug = x.away
   JOIN matches m ON m.season = 2025 AND m.round_code = '1' AND m.home_club_id = hc.id AND m.away_club_id = ac.id;
+-- A SYNTHETIC superseded row beside the first game (an id no result holds, postponed, no date), and one 2027 fixture to come.
+INSERT INTO fixtures (fixture_key, season, round_code, round_number, round_type, match_date, home_club_id, away_club_id, status,
+                      status_reason, source_id, source_record_id)
+SELECT md5('c24b429-super')::uuid::text, 2025, '2', 2, 'home_and_away', NULL, f.home_club_id, f.away_club_id, 'scheduled',
+       'postponed: AFL API status POSTPONED (provider match SYNTH-OLD)', f.source_id, 'SYNTH-OLD'
+  FROM fixtures f WHERE f.source_record_id = 'CD_M20250140308'
+UNION ALL
+SELECT md5('c24b429-next')::uuid::text, 2027, '1', 1, 'home_and_away', '2027-03-18', f.home_club_id, f.away_club_id, 'scheduled',
+       NULL, f.source_id, 'SYNTH-NEXT'
+  FROM fixtures f WHERE f.source_record_id = 'CD_M20250140308';
 SELECT season, count(*)::int AS fixtures FROM fixtures GROUP BY season ORDER BY season;
 COMMIT;

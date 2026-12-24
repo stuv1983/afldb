@@ -168,7 +168,6 @@ export const PLAYED_RESOLUTION_LATERAL = `
          OR (m.home_club_id = f.away_club_id AND m.away_club_id = f.home_club_id))
   ) pl ON true`;
 
-
 // --- provider match identity (AFLDB-ISSUE-429) ------------------------------
 
 /** The source whose `source_record_id` is a stable provider match id on both `fixtures` and `matches`. */
@@ -247,9 +246,9 @@ function isOverdue(matchDate: string | null, todayUtc: string): boolean {
  *
  * UNRESOLVED is reported only for a scheduled home-and-away fixture between two clubs that no result binds, on one of:
  * - the pair has a result in ANOTHER round played on this fixture's own date (two clubs never meet twice in a day), or
- *   one no other fixture accounts for while this fixture is overdue or postponed. This is the provider / AFL Tables round-numbering difference (2025:
- *   the two moved Opening Round games are round 1 in AFL Tables and rounds 3 and 24 at the provider) when the result
- *   carries no provider id to bind by;
+ *   one no other fixture accounts for while this fixture is overdue or postponed. This is the provider / AFL Tables
+ *   round-numbering difference (2025: the two moved Opening Round games are round 1 in AFL Tables and rounds 3 and 24
+ *   at the provider) when the result carries no provider id to bind by;
  * - the pair has a result under a DIFFERENT provider id that belongs to another fixture, with the same home side, while
  *   this fixture is overdue or postponed;
  * - no result yet, but another provider fixture marked rescheduled has the same home and away sides in another round

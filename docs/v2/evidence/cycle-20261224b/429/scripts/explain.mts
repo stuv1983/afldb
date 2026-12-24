@@ -1,5 +1,5 @@
 // Stream 429 (c24b): plans and timings of the season page's two reads, as afldb_app, read only. The SQL is taken from the
-// source files, not retyped. Run: isolated-pg run <db> -- node --import tsx explain.ts (cwd = checkout).
+// source files, not retyped. Run: isolated-pg run <db> -- node --import tsx explain.mts (cwd = checkout).
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
