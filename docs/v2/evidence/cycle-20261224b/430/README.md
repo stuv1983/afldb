@@ -55,11 +55,31 @@ Run `./dev-gate-probe.sh` on the DEV host (anonymous GETs to the loopback port o
 cache header. **Unverified on DEV by design:** the landing after admission, the magic link and the no-JavaScript path, which need
 a code or a mailbox.
 
-## Open point: one Caddy log field
+## Review follow-up (rev-beta, MERGE at `841e618e`, 2 LOW; code `932a95c7`)
 
-After admission in a JavaScript browser the target is returned in the `X-Action-Redirect` response header (observed:
-`/seasons/2027/fixtures?club=richmond;push`). The Caddy log filter strips queries from the request URI, `Location` and `Refresh`,
-but does not name this header, so a visitor's filter or search text can appear there once per admission. Credential-named
-parameters cannot: they are dropped before this point. Read from the configuration, not measured on a running Caddy.
-The fix is one more `multi_regexp` field, identical to `Location`'s, in `deploy/Caddyfile` and `deploy/Caddyfile.production`,
-installed and reloaded on each host. Not done here: it changes host configuration.
+`origin/main` `18ecc91b` is merged in with a normal merge commit.
+
+- **LOW-1, Caddy logs.** After admission in a JavaScript browser the target is returned in the `X-Action-Redirect` response header,
+  which the log filter did not name. Both repository Caddyfiles now apply `Location`'s rules to it, and the closest test
+  (`tests/settle-season-revalidation.test.ts`) covers the field. Measured on Caddy 2.11.9 with each file's own log format and a stub
+  upstream: at `5ef8bff7` the logged value was `/players?q=MARKERVALUE;push`; at `932a95c7` it is `/players`, with 0 lines holding the marker.
+  Both whole files pass `caddy adapt`.
+  - **Nothing was installed. Each host still logs this field until the owner installs the file there and reloads Caddy.**
+  - No pin, manifest or release packet holds the bytes of either file on `main` (their SHA-256 and blob ids appear nowhere on `main` or
+    `claude/c24b-351`). The ISSUE-351 packet reads `Caddyfile.production` from CAND-M's own tree (`f00859d5…`), which is unchanged.
+- **LOW-2, long sign-in links.** The e-mail leaves out `&from=…` when it is over 1,000 encoded characters; that sign-in lands on `/`. The
+  page and the access-code door keep the full target (up to 2,048 characters). Boundary test at 1,000 and 1,001.
+
+Gates at `932a95c7` (streamanator, Node 22.23.2): `npm run typecheck` exit 0; `npm run lint:gate` exit 0; `npm run test:unit`
+**15,067 passed, 1 failed, 24 skipped, exit 1**. The failure is a 30 s timeout in `tests/db-test-rebuild.test.ts` (the test that walks the
+whole `node_modules` tree), which took 0.6 s in the `fb6a4d68` run. That file alone, same revision:
+
+| Run | Revision | Result | Exit |
+|---|---|---|---|
+| 1 and 2 | `932a95c7` | 1,218 passed, 3 failed (all 30 s timeouts), 1 skipped, both times | 1 |
+| 3, control | `fb6a4d68` | 1,221 passed, 0 failed, 1 skipped | 0 |
+| 4 | `932a95c7` | 1,221 passed, 0 failed, 1 skipped | 0 |
+
+The host's SSD was measured 92% busy between runs 1 and 2, and the failing tests walk the file system. Run 4 passes on the unchanged
+revision, so this is attributed to host load. No timeout or assertion was changed. The gate-on build and browser run were not repeated:
+since `fb6a4d68` the only application change is the e-mail link's length limit.
