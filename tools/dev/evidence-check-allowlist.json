@@ -1,0 +1,12 @@
+{
+ "note": "AFLDB-ISSUE-362 evidence-check allowlist. Every entry needs a reason; adding one needs the owner's approval recorded in the commit message and in AFLDB-ISSUE-362 (docs/development/evidence-check.md). RFC 2606/6761 reserved domains (example.*, *.test, *.invalid, *.localhost, *.example) are always allowed and are not listed here.",
+ "emails": [
+  { "value": "admin@afldb.com", "reason": "The public contact address printed in the site footer and About pages (src/app/about/page.tsx)." },
+  { "value": "noreply@anthropic.com", "reason": "The commit attribution trailer required by the repository's commit conventions; not a mailbox of a person." },
+  { "value": "git@github.com", "reason": "SSH remote syntax (git@github.com:owner/repo), not a mailbox." }
+ ],
+ "emailDomains": [],
+ "privateAddresses": [
+  { "value": "10.0.40.100", "reason": "The DEV host's LAN address; already public on main in thousands of committed lines before ISSUE-362's check existed (redaction is an owner decision, REMEDIATION-OPTIONS.md). Allowed so routine DEV evidence does not fail; any OTHER private address is rejected." }
+ ]
+}

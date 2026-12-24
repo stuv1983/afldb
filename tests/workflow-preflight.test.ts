@@ -1,5 +1,6 @@
 /** DB-free regression coverage for the post-ISSUE-139 fail-fast workflow. */
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   existsSync,
   mkdirSync,
@@ -11,6 +12,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -78,6 +80,9 @@ import { QUALIFIED_NODE_MAJORS } from '../tools/v2/rehearsal-resolution-guard.mj
 import { ACTOR_EMAIL, EVIDENCE_PATH, EXPECTED_ROOKIES } from '../tools/v2/rebuild-tier-p';
 import { runBootstrap } from '../tools/dev/bootstrap-worktree';
 import { runMergeReadiness } from '../tools/dev/merge-readiness';
+import * as evidence from '../tools/dev/evidence-check.mjs';
+import * as rollbackFp from '../tools/v2/rollback-fingerprint';
+import * as visualFp from '../tools/v2/visual-db-fingerprint.mjs';
 
 /*
  * A pass-through spawnSync. A test may set `gitOverride` to answer one git invocation itself
@@ -938,6 +943,8 @@ describe('merge readiness report', () => {
     expect(run.stdout).toContain('ahead of main: 1; behind main: 0');
     expect(run.stdout).toContain('migration collision/checksum parity');
     expect(run.stdout).toContain('npm test -- focused: PASS');
+    // AFLDB-ISSUE-362 (RP M-7): the sensitive-evidence gate is part of the report that decides READY.
+    expect(run.stdout).toContain('sensitive-evidence check (ISSUE-362): refs/heads/main..HEAD');
     expect(run.stdout).toContain('Merge readiness: READY');
   });
 
@@ -1442,5 +1449,509 @@ if (cmd === 'run') { const i = rest.indexOf('--'); const r = spawnSync(rest[i + 
       }
       expect(existsSync(join(root, 'ir.log'))).toBe(false);
     }, 150_000);
+  });
+});
+
+/*
+ * AFLDB-ISSUE-362: the sensitive-evidence check. THE REPOSITORY IS PUBLIC, so every positive case is
+ * SYNTHETIC and built at runtime (random digests, split e-mail literals): no realistic value is committed,
+ * and this file passes the check itself.
+ */
+describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
+  const hex = (n: number) => createHash('sha512').update(`issue362-synthetic-${Math.random()}`).digest('hex').slice(0, n);
+  const digits = (n: number) => Array.from({ length: n }, (_, i) => String((i * 7 + 3) % 10)).join('');
+  const mailbox = (local: string, domain: string) => [local, domain].join('@');
+  const policy = evidence.parseAllowlist(JSON.stringify({
+    emails: [{ value: mailbox('contact', 'public-footer.org'), reason: 'synthetic public contact' }],
+    emailDomains: [],
+    privateAddresses: [{ value: ['10', '9', '8', '7'].join('.'), reason: 'synthetic already-public address' }],
+  }));
+  const rules = (line: string) => evidence.scanLine(line, policy);
+
+  describe('authentication digests', () => {
+    it.each([
+      ['a pipe record', () => `auth_users|6|${hex(32)}`],
+      ['a schema-qualified rows= record', () => `public.admin_invites rows=0 md5=${hex(32)}`],
+      ['a tab record with sha256', () => `beta_allowed_emails\t2\t${hex(64)}`],
+      ['a JSON member', () => `{"public.auth_audit_log": {"count": 202, "sha256": "${hex(64)}"}}`],
+      ['a truncated digest', () => `auth_sessions md5 \`${hex(8)}…${hex(4)}\``],
+      ['a labelled short digest', () => `AUTH_USERS_BEFORE count=4 md5=${hex(14)}`.replace('AUTH_USERS_BEFORE', 'auth_users_before')],
+      ['a 64-bit decimal fingerprint', () => `public.auth_users|6|${digits(19)}|-${digits(18)}`],
+      ['a credential column', () => `password_hash ${hex(64)}`],
+      ['a table row naming the table', () => `| auth_users excluding the actor (credential presence) |    5 | ${hex(32)} |`],
+    ])('rejects %s', (_label, make) => {
+      expect(rules(make())).toContain('auth-digest');
+    });
+
+    it('rejects a digest of a file named after an authentication table', () => {
+      expect(rules(`${hex(64)}  evidence/dev/auth_users.tsv`)).toContain('auth-derived-digest');
+    });
+
+    it.each([
+      ['a migration checksum', () => `023_auth_submissions.sql ${hex(64)}`],
+      ['a migration ledger row', () => `030_admin_invites.sql\t${hex(64)}\t2026-09-27 20:53:29+00\t77`],
+      ['a source path', () => `${hex(64)}  src/lib/auth/session.ts`],
+      ['a count-only record', () => 'auth_users|6|count-only'],
+      ['a host-only record', () => 'auth_users 7 host-only'],
+      ['an unrelated digest after a sentence break', () => `no auth_audit_log write. The plan digest is ${hex(64)}`],
+      ['an unrelated digest far from the table', () => `actor auth_users.id 1, my active, fully enrolled Super Admin, through the audited path only; nothing else at all is pinned here: ${hex(64)}`],
+      ['a digest of a public table', () => `players|13365|${hex(32)}`],
+    ])('accepts %s', (_label, make) => {
+      expect(rules(make()).filter((r) => r.startsWith('auth'))).toEqual([]);
+    });
+
+    it('attributes a digest in a Markdown column whose header names the table', () => {
+      const text = [
+        '| Run | Base | `auth_users` before -> after | Raw |',
+        '|---|---|---|---|',
+        `| g1 | snapshot | 4 -> 4 (md5 \`${hex(8)}...\` unchanged) | \`raw/g1/\` |`,
+        '| g2 | rebuild | 0 -> 0 | `raw/g2/` |',
+        '',
+        '| Run | players |',
+        '|---|---|',
+        `| g3 | ${hex(32)} |`,
+      ].join('\n');
+      const found = evidence.scanText('t.md', text, policy);
+      expect(found.map((f: { line: number; rule: string }) => `${f.line}:${f.rule}`)).toEqual(['3:auth-digest']);
+    });
+  });
+
+  describe('other sensitive material', () => {
+    it('accepts reserved test domains and allowlisted addresses, rejects any other address', () => {
+      for (const ok of [mailbox('a', 'example.com'), mailbox('b', 'afldb.test'), mailbox('c', 'x.invalid'),
+        mailbox('d', 'host.localhost'), mailbox('contact', 'public-footer.org'), 'postgresql' + '@16-main.service']) {
+        expect(rules(`mail ${ok}`)).not.toContain('email');
+      }
+      expect(rules(`mail ${mailbox('someone', 'personal-mail.net')}`)).toContain('email');
+    });
+
+    it('rejects a DSN or PGPASSWORD carrying a password, accepts placeholders', () => {
+      const pw = hex(12);
+      expect(rules(`postgresql://afldb_owner:${pw}@127.0.0.1:55432/afldb_v2_x_test`)).toContain('dsn-credential');
+      expect(rules(`PGPASSWORD=${pw} psql`)).toContain('dsn-credential');
+      // A value that is code (a kit deriving PGPASSWORD from a DSN at run time) is not a literal secret.
+      expect(rules('console.log("export PGPASSWORD="+q(decodeURIComponent(u.password)))')).not.toContain('dsn-credential');
+      expect(rules('export PGPASSWORD="$(cat "$SECRET_FILE")"')).not.toContain('dsn-credential');
+      for (const placeholder of ['<password>', '${PW}', '${PW:-x}', '$PW', 'REDACTED', '***', '...', '%s', ...evidence.EXACT_PLACEHOLDERS]) {
+        expect(rules(`postgresql://afldb_owner:${placeholder}@localhost/afldb`), placeholder).not.toContain('dsn-credential');
+      }
+    });
+
+    it('RP R2-2: only the closed placeholder list is exempt, never a look-alike', () => {
+      const tail = hex(6);
+      for (const lookAlike of [`YOUR_${tail}`, `your-${tail}`, `SET_${tail}`, `fill-${tail}`, '$word', `$Word${tail}`,
+        `{${tail}}`, `[${tail}]`, '%PW%', 'changeme', 'change-me', 'CHANGE_ME2', 'xxx', 'REPLACE_ME']) {
+        expect(rules(`postgresql://afldb_owner:${lookAlike}@localhost/afldb`), lookAlike).toContain('dsn-credential');
+        // In an env-style assignment a value starting $ { or [ is read as code (expansion, object, regex), so
+        // only the look-alikes that start like a literal apply there.
+        if (/^[A-Za-z0-9%]/.test(lookAlike)) expect(rules(`AFLDB_SESSION_SECRET=${lookAlike}`), lookAlike).toContain('credential-literal');
+      }
+      // A quoted shell variable is code, not a literal.
+      expect(rules('env AFLDB_SESSION_SECRET="$secret" node app.js')).not.toContain('credential-literal');
+      expect(rules('AFLDB_SESSION_SECRET=CHANGE_ME_TO_48_RANDOM_CHARACTERS')).toEqual([]);
+    });
+
+    it('RP H-1: a generated password is a credential whatever characters it holds; a bare word is not a placeholder', () => {
+      const tail = hex(10);
+      for (const pw of [`ab+${tail}`, `${tail}$x`, `${tail}(1)`, `{${tail}`, `${tail}}`, `${tail}+`, `+${tail}`]) {
+        expect(rules(`postgresql://afldb_owner:${pw}@127.0.0.1/afldb`), 'a generated literal').toContain('dsn-credential');
+        expect(rules(`PGPASSWORD=${pw.replace(/^\$/, 'q')} psql`), 'a generated literal').toContain('dsn-credential');
+      }
+      for (const word of ['password', 'secret', 'pass', 'pw', 'x', 'PASSWORD']) {
+        expect(rules(`postgresql://u:${word}@db.example/afldb`), word).toContain('dsn-credential');
+      }
+      // Only the documentation notation, every part generic, is exempt.
+      expect(rules('scheme://user:password@host')).not.toContain('dsn-credential');
+      const word = ['pass', 'word'].join('');
+      expect(rules(`postgresql://user:${word}@db.internal/afldb`)).toContain('dsn-credential');
+      expect(rules(`postgresql://afldb_app:${word}@host/afldb`)).toContain('dsn-credential');
+    });
+
+    it('treats the published .env.example placeholder (and the same shape on a new line) as a placeholder', () => {
+      const example = readFileSync(join(process.cwd(), '.env.example'), 'utf8').split(/\r?\n/);
+      const dsnLines = example.filter((line) => /:\/\/[^:/@\s]+:[^@\s]+@/.test(line));
+      expect(dsnLines.length).toBeGreaterThan(0);
+      for (const line of dsnLines) expect(rules(line)).not.toContain('dsn-credential');
+      // The shape stream N adds (c24-425 .env.example:91): another role, the same instruction placeholder.
+      const password = /:\/\/[^:/@\s]+:([^@\s]+)@/.exec(dsnLines[0])![1];
+      expect(rules(`#AFLDB_DEV_DATABASE_URL=postgresql://afldb_gate:${password}@localhost:5432/afldb_dev`)).not.toContain('dsn-credential');
+    });
+
+    it('RP L-3: conninfo password=, ROLE ... PASSWORD and *_SECRET= literals; never code or placeholders', () => {
+      const pw = hex(12);
+      expect(rules(`psql "host=db port=5432 user=u password=${pw} dbname=x"`)).toContain('credential-literal');
+      expect(rules(`ALTER ROLE afldb_app WITH LOGIN PASSWORD '${pw}';`)).toContain('credential-literal');
+      expect(rules(`AFLDB_SESSION_SECRET=${pw}`)).toContain('credential-literal');
+      for (const ok of ['password=${PW}', "ALTER ROLE x PASSWORD '<password>'", 'AFLDB_SESSION_SECRET=process.env.X',
+        'AFLDB_SESSION_SECRET=CHANGE_ME', 'AFLDB_REVALIDATE_SECRET=[^[:space:]]+', 'expect(line).toMatch(/password=/i)',
+        'const password = await hash(input)', 'url.searchParams.set("password", value)']) {
+        expect(rules(ok), ok).not.toContain('credential-literal');
+      }
+    });
+
+    it('rejects key, token, password-hash, TOTP and session-cookie shapes', () => {
+      const b64 = (n: number) => Buffer.from(hex(n * 2), 'hex').toString('base64url').slice(0, n);
+      expect(rules(['-----BEGIN', 'OPENSSH PRIVATE KEY-----'].join(' '))).toContain('private-key');
+      expect(rules(`token ${'gh' + 'p_'}${hex(36)}`)).toContain('token');
+      expect(rules(`hash ${'$2b$'}12$${b64(53).replace(/[-_]/g, '.')}`)).toContain('password-hash');
+      expect(rules(`stored ${['scrypt', '32768', '8', '1', b64(22), b64(43)].join('$')}`)).toContain('password-hash');
+      expect(rules(`otpauth://totp/AFLDB:x?secret=${'JBSWY3DPEHPK3PXP'.split('').reverse().join('')}`)).toContain('totp-secret');
+      expect(rules(`Cookie: ${'afldb_' + 'admin'}=${b64(40)}`)).toContain('cookie-value');
+      expect(rules(`Cookie: ${'afldb_' + 'admin'}=\${TOKEN}`)).not.toContain('cookie-value');
+    });
+
+    it('rejects a private address unless allowlisted', () => {
+      expect(rules(`host ${['192', '168', '1', '50'].join('.')}`)).toContain('private-address');
+      expect(rules(`host ${['10', '9', '8', '7'].join('.')}`)).not.toContain('private-address');
+      expect(rules('host 203.0.113.9 and version 10.0.40')).not.toContain('private-address');
+    });
+  });
+
+  describe('baseline', () => {
+    it('fingerprints a line without its sensitive values', () => {
+      const a = evidence.lineFingerprint('auth-digest', `auth_users|6|${hex(32)}`);
+      expect(evidence.lineFingerprint('auth-digest', `auth_users|6|${hex(32)}`)).toBe(a);
+      expect(evidence.lineFingerprint('auth-digest', `auth_users|7|${hex(32)}`)).not.toBe(a);
+      expect(a).toMatch(/^[0-9a-f]{16}$/);
+    });
+
+    it('pins exactly the recorded occurrences: one more of the same line fails', () => {
+      const line = `auth_users|6|${hex(32)}`;
+      const fp = evidence.lineFingerprint('auth-digest', line);
+      const baseline = evidence.parseBaseline(JSON.stringify({ version: 1, entries: [{ path: 'e/fp.txt', rule: 'auth-digest', fp, count: 1 }] }));
+      const one = { path: 'e/fp.txt', line: 1, rule: 'auth-digest', fp };
+      expect(evidence.applyBaseline([one], baseline).fresh).toEqual([]);
+      expect(evidence.applyBaseline([one, { ...one, line: 2 }], baseline).fresh).toHaveLength(1);
+      expect(evidence.applyBaseline([{ ...one, path: 'other/fp.txt' }], baseline).fresh).toHaveLength(1);
+      expect(evidence.applyBaseline([{ ...one, path: 'moved/fp.txt' }], baseline, new Map([['moved/fp.txt', 'e/fp.txt']])).fresh).toEqual([]);
+    });
+
+    it('refuses a malformed baseline or an allowlist entry without a reason', () => {
+      expect(() => evidence.parseBaseline('{"version":1,"entries":[{"path":"a","rule":"email","fp":"zz","count":1}]}')).toThrow();
+      expect(() => evidence.parseAllowlist('{"emails":[{"value":"x","reason":" "}]}')).toThrow();
+    });
+
+    it('the committed baseline and allowlist are well formed and record no digest', () => {
+      const text = readFileSync(join(process.cwd(), evidence.BASELINE_FILE), 'utf8');
+      const raw = JSON.parse(text);
+      expect(raw.approval).toMatch(/NOT acceptance/);
+      expect(evidence.parseBaseline(text).size).toBeGreaterThan(0);
+      expect(raw.entries.reduce((n: number, e: { count: number }) => n + e.count, 0)).toBe(raw.totals.findings);
+      expect(text).not.toMatch(/[0-9a-f]{32}/);
+      evidence.parseAllowlist(readFileSync(join(process.cwd(), evidence.ALLOWLIST_FILE), 'utf8'));
+    });
+  });
+
+  describe('diff parsing', () => {
+    it('reads added lines with post-image numbers and never treats hunk content as a header', () => {
+      const patch = [
+        '\u0000COMMIT abc', 'diff --git a/old.txt b/new.txt', 'similarity index 90%', 'rename from old.txt', 'rename to new.txt',
+        '--- a/old.txt', '+++ b/new.txt', '@@ -3,0 +4,2 @@', '+++ looks like a header', '+second', '@@ -9 +11 @@', '--- removed', '+third',
+      ].join('\n');
+      expect(evidence.parseUnifiedDiff(patch)).toEqual([
+        { path: 'new.txt', oldPath: 'old.txt', line: 4, text: '++ looks like a header', commit: 'abc' },
+        { path: 'new.txt', oldPath: 'old.txt', line: 5, text: 'second', commit: 'abc' },
+        { path: 'new.txt', oldPath: 'old.txt', line: 11, text: 'third', commit: 'abc' },
+      ]);
+    });
+  });
+
+  describe('against a real git repository', () => {
+    let repo = '';
+    afterEach(() => { if (repo) rmSync(repo, { recursive: true, force: true }); repo = ''; });
+    const run = (...args: string[]) => {
+      const lines: string[] = [];
+      const outcome = evidence.runEvidenceCheck(['--repo', repo, ...args], { log: (l: string) => lines.push(l) });
+      return { ...outcome, out: lines.join('\n') };
+    };
+    const commit = (file: string, content: string, message = 'synthetic commit') => {
+      mkdirSync(join(repo, file, '..'), { recursive: true });
+      writeFileSync(join(repo, file), content);
+      git(repo, 'add', '-A');
+      git(repo, '-c', 'user.name=t', '-c', `user.email=${mailbox('t', 'example.test')}`, 'commit', '-q', '--no-verify', '-m', message);
+    };
+
+    it('fails a range in which a commit added a digest later removed, and never prints the value', () => {
+      repo = mkdtempSync(join(tmpdir(), 'afldb-362-'));
+      git(repo, 'init', '-q', '-b', 'main');
+      commit('README.md', 'clean\n');
+      const base = git(repo, 'rev-parse', 'HEAD');
+      const value = hex(32);
+      commit('evidence/fp.txt', `players|10|${hex(32)}\nauth_users|6|${value}\n`);
+      commit('evidence/fp.txt', 'players|10|redone\nauth_users|6|count-only\n');
+      const result = run('--range', `${base}..HEAD`);
+      expect(result.exitCode).toBe(1);
+      expect(result.out).toMatch(/FAIL evidence\/fp\.txt:2: auth-digest \(commit [0-9a-f]{12}\)/);
+      expect(result.out).not.toContain(value);
+      expect(result.out).not.toContain(value.slice(0, 8));
+      // The tip alone is clean: the whole-tree mode passes.
+      expect(run('--all').exitCode).toBe(0);
+    });
+
+    it('checks commit messages, the staged diff, a message file and host-only file names', () => {
+      repo = mkdtempSync(join(tmpdir(), 'afldb-362-'));
+      git(repo, 'init', '-q', '-b', 'main');
+      commit('README.md', 'clean\n');
+      const base = git(repo, 'rev-parse', 'HEAD');
+      commit('notes.md', 'fine\n', `reached ${mailbox('owner', 'personal-mail.net')}`);
+      expect(run('--range', `${base}..HEAD`).out).toMatch(/<commit-message [0-9a-f]{40}>:1: email/);
+
+      writeFileSync(join(repo, 'staged.md'), `| x | y |\n|---|---|\n| beta_login_tokens | ${hex(64)} |\n`);
+      writeFileSync(join(repo, 'kit.host-only.json'), '{}\n');
+      git(repo, 'add', '-A');
+      const staged = run('--staged');
+      expect(staged.exitCode).toBe(1);
+      expect(staged.out).toContain('FAIL staged.md:3: auth-digest');
+      expect(staged.out).toContain('FAIL kit.host-only.json:0: host-only-file');
+
+      const msg = join(repo, 'MSG');
+      writeFileSync(msg, 'subject\n\nPGPASSWORD=' + hex(16) + '\n');
+      expect(run('--message-file', msg).out).toContain('<commit-message>:3: dsn-credential');
+      writeFileSync(msg, 'subject\n\nCo-Authored-By: Claude <' + mailbox('noreply', 'anthropic.com') + '>\n');
+      expect(run('--message-file', msg).exitCode).toBe(0);
+    });
+
+    it('the merge:ready / preflight gate fails closed on a finding and on a refusal', () => {
+      repo = mkdtempSync(join(tmpdir(), 'afldb-362-'));
+      git(repo, 'init', '-q', '-b', 'main');
+      commit('README.md', 'clean\n');
+      git(repo, 'checkout', '-q', '-b', 'topic');
+      commit('e.txt', `admin_invites|2|${hex(32)}\n`);
+      const quiet = (argv: string[], o: { cwd?: string } = {}) => evidence.runEvidenceCheck(argv, { ...o, log: () => {} });
+      const gate = evidence.evidenceGateFindings(repo, { run: quiet });
+      expect(gate).toHaveLength(1);
+      expect(gate[0].status).toBe('FAIL');
+      expect(evidence.evidenceGateFindings(repo, { base: 'refs/heads/absent', run: quiet })[0].status).toBe('FAIL');
+      expect(evidence.evidenceGateStep('deploy', repo, quiet)).toEqual([]);
+      expect(evidence.evidenceGateStep('implementation', repo, quiet).map((f: { label: string }) => f.label))
+        .toEqual([expect.stringContaining('refs/heads/main..HEAD'), expect.stringContaining('staged')]);
+    });
+  });
+
+  describe('RP H-2: digests not on the line that names the table', () => {
+    const authLines = (text: string) => evidence.scanText('e.txt', text, policy)
+      .filter((f: { rule: string }) => f.rule.startsWith('auth')).map((f: { line: number }) => f.line);
+    it('attributes psql aligned output, psql expanded output, a heading and pretty JSON', () => {
+      expect(authLines([` SELECT md5(string_agg(t::text, '|' ORDER BY t::text)) FROM auth_users t;`, '               md5',
+        '----------------------------------', ` ${hex(32)}`, '(1 row)'].join('\n'))).toEqual([4]);
+      expect(authLines(['SELECT count(*), md5(x) FROM auth_sessions x;', '-[ RECORD 1 ]-------', 'count | 3', `md5   | ${hex(32)}`].join('\n'))).toEqual([4]);
+      expect(authLines(['## beta_login_tokens', '', 'x', '## auth_users', hex(64)].join('\n'))).toEqual([5]);
+      // The shape rollback-fingerprint.ts wrote before this branch: JSON.stringify(result, null, 2).
+      const old = JSON.stringify({ tables: { players: { rows: 9, digest: hex(32) }, auth_users: { rows: 4, digest: hex(32) } } }, null, 2);
+      const lines = old.split('\n');
+      expect(authLines(old)).toEqual([lines.findIndex((l) => l.includes('"auth_users"')) + 3]);
+    });
+    it('RP R2-4: one blank line keeps the context; a short space-separated record takes a 40-hex', () => {
+      expect(authLines(['-- auth_users digest', '', hex(64)].join('\n'))).toEqual([3]);
+      expect(rules(`auth_users 6 ${hex(40)}`)).toContain('auth-digest');
+      expect(rules(`${hex(40)}  auth_users`)).toContain('auth-digest');
+      expect(rules(`auth_users rows=6 sha1: ${hex(40)}`)).toContain('auth-digest');
+      expect(rules(`auth_users fix merged in ${hex(40)}`).filter((r) => r.startsWith('auth'))).toEqual([]);
+    });
+    it('attributes delimited records at any distance and slash-qualified names', () => {
+      expect(rules(`auth_users ${'and more words '.repeat(12)}| 4 | ${hex(32)}`)).toContain('auth-digest');
+      expect(rules(`${hex(32)}\t4\t${'x'.repeat(20)}\tauth_users`)).toContain('auth-digest');
+      expect(rules(`db/auth_users|6|${hex(32)}`)).toContain('auth-digest');
+      expect(rules(`auth_users,6,${hex(64)}`)).toContain('auth-digest');
+    });
+    it.each([
+      ['40-hex', () => `auth_users|6|${hex(40)}`], ['56-hex', () => `auth_users ${hex(56)}`], ['96-hex', () => `auth_users ${hex(96)}`],
+      ['0x hex', () => `auth_users 0x${hex(64)}`], ['bytea hex', () => `auth_users \\x${hex(64)}`],
+      ['base64 sha256', () => `auth_users|6|${Buffer.from(hex(64), 'hex').toString('base64')}`],
+      ['a camelCase key', () => `{"authUsers": "${hex(32)}"}`],
+    ])('attributes %s', (_label, make) => {
+      expect(rules(make())).toContain('auth-digest');
+    });
+    it('does not carry the table past another subject, a blank line or a section header', () => {
+      expect(authLines(['SELECT md5(x) FROM auth_users;', 'SELECT md5(y) FROM players;', `      ${hex(32)}`].join('\n'))).toEqual([]);
+      expect(authLines(['auth_users 7 host-only', 'staging.source_records 0 x', `combined ${hex(64)}`].join('\n'))).toEqual([]);
+      expect(authLines(['actor auth_users.id 1', '== plan summary', `  digest ${hex(64)}`].join('\n'))).toEqual([]);
+      expect(authLines(['auth_users unchanged', '', '', hex(64)].join('\n'))).toEqual([]);
+      expect(authLines(['auth_users change merged', `see commit ${hex(40)}`].join('\n'))).toEqual([]);
+    });
+  });
+
+  describe('RP M-4: what is scanned and what is reported as not scanned', () => {
+    const tar = (name: string, body: string) => {
+      const header = Buffer.alloc(512);
+      header.write(name, 0);
+      header.write('0000644\0', 100);
+      header.write(`${Buffer.byteLength(body).toString(8).padStart(11, '0')}\0`, 124);
+      header.write('0', 156);
+      header.write('ustar\u000000', 257, 'latin1');
+      const data = Buffer.alloc(Math.ceil(Buffer.byteLength(body) / 512) * 512);
+      data.write(body);
+      return Buffer.concat([header, data, Buffer.alloc(1024)]);
+    };
+    const found = (path: string, buf: Buffer) => {
+      const unscanned: { path: string; reason: string }[] = [];
+      const decoded = evidence.decodeContent(path, buf);
+      return { decoded, rules: (decoded.texts ?? []).flatMap((t: { name: string; text: string }) => evidence.scanText(t.name, t.text, policy)), unscanned };
+    };
+    it('decodes UTF-16 with a BOM, gzip, tar.gz members and Latin-1', () => {
+      const line = `auth_users|6|${hex(32)}\n`;
+      const le = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(line, 'utf16le')]);
+      expect(found('a.log', le).rules.map((f: { rule: string }) => f.rule)).toEqual(['auth-digest']);
+      const be = Buffer.from(Buffer.from(line, 'utf16le')); be.swap16();
+      expect(found('b.log', Buffer.concat([Buffer.from([0xfe, 0xff]), be])).rules).toHaveLength(1);
+      expect(found('c.json.gz', gzipSync(Buffer.from(line))).rules.map((f: { path: string }) => f.path)).toEqual(['c.json.gz!']);
+      expect(found('d.tgz', gzipSync(tar('inner/fp.txt', line))).rules.map((f: { path: string }) => f.path)).toEqual(['d.tgz!inner/fp.txt']);
+      expect(found('e.txt', Buffer.concat([Buffer.from('caf\xe9 ', 'latin1'), Buffer.from(line)])).rules).toHaveLength(1);
+    });
+    it('names what it cannot scan: binary, a git bundle, an oversize file', () => {
+      expect(evidence.decodeContent('x.png', Buffer.from([0x89, 0x50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2])).unscanned).toBe('binary');
+      expect(evidence.decodeContent('x.bundle', Buffer.from('# v2 git bundle\nabc refs/heads/main\n')).unscanned).toMatch(/git bundle/);
+      expect(evidence.decodeContent('big.json', Buffer.alloc(evidence.MAX_FILE_BYTES + 1, 32)).unscanned).toMatch(/larger than/);
+      expect(evidence.decodeContent('t.txt', Buffer.from('a\u0000b fixture with one NUL')).texts).toHaveLength(1);
+    });
+  });
+
+  describe('RP M-1/M-2/M-3: the baseline pins lines that exist, never new copies; policy changes are findings', () => {
+    let repo = '';
+    afterEach(() => { if (repo) rmSync(repo, { recursive: true, force: true }); repo = ''; });
+    const pinned = `auth_users|6|${hex(32)}`;
+    const commit = (files: Record<string, string>, message = 'synthetic commit') => {
+      for (const [file, content] of Object.entries(files)) {
+        mkdirSync(join(repo, file, '..'), { recursive: true });
+        writeFileSync(join(repo, file), content);
+      }
+      git(repo, 'add', '-A');
+      git(repo, '-c', 'user.name=t', '-c', `user.email=${mailbox('t', 'example.test')}`, 'commit', '-q', '--no-verify', '-m', message);
+    };
+    const baselineFor = (entries: { path: string; line: string; count?: number }[]) => JSON.stringify({ version: 1, entries:
+      entries.map((e) => ({ path: e.path, rule: 'auth-digest', fp: evidence.lineFingerprint('auth-digest', e.line), count: e.count ?? 1 })) });
+    const allow = JSON.stringify({ emails: [], emailDomains: [], privateAddresses: [] });
+    const setup = () => {
+      repo = mkdtempSync(join(tmpdir(), 'afldb-362-'));
+      git(repo, 'init', '-q', '-b', 'main');
+      commit({ 'e/old.txt': `header\n${pinned}\n`, [evidence.BASELINE_FILE]: baselineFor([{ path: 'e/old.txt', line: pinned }]), [evidence.ALLOWLIST_FILE]: allow });
+      git(repo, 'checkout', '-q', '-b', 'topic');
+      return git(repo, 'rev-parse', 'HEAD');
+    };
+    const range = (base: string) => {
+      const lines: string[] = [];
+      const r = evidence.runEvidenceCheck(['--repo', repo, '--policy-from-repo', '--range', `${base}..HEAD`], { log: (l: string) => lines.push(l) });
+      return { ...r, out: lines.join('\n') };
+    };
+    it('fails a pinned line copied into another file, passes it moved or its file edited elsewhere', () => {
+      const base = setup();
+      commit({ 'e/old.txt': `header changed\n${pinned}\n` });
+      expect(range(base).exitCode, range(base).out).toBe(0);
+      commit({ 'e/copy.txt': `${pinned}\n` });
+      const copied = range(base);
+      expect(copied.exitCode).toBe(1);
+      expect(copied.out).toContain('FAIL e/copy.txt:1: auth-digest');
+      expect(copied.out).not.toContain(pinned.split('|')[2]);
+      git(repo, 'reset', '-q', '--hard', 'HEAD~1');
+      rmSync(join(repo, 'e/old.txt'));
+      // Into a file git does not pair as a rename (little else in common).
+      commit({ 'e/new-home.txt': `${Array.from({ length: 20 }, (_, i) => `unrelated ${i}`).join('\n')}\n${pinned}\n` });
+      expect(range(base).exitCode, range(base).out).toBe(0);
+    });
+    it('fails a second copy added in the same file, and one added only by a merge commit', () => {
+      const base = setup();
+      commit({ 'e/old.txt': `header\n${pinned}\n${pinned}\n` });
+      expect(range(base).exitCode).toBe(1);
+      git(repo, 'reset', '-q', '--hard', 'HEAD~1');
+      git(repo, 'checkout', '-q', '-b', 'side');
+      commit({ 'side.txt': 'side\n' });
+      git(repo, 'checkout', '-q', 'topic');
+      commit({ 'topic.txt': 'topic\n' });
+      git(repo, '-c', 'user.name=t', '-c', `user.email=${mailbox('t', 'example.test')}`, 'merge', '-q', '--no-ff', '--no-commit', 'side');
+      writeFileSync(join(repo, 'e/old.txt'), `header\n${pinned}\n${pinned}\n`);
+      git(repo, 'add', '-A');
+      git(repo, '-c', 'user.name=t', '-c', `user.email=${mailbox('t', 'example.test')}`, 'commit', '-q', '--no-verify', '-m', 'evil merge');
+      const merged = range(base);
+      expect(merged.exitCode, merged.out).toBe(1);
+      expect(merged.out).toMatch(/1 merge commit\(s\) covered by the whole-file pass/);
+    });
+    it('reports a policy change without an approval trailer as FAIL and keeps the base policy', () => {
+      const base = setup();
+      void base;
+      const quiet = (argv: string[], o: { cwd?: string } = {}) => evidence.runEvidenceCheck(argv, { ...o, log: () => {} });
+      const extra = `beta_login_tokens|1|${hex(32)}`;
+      commit({ 'e/more.txt': `${extra}\n`, [evidence.BASELINE_FILE]: baselineFor([{ path: 'e/old.txt', line: pinned }, { path: 'e/more.txt', line: extra }]) });
+      const unapproved = evidence.evidenceGateFindings(repo, { run: quiet });
+      expect(unapproved[0]).toMatchObject({ status: 'FAIL', label: expect.stringContaining('without an owner approval trailer') });
+      expect(unapproved.find((f: { label: string }) => f.label.includes('..HEAD'))?.status).toBe('FAIL');
+      commit({ 'note.txt': 'x\n', [evidence.BASELINE_FILE]: `${baselineFor([{ path: 'e/old.txt', line: pinned }, { path: 'e/more.txt', line: extra }])}\n` },
+        `pin more\n\n${evidence.POLICY_APPROVAL_TRAILER}: owner decision D-TEST-1`);
+      const approved = evidence.evidenceGateFindings(repo, { run: quiet });
+      expect(approved[0]).toMatchObject({ status: 'WARN', details: [expect.stringContaining('owner decision D-TEST-1')] });
+      // A PENDING trailer is not an approval; an approval on a later (empty) commit is.
+      commit({ [evidence.BASELINE_FILE]: `${baselineFor([{ path: 'e/old.txt', line: pinned }, { path: 'e/more.txt', line: extra }])}\n\n` },
+        `touch baseline\n\n${evidence.POLICY_APPROVAL_TRAILER}: PENDING owner decision D-TEST-2`);
+      const pending = evidence.evidenceGateFindings(repo, { run: quiet });
+      expect(pending[0]).toMatchObject({ status: 'FAIL', details: expect.arrayContaining([expect.stringContaining('approval pending')]) });
+      git(repo, '-c', 'user.name=t', '-c', `user.email=${mailbox('t', 'example.test')}`, 'commit', '-q', '--no-verify', '--allow-empty', '-m',
+        `approve\n\n${evidence.POLICY_APPROVAL_TRAILER}: owner decision D-TEST-2`);
+      expect(evidence.evidenceGateFindings(repo, { run: quiet })[0]).toMatchObject({ status: 'WARN' });
+      expect(evidence.POLICY_FILES).toEqual(expect.arrayContaining([evidence.BASELINE_FILE, evidence.ALLOWLIST_FILE]));
+    });
+  });
+
+  describe('RP M-6/M-7: the generators never report a pass that did not compare the authentication tables', () => {
+    let repo362 = '';
+    afterEach(() => { if (repo362) rmSync(repo362, { recursive: true, force: true }); repo362 = ''; });
+    const recorded = { database: 'x', tables: { players: { rows: 9, digest: 'abc' }, auth_users: { rows: 4, digest: 'host-only' } } };
+    it('rollback --compare: NOT COMPARED (exit 3) without both sidecars, IDENTICAL only when compared', () => {
+      const a = recorded;
+      const missing = rollbackFp.compareFingerprints({ a, b: a, aHost: null, bHost: null });
+      expect(missing.exitCode).toBe(3);
+      expect(missing.lines.join('\n')).toMatch(/NOT COMPARED/);
+      expect(missing.lines).not.toContain('IDENTICAL');
+      const oneSide = rollbackFp.compareFingerprints({ a, b: a, aHost: { auth_users: { rows: 4, digest: 'd1' } }, bHost: null });
+      expect(oneSide.exitCode).toBe(3);
+      const allowed = rollbackFp.compareFingerprints({ a, b: a, aHost: null, bHost: null, allowMissingHostOnly: true });
+      expect(allowed).toMatchObject({ exitCode: 0, lines: expect.arrayContaining([expect.stringMatching(/^IDENTICAL EXCEPT NOT COMPARED: auth_users/)]) });
+      const host = { auth_users: { rows: 4, digest: hex(32) } };
+      const equal = rollbackFp.compareFingerprints({ a, b: a, aHost: host, bHost: { auth_users: { ...host.auth_users } } });
+      expect(equal).toEqual({ exitCode: 0, lines: ['host-only auth_users: EQUAL', 'IDENTICAL'] });
+      const differ = rollbackFp.compareFingerprints({ a, b: a, aHost: host, bHost: { auth_users: { rows: 4, digest: hex(32) } } });
+      expect(differ.exitCode).toBe(1);
+      expect(differ.lines).toContain('host-only auth_users: DIFFER');
+      expect(differ.lines.join('\n')).not.toContain(host.auth_users.digest);
+      expect(rollbackFp.compareHostOnly(host, host)).toEqual(['host-only auth_users: EQUAL']);
+      expect(rollbackFp.hostOnlyTables(a)).toEqual(['auth_users']);
+    });
+    it('visual fingerprint: the auth digest is never printed or combined, and an unset target says so', () => {
+      const secret = hex(32);
+      const rows = (d: string) => [{ table: 'players', rows: 9, digest: 'p' }, { table: 'auth_users', rows: 4, digest: d }];
+      const out = visualFp.formatFingerprint('db', rows(secret));
+      expect(out.stdout).toContain('auth_users 4 host-only');
+      expect(out.stdout.join('\n')).not.toContain(secret);
+      expect(out.hostOnly).toEqual([`auth_users 4 ${secret}`]);
+      expect(visualFp.formatFingerprint('db', rows(hex(32))).stdout).toEqual(out.stdout);
+      expect(visualFp.hostOnlyDisposition(undefined, 1).line).toMatch(/NOT RETAINED and NOT COMPARED/);
+      expect(() => visualFp.hostOnlyDisposition(join(process.cwd(), 'x.host-only'), 1)).toThrow(/outside the repository/);
+      expect(() => visualFp.hostOnlyDisposition(join(tmpdir(), 'x.txt'), 1)).toThrow(/host-only/);
+      expect(visualFp.hostOnlyDisposition(join(tmpdir(), 'x.host-only'), 1).write).toBe(true);
+    });
+    it('the gate is wired: preflight merge mode runs it, merge:ready and preflight feed it into the report', () => {
+      repo362 = mkdtempSync(join(tmpdir(), 'afldb-362-'));
+      git(repo362, 'init', '-q', '-b', 'main');
+      writeFileSync(join(repo362, 'README.md'), 'x\n');
+      git(repo362, 'add', '-A');
+      git(repo362, '-c', 'user.name=t', '-c', `user.email=${mailbox('t', 'example.test')}`, 'commit', '-q', '--no-verify', '-m', 'init');
+      const quiet = (argv: string[], o: { cwd?: string } = {}) => evidence.runEvidenceCheck(argv, { ...o, log: () => {} });
+      const merge = evidence.evidenceGateStep('merge', repo362, quiet);
+      expect(merge.map((f: { label: string }) => f.label)).toEqual([expect.stringContaining('refs/heads/main..HEAD')]);
+      expect(merge[0].status).toBe('PASS');
+      for (const [file, call] of [['preflight.ts', 'evidenceGateStep\\(options\\.mode, PROJECT_ROOT\\)'], ['merge-readiness.ts', 'evidenceGateFindings\\(root\\)']]) {
+        const source = readFileSync(join(__dirname, '..', 'tools', 'dev', file), 'utf8').replace(/\r\n/g, '\n');
+        expect(source).toMatch(new RegExp(`for \\(const finding of ${call}\\) \\{?\\s*report\\.add\\(finding\\.status, finding\\.label, finding\\.details\\)`));
+      }
+    });
+  });
+
+  it('the kits that fingerprint authentication tables keep the digest host-only', () => {
+    for (const file of ['tools/v2/visual-db-fingerprint.mjs', 'tools/v2/rollback-fingerprint.ts']) {
+      const text = readFileSync(join(process.cwd(), file), 'utf8');
+      expect(text).toMatch(/isSensitiveTable\(/);
+      expect(text).toMatch(/host-only/);
+    }
+    expect(evidence.isSensitiveTable('public.auth_users')).toBe(true);
+    expect(evidence.isSensitiveTable('beta_login_tokens')).toBe(true);
+    expect(evidence.isSensitiveTable('players')).toBe(false);
   });
 });
