@@ -449,13 +449,14 @@ runs (the arguments can carry credentials).
 A skip is never a pass. Every skip on Linux Node 22 with every prerequisite present is listed here with where it runs
 instead. Blocked = needs an owner input that is not available; it is counted as blocked, never as passed.
 
-**DB-free (`npm run test:unit`), 24 skips:**
+**DB-free (`npm run test:unit`), 25 skips:**
 
 | Tests | File | Why | Runs elsewhere? |
 |---|---|---|---|
 | 19 | `special-records-replay-parity` | DB-backed blocks | yes: the integration list includes the file |
 | 1 | `fitzroy-core-import` alias reference | DB-backed block | yes: the integration list includes the file |
 | 1 | `db-test-rebuild` inverse refusal | `[requires a non-22 Node]`: on Node 22 there is nothing to refuse | yes: runs on any other major (Windows Node 26) |
+| 1 | `workflow-preflight` worktree held open by a process | `[requires Windows: directory locks]`: Linux lets a directory in use be removed | yes: Windows |
 | 1 | `external-grids-import` real archive | opt-in `AFLDB_LEGACY_SQLITE` (another project's file) | the tracked-corpus reconstruction (4 tests) carries the coverage |
 | 2 | `v2-brownlow-production-correction` B1, B2 | need `AFLDB_BROWNLOW_REHEARSAL_SOURCE_ROOT` (re-pinned 2025 sources) | yes: run with the root set (AFLDB-ISSUE-413) |
 
