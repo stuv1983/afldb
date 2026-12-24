@@ -594,6 +594,7 @@ describe('a replaced fixture an administrator voided (AFLDB-ISSUE-431): the sett
   const postponed = () => ({ ...records().find((r) => r.providerId === R1)!, status: 'POSTPONED' });
   const moved = () => preMatch(records().find((r) => r.providerId === R1)!, NEW_ID, (copy) => {
     copy.round = clone(round6.round);
+    copy.utcStartTime = round6.utcStartTime; // the replacement is played on another date; the stage refuses two ids on one
     copy.metadata = { ...(copy.metadata ?? {}), prematch_label: 'Rescheduled Match' };
   });
   const ACK = ['POSTPONED', 'CANCELLED'];
