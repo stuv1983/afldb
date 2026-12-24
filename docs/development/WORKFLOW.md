@@ -173,16 +173,18 @@ Do not escalate merely because a test failed.
 
 ## Standard issue lifecycle
 
-The operator updates the primary `main` checkout first. From that clean checkout, create one new
-worktree at the exact fetched `origin/main` SHA:
+The operator updates the `main` checkout first. From that clean checkout, create one new worktree at
+the exact fetched `origin/main` SHA. On the owner's workstation use the cycle layout:
 
 ```bash
-npm run worktree:bootstrap -- --issue NNN --branch codex/issue-NNN
+npm run worktree:bootstrap -- --cycle YYYYMMDD --workstream issue-NNN --issue NNN --branch codex/issue-NNN
 ```
+
+`--issue NNN --branch codex/issue-NNN` alone still creates the older sibling `../afldb-issue-NNN`.
 
 Use `claude/issue-NNN` or another reviewed branch name as appropriate. The bootstrap fetches
 `origin/main`, requires local `main` to equal it, refuses an existing branch, directory or worktree,
-and never deletes or silently reuses anything. `--copy-handoff AFLDB-ISSUE-NNN.md` may copy only an
+and never silently reuses anything. If it fails part-way it undoes only what that run created. `--copy-handoff AFLDB-ISSUE-NNN.md` may copy only an
 explicitly named same-issue Markdown handoff; main must otherwise be clean, and no other untracked
 file is copied or ignored.
 
