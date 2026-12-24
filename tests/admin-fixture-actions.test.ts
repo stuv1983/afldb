@@ -1077,9 +1077,21 @@ describe('the diagnostics report and never refuse (§27)', () => {
     { id: 9, slug: 'geelong', name: 'Geelong', organizationId: 9 },
   ];
   const run = (fixtures: ReturnType<typeof fixture>[]) => classifyFixtureDiagnostics({
-    fixtures, playedWithoutFixture: [], eligibleClubs: clubs,
+    fixtures, playedWithoutFixture: [], eligibleClubs: clubs, settleReview: null,
   });
   const codes = (fixtures: ReturnType<typeof fixture>[]) => run(fixtures).map((d) => d.code);
+
+  it('names every provider update the last settle held back, one warning each (AFLDB-ISSUE-433)', () => {
+    const held = (providerId: string, stored: boolean) => ({ providerId, stored, fixture: `Round 1, Richmond v Carlton (2027-03-18)`, reasons: ['Why.'] });
+    const report = classifyFixtureDiagnostics({
+      fixtures: [fixture()], playedWithoutFixture: [], eligibleClubs: clubs,
+      settleReview: { acquiredAt: null, settledAt: '2027-03-01 02:00 UTC', held: [held('CD_M1', false), held('CD_M2', true)] },
+    }).filter((d) => d.code === 'provider_update_held');
+    expect(report.map((d) => [d.severity, d.message])).toEqual([
+      ['warning', 'The AFL API settle of 2027-03-01 02:00 UTC held back Round 1, Richmond v Carlton (2027-03-18), provider match CD_M1. Why. It is not in the fixture list.'],
+      ['warning', 'The AFL API settle of 2027-03-01 02:00 UTC held back Round 1, Richmond v Carlton (2027-03-18), provider match CD_M2. Why. The stored fixture is unchanged and may be out of date.'],
+    ]);
+  });
 
   it('names the rows of an identity conflict or an uncertain fixture, one line each (AFLDB-ISSUE-429)', () => {
     const related = {
@@ -1095,7 +1107,7 @@ describe('the diagnostics report and never refuse (§27)', () => {
         { ...base, fixtureKey: 'later', roundCode: '6', roundNumber: 6, matchDate: '2027-03-25', relatedMatch: null, overdue: true },
         { ...base, fixtureKey: 'hint', roundCode: '7', roundNumber: 7, matchDate: null, playedReason: 'uncertain_other_meeting' },
       ],
-      playedWithoutFixture: [], eligibleClubs: clubs,
+      playedWithoutFixture: [], eligibleClubs: clubs, settleReview: null,
     });
     const of = (code: string) => report.filter((d) => d.code === code);
     expect(of('fixture_identity_uncertain')).toMatchObject([
@@ -1333,7 +1345,7 @@ describe('the admin list shows unconfirmed and label fixtures (ISSUE-229)', () =
   };
   const clubs = [{ id: 7, slug: 'richmond', name: 'Richmond', organizationId: 7 }];
   const run = (fixtures: (typeof base)[]) =>
-    classifyFixtureDiagnostics({ fixtures, playedWithoutFixture: [], eligibleClubs: clubs });
+    classifyFixtureDiagnostics({ fixtures, playedWithoutFixture: [], eligibleClubs: clubs, settleReview: null });
 
   it('renders a label as TBC with the slot description, never as a club name', () => {
     expect(participantText({ clubName: null, placeholder: '7th' })).toEqual({ text: 'TBC (7th)', tbc: true });

@@ -13,7 +13,7 @@
  * POSTPONED / CANCELLED / ABANDONED / TBC payload has ever been observed.
  */
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -33,7 +33,10 @@ import {
 import { parseAflApiIdentities } from '@/lib/acquisition/afl-api-bundle';
 import { AFL_API_RESCHEDULED_PREMATCH_LABEL, hasAflApiRescheduledLabel } from '../packages/acquisition/src/fixture-contract';
 
-import { parseFixtureScheduleArgs, runFixtureScheduleCli } from '../tools/current-season/settle-afl-api-fixture-schedule';
+import { feedNotProved, needsAttention } from '../src/lib/acquisition/afl-api-fixture-writer';
+import {
+  EXIT_NEEDS_REVIEW, describeOutcome, parseFixtureScheduleArgs, runFixtureScheduleCli, stageFixtureSnapshot,
+} from '../tools/current-season/settle-afl-api-fixture-schedule';
 
 const root = join(__dirname, '..');
 const readJson = (...parts: string[]): unknown => JSON.parse(readFileSync(join(root, ...parts), 'utf8'));
@@ -521,6 +524,8 @@ describe('evaluateAflApiFixtureLifecycle and stageAflApiFixtureFeed (AFLDB-ISSUE
     expect(stage.refused.map((r) => [r.providerId, r.refusals[0].code])).toEqual([
       ['CD_M20260142901', 'feed_collision'], ['CD_M20260142999', 'feed_collision'],
     ]);
+    // AFLDB-ISSUE-433: the evaluated records are kept, so the writer can decide the two rows without refusing the feed.
+    expect(stage.collided.scheduled.map((p) => p.identity.sourceRecordId)).toEqual(['CD_M20260142901', 'CD_M20260142999']);
     expect(() => stageAflApiFixtureFeed([], ctx, { season: 1999 })).toThrow(/not declared/);
   });
 });
@@ -555,6 +560,79 @@ describe('settle-afl-api-fixture-schedule CLI: immutable snapshot and validation
   it('refuses a snapshot whose bytes changed after acquisition', async () => {
     const projectRoot = snapshotRoot((dir) => writeFileSync(join(dir, '00-season-matches.json'), '{"matches":[]}'));
     await expect(runFixtureScheduleCli(['--label', 'snap-1', '--validate-only'], { projectRoot, log: () => {} })).rejects.toThrow(/sha256 mismatch/);
+  });
+
+  it('takes feed completeness and the acquisition time from the snapshot (AFLDB-ISSUE-433)', () => {
+    const args = parseFixtureScheduleArgs(['--label', 'snap-1', '--validate-only']);
+    const rewrite = (edit: (feed: { meta: { pagination: Record<string, unknown> } }) => void, acquiredAt?: string) => snapshotRoot((dir) => {
+      const feed = JSON.parse(readFileSync(join(dir, '00-season-matches.json'), 'utf8'));
+      edit(feed);
+      const bytes = JSON.stringify(feed);
+      writeFileSync(join(dir, '00-season-matches.json'), bytes);
+      const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
+      manifest.files[0].sha256 = createHash('sha256').update(bytes).digest('hex');
+      writeFileSync(join(dir, 'manifest.json'), JSON.stringify({ ...manifest, acquired_at: acquiredAt }));
+    });
+    expect(stageFixtureSnapshot(rewrite(() => {}, '2026-03-01T00:00:00.000Z'), args).feed).toEqual({ acquiredAt: '2026-03-01T00:00:00.000Z', gaps: [] });
+    expect(stageFixtureSnapshot(rewrite(() => {}), args).feed.acquiredAt).toBeNull();
+    const cut = stageFixtureSnapshot(rewrite((f) => { f.meta.pagination.numEntries = 230; }), args).feed;
+    expect(cut.gaps.map((g) => g.reason)).toEqual(['pagination_mismatch']);
+    const silent = stageFixtureSnapshot(rewrite((f) => { delete f.meta.pagination.numEntries; }), args).feed;
+    expect(silent.gaps.map((g) => g.reason)).toEqual(['pagination_missing']);
+  });
+
+  it('proves "no longer listed" only from a complete feed acquired within 48 hours', () => {
+    const now = new Date('2026-03-10T00:00:00.000Z');
+    const at = (acquiredAt: string | null, gaps: { reason: string; detail: string }[] = []) => feedNotProved({ acquiredAt, gaps }, now);
+    expect(at('2026-03-08T00:00:00.000Z')).toBeNull();
+    expect(at('2026-03-07T23:59:59.000Z')).toMatch(/more than 48 hours/);
+    expect(at('2026-03-10T01:00:00.000Z')).toMatch(/future/);
+    expect(at(null)).toMatch(/acquired_at/);
+    expect(at('2026-03-09T00:00:00.000Z', [{ reason: 'pagination_missing', detail: '' }])).toMatch(/pagination_missing/);
+    expect(feedNotProved(undefined, now)).toMatch(/no evidence/);
+  });
+
+  it('prints one REVIEW line per held reason and per clash, and needs attention for a held row or a new clash only', () => {
+    const base = {
+      status: 'applied', refusals: [], actions: [], unmentionedOwnedRows: [], possiblyReidentified: [], held: [], clashes: [], batchId: '1',
+    } as const;
+    const clash = { providerId: 'CD_M2', fixture: 'Round 1, A v B (2026-05-14)', other: 'afl_api:CD_M1', kind: 'same_pair', otherListed: false, isNew: true } as const;
+    const held = { providerId: 'CD_M3', fixture: 'Round 2, C v D (2026-05-15)', stored: false, reasons: [{ code: 'club_already_scheduled', detail: 'Why.' }] } as const;
+    const lines = describeOutcome({ ...base, held: [held], clashes: [clash] }).filter((l) => l.startsWith('REVIEW'));
+    expect(lines).toEqual([
+      'REVIEW HELD CD_M3 club_already_scheduled: Round 2, C v D (2026-05-15). Why. It is not stored.',
+      'REVIEW CLASH CD_M2 and afl_api:CD_M1: Round 1, A v B (2026-05-14). Two scheduled fixtures hold this pair in the round; '
+        + 'both are kept. This feed does not list afl_api:CD_M1. New in this run.',
+    ]);
+    expect(needsAttention(base)).toBe(false);
+    expect(needsAttention({ ...base, held: [held] })).toBe(true);
+    expect(needsAttention({ ...base, clashes: [clash] })).toBe(true);
+    expect(needsAttention({ ...base, clashes: [{ ...clash, isNew: false }] })).toBe(false);
+    expect(EXIT_NEEDS_REVIEW).toBe(3);
+  });
+
+  it('the Brownlow vote chain never reaches this settle or the fixtures table (AFLDB-ISSUE-433)', () => {
+    const chain = readFileSync(join(root, 'deploy', 'afldb-settle-afl-api-brownlow.sh'), 'utf8');
+    expect(chain).toContain('tools/current-season/settle-afl-api-fixtures.ts');
+    expect(chain).not.toContain('settle-afl-api-fixture-schedule');
+    // Walk every relative and '@/' import of the four tools it runs.
+    const seen = new Set<string>();
+    const queue = [...chain.matchAll(/tools\/current-season\/[a-z-]+\.ts/g)].map((m) => join(root, m[0]));
+    expect(new Set(queue).size).toBeGreaterThanOrEqual(4);
+    while (queue.length > 0) {
+      const file = queue.pop()!;
+      if (seen.has(file)) continue;
+      seen.add(file);
+      const code = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+      expect(code, `${file} must not touch the fixtures table`).not.toMatch(/\b(FROM|JOIN|INTO|UPDATE)\s+fixtures\b/);
+      for (const [, spec] of code.matchAll(/(?:from|import)\s*\(?\s*'((?:\.|@\/)[^']*)'/g)) {
+        const target = spec.startsWith('@/') ? join(root, 'src', spec.slice(2)) : join(file, '..', spec);
+        const hit = [target, `${target}.ts`, `${target}.tsx`, join(target, 'index.ts')].find((p) => /\.tsx?$/.test(p) && existsSync(p));
+        if (hit !== undefined) queue.push(hit);
+      }
+    }
+    expect(seen.size).toBeGreaterThan(10);
+    expect([...seen].filter((f) => /afl-api-fixture-writer|fixture-schedule/.test(f))).toEqual([]);
   });
 
   it('parses only the documented flags, one mode, exact acknowledgements', () => {

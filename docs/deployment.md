@@ -1779,6 +1779,21 @@ switch enabled as well as its own two gates; with it off the unit fails visibly
 at step 1. Automatic `revalidateSeason()` is not wired (D-232-3); the AFL API
 fixture-schedule settle posts none either (AFLDB-ISSUE-411 keeps D-232-3).
 
+**Fixture-schedule settle: held rows and exit status (AFLDB-ISSUE-433).** `settle-afl-api-fixture-schedule.ts` is run by an
+operator, or by the attended window tool `afl-api-fixture-window.ts`. No systemd unit runs it. It is not
+`settle-afl-api-fixtures.ts`, which the Brownlow chain runs and which never touches the `fixtures` table.
+
+| Exit | Meaning | What to do |
+|---|---|---|
+| 0 | Settled | Nothing |
+| 1 | Refused or failed; nothing was written | Read the `REFUSED` lines. Usually: acquire a fresh snapshot |
+| 3 | Settled, but a fixture was held back, or was written beside a stored fixture it clashes with | Read the `REVIEW` lines, or the season's diagnostics in Admin > Fixtures |
+
+One fixture never stops the season. A held row keeps its stored fixture unchanged and is reported on every run until it is
+resolved. When the provider reissues a fixture under a new id, the new row is written only if the feed is proved complete,
+was acquired within 48 hours, and no longer lists the old id. Both fixtures are then kept. The window tool treats any
+non-zero exit as HALT.
+
 **Brownlow timer policy and the count window.** On DEV the timer is permanently
 enabled once installed (AFLDB-ISSUE-232 E1). **On PROD, AFLDB-ISSUE-316 supersedes
 that: the Brownlow timer stays disabled and inactive until step C8 (count week),

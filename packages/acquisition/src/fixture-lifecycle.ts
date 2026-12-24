@@ -185,6 +185,11 @@ export type AflApiFixtureStage = {
   deferred: readonly { providerId: string | null; providerStatus: string }[];
   refused: readonly AflApiFixtureStageRefusal[];
   collisions: readonly AflApiFixtureCollision[];
+  /**
+   * The records whose ONLY refusal is a feed collision (they are in `refused` too), as evaluated: the writer decides
+   * them row by row, so one colliding pair cannot stop the season (AFLDB-ISSUE-433).
+   */
+  collided: { scheduled: readonly AflApiFixtureProjection[]; transitions: readonly AflApiFixtureTransition[] };
   /** Every observed status string with its count, verbatim (the evidence surface, B2). */
   statusCounts: Readonly<Record<string, number>>;
 };
@@ -211,6 +216,8 @@ export function stageAflApiFixtureFeed(
   const completed: string[] = [];
   const deferred: { providerId: string | null; providerStatus: string }[] = [];
   const refused: AflApiFixtureStageRefusal[] = [];
+  const collidedScheduled: AflApiFixtureProjection[] = [];
+  const collidedTransitions: AflApiFixtureTransition[] = [];
 
   const collisions = detectAflApiFixtureCollisions(records, ctx);
   const collided = new Map<string, AflApiFixtureCollision[]>();
@@ -250,6 +257,8 @@ export function stageAflApiFixtureFeed(
         providerId: id, providerStatus: status,
         refusals: hits.map((hit) => ({ code: 'feed_collision' as const, detail: `${hit.code}: ${hit.detail}` })),
       });
+      if (evaluation.kind === 'scheduled') collidedScheduled.push(evaluation.projection);
+      else collidedTransitions.push(evaluation.transition);
       continue;
     }
     if (evaluation.kind === 'scheduled') scheduled.push(evaluation.projection);
@@ -266,6 +275,10 @@ export function stageAflApiFixtureFeed(
     deferred: deferred.sort(byId((d) => d.providerId)),
     refused: refused.sort(byId((r) => r.providerId)),
     collisions,
+    collided: {
+      scheduled: collidedScheduled.sort(byId((p) => p.identity.sourceRecordId)),
+      transitions: collidedTransitions.sort(byId((t) => t.providerId)),
+    },
     statusCounts,
   };
 }

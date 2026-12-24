@@ -14,6 +14,7 @@ import {
   isPlayedState,
   isProviderManaged,
   readFixtureSeasonSummary,
+  readFixtureSettleReview,
   readPlayedMatchesWithoutFixture,
   readSeasonFixtures,
   type SeasonFixtureRow,
@@ -95,13 +96,14 @@ export default async function FixtureSeasonPage(
 
   const canEdit = hasCapability(admin, 'data.fixtures.edit');
 
-  const [allFixtures, summary, playedWithoutFixture, eligibleClubs] = await Promise.all([
+  const [allFixtures, summary, playedWithoutFixture, eligibleClubs, settleReview] = await Promise.all([
     readSeasonFixtures(season, { includeVoid: true }),
     readFixtureSeasonSummary(season),
     readPlayedMatchesWithoutFixture(season),
     eligibleFixtureClubs(season),
+    readFixtureSettleReview(season),
   ]);
-  const diagnostics = classifyFixtureDiagnostics({ fixtures: allFixtures, playedWithoutFixture, eligibleClubs });
+  const diagnostics = classifyFixtureDiagnostics({ fixtures: allFixtures, playedWithoutFixture, eligibleClubs, settleReview });
 
   const showVoided = firstValue(search.voided) === '1';
   const roundFilter = firstValue(search.round) ?? '';

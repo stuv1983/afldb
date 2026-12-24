@@ -21,6 +21,14 @@
  *     --label <fixtures-only-snapshot> (--validate-only | --dry-run | --apply) \
  *     [--acknowledge-unobserved-status POSTPONED,CANCELLED,ABANDONED]
  *
+ * Exit status (AFLDB-ISSUE-433): 0 settled; 1 refused or failed, nothing written; 3 settled, but at least one fixture
+ * was HELD back, or was written beside a stored fixture it clashes with, and a person must look (`REVIEW` lines, and the
+ * season's fixture diagnostics in Admin). A held row returns 3 on every run until it is resolved. `--dry-run` returns
+ * the same status and prints the same lines as `--apply`.
+ *
+ * NOT `settle-afl-api-fixtures.ts`: that tool records match-identity evidence for the Brownlow vote settle, and it never
+ * reads or writes `fixtures`.
+ *
  * `--acknowledge-unobserved-status` is a per-run operator statement that the named provider
  * strings, never observed before, mean what the lifecycle maps them to. Without it they refuse
  * (D-229-3: nothing maps automatically to cancelled).
@@ -41,7 +49,9 @@ import { postgresExecutor } from '@afldb/db';
 
 import { parseAflApiIdentities } from '../../src/lib/acquisition/afl-api-bundle';
 import {
+  needsAttention,
   settleAflApiFixtureStage,
+  type AflApiFixtureFeedEvidence,
   type AflApiFixtureSettleOutcome,
 } from '../../src/lib/acquisition/afl-api-fixture-writer';
 import {
@@ -52,7 +62,11 @@ import {
   proveAflApiIngestionPreflight,
   type AflApiIngestionPreflight,
 } from '../../src/lib/acquisition/afl-api-ingestion-safety';
-import { AFL_API_SEASON_FEED_FILE } from '../../src/lib/acquisition/afl-api-season-enumeration';
+import {
+  AFL_API_SEASON_FEED_FILE,
+  assessAflApiSeasonEnumeration,
+  describeAflApiSeasonEnumeration,
+} from '../../src/lib/acquisition/afl-api-season-enumeration';
 import { aflApiSnapshotManifestSha256 } from '../../src/lib/acquisition/afl-api-snapshot';
 import { SETTING_KEYS } from '../../src/lib/site-settings';
 import { loadEnv } from './load-env';
@@ -99,7 +113,7 @@ const readJson = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'
 
 /** Offline: snapshot -> validation -> stage. Opens no connection. */
 export function stageFixtureSnapshot(projectRoot: string, args: FixtureScheduleCliArgs): {
-  stage: AflApiFixtureStage; manifestSha256: string;
+  stage: AflApiFixtureStage; manifestSha256: string; feed: AflApiFixtureFeedEvidence; feedLine: string;
 } {
   const snapshotDir = join(projectRoot, 'data', 'sources', 'afl_api', 'fixtures', args.label);
   const { manifest, files } = verifyFixtureSnapshotManifest(snapshotDir);
@@ -108,15 +122,25 @@ export function stageFixtureSnapshot(projectRoot: string, args: FixtureScheduleC
   if (!files.some((entry) => entry.file === AFL_API_SEASON_FEED_FILE)) {
     throw new Error(`The manifest does not list ${AFL_API_SEASON_FEED_FILE}; there is no hash-bound season feed to settle.`);
   }
-  const feed = readJson(join(snapshotDir, AFL_API_SEASON_FEED_FILE)) as { matches?: unknown };
+  const feedText = readFileSync(join(snapshotDir, AFL_API_SEASON_FEED_FILE), 'utf8');
+  const feed = JSON.parse(feedText) as { matches?: unknown };
   if (!Array.isArray(feed.matches)) throw new Error(`${AFL_API_SEASON_FEED_FILE} has no matches array.`);
   const ctx = {
     registry: parseSourceFamilyRegistry(readJson(join(projectRoot, 'data', 'reference', 'source-families.json'))),
     identities: parseAflApiIdentities(readJson(join(projectRoot, 'data', 'reference', 'afl-api-identities.json'))),
   };
+  const stage = stageAflApiFixtureFeed(feed.matches, ctx, { season, acknowledgedUnobservedStatuses: args.acknowledged });
+  // The stage already reports a record without an id or a status; the enumeration parser throws on one, so ask it only
+  // about a feed whose records can be read.
+  const readable = !stage.refused.some((r) => r.providerId === null || r.providerStatus === null);
+  const listing = readable
+    ? assessAflApiSeasonEnumeration(feedText, { season, compSeasonProviderId: stage.compSeasonProviderId }) : null;
+  const acquiredAt = (manifest as { acquired_at?: unknown }).acquired_at;
   return {
-    stage: stageAflApiFixtureFeed(feed.matches, ctx, { season, acknowledgedUnobservedStatuses: args.acknowledged }),
+    stage,
     manifestSha256: aflApiSnapshotManifestSha256(snapshotDir),
+    feed: { acquiredAt: typeof acquiredAt === 'string' ? acquiredAt : null, gaps: listing?.gaps ?? [] },
+    feedLine: listing === null ? 'Season feed completeness: not assessed (unreadable records).' : describeAflApiSeasonEnumeration(listing),
   };
 }
 
@@ -155,8 +179,22 @@ export function describeOutcome(outcome: AflApiFixtureSettleOutcome): string[] {
     lines.push(`POSSIBLY RE-IDENTIFIED (AFLDB-ISSUE-429; nothing changed): ${row.providerId} is gone from this feed, which holds `
       + `the same home and away clubs as ${row.nowHeldAs.join(', ')}. See the season's fixture diagnostics in Admin.`);
   }
+  for (const row of outcome.held) {
+    for (const x of row.reasons) {
+      lines.push(`REVIEW HELD ${row.providerId} ${x.code}: ${row.fixture}. ${x.detail} `
+        + (row.stored ? 'Its stored fixture is unchanged.' : 'It is not stored.'));
+    }
+  }
+  for (const c of outcome.clashes) {
+    lines.push(`REVIEW CLASH ${c.providerId} and ${c.other}: ${c.fixture}. `
+      + `${c.kind === 'same_pair' ? 'Two scheduled fixtures hold this pair in the round' : 'A club has two scheduled fixtures in the round'}; `
+      + `both are kept. This feed ${c.otherListed ? 'lists' : 'does not list'} ${c.other}.${c.isNew ? ' New in this run.' : ''}`);
+  }
   return lines;
 }
+
+/** The exit status for a settle that was not refused. */
+export const EXIT_NEEDS_REVIEW = 3;
 
 export type FixtureScheduleCliDeps = {
   projectRoot?: string;
@@ -184,8 +222,10 @@ export async function runFixtureScheduleCli(
   const projectRoot = deps.projectRoot ?? DEFAULT_PROJECT_ROOT;
   const log = deps.log ?? ((line: string) => console.log(line));
   const args = parseFixtureScheduleArgs(argv);
-  const { stage, manifestSha256 } = stageFixtureSnapshot(projectRoot, args);
+  const { stage, manifestSha256, feed, feedLine } = stageFixtureSnapshot(projectRoot, args);
   for (const line of describeStage(stage)) log(line);
+  log(feedLine);
+  for (const gap of feed.gaps) log(`  SEASON FEED ${gap.reason}: ${gap.detail}`);
   if (args.mode === 'validate-only') {
     log('--validate-only: manifest, season feed and fixture contract verified. No connection opened.');
     return { stage, outcome: null };
@@ -217,11 +257,15 @@ export async function runFixtureScheduleCli(
     }
     const outcome = await settleAflApiFixtureStage(postgresExecutor(sql), {
       stage, mode: args.mode, provenance: { tool: TOOL, snapshotLabel: args.label, manifestSha256 },
-      mintFixtureKey: deps.mintFixtureKey,
+      feed, mintFixtureKey: deps.mintFixtureKey,
     });
     for (const line of describeOutcome(outcome)) log(line);
     if (outcome.status === 'dry_run') log('Dry run: every write executed against real constraints, then rolled back.');
     if (outcome.status === 'refused') throw new Error('Fixture settle refused; nothing was written.');
+    if (needsAttention(outcome)) {
+      log(`NEEDS REVIEW: ${outcome.held.length} fixture(s) held back, ${outcome.clashes.filter((c) => c.isNew).length} new clash(es). `
+        + `Every other fixture was settled. Exit status ${EXIT_NEEDS_REVIEW}.`);
+    }
     return { stage, outcome };
   } finally {
     if (ownsClient) await sql.end({ timeout: 5 });
@@ -233,7 +277,9 @@ const invokedDirectly = process.argv[1] !== undefined
 
 if (invokedDirectly) {
   loadEnv(DEFAULT_PROJECT_ROOT);
-  runFixtureScheduleCli(process.argv.slice(2)).catch((error) => {
+  runFixtureScheduleCli(process.argv.slice(2)).then(({ outcome }) => {
+    if (outcome !== null && needsAttention(outcome)) process.exitCode = EXIT_NEEDS_REVIEW;
+  }).catch((error) => {
     console.error(error instanceof Error ? error.message : error);
     process.exit(1);
   });
