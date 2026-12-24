@@ -15,6 +15,49 @@ commit.
 
 ## [Unreleased]
 
+### Beta access returns visitors to the exact page they asked for (ISSUE-430) (24 December 2026; PR #141, merge `0c57b9b1`; not on production; DEV: TODO-DEPLOY)
+
+- After entering the beta by access code or e-mailed link, a visitor lands on the URL they first asked for, filters and search text included. An already-admitted visitor following a `/beta?from=…` link goes there too.
+- Return targets are limited to this site's public pages; credential-named parameters are never carried; the gate's redirect is never cached. The sign-in e-mail leaves out a very long destination.
+- The Caddy log format strips the query from the `X-Action-Redirect` response header. Repository files only: each host needs the change installed.
+
+### Fixtures link to their result by provider match id (ISSUE-429) (24 December 2026; PRs #142 and #145, merges `8724467f` and `8f786b06`; not on production; DEV: TODO-DEPLOY)
+
+- Fixtures link to their result by the AFL API match id first, so a game moved to another round still links. When AFLDB cannot tell whether a fixture was played, moved or replaced, it keeps the fixture listed with its own status and warns administrators.
+- A fixture more than two whole days past its date with no linked result reads "No linked result".
+- Known limitation: a postponed game that the provider reissues under a new id is listed twice in the club's upcoming panel (ISSUE-432).
+
+### Accessibility: phone season panels, sort arrows, staff fields and focus rings (ISSUE-406) (24 December 2026; PR #148, merge `0658beff`; not on production; DEV: TODO-DEPLOY)
+
+- Season pages: on a phone, an opened panel's table scrolls inside its own frame instead of sliding the whole page.
+- Sortable tables: the resting sort arrow is easier to see, at least 3:1 in light and dark in every design.
+- Staff pages: date fields and the AFL API note fields have a field edge of at least 3:1; one-line staff and sign-in fields are at least 24 px high; disabled fields look disabled; `/admin/content` fits a phone screen.
+- Footy Record (not live): the section bar's keyboard focus ring is drawn inside the bar, so all four sides are visible.
+
+### Birth-date conflicts are counted and preserved before a promotion (ISSUE-426, ISSUE-419) (24 December 2026; PR #144, merge `89dc1ca0`; not on production; DEV: TODO-DEPLOY)
+
+- `promotion-check --phase pre-cutover` warns when `dob_internal_conflict` rows would be removed, and the promotion runbook requires their verified export first, with a comparison of the two exports.
+- `/admin/player-links/discrepancies` no longer scrolls sideways at phone widths.
+
+### Approved evidence redacted; ISSUE-408 verify step prints no fingerprints (ISSUE-362, ISSUE-408) (24 December 2026; PRs #143 and #146, merges `3a40d882` and `514c301d`; records and tooling only)
+
+- Security: production-derived authentication digests, personal addresses and low-entropy DEV digests are redacted from the approved evidence files, two checksum reports and three DEV digest lines included. The superseded checksum is documented, not regenerated. Published history is not rewritten.
+- The ISSUE-408 production verify step prints counts and EQUAL or DIFFER only.
+
+### DEV host maintenance policy completed (ISSUE-428) (24 December 2026; PR #137, merge `18ecc91b`; prepared, not installed; no application change)
+
+- The prepared streamanator policy protects running restores, dumps, deploys and database tools, limits deferral in total, waits for an interrupted dpkg, keeps `afldb` and PostgreSQL up during a hold, and alarms on overdue or failed maintenance. One attended installer with preflight, verify and rollback.
+
+### Release packet and backup documentation (ISSUE-351, ISSUE-352) (24 December 2026; PRs #138 and #140, merges `66efb1f6` and `6bd4f474`; not run on production)
+
+- Read-only production reboot pre-check before the sitting and before the promote (C8 r4), and the pause and restart of the `droplet-agent-update` timer in the runbook.
+- Backup documentation: `--no-owner` takes effect at `pg_restore`, not in the custom-format dump.
+
+### Worktree bootstrap supports the cycle layout (24 December 2026; PR #139, merge `20564bd0`; tooling only)
+
+- `npm run worktree:bootstrap` creates `afldb-worktrees/<cycle>/<workstream>` and runs from a linked checkout on `main`. `--link-deps` links `node_modules` only when the installed tree matches `main`'s lockfile. A failed run undoes only what it created. `--remove` removes a finished worktree without force, refuses while it is in use or holds unsaved work, and detaches the dependency link first.
+- `preflight -- --mode merge` accepts `main` in a linked checkout.
+
 ### Local worktree convention (24 December 2026; documentation only)
 
 - New `docs/development/WORKTREES.md`: where temporary worktrees go and the checks before one is removed. The workstation went from 35 registered worktrees to 7 ([record](docs/v2/evidence/workspace-cleanup-20261224/README.md)).

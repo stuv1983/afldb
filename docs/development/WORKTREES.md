@@ -68,6 +68,9 @@ Remove a worktree when its branch is merged, or when its unfinished branch is sa
    first). Otherwise it detaches the `node_modules` link, removes the worktree without force, deletes the branch only when
    `origin/main` contains it, and removes the cycle directory when it is empty. A refusal is a finding to investigate, not a
    reason for `--force` or `-D`.
+   On Windows the in-use check renames the worktree for an instant. If the process is killed at that moment, or the rename back
+   fails, the directory is left as `<worktree>.in-use-check-<pid>`. Nothing is lost: rename it back to `<worktree>` by hand and
+   run `--remove` again.
 5. Remove `<cycle>\_deps` last, when no link points to it. Run `git worktree prune --dry-run -v` before any prune.
 
 By hand, detach the link first, with `cmd /c rmdir <worktree>\node_modules`. With the link in place, Git 2.56 for Windows

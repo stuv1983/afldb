@@ -38,11 +38,18 @@ bash $S verify "$OUT"      # PASS: VERIFY-OK. Exit 0: no decision exists, done. 
 N=/home/$(id -un)/backups/afldb-426-dispositions/sheet.tsv
 bash $S sheet "$OUT" "$N"  # once: PASS SHEET-OK. The owner then fills in columns 3 and 4 of every line (next section but one)
 bash $S check "$OUT" "$N"  # PASS: DISPOSITIONS-OK, exit 0
+
+# second export, immediately before the freeze (OUT and N as above)
+OUT2=/home/$(id -un)/backups/afldb-426-preserve-$(date -u +%Y%m%dT%H%M%SZ)
+bash $S export "$OUT2"     # PASS: EXPORT-OK
+bash $S verify "$OUT2"     # PASS: VERIFY-OK, exit 0 or 3 as above
+bash $S check "$OUT2" "$N" # only after exit 3. PASS: DISPOSITIONS-OK, exit 0
+cmp "$OUT/issues.jsonl" "$OUT2/issues.jsonl"; echo "cmp exit $?"   # PASS: exit 0, no other output. Not rehearsed
 ```
 
 **The second export, immediately before the freeze,** goes to a new directory: `export`, `verify`, then `check` with **the same sheet**. `check` passes only
 if the export's decisions are exactly the disposed ones, unchanged (each line carries the hash of its decision). If a decision is new, `check` prints the
-line to add; if one changed, it prints the new hash, and the owner looks at that decision again. Both exports are kept.
+line to add; if one changed, it prints the new hash, and the owner looks at that decision again. Both exports are kept. The command block ends with these steps.
 
 **`check` does not notice a changed stored birth date.** The hash covers the decision's line in `decisions.tsv` only, not the player record. If a stored date changes between
 the two exports, `check` still passes, although a `kept` disposition is about that date. So also compare the two exports' records:
@@ -55,8 +62,10 @@ byte for byte.
 
 - Any line starting `STOP:` (exit 2). An export that did not reach `VERIFY-OK` is not a preservation.
 - `verify` exit 3 is a **success** and the expected final state when decisions exist: it stays 3 after the dispositions. What then allows the freeze is
-  `check` exit 0 on the last export.
+  `check` exit 0 on the last export, together with the `cmp` rule below.
 - `check` exit 2: no freeze and no promotion until it passes.
+- `cmp` exit 1 (the two exports' records differ): no freeze until the owner has looked at each changed record again. `cmp` exit 2 (a file could not be
+  read): stop.
 - `with_legacy_player_id` above 0 means the legacy pass can still file rows on that database: make sure nobody runs it before the promotion.
 - `player_missing` above 0, or a column error: stop and report the counts. Production's schema has not been read, so an older column set fails closed here.
 
