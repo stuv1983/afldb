@@ -190,9 +190,27 @@ function isBareDigest(field) {
  */
 function structuredAttributed(line) {
   const sep = /[|\t]/.test(line) ? /[|\t]/ : (line.match(/,/g) ?? []).length >= 2 ? /,/ : null;
-  if (!sep) return false;
+  if (!sep) return whitespaceRecord(line);
   const fields = line.split(sep);
   return fields.some((f) => isIdentField(f, { firstWord: true })) && fields.some(isBareDigest);
+}
+/**
+ * A short space-separated record (`auth_users 6 <digest>`, `<digest> auth_users`, at most 6 fields): one field
+ * names a sensitive table, one is wholly a digest (40-hex included), and every other field is a number, a label
+ * word, `rows=N` or punctuation. A prose line naming a commit (`auth_users fix in <sha>`) has other words and is
+ * not a record.
+ */
+function whitespaceRecord(line) {
+  const fields = line.trim().split(/\s+/).filter((f) => !/^[-:=|,;]+$/.test(f));
+  if (fields.length < 2 || fields.length > 6) return false;
+  let ident = false;
+  let digest = false;
+  for (const f of fields) {
+    if (isIdentField(f)) ident = true;
+    else if (isBareDigest(f)) digest = true;
+    else if (!/^(?:[-+]?\d+(?:\.\d+)?|rows?=\d+|count=\d+|\(\d+\)|[#:=]+)$/i.test(f) && !LABEL_WORDS.has(f.replace(/[:=,]$/, '').toLowerCase())) return false;
+  }
+  return ident && digest;
 }
 
 /** Words that may sit next to a digest without naming another subject (labels, counts, psql/JSON keys). */
@@ -214,6 +232,11 @@ function closesContext(line) {
   const key = /^\s*"([^"]+)"\s*:\s*[{[]/.exec(line);
   if (key && !isIdentField(key[1])) return true;
   if (/^\s*(?:#{1,6}|={2,})\s/.test(line)) return true;
+  // A Markdown table row with no digest and no sensitive name (a new table's header, a row of another table).
+  if (/^\s*\|/.test(line) && !/^\s*\|[\s:|-]*$/.test(line) && !digestOffsets(line).length) {
+    STRONG_IDENT.lastIndex = 0;
+    if (!STRONG_IDENT.test(line)) return true;
+  }
   // A record of another subject: `players | 9 | <digest>`, or `staging.source_records 0 <digest>`.
   const first = /^\s*([A-Za-z_][\w.]*)\s*[|\t]/.exec(line) ?? /^\s*([A-Za-z_]\w*[_.][\w.]*)\s+\S/.exec(line);
   return Boolean(first && !isIdentField(first[1]) && !LABEL_WORDS.has(first[1].toLowerCase()));
@@ -222,15 +245,18 @@ function closesContext(line) {
 export const CONTEXT_LINES = 6;
 /**
  * Multi-line context rule: after a line naming a sensitive table (a query echo, a heading, a JSON key), a bare
- * digest on one of the next CONTEXT_LINES lines is attributed to it, until a blank line or a line that moves to
- * another subject. Returns a Set of 0-based line indexes.
+ * digest on one of the next CONTEXT_LINES lines is attributed to it, until two consecutive blank lines or a line
+ * that moves to another subject. Returns a Set of 0-based line indexes.
  */
 export function contextFindings(lines) {
   const hits = new Set();
   let left = 0;
+  let blanks = 0;
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
-    if (!line.trim()) { left = 0; continue; }
+    // One blank line (a comment, a blank, then the output) keeps the context; a second one closes it.
+    if (!line.trim()) { blanks += 1; if (blanks >= 2) left = 0; continue; }
+    blanks = 0;
     STRONG_IDENT.lastIndex = 0;
     const opens = [...line.matchAll(STRONG_IDENT)].some((m) => identifierRole(line, m) === 'ident');
     if (opens) { left = CONTEXT_LINES; continue; }
@@ -263,13 +289,22 @@ const DSN = /\b[a-z][a-z0-9+.-]{1,20}:\/\/[^\s:/@'"`<>]+:([^\s@/'"`<>]+)@/gi;
 const SCHEMATIC_DSN = /^[a-z][a-z0-9+.-]*:\/\/(?:user|username):(?:password|pass)@(?:host|hostname)(?![A-Za-z0-9.-])/i;
 const PG_PASSWORD_ASSIGNMENT = /\bPGPASSWORD\s*=\s*["']?([^\s"'$`;]+)/g;
 /**
- * A value that is visibly not a secret: a template slot (<password>, ${PW}, $PW, %PW%, {pw}, [pw], %s), a mask
- * (***, xxx, ..., REDACTED) or an instruction word that tells the reader to replace it (CHANGE_ME, change-me,
- * REPLACE_ME, YOUR_PASSWORD, SET_ME). Bare words such as "password" or "secret" are NOT placeholders: a real
- * password can be that word. An instruction-word placeholder is itself published text, so a value equal to it
- * is not a secret either.
+ * Placeholders (RP round 2, R2-2): a CLOSED list, not a heuristic.
+ *
+ * - EXACT_PLACEHOLDERS: the published placeholder strings this repository actually uses (`.env.example` and
+ *   its copies). Nothing else of that family (YOUR_..., SET_..., changeme, change-me) is exempt: a real
+ *   password can be any of those.
+ * - Template syntax that is not a value: an angle slot `<password>`, a printf slot `%s`/`%d`/`%q`, a
+ *   template expression `${...}` (shell `${PW}`, JS `${encodeURIComponent(pw)}`), an UPPER_CASE variable `$NAME`, and the masks `***`, `...`, `…`.
+ *   A lower- or mixed-case `$word` is exempt only inside double quotes in an assignment (`X="$pw"`, a
+ *   shell variable); anywhere else it may be a literal that starts with `$`.
+ * `{x}`, `[x]` and `%NAME%` are not exempt.
  */
-const PLACEHOLDER = /^(?:<[^>]*>|\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*|%[A-Za-z_]+%|%[sdq]|\{[^}]*\}|\[[^\]]*\]|\*{3,}|[xX]{3,}|\.\.\.|…|REDACTED|redacted|(?:CHANGE|REPLACE|YOUR|SET|ENTER|INSERT|FILL)(?:[_-]?(?:ME|IN|IT)|[_-][A-Za-z0-9_-]+)|(?:change|replace|your|set|enter|insert|fill)(?:[_-]?(?:me|in|it)|[_-][a-z0-9_-]+))$/;
+export const EXACT_PLACEHOLDERS = Object.freeze(['CHANGE_ME', 'CHANGE_ME_TO_32_RANDOM_CHARACTERS', 'CHANGE_ME_TO_48_RANDOM_CHARACTERS', 'REDACTED']);
+const EXACT_PLACEHOLDER_SET = new Set(EXACT_PLACEHOLDERS);
+const TEMPLATE_SLOT = /^(?:<[A-Za-z][A-Za-z0-9 _.-]*>|%[sdq]|\$\{[^}]+\}|\$[A-Z_][A-Z0-9_]*|\*{3,}|\.\.\.|…)$/;
+const PLACEHOLDER = { test: (v) => EXACT_PLACEHOLDER_SET.has(v) || TEMPLATE_SLOT.test(v) };
+const SHELL_VARIABLE = /^\$[A-Za-z_][A-Za-z0-9_]*$/;
 
 /**
  * A value that is WHOLLY a code expression, not a literal: a shell command substitution "$(...)", or a JS
@@ -287,6 +322,8 @@ const ENV_SECRET = /(?<![A-Za-z0-9_])(?!PGPASSWORD\b)[A-Z][A-Z0-9_]*(?:PASSWORD|
 /** A value that reads a variable or calls a function (process.env.X, getKey()), not a literal. */
 const CODE_REFERENCE = /^(?:process\.env\b|import\.meta\b|os\.environ\b|[A-Za-z_$][\w.$]*\()/;
 const literalSecret = (v) => Boolean(v) && !PLACEHOLDER.test(v) && !CODE_VALUE.test(v);
+/** True when the captured value sits directly inside double quotes (`X="$pw"`). */
+const doubleQuoted = (line, start, value) => line[start - 1] === '"' && line[start + value.length] === '"';
 /**
  * The assignment shapes are also matched in shell and test code, where the right-hand side is often a regex, a
  * template or a quoted expression: only a value that starts like a literal and holds no template, regex or escape
@@ -359,7 +396,11 @@ export function scanLine(line, policy = EMPTY_POLICY) {
   for (const m of line.matchAll(PG_PASSWORD_ASSIGNMENT)) if (literalSecret(m[1])) rules.add('dsn-credential');
   for (const re of [CONNINFO_PASSWORD, SQL_ROLE_PASSWORD, ENV_SECRET]) {
     re.lastIndex = 0;
-    for (const m of line.matchAll(re)) if (literalAssignment(m[1])) rules.add('credential-literal');
+    for (const m of line.matchAll(re)) {
+      const start = m.index + m[0].length - m[1].length;
+      if (SHELL_VARIABLE.test(m[1]) && doubleQuoted(line, start, m[1])) continue;
+      if (literalAssignment(m[1])) rules.add('credential-literal');
+    }
   }
 
   if (PRIVATE_KEY.test(line)) rules.add('private-key');

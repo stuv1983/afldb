@@ -1532,10 +1532,23 @@ describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
       // A value that is code (a kit deriving PGPASSWORD from a DSN at run time) is not a literal secret.
       expect(rules('console.log("export PGPASSWORD="+q(decodeURIComponent(u.password)))')).not.toContain('dsn-credential');
       expect(rules('export PGPASSWORD="$(cat "$SECRET_FILE")"')).not.toContain('dsn-credential');
-      for (const placeholder of ['<password>', '${PW}', '$PW', 'REDACTED', '***', 'xxx', '%s', '{password}', '[password]',
-        'CHANGE_ME', 'change-me', 'changeme', 'REPLACE_ME', 'YOUR_PASSWORD', 'your-password-here', 'SET_ME']) {
+      for (const placeholder of ['<password>', '${PW}', '${PW:-x}', '$PW', 'REDACTED', '***', '...', '%s', ...evidence.EXACT_PLACEHOLDERS]) {
         expect(rules(`postgresql://afldb_owner:${placeholder}@localhost/afldb`), placeholder).not.toContain('dsn-credential');
       }
+    });
+
+    it('RP R2-2: only the closed placeholder list is exempt, never a look-alike', () => {
+      const tail = hex(6);
+      for (const lookAlike of [`YOUR_${tail}`, `your-${tail}`, `SET_${tail}`, `fill-${tail}`, '$word', `$Word${tail}`,
+        `{${tail}}`, `[${tail}]`, '%PW%', 'changeme', 'change-me', 'CHANGE_ME2', 'xxx', 'REPLACE_ME']) {
+        expect(rules(`postgresql://afldb_owner:${lookAlike}@localhost/afldb`), lookAlike).toContain('dsn-credential');
+        // In an env-style assignment a value starting $ { or [ is read as code (expansion, object, regex), so
+        // only the look-alikes that start like a literal apply there.
+        if (/^[A-Za-z0-9%]/.test(lookAlike)) expect(rules(`AFLDB_SESSION_SECRET=${lookAlike}`), lookAlike).toContain('credential-literal');
+      }
+      // A quoted shell variable is code, not a literal.
+      expect(rules('env AFLDB_SESSION_SECRET="$secret" node app.js')).not.toContain('credential-literal');
+      expect(rules('AFLDB_SESSION_SECRET=CHANGE_ME_TO_48_RANDOM_CHARACTERS')).toEqual([]);
     });
 
     it('RP H-1: a generated password is a credential whatever characters it holds; a bare word is not a placeholder', () => {
@@ -1728,6 +1741,13 @@ describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
       const lines = old.split('\n');
       expect(authLines(old)).toEqual([lines.findIndex((l) => l.includes('"auth_users"')) + 3]);
     });
+    it('RP R2-4: one blank line keeps the context; a short space-separated record takes a 40-hex', () => {
+      expect(authLines(['-- auth_users digest', '', hex(64)].join('\n'))).toEqual([3]);
+      expect(rules(`auth_users 6 ${hex(40)}`)).toContain('auth-digest');
+      expect(rules(`${hex(40)}  auth_users`)).toContain('auth-digest');
+      expect(rules(`auth_users rows=6 sha1: ${hex(40)}`)).toContain('auth-digest');
+      expect(rules(`auth_users fix merged in ${hex(40)}`).filter((r) => r.startsWith('auth'))).toEqual([]);
+    });
     it('attributes delimited records at any distance and slash-qualified names', () => {
       expect(rules(`auth_users ${'and more words '.repeat(12)}| 4 | ${hex(32)}`)).toContain('auth-digest');
       expect(rules(`${hex(32)}\t4\t${'x'.repeat(20)}\tauth_users`)).toContain('auth-digest');
@@ -1746,7 +1766,7 @@ describe('AFLDB-ISSUE-362 sensitive-evidence check', () => {
       expect(authLines(['SELECT md5(x) FROM auth_users;', 'SELECT md5(y) FROM players;', `      ${hex(32)}`].join('\n'))).toEqual([]);
       expect(authLines(['auth_users 7 host-only', 'staging.source_records 0 x', `combined ${hex(64)}`].join('\n'))).toEqual([]);
       expect(authLines(['actor auth_users.id 1', '== plan summary', `  digest ${hex(64)}`].join('\n'))).toEqual([]);
-      expect(authLines(['auth_users unchanged', '', hex(64)].join('\n'))).toEqual([]);
+      expect(authLines(['auth_users unchanged', '', '', hex(64)].join('\n'))).toEqual([]);
       expect(authLines(['auth_users change merged', `see commit ${hex(40)}`].join('\n'))).toEqual([]);
     });
   });

@@ -57,8 +57,8 @@ objects: unbundle and scan the result), zip/xz/bzip2 archives, and binary tar me
 for those files.
 
 Shapes the rules do not cover (review them by hand): a digest written in words or split across lines; a
-digest more than one record away from the table name with neither a delimiter nor the multi-line context
-below; generic table names (`admins`, `sessions`, a digest of an `email` column; the schema has no such
+digest more than one record away from the table name with neither a delimiter, a short space-separated
+record nor the multi-line context below; an unlabelled 40-hex in a longer prose line (it reads as a commit id); generic table names (`admins`, `sessions`, a digest of an `email` column; the schema has no such
 table today); credentials in other formats (a `.pgpass` line, YAML `PGPASSWORD:`/`password:` keys, opaque
 bearer tokens, passlib-style scrypt, PuTTY keys); URL-encoded e-mail addresses; IPv6 unique-local
 addresses; anything inside a binary format.
@@ -67,10 +67,10 @@ addresses; anything inside a binary format.
 
 | Rule | Rejects |
 |---|---|
-| `auth-digest` | a digest-shaped value (hex md5/sha224/sha256/sha384/sha512, sha1 where attributed, `0x`/`\x` prefixed hex, padded base64, a truncated `abcd1234…`, a labelled `md5=` value, or a 64-bit decimal fingerprint) attributed to an `auth_*`, `beta_*`, `admin_invites`, `password_hash`, `token_hash`, `totp_secret`, `code_hash` (and similar, camelCase included) name: (a) the value starts within 96 characters after the name with no sentence break between, or ends just before it; (b) a `\|`, tab or comma record has one field naming the table and another that is wholly a digest, at any distance; (c) it sits in a Markdown table column whose header names the table; or (d) it is a bare digest line (psql aligned or expanded output, `md5 \| …`, a JSON `"digest": …`) within 6 lines after a line naming the table, until a blank line, a section header or a line about another table |
+| `auth-digest` | a digest-shaped value (hex md5/sha224/sha256/sha384/sha512, sha1 where attributed, `0x`/`\x` prefixed hex, padded base64, a truncated `abcd1234…`, a labelled `md5=` value, or a 64-bit decimal fingerprint) attributed to an `auth_*`, `beta_*`, `admin_invites`, `password_hash`, `token_hash`, `totp_secret`, `code_hash` (and similar, camelCase included) name: (a) the value starts within 96 characters after the name with no sentence break between, or ends just before it; (b) a `\|`, tab or comma record has one field naming the table and another that is wholly a digest, at any distance; (c) it sits in a Markdown table column whose header names the table; or (d) it is a bare digest line (psql aligned or expanded output, `md5 \| …`, a JSON `"digest": …`) within 6 lines after a line naming the table, until two consecutive blank lines (one blank line keeps the context), a section header, a Markdown row of another table or a line about another table; or (e) a short space-separated record of at most 6 fields (`auth_users 6 <digest>`, 40-hex included) whose other fields are numbers or label words |
 | `auth-derived-digest` | a digest next to a file named after such a table (`auth_users.tsv`) |
 | `email` | an address outside the reserved test domains (`.test`, `.invalid`, `.localhost`, `.example`, `example.com/net/org`) and the allowlist |
-| `dsn-credential` | `scheme://user:<password>@host`, or a `PGPASSWORD=` literal, whatever characters it holds. Accepted: template slots (`<password>`, `${PW}`, `$PW`, `%PW%`, `{pw}`, `[pw]`, `%s`), masks (`***`, `xxx`, `...`, `REDACTED`), instruction placeholders (`CHANGE_ME`, `change-me`, `REPLACE_ME`, `YOUR_PASSWORD`, `SET_ME`), a value that is wholly code (`$(cat file)`, `"+q(u.password)+"`), and the documentation notation `scheme://user:password@host` when every part is the generic name of the part. A bare word (`password`, `secret`, `pw`, `x`) is **not** a placeholder: a real password can be that word |
+| `dsn-credential` | `scheme://user:<password>@host`, or a `PGPASSWORD=` literal, whatever characters it holds. Accepted (a **closed list**, `EXACT_PLACEHOLDERS` in the checker): the published placeholders this repository uses (`CHANGE_ME`, `CHANGE_ME_TO_32_RANDOM_CHARACTERS`, `CHANGE_ME_TO_48_RANDOM_CHARACTERS`, `REDACTED`); template syntax that is not a value (an angle slot `<password>`, a printf slot `%s`, a template expression `${...}`, an UPPER_CASE variable `$PW`, a double-quoted shell variable `"$pw"` in an assignment); the masks `***`, `...`, `…`; a value that is wholly code (`$(cat file)`, `"+q(u.password)+"`), and the documentation notation `scheme://user:password@host` when every part is the generic name of the part. Nothing else is a placeholder: not a bare word (`password`, `secret`, `pw`, `x`, `changeme`), not a look-alike (`YOUR_…`, `SET_…`, `change-me`, `xxx`), not `{…}`, `[…]`, `%PW%` or a lower/mixed-case `$word` outside quotes: a real password can be any of those. A new published placeholder is added to the list by a reviewed checker change |
 | `credential-literal` | a libpq/query-string `password=` literal, `ALTER\|CREATE ROLE\|USER ... PASSWORD '...'`, or an env-style `*_PASSWORD=`, `*_SECRET=`, `*_TOKEN=`, `*API_KEY=` literal, with the same placeholder exemptions; a value that reads a variable, calls a function, or holds template, regex or escape syntax is code, not a literal |
 | `private-key`, `token`, `password-hash`, `totp-secret` | PEM private keys; GitHub/AWS/Slack/OpenAI-style tokens and JWTs; bcrypt/argon2/scrypt/crypt/pbkdf2 hashes; `otpauth://` secrets |
 | `cookie-value` | `afldb_admin`, `afldb_beta` or `nl_sid` carrying a value |
@@ -123,10 +123,20 @@ EQUAL/DIFFER) and import `isSensitiveTable` from `tools/dev/evidence-check.mjs` 
 Evidence-Policy-Approval: <owner approval reference, e.g. owner instruction 24 Dec 2026 §4 for the initial pin>
 ```
 
-A value starting `PENDING` records that approval is still awaited and is **not** an approval. With an approval
-for every changed file the gate reports a `WARN` that quotes them, for a reviewer to confirm they are the
-owner's; without one it is a `FAIL` (BLOCKED), and the check runs with the **base ref's** baseline and allowlist, so a
-branch cannot approve its own findings. (`--policy-ref REV` runs the CLI with the policy committed at REV.)
+A value starting `PENDING` records that approval is still awaited and is **not** an approval. Without an approval
+for every changed policy file the gate is a `FAIL` (BLOCKED), and the check runs with the **base ref's**
+baseline and allowlist (`--policy-ref REV` runs the CLI with the policy committed at REV).
+
+**The trailer is an audit trail, not authentication.** Anyone who can commit can write any reference in it; the
+gate does not and cannot verify that the owner gave it. What it does is make the policy change and the quoted
+reference visible: with a trailer present the gate reports a `WARN` that quotes it. **Before merging, a
+reviewer must check the quoted reference against the owner's actual instruction or decision**, and treat a
+reference that does not match as a FAIL. What a trailer can and cannot let through:
+
+- it **cannot admit a new finding**: an added line with a finding fails the range pass whatever the baseline
+  says (only a line moved verbatim keeps its pin);
+- it **can** let a new allowlist entry, or a change to the checker itself (a weaker rule), through with only a
+  `WARN`. That is why the reviewer check above is required, and why such a change should be its own commit.
 
 To change either file:
 
@@ -137,6 +147,14 @@ To change either file:
    entries.
 3. Commit it on its own with the `Evidence-Policy-Approval:` trailer (the owner's reference), and record it in
    the ISSUE-362 entry.
+
+**An owner-approved new finding cannot be pinned through the gates: this fails closed by design.** The range
+pass treats every added finding as new, so a branch that adds a line the owner has approved keeping, plus a
+baseline entry for it, still fails `merge:ready` and `preflight`. There is no override flag. If the owner
+approves committing such a line anyway, the route is explicit and outside the gate: the operator merges with
+the gate's FAIL on record and the owner's approval cited in the PR and in the ISSUE-362 entry, then
+regenerates the baseline on `main` (`--all --write-baseline`, trailer citing the approval) so that `--all` and
+later branches pass. Prefer not to need it: record a count, or a host-only EQUAL/DIFFER, instead of the value.
 
 Redacting a pinned finding needs no baseline change: the pin simply stops matching. Regenerate the baseline
 afterwards (with the redaction's owner approval as the reference) so stale pins do not accumulate.
