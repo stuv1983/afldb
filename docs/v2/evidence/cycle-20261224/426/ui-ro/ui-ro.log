@@ -1,0 +1,11 @@
+2026-12-24T01:41:07.810Z ro anonymous GET /admin/player-links/discrepancies -> 307 /admin/login
+2026-12-24T01:41:09.043Z ro plain admin GET /admin/player-links/discrepancies -> landed /admin, internal section visible 0
+2026-12-24T01:41:11.062Z ro ro open light @1440: forms 0 buttons 0 textareas 0 rows 3; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+2026-12-24T01:41:12.007Z ro ro resolved light @1440: forms 0 buttons 0 textareas 0 rows 1; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+2026-12-24T01:41:12.942Z ro ro open light @390: forms 0 buttons 0 textareas 0 rows 3; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+2026-12-24T01:41:13.522Z ro ro resolved light @390: forms 0 buttons 0 textareas 0 rows 1; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+2026-12-24T01:41:14.674Z ro ro open dark @1440: forms 0 buttons 0 textareas 0 rows 3; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+2026-12-24T01:41:15.607Z ro ro resolved dark @1440: forms 0 buttons 0 textareas 0 rows 1; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+2026-12-24T01:41:16.557Z ro ro open dark @390: forms 0 buttons 0 textareas 0 rows 3; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+2026-12-24T01:41:17.138Z ro ro resolved dark @390: forms 0 buttons 0 textareas 0 rows 1; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+2026-12-24T01:41:17.165Z ro views 8/8 PASS; console errors 0; aborted off-host requests 0

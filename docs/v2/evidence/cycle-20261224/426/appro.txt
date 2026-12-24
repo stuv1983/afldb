@@ -1,0 +1,38 @@
+== appro prep 2026-12-24T01:37:26Z node v22.23.2 src head 9ecc257f63decdefc0bc8c57c211ef6ea1e132ed status 0
+ro-db rc=0 2s 2026-12-24T01:37:28Z
+ro-seed rc=0 1s 2026-12-24T01:37:29Z
+seeded fixture delta player 13369
+seeded synthetic admins 1 (super_admin), 2 (admin) and 4 fixtures in afldb_v2_j426ro_test
+== appro prep done 2026-12-24T01:37:29Z
+== appro build 2026-12-24T01:37:29Z node v22.23.2 src head 9ecc257f63decdefc0bc8c57c211ef6ea1e132ed status 0
+ro-build rc=0 215s 2026-12-24T01:41:04Z
+build head 9ecc257f63decdefc0bc8c57c211ef6ea1e132ed rc=0 BUILD_ID NKouRoRlORW5CT9Um0nl7 status 0
+⚠ Compiled with warnings in 2.4s
+✓ Compiled successfully in 60s
+  Generating static pages using 1 worker (0/1520) ...
+  Generating static pages using 1 worker (380/1520) 
+  Generating static pages using 1 worker (760/1520) 
+  Generating static pages using 1 worker (1140/1520) 
+✓ Generating static pages using 1 worker (1520/1520) in 2.3min
+== appro run 2026-12-24T01:41:04Z node v22.23.2 src head 9ecc257f63decdefc0bc8c57c211ef6ea1e132ed status 0
+health {"status":"ok","database":"ok","latencyMs":1}
+unauthenticated GET discrepancies -> 307 http://127.0.0.1:3826/admin/login
+ro-capture rc=0 11s 2026-12-24T01:41:17Z
+anonymous GET /admin/player-links/discrepancies -> 307 /admin/login
+plain admin GET /admin/player-links/discrepancies -> landed /admin, internal section visible 0
+ro open light @1440: forms 0 buttons 0 textareas 0 rows 3; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+ro resolved light @1440: forms 0 buttons 0 textareas 0 rows 1; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+ro open light @390: forms 0 buttons 0 textareas 0 rows 3; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+ro resolved light @390: forms 0 buttons 0 textareas 0 rows 1; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+ro open dark @1440: forms 0 buttons 0 textareas 0 rows 3; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+ro resolved dark @1440: forms 0 buttons 0 textareas 0 rows 1; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+ro open dark @390: forms 0 buttons 0 textareas 0 rows 3; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+ro resolved dark @390: forms 0 buttons 0 textareas 0 rows 1; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+views 8/8 PASS; console errors 0; aborted off-host requests 0
+server log error-ish lines: 0
+stopping 3826 tree: 2224119 2224106 2224068 2224067 
+3826 free
+== appro run done 2026-12-24T01:41:25Z
+== appro drop 2026-12-24T01:41:25Z node v22.23.2 src head 9ecc257f63decdefc0bc8c57c211ef6ea1e132ed status 0
+ro-drop rc=0 0s 2026-12-24T01:41:25Z
+== appro drop done 2026-12-24T01:41:25Z

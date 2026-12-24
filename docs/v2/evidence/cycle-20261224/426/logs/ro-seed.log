@@ -1,0 +1,6 @@
+isolated-pg: afldb_v2_j426ro_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running env
+seeded fixture alpha player 13366
+seeded fixture bravo player 13367
+seeded fixture charlie player 13368
+seeded fixture delta player 13369
+seeded synthetic admins 1 (super_admin), 2 (admin) and 4 fixtures in afldb_v2_j426ro_test

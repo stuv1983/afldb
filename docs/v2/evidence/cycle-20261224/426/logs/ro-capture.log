@@ -1,0 +1,11 @@
+anonymous GET /admin/player-links/discrepancies -> 307 /admin/login
+plain admin GET /admin/player-links/discrepancies -> landed /admin, internal section visible 0
+ro open light @1440: forms 0 buttons 0 textareas 0 rows 3; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+ro resolved light @1440: forms 0 buttons 0 textareas 0 rows 1; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+ro open light @390: forms 0 buttons 0 textareas 0 rows 3; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+ro resolved light @390: forms 0 buttons 0 textareas 0 rows 1; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+ro open dark @1440: forms 0 buttons 0 textareas 0 rows 3; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+ro resolved dark @1440: forms 0 buttons 0 textareas 0 rows 1; section [304.0,1408.0] in 1440; page scrollWidth 1440; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+ro open dark @390: forms 0 buttons 0 textareas 0 rows 3; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 3 of 3, oldest first." -> PASS (html data-theme=null)
+ro resolved dark @390: forms 0 buttons 0 textareas 0 rows 1; section [16.0,374.0] in 390; page scrollWidth 390; "Show: open · resolved · Showing 1 of 1, most recently resolved first." -> PASS (html data-theme=null)
+views 8/8 PASS; console errors 0; aborted off-host requests 0

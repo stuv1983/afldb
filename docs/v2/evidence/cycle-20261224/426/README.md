@@ -5,10 +5,56 @@ controlled fixtures in DISPOSABLE isolated databases on streamanator (cluster `a
 PostgreSQL 16, Node v22.23.2, clean checkouts), except the DEV census, which was READ-ONLY and COUNTS ONLY. No real
 birth date was changed, no real discrepancy was resolved, nothing shared was written, production was not contacted.
 
-| Branch | Final head | Content |
+| Branch | Code head | Content |
 |---|---|---|
-| `claude/c24-426` | `a21b5861` | ledger-120 compatible: writer evidence + hold rule, residual-loss count, read-only page view, tests |
-| `claude/c24-426-schema` | `3f31b54d` | the above + provisional migration 122 + accept / reopen / replay / page forms (NOT for merge before CAND-M) |
+| **`claude/c24-426b`** (this branch) | `9ecc257f` | from origin/main `a49341ef`: the ledger-120 part below + review RJ's fixes (section 0). **The branch to merge** |
+| `claude/c24-426` | `a21b5861` | superseded by `claude/c24-426b` (left untouched; review RJ: MERGE-WITH-FIXES) |
+| `claude/c24-426-schema` | `3f31b54d` | provisional migration 122 + accept / reopen / replay / page forms. **BLOCKED by review RJ (HIGH-1)**, records updated there only |
+
+## 0. Review RJ (24 Dec) and what this branch changes (rev 2)
+
+**HIGH-1 (fact).**
+- The legacy register pass (`tools/migration/enrich_birth_dates.py`) maps register rows to players only through
+  `players.legacy_player_id`. Only `tools/migration/import_legacy_afl.py` sets that column.
+- A canonically rebuilt database carries none: RJ counted 0 of 13,365 players on shared DEV (read-only,
+  2026-12-24T00:53Z).
+- On such a database the pass's population is empty and it refuses, so after the first rebuild-and-promotion no
+  `dob_internal_conflict` row exists and none can be filed again.
+- That is why this branch stays read-only for the type, and why the schema branch's ledger path is blocked. Sections
+  1 and 4 below predate the review; section 1's characterisation is completed by this paragraph.
+
+**Fixes on this branch (code head `9ecc257f`):**
+- F1 (RJ MED-1): the promotion check's residual-loss gate no longer tells the operator to re-accept a
+  `dob_internal_conflict` row, which has no ledger type under migration 120. The owner's accepted-loss acknowledgement
+  is its only way through. Gate test extended (`tests/db-promotion-check.test.ts`).
+- F2 (RJ MED-2): `docs/production-promotion.md` §3 states that the type cannot be filed again after a promotion, and
+  gives the per-type remedy. The owner items are corrected in the cycle return (not in the repository).
+- F3 (RJ LOW-1): `scripts/stage.sh`'s privacy grep uses one `-e` per pattern, so stream P's evidence check passes on
+  this branch's range.
+- F4 (RJ LOW-2): the read-only variant this branch ships is captured in `ui-ro/` (below). `ui/` holds the
+  **schema-branch** build's screenshots (accept and reopen forms this branch does NOT have); they are kept as that
+  branch's record.
+- RJ LOW-3 / MED-4 (writer side): only the player's latest resolution holds, and a reopened latest resolution holds
+  nothing. RJ LOW-10: open rows are locked before resolutions are read. RJ LOW-6: a hand-damaged (unhashable) row
+  never holds. RJ LOW-4: an integration case for the plain-SQL resolution this branch really has. RJ LOW-5: the
+  section states "Showing n of N".
+- The page notice no longer promises a ledger change. It says the type is for review only and that neither a decision
+  nor the conflict survives a rebuild and promotion.
+
+**Validation at `9ecc257f`** (streamanator, Node v22.23.2, clean checkout, every heavy step through the cycle
+semaphore; `checks.txt`, `pf.txt`, `appro.txt`, `reports/*b1*`):
+
+| Check | Result |
+|---|---|
+| typecheck / `lint:gate` | rc 0 / rc 0 (ratchet 338 in 43 = baseline) |
+| full DB-free suite | **14,901 passed / 0 failed / 24 skipped** (221 files; the 24 are the pre-existing static skips) |
+| focused DB-free: db-promotion-check + player-link-mutations | 701 passed / 0 failed / 0 skipped |
+| focused integration (per-file databases, copy of the seeded base at 120) | dob-enrichment-issues **37/0/0** (5 ISSUE-426 tests), privileges 46/0/0, release-gates 88/0/0 |
+| stream P evidence check, `origin/main..HEAD` | PASS, 0 new findings (6 baselined) |
+| read-only page check (`ui-ro/`) | production build rc 0 (BUILD_ID `NKouRoRlORW5CT9Um0nl7`, 1,520/1,520 pages), served on 127.0.0.1:3826 against a private copy (`afldb_v2_j426ro_test`, dropped after) with synthetic admins and the four synthetic fixtures: anonymous → 307 `/admin/login`; plain admin → `/admin`, section not rendered; light and dark at 1440 and 390, open and resolved views: **8/8 PASS** (no form, button or textarea in the section; the notice; "Showing 3 of 3" / "Showing 1 of 1"; section inside the viewport; no page-level horizontal overflow; at 390 the table scrolls inside its own wrap, as the ISSUE-419 section does); console errors 0, off-host requests 0, server log error lines 0 |
+
+The screenshots also show the existing ISSUE-419 birth-date section above (rows the canonical rebuild filed on this
+isolated copy from public AFL Tables data; its accept form is the existing 419 feature).
 
 ## Files
 
@@ -24,7 +70,9 @@ birth date was changed, no real discrepancy was resolved, nothing shared was wri
 | `app.txt` | production build of the schema branch and the page check on 127.0.0.1:3825 |
 | `chain.txt`, `co.txt` | run chronology and the exact checkout (status 0 = clean) of every run |
 | `reports/` | vitest JSON: integration in full; the two full DB-free reports as summaries (`*-summary.json`: counts, every failure, every ISSUE-426 test); full files retained on streamanator under `/mnt/ssd/afldb-cycle-20261224/J/evidence/reports/` |
-| `ui/` | screenshots (light and dark, 1440 and 390), `ui-capture-results.json`, `ui-fit-results.json`, logs |
+| `ui/` | **schema-branch** UI (build `9acbeb50`, with accept / reopen forms): screenshots, `ui-capture-results.json`, `ui-fit-results.json`, logs |
+| `ui-ro/` | **this branch's** read-only UI (build `9ecc257f`): 16 screenshots, `ui-ro-results.json`, `ui-ro.log`, `ui-seed.log` |
+| `appro.txt` | the read-only build and page check (section 0) |
 | `logs/` | selected step logs (migration runner, qualification probes, the refused 120 restore) |
 | `scripts/` | the stream J scripts that produced all of the above (no secret is in them; the DSN is never in argv) |
 

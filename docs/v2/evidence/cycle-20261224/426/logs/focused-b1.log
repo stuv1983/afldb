@@ -1,0 +1,180 @@
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261224/J/src
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate with no player_match_stats record PASSes with zero counts and reads nothing new
+
+[PASS] data_overrides players replay predicted on the candidate (AFLDB-ISSUE-237 A4.2)
+       target data_overrides read from o; identities and CHECK columns from c
+       creation records replayable: 0 (present 0, bind 0, create 0); source-keyed corrections resolving: 0
+       players the merge UPDATE writes: 0 (candidate rows read by id: 0)
+       candidate manual identities no target creation record names: 0 (each a STOP)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate with no player_match_stats record PASSes with zero counts and reads nothing new
+
+[PASS] data_overrides match-keyed replay targets exist in the candidate (AFLDB-ISSUE-237 A4.3)
+       target data_overrides read from o; matches from c (max season 2025)
+       active matches / match_coaches overrides resolving to a candidate match: 0
+
+[PASS] data_overrides player_match_stats replay predicted on the candidate (AFLDB-ISSUE-257 A4.4)
+       target data_overrides read from o; matches, identities, clubs and rows from c
+       active player_match_stats records: 0 over 0 key(s); resolving with authority: 0 (durable additions 0, durable removals 0)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[PASS] data_overrides players replay predicted on the candidate (AFLDB-ISSUE-237 A4.2)
+       target data_overrides read from o; identities and CHECK columns from c
+       creation records replayable: 0 (present 0, bind 0, create 0); source-keyed corrections resolving: 0
+       players the merge UPDATE writes: 0 (candidate rows read by id: 0)
+       candidate manual identities no target creation record names: 0 (each a STOP)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[PASS] data_overrides match-keyed replay targets exist in the candidate (AFLDB-ISSUE-237 A4.3)
+       target data_overrides read from o; matches from c (max season 2025)
+       active matches / match_coaches overrides resolving to a candidate match: 0
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[PASS] data_overrides player_match_stats replay predicted on the candidate (AFLDB-ISSUE-257 A4.4)
+       target data_overrides read from o; matches, identities, clubs and rows from c
+       active player_match_stats records: 1 over 1 key(s); resolving with authority: 1 (durable additions 0, durable removals 0)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[PASS] data_overrides players replay predicted on the candidate (AFLDB-ISSUE-237 A4.2)
+       target data_overrides read from o; identities and CHECK columns from c
+       creation records replayable: 0 (present 0, bind 0, create 0); source-keyed corrections resolving: 0
+       players the merge UPDATE writes: 0 (candidate rows read by id: 0)
+       candidate manual identities no target creation record names: 0 (each a STOP)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[PASS] data_overrides match-keyed replay targets exist in the candidate (AFLDB-ISSUE-237 A4.3)
+       target data_overrides read from o; matches from c (max season 2025)
+       active matches / match_coaches overrides resolving to a candidate match: 0
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+
+[FAIL] data_overrides player_match_stats replay predicted on the candidate (AFLDB-ISSUE-257 A4.4)
+       target data_overrides read from o; matches, identities, clubs and rows from c
+       active player_match_stats records: 1 over 1 key(s); resolving with authority: 0 (durable additions 0, durable removals 0)
+       STOP player_match_stats override 2025|1|2025-03-13|Richmond|Carlton|afltables:players/P/P_Player.html: field record has no player_match_stats row on the candidate and no durable addition behind it
+       A4.4: the post-swap player_match_stats replay would refuse (replay_admin_overrides raises, nothing commits). STOP before the swap; return the named records to source or repair them, never by name or players.id.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > live target with zero afl_api-owned matches: PASS
+
+[PASS] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : none
+       outside scope : none (in progress or later; reported, never blocked here)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > one afl_api-owned match in a completed season: FAIL, naming the season and its count
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 2025 (1)
+       outside scope : none (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 2025 (1). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > several completed seasons: every one named with its exact count; the in-progress season never
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 1990 (2), 2019 (5), 2025 (1)
+       outside scope : 2026 (40) (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 1990 (2), 2019 (5), 2025 (1). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > in-progress-only ownership is not blocked by this completed-season rule
+
+[PASS] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : none
+       outside scope : 2026 (207) (in progress or later; reported, never blocked here)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a census that cannot be taken never passes: no matches table, a damaged schema, the wrong database
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : none
+       outside scope : none (in progress or later; reported, never blocked here)
+       STOP target afldb_prod has no public.matches. A promotion target is an existing AFLDB database: an absent table is not evidence that nothing is owned, so the census cannot pass.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a census that cannot be taken never passes: no matches table, a damaged schema, the wrong database
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: public.matches exists but public.sources or matches.source_id does not, so the owner of its rows cannot be determined. A damaged schema never satisfies this census (AFLDB-ISSUE-233 D-233-3). Nothing has been changed.
+       STOP: the census could not be taken; this promotion does not proceed.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a census that cannot be taken never passes: no matches table, a damaged schema, the wrong database
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: public.matches exists but public.sources or matches.source_id does not, so the owner of its rows cannot be determined. A damaged schema never satisfies this census (AFLDB-ISSUE-233 D-233-3). Nothing has been changed.
+       STOP: the census could not be taken; this promotion does not proceed.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a census that cannot be taken never passes: no matches table, a damaged schema, the wrong database
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: the census read database 'afldb_test', not 'afldb_prod'.
+       STOP: the census could not be taken; this promotion does not proceed.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a source or candidate with zero cannot mask the live target: the gate reads only the target connection
+
+[PASS] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       candidate: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : none
+       outside scope : none (in progress or later; reported, never blocked here)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > a source or candidate with zero cannot mask the live target: the gate reads only the target connection
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 2024 (3)
+       outside scope : none (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 2024 (3). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > late ownership appearing after an earlier phase is caught by the frozen pre-cutover, candidate and kept-database reads
+
+[PASS] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : none
+       outside scope : 2026 (12) (in progress or later; reported, never blocked here)
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > late ownership appearing after an earlier phase is caught by the frozen pre-cutover, candidate and kept-database reads
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 2025 (1)
+       outside scope : 2026 (12) (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 2025 (1). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > late ownership appearing after an earlier phase is caught by the frozen pre-cutover, candidate and kept-database reads
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       live target afldb_prod: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 2025 (1)
+       outside scope : 2026 (12) (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 2025 (1). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > late ownership appearing after an earlier phase is caught by the frozen pre-cutover, candidate and kept-database reads
+
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+       kept afldb_prod_pre_rebuild_20261001: completed-season scope 1897..2025 excluding in-progress 2026
+       in scope      : 2025 (1)
+       outside scope : 2026 (12) (in progress or later; reported, never blocked here)
+       STOP AFLDB-AFL-API-OWNERSHIP-CENSUS REFUSED on afldb_prod_pre_rebuild_20261001: completed season(s) in promotion scope 1897..2025 excluding in-progress 2026 hold canonical matches owned by source afl_api: 2025 (1). A promotion replaces these seasons with a rebuilt candidate's AFL Tables rows, which no ownership replay carries over, and would silently re-own them (AFLDB-ISSUE-233 D-233-3). There is no override: the refusal lifts only with an ownership-replay design.
+
+ ✓ tests/db-promotion-check.test.ts (486 tests) 1559ms
+stderr | tests/player-link-mutations.test.ts > player discrepancy acceptance (AFLDB-ISSUE-419) > writes the activity audit after a committed acceptance, and warns without failing when it cannot
+Failed to log administrative audit for a data-issue acceptance Error: auth pool down
+    at /mnt/ssd/afldb-cycle-20261224/J/src/tests/player-link-mutations.test.ts:4741:39
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at file:///mnt/ssd/afldb-cycle-20261224/J/src/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ✓ tests/player-link-mutations.test.ts (215 tests) 897ms
+
+ Test Files  2 passed (2)
+      Tests  701 passed (701)
+   Start at  12:35:48
+   Duration  7.63s (transform 3.44s, setup 219ms, import 4.33s, tests 2.46s, environment 1ms)
+
+JSON report written to /mnt/ssd/afldb-cycle-20261224/J/evidence/reports/focused-b1.json

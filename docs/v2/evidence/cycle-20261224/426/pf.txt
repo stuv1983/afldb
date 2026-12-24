@@ -44,3 +44,10 @@ pf-run-s3 rc=0 1129s 2026-12-24T00:44:37Z
       Tests  37 passed (37)
 pf-drop-s3 rc=0 0s 2026-12-24T00:44:37Z
 == pf s3 done 2026-12-24T00:44:38Z
+== pf b1 2026-12-24T01:35:55Z dir src head 9ecc257f63decdefc0bc8c57c211ef6ea1e132ed node v22.23.2 status 0
+pf-copy-b1 rc=0 3s 2026-12-24T01:35:58Z
+pf-run-b1 rc=0 88s 2026-12-24T01:37:26Z
+ Test Files  3 passed (3)
+      Tests  171 passed (171)
+pf-drop-b1 rc=0 0s 2026-12-24T01:37:26Z
+== pf b1 done 2026-12-24T01:37:26Z
