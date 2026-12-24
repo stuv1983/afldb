@@ -547,12 +547,15 @@ describe('the contract covers every non-football table the migrations create', (
         expect(mixedText).toContain('Re-accept each unlinked_player_with_games / dob_conflict row');
         expect(mixedText).toContain('The 1 dob_internal_conflict row(s) cannot be re-accepted under migration 120');
         expect(mixedText).toContain('--acknowledge-unledgered-resolutions 3');
+        expect(mixedText).toContain('i426-preserve.sh');
         const onlyInternal = await verdict(undefined, [internal]);
         expect(onlyInternal.verdict).toBe('FAIL');
         const onlyText = onlyInternal.lines.join('\n');
         expect(onlyText).toContain('None of these can be re-accepted');
         expect(onlyText).not.toMatch(/Re-accept/);
         expect(onlyText).toContain('--acknowledge-unledgered-resolutions 1');
+        expect(onlyText).toContain('i426-preserve.sh');             // preserved and disposed of before it is acknowledged
+        expect(refused.lines.join('\n')).not.toContain('i426-preserve.sh');
         expect((await verdict(1, [internal])).verdict).toBe('WARN');
         expect(refused.lines.join('\n')).not.toContain('cannot be re-accepted');   // no internal row, no internal text
         expect((await verdict(undefined, [])).lines.join('\n')).toContain('player-discrepancy types');

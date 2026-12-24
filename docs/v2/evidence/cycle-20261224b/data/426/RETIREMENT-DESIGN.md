@@ -8,10 +8,10 @@ Migration 122 is not adopted. This file says what retirement changes and when it
 All four, each with its evidence:
 
 1. [`PRESERVATION-PROCEDURE.md`](PRESERVATION-PROCEDURE.md) was run on production and reached `VERIFY-OK`.
-2. Every resolved row found there has a recorded owner disposition (or there were none).
+2. `check` exits 0 for the last export before the freeze: every resolved row has a recorded owner disposition (or there were none, `verify` exit 0).
 3. The first rebuild-and-promotion is accepted, and the procedure's `count` on the promoted database shows 0 open, 0 resolved and
    `with_legacy_player_id 0`. Until then production can still hold or file rows.
-4. The export and the pre-cutover backup are both still held.
+4. The exports, the disposition sheet and the pre-cutover backup are all still held.
 
 If a decision cannot be preserved, retirement stops and the owner chooses again.
 
