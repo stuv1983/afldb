@@ -42,6 +42,9 @@ const REDEEM_LIMIT = new RateLimiter(10, 15 * 60 * 1000);
 const MAGIC_LINK_LIMIT = new RateLimiter(5, 15 * 60 * 1000);
 const JOIN_REQUEST_LIMIT = new RateLimiter(5, 15 * 60 * 1000);
 
+/** Longest `&from=<encoded target>` the sign-in e-mail carries; the on-page flow keeps the full target. */
+const MAX_EMAILED_FROM_LENGTH = 1000;
+
 export async function redeemAccessCode(
   _previous: BetaFormState,
   formData: FormData,
@@ -112,9 +115,10 @@ export async function requestMagicLink(
     `;
 
     const base = process.env.AFLDB_BASE_URL ?? 'http://localhost:3100';
-    // The link may be opened on another device, so it carries the destination itself.
+    // The link may be opened on another device, so it carries the destination itself, unless that would make
+    // it long enough for a mail client or link rewriter to cut: then the sign-in lands on the home page.
     const from = returnQuery(formData.get('from')).replace('?', '&');
-    const link = `${base}/beta/verify?token=${token}${from}`;
+    const link = `${base}/beta/verify?token=${token}${from.length > MAX_EMAILED_FROM_LENGTH ? '' : from}`;
 
     const delivery = await sendEmail({
       to: email,

@@ -658,6 +658,29 @@ describe('the return destination through the gate (AFLDB-ISSUE-430)', () => {
     expect(await redirectOf(() => confirmMagicLink({}, confirm))).toBe(`/beta${returnQuery(FILTERED)}`);
   });
 
+  it('leaves a destination over 1,000 encoded characters out of the e-mail only, landing on /', async () => {
+    // `&from=` plus the target encoded once ('/', '?' and '=' are three characters each).
+    const target = (length: number) => `/players?q=${'x'.repeat(length - '&from=%2Fplayers%3Fq%3D'.length)}`;
+    configureStubRelay();
+    vi.stubEnv('AFLDB_BASE_URL', 'https://site.example.test');
+    try {
+      await requestMagicLink({}, codeForm({ email: EMAIL, from: target(1000) }));
+      await requestMagicLink({}, codeForm({ email: EMAIL, from: target(1001) }));
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    const [atLimit, over] = mail.sendMail.mock.calls.map(([m]) => new URL(/https:\S+/.exec(m.text)![0]));
+    expect(atLimit.search.slice(atLimit.search.indexOf('&'))).toHaveLength(1000);
+    expect(atLimit.searchParams.get('from')).toBe(target(1000));
+    expect([...over.searchParams.keys()]).toEqual(['token']);
+    // The link without a destination signs in to the home page.
+    expect(await redirectOf(() => confirmMagicLink({}, form(TOKEN)))).toBe('/');
+    // The same target is kept in full on the page and by the code door.
+    expect(await formFrom(target(1001))).toEqual([target(1001)]);
+    state.codeRow = { id: 5, label: 'x' };
+    expect(await redirectOf(() => redeemAccessCode({}, codeForm({ code: CODE, from: target(1001) })))).toBe(target(1001));
+  });
+
   it('refuses an external destination on the magic-link path too', async () => {
     const confirm = form(TOKEN);
     confirm.set('from', '/\\evil.example');
