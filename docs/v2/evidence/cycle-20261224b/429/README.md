@@ -80,7 +80,8 @@ fixtures, re-identification and overdue. The real readers are covered in the int
 (10 buffers, index scan by season), plus about 3.6 ms of matching in memory. The new read makes no per-row lookup. The
 existing round-and-pair lookup still runs once per fixture and is unchanged (7.2 ms for the whole read).
 
-**Production builds** (`scripts/app.sh`; disposable database only). The 2025 rows are the two real games plus one synthetic
+**Production builds** (`scripts/app.sh`; disposable database only). Classic, Footy Record, Stats Desk and Club Archive were each
+built and pass all 28 checks at 1280 and 390 px (`results/app-classic.txt`, `results/app-alternatives.txt`). The 2025 rows are the two real games plus one synthetic
 superseded row. "Unlinked" is AFLDB's data today; "linked" gives the two results the id an AFL API settle would store.
 
 | Check | Unlinked | Linked |
