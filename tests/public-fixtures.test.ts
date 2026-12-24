@@ -655,7 +655,8 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     expect(r.old).toMatchObject({ state: 'played', matchId: m.id, via: 'round_pair' });
     // The old row accounts for the result by its round, so the shared date is a hint, not proof (rev-429 M-1).
     expect(r.new).toMatchObject({ state: 'unplayed', matchId: null, reason: 'uncertain_other_meeting' });
-    expect(upcoming(r)).toEqual([]);
+    // Its date has passed, so the club's panel drops it at once; the two-day rule changes its status word after that.
+    expect(selectClubUpcoming([r.old.publicRow, r.new.publicRow], LIONS, '2027-05-11')).toEqual([]);
   });
 
   it('a same-day result proves nothing when the stored dates can be out of date (rev-429 M-1)', () => {
