@@ -24,7 +24,7 @@ The owner approved two more items. Nothing else in B4, B5 or the lint reports wa
 
 | File | Lines | What was replaced | What the marker keeps |
 |---|---|---|---|
-| `remediation-20261114/run6r/checksums/verify-at-15aa89cb.tsv` | 6033, 6035, 6036, 6037 | start of a production-derived `auth_users` digest, quoted twice per row | table, 4 users, and whether it is value A or B; B differs from A |
+| `remediation-20261114/run6r/checksums/verify-at-15aa89cb.tsv` | 6033, 6035, 6036, 6037 | start of a production-derived `auth_users` digest, quoted twice per row | table, 4 users, and whether it is value A or B; B differs from A. B is the value as `run4/fixup/README.md` quotes it; it does not match the raw logs. The raw after value also differs from A, so the result stands |
 | `.../verify-at-9a68ad52.tsv` | 6009, 6011, 6012, 6013 | the same | the same |
 | `issue-404-406-20261220/data-repair/01-hof-REHEARSAL-transcript.txt` | 82, 272 | low-entropy DEV `auth_users` digest | 5 rows; equal before and after the apply |
 | `.../01-hof-REHEARSAL.md` | 26 | the start of it, and the start of the `auth_sessions` digest on the same line | each equal to the before run |
@@ -41,6 +41,9 @@ use to confirm a guessed account list.
 **Superseded checksum.** `run6r/SHA256SUMS` line 8 covers `verify-at-9a68ad52.tsv` and no longer matches it. The manifest is historical
 evidence and was not regenerated: a check there now gives 20 OK and 1 FAILED. `run6r/checksums/REDACTED.txt` explains this, gives the checksums
 of the redacted files and names the other records of the earlier bytes. No manifest covers the other three files.
+
+**Limit.** Unedited historical checksums still describe the original files, so redacting short values lowers casual exposure and is not a
+guarantee of secrecy. The originals are also in the published history.
 
 ## Additions to Appendix A
 

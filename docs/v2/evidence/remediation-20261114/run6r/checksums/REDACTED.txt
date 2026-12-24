@@ -13,7 +13,10 @@ are labelled:
 
   value A  README.md lines 55, 77 and 84 (left): auth_users, 4 users. The same value in all three places: unchanged by g1snap, and
            restored after the leftover case.
-  value B  README.md line 84 (right): auth_users, 4 users, after the M2 mutation. Differs from A, which is what M2 had to show.
+  value B  README.md line 84 (right): auth_users, 4 users, after the M2 mutation, as that README quotes it. Differs from A.
+
+Value B as quoted does not match the value in the raw M2 logs (run4/fixup/raw/), so the marker's "prefix of ... after the M2 change"
+describes what the README says, not the logs. The after value in the raw logs also differs from A, so the M2 result stands.
 
 Superseded checksum. ../SHA256SUMS line 8 records the sha256 of verify-at-9a68ad52.tsv as it was before this redaction. The manifest is
 historical evidence and is NOT edited, so `sha256sum -c SHA256SUMS` in ../ now reports that one file as FAILED and the other 20 as OK.
