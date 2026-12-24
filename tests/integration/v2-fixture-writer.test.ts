@@ -1038,15 +1038,19 @@ describe('mass rules on the authentic 2027 feed (AFLDB-ISSUE-433 M-1, M-2)', () 
     expect(o.status).toBe('no_changes');
   });
 
-  it('a season reissued and first seen when it is all played settles: a result explains a gone game too', async () => {
+  it('games reissued and first seen when they are played settle: a result explains a gone game too', async () => {
     await run(base(), { ageHours: 9 });
     const before = await rows();
-    const playedFeed = reissued(base(), () => true, '1').map((m) => ({
-      ...m, status: 'CONCLUDED', home: { ...m.home, score: round1.home.score }, away: { ...m.away, score: round1.away.score },
-    }));
-    const o = await run(playedFeed, { ageHours: 8 });
+    // Finals without two decided clubs stay listed: such a row counts as gone whatever else the feed holds.
+    const decided = new Set(before.filter((r) => r.homeClubId !== null && r.awayClubId !== null).map((r) => r.sourceRecordId));
+    expect(decided.size).toBe(207);
+    const next = base().map((m) => (decided.has(m.providerId) ? {
+      ...m, providerId: `${m.providerId}1`, status: 'CONCLUDED',
+      home: { ...m.home, score: round1.home.score }, away: { ...m.away, score: round1.away.score },
+    } : m));
+    const o = await run(next, { ageHours: 8 });
     expect(codes(o)).toEqual([]);
-    expect(o.unmentionedOwnedRows).toHaveLength(218);
+    expect(o.unmentionedOwnedRows).toHaveLength(207);
     expect(await rows()).toEqual(before);
   });
 
