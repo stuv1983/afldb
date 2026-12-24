@@ -32,6 +32,12 @@ shared DEV and `afldb_test` were not contacted.
 | **E6** (LOW-1) a disabled look for the Classic text, search, number, email, password, date and untyped inputs, text areas and drop-down lists | Disabled fields get muted text on a greyer fill with a dashed edge and a "not allowed" pointer. Before, they looked the same as enabled ones. Enabled fields do not change; fields inside the other three designs do not change | 390, 1440 | The Classic field group, enabled beside disabled, light and dark; `/admin/content` (an empty image slot's text box is disabled at rest) | The enabled Classic fields |
 | **E7** (LOW-2) `/admin/content` image slots and button rows | The slot, its caption box and its file picker stay inside the screen; at 320 the picture moves above its fields; buttons wrap. Wider screens keep their layout, except where Chromium also ran past the edge (768 and 1024) | 320, 390, 768, 1024, 1440 | `/admin/content`, light (synthetic admin) | The page as it is at 1440 |
 
+**Amendment E8 (declared before its code was drafted; owner, 24 December 2026: "Darken the sort arrows where improved contrast is required.").**
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **E8** (J1) the up-down arrow of a sortable heading that is not the active sort | The arrow is darker in light and lighter in dark, so it reaches 3:1. Its shape, size and place do not change. The active arrow (up or down) and headings that do not sort (no arrow, no control) do not change | 320, 390, 1440 | Every sortable table heading, all four designs, light and dark; at rest, hovered, focused; pinned headings; Firefox and Chromium | `shots/J1.png` |
+
 RA24-03 and RA24-04 change no rendering (documentation notes, two test assertions).
 
 ## 1. What was tested, exactly
@@ -56,6 +62,7 @@ RA24-03 and RA24-04 change no rendering (documentation notes, two test assertion
 | RA24-04 (nothing pinned the hook's default scopes) | Yes | **Fixed:** two assertions; a default changed to `true` made the test fail |
 | F1 (inline field borders on unmeasured admin routes) | Yes, for 2 fields: 1.35:1 light, 1.43:1 dark | **Fixed (E1).** The other inline borders are on panels, not fields |
 | J2 (Footy Record section bar ring; owner: fix now) | Yes: 1.28:1 top and bottom in light, on "More" and the five links | **Fixed (E4)**, section 4.1 |
+| rev-406 MED-1 (season panels), LOW-1 (disabled fields), LOW-2 (`/admin/content`) | Yes, all three | **Fixed (E5, E6, E7)**, section 3.1 |
 | New: staff date fields | Yes: 2.25 to 2.49:1 in light on the 4 fields measured (three screens); the rule covers all 14 | **Fixed (E2)** |
 
 Staff fields in Windows Firefox, 44 page loads (390 and 1440, light and dark), 592 field measurements before and after
@@ -74,7 +81,7 @@ Images (before, after; light then dark): [E1](shots/E1-adjudication-note-390-win
 | Focus rings missing or under 3:1 (lowest) | 0 of 120 (5.44) | 0 of 182 (5.44) | 0 of 166 (5.44) | 0 of 190 (5.37) |
 | Focused controls wholly hidden, in how many steps (a tall table with no visible sample point was measured with `tall-strip.py`; each has a visible strip) | 0 of 1,737 | 0 of 1,808 | 0 of 1,832 | 0 of 1,800 |
 | Smallest visible strip of a tall table (R1) | 24 px | 157 px | 481 px | 177 px |
-| Sideways page scroll at 200 % and 400 % / 320 px, 24 loads, panels as they open by default | 0 (**not** with season panels opened: section 3.1) | 0 | 0 | 0 |
+| Sideways page scroll at 200 % and 400 % / 320 px, 24 loads, panels as they open by default (opened panels: section 3.1) | 0 | 0 | 0 | 0 |
 | Wide tables reached and scrolled by keyboard | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
 | Consent banner: Decline, Accept and link reached and visible; declined by keyboard; stays away after reload | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
 | Banner height at 390 / 320x568 | 201 / 222 px | 209 / 230 px | 201 / 222 px | 210 / 231 px |
@@ -95,18 +102,43 @@ Images: [Classic sticky bars and tables](shots/classic-sticky-tables-390-winfire
 [Footy Record](shots/footy-record-390-winfirefox.png), [Stats Desk](shots/stats-desk-390-winfirefox.png),
 [Club Archive](shots/club-archive-390-winfirefox.png). Magenta blocks cover the synthetic admin's address.
 
-### 3.1 Open defect found by the independent review (rev-406 MED-1), not fixed here
+### 3.1 Defects found by the independent review (rev-406), fixed at `80236b1cfc36acae621629fa1676176274fedb71`
 
-On the live Classic design, opening a panel on a season page makes the **whole page** scroll sideways on a phone. All panels open,
-Firefox 153 and Chromium 151 alike: `/seasons/2026` 97 px at 390 and 167 px at 320; `/seasons/2025` 197 and 267 px;
-`/seasons/1990` 92 and 162 px. Closed, as the pages load, it is 0, and that is all the table above measured. This branch did not
-cause it: the review found the same on base `5ef8bff7`. It is not one of the owner's keep rows, and it keeps ISSUE-406 open.
+**MED-1 (E5): season panels on a phone.** On the live Classic design, opening a panel on a season page made the whole page scroll
+sideways. The items of `.grid-panels` grew to the width of their table; `.grid-panels > * { min-width: 0; }` stops that, and the
+table scrolls in its own frame. The fault is older than this branch. Every panel open, Firefox 153 (Windows) and Chromium 151,
+`tools/panels.cjs`; the two engines gave the same figures:
 
-Cause and tested fix: the items of `.grid-panels` (`src/styles/globals.css`) grow to the width of their table;
-`.grid-panels > * { min-width: 0; }`, injected, brought every case above to 0. It changes Classic, so it needs its own go-ahead.
+| Classic, sideways page scroll at 390 / 320 px | 2026 | 2025 | 2012 | 1990 | 1950 | 1897 |
+|---|---|---|---|---|---|---|
+| Before | 97 / 167 | 197 / 267 | 136 / 206 | 92 / 162 | 33 / 103 | 33 / 103 |
+| After | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
-The review also found `/admin/content` scrolling sideways at 390 and 320 px (LOW-2, not re-measured here) and a disabled staff date
-field looking like an enabled one while a save is pending (LOW-1). Both are open and minor.
+@@DESIGNS@@
+
+"Reached by keyboard" means real Tab presses from the top of the page, then the right arrow key, with the frame seen to move.
+Firefox focuses the frame itself; Chromium does so only when nothing inside takes focus, and otherwise the links inside do.
+[Before and after at 320 px](shots/MED1-season-panel-320-before-after.png), `/seasons/2025`.
+
+**LOW-1 (E6): disabled fields.** The whole Classic field group (text, search, number, email, password, date and untyped inputs,
+text areas, drop-down lists) now shows muted text on a greyer fill with a dashed edge when disabled. Before, all ten samples had
+the colours and edge of an enabled field. Lowest text contrast on a disabled field: 4.54:1 light, 4.57:1 dark (the hint text;
+entered text is 4.63 and 6.74:1), both engines. Sizes and enabled fields are unchanged. The rule does not reach inside the other
+designs. Measured with one sample of each field added to a built page in the browser (`tools/disabled.cjs`), not by catching a
+save in progress. [Before light, after light, after dark](shots/LOW1-disabled-fields-before-after.png).
+
+**LOW-2 (E7): `/admin/content`.** Sideways page scroll, every section open:
+
+| Width | 320 | 390 | 641 | 768 | 1024 | 1440 |
+|---|---|---|---|---|---|---|
+| Firefox, before / after | 77 / 0 | 7 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Chromium, before / after | 109 / 0 | 39 / 0 | 0 / 0 | 23 / 0 | 31 / 0 | 0 / 0 |
+
+Chromium also ran past the edge at 768 and 1024 px, which the review had not listed. At 320 px the picture now sits above its
+fields. Screenshots at 1440 px (both engines) and 641 px (Firefox) are byte-identical before and after.
+[Before and after at 320 px, Chromium](shots/LOW2-admin-content-320-before-after.png).
+
+**Tests.** Three cases in `tests/site-design.test.ts` ("rev-406 MED-1", "LOW-1", "LOW-2"); each fails when its fix is taken out.
 
 ## 4. Owner decisions, 24 December 2026
 
@@ -116,14 +148,14 @@ Both answers were typed by the owner in the coordinator session on 24 December 2
 - All other rows: "keep the other accessibility items as recommended".
 
 The keeps rest on the statement that none of these rows is a measured WCAG 2.2 A or AA failure. The independent review's first
-round (rev-406, at `dc3fc825`) agrees with it for every row; a row that later turns out to be a failure goes back to the owner.
+round (rev-406, at `dc3fc825`) agrees with it for every row, but notes that for J1 it rests on a judgement (SC 1.4.11 is arguable); a row that later turns out to be a failure goes back to the owner.
 
 | # | What you would see | Decision | Image |
 |---|---|---|---|
 | R1 | Firefox: Tab to a table taller than the screen shows only its top edge; worst case 24 px on a match page. The next arrow key or Tab brings it up | **Keep as it is** | [R1](shots/R1.png) |
 | R3 | The unanswered consent banner takes 39 to 41 % of a 320x568 screen (25 to 26 % at 390x800). It goes for good once answered, and hides no focused control | **Keep as it is** | [R3](shots/R3.png) |
 | R8 | Footy Record season page at 320: "Western Bulldogs" is cut by the table edge when focused. Most of it shows, and the table scrolls | **Keep as it is** | [R8](shots/R8.png) |
-| J1 | The faint up-down arrow on sortable headings (1.3:1 in Classic). Judged not needed to identify the control: the heading is the control and the active arrow is full strength. It is the only resting sign that a heading sorts, so SC 1.4.11 can be argued (review LOW-3) | **Keep as it is** | [J1](shots/J1.png) |
+| J1 | The faint up-down arrow on sortable headings (1.3:1 in Classic). This is a judgement, not a measured pass: the arrow is judged not required to identify the control, because the heading is the control and the active arrow is full strength. It is the only resting sign that a heading sorts, so SC 1.4.11 is arguable (review LOW-3) | **Keep as it is**, given before this judgement was stated to the owner; to be put to the owner again | [J1](shots/J1.png) |
 | J2 | Footy Record "More" button: the ring's top and bottom fell on cream (1.28:1), and the open panel covered the bottom | **Fix now: fixed** (E4, section 4.1) | [before and after](shots/J2-before-after.png) |
 | J4 | Club Archive at 390: the header search box has no hint text; the label beside it says the same | **Keep as it is** | [J4](shots/J4.png) |
 | J7 | Classic light: "faint" and "muted" grey look the same (5.38 and 5.50:1). Both are readable | **Keep as it is** | [J7](shots/J7.png) |
@@ -231,8 +263,14 @@ J2 fix, all at `969175ea5caeadbbaba5c818001c9f04afa72e96` (later commits change 
 | axe-core lane, Footy Record | same | 40/40, 0 WCAG A/AA violations, `landmark-unique` 8, incomplete 28: as before | 0 |
 | `tests/site-design.test.ts` | Windows | 521 passed, 0 failed | 0 |
 
+Review fixes (E5 to E7), all at `80236b1cfc36acae621629fa1676176274fedb71`, which includes `origin/main` `8724467f`; totals from
+each suite's own log:
+
+@@TESTS@@
+
 ## 6. Tools
 
 `tools/`: `fields-live.cjs` (staff fields), `ff-design.sh` (one design's pass: `c-probe.cjs`, `a-probe.cjs`, `wf-probe.cjs`,
 `residual-shots.cjs`), `ff-summ.py` and `tall-strip.py` (the section 3 counts), `c3-pair.cjs`, `date-default.cjs`, `run-win.sh` (server and tunnel),
-`run-axe.sh`, `axe-summ.cjs`; for J2, `ring-sides.cjs` and `ring-summ.py`. Raw JSON stays in the cycle return directory.
+`run-axe.sh`, `axe-summ.cjs`; for J2, `ring-sides.cjs` and `ring-summ.py`; for the review
+fixes, `panels.cjs`, `panels-compare.cjs`, `disabled.cjs` and `admin-content.cjs`. Raw JSON stays in the cycle return directory.
