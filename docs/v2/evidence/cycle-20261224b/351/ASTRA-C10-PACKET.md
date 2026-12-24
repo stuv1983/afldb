@@ -3,10 +3,10 @@
 **This is a request for an external review. Astra has not reviewed or approved anything in 2.1 to 2.5 or 2.8.** One part was passed by Astra earlier: the verify packet, on 4 December (2.6). Every other review
 named below was internal (another agent in this project), and none replaces Astra's. Production has not been changed or contacted for this packet. Nothing here approves a release.
 
-Repository: `https://github.com/stuv1983/afldb.git`. Every file to read is in [ASTRA-FILES.tsv](ASTRA-FILES.tsv) with its Git revision and SHA-256 (67 files). In a clone:
+Repository: `https://github.com/stuv1983/afldb.git`. Every file to read is in [ASTRA-FILES.tsv](ASTRA-FILES.tsv) with its Git revision and SHA-256 (74 files). In a clone:
 
 ```bash
-bash docs/v2/evidence/cycle-20261224b/351/verify-astra-files.sh      # last line must be: ASTRA FILES PASS 67
+bash docs/v2/evidence/cycle-20261224b/351/verify-astra-files.sh      # last line must be: ASTRA FILES PASS 74
 ```
 
 ## 1. The release in short
@@ -19,9 +19,9 @@ migration 119. The site keeps its Classic design. The owner runs the sitting fro
 |---|---|---|
 | CAND-M | the frozen release candidate | `3439bb3f3c5ebb369deb05b47315a0f8be7c8310` |
 | PREP | reviewed `main` on the day; it is read, never built | `5ef8bff7…` when this was written |
-| `SREV4` | the commit the row scripts are staged from | `ee9aa209c6e84650cae541267fd7e7c107b26ce4` |
-| Manifest | SHA-256 of `scripts/SHA256SUMS` at `SREV4` (15 members) | `0eacb74a434fc43cb966f7b825b0fa1df32390927f19e3df082a61d21a6ddf03` |
-| Tested commit | RUNBOOK, PINS and harnesses | `3c079f3a14875c8f133a6e4f1d0c7cc2beefe74f` |
+| `SREV4` | the commit the row scripts are staged from | `f60ee471d1fabd71cad41a65f4c558b7566b8de3` |
+| Manifest | SHA-256 of `scripts/SHA256SUMS` at `SREV4` (15 members) | `f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be` |
+| Tested commit | RUNBOOK, PINS and harnesses | `8a70d8b2b673cb9bee755e8541b83e941470ebc2` |
 | `P_VERIFY` | the G0 verify packet's manifest | `f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2` |
 
 The packet directory is `docs/v2/evidence/release-18a018d6-successor-20261201/`. Its name is historical.
@@ -47,9 +47,9 @@ production checkout's `refs/remotes/origin/main` at CAND-M while row 5a runs, af
 * Can anything except exactly migration 120 get through the exclusion?
 * Is a success line ever printed before the refs are restored?
 
-### 2.3 C8 r3: the reboot pre-check, B22 (`b924365b` to `ee9aa209`)
+### 2.3 C8 r4: the reboot pre-check, B22 (`b924365b` to `f60ee471`)
 
-One new read-only script, `r1-reboot-check.sh`, used at rows 0r and 7r; RUNBOOK §4b. It exists because CAND-M's own host gate does not see scheduled reboots, automatic reboots, reboot timers or an overdue kernel.
+One new read-only script, `r1-reboot-check.sh`, used at rows 0r and 7r; RUNBOOK §4b. C8 r3 was a first version that an internal review sent back; it was never used. It exists because CAND-M's own host gate does not see scheduled reboots, automatic reboots, reboot timers or an overdue kernel.
 
 * Can any missing file, unit or tool, or any cut connection, look like PASS?
 * Is DECISION (go on only with the owner's written decision) right for a pending reboot, or should it be a STOP?
@@ -93,7 +93,7 @@ release: no migration numbered 121 or above on any `origin` branch.
 | `QUALIFIED-ENDPOINT` and its record | the endpoint has not been bought or built |
 | `rehearse-d4`, `d4p4` and `g0date` at the current scripts | not run since C8. `rehearse-d4` and `d4p4` last passed at the re-pin (536 and 22 of 22, 22 December). They are owed at the dated revision |
 
-**Dated-revision requirements:** `C8-CHANGE-RECORD.md` §5, as amended by `C8-R3-CHANGE-RECORD.md` §4. Part 2 will show `git diff ee9aa209 <dated SREV4>` with only those seven lines. If it shows anything else, reject it.
+**Dated-revision requirements:** `C8-CHANGE-RECORD.md` §5, as amended by `C8-R3-CHANGE-RECORD.md` §4. Part 2 will show `git diff f60ee471 <dated SREV4>` with only those seven lines. If it shows anything else, reject it.
 
 ## 4. Evidence, and its limits
 
@@ -102,17 +102,17 @@ release: no migration numbered 121 or above on any `origin` branch.
 | Row 5a on an isolated PostgreSQL 16, restored from a copy of the 22 December production backup (`m119`) | 180 passed, 0 failed |
 | Every printed RUNBOOK command, against a recording stand-in for SSH (`printed-check`) | 82 passed, 0 failed |
 | The staging block, including tampered inputs (`succ4`) | 13 of 13 |
-| Reboot pre-check simulation (`reboot-check-test`) | 80 passed, 0 failed; six deliberate defects all caught |
+| Reboot pre-check simulation (`reboot-check-test`) | 145 passed, 0 failed; twelve deliberate defects all caught |
 
 * No script in this packet has run on production in its current form.
 * The production-shaped fixture for the reboot check is modelled on November records. Production's reboot state has not been read since 24 November.
 * Production's ledger and serving release were last read on 22 December and matched expectations.
 
-Internal reviews, for context only: the re-pin (PASS-WITH-MED, fixed); the full release delta (READY-WITH-CONDITIONS, 0 critical, high or medium, 11 low); C8 r1 (MERGE-WITH-FIXES, fixed) and r2 (MERGE). C8 r3 has had
-**no** review when this is written.
+Internal reviews, for context only: the re-pin (PASS-WITH-MED, fixed); the full release delta (READY-WITH-CONDITIONS, 0 critical, high or medium, 11 low); C8 r1 (MERGE-WITH-FIXES, fixed) and r2 (MERGE). C8 r3's reboot check
+was MERGE-WITH-FIXES (2 medium, 7 low; all fixed in C8 r4). C8 r4 awaits its re-review when this is written.
 
 ## 5. The answer we need
 
 For **each** of 2.1 to 2.8: PASS, PASS WITH CONDITIONS or FAIL, with findings graded CRIT, HIGH, MED or LOW and a file and line for each. Please name the revision reviewed
-(`SREV4` `ee9aa209…`, manifest `0eacb74a…`). A PASS covers those bytes only: a changed `SREV4` needs a new review of the difference. Part 1 passing does not approve the release. That also needs part 2 and the
+(`SREV4` `f60ee471…`, manifest `f47ad693…`). A PASS covers those bytes only: a changed `SREV4` needs a new review of the difference. Part 1 passing does not approve the release. That also needs part 2 and the
 owner's signed approval.
