@@ -16,7 +16,7 @@ does not depend on optional absence. Authority93, original audit fields/other ro
 and all existing protected canonical/derived/Brownlow data remain immutable.
 
 binding.json retains every audit94/authority93 column, exact timestamps, actor 1 /
-stuart.villanti@gmail.com / super_admin. ACTOR-EVIDENCE.json binds the earlier live
+REDACTED (ISSUE-362) / super_admin. ACTOR-EVIDENCE.json binds the earlier live
 account evidence. OWNER-RULING.md adds the current instruction to prior authority;
 its exact new hash/reference is checked literally and bound in the audit. No actor
 or approval number is invented. Identity, actor, approval, note hash, full target,

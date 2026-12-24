@@ -1152,7 +1152,7 @@ describe('test-fixture identity predicate', () => {
     'a@localhost', 'a@b.localhost', 'a@corp.example', 'a@x.test.', 'nobody', '@x.com', 'a@', 'a@.', '',
   ];
   const real = [
-    'someone@gmail.com', 'ops@afldb.com', 'x@testing.com', 'x@example.community', 'x@mytest.io',
+    'REDACTED (ISSUE-362)', 'REDACTED (ISSUE-362)', 'REDACTED (ISSUE-362)', 'REDACTED (ISSUE-362)', 'REDACTED (ISSUE-362)',
     'a@example.co.uk', 'a@test.example.com.au', 'a@localhost.com', 'a@invalid.org',
   ];
 

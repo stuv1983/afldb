@@ -19,6 +19,6 @@ brownlow_eligibility_decisions	0	d41d8cd98f00b204e9800998ecf8427e
 brownlow_season_authority	0	d41d8cd98f00b204e9800998ecf8427e
 data_edits	159	2b72119118b35d62d75becc160f9fa47
 data_issues	40	6013b3370f74a0e45d25393df0542195
-auth_users	4	484af88f0e012c4bdde2b05403920698
+auth_users	4	REDACTED (ISSUE-362)
 site_settings	17	6214092e7b44016ef9eb17002f4bcf72
 afldb_meta.schema_migrations	118	4123776e34679cc36416afaa9b56b288

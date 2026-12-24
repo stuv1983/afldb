@@ -1,0 +1,20 @@
+REDACTED (AFLDB-ISSUE-362, D-362-2, tier B2; cycle of 24 Dec 2026 b)
+
+On 24 Dec 2026 the values listed below were replaced by the text "REDACTED (ISSUE-362)", under the owner's instruction
+of 24 Dec 2026 (b), section 3, D-362-2. Nothing else in these files changed: no other byte, no line count, no line
+ending. The method, its proof and the exceptions are in docs/v2/evidence/cycle-20261224b/362/REDACTION.md.
+
+scripts/probe-actor-roles-prod.sh is historical (run 3 Nov 2026). As it now stands its owner_email_match columns would
+always be false; a reuse must take the address at run time and must not commit it. The later stages pinned the actor
+by id, role and enrolment instead.
+
+What this does not do: the values stay in the git history (the pre-redaction bytes are at commit 5ef8bff7 and
+earlier), in the production candidate 3439bb3f and in existing clones.
+
+Changed files (path below this directory: lines):
+  scripts/probe-actor-roles-prod.sh: 52, 59
+
+Written before the redaction and NOT edited: the files below record the earlier sha256 (or git blob id) of some of the
+files above. A check against them now reports those files as changed; that is by design, and this note is the
+explanation. (n) is how many of the files above have a hash in it; identical copies are each counted.
+  docs/v2/gap-029-ordered-execution-handoff-2026-11-03-rev3.md (1)

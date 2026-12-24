@@ -1,0 +1,25 @@
+REDACTED (AFLDB-ISSUE-362, D-362-2, tier B1; cycle of 24 Dec 2026 b)
+
+On 24 Dec 2026 the values listed below were replaced by the text "REDACTED (ISSUE-362)", under the owner's instruction
+of 24 Dec 2026 (b), section 3, D-362-2. Nothing else in these files changed: no other byte, no line count, no line
+ending. The method, its proof and the exceptions are in docs/v2/evidence/cycle-20261224b/362/REDACTION.md.
+
+Row counts are kept (4 before, 5 where a nightly run used its own actor). "Historical digest identical" was
+established on the host when the files were written.
+
+What this does not do: the values stay in the git history (the pre-redaction bytes are at commit 5ef8bff7 and
+earlier), in the production candidate 3439bb3f and in existing clones.
+
+Changed files (path below this directory: lines):
+  logs/iso/a-baseline/hist-template.txt: 5
+  logs/iso/c-open/hist-after.txt: 5
+  logs/iso/c-open/hist-before.txt: 5
+  logs/iso/d-repeat/hist-after.txt: 5
+  logs/iso/d-repeat/hist-before.txt: 5
+  logs/iso/f-nightly/hist-after-nightly.txt: 5
+  logs/iso/f-nightly/hist-before-nightly.txt: 5
+  logs/iso/g-reverse/hist-after-reverse.txt: 5
+  logs/iso/run-facts.log: 31
+  logs/iso/run-nightly.log: 73, 75, 143, 145, 222, 224, 301, 303
+
+No tracked file records a hash of these files.

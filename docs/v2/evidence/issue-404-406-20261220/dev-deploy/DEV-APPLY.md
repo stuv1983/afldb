@@ -86,7 +86,7 @@ without a match row 3 to 2. Actor 40: super_admin, disabled, no password, no TOT
 
 **Unrelated rows.** The packet verifies' "outside the targets" fingerprints are equal before and after: `hall_of_fame` excluding the 10
 targets (333 rows, `d2861ba7…`), `player_link_resolutions` excluding hof 47 (53, `293995e1…`), `auth_users` excluding the actor (5,
-`783b9f79…`), `match_coaches` excluding the targets (32034, `cf3758cf…`), `coaches` excluding the targets (382, `03c799d4…`), `players`
+`REDACTED (ISSUE-362)`), `match_coaches` excluding the targets (32034, `cf3758cf…`), `coaches` excluding the targets (382, `03c799d4…`), `players`
 excluding the targets (13361, `ac423d5d…`) ([`results/sql-verify-hof-post.txt`](results/sql-verify-hof-post.txt),
 [`results/sql-verify-coach-post.txt`](results/sql-verify-coach-post.txt)). `auth_sessions` (150) and `admin_invites` (2) table fingerprints
 are unchanged ([`results/fp-post-apply.txt`](results/fp-post-apply.txt)).

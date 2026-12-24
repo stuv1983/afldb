@@ -70,9 +70,9 @@ AssertionError: a leftover fixture row exists; remove it deliberately, this file
 pinned checkout clean after the scratch tests: 0
 --- historical digest across the simulated nightlies (matches/club_seasons/player rows of 2027 are expected to differ; nothing before 2027):
 5c5
-< auth_users|4|3be926aff47f6b812a2a7048ae8f8f86
+< auth_users|4|REDACTED (ISSUE-362)
 ---
-> auth_users|5|087910ce9ab897e3859cec3c222963be
+> auth_users|5|REDACTED (ISSUE-362)
 --- pre-2027 rows only, template vs after the nightlies:
 pre-2027 matches, club_seasons and player_match_stats IDENTICAL
 matches_le_2026|17056|6982b278e6eb891ca0212322ceadf334
@@ -140,9 +140,9 @@ apply rc=0
 pinned checkout clean after the scratch tests: 0
 --- historical digest across the simulated nightlies (matches/club_seasons/player rows of 2027 are expected to differ; nothing before 2027):
 5c5
-< auth_users|4|3be926aff47f6b812a2a7048ae8f8f86
+< auth_users|4|REDACTED (ISSUE-362)
 ---
-> auth_users|5|fad7e4c5b70d72516786f31d03517704
+> auth_users|5|REDACTED (ISSUE-362)
 13c13
 < external_identities|19350|1dd7dc2940fa7425ff4add71be509d46
 ---
@@ -219,9 +219,9 @@ apply rc=0
 pinned checkout clean after the scratch tests: 0
 --- historical digest across the simulated nightlies (matches/club_seasons/player rows of 2027 are expected to differ; nothing before 2027):
 5c5
-< auth_users|4|3be926aff47f6b812a2a7048ae8f8f86
+< auth_users|4|REDACTED (ISSUE-362)
 ---
-> auth_users|5|f94df527add184646454519cbb7ad762
+> auth_users|5|REDACTED (ISSUE-362)
 13c13
 < external_identities|19350|1dd7dc2940fa7425ff4add71be509d46
 ---
@@ -298,9 +298,9 @@ apply rc=0
 pinned checkout clean after the scratch tests: 0
 --- historical digest across the simulated nightlies (matches/club_seasons/player rows of 2027 are expected to differ; nothing before 2027):
 5c5
-< auth_users|4|3be926aff47f6b812a2a7048ae8f8f86
+< auth_users|4|REDACTED (ISSUE-362)
 ---
-> auth_users|5|7f808a67c8e30b8ff673f8cb7c4e2964
+> auth_users|5|REDACTED (ISSUE-362)
 7c7
 < club_seasons|1640|1043758f0a14fcd79f221251332a93e6
 ---

@@ -57,7 +57,7 @@ SET
 
    section   |                   what                   |   n   |               md5                
 -------------+------------------------------------------+-------+----------------------------------
- fingerprint | auth_users full                          |     5 | ce30c114676499ec0343b4c299860a33
+ fingerprint | auth_users full                          |     5 | REDACTED (ISSUE-362)
  fingerprint | coaches excluding the target rows        |   382 | 03c799d4aa16c4361b852bfb0a7628ac
  fingerprint | coaches full                             |   386 | 4424fa046b4afa3eb7c3a76485bdc0b1
  fingerprint | data_edits excluding the 19 repair rows  |     8 | 8cd360ce37c9eb9ab284bb6b6e165ae1

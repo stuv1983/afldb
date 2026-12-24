@@ -18,7 +18,7 @@ async function seed(factory) {
   const db=factory?await factory():new (require('@electric-sql/pglite').PGlite)(); if(!factory) await db.waitReady;
   await db.exec(`CREATE SCHEMA staging;
     CREATE TABLE auth_users(id integer PRIMARY KEY, email text UNIQUE NOT NULL, role text NOT NULL, disabled_at timestamptz);
-    INSERT INTO auth_users VALUES(1,'stuart.villanti@gmail.com','super_admin',NULL);
+    INSERT INTO auth_users VALUES(1,'REDACTED (ISSUE-362)','super_admin',NULL);
     ${get('audit-schema-source.txt').match(/CREATE TABLE data_edits \([\s\S]*?\n\);/)[0]}
     ALTER TABLE data_edits DROP CONSTRAINT data_edits_table_name_check;
     ALTER TABLE data_edits ADD CONSTRAINT data_edits_table_name_check ${b.audit_constraints.find(x=>x.startsWith('CHECK ((table_name'))};
