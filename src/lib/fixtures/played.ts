@@ -32,7 +32,7 @@ export type PlayedReason =
   | 'claimed_by_provider_id'
   /** `ambiguous`: another fixture claims the same result by season, round and pair. */
   | 'competing_fixtures'
-  /** `unresolved`: this pair has a result in another round that no fixture accounts for. */
+  /** `unresolved`: this pair has a result in another round that may be this fixture's; no id says so. */
   | 'result_in_other_round'
   /** `unresolved`: the provider holds this pairing under another match id (a re-identified game). */
   | 'superseded_identity';
@@ -44,7 +44,7 @@ export const PLAYED_REASON_TEXT: Readonly<Record<PlayedReason, string>> = {
   provider_id_contradicts: 'The played match in this round carries a different provider match id.',
   claimed_by_provider_id: 'The played match in this round belongs to another fixture by provider match id.',
   competing_fixtures: 'Another fixture claims the same played match by season, round and clubs.',
-  result_in_other_round: 'These clubs have a played match in another round that no fixture accounts for.',
+  result_in_other_round: 'These clubs have a played match in another round, which nothing proves is this fixture.',
   superseded_identity: 'The provider holds this pairing under another match id, so this fixture may be superseded.',
 };
 
@@ -246,12 +246,12 @@ function isOverdue(matchDate: string | null, todayUtc: string): boolean {
  * each; no query and no per-row lookup). `todayUtc` is `YYYY-MM-DD`, today unless given.
  *
  * UNRESOLVED is reported only for a scheduled home-and-away fixture between two clubs that no result binds, on one of:
- * - the pair has a result in ANOTHER round that no other fixture accounts for, and it was played on this fixture's own
- *   date, or this fixture is overdue or postponed. This is the provider / AFL Tables round-numbering difference (2025:
+ * - the pair has a result in ANOTHER round played on this fixture's own date (two clubs never meet twice in a day), or
+ *   one no other fixture accounts for while this fixture is overdue or postponed. This is the provider / AFL Tables round-numbering difference (2025:
  *   the two moved Opening Round games are round 1 in AFL Tables and rounds 3 and 24 at the provider) when the result
  *   carries no provider id to bind by;
- * - the pair has a result under a DIFFERENT provider id that belongs to another fixture, played on this fixture's own
- *   date, or with the same home side while this fixture is overdue or postponed;
+ * - the pair has a result under a DIFFERENT provider id that belongs to another fixture, with the same home side, while
+ *   this fixture is overdue or postponed;
  * - no result yet, but another provider fixture marked rescheduled has the same home and away sides in another round
  *   while this one is overdue or postponed.
  * The last two are a provider RE-IDENTIFICATION: the superseded row is never mentioned again and never touched
@@ -334,7 +334,7 @@ export function fixtureIdentityEvidence(
       const sameDate = f.matchDate !== null && f.matchDate === m.matchDate;
       const held = rivals.some((g) => ownsById(g, m) || claimsByRound(g, m));
       const differs = idsDiffer(f, m);
-      const evident = held ? differs && (sameDate || (stale && sameSides(m))) : sameDate || stale;
+      const evident = sameDate || (stale && (!held || (differs && sameSides(m))));
       if (!evident || (evidence.unresolved !== null && !sameDate)) continue;
       evidence.unresolved = differs ? 'superseded_identity' : 'result_in_other_round';
       evidence.relatedMatchId = m.id;

@@ -641,6 +641,16 @@ describe('AFLDB-ISSUE-429: a fixture binds to its result by provider match id, t
     expect(read([olds.dated], [{ ...m, roundCode: '4' }]).old).toMatchObject({ state: 'ambiguous', reason: 'provider_id_contradicts' });
   });
 
+  it('re-identified while the result has AFL Tables numbering and no id: the old row holds its round, the new one is unresolved', () => {
+    const old = fx('old', { roundCode: '1', postponed: true, matchDate: null });
+    const moved = fx('new', { roundCode: '4', matchDate: '2027-05-10', rescheduled: true });
+    const m = result({ roundCode: '1', matchDate: '2027-05-10' });
+    const r = read([old, moved], [m], '2027-05-11');
+    expect(r.old).toMatchObject({ state: 'played', matchId: m.id, via: 'round_pair' });
+    expect(r.new).toMatchObject({ state: 'unresolved', matchId: null, reason: 'result_in_other_round' });
+    expect(upcoming(r)).toEqual([]);
+  });
+
   it('a date more than two whole days past with no result is no longer "Scheduled", with or without other evidence', () => {
     const f = fx('a', { matchDate: '2027-04-01' });
     expect(read([f], [], '2027-04-03').a.view.state).toBe('scheduled');
