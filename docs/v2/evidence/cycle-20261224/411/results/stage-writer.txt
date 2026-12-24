@@ -1,0 +1,17 @@
+drop-db: afldb_v2_f411c24app_test dropped
+create-db: afldb_v2_f411c24app_test created from afldb_v2_f411c24base_test and marked
+{"fixtures":0,"seasons":"2025,2026,2027","m2026":218}
+{"fixtures_2026":218,"rescheduled":1,"postponed":1}
+run1-real-feed {"status":"applied","refusals":[],"kinds":{"created":218},"batch":"28"}
+picks {"P":"CD_M20270140205","S":"CD_M20270140307","L":"CD_M20270140405","C":"CD_M20270140505","D":"CD_M20270140605"}
+run2-synthetic {"status":"applied","refusals":[],"kinds":{"unchanged":213,"postponed":2,"rescheduled":2,"cancelled":1},"batch":"29"}
+run3-synthetic {"status":"applied","refusals":[],"kinds":{"unchanged":217,"rescheduled":1},"batch":"30"}
+run4-replay {"status":"no_changes","refusals":[],"kinds":{"unchanged":218},"batch":null}
+row {"id":"CD_M20270140205","round":"2","home":"gold-coast","away":"richmond","date":null,"time":null,"status":"scheduled","marker":"postponed: AFL API status POSTPONED"}
+row {"id":"CD_M20270140307","round":"3","home":"geelong","away":"richmond","date":"2027-04-05","time":"12:30","status":"scheduled","marker":"rescheduled: AFL API start changed"}
+row {"id":"CD_M20270140405","round":"4","home":"richmond","away":"west-coast","date":"2027-04-10","time":"16:05","status":"scheduled","marker":"rescheduled: AFL API label \"Rescheduled Match\""}
+row {"id":"CD_M20270140505","round":"5","home":"richmond","away":"north-melbourne","date":"2027-04-17","time":"16:15","status":"cancelled","marker":"AFL API status CANCELLED"}
+row {"id":"CD_M20270140605","round":"6","home":"melbourne","away":"richmond","date":"2027-05-01","time":"19:40","status":"scheduled","marker":"rescheduled: AFL API dated again after postponement"}
+counts {"fixtures":218,"postponed":1,"rescheduled":3,"cancelled":1,"unconfirmed":83}
+{"fixtures":436,"void":0}
+STAGE-DONE

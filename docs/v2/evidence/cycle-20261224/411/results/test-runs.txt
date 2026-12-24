@@ -1,0 +1,38 @@
+Stream F (c24, ISSUE-411 D-411-5): test runs. Host streamanator, Node v22.23.2, code at 79a90513 (= 68e82ac9 code +
+evidence-only commit). Heavy jobs ran through the cycle semaphore (heavy.sh) on a host shared with other streams.
+
+DB-free gates, checkout F/app (scripts/unit.sh r1, with the source snapshots staged per docs/testing.md):
+  test:preflight rc=0 (READY, 0 blockers, 1 warning: AFLDB_TEST_DATABASE_URL not set, expected for DB-free)
+  typecheck      rc=0
+  lint:gate      rc=0 (ratchet: 338 errors in 43 files = the baseline; existing debt)
+  test:unit      rc=1  Test Files 2 failed | 218 passed | 1 skipped (221)
+                       Tests      2 failed | 14867 passed | 24 skipped (14893)   Duration 1113 s
+    Both failures are TIMEOUTS, not assertion failures, under host load:
+      tests/db-test-rebuild.test.ts > ... "the provider/match namespace is absent from every tracked AFL API data
+        file" (30 s; walks data/, which holds the multi-GB staged snapshots)
+      tests/v2-module-boundaries.test.ts > ... "fires on forbidden imports" (60 s; ESLint run)
+
+  r2 (diagnostic, NOT a valid configuration): the same run with the staged snapshots removed. Preflight BLOCKED (5
+  blockers), 4 snapshot-dependent files failed (coach-reconciliation 1, draftguru-import 5, draftguru-acquisition 10,
+  fitzroy-core-import 4: they need the snapshots). The two r1 timeouts PASSED here: db-test-rebuild 1222 tests | 1
+  skipped; v2-module-boundaries 54 tests.
+
+  Rerun of the two r1 timeout files in the r1 configuration (snapshots restored; scripts/unit-rerun.sh):
+    test:preflight rc=0; vitest rc=0  Test Files 2 passed (2)  Tests 1275 passed | 1 skipped (1276)
+      db-test-rebuild 1222 tests | 1 skipped (58 s); v2-module-boundaries 54 tests (14 s)
+
+  Net: no assertion failure anywhere. The 24 skipped tests and 1 skipped file are the suite's existing skips: the
+  branch adds no .skip/.todo/skipIf (git diff 4930000b -- tests).
+
+Focused integration (scripts/integ.sh r1; fresh copy of the seeded tier S base, private cluster port 55935):
+  rc=0  Test Files 4 passed (4)  Tests 105 passed (105), 0 skipped
+    tests/integration/admin-fixtures.test.ts          47
+    tests/integration/v2-fixture-writer.test.ts       32
+    tests/integration/settle-afl-api-fixtures.test.ts 16
+    tests/integration/public-fixtures.test.ts         10
+
+Workstation (Windows, Node 26; not authoritative): tests/public-fixtures 94 passed, tests/v2-fixture-contract 84
+passed, tests/v2-acquisition-pipeline 24/24 after the stage-map regeneration; tsc --noEmit clean; eslint on changed
+files clean.
+
+Production builds: one per design (npm run build, rc 0 for all builds); see <design>-checks.json.
