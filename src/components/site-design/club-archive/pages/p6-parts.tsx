@@ -7,7 +7,13 @@ import { Pagination } from '@/components/Pagination';
 import { DsBodyCell, DsCaptioned, DsHeadCell } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
 import { StatValue } from '@/components/site-design/primitives/StatValue';
-import { DS_TABLE_CLASSES, type DsColumn, type DsRowKey } from '@/components/site-design/primitives/table-model';
+import {
+  DS_LEADING_ROW_HEADER,
+  DS_TABLE_CLASSES,
+  dsTableMarks,
+  type DsColumn,
+  type DsRowKey,
+} from '@/components/site-design/primitives/table-model';
 import type { PageQueryParams } from '@/components/site-design/pages/types';
 import type { SelectOption } from '@/search/table-filters';
 
@@ -44,7 +50,7 @@ export function P6Table<Row>({
       <div className="ds-table-block">
         <DsCaptioned caption={caption}>
           <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-            <table className={DS_TABLE_CLASSES.table}>
+            <table className={DS_TABLE_CLASSES.table} {...dsTableMarks(columns)}>
               <thead>
                 <tr>
                   {columns.map((column) => <DsHeadCell key={column.key} column={column} />)}
@@ -103,7 +109,7 @@ export function P6LabelTable<Row>({
       <div className="ds-table-block">
         <DsCaptioned caption={caption}>
           <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-            <table className={DS_TABLE_CLASSES.table}>
+            <table className={DS_TABLE_CLASSES.table} {...DS_LEADING_ROW_HEADER}>
               <thead>
                 <tr>
                   <th scope="col">{heading}</th>

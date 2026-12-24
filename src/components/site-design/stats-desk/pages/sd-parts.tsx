@@ -7,7 +7,7 @@ import { Breadcrumbs, type Crumb } from '@/components/Breadcrumbs';
 import { ClubIdentity } from '@/components/site-design/primitives/ClubIdentity';
 import { DsBodyCell, DsCaptioned } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
-import type { DsColumn } from '@/components/site-design/primitives/table-model';
+import { dsTableMarks, type DsColumn } from '@/components/site-design/primitives/table-model';
 import { clubPath } from '@/lib/format';
 
 /** The one trail (Classic's `Breadcrumbs`, same items, so the visible trail and its JSON-LD equal Classic's). */
@@ -62,7 +62,7 @@ export function SdDataTable<Row>({
     <div className="ds-table-block" data-ds-table={tableName}>
       <DsCaptioned caption={caption}>
         <div className="ds-table-scroll" role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-          <table className="ds-table">
+          <table className="ds-table" {...dsTableMarks(columns)}>
             <thead>
               <tr>{head}</tr>
             </thead>

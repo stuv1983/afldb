@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { ClubIdentity, type ClubIdentityVariant } from '@/components/site-design/primitives/ClubIdentity';
 import { DsCaptioned } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
-import { DS_TABLE_CLASSES } from '@/components/site-design/primitives/table-model';
+import { DS_LEADING_ROW_HEADER, DS_TABLE_CLASSES } from '@/components/site-design/primitives/table-model';
 import { clubPath } from '@/lib/format';
 
 /** The glyph every Footy Record table uses for a statistic that was never recorded. */
@@ -81,6 +81,7 @@ export function FrTableFrame({
                 ? `${DS_TABLE_CLASSES.table} ${DS_TABLE_CLASSES.pinnedTable}`
                 : DS_TABLE_CLASSES.table
             }
+            {...(pinFirstColumn ? DS_LEADING_ROW_HEADER : undefined)}
           >
             {children}
           </table>

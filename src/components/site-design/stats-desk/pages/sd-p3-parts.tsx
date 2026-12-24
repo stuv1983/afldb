@@ -6,7 +6,7 @@ import { CollapsibleTable } from '@/components/CollapsibleTable';
 import { DsCaptioned, DsHeadCell, dsCellContent } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
 import { StatGroupSwitcher, type StatGroupSwitcherProps } from '@/components/site-design/primitives/StatGroupSwitcher';
-import { dsAlign, type DsAlign, type DsColumn } from '@/components/site-design/primitives/table-model';
+import { dsAlign, dsTableMarks, type DsAlign, type DsColumn } from '@/components/site-design/primitives/table-model';
 import { formatPercentage } from '@/lib/format';
 import { compareValues, type SortDirection, type SortType } from '@/lib/sorting';
 
@@ -85,7 +85,7 @@ export function SdTable<Row>({ columns, rows, rowKey, ariaLabel, tableName, capt
     <div className="ds-table-block" data-ds-table={tableName}>
       <DsCaptioned caption={caption}>
         <div className="ds-table-scroll" role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-          <table className="ds-table">
+          <table className="ds-table" {...dsTableMarks(columns)}>
             <thead>
               <tr>
                 {columns.map((column) => (

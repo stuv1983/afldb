@@ -19,7 +19,7 @@ import type {
 import { DsBodyCell, DsCaptioned, DsHeadCell } from '@/components/site-design/primitives/DsStatTable';
 import { NotRecordedKey } from '@/components/site-design/primitives/NotRecordedKey';
 import { StatValue } from '@/components/site-design/primitives/StatValue';
-import { DS_TABLE_CLASSES, type DsColumn } from '@/components/site-design/primitives/table-model';
+import { DS_TABLE_CLASSES, dsTableMarks, type DsColumn } from '@/components/site-design/primitives/table-model';
 import type { PlayerProfile } from '@/db/queries/players';
 import { clubPath, formatDate, formatNumber, formatSpan, NOT_RECORDED, playerPath } from '@/lib/format';
 
@@ -96,7 +96,7 @@ function RowKindTable<Row>({ id, head, rows, rowKey, cells, ariaLabel, caption }
       <div className="ds-table-block">
         <DsCaptioned caption={caption}>
           <div className={DS_TABLE_CLASSES.scroll} role="region" tabIndex={0} aria-label={ariaLabel} data-ds-scroll="">
-            <table className={DS_TABLE_CLASSES.table}>
+            <table className={DS_TABLE_CLASSES.table} {...dsTableMarks(head)}>
               <thead>
                 <tr>{head.map((column) => <DsHeadCell key={column.key} column={column} />)}</tr>
               </thead>

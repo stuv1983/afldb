@@ -96,6 +96,35 @@ export function dsAlign<Row>(column: DsColumn<Row>): DsAlign {
   return column.align ?? (column.kind === 'stat' ? 'end' : 'start');
 }
 
+/**
+ * What the design CSS needs to know about a table's columns, said once on the `<table>` (AFLDB-ISSUE-435):
+ * - `data-ds-row-header`: the 1-based positions of the row header columns (space separated), absent when there is none;
+ * - `data-ds-date-home`: the 1-based position of the `home` column of a match list that opens with its `date`.
+ * The CSS used to ask the table's body with `:has(tbody ...)`. Firefox re-tests such a selector for every row it parses,
+ * and each test reads the whole table, so a club page of 2,000 rows froze it for over a minute. Never key a `:has()` on
+ * something every body row or cell carries: mark the table instead (tests/site-design.test.ts holds the rule).
+ */
+export type DsTableMarks = { 'data-ds-row-header'?: string; 'data-ds-date-home'?: string };
+
+/** Column kinds whose body cell carries no `data-ds-col` of its own (the pages' composite, plain and group cells). */
+const UNHOOKED_KINDS: readonly string[] = ['composite', 'plain', 'group'];
+
+export function dsTableMarks(
+  columns: readonly { key: string; kind?: string; rowHeader?: boolean; hook?: boolean }[],
+  isRowHeader: (index: number) => boolean = (index) => columns[index].rowHeader === true,
+): DsTableMarks {
+  const headers = columns.flatMap((_column, index) => (isRowHeader(index) ? [index + 1] : []));
+  const at = (key: string) => columns.findIndex((column) => column.key === key && column.hook !== false && !UNHOOKED_KINDS.includes(column.kind ?? ''));
+  const home = at('date') === 0 ? at('home') : -1;
+  return {
+    'data-ds-row-header': headers.length > 0 ? headers.join(' ') : undefined,
+    'data-ds-date-home': home > 0 ? String(home + 1) : undefined,
+  };
+}
+
+/** The marks of a table written by hand whose first column is its row header and which is no match list. */
+export const DS_LEADING_ROW_HEADER: DsTableMarks = { 'data-ds-row-header': '1' };
+
 /** Distinct column groups in first-seen order; columns with no group are not in any. */
 export function dsColumnGroups<Row>(columns: readonly DsColumn<Row>[]): string[] {
   const groups: string[] = [];
