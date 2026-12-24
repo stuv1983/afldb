@@ -3,10 +3,10 @@
 **This is a request for an external review. Astra has not reviewed or approved anything in 2.1 to 2.5 or 2.8.** One part was passed by Astra earlier: the verify packet, on 4 December (2.6). Every other review
 named below was internal (another agent in this project), and none replaces Astra's. Production has not been changed or contacted for this packet. Nothing here approves a release.
 
-Repository: `https://github.com/stuv1983/afldb.git`. Every file to read is in [ASTRA-FILES.tsv](ASTRA-FILES.tsv) with its Git revision and SHA-256 (78 files). In a clone:
+Repository: `https://github.com/stuv1983/afldb.git`. Every file to read is in [ASTRA-FILES.tsv](ASTRA-FILES.tsv) with its Git revision and SHA-256 (81 files). In a clone:
 
 ```bash
-bash docs/v2/evidence/cycle-20261224b/351/verify-astra-files.sh      # last line must be: ASTRA FILES PASS 78
+bash docs/v2/evidence/cycle-20261224b/351/verify-astra-files.sh      # last line must be: ASTRA FILES PASS 81
 ```
 
 ## 1. The release in short
@@ -18,10 +18,10 @@ migration 119. The site keeps its Classic design. The owner runs the sitting fro
 | Name | Meaning | Value |
 |---|---|---|
 | CAND-M | the frozen release candidate | `3439bb3f3c5ebb369deb05b47315a0f8be7c8310` |
-| PREP | reviewed `main` on the day; it is read, never built | `5ef8bff7…` when this was written |
+| PREP | reviewed `main` on the day; it is read, never built | `66efb1f6…` when this was written |
 | `SREV4` | the commit the row scripts are staged from | `f60ee471d1fabd71cad41a65f4c558b7566b8de3` |
 | Manifest | SHA-256 of `scripts/SHA256SUMS` at `SREV4` (15 members) | `f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be` |
-| Tested commit | RUNBOOK, PINS and harnesses | `70bd202cec8dc753287f9696614801f8974c69a8` |
+| Tested commit | RUNBOOK, PINS and harnesses | `b1a446f49e7ed1c543fe45c9ca74d1936d7ed94c` |
 | `P_VERIFY` | the G0 verify packet's manifest | `f0b2da80e48af15eca47902063bb22122d932a28b0fa75bd4557f1cd155834f2` |
 
 The packet directory is `docs/v2/evidence/release-18a018d6-successor-20261201/`. Its name is historical.
@@ -49,13 +49,14 @@ production checkout's `refs/remotes/origin/main` at CAND-M while row 5a runs, af
 
 ### 2.3 C8 r4: the reboot pre-check, B22 (`b924365b` to `f60ee471`)
 
-One new read-only script, `r1-reboot-check.sh`, used at rows 0r and 7r; RUNBOOK §4b. C8 r3 was a first version that an internal review sent back; it was never used. It exists because CAND-M's own host gate does not see scheduled reboots, automatic reboots, reboot timers or an overdue kernel.
+One new read-only script, `r1-reboot-check.sh`, used at rows 0r and 7r; RUNBOOK §4b and §4c. C8 r3 was a first version that an internal review sent back; it was never used. It exists because CAND-M's own host gate does not see scheduled reboots, automatic reboots, reboot timers or an overdue kernel.
 
 * Can any missing file, unit or tool, or any cut connection, look like PASS?
 * Is DECISION (go on only with the owner's written decision) right for a pending reboot, or should it be a STOP?
 * Is anything that can reboot or restart the host missing from the checks? **Known gaps are listed in RUNBOOK §4b** and are owed at the next script revision. Can the release wait for them?
-* **OD-16 is an open owner decision:** `droplet-agent-update.timer` runs hourly on production and can install a package. Pause it for the window, or go on under the conditions in §4b? Production's installed
-  copy has not been read. A view is welcome.
+* **OD-16 was decided by the owner on 24 December:** "pause the droplet-agent-update timer for the release window". `droplet-agent-update.timer` runs hourly on production and can install a
+  package. The owner stops it at row 0p and starts it again at row Z (RUNBOOK §4c). Is it certain to be started again on every way out, and is a forgotten restart visible enough? No script reports one; a
+  printed check and the closing checklist do. Production's installed copy has not been read. The decision approves no sitting or date.
 * Is the rule in §4b for clearing a STOP strict enough?
 
 ### 2.4 B21: no colliding migration on any branch
@@ -105,15 +106,15 @@ release: no migration numbered 121 or above on any `origin` branch.
 | Row 5a on an isolated PostgreSQL 16, restored from a copy of the 22 December production backup (`m119`) | 180 passed, 0 failed (at `8a70d8b2`; the scripts are unchanged since) |
 | Every printed RUNBOOK command, against a recording stand-in for SSH (`printed-check`) | 82 passed, 0 failed |
 | The staging block, including tampered inputs (`succ4`) | 13 of 13 |
-| Reboot pre-check simulation (`reboot-check-test`) | 156 passed, 0 failed, six of them recording known gaps; twelve deliberate defects all caught |
+| Reboot pre-check simulation (`reboot-check-test`) | 182 passed, 0 failed, some of them recording known gaps, and including the printed OD-16 steps; twelve deliberate defects all caught (before the OD-16 cases were added) |
 
 * No script in this packet has run on production in its current form.
 * The production-shaped fixture for the reboot check is modelled on November records. Production's reboot state has not been read since 24 November.
 * Production's ledger and serving release were last read on 22 December and matched expectations.
 
 Internal reviews, for context only: the re-pin (PASS-WITH-MED, fixed); the full release delta (READY-WITH-CONDITIONS, 0 critical, high or medium, 11 low); C8 r1 (MERGE-WITH-FIXES, fixed) and r2 (MERGE). C8 r3's reboot check
-was MERGE-WITH-FIXES (2 medium, 7 low; all fixed in C8 r4). C8 r4 was MERGE-WITH-FIXES again (1 medium, 4 low), all in the RUNBOOK and records; they are fixed here, and that
-difference awaits its re-review when this is written.
+was MERGE-WITH-FIXES (2 medium, 7 low; all fixed in C8 r4). C8 r4 was MERGE-WITH-FIXES again (1 medium, 4 low), all in the RUNBOOK and records; they were
+fixed and passed a third internal round (MERGE). The OD-16 steps were added after that and await their internal re-review when this is written.
 
 ## 5. The answer we need
 
