@@ -19,3 +19,109 @@ shared DEV and `afldb_test` were not contacted.
 | **E3** (review RA24-01) the same C4e group gets `min-height: 24px` | The 1 px edge had made these single-line fields 2 px shorter (Chromium 21.3 to 19.3 px). They become 24 px high, so no field is smaller than the browser made it and each meets the 24 px target size of SC 2.5.8 by itself. Text areas are taller already and do not change | 320, 390, 1440 | `/admin/login`, the E2 screens | the fields as they were before C4e |
 
 RA24-03 and RA24-04 change no rendering (documentation notes, two test assertions).
+
+## 1. What was tested, exactly
+
+- **Browser:** Mozilla Firefox **153.0**, Playwright's own build `firefox-1538`, running **natively on Windows 11** (user agent
+  `Windows NT 10.0; Win64; x64 ... Firefox/153.0`), headless. It is a patched Firefox, not Mozilla's retail installer. No
+  installed Firefox release exists on the workstation (program folders, store apps and registry checked), so none was tested.
+  Last cycle this build could not start (missing `msvcp140_1.dll`); that library is now in System32.
+- **Target:** `next build` production builds on streamanator, reached through an SSH tunnel: `b0` = base `5ef8bff7`, `o0` =
+  `4930000b` (before c24's C3), `f1` = `bee08c55` (this branch's code), one per site design. Data: a private seeded rebuild.
+- **390 px** means a 390x800 CSS px viewport. **Zoom is emulated** as Firefox lays it out: a 1280-wide window at 200 % is 640x400
+  CSS px and at 400 % is 320x256, with a matching device pixel ratio. The browser's zoom control was not driven.
+- **Not tested:** Safari, Apple hardware, a phone, a screen reader. No WebKit run was made this cycle.
+
+## 2. Review findings RA24-01 to 04, and what else reproduced
+
+| Item | Reproduced? | Result |
+|---|---|---|
+| RA24-01 (C4e made one-line browser fields 2 px shorter) | Yes: 190 of 592 staff field measurements under 24 px (login 20 px) | **Fixed (E3):** 0 under 24 px. The c24 record's sentence is corrected |
+| RA24-02 (no image pair for C3) | Yes | **Closed:** [pair](shots/C3-draft-1440-before-after-winfirefox.png), `/draft` at 1440, Tab 25. Before, the 2013 card ran to 840.6 px in an 800 px window; after, it ends at 795.6 px |
+| RA24-03 (wording: two field-edge rows are the Classic login page) | Yes | **Fixed:** note under the c24 table |
+| RA24-04 (nothing pinned the hook's default scopes) | Yes | **Fixed:** two assertions; a default changed to `true` made the test fail |
+| F1 (inline field borders on unmeasured admin routes) | Yes, for 2 fields: 1.35:1 light, 1.43:1 dark | **Fixed (E1).** The other inline borders are on panels, not fields |
+| New: staff date fields | Yes: 2.25 to 2.49:1 in light on three screens | **Fixed (E2)** |
+
+Staff fields in Windows Firefox, 44 page loads (390 and 1440, light and dark), 592 field measurements before and after
+(`fields-live.cjs`): edge and fill both under 3:1 **12 before, 0 after**; under 24 px high **190 before, 0 after**.
+Images (before, after; light then dark): [E1](shots/E1-adjudication-note-390-winfirefox.png),
+[E2](shots/E2-date-fields-390-winfirefox.png), [E3](shots/E3-login-390-winfirefox.png).
+
+## 3. Windows Firefox at 390 px, fix builds
+
+12 pages in light and dark (24 loads) and two keyboard walks per design (8 pages, Tab and Shift+Tab; consent answered and not).
+
+| Check | Classic | Footy Record | Stats Desk | Club Archive |
+|---|---|---|---|---|
+| Text groups under the required contrast, other than disabled buttons and the J1 glyph | 0 of 544 | 0 of 556 | 0 of 565 | 0 of 560 |
+| Fields with edge and fill under 3:1 (lowest) | 0 of 80 (3.35) | 0 of 102 (3.72) | 0 of 102 (3.40) | 0 of 102 (3.72) |
+| Focus rings missing or under 3:1 (lowest) | 0 of 120 (5.44) | 0 of 182 (5.44) | 0 of 166 (5.44) | 0 of 190 (5.37) |
+| Focused controls wholly hidden, in how many steps | 0 of 1,737 | 0 of 1,808 | 0 of 1,832 | 0 of 1,800 |
+| Smallest visible strip of a tall table (R1) | 24 px | 157 px | 481 px | 177 px |
+| Sideways page scroll at 200 % and 400 % / 320 px, 24 loads | 0 | 0 | 0 | 0 |
+| Wide tables reached and scrolled by keyboard | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| Consent banner: Decline, Accept and link reached and visible; declined by keyboard; stays away after reload | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
+| Banner height at 390 / 320x568 | 201 / 222 px | 209 / 230 px | 201 / 222 px | 210 / 231 px |
+
+- **Sticky headers.** At 390 Classic keeps its header (55 px) and tab bar (53 px); Stats Desk its tab bar only; Footy
+  Record and Club Archive nothing. Text passing under the Classic bars is faintly visible (94 to 96 % opaque) and does not affect reading.
+- **Mobile admin menu** (Classic, synthetic admin): at 390 light and dark and 320 light the menu starts closed, opens and closes
+  from the keyboard with `aria-expanded` correct, all 24 links take a visible ring, nothing falls outside the screen, and a link
+  followed by Enter opens. Every admin page renders Classic, so the other designs have no separate admin menu.
+- **Zoom.** At 400 % the Classic header and tab bar together take 108 of 256 px. The page still scrolls and no focused control is
+  lost. The breadcrumb is a one-line strip that scrolls sideways at phone widths, so its last label can be cut; the page
+  heading repeats it.
+- A first run reported the season page's tables as unreachable and the banner as unreached. Both were probe faults: those tables
+  sit in closed round panels, and the walk had left the page. The probe was corrected and re-run; the table holds the re-run.
+
+Images: [Classic sticky bars and tables](shots/classic-sticky-tables-390-winfirefox.png), [consent](shots/classic-consent-winfirefox.png),
+[admin menu](shots/classic-admin-nav-winfirefox.png), [400 %](shots/classic-zoom400-320css-winfirefox.png),
+[Footy Record](shots/footy-record-390-winfirefox.png), [Stats Desk](shots/stats-desk-390-winfirefox.png),
+[Club Archive](shots/club-archive-390-winfirefox.png). Magenta blocks cover the synthetic admin's address.
+
+## 4. Decision table for the owner
+
+None of these is a measured WCAG 2.2 A or AA failure. "Keep" needs no action.
+
+| # | What you would see | Recommendation | If you prefer otherwise | Image |
+|---|---|---|---|---|
+| R1 | Firefox: Tab to a table taller than the screen shows only its top edge; worst case 24 px on a match page | **Keep.** The next arrow key or Tab brings it up | Scroll the table's top to the top of the screen on focus: a small change to the existing focus helper, all designs | [R1](shots/R1.png) |
+| R3 | The unanswered consent banner takes 39 to 41 % of a 320x568 screen (25 to 26 % at 390x800) | **Keep.** It goes for good once answered, and hides no focused control | Shorten the wording (a privacy-text decision) | [R3](shots/R3.png) |
+| R8 | Footy Record season page at 320: "Western Bulldogs" is cut by the table edge when focused | **Keep.** Most of it shows, and the table scrolls | Allow club names to wrap in that column | [R8](shots/R8.png) |
+| J1 | The faint up-down arrow on sortable headings (1.3:1 in Classic) | **Keep.** Decorative: the heading is the button and the active arrow is full strength | Raise its opacity; busier table headings | [J1](shots/J1.png) |
+| J2 | Footy Record "More" button: the yellow ring's top and bottom edges fall on cream (1.28:1); its sides are clear | **Change before Footy Record is ever made live;** nothing now, as Classic is live | One line, `outline-offset: -2px`, can be done now | [J2](shots/J2.png) |
+| J4 | Club Archive at 390: the header search box has no hint text | **Keep.** The label beside it says the same | Show the hint and drop the label | [J4](shots/J4.png) |
+| J7 | Classic light: "faint" and "muted" grey look the same (5.38 and 5.50:1) | **Keep.** Both are readable; making faint fainter would fail contrast | Darken "muted" so the two differ | [J7](shots/J7.png) |
+| C5 | Admin activity tables now take a focus ring so they can be scrolled by keyboard | **Accept** as merged in c24 | Reverting would restore a keyboard failure in WebKit | [C5](shots/C5.png) |
+| Safari | Not tested. Playwright WebKit is not Safari | **Check once** on an iPhone or Mac before production relies on it: home, a match page, consent, sign-in | Accept as untested | none |
+| Assistive technology | No screen reader was run; names and roles were checked by axe only | **One short NVDA + Firefox pass** by a person: search, a table, the admin menu | Accept as untested | none |
+| Retail Firefox | Only Playwright's Firefox 153 was available | **Keep;** same engine and version family | Install Firefox and look at 390 px | section 3 |
+
+## 5. axe-core and tests
+
+axe-core lane (`playwright.a11y.config.ts`, Linux Chromium, 40 pages per design; desktop and mobile, light and dark):
+
+| Design | Passed | WCAG A/AA violations | Best practice (not WCAG) | Incomplete (needs review) | Exit |
+|---|---|---|---|---|---|
+| Classic | 40/40 | 0 | none | 30 | 0 |
+| Footy Record | 40/40 | 0 | `landmark-unique` 8 | 28 | 0 |
+| Stats Desk | 40/40 | 0 | `landmark-unique` 8 | 32 | 0 |
+| Club Archive | 40/40 | 0 | `landmark-unique` 28 | 28 | 0 |
+
+The same counts as c24. The four sign-in results in each design render Classic.
+
+| Check at `bee08c553df17ab37d81e35e0006a1eb8fb01662` | Host | Result | Exit |
+|---|---|---|---|
+| `npm run test:unit` | streamanator, Node 22.23.2 | 14,966 passed, 0 failed, 24 skipped; 220 files passed, 1 skipped | 0 |
+| `npm run typecheck` | same | clean | 0 |
+| `npm run lint:gate` | same | 338 errors in 43 files = the baseline | 0 |
+| `tests/site-design.test.ts`, `tests/auth.test.ts` | Windows | 744 passed, 0 failed | 0 |
+
+Integration tests were not run: no query, schema or server code changed. Later commits on the branch change only this evidence.
+
+## 6. Tools
+
+`tools/`: `fields-live.cjs` (staff fields), `ff-design.sh` (one design's pass: `c-probe.cjs`, `a-probe.cjs`, `wf-probe.cjs`,
+`residual-shots.cjs`), `ff-summ.py` and `tall-strip.py` (the section 3 counts), `c3-pair.cjs`, `date-default.cjs`, `run-win.sh` (server and tunnel),
+`run-axe.sh`, `axe-summ.cjs`. Raw JSON stays in the cycle return directory.

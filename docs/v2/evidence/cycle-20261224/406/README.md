@@ -269,6 +269,8 @@ the remaining rows pass AA and are kept as the declared residual R1 (section 4).
 - **C3** brings short targets the engine leaves off-screen into view: Firefox centre off-screen 23 -> 8 (Classic),
   58 -> 24 (Footy Record), 29 -> 14 (Stats Desk), 68 -> 25 (Club Archive). Every remaining one is a region taller than half the
   viewport, which C3 leaves alone on purpose: moving it would push its first row out of view.
+  *Added 24 Dec 2026 (b), review RA24-02:* the before/after image pair, Windows Firefox 153, is
+  [here](../../cycle-20261224b/406/shots/C3-draft-1440-before-after-winfirefox.png).
 - **Horizontal-scroll regions (SC 2.1.1):** 94 per Classic theme pass. Each is either focusable itself (1) or reached
   through its own focusable cells (93); 0 regions are unreachable by keyboard. The designs show the same: 0 unreachable
   (their table scrollers carry `tabIndex={0}`).

@@ -1,5 +1,4 @@
 """Stream 406 (c24b): one-line-per-design summary of the Windows Firefox probes. usage: ff-summ.py <out dir> <design>..."""
-import collections
 import json
 import os
 import sys
@@ -17,11 +16,15 @@ for d in sys.argv[2:]:
         print('   ', p['route'], p['theme'], t['cat'], t['ratio'], t['req'], t['sample'][0])
     fields = [f for p in c['pages'] for f in p.get('fields', [])]
     rings = [f for p in c['pages'] for f in p.get('focus', [])]
-    print('    keys', sorted(c['pages'][0]))
-    if fields:
-        print('    field sample', json.dumps(fields[0])[:300])
-    if rings:
-        print('    ring sample', json.dumps(rings[0])[:300])
+    edge = [max(f.get('boundaryVsOutside') or 0, f.get('fillVsOutside') or 0) for f in fields if not f['disabled']]
+    ring = [f['outline']['vsAdjacent'] if f.get('outline') and f['outline']['width'] else None for f in rings]
+    print(f"    fields {len(edge)}, edge or fill below 3:1 {sum(1 for e in edge if e < 3)}, lowest {min(edge) if edge else None}; "
+          f"focus rings {len(ring)}, none drawn {sum(1 for r in ring if r is None)}, below 3:1 {sum(1 for r in ring if r is not None and r < 3)}, "
+          f"lowest {min((r for r in ring if r is not None), default=None)}")
+    for f in rings:
+        o = f.get('outline')
+        if not o or not o['width'] or (o['vsAdjacent'] or 0) < 3:
+            print('        ring', json.dumps(f)[:260])
     for tag, name in (('w', 'consent answered'), ('wn', 'banner unanswered')):
         w = json.load(open(os.path.join(out, f'{tag}-{d}.json'), encoding='utf8'))
         rows = [r for r in w['rows'] if not r['inChrome']]
