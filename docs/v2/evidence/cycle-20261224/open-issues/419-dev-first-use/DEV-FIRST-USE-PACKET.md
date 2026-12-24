@@ -136,11 +136,12 @@ Proposed for a later records-only change (not made here; `tools/` untouched), in
 
 The DEV checkout at `1dd26324` already holds the writers, the gate and the pre-check SQL. The three read-only helpers
 from this directory and the ISSUE-336 backup kit are fetched by pinned revision from the public repository into
-`/home/arm/afldb-419-firstuse`, then checked by SHA-256. Set `REV` to the 40-hex commit the coordinator records for
-this packet: the merge of `claude/c24-open` into `main`, or its reviewed head.
+`/home/arm/afldb-419-firstuse`, then checked by SHA-256. `REV` is the commit the coordinator recorded for this packet:
+the `main` merge of `claude/c24-open` (PR #125, merge `1c9dc445`, 24 Dec 2026; reviewed head `a2d35022`, whose three
+helpers are byte-identical at the merge), as review RO round 2 recommended (INFO-A).
 
 ```bash
-REV=<40-hex commit recorded for this packet>
+REV=1c9dc4456631039feb6faa81b75c2a9e52e3a8ac
 D=/home/arm/afldb-419-firstuse; install -d -m 700 "$D" "$D/kit"
 R=https://raw.githubusercontent.com/stuv1983/afldb
 for f in o419-dev-readonly-sql.sh o419-counts.sql o419-gary-stevens.sql; do
@@ -216,7 +217,9 @@ longer apply.
 **How the writers are run below.** Each command runs in a fresh subshell. The subshell unsets the DSN names, then loads
 `/home/arm/projects/afldb/.env`, so a value left over in the owner's shell from another session cannot be inherited.
 The writers read `AFLDB_IMPORT_DATABASE_URL` alone, and `load_env` never overwrites a variable that is already set
-(`tools/migration/common.py`:55). No DSN appears on a command line.
+(`tools/migration/common.py`:55). No DSN appears on a command line. Every command below is piped to `tee`, so `$?` is
+`tee`'s status: to read a command's own exit code, run `echo "rc=${PIPESTATUS[0]}"` as the very next command (review RO
+round 2 R2-LOW-1).
 
 ```bash
 DEV=/home/arm/projects/afldb; D=/home/arm/afldb-419-firstuse
