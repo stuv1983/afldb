@@ -35,7 +35,11 @@ base() { # a fresh fixture: the state the RUNBOOK expects when the owner has reb
   unit afldb-settle-afl-api '/home/arm/projects/afldb/deploy/afldb-settle-afl-api.sh'; unit update-notifier-motd '/usr/lib/ubuntu-release-upgrader/release-upgrade-motd'
   TU=$(T_ "$(at '2026-12-25 06:41')" apt-daily-upgrade); TD=$(T_ "$(at '2026-12-24 19:10')" apt-daily); TL=$(T_ "$(at '2026-12-25 00:00')" logrotate)
   TS=$(T_ "$(at '2026-12-25 05:03')" afldb-settle-afl-api); TM=$(T_ "$(at '2026-12-24 20:00')" update-notifier-motd); TN=$(T_ null ua-timer)
-  timers "$TD" "$TM" "$TL" "$TS" "$TU" "$TN"; : > "$F/pgrep"
+  # due in every sitting on production (records of 14 Nov, 15 Nov and 7 Dec 2026); production's installed droplet-agent files were not read: its unit is the public source's
+  unit sysstat-collect '/usr/lib/sysstat/sa1 1 1'; unit afldb-isr-prune '/bin/bash /home/arm/afldb-ops-prod/afldb-isr-prune.sh'; unit fwupd-refresh '/usr/bin/fwupdmgr refresh'
+  unit droplet-agent-update '/bin/bash /opt/digitalocean/droplet-agent/scripts/update.sh'
+  TC=$(T_ "$(at '2026-12-24 19:20')" sysstat-collect); TI=$(T_ "$(at '2026-12-24 19:22')" afldb-isr-prune); TF=$(T_ "$(at '2026-12-24 19:49')" fwupd-refresh); TA=$(T_ "$(at '2026-12-24 20:02')" droplet-agent-update)
+  timers "$TC" "$TI" "$TF" "$TA" "$TD" "$TM" "$TL" "$TS" "$TU" "$TN"; : > "$F/pgrep"
 }
 stubs() {
   local b=$F/bin c
@@ -82,6 +86,36 @@ base; echo 'Unattended-Upgrade::Automatic-Reboot "false";' >> "$F/apt"; chk 'Aut
 base; printf '@reboot root /usr/local/bin/x\n# 0 3 * * * root reboot\n' > "$F/root/etc/cron.d/x"; chk 'cron: an @reboot entry and a comment are not findings' 0 "$P" 'hold no reboot, upgrade or restart line'
 base; echo '(st) "" 0' > "$F/busctl"; chk 'older systemd form of nothing scheduled' 0 "$P" 'logind has no shutdown'
 
+echo "[1b] production's own timers (round 2, R2-M1): the 22 of 7 Dec 2026, moved 17 days; droplet-agent-update.timer active, running or paused (owner decision OD-16, open)"
+prod22() { base; local x u; local l=("$TC" "$TI" "$TF"); [ "$1" = null ] || l+=("$(T_ "$1" droplet-agent-update)")
+  while read -r u x; do case $u in logrotate|afldb-settle-afl-api|update-notifier-motd|apt-daily|apt-daily-upgrade|ua-timer) ;; *) unit "$u" "/stock/$u";; esac
+    if [ "$x" = - ]; then l+=("$(T_ null "$u")"); else l+=("$(T_ "$(at "2026-12-$x")" "$u")"); fi; done <<'L'
+dpkg-db-backup 25 00:00
+logrotate 25 00:00
+sysstat-summary 25 00:07
+man-db 25 00:42
+motd-news 25 00:48
+afldb-backup 25 02:23
+update-notifier-motd 25 04:32
+afldb-settle-afl-api 25 05:02
+apt-daily 25 05:10
+apt-daily-upgrade 25 06:46
+update-notifier-download 25 13:44
+systemd-tmpfiles-clean 25 13:56
+afldb-backup-verify 26 03:32
+e2scrub_all 30 03:10
+fstrim 31 00:12
+apport-autoreport -
+snapd.snap-repair -
+ua-timer -
+L
+  [ "$1" != null ] || l+=("$(T_ null droplet-agent-update)"); timers "${l[@]}"; }
+O='restart anything?): sysstat-collect.timer afldb-isr-prune.timer fwupd-refresh.timer'
+prod22 "$(at '2026-12-24 20:02')"; chk 'the 22 timers of 7 Dec: the script passes and names the droplet agent for the operator' 0 "$P" "$O droplet-agent-update.timer"
+prod22 "$(at '2026-12-24 20:02')"; echo apt-get > "$F/pgrep"; chk 'the droplet agent is installing now' 1 "$S1" 'a package manager is running now (pgrep -x apt-get)'
+prod22 null; chk 'the droplet agent timer is paused' 0 "$P" "$O"
+if ! grep -q droplet <<< "$OUT"; then NP=$((NP+1)); echo "RBT PASS a paused droplet agent timer is not named"; else NF=$((NF+1)); echo "RBT FAIL a paused droplet agent timer is still named"; fi
+
 echo "[2] STOP: found"
 base; echo "(st) \"reboot\" $(at '2026-12-25 03:00')" > "$F/busctl"; chk 'reboot scheduled after the horizon still stops' 1 "$S1" "logind has a 'reboot' scheduled at 2026-12-25 03:00 AEDT"
 base; echo "(st) \"dry-poweroff\" $(at '2026-12-24 21:00')" > "$F/busctl"; chk 'any other scheduled mode' 1 "$S1" "logind has a 'dry-poweroff'"
@@ -108,6 +142,8 @@ base; unit nightly-reboot /sbin/reboot activating; timers "$TU" "$(T_ null night
 base; unit nightly '/usr/bin/apt-get -y dist-upgrade' activating; timers "$TU" "$(T_ "$(at '2026-12-25 03:00')" nightly)"; chk 'an upgrade unit running now, next run after the horizon' 1 "$S1" 'nightly.service (upgrade) is running now'
 base; unit nightly-reboot /sbin/reboot; timers "$TU" "$(T_ null nightly-reboot)"; chk 'a reboot timer that is off and not running never fires' 0 "$P" 'PASS no timer known'
 base; unit weekly /usr/local/sbin/weekly.sh; timers "$TU" "$(T_ "$(at '2026-12-24 21:00')" weekly)"; chk 'a due timer under a neutral name is listed for the operator (L-4)' 0 "$P" 'could what it runs reboot, upgrade or restart anything?): weekly.timer'
+
+base; printf '#!/bin/sh\necho "checking for a new release to upgrade to"\n' > "$E/cron.weekly/motd"; chk 'a harmless script that only contains the word still stops (R2-L1)' 1 "$S1" 'cron.weekly/motd holds a reboot, upgrade or restart line'
 
 echo "[3] STOP: unknown (a missing file, unit or tool is never a PASS)"
 base; rm -r "$F/root/run"; chk '/run missing' 1 "$S1" 'UNKNOWN reboot-required'
@@ -186,6 +222,12 @@ base; unit x-reboot /bin/x; timers "$TU" "$(T_ "$(at '2026-12-25 03:00')" x-rebo
 base; unit x '/bin/x'; rm "$F/unit/x.service"; timers "$TU" "$(T_ "$(at '2026-12-25 03:00')" x)"; chk 'a timer after the horizon whose unit cannot be read' 3 "$D1" 'x.timer: what it runs cannot be read'
 base; echo '$nrconf{override_rc}->{qr(^afldb\.service$)} = 1;' > "$F/root/etc/needrestart/conf.d/90-x.conf"; chk 'a later needrestart file undoes the hold (I-1)' 3 "$D1" 'hold missing for: afldb '
 base; rm "$F/root/etc/kernel/postinst.d/unattended-upgrades"; chk 'nothing writes reboot-required' 3 "$D1" 'its absence proves nothing'
+
+echo "[4b] KNOWN LIMITS of C8 r4 (round 2, R2-L2, R2-L3, N6; disclosed in RUNBOOK 4b; owed at the next script revision, which must turn these into findings)"
+base; printf '#!/bin/sh\n/opt/x/scripts/update.sh\n' > "$E/cron.daily/do-agent"; chk 'LIMIT a neutrally named cron job is not listed' 0 "$P" 'cron.hourly to cron.monthly hold no'
+if ! grep -q do-agent <<< "$OUT"; then NP=$((NP+1)); echo "RBT PASS LIMIT confirmed: do-agent is not named"; else NF=$((NF+1)); echo "RBT FAIL do-agent is named: update this section and RUNBOOK 4b"; fi
+for c in 'pg_ctlcluster 16 main restart' 'service afldb restart' 'init 6'; do base; echo "30 21 * * * root $c" > "$E/cron.d/y"; chk "LIMIT cron form not matched: $c" 0 "$P" 'cron.hourly to cron.monthly hold no'; done
+base; unit neutral /opt/x/run.sh activating; timers "$TU" "$(T_ "$(at '2026-12-25 03:00')" neutral)"; chk 'LIMIT a neutral unit running now, next run after the horizon' 0 "$P" 'restart anything?): none'
 
 echo "[5] usage and identity: exit 2, nothing read"
 for a in '' start "start 2026-12-24" "start 2026-02-30T22:00" "start 2026-12-24T18:00" "start 2026-12-25T18:08" "promote $END" "promote $END abc" "survey $END" "start $END extra"; do base; stubs; : > "$F/bin/busctl"
