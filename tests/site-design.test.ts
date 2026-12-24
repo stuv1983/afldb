@@ -4899,7 +4899,8 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     for (const bg of surfaces) expect(ratio(edge, bg), `field border on ${bg}`).toBeGreaterThanOrEqual(3);
     const flat = css.replace(/\s+/g, ' ');
     expect(flat).toContain("input:is([type='text'], [type='search'], [type='number']), select { border-color: color-mix(in srgb, var(--border-strong), var(--text) var(--ds-field-edge-mix, 35%)); }");
-    expect(flat).toContain(":where(input:not([type]), input[type='email'], input[type='password'], textarea):where(:not(.ds-root *)) { color: var(--text); background-color: var(--bg-raised); border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%); }");
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026 (b)): E2 adds date inputs, E3 the 24 px minimum height
+    expect(flat).toContain(":where(input:not([type]), input[type='email'], input[type='password'], input[type='date'], textarea):where(:not(.ds-root *)) { min-height: 24px; color: var(--text); background-color: var(--bg-raised); border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%); }");
     expect(flat).toContain(':where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }');
     // the focused field border still wins: it comes after the new rules at the same or higher specificity
     expect(flat.indexOf('input:focus-visible, select:focus-visible { border-color: var(--focus); }')).toBeGreaterThan(flat.indexOf(':where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }'));
