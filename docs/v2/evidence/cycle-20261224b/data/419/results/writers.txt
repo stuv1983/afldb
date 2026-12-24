@@ -1,0 +1,167 @@
+## 00-pre
+afldb_dev | afldb_v2_super | on | 120_data_issue_adjudications.sql
+0
+0 | 0
+0 | 0 | 0 | 0 | 0 | 0
+0 | 0
+## 01-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+ledger_rows_total=0
+unledgered_resolutions=0
+players_dob_disputed=0
+data_edits_dob_conflict_accepted=0
+draftguru_batches=9 latest_id=182
+draftguru_backlog_people=0
+## dg-1-validate
+  child      : draftguru-person-bridge-20260918-v3-r20261206.afldb_dev.json fda204ffac746285...
+  ledger     : 6 explicit decisions
+  bridge     : 3562 accepted, 1495 withheld, 5057 partitioned
+validate-only: every input check passed. No database was contacted.
+rc=0
+## dg-2-gate-plan
+  parent   : data/reference/draftguru-person-bridge-20260918-v3.json (parent_sha256 chain verified)
+  PASS  1.1 child sha256 pinned
+  WARN  1 live player_link_resolutions decision(s) on draftguru picks are in force and outrank the ledger and the bridge (importer step 1)
+        import_batches_before: 9 (draftguru batches now; max id 182)
+        import_batches_expected_after: 10 (pass import_batches_before as --expect-batches-before to verify)
+        persons.newly_linked: 0
+  FAIL  6.3 no conflicting link change (dropped / relinked / metadata / unexpected) -- dropped [], relinked [], metadata ['https://www.draftguru.com.au/players/gary_stevens/1'], unexpected []
+  FAIL  6.8 external_identities link changes are exactly the newly linked persons -- 1 vs 0
+  FAIL  6.9 pick link changes belong exactly to the newly linked persons -- 1 persons vs 0
+        after_state_sha256: 1bfc6ba305b0612b53721b662affab4cf7a3da7f04249a2e1ed2dfa8ae5be4b4
+        picks_after_sha256: e9f5aba07addf589f8006b63565a9d7bcf9f9d25d86f93c1289321c41f85184e
+        newly_linked_sha256: d4a65f47e71b072f0cfae78a2e014945f5f02af93d27698033ce95de3464afca
+        changes_sha256: 33cdab9c510d15d429e8cb37f25392348f9d0fc8338af0178a2de04032b2ddfa
+        baseline_sha256: 16ea48c46055ce06e43448a37f633873a3a9c2772dbae673ef4af6f7897cd190
+  FAIL  8.1 the only change is newly linked persons (and their picks / identity rows)
+        import_batches_before: 9
+summary_sha256: 959c70f88dd22cd74c638ac934e58f1efa7ca8f2b202c2ce6bc7223d02a37b4d
+PLAN: REFUSED -- 4 check(s) failed:
+rc=1
+## dg-3-dry
+  write set  : draft_persons -> player_id, link_status, match_method, confidence_notes, is_matching_backlog
+  write set  : draft_picks -> player_id, link_status_value, match_method, confidence_notes
+  target: afldb_import@127.0.0.1:55931/afldb_dev
+    persons                                5,057
+    picks                                  6,810
+    rows updated: draft_persons                1
+    rows updated: draft_picks                  1
+    rows updated: external_identities          1
+    backlog issues: opened                     0
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+DRY RUN (--link-only) — every linkage write was rolled back (draft_persons, draft_picks, external_identities and data_issues are unchanged, and no non-link column was named in any statement); the import_batches audit row for this run is retained with status 'failed' and error 'DryRunComplete: '.
+rc=0
+## dg-4-real
+  write set  : draft_persons -> player_id, link_status, match_method, confidence_notes, is_matching_backlog
+  write set  : draft_picks -> player_id, link_status_value, match_method, confidence_notes
+  target: afldb_import@127.0.0.1:55931/afldb_dev
+    persons                                5,057
+    picks                                  6,810
+    rows updated: draft_persons                1
+    rows updated: draft_picks                  1
+    rows updated: external_identities          1
+    backlog issues: opened                     0
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+rc=0
+## dg-5-gary
+person | 1685 | 4745 | resolved | draftguru_explicit_admin_decision | f | 31
+pick | 482 | 4745 | resolved | draftguru_explicit_admin_decision | 31
+identity | 15144 | 4745 | resolved | draftguru_explicit_admin_decision
+live_decision | 54
+## dg-6-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+ledger_rows_total=0
+unledgered_resolutions=0
+players_dob_disputed=0
+data_edits_dob_conflict_accepted=0
+draftguru_batches=11 latest_id=201
+draftguru_backlog_people=0
+## dg-7-gate-verify
+  WARN  1 live player_link_resolutions decision(s) on draftguru picks are in force and outrank the ledger and the bridge (importer step 1)
+        import_batches_before: 11 (draftguru batches now; max id 201)
+  PASS  8.10 link-only: the newest draftguru import_batches row is a completed import_draftguru.py run over 6810 records with no error, and its notes declare mode=link_only and the asserted label
+  PASS  8.10a link-only: exactly one completed link-only batch is present among the newest draftguru batches, and it is the newest
+  FAIL  8.13 exactly one draftguru batch was added since the plan -- 11 vs 9 + 1
+  FAIL  8.15 link-only: all four non-link preservation digests were read, and the baseline they belong to reproduces the plan's baseline_sha256 -- 6.4, 6.6 and 6.7 proven after the fact, server-side, over every non-link column -- missing [], baseline pinned: False
+VERIFY: REFUSED -- 2 check(s) failed:
+rc=1
+## dg-8-gate-plan-after
+  WARN  1 live player_link_resolutions decision(s) on draftguru picks are in force and outrank the ledger and the bridge (importer step 1)
+        persons.newly_linked: 0
+PLAN: OK -- every check held; nothing was written
+rc=0
+## bd-1-validate
+AFLDB birth-date enrichment (AFL Tables all-time club lists)
+  club-lists-20260905: 21 club artefacts verified, 16,731 rows
+  done (validate only) in 2.4s
+rc=0
+## bd-2-dry
+  club-lists-20260905: 21 club artefacts verified, 16,731 rows
+  target: afldb_import@127.0.0.1:55931/afldb_dev
+  DRY RUN - nothing will be written
+  paths resolved 13,352 (0 through the contract's continuity rules); unresolved 12 (reported, never matched by name)
+    unresolved: players/A/Archie_Roberts0.html
+    unresolved: players/C/Charlie_West0.html
+    unresolved: players/G/Glenn_Scanlon.html
+    unresolved: players/J/Jack_Dalton0.html
+    unresolved: players/J/Jack_Patterson.html
+    unresolved: players/J/Jack_Williamson3.html
+    unresolved: players/J/Jonathon_Ross.html
+    unresolved: players/L/Luke_Trainor0.html
+    unresolved: players/L/Lyle_Anderson.html
+    unresolved: players/N/Norman_Paternoster.html
+    unresolved: players/S/Steven_Icke.html
+    unresolved: players/W/Will_Hayes0.html
+  players reached 13,352: fill 92 (dob NULL), existing agree 13,253, existing disagree 2 (kept, reported), page-conflict players 0 (not filled)
+    disagree: player 11043 has <date>, the club list says <date>
+    disagree: player 6330 has <date>, the club list says <date>
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+rc=0
+## bd-3-real
+  club-lists-20260905: 21 club artefacts verified, 16,731 rows
+  target: afldb_import@127.0.0.1:55931/afldb_dev
+  paths resolved 13,352 (0 through the contract's continuity rules); unresolved 12 (reported, never matched by name)
+    unresolved: players/A/Archie_Roberts0.html
+    unresolved: players/C/Charlie_West0.html
+    unresolved: players/G/Glenn_Scanlon.html
+    unresolved: players/J/Jack_Dalton0.html
+    unresolved: players/J/Jack_Patterson.html
+    unresolved: players/J/Jack_Williamson3.html
+    unresolved: players/J/Jonathon_Ross.html
+    unresolved: players/L/Luke_Trainor0.html
+    unresolved: players/L/Lyle_Anderson.html
+    unresolved: players/N/Norman_Paternoster.html
+    unresolved: players/S/Steven_Icke.html
+    unresolved: players/W/Will_Hayes0.html
+  players reached 13,352: fill 92 (dob NULL), existing agree 13,253, existing disagree 2 (kept, reported), page-conflict players 0 (not filled)
+    disagree: player 11043 has <date>, the club list says <date>
+    disagree: player 6330 has <date>, the club list says <date>
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+  dob_conflict (afltables_club_list): filed 2, updated 0, removed 0, unchanged 0; dob_disputed recomputed for 2 player(s)
+  batch 202: evidence rows 13,347, filled 92 (write 1.8s); players with dob 13,347 / 13,365; done in 2.3s
+rc=0
+## bd-3-pre
+afldb_dev | afldb_v2_super | on | 120_data_issue_adjudications.sql
+0
+0 | 0
+0 | 0 | 0 | 2 | 2 | 2
+0 | 0
+## bd-3-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=2 resolved_accepted=0 resolved_other=0
+ledger_rows_total=0
+unledgered_resolutions=0
+players_dob_disputed=2
+data_edits_dob_conflict_accepted=0
+draftguru_batches=11 latest_id=201
+draftguru_backlog_people=0
+## bd-4-again
+  players reached 13,352: fill 0 (dob NULL), existing agree 13,345, existing disagree 2 (kept, reported), page-conflict players 0 (not filled)
+  dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 2; dob_disputed recomputed for 0 player(s)
+  batch 203: evidence rows 13,347, filled 0 (write 1.1s); players with dob 13,347 / 13,365; done in 1.6s
+rc=0
+RUN-DONE writers 2026-12-24T07:29:26Z

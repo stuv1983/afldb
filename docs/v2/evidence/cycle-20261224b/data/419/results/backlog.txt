@@ -1,0 +1,137 @@
+synthetic source figure: person 15 reported_games=7
+## bk-1-open
+  write set  : draft_persons -> player_id, link_status, match_method, confidence_notes, is_matching_backlog
+    rows updated: draft_persons                0
+    rows updated: draft_picks                  0
+    rows updated: external_identities          0
+    backlog issues: opened                     1
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+rc=0
+## bk-1-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=2 resolved_accepted=1 resolved_other=0
+data_issues unlinked_player_with_games open=1 resolved_accepted=0 resolved_other=0
+ledger dob_conflict accepted=1
+ledger dob_conflict reopened=1
+ledger_rows_total=2
+unledgered_resolutions=0
+players_dob_disputed=2
+data_edits_dob_conflict_accepted=1
+draftguru_batches=12 latest_id=206
+draftguru_backlog_people=1
+## ui-3-accept
+accept backlog: forms offered=1
+whitespace reason -> A resolution reason is required. Nothing was changed.
+issue 2474 left the list; the accepted view names it: false
+console errors=0 off-host requests=0
+shot accept-backlog-1280 overflow=0
+console errors=0 off-host requests=0
+shot accept-backlog-390 overflow=257
+console errors=0 off-host requests=0
+rc=0
+## bk-2-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=2 resolved_accepted=1 resolved_other=0
+data_issues unlinked_player_with_games open=0 resolved_accepted=1 resolved_other=0
+ledger dob_conflict accepted=1
+ledger dob_conflict reopened=1
+ledger unlinked_player_with_games accepted=1
+ledger_rows_total=3
+unledgered_resolutions=0
+players_dob_disputed=2
+data_edits_dob_conflict_accepted=1
+draftguru_batches=12 latest_id=206
+draftguru_backlog_people=1
+## bk-3-again
+  write set  : draft_persons -> player_id, link_status, match_method, confidence_notes, is_matching_backlog
+    rows updated: draft_persons                0
+    rows updated: draft_picks                  0
+    rows updated: external_identities          0
+    backlog issues: opened                     0
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+rc=0
+## bk-3-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=2 resolved_accepted=1 resolved_other=0
+data_issues unlinked_player_with_games open=0 resolved_accepted=1 resolved_other=0
+ledger dob_conflict accepted=1
+ledger dob_conflict reopened=1
+ledger unlinked_player_with_games accepted=1
+ledger_rows_total=3
+unledgered_resolutions=0
+players_dob_disputed=2
+data_edits_dob_conflict_accepted=1
+draftguru_batches=13 latest_id=207
+draftguru_backlog_people=1
+synthetic source figure: person 15 reported_games=8
+## bk-4-changed
+  write set  : draft_persons -> player_id, link_status, match_method, confidence_notes, is_matching_backlog
+    rows updated: draft_persons                0
+    rows updated: draft_picks                  0
+    rows updated: external_identities          0
+    backlog issues: opened                     1
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+rc=0
+## bk-4-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=2 resolved_accepted=1 resolved_other=0
+data_issues unlinked_player_with_games open=1 resolved_accepted=1 resolved_other=0
+ledger dob_conflict accepted=1
+ledger dob_conflict reopened=1
+ledger unlinked_player_with_games accepted=1
+ledger_rows_total=3
+unledgered_resolutions=0
+players_dob_disputed=2
+data_edits_dob_conflict_accepted=1
+draftguru_batches=14 latest_id=208
+draftguru_backlog_people=1
+## ui-4-accept
+accept backlog: forms offered=1
+whitespace reason -> A resolution reason is required. Nothing was changed.
+issue 2475 left the list; the accepted view names it: false
+console errors=0 off-host requests=0
+shot accept-backlog-1280 overflow=0
+console errors=0 off-host requests=0
+shot accept-backlog-390 overflow=257
+console errors=0 off-host requests=0
+rc=0
+## ui-5-reopen
+reopen backlog: forms offered=1
+issue 2475 left the list; the open view names it: false
+console errors=0 off-host requests=0
+shot reopen-backlog-1280 overflow=0
+console errors=0 off-host requests=0
+shot reopen-backlog-390 overflow=257
+console errors=0 off-host requests=0
+rc=0
+## bk-5-after-reopen
+  write set  : draft_persons -> player_id, link_status, match_method, confidence_notes, is_matching_backlog
+    rows updated: draft_persons                0
+    rows updated: draft_picks                  0
+    rows updated: external_identities          0
+    backlog issues: opened                     0
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+rc=0
+## bk-5-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=2 resolved_accepted=1 resolved_other=0
+data_issues unlinked_player_with_games open=1 resolved_accepted=2 resolved_other=0
+ledger dob_conflict accepted=1
+ledger dob_conflict reopened=1
+ledger unlinked_player_with_games accepted=2
+ledger unlinked_player_with_games reopened=1
+ledger_rows_total=5
+unledgered_resolutions=0
+players_dob_disputed=2
+data_edits_dob_conflict_accepted=1
+draftguru_batches=15 latest_id=209
+draftguru_backlog_people=1
+RUN-DONE backlog 2026-12-24T07:31:31Z

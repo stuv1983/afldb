@@ -1,0 +1,64 @@
+== 2026-12-24T07:23:05Z serving 035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA
+DEV checkout: 035bc2ad104adeb7d22ff56ff2a8b241f7860d89 branch dev-v2-main tracked-changes 0
+tree tools: DEV checkout 3b41b9048b20 main 5ef8bff7 3b41b9048b20
+tree src: DEV checkout 90069abf9ee2 main 5ef8bff7 90069abf9ee2
+tree data/reference: DEV checkout 425dd07fa42b main 5ef8bff7 425dd07fa42b
+python 3.12.3 psycopg 3.3.4
+club-lists-20260905 files: 43
+AFLDB_IMPORT_DATABASE_URL -> afldb_import@127.0.0.1:5432/afldb_dev
+AFLDB_BACKUP_DATABASE_URL -> afldb_backup@localhost:5432/afldb_dev
+AFLDB_DEV_DATABASE_URL -> afldb_app@localhost:5432/afldb_dev
+== afldb_dev (read-only session), 2026-12-24T07:23:06Z, issue419_discrepancy_prechecks.sql
+database | role | transaction_read_only | latest_migration
+afldb_dev | afldb_backup | on | 120_data_issue_adjudications.sql
+(1 row)
+f005_open_unkeyed_backlog_issues
+0
+(1 row)
+id | entity_type | entity_id | description | detected_at
+(0 rows)
+r04_resolved_dob_conflict_rows | players
+0 | 0
+(1 row)
+pass_keys | rows | players
+(0 rows)
+backlog_people | open_keyed | accepted_keyed | open_dob_conflict | open_dob_conflict_canonical_key | players_dob_disputed
+0 | 0 | 0 | 0 | 0 | 0
+(1 row)
+flag_without_open_issue | open_issue_without_flag
+0 | 0
+(1 row)
+rc=0
+== afldb_dev (read-only session), 2026-12-24T07:23:06Z, o419-counts.sql
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+ledger_rows_total=0
+unledgered_resolutions=0
+players_dob_disputed=0
+data_edits_dob_conflict_accepted=0
+draftguru_batches=9 latest_id=182
+draftguru_backlog_people=0
+rc=0
+== afldb_dev (read-only session), 2026-12-24T07:23:07Z, o419-gary-stevens.sql
+person | 1685 | 4745 | resolved | - | f | 
+pick | 482 | 4745 | resolved | - | 
+identity | 15144 |  | unmatched | -
+live_decision | 54
+rc=0
+Thu 2026-12-24 18:25:00 AEDT 1min 52s Thu 2026-12-24 18:20:02 AEDT 3min 4s ago afldb-settle-afl-api-brownlow.timer afldb-settle-afl-api-brownlow.service
+Fri 2026-12-25 05:06:44 AEDT      10h Thu 2026-12-24 05:09:54 AEDT     13h ago afldb-settle-afl-api.timer          afldb-settle-afl-api.service
+ls: cannot access '/var/run/reboot-required': No such file or directory
+  WARN  1 live player_link_resolutions decision(s) on draftguru picks are in force and outrank the ledger and the bridge (importer step 1)
+        import_batches_before: 9 (draftguru batches now; max id 182)
+        import_batches_expected_after: 10 (pass import_batches_before as --expect-batches-before to verify)
+        persons.newly_linked: 0
+  FAIL  6.3 no conflicting link change (dropped / relinked / metadata / unexpected) -- dropped [], relinked [], metadata ['https://www.draftguru.com.au/players/gary_stevens/1'], unexpected []
+  FAIL  6.8 external_identities link changes are exactly the newly linked persons -- 1 vs 0
+  FAIL  6.9 pick link changes belong exactly to the newly linked persons -- 1 persons vs 0
+  FAIL  8.1 the only change is newly linked persons (and their picks / identity rows)
+        import_batches_before: 9
+PLAN: REFUSED -- 4 check(s) failed:
+  - 6.3 no conflicting link change (dropped / relinked / metadata / unexpected)
+  - 6.8 external_identities link changes are exactly the newly linked persons
+  - 6.9 pick link changes belong exactly to the newly linked persons
+  - 8.1 the only change is newly linked persons (and their picks / identity rows)
+gate rc=1

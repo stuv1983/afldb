@@ -1,5 +1,8 @@
 # AFLDB-ISSUE-419: DEV first use, owner-run packet, rehearsed on a private copy (cycle 24 Dec 2026, stream O)
 
+**Read first:** [`cycle-20261224b/data/419/README.md`](../../../cycle-20261224b/data/419/README.md) updates this packet (serving release `035bc2ad`,
+the DEV restore procedure, the gate `verify` pins, and the §7 figures as observed).
+
 **Status: prepared and rehearsed. Nothing was written to shared DEV.** The owner runs §3–§7 on DEV. Claude ran only
 read-only things on shared DEV:
 - the counts in §1, re-read at 21:43Z with this packet's own §3c commands;

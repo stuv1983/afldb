@@ -1,0 +1,24 @@
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+lines changed by the 419 writers and decisions: 9
+> rows public.auth_audit_log 1560
+> rows public.auth_sessions 154
+> rows public.auth_users 8
+> rows public.data_edits 39
+> rows public.data_issue_adjudications 5
+> rows public.data_issues 76
+> rows public.import_batches 142
+> rows public.player_birth_evidence 14202
+> sequences 69 <md5>
+CANDIDATE-OK 20261224t073157 (fingerprint equal, 308 lines)
+SWAP-OK: afldb_dev is now the former afldb_dev_restore_20261224t073157; the former afldb_dev is kept as afldb_dev_replaced_20261224t073157
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+ROLLBACK OF THE 419 RUN: FINGERPRINT EQUAL to DEV at the dump
+rc=0
+    rows updated: draft_persons                1
+    rows updated: draft_picks                  1
+    rows updated: external_identities          1
+rc=0
+  WARN  1 live player_link_resolutions decision(s) on draftguru picks are in force and outrank the ledger and the bridge (importer step 1)
+VERIFY: OK -- every check held; nothing was written
+rc=0
+RUN-DONE verify 2026-12-24T07:33:02Z
