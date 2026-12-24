@@ -21,6 +21,8 @@ owner's own words.
 - **Host only.** `issues.jsonl` and `decisions.tsv` hold birth dates of real people, and the disposition sheet can, in the owner's own words. None of the three ever goes into the repository, a ticket, a chat or a report. An off-host copy
   goes only where the production database backups go, with the same protection.
 - **Keep** it at least as long as the pre-cutover backup. Never delete it as part of a cleanup.
+- **Temporary copy:** `verify` writes the records a second time to `TMPDIR` and removes them when it ends. Killed, or cut off by a lost connection, it can leave them behind, birth dates
+  included. That is why `TMPDIR` is set to `/home/<app user>/backups/afldb-426-tmp` (700), which holds nothing else; the last two lines of the procedure clear it. Host only, like the exports.
 
 ## Procedure
 
@@ -31,6 +33,8 @@ found no decision. The freeze and the promotion need the **freeze condition** be
 ```bash
 S=<checkout of the merge carrying this file>/docs/v2/evidence/cycle-20261224b/data/426/scripts/i426-preserve.sh
 # reads AFLDB_BACKUP_DATABASE_URL from ~/projects/afldb/.env (I426_ENV to override); accepts afldb_prod only
+# verify makes a temporary copy of the records, birth dates included: keep it in a directory of its own, on the host's backup side, not in /tmp
+export TMPDIR=/home/$(id -un)/backups/afldb-426-tmp; install -d -m 700 "$TMPDIR" && stat -c '%a %U %n' "$TMPDIR"   # PASS: 700 and your own user
 bash $S count
 OUT=/home/$(id -un)/backups/afldb-426-preserve-$(date -u +%Y%m%dT%H%M%SZ)
 bash $S export "$OUT"      # PASS: EXPORT-OK
@@ -40,7 +44,7 @@ N=/home/$(id -un)/backups/afldb-426-dispositions/sheet.tsv
 bash $S sheet "$OUT" "$N"  # once: PASS SHEET-OK. The owner then fills in columns 3 and 4 of every line (section "If resolved decisions exist")
 bash $S check "$OUT" "$N"  # PASS: DISPOSITIONS-OK, exit 0
 
-# second export, immediately before the freeze. In a new shell, first set S and N as above, and OUT to the FIRST export's existing directory, typed in full:
+# second export, immediately before the freeze. In a new shell, first run the S=, export TMPDIR= and N= lines above again, and set OUT to the FIRST export's existing directory, typed in full:
 # running the OUT=...$(date ...) line again makes a new name, and the comparison below then stops
 OUT2=/home/$(id -un)/backups/afldb-426-preserve-$(date -u +%Y%m%dT%H%M%SZ)
 bash $S export "$OUT2"     # PASS: EXPORT-OK
@@ -63,6 +67,11 @@ for i in sorted(a.keys()|b.keys()):
 
 # the last step before the freeze, after everything above is settled
 bash $S verify "$OUT2"; echo "verify exit $?"   # PASS: VERIFY-OK and the same exit (0 or 3) as before. Exit 2: something changed; export again
+
+# at the very end, and after any verify that was interrupted (Ctrl-C, killed, connection lost), when no verify is running: remove its leftover copies.
+# It prints each directory it removes; printing nothing is normal. It looks in afldb-426-tmp only, so it cannot reach an export or the sheet
+find "/home/$(id -un)/backups/afldb-426-tmp" -mindepth 1 -maxdepth 1 -type d -name 'tmp.??????????' -user "$(id -un)" -print -exec rm -r -- '{}' ';'
+ls -A "/home/$(id -un)/backups/afldb-426-tmp"   # PASS: prints nothing
 ```
 
 **Freeze condition.** All of these, on the last export: `verify` says `VERIFY-OK`; after `verify` exit 3, `check` exits 0; no decision of the first export is missing;
@@ -70,11 +79,11 @@ the `cmp` rule is met; and `verify` of the last export, run once more as the las
 or, after exit 1, the owner has looked at every record the listing names, in both exports, and has corrected the sheet where a disposition no longer fits (then `check` again). The
 owner notes the date and the ids looked at in the operator's private record. Looking at the records shows birth dates: do it on the host only.
 A date entered under `changed` below is itself a difference (`overrides`, `edits`, `player`); the owner confirms that it is the intended one. If anything is changed after the last
-export, export again and repeat these steps; the final `verify` shows such a change (exit 2), `check` does not. The comparison and the listing were not rehearsed with the tool; both were tried on synthetic files.
+export, export again and repeat these steps; the final `verify` shows such a change (exit 2), `check` does not. The whole procedure, comparison and listing included, was rehearsed on Linux with the real tool, on a private database with synthetic rows (25 Dec 2026).
 
 **A decision of the first export is missing from the second: STOP.** `verify` can then exit 0, so only the comparison shows it. No freeze until the cause is found (what removed or
 reopened it) and the owner has decided in writing how to go on. Keep the first export and the sheet with its line, unchanged, as the record. `check` refuses that line for the new export, so
-after the owner's decision use a copy of the sheet (`cp -p`, a new name) without it.
+after the owner's decision use a copy of the sheet (`cp -p`, a new name) without it, and set `N` to that copy.
 
 **The second export, immediately before the freeze,** goes to a new directory: `export`, `verify`, then `check` with **the same sheet**. `check` passes only
 if the export's decisions are exactly the disposed ones, unchanged (each line carries the hash of its decision). If a decision is new, `check` prints the
@@ -89,6 +98,9 @@ byte for byte.
 ## STOP rules
 
 - Any line starting `STOP:` (exit 2). An export that did not reach `VERIFY-OK` is not a preservation.
+- An export that was interrupted, or whose `verify` did not say `VERIFY-OK`: do not compare it, whatever the comparison prints (it can print `cmp exit 0`). Set a new `OUT2` (or `OUT`) and export
+  again. The incomplete directory can hold birth dates too: same protection.
+- The `ls -A` after the clean-up still prints something: it was not made by `verify`. Do not delete it unseen; look at it on the host.
 - `verify` exit 3 is a **success** and the expected final state when decisions exist: it stays 3 after the dispositions. What then allows the freeze is
   the freeze condition: `check` exit 0 on the last export **and** the `cmp` rule.
 - `check` exit 2: no freeze and no promotion until it passes.
@@ -134,3 +146,24 @@ row of the type (what a promotion does) the export still held all 3 decisions an
 The dispositions were rehearsed with a filled-in sheet: an empty or partly filled sheet is refused; the filled one passes, and the export still verifies (exit
 3); the same sheet passes for a second export; after one new and one changed decision it is refused, naming each; a sheet of other issues, or one inside an
 export directory, is refused.
+
+**The whole procedure on Linux, 25 December 2026.** The code block above was run with the real tool in an interactive shell, on a private database built from the 120 migrations, with synthetic players and
+issues only. The changes between exports were made by SQL; the interruptions were real.
+
+| Case | Result |
+|---|---|
+| Nothing changed, with and without decisions | every step passes, `cmp` 0 |
+| Birth date changed between the exports | `check` still 0; `cmp` 1; the listing names the record. The same for a date entered as an override |
+| Decision only in the second export, with and without an existing sheet | `check` refuses until it has its line, then passes; `cmp` 1 |
+| Decision missing from the second: row deleted, or the only decision reopened | its id is listed as missing; in the second case `verify` exits 0, so only the comparison shows it |
+| Export interrupted (Ctrl-C, killed, terminated, connection lost) | `verify` refuses it every time. The comparison can still print `cmp exit 0`, hence the STOP rule |
+| Same directory twice, by value or by a link; `OUT` not set in a new shell, or set to a new name | `STOP`, nothing compared |
+| Birth date changed after the second export | the final `verify` exits 2; `check` still 0 |
+| `verify` interrupted | killed or cut off, it left its temporary copy behind. With `TMPDIR` set as above the copy stays in that directory, and the clean-up removed it and nothing else |
+
+Directories were 700 and files 600. No output held a birth date. Checks:
+
+- Main runs: 172 passed, 2 failed. Both failures were the leftover temporary copy, which had gone to the system's temporary directory. The `TMPDIR` line and the clean-up were added because of it.
+- `TMPDIR` and clean-up runs: 63 passed, 1 failed. The failure was in the check, which read a late message of the database client as output of `ls`. That case repeated alone: 5 passed, 0 failed.
+
+**Not covered:** production's schema and data, the real `/home/<app user>/backups` directory, the owner's own editor on the sheet (it could change the file's mode; `check` refuses anything but 600), and running as another user.

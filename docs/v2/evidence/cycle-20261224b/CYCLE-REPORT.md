@@ -106,7 +106,7 @@ The owner's numbered topics 7 to 14 are here and in sections 6 and 8.
 | 408 | verify packet r2 prints counts and EQUAL or DIFFER only | waits for the production release and its own approval |
 | 409 | DEV has 0 of 436 coach sides for 2026: the AFL API settle writes no coaches, and the production correction of 4 November was never run on DEV. All 20 coaches exist. Read-only plan made (436 rows, 218 matches); correction and rollback rehearsed on private copies ([record](data/409/README.md)) | owner approval of the DEV write |
 | 419 | both kinds proven on private copies, the backlog case with one synthetic figure ([record](data/419/README.md)) | owner decisions on the DEV first use |
-| 426 | preservation procedure; pre-cutover warning ([procedure](data/426/PRESERVATION-PROCEDURE.md)) | not run on production; retirement not finalised |
+| 426 | preservation procedure, rehearsed whole on Linux with synthetic rows on 25 December; pre-cutover warning ([procedure](data/426/PRESERVATION-PROCEDURE.md)) | not run on production; retirement not finalised |
 | 428 | complete host change, qualified in isolation ([packet](428/INSTALL-PACKET.md)) | attended installation |
 | 429 | provider match id first; uncertain fixtures stay on the season page with an admin warning ([rules and limits](429b/README.md)) | DEV check; limits in section 6 |
 | 430 | filters survive the beta gate ([record](430/README.md)) | DEV probe; Caddy log filter on each host |
