@@ -86,3 +86,16 @@ the branch bundle, the full patch, the untracked files without `.codex/` (hashes
 Eight junctions were found: seven `node_modules` links, all to the primary repository, and `afldbV2`. Three belonged to
 removed worktrees and were detached first. The shared target holds 22,490 files before and after, and `vitest` resolves from
 every retained worktree that links to it.
+
+## Corrections, 24 December 2026 (cycle c24b review)
+
+The figures above were re-checked and hold, except for these points. Detail:
+[cycle-20261224b/workspace](../cycle-20261224b/workspace/README.md).
+
+- **Shared dependencies.** The primary repository's `node_modules` did not match `main`'s lockfile: `@axe-core/playwright` was
+  missing. The file count and the `vitest` check could not show that.
+- **Retained worktrees.** `.codex/` is not the only reason to keep `afldb-issue-388` and `afldb-i379`. Both also hold ignored evidence
+  that is neither in `main` nor in the archive of this cleanup. It was archived separately in that cycle.
+- **Junctions.** With Git 2.56 for Windows, neither `git worktree remove` nor `git clean -xdf` deleted through a junction in a test.
+  `worktree remove` left the directory behind instead. Detaching first remains correct.
+- **B21.** The three remote branches were deleted later the same day, after a new check.
