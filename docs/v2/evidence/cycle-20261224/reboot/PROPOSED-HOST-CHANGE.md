@@ -1,5 +1,9 @@
 # PROPOSED HOST CHANGE — DEV host `streamanator` automatic reboots (c24 stream H)
 
+> **Superseded (24 Dec 2026, cycle c24b): do not install from this file.** The completed policy and the only install, verify and
+> rollback procedure are in [cycle-20261224b/428/INSTALL-PACKET.md](../../cycle-20261224b/428/INSTALL-PACKET.md). The files shown
+> below are the earlier revision, kept as a record.
+
 **Status: PROPOSED, NOT APPLIED. Owner approval required.** Nothing here has been run. DEV host only; production is not
 covered (its configuration was not read this cycle). Evidence: `README.md` beside this file. Policy:
 `docs/dev-host-maintenance.md`.

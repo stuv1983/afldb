@@ -1,0 +1,11 @@
+# AFLDB-ISSUE-428 — PREPARED, NOT INSTALLED (attended owner installation: docs/v2/evidence/cycle-20261224b/428/INSTALL-PACKET.md).
+# DEV host streamanator only. Install as /etc/systemd/system/streamanator-maintenance-check.timer (root:root 0644).
+[Unit]
+Description=Hourly DEV host maintenance check
+
+[Timer]
+OnCalendar=*-*-* *:27:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
