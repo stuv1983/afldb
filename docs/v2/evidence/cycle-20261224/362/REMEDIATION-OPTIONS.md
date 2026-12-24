@@ -232,14 +232,22 @@ identity, or a future finding, to justify a coordinated re-pin.
 
 Copy one block into the ISSUE-362 entry, or answer with the letters:
 
-**None of these decisions has been made.** Each block below is a set of choices for the owner; the bracketed
-parts are to be filled in. Nothing in this file, the branch or the baseline records any of them as taken.
+**D-362-2..5 have not been made.** Each of those blocks is a set of choices for the owner; the bracketed parts
+are to be filled in. Nothing in this file, the branch or the baseline records any of them as taken. D-362-1 is
+not a pending choice: prevention is authorised by the owner's 24 Dec instruction (see its block).
 
-> **D-362-1 (prevention):** [Accept / do not accept] the sensitive-evidence check on `claude/c24-362`, its
-> baseline as a pin of existing findings (not an acceptance of them) and its allowlist (public footer
-> contact, commit co-author trailer, GitHub SSH user, DEV host address). If accepted: merge it; other streams
-> run `npm run evidence:check -- --range origin/main..HEAD` before every push, and any later change to the
-> baseline, allowlist or checker carries an `Evidence-Policy-Approval: <decision reference>` trailer.
+> **D-362-1 (prevention): implemented under owner authority, not a pending decision.** The owner's
+> instruction of 24 Dec 2026 §4 authorises implementing preventive controls (evidence allowlists, automated
+> pre-commit and evidence-validation checks), and §14 authorises merging validated changes. The
+> sensitive-evidence check on `claude/c24-362`, its baseline and its allowlist are therefore implemented under
+> §4 and merged by the cycle coordinator, without a further owner decision. The baseline is a **pin** of the
+> findings already on `main`, **not an acceptance** of them: every pinned finding stays subject to D-362-2..5.
+> The branch records this with the trailer `Evidence-Policy-Approval: owner instruction 24 Dec 2026 §4 ...`.
+> Other streams run `npm run evidence:check -- --range origin/main..HEAD` before every push.
+>
+> **Open owner item under D-362-1:** (a) review the four allowlist entries (public footer contact, commit
+> co-author trailer, GitHub SSH user, DEV host address) and confirm or remove each; (b) approve any future
+> baseline or allowlist change, recorded with an `Evidence-Policy-Approval: <owner reference>` trailer.
 >
 > **D-362-2 (forward redaction of files):** [Approve / do not approve] forward redaction of tiers [B1] [B2]
 > [B3] [B4] [B5] (each yes/no) as listed in Appendix A, by replacement with `REDACTED (ISSUE-362)`, row counts

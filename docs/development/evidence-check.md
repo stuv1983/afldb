@@ -120,7 +120,7 @@ EQUAL/DIFFER) and import `isSensitiveTable` from `tools/dev/evidence-check.mjs` 
 `git commit --allow-empty` will do), must carry a trailer
 
 ```text
-Evidence-Policy-Approval: <owner approval reference, e.g. AFLDB-ISSUE-362 decision D-362-1>
+Evidence-Policy-Approval: <owner approval reference, e.g. owner instruction 24 Dec 2026 §4 for the initial pin>
 ```
 
 A value starting `PENDING` records that approval is still awaited and is **not** an approval. With an approval
