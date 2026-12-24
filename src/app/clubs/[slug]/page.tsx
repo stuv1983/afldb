@@ -43,7 +43,7 @@ import {
 } from '@/db/queries/clubs';
 import { getClubCoachRecords } from '@/db/queries/coaches';
 import { getClubFixtures } from '@/db/queries/fixtures';
-import { clubUpcomingPanel } from '@/lib/fixtures/public';
+import { aflToday, clubUpcomingPanel } from '@/lib/fixtures/public';
 import {
   awardPath,
   clubPath,
@@ -123,9 +123,9 @@ export default async function ClubPage({
   // history table but never carries a "current" statement.
   const showsCurrentLeadership = isContinuing && club.isCurrent;
 
-  // AFLDB-ISSUE-411: "upcoming" is judged against the UTC calendar date, which is never ahead of any Australian
-  // venue's own date (see selectClubUpcoming), so a fixture is not dropped before its day has ended.
-  const todayUtc = new Date().toISOString().slice(0, 10);
+  // AFLDB-ISSUE-438: "upcoming" is judged against the AFL's Melbourne date. A game whose date has passed with no result
+  // is not dropped: the panel keeps it, marked "Check date".
+  const today = aflToday();
 
   const [
     totals, eraTotals, seasons, leaders, goalkickers, lineage, relations,
@@ -155,11 +155,11 @@ export default async function ClubPage({
   // page's 24 h ISR window: only the season fan-out (an AFL Tables results settle, or an admin fixture edit, with
   // AFLDB_REVALIDATE_* configured) expires it sooner. A result or schedule change from an AFL API settle (D-232-3:
   // they post nothing) can leave a played or moved fixture in the panel for up to 24 h.
-    showsCurrentLeadership ? getClubFixtures(club.id, Number(todayUtc.slice(0, 4))) : Promise.resolve([]),
+    showsCurrentLeadership ? getClubFixtures(club.id, Number(today.slice(0, 4))) : Promise.resolve([]),
   ]);
 
-  const fixturePanel = clubUpcomingPanel(clubFixtures, club.id, todayUtc);
-  const upcomingFixtures = fixturePanel.total > 0 ? fixturePanel : null;
+  const fixturePanel = clubUpcomingPanel(clubFixtures, club.id, today);
+  const upcomingFixtures = fixturePanel.fixtures.length > 0 ? fixturePanel : null;
 
   const winRate = totals.played > 0
     ? ((totals.wins + totals.draws * 0.5) / totals.played) * 100

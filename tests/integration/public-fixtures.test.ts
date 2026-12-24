@@ -28,7 +28,7 @@ import {
 } from '@/db/queries/fixtures';
 import { transitionReason } from '@/lib/acquisition/afl-api-fixture-writer';
 import { filterFixturesByClub } from '@/lib/fixtures/club-filter';
-import { groupFixtureRounds, selectClubUpcoming, toFixtureView } from '@/lib/fixtures/public';
+import { groupFixtureRounds, selectClubPastUndecided, selectClubUpcoming, toFixtureView } from '@/lib/fixtures/public';
 
 const admin = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
 
@@ -391,6 +391,10 @@ describe('provider match id binding on real rows (AFLDB-ISSUE-429)', () => {
         [a]: ['contradicted', 'return'], [b]: ['return'], [c]: ['no-id', 'contradicted'], [d]: ['no-id'],
         [e]: ['superseded', 'postponed-twin'], [f]: ['superseded', 'postponed-twin'] };
       expect([...upcoming].sort()).toEqual(still[club].map((name) => `${MARKER}-id-${name}`).sort());
+      // AFLDB-ISSUE-438: once the April date has passed, the same games are all still in the panel, split by date.
+      const after = `${IDENTITY_SEASON}-04-20`;
+      const later = [...selectClubUpcoming(rows, club, after), ...selectClubPastUndecided(rows, club, after)].map((f) => f.key);
+      expect(later.sort()).toEqual([...upcoming].sort());
     }
   });
 });

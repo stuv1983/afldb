@@ -7,7 +7,7 @@ import { clubPanelCountText } from '@/lib/fixtures/public';
 
 /**
  * AFLDB-ISSUE-411: the Classic "Upcoming fixtures" panel of `/clubs/[slug]`. The club's scheduled fixtures that have
- * not been played, soonest first, from the stored fixture (never a result, never a statistic). Rendered only for the
+ * not been played, soonest first, then any whose stored date has passed ("Check date", AFLDB-ISSUE-438), from the stored fixture (never a result, never a statistic). Rendered only for the
  * continuing, current identity and only when there is at least one; the page decides both.
  */
 export function ClubUpcomingFixtures({ panel, clubName }: ClubUpcomingFixturesProps) {
