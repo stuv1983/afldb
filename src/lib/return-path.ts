@@ -91,7 +91,9 @@ export function safeReturnPath(raw: unknown): string {
   // The pathname is checked AFTER parsing: `/x/..//evil.example` only becomes `//evil.example` there.
   if (url.origin !== BASE || unsafePathname(url.pathname)) return HOME;
 
-  const target = `${url.pathname}${keptQuery(url.search)}${url.hash}`;
+  // ';' is encoded because Next's server-action redirect sends `<url>;<type>` in one header and its client
+  // splits on the first ';', which would cut the target short.
+  const target = `${url.pathname}${keptQuery(url.search)}${url.hash}`.replaceAll(';', '%3B');
   return target.length > MAX_RETURN_PATH_LENGTH ? HOME : target;
 }
 

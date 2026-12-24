@@ -558,6 +558,11 @@ describe('safeReturnPath (what a visitor may be returned to)', () => {
     expect(safeReturnPath('/search?q=café au lait')).toBe('/search?q=caf%C3%A9%20au%20lait');
   });
 
+  it('encodes a ";", at which Next\'s client would cut the action redirect short', () => {
+    expect(safeReturnPath('/search?q=a;b&x=1#c;d')).toBe('/search?q=a%3Bb&x=1#c%3Bd');
+    expect(new URLSearchParams('q=a%3Bb').get('q')).toBe('a;b');
+  });
+
   it.each([
     '//evil.example/a', '///evil.example', '/\\evil.example', '\\\\evil.example', '/a\\..\\..\\evil.example',
     '/%2Fevil.example', '/%2f%2fevil.example', '/%5Cevil.example', '/%252Fevil.example', '/%25252525252Fevil.example',
