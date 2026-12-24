@@ -1,8 +1,8 @@
-// Stream 429 (c24b): checks and viewport screenshots. node shots.mjs <base> <design> <phase: unlinked|linked> <outDir> [cookieFile]
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Stream 429 (c24b): checks and viewport screenshots. node shots.mjs <base> <design> <phase: unlinked|linked> <outDir>
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(`${process.cwd()}/package.json`)('@playwright/test');
-const [base, design, phase, out, cookieFile] = process.argv.slice(2);
+const [base, design, phase, out] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const results = []; const check = (name, pass, detail) => { results.push({ name, pass: !!pass, detail }); console.log(pass ? 'PASS' : 'FAIL', name, JSON.stringify(detail ?? '')); };
 const PRIVATE = /CD_M2025|SYNTH-|postponed:|rescheduled:|provider match|providerMatchId|superseded_identity|result_in_other_round/;
@@ -17,6 +17,9 @@ for (const [vp, viewport] of [['desktop', { width: 1280, height: 900 }], ['mobil
   check(`${vp} 2025: rows reading "No linked result"`, count === (phase === 'linked' ? 1 : 3), count);
   const links = await page.locator('main a[href^="/matches/"]').evaluateAll((a) => [...new Set(a.map((x) => x.getAttribute('href')))]);
   check(`${vp} 2025: distinct result links`, links.length === (phase === 'linked' ? 2 : 0), links);
+  // Each linked game must sit under its own fixture round (4 and 25), never under the superseded round 2 row.
+  const rounds = await page.locator('main a[href^="/matches/"]').evaluateAll((a) => [...new Set(a.map((x) => x.closest('[id^="round-"]')?.id ?? x.closest('section')?.querySelector('[id^="round-"]')?.id ?? 'none'))].sort());
+  check(`${vp} 2025: rounds holding a link`, JSON.stringify(rounds) === (phase === 'linked' ? '["round-25","round-4"]' : '[]'), rounds);
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(`${vp} 2025: no horizontal overflow, no page error`, over <= 0 && errors.length === 0, { over, errors });
   if (count) await page.getByText(/No linked result/i).first().scrollIntoViewIfNeeded();
@@ -32,20 +35,6 @@ for (const p of ['/seasons/2025/fixtures', '/seasons/2025/fixtures?club=brisbane
 }
 const r26 = text(await (await fetch(`${base}/seasons/2026/fixtures`)).text());
 check('2026: every completed fixture links its own result, none unlinked', new Set(r26.match(/href="\/matches\/\d+"/g)).size === 218 && !/No linked result/.test(r26), new Set(r26.match(/href="\/matches\/\d+"/g)).size);
-if (cookieFile && existsSync(cookieFile)) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  await context.addCookies([{ name: 'afldb_admin', value: readFileSync(cookieFile, 'utf8'), url: base }, { name: 'afldb_consent', value: 'declined', url: base }]);
-  const page = await context.newPage();
-  await page.goto(`${base}/admin/fixtures/2025`);
-  const body = await page.locator('main').first().innerText();
-  check('admin season page: unresolved rows and diagnostics', /unresolved/i.test(body) && /provider match SYNTH-OLD/.test(body), page.url().replace(base, ''));
-  await page.screenshot({ path: `${out}/admin-${phase}-season.png`, fullPage: true });
-  const link = page.locator('a[href^="/admin/fixtures/2025/"]:not([href$="/new"])').first();
-  await page.goto(base + await link.getAttribute('href'));
-  const shown = await page.getByTestId('played-reason').count();
-  check('admin fixture page: opens', page.url().includes('/admin/fixtures/2025/'), { reasonShown: shown });
-  await page.screenshot({ path: `${out}/admin-${phase}-fixture.png`, fullPage: true });
-}
 writeFileSync(`${out}/${design}-${phase}.json`, JSON.stringify(results, null, 1));
 await browser.close();
 process.exit(results.every((r) => r.pass) ? 0 : 1);

@@ -1,7 +1,6 @@
-// Stream 429 (c24b, AFLDB-ISSUE-429): proof that the fixture rows (218 synthetic 2026 + 218 real-writer 2027, with
-// postponed / rescheduled / cancelled markers) changed nothing derived. Run inside `isolated-pg run <db>` against the
-// seeded base and against the staged app database; the two outputs must be identical apart from `fixtures`.
-// Read only. The tables hashed are public football data (no auth, beta, admin, session or email table).
+// Stream 429 (c24b, AFLDB-ISSUE-429): row counts and hashes of the statistical tables, run by app.sh before the synthetic
+// fixtures are loaded and again after every page check. The two outputs must differ only in the `fixtures` count.
+// Read only. Public football data only (no auth, beta, admin, session or email table).
 const postgres = require('module').createRequire(process.cwd() + '/package.json')('postgres'); // cwd = checkout
 const sql = postgres(process.env.AFLDB_TEST_DATABASE_URL, { max: 1, onnotice: () => {} });
 const TABLES = ['matches', 'player_match_stats', 'club_seasons', 'brownlow_round_votes', 'brownlow_season_votes',

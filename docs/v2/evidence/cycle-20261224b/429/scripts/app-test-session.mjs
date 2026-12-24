@@ -12,8 +12,8 @@ const [u] = await sql`SELECT id FROM auth_users WHERE email = ${email}`;
 const token = randomBytes(32).toString('base64url');
 await sql`INSERT INTO auth_sessions (token_hash, user_id, expires_at)
           VALUES (${createHash('sha256').update(token).digest('hex')}, ${u.id}, now() + interval '1 hour')`;
-const body = Buffer.from(JSON.stringify({ v: 1, kind: 'admin', sub: `${u.id}:${token}`, exp: Math.floor(Date.now() / 1000) + 3600, epoch: 1 })).toString('base64url');
-const sig = createHmac('sha256', process.env.AFLDB_SESSION_SECRET).update(body).digest('base64url');
-writeFileSync(process.argv[2], `${body}.${sig}`, { mode: 0o600 });
+const payload = Buffer.from(JSON.stringify({ v: 1, kind: 'admin', sub: `${u.id}:${token}`, exp: Math.floor(Date.now() / 1000) + 3600, epoch: 1 }));
+const sig = createHmac('sha256', process.env.AFLDB_SESSION_SECRET).update(payload).digest('base64url');
+writeFileSync(process.argv[2], `${payload.toString('base64url')}.${sig}`, { mode: 0o600 });
 await sql.end();
 console.log('session ready');

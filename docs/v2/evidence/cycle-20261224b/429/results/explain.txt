@@ -1,0 +1,84 @@
+role afldb_app
+
+== fixtures + round/pair counts
+Sort (actual time=6.995..7.014 rows=218 loops=1)
+  Sort Key: f.round_number, f.round_code, f.match_date, f.match_time, f.id
+  Sort Method: quicksort  Memory: 83kB
+  Buffers: shared hit=2240
+  InitPlan 1 (returns $0)
+    ->  Seq Scan on sources (actual time=0.006..0.007 rows=1 loops=1)
+          Filter: (key = 'afl_api'::text)
+          Rows Removed by Filter: 13
+          Buffers: shared hit=1
+  ->  Nested Loop Left Join (actual time=0.896..6.240 rows=218 loops=1)
+        Buffers: shared hit=2240
+        ->  Hash Right Join (actual time=0.812..0.999 rows=218 loops=1)
+              Hash Cond: (ac.id = f.away_club_id)
+              Buffers: shared hit=11
+              ->  Seq Scan on clubs ac (actual time=0.003..0.011 rows=24 loops=1)
+                    Buffers: shared hit=2
+              ->  Hash (actual time=0.796..0.799 rows=218 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 56kB
+                    Buffers: shared hit=9
+                    ->  Hash Right Join (actual time=0.543..0.636 rows=218 loops=1)
+                          Hash Cond: (hc.id = f.home_club_id)
+                          Buffers: shared hit=9
+                          ->  Seq Scan on clubs hc (actual time=0.009..0.012 rows=24 loops=1)
+                                Buffers: shared hit=2
+                          ->  Hash (actual time=0.523..0.525 rows=218 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 51kB
+                                Buffers: shared hit=7
+                                ->  Hash Right Join (actual time=0.269..0.371 rows=218 loops=1)
+                                      Hash Cond: (v.id = f.venue_id)
+                                      Buffers: shared hit=7
+                                      ->  Seq Scan on venues v (actual time=0.004..0.010 rows=52 loops=1)
+                                            Buffers: shared hit=1
+                                      ->  Hash (actual time=0.250..0.250 rows=218 loops=1)
+                                            Buckets: 1024  Batches: 1  Memory Usage: 44kB
+                                            Buffers: shared hit=6
+                                            ->  Seq Scan on fixtures f (actual time=0.017..0.116 rows=218 loops=1)
+                                                  Filter: ((status <> 'void'::text) AND (season = 2026))
+                                                  Rows Removed by Filter: 4
+                                                  Buffers: shared hit=6
+        ->  Aggregate (actual time=0.022..0.022 rows=1 loops=218)
+              Buffers: shared hit=2228
+              ->  Bitmap Heap Scan on matches m (actual time=0.015..0.019 rows=1 loops=218)
+                    Recheck Cond: (((away_club_id = f.away_club_id) AND (season = f.season)) OR ((away_club_id = f.home_club_id) AND (season = f.season)))
+                    Filter: ((round_code = f.round_code) AND (((home_club_id = f.home_club_id) AND (away_club_id = f.away_club_id)) OR ((home_club_id = f.away_club_id) AND (away_club_id = f.home_club_id))))
+                    Rows Removed by Filter: 23
+                    Heap Blocks: exact=1356
+                    Buffers: shared hit=2228
+                    ->  BitmapOr (actual time=0.007..0.007 rows=0 loops=218)
+                          Buffers: shared hit=872
+                          ->  Bitmap Index Scan on ix_matches_away (actual time=0.004..0.004 rows=12 loops=218)
+                                Index Cond: ((away_club_id = f.away_club_id) AND (season = f.season))
+                                Buffers: shared hit=436
+                          ->  Bitmap Index Scan on ix_matches_away (actual time=0.002..0.002 rows=12 loops=218)
+                                Index Cond: ((away_club_id = f.home_club_id) AND (season = f.season))
+                                Buffers: shared hit=436
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.914 ms
+Execution Time: 7.266 ms
+
+== identity facts (new, once per page)
+Sort (actual time=0.360..0.384 rows=218 loops=1)
+  Sort Key: m.id
+  Sort Method: quicksort  Memory: 43kB
+  Buffers: shared hit=10
+  ->  Hash Left Join (actual time=0.051..0.284 rows=218 loops=1)
+        Hash Cond: (m.source_id = ms.id)
+        Buffers: shared hit=10
+        ->  Index Scan using ix_matches_season_round on matches m (actual time=0.021..0.083 rows=218 loops=1)
+              Index Cond: (season = 2026)
+              Buffers: shared hit=9
+        ->  Hash (actual time=0.017..0.018 rows=14 loops=1)
+              Buckets: 1024  Batches: 1  Memory Usage: 9kB
+              Buffers: shared hit=1
+              ->  Seq Scan on sources ms (actual time=0.009..0.011 rows=14 loops=1)
+                    Buffers: shared hit=1
+Planning Time: 0.242 ms
+Execution Time: 0.430 ms
+
+in-memory matching: 218 fixtures x 218 results, 3.55 ms
+2026 resolution {"played/round_pair":218}

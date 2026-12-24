@@ -11,8 +11,8 @@ const pick = (name: string) => new RegExp('const ' + name + ' = `([\\s\\S]*?)`;'
   .replace('${PROVIDER_MATCH_SOURCE_KEY}', played.PROVIDER_MATCH_SOURCE_KEY);
 const page = `SELECT ${pick('PUBLIC_FIXTURE_COLUMNS')} ${pick('PUBLIC_FIXTURE_FROM')} WHERE f.season = 2026 AND f.status <> 'void' ${pick('PUBLIC_FIXTURE_ORDER')}`;
 const identity = `${played.MATCH_IDENTITY_SELECT} WHERE m.season = 2026 ORDER BY m.id`;
-const sql = postgres(process.env.AFLDB_TEST_DATABASE_URL, { max: 1, onnotice: () => {} });
-await sql.unsafe('SET ROLE afldb_app'); await sql.unsafe('SET default_transaction_read_only = on');
+const sql = postgres(process.env.DATABASE_URL, { max: 1, onnotice: () => {} });
+await sql.unsafe('SET default_transaction_read_only = on');
 console.log('role', (await sql.unsafe('select current_user u'))[0].u);
 for (const [label, q] of [['fixtures + round/pair counts', page], ['identity facts (new, once per page)', identity]] as const) {
   await sql.unsafe(q);
