@@ -1092,6 +1092,20 @@ describe('mass rules on the authentic 2027 feed (AFLDB-ISSUE-433 M-1, M-2)', () 
       .toEqual(['acknowledgement_mismatch']);
   });
 
+  it('the 25% rule counts against the games of the season, not against old rows that a reissue left behind (ISSUE-433 L-19)', async () => {
+    const without = (feed: Json[], n: number) => { const gone = new Set(feed.filter((m) => roundOf(m) <= 16).slice(0, n)); return feed.filter((m) => !gone.has(m)); };
+    await run(base(), { ageHours: 9 });
+    expect(codes(await run(without(base(), 55), { ageHours: 8, mode: 'dry-run' })), '55 of 218 is more than a quarter').toEqual(['mass_disappearance']);
+    expect(codes(await run(without(base(), 54), { ageHours: 8, mode: 'dry-run' })), '54 of 218 is not').toEqual([]);
+    const next = reissued(base(), (m) => roundOf(m) >= 17 && roundOf(m) <= 24, '1');
+    await run(next, { ageHours: 7 });
+    expect(await storedCount()).toBe(290);
+    const refused = await run(without(next, 55), { ageHours: 6, mode: 'dry-run' });
+    expect(codes(refused)).toEqual(['mass_disappearance']);
+    expect(refused.refusals[0].detail).toMatch(/^55 of 218 /);
+    expect(codes(await run(without(next, 54), { ageHours: 6, mode: 'dry-run' }))).toEqual([]);
+  });
+
   it('two ids that exchange their games are held; three ids that name other clubs refuse the season until acknowledged', async () => {
     await run(base(), { ageHours: 9 });
     const before = await rows();
@@ -1119,6 +1133,281 @@ describe('mass rules on the authentic 2027 feed (AFLDB-ISSUE-433 M-1, M-2)', () 
     expect(codes(sides)).toEqual([]);
     expect(sides.held).toHaveLength(9);
   });
+});
+
+describe('an operator accepts reversed home and away clubs for one game (AFLDB-ISSUE-437)', () => {
+  const FEED = 'd'.repeat(64);
+  const prefix = FEED.slice(0, 12);
+  const swapped = (r: Json): Json => ({ ...r, home: r.away, away: r.home });
+  const at = (date: string) => (r: Json): Json => ({ ...r, utcStartTime: `${date}T09:30:00.000+0000` });
+  /** The three records with R1 replaced. */
+  const withR1 = (change: (r: Json) => Json): Json[] => records().map((r) => (r.providerId === R1 ? change(r) : r));
+  const reversedFeed = () => withR1((r) => at('2026-05-14')(swapped(r)));
+  const accept = (feed: Json[], id = R1, o: SettleOptions = {}) =>
+    settleFeed(feed, { manifest: FEED, ...o, acknowledge: { reversedSides: { providerId: id, feed: (o.manifest ?? FEED).slice(0, 12) } } });
+  const codes = (o: Outcome) => o.refusals.map((r) => r.code);
+  const others = async (id = R1) => (await rows()).filter((r) => r.sourceRecordId !== id);
+  const batchOf = async (id: string) => (await owner<{ v: Json }[]>`SELECT validation_result AS v FROM import_batches WHERE id = ${id}`)[0].v;
+  const clubsOf = (r: Json) => [r.home, r.away].map((s) => clubIds[teamIds.indexOf(s.team.providerId)]);
+  async function withResult(facts: { round: string; date: string; providerId?: string; other?: boolean }, body: () => Promise<void>): Promise<void> {
+    const [home, away] = clubsOf(round1);
+    const type = facts.round === 'GF' ? 'grand_final' : 'home_and_away';
+    await owner`
+      INSERT INTO matches (match_key, season, round_code, round_number, round_type, is_final, match_date, venue_raw, home_club_id, away_club_id,
+                           home_score, away_score, result, winner_club_id, margin, attendance_status, source_id, source_record_id)
+      VALUES (${`${MARKER}-437`}, ${SEASON}, ${facts.round}, ${facts.round === 'GF' ? null : Number(facts.round)}, ${type}::round_type, ${facts.round === 'GF'},
+              ${facts.date}, ${`${MARKER} Venue`}, ${home}, ${away}, 80, 70, 'home_win'::match_result, ${home}, 10, 'not_collected'::coverage_status,
+              ${facts.providerId === undefined ? null : owner`(SELECT id FROM sources WHERE key = 'afl_api')`}, ${facts.providerId ?? null})`;
+    try { await body(); } finally { await owner`DELETE FROM matches WHERE match_key = ${`${MARKER}-437`}`; }
+  }
+
+  it('rewrites that one stored game from the feed, records old and new values, and touches no other row', async () => {
+    await settleFeed(records(), { ageHours: 5 });
+    await owner`UPDATE fixtures SET venue_id = NULL, venue_raw = NULL WHERE source_record_id = ${R1}`;
+    const [old, rest, batches] = [(await byId(R1))!, await others(), await batchCount()];
+    const without = await settleFeed(reversedFeed(), { manifest: FEED, ageHours: 4, mode: 'dry-run' });
+    expect(heldCodes(without)).toEqual([[R1, 'club_identity_changed']]);
+    expect(without.held[0].reasons[0].detail).toContain(`--accept-reversed-sides ${R1}:${prefix}.`);
+
+    const dry = await accept(reversedFeed(), R1, { mode: 'dry-run', ageHours: 4 });
+    expect([await byId(R1), await batchCount()]).toEqual([old, batches]);
+    const o = await accept(reversedFeed(), R1, { ageHours: 4 });
+    expect({ ...dry, status: 'applied', batchId: o.batchId }).toEqual(o);
+    expect([o.status, o.held, o.clashes]).toEqual(['applied', [], []]);
+    const now = (await byId(R1))!;
+    expect(now).toMatchObject({
+      fixtureKey: old.fixtureKey, homeClubId: old.awayClubId, awayClubId: old.homeClubId, roundCode: old.roundCode,
+      matchDate: '2026-05-14', venueRaw: `${MARKER} Venue`, status: 'scheduled', batchId: o.batchId,
+    });
+    expect(await others(), 'no other row changes').toEqual(rest);
+    expect(o.actions.filter((a) => a.kind !== 'unchanged').map((a) => [a.providerId, a.kind])).toEqual([[R1, 'sides_reversed']]);
+    expect(o.acceptedReversal).toMatchObject({
+      providerId: R1, result: 'updated',
+      changes: { home_club_id: [old.homeClubId, old.awayClubId], away_club_id: [old.awayClubId, old.homeClubId], match_date: [old.matchDate, '2026-05-14'] },
+    });
+    const recorded = await batchOf(o.batchId!);
+    expect(recorded.acknowledged).toEqual({ reversedSides: { providerId: R1, feed: prefix }, manifestSha256: FEED });
+    expect(recorded.acceptedReversal).toEqual(clone(o.acceptedReversal));
+    expect(recorded.fixtureReview.held).toEqual([]);
+  });
+
+  it('afterwards normal settles update the game with no flag, and a repeat writes nothing', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    await accept(reversedFeed(), R1, { ageHours: 8 });
+    const [stored, batches] = [await rows(), await batchCount()];
+    expect(await settleFeed(reversedFeed(), { manifest: FEED, ageHours: 8 })).toMatchObject({ status: 'no_changes', batchId: null, held: [] });
+    const again = await accept(reversedFeed(), R1, { ageHours: 8 });
+    expect(codes(again)).toEqual(['reversed_sides_not_accepted']);
+    expect(again.refusals[0].detail).toMatch(/already has the home and away clubs/);
+    expect([await rows(), await batchCount()]).toEqual([stored, batches]);
+
+    expect((await settleFeed(withR1((r) => at('2026-05-21')(swapped(r))), { ageHours: 7 })).held).toEqual([]);
+    expect((await byId(R1))!.matchDate).toBe('2026-05-21');
+    const off = await settleFeed(withR1((r) => ({ ...swapped(r), status: 'CANCELLED' })), { ageHours: 6, ack: ['CANCELLED'] });
+    expect(off.held).toEqual([]);
+    expect((await byId(R1))!.status, 'a later cancellation arrives').toBe('cancelled');
+  });
+
+  it('an older feed never undoes it, and a genuine swap back needs its own acceptance', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    await accept(reversedFeed(), R1, { ageHours: 5 });
+    const stored = await rows();
+    const oldFeed = 'e'.repeat(64);
+    expect(codes(await settleFeed(records(), { ageHours: 6, manifest: oldFeed }))).toEqual(['feed_superseded']);
+    expect(codes(await accept(records(), R1, { ageHours: 6, manifest: oldFeed }))).toEqual(['feed_superseded']);
+    // The same feed without its date proves nothing and changes nothing either.
+    expect(heldCodes(await settle(stageOf(records())))).toEqual([[R1, 'club_identity_changed']]);
+    expect(await rows()).toEqual(stored);
+    const back = 'f'.repeat(64);
+    expect(heldCodes(await settleFeed(records(), { ageHours: 4, manifest: back }))).toEqual([[R1, 'club_identity_changed']]);
+    expect(await rows()).toEqual(stored);
+    const wrong = await settleFeed(records(), { ageHours: 4, manifest: back, acknowledge: { reversedSides: { providerId: R1, feed: prefix } } });
+    expect(codes(wrong), 'the first acceptance is not good for a second swap').toEqual(['reversed_sides_not_accepted']);
+    expect(await rows()).toEqual(stored);
+    expect((await accept(records(), R1, { ageHours: 4, manifest: back })).status).toBe('applied');
+    expect((await byId(R1))!.homeClubId).toBe(clubsOf(round1)[0]);
+  });
+
+  it.each<[string, () => Json[], RegExp, string?, SettleOptions?]>([
+    ['an id that AFLDB does not hold', () => [...reversedFeed(), preMatch(round1, 'CD_MV2FX0777')], /no AFL API fixture with this id/, 'CD_MV2FX0777'],
+    ['an id that the feed does not list', () => records().filter((r) => r.providerId !== R1), /does not list it/],
+    ['an id that is not reversed', () => withR1(at('2026-05-14')), /already has the home and away clubs/],
+    ['one other club', () => withR1((r) => ({ ...swapped(r), home: preMatch(round2, R2).home })), /another club/],
+    ['two other clubs', () => withR1((r) => ({ ...r, home: preMatch(round2, R2).away, away: preMatch(round2, R2).home })), /another club/],
+    ['a game that was played', () => withR1((r) => ({ ...swapped(r), status: 'CONCLUDED', home: clone(round1).away, away: clone(round1).home })), /under way or played/],
+    ['a feed that is not proved complete', reversedFeed, /not proved complete/, R1, { gaps: ['pagination_missing'] }],
+  ])('refuses %s by name, and then writes nothing at all', async (_, feed, why, id = R1, options = {}) => {
+    await settleFeed(records(), { ageHours: 50 });
+    const [stored, batches] = [await rows(), await batchCount()];
+    const next = feed().map((r) => (r.providerId === R2 ? at('2026-05-15')(r) : r));
+    for (const order of [next, [...next].reverse()]) {
+      const o = await accept(order, id, options);
+      expect(codes(o), JSON.stringify(o.refusals)).toEqual(['reversed_sides_not_accepted']);
+      expect(o.refusals[0].detail).toContain(`--accept-reversed-sides ${id}: `);
+      expect(o.refusals[0].detail).toMatch(why);
+      expect([await rows(), await batchCount()]).toEqual([stored, batches]);
+    }
+  });
+
+  it('refuses a feed older than 48 hours and a value for another feed', async () => {
+    await settleFeed(records(), { ageHours: 60 });
+    const stored = await rows();
+    const stale = await accept(reversedFeed(), R1, { ageHours: 49 });
+    expect(stale.refusals.map((r) => r.detail).join()).toMatch(/more than 48 hours ago/);
+    const other = await settleFeed(reversedFeed(), { manifest: FEED, acknowledge: { reversedSides: { providerId: R1, feed: 'a'.repeat(12) } } });
+    expect(other.refusals.map((r) => r.detail).join()).toMatch(/names feed a{12}; this feed is d{12}/);
+    expect(await rows()).toEqual(stored);
+    // The held row does not offer a value that this snapshot could not use.
+    const held = await settleFeed(reversedFeed(), { manifest: FEED, ageHours: 49, mode: 'dry-run' });
+    expect(held.held[0].reasons[0].detail).toMatch(/This snapshot cannot be used for that\.$/);
+  });
+
+  it('a void row stays as stored; a cancelled row that the feed lists again is reinstated with its new sides', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    await owner`UPDATE fixtures SET status = 'void', status_reason = 'test' WHERE source_record_id = ${R1}`;
+    const stored = await rows();
+    const o = await accept(reversedFeed(), R1, { ageHours: 8 });
+    expect(o.refusals[0].detail).toMatch(/is void/);
+    expect((await settleFeed(reversedFeed(), { ageHours: 8, mode: 'dry-run' })).held[0].reasons[0].detail).not.toContain('--accept-reversed-sides');
+    expect(await rows()).toEqual(stored);
+    await owner`UPDATE fixtures SET status = 'cancelled', status_reason = 'test' WHERE source_record_id = ${R1}`;
+    const back = await accept(reversedFeed(), R1, { ageHours: 8 });
+    expect(back.actions.find((a) => a.providerId === R1)!.kind).toBe('reinstated');
+    expect(await byId(R1)).toMatchObject({ status: 'scheduled', homeClubId: clubsOf(round1)[1], awayClubId: clubsOf(round1)[0] });
+  });
+
+  it('a confirmed game that the feed lists as unconfirmed is refused; an unconfirmed one is confirmed and reversed in one run', async () => {
+    const unconfirmed = (r: Json): Json => ({ ...r, status: 'PLACEHOLDER' });
+    await settleFeed(records(), { ageHours: 9 });
+    const stored = await rows();
+    expect((await accept(withR1((r) => unconfirmed(swapped(r))), R1, { ageHours: 8 })).refusals[0].detail).toMatch(/never goes back/);
+    expect(await rows()).toEqual(stored);
+    await purgeFixtures();
+    await settleFeed(withR1(unconfirmed), { ageHours: 9 });
+    expect(await byId(R1)).toMatchObject({ confirmation: 'unconfirmed', matchDate: null });
+    const o = await accept(reversedFeed(), R1, { ageHours: 8 });
+    expect(o.actions.find((a) => a.providerId === R1)!.kind).toBe('confirmed');
+    expect(await byId(R1)).toMatchObject({ confirmation: 'confirmed', matchDate: '2026-05-14', homeClubId: clubsOf(round1)[1] });
+  });
+
+  it('a fixture with a result that is or could be this game stays as stored, and so does the result', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    const stored = await rows();
+    const own = (await byId(R1))!;
+    for (const facts of [
+      { round: '20', date: '2026-08-01', providerId: R1 }, { round: own.roundCode, date: '2026-08-01' },
+      { round: '20', date: own.matchDate! }, { round: '20', date: '2026-05-14' },
+    ]) {
+      await withResult(facts, async () => {
+        const result = async () => (await owner`SELECT * FROM matches WHERE match_key = ${`${MARKER}-437`}`)[0];
+        const before = await result();
+        const o = await accept(reversedFeed(), R1, { ageHours: 8 });
+        expect(codes(o), JSON.stringify(facts)).toEqual(['reversed_sides_not_accepted']);
+        expect(o.refusals[0].detail).toMatch(/holds a result/);
+        expect([await rows(), await result()]).toEqual([stored, before]);
+      });
+    }
+    // Another meeting of the same clubs, in another round and on another date, does not stand in the way.
+    await withResult({ round: '20', date: '2026-08-01' }, async () => {
+      expect((await accept(reversedFeed(), R1, { ageHours: 8 })).status).toBe('applied');
+    });
+  });
+
+  it('accepts a reversed postponement and a reversed cancellation with their own lifecycle rules', async () => {
+    for (const [status, after] of [['POSTPONED', { status: 'scheduled', matchDate: null }], ['CANCELLED', { status: 'cancelled' }]] as const) {
+      await purgeFixtures();
+      await settleFeed(records(), { ageHours: 9 });
+      const old = (await byId(R1))!;
+      const o = await accept(withR1((r) => ({ ...swapped(r), status })), R1, { ageHours: 8, ack: [status] });
+      expect([o.status, o.held]).toEqual(['applied', []]);
+      expect(await byId(R1)).toMatchObject({ ...after, homeClubId: old.awayClubId, awayClubId: old.homeClubId, venueRaw: old.venueRaw });
+    }
+  });
+
+  it('is held, not forced, when its new place collides with a listed game; the rest of the season is written', async () => {
+    await settleFeed(records(), { ageHours: 9 });
+    const old = (await byId(R1))!;
+    // R1 is reversed and moves into the round and onto the date of a second game of the same clubs.
+    const NEW = 'CD_MV2FX0437';
+    const six = clone(feed2026.find((m) => m.round?.roundNumber === 6)!.round);
+    const second = () => preMatch(round1, NEW, (c) => { c.round = clone(six); c.utcStartTime = '2026-06-14T09:30:00.000+0000'; });
+    await settleFeed([...records(), second()], { ageHours: 8 });
+    for (const date of ['2026-06-14', '2026-06-15']) {
+      const next = [...withR1((r) => ({ ...at(date)(swapped(r)), round: clone(six) })).map((r) => (r.providerId === R2 ? at('2026-05-15')(r) : r)), second()];
+      for (const order of [next, [...next].reverse()]) {
+        const o = await accept(order, R1, { ageHours: 7 });
+        expect(codes(o)).toEqual([]);
+        expect(o.held.map((h) => h.providerId)).toEqual([R1]);
+        expect(o.held[0].reasons.map((r) => r.code)).not.toContain('club_identity_changed');
+        expect(o.acceptedReversal).toMatchObject({ providerId: R1, result: 'held', changes: {} });
+        expect(needsAttention(o)).toBe(true);
+        expect(await byId(R1)).toEqual(old);
+        expect((await byId(R2))!.matchDate).toBe('2026-05-15');
+      }
+    }
+  });
+
+  it('two reversed games are accepted one run at a time, in either order, with the same result', async () => {
+    const both = () => reversedFeed().map((r) => (r.providerId === R2 ? swapped(r) : r));
+    const ends: Partial<Row>[][] = [];
+    for (const order of [[R1, R2], [R2, R1]]) {
+      await purgeFixtures();
+      await settleFeed(records(), { ageHours: 9 });
+      const first = await accept(both(), order[0], { ageHours: 8 });
+      expect(heldCodes(first)).toEqual([[order[1], 'club_identity_changed']]);
+      expect((await accept(both(), order[1], { ageHours: 8 })).held).toEqual([]);
+      ends.push((await rows()).map((r) => ({ ...r, fixtureKey: '', batchId: '' })));
+    }
+    expect(ends[0]).toEqual(ends[1]);
+  });
+
+  it('the administrator sees the flag in the held-update warning, and no public reader carries it', async () => {
+    const { readFixtureDiagnostics } = await import('@/db/queries/admin-fixtures');
+    const { getSeasonFixtures } = await import('@/db/queries/fixtures');
+    await settleFeed(records(), { ageHours: 9 });
+    await settleFeed(reversedFeed(), { manifest: FEED, ageHours: 8 });
+    const warnings = async () => (await readFixtureDiagnostics(SEASON)).filter((d) => d.code === 'provider_update_held');
+    expect((await warnings()).map((d) => d.message).join()).toContain(`--accept-reversed-sides ${R1}:${prefix}`);
+    const words = /accept-reversed|reversed_sides|sides_reversed|acknowledg/i;
+    expect(JSON.stringify(await getSeasonFixtures(SEASON))).not.toMatch(words);
+    await accept(reversedFeed(), R1, { ageHours: 8 });
+    expect(await warnings()).toEqual([]);
+    expect(JSON.stringify(await getSeasonFixtures(SEASON))).not.toMatch(words);
+  });
+
+  it('generated 2027 seasons: each acceptance changes exactly its own game, whatever else the feed changes', async () => {
+    for (const seed of [3, 7]) {
+      let s = seed * 7919;
+      const random = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+      await purgeFixtures();
+      let feed: Json[] = clone(feed2027).map((m) => ({ ...m, providerId: `${PREFIX}27${String(m.providerId).slice(-5)}` }));
+      const run = (o: SettleOptions) => settleFeed(feed, { season: 2027, ...o });
+      let age = 47;
+      await run({ ageHours: age });
+      const decided = (await rows()).filter((r) => r.homeClubId !== null && r.awayClubId !== null).map((r) => r.sourceRecordId);
+      const pending = [...new Set(Array.from({ length: 6 }, () => decided[Math.floor(random() * decided.length)]))];
+      feed = feed.map((m) => (pending.includes(m.providerId) ? swapped(m) : m));
+      while (pending.length > 0) {
+        age -= 1;
+        const manifest = String(age).padStart(2, '0').repeat(32);
+        // Another listed, unreversed game gets a new start in the same feed: it must be written too.
+        const free = decided.filter((id) => !pending.includes(id));
+        const moved = free[Math.floor(random() * free.length)];
+        feed = feed.map((m) => (m.providerId === moved ? { ...m, utcStartTime: m.utcStartTime.replace(/T\d{2}/, `T0${1 + Math.floor(random() * 8)}`) } : m));
+        const plain = await run({ ageHours: age, manifest });
+        expect(plain.held.map((h) => h.providerId).sort(), 'without the flag every reversed game is held').toEqual([...pending].sort());
+        const before = await rows();
+        const id = pending.splice(Math.floor(random() * pending.length), 1)[0];
+        const o = await run({ ageHours: age, manifest, acknowledge: { reversedSides: { providerId: id, feed: manifest.slice(0, 12) } } });
+        expect([o.refusals, o.held.map((h) => h.providerId).sort()], `seed ${seed} ${id}`).toEqual([[], [...pending].sort()]);
+        const after = await rows();
+        expect(after.filter((r) => r.sourceRecordId !== id)).toEqual(before.filter((r) => r.sourceRecordId !== id));
+        const [was, is] = [before, after].map((list) => list.find((r) => r.sourceRecordId === id)!);
+        expect([is.homeClubId, is.awayClubId, is.fixtureKey]).toEqual([was.awayClubId, was.homeClubId, was.fixtureKey]);
+      }
+      expect(await run({ ageHours: age })).toMatchObject({ status: 'no_changes', held: [], clashes: [] });
+    }
+  }, 180_000);
 });
 
 describe('the admin contract refuses provider-owned rows (D-229-6)', () => {
