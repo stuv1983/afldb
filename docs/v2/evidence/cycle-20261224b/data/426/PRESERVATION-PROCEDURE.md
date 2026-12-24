@@ -24,7 +24,8 @@ owner's own words.
 
 ## Procedure
 
-When: once well before the freeze (to leave time for section "If resolved decisions exist"), and again immediately before the freeze. Do not run
+**Two exports are always made:** one well before the freeze (to leave time for section "If resolved decisions exist"), and one immediately before the freeze, also when the first
+found no decision. The freeze and the promotion need the **freeze condition** below. Do not run
 `tools/migration/enrich_birth_dates.py` after the export: it may withdraw or refresh open rows.
 
 ```bash
@@ -33,27 +34,40 @@ S=<checkout of the merge carrying this file>/docs/v2/evidence/cycle-20261224b/da
 bash $S count
 OUT=/home/$(id -un)/backups/afldb-426-preserve-$(date -u +%Y%m%dT%H%M%SZ)
 bash $S export "$OUT"      # PASS: EXPORT-OK
-bash $S verify "$OUT"      # PASS: VERIFY-OK. Exit 0: no decision exists, done. Exit 3: verified, and resolved decisions exist: continue
+bash $S verify "$OUT"      # PASS: VERIFY-OK. Exit 0: no decision exists; go on to the second export when its time comes. Exit 3: verified, and resolved decisions exist
 # only after exit 3:
 N=/home/$(id -un)/backups/afldb-426-dispositions/sheet.tsv
-bash $S sheet "$OUT" "$N"  # once: PASS SHEET-OK. The owner then fills in columns 3 and 4 of every line (next section but one)
+bash $S sheet "$OUT" "$N"  # once: PASS SHEET-OK. The owner then fills in columns 3 and 4 of every line (section "If resolved decisions exist")
 bash $S check "$OUT" "$N"  # PASS: DISPOSITIONS-OK, exit 0
 
-# second export, immediately before the freeze (OUT and N as above)
+# second export, immediately before the freeze. In a new shell, first set S and N as above, and OUT to the FIRST export's existing directory, typed in full:
+# running the OUT=...$(date ...) line again makes a new name, and `cmp` then stops with exit 2
 OUT2=/home/$(id -un)/backups/afldb-426-preserve-$(date -u +%Y%m%dT%H%M%SZ)
 bash $S export "$OUT2"     # PASS: EXPORT-OK
 bash $S verify "$OUT2"     # PASS: VERIFY-OK, exit 0 or 3 as above
-bash $S check "$OUT2" "$N" # only after exit 3. PASS: DISPOSITIONS-OK, exit 0
-cmp "$OUT/issues.jsonl" "$OUT2/issues.jsonl"; echo "cmp exit $?"   # PASS: exit 0, no other output. Not rehearsed
+bash $S check "$OUT2" "$N" # only after exit 3 (no sheet yet, because the first export had no decision: make it now with `sheet "$OUT2" "$N"`). PASS: DISPOSITIONS-OK, exit 0
+cmp "$OUT/issues.jsonl" "$OUT2/issues.jsonl"; echo "cmp exit $?"   # always. PASS: exit 0, no other output
+
+# only after cmp exit 1: which records differ. Prints issue ids and the names of the changed parts, no birth date
+python3 -I -c 'import json,sys
+a,b=({r["issue"]["id"]:r for r in map(json.loads,open(f,encoding="utf-8"))} for f in sys.argv[1:])
+for i in sorted(a.keys()|b.keys()):
+    if a.get(i)!=b.get(i): print(i,"only in the first" if i not in b else "only in the second" if i not in a else "changed: "+", ".join(k for k in b[i] if a[i].get(k)!=b[i][k]))' \
+  "$OUT/issues.jsonl" "$OUT2/issues.jsonl"
 ```
+
+**Freeze condition.** All of these, on the last export: `verify` says `VERIFY-OK`; after `verify` exit 3, `check` exits 0; and the `cmp` rule is met. **The `cmp` rule:** `cmp` exits 0,
+or, after exit 1, the owner has looked at every record the listing names, in both exports, and has corrected the sheet where a disposition no longer fits (then `check` again). The
+owner notes the date and the ids looked at in the operator's private record. Looking at the records shows birth dates: do it on the host only.
+A date entered under `changed` below is itself a difference (`overrides`, `edits`, `player`); the owner confirms that it is the intended one. If anything is changed after the last
+export, export again and repeat these steps. The `cmp` step and the listing were not rehearsed with the tool; the listing was tried on synthetic files.
 
 **The second export, immediately before the freeze,** goes to a new directory: `export`, `verify`, then `check` with **the same sheet**. `check` passes only
 if the export's decisions are exactly the disposed ones, unchanged (each line carries the hash of its decision). If a decision is new, `check` prints the
-line to add; if one changed, it prints the new hash, and the owner looks at that decision again. Both exports are kept. The command block ends with these steps.
+line to add; if one changed, it prints the new hash, and the owner looks at that decision again. Both exports are kept. `check` alone does not allow the freeze: see the freeze condition.
 
 **`check` does not notice a changed stored birth date.** The hash covers the decision's line in `decisions.tsv` only, not the player record. If a stored date changes between
-the two exports, `check` still passes, although a `kept` disposition is about that date. So also compare the two exports' records:
-`cmp <first export>/issues.jsonl <second export>/issues.jsonl`. If they differ, the owner looks at each changed record again before the freeze.
+the two exports, `check` still passes, although a `kept` disposition is about that date. That is why `cmp` is part of the freeze condition.
 
 `verify` checks modes and sums, that the three files agree with one another, and then reads the database again: the second read must equal the export
 byte for byte.
@@ -62,9 +76,9 @@ byte for byte.
 
 - Any line starting `STOP:` (exit 2). An export that did not reach `VERIFY-OK` is not a preservation.
 - `verify` exit 3 is a **success** and the expected final state when decisions exist: it stays 3 after the dispositions. What then allows the freeze is
-  `check` exit 0 on the last export, together with the `cmp` rule below.
+  the freeze condition: `check` exit 0 on the last export **and** the `cmp` rule.
 - `check` exit 2: no freeze and no promotion until it passes.
-- `cmp` exit 1 (the two exports' records differ): no freeze until the owner has looked at each changed record again. `cmp` exit 2 (a file could not be
+- `cmp` exit 1 (the two exports' records differ): no freeze and no promotion until the owner has looked at each changed record again. `cmp` exit 2 (a file could not be
   read): stop.
 - `with_legacy_player_id` above 0 means the legacy pass can still file rows on that database: make sure nobody runs it before the promotion.
 - `player_missing` above 0, or a column error: stop and report the counts. Production's schema has not been read, so an older column set fails closed here.
@@ -73,8 +87,8 @@ byte for byte.
 
 | Counts | Meaning |
 |---|---|
-| open 0, resolved 0 | Nothing to preserve. Keep `counts.txt` as the record; the retirement condition on preservation is met |
-| open above 0, resolved 0 | No decision to lose. The export is the historical evidence. The owner looks through the open rows once before they go |
+| open 0, resolved 0, in both exports | Nothing to preserve. Keep `counts.txt` as the record; the retirement condition on preservation is met |
+| open above 0, resolved 0 | No decision to lose; the `cmp` rule still applies. The export is the historical evidence. The owner looks through the open rows once before they go |
 | resolved above 0 | Decisions exist: next section |
 
 ## If resolved decisions exist
@@ -89,8 +103,8 @@ For each line of the sheet the owner writes `kept`, `changed` or `closed` in col
    date, enter it through the data editor **before the freeze**, so that the promotion carries it.
 3. **`closed`: reopened, or no longer relevant.** The export is its record.
 
-Once `check` passes, and only then, is `--acknowledge-unledgered-resolutions <count>` given at `--phase pre-cutover`. The acknowledgement means "exported, verified and disposed of",
-not "accepted as lost". If any decision fits none of the three, the promotion waits and the retirement is not finalised.
+Once the freeze condition is met on the last export (`check` **and** the `cmp` rule), and only then, is `--acknowledge-unledgered-resolutions <count>` given at `--phase pre-cutover`. The
+acknowledgement means "exported, verified, compared and disposed of", not "accepted as lost". If any decision fits none of the three, the promotion waits and the retirement is not finalised.
 
 ## Rehearsal
 

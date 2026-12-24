@@ -81,5 +81,5 @@ whole `node_modules` tree), which took 0.6 s in the `fb6a4d68` run. That file al
 | 4 | `932a95c7` | 1,221 passed, 0 failed, 1 skipped | 0 |
 
 The host's SSD was measured 92% busy between runs 1 and 2, and the failing tests walk the file system. Run 4 passes on the unchanged
-revision, so this is attributed to host load. No timeout or assertion was changed. The gate-on build and browser run were not repeated:
+revision, so host load is the likely cause, not proven. No timeout or assertion was changed. The gate-on build and browser run were not repeated:
 since `fb6a4d68` the only application change is the e-mail link's length limit.

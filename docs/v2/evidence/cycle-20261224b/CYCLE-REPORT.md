@@ -7,30 +7,33 @@ candidate) is unchanged, and nothing merged in this cycle is in it. Sources: the
 
 ## 1. Summary
 
-- **Twelve PRs** (#137 to #148), each independently reviewed and merged as a merge commit at its reviewed head. No migration merged; `main` ends at 120.
+- **Twelve PRs** (#137 to #148), each independently reviewed and merged as a merge commit. Eleven were merged at the reviewed head. #146 was reviewed at
+  `111841e4`; its two wording-only fixes, in `d68c38a3`, were checked by the coordinator and merged there. No migration merged; `main` ends at 120.
 - **ISSUE-351 is still NOT READY.** The reboot pre-check (B22) and the branch clean-up (B21) are done in preparation. The endpoint purchase, OD-12 and
   Astra's review are outstanding, so no sitting date exists.
 - **ISSUE-362:** the approved evidence is redacted forward: 148 files, 477 lines. Published history is unchanged.
-- **ISSUE-429 and ISSUE-430** are fixed and merged; they wait for their DEV checks.
+- **ISSUE-429 and ISSUE-430** are fixed and merged; they wait for their DEV checks. ISSUE-429 has limits the owner should know, one of which touches the
+  owner's "must not be hidden" rule (section 6).
 - **ISSUE-406:** every reproduced defect is fixed. The Safari and NVDA checks are **not done**, so it stays open.
 - **ISSUE-409, 419, 426, 428** are prepared and rehearsed. Each now waits for an owner decision or an attended owner run.
 - **New:** 430, 431, 432, 433 (open) and 434 (resolved). Open issues: 19 to 23.
-- **Consolidated validation at `0658beff`: TODO-DEPLOY.** It must exit 0 on a clean full DB-free run before DEV is deployed.
+- **Primary repository consolidation:** planned and rehearsed, **not performed** (section 12).
+- **Consolidated validation of candidate `0658beff`: TODO-DEPLOY.** It must exit 0 on a clean full DB-free run before DEV is deployed.
 
 ## 2. Revisions
 
 | | Start | End |
 |---|---|---|
-| `origin/main` | `5ef8bff7` (PR #136) | `0658beff` (PR #148), final candidate; the records PR merges on top |
+| `origin/main` | `5ef8bff7` (PR #136) | candidate `0658beff` (PR #148); TODO-DEPLOY: final revision after validation and the records PR |
 | DEV release | `035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA` (rollback `1dd263245056-vjr5_HaCN44E-TEZNYNLH`) | TODO-DEPLOY |
 | DEV migration ledger | 120 | TODO-DEPLOY (120 expected; no migration merged) |
 | CAND-M | `3439bb3f` | `3439bb3f` |
 
 ## 3. Pull requests
 
-The reviewed head is the merge's second parent. "MWF" is MERGE-WITH-FIXES. Reviews are internal; none is Astra's.
+The merged head is the merge's second parent; it is the reviewed head except for #146. "MWF" is MERGE-WITH-FIXES. Reviews are internal; none is Astra's.
 
-| PR | Issue and scope | Reviewed head | Merge | Review |
+| PR | Issue and scope | Merged head | Merge | Review |
 |---|---|---|---|---|
 | #137 | 428, DEV host maintenance policy (not installed) | `521ec86e` | `18ecc91b` | round 1 MWF (3 MED, 5 LOW); round 2 MERGE |
 | #138 | 351 C8 r4, reboot pre-check, Astra packet part 1; 352 checklist, K-1 | `62aef6df` | `66efb1f6` | rounds 1 and 2 MWF (2 MED, 7 LOW; 1 MED, 4 LOW); round 3 MERGE |
@@ -41,13 +44,14 @@ The reviewed head is the merge's second parent. "MWF" is MERGE-WITH-FIXES. Revie
 | #143 | 362, redaction of tiers B1 to B3; 408 verify packet r2 | `22c807d8` | `3a40d882` | round 1 MWF (1 HIGH, 1 MED, 5 LOW); round 2 MERGE (1 LOW, fixed in #146) |
 | #144 | 409, 419, 426 | `5ade9046` | `89dc1ca0` | rounds 1 and 2 MWF; round 3 MERGE (3 LOW, record text, fixed in the records PR) |
 | #145 | 429, data-integrity rule | `fb8a44e0` | `8f786b06` | round 2 MERGE as classification (1 MED, fixed); round 3 MERGE (4 LOW, recorded) |
-| #146 | 362, two checksum reports and three DEV digest lines | `d68c38a3` | `514c301d` | MWF at `111841e4` (2 wording fixes, made in `d68c38a3`) |
+| #146 | 362, two checksum reports and three DEV digest lines | `d68c38a3` (reviewed: `111841e4`) | `514c301d` | MWF at `111841e4`; the two wording-only fixes were checked by the coordinator, not re-reviewed |
 | #147 | 434, test placeholder | `06646b62` | `75b49c0b` | MERGE |
 | #148 | 406, accessibility; register updates 332, 357, 384 | `179045b9` | `0658beff` | round 1 MWF (2 MED, 5 LOW); round 2 MERGE |
 
-## 4. Checks, failed runs included
+## 4. Validation totals and exit codes
 
 Totals are passed / failed / skipped, from each suite's own log. DB-free means the full `npm run test:unit` on streamanator, Node 22.23.2.
+Failed runs are included; smaller failed attempts during development are listed after the table.
 
 | PR | Check | Revision | Result | Exit |
 |---|---|---|---|---|
@@ -55,12 +59,12 @@ Totals are passed / failed / skipped, from each suite's own log. DB-free means t
 | | `deploy-release`; `qualify.sh` | `521ec86e` | 133 / 0 / 0; 51 / 0 | 0 |
 | #138 | reboot-check simulation; printed-check; succ4 | `70bd202c` | 156 / 0; 82 / 0; 13 / 0 | 0 |
 | | m119 | `8a70d8b2` | 180 / 0 | 0 |
-| #139 | DB-free | `d83b9e5f` | 15,005 / **1** / 24: 30 s timeout in `db-test-rebuild` | **1** |
+| #139 | DB-free | `d83b9e5f` | 15,005 / **1** / 24: 30 s timeout in `db-test-rebuild` (host load likely, not proven) | **1** |
 | | that file alone | `d83b9e5f` | 1,221 / 0 / 1 | 0 |
 | #140 | reboot-check simulation; printed-check; succ4 | `cd297d1e` | 192 / 0; 82 / 0; 13 / 0 | 0 |
 | #141 | DB-free | `fb6a4d68` | 15,038 / 0 / 24 | 0 |
 | | gate-on build with browser and HTTP run | `fb6a4d68` | 60 / 0 | 0 |
-| | DB-free | `932a95c7` | 15,067 / **1** / 24: 30 s timeout in `db-test-rebuild` | **1** |
+| | DB-free | `932a95c7` | 15,067 / **1** / 24: 30 s timeout in `db-test-rebuild` (host load likely, not proven) | **1** |
 | | that file alone, twice | `932a95c7` | 1,218 / **3** / 1 each time (timeouts) | **1** |
 | | that file alone, again; and the reviewer's run on the merged tree | `932a95c7` | 1,221 / 0 / 1; 1,221 / 0 / 1 | 0 |
 | #142 | DB-free; fixture integration | `aafbbe1a` | 14,981 / 0 / 24; 111 / 0 / 0 | 0 |
@@ -68,64 +72,97 @@ Totals are passed / failed / skipped, from each suite's own log. DB-free means t
 | | DB-free | `22c807d8` | 14,966 / 0 / 24 | 0 |
 | | verify packet r2, synthetic rehearsal | `22c807d8` | 110 / 0 | 0 |
 | #144 | DB-free, run 1 (void: workspace not prepared) | `61967f42` ([CHECKS.md](data/common/CHECKS.md)) | 20 failed tests, 106 failed files | **1** |
-| | DB-free, run 2 | `af75c348` | 14,966 / **1** / 25: timeout | **1** |
+| | DB-free, run 2 | `af75c348` | 14,966 / **1** / 25: 30 s timeout (host load likely, not proven) | **1** |
 | | DB-free, run 3 | `8af6c6c8` | 15,038 / 0 / 23 | 0 |
 | #145 | DB-free; fixture integration | `fb8a44e0` | 15,137 / 0 / 25; 111 / 0 / 0 | 0 |
 | #146 | redaction verify, residue, evidence check | `d68c38a3` | PASS. Full suite not run (documents and baseline only) | 0 |
 | #147 | the eight OpenSSL-engine cases with "RC" forced into the path: old code; new code | `06646b62` | 2 / **6**; 8 / 0 | n/a; 0 |
 | | whole file | `06646b62` | 1,221 / 0 / 1 | 0 |
-| #148 | DB-free | `969175ea` | 14,965 / **2** / 24: load timeouts; the two files alone 1,275 / 0 / 1 | **1** |
+| #148 | DB-free | `969175ea` | 14,965 / **2** / 24: a 30 s and a 60 s timeout (host load likely, not proven); the two files alone 1,275 / 0 / 1 | **1** |
 | | DB-free | `80236b1c` | 15,111 / **15** / 25: `deploy-release` port already in use; that file alone 133 / 0 / 0 | **1** |
 | | DB-free, first run | `3061f292` | 15,121 / **6** / 25: the ISSUE-434 fault | **1** |
 | | DB-free, second run | `3061f292` | 15,127 / 0 / 25 | 0 |
 | | axe, four designs | see [record](406/README.md) | 40 / 0 each; 0 WCAG A/AA violations | 0 |
 
-**The 30 s timeouts.** Several streams saw timeouts in tests that walk large file trees while other heavy jobs ran. Host disk load and a cold cache are
+**Failed attempts during development, each followed by a pass:** #137, `deploy-release` 127 / 1 and `qualify.sh` 27 / 1 on uncommitted trees; #141, the first
+gate-on build (exit 1, a statement timeout on a database that had not been analysed) and the first browser run (exit 1, a wait for network idle); #145,
+`08b30832`, pushed with one failing unit test and replaced. #148: one unit run stopped as invalid, and one axe attempt that never started.
+
+**The timeouts.** Several streams saw timeouts in tests that walk large file trees while other heavy jobs ran. Host disk load and a cold cache are
 the best-supported cause, **not proven**. No timeout or assertion was changed.
 
 **Consolidated validation at `0658beff`: TODO-DEPLOY** (DB-free, typecheck, lint gate, integration, build, browser pass; exit codes).
 
 ## 5. Issues
 
+The owner's numbered topics 7 to 14 are here and in sections 6 and 8.
+
 | Issue | Result | Open because |
 |---|---|---|
-| 351 | C8 r4 (`SREV4` `f60ee471`), RUNBOOK rows 0r, 7r, 0p, Z; readiness reconciled ([record](351/RELEASE-READINESS.md)) | see section 7 |
+| 351 | **B21 done:** three branches archived and deleted. **B22 done in preparation:** reboot pre-check, C8 r4 (`SREV4` `f60ee471`), RUNBOOK rows 0r, 7r, 0p, Z, not run on production ([record](351/RELEASE-READINESS.md)) | see section 8 |
 | 352 | endpoint checklist; K-1 corrected in the document | OD-1; D-HO-7 at R7 |
-| 362 | 148 files redacted; baseline 2,546 to 2,298, removal only ([record](362/README.md)) | owner decisions in section 8 |
+| 362 | 148 files, 477 lines redacted; baseline 2,546 to 2,298, removal only ([record](362/README.md)). One approved line also held the start of a DEV `auth_sessions` digest that the question to the owner had not named; it is redacted too. The values remain in published history | owner decisions in section 9 |
 | 406 | staff fields, season panels, sort arrows, focus rings ([record](406/README.md)) | Safari and NVDA checks not done; DEV check |
 | 408 | verify packet r2 prints counts and EQUAL or DIFFER only | waits for the production release and its own approval |
-| 409 | plan made on DEV read-only; correction and rollback rehearsed ([record](data/409/README.md)) | owner approval of the DEV write |
+| 409 | DEV has 0 of 436 coach sides for 2026: the AFL API settle writes no coaches, and the production correction of 4 November was never run on DEV. All 20 coaches exist. Read-only plan made (436 rows, 218 matches); correction and rollback rehearsed on private copies ([record](data/409/README.md)) | owner approval of the DEV write |
 | 419 | both kinds proven on private copies, the backlog case with one synthetic figure ([record](data/419/README.md)) | owner decisions on the DEV first use |
 | 426 | preservation procedure; pre-cutover warning ([procedure](data/426/PRESERVATION-PROCEDURE.md)) | not run on production; retirement not finalised |
 | 428 | complete host change, qualified in isolation ([packet](428/INSTALL-PACKET.md)) | attended installation |
-| 429 | provider match id first; uncertain fixtures stay listed ([rules and limits](429b/README.md)) | DEV check |
+| 429 | provider match id first; uncertain fixtures stay on the season page with an admin warning ([rules and limits](429b/README.md)) | DEV check; limits in section 6 |
 | 430 | filters survive the beta gate ([record](430/README.md)) | DEV probe; Caddy log filter on each host |
 | 431 | not shipped, replaced by 432; branch `claude/c24b-431` must never be merged | closes with 432 |
-| 432 | design approved with changes; local build only | build and review; its migration may not reach origin before ISSUE-351 row N |
-| 433 | fix on `claude/c24b-433`; review: do not merge yet (3 MED) | fixes and re-review; not in this deployment |
+| 432 | design approved with changes. Step one (table, rules, grants, reads) is on a local, unpushed branch only and **has not run on PostgreSQL** | host tests, the rest of the build, review, the owner's answer on the risk; its migration may not reach origin before ISSUE-351 row N |
+| 433 | fix on `claude/c24b-433`; review of `57687410`: do not merge yet (3 MED). Fixes for all three are local (`d86fd65b`) and await host tests | host tests and re-review; not in this deployment |
 | 434 | **resolved** (#147) | |
 | 332, 357, 384, 425 | records brought up to date | unchanged |
 
-## 6. DEV deployment
+## 6. Fixture limits the owner should know
 
-**TODO-DEPLOY:** release id, date, ledger, rollback release, after-checks, the beta gate probe (`430/dev-gate-probe.sh`), the "Unplayed — check" admin
+**ISSUE-429, merged:**
+
+1. **L-6: a genuine unplayed game can leave the club's upcoming panel.** If its stored date is out of date and already past, it drops out the day after that
+   date. **This touches the owner's rule** that such a fixture "must not be hidden ... because of stale scheduling information". The behaviour is older than this
+   cycle, the game stays on the season page, and from the third day it reads "No linked result" and administrators are warned. The coordinator has recommended a
+   follow-up: keep such games in the panel with a "check date" label. **The owner has not yet answered.**
+2. **L-7 and limit 2: a result can be linked to the wrong one of two games between the same clubs** when the result has no provider id, or when an administrator's
+   fixture has none and the provider fixture that owns the result is not held. Nothing stored tells the two games apart. Results from the AFL API settle carry the id.
+3. A postponed game reissued under a new id is listed twice in the club's upcoming panel until ISSUE-432.
+
+**ISSUE-433, not merged:**
+
+4. When the provider reverses home and away on one id, the fix keeps the old sides on the stored fixture and reports it on every run. Nothing in the app can correct it.
+5. **L-14, by design:** one record with an unmapped venue or an unacknowledged status still refuses the whole season. Recovery exists: map the venue and release, or use
+   the acknowledge flag.
+
+## 7. DEV deployment and rollback
+
+**TODO-DEPLOY:** release id, date, ledger, rollback release id, after-checks, the beta gate probe (`430/dev-gate-probe.sh`), the "Unplayed — check" admin
 badge (VISUAL: UNVERIFIED at merge), the ISSUE-406 pages, the discrepancies page at 390 px.
 
 Known before the deployment: the landing after beta admission cannot be tested on DEV without a code or a mailbox. DEV's live Caddy configuration is not
 the repository file, so its log filter needs its own reviewed edit by the owner.
 
-## 7. Production blockers (ISSUE-351)
+## 8. Production blockers (ISSUE-351)
 
-1. OD-1, the off-host endpoint purchase, with the Q2 basis. Nothing was bought.
-2. Astra's review of the packet. Part 1 is prepared and **not sent**.
-3. OD-12, migration 119's reads in CAND-M. **Pending.**
-4. RUNBOOK wording R5-L1 to R5-L3 before any sitting, then a rebuilt Astra file list.
-5. `rehearse-d4`, `d4p4` and `g0date` not run for C8 r4.
-6. Until row N closes, no migration numbered 121 or above on any origin branch.
+The full, ordered list is [RELEASE-READINESS.md](351/RELEASE-READINESS.md) section 2; this is a summary.
+
+1. OD-1, the off-host endpoint purchase, with the Q2 basis; then the account and the build. Nothing was bought.
+2. Production Phases 0 to 3 (OD-4) and Phase 4 (OD-3). Phase 0's root console has never been shown to work.
+3. The first genuine 03:10 night on that endpoint, then the qualification record, its second reader and the pin.
+4. OD-12, migration 119's reads in CAND-M. **Pending.**
+5. OD-7 and OD-7a, the application-tree pin and the DEV evidence for Classic.
+6. An early read-only reboot check on production; the last record (24 November) showed a pending reboot.
+7. The sitting date and window (OD-2), then the dated C8 revision and its harnesses. `rehearse-d4`, `d4p4` and `g0date` have not run for C8 r4 and need
+   authorisation for docker and user units.
+8. RUNBOOK wording R5-L1 to R5-L3, then a rebuilt Astra file list.
+9. Astra's review. Part 1 is prepared and **not sent** (OD-6).
+10. Approval, merge commit, tag move and the `main` freeze (OD-15); the disk and memory reading the day before (OD-14).
+
+Until row N closes, no migration numbered 121 or above may be on any origin branch.
 
 The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 January 2027; the owner has accepted that (OD-11).
 
-## 8. Owner decisions
+## 9. Owner decisions
 
 **Made in this cycle:**
 
@@ -141,21 +178,34 @@ The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 Ja
 | 362 | redaction of tiers B1, B2, B3; then two checksum reports and three DEV digest lines | "No history rewrite, force push or GitHub Support purge."; no password testing |
 | 406, J2 | "fix the Footy Record More button focus ring now" | |
 | 406, other rows | "keep the other accessibility items as recommended" | J1 changed later, next row |
-| 406, J1 | "Darken the sort arrows where improved contrast is required." | |
+| 406, J1 | "Darken the sort arrows where improved contrast is required." | light and dark in all four designs; "Preserve the distinction between sortable, actively sorted, ascending, descending and disabled states."; verify contrast, hover, keyboard focus and mobile; "Avoid unrelated visual redesign." |
+| 409, 419, 426 records | "Correct CHECKS.md, RETURN.md and LEDGER-PROPOSAL.md against the authoritative raw logs and independent review findings." | "Record corrections transparently without altering raw evidence." |
+| 429, uncertain identity | "Where identity is uncertain, preserve the fixture and flag the ambiguity for review." | |
+| Commit identity | "I approve using my verified GitHub-provided no-reply identity for future AFLDB commits." | repository setting only |
+| `.codex/` | added to the shared local exclude file | every copy left in place |
 | 431 | "allow admins to void replaced fixtures, as recommended" | later: "Do not ship an irreversible void action that cannot satisfy these requirements." |
 | 432 | "I approve development of a permanent administrative mechanism for explicitly associating superseded or postponed fixtures with their replacement fixture." | "Do not apply additional migrations to shared DEV or production without separate approval." |
 
 **Open:**
 
-- 351: OD-1 and the Q2 basis; sending Astra part 1; OD-12.
+- **351** ([options and recommendations](351/RELEASE-READINESS.md), section 5): OD-1 and the Q2 basis; OD-6, sending Astra part 1; OD-12; OD-3 and OD-4, production
+  Phases 0 to 4; the docker and user-unit authorisation for the owed harnesses; OD-2, the date; OD-7 and OD-7a; OD-14, the disk and memory floor; OD-15, the `main` freeze.
+- **429, L-6:** whether to keep games with an out-of-date past date in the upcoming panel with a "check date" label (recommended).
 - 362: the rest of tiers B4 and B5; three lint reports; the history packet (recommended: nothing now); the DEV `postgres` password check and the published
   admin login; whether the commit-identity check should fail instead of warn.
 - 409: the DEV write. 419: O-419-DEV-1, O-419-DEV-2, the DEV restore as rollback, the birth-date run.
 - 426: the production count and export before the first promotion. 428: the attended installation.
-- 430: the Caddy log filter on each host. 432: the remaining risk (a wrong decision can take a genuine game off the upcoming panel).
+- 430: the Caddy log filter on each host.
+- **432, two answers before its migration is considered:**
+  - **The remaining risk, not yet accepted.** A wrong decision takes a genuine game off the club's upcoming panel, also a dated one if the feed wrongly leaves it out. It stays on
+    the season page. An administrator can reverse it at any time, but there is no time limit, no scheduled job restores the game, and a later settle may not restore it. If a later feed
+    drops the game again, the decision applies again without asking.
+  - **The public wording:** "Replaced" with a link, and "No longer scheduled" for a withdrawn fixture (recommended); or leave these entries off public pages.
+- Primary repository consolidation: the go-ahead, once editor and agent sessions there are closed. Keeping both checkouts loses nothing.
+- The `.codex/` files in `afldb-issue-388`, `afldb-i379` and `afldb-rem-20261114`; until decided, the three worktrees stay.
 - 384, 367, 376, 408: their production release approvals. 357: the assessment packet can be run now.
 
-## 9. Open issues by severity
+## 10. Open issues by severity
 
 - **High (1):** 367
 - **Medium (11):** 332, 351, 352, 357, 376, 419, 428, 429, 430, 432, 433
@@ -163,15 +213,35 @@ The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 Ja
 
 **TODO-DEPLOY:** 429 and 430 may close after their DEV checks.
 
-## 10. Privacy
+## 11. Privacy
 
 Every branch was checked with `npm run evidence:check` before its merge; the baseline only shrank. Commits in this repository now use the owner's GitHub
 no-reply address (repository setting only). Images are not scanned by the checker; they were looked at by eye.
 
-## 11. Workspace and cleanup
+## 12. Worktree bootstrap and the primary repository
 
-- Remote branches `claude/c24-425`, `claude/c24-426` and `claude/c24-426-schema` were archived as verified bundles and deleted from origin; the local
-  branches are kept. Two merged local branches were deleted (`release-17822b29-prep`, `successor-packet-d4`).
+**Bootstrap (#139).** `npm run worktree:bootstrap` creates `afldb-worktrees/<cycle>/<workstream>` and runs from a linked checkout on `main`. It refuses an existing target or branch
+and any location outside the two allowed shapes. `--link-deps` links `node_modules` only when the installed tree matches `main`'s lockfile. A failed run undoes only its own steps;
+a killed one undoes nothing. `--remove` works without force and refuses unsaved, ignored or hidden files, an unfinished Git operation, or a directory in use. Create, repeat (refused) and
+remove were run on real disposable worktrees. Details: [workspace record](workspace/README.md) section 1.
+
+**Primary repository (`D:\dev\afldb`): consolidation planned, not performed.** Its branch has 407 changed entries, 38 of them files that exist nowhere else. A clone restored from
+the retained archive gave back every file outside `.codex/` (58 differ only in line endings). The switch to `main` and its reversal were rehearsed in that clone. It waits for three things: the end of this
+cycle, which uses the `main` checkout; the owner's confirmation that editor and agent sessions there are closed; and a dependency reinstall while the four worktrees that link to it are
+idle. Details: section 3 of the same record.
+
+## 13. Workspace and cleanup
+
+**Remote branches archived and deleted (B21):** `claude/c24-425`, `claude/c24-426-schema` and `claude/c24-426`, after each bundle was checked against the remote and restored to a fresh clone. The
+local branches and bundles are kept.
+
+**Worktrees now (24 December, before cleanup), 21:** the primary; `afldb-main` (coordinator); 14 of this cycle under `afldb-worktrees/20261224b`; and five older ones: `afldb-i379`,
+`afldb-issue-388` and `afldb-rem-20261114` (kept for `.codex/`), `afldb-issue-350` (recovery material) and `execution-P` (read-only release evidence).
+
+**Local branches kept from before the cycle:** 23, each with its reason in the [workspace record](workspace/README.md) section 5. Nine that were in no bundle are now bundled and restore-checked.
+
+
+- Two merged local branches were deleted (`claude/release-17822b29-prep-20261123`, `claude/successor-packet-d4-20261201`).
 - `.codex/` was added to the local `.git/info/exclude` with the owner's approval; every copy was left in place.
-- **TODO-DEPLOY:** cycle worktrees, merged branches, host workspaces and running processes. Keep `claude/c24b-431`, `claude/c24b-432-schema` and
+- **TODO-DEPLOY:** what cleanup removed and what remains: cycle worktrees, merged branches (local and remote), host workspaces, running processes. Keep `claude/c24b-431`, `claude/c24b-432-schema` and
   `claude/c24b-433`.

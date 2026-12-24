@@ -18,14 +18,14 @@ commit.
 ### Beta access returns visitors to the exact page they asked for (ISSUE-430) (24 December 2026; PR #141, merge `0c57b9b1`; not on production; DEV: TODO-DEPLOY)
 
 - After entering the beta by access code or e-mailed link, a visitor lands on the URL they first asked for, filters and search text included. An already-admitted visitor following a `/beta?from=…` link goes there too.
-- Return targets are limited to this site's public pages; credential-named parameters are never carried; the gate's redirect is never cached. The sign-in e-mail leaves out a very long destination.
+- Return targets are limited to this site's public pages; known credential parameter names are not carried; the gate's redirect is never cached. The sign-in e-mail leaves out a very long destination.
 - The Caddy log format strips the query from the `X-Action-Redirect` response header. Repository files only: each host needs the change installed.
 
 ### Fixtures link to their result by provider match id (ISSUE-429) (24 December 2026; PRs #142 and #145, merges `8724467f` and `8f786b06`; not on production; DEV: TODO-DEPLOY)
 
-- Fixtures link to their result by the AFL API match id first, so a game moved to another round still links. When AFLDB cannot tell whether a fixture was played, moved or replaced, it keeps the fixture listed with its own status and warns administrators.
+- Fixtures link to their result by the AFL API match id first, so a game moved to another round still links. When AFLDB cannot tell whether a fixture was played, moved or replaced, it keeps the fixture on the season page with its own status and warns administrators.
 - A fixture more than two whole days past its date with no linked result reads "No linked result".
-- Known limitation: a postponed game that the provider reissues under a new id is listed twice in the club's upcoming panel (ISSUE-432).
+- Known limitations: a postponed game that the provider reissues under a new id is listed twice in the club's upcoming panel (ISSUE-432). A game whose stored date is out of date and already past leaves that panel the day after the date, although it may be unplayed; this is older behaviour, and it stays on the season page. A result is linked by round, date and clubs when the result or an administrator's fixture has no provider id, so two games between the same clubs can then be confused.
 
 ### Accessibility: phone season panels, sort arrows, staff fields and focus rings (ISSUE-406) (24 December 2026; PR #148, merge `0658beff`; not on production; DEV: TODO-DEPLOY)
 

@@ -9,7 +9,7 @@ All four, each with its evidence:
 
 1. [`PRESERVATION-PROCEDURE.md`](PRESERVATION-PROCEDURE.md) was run on production and reached `VERIFY-OK`.
 2. `check` exits 0 for the last export before the freeze: every resolved row has a recorded owner disposition (or there were none, `verify` exit 0).
-   `cmp` of the two exports' `issues.jsonl` exits 0, or the owner has looked at each changed record again (`check` does not notice a changed stored birth date).
+   `cmp` of the two exports' `issues.jsonl` exits 0, or the `cmp` rule of the procedure is met: the owner has looked at each changed record again (`check` does not notice a changed stored birth date).
 3. The first rebuild-and-promotion is accepted, and the procedure's `count` on the promoted database shows 0 open, 0 resolved and
    `with_legacy_player_id 0`. Until then production can still hold or file rows.
 4. The exports, the disposition sheet and the pre-cutover backup are all still held.

@@ -301,7 +301,7 @@ J2 fix, all at `969175ea5caeadbbaba5c818001c9f04afa72e96` (later commits change 
 
 | Check | Host | Result | Exit |
 |---|---|---|---|
-| `npm run test:unit` | streamanator, Node 22.23.2 | 14,965 passed, **2 failed**, 24 skipped: both were timeouts on a loaded host (30 s and 60 s limits), in `db-test-rebuild` and `v2-module-boundaries` | 1 |
+| `npm run test:unit` | streamanator, Node 22.23.2 | 14,965 passed, **2 failed**, 24 skipped: both were timeouts (30 s and 60 s limits; host load likely, not proven), in `db-test-rebuild` and `v2-module-boundaries` | 1 |
 | those two files alone | same | 1,275 passed, 0 failed, 1 skipped | 0 |
 | `npm run typecheck` | same | clean | 0 |
 | `npm run lint:gate` | same | 338 errors in 43 files = the baseline | 0 |
