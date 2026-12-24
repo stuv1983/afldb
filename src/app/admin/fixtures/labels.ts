@@ -1,4 +1,5 @@
 import type { FixtureRoundType, PlayedState } from '@/db/queries/admin-fixtures';
+import type { PlayedReason } from '@/lib/fixtures/played';
 
 /**
  * Shared display strings for the fixture admin surface (AFLDB-ISSUE-162
@@ -27,10 +28,19 @@ export const PLAYED_STATE_LABELS: Record<PlayedState, string> = {
   played: 'Played',
   played_home_away_differs: 'Played (home/away reversed)',
   ambiguous: 'Ambiguous — unlinked',
-  unresolved: 'Unresolved — unlinked',
 };
 
-/** Why a fixture is ambiguous or unresolved (AFLDB-ISSUE-429). Shared by the fixture page and the season diagnostics. */
+/** The played state for a table cell or badge; an unplayed fixture with a reason is marked for checking (AFLDB-ISSUE-429). */
+export function playedLabel(row: { playedState: PlayedState; playedReason?: PlayedReason | null }): { text: string; badge: string | undefined } {
+  const check = row.playedState === 'unplayed' && row.playedReason != null;
+  return {
+    text: check ? 'Unplayed — check' : PLAYED_STATE_LABELS[row.playedState],
+    badge: row.playedState === 'ambiguous' ? 'badge badge-danger'
+      : check || row.playedState === 'played_home_away_differs' ? 'badge badge-warn' : undefined,
+  };
+}
+
+/** Why a fixture is ambiguous or needs checking (AFLDB-ISSUE-429). Shared by the fixture page and the season diagnostics. */
 export { PLAYED_REASON_TEXT } from '@/lib/fixtures/played';
 
 export const FIXTURE_STATUS_LABELS = {

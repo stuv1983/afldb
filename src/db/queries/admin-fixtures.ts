@@ -1951,7 +1951,7 @@ export type SeasonFixtureRow = ListedFixtureRow & {
   playedMatchId: number | null;
   /** True when the played row disagrees with the fixture on date, time or venue. */
   scheduleDiffersFromResult: boolean;
-  /** Why the state is ambiguous or unresolved (AFLDB-ISSUE-429); null otherwise. */
+  /** Why the state is ambiguous or needs checking (AFLDB-ISSUE-429); null otherwise. */
   playedReason?: PlayedReason | null;
   /** The provider match id of a provider-owned fixture; null for a manual one. */
   providerMatchId?: string | null;
@@ -2303,25 +2303,29 @@ export function classifyFixtureDiagnostics(input: {
   }
 
   // One line per fixture for the identity reasons (AFLDB-ISSUE-429): each names the rows an operator must compare.
+  const fixtureName = (f: SeasonFixtureRow): string => (
+    `Round ${f.roundCode}, ${f.homeClubName ?? f.homePlaceholder ?? 'undecided'} v ${f.awayClubName ?? f.awayPlaceholder ?? 'undecided'}`
+    + ` (${f.matchDate ?? 'date not known'}${f.providerMatchId ? `, provider match ${f.providerMatchId}` : ''})`);
   const identityMessage = (f: SeasonFixtureRow, reason: PlayedReason): string => {
     const m = f.relatedMatch ?? null;
-    return `Round ${f.roundCode}, ${f.homeClubName ?? f.homePlaceholder ?? 'undecided'} v ${f.awayClubName ?? f.awayPlaceholder ?? 'undecided'}`
-      + ` (${f.matchDate ?? 'date not known'}${f.providerMatchId ? `, provider match ${f.providerMatchId}` : ''}): ${PLAYED_REASON_TEXT[reason]}`
+    return `${fixtureName(f)}: ${PLAYED_REASON_TEXT[reason]}`
       + (m === null ? '' : ` Compare match ${m.id}: round ${m.roundCode}, ${m.matchDate ?? 'no date'}, `
         + `${m.providerMatchId === null ? 'no provider match id' : `provider match ${m.providerMatchId}`}.`)
       + ' Nothing is linked.';
   };
-  const pushIdentity = (state: PlayedState, severity: FixtureDiagnosticSeverity, code: string) => {
+  const isUncertain = (reason: PlayedReason) => (
+    reason === 'uncertain_other_meeting' || reason === 'possible_replacement' || reason === 'date_not_confirmed');
+  const pushIdentity = (uncertain: boolean, severity: FixtureDiagnosticSeverity, code: string) => {
     for (const f of input.fixtures) {
-      if (f.playedState === state && f.playedReason && f.playedReason !== 'several_candidates') {
+      if (f.playedReason && f.playedReason !== 'several_candidates' && isUncertain(f.playedReason) === uncertain) {
         out.push({ severity, code, message: identityMessage(f, f.playedReason), fixtureKeys: [f.fixtureKey] });
       }
     }
   };
-  pushIdentity('ambiguous', 'invalid', 'fixture_identity_conflict');
+  pushIdentity(false, 'invalid', 'fixture_identity_conflict');
 
   // --- warnings -----------------------------------------------------------
-  pushIdentity('unresolved', 'warning', 'fixture_identity_unresolved');
+  pushIdentity(true, 'warning', 'fixture_identity_uncertain');
   const pushWhen = (
     rows: readonly SeasonFixtureRow[], code: string, message: string,
     severity: FixtureDiagnosticSeverity = 'warning',
@@ -2347,11 +2351,12 @@ export function classifyFixtureDiagnostics(input: {
     'unmapped_venue',
     'The venue is recorded by name but is not in the venue register yet.',
   );
+  const overdue = input.fixtures.filter((f) => f.overdue === true && f.playedState === 'unplayed');
   pushWhen(
-    input.fixtures.filter((f) => f.overdue === true && f.playedState === 'unplayed'),
+    overdue,
     'overdue_without_result',
     'The scheduled date is more than two days past and no played match is linked. The result may not have been '
-    + 'settled yet, or the provider may have replaced this fixture.',
+    + `settled yet, or the provider may have replaced the fixture: ${overdue.map(fixtureName).join('; ')}.`,
   );
   if (input.playedWithoutFixture.length) {
     out.push({

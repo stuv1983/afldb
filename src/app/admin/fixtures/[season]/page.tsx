@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import {
-  CONFIRMATION_LABELS, FIXTURE_STATUS_LABELS, PLAYED_STATE_LABELS, participantText, roundHeading,
+  CONFIRMATION_LABELS, FIXTURE_STATUS_LABELS, playedLabel, participantText, roundHeading,
 } from '@/app/admin/fixtures/labels';
 import {
   administrableFixtureSeasons,
@@ -266,12 +266,8 @@ export default async function FixtureSeasonPage(
                         </td>
                         <td><ConfirmationBadge row={row} /></td>
                         <td>
-                          <span className={
-                            row.playedState === 'ambiguous' ? 'badge badge-danger'
-                              : row.playedState === 'played_home_away_differs' || row.playedState === 'unresolved' || row.scheduleDiffersFromResult ? 'badge badge-warn'
-                                : undefined
-                          }>
-                            {PLAYED_STATE_LABELS[row.playedState]}
+                          <span className={playedLabel(row).badge ?? (row.scheduleDiffersFromResult ? 'badge badge-warn' : undefined)}>
+                            {playedLabel(row).text}
                           </span>
                           {row.scheduleDiffersFromResult && <span className="muted"> — schedule differs from result</span>}
                         </td>
@@ -321,12 +317,8 @@ export default async function FixtureSeasonPage(
                       <div>
                         <dt>Played</dt>
                         <dd>
-                          <span className={
-                            row.playedState === 'ambiguous' ? 'badge badge-danger'
-                              : row.playedState === 'played_home_away_differs' || row.playedState === 'unresolved' || row.scheduleDiffersFromResult ? 'badge badge-warn'
-                                : undefined
-                          }>
-                            {PLAYED_STATE_LABELS[row.playedState]}
+                          <span className={playedLabel(row).badge ?? (row.scheduleDiffersFromResult ? 'badge badge-warn' : undefined)}>
+                            {playedLabel(row).text}
                           </span>
                           {row.scheduleDiffersFromResult && <span className="muted"> — schedule differs from result</span>}
                         </dd>

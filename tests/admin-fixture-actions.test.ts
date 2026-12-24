@@ -1081,7 +1081,7 @@ describe('the diagnostics report and never refuse (§27)', () => {
   });
   const codes = (fixtures: ReturnType<typeof fixture>[]) => run(fixtures).map((d) => d.code);
 
-  it('names the rows of an identity conflict or an unresolved fixture, one line each (AFLDB-ISSUE-429)', () => {
+  it('names the rows of an identity conflict or an uncertain fixture, one line each (AFLDB-ISSUE-429)', () => {
     const related = {
       id: 501, season: 2027, roundCode: '4', roundType: 'home_and_away', matchDate: '2027-04-08', matchTime: null, venueId: null,
       homeClubId: 7, awayClubId: 8, providerMatchId: 'CD_M_new',
@@ -1089,18 +1089,25 @@ describe('the diagnostics report and never refuse (§27)', () => {
     const base = { ...fixture(), providerMatchId: 'CD_M_old', relatedMatch: related };
     const report = classifyFixtureDiagnostics({
       fixtures: [
-        { ...base, fixtureKey: 'old', playedState: 'unresolved', playedReason: 'superseded_identity' },
-        { ...base, fixtureKey: 'conflict', roundCode: '4', roundNumber: 4, playedState: 'ambiguous', playedReason: 'provider_id_contradicts' },
+        { ...base, fixtureKey: 'old', playedState: 'unplayed', playedReason: 'possible_replacement' },
+        { ...base, fixtureKey: 'conflict', roundCode: '4', roundNumber: 4, playedState: 'unplayed', playedReason: 'provider_id_contradicts' },
         { ...base, fixtureKey: 'late', roundCode: '5', roundNumber: 5, relatedMatch: null, overdue: true },
+        { ...base, fixtureKey: 'later', roundCode: '6', roundNumber: 6, matchDate: '2027-03-25', relatedMatch: null, overdue: true },
+        { ...base, fixtureKey: 'hint', roundCode: '7', roundNumber: 7, matchDate: null, playedReason: 'uncertain_other_meeting' },
       ],
       playedWithoutFixture: [], eligibleClubs: clubs,
     });
     const of = (code: string) => report.filter((d) => d.code === code);
-    expect(of('fixture_identity_unresolved')).toMatchObject([{ severity: 'warning', fixtureKeys: ['old'] }]);
-    expect(of('fixture_identity_unresolved')[0].message).toMatch(
-      /^Round 1, Richmond v Carlton \(2027-03-18, provider match CD_M_old\): .*Compare match 501: round 4, 2027-04-08, provider match CD_M_new\. Nothing is linked\.$/);
+    expect(of('fixture_identity_uncertain')).toMatchObject([
+      { severity: 'warning', fixtureKeys: ['old'] }, { severity: 'warning', fixtureKeys: ['hint'] }]);
+    expect(of('fixture_identity_uncertain')[0].message).toMatch(
+      /^Round 1, Richmond v Carlton \(2027-03-18, provider match CD_M_old\): Uncertain: .*may have replaced.*Compare match 501: round 4, 2027-04-08, provider match CD_M_new\. Nothing is linked\.$/);
     expect(of('fixture_identity_conflict')).toMatchObject([{ severity: 'invalid', fixtureKeys: ['conflict'] }]);
-    expect(of('overdue_without_result')).toMatchObject([{ severity: 'warning', fixtureKeys: ['late'] }]);
+    expect(of('overdue_without_result')).toMatchObject([{ severity: 'warning', fixtureKeys: ['late', 'later'] }]);
+    // The page prints only the message, so it names every fixture it is about (rev-429 L-3).
+    expect(of('overdue_without_result')[0].message).toMatch(
+      /: Round 5, Richmond v Carlton \(2027-03-18, provider match CD_M_old\); Round 6, Richmond v Carlton \(2027-03-25, provider match CD_M_old\)\.$/);
+    expect(of('fixture_identity_uncertain')[1].message).toMatch(/^Round 7, .*Uncertain: .*cannot tell\. Compare match 501/);
     // The several-results message is for that shape only.
     expect(of('ambiguous_played_resolution')).toEqual([]);
   });

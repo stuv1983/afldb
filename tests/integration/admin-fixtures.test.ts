@@ -1144,7 +1144,7 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
       expect((await readPlayedMatchesWithoutFixture(seasonNow)).map((m) => m.matchId)).not.toContain(matchId);
       // A manual fixture for the result's own round is not given the same result, and says why.
       const manual = await mustCreateBeside(matchId);
-      expect(await readFixture(manual)).toMatchObject({ playedState: 'ambiguous', playedMatchId: null, playedReason: 'claimed_by_provider_id' });
+      expect(await readFixture(manual)).toMatchObject({ playedState: 'unplayed', playedMatchId: null, playedReason: 'claimed_by_provider_id' });
       // It is not locked as played, so the operator can void it.
       const voided = await voidFixture({
         fixtureKey: manual, expectedUpdatedAt: await updatedAt(manual), adminUserId: actorId, reason: 'Duplicate of the provider fixture',
@@ -1169,18 +1169,29 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
     try {
       await own(matchId, 'CD_M20710149903');
       const old = await providerFixture('CD_M20710149902', 9, null, 'postponed: AFL API status POSTPONED (provider match CD_M20710149902)');
-      const now = await providerFixture('CD_M20710149903', MARKER_ROUND, null);
+      const now = await providerFixture('CD_M20710149903', MARKER_ROUND, `${seasonNow}-08-01`);
       const before = await fixtureRow(old);
       const listed = await readSeasonFixtures(seasonNow);
       expect(listed.find((f) => f.fixtureKey === now)).toMatchObject({ playedState: 'played', playedMatchId: matchId });
+      // Postponed: it could be a second meeting, so it is only uncertain (rev-429 L-1).
       expect(listed.find((f) => f.fixtureKey === old)).toMatchObject({
-        playedState: 'unresolved', playedMatchId: null, playedReason: 'superseded_identity', relatedMatch: { id: matchId },
+        playedState: 'unplayed', playedMatchId: null, playedReason: 'uncertain_other_meeting', relatedMatch: { id: matchId },
       });
-      const report = (await readFixtureDiagnostics(seasonNow)).filter((d) => d.code === 'fixture_identity_unresolved');
-      expect(report).toHaveLength(1);
-      expect(report[0]).toMatchObject({ severity: 'warning', fixtureKeys: [old] });
-      for (const part of ['CD_M20710149902', 'CD_M20710149903', `match ${matchId}`]) expect(report[0].message).toContain(part);
+      const reportOf = async (code: string) => {
+        const report = (await readFixtureDiagnostics(seasonNow)).filter((d) => d.code === code);
+        expect(report, code).toHaveLength(1);
+        expect(report[0]).toMatchObject({ severity: 'warning', fixtureKeys: [old] });
+        for (const part of ['CD_M20710149902', 'CD_M20710149903', `match ${matchId}`]) expect(report[0].message).toContain(part);
+      };
+      await reportOf('fixture_identity_uncertain');
       expect(await fixtureRow(old)).toEqual(before);
+      // Both entries dated on the day the game was played under the other id: the strongest sign,
+      // and still only a flag, because out-of-date rows can look the same (rev-429 M-1).
+      await admin`UPDATE fixtures SET match_date = (SELECT match_date FROM matches WHERE id = ${matchId}), status_reason = NULL WHERE fixture_key = ${old}`;
+      expect(await readFixture(old)).toMatchObject({
+        playedState: 'unplayed', playedMatchId: null, playedReason: 'possible_replacement', relatedMatch: { id: matchId },
+      });
+      await reportOf('fixture_identity_uncertain');
     } finally {
       await clearFixtureState();
       await admin`DELETE FROM matches WHERE id = ${matchId}`;
