@@ -15,26 +15,33 @@ commit.
 
 ## [Unreleased]
 
-### Beta access returns visitors to the exact page they asked for (ISSUE-430) (24 December 2026; PR #141, merge `0c57b9b1`; not on production; DEV: TODO-DEPLOY)
+### One faulty fixture no longer stops the season's fixture settle (ISSUE-433) (25 December 2026; PR #149, merge `e79a660d`; not on DEV or production)
+
+- The AFL API fixture settle holds back a fixture that clashes with a stored one, settles the rest, exits 3 and lists the fixture in Admin > Fixtures. Before, one clash refused the whole season.
+- A game reissued under a new provider id is stored beside the old one only when a complete feed, acquired within 48 hours, no longer lists the old id. No stored fixture is deleted, cancelled or overwritten.
+- The settle refuses a snapshot dated in the future, a feed that has lost more than a quarter of the stored games (at least 10), and three or more provider ids that now name other clubs. An operator can acknowledge either of the last two for one run and one feed.
+- Known limitations: a record with an unmapped venue or an unacknowledged status still refuses the season. A home and away reversal on one id is held and not updated (ISSUE-437). A reissued game is listed twice until ISSUE-432.
+
+### Beta access returns visitors to the exact page they asked for (ISSUE-430) (24 December 2026; PR #141, merge `0c57b9b1`; not on production; on DEV `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, 24 Dec 2026)
 
 - After entering the beta by access code or e-mailed link, a visitor lands on the URL they first asked for, filters and search text included. An already-admitted visitor following a `/beta?from=…` link goes there too.
 - Return targets are limited to this site's public pages; known credential parameter names are not carried; the gate's redirect is never cached. The sign-in e-mail leaves out a very long destination.
 - The Caddy log format strips the query from the `X-Action-Redirect` response header. Repository files only: each host needs the change installed.
 
-### Fixtures link to their result by provider match id (ISSUE-429) (24 December 2026; PRs #142 and #145, merges `8724467f` and `8f786b06`; not on production; DEV: TODO-DEPLOY)
+### Fixtures link to their result by provider match id (ISSUE-429) (24 December 2026; PRs #142 and #145, merges `8724467f` and `8f786b06`; not on production; on DEV `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, 24 Dec 2026)
 
 - Fixtures link to their result by the AFL API match id first, so a game moved to another round still links. When AFLDB cannot tell whether a fixture was played, moved or replaced, it keeps the fixture on the season page with its own status and warns administrators.
 - A fixture more than two whole days past its date with no linked result reads "No linked result".
 - Known limitations: a postponed game that the provider reissues under a new id is listed twice in the club's upcoming panel (ISSUE-432). A game whose stored date is out of date and already past leaves that panel the day after the date, although it may be unplayed; this is older behaviour, and it stays on the season page. A result is linked by round, date and clubs when the result or an administrator's fixture has no provider id, so two games between the same clubs can then be confused.
 
-### Accessibility: phone season panels, sort arrows, staff fields and focus rings (ISSUE-406) (24 December 2026; PR #148, merge `0658beff`; not on production; DEV: TODO-DEPLOY)
+### Accessibility: phone season panels, sort arrows, staff fields and focus rings (ISSUE-406) (24 December 2026; PR #148, merge `0658beff`; not on production; on DEV `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, 24 Dec 2026)
 
 - Season pages: on a phone, an opened panel's table scrolls inside its own frame instead of sliding the whole page.
 - Sortable tables: the resting sort arrow is easier to see, at least 3:1 in light and dark in every design.
 - Staff pages: date fields and the AFL API note fields have a field edge of at least 3:1; one-line staff and sign-in fields are at least 24 px high; disabled fields look disabled; `/admin/content` fits a phone screen.
 - Footy Record (not live): the section bar's keyboard focus ring is drawn inside the bar, so all four sides are visible.
 
-### Birth-date conflicts are counted and preserved before a promotion (ISSUE-426, ISSUE-419) (24 December 2026; PR #144, merge `89dc1ca0`; not on production; DEV: TODO-DEPLOY)
+### Birth-date conflicts are counted and preserved before a promotion (ISSUE-426, ISSUE-419) (24 December 2026; PR #144, merge `89dc1ca0`; not on production; on DEV `0658beff91a1-Uqttz6oSkEoUN4z-w4g8-`, 24 Dec 2026)
 
 - `promotion-check --phase pre-cutover` warns when `dob_internal_conflict` rows would be removed, and the promotion runbook requires their verified export first, with a comparison of the two exports.
 - `/admin/player-links/discrepancies` no longer scrolls sideways at phone widths.
