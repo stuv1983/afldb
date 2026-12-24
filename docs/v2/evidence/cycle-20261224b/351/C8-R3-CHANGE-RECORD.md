@@ -10,7 +10,8 @@ CAND-M `3439bb3f` is unchanged.
 | Predecessor (C8 r2), intact | `b924365b74e92c3d3907be04c87581b750e22299`, manifest `004d0814…` |
 | C8 r3, superseded, never used | `ee9aa209c6e84650cae541267fd7e7c107b26ce4`, manifest `0eacb74a…` |
 | **`SREV4` (C8 r4)** | **`f60ee471d1fabd71cad41a65f4c558b7566b8de3`**, manifest **`f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be`** (15 members, 16 entries) |
-| **Tested commit T** | **`8a70d8b2b673cb9bee755e8541b83e941470ebc2`** (RUNBOOK and PINS name `SREV4`; harness changes) |
+| First tested commit for r4 | `8a70d8b2b673cb9bee755e8541b83e941470ebc2` |
+| **Tested commit T** | **`70bd202cec8dc753287f9696614801f8974c69a8`** (review round 2: RUNBOOK and simulation only; `scripts/` and `SREV4` unchanged) |
 
 One new member against C8 r2, `r1-reboot-check.sh` (`6f4f1e23…`). The other fourteen are byte-identical: [C8-r4.diff](C8-r4.diff) is the new file and one manifest line. RUNBOOK gains
 rows 0r and 7r, §4b and §5 item 14.
@@ -34,6 +35,14 @@ probe for the same class of error.
 | Author's search | unsearchable `/run/systemd/shutdown`, kernel hook or needrestart directories; a dangling kernel image; a NUL byte hiding a cron line; an escaped unit name; an unreadable unit due later | each is UNKNOWN, or a DECISION for the unit due later |
 | Author's search | a missing `grep`, `sed`, `sort`, `tail`, `head`, `tr` or `cut` could read as "no match" | a self-test of all seven runs first (a run on DEV with file writes disabled gave the same answers, so a full `/tmp` does not hide a match) |
 
+### Review round 2 (RUNBOOK, simulation and records only)
+
+| Found | Done |
+|---|---|
+| R2-M1: a healthy production could not pass row 0r, because `droplet-agent-update.timer` is always due and can install a package | §4b lists the 22 timers on record and what each runs; **OD-16 is an open owner decision** (pause it, or go on under conditions); the simulation holds the 7 Dec list, with the timer active, installing and paused. Production's installed copy was not read |
+| R2-L1: no way out of a STOP with a harmless cause | §4b says when a STOP may be cleared and by whom: only by a new run without it; only the owner may call a cause harmless |
+| R2-L2, R2-L3, N6: neutrally named cron jobs, some restart forms and a running neutral unit are not reported | disclosed in §4b and held as LIMIT cases in the simulation. **Owed at the next script revision** |
+
 ## 2. How it answers the owner's list
 
 | Asked for | Where |
@@ -54,12 +63,12 @@ also a STOP.
 
 | Check | Where | Result | Exit |
 |---|---|---|---|
-| [reboot-check-test.sh](../../release-18a018d6-successor-20261201/rehearsal/reboot-check/reboot-check-test.sh): stubbed PATH and fixture files, the final script bytes | streamanator | **145 passed, 0 failed** (80 in r3). Added: real permission failures, and the real `apt-config`, `systemctl`, `busctl` and `pgrep` driven into their own errors; [transcript](../../release-18a018d6-successor-20261201/evidence/reboot-check/c8r4-run.txt), which also holds the two rows below | 0 |
+| [reboot-check-test.sh](../../release-18a018d6-successor-20261201/rehearsal/reboot-check/reboot-check-test.sh): stubbed PATH and fixture files, the final script bytes | streamanator | **156 passed, 0 failed** (80 in r3, 145 before round 2). Added: real permission failures, and the real `apt-config`, `systemctl`, `busctl` and `pgrep` driven into their own errors; [transcript](../../release-18a018d6-successor-20261201/evidence/reboot-check/c8r4-t3-run.txt); the two rows below, run on the same script bytes before round 2, are in [c8r4-run.txt](../../release-18a018d6-successor-20261201/evidence/reboot-check/c8r4-run.txt) | 0 |
 | Mutation control: twelve deliberate defects | streamanator | 12 of 12 caught | n/a |
 | Live run on DEV, read-only, with only the host name stubbed | streamanator | `DECISION: 5 item(s)`, matching DEV's known settings; `promote` with the same token: unchanged | 3, 3 |
 | `printed-check` at T | workstation | **82 passed, 0 failed** (78 before; rows 0r and 7r add four) | 0 |
 | `succ4-block-test` at T | workstation | **13 of 13** | 0 |
-| `m119` at T | streamanator, isolated PostgreSQL 16 | **180 passed, 0 failed** | 0 |
+| `m119` at `8a70d8b2` (not repeated: `scripts/` is unchanged) | streamanator, isolated PostgreSQL 16 | **180 passed, 0 failed** | 0 |
 
 All rows used the final script bytes (`6f4f1e23…`). `printed-check` and `succ4` read `git -C /d/dev/afldb archive <SREV4>`, so that workstation path must exist, be a readable Git repository and
 hold the `SREV4` commit. Its branch, HEAD and files do not matter to these checks, so moving it to `main` is safe once the merge is fetched there. On the sitting day §0a also needs its HEAD at PREP.
@@ -79,5 +88,7 @@ was updated for the fifteenth member and for its two outdated row 5a guard cases
 * The check reads a moment. A person can schedule a reboot after row 7r. The token catches a reboot between the rows, not after.
 * Timers are classified by name and command text; a script that reboots under an unrelated name is listed as "other timers due" but not stopped. Rows 0r and 7r make the operator explain each one.
 * `arm`'s own crontab and systemd user timers are not read. Neither has unattended root.
+* `droplet-agent-update.timer` can install a package during a sitting unless it is paused (OD-16, open).
+* The gaps in RUNBOOK §4b (neutral cron names, three restart forms, a running neutral unit) stay until the next script revision.
 * The check now stops on any warning, so a harmless one on production would also stop it. The early `start` run is the time to find that out.
 * Recovery through GRUB or the provider console has never been verified on production.
