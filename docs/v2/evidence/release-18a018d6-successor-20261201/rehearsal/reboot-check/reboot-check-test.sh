@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # reboot-check-test.sh (C8 r4, 24 Dec 2026, cycle c24b stream 351, B22): isolated simulation of r1-reboot-check.sh. LINUX (streamanator), as arm; no
 # production, no sudo, no network; nothing outside a private temporary directory is written.
-# Usage: bash reboot-check-test.sh <the r1-reboot-check.sh under test>
+# Usage: bash reboot-check-test.sh <the r1-reboot-check.sh under test> <the RUNBOOK.md whose section 4c blocks are run, as printed, in section [1c]>
 # Every probe is a PATH-first stub that prints a fixture file and exits with a fixture code; every file is under RB_ROOT. The clock is fixed at
 # the DEV capture's (2026-12-24 18:07:25 AEDT) by a `date` stub that passes everything but `date +%s` to the real date. The base fixture "prod" is
 # MODELLED on the 14 and 22 Nov 2026 production records (production was not contacted): stock timers, both holds installed. dev-20261224/ is REAL DEV output of 24 Dec.
@@ -9,12 +9,12 @@
 # apt-config, systemctl, busctl and pgrep into their genuine failures (a private apt configuration tree; a bus address that does not exist).
 # Each case names the exact last line, the exit code and a line that must be printed. The script runs as the operator runs it: `bash -s -- <args> < script`.
 set -uo pipefail; export LC_ALL=C
-SUT=$(realpath "${1:?r1-reboot-check.sh}"); HERE=$(cd "$(dirname "$0")" && pwd); DEV=$HERE/dev-20261224
+SUT=$(realpath "${1:?r1-reboot-check.sh}"); RBK=$(realpath "${2:?RUNBOOK.md}"); HERE=$(cd "$(dirname "$0")" && pwd); DEV=$HERE/dev-20261224
 W=$(mktemp -d) || exit 2; trap 'chmod -R u+rwX "$W"; rm -rf "$W"' EXIT; [ "$(id -u)" != 0 ] || { echo "STOP: not as root (permissions would mean nothing)"; exit 2; }
 NOW=1798096045; END=2026-12-24T22:00; NP=0; NF=0
 h32() { printf "$1%.0s" $(seq 1 32); }
 TOK=$(h32 a)-$(h32 b)-$(h32 c)
-echo "== reboot-check-test $(date -u +%FT%TZ) $(hostname) $(bash --version | head -n 1); script sha256 $(sha256sum < "$SUT" | cut -c1-64)"
+echo "== reboot-check-test $(date -u +%FT%TZ) $(hostname) $(bash --version | head -n 1); script sha256 $(sha256sum < "$SUT" | cut -c1-64); RUNBOOK sha256 $(sha256sum < "$RBK" | cut -c1-64)"
 
 T_() { echo "{\"next\":$1,\"left\":0,\"last\":0,\"passed\":0,\"unit\":\"$2.timer\",\"activates\":$( [ "${3:-}" = null ] && echo null || echo "\"$2.service\"")}"; }
 at() { echo "$(TZ=Australia/Melbourne date -d "$1" +%s)000000"; }
@@ -86,7 +86,7 @@ base; echo 'Unattended-Upgrade::Automatic-Reboot "false";' >> "$F/apt"; chk 'Aut
 base; printf '@reboot root /usr/local/bin/x\n# 0 3 * * * root reboot\n' > "$F/root/etc/cron.d/x"; chk 'cron: an @reboot entry and a comment are not findings' 0 "$P" 'hold no reboot, upgrade or restart line'
 base; echo '(st) "" 0' > "$F/busctl"; chk 'older systemd form of nothing scheduled' 0 "$P" 'logind has no shutdown'
 
-echo "[1b] production's own timers (round 2, R2-M1): the 22 of 7 Dec 2026, moved 17 days; droplet-agent-update.timer active, running or paused (owner decision OD-16, open)"
+echo "[1b] production's own timers (round 2, R2-M1): the 22 of 7 Dec 2026, moved 17 days; droplet-agent-update.timer active, installing, or paused (owner decision OD-16: option A, pause it, 24 Dec 2026)"
 prod22() { base; local x u; local l=("$TC" "$TI" "$TF"); [ "$1" = null ] || l+=("$(T_ "$1" droplet-agent-update)")
   while read -r u x; do case $u in logrotate|afldb-settle-afl-api|update-notifier-motd|apt-daily|apt-daily-upgrade|ua-timer) ;; *) unit "$u" "/stock/$u";; esac
     if [ "$x" = - ]; then l+=("$(T_ null "$u")"); else l+=("$(T_ "$(at "2026-12-$x")" "$u")"); fi; done <<'L'
@@ -115,6 +115,62 @@ prod22 "$(at '2026-12-24 20:02')"; chk 'the 22 timers of 7 Dec: the script passe
 prod22 "$(at '2026-12-24 20:02')"; echo apt-get > "$F/pgrep"; chk 'the droplet agent is installing now' 1 "$S1" 'a package manager is running now (pgrep -x apt-get)'
 prod22 null; chk 'the droplet agent timer is paused' 0 "$P" "$O"
 if ! grep -q droplet <<< "$OUT"; then NP=$((NP+1)); echo "RBT PASS a paused droplet agent timer is not named"; else NF=$((NF+1)); echo "RBT FAIL a paused droplet agent timer is still named"; fi
+
+echo "[1c] OD-16 option A: the RUNBOOK 4c blocks as printed, against a systemctl stand-in that keeps the timer's state (no real unit is touched)"
+blk() { tr -d '\r' < "$RBK" | awk -v m="# BLOCK $1 [ADM-ROOT]" 'index($0,m)==1{f=1} f&&/^```$/{exit} f{print}'; }
+ok() { NP=$((NP+1)); echo "RBT PASS $1"; }; no() { NF=$((NF+1)); echo "RBT FAIL $1"; }
+OD=$W/od; mkdir -p "$OD/bin"; printf '#!/bin/bash\nexec "$@"\n' > "$OD/bin/sudo"
+cat > "$OD/bin/systemctl" <<S
+#!/bin/bash
+D=$OD; echo "\$*" >> "\$D/log"
+[ ! -e "\$D/broken" ] || { echo "Failed to connect to bus" >&2; exit 1; }
+case "\$*" in
+  "is-active droplet-agent-update.timer") cat "\$D/t";; "is-active droplet-agent-update.service") cat "\$D/s";; "is-enabled droplet-agent-update.timer") cat "\$D/e";;
+  "show -p NextElapseUSecRealtime --value droplet-agent-update.timer") cat "\$D/n";;
+  "stop droplet-agent-update.timer") [ -e "\$D/stopfails" ] && exit 1; echo inactive > "\$D/t"; : > "\$D/n";;
+  "start droplet-agent-update.timer") [ -e "\$D/startfails" ] && exit 1; echo active > "\$D/t"; echo "Thu 2026-12-24 23:04:10 AEDT" > "\$D/n"; [ ! -e "\$D/missed" ] || echo activating > "\$D/s";;
+  *) echo "\$*" >> "\$D/forbidden"; exit 1;;
+esac
+S
+chmod +x "$OD"/bin/*
+odset() { rm -f "$OD"/{log,forbidden,broken,stopfails,startfails,missed}; echo "$1" > "$OD/t"; echo "$2" > "$OD/s"; echo "$3" > "$OD/e"; echo "$4" > "$OD/n"; }
+od() { blk "od16-$1" | env -i PATH="$OD/bin:/usr/bin:/bin" bash --noprofile --norc -s 2>&1; }
+st() { local o; o=$(od state); if [[ $o =~ ^$2$ ]]; then ok "$1: '$o'"; else no "$1: '$o' (want $2)"; fi; }
+NXT='Thu 2026-12-24 20:02:10 AEDT'; RUNN='OD16 RUNNING next=Thu 2026-12-24 [0-9:]+ AEDT'; PAU='OD16 PAUSED \(stopped, still enabled; the update is not running\)'; WAI='OD16 WAIT the update is running now \(timer (active|inactive)\): do not kill it; repeat this block'
+[ -n "$(blk od16-state)" ] && [ "$(blk od16-pause | sed 1d)" = 'sudo systemctl stop droplet-agent-update.timer' ] && [ "$(blk od16-restart | sed 1d)" = 'sudo systemctl start droplet-agent-update.timer' ] \
+  && ok 'the RUNBOOK prints the three blocks; pause and restart are one command each, on this one timer' || no 'the three RUNBOOK blocks'
+odset active inactive enabled "$NXT"; st 'before the pause' "$RUNN"
+od pause; st 'after the pause' "$PAU"
+prod22 null; chk 'row 0r with the timer paused' 0 "$P" "$O"; grep -q droplet <<< "$OUT" && no 'row 0r still names the paused timer' || ok 'row 0r does not name the paused timer'
+prod22 null; chk 'row 7r with the timer paused' 0 "$P" 'PASS no reboot, and no restart of afldb or PostgreSQL, since row 0r' promote "$END" "$TOK"
+st 'FORGOTTEN RESTART: the closing check still shows it as paused, not running' "$PAU"
+prod22 null; chk 'FORGOTTEN RESTART: r1-reboot-check.sh alone does not report it (known limit, RUNBOOK 4c)' 0 "$P" "$O"
+od restart; st 'after the restart: active, with a next run' "$RUNN"
+odset active activating enabled "$NXT"; od pause; st 'paused while the update was running: wait' "$WAI"
+echo inactive > "$OD/s"; st 'the update finished by itself' "$PAU"
+[ ! -e "$OD/forbidden" ] && ! grep -qE 'kill|(stop|restart) .*\.service|disable|mask' "$OD/log" && ok 'an update that installs nothing: the running update was never stopped, killed, disabled or masked' || no 'an unexpected systemctl call'
+touch "$OD/missed"; od restart; st 'the missed check runs at once on restart: wait' "$WAI"; echo inactive > "$OD/s"; st 'then running' "$RUNN"
+odset active activating enabled "$NXT"; od pause; st 'R4-M1: paused while an update is installing: wait' "$WAI"
+echo active > "$OD/t"; echo inactive > "$OD/s"; echo 'Thu 2026-12-24 21:07:31 AEDT' > "$OD/n"; st 'R4-M1: the install script started the timer again: WAIT, then RUNNING, never PAUSED' "$RUNN"
+od pause; st 'R4-M1: the second pause holds' "$PAU"
+[ "$(grep -c '^stop droplet-agent-update.timer$' "$OD/log")" = 2 ] && [ ! -e "$OD/forbidden" ] && ok 'R4-M1: two pauses, and nothing else was changed' || no 'R4-M1: calls'
+odset active inactive enabled "$NXT"; touch "$OD/stopfails"; od pause; st 'the stop failed: still running, not paused' "$RUNN"
+od pause; st 'R4-M1: still running after the second pause (RUNBOOK 4c step 3: STOP, no third pause)' "$RUNN"
+tr -d '\r' < "$RBK" | grep -qF 'after that second pause: STOP. Do not pause a third time.' && ok 'R4-M1: the RUNBOOK prints that limit' || no 'R4-M1: the RUNBOOK does not print the limit'
+odset inactive failed enabled ''; od restart; st 'R4-L2: closing after a failed update: the timer is active, the update failed' 'OD16 STOP timer=active service=failed enabled=enabled'
+echo inactive > "$OD/s"; st 'R4-L2: the second look, after a good hourly run' "$RUNN"
+odset inactive inactive enabled ''; od restart; st 'R4-L4: restarted, the missed check still delayed' "$RUNN"; echo activating > "$OD/s"; st 'R4-L4: it starts after RUNNING was printed' "$WAI"
+odset inactive inactive enabled ''; touch "$OD/startfails"; od restart; st 'the restart failed: still paused, not running' "$PAU"
+odset active inactive enabled "$NXT"; st 'a reboot during the pause (stopped, still enabled): it is running again' "$RUNN"
+prod22 "$(at '2026-12-24 20:02')"; chk 'the same: a repeated row 0r names it' 0 "$P" "$O droplet-agent-update.timer"
+prod22 "$(at '2026-12-24 22:45')"; chk 'running again, but next due after the horizon: row 7r does not name it' 0 "$P" "$O" promote "$END" "$TOK"
+grep -q droplet <<< "$OUT" && no 'it was named' || ok 'so od16-state before row 7r is what shows it'
+odset active inactive enabled ''; st 'active without a next run' 'OD16 STOP the timer is active but has no next run'
+odset inactive inactive disabled ''; st 'disabled' 'OD16 STOP timer=inactive service=inactive enabled=disabled'
+odset inactive inactive masked ''; st 'masked' 'OD16 STOP timer=inactive service=inactive enabled=masked'
+odset inactive inactive not-found ''; st 'not installed' 'OD16 STOP timer=inactive service=inactive enabled=not-found'
+odset active failed enabled "$NXT"; st 'its last update failed, before the pause' 'OD16 STOP timer=active service=failed enabled=enabled'
+odset active inactive enabled "$NXT"; touch "$OD/broken"; o=$(od state); [[ $o == 'OD16 STOP timer=Failed to connect to bus'* ]] && ok 'systemctl does not answer: OD16 STOP' || no "systemctl does not answer: '$o'"
 
 echo "[2] STOP: found"
 base; echo "(st) \"reboot\" $(at '2026-12-25 03:00')" > "$F/busctl"; chk 'reboot scheduled after the horizon still stops' 1 "$S1" "logind has a 'reboot' scheduled at 2026-12-25 03:00 AEDT"

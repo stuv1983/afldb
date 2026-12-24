@@ -26,7 +26,7 @@ X = the day the owner authorises the endpoint purchase. "c24" gives the old row 
 | 6 | Production Phase 4 (OD-3) | owner, on production | 3 | B12 | open; G0 needs it |
 | 7 | **OD-12**, migration 119's grant | owner | nothing | B14 | **pending**: [reconciliation](OD-12-RECONCILIATION.md) |
 | 8 | OD-7 and OD-7a (application-tree pin; DEV evidence for Classic) | owner | nothing | B13 | open |
-| 9 | Early read-only reboot check on production (`r1-reboot-check.sh start`), and a reboot in an owned window if it says so | owner | nothing | B22 | prepared, not run. The last record (24 Nov) showed a pending reboot. **OD-16 is needed first for a sitting** |
+| 9 | Early read-only reboot check on production (`r1-reboot-check.sh start`), and a reboot in an owned window if it says so | owner | nothing | B22 | prepared, not run. The last record (24 Nov) showed a pending reboot. In a sitting, the owner first pauses the droplet agent's update timer (OD-16, decided) |
 | 10 | Sitting date and window (OD-2) | owner | a view of 1–6 | B8 | open |
 | 11 | Dated C8 revision: seven literals, the G0 date rule, new pins | coordinator | 10; every other merge done | B9 | not started; it needs the date |
 | 12 | Harnesses at the dated revision, including `rehearse-d4`, `d4p4`, `g0date` | coordinator | 11; **authorisation for docker and user units** | B10 | owed |
@@ -89,6 +89,10 @@ availability on a holiday or weekend is assumed.**
 
 ## 5. Owner decisions, in the order they matter
 
+**Made on 24 December 2026: OD-16, option A** (typed by the owner in the coordinator session; relayed to this stream by the coordinator): "pause the droplet-agent-update timer for the release window".
+It covers stopping `droplet-agent-update.timer` inside the approved release window and starting it again afterwards ([RUNBOOK](../../release-18a018d6-successor-20261201/RUNBOOK.md)
+rows 0p and Z, §4c). It approves no sitting, no date, no other timer, and no disabling or masking. **Still open:**
+
 | Decision | Options | Recommendation | If deferred |
 |---|---|---|---|
 | **OD-1** endpoint | Vultr Melbourne `vc2-1c-1gb` (US$5 a month before GST); its bare-metal variant; Linode; no purchase | Vultr Melbourne, as already preferred | no release date can exist |
@@ -96,6 +100,5 @@ availability on a holiday or weekend is assumed.**
 | **OD-6** Astra | send part 1 now; or everything together later | send part 1 now ([message](ASTRA-HANDOFF-MESSAGE.md)) | findings arrive late, when they cost most |
 | **OD-12** migration 119 | accept with a required follow-up; or decline and replace the candidate | accept with the follow-up | no approval, tag or sitting |
 | **OD-3, OD-4** production Phases 0–4 | approve named days; or not | approve; try the root console early, since it needs no endpoint | the endpoint cannot receive its first night |
-| **OD-16** `droplet-agent-update.timer` (new, 24 Dec): it is due in every sitting and can install a package | A pause it for the window; B go on with it active under set conditions; C neither ([RUNBOOK](../../release-18a018d6-successor-20261201/RUNBOOK.md) §4b) | A | row 0r is a STOP on any day |
 | **Owed harnesses** | authorise docker and user units on the DEV host for one run; or not | authorise at the dated revision | the dated packet stays partly untested |
 | OD-2 date, OD-7/7a, OD-14, OD-15 | as [recorded on 22 Dec](../../overnight-20261222/351/OWNER-DECISIONS.md) | unchanged | needed by items 10, 11, 14 and 15 |

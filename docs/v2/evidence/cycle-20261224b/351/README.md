@@ -7,7 +7,7 @@ Release-preparation record for AFLDB-ISSUE-351. **Nothing here is production rel
 | [RELEASE-READINESS.md](RELEASE-READINESS.md) | **Start here.** What remains, the schedule with worked examples, owner decisions, B21. Supersedes the c24 readiness document for planning |
 | [ASTRA-C10-PACKET.md](ASTRA-C10-PACKET.md) | Entry document for Astra's review, part 1 |
 | [ASTRA-HANDOFF-MESSAGE.md](ASTRA-HANDOFF-MESSAGE.md) | The message for the owner to send. Not sent |
-| [ASTRA-FILES.tsv](ASTRA-FILES.tsv), [verify-astra-files.sh](verify-astra-files.sh) | 78 files by revision and SHA-256, and the check that proves them |
+| [ASTRA-FILES.tsv](ASTRA-FILES.tsv), [verify-astra-files.sh](verify-astra-files.sh) | 84 files by revision and SHA-256, and the check that proves them |
 | [ENDPOINT-CHECKLIST.md](ENDPOINT-CHECKLIST.md) | The owner's checklist for the backup endpoint |
 | [OD-11-RECORD.md](OD-11-RECORD.md) | The owner's ISSUE-410 deferral, quoted, with its limits |
 | [OD-12-RECONCILIATION.md](OD-12-RECONCILIATION.md) | Migration 119's grant and ISSUE-425: **pending owner decision** |
