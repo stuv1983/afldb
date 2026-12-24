@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # DEV adaptation of docs/backup-restore.md section 6 Procedure A (candidate first, then a rename swap). OPERATOR-RUN. It is the rollback of the ISSUE-419 DEV
 # writers and the last-resort rollback of the ISSUE-409 correction. Rehearsed on a private stand-in only; never run on shared DEV by Claude.
-#   dev-restore.sh facts <db> <out>                     read-only fingerprint of one database (take it right after the dump, while the timers are stopped)
+#   dev-restore.sh facts <db> <new file>                read-only fingerprint of one database, taken before AND after the dump: equal means the dump has it too
 #   dev-restore.sh candidate <dump> <sha256> <facts>    NEW database afldb_dev_restore_<stamp>: restore, grants, and its fingerprint must equal <facts>
 #   dev-restore.sh swap <stamp>                         afldb_dev -> afldb_dev_replaced_<stamp>, candidate -> afldb_dev (refuses while anything is connected)
 #   dev-restore.sh unswap <stamp>                       the exact reverse, for as long as afldb_dev_replaced_<stamp> exists
@@ -37,16 +37,18 @@ SQL
 sessions() { su_sql -d postgres -c "SELECT count(*) FROM pg_stat_activity WHERE datname='$1'"; }
 exists() { [ "$(su_sql -d postgres -c "SELECT count(*) FROM pg_database WHERE datname='$1'")" = 1 ]; }
 case "${1:-}" in
-facts) [ $# = 3 ] || stop "facts <db> <out>"; facts "$2" > "$3" || stop "facts failed"; [ -s "$3" ] || stop "empty facts"; echo "FACTS-OK $2 lines=$(wc -l < "$3") ledger=$(sed -n 's/^ledger //p' "$3")" ;;
+facts) [ $# = 3 ] || stop "facts <db> <new file>"; [ ! -e "$3" ] || stop "$3 exists: a fingerprint is never overwritten"; facts "$2" > "$3" || stop "facts failed"; [ -s "$3" ] || stop "empty facts"; echo "FACTS-OK $2 lines=$(wc -l < "$3") ledger=$(sed -n 's/^ledger //p' "$3")" ;;
 candidate) [ $# = 4 ] || stop "candidate <dump> <sha256> <facts>"; DUMP=$2; FACTS=$4; [ -s "$FACTS" ] || stop "facts file missing"
   [ "$(sha256sum "$DUMP" | cut -d' ' -f1)" = "$3" ] || stop "dump digest differs"
   STAMP=$(date -u +%Y%m%dt%H%M%S); C=afldb_dev_restore_$STAMP; ident "$C"; exists "$C" && stop "$C exists"
+  o=$(grep -m1 '^AFLDB_OWNER_DATABASE_URL=' "$ENVF" | cut -d= -f2-); o=${o%\"}; o=${o#\"}
+  [[ $o =~ ^(postgres(ql)?://[^/]+/)afldb_dev(\?.*)?$ ]] || stop "AFLDB_OWNER_DATABASE_URL does not name afldb_dev: nothing was created"
+  o="${BASH_REMATCH[1]}$C${BASH_REMATCH[3]:-}"   # the grants run on the candidate and on nothing else
   echo "candidate $C"
   su_sql -d postgres -c "CREATE DATABASE $C OWNER afldb_owner" || stop create
   su_sql -d "$C" -c "CREATE EXTENSION pg_trgm" -c "CREATE EXTENSION unaccent" -c "ALTER SCHEMA public OWNER TO afldb_owner" || stop extensions
   as AFLDB_OWNER_DATABASE_URL "$C" "$BIN/pg_restore" --dbname="$C" --no-owner --no-comments --jobs=4 --exit-on-error "$DUMP" || stop "pg_restore failed: afldb_dev is untouched; $C is left for inspection"
-  o=$(grep -m1 '^AFLDB_OWNER_DATABASE_URL=' "$ENVF" | cut -d= -f2-); o=${o%\"}; o=${o#\"}
-  ( cd "$APP" && AFLDB_OWNER_DATABASE_URL="${o/\/afldb_dev/\/$C}" node --import tsx tools/db/privileges.ts ) 2>&1 | grep -viE 'postgres(ql)?://|password=' | tail -3; rc=${PIPESTATUS[0]}; unset o; [ "$rc" = 0 ] || stop "privileges rc=$rc"
+  ( cd "$APP" && AFLDB_OWNER_DATABASE_URL="$o" node --import tsx tools/db/privileges.ts ) 2>&1 | grep -viE 'postgres(ql)?://|password=' | tail -3; rc=${PIPESTATUS[0]}; unset o; [ "$rc" = 0 ] || stop "privileges rc=$rc"
   su_sql -d "$C" -c 'ANALYZE' || stop analyze
   facts "$C" > "$FACTS.$STAMP" || stop facts
   if diff "$FACTS" "$FACTS.$STAMP" > "$FACTS.$STAMP.diff"; then echo "CANDIDATE-OK $STAMP (fingerprint equal, $(wc -l < "$FACTS") lines)"; else echo "CANDIDATE-DIFFERS $STAMP: $(grep -c '^[<>]' "$FACTS.$STAMP.diff") line(s) in $FACTS.$STAMP.diff"; exit 1; fi ;;
@@ -54,7 +56,8 @@ swap|unswap) [ $# = 2 ] || stop "$1 <stamp>"; LIVE=afldb_dev; R=afldb_dev_replac
   if [ "$1" = swap ]; then exists "$C" || stop "$C missing"; exists "$R" && stop "$R already exists"; A=$R; B=$C; else exists "$R" || stop "$R missing"; exists "$C" && stop "$C already exists"; A=$C; B=$R; fi
   for d in $LIVE $B; do n=$(sessions "$d"); [ "$n" = 0 ] || stop "$n session(s) still connected to $d: stop the app and both settle timers first"; done
   su_sql -d postgres -c "ALTER DATABASE $LIVE RENAME TO $A" || stop "first rename failed: nothing changed"
-  su_sql -d postgres -c "ALTER DATABASE $B RENAME TO $LIVE" || { su_sql -d postgres -c "ALTER DATABASE $A RENAME TO $LIVE"; stop "second rename failed: the first was reversed"; }
+  su_sql -d postgres -c "ALTER DATABASE $B RENAME TO $LIVE" || { su_sql -d postgres -c "ALTER DATABASE $A RENAME TO $LIVE" && exists $LIVE && stop "second rename failed: the first was reversed, nothing changed"
+    stop "second rename failed AND the first was not reversed: there may be NO afldb_dev now. Keep the app stopped and run as superuser: ALTER DATABASE $A RENAME TO $LIVE"; }
   echo "$(echo "$1" | tr a-z A-Z)-OK: afldb_dev is now the former $B; the former afldb_dev is kept as $A" ;;
 *) sed -n '4,8p' "$0"; exit 2 ;;
 esac

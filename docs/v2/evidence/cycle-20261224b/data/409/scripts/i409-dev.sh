@@ -4,8 +4,11 @@
 #
 #   prep <core.tar>              private checkout at R, npm ci, venv, core.tar hash check                          writes $OPS only
 #   capture                      ONE read-only pg_dump of the target as afldb_backup + provenance sidecar + counts  writes $BDIR only
+#                                + facts.txt, the restore fingerprint (dev-restore.sh facts, equal before and after the dump)
 #   verify                       restore that dump into a private guarded cluster; count equality; restore evidence; sealed I333 evidence
-#   plan                         target identity (measured, compared with the pinned identity) and the read-only NON-rehearsal plan
+#   plan                         target identity (measured, compared with the pinned identity) and the read-only NON-rehearsal plan; refuses any
+#                                new-rows digest other than NEWROWS below (so do approve and apply)
+#   show <plan>                  print a plan file's digest, expiry and figures again
 #   approve <plan> <ref> <exp>   owner: approval.json pinned to the plan digest (exclusive create, read back)
 #   state <plan> [any|baseline|present]     read-only classification
 #   apply <plan>                 THE WRITE: 436 match_coaches rows + 1 import_batches row, one transaction
@@ -24,6 +27,9 @@ stop() { echo "STOP: $1"; exit "${2:-1}"; }
 PHASE=${1:?phase}; shift
 R=5ef8bff7963cba1c97b2c1dedf727fb336c2be3e
 CORE_SHA=9a989fdcf7177cff24bbedcd0ee4559b772ebc452c05dab331e128859e4db080
+NEWROWS=4e7ca699128b60afb6969f9f0d503ac118dd6a216a1d622755ba13a2cf12e808   # which coach goes to which side of which 2026 match
+ROLLBACK_SHA=bcc58a9d8b450a724a818b320078c50ff7534582d9e53ffe495a43edaf54df6c
+RESTORE_SHA=94f49224de022209bbdfadbb8af01f5d1e4d434c05c4e39f7c1a6e4724f53e83
 DEV_SYSID=7673872117032104869; DEV_OID=202860
 PROFILE=${I409_PROFILE:-dev}
 OPS=${I409_OPS:-/mnt/ssd/afldb-409-dev}
@@ -58,6 +64,23 @@ quiet() { [ "$PROFILE" = dev ] || return 0
     case "$(systemctl is-active "$u" 2>/dev/null)" in active|activating|reloading) stop "writer $u is running; retry when it has finished" 4;; esac; done
   pgrep -f 'tools/db/migrate\.ts|pg_restore .*afldb_dev' >/dev/null && stop "a migration or restore is running" 4; return 0; }
 one_plan() { PLAN=$(readlink -f -- "${1:?plan.json}") && [ -f "$PLAN" ] || stop "plan file missing" 3; }
+DR=$HERE/../../dev-restore/scripts/dev-restore.sh
+pinned() { [ "$(sha256sum "$1" 2>/dev/null | cut -d' ' -f1)" = "$2" ] || stop "$(basename "$1") is not the pinned file" 3; }
+rows_ok() { "$PY" - "$1" "$NEWROWS" <<'PYEOF' || stop "the plan's new-rows digest is not the approved $NEWROWS: do not approve or apply it" 6
+import json, sys
+p = json.load(open(sys.argv[1])); sys.exit(0 if p["newRows"]["digest"] == sys.argv[2] and p["newRows"]["count"] == 436 and p["newRows"]["matches"] == 218 else 1)
+PYEOF
+}
+show() { "$PY" - "$1" <<'PYEOF'
+import json, sys
+p = json.load(open(sys.argv[1])); n = p["newRows"]; b = p["baseline"]["operation"]
+print("PLAN-FILE", sys.argv[1]); print("PLAN-DIGEST", p["digest"]); print("EXPIRES", p["expiresAt"], "REVISION", p["revision"], "REHEARSAL", p["rehearsal"])
+print("NEW-ROWS", n["count"], "MATCHES", n["matches"], "NEW-ROWS-DIGEST", n["digest"])
+print("STORED match_coaches", b["matchCoaches"]["rows"], "coaches", b["coaches"]["rows"], "matches2026", b["matches2026"]["rows"], "coachOverrides", b["coachOverrides"]["rows"])
+print("READ-SESSION", json.dumps(p["readSession"], sort_keys=True)); print("PER-COACH", json.dumps(n["perCoach"], sort_keys=True))
+PYEOF
+}
+serving() { [ "$PROFILE" = dev ] && echo "serving release: $(basename "$(readlink -f /home/arm/afldb-releases/current)")"; return 0; }
 IR() { (cd "$CAND" && AFLDB_V2_PG_ROOT=$OPS/verify-pg-$PROFILE AFLDB_V2_PG_BIN=$PGBIN AFLDB_V2_PG_PORT=$VPORT node --import tsx tools/v2/isolated-pg.ts "$@") 2>&1 | strip; return "${PIPESTATUS[0]}"; }
 KIT=docs/v2/evidence/issue336-draft-categories-20261105/dev-preview2-20261106/scripts/counts.mjs
 
@@ -71,7 +94,7 @@ prep)
   python3.12 -m venv .venv && .venv/bin/python -m pip install -q --isolated --require-hashes --no-deps --only-binary=:all: -r tools/rebuild/python-runtime.requirements.txt || stop venv 3
   clean_co; echo "checkout $(git rev-parse HEAD) clean; node $(node -v); $("$PY" -c 'import sys,psycopg;print("python",sys.version.split()[0],"psycopg",psycopg.__version__)')"; echo PREP-OK ;;
 capture)
-  clean_co; quiet; [ ! -e "$BDIR" ] || stop "$BDIR exists; choose a new I409_BDIR" 3
+  clean_co; quiet; pinned "$DR" "$RESTORE_SHA"; serving; [ ! -e "$BDIR" ] || stop "$BDIR exists; choose a new I409_BDIR" 3
   pgenv AFLDB_BACKUP_DATABASE_URL afldb_backup
   step "identity and ledger (read-only session)"; I=$(ident) || stop identity 5; echo "$I"
   IFS=$'\t' read -r D U OID SYS CL RO VER <<< "$I"
@@ -79,11 +102,14 @@ capture)
   L1=$(ledger) || stop ledger 5; N=$(wc -l <<< "$L1"); LAST=$(tail -1 <<< "$L1" | cut -f1)
   [ "$N $LAST" = "120 120_data_issue_adjudications.sql" ] || stop "ledger is $N $LAST, this packet was reviewed at 120" 5
   install -d -m 700 "$BDIR" || stop mkdir 6
+  DR_ENV=$ENVF bash "$DR" facts afldb_dev "$BDIR/facts.txt" || stop "restore fingerprint" 7
   STAMP=$(date -u +%Y%m%dT%H%M%SZ); NAME=afldb_dev-$STAMP; T0=$(date -u +%FT%T.%6NZ)
   step "pg_dump (single read-only snapshot)"
   PGOPTIONS='-c default_transaction_read_only=on' PGAPPNAME=afldb-i409-backup timeout --kill-after=30 900 "$PGBIN/pg_dump" --format=custom --compress=6 --no-owner \
     --lock-wait-timeout=5s --file="$BDIR/$NAME.dump" 2> "$BDIR/pg-dump.stderr" || stop "pg_dump failed; see $BDIR/pg-dump.stderr" 7
   T1=$(date -u +%FT%T.%6NZ); [ -s "$BDIR/pg-dump.stderr" ] && stop "pg_dump wrote to stderr" 7
+  DR_ENV=$ENVF bash "$DR" facts afldb_dev "$BDIR/facts-after.txt" || stop "restore fingerprint" 7
+  cmp -s "$BDIR/facts.txt" "$BDIR/facts-after.txt" || { diff "$BDIR/facts.txt" "$BDIR/facts-after.txt"; stop "DEV was written to during the capture (lines above): use a new I409_BDIR and capture again" 8; }
   L2=$(ledger) || stop ledger 5; [ "$L1" = "$L2" ] || stop "ledger changed during the capture" 8
   printf '%s\n' "$L1" > "$BDIR/ledger.tsv"
   ( unset PGPASSWORD; export AFLDB_BACKUP_DATABASE_URL; AFLDB_BACKUP_DATABASE_URL=$(dsn AFLDB_BACKUP_DATABASE_URL); node "$KIT" AFLDB_BACKUP_DATABASE_URL live ) > "$BDIR/live-counts.json" || stop counts 5
@@ -94,7 +120,7 @@ capture)
     fs.writeFileSync(`${e.B}/${e.NAME}.provenance.json`,JSON.stringify({format:"afldb.v2.capture-provenance.2",decision:"ISSUE409-DEV",source_identity:{host:e.XHOST,database:e.D,role:e.U,cluster:e.CL,version:e.VER,database_oid:e.OID,system_identifier:e.SYS},
       captured_start_utc:e.T0,captured_end_utc:e.T1,observed_ledger:ledger,ledger_unchanged_across_capture:true,archive:e.NAME+".dump",archive_sha256:e.SHA,archive_toc_entries:Number(e.TOC),
       restore_status:"Unverified at capture; see verify."},null,2)+"\n",{flag:"wx",mode:0o600});' || stop sidecar 9
-  ( cd "$BDIR" && sha256sum "$NAME.dump" "$NAME.provenance.json" live-counts.json ledger.tsv > SHA256SUMS )
+  ( cd "$BDIR" && sha256sum "$NAME.dump" "$NAME.provenance.json" live-counts.json ledger.tsv facts.txt > SHA256SUMS )
   echo "dump $BDIR/$NAME.dump sha256 $SHA toc $TOC"; echo CAPTURE-OK ;;
 verify)
   clean_co; (cd "$BDIR" && sha256sum -c --quiet SHA256SUMS) || stop "backup checksums" 3
@@ -123,17 +149,11 @@ plan)
   step "ceremony plan (read-only, NON-rehearsal)"
   "$PY" "$TOOL" plan --target "$EV/target.json" --core-tar "$IN/core.tar" --staging-dir "$EV/staging-$S" --backup "$EV/backup-I333.json" --backup-file "$DUMP" --restore-evidence "$EV/restore-evidence.json" --out "$OUT" || stop "plan refused" 6
   unset AFLDB_GAP029_DSN
-  "$PY" - "$OUT" <<'PYEOF'
-import json, sys
-p = json.load(open(sys.argv[1])); n = p["newRows"]; b = p["baseline"]["operation"]
-print("PLAN-FILE", sys.argv[1]); print("PLAN-DIGEST", p["digest"]); print("EXPIRES", p["expiresAt"], "REVISION", p["revision"], "REHEARSAL", p["rehearsal"])
-print("NEW-ROWS", n["count"], "MATCHES", n["matches"], "NEW-ROWS-DIGEST", n["digest"])
-print("STORED match_coaches", b["matchCoaches"]["rows"], "coaches", b["coaches"]["rows"], "matches2026", b["matches2026"]["rows"], "coachOverrides", b["coachOverrides"]["rows"])
-print("READ-SESSION", json.dumps(p["readSession"], sort_keys=True)); print("PER-COACH", json.dumps(n["perCoach"], sort_keys=True))
-PYEOF
-  clean_co; echo PLAN-OK ;;
+  show "$OUT"
+  rows_ok "$OUT"; clean_co; echo PLAN-OK ;;
+show) one_plan "${1:-}"; clean_co; show "$PLAN" ;;
 approve)
-  one_plan "${1:-}"; clean_co
+  one_plan "${1:-}"; clean_co; rows_ok "$PLAN"
   "$PY" - "$PLAN" "$R" "${2:?reference}" "${3:?expires YYYY-MM-DDTHH:MM:SSZ}" "$EV/approval.json" <<'PYEOF' || stop "no approval was created" 3
 import json, os, sys
 from datetime import datetime, timezone
@@ -156,14 +176,14 @@ state)
   case "$WANT" in any) ;; baseline) grep -q '^STATE BASELINE' <<< "$O" || stop "verdict is not BASELINE" 7 ;; present) grep -q '^STATE PLANNED RESULT PRESENT' <<< "$O" || stop "verdict is not PLANNED RESULT PRESENT" 7 ;; *) stop "bad expectation" 2 ;; esac
   echo "VERDICT-OK $WANT" ;;
 apply)
-  one_plan "${1:-}"; clean_co; quiet; [ -f "$EV/approval.json" ] || stop "no approval" 3
+  one_plan "${1:-}"; clean_co; quiet; [ -f "$EV/approval.json" ] || stop "no approval" 3; rows_ok "$PLAN"; serving
   H=$(date +%H%M); [[ "$H" < 0230 || "$H" > 0544 ]] || stop "host time $H is inside 02:30-05:44 (possible 03:00 reboot, nightly settle)" 4
   export AFLDB_GAP029_DSN AFLDB_GAP029_WRITE_DSN; AFLDB_GAP029_DSN=$(dsn AFLDB_BACKUP_DATABASE_URL); AFLDB_GAP029_WRITE_DSN=$(dsn AFLDB_IMPORT_DATABASE_URL)
   step APPLY
   "$PY" "$TOOL" apply --plan "$PLAN" --approval "$EV/approval.json" --backup-file "$(ls "$BDIR"/afldb_dev-*.dump)" --restore-evidence "$EV/restore-evidence.json" --out "$EV/apply-$(date -u +%Y%m%dT%H%M%SZ).json"; RC=$?
   echo "apply exit $RC (0 COMMITTED_VERIFIED, 1 REFUSED_BEFORE_MUTATION, 2 ROLLED_BACK, 3-5 see the tool header). Always run state next; never re-run apply first."; exit $RC ;;
 rollback)
-  one_plan "${1:-}"; clean_co; quiet; shift
+  one_plan "${1:-}"; clean_co; quiet; pinned "$HERE/i409-rollback.py" "$ROLLBACK_SHA"; shift
   export AFLDB_GAP029_WRITE_DSN; AFLDB_GAP029_WRITE_DSN=$(dsn AFLDB_IMPORT_DATABASE_URL)
   step ROLLBACK; "$PY" "$HERE/i409-rollback.py" "$CAND" "$PLAN" "$@"; RC=$?; echo "rollback exit $RC"; exit $RC ;;
 stop-verify) IR stop ;;
