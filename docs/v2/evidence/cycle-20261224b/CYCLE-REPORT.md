@@ -16,7 +16,7 @@ candidate) is unchanged, and nothing merged in this cycle is in it. Sources: the
   owner's "must not be hidden" rule (section 6).
 - **ISSUE-406:** every reproduced defect is fixed. The Safari and NVDA checks are **not done**, so it stays open.
 - **ISSUE-409, 419, 426, 428** are prepared and rehearsed. Each now waits for an owner decision or an attended owner run.
-- **New:** 430, 431, 432, 433, 435, 436, 437 (open) and 434 (resolved). Open issues: 19 to 26.
+- **New:** 430, 431, 432, 433, 435, 436, 437, 438 (open) and 434 (resolved). Open issues: 19 to 27.
 - **ISSUE-433** is fixed and reviewed, and is to be merged after the DEV deployment: PR **TODO-DEPLOY**.
 - **Primary repository consolidation:** planned and rehearsed, **not performed** (section 12).
 - **Consolidated validation of candidate `0658beff`: PASS.** No defect introduced by this release and no deployment blocker was found (section 4).
@@ -157,6 +157,7 @@ The owner's numbered topics 7 to 14 are here and in sections 6 and 8.
 | 435 | Firefox freezes on long club pages. Carlton at 390 px, light: Footy Record 79.0 s (97.3 s at `035bc2ad`), Stats Desk 89.2 s, Classic (live) 1.6 s; Richmond similar. Not timed: Club Archive, and Stats Desk at `035bc2ad` | cause not investigated; blocks activating those designs |
 | 436 | a test base copied before its first `VACUUM` made three tests time out (reproduced; the original copy's state is inferred). By reading only, not measured: the promotion runbook has no `VACUUM` or `ANALYZE` between restore and serving | document fixes and a decision |
 | 437 | a home and away reversal on one id leaves the stored fixture out of date | to be closed before production first settles 2027 fixtures |
+| 438 | a club's upcoming panel drops an unplayed game the day after its stored date. The owner approved keeping it with a "check date" label | being built on a local branch; not in this cycle's DEV deployment |
 | 332, 357, 384, 425 | records brought up to date | unchanged |
 
 ## 6. Fixture limits the owner should know
@@ -165,8 +166,8 @@ The owner's numbered topics 7 to 14 are here and in sections 6 and 8.
 
 1. **L-6: a genuine unplayed game can leave the club's upcoming panel.** If its stored date is out of date and already past, it drops out the day after that
    date. **This touches the owner's rule** that such a fixture "must not be hidden ... because of stale scheduling information". The behaviour is older than this
-   cycle, the game stays on the season page, and from the third day it reads "No linked result" and administrators are warned. The coordinator has recommended a
-   follow-up: keep such games in the panel with a "check date" label. **The owner has not yet answered.**
+   cycle, the game stays on the season page, and from the third day it reads "No linked result" and administrators are warned. **The owner has decided** (25 December)
+   to keep such games in the panel with a "check date" label. That is ISSUE-438, not in this cycle's DEV deployment.
 2. **L-7 and limit 2: a result can be linked to the wrong one of two games between the same clubs** when the result has no provider id, or when an administrator's
    fixture has none and the provider fixture that owns the result is not held. Nothing stored tells the two games apart. Results from the AFL API settle carry the id.
 3. A postponed game reissued under a new id is listed twice in the club's upcoming panel until ISSUE-432.
@@ -229,12 +230,12 @@ The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 Ja
 | `.codex/` | added to the shared local exclude file | every copy left in place |
 | 431 | "allow admins to void replaced fixtures, as recommended" | later: "Do not ship an irreversible void action that cannot satisfy these requirements." |
 | 432 | "I approve development of a permanent administrative mechanism for explicitly associating superseded or postponed fixtures with their replacement fixture." | "Do not apply additional migrations to shared DEV or production without separate approval." |
+| 438 (429, L-6) | "keep past-dated games in the upcoming panel, as recommended" (25 December) | with a "check date" label; after this cycle's DEV deployment |
 
 **Open:**
 
 - **351** ([options and recommendations](351/RELEASE-READINESS.md), section 5): OD-1 and the Q2 basis; OD-6, sending Astra part 1; OD-12; OD-3 and OD-4, production
   Phases 0 to 4; the docker and user-unit authorisation for the owed harnesses; OD-2, the date; OD-7 and OD-7a; OD-14, the disk and memory floor; OD-15, the `main` freeze.
-- **429, L-6:** whether to keep games with an out-of-date past date in the upcoming panel with a "check date" label (recommended).
 - 362: the rest of tiers B4 and B5; three lint reports; the history packet (recommended: nothing now); the DEV `postgres` password check and the published
   admin login; whether the commit-identity check should fail instead of warn.
 - 409: the DEV write. 419: O-419-DEV-1, O-419-DEV-2, the DEV restore as rollback, the birth-date run.
@@ -253,7 +254,7 @@ The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 Ja
 
 - **High (1):** 367
 - **Medium (13):** 332, 351, 352, 357, 376, 419, 428, 429, 430, 432, 433, 435, 437
-- **Low (12):** 362, 383, 384, 405, 406, 408, 409, 414, 425, 426, 431, 436
+- **Low (13):** 362, 383, 384, 405, 406, 408, 409, 414, 425, 426, 431, 436, 438
 
 **TODO-DEPLOY:** 429 and 430 may close after their DEV checks, and 433 when its fix is merged.
 
