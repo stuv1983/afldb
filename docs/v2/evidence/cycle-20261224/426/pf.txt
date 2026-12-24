@@ -1,0 +1,46 @@
+== pf m1 2026-12-23T21:50:23Z dir src head 9535056c06861a311aeed3b8cb65b7fabcb9fef5 node v22.23.2 status 0
+pf-copy-m1 rc=0 3s 2026-12-23T21:50:26Z
+pf-run-m1 rc=1 1965s 2026-12-23T22:23:11Z
+       × records the conflicting values and their source, applies no date, and keeps NULL as unknown 530ms
+       × a NULL stored date is held only by an acceptance that kept it unknown; a version-1 resolution never holds 919ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/dob-enrichment-issues.test.ts > DOB enrichment issue reconciliation (AFLDB-ISSUE-090) > AFLDB-ISSUE-426: internal register conflicts > records the conflicting values and their source, applies no date, and keeps NULL as unknown
+ FAIL  tests/integration/dob-enrichment-issues.test.ts > DOB enrichment issue reconciliation (AFLDB-ISSUE-090) > AFLDB-ISSUE-426: internal register conflicts > a NULL stored date is held only by an acceptance that kept it unknown; a version-1 resolution never holds
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 167 passed (169)
+pf-drop-m1 rc=0 1s 2026-12-23T22:23:12Z
+== pf m1 done 2026-12-23T22:23:12Z
+== pf m2 2026-12-23T22:26:10Z dir src head 21db9f16f36f60827f16672cde047cd6a3e68a12 node v22.23.2 status 0
+pf-copy-m2 rc=0 16s 2026-12-23T22:26:26Z
+pf-run-m2 rc=1 1913s 2026-12-23T22:58:19Z
+       × a NULL stored date is held only by an acceptance that kept it unknown; a version-1 resolution never holds 1409ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/dob-enrichment-issues.test.ts > DOB enrichment issue reconciliation (AFLDB-ISSUE-090) > AFLDB-ISSUE-426: internal register conflicts > a NULL stored date is held only by an acceptance that kept it unknown; a version-1 resolution never holds
+ Test Files  1 failed (1)
+      Tests  1 failed | 35 passed (36)
+pf-drop-m2 rc=0 1s 2026-12-23T22:58:20Z
+== pf m2 done 2026-12-23T22:58:20Z
+== pf m3 2026-12-23T22:59:41Z dir src head a21b586185e2fae324aa129875d46610a2b32e41 node v22.23.2 status 0
+pf-copy-m3 rc=0 5s 2026-12-23T22:59:46Z
+== pf s2 2026-12-23T23:29:48Z dir src122 head 23c83b3240aab3c741d0046599e37d564025624b node v22.23.2 status 0
+pf-copy-s2 rc=0 20s 2026-12-23T23:30:08Z
+pf-run-m3 rc=0 2605s 2026-12-23T23:43:11Z
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
+pf-drop-m3 rc=0 1s 2026-12-23T23:43:12Z
+== pf m3 done 2026-12-23T23:43:12Z
+pf-run-s2 rc=1 3327s 2026-12-24T00:25:35Z
+       × a NULL stored date is held only by an acceptance that kept it unknown; a version-1 resolution never holds 1359ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/dob-enrichment-issues.test.ts > DOB enrichment issue reconciliation (AFLDB-ISSUE-090) > AFLDB-ISSUE-426: internal register conflicts > a NULL stored date is held only by an acceptance that kept it unknown; a version-1 resolution never holds
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 204 passed (205)
+pf-drop-s2 rc=0 0s 2026-12-24T00:25:35Z
+== pf s2 done 2026-12-24T00:25:35Z
+== pf s3 2026-12-24T00:25:45Z dir src122 head 3f31b54d41319e21821bf1503d4189f16ee6a421 node v22.23.2 status 0
+pf-copy-s3 rc=0 3s 2026-12-24T00:25:48Z
+pf-run-s3 rc=0 1129s 2026-12-24T00:44:37Z
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+pf-drop-s3 rc=0 0s 2026-12-24T00:44:37Z
+== pf s3 done 2026-12-24T00:44:38Z

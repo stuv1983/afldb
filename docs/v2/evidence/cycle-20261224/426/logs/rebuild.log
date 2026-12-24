@@ -1,0 +1,830 @@
+isolated-pg: afldb_v2_rb_j426_test verified (cluster afldb_v2_isolated, 127.0.0.1:55965); running node
+AFLDB clean test rebuild (AFLDB-ISSUE-093 §10)
+  target        : afldb_v2_rb_j426_test (V2 isolated local rebuild (tools/v2/isolated-pg.ts cluster); --target)
+  credentials   : AFLDB_TEST_DATABASE_URL + AFLDB_TEST_IMPORT_DATABASE_URL
+  fitzRoy label : c2-2026-final-core-v1 (ACCEPTED canonical full-history baseline)
+  draftguru     : annual-html-20260826 (no bridge dataset)
+  WARNING: NO BRIDGE (--draftguru-bridge not given) — draft picks will be UNLINKED; Grid Solver draft builders will be near-empty (AFLDB-ISSUE-379)
+  afl_api owner : census of 1897..2026 excluding in-progress 2027 before the capture; any afl_api-owned completed-season match refuses the rebuild (AFLDB-ISSUE-233 D-233-3)
+  afl_api ids   : captured to /mnt/ssd/afldb-cycle-20261224/J/capture-root/afldb_v2_rb_j426_test/, reinstated after draftguru
+snapshot scan summary
+  matches                      17056
+  matches_with_player_rows     17056
+  attendance_known             15405
+  players                      13363
+  players_with_dob             947
+  players_with_dob_conflict    0
+  players_with_renumbered_profile 4
+  player_match_rows            695499
+  venues                       52
+  seasons                      1897-2026
+  club_identities              Adelaide, Brisbane Bears, Brisbane Lions, Carlton, Collingwood, Essendon, Fitzroy, Footscray, Fremantle, Geelong, Gold Coast, Greater Western Sydney, Hawthorn, Kangaroos, Melbourne, North Melbourne, Port Adelaide, Richmond, South Melbourne, St Kilda, Sydney, University, West Coast, Western Bulldogs
+  brownlow_round_vote_rows     320861
+profile URL continuity applied (AFLDB-ISSUE-136)
+  2025-charlie-cameron-renumbered-profile      players/C/Charlie_Cameron3.html -> players/C/Charlie_Cameron.html (52 rows, 2025-2026, career games 229 -> 230)
+  2025-jack-graham-renumbered-profile          players/J/Jack_Graham2.html -> players/J/Jack_Graham.html (31 rows, 2025-2026, career games 131 -> 132)
+  2025-jack-ross-renumbered-profile            players/J/Jack_Ross3.html -> players/J/Jack_Ross.html (42 rows, 2025-2026, career games 70 -> 71)
+  2025-jack-williams-renumbered-profile        players/J/Jack_Williams3.html -> players/J/Jack_Williams.html (25 rows, 2025-2026, career games 29 -> 30)
+full-history gates PASSED — identity coverage
+  rows                         695501
+  missing_id                   171
+  missing_url                  0
+  malformed_url                0
+  distinct_ids                 13362
+  distinct_urls                13367
+accepted canonical baseline VERIFIED
+  accepted_label               c2-2026-final-core-v1
+  manifest_sha256              02bbcf932ef71d411c5d5077ae85000ebdbc0896323cf3f57c0e9fa417cf9988
+  artefact_set_sha256          817d594e5c0529b6524c8b211a209b9ef25a500c5c463daad8e3bb7b1eee7b7e
+  raw_artefacts                132
+  acquired_rows                729288
+  contract_version             1
+
+Validation complete in 75.9s (no database access).
+AFLDB DraftGuru import (Stage B2-4/5)
+  snapshot   : annual-html-20260826 (42 year pages, sha256 verified)
+  persons    : 5057
+  picks      : 6810
+  ledger     : 6 explicit decisions
+  bridge     : 0 entries (no bridge dataset supplied)
+
+validate-only: every input check passed. No database was contacted.
+AFLDB-ISSUE-095 ladder witness validation - c2-2026-final-ladder-v1
+
+1. witness binding
+  PASS  the contract classifies ladder as a validation witness
+  PASS  ladder is NOT a required full-history core dataset
+  PASS  the manifest is the label the contract accepts
+  PASS  the tracked manifest matches its accepted sha256
+
+2. manifest shape
+  PASS  manifest is an acquisition, not a probe
+  PASS  manifest requests the ladder dataset only
+  PASS  manifest lists exactly 130 ladder files
+  PASS  manifest row counts total 1640
+
+3. raw artefacts (bytes, schema, per-season structure)
+  PASS  every manifest sha256 matches the file on disk
+  PASS  every file row count matches the manifest
+  PASS  every file carries the exact eight-column contract
+  PASS  no zero-row season
+  PASS  every row's Season matches its file's season
+  PASS  Team is non-empty everywhere
+  PASS  Team is unique within every season
+  PASS  Ladder.Position is complete and unique within every season
+  PASS  the witness's Percentage agrees with its own Score.For/Score.Against
+  PASS  covers exactly 1897-2026
+  PASS  no duplicate season file
+  PASS  total rows = 1640
+  PASS  no season later than the accepted last season is present
+  PASS  no duplicate (label, season) pair
+
+4. historical identity resolution
+  PASS  all 1640 label-season pairs resolve
+  PASS  every resolution lands inside that identity's own era
+  PASS  no season maps two labels onto one club identity
+  PASS  resolved (club identity, season) pairs are unique
+
+All checks passed.
+{"afl_api_artefacts": [], "artefact": "/mnt/ssd/afldb-cycle-20261224/J/src/data/brownlow/season-votes.csv", "csv_sha256": "042a8fca776f3c3879585daa6524690d48add5e67f60c3f8dbdf5e5dc5c70059", "first_season": 1924, "identity": "/mnt/ssd/afldb-cycle-20261224/J/src/data/brownlow/player-identity.csv", "identity_csv_sha256": "17b512e48374c12d2f666194aa99c7c713db57643ce5b31cc67f9f8931493c61", "identity_evidence": {"operator": 6, "round_vote_witness": 20, "unique_name_span": 153}, "identity_gap_players": 174, "identity_override_players": 5, "identity_override_rows": 14, "identity_players": 179, "identity_rows": 539, "ineligible_rows": 3, "last_season": 2025, "link_status_counts": {"resolved": 1062, "unique": 15058}, "manifest": "/mnt/ssd/afldb-cycle-20261224/J/src/data/brownlow/season-votes.manifest.json", "null_counts": {"eligible_rank": 3, "games": 0, "one_vote_games": 9003, "polling_games": 4928, "three_vote_games": 10589, "two_vote_games": 10568, "vote_rank": 0}, "ok": true, "players": 4275, "rows": 16120, "seasons": 98, "source_key": "afltables", "votes_total": 79113, "winners": 112}
+AFLDB height enrichment (AFL Tables player_details register)
+  register c2-2026-final-core-v1: 16,731 rows, 15,888 with a height
+  player_stats files verified: c2-2026-final-core-v1 (130)
+  done (validate only) in 1.4s
+AFLDB height evidence (Wikipedia infobox, tracked adjudication set)
+  height-evidence-wikipedia.csv: 84 rows, shape verified
+  done (validate only) in 0.0s
+AFLDB height evidence (AFL API season rosters)
+  rosters-20260905: 15 season artefacts verified (2012-2026)
+  done (validate only) in 1.0s
+AFLDB birth-date enrichment (AFL Tables all-time club lists)
+  club-lists-20260905: 21 club artefacts verified, 16,731 rows
+  done (validate only) in 2.1s
+AFLDB coaches import (AFL Tables coach pages + fitzRoy per-match Coach column)
+  coaches-20260905: 386 index rows, 386 pages verified; raw bytes verified (387 files); AFLDB-COACH-RAW-REPLAY VERIFIED: raw bundle coaches-20260905-raw.tar sha256 2468569067209ec3810b5bbcc45cb8d75c616f69517bac8531fbffa47c661e4a replayed (387 members): coaches_index 525ae8876786a2bb006f8be91fc29f860e12e765eb12316c5f9da9ed6ef142ef, coach_pages ec4959a40fc56a6ff6e15b6a91a4bd81cc75326c507440cf98b4ed60f853113b equal to the replay, the manifest and the loaded files
+  fitzRoy player_stats files verified: c2-2026-final-core-v1 + [] = 130 files
+  done (validate only) in 38.2s
+AFLDB father–son selections (tracked Wikipedia-derived artefact)
+  father-son-selections.csv: 127 selections, shape verified; provenance revision 1370239415
+  done (validate only) in 0.0s
+AFLDB football-family siblings (tracked Wikipedia-derived artefact)
+  sibling-relationships.csv: 499 sibling pairs, shape verified; provenance revision 1365040810
+  done (validate only) in 0.0s
+AFLDB after-the-siren kicks (tracked, cited Wikipedia-derived artefact)
+  after-siren-events.csv: 126 events, shape verified; page 11694586, inspected revision 1371785656
+    events                                   126
+    premiership_season_events                121
+    other_competition_events                   5
+    goal_won                                  62
+    behind_won                                 6
+    goal_drew                                  9
+    behind_drew                                3
+    missed                                    46
+    missed_behind                             21
+    missed_no_score                           25
+    premiership_season_scored_and_won         64
+    premiership_season_scored_and_won_players        62
+    siren_end_of_extra_time                    1
+    siren_end_of_regulation                    1
+    uncited                                    1
+    score_arithmetic_defects                   1
+    adjudicated                                4
+    repeat_markers_stripped                    2
+  done (validate only) in 0.0s
+Pinned source data/records/first-kick-goal.source.json:
+  extract   /mnt/ssd/afldb-cycle-20261224/J/src/data/records/first-kick-goal.csv  sha256 8f234f3b76ce… OK, 334 rows
+  manifest  /mnt/ssd/afldb-cycle-20261224/J/src/data/records/first-kick-goal-ids.csv  sha256 72e348a24b53… OK, 334 active ids
+  join      exact: every extract row has an active id and every active id a row
+Parsed 334 rows from /mnt/ssd/afldb-cycle-20261224/J/src/data/records/first-kick-goal.csv
+  annotated rows:            74
+  goals with first n kicks:  n=2:33 n=3:8 n=4:2 n=6:1
+  no further career goals:   23
+  no further career kicks:   4
+  kickless matches before:   5
+  season range:              1911-2026
+  names with corrupt text:   1
+    line 189: "Setanta Ã hAilpÃ­n" -> override "Setanta OhAilpin"
+
+--validate-only: 334 rows, 334 stable ids, exact manifest join; no database touched.
+    isolated server verified: cluster afldb_v2_isolated, marker present, current_database afldb_v2_rb_j426_test
+==> PRECHECK — every required input, before anything is destroyed
+==> AFL API OWNERSHIP CENSUS — refuse if any completed season in 1897..2026 excluding in-progress 2027 holds an afl_api-owned canonical match (read-only, before anything is captured or destroyed)
+psql:<stdin>:16: WARNING:  AFLDB-REBUILD-IDENTITY database=afldb_v2_rb_j426_test current_user=afldb_owner session_user=afldb_owner
+psql:<stdin>:65: WARNING:  AFLDB-AFL-API-OWNERSHIP-CENSUS database=afldb_v2_rb_j426_test
+psql:<stdin>:65: WARNING:  AFLDB-AFL-API-OWNERSHIP-CENSUS scope first_season=1897 last_season=2026 excluded=2027
+psql:<stdin>:65: WARNING:  AFLDB-AFL-API-OWNERSHIP-CENSUS schema_absent
+psql:<stdin>:65: WARNING:  AFLDB-AFL-API-OWNERSHIP-CENSUS verdict=pass total=0
+==> AFL API ADJUDICATIONS — capture the human identity ledger, the importer-created identities AND the manual player registrations before anything is destroyed
+    captured 0 adjudication row(s), 0 importer identity row(s) and 0 manual player registration(s) (no ledger table yet: migration 104 not applied)
+    file    : ../capture-root/afldb_v2_rb_j426_test/afl-api-identities.capture.json
+    sha256  : 7ae18b9da9a20b6ec7473399557bd7fc76ab45631b0d4158a0d036aaeb1f7784
+    payload : 8c4303f8dd7d10dacb6234bb6306567af06bdfdbae3e7e077f510a0db69fac12
+    marker  : set
+==> DATABASE RESET — clear afldb_v2_rb_j426_test
+==> MIGRATIONS — the complete tracked set
+AFLDB migrations -> test (afldb_owner@127.0.0.1:55965/afldb_v2_rb_j426_test)
+  120 migration file(s), 0 already applied
+
+  applying 001_foundations.sql ... ok (2102 ms)
+  applying 002_core_entities.sql ... ok (9750 ms)
+  applying 003_matches.sql ... ok (1185 ms)
+  applying 004_player_match_stats.sql ... ok (994 ms)
+  applying 005_brownlow_awards.sql ... ok (5799 ms)
+  applying 006_draft_relationships.sql ... ok (4930 ms)
+  applying 007_derived_stats.sql ... ok (3931 ms)
+  applying 008_search.sql ... ok (316 ms)
+  applying 009_fix_name_normalisation.sql ... ok (119 ms)
+  applying 010_import_role_truncate.sql ... ok (147 ms)
+  applying 011_import_role_sequences.sql ... ok (112 ms)
+  applying 012_clubs_deferrable_identity.sql ... ok (80 ms)
+  applying 013_drop_season_premier_fk.sql ... ok (78 ms)
+  applying 014_staging_schema.sql ... ok (197 ms)
+  applying 015_brownlow_grain_and_coverage.sql ... ok (628 ms)
+  applying 016_brownlow_grain_availability.sql ... ok (76 ms)
+  applying 017_club_organizations.sql ... ok (627 ms)
+  applying 018_player_birth_evidence.sql ... ok (703 ms)
+  applying 019_draft_persons.sql ... ok (1143 ms)
+  applying 020_attendance_provenance.sql ... ok (266 ms)
+  applying 021_club_organizations_reloadable.sql ... ok (115 ms)
+  applying 022_match_result_integrity.sql ... ok (118 ms)
+  applying 023_auth_submissions.sql ... ok (3527 ms)
+  applying 024_beta_join_requests.sql ... ok (827 ms)
+  applying 025_staging_aflw.sql ... ok (1632 ms)
+  applying 026_aflw_read_model.sql ... ok (113 ms)
+  applying 027_aflw_read_model_fixes.sql ... ok (115 ms)
+  applying 028_totp_replay_guard.sql ... ok (153 ms)
+  applying 029_admin_roles.sql ... ok (110 ms)
+  applying 030_admin_invites.sql ... ok (811 ms)
+  applying 031_afldb_app_read_only_fix.sql ... ok (117 ms)
+  applying 032_auth_reads_matches_venues.sql ... ok (119 ms)
+  applying 033_contributor_role.sql ... ok (86 ms)
+  applying 034_site_settings.sql ... ok (873 ms)
+  applying 035_early_access_answers.sql ... ok (79 ms)
+  applying 036_unlimited_access_codes.sql ... ok (81 ms)
+  applying 037_site_media.sql ... ok (376 ms)
+  applying 038_site_media_not_public.sql ... ok (37 ms)
+  applying 039_app_read_is_fail_closed.sql ... ok (195 ms)
+  applying 040_password_reset.sql ... ok (38 ms)
+  applying 041_fk_indexes_and_dead_indexes.sql ... ok (1062 ms)
+  applying 042_awards_natural_keys.sql ... ok (534 ms)
+  applying 043_submission_content_lookup.sql ... ok (137 ms)
+  applying 044_schema_integrity.sql ... ok (1154 ms)
+  applying 045_import_write_is_fail_closed.sql ... ok (354 ms)
+  applying 046_nl_search_log.sql ... ok (415 ms)
+  applying 047_nl_search_log_observability.sql ... ok (717 ms)
+  applying 048_nl_search_log_jsonb_repair.sql ... ok (33 ms)
+  applying 049_nl_search_feedback.sql ... ok (240 ms)
+  applying 050_nl_search_fk_indexes.sql ... ok (159 ms)
+  applying 051_nl_search_run_tag.sql ... ok (78 ms)
+  applying 052_app_health_events.sql ... ok (327 ms)
+  applying 053_player_achievements.sql ... ok (362 ms)
+  applying 054_fix_player_achievement_comments.sql ... ok (5 ms)
+  applying 055_nl_search_log_achievement_grain.sql ... ok (118 ms)
+  applying 056_player_link_review.sql ... ok (514 ms)
+  applying 057_data_edits.sql ... ok (88 ms)
+  applying 058_data_edits_editor_entities.sql ... ok (44 ms)
+  applying 059_honour_team_member_identity.sql ... ok (84 ms)
+  applying 060_wikipedia_22_under_22_source.sql ... ok (3 ms)
+  applying 061_award_winner_sort_order.sql ... ok (39 ms)
+  applying 062_player_match_period_stats.sql ... ok (240 ms)
+  applying 063_external_current_match_sources.sql ... ok (316 ms)
+  applying 064_matches_external_provenance.sql ... ok (85 ms)
+  applying 065_career_frees_derived.sql ... ok (40 ms)
+  applying 066_atomic_audit_import_grants.sql ... ok (40 ms)
+  applying 067_player_link_match_candidates.sql ... ok (481 ms)
+  applying 068_import_reads_link_resolutions.sql ... ok (42 ms)
+  applying 069_draft_source_identity.sql ... ok (207 ms)
+  applying 070_import_reads_link_suggestions.sql ... ok (75 ms)
+  applying 071_audit_link_fk_indexes.sql ... ok (306 ms)
+  applying 072_dob_conflict_ownership.sql ... ok (115 ms)
+  applying 073_data_overrides.sql ... ok (198 ms)
+  applying 074_source_observation_spine.sql ... ok (147 ms)
+  applying 075_data_overrides_fk_index.sql ... ok (18 ms)
+  applying 076_afltables_settle_projections.sql ... ok (236 ms)
+  applying 077_afl_api_lineups.sql ... ok (139 ms)
+  applying 078_data_overrides_admin_write.sql ... ok (4 ms)
+  applying 079_nl_search_log_head_to_head_grain.sql ... ok (3 ms)
+  applying 080_external_grids.sql ... ok (126 ms)
+  applying 081_nl_search_telemetry_clear.sql ... ok (5 ms)
+  applying 082_auth_audit_log_jsonb_repair.sql ... ok (5 ms)
+  applying 083_canonical_auto_apply.sql ... ok (60 ms)
+  applying 084_round_type_wildcard_final.sql ... ok (3 ms)
+  applying 085_matches_is_finals_series.sql ... ok (99 ms)
+  applying 086_player_height_evidence.sql ... ok (16 ms)
+  applying 087_coaches.sql ... ok (63 ms)
+  applying 088_father_son_link_checks.sql ... ok (40 ms)
+  applying 089_after_siren_kicks.sql ... ok (67 ms)
+  applying 090_players_height_evidence_fk_index.sql ... ok (8 ms)
+  applying 091_access_code_delete.sql ... ok (2 ms)
+  applying 092_nl_search_log_coach_record_grain.sql ... ok (3 ms)
+  applying 093_nl_search_log_after_siren_grain.sql ... ok (3 ms)
+  applying 094_brownlow_admin_workflow.sql ... ok (117 ms)
+  applying 095_coach_admin_overrides.sql ... ok (4 ms)
+  applying 096_season_list_members.sql ... ok (65 ms)
+  applying 097_fixtures.sql ... ok (69 ms)
+  applying 098_club_leadership.sql ... ok (313 ms)
+  applying 099_normalise_unicode_whitespace.sql ... ok (39 ms)
+  applying 100_nl_search_log_family_grain.sql ... ok (38 ms)
+  applying 101_awards_honours_lifecycle.sql ... ok (275 ms)
+  applying 102_special_records_lifecycle.sql ... ok (109 ms)
+  applying 103_afl_api_match_projections.sql ... ok (712 ms)
+  applying 104_afl_api_identity_adjudications.sql ... ok (546 ms)
+  applying 105_prod_actor_lifecycle_assertion.sql ... ok (4 ms)
+  applying 106_afl_api_identity_corrected_action.sql ... ok (4 ms)
+  applying 107_canonical_applications_delete_audit.sql ... ok (3 ms)
+  applying 108_import_reads_data_edits.sql ... ok (3 ms)
+  applying 109_import_reads_player_match_period_stats.sql ... ok (2 ms)
+  applying 110_match_sheet_player_match_stats_authority.sql ... ok (3 ms)
+  applying 111_curated_award_proposals.sql ... ok (71 ms)
+  applying 112_derived_award_results.sql ... ok (52 ms)
+  applying 113_brownlow_eligibility_decisions.sql ... ok (57 ms)
+  applying 114_award_projections_and_curated_revisions.sql ... ok (53 ms)
+  applying 115_adjudication_supersession_fk_index.sql ... ok (4 ms)
+  applying 116_brownlow_correction_receipts.sql ... ok (47 ms)
+  applying 117_brownlow_provider_eligibility_unknown.sql ... ok (3 ms)
+  applying 118_fixtures_unconfirmed_participants.sql ... ok (4 ms)
+  applying 119_draftguru_gate_app_read.sql ... ok (3 ms)
+  applying 120_data_issue_adjudications.sql ... ok (60 ms)
+
+Applied 120 migration(s).
+==> PRIVILEGES — reconcile roles from the registries
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+psql:tools/maintenance/privileges.sql:200: NOTICE:  afldb_app: 58 public relations readable, 26 revoked
+psql:tools/maintenance/privileges.sql:523: NOTICE:  afldb_import: 47 registered tables writable, 37 relations revoked
+psql:tools/maintenance/privileges.sql:705: NOTICE:  afldb_auth: grants applied on 41 of 41 tables, 43 other relations revoked
+psql:tools/maintenance/privileges.sql:789: NOTICE:  nl_search_telemetry_clear(): PUBLIC revoked, afldb_auth EXECUTE granted
+psql:tools/maintenance/privileges.sql:858: NOTICE:  assert_viable_super_admin_actor(): PUBLIC revoked, afldb_import EXECUTE granted
+psql:tools/maintenance/privileges.sql:912: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+==> REFERENCE DATA — tracked canonical datasets
+AFLDB reference data load
+  data:   /mnt/ssd/afldb-cycle-20261224/J/src/data/reference
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+
+  [sources] source registry (upsert by key)
+    sources                                   14
+  [seasons] season range, league eras, status
+    seasons                                  131  (1897-2027; 1 in progress)
+  [clubs] club identities, aliases, organizations, relations
+    clubs                                     24  (18 current)
+    club_aliases                              48
+    club_organizations                        21  (3 relations)
+  [coverage] stat definitions and historical stat coverage
+    stat_definitions                          24
+    stat_availability                      3,120  (1159 season/stat pairs recorded)
+==> FITZROY CORE — c2-2026-final-core-v1
+snapshot scan summary
+  matches                      17056
+  matches_with_player_rows     17056
+  attendance_known             15405
+  players                      13363
+  players_with_dob             947
+  players_with_dob_conflict    0
+  players_with_renumbered_profile 4
+  player_match_rows            695499
+  venues                       52
+  seasons                      1897-2026
+  club_identities              Adelaide, Brisbane Bears, Brisbane Lions, Carlton, Collingwood, Essendon, Fitzroy, Footscray, Fremantle, Geelong, Gold Coast, Greater Western Sydney, Hawthorn, Kangaroos, Melbourne, North Melbourne, Port Adelaide, Richmond, South Melbourne, St Kilda, Sydney, University, West Coast, Western Bulldogs
+  brownlow_round_vote_rows     320861
+profile URL continuity applied (AFLDB-ISSUE-136)
+  2025-charlie-cameron-renumbered-profile      players/C/Charlie_Cameron3.html -> players/C/Charlie_Cameron.html (52 rows, 2025-2026, career games 229 -> 230)
+  2025-jack-graham-renumbered-profile          players/J/Jack_Graham2.html -> players/J/Jack_Graham.html (31 rows, 2025-2026, career games 131 -> 132)
+  2025-jack-ross-renumbered-profile            players/J/Jack_Ross3.html -> players/J/Jack_Ross.html (42 rows, 2025-2026, career games 70 -> 71)
+  2025-jack-williams-renumbered-profile        players/J/Jack_Williams3.html -> players/J/Jack_Williams.html (25 rows, 2025-2026, career games 29 -> 30)
+
+AFLDB fitzRoy core import
+  snapshot: /mnt/ssd/afldb-cycle-20261224/J/src/data/sources/afltables/fitzroy_core/c2-2026-final-core-v1
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+
+  [venues]
+    venues                                    52
+  [players]
+    players                               13,363
+  [aliases]
+    player_name_aliases                        2  inserted of 2 tracked
+  [matches]
+    matches                               17,056
+    match_period_scores                  136,448
+  [stats]
+    player_match_stats                   695,499  (98.3s)
+  [brownlow]
+    brownlow_round_votes                 320,861  (320861 resolved to a match, 0 unresolved)
+
+Completed in 299.7s
+==> HEIGHTS — AFL Tables register (c2-2026-final-core-v1)
+AFLDB height enrichment (AFL Tables player_details register)
+  register c2-2026-final-core-v1: 16,731 rows, 15,888 with a height
+  player_stats files verified: c2-2026-final-core-v1 (130)
+  aggregates 16,734 (url, club) pairs
+    mapped                                16,713
+    unmatched                                  9
+    ambiguous                                  0
+    name_mismatch                              9
+    mapped rows with a height             15,870
+    distinct profile urls with a height    12,580
+    urls asserting two heights                 0
+    jumper corroboration checked          14,639  9 disagree (informational: the register prints one guernsey, the match rows several)
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+  canonical side
+    mapped rows with no canonical player         0  (profile url not in external_identities on this database)
+    canonical players receiving height    12,579
+    already present and agreeing               0
+    disagree with the existing value           0  (kept, data_issue)
+    two heights for one player                 0  (no fill, data_issue)
+  batch 7: filled 12,579, evidence rows 12,579, rejections 18; done in 40.6s
+==> HEIGHTS (AFL API) — corroborating evidence, rosters-20260905
+AFLDB height evidence (AFL API season rosters)
+  rosters-20260905: 15 season artefacts verified (2012-2026)
+    distinct providerIds                   2,395
+    providerIds with at least one height     2,393
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+  canonical players with a match since 2012: 1,917
+    mapped                                 1,916
+    unmatched                                479
+    ambiguous                                  0
+      by name + (club, season)             1,838
+      by surname + (club, season) + guernsey        78
+    jumper corroboration checked           1,916  2 disagree
+  against the canonical (AFL Tables) height
+    players with AFL API height evidence     1,916
+    latest listed height == canonical      1,177
+    an earlier listed height == canonical         0
+    no listed season agrees                  737  deltas {-9: 2, -8: 1, -7: 2, -5: 1, -4: 7, -3: 17, -2: 46, -1: 165, 1: 295, 2: 128, 3: 46, 4: 16, 5: 7, 6: 2, 7: 1, 9: 1}
+    canonical height NULL (reported, not filled)         2
+    players whose listed height varies across seasons         0
+  batch 8: evidence rows 1,916 over 1,916 players; done in 3.9s
+==> HEIGHTS (Wikipedia) — tracked adjudication set, corroborating evidence
+AFLDB height evidence (Wikipedia infobox, tracked adjudication set)
+  height-evidence-wikipedia.csv: 84 rows, shape verified
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+    profiles resolved to a canonical player        84
+    profiles with no canonical identity on this database         0
+    agree with the canonical (AFL Tables) height        60
+    differ from the canonical height          24
+  batch 9: evidence rows 84; done in 0.9s
+==> BIRTH DATES — AFL Tables club lists, club-lists-20260905
+AFLDB birth-date enrichment (AFL Tables all-time club lists)
+  club-lists-20260905: 21 club artefacts verified, 16,731 rows
+  distinct profile paths 13,364; blank DOB rows 5; paths with two dates across clubs 0
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+  canonical afltables identities: 13,367
+  paths resolved 13,352 (0 through the contract's continuity rules); unresolved 12 (reported, never matched by name)
+    unresolved: players/A/Archie_Roberts0.html
+    unresolved: players/C/Charlie_West0.html
+    unresolved: players/G/Glenn_Scanlon.html
+    unresolved: players/J/Jack_Dalton0.html
+    unresolved: players/J/Jack_Patterson.html
+    unresolved: players/J/Jack_Williamson3.html
+    unresolved: players/J/Jonathon_Ross.html
+    unresolved: players/L/Luke_Trainor0.html
+    unresolved: players/L/Lyle_Anderson.html
+    unresolved: players/N/Norman_Paternoster.html
+    unresolved: players/S/Steven_Icke.html
+    unresolved: players/W/Will_Hayes0.html
+  players reached 13,352: fill 12,400 (dob NULL), existing agree 945, existing disagree 2 (kept, reported), page-conflict players 0 (not filled)
+    disagree: player 11113 has 2002-09-19, the club list says 2001-10-22
+    disagree: player 6356 has 1997-03-06, the club list says 1996-03-06
+  disagreements to record as dob_conflict (afltables_club_list): 2 player(s), 2 assertion(s)
+  dob_conflict (afltables_club_list): filed 2, updated 0, removed 0, unchanged 0; dob_disputed recomputed for 2 player(s)
+  batch 10: evidence rows 13,347, filled 12,400 (write 9.3s); players with dob 13,347 / 13,363; done in 12.1s
+==> COACHES — AFL Tables coach pages coaches-20260905 + shared height/coach stats (c2-2026-final-core-v1) Coach column + mandatory raw replay
+AFLDB coaches import (AFL Tables coach pages + fitzRoy per-match Coach column)
+  coaches-20260905: 386 index rows, 386 pages verified; raw bytes verified (387 files); AFLDB-COACH-RAW-REPLAY VERIFIED: raw bundle coaches-20260905-raw.tar sha256 2468569067209ec3810b5bbcc45cb8d75c616f69517bac8531fbffa47c661e4a replayed (387 members): coaches_index 525ae8876786a2bb006f8be91fc29f860e12e765eb12316c5f9da9ed6ef142ef, coach_pages ec4959a40fc56a6ff6e15b6a91a4bd81cc75326c507440cf98b4ed60f853113b equal to the replay, the manifest and the loaded files
+  fitzRoy player_stats files verified: c2-2026-final-core-v1 + [] = 130 files
+  rows 695,499: team-match groups 34,112, with a coach 32,470, without 1,642; distinct strings 385
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+  canonical: matches 17,056 (seasons 1897–2026), afltables identities 13,367
+  coaches 386: linked to a player 368, coach-only 18
+  match_coaches 32,470: matches with both coaches 16,035, one 400, none 621
+  cross-check: coach pages whose Games Coached equals the canonical assignment count 376 / 386 (differences are the source's own pre-1923/1940 gaps and seasons beyond the baseline)
+  measured: {"coaches": 386, "coaches_linked_to_players": 368, "coaches_unlinked": 18, "match_coaches": 32470, "matches_with_both_coaches": 16035, "matches_with_one_coach": 400, "matches_without_coach": 621}
+  batch 11: coaches 386, match_coaches 32470 (stale removed 0); write 9.0s; done in 68.1s
+==> FATHER–SON — tracked Wikipedia list, 127 selections
+AFLDB father–son selections (tracked Wikipedia-derived artefact)
+  father-son-selections.csv: 127 selections, shape verified; provenance revision 1370239415
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+    sons linked                               99
+    fathers linked                           123
+    distinct fathers linked                  107
+    father_son_selections written            127
+    player_relationships written             127
+    stale rows removed                         0
+  batch 12: 127 selections, 127 relationships; done in 2.3s
+==> SIBLINGS — tracked Wikipedia families export, 499 pairs
+AFLDB football-family siblings (tracked Wikipedia-derived artefact)
+  sibling-relationships.csv: 499 sibling pairs, shape verified; provenance revision 1365040810
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+    pairs with both people linked            390
+    players with a linked brother            660
+    player_relationships sibling rows        499
+    rows inserted or changed                 499
+    stale rows removed                         0
+  batch 13: 499 sibling pairs, 499 inserted or changed, 0 stale removed; done in 1.9s
+==> AFTER-SIREN — tracked Wikipedia siren-kick exports, 126 events
+AFLDB after-the-siren kicks (tracked, cited Wikipedia-derived artefact)
+  after-siren-events.csv: 126 events, shape verified; page 11694586, inspected revision 1371785656
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+    events                                   126
+    players_linked                           125
+    players_unresolved                         1
+    players_ambiguous                          0
+    players_distinct                         115
+    players_by_match_participation           121
+    players_by_club_season_participation         4
+    matches_linked                           121
+    matches_null                               5
+    matches_null_other_competition             5
+    matches_null_season_absent                 0
+    matches_by_opening_round_offset            9
+    clubs_linked                             126
+    opponent_clubs_linked                    126
+    score_confirmed                           91
+    score_not_recorded                         5
+  kickers left unresolved, the source spelling kept: 2011-nab-cup-1-essendon-mark-williams
+    after_siren_kicks rows                   126
+    rows inserted or changed                 126
+    stale rows removed                         0
+  batch 14: 126 events, 126 inserted or changed, 0 stale removed; done in 1.9s
+==> AFTER-SIREN RECONCILE — loaded table against a fresh re-resolution
+AFLDB after-the-siren kicks: reconcile the loaded table with the tracked artefact
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+  PASS  source events considered: 126 (expected 126)
+  PASS  canonical rows for this source: 126 (expected 126)
+  PASS  rows in after_siren_kicks: 126 (expected 126)
+  PASS  premiership-season rows: 121 (expected 121)
+  PASS  other-competition rows: 5 (expected 5)
+  PASS  kick_scored goal: 71 (expected 71)
+  PASS  kick_scored behind: 30 (expected 30)
+  PASS  kick_scored none: 25 (expected 25)
+  PASS  kick_effect won: 68 (expected 68)
+  PASS  kick_effect drew: 12 (expected 12)
+  PASS  kick_effect none: 46 (expected 46)
+  PASS  kicker_result win: 69 (expected 69)
+  PASS  kicker_result draw: 18 (expected 18)
+  PASS  kicker_result loss: 39 (expected 39)
+  PASS  qualifying (premiership, scored, won): 64 (expected 64)
+  PASS  qualifying distinct kickers: 62 (expected 62)
+  PASS  rows with a linked player: 125 (expected 125)
+  PASS  distinct linked players: 115 (expected 115)
+  PASS  rows with an unresolved player: 1 (expected 1)
+  PASS  rows with an ambiguous player: 0 (expected 0)
+  PASS  rows with a linked match: 121 (expected 121)
+  PASS  rows with a NULL match: 5 (expected 5)
+  PASS  NULL match, other competition: 5 (expected 5)
+  PASS  premiership NULL match in a season this database carries: 0 (expected 0)
+  PASS  rows with a linked club: 126 (expected 126)
+  PASS  rows with a linked opponent club: 126 (expected 126)
+  PASS  linked match disagreeing with its clubs or season: 0 (expected 0)
+  PASS  linked kickers present in their linked match: 121 (expected 121)
+  PASS  duplicate canonical events: 0 (expected 0)
+  PASS  duplicate (source, source_record_id): 0 (expected 0)
+  PASS  rows without a source record id: 0 (expected 0)
+  PASS  rows without a source: 0 (expected 0)
+  PASS  rows without an import batch: 0 (expected 0)
+  PASS  adjudicated artefact rows: 4 (expected 4)
+  PASS  adjudication asr-adj-004 applied exactly once to 1944-vfl-afl-18-footscray-harry-hickey: 1944-vfl-afl-18-footscray-harry-hickey
+  PASS  adjudication asr-adj-002 applied exactly once to 1994-vfl-afl-QF-north-melbourne-david-king: 1994-vfl-afl-QF-north-melbourne-david-king
+  PASS  adjudication asr-adj-001 applied exactly once to 2017-vfl-afl-EF-west-coast-luke-shuey: 2017-vfl-afl-EF-west-coast-luke-shuey
+  PASS  adjudication asr-adj-003 applied exactly once to 2026-vfl-afl-11-north-melbourne-cameron-zurhaar: 2026-vfl-afl-11-north-melbourne-cameron-zurhaar
+  38/38 checks passed; done in 0.2s
+==> MANUAL REGISTRATIONS — reinstate the captured data_overrides creation records and their attribution actors
+    registrations: 0 creation record(s) reinstated (0 to re-create, 0 to bind to a source-owned player)
+    actors       : 0 reused, 0 attribution-only created (captured role, disabled, no credentials)
+    marker       : kept (cleared only by the AFL API reinstate stage)
+==> MANUAL REGISTRATIONS — replay_admin_overrides(players), the production replay
+AFLDB-ISSUE-245 manual registration replay
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+  replayed replay_admin_overrides(players) over 0 creation record(s): committed
+==> MANUAL REGISTRATIONS — assert every registered player is back under its stable identity
+    registrations: 0 replayed exactly (player, manual identity, AFL Tables identity, creation record)
+==> DRAFTGURU — annual-html-20260826 — WARNING: NO BRIDGE (--draftguru-bridge not given) — draft picks will be UNLINKED; Grid Solver draft builders will be near-empty (AFLDB-ISSUE-379)
+AFLDB DraftGuru import (Stage B2-4/5)
+  snapshot   : annual-html-20260826 (42 year pages, sha256 verified)
+  persons    : 5057
+  picks      : 6810
+  ledger     : 6 explicit decisions
+  bridge     : 0 entries (no bridge dataset supplied)
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+    reload guard                           clear  0 pick deletion(s) (0 audited); 0 person deletion(s) (0 audited); 0 audited pick rewrite(s); 0 audited person rewrite(s); 0 original_club_raw change(s) {}
+    reload guard effect digest         87645eef29bf34763ca25daa3a9f3a64e8789236a694b22b78bc015fbfd0a986
+    persons                                5,057
+    picks                                  6,810
+    authority: ledger                          6
+    authority: live_override                   0
+    authority: bridge                          0
+    authority: unmatched                   5,052
+    authority: seeded                          2
+    backlog issues: opened                 3,516
+    backlog issues: refreshed                  0
+    backlog issues: resolved                   0
+    backlog issues: superseded                 0
+==> AFL API ADJUDICATIONS — reinstate the ledger, replay the importer-created identities and replay the human identities (one transaction)
+    importer: 0 inserted, 0 no-op
+    ledger  : reinstated 0 row(s) under their original ids; next id 1
+    actors  : 0 reused (0 with a different current role, left unchanged), 0 attribution-only created (captured role, disabled, no credentials)
+    replay  : 0 inserted, 0 no-op, 0 superseded (expected 0); bijection OK
+    marker  : cleared inside this transaction
+    capture : payload 8c4303f8dd7d10dacb6234bb6306567af06bdfdbae3e7e077f510a0db69fac12, archived as ../capture-root/afldb_v2_rb_j426_test/afl-api-identities.20261223T202528637Z.8c4303f8dd7d.reinstated.json
+==> AFL API ADJUDICATIONS — assert the combined importer/human identity invariant (D13; no rebuild marker remains)
+    afl_api combined importer/human identity invariant: OK (no rebuild marker remains)
+==> AWARDS & HONOURS — tracked manifests, no legacy source
+  groups        : all_australian, under_22, rising_star, club_bf, named_medals, hall_of_fame, honour_teams, captaincies
+  target        : afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+  22 Under 22 hold-out: last loaded season 2026; 0 row(s) held out
+  all_australian — All-Australian teams
+    WARNING: all_australian: 3 censused player(s) carry no AFL Tables profile identity in the bootstrap source, so their rows load unlinked: 1281 (Matthew Campbell), 1898 (Bob Beecroft), 2386 (Ian Miller)
+    all_australian selections              1,244  (53 seasons, 1161 linked)
+  under_22 — AFLPA 22 Under 22 teams
+    22 Under 22 selections                   330  (15 seasons, 329 linked, 1 awaiting identity review)
+  rising_star — Rising Star nominations
+    award_nominations                        766  (34 seasons, 766 linked)
+      of which season winners                 33
+    rising_star winner rows                   33
+  club_bf — Club best-and-fairest awards and winners
+    club best-and-fairest                    752  (46 seasons, 744 linked, 20 awards)
+  named_medals — Named medals and other award/draft-pick winners
+    WARNING: named_medals: 1 censused player(s) carry no AFL Tables profile identity in the bootstrap source, so their rows load unlinked: 3995 (Ray Windsor)
+    named medals                           1,307  (56 seasons, 1190 linked, 24 awards)
+  hall_of_fame — Australian Football Hall of Fame
+    WARNING: hall_of_fame: 2 censused player(s) carry no AFL Tables profile identity in the bootstrap source, so their rows load unlinked: 2173 (Wilfred Smallhorn), 6613 (Bob Scott)
+    hall_of_fame                             343  (34 legends, 243 linked)
+  honour_teams — Teams of the century and similar
+    WARNING: honour_teams: 1 censused player(s) carry no AFL Tables profile identity in the bootstrap source, so their rows load unlinked: 9725 (Ken Grimley)
+    honour_team_members                      113  (5 teams)
+  captaincies — Club captains by season
+    captaincies                            1,781  (1781 linked)
+    WARNING: 33 club names had no AFLDB club (kept as club_name_raw): Vic x9, East Fremantle x8, WA x8, Sturt x7, East Perth x7, Perth x6, West Adelaide x5, South Fremantle x5, SA x5, Swan Dists x3
+  done in 73 s
+==> BROWNLOW SEASON — authoritative season totals from the tracked artefact
+  artefact      : /mnt/ssd/afldb-cycle-20261224/J/src/data/brownlow/season-votes.csv (sha256 042a8fca776f3c38…)
+  manifest      : 16,120 rows, 79,113 votes, 112 winners, 98 seasons
+  target        : afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+    brownlow_season_votes                 16,120  (79,113 votes, 112 winners, 98 seasons, 4275 players)
+    brownlow_round_votes                 320,861  (untouched)
+  completed in 5.6s
+==> DERIVED — recomputed summaries
+AFLDB derived-data rebuild
+  target: afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+
+    season_metadata                          131  (5.6s)
+    player_clubs                          16,842  (9.1s)
+    player_club_season_stats              59,094  (13.9s)
+    player_season_stats                   58,845  (14.8s)
+    player_career_stats                   13,363  (16.7s)
+    club_seasons                           1,640  (7.5s)
+    search_rank                           13,365  (6.1s)
+
+Completed in 73.6s
+==> COLEMAN — leading home-and-away goalkicker, derived
+  groups        : coleman
+  target        : afldb_import@127.0.0.1:55965/afldb_v2_rb_j426_test
+  coleman — Coleman Medal, derived from canonical home-and-away facts
+    coleman winners                           47  (47 seasons, 0 updated, 47 inserted, 0 deleted)
+  done in 2 s
+==> FIRST-KICK GOAL — pinned curated extract + tracked manifest, 334 records
+Pinned source data/records/first-kick-goal.source.json:
+  extract   /mnt/ssd/afldb-cycle-20261224/J/src/data/records/first-kick-goal.csv  sha256 8f234f3b76ce… OK, 334 rows
+  manifest  /mnt/ssd/afldb-cycle-20261224/J/src/data/records/first-kick-goal-ids.csv  sha256 72e348a24b53… OK, 334 active ids
+  join      exact: every extract row has an active id and every active id a row
+Parsed 334 rows from /mnt/ssd/afldb-cycle-20261224/J/src/data/records/first-kick-goal.csv
+  annotated rows:            74
+  goals with first n kicks:  n=2:33 n=3:8 n=4:2 n=6:1
+  no further career goals:   23
+  no further career kicks:   4
+  kickless matches before:   5
+  season range:              1911-2026
+  names with corrupt text:   1
+    line 189: "Setanta Ã hAilpÃ­n" -> override "Setanta OhAilpin"
+--hold-out-unloaded-seasons: last loaded season 2026; 0 row(s) held out.
+
+Resolution
+  imported           334
+  matched            334
+  ambiguous          0
+  unmatched          0
+  clubsResolved      334
+  clubsUnresolved    0
+  matchesResolved    332
+  matchesUnresolved  2
+
+  18 match(es) resolved one round later than the source's label:
+  the source numbers Opening Round separately, AFLDB counts it as round 1.
+
+Cross-check findings (4) -- recorded as data_issues:
+  career_kicks_contradicts_source: Gerald O'Loughlin -- Source marks "no further career kicks" (implying 1 career kick); AFLDB has 5.
+  first_kick_match_unresolved: Jason Heatley -- Source says round 4, 1995, but AFLDB records no game for this player in that round.
+  first_kick_match_unresolved: Jeff Farmer -- Source says round 6, 1995, but AFLDB records no game for this player in that round.
+  career_goals_contradicts_source: Archer Day-Wicks -- Source marks "no further career goals" (implying 1 career goal); AFLDB has 8.
+
+Reconciled 334 rows as import batch 26: 0 updated, 334 inserted, 0 deleted.
+==> LADDER WITNESS — cross-check club_seasons against c2-2026-final-ladder-v1
+AFLDB-ISSUE-095 ladder witness validation - c2-2026-final-ladder-v1
+
+1. witness binding
+  PASS  the contract classifies ladder as a validation witness
+  PASS  ladder is NOT a required full-history core dataset
+  PASS  the manifest is the label the contract accepts
+  PASS  the tracked manifest matches its accepted sha256
+
+2. manifest shape
+  PASS  manifest is an acquisition, not a probe
+  PASS  manifest requests the ladder dataset only
+  PASS  manifest lists exactly 130 ladder files
+  PASS  manifest row counts total 1640
+
+3. raw artefacts (bytes, schema, per-season structure)
+  PASS  every manifest sha256 matches the file on disk
+  PASS  every file row count matches the manifest
+  PASS  every file carries the exact eight-column contract
+  PASS  no zero-row season
+  PASS  every row's Season matches its file's season
+  PASS  Team is non-empty everywhere
+  PASS  Team is unique within every season
+  PASS  Ladder.Position is complete and unique within every season
+  PASS  the witness's Percentage agrees with its own Score.For/Score.Against
+  PASS  covers exactly 1897-2026
+  PASS  no duplicate season file
+  PASS  total rows = 1640
+  PASS  no season later than the accepted last season is present
+  PASS  no duplicate (label, season) pair
+
+4. historical identity resolution
+  PASS  all 1640 label-season pairs resolve
+  PASS  every resolution lands inside that identity's own era
+  PASS  no season maps two labels onto one club identity
+  PASS  resolved (club identity, season) pairs are unique
+
+5. D7 cross-check against club_seasons (read-only)
+  PASS  2026 exact canonical/source WF fixture set
+  PASS  2026 H&A-plus-WF reconstruction matches every raw witness field
+        club | raw points/for/against/%/position | H&A policy
+        adelaide | 60/2169/1849/117.3067/6 | 60/2169/1849/117.3067/6
+        brisbane-lions | 64/2499/2054/121.6650/3 | 64/2499/2054/121.6650/3
+        carlton | 54/2081/2033/102.3610/9 | 50/2007/1978/101.4661/10
+        collingwood | 52/2114/2070/102.1256/10 | 52/2021/1974/102.3810/9
+        essendon | 8/1601/2478/64.6086/18 | 8/1601/2478/64.6086/18
+        fremantle | 76/2286/1666/137.2149/1 | 76/2286/1666/137.2149/1
+        geelong | 60/2355/1925/122.3377/5 | 60/2355/1925/122.3377/5
+        gold-coast | 36/2011/2128/94.5019/13 | 36/2011/2128/94.5019/13
+        greater-western-sydney | 40/2073/2095/98.9499/12 | 40/2073/2095/98.9499/12
+        hawthorn | 64/2260/1881/120.1489/4 | 64/2260/1881/120.1489/4
+        melbourne | 60/2356/2173/108.4215/7 | 60/2301/2099/109.6236/7
+        north-melbourne | 36/1932/2175/88.8276/14 | 36/1932/2175/88.8276/14
+        port-adelaide | 28/1804/2048/88.0859/15 | 28/1804/2048/88.0859/15
+        richmond | 12/1483/2373/62.4947/17 | 12/1483/2373/62.4947/17
+        st-kilda | 40/2030/1974/102.8369/11 | 40/2030/1974/102.8369/11
+        sydney | 72/2543/1869/136.0621/2 | 72/2543/1869/136.0621/2
+        west-coast | 16/1615/2333/69.2242/16 | 16/1615/2333/69.2242/16
+        western-bulldogs | 58/1997/2085/95.7794/8 | 54/1901/1992/95.4317/8
+  PASS  every witness club-season exists in club_seasons
+  PASS  club_seasons has no club-season the witness does not
+  PASS  all 1640 comparable club-seasons agree on every compared field
+  PASS  the ladder of record's wooden spoon is the witness's last place in every season (130 spoons)
+  PASS  the witness places a wooden spoon in at least one complete season
+
+All checks passed.
+==> FINAL VALIDATION — per-domain row counts against the accepted contracts
+psql:<stdin>:16: WARNING:  AFLDB-REBUILD-IDENTITY database=afldb_v2_rb_j426_test current_user=afldb_owner session_user=afldb_owner
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION matches = 17056 (expected 17056)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION matches_with_player_rows = 17056 (expected 17056)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION seasons_first = 1897 (expected 1897)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION seasons_last = 2026 (expected 2026)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION venues = 52 (expected 52)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION attendance_known = 15405 (expected 15405)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION club_identities = 24 (expected 24)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION players = 13363 (expected 13363)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION players_with_renumbered_profile = 4 (expected 4)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION player_match_rows = 695499 (expected 695499)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION brownlow_round_vote_rows = 320861 (expected 320861)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION matches_after_accepted_last_season = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION draft_persons = 5057 (expected 5057)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION draft_picks = 6810 (expected 6810)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION club_seasons_rows = 1640 (expected 1640)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION club_seasons_identity_era_violations = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION club_seasons_duplicate_identity_seasons = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION club_seasons_unranked_rows = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION club_seasons_brisbane_lions_first_season = 1997 (expected 1997)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION club_seasons_after_accepted_last_season = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION completed_scope_missing_or_in_progress = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION completed_scope_latest_decided_grand_final = 1 (expected 1)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coleman_rows = 47 (expected 47)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coleman_seasons = 47 (expected 47)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coleman_first_season = 1980 (expected 1980)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coleman_unlinked_rows = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coleman_rows_not_derived_from_afltables = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coleman_rows_keyed_on_a_numeric_id = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coleman_after_accepted_last_season = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION honour_team_members_rows = 113 (expected 113)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION hall_of_fame_rows = 343 (expected 343)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION captaincies_rows = 1781 (expected 1781)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION rising_star_nomination_rows = 766 (expected 766)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION rising_star_winner_rows = 33 (expected 33)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION all_australian_rows = 1244 (expected 1244)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION club_best_and_fairest_rows = 752 (expected 752)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION named_medal_rows = 1307 (expected 1307)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION under_22_rows = 330 (expected 330)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION award_definitions_rows = 47 (expected 47)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION award_winners_without_a_source = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION award_winners_after_accepted_last_season = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION brownlow_season_rows = 16120 (expected 16120)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION brownlow_season_votes_total = 79113 (expected 79113)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION brownlow_season_winners = 112 (expected 112)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION brownlow_season_seasons = 98 (expected 98)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION brownlow_season_first_season = 1924 (expected 1924)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION brownlow_season_last_season = 2025 (expected 2025)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION brownlow_season_rows_not_sourced_from_afltables = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION brownlow_season_rows_not_keyed_by_profile_path = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION brownlow_season_after_accepted_last_season = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION players_with_height = 12579 (expected 12579)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION height_without_evidence = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION height_conflicts_open = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION players_with_afl_api_height_evidence = 1916 (expected 1916)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION players_with_wikipedia_height_evidence = 84 (expected 84)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION players_with_dob_after_birth_dates = 13347 (expected 13347)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION dob_without_evidence = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION players_with_club_list_birth_evidence = 13347 (expected 13347)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION club_list_birth_conflict_players = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION dob_disagreeing_with_club_list = 2 (expected 2)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coaches = 386 (expected 386)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coaches_linked_to_players = 368 (expected 368)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coaches_unlinked = 18 (expected 18)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION coaches_linked_outside_unique = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION match_coaches = 32470 (expected 32470)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION matches_with_both_coaches = 16035 (expected 16035)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION matches_with_one_coach = 400 (expected 400)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION matches_without_coach = 621 (expected 621)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION father_son_selections = 127 (expected 127)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION father_son_sons_linked = 99 (expected 99)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION father_son_fathers_linked = 123 (expected 123)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION father_son_distinct_fathers = 107 (expected 107)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION father_son_links_outside_trusted_status = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION player_relationships_parent_child = 127 (expected 127)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION player_relationships_sibling = 499 (expected 499)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION sibling_pairs_both_linked = 390 (expected 390)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION sibling_unlinked_sides = 154 (expected 154)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION sibling_brother_pairs_linked = 390 (expected 390)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION sibling_players_with_brother = 660 (expected 660)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION sibling_self_pairs = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION sibling_duplicate_pairs = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION after_siren_kicks = 126 (expected 126)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION after_siren_premiership_rows = 121 (expected 121)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION after_siren_other_competition_rows = 5 (expected 5)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION after_siren_qualifying_rows = 64 (expected 64)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION after_siren_duplicate_events = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION after_siren_rows_missing_provenance = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION first_kick_goal_rows = 334 (expected 334)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION first_kick_goal_id_set_mismatch = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION first_kick_goal_duplicate_ids = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION first_kick_goal_rows_missing_provenance = 0 (expected 0)
+psql:<stdin>:576: WARNING:  AFLDB-FINAL-VALIDATION PASSED: 91 checks
+
+Rebuild complete.
+WARNING: NO BRIDGE (--draftguru-bridge not given) — draft picks will be UNLINKED; Grid Solver draft builders will be near-empty (AFLDB-ISSUE-379)

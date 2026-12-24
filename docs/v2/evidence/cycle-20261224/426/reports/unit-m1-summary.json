@@ -1,0 +1,19 @@
+{
+  "file": "unit-m1.json",
+  "success": true,
+  "total": 14879,
+  "passed": 14855,
+  "failed": 0,
+  "skipped": 24,
+  "todo": 0,
+  "files": 221,
+  "failedFiles": [],
+  "failures": [],
+  "issue426": [
+    {
+      "file": "tests/player-link-mutations.test.ts",
+      "title": "AFLDB-ISSUE-426: internal conflict evidence and fingerprint keep NULL unknown and hold only unchanged evidence",
+      "status": "passed"
+    }
+  ]
+}
