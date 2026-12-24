@@ -159,7 +159,7 @@ The owner's numbered topics 7 to 14 are here and in sections 6 and 8.
 | 429 | provider match id first; uncertain fixtures stay on the season page with an admin warning ([rules and limits](429b/README.md)) | not seen on DEV: a played fixture linked by id, the postponed and rescheduled labels, the admin badge; limits in section 6 |
 | 430 | filters survive the beta gate ([record](430/README.md)) | DEV probe passed; the landing after a real beta code is the owner's check; Caddy log filter on each host |
 | 431 | not shipped, replaced by 432; branch `claude/c24b-431` must never be merged | closes with 432 |
-| 432 | built on a local, unpushed branch only (`30912fd5`, provisional migration 121). Code review APPROVE-WITH-CHANGES (2 MED, 8 LOW); fixes written; integration 235 / 0; **the other host checks are in progress** | host checks and re-review; the owner's answer on the risk; its migration may not reach origin before ISSUE-351 row N |
+| 432 | finished and reviewed on a local, unpushed branch only (`350b49ef`, provisional migration 121). DB-free 15,247 / 0 / 25 and integration 235 / 0 at `30912fd5`; `350b49ef` adds one test. The owner accepted the risk and the labels and approved the migration on 25 December. Not applied to any shared database | held until ISSUE-351 row N closes; then number check, push, merge and DEV in a later release; production after a full promotion rehearsal, in its own release |
 | 433 | **resolved, merge-scoped** (#149): one faulty fixture no longer stops the season. On `main`, not on DEV or production. LOW follow-ups L-14 and L-16 to L-19 are recorded in the ledger entry | |
 | 434 | **resolved** (#147) | |
 | 435 | Firefox freezes on long club pages. Carlton at 390 px, light: Footy Record 79.0 s (97.3 s at `035bc2ad`), Stats Desk 89.2 s, Classic (live) 1.6 s; Richmond similar. Not timed: Club Archive, and Stats Desk at `035bc2ad` | cause not investigated; blocks activating those designs |
@@ -281,6 +281,7 @@ The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 Ja
 | `.codex/` | added to the shared local exclude file | every copy left in place |
 | 431 | "allow admins to void replaced fixtures, as recommended" | later: "Do not ship an irreversible void action that cannot satisfy these requirements." |
 | 432 | "I approve development of a permanent administrative mechanism for explicitly associating superseded or postponed fixtures with their replacement fixture." | "Do not apply additional migrations to shared DEV or production without separate approval." |
+| 432, risk, labels and migration | "accept the ISSUE-432 risk and labels, and approve migration 121" (25 December) | Risk: a wrong decision takes a genuine game off the club's upcoming panel, also a dated one if the feed wrongly leaves it out. It stays on the season page. An administrator can reverse it at any time, but there is no time limit, no scheduled job restores the game, and a later settle may not restore it. If a later feed drops the game again, the decision applies again without asking. Labels: "Replaced", with a link, and "No longer scheduled". The branch stays unpushed until ISSUE-351 row N closes |
 | 438 (429, L-6) | "keep past-dated games in the upcoming panel, as recommended" (25 December) | with a "check date" label; after this cycle's DEV deployment. The label "No result yet" for the first two days is the coordinator's wording |
 
 **Open:**
@@ -292,11 +293,6 @@ The ISSUE-410 display correction will not be on production by 11:00 AEDT on 1 Ja
 - 409: the DEV write. 419: O-419-DEV-1, O-419-DEV-2, the DEV restore as rollback, the birth-date run.
 - 426: the production count and export before the first promotion. 428: the attended installation.
 - 430: the check with a real beta code on DEV; the Caddy log filter on each host.
-- **432, two answers before its migration is considered:**
-  - **The remaining risk, not yet accepted.** A wrong decision takes a genuine game off the club's upcoming panel, also a dated one if the feed wrongly leaves it out. It stays on
-    the season page. An administrator can reverse it at any time, but there is no time limit, no scheduled job restores the game, and a later settle may not restore it. If a later feed
-    drops the game again, the decision applies again without asking.
-  - **The public wording:** "Replaced" with a link, and "No longer scheduled" for a withdrawn fixture (recommended); or leave these entries off public pages.
 - Primary repository consolidation: the go-ahead, once editor and agent sessions there are closed. Keeping both checkouts loses nothing.
 - The `.codex/` files in `afldb-issue-388`, `afldb-i379` and `afldb-rem-20261114`; until decided, the three worktrees stay.
 - 384, 367, 376, 408: their production release approvals. 357: the assessment packet can be run now.
