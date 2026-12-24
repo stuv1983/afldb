@@ -89,7 +89,7 @@ export function PublishPanel({
       {state.message && <p className="notice">{state.message}</p>}
       {state.error && <p className="notice notice-pre" role="alert">{state.error}</p>}
 
-      <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
         <button className="btn btn-secondary" type="submit" disabled={publishing || !configured}>
           {publishing ? 'Publishing…' : 'Republish now'}
         </button>

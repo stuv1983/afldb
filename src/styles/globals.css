@@ -938,6 +938,10 @@ details.filter-details > form { padding: 0.85rem; }
    table. `min-width: 0` puts the overflow back inside `.table-wrap`, which
    is where it was always meant to be. Opt-in, so no existing grid moves. */
 .grid-shrink > * { min-width: 0; }
+/* AFLDB-ISSUE-406 (rev-406 MED-1): the same fault on the season page, whose panels are `.grid-panels` items without that class:
+   with a panel open the whole page scrolled 92 to 267px sideways at 390 and 320px. The tracks keep their 320px
+   minimum (or the container's width, if less), so a panel that already fitted does not move. */
+.grid-panels > * { min-width: 0; }
 /* AFLDB-ISSUE-174 §11. A coach (or club) comparison is always exactly two
    items, never "however many happen to fit" -- `.grid-panels`' `auto-fit`
    reflow silently drops to one column below ~654-672px of available width
@@ -1013,6 +1017,16 @@ select { border-color: color-mix(in srgb, var(--border-strong), var(--text) var(
   border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%);
 }
 :where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }
+/* AFLDB-ISSUE-406 (rev-406 LOW-1): a disabled field of either group above looked exactly like an enabled one. It is greyed but
+   readable (--text-muted on --bg-hover: 4.6:1 or more, light and dark) and its edge is dashed, so the state is not told by
+   colour alone. `opacity` undoes the browsers' own fading (Chromium's select, iOS). Not inside a design root. */
+:is(input:is(:not([type]), [type='text'], [type='search'], [type='number'], [type='email'], [type='password'], [type='date']), select, textarea):disabled:where(:not(.ds-root *)) {
+  color: var(--text-muted);
+  background-color: var(--bg-hover);
+  border-style: dashed;
+  opacity: 1;
+  cursor: not-allowed;
+}
 input:focus-visible, select:focus-visible { border-color: var(--focus); }
 
 label {

@@ -877,7 +877,7 @@ export function ContentEditor({
         </div>
       </AdminSection>
 
-      <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', margin: '1.25rem 0' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center', margin: '1.25rem 0' }}>
         <button className="btn" type="submit" disabled={saving}>
           {saving ? 'Saving and publishing…' : 'Save and publish'}
         </button>
