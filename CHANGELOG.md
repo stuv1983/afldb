@@ -15,9 +15,22 @@ commit.
 
 ## [Unreleased]
 
-<<A>>
+### Clearer text, fields and focus in all four designs (ISSUE-406) (24 December 2026; PR #134, merge `035bc2ad`; not on production; DEV <<DEV>>)
 
-<<J>>
+- Clearer text, fields and focus without changing any design's layout or palette identity:
+  - Classic placeholders use the faint text colour, and browser-default inputs take Classic's colours (with a 1 px edge, so those fields are 2 px smaller in each dimension).
+  - Field edges reach 3:1 against their surroundings.
+  - Four light tokens (`--accent`/`--focus`, `--draw`, `--win`, `--loss`) are slightly darker, so badges and hovered-row links and results reach 4.5:1. Footy Record's light draw colour is slightly darker.
+  - The designs' reused search and filter fields take each design's faint placeholder colour; Stats Desk also gets a 3:1 field edge.
+  - While the consent banner is unanswered, the page ends with room for it, so the footer links scroll into view above it.
+  - Focused home "Try" chips and short off-screen targets are scrolled into view.
+  - Three admin fields lose their inline borders, and the two admin tables that hold no links become keyboard-scrollable regions.
+- Measured in Chromium, Firefox and WebKit (not Safari) on all four designs: no text, field or focus contrast below AA, no wholly hidden focus, axe 40/40 with 0 WCAG violations. The stored design stays Classic; no design was saved or activated.
+
+### Birth-date internal conflicts keep their evidence, and a resolution holds while it is unchanged (ISSUE-426) (24 December 2026; PR #133, merge `8ed6dc2b`; not on production; DEV <<DEV>>)
+
+- The legacy register pass (`tools/migration/enrich_birth_dates.py`) now records the full evidence of an internal birth-date conflict and keeps an open row stable across re-runs; holds a player's latest resolution while its evidence is unchanged, and files the conflict again when any of it changes; and never applies a date.
+- The promotion's residual-loss gate counts resolved internal conflicts and says they can only be acknowledged as a loss. The production-promotion runbook states that the type is not filed again on a rebuilt database. The discrepancies page lists the type read-only. No migration; the type is still not carried across a rebuild and promotion (owner decisions O-426-2/3 open).
 
 ### Admin discrepancy page reads curator decisions on the staff connection (ISSUE-425 (b), ISSUE-419) (24 December 2026; PR #132, merge `78b9ee1f`; not on production; DEV <<DEV>>)
 
@@ -43,7 +56,7 @@ commit.
 
 ### DraftGuru importer's backlog writer computes the accepted set once (ISSUE-427) (24 December 2026; PR #128, merge `03c8cca9`; not on production; DEV <<DEV>>)
 
-- `tools/rebuild/draftguru/backlog_issues.sql` materialises its `accepted` CTE. The writer runs inside the import transaction, on statistics from before the import, so PostgreSQL could choose a nested loop that re-ran the whole accepted-set computation for every backlog person. On a DEV-shaped copy an unbridged import took 1,543 s instead of 42 s. The result is unchanged: the writer's output and the full importer's tables are equal. A plan-shape integration test guards it, without a timing threshold.
+- `tools/rebuild/draftguru/backlog_issues.sql` materialises its `accepted` CTE. The writer runs inside the import transaction, on statistics from before the import, so PostgreSQL could choose a nested loop that re-ran the whole accepted-set computation for every backlog person. On a DEV-shaped copy an unbridged import took 1,543 s instead of 42 s (the writer alone 1,255 s instead of 286 ms). The result is unchanged: the writer's output and the full importer's tables are equal. A plan-shape integration test guards it, without a timing threshold.
 
 ### Off-host copy alarms on a missed night (ISSUE-352 L-6) (24 December 2026; PR #127, merge `e3372e94`; not installed anywhere)
 
