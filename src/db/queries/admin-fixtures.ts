@@ -2203,6 +2203,35 @@ export async function readPlayedMatchesWithoutFixture(
   `;
 }
 
+export type HeldFixtureUpdate = { providerId: string; fixture: string; stored: boolean; reasons: string[] };
+export type FixtureSettleReview = { acquiredAt: string | null; settledAt: string; held: HeldFixtureUpdate[] };
+
+/**
+ * What the last recorded AFL API fixture settle of a season held back (AFLDB-ISSUE-433), or null when none is recorded.
+ * The settle keeps it in `import_batches.validation_result.fixtureReview`; ids rise within the per-season lock.
+ */
+export async function readFixtureSettleReview(season: number): Promise<FixtureSettleReview | null> {
+  const [row] = await sql<{ review: {
+    acquiredAt: string | null;
+    held: { providerId: string; fixture: string; stored: boolean; reasons: { code: string; detail: string }[] }[];
+  }; settledAt: string }[]>`
+    SELECT b.validation_result->'fixtureReview' AS review,
+           to_char(b.completed_at AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI "UTC"') AS "settledAt"
+      FROM import_batches b JOIN sources s ON s.id = b.source_id
+     WHERE s.key = 'afl_api' AND b.target_table = 'fixtures' AND b.status = 'completed'
+       AND b.validation_result->'fixtureReview'->>'season' = ${String(season)}
+     ORDER BY b.id DESC
+     LIMIT 1
+  `;
+  if (row === undefined) return null;
+  return {
+    acquiredAt: row.review.acquiredAt, settledAt: row.settledAt,
+    held: row.review.held.map((h) => ({
+      providerId: h.providerId, fixture: h.fixture, stored: h.stored, reasons: h.reasons.map((r) => r.detail),
+    })),
+  };
+}
+
 /** The administrable season range, for the season selector. */
 export async function administrableFixtureSeasons(): Promise<FixtureSeasonBounds> {
   return readFixtureSeasonBounds(sql);
@@ -2232,14 +2261,17 @@ export type FixtureDiagnostic = {
  * information and never judged: bye and incomplete-entry are not decidable from
  * the data.
  *
- * The `invalid` class should be unreachable — the writer refuses each of these
- * before writing — and exists so that a row which somehow got past it (a direct
- * SQL edit, a future importer's bug) is SEEN rather than silently trusted.
+ * The `invalid` class should be unreachable, because the writer refuses each of
+ * these before writing. The one exception is a round clash the AFL API settle keeps
+ * on purpose when the provider reissues a fixture (AFLDB-ISSUE-433). It exists so
+ * that such a row, a direct SQL edit or an importer's bug is SEEN, not trusted.
  */
 export function classifyFixtureDiagnostics(input: {
   fixtures: readonly SeasonFixtureRow[];
   playedWithoutFixture: readonly PlayedMatchWithoutFixture[];
   eligibleClubs: readonly EligibleFixtureClub[];
+  /** Required, so that no page can forget the updates a settle held back (AFLDB-ISSUE-433). */
+  settleReview: FixtureSettleReview | null;
 }): FixtureDiagnostic[] {
   const out: FixtureDiagnostic[] = [];
   const live = input.fixtures.filter((f) => f.status === 'scheduled');
@@ -2274,7 +2306,8 @@ export function classifyFixtureDiagnostics(input: {
       out.push({
         severity: 'invalid',
         code: 'pair_twice_in_round',
-        message: `The same two clubs are scheduled twice in round ${key.split('|')[0]}.`,
+        message: `The same two clubs are scheduled twice in round ${key.split('|')[0]}. If the provider reissued the `
+        + 'fixture, both rows are kept until someone confirms which is right.',
         fixtureKeys: keys,
       });
     }
@@ -2325,6 +2358,14 @@ export function classifyFixtureDiagnostics(input: {
   pushIdentity(false, 'invalid', 'fixture_identity_conflict');
 
   // --- warnings -----------------------------------------------------------
+  for (const h of input.settleReview?.held ?? []) {
+    out.push({
+      severity: 'warning',
+      code: 'provider_update_held',
+      message: `The AFL API settle of ${input.settleReview!.settledAt} held back ${h.fixture}, provider match ${h.providerId}. `
+        + `${h.reasons.join(' ')} ${h.stored ? 'The stored fixture is unchanged and may be out of date.' : 'It is not in the fixture list.'}`,
+    });
+  }
   pushIdentity(true, 'warning', 'fixture_identity_uncertain');
   const pushWhen = (
     rows: readonly SeasonFixtureRow[], code: string, message: string,
@@ -2423,12 +2464,13 @@ export function classifyFixtureDiagnostics(input: {
 
 /** The diagnostics for one season — three reads, then the pure classification. */
 export async function readFixtureDiagnostics(season: number): Promise<FixtureDiagnostic[]> {
-  const [fixtures, playedWithoutFixture, eligibleClubs] = await Promise.all([
+  const [fixtures, playedWithoutFixture, eligibleClubs, settleReview] = await Promise.all([
     readSeasonFixtures(season),
     readPlayedMatchesWithoutFixture(season),
     eligibleFixtureClubs(season),
+    readFixtureSettleReview(season),
   ]);
-  return classifyFixtureDiagnostics({ fixtures, playedWithoutFixture, eligibleClubs });
+  return classifyFixtureDiagnostics({ fixtures, playedWithoutFixture, eligibleClubs, settleReview });
 }
 
 // --- durable-record reads (import role only, ISSUE-159 D-2) --------------

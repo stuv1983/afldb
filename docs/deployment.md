@@ -1779,6 +1779,40 @@ switch enabled as well as its own two gates; with it off the unit fails visibly
 at step 1. Automatic `revalidateSeason()` is not wired (D-232-3); the AFL API
 fixture-schedule settle posts none either (AFLDB-ISSUE-411 keeps D-232-3).
 
+**Fixture-schedule settle: held rows and exit status (AFLDB-ISSUE-433).** `settle-afl-api-fixture-schedule.ts` is run by an
+operator, or by the attended window tool `afl-api-fixture-window.ts`. No systemd unit runs it. It is not
+`settle-afl-api-fixtures.ts`, which the Brownlow chain runs and which never touches the `fixtures` table.
+
+| Exit | Meaning | What to do |
+|---|---|---|
+| 0 | Settled | Nothing |
+| 1 | Refused or failed; nothing was written | Read the `REFUSED` lines. Usually: acquire a fresh snapshot. For `mass_disappearance` or `mass_club_change`, see below |
+| 3 | Settled, but a fixture was held back, or was written beside a stored fixture it clashes with | Read the `REVIEW` lines (each says whether the hold is new), or the season's diagnostics in Admin > Fixtures |
+
+One fixture never stops the season. A held row keeps its stored fixture unchanged and is reported on every run until it is
+resolved. When the provider reissues a fixture under a new id, the new row is written only if the feed is proved complete,
+was acquired within 48 hours, and no longer lists the old id. Both fixtures are then kept.
+
+Some holds last all season: for example, a game played before its fixture was confirmed, or a provider id whose home and
+away clubs were reversed (the stored clubs are never rewritten, and there is no control in the app to correct them). Exit 3
+then returns on every run, so look for `New in this run`.
+
+The window tool `afl-api-fixture-window.ts` is for the first load of a season. It treats any non-zero exit as HALT, so one
+held row in its dry run stops it before the apply, and nothing is written. Run a normal update with the settle directly.
+
+Two refusals protect against a feed that is wrong but looks complete:
+
+- `mass_disappearance`: at least 10 stored games, and more than a quarter of them, are gone and no later row of the same two
+  clubs can have replaced them. Reissued games do not count, however many there are.
+- `mass_club_change`: three or more provider ids now name other clubs. One exchange between two games explains two.
+
+Acquire a fresh snapshot first. If it says the same, and the provider's published fixture agrees, settle that snapshot with
+the flag and value that the refusal prints (`--acknowledge-mass-disappearance <number>:<feed>` or
+`--acknowledge-mass-club-change <number>:<feed>`). The value is good for that number and that snapshot only, and a later
+settle needs its own. The import batch records it. The stored fixtures in question stay unchanged.
+
+A snapshot dated more than five minutes in the future is refused. Correct the clock of the acquiring host and acquire again.
+
 **Brownlow timer policy and the count window.** On DEV the timer is permanently
 enabled once installed (AFLDB-ISSUE-232 E1). **On PROD, AFLDB-ISSUE-316 supersedes
 that: the Brownlow timer stays disabled and inactive until step C8 (count week),

@@ -7,6 +7,7 @@ import {
   eligibleFixtureClubs,
   isPlayedState,
   readFixtureSeasonSummary,
+  readFixtureSettleReview,
   readPlayedMatchesWithoutFixture,
   readSeasonFixtures,
 } from '@/db/queries/admin-fixtures';
@@ -46,13 +47,14 @@ export default async function FixturesIndexPage() {
   for (let season = bounds.last; season >= bounds.first; season -= 1) seasons.push(season);
 
   const summaries = await Promise.all(seasons.map(async (season) => {
-    const [summary, fixtures, playedWithoutFixture, eligibleClubs] = await Promise.all([
+    const [summary, fixtures, playedWithoutFixture, eligibleClubs, settleReview] = await Promise.all([
       readFixtureSeasonSummary(season),
       readSeasonFixtures(season),
       readPlayedMatchesWithoutFixture(season),
       eligibleFixtureClubs(season),
+      readFixtureSettleReview(season),
     ]);
-    const diagnostics = classifyFixtureDiagnostics({ fixtures, playedWithoutFixture, eligibleClubs });
+    const diagnostics = classifyFixtureDiagnostics({ fixtures, playedWithoutFixture, eligibleClubs, settleReview });
     const issues = diagnostics.filter((d) => d.severity === 'invalid' || d.severity === 'warning').length;
     const played = fixtures.filter((f) => isPlayedState(f.playedState)).length;
     return { season, summary, played, issues };
