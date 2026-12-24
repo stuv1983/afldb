@@ -336,8 +336,13 @@ describe('provider match id binding on real rows (AFLDB-ISSUE-429)', () => {
     // The same shape with no id on the result: reported, never guessed.
     await identityFixture('no-id', { round: 5, home: c, away: d, provider: 2 });
     await identityResult('no-id', { round: 1, home: c, away: d, provider: null });
-    // Re-identified: the postponed row's game was played under another id.
-    await identityFixture('superseded', { round: 1, home: e, away: f, provider: 3, date: null, reason: 'postponed: AFL API status POSTPONED (provider match x)' });
+    // Re-identified: this row's game was played on its own date under another id.
+    await identityFixture('superseded', { round: 1, home: e, away: f, provider: 3 });
+    // Postponed while the same clubs, same home side, have played in another round: it may be a separate game.
+    await identityFixture('postponed-twin', { round: 12, home: e, away: f, provider: 9, date: null, reason: 'postponed: AFL API status POSTPONED (provider match x)' });
+    // L-2: a provider fixture whose result, in its own round, another source owns under its own record id.
+    await identityFixture('foreign-id', { round: 10, home: c, away: e, provider: 10 });
+    await identityResult('foreign-id', { round: 10, home: c, away: e, provider: null });
     await identityFixture('replacement', { round: 7, home: e, away: f, provider: 4 });
     await identityResult('replacement', { round: 7, home: e, away: f, provider: 4 });
     // Conflicting ids in one round, and an id held by a result between other clubs.
@@ -354,6 +359,8 @@ describe('provider match id binding on real rows (AFLDB-ISSUE-429)', () => {
     moved: { state: 'played', resultHref: `/matches/${ids.moved}`, roundCode: '4' },
     'no-id': { state: 'unresolved', statusText: 'No linked result', resultHref: `/seasons/${IDENTITY_SEASON}` },
     superseded: { state: 'unresolved', statusText: 'No linked result', scheduleTag: null },
+    'postponed-twin': { state: 'postponed', statusText: 'Postponed' },
+    'foreign-id': { state: 'played', resultHref: `/matches/${ids['foreign-id']}` },
     replacement: { state: 'played', resultHref: `/matches/${ids.replacement}` },
     contradicted: { state: 'result-recorded' },
     'other-clubs': { state: 'result-recorded' },
@@ -371,14 +378,16 @@ describe('provider match id binding on real rows (AFLDB-ISSUE-429)', () => {
     expect(JSON.stringify(rows), 'no provider id leaves the reader').not.toMatch(/CD_M|providerMatchId/);
   });
 
-  it('the club reader agrees with the season reader, and its panel lists only the game still to come', async () => {
+  it('the club reader agrees with the season reader, and its panel lists only the games still to come', async () => {
     for (const club of clubs) {
       const rows = (await getClubFixtures(club, IDENTITY_SEASON)).filter((r) => r.season === IDENTITY_SEASON);
       for (const row of rows) {
         expect(toFixtureView(row), row.fixtureKey).toMatchObject(expected()[row.fixtureKey.slice(`${MARKER}-id-`.length)]);
       }
       const upcoming = selectClubUpcoming(rows, club, `${IDENTITY_SEASON}-04-01`).map((f) => f.key);
-      expect(upcoming).toEqual(club === clubs[0] || club === clubs[1] ? [`${MARKER}-id-return`] : []);
+      const still: Record<number, string> = {
+        [clubs[0]]: 'return', [clubs[1]]: 'return', [clubs[4]]: 'postponed-twin', [clubs[5]]: 'postponed-twin' };
+      expect(upcoming).toEqual(still[club] ? [`${MARKER}-id-${still[club]}`] : []);
     }
   });
 });

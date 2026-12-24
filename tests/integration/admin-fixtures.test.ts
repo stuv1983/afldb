@@ -1173,14 +1173,24 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
       const before = await fixtureRow(old);
       const listed = await readSeasonFixtures(seasonNow);
       expect(listed.find((f) => f.fixtureKey === now)).toMatchObject({ playedState: 'played', playedMatchId: matchId });
+      // Postponed: it could be a second meeting, so it is only uncertain (rev-429 L-1).
       expect(listed.find((f) => f.fixtureKey === old)).toMatchObject({
+        playedState: 'unplayed', playedMatchId: null, playedReason: 'uncertain_other_meeting', relatedMatch: { id: matchId },
+      });
+      const reportOf = async (code: string) => {
+        const report = (await readFixtureDiagnostics(seasonNow)).filter((d) => d.code === code);
+        expect(report, code).toHaveLength(1);
+        expect(report[0]).toMatchObject({ severity: 'warning', fixtureKeys: [old] });
+        for (const part of ['CD_M20710149902', 'CD_M20710149903', `match ${matchId}`]) expect(report[0].message).toContain(part);
+      };
+      await reportOf('fixture_identity_uncertain');
+      expect(await fixtureRow(old)).toEqual(before);
+      // Dated on the day the game was played under the other id: that is proof.
+      await admin`UPDATE fixtures SET match_date = (SELECT match_date FROM matches WHERE id = ${matchId}), status_reason = NULL WHERE fixture_key = ${old}`;
+      expect(await readFixture(old)).toMatchObject({
         playedState: 'unresolved', playedMatchId: null, playedReason: 'superseded_identity', relatedMatch: { id: matchId },
       });
-      const report = (await readFixtureDiagnostics(seasonNow)).filter((d) => d.code === 'fixture_identity_unresolved');
-      expect(report).toHaveLength(1);
-      expect(report[0]).toMatchObject({ severity: 'warning', fixtureKeys: [old] });
-      for (const part of ['CD_M20710149902', 'CD_M20710149903', `match ${matchId}`]) expect(report[0].message).toContain(part);
-      expect(await fixtureRow(old)).toEqual(before);
+      await reportOf('fixture_identity_unresolved');
     } finally {
       await clearFixtureState();
       await admin`DELETE FROM matches WHERE id = ${matchId}`;

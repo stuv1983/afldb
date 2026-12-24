@@ -2303,10 +2303,12 @@ export function classifyFixtureDiagnostics(input: {
   }
 
   // One line per fixture for the identity reasons (AFLDB-ISSUE-429): each names the rows an operator must compare.
+  const fixtureName = (f: SeasonFixtureRow): string => (
+    `Round ${f.roundCode}, ${f.homeClubName ?? f.homePlaceholder ?? 'undecided'} v ${f.awayClubName ?? f.awayPlaceholder ?? 'undecided'}`
+    + ` (${f.matchDate ?? 'date not known'}${f.providerMatchId ? `, provider match ${f.providerMatchId}` : ''})`);
   const identityMessage = (f: SeasonFixtureRow, reason: PlayedReason): string => {
     const m = f.relatedMatch ?? null;
-    return `Round ${f.roundCode}, ${f.homeClubName ?? f.homePlaceholder ?? 'undecided'} v ${f.awayClubName ?? f.awayPlaceholder ?? 'undecided'}`
-      + ` (${f.matchDate ?? 'date not known'}${f.providerMatchId ? `, provider match ${f.providerMatchId}` : ''}): ${PLAYED_REASON_TEXT[reason]}`
+    return `${fixtureName(f)}: ${PLAYED_REASON_TEXT[reason]}`
       + (m === null ? '' : ` Compare match ${m.id}: round ${m.roundCode}, ${m.matchDate ?? 'no date'}, `
         + `${m.providerMatchId === null ? 'no provider match id' : `provider match ${m.providerMatchId}`}.`)
       + ' Nothing is linked.';
@@ -2322,6 +2324,7 @@ export function classifyFixtureDiagnostics(input: {
 
   // --- warnings -----------------------------------------------------------
   pushIdentity('unresolved', 'warning', 'fixture_identity_unresolved');
+  pushIdentity('unplayed', 'warning', 'fixture_identity_uncertain');
   const pushWhen = (
     rows: readonly SeasonFixtureRow[], code: string, message: string,
     severity: FixtureDiagnosticSeverity = 'warning',
@@ -2347,11 +2350,12 @@ export function classifyFixtureDiagnostics(input: {
     'unmapped_venue',
     'The venue is recorded by name but is not in the venue register yet.',
   );
+  const overdue = input.fixtures.filter((f) => f.overdue === true && f.playedState === 'unplayed');
   pushWhen(
-    input.fixtures.filter((f) => f.overdue === true && f.playedState === 'unplayed'),
+    overdue,
     'overdue_without_result',
     'The scheduled date is more than two days past and no played match is linked. The result may not have been '
-    + 'settled yet, or the provider may have replaced this fixture.',
+    + `settled yet, or the provider may have replaced the fixture: ${overdue.map(fixtureName).join('; ')}.`,
   );
   if (input.playedWithoutFixture.length) {
     out.push({
