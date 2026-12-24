@@ -24,6 +24,14 @@ shared DEV and `afldb_test` were not contacted.
 |---|---|---|---|---|
 | **E4** Footy Record section bar (761 px and wider): the "More" button, and the bar's own section links, which take their ring and padding from the same two rules and have the same fault | On keyboard focus only: the top and bottom of the 3 px yellow ring move inside the ink bar, instead of falling on the cream page above and below it. The ring's left and right sides, the text and the bar's layout stay where they are; the clickable area grows by 7 px on each side | 761, 768, 1024, 1440; the bar and the button do not show at 390 or 320, where the Menu button is measured | Header bar, light and dark, "More" closed and open, Firefox and Chromium, forced colours. Footy Record is not live | The ring in `shots/J2.png` |
 
+**Amendment E5 to E7 (declared before any of their code was drafted; review rev-406 MED-1, LOW-1 and LOW-2).**
+
+| Change | What renders differently | Target viewports | Screens and states | Reference |
+|---|---|---|---|---|
+| **E5** (MED-1) the items of `.grid-panels` may shrink (`min-width: 0`) | On a phone, with a season panel open, the panel stays as wide as the screen and its table scrolls inside its own frame; before, the whole page scrolled sideways. Nothing changes where the panel already fitted | 320, 390; 768, 1024, 1440 for "unchanged" | `/seasons/*`, all panels closed and open, every design, Firefox and Chromium; the other users of the class: `/grid-solver`, `/players/compare` | `.grid-shrink` (ISSUE-144), the same rule |
+| **E6** (LOW-1) a disabled look for the Classic text, search, number, email, password, date and untyped inputs, text areas and drop-down lists | Disabled fields get muted text on a greyer fill with a dashed edge and a "not allowed" pointer. Before, they looked the same as enabled ones. Enabled fields do not change; fields inside the other three designs do not change | 390, 1440 | The Classic field group, enabled beside disabled, light and dark; `/admin/content` (an empty image slot's text box is disabled at rest) | The enabled Classic fields |
+| **E7** (LOW-2) `/admin/content` image slots and button rows | The slot, its caption box and its file picker stay inside the screen; at 320 the picture moves above its fields; buttons wrap. Wider screens keep their layout, except where Chromium also ran past the edge (768 and 1024) | 320, 390, 768, 1024, 1440 | `/admin/content`, light (synthetic admin) | The page as it is at 1440 |
+
 RA24-03 and RA24-04 change no rendering (documentation notes, two test assertions).
 
 ## 1. What was tested, exactly
