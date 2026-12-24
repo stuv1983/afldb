@@ -1,12 +1,12 @@
 # Astra review packet C10, part 1: the CAND-M production release (ISSUE-351), 24 December 2026
 
-**This is a request for an external review. No part of it has been approved by Astra.** Every review named below was internal (another agent in this project), and none replaces
-Astra's. Production has not been changed or contacted for this packet. Nothing here approves a release.
+**This is a request for an external review. Astra has not reviewed or approved anything in 2.1 to 2.5 or 2.8.** One part was passed by Astra earlier: the verify packet, on 4 December (2.6). Every other review
+named below was internal (another agent in this project), and none replaces Astra's. Production has not been changed or contacted for this packet. Nothing here approves a release.
 
-Repository: `https://github.com/stuv1983/afldb.git`. Every file to read is in [ASTRA-FILES.tsv](ASTRA-FILES.tsv) with its Git revision and SHA-256 (66 files). In a clone:
+Repository: `https://github.com/stuv1983/afldb.git`. Every file to read is in [ASTRA-FILES.tsv](ASTRA-FILES.tsv) with its Git revision and SHA-256 (67 files). In a clone:
 
 ```bash
-bash docs/v2/evidence/cycle-20261224b/351/verify-astra-files.sh      # last line must be: ASTRA FILES PASS 66
+bash docs/v2/evidence/cycle-20261224b/351/verify-astra-files.sh      # last line must be: ASTRA FILES PASS 67
 ```
 
 ## 1. The release in short
@@ -72,7 +72,8 @@ release: no migration numbered 121 or above on any `origin` branch.
 ### 2.6 Verification manifest
 
 * Section 0 stages the scripts from `SREV4` and refuses a wrong digest or a missing or extra file. Section 0a reads PREP on the day. Is there any way to run bytes that were not reviewed?
-* The verify packet at `P_VERIFY` was changed on 4 December to accept any real date for candidate evidence. That change is committed, **not installed, and its record says not reviewed**. Please include it.
+* **Already passed by you:** the verify packet at `P_VERIFY`, and the endpoint qualification rules, in your PASS at `7918ef7b7befd2a86ff80a665dc01943d648544c` (4 December, PR #12). Both are byte-identical today and are
+  not installed. The notes in OWNER-PROCEDURE and QUALIFY-OFFHOST saying "NOT REVIEWED BY ASTRA" were written before that PASS. Part 2 will change this packet's date rule, and only that change will need you.
 
 ### 2.7 Backup endpoint qualification
 
