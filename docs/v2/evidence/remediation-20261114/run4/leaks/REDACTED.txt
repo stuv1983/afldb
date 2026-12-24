@@ -1,4 +1,4 @@
-REDACTED (AFLDB-ISSUE-362, D-362-2, tier B1; cycle of 24 Dec 2026 b)
+REDACTED (AFLDB-ISSUE-362, D-362-2, tier B1, B1 (completion); cycle of 24 Dec 2026 b)
 
 On 24 Dec 2026 the values listed below were replaced by the text "REDACTED (ISSUE-362)", under the owner's instruction
 of 24 Dec 2026 (b), section 3, D-362-2. Nothing else in these files changed: no other byte, no line count, no line
@@ -27,10 +27,18 @@ Changed files (path below this directory: lines):
   raw/.fpb.snapgreen3: 1
   raw/.fpb.snapred: 1
   raw/.fpb.snapred2: 1
+  raw/fp-greensnap.tsv: 99 lines (every auth_users row; list in redaction/targets.json)
+  raw/fp-redsnap.tsv: 99 lines (every auth_users row; list in redaction/targets.json)
+  raw/fp-snapdg.tsv: 1
+  raw/fp-snapgreen.tsv: 1, 10, 19, 28, 37, 46, 55
+  raw/fp-snapgreen2.tsv: 1, 10, 19
+  raw/fp-snapgreen3.tsv: 1, 10
+  raw/fp-snapred.tsv: 1, 10, 19, 28, 37, 46, 55
+  raw/fp-snapred2.tsv: 1, 10
 
 Written before the redaction and NOT edited: the files below record the earlier sha256 (or git blob id) of some of the
 files above. A check against them now reports those files as changed; that is by design, and this note is the
 explanation. (n) is how many of the files above have a hash in it; identical copies are each counted.
-  SHA256SUMS (16)
-  docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-15aa89cb.tsv (16)
-  docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-9a68ad52.tsv (16)
+  SHA256SUMS (24)
+  docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-15aa89cb.tsv (24)
+  docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-9a68ad52.tsv (24)

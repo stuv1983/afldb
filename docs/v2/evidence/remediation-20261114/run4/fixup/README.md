@@ -81,7 +81,7 @@ snapshot** (the four pre-existing users untouched), count diff 0, real identity 
 | Mutation | Result |
 |---|---|
 | M1 `m1rb`, `m1snap`: the actor `DELETE` in `cleanup()` becomes a `SELECT` | the test passes but `afterAll` fails `AssertionError: no fixture row may remain: expected {...} to deeply equal {...}` (`authUsers: 1`); the copy ends with 1 user (rebuild) / 5 users (snapshot); count diff non-zero |
-| M2 `m2snap`: the run also updates a **pre-existing** user (`totp_last_step`) | `AssertionError: a pre-existing row changed: expected { matches: 17056, …(22) } to deeply equal { matches: 17056, …(22) }`; the 4-user md5 changed (`0f816df1...` -> `274ca444...`) |
+| M2 `m2snap`: the run also updates a **pre-existing** user (`totp_last_step`) | `AssertionError: a pre-existing row changed: expected { matches: 17056, …(22) } to deeply equal { matches: 17056, …(22) }`; the 4-user md5 changed (`REDACTED (ISSUE-362)` -> `REDACTED (ISSUE-362)`) |
 
 ## 2. `club-comparison.test.ts`: the 2026 coverage expectation (finding F-CC-1 of the `clubcmp` record)
 
