@@ -1,6 +1,6 @@
-# Forward redaction of tiers B1, B2 and B3 (D-362-2)
+# Forward redaction of tiers B1, B2 and B3 (D-362-2) and of five later items
 
-144 files (466 lines) no longer show the values. **The values are not gone from the repository:** some of the same ones remain in files the
+148 files (477 lines) no longer show the values. **The values are not gone from the repository:** some of the same ones remain in files the
 approval does not cover (table "What is left"), and git history, the production candidate `3439bb3f` and existing clones hold all of them
 ([HISTORY-REMEDIATION.md](HISTORY-REMEDIATION.md)).
 
@@ -10,9 +10,36 @@ approval does not cover (table "What is left"), and git history, the production 
 |---|---:|---:|
 | Listed in `cycle-20261224/362/REMEDIATION-OPTIONS.md` Appendix A (B1, B2, B3) | 131 | 237 |
 | Added: production snapshot cluster P5 (B1), not in Appendix A | 13 | 229 |
-| **Total** | **144** | **466** |
+| Owner instruction 2, section 2: two checksum reports (8 lines), three DEV digest lines | 4 | 11 |
+| **Total** | **148** | **477** |
 
-Baseline against `5ef8bff7`: 2,546 to 2,301 pinned findings (`auth-digest` -176, `email` -69), 1,705 to 1,520 entries, none added or raised.
+The first two rows were merged in PR #143 (`3a40d882`).
+
+Baseline against `5ef8bff7`: 2,546 to 2,298 pinned findings (`auth-digest` -179, `email` -69), 1,705 to 1,518 entries, none added or raised.
+Owner instruction 2 accounts for 2,301 to 2,298.
+
+## Owner instruction 2 (24 Dec 2026, section 2)
+
+The owner approved two more items. Nothing else in B4, B5 or the lint reports was changed.
+
+| File | Lines | What was replaced | What the marker keeps |
+|---|---|---|---|
+| `remediation-20261114/run6r/checksums/verify-at-15aa89cb.tsv` | 6033, 6035, 6036, 6037 | start of a production-derived `auth_users` digest, quoted twice per row | table, 4 users, and whether it is value A or B; B differs from A |
+| `.../verify-at-9a68ad52.tsv` | 6009, 6011, 6012, 6013 | the same | the same |
+| `issue-404-406-20261220/data-repair/01-hof-REHEARSAL-transcript.txt` | 82, 272 | low-entropy DEV `auth_users` digest | 5 rows; equal before and after the apply |
+| `.../01-hof-REHEARSAL.md` | 26 | the start of it, and the start of the `auth_sessions` digest on the same line | each equal to the before run |
+
+The `auth_sessions` value on line 26 was not named in the question to the owner. It is redacted because the approval covers the line, and
+because leaving it would have needed a new baseline entry for the changed line. The marker stands before the two table names, so that the
+checker does not tie the `data_edits` prefix just before it, which is not sensitive and stays, to `auth_users`. The same value stays in the transcript, lines 87
+and 277 (B5).
+
+Why: the first pair repeated values that B1 had removed elsewhere. The second held the value that B3 had removed elsewhere, which someone could
+use to confirm a guessed account list.
+
+**Superseded checksum.** `run6r/SHA256SUMS` line 8 covers `verify-at-9a68ad52.tsv` and no longer matches it. The manifest is historical
+evidence and was not regenerated: a check there now gives 20 OK and 1 FAILED. `run6r/checksums/REDACTED.txt` explains this, gives the checksums
+of the redacted files and names the other records of the earlier bytes. No manifest covers the other three files.
 
 ## Additions to Appendix A
 
@@ -36,25 +63,19 @@ The first version of this record said the tree had been searched and was clean. 
 
 ## What is left
 
-`redaction/residue.mjs` takes every removed value from `5ef8bff7` and searches every tracked file for it, for its 7- and 8-digit prefixes, and
-for the addresses. Anything not declared in `redaction/residue.json` fails. It searched 22,595 files for 44 digest values and 7 addresses.
+`redaction/residue.mjs` takes every removed value from `5ef8bff7`, the last commit that held them all, and searches every tracked file for it, for its 7- and 8-digit prefixes, and
+for the addresses. Anything not declared in `redaction/residue.json` fails. At this revision it searched 22,680 files for 45 digest values and 7 addresses.
 
 | Class | Files | Lines | Why it stays |
 |---|---:|---:|---|
-| B5: DEV account, session and invite digests | 41 | 62 | not approved |
-| B5, low-entropy DEV account digest | 2 | 5 | not approved; 3 of the lines hold the value, 2 a session digest; see below |
+| B5: DEV account, session and invite digests | 42 | 64 | not approved |
 | B4: addresses in ledgers, closed issues, one test, two tools | 11 | 19 | not approved |
-| Checksum reports `run6r/checksums/verify-at-{15aa89cb,9a68ad52}.tsv` | 2 | 8 | outside the approved tiers; **owner decision** |
 | Lint reports: `docs/v2/evidence/local-repository-lint{,-complete}.json`, `remediation-20261114/qualification/broad-a119a999/eslint.json.gz` | 3 | 3 | see below; **owner decision** |
 | Fixture address further down four dp-proposal test copies | 4 | 4 | not personal |
 | Digest of one test-made account on an isolated rebuild (`fixup/raw/{leftrb,m1rb}/summary.txt`) | 2 | 2 | no real account |
-| **Total** | **65** | **103** | |
+| **Total** | **62** | **92** | |
 
-- **The low-entropy value weakens B3.** B3 removed the DEV digest that someone could use to confirm a guessed account list. The same value is
-  still public in `issue-404-406-20261220/data-repair/01-hof-REHEARSAL-transcript.txt` (82, 272) and, as a prefix, in `01-hof-REHEARSAL.md`
-  (26). Until those B5 lines go, B3 gives little protection.
-- **The two checksum reports** quote 8-digit prefixes from `fixup/README.md`. An earlier commit on this branch redacted them; they are restored
-  byte for byte to `main`. Options: redact those 8 lines (recommended: same values as B1), or leave them.
+- The low-entropy DEV digest and the values in the two checksum reports are no longer in the tree.
 - **The lint reports** are single lines of about 5 MB that also hold tier B6 findings. Changing one makes all its findings new, which would
   need new baseline entries. Option: replace the three files by a short summary.
 - Images, fonts and the two git bundles were read as raw bytes only, so packed text inside them would not be seen. The bundles were examined
@@ -71,13 +92,14 @@ A bundle cannot be edited without changing its commit ids and approved hashes, s
 
 ## Method and proof
 
-`redaction/redact.mjs` replaces values with `REDACTED (ISSUE-362)` on the lines named in `redaction/targets.json` (paths, line numbers, kinds;
+`redaction/redact.mjs` replaces values with `REDACTED (ISSUE-362)`, in the last 11 lines followed by a short note, on the lines named in `redaction/targets.json` (paths, line numbers, kinds;
 no value).
 
-- `--verify 5ef8bff7`: PASS. It rebuilds each file from the base and compares bytes, checks that no undeclared path changed, and then runs the
-  whole-tree search above. That search reports `mech-b4-siren` when run on the reviewed revision `f77fd2dd`.
+- `--verify BASE`: PASS. It rebuilds each file from the base and compares bytes, checks that no undeclared path changed, and then runs the
+  whole-tree search above. BASE is the merge base on a branch, or the first parent of the merge commit after the merge (README.md). On a
+  later `main`, run `residue.mjs` alone. That search reports `mech-b4-siren` when run on the reviewed revision `f77fd2dd`.
 - A second `--apply` and a dry run change nothing. Counts, line counts and line endings are kept.
-- No frozen manifest was edited. Each of the 10 `REDACTED.txt` notes lists the changed lines and the older records that hold a previous hash.
+- No frozen manifest was edited. Each of the 11 `REDACTED.txt` notes lists the changed lines and the older records that hold a previous hash.
 - No test, tool, deploy script or CAND-M packet script reads or hashes a changed file.
 - In line 1155 of four dp-proposal files five addresses were replaced, one personal and four fixtures, because the check judges a changed line
   as a whole.
