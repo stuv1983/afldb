@@ -4916,6 +4916,14 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     const preview = settings.slice(settings.indexOf('readOnly'), settings.indexOf('/>', settings.indexOf('readOnly')));
     expect(preview).toContain('placeholder=');
     expect(preview).not.toMatch(/\bborder:/);
+    // E1 (cycle 24 Dec 2026 (b)): the two AFL API adjudication note boxes take it too
+    const adjudication = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/player-links/afl-api/AflApiAdjudicationForm.tsx'), 'utf8');
+    const notes = adjudication.split('<textarea').slice(1).map((part) => part.slice(0, part.indexOf('/>')));
+    expect(notes).toHaveLength(2);
+    for (const note of notes) {
+      expect(note).toContain('name="note"');
+      expect(note).not.toMatch(/\bborder:/);
+    }
     // no new root token (the designs' token-completeness contract is unchanged)
     expect(css).not.toContain('--field-border');
   });
@@ -4974,6 +4982,12 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     }
     expect(PLAYERS_PIN_FOCUS_SCOPE).not.toHaveProperty('viewportEdges');
     expect(ADMIN_FOCUS_SCOPE).not.toHaveProperty('viewportEdges');
+    // review RA24-04: a scope that leaves these fields out gets neither rule, so the hook must default both to off
+    const hookDefaults = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(hookDefaults).toMatch(/const \{[^}]*\bfixedBarEdges = false\b[^}]*\} = scope;/);
+    expect(hookDefaults).toMatch(/const \{[^}]*\bviewportEdges = false\b[^}]*\} = scope;/);
     const hook = bfs.readFileSync(
       bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
     );
