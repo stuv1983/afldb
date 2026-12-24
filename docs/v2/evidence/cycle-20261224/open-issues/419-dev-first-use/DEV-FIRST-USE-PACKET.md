@@ -1,6 +1,6 @@
 # AFLDB-ISSUE-419: DEV first use, owner-run packet, rehearsed on a private copy (cycle 24 Dec 2026, stream O)
 
-**Read first:** [`cycle-20261224b/data/419/README.md`](../../../cycle-20261224b/data/419/README.md) updates this packet (serving release `035bc2ad`,
+**Read first:** [`cycle-20261224b/data/419/README.md`](../../../cycle-20261224b/data/419/README.md) updates this packet (the serving release is read on the day,
 the DEV restore procedure, the gate `verify` pins, and the §7 figures as observed).
 
 **Status: prepared and rehearsed. Nothing was written to shared DEV.** The owner runs §3–§7 on DEV. Claude ran only
@@ -13,7 +13,7 @@ Everything else ran on `afldb_v2_o419dev_test`, a private restore of the 23 Dec 
 - SHA-256 checked, `pg_restore` exit 0 with no stderr, ledger 120, privileges rc 0;
 - a stream-O cluster on `127.0.0.1:55975`, code at `main` `4930000b`.
 
-DEV serves `1dd26324`. `1dd26324..4930000b` changes records only: no file under `tools/`, `src/` or `data/reference/`
+DEV served `1dd26324` when this was rehearsed. `1dd26324..4930000b` changes records only: no file under `tools/`, `src/` or `data/reference/`
 differs.
 
 **What this packet supersedes for DEV** in the 22 Dec owner guide
@@ -62,14 +62,14 @@ Proposed for a later records-only change (not made here; `tools/` untouched), in
    - 13,253 agree; **2 disagree**: player 11043 (2002-09-19 stored, 2001-10-22 in the club list) and player 6330
      (1997-03-06 stored, 1996-03-06 in the club list);
    - 2 `dob_conflict` issues filed, `dob_disputed` recomputed for 2 players;
-   - 1 `import_batches` row and 13,347 evidence rows; 13,347 of 13,365 players then have a birth date.
+   - 1 `import_batches` row; 13,255 existing evidence rows rewritten and 92 inserted; 13,347 of 13,365 players then have a birth date.
 
    **What the write touches** (`tools/migration/enrich_birth_dates_afltables.py`:410–449):
    - For each of the 92 players, one statement sets `dob` **and** `dob_confidence`, `birth_year`, `birth_year_min`,
      `birth_year_max`, `birth_year_confidence` and `dob_evidence_id`. Any stored birth-year range on those players is
      replaced.
    - The evidence upsert also **rewrites** `occurrences`, `batch_id`, `external_id` and `notes` on existing
-     `player_birth_evidence` rows. That is all 13,347 evidence rows, not only new ones.
+     `player_birth_evidence` rows: all 13,255 existing club-list rows, besides the 92 new ones.
 
    The writer works as designed: it fills only NULL birth dates and keeps a disagreement. It is still a DEV data change
    well beyond ISSUE-419, and the owner should approve it knowing that.
@@ -129,7 +129,8 @@ Proposed for a later records-only change (not made here; `tools/` untouched), in
      `afldb-settle-afl-api` daily at about 05:07 AEDT.
    - Start each writer only when `systemctl is-active afldb-settle-afl-api.service afldb-settle-afl-api-brownlow.service`
      prints `inactive` twice, and not within 45 minutes of the daily settle.
-4. **Checkout.** On streamanator, in `/home/arm/projects/afldb` (`dev-v2-main` at `1dd26324`, no tracked changes):
+4. **Checkout.** On streamanator, in `/home/arm/projects/afldb` (`dev-v2-main` at the serving release's commit, read on the
+   day; no tracked changes; conditions in section 2 of the README above):
    - `.venv` has Python 3.12.3 and psycopg 3.3.4;
    - `data/sources/afltables/club_lists/club-lists-20260905` exists, with 43 files byte-identical to the rehearsal copy
      (checked 24 Dec);
@@ -137,7 +138,7 @@ Proposed for a later records-only change (not made here; `tools/` untouched), in
 
 ### 3a. Put the scripts on the host (exact; nothing is written inside the DEV checkout)
 
-The DEV checkout at `1dd26324` already holds the writers, the gate and the pre-check SQL. The three read-only helpers
+The DEV checkout already holds the writers, the gate and the pre-check SQL. The three read-only helpers
 from this directory and the ISSUE-336 backup kit are fetched by pinned revision from the public repository into
 `/home/arm/afldb-419-firstuse`, then checked by SHA-256. `REV` is the commit the coordinator recorded for this packet:
 the `main` merge of `claude/c24-open` (PR #125, merge `1c9dc445`, 24 Dec 2026; reviewed head `a2d35022`, whose three
@@ -176,7 +177,7 @@ bash "$D/kit/dev-backup-verify.sh" dump "$B" 2>&1 | tee "$D/backup-dump.txt"
 
 # Verification needs a private cluster and a pin checkout, both outside the DEV checkout (pick a free port, e.g. 55990):
 W=/mnt/ssd/afldb-419-firstuse-verify; install -d -m 700 "$W" "$W/co"
-git -C /home/arm/projects/afldb archive 1dd26324 | tar -x -C "$W/co"      # reads the DEV checkout's objects only
+git -C /home/arm/projects/afldb archive HEAD | tar -x -C "$W/co"      # the serving release's commit; reads the DEV checkout's objects only
 export PATH=$HOME/.nvm/versions/node/v22.23.2/bin:$PATH
 (cd "$W/co" && npm ci --no-audit --no-fund)
 export AFLDB_V2_PG_ROOT=$W/pg AFLDB_V2_PG_BIN=/usr/lib/postgresql/16/bin AFLDB_V2_PG_PORT=55990

@@ -8,8 +8,11 @@ Tool: [`scripts/dev-restore.sh`](scripts/dev-restore.sh). No phase drops anythin
 
 ```bash
 S=<this directory>/scripts/dev-restore.sh
-# 0. BEFORE the change this protects against, with both settle timers stopped, right after the dump:
+# 0. BEFORE the change this protects against: once just before the dump and once just after it, to two new files (an existing file is refused).
 bash $S facts afldb_dev /home/arm/<ops dir>/facts-before.txt                     # PASS: FACTS-OK … ledger=120 120_data_issue_adjudications.sql
+#    … take the dump …, then:
+bash $S facts afldb_dev /home/arm/<ops dir>/facts-after-dump.txt && cmp /home/arm/<ops dir>/facts-before.txt /home/arm/<ops dir>/facts-after-dump.txt
+#    PASS: no output from cmp. A difference means DEV was written to during the dump: dump again. (ISSUE-409's `capture` does all of this itself.)
 # 1. To restore: stop every writer and prove none runs (the site is down from here to step 4).
 sudo systemctl stop afldb-settle-afl-api.timer afldb-settle-afl-api-brownlow.timer afldb.service
 systemctl is-active afldb.service afldb-settle-afl-api.service afldb-settle-afl-api-brownlow.service   # PASS: inactive three times
@@ -26,12 +29,18 @@ sudo systemctl start afldb-settle-afl-api.timer afldb-settle-afl-api-brownlow.ti
 STOP: any other output. `CANDIDATE-DIFFERS` lists the differing lines and leaves the live database alone; do not swap until every line is explained.
 Keep `afldb_dev_replaced_<stamp>` until the owner has accepted the result.
 
-**What it costs.** Everything written to `afldb_dev` after the dump is lost, administrator sessions and audit rows included. The restored database has
-a new OID, so an ISSUE-409 plan or approval made before it is refused (observed). `candidate` and `swap` need `sudo -u postgres psql`.
+If `swap` says the first rename was **not** reversed, there is no `afldb_dev`: keep the app stopped and run the one command it prints.
+
+**What it costs.** Everything written to `afldb_dev` after the dump is lost, administrator sessions, audit rows and settled results included (the settle timers
+fetch results again on their next run). The restored database has
+a new OID, so an ISSUE-409 plan or approval made before it is refused (observed). Cached pages do not follow a restore: a restart keeps the release's
+prerendered files, so `/coaches` can show the undone data for up to 1 hour and `/clubs/…` and `/records/coaches` for up to 24 hours, or until the next deploy.
+`candidate` and `swap` need `sudo -u postgres psql`.
 
 **What the fingerprint covers.** Ledger; owners and grants of schemas and relations; row count of every table; constraints, triggers, functions and
 indexes; sequence values. It does **not** compare row contents (the dump's SHA-256 and `pg_restore --exit-on-error` carry that) and, as in Procedure A,
-`--no-comments` leaves table comments out of the restored database.
+`--no-comments` leaves table comments out of the restored database. It also does not cover database-level grants, per-database settings or function owners; on
+24 Dec DEV had only the defaults, no such setting, and `afldb_owner` for every application function, which is what a restore produces.
 
 ## Rehearsal (24 Dec, private cluster `127.0.0.1:55931`, database named `afldb_dev`)
 
