@@ -31,7 +31,8 @@ The owner approved two more items. Nothing else in B4, B5 or the lint reports wa
 
 The `auth_sessions` value on line 26 was not named in the question to the owner. It is redacted because the approval covers the line, and
 because leaving it would have needed a new baseline entry for the changed line. The marker stands before the two table names, so that the
-checker does not tie the `data_edits` prefix just before it, which is not sensitive and stays, to `auth_users`. The same value stays in the transcript, lines 87
+checker does not tie the `data_edits` prefix just before it, which is not sensitive and stays, to `auth_users`. The `auth_sessions` value itself
+stays in the transcript, lines 87
 and 277 (B5).
 
 Why: the first pair repeated values that B1 had removed elsewhere. The second held the value that B3 had removed elsewhere, which someone could
