@@ -1,0 +1,31 @@
+REDACTED (AFLDB-ISSUE-362; owner instruction 2 of 24 Dec 2026, section 2)
+
+On 24 Dec 2026 eight rows in two checksum reports were redacted. Each row quotes, twice, the start of an auth_users digest that
+run4/fixup/README.md took from a copy of the production database. The same values were redacted in that README under tier B1, so
+leaving them here kept them public. Nothing else changed: no other byte, no row count, no line ending.
+
+  verify-at-15aa89cb.tsv: 6033, 6035, 6036, 6037
+  verify-at-9a68ad52.tsv: 6009, 6011, 6012, 6013
+
+What the rows still prove. All eight are INFO-PROSE-UNMATCHED: the tool found a hash-like string in prose that matches no file hash.
+They are not part of any pass or fail count, and both .summary.txt files are unchanged and still agree with the rows. The two values
+are labelled:
+
+  value A  README.md lines 55, 77 and 84 (left): auth_users, 4 users. The same value in all three places: unchanged by g1snap, and
+           restored after the leftover case.
+  value B  README.md line 84 (right): auth_users, 4 users, after the M2 mutation, as that README quotes it. Differs from A.
+
+Value B as quoted does not match the value in the raw M2 logs (run4/fixup/raw/), so the marker's "prefix of ... after the M2 change"
+describes what the README says, not the logs. The after value in the raw logs also differs from A, so the M2 result stands.
+
+Superseded checksum. ../SHA256SUMS line 8 records the sha256 of verify-at-9a68ad52.tsv as it was before this redaction. The manifest is
+historical evidence and is NOT edited, so `sha256sum -c SHA256SUMS` in ../ now reports that one file as FAILED and the other 20 as OK.
+That is by design. The redacted file is
+  aedb2a41a562d6ecbe1e72b94f749cb387984542189954441e00721fc03e8e2e  verify-at-9a68ad52.tsv
+Two other records also describe the earlier files and are not edited: verify-at-15aa89cb.tsv line 3797 (COMMITTED-OK for
+verify-at-9a68ad52.tsv, true at revision 15aa89cb) and ../sitting-a1/review/delta-CP-PREP.raw.txt lines 19 and 21 (git blob ids of both).
+No manifest covers verify-at-15aa89cb.tsv; the redacted file is
+  ea3398fb797adc4d0647197d11eb5f80a79f9fdcc56c867a25112a1084e1f862  verify-at-15aa89cb.tsv
+The earlier bytes can be checked against line 8 at commit 5ef8bff7.
+
+What this does not do: the values stay in the git history, in the production candidate 3439bb3f and in existing clones.

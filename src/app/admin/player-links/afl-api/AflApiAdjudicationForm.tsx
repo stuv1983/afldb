@@ -119,7 +119,7 @@ export function AflApiAdjudicationForm({
               id="afl-api-link-note" name="note" value={note}
               onChange={(e) => setNote(e.target.value)}
               rows={4} maxLength={2000}
-              style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid var(--border, #ccc)' }}
+              style={{ width: '100%', padding: '0.5rem', borderRadius: '4px' }}
               required
             />
             {noteTooShort && (
@@ -176,7 +176,7 @@ function RevokeNote() {
         id="afl-api-revoke-note" name="note" value={note}
         onChange={(e) => setNote(e.target.value)}
         rows={3} maxLength={2000} required
-        style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid var(--border, #ccc)' }}
+        style={{ width: '100%', padding: '0.5rem', borderRadius: '4px' }}
       />
     </div>
   );

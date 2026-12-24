@@ -42,3 +42,5 @@ explanation. (n) is how many of the files above have a hash in it; identical cop
   SHA256SUMS (24)
   docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-15aa89cb.tsv (24)
   docs/v2/evidence/remediation-20261114/run6r/checksums/verify-at-9a68ad52.tsv (24)
+The two verify-at files were themselves redacted later on 24 Dec 2026 (owner instruction 2; run6r/checksums/REDACTED.txt). The hashes
+counted here are still in them.

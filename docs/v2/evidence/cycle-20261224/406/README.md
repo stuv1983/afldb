@@ -34,7 +34,7 @@ base `4930000b`, Chromium 151 and Firefox 153, section 1):
 | **C4b** light `--draw` `#8a6d1f` -> `#6e5616` | Draw results ("D") and `badge-warn` ("Wooden spoon") darker. Measured 3.83:1 on `--bg`; after at least 4.60 on all four light surfaces. Dark unchanged. | 390, 1440 | Player and club pages | as above |
 | **C4c** light `--win` `#3f6b34` -> `#3a6331`, and (added before the code commit, found by the C4 contract test) light `--loss` `#9c3b2e` -> `#9a3a2d` | Wins ("W") a shade darker: 4.11:1 on `--bg-hover` (a hovered row), 4.40 on `--bg-subtle`; after 4.60 and 4.92. Losses ("L", `badge-danger`) imperceptibly darker: 4.49:1 on `--bg-hover`; after 4.59. Dark unchanged. | 390, 1440 | Player and match pages, rows under the pointer | as above |
 | **C4d** Classic placeholder `--text-faint`, opacity 1 | Placeholder text in Classic and staff fields darker (Chromium default `#757575` 3.94:1, Firefox default 3.49:1 on `--bg-raised`; after 5.89 light, 5.01 dark). Design fields keep their own rules. | 320, 390, 1440 | Home and `/search` boxes, `/players` filters, `/admin/login` | as above |
-| **C4e** Classic field colours for untyped, `email` and `password` inputs and textareas outside a design root (revised before the code commit: colours and a 1 px border only) | `/admin/login`'s fields and the admin forms' untyped inputs and textareas take the Classic field colours (raised fill, Classic text) and the same 1 px border as the other Classic fields, instead of the browser default, which in dark mode is a grey `#3b3b3b` box whose placeholder measured 2.43:1. Their size, padding and font are unchanged. | 320, 390, 1440 | `/admin/login`; admin forms (signed-in synthetic admin, isolated build only) | the other Classic fields |
+| **C4e** Classic field colours for untyped, `email` and `password` inputs and textareas outside a design root (revised before the code commit: colours and a 1 px border only) | `/admin/login`'s fields and the admin forms' untyped inputs and textareas take the Classic field colours (raised fill, Classic text) and the same 1 px border as the other Classic fields, instead of the browser default, which in dark mode is a grey `#3b3b3b` box whose placeholder measured 2.43:1. Their padding and font are unchanged (*corrected 24 Dec 2026 (b), review RA24-01: this row first said "size, padding and font"; the 1 px border replaces the browser's 2 px one, so a field is 2 px smaller in each dimension its content sizes; cycle c24b E3 gives these fields a 24 px minimum height*). | 320, 390, 1440 | `/admin/login`; admin forms (signed-in synthetic admin, isolated build only) | the other Classic fields |
 | **C4f** Classic field border (revised before the code commit: no new root token) | The border of Classic text, search, number, email and password inputs, textareas and selects is `--border-strong` mixed 35 % towards `--text` (`color-mix`): light `#797267`, dark `#7c7f7f`. The border is the only thing that marks the field (its fill is 1.1:1 against the page), and it measured 1.84:1 (light, on `--bg-subtle`) and 2.01:1 (dark), against 3:1 for SC 1.4.11. After: 3.12-4.06 (light) and 4.06-4.91 (dark) on the four surfaces. The focused border (`--focus`) is unchanged; `--border-strong` itself is unchanged, so rules and other borders do not move, and no design token set changes. | 320, 390, 1440 | `/players` filters, home search, `/admin/login`, admin forms | as above |
 
 **Amendment D (declared before any D code was drafted): measured failures inside the designs** (base `4930000b` builds of
@@ -190,6 +190,9 @@ The 2.43 rows are the `/admin/login` fields in dark (the browser default placeho
 design renders `/admin/login` in Classic, so that row appears in each design's table. Excluded from the placeholder minimum: Club
 Archive's header search placeholder, which is hidden on purpose at 390 (1.00:1, judgement item J4).
 
+*Note added 24 Dec 2026 (b), review RA24-03:* the Footy Record and Club Archive field-edge rows are that same Classic-rendered
+`/admin/login` page (2.49 -> 3.72). Those two designs' own fields did not change; they measured at least 13.7:1 before and after.
+
 **Focus rings:**
 - One control per Tab signature per engine and theme: Classic 78-103, the designs 95-171 (plus 4-7 on the Classic `/admin/login` page in each design run), admin 130-140.
 - Worst ring after, against the colour next to it:
@@ -266,6 +269,8 @@ the remaining rows pass AA and are kept as the declared residual R1 (section 4).
 - **C3** brings short targets the engine leaves off-screen into view: Firefox centre off-screen 23 -> 8 (Classic),
   58 -> 24 (Footy Record), 29 -> 14 (Stats Desk), 68 -> 25 (Club Archive). Every remaining one is a region taller than half the
   viewport, which C3 leaves alone on purpose: moving it would push its first row out of view.
+  *Added 24 Dec 2026 (b), review RA24-02:* the before/after image pair, Windows Firefox 153, is
+  [here](../../cycle-20261224b/406/shots/C3-draft-1440-before-after-winfirefox.png).
 - **Horizontal-scroll regions (SC 2.1.1):** 94 per Classic theme pass. Each is either focusable itself (1) or reached
   through its own focusable cells (93); 0 regions are unreachable by keyboard. The designs show the same: 0 unreachable
   (their table scrollers carry `tabIndex={0}`).
@@ -290,7 +295,7 @@ the remaining rows pass AA and are kept as the declared residual R1 (section 4).
 | R6 | Windows Firefox 390 eyeball | **Owner item, not done.** Playwright's Firefox does not start on this workstation (missing `msvcp140_1.dll`; no global install allowed). Linux Firefox 153 was measured instead. | |
 | R7 | Safari on real hardware | **Not validated.** Playwright WebKit 26.5 on Windows is not Safari. Every WebKit row here is labelled that way. | No Apple hardware in this cycle. |
 | J1 | Inactive sort glyph `↕` (opacity 0.2, 1.26-1.73:1) | **Not changed (judgement).** | `aria-hidden` decoration: the header text is the control and `aria-sort` carries the state. The active arrow is at full colour. Owner may ask to raise it. |
-| J2 | Footy Record `More` ring top stroke 1.28:1 over the page | **Not changed (judgement).** Three sides at 12.07:1. | The ring is identifiable. If the owner wants all four sides at 3:1, a one-line `outline-offset: -2px` on `.ds-fr-more-button` would draw it inside the bar. That is an owner design choice and is not applied. |
+| J2 | Footy Record `More` ring top stroke 1.28:1 over the page | **Not changed (judgement).** *Fixed 24 Dec 2026 (b) on the owner's decision, by a different rule than the one suggested here: [record](../../cycle-20261224b/406/README.md).* Three sides at 12.07:1. | The ring is identifiable. If the owner wants all four sides at 3:1, a one-line `outline-offset: -2px` on `.ds-fr-more-button` would draw it inside the bar. That is an owner design choice and is not applied. |
 | J3 | Disabled pagination buttons | **Exempt.** | Inactive components (SC 1.4.3, 1.4.11). |
 | J4 | Club Archive header search placeholder hidden at 390 | **Not a failure.** | It is hidden on purpose (V-2) because the visible label carries the same words. |
 | J5 | Native checkbox and radio edges | **Not measured from CSS.** | They are drawn by the browser; out of scope for a CSS token fix. |

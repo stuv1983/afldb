@@ -1,21 +1,28 @@
 #!/usr/bin/env node
 /**
  * AFLDB-ISSUE-362 D-362-2 (owner instruction of 24 Dec 2026 (b), section 3): forward redaction of tiers B1, B2 and
- * B3. It replaces a listed value with the marker and touches no other byte. It never prints a value.
+ * B3; and owner instruction 2 of the same day, section 2: two checksum reports and three DEV digest lines. It replaces a listed value with the marker and touches no other byte. It never prints a value.
  *
  *   node redact.mjs                 dry run (default): what would change, by path and line
  *   node redact.mjs --apply         write; a second run changes nothing
  *   node redact.mjs --verify BASE   prove, against commit BASE: every target file equals BASE with the listed lines
- *                                   redacted and nothing else; nothing outside the declared set changed since BASE;
+ *                                   redacted and nothing else (a line already redacted at BASE is unchanged); nothing outside the declared set changed since BASE;
  *                                   and no removed value is left anywhere else, except as declared in residue.json
  *
- * Targets are in targets.json (paths, 1-based lines, kind; no value). Bytes are handled as latin1, so encodings and
+ * BASE is the commit the change was made on: on a branch, `git merge-base origin/main HEAD`; once merged, the first parent
+ * of the merge commit, with that merge commit checked out. A later main also holds other people's changes, which --verify
+ * reports as undeclared; there, run residue.mjs alone. The removed values are always read from "valuesFrom" in targets.json,
+ * the last commit that held all of them, so an already redacted BASE does not weaken the search.
+ *
+ * Targets are in targets.json (paths, 1-based lines, kind and an optional note that follows the marker; no value). Bytes are handled as latin1, so encodings and
  * line endings are preserved. Kinds:
  *   digest-only    the line holds exactly one digest: replace it
  *   digest-first2  the line holds exactly two digests and the first is the sensitive one: replace the first
  *   digest-first6  as above, six digests or fewer on the line; the first is the sensitive one
  *   digest-all2    the line holds exactly two digests, both sensitive: replace both
  *   tsv-auth       a "<file> TAB auth_users TAB <8 hex> TAB <8 hex> TAB ..." row: replace both 8-hex values
+ *   prefix-pair    an INFO-PROSE-UNMATCHED row: replace the quoted prefix in both columns
+ *   auth-md        replace "auth_users excl. actor <prefix>, auth_sessions <prefix>"; the note names both tables again
  *   json-audit     replace the sha256 of the "public.auth_audit_log" member
  *   email          replace every address on the line that `npm run evidence:check` reports
  * Several kinds may apply to one line (production logs carrying a digest and an address).
@@ -38,14 +45,24 @@ const EMAIL = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-
 const AUDIT = /("public\.auth_audit_log": \{"count": \d+, "sha256": ")[0-9a-f]{64}(?=")/g;
 
 class Refused extends Error {}
-function digests(line, max, exact) {
+function digests(line, max, exact, mark) {
   const found = [...line.matchAll(DIGEST)];
   if (exact ? found.length !== max : !found.length || found.length > max) throw new Refused(`${found.length} digest(s) on the line`);
   const { index, 0: value } = found[0];
-  return line.slice(0, index) + MARKER + line.slice(index + value.length);
+  return line.slice(0, index) + mark + line.slice(index + value.length);
 }
 const TSV_AUTH = /^([^\t]+\tauth_users\t)[0-9a-f]{8}\t[0-9a-f]{8}(?=\t)/;
+const PAIR = /^(INFO-PROSE-UNMATCHED\t[^\t]+\t)([0-9a-f]{6,31}\.\.\.)\t\2(?=\t)/;
+const AUTH_MD = /auth_users excl\. actor `[0-9a-f]{6,31}\.\.\.`, auth_sessions `[0-9a-f]{6,31}\.\.\.`/g;
 const KINDS = {
+  'prefix-pair': (l, mark) => {
+    if (!PAIR.test(l)) throw new Refused('not a row that quotes one prefix twice');
+    return l.replace(PAIR, `$1${mark}\t${mark}`);
+  },
+  'auth-md': (l, mark) => {
+    if ([...l.matchAll(AUTH_MD)].length !== 1) throw new Refused('auth_users and auth_sessions prefixes not found exactly once');
+    return l.replace(AUTH_MD, mark);
+  },
   'digest-all2': (l) => {
     if ([...l.matchAll(DIGEST)].length !== 2) throw new Refused('not exactly two digests on the line');
     return l.replace(DIGEST, MARKER);
@@ -54,9 +71,9 @@ const KINDS = {
     if (!TSV_AUTH.test(l)) throw new Refused('not an auth_users fingerprint row');
     return l.replace(TSV_AUTH, `$1${MARKER}\t${MARKER}`);
   },
-  'digest-only': (l) => digests(l, 1, true),
-  'digest-first2': (l) => digests(l, 2, true),
-  'digest-first6': (l) => digests(l, 6, false),
+  'digest-only': (l, mark) => digests(l, 1, true, mark),
+  'digest-first2': (l, mark) => digests(l, 2, true, mark),
+  'digest-first6': (l, mark) => digests(l, 6, false, mark),
   'json-audit': (l) => {
     if ([...l.matchAll(AUDIT)].length !== 1) throw new Refused('auth_audit_log member not found exactly once');
     return l.replace(AUDIT, `$1${MARKER}`);
@@ -72,11 +89,11 @@ const KINDS = {
 function redact(text, target) {
   const lines = text.split('\n');
   const changed = [];
-  for (const { line, kinds } of target.lines) {
+  for (const { line, kinds, note } of target.lines) {
     const old = lines[line - 1];
     if (old === undefined) throw new Refused(`${target.path}:${line}: no such line`);
     if (old.includes(MARKER)) continue;
-    try { lines[line - 1] = kinds.reduce((l, k) => KINDS[k](l), old); } catch (e) {
+    try { lines[line - 1] = kinds.reduce((l, k) => KINDS[k](l, note ? `${MARKER} ${note}` : MARKER), old); } catch (e) {
       throw e instanceof Refused ? new Refused(`${target.path}:${line}: ${e.message}`) : e;
     }
     changed.push(line);
@@ -104,9 +121,10 @@ try {
     const base = git('rev-parse', '--verify', `${process.argv[3]}^{commit}`).toString().trim();
     const bad = [];
     let lines = 0;
+    let before = 0;
     for (const t of targets) {
       const want = redact(git('show', `${base}:${t.path}`).toString('latin1'), t);
-      if (want.changed.length !== t.lines.length) bad.push(`${t.path}: BASE is already redacted`);
+      before += t.lines.length - want.changed.length;
       lines += want.changed.length;
       // The committed or staged blob, not the working copy: a checkout may convert line endings.
       if (git('show', `:${t.path}`).toString('latin1') !== want.text) bad.push(`${t.path}: differs from BASE by more than the listed redactions`);
@@ -117,11 +135,11 @@ try {
     for (const p of other) if (!declared.includes(p)) bad.push(`${p}: changed since BASE and not declared`);
     for (const b of bad) console.log(`FAIL ${b}`);
     const tracked = git('ls-tree', '-r', '--name-only', '-z', base).toString().split('\0').filter(Boolean).length;
-    console.log(`verify against ${base}: ${targets.length} redacted file(s), ${lines} line(s) equal BASE plus the listed redactions; `
+    console.log(`verify against ${base}: ${targets.length} target file(s) equal BASE plus the listed redactions, ${lines} line(s) redacted since BASE and ${before} already at BASE; `
       + `${declared.length} declared other path(s) added or changed; ${tracked} path(s) at BASE, every one not named above byte-identical: ${bad.length ? 'FAIL' : 'PASS'}`);
     // The removed values, searched for in every tracked file, not only in the targets.
     const { report } = await import(new URL('./residue.mjs', import.meta.url));
-    const clean = report(base);
+    const clean = report();
     console.log(`VERIFY: ${bad.length || !clean ? 'FAIL' : 'PASS'}`);
     process.exitCode = bad.length || !clean ? 1 : 0;
   } else throw new Refused('usage: redact.mjs [--dry-run | --apply | --verify BASE]');
