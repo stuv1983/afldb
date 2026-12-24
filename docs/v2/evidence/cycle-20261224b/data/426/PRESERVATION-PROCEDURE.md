@@ -41,12 +41,18 @@ bash $S sheet "$OUT" "$N"  # once: PASS SHEET-OK. The owner then fills in column
 bash $S check "$OUT" "$N"  # PASS: DISPOSITIONS-OK, exit 0
 
 # second export, immediately before the freeze. In a new shell, first set S and N as above, and OUT to the FIRST export's existing directory, typed in full:
-# running the OUT=...$(date ...) line again makes a new name, and `cmp` then stops with exit 2
+# running the OUT=...$(date ...) line again makes a new name, and the comparison below then stops
 OUT2=/home/$(id -un)/backups/afldb-426-preserve-$(date -u +%Y%m%dT%H%M%SZ)
 bash $S export "$OUT2"     # PASS: EXPORT-OK
 bash $S verify "$OUT2"     # PASS: VERIFY-OK, exit 0 or 3 as above
 bash $S check "$OUT2" "$N" # only after exit 3 (no sheet yet, because the first export had no decision: make it now with `sheet "$OUT2" "$N"`). PASS: DISPOSITIONS-OK, exit 0
-cmp "$OUT/issues.jsonl" "$OUT2/issues.jsonl"; echo "cmp exit $?"   # always. PASS: exit 0, no other output
+# compare the two exports, always. PASS: two different directories, no id under "missing decisions", "cmp exit 0"
+if A=$(realpath -e "$OUT") && B=$(realpath -e "$OUT2") && [ "$A" != "$B" ]; then
+  echo "first:  $A"; echo "second: $B"
+  echo "missing decisions (ids in the first export, not in the second):"
+  comm -23 <(cut -f1 "$A/decisions.tsv" | sort) <(cut -f1 "$B/decisions.tsv" | sort)
+  cmp "$A/issues.jsonl" "$B/issues.jsonl"; echo "cmp exit $?"
+else echo "STOP: OUT and OUT2 must be two existing, different directories; nothing was compared"; fi
 
 # only after cmp exit 1: which records differ. Prints issue ids and the names of the changed parts, no birth date
 python3 -I -c 'import json,sys
@@ -54,13 +60,21 @@ a,b=({r["issue"]["id"]:r for r in map(json.loads,open(f,encoding="utf-8"))} for 
 for i in sorted(a.keys()|b.keys()):
     if a.get(i)!=b.get(i): print(i,"only in the first" if i not in b else "only in the second" if i not in a else "changed: "+", ".join(k for k in b[i] if a[i].get(k)!=b[i][k]))' \
   "$OUT/issues.jsonl" "$OUT2/issues.jsonl"
+
+# the last step before the freeze, after everything above is settled
+bash $S verify "$OUT2"; echo "verify exit $?"   # PASS: VERIFY-OK and the same exit (0 or 3) as before. Exit 2: something changed; export again
 ```
 
-**Freeze condition.** All of these, on the last export: `verify` says `VERIFY-OK`; after `verify` exit 3, `check` exits 0; and the `cmp` rule is met. **The `cmp` rule:** `cmp` exits 0,
+**Freeze condition.** All of these, on the last export: `verify` says `VERIFY-OK`; after `verify` exit 3, `check` exits 0; no decision of the first export is missing;
+the `cmp` rule is met; and `verify` of the last export, run once more as the last step, still says `VERIFY-OK`. **The `cmp` rule:** `cmp` exits 0,
 or, after exit 1, the owner has looked at every record the listing names, in both exports, and has corrected the sheet where a disposition no longer fits (then `check` again). The
 owner notes the date and the ids looked at in the operator's private record. Looking at the records shows birth dates: do it on the host only.
 A date entered under `changed` below is itself a difference (`overrides`, `edits`, `player`); the owner confirms that it is the intended one. If anything is changed after the last
-export, export again and repeat these steps. The `cmp` step and the listing were not rehearsed with the tool; the listing was tried on synthetic files.
+export, export again and repeat these steps; the final `verify` shows such a change (exit 2), `check` does not. The comparison and the listing were not rehearsed with the tool; both were tried on synthetic files.
+
+**A decision of the first export is missing from the second: STOP.** `verify` can then exit 0, so only the comparison shows it. No freeze until the cause is found (what removed or
+reopened it) and the owner has decided in writing how to go on. Keep the first export and the sheet with its line, unchanged, as the record. `check` refuses that line for the new export, so
+after the owner's decision use a copy of the sheet (`cp -p`, a new name) without it.
 
 **The second export, immediately before the freeze,** goes to a new directory: `export`, `verify`, then `check` with **the same sheet**. `check` passes only
 if the export's decisions are exactly the disposed ones, unchanged (each line carries the hash of its decision). If a decision is new, `check` prints the
@@ -78,6 +92,9 @@ byte for byte.
 - `verify` exit 3 is a **success** and the expected final state when decisions exist: it stays 3 after the dispositions. What then allows the freeze is
   the freeze condition: `check` exit 0 on the last export **and** the `cmp` rule.
 - `check` exit 2: no freeze and no promotion until it passes.
+- The comparison prints `STOP`: `OUT` and `OUT2` are the same directory, or one does not exist. Nothing was compared; correct the variables.
+- An id under "missing decisions": stop, find the cause, keep the first export and its sheet line.
+- The final `verify` of the last export exits 2: something changed after the export. Export again and repeat the steps.
 - `cmp` exit 1 (the two exports' records differ): no freeze and no promotion until the owner has looked at each changed record again. `cmp` exit 2 (a file could not be
   read): stop.
 - `with_legacy_player_id` above 0 means the legacy pass can still file rows on that database: make sure nobody runs it before the promotion.

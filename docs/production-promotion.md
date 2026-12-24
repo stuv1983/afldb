@@ -356,8 +356,11 @@ Before the freeze the operator runs `i426-preserve.sh` (`count`, `export`, `veri
 `docs/v2/evidence/cycle-20261224b/data/426/PRESERVATION-PROCEDURE.md`. `verify` exits 3 while resolved decisions
 exist, and that is its final state: the owner's dispositions go in a separate sheet, never in the export, and
 `check` must exit 0 for the last export before the freeze. `check` does not notice a changed stored birth date, so the
-operator also runs `cmp` on the two exports' `issues.jsonl`; if they differ, there is no freeze until the owner has looked at
-each changed record again. Only when both hold is the acknowledgement given. `--phase pre-cutover` then reports the
+operator also runs `cmp` on the `issues.jsonl` of the two exports, which must be two different directories; if they differ, there
+is no freeze until the owner has looked at each changed record again. A decision of the first export that is missing from the
+second is a stop: find the cause, and keep the first export and its sheet line. The last step before the freeze is `verify` of
+the last export once more; exit 2 means something changed, so export again. Only when all of this holds is the acknowledgement
+given. `--phase pre-cutover` then reports the
 type's open, resolved and reopened counts as a WARN.
 
 ## 3a. Prepare the current season into the source (`AFLDB-ISSUE-252`)
