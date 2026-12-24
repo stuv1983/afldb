@@ -15,7 +15,7 @@ commit.
 
 ## [Unreleased]
 
-### Clearer text, fields and focus in all four designs (ISSUE-406) (24 December 2026; PR #134, merge `035bc2ad`; not on production; DEV <<DEV>>)
+### Clearer text, fields and focus in all four designs (ISSUE-406) (24 December 2026; PR #134, merge `035bc2ad`; not on production; on DEV `035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA`, 24 Dec 2026)
 
 - Clearer text, fields and focus without changing any design's layout or palette identity:
   - Classic placeholders use the faint text colour, and browser-default inputs take Classic's colours (with a 1 px edge, so those fields are 2 px smaller in each dimension).
@@ -27,12 +27,12 @@ commit.
   - Three admin fields lose their inline borders, and the two admin tables that hold no links become keyboard-scrollable regions.
 - Measured in Chromium, Firefox and WebKit (not Safari) on all four designs: no text, field or focus contrast below AA, no wholly hidden focus, axe 40/40 with 0 WCAG violations. The stored design stays Classic; no design was saved or activated.
 
-### Birth-date internal conflicts keep their evidence, and a resolution holds while it is unchanged (ISSUE-426) (24 December 2026; PR #133, merge `8ed6dc2b`; not on production; DEV <<DEV>>)
+### Birth-date internal conflicts keep their evidence, and a resolution holds while it is unchanged (ISSUE-426) (24 December 2026; PR #133, merge `8ed6dc2b`; not on production; on DEV `035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA`, 24 Dec 2026)
 
 - The legacy register pass (`tools/migration/enrich_birth_dates.py`) now records the full evidence of an internal birth-date conflict and keeps an open row stable across re-runs; holds a player's latest resolution while its evidence is unchanged, and files the conflict again when any of it changes; and never applies a date.
 - The promotion's residual-loss gate counts resolved internal conflicts and says they can only be acknowledged as a loss. The production-promotion runbook states that the type is not filed again on a rebuilt database. The discrepancies page lists the type read-only. No migration; the type is still not carried across a rebuild and promotion (owner decisions O-426-2/3 open).
 
-### Admin discrepancy page reads curator decisions on the staff connection (ISSUE-425 (b), ISSUE-419) (24 December 2026; PR #132, merge `78b9ee1f`; not on production; DEV <<DEV>>)
+### Admin discrepancy page reads curator decisions on the staff connection (ISSUE-425 (b), ISSUE-419) (24 December 2026; PR #132, merge `78b9ee1f`; not on production; on DEV `035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA`, 24 Dec 2026)
 
 - The ISSUE-419 discrepancy page (`/admin/player-links/discrepancies`) reads curator linking decisions (notes, decided-by) through the staff authentication connection (`afldb_auth`) instead of the public application connection, and the page's client receives pick ids only. Results are byte-identical. This is the migration-independent part of ISSUE-425; the migration that revokes the public role's reads (121) is not merged.
 
@@ -42,19 +42,19 @@ commit.
 - Existing findings are pinned by masked-line fingerprint, without values, in `tools/dev/evidence-check-baseline.json`, pending owner decisions; pinning is not acceptance. Changes to the baseline, allowlist or checker need an `Evidence-Policy-Approval:` trailer. `merge:ready` and `preflight` (implementation, merge) run it; opt-in hooks in `.githooks/` (`npm run hooks:install`). Guide: `docs/development/evidence-check.md`.
 - `tools/v2/visual-db-fingerprint.mjs` and `tools/v2/rollback-fingerprint.ts` record authentication tables as counts with a host-only digest and an EQUAL/DIFFER comparison, and never report IDENTICAL when that comparison did not happen.
 
-### Release host gate sees what can reboot the host; DEV host maintenance policy (ISSUE-428, ISSUE-351) (24 December 2026; PR #130, merge `a49341ef`; not on production; DEV <<DEV>>; the DEV host change is prepared, not installed)
+### Release host gate sees what can reboot the host; DEV host maintenance policy (ISSUE-428, ISSUE-351) (24 December 2026; PR #130, merge `a49341ef`; not on production; on DEV `035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA`, 24 Dec 2026; the DEV host change is prepared, not installed)
 
 - `node deploy/release.mjs host-gate` (and `promote`'s gate, and the DEV deploy preflight) now also refuse a promote when logind has a reboot scheduled, when unattended-upgrades' `Automatic-Reboot` is predicted to reboot, when a `*reboot*` timer is due with a reboot pending, or when another `*upgrade*` timer is due inside `--window-min`; they give advance notice of later ones and warn when the running kernel is older than the newest installed one. All reads are read-only (`busctl get-property`, `apt-config dump`, `systemctl list-timers`, `/boot`). Rollback still never refuses. The frozen CAND-M packet keeps the earlier gate.
 - DEV host maintenance policy (`docs/dev-host-maintenance.md`) and a prepared, not installed, host change for the DEV host (`deploy/host-policy/dev-streamanator/`): one gated 03:00 reboot window with an operator hold of at most 24 h per write; security updates unchanged. Owner approval required (OD-H1).
 
-### Public fixtures: explicit postponed and rescheduled states (ISSUE-411, D-411-5) (24 December 2026; PR #129, merge `7ad54400`; not on production; DEV <<DEV>>)
+### Public fixtures: explicit postponed and rescheduled states (ISSUE-411, D-411-5) (24 December 2026; PR #129, merge `7ad54400`; not on production; on DEV `035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA`, 24 Dec 2026)
 
 - A fixture the AFL API marks POSTPONED (under the existing per-run acknowledgement) reads "Postponed", with date and time TBC.
 - A fixture reads "Rescheduled" at its latest confirmed date and time only on evidence: the provider's "Rescheduled Match" label, a confirmed start that moved, or a postponed fixture dated again.
 - The club "Upcoming fixtures" panel marks both beside the date, in all four designs. Nothing is inferred from a missing date, time, opponent or result. No reason or provider text is ever public. No migration.
 - Known limitation, tracked as ISSUE-429: a fixture moved into another round, or re-identified by the provider, does not bind to its played match.
 
-### DraftGuru importer's backlog writer computes the accepted set once (ISSUE-427) (24 December 2026; PR #128, merge `03c8cca9`; not on production; DEV <<DEV>>)
+### DraftGuru importer's backlog writer computes the accepted set once (ISSUE-427) (24 December 2026; PR #128, merge `03c8cca9`; not on production; on DEV `035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA`, 24 Dec 2026)
 
 - `tools/rebuild/draftguru/backlog_issues.sql` materialises its `accepted` CTE. The writer runs inside the import transaction, on statistics from before the import, so PostgreSQL could choose a nested loop that re-ran the whole accepted-set computation for every backlog person. On a DEV-shaped copy an unbridged import took 1,543 s instead of 42 s (the writer alone 1,255 s instead of 286 ms). The result is unchanged: the writer's output and the full importer's tables are equal. A plan-shape integration test guards it, without a timing threshold.
 
