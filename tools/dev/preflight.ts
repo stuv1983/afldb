@@ -18,6 +18,7 @@ import {
 import { assertContractCoherent, historicalOnlyTables } from '../db/promotion-inventory';
 import {
   branchPolicyProblems,
+  checkoutFinding,
   defaultsFor,
   LINT_GATE_MODES,
   lintGateStep,
@@ -155,17 +156,8 @@ function checkGit(report: Report, mode: PreflightMode): void {
   const worktree = worktreeFinding(mode, status.stdout);
   report.add(worktree.status, worktree.label, worktree.details);
 
-  const gitDir = resolve(PROJECT_ROOT, gitText(['rev-parse', '--git-dir']));
-  const commonDir = resolve(PROJECT_ROOT, gitText(['rev-parse', '--git-common-dir']));
-  if (mode === 'implementation') {
-    report.add(!samePath(gitDir, commonDir) ? 'PASS' : 'FAIL', 'implementation uses a linked worktree',
-      samePath(gitDir, commonDir) ? ['The primary checkout is merge-only; create a linked worktree.'] : []);
-  } else if (mode === 'merge') {
-    report.add(samePath(gitDir, commonDir) ? 'PASS' : 'FAIL', 'merge uses the primary checkout',
-      samePath(gitDir, commonDir) ? [] : ['Run operator merges from the clean primary main checkout.']);
-  } else {
-    report.add('INFO', samePath(gitDir, commonDir) ? 'primary checkout' : 'linked worktree checkout');
-  }
+  const checkout = checkoutFinding(mode, PROJECT_ROOT);
+  report.add(checkout.status, checkout.label, checkout.details);
 
   const hasMain = git(['show-ref', '--verify', '--quiet', 'refs/heads/main']).status === 0;
   if (!hasMain) {

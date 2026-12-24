@@ -41,7 +41,8 @@ says whether the recovery was complete. If the process is killed, nothing is und
 ### Dependencies
 
 `--link-deps DIR` links `node_modules` to `DIR\node_modules` only if that install matches `main`'s `package-lock.json`. It
-compares the lockfile with `node_modules\.package-lock.json`, which records what npm really installed. Comparing two
+compares the lockfile with `node_modules\.package-lock.json`, which records what npm really installed, and requires this
+platform's native packages. Comparing two
 `package-lock.json` files does not prove what is installed.
 
 On 24 December 2026 `D:\dev\afldb\node_modules` did **not** match `main`: `@axe-core/playwright` was missing. The links in
@@ -62,7 +63,9 @@ Remove a worktree when its branch is merged, or when its unfinished branch is sa
    `.env` files or credentials.
 3. **Stop on protected content:** untracked `.codex/` files, ISSUE-331 material, recovery evidence.
 4. **Remove:** from the coordinator, `npm run worktree:bootstrap -- --remove <path>`. It refuses while any uncommitted,
-   untracked or ignored file remains, detaches the `node_modules` link, removes the worktree without force, deletes the branch only when
+   untracked or ignored file remains, including edits hidden by `skip-worktree` or `assume-unchanged`. It also refuses during an
+   unfinished rebase, merge or similar, and, on Windows, while a process has the directory open (close terminals and editors
+   first). Otherwise it detaches the `node_modules` link, removes the worktree without force, deletes the branch only when
    `origin/main` contains it, and removes the cycle directory when it is empty. A refusal is a finding to investigate, not a
    reason for `--force` or `-D`.
 5. Remove `<cycle>\_deps` last, when no link points to it. Run `git worktree prune --dry-run -v` before any prune.

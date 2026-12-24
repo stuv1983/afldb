@@ -9,6 +9,7 @@ import {
   readFileSync,
   readdirSync,
   realpathSync,
+  renameSync,
   rmdirSync,
   symlinkSync,
   unlinkSync,
@@ -62,7 +63,8 @@ checkout the command runs from.
 Creation fetches origin/main, requires clean exact local main, and uses that exact SHA. It never
 reuses a branch, directory or worktree. If a step fails, only what this run created is undone.
 
-Removal refuses uncommitted, untracked or ignored files, detaches the node_modules link before Git
+Removal refuses a worktree that is in use, has an unfinished Git operation, or holds uncommitted,
+untracked or ignored files. It detaches the node_modules link before Git
 deletes anything, and deletes the branch only when origin/main contains it.`);
 }
 
@@ -200,7 +202,8 @@ function validCycle(value: string): boolean {
   return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 }
 
-function validWorkstream(value: string): boolean {
+/** Workstream or sibling directory name. No trailing dot or space, 8.3 alias or device name, which Windows would remap. */
+function validName(value: string): boolean {
   return /^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9])?$/i.test(value)
     && !/^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(value);
 }
@@ -215,11 +218,12 @@ function approvedLocation(checkout: Checkout, target: string): string {
     throw new Error('worktree path must be a sibling of the primary repository or '
       + `${join(checkout.base, LAYOUT_DIRECTORY)}${sep}<cycle>${sep}<workstream>: ${target}`);
   }
+  const name = parts[parts.length - 1];
+  if (!validName(name)) {
+    throw new Error(`directory name must use letters, digits, '.', '_' or '-' and start and end with a letter or digit: '${name}'`);
+  }
   if (layout) {
     if (!validCycle(parts[1])) throw new Error(`cycle must be a real date, YYYYMMDD with an optional letter: '${parts[1]}'`);
-    if (!validWorkstream(parts[2])) {
-      throw new Error(`workstream must use letters, digits, '.', '_' or '-' and start and end with a letter or digit: '${parts[2]}'`);
-    }
     for (const parent of [join(checkout.base, parts[0]), join(checkout.base, parts[0], parts[1])]) {
       const stat = lstatSync(parent, { throwIfNoEntry: false });
       if (stat && !stat.isDirectory()) throw new Error(`not a plain directory (a file, link or junction): ${parent}`);
@@ -232,7 +236,7 @@ function creationTarget(checkout: Checkout, options: Options): string {
   const target = options.workstream
     ? join(checkout.base, LAYOUT_DIRECTORY, options.cycle!, options.workstream)
     : resolve(checkout.base, options.target ?? `afldb-issue-${options.issue}`);
-  if (options.workstream && !validWorkstream(options.workstream)) {
+  if (options.workstream && !validName(options.workstream)) {
     throw new Error(`invalid workstream name '${options.workstream}'`);
   }
   approvedLocation(checkout, target);
@@ -247,15 +251,18 @@ function creationTarget(checkout: Checkout, options: Options): string {
 }
 
 type LockPackage = {
-  version?: string; integrity?: string; optional?: boolean; link?: boolean;
+  version?: string; integrity?: string; optional?: boolean; peer?: boolean; link?: boolean; os?: string[]; cpu?: string[];
 };
 type Lockfile = { packages?: Record<string, LockPackage> };
 
 /**
  * Differences between a lockfile and an installed tree, as recorded in node_modules/.package-lock.json.
- * An absent optional package is not a difference: npm omits those for other platforms.
+ * npm omits optional packages for other platforms, so an absent one is a difference only when it names this platform.
+ * Optional peers stay exempt: npm may leave them out on their own platform.
  */
-export function dependencyDifferences(wanted: Lockfile, installed: Lockfile): string[] {
+export function dependencyDifferences(
+  wanted: Lockfile, installed: Lockfile, platform: { os: string; cpu: string } = { os: process.platform, cpu: process.arch },
+): string[] {
   const want = wanted.packages ?? {};
   const have = installed.packages ?? {};
   const differences: string[] = [];
@@ -263,7 +270,8 @@ export function dependencyDifferences(wanted: Lockfile, installed: Lockfile): st
     if (!path.includes('node_modules/')) continue;
     const found = have[path];
     if (!found) {
-      if (!entry.optional) differences.push(`missing: ${path}@${entry.version}`);
+      const native = !entry.peer && entry.os?.includes(platform.os) && entry.cpu?.includes(platform.cpu);
+      if (!entry.optional || native) differences.push(`missing: ${path}@${entry.version}`);
     } else if (found.version !== entry.version || found.integrity !== entry.integrity) {
       differences.push(`different: ${path} is ${found.version}, the lockfile has ${entry.version}`);
     }
@@ -316,8 +324,44 @@ function unsavedPaths(target: string): string[] {
   const linked = lstatSync(join(target, 'node_modules'), { throwIfNoEntry: false })?.isSymbolicLink() ?? false;
   const status = runGit(target, ['-c', 'core.quotepath=false', 'status', '--porcelain=v1', '--untracked-files=normal', '--ignored']);
   if (status.status !== 0) throw new Error(status.stderr.trim() || 'git status failed');
-  return status.stdout.split(/\r?\n/).filter(Boolean)
-    .filter((line) => !(linked && /^(?:!!|\?\?) node_modules\/?$/.test(line)));
+  // `git status` never reports edits to assume-unchanged (lower-case tag) or skip-worktree (S) files.
+  const hidden = gitText(target, ['-c', 'core.quotepath=false', 'ls-files', '-v']).split(/\r?\n/)
+    .filter((line) => /^(?:[a-z]|S) /.test(line)).map((line) => `${line} (hidden from git status)`);
+  return [...status.stdout.split(/\r?\n/).filter(Boolean)
+    .filter((line) => !(linked && /^(?:!!|\?\?) node_modules\/?$/.test(line))), ...hidden];
+}
+
+/** A stopped rebase, merge, cherry-pick, revert or bisect. Its state lives in the Git directory, which removal deletes. */
+function unfinishedOperations(target: string): string[] {
+  const gitDir = resolve(target, gitText(target, ['rev-parse', '--git-dir']));
+  return ['rebase-merge', 'rebase-apply', 'MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'sequencer', 'BISECT_LOG']
+    .filter((name) => existsSync(join(gitDir, name)));
+}
+
+/**
+ * Windows refuses to rename a directory that a process holds open. Git would fail on it only after it had deleted the
+ * files and the registration, so test first, while everything is still intact.
+ */
+function assertNotInUse(target: string): void {
+  if (process.platform !== 'win32') return;
+  const probe = `${target}.in-use-check-${process.pid}`;
+  if (present(probe)) throw new Error(`cannot test whether the worktree is in use, this path exists: ${probe}`);
+  try {
+    renameSync(target, probe);
+  } catch (error) {
+    throw new Error(`the worktree is in use: close any terminal, editor or process in ${target} and retry `
+      + `(${(error as NodeJS.ErrnoException).code}). Nothing was changed.`);
+  }
+  try {
+    renameSync(probe, target);
+  } catch (error) {
+    throw new Error(`the worktree was moved and could not be moved back. Rename ${probe} to ${target} by hand `
+      + `(${(error as NodeJS.ErrnoException).code}).`);
+  }
+}
+
+function isRegistered(root: string, target: string): boolean {
+  return worktreePaths(root).some((path) => samePath(canonical(path), target));
 }
 
 /**
@@ -329,6 +373,11 @@ function removeWorktree(root: string, target: string): void {
   if (unsaved.length) {
     throw new Error(`the worktree holds files that removal would lose:\n${unsaved.map((line) => `  ${line}`).join('\n')}`);
   }
+  const unfinished = unfinishedOperations(target);
+  if (unfinished.length) {
+    throw new Error(`a Git operation is unfinished in the worktree (${unfinished.join(', ')}); finish or abort it first`);
+  }
+  assertNotInUse(target);
   const link = join(target, 'node_modules');
   let source: string | undefined;
   if (lstatSync(link, { throwIfNoEntry: false })?.isSymbolicLink()) {
@@ -336,11 +385,15 @@ function removeWorktree(root: string, target: string): void {
     detachLink(link);
   }
   const removed = runGit(root, ['worktree', 'remove', target]);
-  if (removed.status !== 0) {
+  if (removed.status !== 0 && isRegistered(root, target)) {
     if (source && existsSync(target) && !present(link)) symlinkSync(source, link, 'junction');
     throw new Error(removed.stderr.trim() || 'git worktree remove failed');
   }
-  if (existsSync(target)) throw new Error(`unregistered, but Git left the directory behind: ${target}`);
+  // Unregistered: never link again. A link in an orphaned directory would lead a later manual delete to the shared install.
+  if (existsSync(target)) {
+    throw new Error(`${removed.stderr.trim()}\nThe worktree is unregistered, but its directory was left behind without a dependency link: `
+      + `${target}\nIt held only committed files. Close whatever uses it, check it, then delete it by hand.`);
+  }
 }
 
 function removeIfEmpty(path: string): boolean {
@@ -439,7 +492,7 @@ function create(checkout: Checkout, options: Options): void {
     undo.push({
       label: `worktree ${target}`,
       run: () => {
-        if (worktreePaths(root).some((path) => samePath(canonical(path), target))) removeWorktree(root, target);
+        if (isRegistered(root, target)) removeWorktree(root, target);
       },
     });
     gitText(root, ['worktree', 'add', target, options.branch]);
@@ -489,7 +542,11 @@ function remove(checkout: Checkout, path: string): void {
   const merged = runGit(root, ['merge-base', '--is-ancestor', head, 'refs/remotes/origin/main']).status === 0;
   if (!branch && !merged) throw new Error(`detached HEAD ${head} is not in origin/main; give it a branch first`);
 
-  removeWorktree(root, target);
+  try {
+    removeWorktree(root, target);
+  } catch (error) {
+    throw new Error(`${error instanceof Error ? error.message : error}\nBranch kept: ${branch || '(detached)'} ${head}`);
+  }
   console.log(`Worktree removed: ${target}`);
   if (branch && merged) {
     const deleted = runGit(root, ['branch', '-d', branch]);

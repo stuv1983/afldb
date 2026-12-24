@@ -206,7 +206,7 @@ The normal lifecycle is:
 ```
 
 `npm run preflight -- --mode implementation` blocks main and requires a linked worktree.
-`--mode merge` allows only the primary main checkout; `--mode read-only` allows inspection on main
+`--mode merge` allows only the checkout that is on `main`, primary or linked; `--mode read-only` allows inspection on main
 and reports dirt as a warning. `npm run merge:ready` is read-only and ends in `READY` or `BLOCKED`
 with the branch relationship, dirt/staging/untracked paths, main freshness, migration collisions,
 declared scope, recorded validation and explicit hard blockers.
