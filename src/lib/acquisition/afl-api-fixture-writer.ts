@@ -12,8 +12,29 @@
  *      condition 2 database half) the stage names; a miss refuses, nothing is ever created;
  *   2. reconciles against the season's existing `fixtures` rows, as the season will stand AFTER
  *      the run, with the source-agnostic I-1 / I-2 rules (D-229-4) and I-3 for a new row;
- *   3. writes only if nothing refused. Any refusal anywhere writes nothing at all (not even the
- *      import batch). A run with no change writes nothing either, so a replay is idempotent.
+ *   3. writes unless the FEED is refused. A refusal writes nothing at all (not even the import batch).
+ *
+ * One fixture never stops the season (AFLDB-ISSUE-433). A fault of one row HOLDS that row (`held`): its stored fixture
+ * stays exactly as it is, the other fixtures are written, and the held row is reported on every run. A fault that makes
+ * the whole feed or its identities untrustworthy REFUSES the season (`SEASON_WIDE`):
+ *   - stage_refused: another competition or season, or a record outside the declared contract (malformed, unmapped, an
+ *     unacknowledged status: D-229-3);
+ *   - feed_untrustworthy: provably truncated, empty, or one provider id listed twice;
+ *   - feed_superseded: acquired before a snapshot this season has already settled, so it would undo newer facts;
+ *   - feed_from_future: an `acquired_at` later than now would make every correct snapshot look superseded;
+ *   - mass_disappearance: many stored games gone that nothing in the feed can have replaced (`MASS_DISAPPEARANCE`);
+ *   - mass_club_change: several provider ids now name other clubs (`MASS_CLUB_CHANGE`), so ids may have been renumbered;
+ *   - acknowledgement_mismatch: the operator acknowledged another number or another feed than this one;
+ *   - club_unresolved, venue_unresolved: this database lacks declared reference rows.
+ * The two `mass_` refusals can be acknowledged for one run, by exact number and feed. That run is then settled by the
+ * ordinary rules, every row in question stays as stored, and the batch records the acknowledgement.
+ * A new row that collides with a stored AFL API row is written only when the stored row is proved gone: the feed is
+ * complete (`assessAflApiSeasonEnumeration`) and current (`acquired_at`), and does not list it. Both rows are then kept
+ * and reported (`clashes`). Otherwise the new row is held. No stored row is ever deleted, cancelled or overwritten.
+ *
+ * The review state (held rows, clashes, feed evidence) is kept in `import_batches.validation_result.fixtureReview`, where
+ * the admin diagnostics read it. A batch is therefore opened when a fixture changes, when the review state changes, or
+ * when the snapshot is newer than the last one recorded. Replaying one snapshot opens none, so a replay is idempotent.
  *
  * Unconfirmed fixtures (owner decision 2026-11-01, migration 118). A PLACEHOLDER record is written as status
  * `scheduled` with `confirmation = 'unconfirmed'`. A side that is a provider label (ladder position, bracket
@@ -24,7 +45,7 @@
  *
  * Ownership (D-229-4, D-229-6, D-229-7, D-229-8a). The writer touches only rows it owns:
  * `source_id = afl_api` with `source_record_id = <provider match id>`. A manual or other-source
- * row is never merged, updated or overwritten; colliding with one refuses. No `data_overrides`,
+ * row is never merged, updated or overwritten; a provider row colliding with one is held. No `data_overrides`,
  * `data_edits`, `canonical_applications` or `staging.source_records` row is written; provenance is
  * `fixtures.import_batch_id` -> `import_batches` (tool, snapshot label, manifest sha256). The
  * `fixture_key` of a new row is a fresh random UUID; the durable identity is the provider id.
@@ -57,7 +78,78 @@ export type AflApiFixtureWriterRefusalCode =
   | 'club_already_scheduled'
   | 'already_played'
   | 'confirmation_regressed'
-  | 'completed_unconfirmed_fixture';
+  | 'completed_unconfirmed_fixture'
+  | 'feed_collision'
+  | 'feed_untrustworthy'
+  | 'feed_superseded'
+  | 'feed_from_future'
+  | 'mass_disappearance'
+  | 'mass_club_change'
+  | 'acknowledgement_mismatch';
+
+/** The faults that refuse the whole season; every other code holds its own row only (AFLDB-ISSUE-433). */
+export const SEASON_WIDE: ReadonlySet<AflApiFixtureWriterRefusalCode> = new Set<AflApiFixtureWriterRefusalCode>([
+  'stage_refused', 'club_unresolved', 'venue_unresolved', 'feed_untrustworthy', 'feed_superseded', 'feed_from_future',
+  'mass_disappearance', 'mass_club_change', 'acknowledgement_mismatch',
+]);
+
+/** What the caller can prove about the feed. Without it nothing counts as "no longer listed". */
+export type AflApiFixtureFeedEvidence = {
+  /** The manifest's `acquired_at`; never the settle time. */
+  acquiredAt: string | null;
+  /** The gaps of `assessAflApiSeasonEnumeration`; empty exactly when the feed is proved complete. */
+  gaps: readonly { reason: string; detail: string }[];
+};
+
+/** A snapshot acquired longer ago than this does not prove what the provider lists now. */
+export const FEED_CURRENT_HOURS = 48;
+/** The acquiring host's clock may be this far ahead; a later `acquired_at` is refused. */
+export const CLOCK_SKEW_MINUTES = 5;
+/** Gaps that prove the feed is cut off or malformed. `pagination_missing` only leaves completeness unproved. */
+const BROKEN_FEED_GAPS = new Set([
+  'pagination_mismatch', 'page_limit_reached', 'empty_season_feed', 'foreign_comp_season', 'duplicate_provider_id',
+  'season_feed_not_in_snapshot',
+]);
+/** Mass disappearance: at least this many stored games gone without a replacement in the feed, and more than this share. */
+export const MASS_DISAPPEARANCE = { atLeast: 10, share: 0.25 } as const;
+/**
+ * Mass club change: this many provider ids now name a DIFFERENT club (reversed sides do not count). One correction by the
+ * provider can touch two ids, when two games exchange an opponent or an id. Three is the first number that one exchange
+ * cannot explain, and a renumbered round changes far more. Below it each row is held and the others prove their own ids
+ * by still naming their stored clubs.
+ */
+export const MASS_CLUB_CHANGE = 3;
+
+/** One run's acknowledgement of a `mass_` refusal: its exact number, and the first 12 hex digits of the manifest sha256. */
+export type AflApiFixtureAcknowledgement = { count: number; feed: string };
+export type AflApiFixtureAcknowledgements = {
+  massDisappearance?: AflApiFixtureAcknowledgement;
+  massClubChange?: AflApiFixtureAcknowledgement;
+};
+export const FEED_PREFIX_LENGTH = 12;
+
+/** A provider row this run did not write; `stored` says whether a fixture (left untouched) exists for it. */
+export type AflApiFixtureHeldRow = {
+  providerId: string;
+  fixture: string;
+  stored: boolean;
+  reasons: readonly { code: AflApiFixtureWriterRefusalCode; detail: string }[];
+  /** False when the last recorded settle already held this row for the same reasons. */
+  isNew: boolean;
+};
+
+/** Two scheduled fixtures that share a club in one round after this run. Both are kept. */
+export type AflApiFixtureClash = {
+  providerId: string;
+  fixture: string;
+  /** `<source key>:<source record id>` of the other fixture. */
+  other: string;
+  kind: 'same_pair' | 'shared_club';
+  /** False: this feed does not list the other fixture. */
+  otherListed: boolean;
+  /** True only on the run that created the clash. */
+  isNew: boolean;
+};
 
 export type AflApiFixtureWriterRefusal = { providerId: string | null; code: AflApiFixtureWriterRefusalCode; detail: string };
 
@@ -83,6 +175,9 @@ export type AflApiFixtureSettleOutcome = {
    * a possible re-identification (AFLDB-ISSUE-429). Reported for an operator; the row is never touched or bound.
    */
   possiblyReidentified: readonly { providerId: string; nowHeldAs: readonly string[] }[];
+  held: readonly AflApiFixtureHeldRow[];
+  clashes: readonly AflApiFixtureClash[];
+  /** Set when a batch was opened: for fixture changes, or only to record the review state (then status is `no_changes`). */
   batchId: string | null;
 };
 
@@ -107,6 +202,8 @@ type FixtureState = {
   confirmation: string;
   status: string;
   statusReason: string | null;
+  /** Epoch seconds; set only on a row read from the database. */
+  createdAt?: number;
 };
 
 const WRITABLE: readonly (keyof FixtureState)[] = [
@@ -124,6 +221,71 @@ class DryRunRollback extends Error {
   constructor() { super('afl_api fixture settle dry-run: rolling back deliberately'); this.name = 'DryRunRollback'; }
 }
 
+/** True when a person must look: a row was held, or this run put two fixtures into one round for one club. */
+export function needsAttention(outcome: AflApiFixtureSettleOutcome): boolean {
+  return outcome.held.length > 0 || outcome.clashes.some((c) => c.isNew);
+}
+
+function acquiredInFuture(acquiredAt: string | null, now: Date): boolean {
+  return acquiredAt !== null && Date.parse(acquiredAt) - now.getTime() > CLOCK_SKEW_MINUTES * 60_000;
+}
+
+/** Null when the feed proves which fixtures the provider lists now; otherwise why it does not. */
+export function feedNotProved(feed: AflApiFixtureFeedEvidence | undefined, now: Date): string | null {
+  if (feed === undefined) return 'the caller supplied no evidence that the feed is complete';
+  if (feed.gaps.length > 0) return `the feed is not proved complete (${feed.gaps.map((g) => g.reason).join(', ')})`;
+  const acquired = feed.acquiredAt === null ? NaN : Date.parse(feed.acquiredAt);
+  if (Number.isNaN(acquired)) return 'the snapshot has no readable acquired_at';
+  const age = now.getTime() - acquired;
+  if (acquiredInFuture(feed.acquiredAt, now)) return 'the snapshot has an acquired_at in the future';
+  if (age > FEED_CURRENT_HOURS * 3_600_000) return `the snapshot was acquired more than ${FEED_CURRENT_HOURS} hours ago`;
+  return null;
+}
+
+type Collision = 'same_pair' | 'shared_club';
+
+/** I-1 / I-2: two scheduled rows of one round that share the pair or a club. A provider label is no club. */
+function collisionOf(a: FixtureState, b: FixtureState): Collision | null {
+  if (a.status !== 'scheduled' || b.status !== 'scheduled' || a.roundCode !== b.roundCode) return null;
+  const clubs = [a.homeClubId, a.awayClubId].filter((c): c is number => c !== null);
+  const shared = [b.homeClubId, b.awayClubId].filter((c) => c !== null && clubs.includes(c)).length;
+  return shared === 0 ? null : shared === 2 ? 'same_pair' : 'shared_club';
+}
+
+/** Did this change take a place in a round the stored row did not have (new, reinstated, another round, a label resolved)? */
+function tookPlace(before: FixtureState | null, after: FixtureState): boolean {
+  return before === null || before.status !== 'scheduled' || before.roundCode !== after.roundCode
+    || before.homeClubId !== after.homeClubId || before.awayClubId !== after.awayClubId;
+}
+
+const refOf = (row: FixtureState): string => `${row.sourceKey}:${row.sourceRecordId}`;
+
+const pairKey = (a: number | null | undefined, b: number | null | undefined): string | null => (
+  a == null || b == null ? null : a < b ? `${a}|${b}` : `${b}|${a}`);
+
+/**
+ * How many stored games are gone that no other row can have replaced. A row of the same two clubs that AFLDB first saw
+ * LATER (or sees now for the first time) can be a reissue, and each such row explains one gone row. A second meeting
+ * loaded in the same batch is not later, so it explains nothing. A replacement that is gone too still explains the row
+ * it replaced, so a game reissued twice and then lost counts once. A gone row without two clubs is always counted.
+ */
+export function unexplainedGone(
+  gone: readonly { homeClubId: number | null; awayClubId: number | null; createdAt: number }[],
+  rows: readonly { homeClubId: number | null | undefined; awayClubId: number | null | undefined; createdAt: number }[],
+): number {
+  const used = new Map<string, number>();
+  let unexplained = 0;
+  // Newest first: the rows that can explain a newer row can also explain every older one.
+  for (const row of [...gone].sort((a, b) => b.createdAt - a.createdAt)) {
+    const key = pairKey(row.homeClubId, row.awayClubId);
+    const later = key === null ? 0
+      : rows.filter((r) => pairKey(r.homeClubId, r.awayClubId) === key && r.createdAt > row.createdAt).length;
+    const taken = key === null ? 0 : used.get(key) ?? 0;
+    if (key !== null && later > taken) used.set(key, taken + 1); else unexplained += 1;
+  }
+  return unexplained;
+}
+
 async function loadSeasonFixtures(tx: SqlExecutor, season: number): Promise<FixtureState[]> {
   return tx.query<FixtureState>(
     `SELECT f.id::int AS "id", s.key AS "sourceKey", f.source_record_id AS "sourceRecordId",
@@ -131,7 +293,8 @@ async function loadSeasonFixtures(tx: SqlExecutor, season: number): Promise<Fixt
             f.match_date::text AS "matchDate", f.match_time AS "matchTime", f.venue_id::int AS "venueId",
             f.venue_raw AS "venueRaw", f.home_club_id::int AS "homeClubId", f.away_club_id::int AS "awayClubId",
             f.home_placeholder AS "homePlaceholder", f.away_placeholder AS "awayPlaceholder",
-            f.confirmation AS "confirmation", f.status AS "status", f.status_reason AS "statusReason"
+            f.confirmation AS "confirmation", f.status AS "status", f.status_reason AS "statusReason",
+            extract(epoch FROM f.created_at)::float8 AS "createdAt"
        FROM fixtures f JOIN sources s ON s.id = f.source_id
       WHERE f.season = $1::smallint
       ORDER BY f.id`,
@@ -230,20 +393,44 @@ export async function settleAflApiFixtureStage(
     stage: AflApiFixtureStage;
     mode: 'apply' | 'dry-run';
     provenance: AflApiFixtureProvenance;
+    /** Evidence about the feed itself (AFLDB-ISSUE-433). Omitted: nothing counts as "no longer listed". */
+    feed?: AflApiFixtureFeedEvidence;
+    acknowledge?: AflApiFixtureAcknowledgements;
+    now?: Date;
     mintFixtureKey?: () => string;
   },
 ): Promise<AflApiFixtureSettleOutcome> {
   const { stage } = input;
-  if (stage.refused.length > 0) {
+  // Records refused only because two of them collide are decided row by row below; anything else refuses the feed.
+  const contractRefused = stage.refused.filter((r) => r.refusals.some((x) => x.code !== 'feed_collision'));
+  const brokenFeed = [
+    ...(input.feed?.gaps ?? []).filter((g) => BROKEN_FEED_GAPS.has(g.reason)).map((g) => `${g.reason}: ${g.detail}`),
+    ...stage.collisions.filter((c) => c.code === 'duplicate_provider_id').map((c) => `${c.code}: ${c.detail}`),
+  ];
+  if (contractRefused.length > 0 || brokenFeed.length > 0) {
     return {
       status: 'refused',
-      refusals: stage.refused.flatMap((r) => r.refusals.map((x) => ({
+      refusals: [...brokenFeed.map((detail) => ({ providerId: null, code: 'feed_untrustworthy' as const, detail })), ...contractRefused.flatMap((r) => r.refusals.map((x) => ({
         providerId: r.providerId, code: 'stage_refused' as const, detail: `[${r.providerStatus ?? '?'}] ${x.code}: ${x.detail}`,
-      }))),
-      actions: [], unmentionedOwnedRows: [], possiblyReidentified: [], batchId: null,
+      })))],
+      actions: [], unmentionedOwnedRows: [], possiblyReidentified: [], held: [], clashes: [], batchId: null,
+    };
+  }
+  const now = input.now ?? new Date();
+  if (acquiredInFuture(input.feed?.acquiredAt ?? null, now)) {
+    return {
+      status: 'refused',
+      refusals: [{ providerId: null, code: 'feed_from_future', detail: `The snapshot says it was acquired ${input.feed!.acquiredAt}, `
+        + `more than ${CLOCK_SKEW_MINUTES} minutes after now (${now.toISOString()}). Check the clock of the acquiring host and acquire again.` }],
+      actions: [], unmentionedOwnedRows: [], possiblyReidentified: [], held: [], clashes: [], batchId: null,
     };
   }
   const mint = input.mintFixtureKey ?? randomUUID;
+  const unproved = feedNotProved(input.feed, now);
+  const acquiredMs = Date.parse(input.feed?.acquiredAt ?? '');
+  const acquiredAt = Number.isNaN(acquiredMs) ? null : new Date(acquiredMs).toISOString();
+  const observedScheduled = [...stage.scheduled, ...stage.collided.scheduled];
+  const observedTransitions = [...stage.transitions, ...stage.collided.transitions];
   // Mutated in place: a binding reassigned inside the opaque transaction closure would be narrowed to
   // `null` at the read below (the same shape settle-afl-api-fixtures.ts uses for its counters).
   const box: { outcome: AflApiFixtureSettleOutcome | null } = { outcome: null };
@@ -255,20 +442,37 @@ export async function settleAflApiFixtureStage(
       if (!source) throw new Error(`sources.key = '${AFL_API_FIXTURE_SOURCE_KEY}' has no row (expected from migration 077).`);
 
       const refusals: AflApiFixtureWriterRefusal[] = [];
+      const holds = new Map<string, { code: AflApiFixtureWriterRefusalCode; detail: string }[]>();
+      /** Season-wide codes refuse the run; every other code holds its own row. */
       const refuse = (providerId: string | null, code: AflApiFixtureWriterRefusalCode, detail: string) => {
-        refusals.push({ providerId, code, detail });
+        if (providerId === null || SEASON_WIDE.has(code)) refusals.push({ providerId, code, detail });
+        else holds.set(providerId, [...(holds.get(providerId) ?? []), { code, detail }]);
       };
+
+      // The review state recorded last, and the newest snapshot this season has settled (AFLDB-ISSUE-433).
+      const [recorded] = await tx.query<{ review: { held: unknown; clashes: unknown } | null; newest: string | null }>(
+        `WITH r AS (SELECT id, validation_result->'fixtureReview' AS review FROM import_batches
+                     WHERE source_id = $1 AND target_table = 'fixtures' AND status = 'completed'
+                       AND validation_result->'fixtureReview'->>'season' = $2::text)
+         SELECT (SELECT review FROM r ORDER BY id DESC LIMIT 1) AS review, (SELECT max(review->>'acquiredAt') FROM r) AS newest`,
+        [source.id, String(stage.season)],
+      );
+      if (acquiredAt !== null && recorded.newest !== null && acquiredAt < recorded.newest) {
+        refuse(null, 'feed_superseded',
+          `This snapshot was acquired ${acquiredAt}; season ${stage.season} has already settled one acquired ${recorded.newest}.`);
+      }
 
       // ---- 1. identity resolution (map-only; a miss refuses, nothing is created) ----
       const hists = [...new Set([
-        ...stage.scheduled.flatMap((p) => [p.homeClubHist, p.awayClubHist]),
-        ...stage.transitions.flatMap((t) => [t.homeClubHist, t.awayClubHist]),
+        ...observedScheduled.flatMap((p) => [p.homeClubHist, p.awayClubHist]),
+        ...observedTransitions.flatMap((t) => [t.homeClubHist, t.awayClubHist]),
+        ...stage.completedOrDeferredClubs.flatMap((c) => [c.homeClubHist, c.awayClubHist]),
       ].filter((h): h is string => h !== null))];
       const clubRows = hists.length === 0 ? [] : await tx.query<{ hist: string; id: number }>(
         'SELECT legacy_club_hist AS hist, id::int AS id FROM clubs WHERE legacy_club_hist = ANY($1::text[])', [hists],
       );
       const clubByHist = new Map(clubRows.map((row) => [row.hist, row.id]));
-      const legacyNames = [...new Set(stage.scheduled.map((p) => p.venueLegacyName).filter((n): n is string => n !== null))];
+      const legacyNames = [...new Set(observedScheduled.map((p) => p.venueLegacyName).filter((n): n is string => n !== null))];
       const venueRows = legacyNames.length === 0 ? [] : await tx.query<{ legacyName: string; id: number; canonicalName: string }>(
         `SELECT legacy_name AS "legacyName", id::int AS id, canonical_name AS "canonicalName"
            FROM venues WHERE legacy_name = ANY($1::text[])`, [legacyNames],
@@ -289,7 +493,13 @@ export async function settleAflApiFixtureStage(
       const owned = new Map(existing.filter((r) => r.sourceKey === AFL_API_FIXTURE_SOURCE_KEY).map((r) => [r.sourceRecordId, r]));
       const final = new Map<FixtureState, FixtureState>(existing.map((r) => [r, r]));
       const planned: { providerId: string; kind: AflApiFixtureActionKind; before: FixtureState | null; after: FixtureState }[] = [];
-      const actions: AflApiFixtureAction[] = [];
+      let actions: AflApiFixtureAction[] = [];
+      // Everything this feed lists, whatever its status: a listed fixture is never "gone".
+      const mentioned = new Set([
+        ...observedScheduled.map((p) => p.identity.sourceRecordId), ...observedTransitions.map((t) => t.providerId),
+        ...stage.completed, ...stage.deferred.map((d) => d.providerId).filter((id): id is string => id !== null),
+      ]);
+      const isListed = (row: FixtureState) => row.sourceKey === AFL_API_FIXTURE_SOURCE_KEY && mentioned.has(row.sourceRecordId);
 
       const plan = (providerId: string, kind: AflApiFixtureActionKind, before: FixtureState | null, after: FixtureState) => {
         if (before !== null) {
@@ -303,6 +513,16 @@ export async function settleAflApiFixtureStage(
           planned.push({ providerId, kind, before: null, after });
           actions.push({ providerId, kind, changes: {} });
         }
+      };
+
+      /** The ids whose stored clubs are no longer all named: another game, not the same one with its sides reversed. */
+      const otherClubs: string[] = [];
+      /** A held club is never rewritten, so a row whose sides or clubs changed is held as stored. */
+      const holdClubChange = (id: string, status: string, own: FixtureState, clubs: readonly [number | null, number | null]): void => {
+        const different = [own.homeClubId, own.awayClubId].some((c) => c !== null && !clubs.includes(c));
+        if (different) otherClubs.push(id);
+        refuse(id, 'club_identity_changed', `The provider (${status}) ${different ? 'now names other clubs for this id'
+          : 'now names the clubs on other sides'}; the stored home and away clubs are never rewritten, so nothing of this row is updated.`);
       };
 
       function planScheduled(p: AflApiFixtureProjection): void {
@@ -328,8 +548,7 @@ export async function settleAflApiFixtureStage(
         // still holding a label (club NULL) may be resolved to a club.
         const sideChanged = (held: number | null, observed: number | null): boolean => held !== null && held !== observed;
         if (own !== null && (sideChanged(own.homeClubId, clubs[0]) || sideChanged(own.awayClubId, clubs[1]))) {
-          refuse(id, 'club_identity_changed',
-            `Provider match ${id} now names clubs ${clubs[0] ?? 'label'} v ${clubs[1] ?? 'label'}; the fixture holds ${own.homeClubId ?? 'label'} v ${own.awayClubId ?? 'label'}. A held club is never rewritten.`);
+          holdClubChange(id, p.providerStatus, own, clubs);
           return;
         }
         if (own !== null && own.status === 'void') {
@@ -360,7 +579,7 @@ export async function settleAflApiFixtureStage(
         const clubs = clubsOf(t.providerId, t.homeClubHist, t.awayClubHist);
         if (clubs === null) return;
         if (own.homeClubId !== clubs[0] || own.awayClubId !== clubs[1]) {
-          refuse(t.providerId, 'club_identity_changed', `${t.providerStatus} for ${t.providerId} names different clubs from its fixture.`);
+          holdClubChange(t.providerId, t.providerStatus, own, clubs);
           return;
         }
         if (own.status === 'void') {
@@ -373,8 +592,8 @@ export async function settleAflApiFixtureStage(
         plan(t.providerId, t.kind, own, after);
       }
 
-      for (const p of stage.scheduled) planScheduled(p);
-      for (const t of stage.transitions) planTransition(t);
+      for (const p of observedScheduled) planScheduled(p);
+      for (const t of observedTransitions) planTransition(t);
       for (const id of stage.completed) {
         const own = owned.get(id);
         if (own === undefined) continue;
@@ -388,26 +607,45 @@ export async function settleAflApiFixtureStage(
         actions.push({ providerId: id, kind: 'completed_retained', changes: {} });
       }
 
-      // I-1 / I-2 (source-agnostic, D-229-4) over the final state; I-3 for a new row.
-      const finalRows = [...final.values()];
-      for (const row of planned) {
-        if (row.after.status !== 'scheduled') continue;
-        for (const other of finalRows) {
-          if (other === row.after || other.status !== 'scheduled' || other.roundCode !== row.after.roundCode) continue;
-          // A side that is a provider label has no club to collide on: only real clubs take part in I-1 / I-2.
-          const clubs = [row.after.homeClubId, row.after.awayClubId].filter((c): c is number => c !== null);
-          const otherClubs = [other.homeClubId, other.awayClubId].filter((c): c is number => c !== null);
-          if (clubs.length === 0 || otherClubs.length === 0) continue;
-          const samePair = clubs.length === 2 && otherClubs.length === 2
-            && clubs.includes(other.homeClubId as number) && clubs.includes(other.awayClubId as number);
-          if (samePair) {
-            refuse(row.providerId, other.sourceKey === AFL_API_FIXTURE_SOURCE_KEY ? 'fixture_identity_collision' : 'foreign_owned_collision',
-              `Round ${row.after.roundCode} already holds this pair as ${other.sourceKey}:${other.sourceRecordId}; never merged.`);
-          } else if (otherClubs.some((c) => clubs.includes(c))) {
-            refuse(row.providerId, 'club_already_scheduled',
-              `A club of provider match ${row.providerId} already has ${other.sourceKey}:${other.sourceRecordId} in round ${row.after.roundCode}.`);
+      /** Holds the planned rows that now carry a hold: the stored row (if any) stands exactly as it is. */
+      const dropHeld = (): void => {
+        for (let i = planned.length - 1; i >= 0; i -= 1) {
+          const row = planned[i];
+          if (!holds.has(row.providerId)) continue;
+          if (row.before === null) final.delete(row.after); else final.set(row.before, row.before);
+          planned.splice(i, 1);
+        }
+      };
+
+      // One game listed under two ids (same clubs and date). The stored id keeps its place; an id that would arrive on
+      // that date is held. A listing the provider has cancelled or abandoned is no second game, and neither is an id whose
+      // stored row stays void or cancelled after this run: it shows no game, so it must not keep the real one out.
+      const calledOff = new Set(observedTransitions.filter((t) => t.kind !== 'postponed').map((t) => t.providerId));
+      const underway = new Set([...stage.completed, ...stage.deferred.map((d) => d.providerId)]);
+      const staysOff = (id: string): boolean => {
+        const own = owned.get(id);
+        return own !== undefined && !underway.has(id) && final.get(own)!.status !== 'scheduled';
+      };
+      // When a cancelled stored id returns together with a new id for its game, the stored one is reinstated and the new
+      // one held. Holding both would leave the game on no page.
+      const isReinstated = (row: { before: FixtureState | null }): boolean => row.before?.status === 'cancelled';
+      for (const collision of stage.collisions) {
+        const live = collision.providerIds.filter((id) => !calledOff.has(id) && !staysOff(id));
+        if (live.length < 2) continue;
+        const standing = live.some((id) => underway.has(id) || owned.get(id)?.status === 'scheduled');
+        const returning = planned.filter((row) => live.includes(row.providerId) && isReinstated(row));
+        for (const row of planned) {
+          if (!live.includes(row.providerId) || row.after.status !== 'scheduled') continue;
+          if (!standing && returning.length === 1 && returning[0] === row) continue;
+          if (tookPlace(row.before, row.after) || row.before?.matchDate !== row.after.matchDate) {
+            // A postponed row only loses its date: it arrives nowhere.
+            if (row.kind !== 'postponed') refuse(row.providerId, 'feed_collision', `${collision.code}: ${collision.detail}`);
           }
         }
+      }
+
+      // I-3: a row that newly names both clubs of a game already recorded as a result.
+      for (const row of planned) {
         if ((row.before === null || row.before.homeClubId === null || row.before.awayClubId === null)
             && row.after.homeClubId !== null && row.after.awayClubId !== null) {
           const [played] = await tx.query<{ n: number }>(
@@ -419,11 +657,44 @@ export async function settleAflApiFixtureStage(
           if (played.n > 0) refuse(row.providerId, 'already_played', `Round ${row.after.roundCode} already holds this game as a result.`);
         }
       }
+      dropHeld();
 
-      const mentioned = new Set([
-        ...stage.scheduled.map((p) => p.identity.sourceRecordId), ...stage.transitions.map((t) => t.providerId),
-        ...stage.completed, ...stage.deferred.map((d) => d.providerId).filter((id): id is string => id !== null),
-      ]);
+      // I-1 / I-2 (source-agnostic, D-229-4) over the season as it will stand. Only a row that TAKES a place in a round is
+      // held for a collision, and never when the other row is an AFL API row proved gone from the feed. Holding a row puts
+      // its stored fixture back, which can collide with another arrival, so the check repeats until a pass holds nothing.
+      // Each pass judges every row against the same state, so the result does not depend on row order; it ends because
+      // every pass holds at least one more planned row.
+      const describeCollision = (row: FixtureState, other: FixtureState, kind: Collision): string => {
+        const why = other.sourceKey !== AFL_API_FIXTURE_SOURCE_KEY ? 'that fixture is not an AFL API row'
+          : isListed(other) ? 'the feed still lists it' : unproved ?? 'it is stored';
+        return kind === 'same_pair'
+          ? `Round ${row.roundCode} already holds this pair as ${refOf(other)}; never merged (${why}).`
+          : `A club of provider match ${row.sourceRecordId} already has ${refOf(other)} in round ${row.roundCode} (${why}).`;
+      };
+      for (;;) {
+        const before = holds.size;
+        const states = [...final.values()];
+        const arriving = new Set(planned.filter((row) => row.before === null).map((row) => row.after));
+        for (const row of planned) {
+          if (!tookPlace(row.before, row.after)) continue;
+          for (const other of states) {
+            if (other === row.after) continue;
+            const kind = collisionOf(row.after, other);
+            if (kind === null) continue;
+            const provider = other.sourceKey === AFL_API_FIXTURE_SOURCE_KEY;
+            if (provider && !isListed(other) && unproved === null) continue;
+            // The returning stored row wins; the new row is held by this same rule, seen from its side.
+            if (kind === 'same_pair' && isReinstated(row) && arriving.has(other)) continue;
+            refuse(row.providerId,
+              kind === 'shared_club' ? 'club_already_scheduled' : provider ? 'fixture_identity_collision' : 'foreign_owned_collision',
+              describeCollision(row.after, other, kind));
+          }
+        }
+        if (holds.size === before) break;
+        dropHeld();
+      }
+      actions = actions.filter((a) => !holds.has(a.providerId));
+
       const unmentionedOwnedRows = [...owned.keys()].filter((id) => !mentioned.has(id)).sort();
       const possiblyReidentified = unmentionedOwnedRows.flatMap((id) => {
         const row = owned.get(id)!;
@@ -436,12 +707,101 @@ export async function settleAflApiFixtureStage(
       });
       actions.sort((a, b) => a.providerId.localeCompare(b.providerId));
 
+      // Mass faults. A stored game counts as gone only when nothing in the feed can be its reissue.
+      const storedLive = [...owned.values()].filter((r) => r.status === 'scheduled').map((r) => ({ ...r, createdAt: r.createdAt! }));
+      const goneRows = storedLive.filter((r) => !mentioned.has(r.sourceRecordId));
+      const gone = unexplainedGone(goneRows, [
+        ...[...owned.values()].map((r) => ({ ...r, createdAt: r.createdAt! })),
+        ...[...observedScheduled.map((p) => ({ id: p.identity.sourceRecordId, homeClubHist: p.homeClubHist, awayClubHist: p.awayClubHist })),
+          ...[...observedTransitions, ...stage.completedOrDeferredClubs].map((c) => ({ id: c.providerId, homeClubHist: c.homeClubHist, awayClubHist: c.awayClubHist }))]
+          .filter((r) => !owned.has(r.id))
+          .map((r) => ({ homeClubId: clubByHist.get(r.homeClubHist ?? ''), awayClubId: clubByHist.get(r.awayClubHist ?? ''), createdAt: Infinity })),
+      ]);
+      const games = storedLive.length - (goneRows.length - gone);
+      const feedPrefix = input.provenance.manifestSha256.slice(0, FEED_PREFIX_LENGTH);
+      /** One `mass_` rule: refuse, unless this run acknowledges exactly this number for exactly this feed. */
+      const massRule = (
+        code: 'mass_disappearance' | 'mass_club_change', flag: string, applies: boolean, count: number,
+        ack: AflApiFixtureAcknowledgement | undefined, detail: string,
+      ): void => {
+        if (ack !== undefined && !(applies && ack.count === count && ack.feed === feedPrefix)) {
+          refuse(null, 'acknowledgement_mismatch', `${flag} names ${ack.count} for feed ${ack.feed}; this feed is ${feedPrefix} and `
+            + (applies ? `the number is ${count}.` : `needs no such acknowledgement (the number is ${count}).`));
+        } else if (applies && ack === undefined) {
+          refuse(null, code, `${detail} Acquire a fresh snapshot first. If that says the same and the provider's own fixture `
+            + `confirms it, settle that snapshot with ${flag} <number>:<feed>. For this one: ${flag} ${count}:${feedPrefix}. The stored rows stay.`);
+        }
+      };
+      massRule('mass_disappearance', '--acknowledge-mass-disappearance',
+        gone >= MASS_DISAPPEARANCE.atLeast && gone > games * MASS_DISAPPEARANCE.share, gone, input.acknowledge?.massDisappearance,
+        `${gone} of ${games} stored scheduled AFL API games are not in this feed, under their own id or another.`);
+      massRule('mass_club_change', '--acknowledge-mass-club-change',
+        otherClubs.length >= MASS_CLUB_CHANGE, otherClubs.length, input.acknowledge?.massClubChange,
+        `${otherClubs.length} provider ids now name other clubs than their stored fixtures (${[...otherClubs].sort().join(', ')}); ids may have been renumbered.`);
       if (refusals.length > 0) {
-        box.outcome = { status: 'refused', refusals, actions: [], unmentionedOwnedRows, possiblyReidentified, batchId: null };
+        box.outcome = { status: 'refused', refusals, actions: [], unmentionedOwnedRows, possiblyReidentified, held: [], clashes: [], batchId: null };
         return;
       }
-      if (planned.length === 0) {
-        box.outcome = { status: 'no_changes', refusals: [], actions, unmentionedOwnedRows, possiblyReidentified, batchId: null };
+
+      // ---- the review state: every held row and every standing clash, on every run ----
+      const clubName = new Map((await tx.query<{ id: number; name: string }>(
+        'SELECT id::int AS id, name FROM clubs WHERE id = ANY($1::int[])',
+        [[...new Set([...clubByHist.values(), ...existing.flatMap((r) => [r.homeClubId, r.awayClubId])].filter((id): id is number => id !== null))]],
+      )).map((c) => [c.id, c.name]));
+      const describeRow = (r: Pick<FixtureState, 'roundCode' | 'matchDate' | 'homeClubId' | 'awayClubId' | 'homePlaceholder' | 'awayPlaceholder'>): string => (
+        `Round ${r.roundCode}, ${clubName.get(r.homeClubId ?? -1) ?? r.homePlaceholder ?? 'undecided'} v `
+        + `${clubName.get(r.awayClubId ?? -1) ?? r.awayPlaceholder ?? 'undecided'} (${r.matchDate ?? 'date not known'})`);
+      const observedById = new Map(observedScheduled.map((p) => [p.identity.sourceRecordId, p]));
+      const heldBefore = new Set(((recorded.review?.held ?? []) as AflApiFixtureHeldRow[])
+        .flatMap((h) => h.reasons.map((x) => `${h.providerId} ${x.code}`)));
+      const held: AflApiFixtureHeldRow[] = [...holds].map(([providerId, reasons]) => {
+        const p = observedById.get(providerId);
+        const own = owned.get(providerId);
+        return {
+          providerId, reasons, stored: own !== undefined, isNew: reasons.some((x) => !heldBefore.has(`${providerId} ${x.code}`)),
+          // The fixture as the provider states it, else as stored.
+          fixture: p !== undefined ? describeRow({
+            roundCode: p.round.roundCode, matchDate: p.matchDate, homePlaceholder: p.homePlaceholderLabel, awayPlaceholder: p.awayPlaceholderLabel,
+            homeClubId: clubByHist.get(p.homeClubHist ?? '') ?? null, awayClubId: clubByHist.get(p.awayClubHist ?? '') ?? null,
+          }) : own !== undefined ? describeRow(own) : `Provider match ${providerId}`,
+        };
+      }).sort((a, b) => a.providerId.localeCompare(b.providerId));
+
+      const clashes: AflApiFixtureClash[] = [];
+      const standing = [...final].sort(([, a], [, b]) => refOf(a).localeCompare(refOf(b)));
+      for (let i = 0; i < standing.length; i += 1) {
+        for (let j = i + 1; j < standing.length; j += 1) {
+          const kind = collisionOf(standing[i][1], standing[j][1]);
+          if (kind === null) continue;
+          const pair = [standing[i], standing[j]];
+          const lead = pair.find(([, r]) => isListed(r)) ?? pair.find(([, r]) => r.sourceKey === AFL_API_FIXTURE_SOURCE_KEY);
+          if (lead === undefined) continue; // two administrator rows: the admin diagnostics judge those
+          const [other] = pair.filter((r) => r !== lead);
+          const was = pair.every(([key]) => key.id !== null) && collisionOf(pair[0][0], pair[1][0]) !== null;
+          clashes.push({
+            providerId: lead[1].sourceRecordId, fixture: describeRow(lead[1]), other: refOf(other[1]), kind,
+            otherListed: isListed(other[1]), isNew: !was,
+          });
+        }
+      }
+
+      const review = {
+        season: stage.season, acquiredAt, feedNotProved: unproved,
+        held: held.map(({ providerId, fixture, stored, reasons }) => ({ providerId, fixture, stored, reasons })),
+        clashes: clashes.map(({ providerId, fixture, other, kind, otherListed }) => ({ providerId, fixture, other, kind, otherListed })),
+      };
+      // jsonb does not keep key order, so the comparison names every field.
+      const fingerprint = (r: { held?: unknown; clashes?: unknown } | null): string => JSON.stringify([
+        ((r?.held ?? []) as AflApiFixtureHeldRow[]).map((h) => [h.providerId, h.fixture, h.stored, h.reasons.map((x) => [x.code, x.detail])]),
+        ((r?.clashes ?? []) as AflApiFixtureClash[]).map((c) => [c.providerId, c.fixture, c.other, c.kind, c.otherListed]),
+      ]);
+      const acknowledged = input.acknowledge === undefined || Object.keys(input.acknowledge).length === 0 ? null
+        : { ...input.acknowledge, manifestSha256: input.provenance.manifestSha256 };
+      // An acknowledged run is always recorded, whatever else it changes.
+      const recordReview = acknowledged !== null || fingerprint(review) !== fingerprint(recorded.review)
+        || (acquiredAt !== null && (recorded.newest === null || acquiredAt > recorded.newest));
+      if (planned.length === 0 && !recordReview) {
+        box.outcome = { status: 'no_changes', refusals: [], actions, unmentionedOwnedRows, possiblyReidentified, held, clashes, batchId: null };
         return;
       }
 
@@ -450,7 +810,7 @@ export async function settleAflApiFixtureStage(
       const [batch] = await tx.query<{ id: string }>(
         `INSERT INTO import_batches (source_id, tool, target_table, records_read, notes)
          VALUES ($1, $2, 'fixtures', $3, $4) RETURNING id::text AS id`,
-        [source.id, input.provenance.tool, stage.scheduled.length + stage.transitions.length + stage.completed.length + stage.deferred.length,
+        [source.id, input.provenance.tool, observedScheduled.length + observedTransitions.length + stage.completed.length + stage.deferred.length,
           `AFLDB-ISSUE-229 fixture settle; snapshot=${input.provenance.snapshotLabel}; manifest_sha256=${input.provenance.manifestSha256}; `
           + `season=${stage.season}; mode=${input.mode}`],
       );
@@ -486,13 +846,19 @@ export async function settleAflApiFixtureStage(
       const closed = await tx.query<{ id: string }>(
         `UPDATE import_batches
             SET completed_at = clock_timestamp(), status = 'completed', records_inserted = $2, records_updated = $3,
-                records_rejected = 0, validation_result = $4::text::jsonb
+                records_rejected = $5, validation_result = $4::text::jsonb
           WHERE id = $1::bigint AND status = 'running' RETURNING id::text AS id`,
-        [batch.id, counts.created, counts.updated, JSON.stringify({ statusCounts: stage.statusCounts, actions: actions.map((x) => x.kind) })],
+        [batch.id, counts.created, counts.updated, JSON.stringify({
+          statusCounts: stage.statusCounts, actions: actions.map((x) => x.kind), fixtureReview: review,
+          ...(acknowledged === null ? {} : { acknowledged }),
+        }), held.length],
       );
       if (closed.length !== 1) throw new Error(`Cannot finalise import batch ${batch.id}.`);
 
-      box.outcome = { status: input.mode === 'apply' ? 'applied' : 'dry_run', refusals: [], actions, unmentionedOwnedRows, possiblyReidentified, batchId: batch.id };
+      box.outcome = {
+        status: planned.length === 0 ? 'no_changes' : input.mode === 'apply' ? 'applied' : 'dry_run',
+        refusals: [], actions, unmentionedOwnedRows, possiblyReidentified, held, clashes, batchId: input.mode === 'apply' ? batch.id : null,
+      };
       if (input.mode === 'dry-run') throw new DryRunRollback();
     });
   } catch (error) {
@@ -500,5 +866,5 @@ export async function settleAflApiFixtureStage(
   }
   const result = box.outcome;
   if (result === null) throw new Error('fixture settle produced no outcome');
-  return result.status === 'dry_run' ? { ...result, batchId: null } : result;
+  return result;
 }

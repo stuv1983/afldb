@@ -183,8 +183,15 @@ export type AflApiFixtureStage = {
   transitions: readonly AflApiFixtureTransition[];
   completed: readonly string[];
   deferred: readonly { providerId: string | null; providerStatus: string }[];
+  /** The clubs of the completed and deferred records, where they resolve: evidence that the feed holds the game (AFLDB-ISSUE-433). */
+  completedOrDeferredClubs: readonly { providerId: string; homeClubHist: string; awayClubHist: string }[];
   refused: readonly AflApiFixtureStageRefusal[];
   collisions: readonly AflApiFixtureCollision[];
+  /**
+   * The records whose ONLY refusal is a feed collision (they are in `refused` too), as evaluated: the writer decides
+   * them row by row, so one colliding pair cannot stop the season (AFLDB-ISSUE-433).
+   */
+  collided: { scheduled: readonly AflApiFixtureProjection[]; transitions: readonly AflApiFixtureTransition[] };
   /** Every observed status string with its count, verbatim (the evidence surface, B2). */
   statusCounts: Readonly<Record<string, number>>;
 };
@@ -211,6 +218,9 @@ export function stageAflApiFixtureFeed(
   const completed: string[] = [];
   const deferred: { providerId: string | null; providerStatus: string }[] = [];
   const refused: AflApiFixtureStageRefusal[] = [];
+  const completedOrDeferredClubs: { providerId: string; homeClubHist: string; awayClubHist: string }[] = [];
+  const collidedScheduled: AflApiFixtureProjection[] = [];
+  const collidedTransitions: AflApiFixtureTransition[] = [];
 
   const collisions = detectAflApiFixtureCollisions(records, ctx);
   const collided = new Map<string, AflApiFixtureCollision[]>();
@@ -240,6 +250,12 @@ export function stageAflApiFixtureFeed(
       refused.push({ providerId: evaluation.providerId, providerStatus: evaluation.providerStatus, refusals: evaluation.refusals });
       continue;
     }
+    if ((evaluation.kind === 'completed' || evaluation.kind === 'deferred') && row !== null) {
+      const identity = transitionIdentity(row, ctx);
+      if (!Array.isArray(identity)) {
+        completedOrDeferredClubs.push({ providerId: identity.providerId, homeClubHist: identity.homeClubHist, awayClubHist: identity.awayClubHist });
+      }
+    }
     if (evaluation.kind === 'completed') { if (evaluation.providerId !== null) completed.push(evaluation.providerId); continue; }
     if (evaluation.kind === 'deferred') { deferred.push({ providerId: evaluation.providerId, providerStatus: evaluation.providerStatus }); continue; }
 
@@ -250,6 +266,8 @@ export function stageAflApiFixtureFeed(
         providerId: id, providerStatus: status,
         refusals: hits.map((hit) => ({ code: 'feed_collision' as const, detail: `${hit.code}: ${hit.detail}` })),
       });
+      if (evaluation.kind === 'scheduled') collidedScheduled.push(evaluation.projection);
+      else collidedTransitions.push(evaluation.transition);
       continue;
     }
     if (evaluation.kind === 'scheduled') scheduled.push(evaluation.projection);
@@ -264,8 +282,13 @@ export function stageAflApiFixtureFeed(
     transitions: transitions.sort(byId((t) => t.providerId)),
     completed: completed.sort(),
     deferred: deferred.sort(byId((d) => d.providerId)),
+    completedOrDeferredClubs: completedOrDeferredClubs.sort(byId((c) => c.providerId)),
     refused: refused.sort(byId((r) => r.providerId)),
     collisions,
+    collided: {
+      scheduled: collidedScheduled.sort(byId((p) => p.identity.sourceRecordId)),
+      transitions: collidedTransitions.sort(byId((t) => t.providerId)),
+    },
     statusCounts,
   };
 }
