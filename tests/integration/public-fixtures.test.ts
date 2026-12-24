@@ -28,7 +28,7 @@ import {
 } from '@/db/queries/fixtures';
 import { transitionReason } from '@/lib/acquisition/afl-api-fixture-writer';
 import { filterFixturesByClub } from '@/lib/fixtures/club-filter';
-import { groupFixtureRounds, toFixtureView } from '@/lib/fixtures/public';
+import { groupFixtureRounds, selectClubUpcoming, toFixtureView } from '@/lib/fixtures/public';
 
 const admin = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
 
@@ -36,6 +36,8 @@ const SUITE_SEASON = 2067;
 /** A fixture season with no `seasons` row (owner decision D): never given one by this suite. */
 const NO_SUMMARY_SEASON = SUITE_SEASON + 2;
 const MARKER = 'AFLDB-ISSUE-411-TEST';
+/** AFLDB-ISSUE-429 rows live in their own season, so they never join the rows the ISSUE-411 cases count. */
+const IDENTITY_SEASON = SUITE_SEASON - 1;
 
 let clubs: number[] = [];
 let sourceId = 0;
@@ -63,6 +65,7 @@ async function clean(): Promise<void> {
   await admin`DELETE FROM matches WHERE match_key LIKE ${`${MARKER}%`}`;
   await admin`DELETE FROM venues WHERE slug LIKE ${'afldb-issue-411-test-%'}`;
   await admin`DELETE FROM seasons WHERE year = ${SUITE_SEASON} AND NOT EXISTS (SELECT 1 FROM matches WHERE season = ${SUITE_SEASON})`;
+  await admin`DELETE FROM seasons WHERE year = ${IDENTITY_SEASON} AND NOT EXISTS (SELECT 1 FROM matches WHERE season = ${IDENTITY_SEASON})`;
 }
 
 async function fixture(name: string, over: {
@@ -116,7 +119,7 @@ async function writeDigest(): Promise<string> {
 beforeAll(async () => {
   await clean();
   const [maxYear] = await admin<{ y: number }[]>`SELECT max(year)::int AS y FROM seasons`;
-  expect(maxYear.y ?? 0, 'the register already reaches the suite season').toBeLessThan(SUITE_SEASON);
+  expect(maxYear.y ?? 0, 'the register already reaches the suite season').toBeLessThan(IDENTITY_SEASON);
   clubs = (await admin<{ id: number }[]>`SELECT id FROM clubs ORDER BY id LIMIT 6`).map((r) => r.id);
   expect(clubs.length, 'need six clubs').toBe(6);
   const [source] = await admin<{ id: number }[]>`SELECT id::int AS id FROM sources WHERE key = 'manual_admin_edit'`;
@@ -291,6 +294,92 @@ describe('getSeasonFixtures (AFLDB-ISSUE-411)', () => {
     const [{ n }] = await admin<{ n: number }[]>`
       SELECT count(*)::int AS n FROM seasons WHERE year = ANY(${listed.map((s) => s.season)}::smallint[])`;
     expect(n, 'every listed season lacks a seasons row').toBe(0);
+  });
+});
+
+describe('provider match id binding on real rows (AFLDB-ISSUE-429)', () => {
+  const ids: Record<string, number> = {};
+  const providerId = (n: number) => `CD_M${IDENTITY_SEASON}0149${String(n).padStart(2, '0')}`;
+
+  async function identityFixture(name: string, over: {
+    round: number; home: number; away: number; provider: number | null; date?: string | null; reason?: string | null; status?: string;
+  }): Promise<void> {
+    const date = over.date === undefined ? `${IDENTITY_SEASON}-04-10` : over.date;
+    await admin`
+      INSERT INTO fixtures (fixture_key, season, round_code, round_number, round_type, match_date, home_club_id, away_club_id,
+                            status, status_reason, source_id, source_record_id)
+      VALUES (${`${MARKER}-id-${name}`}, ${IDENTITY_SEASON}::smallint, ${String(over.round)}, ${over.round}::smallint,
+              'home_and_away'::round_type, ${date}::date, ${over.home}, ${over.away}, ${over.status ?? 'scheduled'}, ${over.reason ?? null},
+              ${over.provider === null ? sourceId : aflApiSourceId}, ${over.provider === null ? `${MARKER}-id-${name}` : providerId(over.provider)})`;
+  }
+  async function identityResult(name: string, over: {
+    round: number; home: number; away: number; provider: number | null; date?: string;
+  }): Promise<void> {
+    const [row] = await admin<{ id: number }[]>`
+      INSERT INTO matches (match_key, season, round_code, round_number, round_type, is_final, match_date, venue_raw,
+                           home_club_id, away_club_id, home_score, away_score, result, winner_club_id, margin,
+                           attendance, attendance_status, source_id, source_record_id)
+      VALUES (${`${MARKER}|id|${name}`}, ${IDENTITY_SEASON}::smallint, ${String(over.round)}, ${over.round}::smallint,
+              'home_and_away'::round_type, false, ${over.date ?? `${IDENTITY_SEASON}-04-10`}::date, ${`${MARKER} Venue`},
+              ${over.home}, ${over.away}, 100, 50, 'home_win'::match_result, ${over.home}, 50, NULL, 'not_collected'::coverage_status,
+              ${over.provider === null ? sourceId : aflApiSourceId}, ${over.provider === null ? `match:${MARKER}-${name}` : providerId(over.provider)})
+      RETURNING id`;
+    ids[name] = row.id;
+  }
+
+  beforeAll(async () => {
+    const [a, b, c, d, e, f] = clubs;
+    await admin`INSERT INTO seasons (year, league, status) VALUES (${IDENTITY_SEASON}::smallint, 'AFL', 'in_progress'::season_status)`;
+    // Moved: provider round 4, result recorded in round 1 under the same id.
+    await identityFixture('moved', { round: 4, home: a, away: b, provider: 1, reason: 'rescheduled: AFL API label "Rescheduled Match" (provider match x)' });
+    await identityResult('moved', { round: 1, home: a, away: b, provider: 1 });
+    // The same shape with no id on the result: reported, never guessed.
+    await identityFixture('no-id', { round: 5, home: c, away: d, provider: 2 });
+    await identityResult('no-id', { round: 1, home: c, away: d, provider: null });
+    // Re-identified: the postponed row's game was played under another id.
+    await identityFixture('superseded', { round: 1, home: e, away: f, provider: 3, date: null, reason: 'postponed: AFL API status POSTPONED (provider match x)' });
+    await identityFixture('replacement', { round: 7, home: e, away: f, provider: 4 });
+    await identityResult('replacement', { round: 7, home: e, away: f, provider: 4 });
+    // Conflicting ids in one round, and an id held by a result between other clubs.
+    await identityFixture('contradicted', { round: 8, home: a, away: c, provider: 5 });
+    await identityResult('contradicted', { round: 8, home: a, away: c, provider: 6 });
+    await identityFixture('other-clubs', { round: 9, home: a, away: d, provider: 7 });
+    await identityResult('other-clubs', { round: 9, home: b, away: f, provider: 7 });
+    // The return meeting of 'moved', still to come.
+    await identityFixture('return', { round: 20, home: b, away: a, provider: 8, date: `${IDENTITY_SEASON}-08-01` });
+    digestBefore = await writeDigest();
+  });
+
+  const expected = (): Record<string, object> => ({
+    moved: { state: 'played', resultHref: `/matches/${ids.moved}`, roundCode: '4' },
+    'no-id': { state: 'unresolved', statusText: 'No linked result', resultHref: `/seasons/${IDENTITY_SEASON}` },
+    superseded: { state: 'unresolved', statusText: 'No linked result', scheduleTag: null },
+    replacement: { state: 'played', resultHref: `/matches/${ids.replacement}` },
+    contradicted: { state: 'result-recorded' },
+    'other-clubs': { state: 'result-recorded' },
+    return: { state: 'scheduled', resultHref: null },
+  });
+
+  it('the season reader binds by id across rounds and leaves conflicts and re-identified rows unlinked', async () => {
+    const { rows } = await getSeasonFixtures(IDENTITY_SEASON);
+    expect(rows).toHaveLength(Object.keys(expected()).length);
+    for (const [name, want] of Object.entries(expected())) {
+      expect(toFixtureView(rows.find((r) => r.fixtureKey === `${MARKER}-id-${name}`)!), name).toMatchObject(want);
+    }
+    const linked = rows.map((r) => toFixtureView(r)).filter((v) => v.state === 'played').map((v) => v.resultHref);
+    expect(new Set(linked).size, 'no result is linked twice').toBe(linked.length);
+    expect(JSON.stringify(rows), 'no provider id leaves the reader').not.toMatch(/CD_M|providerMatchId/);
+  });
+
+  it('the club reader agrees with the season reader, and its panel lists only the game still to come', async () => {
+    for (const club of clubs) {
+      const rows = (await getClubFixtures(club, IDENTITY_SEASON)).filter((r) => r.season === IDENTITY_SEASON);
+      for (const row of rows) {
+        expect(toFixtureView(row), row.fixtureKey).toMatchObject(expected()[row.fixtureKey.slice(`${MARKER}-id-`.length)]);
+      }
+      const upcoming = selectClubUpcoming(rows, club, `${IDENTITY_SEASON}-04-01`).map((f) => f.key);
+      expect(upcoming).toEqual(club === clubs[0] || club === clubs[1] ? [`${MARKER}-id-return`] : []);
+    }
   });
 });
 

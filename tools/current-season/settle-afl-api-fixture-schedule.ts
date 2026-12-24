@@ -151,6 +151,10 @@ export function describeOutcome(outcome: AflApiFixtureSettleOutcome): string[] {
   if (outcome.unmentionedOwnedRows.length > 0) {
     lines.push(`Not in this feed, left untouched (no absence sweep, D-229-8): ${outcome.unmentionedOwnedRows.join(', ')}`);
   }
+  for (const row of outcome.possiblyReidentified) {
+    lines.push(`POSSIBLY RE-IDENTIFIED (AFLDB-ISSUE-429; nothing changed): ${row.providerId} is gone from this feed, which holds `
+      + `the same home and away clubs as ${row.nowHeldAs.join(', ')}. See the season's fixture diagnostics in Admin.`);
+  }
   return lines;
 }
 

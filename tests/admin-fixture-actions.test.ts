@@ -1081,6 +1081,30 @@ describe('the diagnostics report and never refuse (§27)', () => {
   });
   const codes = (fixtures: ReturnType<typeof fixture>[]) => run(fixtures).map((d) => d.code);
 
+  it('names the rows of an identity conflict or an unresolved fixture, one line each (AFLDB-ISSUE-429)', () => {
+    const related = {
+      id: 501, season: 2027, roundCode: '4', roundType: 'home_and_away', matchDate: '2027-04-08', matchTime: null, venueId: null,
+      homeClubId: 7, awayClubId: 8, providerMatchId: 'CD_M_new',
+    };
+    const base = { ...fixture(), providerMatchId: 'CD_M_old', relatedMatch: related };
+    const report = classifyFixtureDiagnostics({
+      fixtures: [
+        { ...base, fixtureKey: 'old', playedState: 'unresolved', playedReason: 'superseded_identity' },
+        { ...base, fixtureKey: 'conflict', roundCode: '4', roundNumber: 4, playedState: 'ambiguous', playedReason: 'provider_id_contradicts' },
+        { ...base, fixtureKey: 'late', roundCode: '5', roundNumber: 5, relatedMatch: null, overdue: true },
+      ],
+      playedWithoutFixture: [], eligibleClubs: clubs,
+    });
+    const of = (code: string) => report.filter((d) => d.code === code);
+    expect(of('fixture_identity_unresolved')).toMatchObject([{ severity: 'warning', fixtureKeys: ['old'] }]);
+    expect(of('fixture_identity_unresolved')[0].message).toMatch(
+      /^Round 1, Richmond v Carlton \(2027-03-18, provider match CD_M_old\): .*Compare match 501: round 4, 2027-04-08, provider match CD_M_new\. Nothing is linked\.$/);
+    expect(of('fixture_identity_conflict')).toMatchObject([{ severity: 'invalid', fixtureKeys: ['conflict'] }]);
+    expect(of('overdue_without_result')).toMatchObject([{ severity: 'warning', fixtureKeys: ['late'] }]);
+    // The several-results message is for that shape only.
+    expect(of('ambiguous_played_resolution')).toEqual([]);
+  });
+
   it('reports a club with no fixture in a round as INFORMATION, never as an error', () => {
     const report = run([fixture()]);
     const byes = report.find((d) => d.code === 'round_byes')!;

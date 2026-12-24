@@ -1,0 +1,64 @@
+app at aafbbe1ad4bc425d15eee4be02ef18bb2c49de99 2026-12-24T08:58:15Z
+create-db: afldb_v2_c24b429app_test created from afldb_v2_c24b429base_test and marked
+{"season":2025,"fixtures":3}
+{"season":2026,"fixtures":218}
+{"season":2027,"fixtures":1}
+
+in-memory matching: 218 fixtures x 218 results, 3.55 ms
+2026 resolution {"played/round_pair":218}
+{"value":"classic"}
+build classic rc=0
+revalidate 2025 200
+revalidate 2026 200
+revalidate 2027 200
+PASS desktop 2025: rows reading "No linked result" 3
+PASS desktop 2025: distinct result links []
+PASS desktop 2025: rounds holding a link []
+PASS desktop 2025: no horizontal overflow, no page error {"over":0,"errors":[]}
+PASS desktop club page: no unlinked fixture listed as upcoming ""
+PASS mobile 2025: rows reading "No linked result" 3
+PASS mobile 2025: distinct result links []
+PASS mobile 2025: rounds holding a link []
+PASS mobile 2025: no horizontal overflow, no page error {"over":0,"errors":[]}
+PASS mobile club page: no unlinked fixture listed as upcoming ""
+PASS /seasons/2025/fixtures: no provider id or operator text in HTML or RSC ""
+PASS /seasons/2025/fixtures?club=brisbane-lions: no provider id or operator text in HTML or RSC ""
+PASS /clubs/brisbane-lions: no provider id or operator text in HTML or RSC ""
+PASS 2026: every completed fixture links its own result, none unlinked 218
+shots classic unlinked rc=0
+{"id":16644,"round_code":"1","source_record_id":"CD_M20250140308"}
+{"id":16829,"round_code":"1","source_record_id":"CD_M20250142410"}
+revalidate 2025 200
+PASS desktop 2025: rows reading "No linked result" 1
+PASS desktop 2025: distinct result links ["/matches/16644","/matches/16829"]
+PASS desktop 2025: rounds holding a link ["round-25","round-4"]
+PASS desktop 2025: no horizontal overflow, no page error {"over":0,"errors":[]}
+PASS desktop club page: no unlinked fixture listed as upcoming ""
+PASS mobile 2025: rows reading "No linked result" 1
+PASS mobile 2025: distinct result links ["/matches/16644","/matches/16829"]
+PASS mobile 2025: rounds holding a link ["round-25","round-4"]
+PASS mobile 2025: no horizontal overflow, no page error {"over":0,"errors":[]}
+PASS mobile club page: no unlinked fixture listed as upcoming ""
+PASS /seasons/2025/fixtures: no provider id or operator text in HTML or RSC ""
+PASS /seasons/2025/fixtures?club=brisbane-lions: no provider id or operator text in HTML or RSC ""
+PASS /clubs/brisbane-lions: no provider id or operator text in HTML or RSC ""
+PASS 2026: every completed fixture links its own result, none unlinked 218
+shots classic linked rc=0
+session ready
+{"round_code":"1","source_record_id":"SYNTH-NEXT"}
+{"round_code":"3","source_record_id":"SYNTH-OLD27"}
+{"round_code":"4","source_record_id":"SYNTH-LATE27"}
+{"round_code":"9","source_record_id":"SYNTH-NEW27"}
+PASS admin list: the re-identified fixture names both ids and links nothing ""
+PASS admin list: overdue diagnostic ""
+PASS admin list: unresolved badge ""
+PASS admin fixture page: shows the reason, the provider match and the related match ""
+shots admin rc=0
+{"state":"admin rows removed"}
+{"state":"restored"}
+11c11
+<  "fixtures": "0 rows"
+---
+>  "fixtures": "222 rows"
+derived diff rc=1 (only the fixtures line may differ)
+APP-DONE 2026-12-24T08:58:54Z

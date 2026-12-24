@@ -16,10 +16,19 @@ import {
   type FixtureStatus,
 } from '@/lib/fixtures/spec';
 import {
+  MATCH_IDENTITY_SELECT,
+  PLAYED_REASON_TEXT,
+  PROVIDER_MATCH_SOURCE_KEY,
   PLAYED_RESOLUTION_LATERAL,
+  fixtureIdentityEvidence,
   isPlayedState,
+  resolveBinding,
   resolvePlayed,
+  type FixtureIdentityEvidence,
+  type FixtureIdentityFact,
+  type MatchIdentityFact,
   type PlayedCandidates,
+  type PlayedReason,
   type PlayedResolution,
   type PlayedState,
 } from '@/lib/fixtures/played';
@@ -467,6 +476,33 @@ async function withImportConnection<T>(fn: (importSql: postgres.Sql) => Promise<
 export { PLAYED_RESOLUTION_LATERAL, isPlayedState, resolvePlayed };
 export type { PlayedCandidates, PlayedResolution, PlayedState };
 
+/** The identity facts of a season's non-void fixtures. Append the WHERE clause. */
+const FIXTURE_IDENTITY_SELECT = `
+  SELECT f.fixture_key AS "fixtureKey", f.season::int AS season, f.round_code AS "roundCode",
+         f.round_type::text AS "roundType", f.match_date::text AS "matchDate", f.status AS status,
+         f.home_club_id AS "homeClubId", f.away_club_id AS "awayClubId",
+         CASE WHEN fs.key = '${PROVIDER_MATCH_SOURCE_KEY}' THEN f.source_record_id END AS "providerMatchId",
+         (f.status = 'scheduled' AND COALESCE(f.status_reason ~* '^[[:space:]]*postponed:', false)) AS postponed,
+         (f.status = 'scheduled' AND COALESCE(f.status_reason ~* '^[[:space:]]*rescheduled:', false)) AS rescheduled
+    FROM fixtures f
+    LEFT JOIN sources fs ON fs.id = f.source_id`;
+
+/** One season's provider-match-id evidence (AFLDB-ISSUE-429): two season reads, matched in memory. */
+async function readSeasonIdentity(
+  run: { unsafe: (query: string, args: number[]) => PromiseLike<unknown> }, season: number,
+): Promise<{ evidence: Map<string, FixtureIdentityEvidence>; matches: Map<number, MatchIdentityFact> }> {
+  const fixtures = await run.unsafe(
+    `${FIXTURE_IDENTITY_SELECT} WHERE f.season = $1::smallint AND f.status <> 'void'`, [season],
+  ) as FixtureIdentityFact[];
+  const matches = await run.unsafe(
+    `${MATCH_IDENTITY_SELECT} WHERE m.season = $1::smallint ORDER BY m.id`, [season],
+  ) as MatchIdentityFact[];
+  return {
+    evidence: fixtureIdentityEvidence(fixtures, matches),
+    matches: new Map(matches.map((m) => [m.id, m])),
+  };
+}
+
 /**
  * The same resolution for a fixture that does not exist yet — the
  * `already_played` precondition of a create (§13). Counts `matches` rows for
@@ -645,6 +681,7 @@ const FIXTURE_COLUMNS = `
   f.status AS status, f.confirmation AS confirmation,
   f.home_placeholder AS "homePlaceholder", f.away_placeholder AS "awayPlaceholder",
   src.key AS "sourceKey",
+  CASE WHEN src.key = '${PROVIDER_MATCH_SOURCE_KEY}' THEN f.source_record_id END AS "providerMatchId",
   f.status_reason AS "statusReason", f.notes AS notes,
   f.created_at::text AS "createdAt", f.updated_at::text AS "updatedAt"`;
 
@@ -1470,7 +1507,10 @@ async function editFixture(input: FixtureEditBase & {
              AND ((m.home_club_id = ${row.homeClubId} AND m.away_club_id = ${row.awayClubId})
                OR (m.home_club_id = ${row.awayClubId} AND m.away_club_id = ${row.homeClubId}))
         `;
-        const played = resolvePlayed({ status: row.status, ...candidates });
+        const { evidence } = await readSeasonIdentity(tx, row.season);
+        const played = resolvePlayed({
+          status: row.status, ...candidates, identity: evidence.get(row.fixtureKey) ?? null,
+        });
 
         const gate = isFixtureEditAllowed({
           fieldGroup: input.fieldGroup, status: row.status, played: played.state,
@@ -1911,6 +1951,14 @@ export type SeasonFixtureRow = ListedFixtureRow & {
   playedMatchId: number | null;
   /** True when the played row disagrees with the fixture on date, time or venue. */
   scheduleDiffersFromResult: boolean;
+  /** Why the state is ambiguous or unresolved (AFLDB-ISSUE-429); null otherwise. */
+  playedReason?: PlayedReason | null;
+  /** The provider match id of a provider-owned fixture; null for a manual one. */
+  providerMatchId?: string | null;
+  /** The played match the reason is about, for the operator to inspect. NEVER a link this fixture claims. */
+  relatedMatch?: MatchIdentityFact | null;
+  /** Scheduled, unplayed and more than two days past its date. */
+  overdue?: boolean;
 };
 
 type RawSeasonFixtureRow = ListedFixtureRow & {
@@ -1921,16 +1969,28 @@ type RawSeasonFixtureRow = ListedFixtureRow & {
   resultDate: string | null;
   resultTime: string | null;
   resultVenueId: number | null;
+  providerMatchId: string | null;
 };
 
-function withPlayedResolution(raw: RawSeasonFixtureRow): SeasonFixtureRow {
-  const resolution = resolvePlayed({
+function withPlayedResolution(
+  raw: RawSeasonFixtureRow, season: Awaited<ReturnType<typeof readSeasonIdentity>>,
+): SeasonFixtureRow {
+  const identity = season.evidence.get(raw.fixtureKey) ?? null;
+  const resolution = resolveBinding({
     status: raw.status,
     exactCount: raw.exactCount,
     exactMatchId: raw.exactMatchId,
     swappedCount: raw.swappedCount,
     swappedMatchId: raw.swappedMatchId,
+    identity,
   });
+  // PLAYED_RESULT_FACTS reads the season + round + pair candidate; a fixture bound by provider match id is compared
+  // with the match it is bound to, which may be in another round.
+  const bound = resolution.via === 'provider_id' && resolution.matchId !== null
+    ? season.matches.get(resolution.matchId) : undefined;
+  const resultDate = bound ? bound.matchDate : raw.resultDate;
+  const resultTime = bound ? bound.matchTime : raw.resultTime;
+  const resultVenueId = bound ? bound.venueId : raw.resultVenueId;
   // A disagreement is only meaningful where BOTH sides hold the fact: a fixture
   // whose date is still TBC does not "differ" from the result, it simply has
   // nothing to compare (D-5 — NULL means unknown, never a value).
@@ -1941,9 +2001,9 @@ function withPlayedResolution(raw: RawSeasonFixtureRow): SeasonFixtureRow {
   // this is the D-6 property that must not be able to come back by one of them
   // being edited.
   const differs = isPlayedState(resolution.state) && resolution.matchId !== null && (
-    (raw.matchDate !== null && raw.resultDate !== null && raw.matchDate !== raw.resultDate)
-    || (raw.matchTime !== null && raw.resultTime !== null && raw.matchTime !== raw.resultTime)
-    || (raw.venueId !== null && raw.resultVenueId !== null && raw.venueId !== raw.resultVenueId)
+    (raw.matchDate !== null && resultDate !== null && raw.matchDate !== resultDate)
+    || (raw.matchTime !== null && resultTime !== null && raw.matchTime !== resultTime)
+    || (raw.venueId !== null && resultVenueId !== null && raw.venueId !== resultVenueId)
   );
   return {
     id: raw.id,
@@ -1976,6 +2036,11 @@ function withPlayedResolution(raw: RawSeasonFixtureRow): SeasonFixtureRow {
     playedState: resolution.state,
     playedMatchId: resolution.matchId,
     scheduleDiffersFromResult: differs,
+    playedReason: resolution.reason,
+    providerMatchId: raw.providerMatchId,
+    relatedMatch: resolution.reason !== null && identity !== null && identity.relatedMatchId !== null
+      ? season.matches.get(identity.relatedMatchId) ?? null : null,
+    overdue: identity?.overdue ?? false,
   };
 }
 
@@ -2035,7 +2100,8 @@ export async function readSeasonFixtures(
      ${FIXTURE_ORDER}`,
     [season, options.includeVoid ?? false],
   ) as unknown as RawSeasonFixtureRow[];
-  return raw.map(withPlayedResolution);
+  const identity = await readSeasonIdentity(sql, season);
+  return raw.map((row) => withPlayedResolution(row, identity));
 }
 
 /** One fixture by its durable identity, with the same read-time resolution. */
@@ -2050,7 +2116,7 @@ export async function readFixture(fixtureKey: string): Promise<SeasonFixtureRow 
       WHERE f.fixture_key = $1`,
     [fixtureKey],
   ) as unknown as RawSeasonFixtureRow[];
-  return raw[0] ? withPlayedResolution(raw[0]) : null;
+  return raw[0] ? withPlayedResolution(raw[0], await readSeasonIdentity(sql, raw[0].season)) : null;
 }
 
 export type FixtureSeasonSummary = {
@@ -2097,7 +2163,9 @@ export async function readFixtureSeasonSummary(season: number): Promise<FixtureS
 /**
  * A played `matches` row in a season/round with no fixture at all — the
  * AFLDB-ISSUE-140 cue that a fixture was entered under the wrong round
- * convention (§27). Read-only, and it never proposes a change: it reports.
+ * convention (§27). A match whose own provider match id a fixture carries has its fixture, whatever round either row
+ * holds (AFLDB-ISSUE-429; a manual row's `source_record_id` is its own key, so only a provider fixture can match).
+ * Read-only, and it never proposes a change: it reports.
  */
 export type PlayedMatchWithoutFixture = {
   matchId: number;
@@ -2117,6 +2185,10 @@ export async function readPlayedMatchesWithoutFixture(
       JOIN clubs hc ON hc.id = m.home_club_id
       JOIN clubs ac ON ac.id = m.away_club_id
      WHERE m.season = ${season}::smallint
+       AND NOT EXISTS (
+             SELECT 1 FROM fixtures f
+              WHERE f.season = m.season AND f.status <> 'void'
+                AND f.source_id = m.source_id AND f.source_record_id = m.source_record_id)
        AND NOT EXISTS (
              SELECT 1 FROM fixtures f
               WHERE f.season = m.season AND f.round_code = m.round_code
@@ -2218,7 +2290,8 @@ export function classifyFixtureDiagnostics(input: {
       fixtureKeys: badRound.map((f) => f.fixtureKey),
     });
   }
-  const ambiguous = input.fixtures.filter((f) => f.playedState === 'ambiguous');
+  const ambiguous = input.fixtures.filter(
+    (f) => f.playedState === 'ambiguous' && (f.playedReason ?? 'several_candidates') === 'several_candidates');
   if (ambiguous.length) {
     out.push({
       severity: 'invalid',
@@ -2229,7 +2302,26 @@ export function classifyFixtureDiagnostics(input: {
     });
   }
 
+  // One line per fixture for the identity reasons (AFLDB-ISSUE-429): each names the rows an operator must compare.
+  const identityMessage = (f: SeasonFixtureRow, reason: PlayedReason): string => {
+    const m = f.relatedMatch ?? null;
+    return `Round ${f.roundCode}, ${f.homeClubName ?? f.homePlaceholder ?? 'undecided'} v ${f.awayClubName ?? f.awayPlaceholder ?? 'undecided'}`
+      + ` (${f.matchDate ?? 'date not known'}${f.providerMatchId ? `, provider match ${f.providerMatchId}` : ''}): ${PLAYED_REASON_TEXT[reason]}`
+      + (m === null ? '' : ` Compare match ${m.id}: round ${m.roundCode}, ${m.matchDate ?? 'no date'}, `
+        + `${m.providerMatchId === null ? 'no provider match id' : `provider match ${m.providerMatchId}`}.`)
+      + ' Nothing is linked.';
+  };
+  const pushIdentity = (state: PlayedState, severity: FixtureDiagnosticSeverity, code: string) => {
+    for (const f of input.fixtures) {
+      if (f.playedState === state && f.playedReason && f.playedReason !== 'several_candidates') {
+        out.push({ severity, code, message: identityMessage(f, f.playedReason), fixtureKeys: [f.fixtureKey] });
+      }
+    }
+  };
+  pushIdentity('ambiguous', 'invalid', 'fixture_identity_conflict');
+
   // --- warnings -----------------------------------------------------------
+  pushIdentity('unresolved', 'warning', 'fixture_identity_unresolved');
   const pushWhen = (
     rows: readonly SeasonFixtureRow[], code: string, message: string,
     severity: FixtureDiagnosticSeverity = 'warning',
@@ -2254,6 +2346,12 @@ export function classifyFixtureDiagnostics(input: {
     input.fixtures.filter((f) => f.venueId === null && f.venueRaw !== null),
     'unmapped_venue',
     'The venue is recorded by name but is not in the venue register yet.',
+  );
+  pushWhen(
+    input.fixtures.filter((f) => f.overdue === true && f.playedState === 'unplayed'),
+    'overdue_without_result',
+    'The scheduled date is more than two days past and no played match is linked. The result may not have been '
+    + 'settled yet, or the provider may have replaced this fixture.',
   );
   if (input.playedWithoutFixture.length) {
     out.push({
