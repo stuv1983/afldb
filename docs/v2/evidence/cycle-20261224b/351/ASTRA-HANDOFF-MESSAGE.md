@@ -13,16 +13,16 @@ Could you please review the AFLDB production release packet? This is part 1. Not
 Start with this one document, which lists everything else:
 
 - Repository: https://github.com/stuv1983/afldb.git
-- Revision: 91f411926582a448e4f4a81ae64b62857a875505
+- Revision: 51462985ea002cd8c309c894da7d3d1709c239a4
 - File: docs/v2/evidence/cycle-20261224b/351/ASTRA-C10-PACKET.md
-- SHA-256: 0adaf3d6eb576489f8652307f427dcd263bed1b4f0f72de2226762e83f333da5
-- File list, ASTRA-FILES.tsv, SHA-256: fa2c78332d300f5ec287fe1c511a4c644e7defd845b7b0b6ef2c704bd2875cff
+- SHA-256: eb1f8f016f3ffd293dabe5602de820c1899b4fb63dfaddb0bb9cf96781333e6d
+- File list, ASTRA-FILES.tsv, SHA-256: f691f15b93dd5f0ce901eaa487ec6ef0eac400508a6bc420e00f685ba1d40751
 
 What is under review:
 
 - Release candidate: 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 (frozen)
-- Release scripts: ee9aa209c6e84650cae541267fd7e7c107b26ce4
-- Script manifest SHA-256: 0eacb74a434fc43cb966f7b825b0fa1df32390927f19e3df082a61d21a6ddf03
+- Release scripts: f60ee471d1fabd71cad41a65f4c558b7566b8de3
+- Script manifest SHA-256: f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be
 
 Please look hardest at these three things:
 
