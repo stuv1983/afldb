@@ -1,15 +1,15 @@
 {
  "version": 1,
- "approval": "D-362-2 (owner instruction of 24 Dec 2026 (b), section 3: forward redaction of tiers B1, B2 and B3 approved): pins of the redacted lines removed, none added. The remaining pins date from the initial pin (c24, 24 Dec 2026, OWNER-INSTRUCTION 24 Dec section 4). Pinning is NOT acceptance: every pinned finding stays an open owner decision under AFLDB-ISSUE-362.",
+ "approval": "D-362-2 (owner instruction of 24 Dec 2026 (b), section 3: forward redaction of tiers B1, B2 and B3 approved; owner instruction 2 of 24 Dec 2026, section 2: two checksum reports and three DEV digest lines approved): pins of the redacted lines removed, none added. The remaining pins date from the initial pin (c24, 24 Dec 2026, OWNER-INSTRUCTION 24 Dec section 4). Pinning is NOT acceptance: every pinned finding stays an open owner decision under AFLDB-ISSUE-362.",
  "note": "AFLDB-ISSUE-362. Existing findings only, by path + rule + masked-line fingerprint; no value is recorded. New entries need owner approval (docs/development/evidence-check.md).",
  "totals": {
-  "findings": 2301,
-  "files": 441,
+  "findings": 2298,
+  "files": 440,
   "byRule": {
    "email": 223,
    "credential-literal": 48,
    "dsn-credential": 865,
-   "auth-digest": 1132,
+   "auth-digest": 1129,
    "private-address": 29,
    "cookie-value": 4
   }
@@ -578,18 +578,6 @@
    "rule": "auth-digest",
    "fp": "d0b2ec526b9d57aa",
    "count": 2
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-REHEARSAL-transcript.txt",
-   "rule": "auth-digest",
-   "fp": "fc2cd51cbc8809b2",
-   "count": 2
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-REHEARSAL.md",
-   "rule": "auth-digest",
-   "fp": "645422c42acae0d2",
-   "count": 1
   },
   {
    "path": "docs/v2/evidence/issue-404-406-20261220/data-repair/01-hof-apply.sql",
