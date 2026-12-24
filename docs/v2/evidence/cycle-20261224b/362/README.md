@@ -18,7 +18,7 @@ Owner instruction of 24 Dec 2026 (b), section 3. No file here contains a digest,
 | Only the listed lines changed, only by the marker | `node docs/v2/evidence/cycle-20261224b/362/redaction/redact.mjs --verify 5ef8bff7` | PASS, 142 files, 468 lines, exit 0 |
 | Redaction is idempotent | the same script with `--dry-run` | 0 changes |
 | Baseline only shrank | `node docs/v2/evidence/cycle-20261224b/362/redaction/baseline-subset.mjs 5ef8bff7 HEAD` | STRICT SUBSET: PASS |
-| No new finding | `npm run evidence:check -- --range origin/main..HEAD` | 0 new; one WARN for the baseline change |
+| No new finding | `npm run evidence:check -- --range origin/main..HEAD` | PASS, 0 new (`merge:ready` also WARNs that the baseline changed) |
 | Checker and allowlist untouched | `git diff --stat 5ef8bff7 HEAD -- tools/dev/evidence-check.mjs tools/dev/evidence-check-allowlist.json` | empty |
 | r2 files are the pinned ones | `cd docs/v2/evidence/issue-404-406-20261220/data-repair/r2 && sha256sum -c SHA256SUMS` | 9 OK |
 | r2 SQL keeps the fingerprints | `diff ../01-hof-verify.sql 01-hof-verify-r2.sql` and the coach pair, in the same directory | no change inside an `md5(...)` expression |
