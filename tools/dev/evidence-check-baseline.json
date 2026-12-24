@@ -3,13 +3,13 @@
  "approval": "D-362-2 (owner instruction of 24 Dec 2026 (b), section 3: forward redaction of tiers B1, B2 and B3 approved): pins of the redacted lines removed, none added. The remaining pins date from the initial pin (c24, 24 Dec 2026, OWNER-INSTRUCTION 24 Dec section 4). Pinning is NOT acceptance: every pinned finding stays an open owner decision under AFLDB-ISSUE-362.",
  "note": "AFLDB-ISSUE-362. Existing findings only, by path + rule + masked-line fingerprint; no value is recorded. New entries need owner approval (docs/development/evidence-check.md).",
  "totals": {
-  "findings": 2307,
-  "files": 445,
+  "findings": 2301,
+  "files": 441,
   "byRule": {
    "email": 223,
    "credential-literal": 48,
    "dsn-credential": 865,
-   "auth-digest": 1138,
+   "auth-digest": 1132,
    "private-address": 29,
    "cookie-value": 4
   }
@@ -3829,36 +3829,6 @@
    "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/b4-rb-siren/run.log",
    "rule": "auth-digest",
    "fp": "791fdc3fe27e94f8",
-   "count": 2
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/mech-b4-siren/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/mech-b4-siren/digest.cumulative.diff",
-   "rule": "auth-digest",
-   "fp": "9125861cef85d6a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/mech-b4-siren/digest.cumulative.diff",
-   "rule": "auth-digest",
-   "fp": "f66963de852fd27e",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/mech-b4-siren/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "066c380afc4a90a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/mech-b4-siren/run.log",
-   "rule": "auth-digest",
-   "fp": "f66963de852fd27e",
    "count": 2
   },
   {
