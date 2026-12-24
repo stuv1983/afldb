@@ -2,7 +2,7 @@
 
 ## Open Issues
 
-**24 December 2026, development cycle (b) (c24b)** (two owner instructions of 24 Dec; production not contacted; CAND-M `3439bb3f` unchanged). Twelve PRs, each independently reviewed; eleven merged at the reviewed head, and #146 at `d68c38a3`, which holds two wording-only fixes made after its review at `111841e4` and checked by the coordinator: #137 (428, `18ecc91b`), #138 and #140 (351, `66efb1f6`, `6bd4f474`), #139 (worktree tooling, `20564bd0`), #141 (430, `0c57b9b1`), #142 and #145 (429, `8724467f`, `8f786b06`), #143 and #146 (362/408, `3a40d882`, `514c301d`), #144 (409/419/426, `89dc1ca0`), #147 (434, `75b49c0b`) and #148 (406, `0658beff`). Candidate `0658beff`; no migration merged (`main` ends at 120). Consolidated validation of the candidate: **TODO-DEPLOY**. **DEV: TODO-DEPLOY** (release id, date, checks). **New:** 430, 431, 432, 433, 435, 436, 437 (open) and 434 (test only, resolved). The ISSUE-433 fix is reviewed (MERGE at `ae0692f7`) and is to be merged after the DEV deployment: PR **TODO-DEPLOY**. Report: [CYCLE-REPORT.md](docs/v2/evidence/cycle-20261224b/CYCLE-REPORT.md).
+**24 December 2026, development cycle (b) (c24b)** (two owner instructions of 24 Dec; production not contacted; CAND-M `3439bb3f` unchanged). Twelve PRs, each independently reviewed; eleven merged at the reviewed head, and #146 at `d68c38a3`, which holds two wording-only fixes made after its review at `111841e4` and checked by the coordinator: #137 (428, `18ecc91b`), #138 and #140 (351, `66efb1f6`, `6bd4f474`), #139 (worktree tooling, `20564bd0`), #141 (430, `0c57b9b1`), #142 and #145 (429, `8724467f`, `8f786b06`), #143 and #146 (362/408, `3a40d882`, `514c301d`), #144 (409/419/426, `89dc1ca0`), #147 (434, `75b49c0b`) and #148 (406, `0658beff`). Candidate `0658beff`; no migration merged (`main` ends at 120). Consolidated validation of the candidate: **PASS** (stream V, 25 Dec 05:14 AEDT; DB-free 15,146 / 0 / 23, exit 0; no blocker; details in the report). **DEV: TODO-DEPLOY** (release id, date, checks). **New:** 430, 431, 432, 433, 435, 436, 437 (open) and 434 (test only, resolved). The ISSUE-433 fix is reviewed (MERGE at `ae0692f7`) and is to be merged after the DEV deployment: PR **TODO-DEPLOY**. Report: [CYCLE-REPORT.md](docs/v2/evidence/cycle-20261224b/CYCLE-REPORT.md).
 
 Open 26: 332, 351, 352, 357, 362, 367, 376, 383, 384, 405, 406, 408, 409, 414, 419, 425, 426, 428, 429, 430, 431, 432, 433, 435, 436, 437 (19 at the start, +430 +431 +432 +433 +435 +436 +437; 434 opened and resolved in the cycle; **TODO-DEPLOY:** 429 and 430 may close after their DEV checks, and 433 may close when its fix is merged).
 
@@ -152,8 +152,8 @@ and reboot remain pending. PREP `ae51cd8d913a7523dd89fb638279e7f910054b79` remai
 | AFLDB-ISSUE-431 | Let administrators void a provider fixture that the provider has replaced | Low | Admin fixtures | Open. **Not shipped; replaced by ISSUE-432.** `claude/c24b-431` must never be merged | None of its own; close when ISSUE-432 is delivered |
 | AFLDB-ISSUE-432 | Record that a superseded or postponed fixture was withdrawn or replaced by another | Medium | Admin fixtures, schema | Open. Built on a local, unpushed branch only (`039f3068`); code review APPROVE-WITH-CHANGES, fixes written; database and browser runs owed; nothing on `main` | Host runs, then re-review; the owner's answer on the risk and the wording; no migration on origin before ISSUE-351 row N |
 | AFLDB-ISSUE-433 | One same-round collision makes the fixture schedule settle refuse the whole season | Medium | AFL API fixture settle | Open. Fix reviewed: MERGE at `ae0692f7` (5 LOW open); merged after the DEV deployment: PR **TODO-DEPLOY**; not in that deployment. Operator-run tool only, not the Brownlow job's | Merge after the DEV deployment; correct `docs/deployment.md` (L-20) |
-| AFLDB-ISSUE-435 | Firefox freezes on large club pages at phone width in designs that are not live | Medium | Frontend / design performance | Open. About 60 to 100 s in Footy Record and Stats Desk; Classic (live) 1 to 2 s; older than this cycle | Find the cause and fix it before either design is activated (ISSUE-405) |
-| AFLDB-ISSUE-436 | A freshly rebuilt or restored database is used before its first VACUUM and ANALYZE | Low | Tooling / operations documents | Open. Proved for the test base; for the promotion runbook by reading only, not measured | `VACUUM (ANALYZE)` in the test-base steps; measure a restored copy before changing the promotion runbook |
+| AFLDB-ISSUE-435 | Firefox freezes on large club pages at phone width in designs that are not live | Medium | Frontend / design performance | Open. Carlton club page at 390 px: Footy Record 79.0 s (97.3 s before this cycle), Stats Desk 89.2 s; Classic (live) 1.6 s. Also slow at desktop width | Find the cause and fix it before either design is activated (ISSUE-405) |
+| AFLDB-ISSUE-436 | A freshly rebuilt or restored database is used before its first VACUUM and ANALYZE | Low | Tooling / operations documents | Open. Reproduced for the test base; for the promotion runbook by reading only, not measured | `VACUUM (ANALYZE)` in the test-base steps; decide on a step in the promotion runbook, with a measurement |
 | AFLDB-ISSUE-437 | A home and away reversal by the provider on one match id leaves the stored fixture out of date | Medium | AFL API fixture settle | Open. One game is held all season and only SQL corrects it | Build `--accept-reversed-sides` **before production first settles 2027 fixtures** |
 
 ## Historical dated summaries (superseded where inconsistent with current actions)
@@ -58804,7 +58804,7 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
     4. A fixture whose stored date is out of date and already past leaves the club's upcoming panel the day after that date. It always stays on the season page (review L-6). **This touches the owner's rule** that a genuine unplayed fixture "must not be hidden ... because of stale scheduling information". The panel's date rule is older than this cycle. The coordinator has recommended a follow-up: keep such games in the panel with a "check date" label. **The owner has not yet answered.**
     5. Limit 2 also applies to an administrator's fixture with no id when the result has one and the provider fixture that owns it is not held (review L-7). In limits 2 and 5 a result can be linked to the wrong one of two games between the same clubs, because nothing stored tells them apart; the owner is to be told.
   - **Follow-ups, LOW, not fixed:** L-8, an administrator's fixture can lose its played lock when its date or home side differs from its result and the clubs hold another fixture without a result; the match record is never touched. L-9, a cancelled fixture gives no admin hint when its round holds a result on another date.
-  - **Tests:** 300 generated seasons for each of the owner's eight scenarios. DB-free 15,137 / 0 / 25 and four fixture integration files 111 / 0 / 0, exit 0, at `fb8a44e0`. Review rev-429: three rounds, MERGE; its comparison over the 17,056 historical matches lost no right link and gained no wrong one. The "Unplayed — check" badge had not been seen in a browser at merge: VISUAL: UNVERIFIED, **TODO-DEPLOY**.
+  - **Tests:** 300 generated seasons for each of the owner's eight scenarios. DB-free 15,137 / 0 / 25 and four fixture integration files 111 / 0 / 0, exit 0, at `fb8a44e0`. Review rev-429: three rounds, MERGE; its comparison over the 17,056 historical matches lost no right link and gained no wrong one. The "Unplayed — check" badge had not been seen in a browser at merge; stream V then checked it in screenshots at 1440 and 390 px, on a disposable copy, at `0658beff`.
 - **Next (c24b):** deploy to DEV and smoke, then resolve. Before the first 2027 fixture settle on production, a release must carry this.
 
 ## AFLDB-ISSUE-430 — The beta gate dropped the query string, so an admitted visitor lost the filters they asked for
@@ -58874,28 +58874,30 @@ runs. Recommended: (a) now (records only), (b) later. Not a CAND-M or release bl
 
 **Open · Medium · Frontend / design performance · opened 25 December 2026** (cycle c24b, found by validation stream V). Not live: visitors get Classic.
 
-- **Problem:** at 390 px, Firefox freezes for about 60 to 100 seconds on large club pages.
+- **Problem:** Firefox (Playwright 153, light theme) freezes for over a minute on long club pages in Footy Record and Stats Desk. Load times:
 
-| Design | `035bc2ad` (before this cycle) | Candidate `0658beff` |
-|---|---|---|
-| Footy Record | 97 s | 79 to 83 s |
-| Stats Desk | not stated | over 60 s |
-| Classic (live) | not stated | 1 to 2 s |
+| Design and build | Width | Carlton club page | Richmond club page |
+|---|---|---|---|
+| Footy Record, `0658beff` | 390 | 79.0 s | 70.8 s |
+| Footy Record, `035bc2ad` (before this cycle) | 390 | 97.3 s | 77.4 s |
+| Footy Record, `0658beff` | 320 / 768 / 1440 | 83.6 / 75.0 / 20.2 s (1440 once took about 6 s) | not run |
+| Stats Desk, `0658beff` | 390 / 1440 | 89.2 / 85.9 s | 78.0 / 71.9 s |
+| Classic (live), `0658beff` | 390 / 1440 | 1.6 / 1.0 s | 1.1 / 1.0 s |
 
-- **Older than this cycle** for Footy Record, by the measurement at `035bc2ad`. Club Archive: no figure is recorded.
-- **Not known:** the cause; behaviour on a real phone; other widths.
+- On Footy Record at 390 px, Fitzroy took 57.4 s and Greater Western Sydney 1.3 s. Chromium loads Carlton there in 0.8 to 2.6 s.
+- **Older than this cycle** for Footy Record. Removing this cycle's new `.grid-panels > *` rule did not help (83.3 s).
+- **Not measured:** Club Archive (not timed separately; a browser probe that includes the Carlton page did finish), Stats Desk at `035bc2ad`, and a real phone. **The cause was not investigated.**
 - **Effect:** blocks activating Footy Record or Stats Desk (ISSUE-405). It does not block the DEV deployment or the CAND-M release, which serve Classic.
-- **Next:** find the cause on an isolated build, fix it, and measure every design again in Firefox.
+- **Next:** find the cause on an isolated build, fix it, and time every design again in Firefox.
 
 ## AFLDB-ISSUE-436 — A freshly rebuilt or restored database is used before its first VACUUM and ANALYZE
 
 **Open · Low · Tooling / operations documents · opened 25 December 2026** (cycle c24b, found by validation stream V).
 
-- **Proved (test hosts):** three `player-matching` integration tests failed in the first tier P run (3,869 / 3 / 84, exit 1) because the test base was copied before autovacuum had processed `players`. With autovacuum off, the same three tests fail; after a `VACUUM`, 27 / 0. Two other files in that run were slowed by long disk checkpoints; all three passed later.
-- **By reading only:** `docs/production-promotion.md` restores the candidate database, checks it and moves on to serving with no `ANALYZE` or `VACUUM`. A PostgreSQL 16 dump carries no planner statistics, so a promoted database depends on the first automatic `ANALYZE`.
-- **Not proved:** that this makes a promoted production database slow or wrong. Nothing was measured, and production was not contacted. It is not the same fault as in the tests: a restore builds the trigram search index after the data is loaded.
-- **Scope:** the promotion runbook, not the ISSUE-351 release.
-- **Next:** add `VACUUM (ANALYZE)` to the test-base steps in `docs/testing.md` (they run `ANALYZE` only), before the base is copied. Measure a restored copy with and without it, then decide on the same step in the promotion runbook, before the first promotion.
+- **Test base, reproduced:** three `player-matching` tests hit the 5 s statement timeout in V's first tier P run. The base had been copied (13:26:14Z to 13:26:19Z) before autovacuum had processed `players` (13:26:59Z). In that state the planner reads the whole table for each name. On a disposable copy with autovacuum off, the same three tests failed with nearly the same times; after `VACUUM`, 27 / 27 passed. **The state of the original copy is inferred from those times,** because it had already been dropped.
+- **Production promotion, by reading only, not measured:** `docs/production-promotion.md` has no `VACUUM` or `ANALYZE` step between restore and serving, and there is no such command in `tools/db`, `tools/maintenance` or `deploy`. `pg_restore` builds indexes after loading, so the test-base state is not expected there, but planner statistics wait for autovacuum. That is general PostgreSQL behaviour. No slow or wrong production result has been shown, and production was not contacted.
+- **Scope:** the test recipe and the promotion runbook, not the ISSUE-351 release.
+- **Next:** `VACUUM (ANALYZE)` in the `docs/testing.md` steps (they run `ANALYZE` only) before a base is copied. Decide on an explicit step in the promotion runbook, with a measurement on a restored copy, before the first promotion.
 
 ## AFLDB-ISSUE-437 — A home and away reversal by the provider on one match id leaves the stored fixture out of date
 

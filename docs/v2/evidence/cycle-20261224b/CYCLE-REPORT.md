@@ -3,7 +3,7 @@
 Cycle under the owner's two instructions of 24 December 2026. **Production was not contacted.** CAND-M `3439bb3f` (the ISSUE-351 release
 candidate) is unchanged, and nothing merged in this cycle is in it. Sources: the stream returns and reviews, checked against the merged repository.
 
-**Status: DRAFT.** Items marked **TODO-DEPLOY** are filled in after the consolidated validation, the DEV deployment and the cleanup.
+**Status: DRAFT.** Items marked **TODO-DEPLOY** are filled in after the DEV deployment and the cleanup.
 
 ## 1. Summary
 
@@ -19,7 +19,7 @@ candidate) is unchanged, and nothing merged in this cycle is in it. Sources: the
 - **New:** 430, 431, 432, 433, 435, 436, 437 (open) and 434 (resolved). Open issues: 19 to 26.
 - **ISSUE-433** is fixed and reviewed, and is to be merged after the DEV deployment: PR **TODO-DEPLOY**.
 - **Primary repository consolidation:** planned and rehearsed, **not performed** (section 12).
-- **Consolidated validation of candidate `0658beff`: TODO-DEPLOY.** It must exit 0 on a clean full DB-free run before DEV is deployed.
+- **Consolidated validation of candidate `0658beff`: PASS.** No defect introduced by this release and no deployment blocker was found (section 4).
 
 ## 2. Revisions
 
@@ -92,7 +92,46 @@ gate-on build (exit 1, a statement timeout on a database that had not been analy
 **The timeouts.** Several streams saw timeouts in tests that walk large file trees while other heavy jobs ran. Host disk load and a cold cache are
 the best-supported cause, **not proven**. No timeout or assertion was changed.
 
-**Consolidated validation at `0658beff`: TODO-DEPLOY** (DB-free, typecheck, lint gate, integration, build, browser pass; exit codes).
+### Consolidated validation of `0658beff` (stream V): PASS
+
+Finished 25 December 2026, 05:14 AEDT. "By design" means documented in `docs/testing.md`.
+
+| Lane | Check | Passed / failed / skipped | Exit |
+|---|---|---|---|
+| 1 | preflight, with and without the ISSUE-413 root; typecheck | pass | 0 each |
+| 1 | lint gate | 338 in 43 files, equal to the baseline | 0 |
+| 1 | `evidence:check --all` | 0 new, 2,298 baselined | 0 |
+| 1 | ledger suites; ladder contract | 284 / 0 / 0; pass | 0; 0 |
+| 2 | DB-free, with the ISSUE-413 root; without it | 15,146 / 0 / 23; 15,144 / 0 / 25 | 0; 0 |
+| 3 | isolated rebuild, ledger 120 | 91 checks passed | 0 |
+| 4 | tier P integration list, run 1 | 3,869 / **3** / 84, and 2 files stopped by hook timeouts | **1** |
+| 4 | tier P integration list, run 2, complete | 3,872 / 0 / 84 | 1 by design |
+| 4 | the three files of run 1, alone | 47 / 0 / 0 | 0 |
+| 4 | seeded integration list | 3,869 / 3 / 84, the 3 by design | 1 by design |
+| 4 | release-gates alone | 88 / 0 / 0 | 0 |
+| 5 | od5; populated Brownlow; Gridley tier P | 74; 4; 1,223 passed, 0 failed | 0 each |
+| 5 | Brownlow policy 2025, with the root; without | 8 / 0 / 0; 5 / 0 / 3 | 0; 0 |
+| 5 | Brownlow eligibility 2025, with the root; without | 3 / 0 / 0; 1 / 0 / 2 | 0; 0 |
+| 5 | Coleman on a schema-only base; on a populated base | 28 / 0 / 0; refuses by design | 0; 1 by design |
+| 5 | match-lock; receipts; lifecycle; ISSUE-265 Phase B | 1; 7; 17; 11 passed, 0 failed | 0 each |
+| 6 | survival E2E, with a second real rebuild | 12 of 12 checks | 0 |
+| 7 | builds and route smoke, four designs | pass | 0 each |
+| 8 | seeded browser E2E | 189 / 0 / 3 | 0 |
+| 9 | axe, four designs | 40 / 0 each | 0 each |
+| 10 | ISSUE-430 with the gate on, Classic: browser; probe | 60 / 0; 7 / 0 | 0; 0 |
+| 10 | ISSUE-429, 406, 419 and the discrepancies page | pass | 0, after V corrected its own scripts |
+
+- **Tier P run 2 exits 1 by design:** only because `v2-coleman-publication` refuses a populated base. The seeded list exits 1 for that refusal and 3 gridley-corpus tests.
+- **Why run 1 failed.** (1) Three `player-matching` tests hit a 5 s limit because their base was copied before autovacuum had processed it. Reproduced; the state of the original
+  copy is inferred (ISSUE-436). (2) `join-request-approval` and `afl-api-ownership-census` hit a 30 s hook limit during database checkpoints of 40.6 s and 67.0 s.
+- **Different from last cycle:** a superuser `VACUUM (ANALYZE)` was run on the seeded and tier P bases, in V's isolated cluster only, before the seeded run and tier P run 2. Run 1 did not
+  have it. Test by test, both lists differ from last cycle only by 11 new passing tests and one file, `public-fixtures`, that now passes.
+- **Browser results:** no sideways page scroll on season pages at 320 and 390 px, in Chromium and Firefox. Lowest resting sort arrow 3.57:1. Lowest Footy Record navigation focus ring 5.93:1 (the
+  menu button). Some runs were repeated: Classic missed 1 of 1,586 table scrolls (that page then passed 64 of 64 with a longer wait), Stats Desk missed 12 under load (none in the complete
+  rerun), and three contrast runs hit a 60 s page limit (ISSUE-435) and passed with 240 s.
+
+**Not run by V:** a DEV deployment or smoke; any contact with production or a shared database; Stats Desk timing at `035bc2ad`; sort arrows on `/records/games` and
+`/awards/coleman-medal` (the probe's addresses return 404); ISSUE-430 with the gate on in the other three designs.
 
 ## 5. Issues
 
@@ -115,8 +154,8 @@ The owner's numbered topics 7 to 14 are here and in sections 6 and 8.
 | 432 | built on a local, unpushed branch only (`039f3068`, provisional migration 121). Code review APPROVE-WITH-CHANGES (2 MED, 8 LOW); fixes written; **database and browser runs of that head are owed** | host runs and re-review; the owner's answer on the risk; its migration may not reach origin before ISSUE-351 row N |
 | 433 | one faulty fixture no longer stops the season. Review: round 1 do not merge (3 MED, fixed); round 2 MERGE at `ae0692f7` (5 LOW, L-16 to L-20, open). Integration 154 / 0 / 0; DB-free 15,152 / 0 / 25 at `d86fd65b` | merged after the DEV deployment: PR **TODO-DEPLOY** |
 | 434 | **resolved** (#147) | |
-| 435 | Firefox freezes on large club pages at 390 px: Footy Record 97 s at `035bc2ad` and 79 to 83 s at `0658beff`; Stats Desk over 60 s; Classic, the live design, 1 to 2 s. Older than this cycle | cause not known; blocks activating those designs |
-| 436 | proved: a test base copied before its first `VACUUM` gives false failures. By reading only: the promotion runbook has no `ANALYZE` between restore and serving | document fix; the effect on a promoted database is not measured |
+| 435 | Firefox freezes on long club pages. Carlton at 390 px, light: Footy Record 79.0 s (97.3 s at `035bc2ad`), Stats Desk 89.2 s, Classic (live) 1.6 s; Richmond similar. Not timed: Club Archive, and Stats Desk at `035bc2ad` | cause not investigated; blocks activating those designs |
+| 436 | a test base copied before its first `VACUUM` made three tests time out (reproduced; the original copy's state is inferred). By reading only, not measured: the promotion runbook has no `VACUUM` or `ANALYZE` between restore and serving | document fixes and a decision |
 | 437 | a home and away reversal on one id leaves the stored fixture out of date | to be closed before production first settles 2027 fixtures |
 | 332, 357, 384, 425 | records brought up to date | unchanged |
 
@@ -142,7 +181,7 @@ The owner's numbered topics 7 to 14 are here and in sections 6 and 8.
 ## 7. DEV deployment and rollback
 
 **TODO-DEPLOY:** release id, date, ledger, rollback release id, after-checks, the beta gate probe (`430/dev-gate-probe.sh`), the "Unplayed — check" admin
-badge (VISUAL: UNVERIFIED at merge), the ISSUE-406 pages, the discrepancies page at 390 px.
+badge if a fixture shows it (V saw it on a disposable copy at 1440 and 390 px), the ISSUE-406 pages, the discrepancies page at 390 px.
 
 Known before the deployment: the landing after beta admission cannot be tested on DEV without a code or a mailbox. DEV's live Caddy configuration is not
 the repository file, so its log filter needs its own reviewed edit by the owner.
