@@ -115,6 +115,8 @@ export function ImageField({
   return (
     <fieldset
       style={{
+        // A fieldset is never narrower than its content unless told so; the page scrolled sideways on a phone (ISSUE-406).
+        minWidth: 0,
         border: '1px solid var(--border)',
         borderRadius: 'var(--radius)',
         padding: '0.7rem',
@@ -127,7 +129,7 @@ export function ImageField({
         <p className="muted" style={{ fontSize: '0.78rem', margin: '0 0 0.5rem' }}>{help}</p>
       )}
 
-      <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'flex-start' }}>
         <div
           style={{
             flex: '0 0 8rem',
@@ -152,7 +154,8 @@ export function ImageField({
             : <span className="muted" style={{ fontSize: '0.75rem' }}>No image</span>}
         </div>
 
-        <div style={{ flex: 1, minWidth: 0 }}>
+        {/* Below 10rem the fields drop under the picture. */}
+        <div style={{ flex: '1 1 10rem', minWidth: 0 }}>
           <select
             value={value?.src ?? ''}
             onChange={(event) => select(event.target.value)}
@@ -186,6 +189,7 @@ export function ImageField({
               maxLength={CONTENT_LIMITS.altChars}
               disabled={value === null}
               placeholder="What the image shows, for a reader who cannot see it"
+              style={{ maxWidth: '100%' }}
               onChange={(event) => value && onChange({ ...value, alt: event.target.value })}
             />
           </div>
@@ -196,7 +200,7 @@ export function ImageField({
               type="file"
               accept="image/png,image/jpeg,image/webp"
               disabled={busy}
-              style={{ fontSize: '0.78rem' }}
+              style={{ fontSize: '0.78rem', minWidth: 0, maxWidth: '100%' }}
               onChange={(event) => {
                 const file = event.target.files?.[0];
                 if (file) void upload(file);

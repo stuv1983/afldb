@@ -1,0 +1,16 @@
+chromium 151.0.7922.34 light --bg: date border 2px inset edge 3.55 fill 1.28 text 21 h 21.328125 | text field edge 3.72 h 42.84375
+chromium 151.0.7922.34 light --bg-subtle: date border 2px inset edge 3.2 fill 1.42 text 21 h 21.328125 | text field edge 3.35 h 42.84375
+chromium 151.0.7922.34 light --bg-raised: date border 2px inset edge 3.89 fill 1.17 text 21 h 21.328125 | text field edge 4.07 h 42.84375
+chromium 151.0.7922.34 light --bg-hover: date border 2px inset edge 2.99 fill 1.52 text 21 h 21.328125 | text field edge 3.13 h 42.84375
+chromium 151.0.7922.34 dark --bg: date border 2px inset edge 5.37 fill 1.77 text 11.2 h 21.328125 | text field edge 4.91 h 42.84375
+chromium 151.0.7922.34 dark --bg-subtle: date border 2px inset edge 5.05 fill 1.66 text 11.2 h 21.328125 | text field edge 4.61 h 42.84375
+chromium 151.0.7922.34 dark --bg-raised: date border 2px inset edge 4.87 fill 1.6 text 11.2 h 21.328125 | text field edge 4.45 h 42.84375
+chromium 151.0.7922.34 dark --bg-hover: date border 2px inset edge 4.44 fill 1.46 text 11.2 h 21.328125 | text field edge 4.05 h 42.84375
+firefox 153.0 light --bg: date border 2px inset edge 2.49 fill 1.28 text 21 h 21 | text field edge 3.72 h 42.850006103515625
+firefox 153.0 light --bg-subtle: date border 2px inset edge 2.25 fill 1.42 text 21 h 21 | text field edge 3.35 h 42.84999084472656
+firefox 153.0 light --bg-raised: date border 2px inset edge 2.73 fill 1.17 text 21 h 21 | text field edge 4.07 h 42.850006103515625
+firefox 153.0 light --bg-hover: date border 2px inset edge 2.1 fill 1.52 text 21 h 21 | text field edge 3.13 h 42.84999084472656
+firefox 153.0 dark --bg: date border 2px inset edge 6.21 fill 1.4 text 13.72 h 21 | text field edge 4.91 h 42.850006103515625
+firefox 153.0 dark --bg-subtle: date border 2px inset edge 5.84 fill 1.31 text 13.72 h 21 | text field edge 4.61 h 42.84999084472656
+firefox 153.0 dark --bg-raised: date border 2px inset edge 5.63 fill 1.27 text 13.72 h 21 | text field edge 4.45 h 42.850006103515625
+firefox 153.0 dark --bg-hover: date border 2px inset edge 5.13 fill 1.15 text 13.72 h 21 | text field edge 4.05 h 42.84999084472656

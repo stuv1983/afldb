@@ -695,6 +695,16 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
     text-decoration: none;
   }
 
+  /* ISSUE-406 J2: these controls are as tall as the bar, so the shared ring (3px, offset 2px) put its top and bottom on
+     the page, 1.28:1 in light, and under the open panel. Drawn inside instead; the 7px keeps its sides clear of the text
+     and, with the equal negative margin, moves nothing. */
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar > ul > li > a,
+  .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more-button {
+    padding-inline: 7px;
+    margin-inline: -7px;
+    outline-offset: -5px;
+  }
+
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-bar a:hover,
   .site-design.ds-root.ds-footy-record[data-site-design="footy-record"] .ds-fr-more-button:hover {
     text-decoration: underline;

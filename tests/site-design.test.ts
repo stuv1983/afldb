@@ -4173,6 +4173,9 @@ import {
 } from '@/components/site-design/primitives/PinnedFocusReveal';
 import { PlayersPinFocusReveal } from '@/components/PlayersPinFocusReveal';
 import { AdminFocusReveal } from '@/components/AdminFocusReveal';
+import { ImageField as ContentImageField } from '@/app/admin/content/ImageField';
+import { SortableHeader as SdSortableHeader } from '@/components/SortableHeader';
+import { SortableTable as SdSortableTable } from '@/components/SortableTable';
 
 describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () => {
   const G = PINNED_FOCUS_GAP;
@@ -4899,7 +4902,8 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     for (const bg of surfaces) expect(ratio(edge, bg), `field border on ${bg}`).toBeGreaterThanOrEqual(3);
     const flat = css.replace(/\s+/g, ' ');
     expect(flat).toContain("input:is([type='text'], [type='search'], [type='number']), select { border-color: color-mix(in srgb, var(--border-strong), var(--text) var(--ds-field-edge-mix, 35%)); }");
-    expect(flat).toContain(":where(input:not([type]), input[type='email'], input[type='password'], textarea):where(:not(.ds-root *)) { color: var(--text); background-color: var(--bg-raised); border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%); }");
+    // RECORDED SUPERSESSION (AFLDB-ISSUE-406, cycle 24 Dec 2026 (b)): E2 adds date inputs, E3 the 24 px minimum height
+    expect(flat).toContain(":where(input:not([type]), input[type='email'], input[type='password'], input[type='date'], textarea):where(:not(.ds-root *)) { min-height: 24px; color: var(--text); background-color: var(--bg-raised); border: 1px solid color-mix(in srgb, var(--border-strong), var(--text) 35%); }");
     expect(flat).toContain(':where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }');
     // the focused field border still wins: it comes after the new rules at the same or higher specificity
     expect(flat.indexOf('input:focus-visible, select:focus-visible { border-color: var(--focus); }')).toBeGreaterThan(flat.indexOf(':where(input, textarea)::placeholder { color: var(--text-faint); opacity: 1; }'));
@@ -4916,6 +4920,14 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     const preview = settings.slice(settings.indexOf('readOnly'), settings.indexOf('/>', settings.indexOf('readOnly')));
     expect(preview).toContain('placeholder=');
     expect(preview).not.toMatch(/\bborder:/);
+    // E1 (cycle 24 Dec 2026 (b)): the two AFL API adjudication note boxes take it too
+    const adjudication = bfs.readFileSync(bpath.resolve(__dirname, '..', 'src/app/admin/player-links/afl-api/AflApiAdjudicationForm.tsx'), 'utf8');
+    const notes = adjudication.split('<textarea').slice(1).map((part) => part.slice(0, part.indexOf('/>')));
+    expect(notes).toHaveLength(2);
+    for (const note of notes) {
+      expect(note).toContain('name="note"');
+      expect(note).not.toMatch(/\bborder:/);
+    }
     // no new root token (the designs' token-completeness contract is unchanged)
     expect(css).not.toContain('--field-border');
   });
@@ -4953,6 +4965,141 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     for (const b of [frLight, sdLight, sdDark]) expect(ratio(tok(b, '--text-faint'), tok(b, '--bg-raised'))).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('ISSUE-406 J2 (owner, 24 Dec 2026): the focus ring of the Footy Record section bar controls is drawn wholly inside the bar, clear of the text, at 3:1 or more', () => {
+    const lum = (h: string) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a: string, b: string) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    // the shared ring every design draws: 3px wide, outside the control unless a longer selector says otherwise
+    const frame: Record<string, string> = {};
+    parseCss(sdRead('src/styles/designs/frame.css')).walkRules((rule) => {
+      if (rule.selector.trim() === '.site-design.ds-root[data-site-design] :focus-visible') rule.each((c) => { if (c.type === 'decl') frame[c.prop] = c.value; });
+    });
+    const ringWidth = Number(/^(\d+)px solid var\(--focus\)$/.exec(frame.outline)?.[1]);
+    expect(ringWidth).toBe(3);
+    const fr = sdRead('src/styles/designs/footy-record.css');
+    const scope = '.site-design.ds-root.ds-footy-record[data-site-design="footy-record"] ';
+    const declsOf = (selector: string) => {
+      const decls: Record<string, string> = {};
+      parseCss(fr).walkRules((rule) => {
+        if (!rule.selectors.map((s) => s.trim().replace(/\s+/g, ' ')).includes(scope + selector)) return;
+        rule.each((c) => { if (c.type === 'decl') decls[c.prop] = c.value; });
+      });
+      return decls;
+    };
+    // The controls are as tall as the bar, so any part of the ring outside them falls on the page (1.28:1 in light).
+    for (const selector of ['.ds-fr-more-button', '.ds-fr-bar > ul > li > a']) {
+      const d = declsOf(selector);
+      const inset = -parseFloat(d['outline-offset'] ?? frame['outline-offset']);
+      expect(inset, `${selector}: the ring's outer edge is inside the control`).toBeGreaterThanOrEqual(ringWidth);
+      expect(parseFloat(d['padding-inline'] ?? '0'), `${selector}: the ring's sides clear the text`).toBeGreaterThan(inset);
+      expect(parseFloat(d['margin-inline'] ?? '0'), `${selector}: the added padding moves nothing`).toBe(-parseFloat(d['padding-inline'] ?? '0'));
+    }
+    // the open panel's links have room for the shared ring and keep it
+    expect(declsOf('.ds-fr-more-panel a')).not.toHaveProperty('outline-offset');
+    const tokens = (name: string) => [...fr.matchAll(new RegExp(`${name}:\\s*(#[0-9a-f]{6})`, 'g'))].map((m) => m[1]);
+    const ink = tokens('--ds-fr-bar-bg'); const ring = tokens('--ds-fr-bar-focus');
+    expect([ink.length, ring.length]).toEqual([3, 3]); // light, system dark, chosen dark
+    ink.forEach((bg, i) => expect(ratio(ring[i], bg), `ring on ${bg}`).toBeGreaterThanOrEqual(3));
+  });
+
+  it('ISSUE-406 (rev-406 MED-1): a .grid-panels item may shrink to its track, so a wide table scrolls in its own frame and not the page', () => {
+    const css = sdRead('src/styles/globals.css');
+    const hits: Rule[] = [];
+    parseCss(css).walkRules((rule) => { if (rule.selectors.some((s) => s.trim() === '.grid-panels > *')) hits.push(rule); });
+    expect(hits).toHaveLength(1);
+    expect(hits[0].parent?.type, 'at every width, not inside a media query').toBe('root');
+    expect(hits[0].nodes.map((n) => n.toString())).toEqual(['min-width: 0']);
+    // no later Classic or design rule gives the items a minimum width back
+    for (const f of ['globals.css', 'layouts.css', 'themes.css', ...['frame', 'footy-record', 'stats-desk', 'club-archive'].map((d) => `designs/${d}.css`)]) {
+      parseCss(sdRead(`src/styles/${f}`)).walkRules(/\.grid-panels\s*>/, (rule) => {
+        rule.walkDecls('min-width', (d) => { expect(d.value, `${f} ${rule.selector}`).toBe('0'); });
+      });
+    }
+    // what depends on it: the season page's panels hold tables and do not carry the older opt-in class
+    expect(sdRead('src/app/seasons/[year]/page.tsx')).toContain('<div className="grid grid-panels">');
+  });
+
+  it('ISSUE-406 (rev-406 LOW-1): a disabled Classic field looks disabled and stays readable, light and dark; design roots are left alone', () => {
+    const css = sdRead('src/styles/globals.css');
+    const root = parseCss(css);
+    const rules: Rule[] = [];
+    root.walkRules((rule) => { if (/(?:select|textarea|input\S*)\)?:disabled/.test(rule.selector)) rules.push(rule); });
+    expect(rules).toHaveLength(1);
+    const selector = rules[0].selector.replace(/\s+/g, ' ');
+    // the whole group: every type the two enabled rules above it name, drop-down lists, text areas and untyped inputs
+    for (const part of [':not([type])', "[type='text']", "[type='search']", "[type='number']", "[type='email']", "[type='password']", "[type='date']", ' select,', ' textarea)']) expect(selector).toContain(part);
+    expect(selector).toMatch(/:disabled:where\(:not\(\.ds-root \*\)\)$/);
+    const decls = Object.fromEntries(rules[0].nodes.flatMap((n) => (n.type === 'decl' ? [[n.prop, n.value]] : [])));
+    expect(decls).toEqual({ color: 'var(--text-muted)', 'background-color': 'var(--bg-hover)', 'border-style': 'dashed', opacity: '1', cursor: 'not-allowed' });
+    // readable: the text and any placeholder, on the disabled fill, in light, system dark and chosen dark
+    const lum = (h: string) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const ratio = (a: string, b: string) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const tokens = (name: string) => [...css.matchAll(new RegExp(`^\\s*${name}:\\s*(#[0-9a-f]{6})`, 'gm'))].map((m) => m[1]);
+    const fill = tokens('--bg-hover');
+    expect(fill).toHaveLength(3);
+    for (const name of ['--text-muted', '--text-faint']) {
+      const text = tokens(name);
+      expect(text).toHaveLength(3);
+      fill.forEach((bg, i) => expect(ratio(text[i], bg), `${name} on ${bg}`).toBeGreaterThanOrEqual(4.5));
+    }
+  });
+
+  it('ISSUE-406 (rev-406 LOW-2): an /admin/content image slot and the button rows fit a phone', () => {
+    const slot = (value: { src: string; alt: string; width: number; height: number } | null) => sdRenderToStaticMarkup(createElement(ContentImageField, {
+      label: 'Wide shot', value, options: [{ src: '/img/a-long-file-name-for-a-screenshot.webp', width: 2400, height: 1350, kind: 'shipped' as const }], optional: true, onChange: () => {}, onUploaded: () => {},
+    }));
+    const html = slot(null);
+    const styleOf = (tag: RegExp) => /style="([^"]*)"/.exec(tag.exec(html)?.[0] ?? '')?.[1] ?? '';
+    expect(styleOf(/<fieldset[^>]*>/), 'a fieldset is otherwise as wide as its content').toContain('min-width:0');
+    expect(html, 'picture and fields wrap').toMatch(/<div style="display:flex;flex-wrap:wrap;[^"]*">/);
+    expect(html).toContain('<div style="flex:1 1 10rem;min-width:0">');
+    expect(styleOf(/<input[^>]*type="file"[^>]*>/)).toContain('max-width:100%');
+    expect(styleOf(/<input[^>]*id="Wide shot-alt"[^>]*>/)).toContain('max-width:100%');
+    expect(html).toMatch(/<input[^>]*id="Wide shot-alt"[^>]* disabled=""/); // the empty slot's box: the LOW-1 look at rest
+    // no column of the editor asks for more than a 320 px phone gives (288 px inside the gutters) unless capped at 100%
+    for (const m of sdRead('src/app/admin/content/ContentEditor.tsx').matchAll(/minmax\((\d+)rem,/g)) expect(Number(m[1]) * 16).toBeLessThanOrEqual(256);
+    for (const file of ['ContentEditor', 'PublishPanel']) {
+      const row = /<div style=\{\{([^}]*)\}\}>\s*<button className="btn[^"]*" type="submit"/.exec(sdRead(`src/app/admin/content/${file}.tsx`))?.[1] ?? '';
+      expect(row, `${file} button row`).toContain("flexWrap: 'wrap'");
+    }
+  });
+
+  it('ISSUE-406 J1 (owner, 24 Dec 2026): the resting sort arrow is at least 3:1 on every surface of all four designs, and each sort state has its own glyph', () => {
+    const head = (active: boolean, direction: 'asc' | 'desc') => sdRenderToStaticMarkup(createElement(SdSortableHeader, { label: 'Games', active, direction, onClick: () => {} }));
+    const arrow = (html: string) => /<span class="sort-indicator" aria-hidden="true" style="opacity:([\d.]+)">([^<]+)<\/span>/.exec(html)!.slice(1);
+    const resting = head(false, 'asc');
+    expect(arrow(resting)[1]).toBe('\u2195');
+    expect(arrow(head(true, 'asc'))).toEqual(['1', '\u2191']);
+    expect(arrow(head(true, 'desc'))).toEqual(['1', '\u2193']);
+    expect([resting, head(true, 'asc'), head(true, 'desc')].map((h) => /aria-sort="(\w+)"/.exec(h)?.[1])).toEqual(['none', 'ascending', 'descending']);
+    // a column that does not sort has neither arrow nor control
+    const table = sdRenderToStaticMarkup(createElement(SdSortableTable<'a' | 'b'>, { columns: [{ key: 'a', label: 'A', sortType: 'text' }, { key: 'b', label: 'B', sortType: 'text', sortable: false }], items: [] }));
+    expect(table.match(/sort-indicator/g)).toHaveLength(1);
+    expect(table).toContain('<th scope="col">B</th>');
+    // contrast of the faded arrow: the heading's colour token over each surface token, in every token block of each design
+    const opacity = Number(arrow(resting)[0]);
+    const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const lum = (c: number[]) => { const [r, g, b] = c.map((x) => { const v = x / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    for (const [file, headingToken] of [['globals.css', '--text-faint'], ['designs/footy-record.css', '--text'], ['designs/stats-desk.css', '--text-muted'], ['designs/club-archive.css', '--text-muted']]) {
+      const root = parseCss(sdRead(`src/styles/${file}`));
+      const headings: string[] = [];
+      let blocks = 0;
+      root.walkRules((rule) => {
+        const d = Object.fromEntries(rule.nodes.flatMap((n) => (n.type === 'decl' ? [[n.prop, n.value]] : [])));
+        if (/(?:^|\s)thead th$/.test(rule.selector) && d.color) headings.push(d.color);
+        if (!d['--bg'] || !d[headingToken]) return;
+        blocks += 1;
+        for (const surface of ['--bg', '--bg-subtle', '--bg-raised', '--bg-hover']) {
+          const under = rgb(d[surface]);
+          const seen = lum(rgb(d[headingToken]).map((v, i) => v * opacity + under[i] * (1 - opacity)));
+          const bg = lum(under);
+          expect((Math.max(seen, bg) + 0.05) / (Math.min(seen, bg) + 0.05), `${file} ${rule.selector} arrow on ${surface}`).toBeGreaterThanOrEqual(3);
+        }
+      });
+      expect(blocks, `${file}: light, system dark and chosen dark`).toBeGreaterThanOrEqual(3);
+      expect(new Set(headings), `${file}: the colour the headings use`).toEqual(new Set([`var(${headingToken})`]));
+    }
+  });
+
   it('ISSUE-406 Classic scope: edge rule only, header as the one sticky bar, admin shell and design root excluded; run from TabBar (Classic chrome) without a new element', () => {
     expect(CLASSIC_FOCUS_SCOPE).toEqual({
       within: 'body',
@@ -4974,6 +5121,12 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     }
     expect(PLAYERS_PIN_FOCUS_SCOPE).not.toHaveProperty('viewportEdges');
     expect(ADMIN_FOCUS_SCOPE).not.toHaveProperty('viewportEdges');
+    // review RA24-04: a scope that leaves these fields out gets neither rule, so the hook must default both to off
+    const hookDefaults = bfs.readFileSync(
+      bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
+    );
+    expect(hookDefaults).toMatch(/const \{[^}]*\bfixedBarEdges = false\b[^}]*\} = scope;/);
+    expect(hookDefaults).toMatch(/const \{[^}]*\bviewportEdges = false\b[^}]*\} = scope;/);
     const hook = bfs.readFileSync(
       bpath.resolve(__dirname, '..', 'src/components/site-design/primitives/PinnedFocusReveal.tsx'), 'utf8',
     );
