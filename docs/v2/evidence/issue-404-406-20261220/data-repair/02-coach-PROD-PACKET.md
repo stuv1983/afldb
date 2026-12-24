@@ -7,6 +7,13 @@
 in a 0600 file on the host; the output is counts and EQUAL / DIFFER). The old file is kept byte-identical because earlier evidence pins
 it. The apply and rollback files are unchanged. Read `r2/README.md` first; r2 needs its own review before use.
 
+The headers of the pinned `01-hof-PROD-apply.sql` and `01-hof-PROD-rollback.sql` still name the old HOF verify file. That comment is
+superseded: use `r2/i408-verify.sh` for every verify step. The coach files name none.
+
+**Getting r2 onto the host.** The production candidate `3439bb3f` does not contain r2. Copy the whole `data-repair/` directory from the
+`main` commit that merged it (name that commit in the sitting record), then run `cd r2 && sha256sum -c SHA256SUMS` on the host and expect 9 OK.
+Run the apply files from that same copy.
+
 Files (this folder): `02-coach-PROD-apply.sql`, `02-coach-PROD-rollback.sql`; the actor step is W-HOF's `00-actor-PROD-apply.sql`; the read-only check is
 `r2/i408-verify.sh ... coach`.
 

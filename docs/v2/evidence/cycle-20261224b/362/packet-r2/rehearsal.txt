@@ -1,14 +1,16 @@
 == stand-in and synthetic rows
-ok   packet file 00-actor-PROD-apply.sql runs
 == no baseline, then baseline, then EQUAL
 ok   hof compare without a baseline [there is no baseline]
 ok   hof baseline [BASELINE TAKEN]
 ok   hof second baseline is refused [already exists]
 ok   hof nothing changed [VERDICT: PASS]
+ok   packet file 00-actor-PROD-apply.sql runs
 ok   coach compare without a baseline [there is no baseline]
 ok   coach baseline [BASELINE TAKEN]
 ok   coach second baseline is refused [already exists]
 ok   coach nothing changed [VERDICT: PASS]
+ok   hof: --expect applied when only the actor step has run [NOT AS REQUIRED]
+ok      all three repair checks say so
 ok   coach: --expect applied before the apply [NOT AS REQUIRED]
 ok   parity hof (before apply): old and r2 fingerprints, 6 labels
 ok   parity coach (before apply): old and r2 fingerprints, 11 labels
@@ -90,6 +92,13 @@ ok   same name, another database [different object]
 == the real sequence: HOF apply, coach apply, rollbacks
 ok   packet file 01-hof-PROD-apply.sql runs
 ok   hof after its apply [VERDICT: PASS]
+ok   hof after its apply, judged as unchanged [VERDICT: FAIL]
+ok   hof applied, then one target row changed [NOT AS REQUIRED]
+ok   hof applied, then one override inactive [NOT AS REQUIRED]
+ok   hof applied, and one other row changed [NOT AS REQUIRED]
+ok   hof baseline taken too late [BASELINE TAKEN]
+ok   hof: a baseline from after the apply cannot show the apply [NOT AS REQUIRED]
+ok   hof after its apply, original baseline [VERDICT: PASS]
 ok   coach baseline after the HOF step [BASELINE TAKEN]
 ok   packet file 02-coach-PROD-apply.sql runs
 ok   coach after its apply [VERDICT: PASS]
@@ -106,5 +115,5 @@ ok   digest-shaped values (32 or more hex digits) in all driver output
 ok   8-character prefixes of 25 host-only fingerprints in all driver output
 ok   e-mail addresses in all driver output
 ok   only the two baselines are in the state directory
-TOTAL: 101 passed, 0 failed
+TOTAL: 110 passed, 0 failed
 rc=0

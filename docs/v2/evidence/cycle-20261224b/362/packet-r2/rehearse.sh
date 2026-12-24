@@ -33,7 +33,6 @@ SU -d postgres -c "CREATE DATABASE afldb_prod OWNER afldb_owner TEMPLATE $TPL" |
   cat "$(dirname "${BASH_SOURCE[0]}")/seed.sql"; echo 'COMMIT;'; } > "$W/seed-all.sql"
 SU -d afldb_prod -f "$W/seed-all.sql" > "$W/seed.out" 2>&1 || { tail -5 "$W/seed.out"; exit 2; }
 AP() { OW "$PSQL" -X -w -v ON_ERROR_STOP=1 -v production_packet_approved=true -v expected_db=afldb_prod "${@:2}" -d afldb_prod -f "$KIT/$1" > "$W/$1.out" 2>&1; ok "packet file $1 runs" 0 $?; }
-AP 00-actor-PROD-apply.sql -v actor_role=super_admin
 
 B="--db afldb_prod --state-dir $S"
 # The old scripts' fingerprints equal the new ones (compared here, on this host, never printed).
@@ -45,11 +44,15 @@ parity() { local p=$1 old=$2 n
 
 echo "== no baseline, then baseline, then EQUAL"
 for p in hof coach; do
+  # The packet's order: the HOF baseline comes before the actor step, the coach baseline after it.
+  [ $p = hof ] || AP 00-actor-PROD-apply.sql -v actor_role=super_admin
   t "$p compare without a baseline" 3 "there is no baseline" compare $p $B --expect unchanged
   t "$p baseline" 0 "BASELINE TAKEN" baseline $p $B
   t "$p second baseline is refused" 3 "already exists" baseline $p $B
   t "$p nothing changed" 0 "VERDICT: PASS" compare $p $B --expect unchanged
 done
+t "hof: --expect applied when only the actor step has run" 1 "NOT AS REQUIRED" compare hof $B --expect applied
+ok "   all three repair checks say so" 3 "$(grep -c 'NOT AS REQUIRED' "$W/one.out")"
 t "coach: --expect applied before the apply" 1 "NOT AS REQUIRED" compare coach $B --expect applied
 parity hof 01-hof-verify.sql "before apply" 6; parity coach 02-coach-verify.sql "before apply" 11
 ok "state files are 0600" "600 600" "$(stat -c %a "$S"/*.host-only | xargs)"
@@ -122,6 +125,12 @@ SU -d postgres -c 'ALTER DATABASE afldb_prod RENAME TO other_prod' -c 'ALTER DAT
 echo "== the real sequence: HOF apply, coach apply, rollbacks"
 AP 01-hof-PROD-apply.sql
 t "hof after its apply" 0 "VERDICT: PASS" compare hof $B --expect applied
+t "hof after its apply, judged as unchanged" 1 "VERDICT: FAIL" compare hof $B --expect unchanged
+Q "UPDATE hall_of_fame SET legend_year=1997 WHERE name='Haydn Bunton Sr'"; t "hof applied, then one target row changed" 1 "NOT AS REQUIRED" compare hof $B --expect applied; Q "UPDATE hall_of_fame SET legend_year=1996 WHERE name='Haydn Bunton Sr'"
+Q "UPDATE data_overrides SET is_active=false WHERE entity_key='wikipedia:Haydn Bunton Sr|1996'"; t "hof applied, then one override inactive" 1 "NOT AS REQUIRED" compare hof $B --expect applied; Q "UPDATE data_overrides SET is_active=true WHERE entity_key='wikipedia:Haydn Bunton Sr|1996'"
+Q "UPDATE hall_of_fame SET notes='x' WHERE name='Synthetic Inductee'"; t "hof applied, and one other row changed" 1 "NOT AS REQUIRED" compare hof $B --expect applied; Q "UPDATE hall_of_fame SET notes=NULL WHERE name='Synthetic Inductee'"
+mv "$F" "$W/hof-before.host-only"; t "hof baseline taken too late" 0 "BASELINE TAKEN" baseline hof $B; t "hof: a baseline from after the apply cannot show the apply" 1 "NOT AS REQUIRED" compare hof $B --expect applied; aside "$F"; mv "$W/hof-before.host-only" "$F"
+t "hof after its apply, original baseline" 0 "VERDICT: PASS" compare hof $B --expect applied
 aside "$S/i408-coach-afldb_prod.host-only"; t "coach baseline after the HOF step" 0 "BASELINE TAKEN" baseline coach $B
 AP 02-coach-PROD-apply.sql
 t "coach after its apply" 0 "VERDICT: PASS" compare coach $B --expect applied

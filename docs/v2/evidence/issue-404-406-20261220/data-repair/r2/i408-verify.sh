@@ -8,7 +8,8 @@
 # the output holds row counts and EQUAL / DIFFER only. Connection: PG* environment (never a password on argv); PSQL may name
 # the psql binary. Run as afldb_owner.
 #
-# --expect applied     after the apply. hof: all six must be EQUAL. coach: "excluding ..." and auth_users must be EQUAL and the
+# --expect applied     after the apply. hof: all six must be EQUAL, and the repair itself must be in place: 10 target rows with the
+#                      recorded values, 6 overrides, 1 link decision, all 0 in the baseline. coach: "excluding ..." and auth_users must be EQUAL and the
 #                      five "full" tables must DIFFER (the repair writes to all five).
 # --expect unchanged   nothing applied since the baseline, or everything rolled back: all must be EQUAL.
 #
@@ -39,6 +40,9 @@ done
 case "$MODE" in baseline|compare) ;; *) usage "mode is baseline or compare" ;; esac
 case "$PACKET" in
   hof) SQL=01-hof-verify-r2.sql
+    CHECKS='active overrides of this repair on the 6 target keys
+link decisions of this repair on Haydn Bunton Jr
+target rows holding the values this repair recorded'
     LABELS='auth_sessions (all)
 auth_users excluding the actor (credential presence, not values)
 data_edits excluding hall_of_fame rows written by this repair
@@ -46,6 +50,7 @@ data_overrides excluding the 6 target keys
 hall_of_fame excluding the 10 targets
 player_link_resolutions excluding hall_of_fame Haydn Bunton Jr' ;;
   coach) SQL=02-coach-verify-r2.sql
+    CHECKS=
     LABELS='auth_users full
 coaches excluding the target rows
 coaches full
@@ -79,11 +84,13 @@ D=$(cd "$DIR" && pwd -P) || nc "cannot enter the state directory"
 p=$D; while :; do [ ! -e "$p/.git" ] || nc "the state directory is inside a Git work tree"; [ "$p" != / ] || break; p=$(dirname "$p"); done
 BASE="$D/i408-$PACKET-$DB.host-only"
 
-# A fingerprint set is complete when it holds one database line and exactly the expected labels, each with a count and an md5.
+# A fingerprint set is complete when it holds one database line and exactly the expected labels, each with a count and an md5,
+# and exactly the expected repair checks, each with a count.
 complete() {
   [ "$(grep -cE '^db\|[^|]+\|[0-9]+$' "$1")" = 1 ] || return 1
   [ "$(grep -c '^db|' "$1")" = 1 ] || return 1
-  [ -z "$(grep -vE '^(db\|.*|fp\|[^|]+\|[0-9]+\|[0-9a-f]{32})$' "$1")" ] || return 1
+  [ -z "$(grep -vE '^(db\|.*|chk\|[^|]+\|[0-9]+|fp\|[^|]+\|[0-9]+\|[0-9a-f]{32})$' "$1")" ] || return 1
+  [ "$(grep '^chk|' "$1" | cut -d'|' -f2 | sort)" = "$CHECKS" ] || return 1
   [ "$(grep '^fp|' "$1" | cut -d'|' -f2 | sort)" = "$LABELS" ]
 }
 
@@ -122,7 +129,7 @@ if [ "$MODE" = baseline ]; then
   { printf 'i408-verify baseline 1 %s %s\nkit=%s\ntaken=%s\n' "$PACKET" "$DB" "$KIT" "$TAKEN"; cat "$NEW"; } > "$F" \
     && SUM=$(sha256sum < "$F" | cut -d' ' -f1) && printf 'sum=%s\n' "$SUM" >> "$F" && ln -- "$F" "$BASE" && rm -f -- "$F" || nc "the baseline was not written"
   echo "== baseline taken $(date -u -d "@$TAKEN" +%FT%TZ): row counts (fingerprints are host-only)"
-  awk -F'|' '$1 == "fp" { printf "%-66s %8d rows\n", $2, $3 }' "$NEW"
+  awk -F'|' '$1 == "chk" { printf "%-66s %8d\n", $2, $3 } $1 == "fp" { printf "%-66s %8d rows\n", $2, $3 }' "$NEW"
   echo "VERDICT: BASELINE TAKEN"
   exit 0
 fi
@@ -130,8 +137,20 @@ fi
 [ "$(grep '^db|' "$OLD")" = "$(grep '^db|' "$NEW")" ] || nc "the baseline was taken on another database (same name, different object)"
 echo "== comparison with the baseline of $(date -u -d "@$TAKEN" +%FT%TZ) (--expect $EXPECT)"
 awk -F'|' -v expect="$EXPECT" -v packet="$PACKET" '
-  $1 != "fp" { next }
+  BEGIN {
+    done["target rows holding the values this repair recorded"] = 10
+    done["active overrides of this repair on the 6 target keys"] = 6
+    done["link decisions of this repair on Haydn Bunton Jr"] = 1
+  }
+  $1 != "fp" && $1 != "chk" { next }
   NR == FNR { n[$2] = $3; h[$2] = $4; next }
+  $1 == "chk" {
+    # applied: from 0 to the full number. unchanged: as in the baseline.
+    from = expect == "applied" ? 0 : n[$2]; to = expect == "applied" ? done[$2] : n[$2]
+    ok = ($2 in done) && n[$2] + 0 == from + 0 && $3 + 0 == to + 0; bad += !ok
+    printf "%-66s %8d -> %8d       (required %d -> %d)%s\n", $2, n[$2], $3, from, to, ok ? "" : "  <-- NOT AS REQUIRED"
+    next
+  }
   {
     # Compared as text: an md5 such as 0e... must not be read as a number.
     same = ((n[$2] "") == ($3 "") && (h[$2] "") == ($4 "")) ? "EQUAL" : "DIFFER"
@@ -141,7 +160,10 @@ awk -F'|' -v expect="$EXPECT" -v packet="$PACKET" '
   }
   END { if (!seen) exit 3; exit bad ? 1 : 0 }' "$OLD" "$NEW"
 case $? in
-  0) echo "VERDICT: PASS"; exit 0 ;;
+  0) if [ "$EXPECT" = unchanged ]; then echo "PASS means: nothing compared has changed since the baseline."
+     elif [ "$PACKET" = hof ]; then echo "PASS means: the repair is in place on its 10 rows, 6 overrides and 1 link decision, and no row outside its targets changed."
+     else echo "PASS means: all five tables the repair writes to have changed, and only on its target rows."; fi
+     echo "VERDICT: PASS"; exit 0 ;;
   1) echo "VERDICT: FAIL"; exit 1 ;;
   *) nc "the comparison did not run" ;;
 esac

@@ -7,6 +7,13 @@
 in a 0600 file on the host; the output is counts and EQUAL / DIFFER). The old file is kept byte-identical because earlier evidence pins
 it. The apply and rollback files are unchanged. Read `r2/README.md` first; r2 needs its own review before use.
 
+**Do not follow the header of the pinned `01-hof-PROD-apply.sql` and `01-hof-PROD-rollback.sql` where it names `01-hof-verify.sql`.** That comment is older than
+revision 2; the file is unedited because its hash is pinned. Use `r2/i408-verify.sh` for every verify step.
+
+**Getting r2 onto the host.** The production candidate `3439bb3f` does not contain r2. Copy the whole `data-repair/` directory from the
+`main` commit that merged it (name that commit in the sitting record), then run `cd r2 && sha256sum -c SHA256SUMS` on the host and expect 9 OK.
+Run the apply files from that same copy.
+
 Files (all in this folder): `00-actor-PROD-apply.sql`, `00-actor-PROD-rollback.sql`, `01-hof-PROD-apply.sql`, `01-hof-PROD-rollback.sql`,
 and (read-only) `r2/i408-verify.sh ... hof`.
 
@@ -42,7 +49,9 @@ Expected on success: `ACTOR CREATED` (or `VERIFIED, UNCHANGED`), `APPLIED: 10 ha
 1 link decision`, and the verify output matching the DEV effect table (active/void/legend/linked/unlinked counts are production's own: the **deltas** are
 active -3, void +3, active linked -4, active unlinked +1, legend-flagged active unchanged).
 
-The compare must end `VERDICT: PASS` and must run before the coach packet starts.
+The compare must end `VERDICT: PASS` and must run before the coach packet starts. PASS proves that the ten rows hold the values the repair
+recorded, that its 6 overrides and link decision exist, and that nothing outside the targets changed. Still read the ten rows and the counts
+printed above it against the DEV effect table.
 
 Rollback: `01-hof-PROD-rollback.sql`, then `compare hof ... --expect unchanged`, then `00-actor-PROD-rollback.sql`.
 

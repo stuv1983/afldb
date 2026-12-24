@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Hall of Fame correction: VERIFY, revision 2 (AFLDB-ISSUE-362 D-362-3; AFLDB-ISSUE-408)
 -- Same checks, columns and rows as ../01-hof-verify.sql. What differs: every fingerprint row goes to a host-only file
--- (:fp_out, 0600) and the actor's address is not printed. Run it through i408-verify.sh, which compares EQUAL / DIFFER.
+-- (:fp_out, 0600), the actor's address is not printed, and three counts say whether the repair itself is in place. Run it through i408-verify.sh, which compares EQUAL / DIFFER.
 -- ============================================================================
 \set ON_ERROR_STOP on
 \pset pager off
@@ -73,12 +73,33 @@ SELECT id, role, disabled_at IS NOT NULL AS disabled, password_hash IS NULL AS n
   FROM auth_users u WHERE lower(email) = lower(:'actor_email');
 
 \echo == fingerprints of everything OUTSIDE the target keys: host-only, compared by i408-verify.sh
--- Host-only from here to the closing \o: fingerprint rows go to :fp_out and never to the screen.
+-- Host-only from here to the closing \o: these rows go to :fp_out and never to the screen (the script prints the counts).
 \pset format unaligned
 \pset tuples_only on
 \pset fieldsep '|'
 \o :fp_out
 SELECT 'db', current_database(), (SELECT oid FROM pg_database WHERE datname = current_database());
+-- Is the repair in place? 0, 0, 0 before it; 10, 6, 1 after it. A target row counts when it holds every value that this repair's
+-- own audit row recorded for it.
+WITH spec(name, year) AS (VALUES
+  ('Graham ''Polly'' Farmer',1996),('Haydn Bunton Jr',1996),('Haydn Bunton Sr',1996),('John Kennedy Sr',1996),('Peter Hudson',1996),
+  ('Debbie Lee',2021),('Erin Phillips',2025),('Graham Farmer',NULL),('Haydn Bunton Sr.',NULL),('John Kennedy Sr.',NULL)),
+actor AS (SELECT id FROM auth_users WHERE lower(email) = lower(:'actor_email'))
+SELECT 'chk', 'target rows holding the values this repair recorded', count(DISTINCT h.id)
+  FROM spec s JOIN hall_of_fame h ON h.name = s.name AND h.inducted_year IS NOT DISTINCT FROM s.year
+   AND h.source_id = (SELECT id FROM sources WHERE key = 'wikipedia')
+  JOIN data_edits e ON e.table_name = 'hall_of_fame' AND e.row_id = h.id AND e.note LIKE 'AFLDB-ISSUE-404%' AND e.admin_user_id = (SELECT id FROM actor)
+ WHERE to_jsonb(h) @> (e.new_values - 'entity_key' - 'lineage_identity');
+SELECT 'chk', 'active overrides of this repair on the 6 target keys', count(*)
+  FROM data_overrides o WHERE o.entity_type = 'hall_of_fame' AND o.is_active
+   AND o.admin_user_id = (SELECT id FROM auth_users WHERE lower(email) = lower(:'actor_email')) AND o.entity_key IN (
+    'wikipedia:Graham ''Polly'' Farmer|1996', 'wikipedia:Haydn Bunton Sr|1996', 'wikipedia:John Kennedy Sr|1996',
+    'wikipedia:Graham Farmer|', 'wikipedia:Haydn Bunton Sr.|', 'wikipedia:John Kennedy Sr.|');
+SELECT 'chk', 'link decisions of this repair on Haydn Bunton Jr', count(*)
+  FROM player_link_resolutions r WHERE r.target_table = 'hall_of_fame' AND r.action = 'confirmed_unlinked'
+   AND r.admin_user_id = (SELECT id FROM auth_users WHERE lower(email) = lower(:'actor_email'))
+   AND r.target_id = (SELECT id FROM hall_of_fame WHERE name = 'Haydn Bunton Jr' AND inducted_year = 1996
+        AND source_id = (SELECT id FROM sources WHERE key = 'wikipedia'));
 WITH spec(name, year) AS (VALUES
   ('Graham ''Polly'' Farmer',1996),('Haydn Bunton Jr',1996),('Haydn Bunton Sr',1996),('John Kennedy Sr',1996),('Peter Hudson',1996),
   ('Debbie Lee',2021),('Erin Phillips',2025),('Graham Farmer',NULL),('Haydn Bunton Sr.',NULL),('John Kennedy Sr.',NULL))
