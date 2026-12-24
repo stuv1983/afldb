@@ -12,13 +12,16 @@ const COLUMNS = clubFixtureColumns('ds-fr-muted');
 export function FootyRecordClubFixtures({ panel, clubName }: ClubUpcomingFixturesProps) {
   return (
     <FrP5Section id="fr-upcoming-fixtures" title="Upcoming fixtures" count={clubPanelCountText(panel)}>
-      <FrP5Table
-        id="club-upcoming-fixtures"
-        ariaLabel={`${clubName} upcoming fixtures`}
-        columns={COLUMNS}
-        rows={panel.fixtures}
-        rowKey={(f) => f.key}
-      />
+      {/* `ds-fx-panel`: the hook for the panel's own CSS (a labelled date may break before its label; footy-record.css, ISSUE-438) */}
+      <div className="ds-fx-panel">
+        <FrP5Table
+          id="club-upcoming-fixtures"
+          ariaLabel={`${clubName} upcoming fixtures`}
+          columns={COLUMNS}
+          rows={panel.fixtures}
+          rowKey={(f) => f.key}
+        />
+      </div>
       <p className="ds-fx-back"><ClubFixtureSeasonLinks seasons={panel.seasons} clubName={clubName} /></p>
     </FrP5Section>
   );

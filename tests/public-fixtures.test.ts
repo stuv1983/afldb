@@ -1754,7 +1754,10 @@ describe('club page upcoming-fixtures panel: Classic and the three designs print
   // AFLDB-ISSUE-438: with a label the cell may break before it (never inside the date or the label), or the pinned column
   // covers most of a phone's table. Measured at 390 and 320 px on production builds of the three designs that pin it.
   for (const design of ['footy-record', 'stats-desk', 'club-archive'] as const) {
-    it(`${design}: a labelled date in the panel may break before its label, and only there`, () => {
+    it(`${design}: a labelled date in the panel may break before its label, and only there`, async () => {
+      const hook = findAll(await renderPanel(design), (n) => (n.attrs.class ?? '').split(/\s+/).includes('ds-fx-panel'));
+      expect(hook, 'the rule needs its hook in the markup').toHaveLength(1);
+      expect(findAll(hook[0], (n) => n.tag === 'td' && n.attrs['data-ds-col'] === 'date').length).toBe(3);
       const css = readFileSync(`src/styles/designs/${design}.css`, 'utf8').replace(/\r\n/g, '\n');
       const labelled = `.site-design.ds-root.ds-${design}[data-site-design="${design}"] .ds-page[data-ds-page] .ds-fx-panel [data-ds-scroll] .ds-table tbody tr > `
         + 'td[data-ds-col="date"]:nth-child(1):has([data-fx-schedule-tag])';
