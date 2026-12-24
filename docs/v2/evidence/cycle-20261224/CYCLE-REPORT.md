@@ -64,7 +64,7 @@ Pinned head = the merge's second parent (`git log --first-parent origin/main` si
 | #132 | N | ISSUE-425 (b): the ISSUE-419 page reads curator decisions on the auth pool (`dd75fda9` = the reviewed `69aac8b9` patch, coordinator diff-verified) | `dd75fda9` | `78b9ee1f` | RN: `69aac8b9` MERGE as a cherry-pick (no finding); the schema branch HOLD, later MERGE-WITH-FIXES (F1 MED, F2–F5 LOW, fixed at `f8290d19`) |
 | #133 | J | ISSUE-426: writer evidence, stable open rows, latest-resolution hold, true residual-loss remedy, read-only page view (`claude/c24-426b`) | `3efe7d9a` | `8ed6dc2b` | RJ: round 1 (a) `claude/c24-426` MERGE-WITH-FIXES (2 MED, 6 LOW), (b) `claude/c24-426-schema` BLOCK (HIGH-1); round 2 on 426b MERGE (0 findings, 3 INFO) |
 | #134 | A | ISSUE-406 AA text, field and focus fixes in four designs | `c823558f` | `035bc2ad` | RA: MERGE (0 CRIT/HIGH/MED, 4 LOW RA24-01..04 as 406 follow-ups, 7 INFO) |
-| records | L | This report and the ledger (`issues.md`, `IssuesIndex.md`, `CHANGELOG.md`), the 362 decision table, the 351 readiness B21/B22, the 419 packet `REV` | `claude/c24-records` | the next `main` merge | coordinator check of every figure against the returns |
+| #135 | L | Records: this report and the ledger (`issues.md`, `IssuesIndex.md`, `CHANGELOG.md`), the 362 decision table, the 351 readiness B21/B22, the 419 packet `REV`, the DEV fixture captures | `claude/c24-records` (head at merge) | the next `main` merge | RL: MERGE-WITH-FIXES (0 CRIT/HIGH, 1 MED RL-M1: the phase 2 DB-free totals had shown 0 failed; 4 LOW), all five applied before merge |
 
 ## 4. Per-issue outcomes (owner instruction §3–§12)
 
@@ -259,7 +259,7 @@ phase 2.
 |---|---|---|
 | Typecheck; lint gate | clean; 338 / 43 (baseline) | 0 |
 | Evidence check `--all` | PASS: 0 new, 2,546 baselined | 0 |
-| DB-free, source root / no root | 14,967 / 0 / 22 (+1 expected-fail); 14,965 / 0 / 24 (+1), after the re-runs below | 0 after re-run (first run 1: one load-induced failure in each) |
+| DB-free, source root / no root | 14,967 / 1 / 22; 14,965 / 1 / 24 (one load-induced failure in each; both re-run alone and passed, below) | 1 on the first run; 0 on the re-runs |
 | Re-runs of the two load-induced failures (neither file in the delta) | `db-test-rebuild` data-walk 30 s timeout: 1,221 / 0 / 1 with and without the root; `rate-limit` 1 ms window: 6 / 6, three times | 0 |
 | Seeded rebuild | rc 0, ledger 120 | 0 |
 | Rebuild-and-promotion survival E2E | all phases rc 0, compare rc 0 | 0 |
@@ -475,4 +475,36 @@ pre-existing gate behaviour, outside this cycle's scope (stream D).
 
 ## 17. Cleanup and outstanding processes
 
-<<CLEANUP>>
+Status at the records merge (24 Dec 2026). Every process the cycle started has finished; nothing was removed while a
+process still used it.
+
+- **Validation (stream V):**
+  - phase 1 ended `RUN-ALL-DONE` 05:07:24Z and phase 2 `RUN-P2-DONE` 03:37:53Z;
+  - the watchdog was stopped, and the isolated cluster on 55985 stopped and was then removed; the Phase B cluster (55986)
+    removed itself;
+  - no listeners or processes remain;
+  - the host directory `/mnt/ssd/afldb-cycle-20261224/M/V` was cut to its evidence, scripts and E2E results (114 MB). The
+    checkouts, build output, cluster data, browsers and session secret were removed.
+- **Heavy-job semaphore:** idle. The queue and lock directories were removed. `heavy.sh` and `heavy-semaphore.log` are kept
+  as the audit trail.
+- **Earlier stream resources:** removed in coordinator cleanup 1 (24 Dec 02:42Z):
+  - the host directories of streams A, F, G, H, J, K, N, O, P and R and the review directories;
+  - the merged remote branches and their local worktrees, after an ancestry check.
+- **DEV deploy (stream D):**
+  - kept for recovery and audit:
+    - the workspace `/mnt/ssd/afldb-c24-devdeploy-20261224T0212Z` (2.8 GB; its private directory is host-only and was never
+      copied);
+    - the backup `/home/arm/backups/afldb-c24-devdeploy-20261224T0212Z`;
+    - the rollback release `1dd263245056-vjr5_HaCN44E-TEZNYNLH`;
+  - the workspace's copy of the live `.env` was removed at 05:44Z;
+  - its isolated restore-verify cluster (55995) is stopped;
+  - the deploy worktree `D:\dev\afldb-c24-deploy` was removed;
+  - DEV runs only its service (MainPID 2763604).
+- **Retained branches (owner instruction; not merged):**
+  - `claude/c24-425` (`f8290d19`, 121) and `claude/c24-426-schema` (`f90f591c`, 122), with their worktrees
+    `D:\dev\afldb-c24-425` and `D:\dev\afldb-c24-426`;
+  - `claude/c24-426` (`bf3d09ef`, unmerged unique round-1 records; bundle then delete is an owner decision).
+- **After this merge:** the merged `claude/c24-records` branch and its worktree are removed after an ancestry check, and the
+  coordinator's record (`D:\tmp\cycle-20261224\CYCLE-RECORD.md`, retained) logs the post-merge verification.
+- **Retained on the workstation:** the coordinator directory `D:\tmp\cycle-20261224` (briefs, returns, reviews, console
+  copies).
