@@ -186,6 +186,8 @@ and never deletes or silently reuses anything. `--copy-handoff AFLDB-ISSUE-NNN.m
 explicitly named same-issue Markdown handoff; main must otherwise be clean, and no other untracked
 file is copied or ignored.
 
+Local worktree layout, and the checks before removing a worktree: [WORKTREES.md](WORKTREES.md).
+
 The normal lifecycle is:
 
 ```text
