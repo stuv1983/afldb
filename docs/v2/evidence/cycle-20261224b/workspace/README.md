@@ -118,4 +118,19 @@ Removing any of the three needs an owner decision on its `.codex/` files.
 
 ## 6. Validation
 
-Pending for the final code revision.
+Final code revision `d83b9e5f`; the later commit changes only documentation.
+
+| Run | Host | Result | Exit |
+|---|---|---|---|
+| `tests/workflow-preflight.test.ts` | Windows, Node 26.13.1 | 184 passed, 0 failed, 3 skipped | 0 |
+| `tests/workflow-preflight.test.ts` | streamanator, Node 22.23.2 | 186 passed, 0 failed, 1 skipped | 0 |
+| `npm run test:unit` | streamanator, Node 22.23.2 | 15,005 passed, **1 failed**, 24 skipped | 1 |
+| `tests/db-test-rebuild.test.ts` alone, after that failure | streamanator, Node 22.23.2 | 1,221 passed, 0 failed, 1 skipped | 0 |
+| `test:preflight`, `typecheck`, `lint:gate` | streamanator, Node 22.23.2 | clean | 0 each |
+
+The one failure was a 30 s timeout in a test that reads every file under `data/`, while other heavy jobs ran on the host. It passed alone in
+7.4 s. This branch does not touch that test or those files, and the same suite had 0 failures at the previous revision `ed9165f8`
+(14,993 passed, 23 skipped, exit 0).
+
+The 24 skips: 22 are in `docs/testing.md` section 9; one is the `fitzroy-acquisition` ladder witness, which was not staged; one is the new
+Windows-only test of a worktree in use, now also listed there.
