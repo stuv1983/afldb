@@ -5053,6 +5053,8 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     expect(styleOf(/<input[^>]*type="file"[^>]*>/)).toContain('max-width:100%');
     expect(styleOf(/<input[^>]*id="Wide shot-alt"[^>]*>/)).toContain('max-width:100%');
     expect(html).toMatch(/<input[^>]*id="Wide shot-alt"[^>]* disabled=""/); // the empty slot's box: the LOW-1 look at rest
+    // no column of the editor asks for more than a 320 px phone gives (288 px inside the gutters) unless capped at 100%
+    for (const m of sdRead('src/app/admin/content/ContentEditor.tsx').matchAll(/minmax\((\d+)rem,/g)) expect(Number(m[1]) * 16).toBeLessThanOrEqual(256);
     for (const file of ['ContentEditor', 'PublishPanel']) {
       const row = /<div style=\{\{([^}]*)\}\}>\s*<button className="btn[^"]*" type="submit"/.exec(sdRead(`src/app/admin/content/${file}.tsx`))?.[1] ?? '';
       expect(row, `${file} button row`).toContain("flexWrap: 'wrap'");
