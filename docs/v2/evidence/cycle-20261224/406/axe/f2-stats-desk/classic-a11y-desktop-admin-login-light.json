@@ -1,0 +1,12 @@
+{
+  "route": "admin-login",
+  "path": "/admin/login",
+  "theme": "light",
+  "project": "a11y-desktop",
+  "design": "classic",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3819/admin/login",
+  "wcag": [],
+  "bestPractice": [],
+  "incomplete": []
+}

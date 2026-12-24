@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { setConsent } from '@/app/consent-action';
 import { isConsentChoice, readConsentCookie } from '@/lib/consent';
@@ -41,10 +41,31 @@ import { isConsentChoice, readConsentCookie } from '@/lib/consent';
  */
 export function ConsentBanner() {
   const [answered, setAnswered] = useState(true);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setAnswered(isConsentChoice(readConsentCookie()));
   }, []);
+
+  // AFLDB-ISSUE-406 (WCAG 2.2 SC 2.4.11, cycle 24 Dec 2026): the fixed banner covers the last screenful of every
+  // page while it is unanswered, so the footer links at the very end sat wholly under it and no scroll could lift
+  // them (review RA-11). Its height (it wraps differently at every width and text size) is published as
+  // `--consent-banner-h` on <html>; globals.css turns that into a spacer at the end of <body> and into extra root
+  // `scroll-padding-bottom`, so the page can scroll its last control clear and a focused control is scrolled above
+  // the banner. Removed again as soon as the banner goes, so an answered visitor's page is unchanged.
+  useEffect(() => {
+    const el = ref.current;
+    if (answered || !el) return undefined;
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty('--consent-banner-h', `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    publish();
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(publish) : null;
+    ro?.observe(el);
+    return () => {
+      ro?.disconnect();
+      root.style.removeProperty('--consent-banner-h');
+    };
+  }, [answered]);
 
   // Awaited, not raced: the banner goes away because the choice was
   // recorded, so a write that fails leaves the question on screen instead
@@ -58,7 +79,7 @@ export function ConsentBanner() {
   if (answered) return null;
 
   return (
-    <aside className="consent-banner" role="region" aria-label="Cookies">
+    <aside ref={ref} className="consent-banner" role="region" aria-label="Cookies">
       <div className="container consent-banner-inner">
         <p>
           AFLDB would like to set one anonymous cookie that links the searches you make in a

@@ -1,0 +1,40 @@
+{
+  "route": "club",
+  "path": "/clubs/footscray",
+  "theme": "dark",
+  "project": "a11y-mobile",
+  "design": "club-archive",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3814/clubs/footscray",
+  "wcag": [],
+  "bestPractice": [
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "wcag": [],
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+      "nodes": 9,
+      "targets": [
+        "#ca-premierships",
+        "#ca-club-records",
+        "#ca-games-leaders",
+        "#ca-goalkicking-leaders",
+        "#ca-players",
+        "#ca-premiership-players",
+        "#ca-best-and-fairest",
+        "#ca-captains",
+        "#ca-coaches"
+      ],
+      "reasons": [
+        "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 4097
+    }
+  ]
+}

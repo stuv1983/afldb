@@ -60,7 +60,7 @@
 
   --win:           #2f6b2f;
   --loss:          #9c2a22;
-  --draw:          #8a6410;
+  --draw:          #805e0f; /* >= 4.5:1 in a row under the pointer (--bg-subtle 4.89; was #8a6410, 4.40; c24 amendment D1a) */
 
   /* Square corners (SPEC section 2). */
   --radius:        0;
@@ -130,7 +130,7 @@ body:has(> .site-design.ds-root.ds-footy-record[data-site-design="footy-record"]
 
   --win:           #2f6b2f;
   --loss:          #9c2a22;
-  --draw:          #8a6410;
+  --draw:          #805e0f; /* >= 4.5:1 in a row under the pointer (--bg-subtle 4.89; was #8a6410, 4.40; c24 amendment D1a) */
 
   /* Square corners (SPEC section 2). */
   --radius:        0;

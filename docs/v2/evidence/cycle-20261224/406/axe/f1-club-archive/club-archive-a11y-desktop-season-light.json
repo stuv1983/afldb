@@ -1,0 +1,43 @@
+{
+  "route": "season",
+  "path": "/seasons/2025",
+  "theme": "light",
+  "project": "a11y-desktop",
+  "design": "club-archive",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3814/seasons/2025",
+  "wcag": [],
+  "bestPractice": [
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "wcag": [],
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+      "nodes": 12,
+      "targets": [
+        "#ca-ladder",
+        "#ca-goalkickers",
+        "#ca-brownlow",
+        "#ca-top-marks",
+        "#ca-top-kicks",
+        "#ca-top-handballs",
+        "#ca-top-disposals",
+        "#ca-top-tackles",
+        "#ca-all-australian",
+        "#ca-best-and-fairest",
+        "#ca-rising-star",
+        "#ca-hall-of-fame"
+      ],
+      "reasons": [
+        "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 407
+    }
+  ]
+}

@@ -141,7 +141,8 @@ export default async function AdminDashboard() {
           <Link className="more" href="/admin/audit">Full audit trail →</Link>
         </div>
         <CollapsibleTable title="Last 15 events">
-        <div className="table-wrap">
+        {/* nothing focusable inside, so the wrapper itself takes focus to scroll at narrow widths (SC 2.1.1; ISSUE-406 C5) */}
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Recent activity">
           <table>
             <tbody>
               {recentAudit.map((entry, i) => (

@@ -392,7 +392,7 @@ export default async function PlayerLinksPage(
           style={{
             padding: '0.4rem 0.75rem',
             borderRadius: '4px',
-            border: '1px solid var(--border, #ccc)',
+            // no inline edge here: the Classic field rule draws a 3:1 one (cycle 24 Dec 2026, ISSUE-406 amendment C4g)
             minWidth: '280px',
           }}
         />

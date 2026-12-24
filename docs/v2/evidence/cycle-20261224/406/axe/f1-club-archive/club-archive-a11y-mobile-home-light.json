@@ -1,0 +1,12 @@
+{
+  "route": "home",
+  "path": "/",
+  "theme": "light",
+  "project": "a11y-mobile",
+  "design": "club-archive",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3814/",
+  "wcag": [],
+  "bestPractice": [],
+  "incomplete": []
+}

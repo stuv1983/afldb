@@ -134,7 +134,7 @@ export function SearchPlaceholderSettings({
               width: '100%',
               padding: '0.65rem 1rem',
               borderRadius: 'var(--radius)',
-              border: '1px solid var(--border-strong)',
+              // no inline edge here: the Classic field rule draws a 3:1 one (cycle 24 Dec 2026, ISSUE-406 amendment C4h)
               background: 'var(--bg-raised)',
               fontSize: '0.95rem',
               transition: selectedAnimation === 'fade' ? 'all 0.4s ease' : undefined,
