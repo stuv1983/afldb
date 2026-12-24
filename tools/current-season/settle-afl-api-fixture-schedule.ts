@@ -19,11 +19,13 @@
  * Usage:
  *   npx tsx tools/current-season/settle-afl-api-fixture-schedule.ts \
  *     --label <fixtures-only-snapshot> (--validate-only | --dry-run | --apply) \
- *     [--acknowledge-unobserved-status POSTPONED,CANCELLED,ABANDONED]
+ *     [--acknowledge-unobserved-status POSTPONED,CANCELLED,ABANDONED] \
+ *     [--acknowledge-mass-disappearance <number>:<feed>] [--acknowledge-mass-club-change <number>:<feed>]
  *
  * Exit status (AFLDB-ISSUE-433): 0 settled; 1 refused or failed, nothing written; 3 settled, but at least one fixture
  * was HELD back, or was written beside a stored fixture it clashes with, and a person must look (`REVIEW` lines, and the
- * season's fixture diagnostics in Admin). A held row returns 3 on every run until it is resolved. `--dry-run` returns
+ * season's fixture diagnostics in Admin). A held row returns 3 on every run until it is resolved; its line says whether
+ * the hold is new since the last recorded settle. `--dry-run` returns
  * the same status and prints the same lines as `--apply`.
  *
  * NOT `settle-afl-api-fixtures.ts`: that tool records match-identity evidence for the Brownlow vote settle, and it never
@@ -32,6 +34,9 @@
  * `--acknowledge-unobserved-status` is a per-run operator statement that the named provider
  * strings, never observed before, mean what the lifecycle maps them to. Without it they refuse
  * (D-229-3: nothing maps automatically to cancelled).
+ *
+ * The two `--acknowledge-mass-` flags let one run past the refusal of that name (AFLDB-ISSUE-433). The refusal prints the
+ * exact value: the number it found, and the first 12 digits of the manifest sha256. Any other number or feed refuses.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -49,8 +54,11 @@ import { postgresExecutor } from '@afldb/db';
 
 import { parseAflApiIdentities } from '../../src/lib/acquisition/afl-api-bundle';
 import {
+  FEED_PREFIX_LENGTH,
   needsAttention,
   settleAflApiFixtureStage,
+  type AflApiFixtureAcknowledgement,
+  type AflApiFixtureAcknowledgements,
   type AflApiFixtureFeedEvidence,
   type AflApiFixtureSettleOutcome,
 } from '../../src/lib/acquisition/afl-api-fixture-writer';
@@ -82,10 +90,20 @@ export type FixtureScheduleCliArgs = {
   label: string;
   mode: 'validate-only' | 'dry-run' | 'apply';
   acknowledged: ReadonlySet<string>;
+  acknowledge: AflApiFixtureAcknowledgements;
 };
 
-const KNOWN_FLAGS = new Set(['--label', '--apply', '--dry-run', '--validate-only', '--acknowledge-unobserved-status']);
-const VALUE_FLAGS = new Set(['--label', '--acknowledge-unobserved-status']);
+const VALUE_FLAGS = new Set([
+  '--label', '--acknowledge-unobserved-status', '--acknowledge-mass-disappearance', '--acknowledge-mass-club-change',
+]);
+const KNOWN_FLAGS = new Set([...VALUE_FLAGS, '--apply', '--dry-run', '--validate-only']);
+
+function parseMassAcknowledgement(flag: string, value: string | undefined): AflApiFixtureAcknowledgement | undefined {
+  if (value === undefined) return undefined;
+  const match = new RegExp(`^([1-9][0-9]*):([0-9a-f]{${FEED_PREFIX_LENGTH}})$`).exec(value);
+  if (match === null) throw new Error(`${flag} needs <number>:<first ${FEED_PREFIX_LENGTH} hex digits of the manifest sha256>, exactly as the refusal printed it.`);
+  return { count: Number(match[1]), feed: match[2] };
+}
 
 export function parseFixtureScheduleArgs(argv: readonly string[]): FixtureScheduleCliArgs {
   for (let i = 0; i < argv.length; i += 1) {
@@ -102,10 +120,13 @@ export function parseFixtureScheduleArgs(argv: readonly string[]): FixtureSchedu
   const modes = (['--validate-only', '--dry-run', '--apply'] as const).filter((flag) => argv.includes(flag));
   if (modes.length !== 1) throw new Error('Exactly one of --validate-only, --dry-run or --apply is required.');
   const ack = valueOf('--acknowledge-unobserved-status');
+  const massDisappearance = parseMassAcknowledgement('--acknowledge-mass-disappearance', valueOf('--acknowledge-mass-disappearance'));
+  const massClubChange = parseMassAcknowledgement('--acknowledge-mass-club-change', valueOf('--acknowledge-mass-club-change'));
   return {
     label,
     mode: modes[0].slice(2) as FixtureScheduleCliArgs['mode'],
     acknowledged: parseAcknowledgedUnobservedStatuses(ack === undefined ? [] : ack.split(',').map((s) => s.trim())),
+    acknowledge: { ...(massDisappearance && { massDisappearance }), ...(massClubChange && { massClubChange }) },
   };
 }
 
@@ -139,7 +160,8 @@ export function stageFixtureSnapshot(projectRoot: string, args: FixtureScheduleC
   return {
     stage,
     manifestSha256: aflApiSnapshotManifestSha256(snapshotDir),
-    feed: { acquiredAt: typeof acquiredAt === 'string' ? acquiredAt : null, gaps: listing?.gaps ?? [] },
+    feed: { acquiredAt: typeof acquiredAt === 'string' ? acquiredAt : null, gaps: listing?.gaps
+      ?? [{ reason: 'unreadable_records', detail: 'A record has no id or no status, so the feed cannot be proved complete.' }] },
     feedLine: listing === null ? 'Season feed completeness: not assessed (unreadable records).' : describeAflApiSeasonEnumeration(listing),
   };
 }
@@ -182,7 +204,7 @@ export function describeOutcome(outcome: AflApiFixtureSettleOutcome): string[] {
   for (const row of outcome.held) {
     for (const x of row.reasons) {
       lines.push(`REVIEW HELD ${row.providerId} ${x.code}: ${row.fixture}. ${x.detail} `
-        + (row.stored ? 'Its stored fixture is unchanged.' : 'It is not stored.'));
+        + `${row.stored ? 'Its stored fixture is unchanged.' : 'It is not stored.'} ${row.isNew ? 'New in this run.' : 'Held before.'}`);
     }
   }
   for (const c of outcome.clashes) {
@@ -257,13 +279,13 @@ export async function runFixtureScheduleCli(
     }
     const outcome = await settleAflApiFixtureStage(postgresExecutor(sql), {
       stage, mode: args.mode, provenance: { tool: TOOL, snapshotLabel: args.label, manifestSha256 },
-      feed, mintFixtureKey: deps.mintFixtureKey,
+      feed, acknowledge: args.acknowledge, mintFixtureKey: deps.mintFixtureKey,
     });
     for (const line of describeOutcome(outcome)) log(line);
     if (outcome.status === 'dry_run') log('Dry run: every write executed against real constraints, then rolled back.');
     if (outcome.status === 'refused') throw new Error('Fixture settle refused; nothing was written.');
     if (needsAttention(outcome)) {
-      log(`NEEDS REVIEW: ${outcome.held.length} fixture(s) held back, ${outcome.clashes.filter((c) => c.isNew).length} new clash(es). `
+      log(`NEEDS REVIEW: ${outcome.held.length} fixture(s) held back (${outcome.held.filter((h) => h.isNew).length} new), ${outcome.clashes.filter((c) => c.isNew).length} new clash(es). `
         + `Every other fixture was settled. Exit status ${EXIT_NEEDS_REVIEW}.`);
     }
     return { stage, outcome };

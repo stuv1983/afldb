@@ -183,6 +183,8 @@ export type AflApiFixtureStage = {
   transitions: readonly AflApiFixtureTransition[];
   completed: readonly string[];
   deferred: readonly { providerId: string | null; providerStatus: string }[];
+  /** The clubs of the completed and deferred records, where they resolve: evidence that the feed holds the game (AFLDB-ISSUE-433). */
+  completedOrDeferredClubs: readonly { providerId: string; homeClubHist: string; awayClubHist: string }[];
   refused: readonly AflApiFixtureStageRefusal[];
   collisions: readonly AflApiFixtureCollision[];
   /**
@@ -216,6 +218,7 @@ export function stageAflApiFixtureFeed(
   const completed: string[] = [];
   const deferred: { providerId: string | null; providerStatus: string }[] = [];
   const refused: AflApiFixtureStageRefusal[] = [];
+  const completedOrDeferredClubs: { providerId: string; homeClubHist: string; awayClubHist: string }[] = [];
   const collidedScheduled: AflApiFixtureProjection[] = [];
   const collidedTransitions: AflApiFixtureTransition[] = [];
 
@@ -247,6 +250,12 @@ export function stageAflApiFixtureFeed(
       refused.push({ providerId: evaluation.providerId, providerStatus: evaluation.providerStatus, refusals: evaluation.refusals });
       continue;
     }
+    if ((evaluation.kind === 'completed' || evaluation.kind === 'deferred') && row !== null) {
+      const identity = transitionIdentity(row, ctx);
+      if (!Array.isArray(identity)) {
+        completedOrDeferredClubs.push({ providerId: identity.providerId, homeClubHist: identity.homeClubHist, awayClubHist: identity.awayClubHist });
+      }
+    }
     if (evaluation.kind === 'completed') { if (evaluation.providerId !== null) completed.push(evaluation.providerId); continue; }
     if (evaluation.kind === 'deferred') { deferred.push({ providerId: evaluation.providerId, providerStatus: evaluation.providerStatus }); continue; }
 
@@ -273,6 +282,7 @@ export function stageAflApiFixtureFeed(
     transitions: transitions.sort(byId((t) => t.providerId)),
     completed: completed.sort(),
     deferred: deferred.sort(byId((d) => d.providerId)),
+    completedOrDeferredClubs: completedOrDeferredClubs.sort(byId((c) => c.providerId)),
     refused: refused.sort(byId((r) => r.providerId)),
     collisions,
     collided: {

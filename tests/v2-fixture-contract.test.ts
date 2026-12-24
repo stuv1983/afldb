@@ -33,7 +33,7 @@ import {
 import { parseAflApiIdentities } from '@/lib/acquisition/afl-api-bundle';
 import { AFL_API_RESCHEDULED_PREMATCH_LABEL, hasAflApiRescheduledLabel } from '../packages/acquisition/src/fixture-contract';
 
-import { feedNotProved, needsAttention } from '../src/lib/acquisition/afl-api-fixture-writer';
+import { feedNotProved, needsAttention, unexplainedGone } from '../src/lib/acquisition/afl-api-fixture-writer';
 import {
   EXIT_NEEDS_REVIEW, describeOutcome, parseFixtureScheduleArgs, runFixtureScheduleCli, stageFixtureSnapshot,
 } from '../tools/current-season/settle-afl-api-fixture-schedule';
@@ -597,18 +597,50 @@ describe('settle-afl-api-fixture-schedule CLI: immutable snapshot and validation
       status: 'applied', refusals: [], actions: [], unmentionedOwnedRows: [], possiblyReidentified: [], held: [], clashes: [], batchId: '1',
     } as const;
     const clash = { providerId: 'CD_M2', fixture: 'Round 1, A v B (2026-05-14)', other: 'afl_api:CD_M1', kind: 'same_pair', otherListed: false, isNew: true } as const;
-    const held = { providerId: 'CD_M3', fixture: 'Round 2, C v D (2026-05-15)', stored: false, reasons: [{ code: 'club_already_scheduled', detail: 'Why.' }] } as const;
+    const held = { providerId: 'CD_M3', fixture: 'Round 2, C v D (2026-05-15)', stored: false, reasons: [{ code: 'club_already_scheduled', detail: 'Why.' }], isNew: true } as const;
     const lines = describeOutcome({ ...base, held: [held], clashes: [clash] }).filter((l) => l.startsWith('REVIEW'));
     expect(lines).toEqual([
-      'REVIEW HELD CD_M3 club_already_scheduled: Round 2, C v D (2026-05-15). Why. It is not stored.',
+      'REVIEW HELD CD_M3 club_already_scheduled: Round 2, C v D (2026-05-15). Why. It is not stored. New in this run.',
       'REVIEW CLASH CD_M2 and afl_api:CD_M1: Round 1, A v B (2026-05-14). Two scheduled fixtures hold this pair in the round; '
         + 'both are kept. This feed does not list afl_api:CD_M1. New in this run.',
     ]);
+    expect(describeOutcome({ ...base, held: [{ ...held, isNew: false }] }).at(-1)).toMatch(/It is not stored\. Held before\.$/);
     expect(needsAttention(base)).toBe(false);
     expect(needsAttention({ ...base, held: [held] })).toBe(true);
     expect(needsAttention({ ...base, clashes: [clash] })).toBe(true);
     expect(needsAttention({ ...base, clashes: [{ ...clash, isNew: false }] })).toBe(false);
     expect(EXIT_NEEDS_REVIEW).toBe(3);
+  });
+
+  it('counts a stored game as gone only when no later row of the same clubs can be its reissue (AFLDB-ISSUE-433 M-2)', () => {
+    const at = (createdAt: number, home: number | null = 1, away: number | null = 2) => ({ homeClubId: home, awayClubId: away, createdAt });
+    expect(unexplainedGone([at(1)], [at(1)]), 'nothing else').toBe(1);
+    expect(unexplainedGone([at(1)], [at(1), at(2)]), 'reissued').toBe(0);
+    expect(unexplainedGone([at(1)], [at(1), at(Infinity, 2, 1)]), 'reissued now, sides reversed').toBe(0);
+    expect(unexplainedGone([at(1)], [at(1), at(1)]), 'the other meeting of the same clubs is no reissue').toBe(1);
+    expect(unexplainedGone([at(1), at(1)], [at(1), at(1), at(2)]), 'one reissue explains one game').toBe(1);
+    expect(unexplainedGone([at(1), at(2)], [at(1), at(2), at(3)]), 'reissued twice').toBe(0);
+    expect(unexplainedGone([at(1), at(2)], [at(1), at(2)]), 'reissued, then lost: one game').toBe(1);
+    expect(unexplainedGone([at(1), at(1, null, 2)], [at(1), at(2, 1, 3), at(2, null, 2)]), 'other clubs, or no clubs').toBe(2);
+  });
+
+  it('reads the clubs of a concluded record, so a game first seen as a result still explains its old id', () => {
+    const feed = readJson('tests', 'fixtures', 'afl_api', 'seasons', '00-season-matches-2026.raw.json') as { matches: unknown[] };
+    const stage = stageAflApiFixtureFeed(feed.matches, ctx, { season: 2026 });
+    expect(stage.completedOrDeferredClubs.map((c) => c.providerId)).toEqual([...stage.completed]);
+    for (const c of stage.completedOrDeferredClubs) expect(c.homeClubHist).not.toBe(c.awayClubHist);
+  });
+
+  it('parses a mass acknowledgement only as the exact number and feed the refusal printed (AFLDB-ISSUE-433)', () => {
+    const parse = (...more: string[]) => parseFixtureScheduleArgs(['--label', 's', '--dry-run', ...more]).acknowledge;
+    expect(parse()).toEqual({});
+    expect(parse('--acknowledge-mass-disappearance', '72:0123456789ab', '--acknowledge-mass-club-change', '3:0123456789ab')).toEqual({
+      massDisappearance: { count: 72, feed: '0123456789ab' }, massClubChange: { count: 3, feed: '0123456789ab' },
+    });
+    for (const bad of ['72', '72:', '0:0123456789ab', '72:0123456789a', '72:0123456789abc', '72:0123456789AB', 'all:0123456789ab']) {
+      expect(() => parse('--acknowledge-mass-disappearance', bad), bad).toThrow(/needs <number>/);
+    }
+    expect(() => parse('--acknowledge-mass-disappearance')).toThrow(/needs a value/);
   });
 
   it('the Brownlow vote chain never reaches this settle or the fixtures table (AFLDB-ISSUE-433)', () => {
@@ -637,7 +669,7 @@ describe('settle-afl-api-fixture-schedule CLI: immutable snapshot and validation
 
   it('parses only the documented flags, one mode, exact acknowledgements', () => {
     expect(parseFixtureScheduleArgs(['--label', 's', '--apply', '--acknowledge-unobserved-status', 'POSTPONED,CANCELLED']))
-      .toEqual({ label: 's', mode: 'apply', acknowledged: new Set(['POSTPONED', 'CANCELLED']) });
+      .toEqual({ label: 's', mode: 'apply', acknowledged: new Set(['POSTPONED', 'CANCELLED']), acknowledge: {} });
     expect(() => parseFixtureScheduleArgs(['--label', 's', '--apply', '--dry-run'])).toThrow(/Exactly one/);
     expect(() => parseFixtureScheduleArgs(['--label', '../x', '--apply'])).toThrow(/directory name/);
     expect(() => parseFixtureScheduleArgs(['--label', 's', '--apply', '--force'])).toThrow(/Unknown argument/);
