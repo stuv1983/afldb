@@ -73,39 +73,7 @@ What the newly read files hold (path:kind only, no value):
 
 **Round-2 rules change the other counts, not the auth figures.** The round-2 checker no longer treats a bare
 word (`password`, `secret`, `pw`, `x`) as a placeholder, no longer exempts a literal because it contains
-`+`, `# AFLDB-ISSUE-362: sensitive-evidence inventory (cycle of 24 Dec 2026, stream P)
-
-**This file contains no sensitive value.** Every finding is named by path, line and kind only. It records
-no digest, no prefix of one, no e-mail address, no credential and no private address. Do not add any: the
-repository is public, and `npm run evidence:check` rejects them.
-
-- **Revision inventoried:** `main` at `4930000b` (tracked tree, 21,579 files; **not every file was read: see
-  §1a for what the first pass skipped and the second pass added**), plus a sweep of every commit's added lines
-  in `main`'s history (section 8) and of the two deleted cycle-23b branches.
-- **Tool:** `tools/dev/evidence-check.mjs` (this branch), `--all --show-baselined --format tsv`. Each auth
-  finding was then classified from the file itself (row count, empty-table constant or not, which table) and
-  traced to its generating script. No value was recovered or attempted to be recovered from any digest.
-- **Reproduce:** `npm run evidence:check -- --all --show-baselined` (paths and lines only).
-
-## 1. Summary
-
-| Kind | Lines | Files | Notes |
-|---|---:|---:|---|
-| `auth-digest` (auth/beta/admin/session table digests) | 1,308 | 325 | 948 lines are digests of EMPTY tables (the public `md5('')`-type constant: no information); **356 lines are digests of non-empty tables** |
-| `email` | 279 | (see §5) | 4 distinct personal webmail addresses (about 90 lines), 4 project role addresses, 1 project system actor, 22 addresses at non-reserved fixture domains |
-| `dsn-credential` | 447 | (see §6) | almost all synthetic test passwords in tests, issue text and lint/test reports; none is a known real credential (§6) |
-| `private-address` | 28 | | RFC 1918 addresses other than the already-public DEV host |
-| `cookie-value` | 4 | | probe scripts carrying a session-cookie value shape (§6) |
-| password hashes, private keys, API tokens, TOTP secrets | 0 | 0 | none found |
-
-The 1,308 `auth-digest` lines are 948 (empty tables) + 356 (non-empty tables) + **4 tier-P synthetic lines**
-(ISSUE-412 `rebuild-tier-p` output over placeholder accounts, class S0), which belong to neither figure.
-
-ISSUE-362 recorded "127 committed evidence files in six evidence directories". The full-tree scan finds auth
-digests in **325 files**. Most of the difference is empty-table digests (S0) and synthetic/isolated runs; the
-non-empty ones are in 173 files, 87 of them derived from production (P1-P5 in §2).
-
- or brackets, and adds `credential-literal` (conninfo `password=`, `ROLE ... PASSWORD`, `*_SECRET=`).
+`+`, `$` or brackets, and adds `credential-literal` (conninfo `password=`, `ROLE ... PASSWORD`, `*_SECRET=`).
 Its baseline (this branch) therefore holds **2,546 findings in 566 files**: `auth-digest` 1,308 (unchanged:
 the new multi-line, record and encoded-digest rules found **no further auth digest on `main`**), `dsn-credential`
 865, `email` 292 (279 + 13 compressed), `credential-literal` 48, `private-address` 29 (28 + 1 compressed),
