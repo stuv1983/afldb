@@ -63,6 +63,11 @@ box that cannot be ticked.
 | `tools/maintenance/offhost-receipt-check.sh` | `eca1f6bbe0ad94f0a1a843444fc0ba3955ec68c6ea1caeaa3013503258f68e37` |
 | `docs/v2/evidence/cycle-20261224/dr2/kit/alarm-email.sh` | `2a89b4281fc0d11dbad44d8eb0b3a7ffe39e694629a1cbc695ccaac041e6b819` |
 | `docs/v2/evidence/cycle-20261223b/dr2/kit/endpoint-restore-verify.sh` | `d80ea6f28683fb007304b89ced7d4e206834ab3a555a67859f7495c6cc9f4260` |
+- [ ] **F6. Verifier role installed on M** (QO §2 steps 4–6): in M's admin root session, from a tar of the reviewed revision carried over the admin path and
+  re-hashed there, `bash <staging>/install-verify.sh --role offhost --key <staging>/afldb_verify.pub`, then
+  `bash <staging>/verify-verify-install.sh --role offhost`. Both PASS.
+- [ ] **F7. Owner checks run as root on M** (QO §2 step 7), once now and **again after the pull schedule is in place**: all PASS except the group-D
+  UNKNOWNs, each of which you accept in writing or stop on. Keep both outputs for the record.
 
 ## G. Retention
 
@@ -100,7 +105,10 @@ box that cannot be ticked.
 | Q7 a scheduled 03:10 pull | J2 and J3 |
 
 - [ ] **J5.** A **second reader** checks the record against Q1–Q7. The owner then commits the record and the `QUALIFIED-ENDPOINT` pin, and nothing else (that commit is
-  `QREV`), and runs `ws-v7` and `ws-3.13`: the off-host line must read `qualification=pinned`.
+  `QREV`).
+- [ ] **J6.** That commit is reviewed and pushed to `main`, and **the owner then moves the tag `afldb-gate-reviewed` to the reviewed head**. Without the tag move `ws-v7` cannot see
+  the pin.
+- [ ] **J7.** `ws-v7` with `PINREV` = the commit the tag names, then `ws-3.13`: the off-host line must read `qualification=pinned`.
 
 ## K. Recovery procedure
 

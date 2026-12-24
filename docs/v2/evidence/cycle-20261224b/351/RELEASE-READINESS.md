@@ -8,8 +8,8 @@ Production was not contacted. CAND-M `3439bb3f` is frozen and unchanged.
 * **The release cannot safely happen before 1 January 2027.** The owner has accepted the ISSUE-410 display limitation until the next release ([OD-11](OD-11-RECORD.md)). That
   acceptance waives nothing else.
 * **The first thing it waits for is the off-host backup endpoint.** No purchase is authorised, and G0 refuses to pass without a qualified endpoint.
-* **Two blockers from c24 are closed in preparation:** B21 (branch archival and deletion) and B22 (reboot pre-check, now part of the packet as C8 r3).
-* Current packet pins: `SREV4` `ee9aa209c6e84650cae541267fd7e7c107b26ce4`, manifest `0eacb74a434fc43cb966f7b825b0fa1df32390927f19e3df082a61d21a6ddf03`
+* **Two blockers from c24 are closed in preparation:** B21 (branch archival and deletion) and B22 (reboot pre-check, now part of the packet as C8 r4).
+* Current packet pins: `SREV4` `f60ee471d1fabd71cad41a65f4c558b7566b8de3`, manifest `f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be`
   ([change record](C8-R3-CHANGE-RECORD.md)).
 
 ## 2. What remains
@@ -82,7 +82,7 @@ availability on a holiday or weekend is assumed.**
 
 * **Example 1:** Tue 29 purchase; Wed 30 build; Thu 31 production Phases 0–3; the pull runs nightly over the break; Mon 4 Jan, that morning's night is the evidence; Tue 5 second reader, pin, Phase 4,
   dated C8; Wed 6 Astra; Thu 7 approval and sitting.
-* **Example 2:** Mon 4 purchase; Wed 6 reply; Thu 7 build; Fri 8 production Phases 0–3; Mon 11 evidence; Tue 12 second reader, pin, Phase 4, dated C8; Wed 13 to Fri 15 Astra; Mon 18 approval, merge, tag; Tue 19
+* **Example 2** gives approval and the sitting separate days, so it is one business day longer than the formula. Mon 4 purchase; Wed 6 reply; Thu 7 build; Fri 8 production Phases 0–3; Mon 11 evidence; Tue 12 second reader, pin, Phase 4, dated C8; Wed 13 to Fri 15 Astra; Mon 18 approval, merge, tag; Tue 19
   sitting.
 
 **Planning view: mid to late January if the purchase is authorised in the first week of January.** Example 2 is the better guide. It still assumes no Astra findings and no failed night, and slipping past it reaches the 26 January holiday.

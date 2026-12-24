@@ -2,7 +2,7 @@
 
 24 Dec 2026, cycle c24b stream 351. **OD-12 is PENDING. Nothing here accepts it**, and CAND-M `3439bb3f` is not modified. Production's
 table contents have never been read for this question. Sources: [OD-12-DECISION](../../cycle-20261223b/351/OD-12-DECISION.md) (§2 facts, §5
-owner texts, still valid), `MINIMUM-ACCESS.md` of the archived branch `claude/c24-425` (`f8290d19`), and re-checks at CAND-M today.
+owner texts, still valid), `MINIMUM-ACCESS.md` of the archived branch `claude/c24-425` (`f8290d19`; deleted from `origin`, so only in the owner's private bundle; the parts used are restated here), and re-checks at CAND-M today.
 
 ## 1. What `afldb_app` can read after migration 119 on CAND-M
 
@@ -60,8 +60,8 @@ OD-11 removes one earlier objection: a replacement no longer costs the 1 January
 ## 6. Recommendation (one; the owner decides)
 
 **Keep CAND-M and accept 119 for it, with ISSUE-425 (a) and (c) required in the following release.** The added exposure needs a second
-failure (an injection or a stolen credential) and is read-only, while a replacement puts a larger, unreviewed change through a release path that
-has not yet completed once. Two things would change this advice: a policy of no unneeded grant on the public role at any time, or the
+failure (an injection or a stolen credential) and is read-only, while a replacement puts a larger change through a release path that has not yet
+completed once. That change's parts were each reviewed as pull requests; what it lacks is a review as one release, which CAND-M has had. Two things would change this advice: a policy of no unneeded grant on the public role at any time, or the
 endpoint decision slipping far enough that a replacement could be fully reviewed without delaying the release.
 
 **If deferred:** CAND-M cannot pass CHECKLIST A18, so no approval, tag move or sitting. Nothing else is blocked today. The texts to sign are
