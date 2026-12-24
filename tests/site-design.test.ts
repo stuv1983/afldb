@@ -4174,6 +4174,8 @@ import {
 import { PlayersPinFocusReveal } from '@/components/PlayersPinFocusReveal';
 import { AdminFocusReveal } from '@/components/AdminFocusReveal';
 import { ImageField as ContentImageField } from '@/app/admin/content/ImageField';
+import { SortableHeader as SdSortableHeader } from '@/components/SortableHeader';
+import { SortableTable as SdSortableTable } from '@/components/SortableTable';
 
 describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () => {
   const G = PINNED_FOCUS_GAP;
@@ -5058,6 +5060,43 @@ describe('P6 F-002: keyboard focus clears pinned cells (WCAG 2.2 2.4.11)', () =>
     for (const file of ['ContentEditor', 'PublishPanel']) {
       const row = /<div style=\{\{([^}]*)\}\}>\s*<button className="btn[^"]*" type="submit"/.exec(sdRead(`src/app/admin/content/${file}.tsx`))?.[1] ?? '';
       expect(row, `${file} button row`).toContain("flexWrap: 'wrap'");
+    }
+  });
+
+  it('ISSUE-406 J1 (owner, 24 Dec 2026): the resting sort arrow is at least 3:1 on every surface of all four designs, and each sort state has its own glyph', () => {
+    const head = (active: boolean, direction: 'asc' | 'desc') => sdRenderToStaticMarkup(createElement(SdSortableHeader, { label: 'Games', active, direction, onClick: () => {} }));
+    const arrow = (html: string) => /<span class="sort-indicator" aria-hidden="true" style="opacity:([\d.]+)">([^<]+)<\/span>/.exec(html)!.slice(1);
+    const resting = head(false, 'asc');
+    expect(arrow(resting)[1]).toBe('\u2195');
+    expect(arrow(head(true, 'asc'))).toEqual(['1', '\u2191']);
+    expect(arrow(head(true, 'desc'))).toEqual(['1', '\u2193']);
+    expect([resting, head(true, 'asc'), head(true, 'desc')].map((h) => /aria-sort="(\w+)"/.exec(h)?.[1])).toEqual(['none', 'ascending', 'descending']);
+    // a column that does not sort has neither arrow nor control
+    const table = sdRenderToStaticMarkup(createElement(SdSortableTable<'a' | 'b'>, { columns: [{ key: 'a', label: 'A', sortType: 'text' }, { key: 'b', label: 'B', sortType: 'text', sortable: false }], items: [] }));
+    expect(table.match(/sort-indicator/g)).toHaveLength(1);
+    expect(table).toContain('<th scope="col">B</th>');
+    // contrast of the faded arrow: the heading's colour token over each surface token, in every token block of each design
+    const opacity = Number(arrow(resting)[0]);
+    const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const lum = (c: number[]) => { const [r, g, b] = c.map((x) => { const v = x / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    for (const [file, headingToken] of [['globals.css', '--text-faint'], ['designs/footy-record.css', '--text'], ['designs/stats-desk.css', '--text-muted'], ['designs/club-archive.css', '--text-muted']]) {
+      const root = parseCss(sdRead(`src/styles/${file}`));
+      const headings: string[] = [];
+      let blocks = 0;
+      root.walkRules((rule) => {
+        const d = Object.fromEntries(rule.nodes.flatMap((n) => (n.type === 'decl' ? [[n.prop, n.value]] : [])));
+        if (/(?:^|\s)thead th$/.test(rule.selector) && d.color) headings.push(d.color);
+        if (!d['--bg'] || !d[headingToken]) return;
+        blocks += 1;
+        for (const surface of ['--bg', '--bg-subtle', '--bg-raised', '--bg-hover']) {
+          const under = rgb(d[surface]);
+          const seen = lum(rgb(d[headingToken]).map((v, i) => v * opacity + under[i] * (1 - opacity)));
+          const bg = lum(under);
+          expect((Math.max(seen, bg) + 0.05) / (Math.min(seen, bg) + 0.05), `${file} ${rule.selector} arrow on ${surface}`).toBeGreaterThanOrEqual(3);
+        }
+      });
+      expect(blocks, `${file}: light, system dark and chosen dark`).toBeGreaterThanOrEqual(3);
+      expect(new Set(headings), `${file}: the colour the headings use`).toEqual(new Set([`var(${headingToken})`]));
     }
   });
 
