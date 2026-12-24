@@ -61,6 +61,7 @@ RA24-03 and RA24-04 change no rendering (documentation notes, two test assertion
 | RA24-03 (wording: two field-edge rows are the Classic login page) | Yes | **Fixed:** note under the c24 table |
 | RA24-04 (nothing pinned the hook's default scopes) | Yes | **Fixed:** two assertions; a default changed to `true` made the test fail |
 | F1 (inline field borders on unmeasured admin routes) | Yes, for 2 fields: 1.35:1 light, 1.43:1 dark | **Fixed (E1).** The other inline borders are on panels, not fields |
+| J1 (resting sort arrow; owner: first keep, then change) | Yes: 1.26 to 1.73:1 | **Fixed (E8)**, section 4.3 |
 | J2 (Footy Record section bar ring; owner: fix now) | Yes: 1.28:1 top and bottom in light, on "More" and the five links | **Fixed (E4)**, section 4.1 |
 | rev-406 MED-1 (season panels), LOW-1 (disabled fields), LOW-2 (`/admin/content`) | Yes, all three | **Fixed (E5, E6, E7)**, section 3.1 |
 | New: staff date fields | Yes: 2.25 to 2.49:1 in light on the 4 fields measured (three screens); the rule covers all 14 | **Fixed (E2)** |
@@ -76,7 +77,7 @@ Images (before, after; light then dark): [E1](shots/E1-adjudication-note-390-win
 
 | Check | Classic | Footy Record | Stats Desk | Club Archive |
 |---|---|---|---|---|
-| Text groups under the required contrast, other than disabled buttons and the J1 glyph | 0 of 544 | 0 of 556 | 0 of 565 | 0 of 560 |
+| Text groups under the required contrast, other than disabled buttons and the J1 arrow, since fixed | 0 of 544 | 0 of 556 | 0 of 565 | 0 of 560 |
 | Fields with edge and fill under 3:1 (lowest) | 0 of 80 (3.35) | 0 of 102 (3.72) | 0 of 102 (3.40) | 0 of 102 (3.72) |
 | Focus rings missing or under 3:1 (lowest) | 0 of 120 (5.44) | 0 of 182 (5.44) | 0 of 166 (5.44) | 0 of 190 (5.37) |
 | Focused controls wholly hidden, in how many steps (a tall table with no visible sample point was measured with `tall-strip.py`; each has a visible strip) | 0 of 1,737 | 0 of 1,808 | 0 of 1,832 | 0 of 1,800 |
@@ -114,7 +115,20 @@ table scrolls in its own frame. The fault is older than this branch. Every panel
 | Before | 97 / 167 | 197 / 267 | 136 / 206 | 92 / 162 | 33 / 103 | 33 / 103 |
 | After | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
-@@DESIGNS@@
+In the other three designs it was 0 before and stays 0. Six seasons plus `/grid-solver`, `/players/compare` (two players) and
+`/clubs/compare`, at 390 and 320 px in both engines, 36 loads per design:
+
+| After, every panel open | Classic | Footy Record | Stats Desk | Club Archive |
+|---|---|---|---|---|
+| Loads with sideways page scroll (before) | 0 (24) | 0 (0) | 0 (0) | 0 (0) |
+| Wide tables inside the screen | 1,580 of 1,580 | 1,420 of 1,420 | 1,122 of 1,122 | 1,418 of 1,418 |
+| Reached by keyboard | 1,580 | 1,420 | 1,122 | 1,418 |
+| Scrolled by keyboard | 1,580 | 1,420 | 1,121 (see below) | 1,418 |
+| Desktop (768, 1024, 1440 px): position of every element and screenshots same as before | 54 of 54 loads | 54 of 54 | 54 of 54 | 54 of 54 |
+
+Stats Desk's one miss (Chromium, 320 px, `/seasons/2025`; another single frame on the "before" build) was the probe's 150 ms wait
+on a loaded host: the same page repeated with 400 ms gave 87 of 87. These loads were made on builds of `80236b1c`; the only page
+code that changed after it is the sort arrow's opacity. The `/admin/content` table below was repeated on the final code, all 0.
 
 "Reached by keyboard" means real Tab presses from the top of the page, then the right arrow key, with the frame seen to move.
 Firefox focuses the frame itself; Chromium does so only when nothing inside takes focus, and otherwise the links inside do.
@@ -142,20 +156,21 @@ fields. Screenshots at 1440 px (both engines) and 641 px (Firefox) are byte-iden
 
 ## 4. Owner decisions, 24 December 2026
 
-Both answers were typed by the owner in the coordinator session on 24 December 2026:
+The owner's answers, typed in the coordinator session on 24 December 2026:
 
 - J2: "fix the Footy Record More button focus ring now".
 - All other rows: "keep the other accessibility items as recommended".
+- J1, later the same day: "ACCESSIBILITY SORT ARROWS - APPROVED. Darken the sort arrows where improved contrast is required."
 
 The keeps rest on the statement that none of these rows is a measured WCAG 2.2 A or AA failure. The independent review's first
-round (rev-406, at `dc3fc825`) agrees with it for every row, but notes that for J1 it rests on a judgement (SC 1.4.11 is arguable); a row that later turns out to be a failure goes back to the owner.
+round (rev-406, at `dc3fc825`) agrees with it for every row, but noted that for J1 it rested on a judgement (SC 1.4.11 is arguable), which is why J1 went back to the owner; a row that later turns out to be a failure goes back to the owner.
 
 | # | What you would see | Decision | Image |
 |---|---|---|---|
 | R1 | Firefox: Tab to a table taller than the screen shows only its top edge; worst case 24 px on a match page. The next arrow key or Tab brings it up | **Keep as it is** | [R1](shots/R1.png) |
 | R3 | The unanswered consent banner takes 39 to 41 % of a 320x568 screen (25 to 26 % at 390x800). It goes for good once answered, and hides no focused control | **Keep as it is** | [R3](shots/R3.png) |
 | R8 | Footy Record season page at 320: "Western Bulldogs" is cut by the table edge when focused. Most of it shows, and the table scrolls | **Keep as it is** | [R8](shots/R8.png) |
-| J1 | The faint up-down arrow on sortable headings (1.3:1 in Classic). This is a judgement, not a measured pass: the arrow is judged not required to identify the control, because the heading is the control and the active arrow is full strength. It is the only resting sign that a heading sorts, so SC 1.4.11 is arguable (review LOW-3) | **Keep as it is**, given before this judgement was stated to the owner; to be put to the owner again | [J1](shots/J1.png) |
+| J1 | The faint up-down arrow on sortable headings (1.3:1 in Classic). It had been judged not required to identify the control (the heading is the control and the active arrow is full strength), but it is the only resting sign that a heading sorts, so SC 1.4.11 is arguable (review LOW-3) | **First kept** ("keep the other accessibility items as recommended"), before that judgement was stated to the owner. **Then approved for change** once it was explained: "Darken the sort arrows where improved contrast is required." **Fixed** (E8, section 4.3) | [before and after](shots/J1-sort-arrows-before-after.png); [as first shown](shots/J1.png) |
 | J2 | Footy Record "More" button: the ring's top and bottom fell on cream (1.28:1), and the open panel covered the bottom | **Fix now: fixed** (E4, section 4.1) | [before and after](shots/J2-before-after.png) |
 | J4 | Club Archive at 390: the header search box has no hint text; the label beside it says the same | **Keep as it is** | [J4](shots/J4.png) |
 | J7 | Classic light: "faint" and "muted" grey look the same (5.38 and 5.50:1). Both are readable | **Keep as it is** | [J7](shots/J7.png) |
@@ -230,6 +245,36 @@ banner shows.
 **Recording the result.** Note the date, device, browser version and each step as pass or fail. A check passes only when every
 step that applies passes. Any fail stays with ISSUE-406 (or a new issue) with the step number and a photo or the words heard.
 
+### 4.3 J1 fix (E8)
+
+**Change.** `src/components/SortableHeader.tsx`, the one component behind every sortable heading in all four designs: the resting
+arrow is drawn at 0.8 of its heading's colour instead of 0.2. Nothing else in the component or any stylesheet changed.
+
+**Measured** (`tools/sort-arrows.cjs`: painted colour against the painted background behind it; Firefox 153 on Windows and
+Chromium 151; 1440, 390 and 320 px; 14 pages with data):
+
+| Lowest resting arrow, before / after | Classic | Footy Record | Stats Desk | Club Archive |
+|---|---|---|---|---|
+| Light: at rest, hovered and focused alike | 1.31 / 3.57 | 1.51 / 8.51 | 1.35 / 4.31 | 1.38 / 4.83 |
+| Dark: at rest, hovered and focused alike | 1.26 / 3.89 | 1.73 / 10.09 | 1.55 / 6.41 | 1.54 / 5.76 |
+| Active arrow (unchanged), light / dark | 5.38 / 5.53 | 15.46 / 15.45 | 7.03 / 9.32 | 8.12 / 8.19 |
+| Resting arrows measured, pinned headings included | 1,668 | 288 | 288 | 288 |
+
+- Every focused heading shows its ring; no page scrolls sideways at any width.
+- Heading size and place, 2,964 headings before and after: the same, except 15 in one Firefox load of `/seasons/2025` with every
+  panel open, 1 px lower at more than 55,000 px down the page. The other eleven loads of that page do not show it.
+- Not counted: the soft shadow at the edge of a table that scrolls, which can pass behind a heading at the very edge.
+
+Worked out from the colour tokens for every surface a table can sit on, row-hover colour included, the lowest is 3.17:1
+(Classic light, `--bg-hover`). Headings never take the striped or hovered row colour today; the test covers it all the same.
+
+**States.** Told apart by shape, not by colour alone: up-down arrow, sortable; up arrow, sorted ascending; down arrow, sorted
+descending; no arrow and no control, a column that does not sort (the only "disabled" state the tables have). `aria-sort` is
+unchanged. [Before and after](shots/J1-sort-arrows-before-after.png).
+
+**Test.** "ISSUE-406 J1" in `tests/site-design.test.ts` checks the four states and the ratio on every surface of every design; it
+fails on the old value (1.31:1).
+
 ## 5. axe-core and tests
 
 axe-core lane (`playwright.a11y.config.ts`, Linux Chromium, 40 pages per design; desktop and mobile, light and dark):
@@ -263,14 +308,25 @@ J2 fix, all at `969175ea5caeadbbaba5c818001c9f04afa72e96` (later commits change 
 | axe-core lane, Footy Record | same | 40/40, 0 WCAG A/AA violations, `landmark-unique` 8, incomplete 28: as before | 0 |
 | `tests/site-design.test.ts` | Windows | 521 passed, 0 failed | 0 |
 
-Review fixes (E5 to E7), all at `80236b1cfc36acae621629fa1676176274fedb71`, which includes `origin/main` `8724467f`; totals from
+Final code (E5 to E8), all at `3061f2922f76db0904658ae52942f8096bf66f9a`, which includes `origin/main` `3a40d882`; totals from
 each suite's own log:
 
-@@TESTS@@
+| Check | Host | Result | Exit |
+|---|---|---|---|
+| `npm run test:unit`, first run | streamanator, Node 22.23.2 | 15,121 passed, **6 failed**, 25 skipped: all six in `db-test-rebuild`, a random fault in the test itself (its temporary folder name contained "RC", which the test replaces in its own code) | 1 |
+| `tests/db-test-rebuild.test.ts` alone | same | 1,221 passed, 0 failed, 1 skipped | 0 |
+| `npm run test:unit`, second full run | same | 15,127 passed, 0 failed, 25 skipped; 220 files passed, 1 skipped | 0 |
+| `npm run typecheck` | same | clean | 0 |
+| `npm run lint:gate` | same | 338 errors in 43 files = the baseline | 0 |
+| axe-core lane, each of the four designs | same | 40/40 each, 0 WCAG A/AA violations; best practice and incomplete counts as in the first table | 0 each |
+| `tests/site-design.test.ts` | Windows | 525 passed, 0 failed | 0 |
+
+An earlier full run, at `80236b1c` (before J1), had 15 failures in `deploy-release`, all following from one port already in use on
+the shared host; that file alone passed 133 of 133.
 
 ## 6. Tools
 
 `tools/`: `fields-live.cjs` (staff fields), `ff-design.sh` (one design's pass: `c-probe.cjs`, `a-probe.cjs`, `wf-probe.cjs`,
 `residual-shots.cjs`), `ff-summ.py` and `tall-strip.py` (the section 3 counts), `c3-pair.cjs`, `date-default.cjs`, `run-win.sh` (server and tunnel),
 `run-axe.sh`, `axe-summ.cjs`; for J2, `ring-sides.cjs` and `ring-summ.py`; for the review
-fixes, `panels.cjs`, `panels-compare.cjs`, `disabled.cjs` and `admin-content.cjs`. Raw JSON stays in the cycle return directory.
+fixes, `panels.cjs`, `panels-compare.cjs`, `disabled.cjs`, `admin-content.cjs`; for J1, `sort-arrows.cjs`. Raw JSON stays in the cycle return directory.
