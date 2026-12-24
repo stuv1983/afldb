@@ -1038,6 +1038,18 @@ describe('mass rules on the authentic 2027 feed (AFLDB-ISSUE-433 M-1, M-2)', () 
     expect(o.status).toBe('no_changes');
   });
 
+  it('a season reissued and first seen when it is all played settles: a result explains a gone game too', async () => {
+    await run(base(), { ageHours: 9 });
+    const before = await rows();
+    const playedFeed = reissued(base(), () => true, '1').map((m) => ({
+      ...m, status: 'CONCLUDED', home: { ...m.home, score: round1.home.score }, away: { ...m.away, score: round1.away.score },
+    }));
+    const o = await run(playedFeed, { ageHours: 8 });
+    expect(codes(o)).toEqual([]);
+    expect(o.unmentionedOwnedRows).toHaveLength(218);
+    expect(await rows()).toEqual(before);
+  });
+
   it('a gutted or cut-off feed is still refused, also when many old rows already stand', async () => {
     await run(base(), { ageHours: 9 });
     const half = (feed: Json[]) => feed.filter((m) => roundOf(m) <= 12);
@@ -1066,6 +1078,9 @@ describe('mass rules on the authentic 2027 feed (AFLDB-ISSUE-433 M-1, M-2)', () 
     expect(await rows(), 'no stored fixture is changed').toEqual(before);
     const [batch] = await owner<{ ack: Json }[]>`SELECT validation_result->'acknowledged' AS ack FROM import_batches WHERE id = ${o.batchId!}`;
     expect(batch.ack).toEqual({ massDisappearance: { count: gone, feed: FEED.slice(0, 12) }, manifestSha256: FEED });
+    const repeat = await withAck(gone, FEED.slice(0, 12));
+    expect(repeat.batchId, 'every acknowledged run leaves its own record').not.toBeNull();
+    expect(repeat.batchId).not.toBe(o.batchId);
     // Not for the next run, not for a later feed, and not where nothing is gone.
     expect(codes(await run(fewer, { ageHours: 8, manifest: FEED }))).toEqual(['mass_disappearance']);
     expect(codes(await withAck(gone, FEED.slice(0, 12), { ageHours: 7, manifest: 'c'.repeat(64) }))).toEqual(['acknowledgement_mismatch']);
