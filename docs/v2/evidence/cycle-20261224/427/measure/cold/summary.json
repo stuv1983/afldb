@@ -1,0 +1,341 @@
+{
+ "dir": "measure/cold",
+ "states": {
+  "committed": {
+   "equivalence": {
+    "equal": true,
+    "O": {
+     "planned": "Hash Join(Right Anti)",
+     "result": {
+      "opened": 3519,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7035,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "committed",
+      "backlogStats": "f",
+      "unlinked": 3519
+     }
+    },
+    "M": {
+     "planned": "Hash Join(Anti)",
+     "result": {
+      "opened": 3519,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7035,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "committed",
+      "backlogStats": "f",
+      "unlinked": 3519
+     }
+    }
+   },
+   "base": {
+    "data_issues": 3523,
+    "unlinked_issues": 3516,
+    "persons": 5057,
+    "backlog": 0,
+    "backlog_stats": "f 1"
+   },
+   "summary": {
+    "M pass1": {
+     "runs": 3,
+     "completed": 3,
+     "executionMs": {
+      "n": 3,
+      "median": 5034.26,
+      "min": 4160.265,
+      "max": 5164.904
+     },
+     "planningMs": {
+      "n": 3,
+      "median": 1.189,
+      "min": 0.994,
+      "max": 1.245
+     },
+     "sharedHit": {
+      "n": 3,
+      "median": 2694560,
+      "min": 2694560,
+      "max": 2694560
+     },
+     "shapes": "Hash Join(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 5.26,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "M pass2": {
+     "runs": 3,
+     "completed": 3,
+     "executionMs": {
+      "n": 3,
+      "median": 4993.493,
+      "min": 4207.072,
+      "max": 5090.386
+     },
+     "planningMs": {
+      "n": 3,
+      "median": 1.06,
+      "min": 0.836,
+      "max": 1.133
+     },
+     "sharedHit": {
+      "n": 3,
+      "median": 2698340,
+      "min": 2698340,
+      "max": 2698340
+     },
+     "shapes": "Hash Join(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 5.08,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":752,\"dp\":232}"
+     ]
+    },
+    "O pass1": {
+     "runs": 3,
+     "completed": 3,
+     "executionMs": {
+      "n": 3,
+      "median": 5000.12,
+      "min": 4954.574,
+      "max": 5015.41
+     },
+     "planningMs": {
+      "n": 3,
+      "median": 1.233,
+      "min": 1.226,
+      "max": 1.27
+     },
+     "sharedHit": {
+      "n": 3,
+      "median": 2697937,
+      "min": 2697937,
+      "max": 2697937
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 5.14,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass2": {
+     "runs": 3,
+     "completed": 3,
+     "executionMs": {
+      "n": 3,
+      "median": 4857.843,
+      "min": 4829.363,
+      "max": 4957.102
+     },
+     "planningMs": {
+      "n": 3,
+      "median": 1.129,
+      "min": 1.124,
+      "max": 1.151
+     },
+     "sharedHit": {
+      "n": 3,
+      "median": 2706331,
+      "min": 2706331,
+      "max": 2706331
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 4.96,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":753,\"dp\":232}"
+     ]
+    }
+   }
+  },
+  "stale": {
+   "equivalence": {
+    "equal": true,
+    "O": {
+     "planned": "Hash Join(Right Anti)",
+     "result": {
+      "opened": 3519,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7035,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "stale",
+      "backlogStats": "f",
+      "unlinked": 3519
+     }
+    },
+    "M": {
+     "planned": "Nested Loop(Anti)",
+     "result": {
+      "opened": 3519,
+      "refreshed": 0,
+      "resolved": 0,
+      "superseded": 0
+     },
+     "rows": 7035,
+     "open": 3519,
+     "resolvedNow": 0,
+     "info": {
+      "state": "stale",
+      "backlogStats": "f",
+      "unlinked": 3519
+     }
+    }
+   },
+   "base": {
+    "data_issues": 3523,
+    "unlinked_issues": 3516,
+    "persons": 5057,
+    "backlog": 0,
+    "backlog_stats": "f 1"
+   },
+   "summary": {
+    "M pass1": {
+     "runs": 3,
+     "completed": 3,
+     "executionMs": {
+      "n": 3,
+      "median": 3673.495,
+      "min": 3539.767,
+      "max": 3687.266
+     },
+     "planningMs": {
+      "n": 3,
+      "median": 1.096,
+      "min": 1.086,
+      "max": 1.156
+     },
+     "sharedHit": {
+      "n": 3,
+      "median": 2694429,
+      "min": 2694429,
+      "max": 2694429
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 9.11,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "M pass2": {
+     "runs": 3,
+     "completed": 3,
+     "executionMs": {
+      "n": 3,
+      "median": 3582.814,
+      "min": 3539.45,
+      "max": 3701.358
+     },
+     "planningMs": {
+      "n": 3,
+      "median": 1.034,
+      "min": 1.024,
+      "max": 1.042
+     },
+     "sharedHit": {
+      "n": 3,
+      "median": 2694691,
+      "min": 2694691,
+      "max": 2694691
+     },
+     "shapes": "Nested Loop(Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "1",
+     "loadMedian": 8.62,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass1": {
+     "runs": 2,
+     "completed": 2,
+     "executionMs": {
+      "n": 2,
+      "median": 3596.442,
+      "min": 3528.818,
+      "max": 3664.066
+     },
+     "planningMs": {
+      "n": 2,
+      "median": 1.1895,
+      "min": 1.159,
+      "max": 1.22
+     },
+     "sharedHit": {
+      "n": 2,
+      "median": 2697701,
+      "min": 2697701,
+      "max": 2697701
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 7.46,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":751,\"dp\":232}"
+     ]
+    },
+    "O pass2": {
+     "runs": 2,
+     "completed": 2,
+     "executionMs": {
+      "n": 2,
+      "median": 3572.1099999999997,
+      "min": 3521.029,
+      "max": 3623.191
+     },
+     "planningMs": {
+      "n": 2,
+      "median": 1.1335000000000002,
+      "min": 1.088,
+      "max": 1.179
+     },
+     "sharedHit": {
+      "n": 2,
+      "median": 2704837,
+      "min": 2704837,
+      "max": 2704837
+     },
+     "shapes": "Hash Join(Right Anti)",
+     "lookupLoops": "3519",
+     "acceptedLoops": "-",
+     "loadMedian": 7.300000000000001,
+     "notCompleted": [],
+     "pagesBefore": [
+      "{\"di\":753,\"dp\":232}"
+     ]
+    }
+   }
+  }
+ }
+}

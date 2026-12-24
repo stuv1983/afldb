@@ -1,0 +1,10 @@
+== imports start 2026-12-23T23:32:50Z reps 1 cap 3600000ms
+privileges afldb_v2_g427idevo1_test rc=0
+RUN variant=O rep=1 step=unbridged rc=0 wall_s=1543.236063950 fp_rc=0
+RUN variant=O rep=1 step=repeat rc=0 wall_s=47.917192537 fp_rc=0
+RUN variant=O rep=1 step=bridged rc=0 wall_s=58.236403288 fp_rc=0
+privileges afldb_v2_g427idevm1_test rc=0
+RUN variant=M rep=1 step=unbridged rc=0 wall_s=42.303635755 fp_rc=0
+RUN variant=M rep=1 step=repeat rc=0 wall_s=45.408265145 fp_rc=0
+RUN variant=M rep=1 step=bridged rc=0 wall_s=45.502424207 fp_rc=0
+== imports done 2026-12-24T00:03:56Z

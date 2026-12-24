@@ -1,0 +1,20 @@
+pg_restore: error: could not execute query: ERROR:  must be owner of extension pg_trgm
+pg_restore: error: could not execute query: ERROR:  must be owner of extension unaccent
+pg_restore: error: could not execute query: ERROR:  insert or update on table "brownlow_season_authority" violates foreign key constraint "brownlow_season_authority_published_by_fkey"
+pg_restore: error: could not execute query: ERROR:  insert or update on table "brownlow_season_authority" violates foreign key constraint "brownlow_season_authority_updated_by_fkey"
+pg_restore: error: could not execute query: ERROR:  insert or update on table "brownlow_vote_entry_state" violates foreign key constraint "brownlow_vote_entry_state_created_by_fkey"
+pg_restore: error: could not execute query: ERROR:  insert or update on table "brownlow_vote_entry_state" violates foreign key constraint "brownlow_vote_entry_state_updated_by_fkey"
+pg_restore: error: could not execute query: ERROR:  insert or update on table "data_overrides" violates foreign key constraint "data_overrides_admin_user_id_fkey"
+pg_restore: error: could not execute query: ERROR:  insert or update on table "player_link_resolutions" violates foreign key constraint "player_link_resolutions_admin_user_id_fkey"
+pg_restore: error: could not execute query: ERROR:  insert or update on table "site_settings" violates foreign key constraint "site_settings_updated_by_fkey"
+pg_restore: warning: errors ignored on restore: 9
+pg_restore rc=1 41s; errors: 9
+      1 pg_restore: error: could not execute query: ERROR:  insert or update on table "brownlow_season_authority" violates foreign key constraint "brownlow_season_authority_published_by_fkey"
+      1 pg_restore: error: could not execute query: ERROR:  insert or update on table "brownlow_season_authority" violates foreign key constraint "brownlow_season_authority_updated_by_fkey"
+      1 pg_restore: error: could not execute query: ERROR:  insert or update on table "brownlow_vote_entry_state" violates foreign key constraint "brownlow_vote_entry_state_created_by_fkey"
+      1 pg_restore: error: could not execute query: ERROR:  insert or update on table "brownlow_vote_entry_state" violates foreign key constraint "brownlow_vote_entry_state_updated_by_fkey"
+      1 pg_restore: error: could not execute query: ERROR:  insert or update on table "data_overrides" violates foreign key constraint "data_overrides_admin_user_id_fkey"
+      1 pg_restore: error: could not execute query: ERROR:  insert or update on table "player_link_resolutions" violates foreign key constraint "player_link_resolutions_admin_user_id_fkey"
+      1 pg_restore: error: could not execute query: ERROR:  insert or update on table "site_settings" violates foreign key constraint "site_settings_updated_by_fkey"
+      1 pg_restore: error: could not execute query: ERROR:  must be owner of extension pg_trgm
+      1 pg_restore: error: could not execute query: ERROR:  must be owner of extension unaccent

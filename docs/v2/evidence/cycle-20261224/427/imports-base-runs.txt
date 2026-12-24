@@ -1,0 +1,24 @@
+== phase2 start 2026-12-23T22:54:14Z
+== measure dev start 2026-12-23T22:55:03Z template afldb_v2_g427dev_test reps 5 states dev,stale,forced,committed
+== measure dev done 2026-12-23T23:41:17Z
+== imports start 2026-12-23T23:41:17Z reps 3 cap 1800000ms
+RUN variant=O rep=1 step=unbridged rc=0 wall_s=42.350738294 fp_rc=0
+RUN variant=O rep=1 step=repeat rc=0 wall_s=45.606179880 fp_rc=0
+RUN variant=O rep=1 step=bridged rc=0 wall_s=47.399547146 fp_rc=0
+RUN variant=M rep=1 step=unbridged rc=0 wall_s=42.852283337 fp_rc=0
+RUN variant=M rep=1 step=repeat rc=0 wall_s=46.711960862 fp_rc=0
+RUN variant=M rep=1 step=bridged rc=0 wall_s=48.152739393 fp_rc=0
+RUN variant=M rep=2 step=unbridged rc=0 wall_s=43.869300519 fp_rc=0
+RUN variant=M rep=2 step=repeat rc=0 wall_s=48.742261208 fp_rc=0
+RUN variant=M rep=2 step=bridged rc=0 wall_s=50.139059119 fp_rc=0
+RUN variant=O rep=2 step=unbridged rc=0 wall_s=43.887471845 fp_rc=0
+RUN variant=O rep=2 step=repeat rc=0 wall_s=46.568393539 fp_rc=0
+RUN variant=O rep=2 step=bridged rc=0 wall_s=46.286712034 fp_rc=0
+RUN variant=O rep=3 step=unbridged rc=0 wall_s=41.734761219 fp_rc=0
+RUN variant=O rep=3 step=repeat rc=0 wall_s=45.020735726 fp_rc=0
+RUN variant=O rep=3 step=bridged rc=0 wall_s=46.105438524 fp_rc=0
+RUN variant=M rep=3 step=unbridged rc=0 wall_s=38.870834559 fp_rc=0
+RUN variant=M rep=3 step=repeat rc=0 wall_s=38.296127925 fp_rc=0
+RUN variant=M rep=3 step=bridged rc=0 wall_s=37.327266162 fp_rc=0
+== imports done 2026-12-23T23:55:44Z
+== phase2 done 2026-12-23T23:55:44Z

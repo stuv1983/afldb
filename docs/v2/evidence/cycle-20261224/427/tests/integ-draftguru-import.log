@@ -1,0 +1,37 @@
+isolated-pg: afldb_v2_g427t_test verified (cluster afldb_v2_isolated, 127.0.0.1:55925); running env
+
+ RUN  v4.1.10 /mnt/ssd/afldb-cycle-20261224/G/src
+
+ ✓ tests/integration/draftguru-import.test.ts (35 tests) 1401494ms
+       ✓ imports the accepted Stage A population  40364ms
+       ✓ is idempotent over identical inputs  43709ms
+       ✓ records the unbridged matching backlog as one open issue per person, and a re-run adds none (AFLDB-ISSUE-416)  65333ms
+       ✓ resolves the backlog issue when an administrator links the person, in the same transaction (AFLDB-ISSUE-416)  941ms
+       ✓ keeps an administrator acceptance through an unchanged re-import and reopens on changed games (AFLDB-ISSUE-419)  78728ms
+       ✓ does not touch an admin-created pick it does not own  68940ms
+       ✓ links a person through an admissible bridge  88335ms
+       ✓ halts and rolls back when a bridge contradicts an explicit decision  18894ms
+       ✓ is idempotent when the same bridge dataset is loaded twice  110924ms
+       ✓ halts and creates no replacement when a bridge names an unregistered afltables target  52051ms
+       ✓ export_person_bridge --resolve-against withholds an unregistered identity, and the filtered deployment dataset imports with 0 HALTs  81784ms
+       ✓ halts, creates no replacement player, and changes nothing  58466ms
+       ✓ leaves an admin-owned row sharing a source row's natural key untouched  36198ms
+       ✓ preserves an admin link across a source reload  98524ms
+       ✓ halts when one person carries contradictory decisions across two picks  52025ms
+       ✓ replays a durable admin override after a destructive DraftGuru reload  71083ms
+       ✓ replays a real selection_facts correction, and leaves every other source field alone  105752ms
+       ✓ leaves an administrator-created player and selection standing through a reload  33175ms
+       ✓ rolls back partial source mutations and records a failed batch  59646ms
+     ✓ an identity reload that carries the audited pick (NULL pick_number) unchanged is not refused  29414ms
+     ✓ refuses an audited pick the snapshot does not carry — normal run and --dry-run — and writes nothing  31011ms
+     ✓ a changed dg_person_id on an audited person is a refused rewrite (D-5)  10747ms
+     ✓ a reviewed reconciliation naming the exact keys and digest is the only way past; REPLACE_CLUB needs an owner ruling  65341ms
+     ✓ a column an active override covers is not an effect: the replay restores it (ISSUE-160)  40171ms
+     ✓ matches a reload key with a NULL component NULL-safely, as reload_keyed does  489ms
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  10:00:00
+   Duration  1405.08s (transform 798ms, setup 1.72s, import 1.47s, tests 1401.49s, environment 0ms)
+
+JSON report written to /mnt/ssd/afldb-cycle-20261224/G/tests/integ-draftguru-import.json

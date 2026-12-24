@@ -1,0 +1,297 @@
+[
+ {
+  "step": "none",
+  "cls": [
+   {
+    "relname": "data_issues",
+    "relpages": 751,
+    "reltuples": 3523,
+    "pages": 751
+   },
+   {
+    "relname": "draft_persons",
+    "relpages": 232,
+    "reltuples": 5057,
+    "pages": 232
+   },
+   {
+    "relname": "ix_data_issues_open",
+    "relpages": 6,
+    "reltuples": 7,
+    "pages": 6
+   },
+   {
+    "relname": "ix_draft_persons_backlog",
+    "relpages": 12,
+    "reltuples": 0,
+    "pages": 12
+   },
+   {
+    "relname": "uq_data_issues_open_by_key",
+    "relpages": 57,
+    "reltuples": 0,
+    "pages": 57
+   }
+  ],
+  "O": {
+   "desired": "Hash Join(Right Anti)",
+   "desiredCost": 808.27,
+   "backlogRows": 1,
+   "backlogScan": "Index Scan",
+   "lookupCost": 803.85,
+   "materialize": false,
+   "inner": [
+    "Outer:Nested Loop",
+    "Inner:Hash"
+   ]
+  },
+  "M": {
+   "desired": "Nested Loop(Anti)",
+   "desiredCost": 0.08,
+   "backlogRows": 1,
+   "backlogScan": "Index Scan",
+   "lookupCost": 803.85,
+   "materialize": false,
+   "inner": [
+    "Outer:CTE Scan b_1",
+    "Inner:CTE Scan a"
+   ]
+  }
+ },
+ {
+  "step": "writer",
+  "cls": [
+   {
+    "relname": "data_issues",
+    "relpages": 751,
+    "reltuples": 3523,
+    "pages": 751
+   },
+   {
+    "relname": "draft_persons",
+    "relpages": 232,
+    "reltuples": 5057,
+    "pages": 358
+   },
+   {
+    "relname": "ix_data_issues_open",
+    "relpages": 6,
+    "reltuples": 7,
+    "pages": 10
+   },
+   {
+    "relname": "ix_draft_persons_backlog",
+    "relpages": 12,
+    "reltuples": 0,
+    "pages": 21
+   },
+   {
+    "relname": "uq_data_issues_open_by_key",
+    "relpages": 57,
+    "reltuples": 0,
+    "pages": 111
+   }
+  ],
+  "O": {
+   "desired": "Hash Join(Right Anti)",
+   "desiredCost": 808.39,
+   "backlogRows": 1,
+   "backlogScan": "Index Scan",
+   "lookupCost": 803.85,
+   "materialize": false,
+   "inner": [
+    "Outer:Nested Loop",
+    "Inner:Hash"
+   ]
+  },
+  "M": {
+   "desired": "Nested Loop(Anti)",
+   "desiredCost": 0.08,
+   "backlogRows": 1,
+   "backlogScan": "Index Scan",
+   "lookupCost": 803.85,
+   "materialize": false,
+   "inner": [
+    "Outer:CTE Scan b_1",
+    "Inner:CTE Scan a"
+   ]
+  }
+ },
+ {
+  "step": "writer",
+  "cls": [
+   {
+    "relname": "data_issues",
+    "relpages": 751,
+    "reltuples": 3523,
+    "pages": 1110
+   },
+   {
+    "relname": "draft_persons",
+    "relpages": 232,
+    "reltuples": 5057,
+    "pages": 578
+   },
+   {
+    "relname": "ix_data_issues_open",
+    "relpages": 6,
+    "reltuples": 7,
+    "pages": 14
+   },
+   {
+    "relname": "ix_draft_persons_backlog",
+    "relpages": 12,
+    "reltuples": 0,
+    "pages": 21
+   },
+   {
+    "relname": "uq_data_issues_open_by_key",
+    "relpages": 57,
+    "reltuples": 0,
+    "pages": 111
+   }
+  ],
+  "O": {
+   "desired": "Hash Join(Right Anti)",
+   "desiredCost": 1201.97,
+   "backlogRows": 1,
+   "backlogScan": "Index Scan",
+   "lookupCost": 1188.11,
+   "materialize": false,
+   "inner": [
+    "Outer:Nested Loop",
+    "Inner:Hash"
+   ]
+  },
+  "M": {
+   "desired": "Nested Loop(Anti)",
+   "desiredCost": 0.08,
+   "backlogRows": 1,
+   "backlogScan": "Index Scan",
+   "lookupCost": 1188.11,
+   "materialize": false,
+   "inner": [
+    "Outer:CTE Scan b_1",
+    "Inner:CTE Scan a"
+   ]
+  }
+ },
+ {
+  "step": "vacuum_data_issues",
+  "cls": [
+   {
+    "relname": "data_issues",
+    "relpages": 751,
+    "reltuples": 1845,
+    "pages": 751
+   },
+   {
+    "relname": "draft_persons",
+    "relpages": 232,
+    "reltuples": 5057,
+    "pages": 688
+   },
+   {
+    "relname": "ix_data_issues_open",
+    "relpages": 14,
+    "reltuples": 7,
+    "pages": 14
+   },
+   {
+    "relname": "ix_draft_persons_backlog",
+    "relpages": 12,
+    "reltuples": 0,
+    "pages": 22
+   },
+   {
+    "relname": "uq_data_issues_open_by_key",
+    "relpages": 111,
+    "reltuples": 0,
+    "pages": 111
+   }
+  ],
+  "O": {
+   "desired": "Hash Join(Right Anti)",
+   "desiredCost": 783.03,
+   "backlogRows": 1,
+   "backlogScan": "Index Scan",
+   "lookupCost": 778.67,
+   "materialize": false,
+   "inner": [
+    "Outer:Nested Loop",
+    "Inner:Hash"
+   ]
+  },
+  "M": {
+   "desired": "Nested Loop(Anti)",
+   "desiredCost": 0.08,
+   "backlogRows": 1,
+   "backlogScan": "Index Scan",
+   "lookupCost": 778.67,
+   "materialize": false,
+   "inner": [
+    "Outer:CTE Scan b_1",
+    "Inner:CTE Scan a"
+   ]
+  }
+ },
+ {
+  "step": "vacuum_draft_persons",
+  "cls": [
+   {
+    "relname": "data_issues",
+    "relpages": 751,
+    "reltuples": 1845,
+    "pages": 751
+   },
+   {
+    "relname": "draft_persons",
+    "relpages": 232,
+    "reltuples": 5057,
+    "pages": 232
+   },
+   {
+    "relname": "ix_data_issues_open",
+    "relpages": 14,
+    "reltuples": 7,
+    "pages": 14
+   },
+   {
+    "relname": "ix_draft_persons_backlog",
+    "relpages": 22,
+    "reltuples": 0,
+    "pages": 22
+   },
+   {
+    "relname": "uq_data_issues_open_by_key",
+    "relpages": 111,
+    "reltuples": 0,
+    "pages": 111
+   }
+  ],
+  "O": {
+   "desired": "Hash Join(Right Anti)",
+   "desiredCost": 783.03,
+   "backlogRows": 1,
+   "backlogScan": "Index Scan",
+   "lookupCost": 778.67,
+   "materialize": false,
+   "inner": [
+    "Outer:Nested Loop",
+    "Inner:Hash"
+   ]
+  },
+  "M": {
+   "desired": "Nested Loop(Anti)",
+   "desiredCost": 0.08,
+   "backlogRows": 1,
+   "backlogScan": "Index Scan",
+   "lookupCost": 778.67,
+   "materialize": false,
+   "inner": [
+    "Outer:CTE Scan b_1",
+    "Inner:CTE Scan a"
+   ]
+  }
+ }
+]

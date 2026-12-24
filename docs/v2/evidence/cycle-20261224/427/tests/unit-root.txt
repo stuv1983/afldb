@@ -1,0 +1,272 @@
+# DB-free suite (root), branch claude/c24-427 at e0a14182, streamanator, Node 22.23.2; per-file result lines and totals extracted from the full vitest log (kept on the host: /mnt/ssd/afldb-cycle-20261224/G/tests/unit-root.log); fixture console output omitted.
+ ✓ tests/db-test-rebuild.test.ts (1222 tests | 1 skipped) 56218ms
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-257 A4.4 — the player_match_stats authority replay predicted before the swap (DB-free) > the gate reads the candidate narrowly and PASSes a resolving record; a failure is a FAIL naming the key
+[FAIL] data_overrides player_match_stats replay predicted on the candidate (AFLDB-ISSUE-257 A4.4)
+stdout | tests/db-promotion-check.test.ts > AFLDB-ISSUE-233 D-233-3 — completed-season afl_api ownership on the live promotion target (DB-free) > one afl_api-owned match in a completed season: FAIL, naming the season and its count
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+[FAIL] afl_api completed-season ownership on the live target (AFLDB-ISSUE-233 D-233-3)
+ ✓ tests/db-promotion-check.test.ts (486 tests) 1617ms
+ ✓ tests/current-season-import.test.ts (361 tests) 1107ms
+ ✓ tests/site-design.test.ts (514 tests) 7826ms
+ ✓ tests/nl-parser.test.ts (684 tests) 826ms
+ ✓ tests/player-link-mutations.test.ts (214 tests) 1234ms
+ ✓ tests/season-rollover.test.ts (418 tests) 2884ms
+ ✓ tests/afl-api-cutover.test.ts (477 tests) 51030ms
+stdout | tests/correct-afl-api-identity-cli.test.ts > AFLDB-ISSUE-238 stage-aware PRE-SWAP SAT-1 / CRV: exactly the declared pending-D15 providers may lack a resolved row (production contract correction found by the DEV rehearsal) > CRV (gateAflApiCorrectedReplayVerification) applies the shared contract, not a second rule > the same world with nothing declared -> FAIL (24: undeclared missing linked provider)
+[FAIL] afl_api corrected identities — replay verification (CRV, §7.5)
+stdout | tests/correct-afl-api-identity-cli.test.ts > AFLDB-ISSUE-238 stage-aware PRE-SWAP SAT-1 / CRV: exactly the declared pending-D15 providers may lack a resolved row (production contract correction found by the DEV rehearsal) > CRV (gateAflApiCorrectedReplayVerification) applies the shared contract, not a second rule > 22. a pending provider already resolved pre-swap -> FAIL
+[FAIL] afl_api corrected identities — replay verification (CRV, §7.5)
+stdout | tests/correct-afl-api-identity-cli.test.ts > AFLDB-ISSUE-238 stage-aware PRE-SWAP SAT-1 / CRV: exactly the declared pending-D15 providers may lack a resolved row (production contract correction found by the DEV rehearsal) > CRV (gateAflApiCorrectedReplayVerification) applies the shared contract, not a second rule > 23. the corrected provider absent -> FAIL, whatever is declared
+[FAIL] afl_api corrected identities — replay verification (CRV, §7.5)
+ ✓ tests/correct-afl-api-identity-cli.test.ts (276 tests) 518ms
+ ✓ tests/afl-api-match.test.ts (247 tests) 940ms
+ ✓ tests/draftguru-acquisition.test.ts (169 tests) 28369ms
+ ✓ tests/deploy-release.test.ts (84 tests) 37300ms
+ ✓ tests/afl-api-ingestion-safety.test.ts (208 tests) 1937ms
+ ✓ tests/v2-admin-operations.test.ts (95 tests) 11594ms
+ ✓ tests/auth.test.ts (224 tests) 1024ms
+ ✓ tests/fitzroy-core-import.test.ts (118 tests | 1 skipped) 21898ms
+    "result": "FAIL",
+    "result": "FAIL",
+    "result": "FAIL",
+    "result": "FAIL",
+    "result": "FAIL",
+    "result": "FAIL",
+    "result": "FAIL",
+    "result": "FAIL",
+ ✓ tests/v2-shadow-parity.test.ts (201 tests) 9761ms
+       ✓ accepts only its own binding, records the privileges FAIL unwaived and keeps production NO-GO  415ms
+       ✓ is INCOMPLETE without the retained host evidence and FAIL on a substituted manifest, measured file, sidecar, archive or migration  4300ms
+ ✓ tests/data-overrides-source-contract.test.ts (78 tests) 644ms
+ ✓ tests/ingest-datasets.test.ts (305 tests) 210ms
+ ✓ tests/afl-api-identity-correction.test.ts (141 tests) 120ms
+ ✓ tests/v2-admin-operations-ui.test.ts (101 tests) 740ms
+ ✓ tests/gridley-compat.test.ts (72 tests) 36397ms
+ ✓ tests/workflow-preflight.test.ts (92 tests) 71299ms
+ ✓ tests/v2-curated-awards.test.ts (124 tests) 506ms
+ ✓ tests/reference-data.test.ts (72 tests) 7298ms
+ ✓ tests/nl-plan.test.ts (224 tests) 139ms
+ ✓ tests/format.test.ts (163 tests) 818ms
+ ✓ tests/v2-curated-awards-pglite.test.ts (35 tests) 6562ms
+ ✓ tests/register-issue224-s9-dev-write-gate.test.ts (154 tests) 585ms
+ ✓ tests/settle-season-revalidation.test.ts (108 tests) 890ms
+ ✓ tests/afl-api-settle-cli-gate.test.ts (81 tests) 622ms
+ ✓ tests/public-fixtures.test.ts (83 tests) 2025ms
+ ✓ tests/admin-fixture-actions.test.ts (89 tests) 285ms
+ ✓ tests/match-sheet.test.ts (97 tests) 114ms
+ ✓ tests/nl-regression-corpus.test.ts (163 tests) 321ms
+ ✓ tests/nl-describe.test.ts (94 tests) 91ms
+ ✓ tests/nl-semantic-mapping.test.ts (178 tests) 317ms
+ ✓ tests/prune-not-found.test.ts (39 tests) 6671ms
+ ✓ tests/v2-brownlow-reconciliation.test.ts (59 tests) 1814ms
+ ✓ tests/gap029-ops.test.ts (104 tests) 280ms
+ ✓ tests/v2-module-boundaries.test.ts (54 tests) 14600ms
+ ✓ tests/v2-brownlow-eligibility.test.ts (65 tests) 267ms
+ ✓ tests/player-matching.test.ts (100 tests) 133ms
+ ✓ tests/gridley-acquisition.test.ts (45 tests) 31051ms
+ ✓ tests/v2-season-seal.test.ts (62 tests) 434ms
+ ✓ tests/afl-api-settle-plan.test.ts (55 tests) 229ms
+ ✓ tests/afl-api-player-evidence.test.ts (58 tests) 132ms
+ ✓ tests/deploy-web-unit.test.ts (47 tests) 5331ms
+ ✓ tests/admin-current-season-settle.test.ts (58 tests) 116ms
+ ✓ tests/nl-ui-corpus.test.ts (51 tests) 560ms
+ ✓ tests/afl-api-adjudication-recovery.test.ts (26 tests) 178ms
+ ✓ tests/issue248-cleanup-dev-auth-fixtures.test.ts (138 tests) 142ms
+ ✓ tests/v2-shadow-award-reports.test.ts (59 tests) 7106ms
+ ✓ tests/dsn-policy.test.ts (73 tests) 112ms
+ ✓ tests/after-siren-normalisation.test.ts (32 tests) 19955ms
+ ✓ tests/afl-api-player-bridge-import.test.ts (36 tests) 170ms
+ ✓ tests/external-grids-import.test.ts (51 tests | 1 skipped) 5289ms
+ ✓ tests/admin-settings-actions.test.ts (41 tests) 164ms
+ ✓ tests/coach-reconciliation.test.ts (39 tests) 33876ms
+ ✓ tests/brownlow-season-artefact.test.ts (45 tests) 28866ms
+ ✓ tests/draftguru-import.test.ts (56 tests) 35557ms
+ ✓ tests/v2-coleman-projection.test.ts (48 tests) 104ms
+ ✓ tests/v2-coleman.test.ts (45 tests) 94ms
+ ✓ tests/brownlow-entry.test.ts (95 tests) 68ms
+ ✓ tests/v2-fixture-contract.test.ts (80 tests) 880ms
+ ✓ tests/awards-admin.test.ts (41 tests) 84ms
+ ✓ tests/afl-api-brownlow.test.ts (58 tests) 65ms
+ ✓ tests/site-design-parity.test.ts (1340 tests) 37921ms
+ ✓ tests/sibling-reconciliation.test.ts (13 tests) 12858ms
+ ✓ tests/admin-draft-actions.test.ts (60 tests) 99ms
+ ✓ tests/behind-holder.test.ts (34 tests) 1850ms
+ ✓ tests/site-settings.test.ts (57 tests) 59ms
+ ✓ tests/afl-api-lineup.test.ts (46 tests) 1997ms
+ ✓ tests/v2-coleman-publication-pglite.test.ts (23 tests) 3697ms
+ ✓ tests/nl-stress-corpus.test.ts (65 tests) 46ms
+ ✓ tests/b1a-successor-lib.test.ts (32 tests) 35136ms
+       ✓ anonymous request not redirected (200), with all 64 player samples good: FAIL, exit 1  1950ms
+       ✓ anonymous redirect with another status (302), with all 64 player samples good: FAIL, exit 1  1982ms
+       ✓ anonymous 307 to the wrong return path, with all 64 player samples good: FAIL, exit 1  1944ms
+       ✓ anonymous 307 without a Location, with all 64 player samples good: FAIL, exit 1  1907ms
+       ✓ anonymous 307 to a page other than the gate, with all 64 player samples good: FAIL, exit 1  1946ms
+       ✓ season page HTTP 500, with all 64 player samples good: FAIL, exit 1  1963ms
+       ✓ season page without the no-votes text, with all 64 player samples good: FAIL, exit 1  1991ms
+       ✓ Brownlow page 200, with all 64 player samples good: FAIL, exit 1  1995ms
+       ✓ one bad player sample with good controls: FAIL, exit 1  1954ms
+       ✓ mixed page, baseline: "No medal" with the interim pending label: every sample bad, FAIL, exit 1  2009ms
+       ✓ mixed page, baseline: "No medal" with the D-365-W pending label: every sample bad, FAIL, exit 1  1661ms
+       ✓ mixed page, after: the D-365-W label and tooltip with the interim wording: every sample bad, FAIL, exit 1  1591ms
+ ✓ tests/nl-stress-v2.test.ts (58 tests) 71ms
+ ✓ tests/special-records-admin.test.ts (43 tests) 63ms
+ ✓ tests/issue246-retire-issue109-fixture.test.ts (88 tests) 76ms
+ ✓ tests/v2-shadow-capture.test.ts (82 tests) 91ms
+ ✓ tests/beta-verify.test.ts (40 tests) 98ms
+ ✓ tests/afl-api-player-bridge-cli.test.ts (28 tests) 121ms
+ ✓ tests/v2-historical-manifest.test.ts (38 tests) 69ms
+ ✓ tests/submission-review-actions.test.ts (42 tests) 63ms
+ ✓ tests/nl-issue-204-corpus-fix.test.ts (34 tests) 3098ms
+ ✓ tests/club-comparison-view.test.ts (35 tests) 288ms
+ ✓ tests/first-kick-goal-source.test.ts (23 tests) 565ms
+ ✓ tests/seo.test.ts (30 tests) 653ms
+ ✓ tests/player-matching-describe.test.ts (38 tests) 36ms
+ ✓ tests/named-medals-source.test.ts (44 tests) 3396ms
+ ✓ tests/nl-audit-acceptance.test.ts (10 tests) 178ms
+ ✓ tests/awards-replace-panel.test.ts (25 tests) 69ms
+ ✓ tests/club-best-and-fairest-source.test.ts (38 tests) 2543ms
+ ✓ tests/admin-upload-route.test.ts (36 tests) 117ms
+ ✓ tests/v2-acquisition-pipeline.test.ts (24 tests) 852ms
+ ✓ tests/admin-audit-viewer.test.ts (33 tests) 60ms
+ ✓ tests/all-australian-source.test.ts (40 tests) 3380ms
+ ✓ tests/match-backtest-compare.test.ts (32 tests) 61ms
+ ✓ tests/v2-brownlow-legacy-ownership-adoption.test.ts (21 tests) 4933ms
+ ✓ tests/admin-lifecycle-actions.test.ts (35 tests) 96ms
+ ✓ tests/fitzroy-acquisition.test.ts (25 tests) 785ms
+ ✓ tests/coleman-derivation.test.ts (42 tests) 1219ms
+ ✓ tests/query-builder-spec.test.ts (25 tests) 76ms
+ ✓ tests/v2-coleman-publication.test.ts (32 tests) 64ms
+ ✓ tests/coach-profile-route.test.ts (18 tests) 674ms
+ ✓ tests/catalogue-lookups.test.ts (25 tests) 49ms
+ ✓ tests/admin-season-list-actions.test.ts (28 tests) 41ms
+ ✓ tests/site-content.test.ts (48 tests) 110ms
+ ✓ tests/player-links-page.test.ts (22 tests) 419ms
+ ✓ tests/v2-reconciliation-report.test.ts (17 tests) 247ms
+ ✓ tests/father-son-reconciliation.test.ts (12 tests) 9424ms
+ ↓ tests/special-records-replay-parity.test.ts (19 tests | 19 skipped)
+ ✓ tests/afl-api-brownlow-acquire.test.ts (11 tests) 119ms
+ ✓ tests/v2-brownlow-round-vote-match-backfill.test.ts (16 tests) 3288ms
+ ✓ tests/v2-coverage-registry.test.ts (25 tests) 112ms
+ ✓ tests/under-22-importer.test.ts (13 tests) 1501ms
+ ✓ tests/gap029-rookie-selections.test.ts (16 tests) 59ms
+ ✓ tests/nl-issue-199-corpus-fix.test.ts (28 tests) 2901ms
+ ✓ tests/nl-issue-205-corpus-fix.test.ts (15 tests) 2659ms
+ ✓ tests/query-intent.test.ts (47 tests) 45ms
+ ✓ tests/gap029-assembly.test.ts (35 tests) 135ms
+ ✓ tests/admin-match-mutations.test.ts (17 tests) 144ms
+ ✓ tests/v2-shadow-target.test.ts (72 tests) 77ms
+ ✓ tests/rising-star-source.test.ts (33 tests) 3533ms
+ ✓ tests/nl-issue-200-audit-cluster.test.ts (16 tests) 303ms
+ ✓ tests/nl-issue-200-audit-extract.test.ts (21 tests) 106ms
+ ✓ tests/import-role-lock-fixture.test.ts (13 tests) 29ms
+ ✓ tests/admin-brownlow-actions.test.ts (38 tests) 95ms
+ ✓ tests/hall-of-fame-source.test.ts (26 tests) 2292ms
+ ✓ tests/v2-brownlow-production-correction.test.ts (24 tests) 490ms
+ ✓ tests/captaincies-source.test.ts (23 tests) 2042ms
+ ✓ tests/afl-api-lineup-migration.test.ts (22 tests) 41ms
+ ✓ tests/playwright-timeout-policy.test.ts (18 tests) 61ms
+ ✓ tests/afl-api-match-migration.test.ts (25 tests) 57ms
+ ✓ tests/coach-career-record.test.ts (20 tests) 211ms
+ ✓ tests/v2-isolated-test-target.test.ts (27 tests) 56ms
+ ✓ tests/club-comparison.test.ts (28 tests) 45ms
+ ✓ tests/afl-api-lineup-store.test.ts (16 tests) 31ms
+ ✓ tests/home-records.test.ts (23 tests) 134ms
+ ✓ tests/brownlow-vote-form-data.test.ts (15 tests) 55ms
+ ✓ tests/brownlow-focus-restore.test.ts (29 tests) 22ms
+ ✓ tests/coach-head-to-head-view.test.ts (16 tests) 403ms
+ ✓ tests/player-identity-source.test.ts (21 tests) 1547ms
+ ✓ tests/grid-solver-spec.test.ts (26 tests) 64ms
+ ✓ tests/afl-api-rounds.test.ts (8 tests) 44ms
+ ✓ tests/gap029-outcome.test.ts (20 tests) 439ms
+ ✓ tests/special-records-public-filter-contract.test.ts (10 tests) 53ms
+ ✓ tests/height-reconciliation.test.ts (15 tests) 4421ms
+ ✓ tests/honours-lifecycle-public-contract.test.ts (11 tests) 29ms
+ ✓ tests/v2-acquisition-replay.test.ts (13 tests) 158ms
+ ✓ tests/admin-access-actions.test.ts (13 tests) 57ms
+ ✓ tests/honour-teams-source.test.ts (22 tests) 1896ms
+ ✓ tests/like.test.ts (21 tests) 85ms
+ ✓ tests/admin-awards-hall-of-fame-years.test.ts (42 tests) 62ms
+ ✓ tests/unit/qualifying-matches-gate.test.ts (40 tests) 57ms
+ ✓ tests/coach-comparison-career.test.ts (17 tests) 349ms
+ ✓ tests/rising-star-winners-source.test.ts (27 tests) 3534ms
+ ✓ tests/player-family-card.test.ts (18 tests) 56ms
+ ✓ tests/coaches.test.ts (16 tests) 201ms
+ ✓ tests/nl-finals-without-premiership-corpus-fix.test.ts (10 tests) 2049ms
+ ✓ tests/v2-gap029-label-checks.test.ts (30 tests) 36ms
+ ✓ tests/admin-club-leadership-actions.test.ts (15 tests) 22ms
+ ✓ tests/award-definitions-source.test.ts (24 tests) 1732ms
+ ✓ tests/nl-issue-201-corpus-fix.test.ts (17 tests) 1899ms
+ ✓ tests/club-records-sections.test.ts (14 tests) 118ms
+ ✓ tests/nl-feedback.test.ts (42 tests) 63ms
+ ✓ tests/admin-coach-actions.test.ts (25 tests) 25ms
+ ✓ tests/nl-search-log.test.ts (16 tests) 32ms
+ ✓ tests/venue-records-sections.test.ts (12 tests) 117ms
+ ✓ tests/email-intake-route.test.ts (7 tests) 46ms
+ ✓ tests/afl-api-c7-observation.test.ts (38 tests) 42ms
+ ✓ tests/finals-semantics-contract.test.ts (10 tests) 34ms
+ ✓ tests/grid-solver-timeout.test.ts (11 tests) 39ms
+ ✓ tests/admin-nl-search-actions.test.ts (11 tests) 56ms
+ ✓ tests/executable-statements.test.ts (14 tests) 124ms
+ ✓ tests/special-records-identity.test.ts (15 tests) 129ms
+ ✓ tests/match-spec.test.ts (24 tests) 28ms
+ ✓ tests/player-coaching-career.test.ts (12 tests) 163ms
+ ✓ tests/family-records-surfaces.test.ts (7 tests) 241ms
+ ✓ tests/table-filters.test.ts (23 tests) 24ms
+ ✓ tests/club-list-sources.test.ts (9 tests) 1381ms
+ ✓ tests/under-22-source.test.ts (12 tests) 1189ms
+ ✓ tests/early-access-questions.test.ts (19 tests) 29ms
+ ✓ tests/brownlow-provider-team-club-map.test.ts (18 tests) 42ms
+ ✓ tests/draft-linkage-invariants.test.ts (8 tests) 15ms
+ ✓ tests/issue333-coach-row-selector.test.ts (12 tests) 108ms
+ ✓ tests/edit-spec.test.ts (12 tests) 43ms
+ ✓ tests/audit-link-fk-indexes.test.ts (5 tests) 28ms
+ ✓ tests/club-premierships.test.ts (9 tests) 109ms
+ ✓ tests/afl-api-ingestion-control.test.ts (10 tests) 34ms
+ ✓ tests/club-coach-records.test.ts (8 tests) 105ms
+ ✓ tests/gap029-captaincy-additions.test.ts (5 tests) 29ms
+ ✓ tests/migration-checksum.test.ts (12 tests) 18ms
+ ✓ tests/audit-afl-api-brownlow-canonical-equality.test.ts (2 tests) 12ms
+ ✓ tests/nl-player-career-metric-guard.test.ts (31 tests) 37ms
+ ✓ tests/match-lineup-editor.test.ts (5 tests) 17ms
+ ✓ tests/csv.test.ts (18 tests) 22ms
+ ✓ tests/player-after-siren-events.test.ts (9 tests) 47ms
+ ✓ tests/search-rate-limit.test.ts (6 tests) 27ms
+ ✓ tests/advanced-spec.test.ts (13 tests) 20ms
+ ✓ tests/player-compare.test.ts (8 tests) 15ms
+ ✓ tests/health-event-route.test.ts (3 tests) 26ms
+ ✓ tests/coach-slug.test.ts (10 tests) 23ms
+ ✓ tests/expandable-table-frame.test.ts (3 tests) 25ms
+ ✓ tests/indexing.test.ts (4 tests) 11ms
+ ✓ tests/afl-api-adjudication-actions-contract.test.ts (4 tests) 14ms
+ ✓ tests/unit/NlAnswerSection.test.ts (3 tests) 62ms
+ ✓ tests/rate-limit.test.ts (6 tests) 28ms
+ ✓ tests/afl-api-page-table-wrap-contract.test.ts (4 tests) 9ms
+ ✓ tests/after-siren-format.test.ts (9 tests) 12ms
+ ✓ tests/award-stat-line.test.ts (7 tests) 12ms
+ ✓ tests/nl-head-to-head-describe.test.ts (2 tests) 39ms
+ ✓ tests/nl-answer-feedback-boundary.test.ts (2 tests) 45ms
+ ✓ tests/unit/sorting.test.ts (4 tests) 11ms
+ ✓ tests/import-role-parity.test.ts (4 tests) 14ms
+ ✓ tests/coach-comparison-url.test.ts (6 tests) 17ms
+ ✓ tests/census-afl-api-brownlow-identities.test.ts (4 tests) 9ms
+ ✓ tests/aflw-match-outcome-guard.test.ts (2 tests) 14ms
+ ✓ tests/grid-solver-under22.test.ts (2 tests) 12ms
+ ✓ tests/nl-expanded-ui-corpus-generator.test.ts (2 tests) 31ms
+ ✓ tests/admin-match-input.test.ts (9 tests) 12ms
+ Test Files  220 passed | 1 skipped (221)
+      Tests  14856 passed | 22 skipped (14878)
+   Start at  10:57:04
+   Duration  953.44s (transform 31.05s, setup 14.26s, import 145.87s, tests 733.02s, environment 61ms)
