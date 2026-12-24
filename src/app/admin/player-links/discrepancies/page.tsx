@@ -183,7 +183,7 @@ export default async function PlayerDiscrepanciesPage(
           (<span className="mono">unlinked_player_with_games</span>, written by the DraftGuru importer). Source:
           DraftGuru{backlog.snapshot
             ? <>; latest completed import {formatDate(backlog.snapshot.completedAt)}
-              {backlog.snapshot.notes ? <> (<span className="mono">{backlog.snapshot.notes}</span>)</> : null}</>
+              {backlog.snapshot.notes ? <> (<span className="mono" style={{ overflowWrap: 'anywhere' }}>{backlog.snapshot.notes}</span>)</> : null}</>
             : <>; no completed import recorded</>}.
           Evidence type: reported senior games. Games not recorded are unknown, never zero.
         </p>

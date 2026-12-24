@@ -3821,6 +3821,8 @@ export async function gateAdjudicationReplay(
   return rows.length;
 }
 
+const INTERNAL_CONFLICT_REMEDY = 'First export them and record a disposition for each with i426-preserve.sh '
+  + '(docs/production-promotion.md section 3, AFLDB-ISSUE-426): `verify`, then `check` exit 0.';
 export const UNLEDGERED_RESOLUTIONS_GATE =
   'unledgered human data_issues resolutions a promotion would lose (AFLDB-ISSUE-421 residual)';
 
@@ -3832,7 +3834,7 @@ export const UNLEDGERED_RESOLUTIONS_GATE =
  * passed (`--acknowledge-unledgered-resolutions <n>`, exact); the rows are listed either way. The remedy before the
  * freeze for the first two types is to re-accept each through /admin/player-links/discrepancies, which records it in
  * the ledger. A `dob_internal_conflict` row cannot be re-accepted under ledger 120 (the ledger has no such type and the
- * page shows it read-only): the only way through is the owner's accepted-loss acknowledgement.
+ * page shows it read-only): it is exported and disposed of (i426-preserve.sh), then acknowledged by the owner.
  */
 export async function gateUnledgeredResolutions(
   q: Query, present: readonly string[], acknowledged: number | undefined, report: Report,
@@ -3858,13 +3860,13 @@ export async function gateUnledgeredResolutions(
         + `ledger), or the owner records them as an accepted loss and the check is re-run with ${acknowledge}.`]
       : internal === rows.length
         ? [`None of these can be re-accepted: a ${DOB_INTERNAL_ISSUE_TYPE} row has no ledger type under migration 120 `
-          + '(the discrepancies page shows it read-only). The owner records them as an accepted loss and the check is '
-          + `re-run with ${acknowledge}.`]
+          + `(the discrepancies page shows it read-only). ${INTERNAL_CONFLICT_REMEDY} Only then does the owner acknowledge `
+          + `them, and the check is re-run with ${acknowledge}.`]
         : ['Re-accept each unlinked_player_with_games / dob_conflict row through /admin/player-links/discrepancies '
           + 'before the freeze (it records the decision in the ledger) and re-run the check. '
           + `The ${internal} ${DOB_INTERNAL_ISSUE_TYPE} row(s) cannot be re-accepted under migration 120 (no ledger `
-          + 'type; the page shows them read-only): the owner records those as an accepted loss, and the check is '
-          + `re-run with the count it then lists (${acknowledge} if nothing is re-accepted).`];
+          + `type; the page shows them read-only). ${INTERNAL_CONFLICT_REMEDY} Only then does the owner acknowledge those, `
+          + `and the check is re-run with the count it then lists (${acknowledge} if nothing is re-accepted).`];
     report.add(UNLEDGERED_RESOLUTIONS_GATE, 'FAIL', [
       `${rows.length} row(s) carry a human resolution and no ledger link; the promotion would lose each one`
         + (acknowledged === undefined ? '.' : ` (acknowledged count ${acknowledged} does not match).`),
@@ -3872,6 +3874,34 @@ export async function gateUnledgeredResolutions(
       ...remedy]);
   }
   return rows.length;
+}
+
+/** AFLDB-ISSUE-426: every `dob_internal_conflict` row, open, resolved or reopened. READ-ONLY; one row of three counts. */
+export const INTERNAL_CONFLICT_ROWS_SQL = `
+  SELECT count(*) FILTER (WHERE resolved_at IS NULL)::int AS open,
+         count(*) FILTER (WHERE resolved_at IS NOT NULL)::int AS resolved,
+         count(*) FILTER (WHERE resolved_at IS NOT NULL AND coalesce(details ? 'reopened', false))::int AS reopened
+    FROM data_issues WHERE issue_type = '${DOB_INTERNAL_ISSUE_TYPE}'`;
+export const INTERNAL_CONFLICT_ROWS_GATE = `${DOB_INTERNAL_ISSUE_TYPE} rows this promotion removes (AFLDB-ISSUE-426)`;
+
+/**
+ * AFLDB-ISSUE-426, `--phase pre-cutover` on the live target: the promotion removes EVERY `dob_internal_conflict` row and
+ * the rebuild files none, but the residual-loss gate above counts only unreopened resolutions. Reported, never refused:
+ * a WARN names the counts and the preservation export (docs/production-promotion.md section 3), which must already exist.
+ */
+export async function gateInternalConflictRows(q: Query, present: readonly string[], report: Report): Promise<number> {
+  if (!present.includes('data_issues')) return 0;
+  const [row] = await q(INTERNAL_CONFLICT_ROWS_SQL);
+  const [open, resolved, reopened] = [Number(row?.open), Number(row?.resolved), Number(row?.reopened)];
+  if (![open, resolved, reopened].every(Number.isInteger)) throw new PromotionRefused(`${INTERNAL_CONFLICT_ROWS_GATE}: the count could not be read.`);
+  if (open + resolved === 0) {
+    report.add(INTERNAL_CONFLICT_ROWS_GATE, 'PASS', ['0 rows: nothing of this type to preserve']);
+  } else {
+    report.add(INTERNAL_CONFLICT_ROWS_GATE, 'WARN', [
+      `open ${open}, resolved ${resolved} (of which reopened ${reopened}): none survives the promotion, and the rebuild never files the type.`,
+      'Continue only with a verified preservation export of these rows and, for the resolved ones, a disposition sheet that passes `check` (docs/production-promotion.md section 3, AFLDB-ISSUE-426).']);
+  }
+  return open + resolved;
 }
 
 async function openReadOnly(dsn: string, name: string): Promise<{ q: Query; end: () => Promise<void> }> {
@@ -4263,6 +4293,7 @@ async function main(): Promise<number> {
     // check is --phase adjudications, after section 8's replays.
     if (phase === 'pre-cutover') {
       await gateUnledgeredResolutions(conn.q, present, opts.acknowledgeUnledgeredResolutions, report);
+      await gateInternalConflictRows(conn.q, present, report);
     }
     if (phase === 'production') {
       await gateAdjudicationReplay(conn.q, present, opts.database!, false, report);

@@ -1,0 +1,61 @@
+OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+CHECK PASS i333_conflict plan over a pre-existing 2026 assignment exit=1
+CHECK PASS i333_conflict plan says 'REFUSED_BEFORE_MUTATION'
+DONE i333_conflict
+CHECK PASS i333_drift plan exit=0
+OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+CHECK PASS i333_drift apply after a coaches row changed exit=1
+CHECK PASS i333_drift apply says 'baseline drift'
+CHECK PASS digests unchanged match_coaches_not_2026,match_coaches_2026,import_batches_le_82,import_batches_gt_82
+DONE i333_drift
+CHECK PASS i333_rollback_commit plan (clone-only trigger is in the baseline) exit=0
+OUTCOME ROLLED_BACK (exit 2)
+CHECK PASS i333_rollback_commit apply whose COMMIT fails exit=2
+CHECK PASS i333_rollback_commit apply says 'ROLLED_BACK'
+STATE BASELINE (the plan has not been applied)
+CHECK PASS i333_rollback_commit state exit=0
+CHECK PASS i333_rollback_commit state says 'BASELINE'
+CHECK PASS digests unchanged match_coaches_not_2026,match_coaches_2026,coaches,import_batches_le_82,import_batches_gt_82
+DONE i333_rollback_commit
+CHECK PASS i333_rollback_surplus plan (clone-only trigger is in the baseline) exit=0
+OUTCOME ROLLED_BACK (exit 2)
+CHECK PASS i333_rollback_surplus apply with a surplus trigger write exit=2
+CHECK PASS i333_rollback_surplus apply says 'ROLLED_BACK'
+STATE BASELINE (the plan has not been applied)
+CHECK PASS i333_rollback_surplus state exit=0
+CHECK PASS i333_rollback_surplus state says 'BASELINE'
+CHECK PASS digests unchanged match_coaches_not_2026,match_coaches_2026,coaches,import_batches_le_82,import_batches_gt_82
+DONE i333_rollback_surplus
+CHECK PASS i333_rollback_preserve plan (clone-only trigger is in the baseline) exit=0
+OUTCOME ROLLED_BACK (exit 2)
+CHECK PASS i333_rollback_preserve apply whose transaction also changed a pre-existing assignment exit=2
+CHECK PASS i333_rollback_preserve apply says 'ROLLED_BACK'
+STATE BASELINE (the plan has not been applied)
+CHECK PASS i333_rollback_preserve state exit=0
+CHECK PASS i333_rollback_preserve state says 'BASELINE'
+CHECK PASS digests unchanged match_coaches_not_2026,match_coaches_2026,coaches,import_batches_le_82,import_batches_gt_82
+DONE i333_rollback_preserve
+CHECK PASS i333_uncertain_killed plan exit=0
+CHECK PASS i333_uncertain_killed killed ceremony left no outcome record
+STATE BASELINE (the plan has not been applied)
+CHECK PASS i333_uncertain_killed state immediately after the kill says BASELINE exit=0 (session already gone)
+STATE BASELINE (the plan has not been applied)
+CHECK PASS i333_uncertain_killed state after the kill exit=0
+CHECK PASS i333_uncertain_killed state says 'BASELINE'
+OUTCOME COMMITTED_VERIFIED (exit 0)
+CHECK PASS i333_uncertain_killed the same plan applied after the kill was classified BASELINE exit=0
+CHECK PASS i333_uncertain_killed apply-recovered says 'COMMITTED_VERIFIED'
+CHECK PASS digests unchanged match_coaches_not_2026,coaches,import_batches_le_82,import_rejections,data_issues_41_76_unresolved,data_issues_other
+DONE i333_uncertain_killed
+CHECK PASS i333_commit_inflight_long plan exit=0
+OUTCOME OUTCOME_UNDETERMINED (exit 5)
+OUTCOME UNDETERMINED: the tool could not establish whether the writer committed. Do NOT assume it rolled back and do NOT retry; read the state with the read-only `state` mode against the same plan.
+CHECK PASS i333_commit_inflight_long ceremony while the killed writer's COMMIT outlasts the 30 s wait exit=5
+CHECK PASS i333_commit_inflight_long apply-inflight says 'OUTCOME_UNDETERMINED'
+STATE UNDETERMINED: a writer session is still live (pids [3436758]); its COMMIT may be in flight. Re-run state when it has gone.
+CHECK PASS i333_commit_inflight_long state while the writer session is live exit=6
+CHECK PASS i333_commit_inflight_long state-while-live says 'UNDETERMINED'
+STATE PLANNED RESULT PRESENT (exactly the reviewed 436 assignments were added)
+CHECK PASS i333_commit_inflight_long state after the session ended exit=0
+CHECK PASS i333_commit_inflight_long state says 'PLANNED RESULT PRESENT'
+DONE i333_commit_inflight_long

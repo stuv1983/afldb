@@ -1,0 +1,142 @@
+$ O=$W; export I409_OPS=$O
+$ install -d -m 700 $O && git clone -q --no-checkout https://github.com/stuv1983/afldb.git $O/packet && git -C $O/packet checkout -q --detach cf34d81222581b3c060bce804164c5f9a2846006
+$ S=$O/packet/docs/v2/evidence/cycle-20261224b/data; E=$O/evidence-${I409_PROFILE:-dev}; B=$O/backup-${I409_PROFILE:-dev}
+$ sha256sum -c <<EOF
+$W/packet/docs/v2/evidence/cycle-20261224b/data/409/scripts/i409-dev.sh: OK
+$W/packet/docs/v2/evidence/cycle-20261224b/data/409/scripts/i409-rollback.py: OK
+$W/packet/docs/v2/evidence/cycle-20261224b/data/dev-restore/scripts/dev-restore.sh: OK
+$ bash $S/409/scripts/i409-dev.sh prep /mnt/ssd/afldb/workspaces/afldb-issue333-o2-20261104/in/core.tar
+checkout 5ef8bff7963cba1c97b2c1dedf727fb336c2be3e clean; node v22.23.2; python 3.12.3 psycopg 3.3.4
+PREP-OK
+== DONE prep 2026-12-24T09:44:03Z
+$ bash $S/409/scripts/i409-dev.sh capture
+serving release: 035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA
+== identity and ledger (read-only session) 2026-12-24T09:44:03Z
+afldb_dev	afldb_backup	202860	7673872117032104869	16/main	on	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+== pg_dump (single read-only snapshot) 2026-12-24T09:44:04Z
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+dump $W/backup-dev/afldb_dev-20261224T094404Z.dump sha256 dad849f3e1e9e4313f276175362ac8460c5ad4c0ff0866639122bcfff930dcc4 toc 1672
+CAPTURE-OK
+== DONE capture 2026-12-24T09:44:20Z
+RUN-DONE packet dev 2026-12-24T09:44:21Z
+== stand-in made from that dump
+privileges rc=0
+XPORT=55931
+XSYS=7722804156153134839
+XOID=16390
+XCLUSTER=afldb_v2_isolated
+STANDIN-UP
+$ bash $S/409/scripts/i409-dev.sh capture
+== identity and ledger (read-only session) 2026-12-24T09:48:50Z
+afldb_dev	afldb_backup	16390	7722804156153134839	afldb_v2_isolated	on	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+== pg_dump (single read-only snapshot) 2026-12-24T09:48:51Z
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+dump $W/backup-standin/afldb_dev-20261224T094851Z.dump sha256 ed6af3e128f6e9b0f6534885bd28671a1920556db4b6cc5070d0a7e759239814 toc 1346
+CAPTURE-OK
+== DONE capture 2026-12-24T09:49:04Z
+$ bash $S/409/scripts/i409-dev.sh verify
+init: cluster initialised
+waiting for server to start.... done
+server started
+roles: afldb_owner, afldb_app, afldb_import, afldb_backup, afldb_auth present
+create-db: afldb_v2_i409vfy_20261224094851_test created and marked
+== restore 2026-12-24T09:49:08Z
+isolated-pg: afldb_v2_i409vfy_20261224094851_test verified (cluster afldb_v2_isolated, 127.0.0.1:55932); running node
+pg_restore exit=0 seconds=48 stderrLines=0
+counts equal on 18 tables; ledger 120
+== restore evidence and sealed I333 evidence 2026-12-24T09:49:57Z
+isolated-pg: afldb_v2_i409vfy_20261224094851_test verified (cluster afldb_v2_isolated, 127.0.0.1:55932); running node
+Restore evidence written (120 ledger rows, 1346 archive entries); sha256 bfa721ee769e31c92b7bda38b542b3173dda8efec47eeb679e9bff9f6219681f
+isolated-pg: afldb_v2_i409vfy_20261224094851_test verified (cluster afldb_v2_isolated, 127.0.0.1:55932); running node
+Assembled I333 restore evidence at revision 5ef8bff7963c; backup sha256 ed6af3e128f6; seal 2e9e810af71f; sha256 1aa291f5a15fe552cf1fb2e2751fe95a0e7bc11f4df9a7115cd745ee1597a20f
+VERIFY-OK
+== DONE verify 2026-12-24T09:50:33Z
+$ bash $S/409/scripts/i409-dev.sh plan
+== target identity (read-only session) 2026-12-24T09:50:33Z
+afldb_dev	afldb_backup	16390	7722804156153134839	afldb_v2_isolated	on	16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+== ceremony plan (read-only, NON-rehearsal) 2026-12-24T09:50:33Z
+Review plan c2a2294e0e674005a61afd9b2955e244bc2955ee4f00ae3e6693890283a346af; no writes (read-only session, SELECT-only cursor); 436 new assignments over 218 matches; operation digest f32245f7821d8892; new rows 4e7ca699128b60af; batches appended since backup 0
+PLAN-FILE $W/evidence-standin/plan-20261224T095033Z.json
+PLAN-DIGEST c2a2294e0e674005a61afd9b2955e244bc2955ee4f00ae3e6693890283a346af
+EXPIRES 2026-12-25T09:50:34.242Z REVISION 5ef8bff7963cba1c97b2c1dedf727fb336c2be3e REHEARSAL False
+NEW-ROWS 436 MATCHES 218 NEW-ROWS-DIGEST 4e7ca699128b60afb6969f9f0d503ac118dd6a216a1d622755ba13a2cf12e808
+STORED match_coaches 32045 coaches 386 matches2026 218 coachOverrides 17
+READ-SESSION {"current_database": "afldb_dev", "default_transaction_read_only": "on", "isolation": "repeatable read", "selectOnlyCursor": true, "serverVersionNum": "160016", "temporarySchema": "none", "timezone": "UTC", "trackCounts": "on", "transaction_read_only": "on"}
+PER-COACH {"Beveridge, Luke": 25, "Carr, Josh": 23, "Clarkson, Alastair": 23, "Cox, Dean": 25, "Fagan, Chris": 27, "Fraser, Josh": 16, "Hardwick, Damien": 23, "King, Steven": 24, "Kingsley, Adam": 23, "Longmuir, Justin": 27, "Lyon, Ross": 23, "McQualter, Andrew": 23, "McRae, Craig": 24, "Mitchell, Sam": 25, "Nicks, Matthew": 25, "Scott, Brad": 11, "Scott, Chris": 25, "Solomon, Dean": 12, "Voss, Michael": 9, "Yze, Adem": 23}
+PLAN-OK
+== DONE plan 2026-12-24T09:51:06Z
+$ PLAN=$(ls $E/plan-*.json | tail -1)
+$ bash $S/409/scripts/i409-dev.sh state "$PLAN" baseline
+STATE BASELINE (the plan has not been applied)
+state exit 0
+VERDICT-OK baseline
+== DONE state 2026-12-24T09:51:11Z
+$ REF="stand-in rehearsal, not an owner approval"; EXP=$(date -u -d '+3 hours' +%FT%TZ)
+$ bash $S/409/scripts/i409-dev.sh approve "$PLAN" "$REF" "$EXP"
+APPROVAL-OK plan c2a2294e0e674005a61afd9b2955e244bc2955ee4f00ae3e6693890283a346af expires 2026-12-24T12:51:11Z
+== DONE approve 2026-12-24T09:51:11Z
+$ bash $S/409/scripts/i409-dev.sh apply "$PLAN"
+== APPLY 2026-12-24T09:51:11Z
+OUTCOME COMMITTED_VERIFIED (exit 0)
+COMMITTED AND VERIFIED: the writer committed and an independent read-only check of the committed state passed.
+apply exit 0 (0 COMMITTED_VERIFIED, 1 REFUSED_BEFORE_MUTATION, 2 ROLLED_BACK, 3-5 see the tool header). Always run state next; never re-run apply first.
+$ bash $S/409/scripts/i409-dev.sh state "$PLAN" present
+STATE PLANNED RESULT PRESENT (exactly the reviewed 436 assignments were added)
+state exit 0
+VERDICT-OK present
+== DONE state 2026-12-24T09:52:21Z
+$ bash $S/409/scripts/i409-dev.sh stop-verify
+waiting for server to shut down............................................................... failed
+pg_ctl: server does not shut down
+== DONE stop-verify 2026-12-24T09:53:22Z
+$ DIGEST=$(bash $S/409/scripts/i409-dev.sh show "$PLAN" | sed -n 's/^PLAN-DIGEST //p')
+$ bash $S/409/scripts/i409-dev.sh rollback "$PLAN" "$DIGEST" "$REF"
+== ROLLBACK 2026-12-24T09:53:23Z
+ROLLBACK CHECK OK (nothing written): would remove batch 200 and its 436 match_coaches rows
+rollback exit 0
+$ bash $S/409/scripts/i409-dev.sh rollback "$PLAN" "$DIGEST" "$REF" --commit
+== ROLLBACK 2026-12-24T09:53:24Z
+ROLLBACK COMMITTED: batch 200 and its 436 match_coaches rows removed; state equals the plan baseline; reference: stand-in rehearsal, not an owner approval
+rollback exit 0
+$ bash $S/409/scripts/i409-dev.sh state "$PLAN" baseline
+STATE BASELINE (the plan has not been applied)
+state exit 0
+VERDICT-OK baseline
+== DONE state 2026-12-24T09:53:27Z
+CHECK PASS approve, another new-rows digest (exit 6): STOP: the plan's new-rows digest is not the approved 4e7ca699128b60afb6969f9f0d503ac118dd6a216a1d622755ba13a2cf12e808: do not approve or apply it
+CHECK PASS apply, another new-rows digest (exit 6): STOP: the plan's new-rows digest is not the approved 4e7ca699128b60afb6969f9f0d503ac118dd6a216a1d622755ba13a2cf12e808: do not approve or apply it
+CHECK PASS plan, digest other than the expected one (exit 6): STOP: the plan's new-rows digest is not the approved 00000000128b60afb6969f9f0d503ac118dd6a216a1d622755ba13a2cf12e808: do not approve or apply it
+RUN-DONE negatives before 2026-12-24T09:53:59Z
+== the write once more, so that the restore has something to undo
+OUTCOME COMMITTED_VERIFIED (exit 0)
+VERDICT-OK present
+RUN-DONE packet standin 2026-12-24T09:54:57Z
+== last-resort restore (block 5)
+state: 2026 coach rows 436
+$ DR=$S/dev-restore/scripts/dev-restore.sh; DUMP=$(ls $B/afldb_dev-*.dump); SHA=$(sed -n 's/  afldb_dev-.*\.dump$//p' $B/SHA256SUMS)
+$ echo 'SKIPPED (not rehearsed): service control'
+SKIPPED (not rehearsed): service control
+$ echo 'SKIPPED (not rehearsed): service check'
+SKIPPED (not rehearsed): service check
+$ bash $DR candidate $DUMP $SHA $B/facts.txt
+candidate afldb_dev_restore_20261224t095726
+DO
+psql:tools/maintenance/privileges.sql:912: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+DO
+CANDIDATE-OK 20261224t095726 (fingerprint equal, 308 lines)
+$ STAMP=$(ls $B/facts.txt.*.diff | tail -1 | grep -oE '[0-9]{8}t[0-9]{6}')
+$ bash $DR swap $STAMP
+SWAP-OK: afldb_dev is now the former afldb_dev_restore_20261224t095726; the former afldb_dev is kept as afldb_dev_replaced_20261224t095726
+$ bash $DR facts afldb_dev $B/facts-restored.txt && cmp $B/facts.txt $B/facts-restored.txt
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+$ echo 'SKIPPED (not rehearsed): service control'
+SKIPPED (not rehearsed): service control
+$ echo 'SKIPPED (not rehearsed): service control'
+SKIPPED (not rehearsed): service control
+state: 2026 coach rows 0
+OUTCOME REFUSED_BEFORE_MUTATION (exit 1)
+apply exit 1 (0 COMMITTED_VERIFIED, 1 REFUSED_BEFORE_MUTATION, 2 ROLLED_BACK, 3-5 see the tool header). Always run state next; never re-run apply first.
+state: 2026 coach rows 0
+RUN-DONE packet restore 2026-12-24T09:59:27Z

@@ -1,0 +1,70 @@
+seeded synthetic super_admin id=41
+seeded synthetic admin id=42
+rc=0
+## ui-perms
+anonymous -> 307 /admin/login
+console errors=0 off-host requests=0
+plain admin -> /admin; page heading shown=0
+console errors=0 off-host requests=0
+rc=0
+## ui-1-accept
+accept dob: forms offered=2
+whitespace reason -> A resolution reason is required. Nothing was changed.
+issue 2471 left the list; the accepted view names it: false
+console errors=0 off-host requests=0
+shot accept-dob-1280 overflow=0
+console errors=0 off-host requests=0
+shot accept-dob-390 overflow=257
+console errors=0 off-host requests=0
+rc=0
+## acc-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=1 resolved_accepted=1 resolved_other=0
+ledger dob_conflict accepted=1
+ledger_rows_total=1
+unledgered_resolutions=0
+players_dob_disputed=1
+data_edits_dob_conflict_accepted=1
+draftguru_batches=11 latest_id=201
+draftguru_backlog_people=0
+## bd-5-after-accept
+  players reached 13,352: fill 0 (dob NULL), existing agree 13,345, existing disagree 2 (kept, reported), page-conflict players 0 (not filled)
+  dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 1; dob_disputed recomputed for 0 player(s)
+  batch 204: evidence rows 13,347, filled 0 (write 0.8s); players with dob 13,347 / 13,365; done in 1.4s
+rc=0
+## acc2-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=1 resolved_accepted=1 resolved_other=0
+ledger dob_conflict accepted=1
+ledger_rows_total=1
+unledgered_resolutions=0
+players_dob_disputed=1
+data_edits_dob_conflict_accepted=1
+draftguru_batches=11 latest_id=201
+draftguru_backlog_people=0
+## ui-2-reopen
+reopen dob: forms offered=1
+issue 2471 left the list; the open view names it: true
+console errors=0 off-host requests=0
+shot reopen-dob-1280 overflow=0
+console errors=0 off-host requests=0
+shot reopen-dob-390 overflow=257
+console errors=0 off-host requests=0
+rc=0
+## bd-6-after-reopen
+  players reached 13,352: fill 0 (dob NULL), existing agree 13,345, existing disagree 2 (kept, reported), page-conflict players 0 (not filled)
+  dob_conflict (afltables_club_list): filed 0, updated 0, removed 0, unchanged 2; dob_disputed recomputed for 0 player(s)
+  batch 205: evidence rows 13,347, filled 0 (write 1.7s); players with dob 13,347 / 13,365; done in 2.3s
+rc=0
+## reo-counts
+database=afldb_dev | latest_migration=120_data_issue_adjudications.sql
+data_issues dob_conflict open=2 resolved_accepted=1 resolved_other=0
+ledger dob_conflict accepted=1
+ledger dob_conflict reopened=1
+ledger_rows_total=2
+unledgered_resolutions=0
+players_dob_disputed=2
+data_edits_dob_conflict_accepted=1
+draftguru_batches=11 latest_id=201
+draftguru_backlog_people=0
+RUN-DONE page 2026-12-24T07:30:39Z

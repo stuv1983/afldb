@@ -1,0 +1,7 @@
+Head 61967f42301c712c1574358e287e620a05f495a6, clean Linux checkout, production build rc 0, BUILD_ID VWMXyNqvBO_Em42BqNYje, served on
+127.0.0.1:3816 against the private stand-in; latest DraftGuru import = a link-only run (the case that overflowed); synthetic super administrator.
+
+Before (the build DEV serves, 035bc2ad)   390: page overflow 257 px, scrolls sideways 257 px; note 624 px wide
+After                                     390: page overflow 0, scrollX 0; note 352 px wide; console errors 0
+After                                    1280: page overflow 0, scrollX 0; note 624 px wide; console errors 0
+Anonymous -> 307 /admin/login; plain administrator -> /admin, page not shown.

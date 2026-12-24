@@ -1,0 +1,44 @@
+== DONE stop-verify 2026-12-24T07:37:50Z
+CHECK PASS 1-capture exit=0
+CHECK PASS 2-verify exit=0
+CHECK PASS 3-plan exit=0
+CHECK PASS 4-state exit=0
+CHECK PASS 5-apply-unapproved exit=3
+CHECK PASS 5-apply-unapproved says 'no approval'
+CHECK PASS 6-approve exit=0
+CHECK PASS digests 0 = 1 (except: none)
+match_coaches_not_2026 32045;match_coaches_2026 0;coaches 386;matches 17056;import_batches 134;data_overrides 147;data_issues 70;data_edits 37;
+RUN-DONE to-apply 2026-12-24T07:39:59Z
+CHECK PASS 7-rollback-before-apply exit=2
+CHECK PASS 7-rollback-before-apply says 'not exactly this plan'
+CHECK PASS 8-apply exit=0
+CHECK PASS 8-apply says 'COMMITTED_VERIFIED'
+CHECK PASS 9-state exit=0
+CHECK PASS digests 1 = 2 (except: match_coaches_2026|import_batches)
+CHECK PASS 10-apply-again exit=1
+CHECK PASS 10-apply-again says 'REFUSED_BEFORE_MUTATION'
+CHECK PASS digests 2 = 3 (except: none)
+match_coaches_not_2026 32045;match_coaches_2026 436;coaches 386;matches 17056;import_batches 135;data_overrides 147;data_issues 70;data_edits 37;
+RUN-DONE apply 2026-12-24T07:41:26Z
+CHECK PASS state after the committed correction exit=0
+    STATE PLANNED RESULT PRESENT (exactly the reviewed 436 assignments were added)
+CHECK PASS rollback --commit after a later edit of one assignment exit=2
+    ROLLBACK REFUSED, nothing written: the live state is not exactly this plan's applied result (other): ["the inserted match_coaches rows are not exactly the planned rows with this batch's id"]
+CHECK PASS nothing deleted
+CHECK PASS rollback check once the edit is reversed exit=0
+    ROLLBACK CHECK OK (nothing written): would remove batch 202 and its 436 match_coaches rows
+RUN-DONE drift 2026-12-24T07:41:30Z
+CHECK PASS 11-rollback-check exit=0
+CHECK PASS 11-rollback-check says 'nothing written'
+CHECK PASS digests 3 = 4 (except: none)
+CHECK PASS 12-rollback-wrong-digest exit=2
+CHECK PASS 13-rollback exit=0
+CHECK PASS 13-rollback says 'ROLLBACK COMMITTED'
+CHECK PASS 14-state exit=0
+CHECK PASS digests 0 = 5 (except: none)
+CHECK PASS 15-rollback-again exit=2
+CHECK PASS 16-reapply exit=0
+CHECK PASS 16-reapply says 'COMMITTED_VERIFIED'
+CHECK PASS 17-state exit=0
+== ROLLBACK;ROLLBACK REFUSED,;rollback exit;
+RUN-DONE rollback 2026-12-24T07:42:33Z

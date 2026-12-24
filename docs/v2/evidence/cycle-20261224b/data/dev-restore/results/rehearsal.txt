@@ -1,0 +1,39 @@
+$ dev-restore.sh facts
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+exit=0
+state: 2026 coach rows 436
+$ dev-restore.sh candidate
+STOP: dump digest differs
+exit=2
+$ dev-restore.sh candidate
+candidate afldb_dev_restore_20261224t072704
+DO
+psql:tools/maintenance/privileges.sql:912: NOTICE:  afldb_backup: pg_read_all_data needs a superuser; unchanged
+DO
+CANDIDATE-OK 20261224t072704 (fingerprint equal, 308 lines)
+exit=0
+$ dev-restore.sh swap
+STOP: 1 session(s) still connected to afldb_dev: stop the app and both settle timers first
+exit=2
+$ dev-restore.sh swap
+SWAP-OK: afldb_dev is now the former afldb_dev_restore_20261224t072704; the former afldb_dev is kept as afldb_dev_replaced_20261224t072704
+exit=0
+state: 2026 coach rows 0
+$ dev-restore.sh facts
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+exit=0
+FINGERPRINT EQUAL after swap
+$ dev-restore.sh unswap
+UNSWAP-OK: afldb_dev is now the former afldb_dev_replaced_20261224t072704; the former afldb_dev is kept as afldb_dev_restore_20261224t072704
+exit=0
+state: 2026 coach rows 436
+$ dev-restore.sh facts
+FACTS-OK afldb_dev lines=308 ledger=120 120_data_issue_adjudications.sql
+exit=0
+FINGERPRINT EQUAL after unswap
+$ dev-restore.sh swap
+SWAP-OK: afldb_dev is now the former afldb_dev_restore_20261224t072704; the former afldb_dev is kept as afldb_dev_replaced_20261224t072704
+exit=0
+state: 2026 coach rows 0
+afldb_dev
+afldb_dev_replaced_20261224t072704

@@ -343,11 +343,20 @@ name do appear in psql's argv, as in the other runbook checks. Zero rows: nothin
 Otherwise record the count, and for each `unlinked_player_with_games` or `dob_conflict` row either
 re-accept it through `/admin/player-links/discrepancies` (which writes the ledger row the promotion
 carries), or the owner records it as an accepted loss; a `dob_internal_conflict` row cannot be
-re-accepted (the page shows that type read-only), so it is reviewed and the owner records it as an
-accepted loss. Then `--phase pre-cutover` is run with
+re-accepted (the page shows that type read-only), so it is exported and given a disposition as below.
+Then `--phase pre-cutover` is run with
 `--acknowledge-unledgered-resolutions <that exact count>`. A `dob_conflict` row counts whatever its
 resolution says, because the birth-date passes never resolve a row they file (they delete it), so
 every resolved one is a human or operator decision.
+
+**AFLDB-ISSUE-426: preserve every `dob_internal_conflict` row before the first promotion.** The count above
+lists only unreopened resolutions; the promotion removes the open and the reopened rows of this type as well.
+Before the freeze the operator runs `i426-preserve.sh` (`count`, `export`, `verify`, read-only as `afldb_backup`;
+`sheet`, `check`; files on the PROD host only) as described in
+`docs/v2/evidence/cycle-20261224b/data/426/PRESERVATION-PROCEDURE.md`. `verify` exits 3 while resolved decisions
+exist, and that is its final state: the owner's dispositions go in a separate sheet, never in the export, and
+`check` must exit 0 for the last export before the freeze. Only then is the acknowledgement given. `--phase pre-cutover` then reports the
+type's open, resolved and reopened counts as a WARN.
 
 ## 3a. Prepare the current season into the source (`AFLDB-ISSUE-252`)
 

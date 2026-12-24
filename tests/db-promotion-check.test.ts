@@ -117,6 +117,7 @@ import {
 import { REPLAYABLE_ACCEPTANCES_SQL, UNLEDGERED_RESOLUTIONS_SQL } from '../src/lib/data-issue-adjudication';
 import {
   ADJUDICATION_REPLAY_GATE, UNLEDGERED_RESOLUTIONS_GATE, gateAdjudicationReplay, gateUnledgeredResolutions,
+  INTERNAL_CONFLICT_ROWS_GATE, INTERNAL_CONFLICT_ROWS_SQL, gateInternalConflictRows,
 } from '../tools/db/promotion-check';
 import {
   AFL_API_LEDGER_ROWS_SQL, DATABASE_COMMENT_SQL, Report, aflApiDevRegenerationProposal, aflApiG2Entries, aflApiSupersedeFileFor,
@@ -546,12 +547,15 @@ describe('the contract covers every non-football table the migrations create', (
         expect(mixedText).toContain('Re-accept each unlinked_player_with_games / dob_conflict row');
         expect(mixedText).toContain('The 1 dob_internal_conflict row(s) cannot be re-accepted under migration 120');
         expect(mixedText).toContain('--acknowledge-unledgered-resolutions 3');
+        expect(mixedText).toContain('i426-preserve.sh');
         const onlyInternal = await verdict(undefined, [internal]);
         expect(onlyInternal.verdict).toBe('FAIL');
         const onlyText = onlyInternal.lines.join('\n');
         expect(onlyText).toContain('None of these can be re-accepted');
         expect(onlyText).not.toMatch(/Re-accept/);
         expect(onlyText).toContain('--acknowledge-unledgered-resolutions 1');
+        expect(onlyText).toContain('i426-preserve.sh');             // preserved and disposed of before it is acknowledged
+        expect(refused.lines.join('\n')).not.toContain('i426-preserve.sh');
         expect((await verdict(1, [internal])).verdict).toBe('WARN');
         expect(refused.lines.join('\n')).not.toContain('cannot be re-accepted');   // no internal row, no internal text
         expect((await verdict(undefined, [])).lines.join('\n')).toContain('player-discrepancy types');
@@ -564,6 +568,35 @@ describe('the contract covers every non-football table the migrations create', (
         '--acknowledge-unledgered-resolutions', '3'])).toThrow(/only meaningful with --phase pre-cutover/);
       expect(() => parseArgs(['--environment', 'dev', '--phase', 'pre-cutover', '--database', 'afldb_dev',
         '--acknowledge-unledgered-resolutions', 'all'])).toThrow(/whole number/);
+    });
+
+    it('AFLDB-ISSUE-426: reports every internal birth-date conflict the promotion removes, open and reopened rows included', async () => {
+      const log = quiet();
+      try {
+        const verdict = async (found: Record<string, unknown>[], present = ['data_issues']) => {
+          const report = new Report();
+          const { q } = fakeQ(found);
+          return { total: await gateInternalConflictRows(q, present, report), results: report.results };
+        };
+        const none = await verdict([{ open: 0, resolved: 0, reopened: 0 }]);
+        expect(none.total).toBe(0);
+        expect(none.results[0]).toMatchObject({ gate: INTERNAL_CONFLICT_ROWS_GATE, verdict: 'PASS' });
+        // Open rows and a reopened resolution are outside the residual-loss gate, yet the promotion removes them too.
+        const some = await verdict([{ open: 2, resolved: 1, reopened: 1 }]);
+        expect(some.total).toBe(3);
+        expect(some.results[0].verdict).toBe('WARN');
+        expect(some.results[0].lines.join('\n')).toContain('open 2, resolved 1 (of which reopened 1)');
+        expect(some.results[0].lines.join('\n')).toContain('verified preservation export');
+        await expect(verdict([])).rejects.toThrow(/could not be read/);   // no answer is never "0 rows"
+        expect((await verdict([], [])).results).toEqual([]);
+      } finally {
+        log.mockRestore();
+      }
+      expect(INTERNAL_CONFLICT_ROWS_SQL).toContain("issue_type = 'dob_internal_conflict'");
+      const main = readFileSync(join(REPO, 'tools', 'db', 'promotion-check.ts'), 'utf8');
+      expect(main.slice(main.indexOf('async function main('))).toContain('await gateInternalConflictRows(conn.q, present, report)');
+      const runbook = readFileSync(join(REPO, 'docs', 'production-promotion.md'), 'utf8');
+      expect(runbook).toContain('i426-preserve.sh');
     });
 
     it('the residual SQL counts human resolutions only, and the production-promotion runbook carries the same predicate', () => {
