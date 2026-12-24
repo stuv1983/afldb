@@ -197,7 +197,7 @@ eyeball and Safari on real hardware, and the RA24-01..04 follow-ups.
 | DEV-smoke E2E | PASS: 175 / 0 / 3, exit 0 (the 3 designed skips; no new DEV-smoke tests since c23b) |
 
 The deploy's host evidence stays on the DEV host in the deploy workspace (its private directory is host-only and was never
-copied); the console copies and screenshots are in the coordinator's cycle directory.
+copied); the console copies are in the coordinator's cycle directory and the screenshots are in `dev-deploy/shots/` (§6).
 
 ## 6. Fixture screenshots
 
@@ -208,8 +208,9 @@ copied); the console copies and screenshots are in the coordinator's cycle direc
   "· Rescheduled", 2026 rows read Played with the match link, the whole competition, and the empty selection. Check
   results: 34 / 34 per design. The club panel's "· Postponed" has no captured image in any design: **VISUAL: UNVERIFIED**
   (review RF L-3; covered by the unit render test only).
-- **Live DEV, Classic (stream D, after the deploy):** 6 PNGs, Chromium, full page, consent declined, in the coordinator's
-  cycle directory (`returns\D\shots\`; not committed). Stream D's recorded observations:
+- **Live DEV, Classic (stream D, after the deploy):** 6 PNGs, Chromium, full page, consent declined, in
+  [`dev-deploy/shots/`](dev-deploy/shots/) (copied from the coordinator's cycle directory). Stream D's recorded observations
+  (the coordinator also viewed the 1280 all-clubs and 390 Carlton captures and they match):
   - `desktop1280-seasons_2027_fixtures.png`: h1 "2027 AFL Fixture", "2 fixtures · 2 rounds · Fixture as recorded 25 Sep
     2026", the Club select (All clubs) and Show fixture, the venue-local notice, Round 1/Round 2 chips; R1 Adelaide v
     Melbourne, status "Cancelled" (generic, no reason); R2 Date TBC / TBC Carlton v Collingwood, "Scheduled".
