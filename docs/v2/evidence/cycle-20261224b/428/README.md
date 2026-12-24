@@ -13,7 +13,7 @@ Nothing is installed. No sudo, reboot, service change or e-mail; production not 
 | Restores, dumps and database tools unprotected | detected from the process list; 12 h staleness limit |
 | A lock from a killed release deferred the reboot for up to 6 h | the recorded pid and start time are checked, as `release.mjs` does |
 | A reboot could follow an interrupted dpkg | the window waits for the repair |
-| unattended-upgrades could stop PostgreSQL mid-restore (`postgresql-16.prerm` stops the cluster) | skipped while live work runs; never by a hold |
+| unattended-upgrades could stop PostgreSQL mid-restore (`postgresql-16.prerm` stops the cluster) | skipped while live work runs, until 70 h after the last success; never by a hold |
 | needrestart restarted `afldb`/PostgreSQL during a sitting | both left running while a hold or live work is active |
 | A missing or broken gate skipped both units silently for ever | the units fail visibly; security updates still run |
 | No alarm at all | hourly check through the existing `alarm-email.sh` route; an undelivered alarm leaves a failed unit |
@@ -44,12 +44,24 @@ The release host gate still does not read the hold. That was reconsidered and ke
 | Alarm failure | exit 4 (3 with no route, 5 with no state directory), retried hourly, never recorded as sent |
 
 - `tests/deploy-release.test.ts` (fake root; stubbed `ps`, `pgrep`, `dpkg`, `systemctl`; `reboot`, `shutdown` and `apt-get` stubs that must never be called).
-- `qualify.sh` on streamanator, output in `qualify-output.txt`: 29 passed, 0 failed, exit 0. Installer lifecycle in a fake root holding copies of
+- `qualify.sh` on streamanator, output in `qualify-output.txt`: 51 passed, 0 failed, exit 0. Installer lifecycle in a fake root holding copies of
   the real host files (rollback restores the exact before-state), `systemd-analyze verify` and `calendar`, the exact `ExecCondition=` strings run by
   the real systemd in the operator's user manager around `/bin/echo`, and a live read-only run. During that run the gate correctly reported
-  another stream's `tools/db` rebuild as live work.
-- Full suite at `5576cb00` (streamanator, Node 22.23.2; later commits change documentation only): typecheck exit 0; lint gate exit 0 (ratchet, 338
-  of 338); database-free suite 14,989 passed, 0 failed, 25 skipped, exit 0. The skips are the 24 listed in `docs/testing.md` and one
-  `fitzroy-acquisition` case whose ladder witness was not staged.
+  another stream's work as live.
+- Full suite at `51eec882` (streamanator, Node 22.23.2; later commits change documentation only): typecheck exit 0; lint gate
+  exit 0 (ratchet, 338 of 338); database-free suite 14,995 passed, 0 failed, 24 skipped (the 24 listed in `docs/testing.md`), exit 0.
+
+## Review round 1 (`1effe73a`, MERGE-WITH-FIXES: 3 MED, 5 LOW), all fixed
+
+| Finding | Fix |
+|---|---|
+| M1 live work could postpone security updates without a total limit | limit of 70 h after the last success, so the third daily run proceeds; an unreadable stamp counts as past the limit; warned and alarmed |
+| M2 directly run Python tools not detected | `node`, `python` and `R` running a script under the listed `tools/` directories; the Brownlow poll's unit is excluded because it coincides with 03:00 |
+| M3 a hold was confirmed that would be overruled before the window | the gate prints when it stops counting |
+| L1 leading-zero `until` | not a valid hold |
+| L2 rollback refused after a truncated install | each file is written under a temporary name and moved into place |
+| L3 no time limit on the gate | `timeout 60` in every caller; a lock that is not a regular file is not read |
+| L4 viewers of apt's scripts looked like a package manager | the pattern requires the interpreter |
+| L5 packet block unsafe to paste; silent rollback failure | `sudo -i` has its own block; a failed timer disable prints STOP |
 
 Not shown in isolation: real root installation, a real 03:00 window, and delivery of a real mail from the unit. Section 4 of the packet covers them.

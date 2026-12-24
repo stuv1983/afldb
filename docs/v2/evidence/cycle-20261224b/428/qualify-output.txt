@@ -37,7 +37,7 @@ ok    no shutdown is scheduled
 ok    outside 02:30-07:30 host time
 ok    alarm route present
 preflight: GO
-before-state saved in /mnt/ssd/afldb-cycle-20261224b/428/q2/root/var/backups/streamanator-maintenance-20261224T071640Z (this change replaces no existing file)
+before-state saved in /mnt/ssd/afldb-cycle-20261224b/428/q4/root/var/backups/streamanator-maintenance-20261224T080227Z (this change replaces no existing file)
 installed /usr/local/sbin/streamanator-maintenance-gate
 installed /usr/local/sbin/streamanator-maintenance-check
 installed /etc/tmpfiles.d/streamanator-maintenance.conf
@@ -70,17 +70,35 @@ ok    apt-daily-upgrade.timer still active
 ok    streamanator-maintenance-check.timer active
 streamanator-maintenance-gate(reboot): SKIP: no reboot required
 ok    the gate decides (exit 1)
-streamanator-maintenance-gate(upgrade): SKIP: maintenance hold until 2026-12-24T18:26:40+11:00 (install check)
+streamanator-maintenance-gate(upgrade): SKIP: maintenance hold until 2026-12-24T19:12:28+11:00 (install check)
 ok    a hold defers the dist-upgrade
 verify: PASS
 PASS  install again is a no-op (0)
 PASS  verify STOP when the gate is missing (10)
 PASS  install repairs it (0)
+== 1b. review round 1, one case per fix
+PASS  M1 security, live work, 69 h since success: deferred (1)
+PASS  M1 security, live work, 71 h: runs (0)
+PASS  M1 it warns (1)
+PASS  M1 stamp missing: runs (0)
+PASS  M1 it says so (1)
+PASS  M2 python importer: reboot deferred (1)
+PASS  M2 tools/v2 restore: reboot deferred (1)
+PASS  M2 editor on the same file: reboot runs (0)
+PASS  M2 pager: reboot runs (0)
+PASS  M2 grep: reboot runs (0)
+PASS  M2 the 5-minute Brownlow poll cannot starve the reboot (0)
+PASS  M3 hold outlasting the limit: skipped now (1)
+PASS  M3 it prints when it stops counting (1)
+PASS  L1 leading-zero until: not obeyed (0)
+PASS  L3 FIFO lock: no hang (0)
+PASS  L4 viewer of apt's script: reboot runs (0)
+PASS  L4 unattended-upgrades itself: deferred (1)
 == 2. unit files
 PASS  systemd-analyze verify, exit code (0)
 PASS  systemd-analyze verify, complaints about these units (0)
 Normalized form: *-*-* *:27:00
-    Next elapse: Thu 2026-12-24 18:27:00 AEDT
+    Next elapse: Thu 2026-12-24 19:27:00 AEDT
 Normalized form: *-*-* 03:00:00
     Next elapse: Fri 2026-12-25 03:00:00 AEDT
 == 3. rollback
@@ -88,6 +106,7 @@ PASS  rollback STOP on an edited file (10)
 PASS  install STOP on an edited file (10)
 PASS  rollback (0)
 rollback: removing
+rollback: timer off
 removed /etc/apt/apt.conf.d/52-streamanator-no-auto-reboot
 removed /etc/systemd/system/streamanator-maintenance-check.timer
 removed /etc/systemd/system/streamanator-maintenance-check.service
@@ -103,8 +122,11 @@ rollback: DONE. The host behaves as before the installation.
 PASS  rollback restored the exact before-state (c4f72b71ce2b8758c47064d78806a85041348c86a120d504f16fa2c93acd69dd)
 PASS  rollback again is a no-op (0)
 PASS  reboot, shutdown and apt were never called (0)
+PASS  L2 disk full at the seventh file: install fails (1)
+PASS  L2 rollback after it (0)
+PASS  L2 exact before-state again (c4f72b71ce2b8758c47064d78806a85041348c86a120d504f16fa2c93acd69dd)
 systemctl/tmpfiles writes attempted (stubbed):
-     11 systemctl daemon-reload
+     15 systemctl daemon-reload
       1 systemctl disable --now streamanator-maintenance-check.timer
       3 systemctl enable --now streamanator-maintenance-check.timer
       3 systemd-tmpfiles --create /etc/tmpfiles.d/streamanator-maintenance.conf
@@ -117,19 +139,21 @@ PASS  upgrade, gate exit 254 (exit-code)
 PASS  security, gate exit 0 (success)
 PASS  security, gate exit 1 (exec-condition)
 PASS  security, gate exit missing (success)
+PASS  security, gate exit 124 (success)
+PASS  reboot, gate exit 124 (exit-code)
 == 5. the live host, read-only (real ps, dpkg, systemctl; state in the workdir; the alarm command is a file)
-streamanator-maintenance-gate(reboot): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
+streamanator-maintenance-gate(reboot): SKIP: AFLDB tool tools/v2/isolated-pg.ts is running (pid 3640749)
       exit 1
-streamanator-maintenance-gate(upgrade): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
+streamanator-maintenance-gate(upgrade): SKIP: AFLDB tool tools/v2/isolated-pg.ts is running (pid 3640749)
       exit 1
-streamanator-maintenance-gate(security): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
+streamanator-maintenance-gate(security): SKIP: AFLDB tool tools/v2/isolated-pg.ts is running (pid 3640749)
       exit 1
-DEV host maintenance OK on streamanator at 2026-12-24T07:16:43Z
+DEV host maintenance OK on streamanator at 2026-12-24T08:02:31Z
 
 Gate decisions now (reboot window 03:00 daily):
-streamanator-maintenance-gate(reboot): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
-streamanator-maintenance-gate(upgrade): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
-streamanator-maintenance-gate(security): SKIP: AFLDB tool tools/db/ is running (pid 2879944)
+streamanator-maintenance-gate(reboot): SKIP: AFLDB tool tools/v2/isolated-pg.ts is running (pid 3640749)
+streamanator-maintenance-gate(upgrade): SKIP: AFLDB tool tools/v2/isolated-pg.ts is running (pid 3640749)
+streamanator-maintenance-gate(security): SKIP: AFLDB tool tools/v2/isolated-pg.ts is running (pid 3640749)
 What to do: docs/dev-host-maintenance.md section 5
       exit 0
-== TOTAL: 29 passed, 0 failed
+== TOTAL: 51 passed, 0 failed
