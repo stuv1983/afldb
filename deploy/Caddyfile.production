@@ -84,6 +84,13 @@
 				regexp "(?i)(?:i|%[46]9)(?:n|%[46]e)(?:v|%[57]6)(?:i|%[46]9)(?:t|%[57]4)(?:e|%[46]5)(?:/|%2f|[\\]|%5c)+[^?#]*" "invite/REDACTED"
 				regexp "\?.*$" ""
 			}
+			# After a server-action redirect Next returns the target, query included, in its own header
+			# (`<url>;push`): since AFLDB-ISSUE-430 that is the filtered or searched URL an admitted beta
+			# visitor asked for. Location's rules, unchanged.
+			resp_headers>X-Action-Redirect multi_regexp {
+				regexp "(?i)(?:i|%[46]9)(?:n|%[46]e)(?:v|%[57]6)(?:i|%[46]9)(?:t|%[57]4)(?:e|%[46]5)(?:/|%2f|[\\]|%5c)+[^?#]*" "invite/REDACTED"
+				regexp "\?.*$" ""
+			}
 		}
 	}
 }
