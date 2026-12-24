@@ -1,0 +1,14 @@
+f1-stats-desk-wn5-chromium.json chromium: covered rows 0; with a visible strip 0; wholly hidden 0
+f1-stats-desk-wn5-firefox.json firefox: covered rows 1; with a visible strip 1; wholly hidden 0
+{"route":"/players","width":320,"dir":"fwd","step":8,"text":"PLAYER ↕ CLUBS SPAN ↕ GAMES ↓ GOALS ↕ FI","top":-772,"bottom":1062,"band":[0,290.20001220703125],"strip":290,"bars":["nav.ds-sd-tab
+f1-stats-desk-wn6-chromium.json chromium: covered rows 0; with a visible strip 0; wholly hidden 0
+f1-stats-desk-wn6-firefox.json firefox: covered rows 0; with a visible strip 0; wholly hidden 0
+f1-stats-desk-wn-firefox.json firefox: covered rows 0; with a visible strip 0; wholly hidden 0
+f1-club-archive-wn5-chromium.json chromium: covered rows 1; with a visible strip 1; wholly hidden 0
+{"route":"/players","width":320,"dir":"fwd","step":9,"text":"PLAYER ↕ CLUBS SPAN ↕ GAMES ↓ GOALS ↕ FI","top":-927.8,"bottom":1242.2,"band":[0,315],"strip":315,"bars":["aside.consent-banner bot
+f1-club-archive-wn5-firefox.json firefox: covered rows 1; with a visible strip 1; wholly hidden 0
+{"route":"/players","width":320,"dir":"fwd","step":9,"text":"PLAYER ↕ CLUBS SPAN ↕ GAMES ↓ GOALS ↕ FI","top":-928.2,"bottom":1242.2,"band":[0,314.8666687011719],"strip":315,"bars":["aside.cons
+f1-club-archive-wn6-chromium.json chromium: covered rows 0; with a visible strip 0; wholly hidden 0
+f1-club-archive-wn6-firefox.json firefox: covered rows 1; with a visible strip 1; wholly hidden 0
+{"route":"/players","width":390,"dir":"fwd","step":9,"text":"PLAYER ↕ CLUBS SPAN ↕ GAMES ↓ GOALS ↕ FI","top":-890.2,"bottom":1280.2,"band":[0,390.3999938964844],"strip":390,"bars":["aside.cons
+f1-club-archive-wn-firefox.json firefox: covered rows 0; with a visible strip 0; wholly hidden 0

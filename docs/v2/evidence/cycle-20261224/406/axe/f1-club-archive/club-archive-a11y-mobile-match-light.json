@@ -1,0 +1,32 @@
+{
+  "route": "match",
+  "path": "/matches/16623",
+  "theme": "light",
+  "project": "a11y-mobile",
+  "design": "club-archive",
+  "axe": "4.13.0",
+  "url": "http://127.0.0.1:3814/matches/16623",
+  "wcag": [],
+  "bestPractice": [
+    {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "wcag": [],
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+      "nodes": 1,
+      "targets": [
+        "#quarter-by-quarter"
+      ],
+      "reasons": [
+        "The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 425
+    }
+  ]
+}
