@@ -15,6 +15,41 @@ commit.
 
 ## [Unreleased]
 
+<<A>>
+
+<<J>>
+
+### Admin discrepancy page reads curator decisions on the staff connection (ISSUE-425 (b), ISSUE-419) (24 December 2026; PR #132, merge `78b9ee1f`; not on production; DEV <<DEV>>)
+
+- The ISSUE-419 discrepancy page (`/admin/player-links/discrepancies`) reads curator linking decisions (notes, decided-by) through the staff authentication connection (`afldb_auth`) instead of the public application connection, and the page's client receives pick ids only. Results are byte-identical. This is the migration-independent part of ISSUE-425; the migration that revokes the public role's reads (121) is not merged.
+
+### Sensitive-evidence check and gates (ISSUE-362) (24 December 2026; PR #131, merge `c7bf7c77`; tooling only; not on production)
+
+- **`npm run evidence:check`** rejects new committed authentication, beta, admin and session table digests, e-mail addresses outside reserved test domains and a small allowlist, DSN credentials, keys, tokens, password hashes, TOTP secrets, session cookies, private addresses and `*.host-only` files. It prints path:line:rule only and lists every file it does not read. `--range` checks every commit and commit message, and changed files whole; it reads UTF-16, Latin-1 and `.gz`/`.tgz` members.
+- Existing findings are pinned by masked-line fingerprint, without values, in `tools/dev/evidence-check-baseline.json`, pending owner decisions; pinning is not acceptance. Changes to the baseline, allowlist or checker need an `Evidence-Policy-Approval:` trailer. `merge:ready` and `preflight` (implementation, merge) run it; opt-in hooks in `.githooks/` (`npm run hooks:install`). Guide: `docs/development/evidence-check.md`.
+- `tools/v2/visual-db-fingerprint.mjs` and `tools/v2/rollback-fingerprint.ts` record authentication tables as counts with a host-only digest and an EQUAL/DIFFER comparison, and never report IDENTICAL when that comparison did not happen.
+
+### Release host gate sees what can reboot the host; DEV host maintenance policy (ISSUE-428, ISSUE-351) (24 December 2026; PR #130, merge `a49341ef`; not on production; DEV <<DEV>>; the DEV host change is prepared, not installed)
+
+- `node deploy/release.mjs host-gate` (and `promote`'s gate, and the DEV deploy preflight) now also refuse a promote when logind has a reboot scheduled, when unattended-upgrades' `Automatic-Reboot` is predicted to reboot, when a `*reboot*` timer is due with a reboot pending, or when another `*upgrade*` timer is due inside `--window-min`; they give advance notice of later ones and warn when the running kernel is older than the newest installed one. All reads are read-only (`busctl get-property`, `apt-config dump`, `systemctl list-timers`, `/boot`). Rollback still never refuses. The frozen CAND-M packet keeps the earlier gate.
+- DEV host maintenance policy (`docs/dev-host-maintenance.md`) and a prepared, not installed, host change for the DEV host (`deploy/host-policy/dev-streamanator/`): one gated 03:00 reboot window with an operator hold of at most 24 h per write; security updates unchanged. Owner approval required (OD-H1).
+
+### Public fixtures: explicit postponed and rescheduled states (ISSUE-411, D-411-5) (24 December 2026; PR #129, merge `7ad54400`; not on production; DEV <<DEV>>)
+
+- A fixture the AFL API marks POSTPONED (under the existing per-run acknowledgement) reads "Postponed", with date and time TBC.
+- A fixture reads "Rescheduled" at its latest confirmed date and time only on evidence: the provider's "Rescheduled Match" label, a confirmed start that moved, or a postponed fixture dated again.
+- The club "Upcoming fixtures" panel marks both beside the date, in all four designs. Nothing is inferred from a missing date, time, opponent or result. No reason or provider text is ever public. No migration.
+- Known limitation, tracked as ISSUE-429: a fixture moved into another round, or re-identified by the provider, does not bind to its played match.
+
+### DraftGuru importer's backlog writer computes the accepted set once (ISSUE-427) (24 December 2026; PR #128, merge `03c8cca9`; not on production; DEV <<DEV>>)
+
+- `tools/rebuild/draftguru/backlog_issues.sql` materialises its `accepted` CTE. The writer runs inside the import transaction, on statistics from before the import, so PostgreSQL could choose a nested loop that re-ran the whole accepted-set computation for every backlog person. On a DEV-shaped copy an unbridged import took 1,543 s instead of 42 s. The result is unchanged: the writer's output and the full importer's tables are equal. A plan-shape integration test guards it, without a timing threshold.
+
+### Off-host copy alarms on a missed night (ISSUE-352 L-6) (24 December 2026; PR #127, merge `e3372e94`; not installed anywhere)
+
+- New `tools/maintenance/offhost-receipt-check.sh` alarms when the newest RECEIPT in the off-host pull log is older than 26 h, missing, future-dated, or the log cannot be trusted. It reports through root's own copy of the sender and its own subject, so a night on which the pull never ran, or on which the pull account's own sender files were broken, is no longer silent. A failure of the shared relay or credential is still seen only by the missing weekly heartbeat. Tests in `tests/deploy-web-unit.test.ts`.
+- The proposed endpoint alarm sender (evidence kit) gains `AFLDB_ALARM_SUBJECT`. The endpoint restore check is rehearsed on a DEV-shaped dump and through production's own dump tool. Nothing is installed on any host.
+
 ### Keyboard focus clears sticky and fixed chrome on Classic; axe-core accessibility lane (ISSUE-406) (23 December 2026; PR #123, merge `1dd26324`; not on production; on DEV `1dd263245056-vjr5_HaCN44E-TEZNYNLH`, 24 Dec 2026)
 
 - On Classic pages, keyboard focus now scrolls clear of the sticky header and the mobile tab bar in Firefox, and table cells left partly scrolled out of a sideways table are scrolled into view. Focus also clears stacked fixed bars (the consent banner over the mobile tab bar), the `/players` pinned name column and Stats Desk's tab bar.
