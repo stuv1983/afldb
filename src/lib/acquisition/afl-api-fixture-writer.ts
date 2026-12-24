@@ -29,7 +29,8 @@
  * `fixtures.import_batch_id` -> `import_batches` (tool, snapshot label, manifest sha256). The
  * `fixture_key` of a new row is a fresh random UUID; the durable identity is the provider id.
  *
- * No absence sweep (D-229-8): a provider row that leaves a later feed is reported, never touched.
+ * No absence sweep (D-229-8): a provider row that leaves a later feed is reported, never touched. When the feed holds the
+ * same home and away clubs under another id, the report says so (AFLDB-ISSUE-429, `possiblyReidentified`).
  *
  * It lives here, not in `@afldb/acquisition`: that package's index stays free of SQL and writers
  * (tests/v2-acquisition-pipeline.test.ts (f)); its pure lifecycle and staging feed this module.
@@ -77,6 +78,11 @@ export type AflApiFixtureSettleOutcome = {
   actions: readonly AflApiFixtureAction[];
   /** Provider-owned rows of this season the feed did not mention: reported, never touched (D-229-8). */
   unmentionedOwnedRows: readonly string[];
+  /**
+   * The unmentioned scheduled home-and-away rows whose home and away clubs the feed now holds under ANOTHER provider id:
+   * a possible re-identification (AFLDB-ISSUE-429). Reported for an operator; the row is never touched or bound.
+   */
+  possiblyReidentified: readonly { providerId: string; nowHeldAs: readonly string[] }[];
   batchId: string | null;
 };
 
@@ -234,7 +240,7 @@ export async function settleAflApiFixtureStage(
       refusals: stage.refused.flatMap((r) => r.refusals.map((x) => ({
         providerId: r.providerId, code: 'stage_refused' as const, detail: `[${r.providerStatus ?? '?'}] ${x.code}: ${x.detail}`,
       }))),
-      actions: [], unmentionedOwnedRows: [], batchId: null,
+      actions: [], unmentionedOwnedRows: [], possiblyReidentified: [], batchId: null,
     };
   }
   const mint = input.mintFixtureKey ?? randomUUID;
@@ -419,14 +425,23 @@ export async function settleAflApiFixtureStage(
         ...stage.completed, ...stage.deferred.map((d) => d.providerId).filter((id): id is string => id !== null),
       ]);
       const unmentionedOwnedRows = [...owned.keys()].filter((id) => !mentioned.has(id)).sort();
+      const possiblyReidentified = unmentionedOwnedRows.flatMap((id) => {
+        const row = owned.get(id)!;
+        if (row.status !== 'scheduled' || row.roundType !== 'home_and_away' || row.homeClubId === null || row.awayClubId === null) return [];
+        const nowHeldAs = [...final.values()]
+          .filter((o) => o.sourceKey === AFL_API_FIXTURE_SOURCE_KEY && mentioned.has(o.sourceRecordId) && o.roundType === 'home_and_away'
+            && o.homeClubId === row.homeClubId && o.awayClubId === row.awayClubId)
+          .map((o) => o.sourceRecordId).sort();
+        return nowHeldAs.length === 0 ? [] : [{ providerId: id, nowHeldAs }];
+      });
       actions.sort((a, b) => a.providerId.localeCompare(b.providerId));
 
       if (refusals.length > 0) {
-        box.outcome = { status: 'refused', refusals, actions: [], unmentionedOwnedRows, batchId: null };
+        box.outcome = { status: 'refused', refusals, actions: [], unmentionedOwnedRows, possiblyReidentified, batchId: null };
         return;
       }
       if (planned.length === 0) {
-        box.outcome = { status: 'no_changes', refusals: [], actions, unmentionedOwnedRows, batchId: null };
+        box.outcome = { status: 'no_changes', refusals: [], actions, unmentionedOwnedRows, possiblyReidentified, batchId: null };
         return;
       }
 
@@ -477,7 +492,7 @@ export async function settleAflApiFixtureStage(
       );
       if (closed.length !== 1) throw new Error(`Cannot finalise import batch ${batch.id}.`);
 
-      box.outcome = { status: input.mode === 'apply' ? 'applied' : 'dry_run', refusals: [], actions, unmentionedOwnedRows, batchId: batch.id };
+      box.outcome = { status: input.mode === 'apply' ? 'applied' : 'dry_run', refusals: [], actions, unmentionedOwnedRows, possiblyReidentified, batchId: batch.id };
       if (input.mode === 'dry-run') throw new DryRunRollback();
     });
   } catch (error) {

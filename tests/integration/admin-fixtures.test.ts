@@ -48,6 +48,7 @@
 import './guard';
 
 import { spawnSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 
 import postgres from 'postgres';
@@ -1106,6 +1107,84 @@ describe('a manual fixture beside an open provider slot (ISSUE-229 L1)', () => {
     });
     expect(note).toMatchObject({ ok: false, reason: 'provider_owned' });
     await clearFixtureState();
+  });
+});
+
+describe('provider match id binding (AFLDB-ISSUE-429)', () => {
+  /** A provider-owned confirmed fixture in the suite's latest season. */
+  async function providerFixture(id: string, round: number, date: string | null, reason: string | null = null): Promise<string> {
+    const [source] = await admin<{ id: number }[]>`SELECT id FROM sources WHERE key = 'afl_api'`;
+    const key = randomUUID();
+    await admin`
+      INSERT INTO fixtures (fixture_key, season, round_code, round_number, round_type, match_date, home_club_id, away_club_id,
+                            status, status_reason, source_id, source_record_id)
+      VALUES (${key}, ${seasonNow}, ${String(round)}, ${round}, 'home_and_away', ${date}::date, ${clubA.id}, ${clubB.id},
+              'scheduled', ${reason}, ${source.id}, ${id})`;
+    return key;
+  }
+  const own = async (matchId: number, id: string) => admin`
+    UPDATE matches SET source_id = (SELECT id FROM sources WHERE key = 'afl_api'), source_record_id = ${id} WHERE id = ${matchId}`;
+
+  it('binds a fixture to its result in another round by id, compares the bound result, and counts it as having a fixture', async () => {
+    const matchId = await insertPlayedMatch({ suffix: 'i429-bound', homeClubId: clubA.id, awayClubId: clubB.id });
+    const [played] = await admin<{ date: string }[]>`SELECT match_date::text AS date FROM matches WHERE id = ${matchId}`;
+    try {
+      const key = await providerFixture('CD_M20710149901', 9, `${seasonNow}-05-01`);
+      // Without the id on the result nothing is guessed.
+      expect((await readFixture(key))!.playedState).not.toBe('played');
+      expect((await readPlayedMatchesWithoutFixture(seasonNow)).map((m) => m.matchId)).toContain(matchId);
+      await own(matchId, 'CD_M20710149901');
+      const fixture = (await readFixture(key))!;
+      expect(fixture).toMatchObject({
+        playedState: 'played', playedMatchId: matchId, playedReason: null, roundCode: '9', providerMatchId: 'CD_M20710149901',
+        scheduleDiffersFromResult: played.date !== `${seasonNow}-05-01`,
+      });
+      expect(fixture.scheduleDiffersFromResult).toBe(true);
+      expect((await readSeasonFixtures(seasonNow)).find((f) => f.fixtureKey === key)).toEqual(fixture);
+      expect((await readPlayedMatchesWithoutFixture(seasonNow)).map((m) => m.matchId)).not.toContain(matchId);
+      // A manual fixture for the result's own round is not given the same result, and says why.
+      const manual = await mustCreateBeside(matchId);
+      expect(await readFixture(manual)).toMatchObject({ playedState: 'ambiguous', playedMatchId: null, playedReason: 'claimed_by_provider_id' });
+      // It is not locked as played, so the operator can void it.
+      const voided = await voidFixture({
+        fixtureKey: manual, expectedUpdatedAt: await updatedAt(manual), adminUserId: actorId, reason: 'Duplicate of the provider fixture',
+      });
+      expect(voided, JSON.stringify(voided)).toMatchObject({ ok: true });
+    } finally {
+      await clearFixtureState();
+      await admin`DELETE FROM matches WHERE id = ${matchId}`;
+    }
+  });
+
+  /** Enter a manual fixture in the marker round while its result is absent (the create guard refuses a played game). */
+  async function mustCreateBeside(matchId: number): Promise<string> {
+    await admin`UPDATE matches SET round_code = '29', round_number = 29 WHERE id = ${matchId}`;
+    const key = await mustCreate({ season: seasonNow, roundNumber: MARKER_ROUND, matchDate: `${seasonNow}-08-01`, matchTime: '19:20' });
+    await admin`UPDATE matches SET round_code = ${String(MARKER_ROUND)}, round_number = ${MARKER_ROUND} WHERE id = ${matchId}`;
+    return key;
+  }
+
+  it('reports a re-identified fixture with both ids and changes nothing', async () => {
+    const matchId = await insertPlayedMatch({ suffix: 'i429-reid', homeClubId: clubA.id, awayClubId: clubB.id });
+    try {
+      await own(matchId, 'CD_M20710149903');
+      const old = await providerFixture('CD_M20710149902', 9, null, 'postponed: AFL API status POSTPONED (provider match CD_M20710149902)');
+      const now = await providerFixture('CD_M20710149903', MARKER_ROUND, null);
+      const before = await fixtureRow(old);
+      const listed = await readSeasonFixtures(seasonNow);
+      expect(listed.find((f) => f.fixtureKey === now)).toMatchObject({ playedState: 'played', playedMatchId: matchId });
+      expect(listed.find((f) => f.fixtureKey === old)).toMatchObject({
+        playedState: 'unresolved', playedMatchId: null, playedReason: 'superseded_identity', relatedMatch: { id: matchId },
+      });
+      const report = (await readFixtureDiagnostics(seasonNow)).filter((d) => d.code === 'fixture_identity_unresolved');
+      expect(report).toHaveLength(1);
+      expect(report[0]).toMatchObject({ severity: 'warning', fixtureKeys: [old] });
+      for (const part of ['CD_M20710149902', 'CD_M20710149903', `match ${matchId}`]) expect(report[0].message).toContain(part);
+      expect(await fixtureRow(old)).toEqual(before);
+    } finally {
+      await clearFixtureState();
+      await admin`DELETE FROM matches WHERE id = ${matchId}`;
+    }
   });
 });
 

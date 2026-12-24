@@ -1,12 +1,19 @@
 import 'server-only';
 
 import { sql } from '@/db/client';
-import { PLAYED_RESOLUTION_LATERAL } from '@/lib/fixtures/played';
+import {
+  MATCH_IDENTITY_SELECT, PLAYED_RESOLUTION_LATERAL, PROVIDER_MATCH_SOURCE_KEY, fixtureIdentityEvidence,
+  type MatchIdentityFact,
+} from '@/lib/fixtures/played';
 import type { PublicFixtureRow } from '@/lib/fixtures/public';
 
 /**
  * AFLDB-ISSUE-411: the PUBLIC fixture reader. Read-only, AFL only, and separate from the admin contract
  * (`admin-fixtures.ts` is the mutation module and is never imported by a public page).
+ *
+ * AFLDB-ISSUE-429: a fixture binds to its result by provider match id first. The season's results are read ONCE as
+ * identity facts and matched in memory; the provider ids are dropped before a row leaves this module, so none reaches a
+ * public page or its RSC payload.
  *
  * `fixtures` is a schedule table and nothing here derives a statistic from it: no ladder, club or player figure,
  * Brownlow count or Grid Solver answer reads this module (they all read `matches`). "Played" is the AFLDB-ISSUE-162
@@ -40,7 +47,8 @@ const PUBLIC_FIXTURE_COLUMNS = `
   (f.status = 'scheduled' AND COALESCE(f.status_reason ~* '^[[:space:]]*postponed:', false)) AS postponed,
   (f.status = 'scheduled' AND f.match_date IS NOT NULL
      AND COALESCE(f.status_reason ~* '^[[:space:]]*rescheduled:', false)) AS rescheduled,
-  pl."exactCount", pl."exactMatchId", pl."swappedCount", pl."swappedMatchId"`;
+  pl."exactCount", pl."exactMatchId", pl."swappedCount", pl."swappedMatchId",
+  CASE WHEN f.source_id = (SELECT id FROM sources WHERE key = '${PROVIDER_MATCH_SOURCE_KEY}') THEN f.source_record_id END AS "providerMatchId"`;
 
 const PUBLIC_FIXTURE_FROM = `
   FROM fixtures f
@@ -52,6 +60,21 @@ const PUBLIC_FIXTURE_FROM = `
 const PUBLIC_FIXTURE_ORDER = `
   ORDER BY f.season, f.round_number NULLS LAST, f.round_code,
            f.match_date NULLS LAST, f.match_time NULLS LAST, f.id`;
+
+type RawPublicFixtureRow = PublicFixtureRow & { providerMatchId: string | null };
+
+/**
+ * Attaches the provider-match-id evidence (`@/lib/fixtures/played`) and drops the provider id itself. `rows` must hold
+ * every non-void fixture of each pair and season it names, which both readers below guarantee.
+ */
+function withIdentity(rows: readonly RawPublicFixtureRow[], matches: readonly MatchIdentityFact[]): PublicFixtureRow[] {
+  const evidence = fixtureIdentityEvidence(rows, matches);
+  return rows.map((raw) => {
+    const row: PublicFixtureRow & { providerMatchId?: string | null } = { ...raw, identity: evidence.get(raw.fixtureKey) ?? null };
+    delete row.providerMatchId;
+    return row;
+  });
+}
 
 export type SeasonFixtures = {
   rows: PublicFixtureRow[];
@@ -70,13 +93,16 @@ export async function getSeasonFixtures(season: number): Promise<SeasonFixtures>
       WHERE f.season = $1::smallint AND f.status <> 'void'
      ${PUBLIC_FIXTURE_ORDER}`,
     [season],
-  ) as unknown as PublicFixtureRow[];
+  ) as unknown as RawPublicFixtureRow[];
+  const matches = rows.length === 0 ? [] : await sql.unsafe(
+    `${MATCH_IDENTITY_SELECT} WHERE m.season = $1::smallint ORDER BY m.id`, [season],
+  ) as unknown as MatchIdentityFact[];
   const [stamp] = await sql<{ recordedOn: string | null }[]>`
     SELECT to_char(max(updated_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS "recordedOn"
       FROM fixtures
      WHERE season = ${season}::smallint AND status <> 'void'
   `;
-  return { rows, recordedOn: stamp?.recordedOn ?? null };
+  return { rows: withIdentity(rows, matches), recordedOn: stamp?.recordedOn ?? null };
 }
 
 /** The number of non-void fixtures recorded for a season (the season page shows its link only when there are any). */
@@ -116,7 +142,7 @@ export async function listFixtureSeasons(): Promise<number[]> {
  * (state, date, order, limit) is the pure `clubUpcomingPanel` in `@/lib/fixtures/public`, so it is unit-tested.
  */
 export async function getClubFixtures(clubId: number, fromSeason: number): Promise<PublicFixtureRow[]> {
-  return await sql.unsafe(
+  const rows = await sql.unsafe(
     `SELECT ${PUBLIC_FIXTURE_COLUMNS}
      ${PUBLIC_FIXTURE_FROM}
       WHERE (f.home_club_id = $1 OR f.away_club_id = $1)
@@ -124,5 +150,10 @@ export async function getClubFixtures(clubId: number, fromSeason: number): Promi
         AND f.status <> 'void'
      ${PUBLIC_FIXTURE_ORDER}`,
     [clubId, fromSeason],
-  ) as unknown as PublicFixtureRow[];
+  ) as unknown as RawPublicFixtureRow[];
+  // Every result of those seasons, not only the club's: an id held by other clubs' result is evidence too.
+  const matches = rows.length === 0 ? [] : await sql.unsafe(
+    `${MATCH_IDENTITY_SELECT} WHERE m.season >= $1::smallint ORDER BY m.id`, [fromSeason],
+  ) as unknown as MatchIdentityFact[];
+  return withIdentity(rows, matches);
 }

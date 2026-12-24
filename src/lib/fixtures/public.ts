@@ -1,7 +1,7 @@
 // lib | Public fixture presentation model: states, dates, times, zones, round grouping
 // Soft size threshold: 500 LOC. Run `phaneslight loc-check` if uncertain.
 import type { FixtureRoundType, FixtureStatus } from '@/lib/fixtures/spec';
-import { resolvePlayed } from '@/lib/fixtures/played';
+import { resolvePlayed, type FixtureIdentityEvidence } from '@/lib/fixtures/played';
 import { clubPath, formatRound, formatRoundShort, matchPath, seasonPath, venuePath } from '@/lib/format';
 
 /**
@@ -18,8 +18,12 @@ import { clubPath, formatRound, formatRoundShort, matchPath, seasonPath, venuePa
  *   see {@link venueTimeZone}); otherwise "local time". It is never assumed to be Melbourne time and never converted
  *   to the reader's zone.
  * - A participant that is not yet a club is the provider's label verbatim ("Winner of QF1"); a label is never a club.
- * - "Played" is the read-time resolution of AFLDB-ISSUE-162 §18 ({@link resolvePlayed}); a played fixture links to
- *   its match and is never also upcoming. A fixture is never presented as played on any other evidence.
+ * - "Played" is the read-time resolution of AFLDB-ISSUE-162 §18 and AFLDB-ISSUE-429 ({@link resolvePlayed}: provider
+ *   match id first, then season + round + pair); a played fixture links to its match and is never also upcoming. A
+ *   fixture is never presented as played on any other evidence.
+ * - A fixture the evidence says is out of date, or whose date has passed with no result bound to it, is `unresolved`
+ *   (AFLDB-ISSUE-429): it stays on the season page as "No linked result" and is never presented as still to be played.
+ *   The wording claims only what is known; which game superseded it, if any, is an operator diagnostic.
  * - `void` is never shown (the reader excludes it). `cancelled` is shown as a generic status only ("Cancelled", or
  *   "Abandoned" for the writer's abandoned marker): no free-text reason is public (owner decision B, 23 Dec 2026
  *   evening, which answers D-411-12), and the public reader never selects the reason text.
@@ -69,6 +73,8 @@ export type PublicFixtureRow = {
   exactMatchId: number | null;
   swappedCount: number;
   swappedMatchId: number | null;
+  /** The provider-match-id evidence (AFLDB-ISSUE-429). It holds states and match ids only, never a provider id. */
+  identity?: FixtureIdentityEvidence | null;
 };
 
 /**
@@ -79,16 +85,18 @@ export type PublicFixtureRow = {
  *   (the writer's marker); the date and time shown are the latest confirmed ones.
  * - `cancelled`: a real scheduled event that did not happen. It reads "Cancelled" or "Abandoned" alone, whoever wrote
  *   it; an administrator's reason is an internal record and is never public (owner decision B, 23 Dec 2026).
- * - `played`: exactly one `matches` row is this fixture (§18); links to it.
- * - `result-recorded`: THIS fixture's own season, round and club pair has more than one result (an ambiguous §18
- *   resolution). It links to the season's results and is never upcoming; no single match is guessed. Results elsewhere
+ * - `played`: exactly one `matches` row is this fixture (§18, by provider match id first); links to it.
+ * - `unresolved`: nothing is bound, and either recorded evidence says the row is out of date (its game is recorded in
+ *   another round, or the provider re-identified it) or its date is past with no result. Never upcoming (ISSUE-429).
+ * - `result-recorded`: THIS fixture's own season, round and club pair (or its own provider id) has a result that cannot
+ *   be bound to it alone: more than one, or one an id contradicts or another fixture claims (ambiguous). It links to the season's results and is never upcoming; no single match is guessed. Results elsewhere
  *   in the round never make a fixture "recorded" (AFLDB-ISSUE-411 review L-1).
  *
  * Precedence: played (its own single result; the result is the authority, even over a stored cancellation) >
- * cancelled > result-recorded > postponed > unconfirmed > rescheduled (needs a confirmed date) > scheduled.
+ * cancelled > result-recorded > unresolved > postponed > unconfirmed > rescheduled (needs a confirmed date) > scheduled.
  */
 export type FixtureState =
-  | 'scheduled' | 'unconfirmed' | 'postponed' | 'rescheduled' | 'cancelled' | 'played' | 'result-recorded';
+  | 'scheduled' | 'unconfirmed' | 'postponed' | 'rescheduled' | 'cancelled' | 'played' | 'result-recorded' | 'unresolved';
 
 export type FixtureSide =
   | { kind: 'club'; id: number; name: string; href: string }
@@ -123,7 +131,7 @@ export type FixtureView = {
    * print it beside the date so the indicator is never lost.
    */
   scheduleTag: string | null;
-  /** `/matches/<id>` (played) or `/seasons/<year>` (result recorded); null otherwise. */
+  /** `/matches/<id>` (played) or `/seasons/<year>` (result recorded, or unresolved with a related result); else null. */
   resultHref: string | null;
   resultLabel: string | null;
 };
@@ -315,12 +323,14 @@ export function fixtureState(row: PublicFixtureRow): { state: FixtureState; matc
     exactMatchId: row.exactMatchId,
     swappedCount: row.swappedCount,
     swappedMatchId: row.swappedMatchId,
+    identity: row.identity,
   });
   if ((resolution.state === 'played' || resolution.state === 'played_home_away_differs') && resolution.matchId !== null) {
     return { state: 'played', matchId: resolution.matchId };
   }
   if (row.status === 'cancelled') return { state: 'cancelled', matchId: null };
   if (resolution.state === 'ambiguous') return { state: 'result-recorded', matchId: null };
+  if (resolution.state === 'unresolved' || row.identity?.overdue) return { state: 'unresolved', matchId: null };
   if (row.postponed) return { state: 'postponed', matchId: null };
   if (row.confirmation === 'unconfirmed') return { state: 'unconfirmed', matchId: null };
   if (row.rescheduled && row.matchDate !== null) return { state: 'rescheduled', matchId: null };
@@ -335,6 +345,7 @@ const STATUS_TEXT: Record<FixtureState, string> = {
   cancelled: 'Cancelled',
   played: 'Played',
   'result-recorded': 'Result recorded',
+  unresolved: 'No linked result',
 };
 
 /**
@@ -350,6 +361,7 @@ function statusWord(state: FixtureState, row: PublicFixtureRow): string {
 export function toFixtureView(row: PublicFixtureRow): FixtureView {
   const { state, matchId } = fixtureState(row);
   const hasTime = row.matchDate !== null && row.matchTime !== null && row.matchTime.trim() !== '';
+  const seasonResults = state === 'result-recorded' || (state === 'unresolved' && row.identity?.relatedMatchId != null);
   const abbr = hasTime ? zoneAbbreviation(row.venueState, row.venueCountry, row.matchDate, row.matchTime) : null;
   return {
     key: row.fixtureKey,
@@ -371,14 +383,14 @@ export function toFixtureView(row: PublicFixtureRow): FixtureView {
     state,
     statusText: statusWord(state, row),
     scheduleTag: state === 'postponed' || state === 'rescheduled' ? STATUS_TEXT[state] : null,
-    resultHref: state === 'played' && matchId !== null ? matchPath(matchId) : state === 'result-recorded' ? seasonPath(row.season) : null,
-    resultLabel: state === 'played' ? 'Match result' : state === 'result-recorded' ? 'Season results' : null,
+    resultHref: state === 'played' && matchId !== null ? matchPath(matchId) : seasonResults ? seasonPath(row.season) : null,
+    resultLabel: state === 'played' ? 'Match result' : seasonResults ? 'Season results' : null,
   };
 }
 
 /**
  * True for a fixture a reader should still expect to see played: scheduled, unconfirmed, postponed (still a scheduled
- * fixture with its date TBC) or rescheduled; never played, cancelled or result-recorded.
+ * fixture with its date TBC) or rescheduled; never played, cancelled, result-recorded or unresolved.
  */
 export function isUpcomingState(state: FixtureState): boolean {
   return state === 'scheduled' || state === 'unconfirmed' || state === 'postponed' || state === 'rescheduled';

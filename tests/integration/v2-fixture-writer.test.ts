@@ -336,6 +336,36 @@ describe('lifecycle: postponed, cancelled, abandoned, completed, reinstated', ()
   });
 });
 
+describe('re-identification (AFLDB-ISSUE-429): a superseded row is reported, never touched', () => {
+  const round6 = feed2026.find((m) => m.round?.roundNumber === 6)!;
+  const NEW_ID = 'CD_MV2FX0061';
+
+  it('names the new id when the feed holds the same home and away clubs under another one', async () => {
+    await settle(stageOf(records()));
+    const before = (await byId(R1))!;
+    const moved = preMatch(records().find((r) => r.providerId === R1)!, NEW_ID, (copy) => { copy.round = clone(round6.round); });
+    const outcome = await settle(stageOf([...records().filter((r) => r.providerId !== R1), moved]));
+    expect(outcome.status, JSON.stringify(outcome.refusals)).toBe('applied');
+    expect(outcome.unmentionedOwnedRows).toEqual([R1]);
+    expect(outcome.possiblyReidentified).toEqual([{ providerId: R1, nowHeldAs: [NEW_ID] }]);
+    expect(await byId(R1)).toEqual(before);
+  });
+
+  it('says nothing for a row that merely left the feed, or whose clubs meet again the other way round', async () => {
+    await settle(stageOf(records()));
+    const outcome = await settle(stageOf(records().filter((r) => r.providerId !== R1)));
+    expect(outcome.unmentionedOwnedRows).toEqual([R1]);
+    expect(outcome.possiblyReidentified).toEqual([]);
+    const returned = preMatch(records().find((r) => r.providerId === R1)!, NEW_ID, (copy) => {
+      copy.round = clone(round6.round);
+      [copy.home, copy.away] = [copy.away, copy.home];
+    });
+    const both = await settle(stageOf([...records().filter((r) => r.providerId !== R1), returned]));
+    expect(both.status, JSON.stringify(both.refusals)).toBe('applied');
+    expect(both.possiblyReidentified).toEqual([]);
+  });
+});
+
 describe('fail closed: identity, ownership, atomicity', () => {
   it('refuses an unresolved club and an unresolved venue, writing nothing', async () => {
     const unknownClub: AflApiFixtureContractContext = {

@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 
 import { ClubsPanel } from '@/app/admin/fixtures/ClubsPanel';
 import {
-  CONFIRMATION_LABELS, FIXTURE_STATUS_LABELS, PLAYED_STATE_LABELS, participantText, roundHeading,
+  CONFIRMATION_LABELS, FIXTURE_STATUS_LABELS, PLAYED_REASON_TEXT, PLAYED_STATE_LABELS, participantText,
+  roundHeading,
 } from '@/app/admin/fixtures/labels';
 import { LifecyclePanel } from '@/app/admin/fixtures/LifecyclePanel';
 import { NotesPanel } from '@/app/admin/fixtures/NotesPanel';
@@ -136,7 +137,7 @@ export default async function FixtureDetailPage(
                 <td colSpan={3}>
                   <span className={
                     fixture.playedState === 'ambiguous' ? 'badge badge-danger'
-                      : fixture.playedState === 'played_home_away_differs' ? 'badge badge-warn' : undefined
+                      : fixture.playedState === 'played_home_away_differs' || fixture.playedState === 'unresolved' ? 'badge badge-warn' : undefined
                   }>
                     {PLAYED_STATE_LABELS[fixture.playedState]}
                   </span>
@@ -148,7 +149,17 @@ export default async function FixtureDetailPage(
                       The played match has home and away the other way round from this fixture.
                     </p>
                   )}
-                  {fixture.playedState === 'ambiguous' && (
+                  {fixture.playedReason && fixture.playedReason !== 'several_candidates' && (
+                    <p className="notice" role="alert" data-testid="played-reason" style={{ margin: '0.3rem 0 0' }}>
+                      {PLAYED_REASON_TEXT[fixture.playedReason]} AFLDB has deliberately linked nothing.
+                      {fixture.relatedMatch && (
+                        <> Compare <a href={matchPath(fixture.relatedMatch.id)}>match {fixture.relatedMatch.id}</a> (round{' '}
+                          {fixture.relatedMatch.roundCode}, {fixture.relatedMatch.providerMatchId
+                            ? `provider match ${fixture.relatedMatch.providerMatchId}` : 'no provider match id'}).</>
+                      )}
+                    </p>
+                  )}
+                  {fixture.playedState === 'ambiguous' && (fixture.playedReason ?? 'several_candidates') === 'several_candidates' && (
                     <p className="notice" role="alert" style={{ margin: '0.3rem 0 0' }}>
                       More than one played match could be this fixture, so AFLDB has deliberately
                       linked nothing. Correct the round or the clubs on one of the candidate
@@ -170,6 +181,12 @@ export default async function FixtureDetailPage(
                 <th scope="row">Updated</th>
                 <td>{formatDate(fixture.updatedAt)}</td>
               </tr>
+              {fixture.providerMatchId && (
+                <tr>
+                  <th scope="row">Provider match</th>
+                  <td colSpan={3} style={{ fontFamily: 'monospace', fontSize: '0.8rem' }}>{fixture.providerMatchId}</td>
+                </tr>
+              )}
               <tr>
                 <th scope="row">Fixture key</th>
                 <td colSpan={3} style={{ whiteSpace: 'normal', wordBreak: 'break-all', fontFamily: 'monospace', fontSize: '0.8rem' }}>{fixture.fixtureKey}</td>
