@@ -2,7 +2,9 @@
 // so the adjudication page has a link form to measure. Run from a checkout through isolated-pg `run afldb_v2_s406app_test`.
 import postgres from 'postgres';
 
-import { loadS6Refs, s6ProviderId, seedS6PendingEvidence } from '../../src-tests/afl-api-adjudication-fixtures';
+// copied to the checkout root to run, hence the ./tests paths
+import { seedS6PendingEvidence } from './tests/integration/afl-api-adjudication-fixtures';
+import { loadS6Refs, s6ProviderId } from './tests/integration/afl-api-fixture-ownership';
 
 const db = postgres(process.env.AFLDB_TEST_DATABASE_URL as string, { max: 1 });
 const [{ name }] = await db<{ name: string }[]>`SELECT current_database() AS name`;

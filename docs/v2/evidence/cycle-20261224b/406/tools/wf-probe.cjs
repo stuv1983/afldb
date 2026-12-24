@@ -32,7 +32,7 @@ const slug = (r) => r.replace(/\?.*$/, '').replace(/\W+/g, '-').replace(/^-|-$/g
     return { ctx, p: await ctx.newPage() };
   };
   const go = async (p, r) => { const resp = await p.goto(base + r, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(600); return resp.status(); };
-  const snap = (p, name) => p.screenshot({ path: path.join(shots, `${prefix}-${name}.png`) });
+  const snap = (p, name) => p.screenshot({ path: path.join(shots, `${prefix}-${name}.png`), mask: [p.locator('.admin-nav-who'), p.locator('main p:has-text("Signed in as")'), p.locator('main td:has-text("@")')] });
   const ringOf = (p) => p.evaluate(() => { const a = document.activeElement; const s = getComputedStyle(a); const r = a.getBoundingClientRect(); return { el: `${a.tagName.toLowerCase()}.${a.classList[0] || ''}`, text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 40), fv: a.matches(':focus-visible'), outline: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`, top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) }; });
   // data-dependent routes
   const { ctx: c0, p: p0 } = await open(1440, 900);
@@ -76,10 +76,16 @@ const slug = (r) => r.replace(/\?.*$/, '').replace(/\W+/g, '-').replace(/^-|-$/g
   if (PARTS.has('tables')) for (const r of [player, '/seasons/2026', match, record, '/players']) await guard(`tables ${r}`, async () => {
     const { ctx, p } = await open(390, 800);
     await go(p, r);
-    const n = await p.evaluate(() => { let k = 0; for (const e of document.querySelectorAll('main *')) { const s = getComputedStyle(e); if (/auto|scroll/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 1 && e.querySelector('table')) { e.dataset.wfRegion = String(k); k += 1; } } return k; });
+    // a season's tables sit in collapsed round panels: open the first, and leave the closed ones out
+    await p.evaluate(() => { const d = document.querySelector('main details:not([open])'); if (d && !document.querySelector('main details[open] table')) d.open = true; });
+    const n = await p.evaluate(() => { let k = 0; for (const e of document.querySelectorAll('main *')) { const s = getComputedStyle(e); if (!e.closest('details:not([open])') && /auto|scroll/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 1 && e.querySelector('table')) { e.dataset.wfRegion = String(k); k += 1; } } return k; });
     let hit = null; let steps = 0;
     await p.mouse.move(1, 1);
     while (n && steps < 150 && !hit) { await p.keyboard.press('Tab'); steps += 1; hit = await p.evaluate(() => { const a = document.activeElement; const e = a.closest('[data-wf-region]'); return e ? { region: e.dataset.wfRegion, self: e === a, name: e.getAttribute('aria-label') || '', before: e.scrollLeft, max: e.scrollWidth - e.clientWidth } : null; }); }
+    if (n && !hit) { // the first table is further than 150 stops: start from the control before it
+      await p.evaluate(() => { const g = document.querySelector('[data-wf-region="0"]'); const all = [...document.querySelectorAll('a[href],button:not([disabled]),input,select,summary')].filter((e) => e.getClientRects().length && (g.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING)); all[all.length - 1].focus(); });
+      await p.keyboard.press('Tab'); steps = -1; hit = await p.evaluate(() => { const a = document.activeElement; const e = a.closest('[data-wf-region]'); return e ? { region: e.dataset.wfRegion, self: e === a, name: e.getAttribute('aria-label') || '', before: e.scrollLeft, max: e.scrollWidth - e.clientWidth } : null; });
+    }
     let after = null;
     if (hit) {
       for (let i = 0; i < 6; i += 1) await p.keyboard.press('ArrowRight');
@@ -95,9 +101,9 @@ const slug = (r) => r.replace(/\?.*$/, '').replace(/\W+/g, '-').replace(/^-|-$/g
     await go(p, '/players'); await p.waitForSelector('.consent-banner', { timeout: 10000 });
     const box = await p.locator('.consent-banner').boundingBox(); await snap(p, `consent-${w}-${theme}`);
     const reached = []; let first = null;
-    // Shift+Tab and Tab both: the banner's place in the tab order is what the page gives it
-    for (let i = 0; i < 400 && reached.length < 3; i += 1) {
-      await p.keyboard.press(i === 0 ? 'Tab' : 'Shift+Tab');
+    // backwards from the top of the page: the banner is the last thing in the document (a Tab first would send Shift+Tab out to the browser)
+    await p.mouse.move(1, 1); for (let i = 0; i < 60 && reached.length < 3; i += 1) {
+      await p.keyboard.press('Shift+Tab'); await p.waitForTimeout(60);
       if (await p.evaluate(() => !!document.activeElement.closest('.consent-banner'))) { first = first ?? i; const s = await ringOf(p); if (!reached.some((x) => x.text === s.text)) reached.push({ ...s, wholly: s.top >= 0 && s.bottom <= h && s.left >= 0 && s.right <= w }); } else if (reached.length) break;
     }
     await p.locator('.consent-banner button:has-text("Decline")').focus(); await p.keyboard.press('Enter');
