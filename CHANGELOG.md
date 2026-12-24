@@ -15,6 +15,10 @@ commit.
 
 ## [Unreleased]
 
+### Local worktree convention (24 December 2026; documentation only)
+
+- New `docs/development/WORKTREES.md`: where temporary worktrees go and the checks before one is removed. The workstation went from 35 registered worktrees to 7 ([record](docs/v2/evidence/workspace-cleanup-20261224/README.md)).
+
 ### Clearer text, fields and focus in all four designs (ISSUE-406) (24 December 2026; PR #134, merge `035bc2ad`; not on production; on DEV `035bc2ad104a-HgCxvmhDU-a2rWn8Ut3EA`, 24 Dec 2026)
 
 - Clearer text, fields and focus without changing any design's layout or palette identity:
