@@ -7,7 +7,7 @@
 | Reviewed base (PREP) | **Not a packet literal (dated packet, 2 Dec).** PREP is the commit that `main` and the peeled tag `afldb-gate-reviewed` both name **on the day**, read from the authority remote and verified by the printed §0a block (`PREP VERIFIED <40-hex>`), which rows 0, 3 and 5 require. Merging this packet moves `main` (and the owner must move the tag to it, §5 item 5); a later owner commit (the approval file) moves both again; §0a always yields the current one, so no commit has to carry the previous merge SHA. PREP is never built: P1/P2 compare it with `origin/main` (P2's drift refusal is unchanged) and P2 builds CAND exactly. History: `1175f212` (2 Dec, the merge of PR #8; tag object `a9cbdb93`), then `d28d716007e681a3d13329fa27672fd068416b9c` (2 Dec, the merge of PR #7, M^1 `1175f212`, M^2 `585a606d`, tree `b8e29f54`; tag object `bf763ae87861812313c79da2473729a9e510f45a` peels to it), the base the dated revision was prepared from. CAND5 re-pin (8 Dec): prepared from `main` `9b4931ddf6b6972f1c24450eeda14db9684b51f6` (the merge of PR #35, which descends from CAND); §0a requires CAND `24a21815` to be an ancestor of PREP. |
 | Stale candidates | OLD `17822b29e6de2b6248cd7ada4221800fd81e0003`: its `deploy/release.mjs` (blob `a0c82aa2`) has neither `--access-hold` nor `--not-after`, so every path that would release it STOPs (§4; Phase 4 scenario `hostgate-old-tool`). The production checkout was left at OLD by the 24 Nov P2 ([sitting record](../release-17822b29-20261124/SITTING-20261124.md):198). The superseded CANDs `18a018d6` and `a21eeb05`, and DEV's `0fed73d1`, are not start states either (P1/P2 refuse them), and a `a21eeb05c18f-*` release id is refused by P3b–P6 and rollback. |
 | Serving now, rollback target (live state, re-checked by P1 on the day) | `7d92042fd110-XWruOm_9nLCSMY8nGPqYU` (revision `7d92042f`), previous `c8d4202a4cb3-aATnIlFOIQjq2z5oDdoHC`, as recorded on 24 Nov. |
-| Scripts | `scripts/` in this directory, fourteen members plus `SHA256SUMS` (fifteen entries; CAND5 re-pin adds `r1-m119-migrate.sh`), staged only from `SREV4` (§0). Nothing is staged from the historical `release-17822b29-20261124/scripts/`. |
+| Scripts | `scripts/` in this directory, fifteen members plus `SHA256SUMS` (sixteen entries; CAND5 re-pin adds `r1-m119-migrate.sh`, C8 r3 adds `r1-reboot-check.sh`, revised in C8 r4), staged only from `SREV4` (§0). Nothing is staged from the historical `release-17822b29-20261124/scripts/`. |
 | Sitting date and window | **UNDATED (CAND5 re-pin, 8 Dec).** P1, P2, P3, `r1-rawhead.sh` and `r1-m119-migrate.sh` carry `SITTING_DATE='PENDING'`; P4 carries `CUTOFF_LOCAL='PENDING'` and `RESTART_BY_LOCAL='PENDING'`. Each STOPs on its PENDING literal before any lease or production read. A sitting date and window are the owner's input; dating is a new revision (§2). The 2 Dec dated revision (`SREV4` `3ba4f3ea`) was NO-GO ([SITTING-20261202.md](SITTING-20261202.md)) and its literals are not carried. |
 | Out of scope | Production contact of any kind, the build, P2's fast-forward, migration 119 (row 5a), promotion, any install, R6, the reboot and the ISSUE-383/384 data steps (each needs its own approval). The verify bundle's re-dating and the G0 verify packet (§5 item 2). |
 
@@ -62,10 +62,17 @@ release approval):** `main` carries migration 120, which CAND-M does not ship, s
 change: `r1-m119-migrate.sh` (backup and apply take the §0a PREP and run the inventory and the runner inside the A-prime ref bracket,
 after the exact `CAND..PREP` migration delta is proved to be the pinned 120; repair of an interrupted bracket; RESULT only after the
 refs are restored; header G-012) and `r1-ready.sh` (input 8 `refs`, the pre-freeze ref check). Row 5a sends PREP; §4a, §5 item 13.
-CAND is unchanged (`3439bb3f`), still **undated**. `SREV4` is now `b924365b…` and the manifest `004d0814…` (§0; C8 r2, review RR: the
+CAND is unchanged (`3439bb3f`), still **undated**. `SREV4` was then `b924365b…` and the manifest `004d0814…` (C8 r2, review RR: the
 bracket's EXIT trap closes it even when the session's output is dead, M-1; L-1; L-3). `659f92e3…` / `5fac1590…` (C8 r1) and `bb6bcb24…` /
 `f8a32c8b…` are superseded and stay intact in their commits. Change record, the four migration sets, the re-dating procedure and
 the rehearsals: [docs/v2/evidence/cycle-20261224/351/](../cycle-20261224/351/README.md).
+
+**24 Dec, later (C8 r3, then C8 r4, this revision; precondition B22, cycle c24b; preparation only, not production release approval):** a fifteenth member,
+`r1-reboot-check.sh` (read-only reboot and maintenance pre-check), and rows 0r and 7r and §4b that use it. The other fourteen members are
+byte-identical to C8 r2. C8 r4 changes only that member, after internal review rev-351 (a failed read could pass; a cron reboot was not a STOP). `SREV4` is
+now `f60ee471…` and the manifest `f47ad693…` (§0); `ee9aa209…` / `0eacb74a…` (C8 r3) is superseded and was never used; `b924365b…` / `004d0814…` (C8 r2) are superseded and stay
+intact in their commits. CAND is unchanged (`3439bb3f`), still **undated**. Change record and runs:
+[docs/v2/evidence/cycle-20261224b/351/](../cycle-20261224b/351/C8-R3-CHANGE-RECORD.md).
 
 | Historical text (17822b29 RUNBOOK) | Read instead, for this packet |
 |---|---|
@@ -102,14 +109,14 @@ every step succeeded, and otherwise prints `SUCC4 STOP`, leaves `SUCC4` unset an
 satisfy any row below (rehearsal n5d).
 
 ```bash
-SREV4=b924365b74e92c3d3907be04c87581b750e22299
+SREV4=f60ee471d1fabd71cad41a65f4c558b7566b8de3
 SD4=docs/v2/evidence/release-18a018d6-successor-20261201/scripts
 unset SUCC4 SU4 SM4 SN4
-if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = 004d081482deb3029f070f9294a934dec598cee0547c64feb3021a9520753adb ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
+if SU4=$(mktemp -d /tmp/afldb-d4-succ.XXXXXX) && git -C /d/dev/afldb archive --format=tar --output="$SU4/succ.tar" "$SREV4" "$SD4" && mkdir "$SU4/x" && tar -xf "$SU4/succ.tar" -C "$SU4/x" && (cd "$SU4/x/$SD4" && sha256sum -c --strict SHA256SUMS) && SM4=$(sha256sum < "$SU4/x/$SD4/SHA256SUMS") && [ "${SM4:0:64}" = f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be ] && SN4=$(find "$SU4/x/$SD4" -mindepth 1 -maxdepth 1 -printf x) && [ "$SN4" = xxxxxxxxxxxxxxxx ]; then SUCC4="$SU4/x/$SD4"; echo "SUCC4 VERIFIED $SUCC4"; else unset SUCC4; echo "SUCC4 STOP"; false; fi
 ```
 
-STOP before row 0 unless the fourteen member lines say `OK` and the last line is `SUCC4 VERIFIED <path>`: the manifest digest is
-`004d081482deb3029f070f9294a934dec598cee0547c64feb3021a9520753adb` at `SREV4` and the directory holds exactly the manifest and its fourteen members (fifteen entries). `SUCC4 STOP`, or any
+STOP before row 0 unless the fifteen member lines say `OK` and the last line is `SUCC4 VERIFIED <path>`: the manifest digest is
+`f47ad693fcbeebf9f1721109740474be205d520fe3b318dfe37c28ea486fe3be` at `SREV4` and the directory holds exactly the manifest and its fifteen members (sixteen entries). `SUCC4 STOP`, or any
 `git`, `mktemp`, `tar`, `sha256sum` or `find` error, means STOP. Every row in §4 uses only `"$SUCC4/<script>"` and starts with
 `: "${SUCC4:?}" &&` (F-011), so a shell without `$SUCC4` fails before it runs anything. A new shell has no `$SUCC4`: repeat this
 block, never fall back to a bare filename or to the historical `scripts/` directory.
@@ -270,6 +277,7 @@ evidence: [evidence/repin-candm-20261222/README.md](evidence/repin-candm-2026122
 | Order | Step | Command | PASS line |
 |---|---|---|---|
 | 0 | **Readiness** (workstation; reads the staged scripts and Git objects of the owner's clone; no network, no writes) | `: "${SUCC4:?}" && : "${PREP:?}" && [ "$(git -C /d/dev/afldb rev-parse HEAD)" = "$PREP" ] && bash "$SUCC4/r1-ready.sh" /d/dev/afldb "$SREV4" "${SM4:0:64}"` | `READY RESULT PASS` (exit 0). In a shell where §0a did not print `PREP VERIFIED`, or with the clone's `HEAD` no longer PREP, the prefix fails and nothing runs. Anything else: STOP before row 1. It checks (re-pin r2) that the staged scripts verify, that their manifest is the digest passed and is `SHA256SUMS` at `SREV4` in the clone (`packet`, R2-001), and that no earlier next-morning cycle is left unclosed (`next-morning`, R2-002); then the five `SITTING_DATE` literals are one real date, the window (same date, restart-by 1–30 min after the cutoff), `TC_EVIDENCE` names CAND, `APPROVAL-<SITTING_DATE>.md` in this directory at the clone's HEAD **being exactly one complete §6 statement and nothing else** (Astra r1, whole file: every field equal to its packet input, see §6; a placeholder, a second statement, fields scattered, any heading or other text before or after the statement, a file that is not plain ASCII or not a regular file, or a verify packet that is not `OWNER-PROCEDURE.md`'s one `P_VERIFY` is `PENDING approval`), `QUALIFIED-ENDPOINT` at HEAD (**pin present** only: whether the endpoint is qualified is G0's to judge at row 1), and that the reviewed G0 core and wrapper accept the sitting date and the next day. With this revision merged by merge commit, the tag moved, the clone checked out at it and no unclosed next-morning marker: `READY RESULT STOP: 5 input(s) pending (sitting-date window approval endpoint g0-date)` (rehearsed by printed-check on a fixture clone, CAND5 re-pin evidence README; not observed in the owner's clone). Before the merge §0a prints `PREP STOP` and the row's prefix refuses, so `r1-ready.sh` does not run. **C8 input 8 (`refs`, the read-only pre-freeze ref check, review RR3 MED-2):** `READY refs PASS` only when `CAND..HEAD` changes `src/db/migrations` by exactly the pinned excluded 120 (no migration merged to main since C8) and CAND, PREP and every `refs/remotes/origin/*` ref not merged into CAND carry one blob per migration name, one name per number and only `NNN_description.sql` names (the set row 5a's bracket gives the runner); otherwise `PENDING refs` names the refs, and the remedy is to delete or advance them on origin, then `git fetch --prune origin`. **Run row 0 also before the tag move (§5 item 5, C11)**, in the owner's clone at the commit the tag will name: its `refs` line is the pre-freeze check, independent of the other inputs |
+| 0r | **Reboot pre-check, sitting start** (C8 r4, B22; read-only; needs no approval date: the owner may also run it alone on an earlier day) | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-reboot-check.sh" \| $S bash -s -- start <END>` | `<END>` = the approved window end, Australia/Melbourne, `YYYY-MM-DDTHH:MM`, within 24 hours. Last line `REBOOT RESULT PASS` (exit 0): go to row 1; record the `REBOOT TOKEN` line for row 7r. `REBOOT RESULT DECISION: n item(s)` (exit 3): no check found anything due before the window end plus 30 minutes, but STOP until the owner has written a decision for each `DECISION` line in the sitting record. **Whatever the result, read the line `RECORD other timers due before the horizon` and look up each timer named there in the §4b table of recorded production timers.** In the table and not `droplet-agent-update.timer`: record its name. **`droplet-agent-update.timer`: STOP unless the owner's written OD-16 decision for this sitting covers it (§4b; not made).** Not in the table: say in the sitting record what it runs and that it cannot reboot, upgrade or restart anything; if you cannot, STOP. `REBOOT RESULT STOP …` (exit 1), exit 2, or no RESULT line: do not start; how a STOP may be cleared: §4b. The owner also answers the `OWNER` line (root's and other users' crontabs, `atq`, provider notices: not visible to arm). What each result means and the recovery: §4b |
 | 1 | **G0** (owner path) and acceptance | OWNER-PROCEDURE §A `ws-vars`, `ws-kh`, `ws-v7`, `ws-4.6`, `ws-gate-g0` with `G0DATE=<the sitting date>`, `ws-accept` | `GATE ACCEPT RELEASE-G0 GO transport=production` (historical §4.1). **Blocked (§5 items 2, 3, 5; the 2 Dec sitting is NO-GO, §2)** |
 | 2 | **H** access hold | §A `adm-hold` with the GO's `access-epoch=` and `boot=` | `PHASE4 HOLD ACTIVE hold-id=<HOLD_ID>` |
 | 3 | **P1** serving release and route | `: "${SUCC4:?}" && : "${PREP:?}" && tr -d '\r' < "$SUCC4/r1-p1-precheck.sh" \| $S bash -s -- "$PREP"` | `P1 RESULT PASS`. Before any checkout tool runs it requires: the sitting date; `git status` to **succeed** with empty output; HEAD on `main` and one of 7d92042f, 17822b29 or CAND; the `afldb` service `ActiveState=active` and `NRestarts=0` (otherwise STOP, never PASS). CAND5: `.env` names `AFLDB_OWNER_DATABASE_URL` exactly once (counted, never printed; row 5a's runner uses it), and the ledger is 118 (row 5a applies 119) or 119 (an earlier sitting's row 5a applied it). **CAND-M:** `.env` has **no** `^AFLDB_SITE_DESIGN` line (counted, never printed: an env-chosen design would bypass the stored Classic), and the serving release's `release.json` `migrationHead` is exactly `118_fixtures_unconfirmed_participants.sql` (the rollback's ledger check depends on it; absent or other: STOP for the owner) |
@@ -280,6 +288,7 @@ evidence: [evidence/repin-candm-20261222/README.md](evidence/repin-candm-2026122
 | 5b | **Wrapper candidate ledger** (after 5a passes, before P3; same runner session as 5w) | `prod-stage.sh ledger 3439bb3f3c5ebb369deb05b47315a0f8be7c8310 candidate` (read-only) | `LEDGER CHECK PASS want candidate: live 119/119_draftguru_gate_app_read.sql digest e8692e64e5224fef …` and `LEDGER_OK want=candidate`: the live ledger equals CAND's tree, names included, so every later GAP-029 preflight from CAND passes its ledger check. Anything else: STOP (the database is at 119 whatever follows; row 8 refuses to promote unless the 119 state holds) |
 | 6 | **P3** build CAND | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p3-build.sh" \| $S bash -s -- <HOLD_ID>` | `LEASE ACTIVE …`, `PASS the build's site design resolves to classic (source db): the Classic bundle will be baked`, `P3 build finished`, `LOG …` (it checks HEAD = CAND and a clean checkout under the lease, then **CAND-M:** runs `resolve-site-design.ts --check` in the checkout and STOPs unless it prints exactly `{"design":"classic","source":"db"}`, then builds with the type-check evidence above; `release.mjs build` takes no design option) |
 | 7 | **P3b** | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p3b-build-check.sh" \| MSYS_NO_PATHCONV=1 $S bash -s -- <LOG>` | `P3b RESULT BUILD PASS 3439bb3f3c5e-…`; **CAND-M:** it also requires `release.json` `siteDesign` classic/db, `migrationHead` `119_draftguru_gate_app_read.sql` and `migrationLedger` status ok, 119 rows, pending exactly `119_draftguru_gate_app_read.sql` |
+| 7r | **Reboot pre-check, before the promote** (C8 r4, B22; directly before row 8, repeated if row 8 does not start within 15 minutes) | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-reboot-check.sh" \| $S bash -s -- promote <END> <TOKEN>` | `<TOKEN>` = the `REBOOT TOKEN` value row 0r printed. `PASS no reboot, and no restart of afldb or PostgreSQL, since row 0r`, then `REBOOT RESULT PASS`, or `REBOOT RESULT DECISION` whose `DECISION` lines are exactly the ones the owner decided at row 0r. Read `RECORD other timers due before the horizon` again: a timer not accounted for at row 0r is a STOP, and `droplet-agent-update.timer` is judged again by OD-16. A new DECISION line, STOP, exit 2 or no RESULT line: do not promote (§4b) |
 | 8 | **P4** host gate + promote (owner present) | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p4-gate-promote.sh" \| $S bash -s -- <NEW_ID> <HOLD_ID>` | `PASS sitting date …`, `LEASE ACTIVE …`, both `… ENFORCED …` lines exactly once, `P4 RESULT PROMOTED`. Before the checkout check and the lease it requires today's Australia/Melbourne date to be the date of `CUTOFF_LOCAL` (Astra r1, R2-008), so a leftover unpromoted build is never promoted on another day. Undated (this revision) it STOPs first: `STOP promotion cutoff PENDING`. CAND5: after the lease and before the cutoff check and the host gate it reads the database state read-only as `afldb_backup` and STOPs unless it is the 119 state: `STOP the database is not in the 119 state (RUNBOOK row 5a has not passed): do not promote; production unchanged` |
 | 9 | **Restart** (owner) | §A `adm-use-restart` with `HOLD_ID`, by `RESTART_BY_LOCAL` | `PHASE4 USE DONE hold-id=<HOLD_ID> command-exit=0` |
 | 10 | **P5** acceptance, then `release` in the hold session | `: "${SUCC4:?}" && tr -d '\r' < "$SUCC4/r1-p5-accept.sh" \| $S bash -s -- <NEW_ID> <INV> <HOLD_ID>` | `LEASE ACTIVE …`, `TOOLS BOUND …`, `P5 RESULT ACCEPT PASS (1-5)`; `PHASE4 HOLD DRAINED`, `RELEASED`. P5 runs `release.mjs`, `post-install-check.sh` and `revalidate-season.ts` only from a private `git archive` of CAND taken from the checkout's object database and checked against seven sha256 pins, never from the working tree; check 5 (service active, `NRestarts=0`) is a rollback trigger |
@@ -297,7 +306,7 @@ A refusal at a later row does not undo an earlier row. The writes that can prece
 
 | Row that wrote | What it leaves | If a later row refuses |
 |---|---|---|
-| 0, 3, 7, 12, 13 (print-config) | nothing on production | — |
+| 0, 0r, 3, 7, 7r, 12, 13 (print-config) | nothing on production | — |
 | 1 | the owner's workstation evidence (`~/afldb-r9-accept`) and the verifier's own records (OWNER-PROCEDURE §A) | nothing to undo; row N's `preserve` keeps them |
 | 2 | the access hold on production | release or drain it as OWNER-PROCEDURE §A prints |
 | 4 | `/home/arm/r1-rawhead-baseline-3439bb3f-<SITTING_DATE>.json` (a passing sample only) | stays; a later sitting uses its own dated file |
@@ -315,6 +324,103 @@ A refusal at a later row does not undo an earlier row. The writes that can prece
 | 11 | nothing on production (it reads the dated baseline) | — |
 | 8 refusing (cutoff passed, restart-by more than 30 min after the cutoff, not the sitting date, the checkout not a clean CAND, not the 119 state, host gate) | before it switches any link: `current`/`previous` unchanged | no rollback; rows 4–6's writes stay as above and row N applies |
 | 8 promoting, then a rollback trigger | `current` = the new release | rollback (row R), then row N. Triggers: P5 checks 1, 2, 3 and 5 (P5 prints `NOT a rollback trigger` for check 4); a failed S9 or browser verdict, or a failed P6 or raw-head check, is decided with the owner |
+
+### 4b. Reboot pre-check (rows 0r and 7r; precondition B22): expected results, STOP conditions, recovery
+
+CAND-M's frozen host gate (row 8) sees only `apt-daily-upgrade.timer`, a running package manager, a pending reboot (a warning) and the
+needrestart hold. `r1-reboot-check.sh` adds logind's scheduled shutdown, `Automatic-Reboot`, every timer that reboots, upgrades or
+restarts (by name and by what it runs), system cron, an overdue kernel and a change token. It writes nothing and uses no sudo. A probe
+that fails, answers in an unexpected form, prints anything on stderr, or meets a file or directory it cannot read prints `UNKNOWN`, and
+`UNKNOWN` counts as a STOP.
+
+**Not covered; the operator or owner answers for these:** what a script does under a neutral name (every other due timer is listed in
+`RECORD other timers due before the horizon`; read each one); root's and other users' crontabs, `at` jobs and provider maintenance (the
+`OWNER` line); `arm`'s own crontab and systemd user timers. System cron covers `/etc/crontab`, `/etc/anacrontab`, `/etc/cron.d` and
+`/etc/cron.hourly`, `daily`, `weekly` and `monthly`.
+
+**Known gaps in C8 r4 (internal review rev-351 round 2). A PASS does not cover these:**
+* **A cron job under a neutral name is not listed**, unlike a timer. Production has one on record: `/etc/cron.daily/do-agent` (14 Nov listing,
+  `../remediation-20261114/hostops/prod-ro/prod-ro-backup.txt`:126). Its content was not read; the published DigitalOcean form calls an update
+  script. `cron.daily` runs at 06:25, outside a daytime or evening sitting. A window that includes 06:25 needs the owner to read that file first.
+* **Restart forms not matched in cron:** `pg_ctlcluster 16 main restart`, `service afldb restart`, `init 6`. In a timer, `pg_ctlcluster` is
+  listed but not stopped. None is known on production.
+* **A neutrally named unit that is running now, with its next run after the horizon, is not listed.**
+* **Owed at the next script revision:** a `RECORD` line for cron entries, the wider patterns, and running neutral units. That needs its own reviewed
+  `SREV4` before the dated one, so the dated diff still shows only its seven literals.
+
+**Timers recorded on production.** Read on 14 Nov (`../remediation-20261114/hostops/prod-ro/prod-ro-backup.txt`:96–114), 15 Nov
+(`../remediation-20261114/run5/b0-prod-probe.result.txt`:64–85) and 7 Dec 2026 (`../issue348-load-20261207/raw/i348-probe-20261207.out`:6–30, 22
+timers); not re-read since. **Production's installed unit files and scripts were not read for this table.** What each runs comes from CAND-M's
+`deploy/` for the `afldb-*` units, from the DEV host's stock Ubuntu 24.04 units (24 Dec) for the others, and from DigitalOcean's public source for
+its agent. If a unit on the day runs something else, it is not in this table.
+
+| Timer | When (7 Dec) | What it runs | In a sitting |
+|---|---|---|---|
+| `sysstat-collect`, `sysstat-summary` | every 10 min; 00:07 | activity statistics (`sa1`, `sa2`) | no reboot, upgrade or restart |
+| `afldb-isr-prune` | every 15 min | `afldb-isr-prune.sh` as `arm`: removes persisted 404 and redirect entries | no reboot, upgrade or restart |
+| `fwupd-refresh` | about hourly | `fwupdmgr refresh`: firmware metadata only | no reboot, upgrade or restart |
+| **`droplet-agent-update`** | **hourly, up to 15 min late** | **`update.sh`: when a newer version is published, `apt-get install -y --only-upgrade droplet-agent droplet-agent-keyring`** | **can upgrade a package: OD-16 below** |
+| `apt-daily` | twice a day, random | `apt.systemd.daily update`: package lists, no installation | while it runs, the row is a STOP: wait and repeat |
+| `motd-news`, `update-notifier-motd`, `update-notifier-download` | random or weekly | login messages; data files for installed packages | no reboot, upgrade or restart |
+| `dpkg-db-backup`, `man-db`, `systemd-tmpfiles-clean`, `fstrim`, `e2scrub_all` | daily or weekly | housekeeping | no reboot, upgrade or restart |
+| `logrotate` | 00:00 | log rotation; its scripts may reload logging services | read `/etc/logrotate.d` first if the window includes midnight |
+| `afldb-backup`, `afldb-backup-verify` | 02:20; Wed 03:30 | `scheduled-backup.sh` | outside a daytime or evening sitting; if due, choose another window |
+| `afldb-settle-afl-api` | 05:00 | the nightly settle, which writes data | outside a daytime or evening sitting; if due, choose another window |
+| `apt-daily-upgrade` | 06:00–07:00 | installs security updates | the script checks it: due before the horizon is a STOP |
+| `apport-autoreport`, `snapd.snap-repair`, `ua-timer` | no next run | nothing while they have none | not listed; if one is listed, treat it as not in this table |
+
+**`droplet-agent-update.timer`: OPEN owner decision OD-16 (not made).** It is due in every sitting. In the public source it installs a package only when a
+newer agent is published, so most runs change nothing. When it does install, `apt` calls needrestart, which on this host may restart any service that
+uses outdated libraries, except `afldb` and PostgreSQL while their hold is in place. It also restarts the droplet agent, which serves the provider's
+console. An installation in progress makes row 7r and row 8 refuse.
+
+| Option | What happens | For and against |
+|---|---|---|
+| **A. Pause it for the window (recommended)** | the owner, in the admin session, before row 0r: `sudo systemctl stop droplet-agent-update.timer`; `systemctl is-active droplet-agent-update.service` must answer `inactive`. After the last row, or when the sitting ends for any reason: `sudo systemctl start droplet-agent-update.timer`, then `systemctl is-active droplet-agent-update.timer` must answer `active` | removes the only recorded timer that can install a package in the window. It is a production change needing its own written approval, and it must be undone. The timer stays enabled, so a reboot also starts it again. A missed check may run at once on start |
+| **B. Go on with it active** | the owner writes the decision before the sitting. It holds only while row 0r **and** row 7r both print `PASS needrestart holds afldb and postgresql` and `PASS no package upgrade is running`; otherwise STOP | no production change. An agent upgrade could still land between the checks and restart other services, and more of them while a reboot is pending |
+| C. Neither | row 0r is a STOP on every day | no sitting |
+
+Under A, a paused timer is no longer named in the `RECORD` line; if it still is, STOP. Until OD-16 is decided in writing, C applies.
+
+**Expected on production, from the last reads (14, 22 and 24 Nov 2026; not re-read since; not a prediction of today's state):** the needrestart hold and the
+PostgreSQL blacklist installed, `Automatic-Reboot` not set, `apt-daily-upgrade.timer` in the early morning, and a **pending reboot with an
+overdue kernel** (24 Nov: `WARNING reboot pending (6 kernel package(s))`). If that is still so, the result is `DECISION: 2 item(s)`, not PASS.
+
+| Finding | Class | What it means for the sitting |
+|---|---|---|
+| a shutdown or reboot scheduled in logind, at any time | STOP | the owner cancels it (`sudo shutdown -c`) or takes it in an owned window first |
+| `Automatic-Reboot` on, or a reboot timer active, while a reboot is pending or that is unknown | STOP | the host will reboot itself |
+| an upgrade, reboot or restart timer due before `<END>` + 30 min; a package manager running now | STOP | choose another window, or wait and repeat |
+| a cron line or cron script that reboots, upgrades or restarts, **whenever it runs** (its time is not evaluated); a reboot or upgrade unit running now | STOP | none is expected: see "When a STOP may be cleared" below |
+| row 7r: the token differs | STOP | the host rebooted, or afldb or PostgreSQL restarted, inside the sitting: the hold, the baseline and the build must be judged again from row 0 |
+| any `UNKNOWN` | STOP | find the cause ("When a STOP may be cleared" below); never treat it as "nothing found" |
+| a reboot pending, or a newer kernel installed than running | DECISION | reboot first in an owned window (recommended), or go on in writing: any restart of the host during or after the sitting then loads a kernel it has not run |
+| `Automatic-Reboot` on with nothing pending; a hold or the blacklist missing; an unexplained or unreadable timer after the horizon; no hook writes `reboot-required` | DECISION | the state differs from the record of 22 Nov; explain it before going on |
+
+**When a STOP may be cleared, and by whom.** A `STOP` or `UNKNOWN` is never overruled: no one may go on past it in that run, and a written decision
+cannot replace it (written decisions are for `DECISION` lines only). **It is cleared only when the whole row is run again and no longer prints it.**
+1. **It passes by itself** (a package manager or `apt-daily.service` running): the operator waits and repeats the row, inside the cutoff.
+2. **Anything else:** the operator copies the line into the sitting record and reads the named file or unit, read-only, to find the cause. The
+   operator changes nothing.
+3. **The cause is real, or cannot be established:** the sitting ends, or the owner deals with it as the table above says.
+4. **The cause is harmless** (for example apt's notice about a stray file in `apt.conf.d`): **only the owner** may say so, in writing, with the line,
+   the file and the reason. The owner then removes the cause under a separate approval for that change, and the row is repeated.
+5. **Harmless, but it should not be removed** (for example a stock cron script that only contains the word "upgrade"): the sitting ends. The
+   pattern is corrected in a new reviewed `SREV4`, not on the day.
+
+**Run `start` on an earlier day** (it is read-only and needs no sitting date), so that cases 4 and 5 are found before a window is booked.
+
+**Recovery.** Changing any of these on production (cancelling a shutdown, stopping a timer, installing a hold, rebooting) is an owner act
+with its own approval; no row does it. The attended reboot, its checks and the console fallback are `../remediation-20261114/hostops/README.md`
+§6a (the GRUB and provider-console recovery is **not verified**), the weekly window §6b. If the host reboots or a service restarts:
+* **before row 5:** the checkout, the build and the database are untouched, but two things may remain: row 2's access hold (gone or stale after a
+  reboot; otherwise release it as §4a says) and row 4's baseline file (keep it; take a new one next time). End the sitting, or start
+  again from §0 in a new shell if the window allows.
+* **between rows 5 and 8:** the access hold is gone or stale and nothing is promoted: `current` still names `7d92042fd110-…`. Do not
+  promote. Confirm the site serves that release, treat what rows 5–6 left as §4a says, and row N still applies. If row 5a was running, its next
+  `backup` run repairs the bracket and reads the ledger state.
+* **after row 8:** the restart starts whatever `current` names, so the new release may already be serving without row 9: run row 9's
+  checks and row 10. A failed row 10 is a rollback trigger as usual (row R).
 
 ## 5. Pending owner inputs and blocking dependencies (nothing here is chosen by this packet)
 
@@ -397,6 +503,11 @@ A refusal at a later row does not undo an earlier row. The writes that can prece
    (c) **no migration numbered 121 or above, and no change to 120 or any earlier migration, merged to `main` between C8 and row N**
    (row 0's `refs` input and row 5a's delta pin STOP otherwise, and only a new reviewed revision clears that); (d) Astra's review (C10)
    of the dated C8 revision. An internal review is never Astra's approval.
+14. **C8 r3 and r4, reboot pre-check (B22, 24 Dec 2026, cycle c24b).** `r1-reboot-check.sh` is written and simulated
+   ([change record](../cycle-20261224b/351/C8-R3-CHANGE-RECORD.md)); it has **not** run on production. Owed: Astra's review with the rest of C8 (C10); rows 0r and
+   7r on the day; and, recommended before the freeze, one early owner run of `start`, because the last record (24 Nov) shows a pending
+   reboot, which is an owner decision (reboot first in an owned window, or go on in writing). **OD-16 is open:** `droplet-agent-update.timer` in the
+   window, paused or left active (§4b); without it row 0r is a STOP. The script gaps listed in §4b are owed at the next script revision.
 
 ## 6. Owner approval statement (template only; not approved)
 

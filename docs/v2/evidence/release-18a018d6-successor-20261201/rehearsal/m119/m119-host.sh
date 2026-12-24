@@ -52,20 +52,20 @@
 #     fetch (back at PREP: accepted; moved elsewhere: STOP); r1-ready.sh's input 8 (the pre-freeze ref check) on fixture clones, each verdict
 #     compared with the runner's own inventory inside the bracket. Section 7 (new): application rollback with ledger 119 retained, CAND-M's
 #     release.mjs on a sandbox root, the ledger head read from the real database.
-#   * Workspace /mnt/ssd/afldb-cycle-20261224/R/repin-c8-m119-<UTC> (stream R of cycle c24, mode 700) and port 55900 (stream R's range).
+#   * Workspace /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-<UTC> (stream 351 of cycle c24b, mode 700; C8 r3) and port 55905 (its range).
 set -uo pipefail; export LC_ALL=C
 WS=${1:?WS}; T=${2:?T (the tested commit, 40 hex)}; [ -d "$WS/scripts" ] || { echo "STOP $WS/scripts missing"; exit 2; }
 [[ $T =~ ^[0-9a-f]{40}$ ]] || { echo "STOP <T> must be 40 hex"; exit 2; }
 [ "$(hostname)" = streamanator ] || { echo "STOP not streamanator"; exit 2; }
 [ "$(stat -c %a "$WS")" = 700 ] || { echo "STOP $WS is not mode 700"; exit 2; }
-case $WS in /mnt/ssd/afldb-cycle-20261224/R/repin-c8-m119-*) ;; *) echo "STOP workspace name must be /mnt/ssd/afldb-cycle-20261224/R/repin-c8-m119-<UTC> (got $WS)"; exit 2;; esac
+case $WS in /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-*) ;; *) echo "STOP workspace name must be /mnt/ssd/afldb-cycle-20261224b/351/repin-c8-m119-<UTC> (got $WS)"; exit 2;; esac
 export PATH="/usr/lib/postgresql/16/bin:$HOME/.nvm/versions/node/v22.23.2/bin:$PATH"
 CAND=3439bb3f3c5ebb369deb05b47315a0f8be7c8310; BUNDLE=$WS/m119.bundle
 NM=/mnt/ssd/afldb/workspaces/cand5-check-20261208/src/node_modules; LOCK=984b44221f8f72560c7b58f1f8642427cc6ece03d30623a7e2e45d1df23d8e86
 CAND_LOCK=b00efd0cd7ad6abd513016c5f8527a8ac41473ce487ce7fbd713c616939d702d   # package-lock.json at CAND-M (S1)
 DDIR=/mnt/ssd/afldb-offhost-prod; DNAME=afldb_prod-20261222-022645.dump; DUMP0=$DDIR/$DNAME; MARK=$DDIR/.verified-$DNAME
 DSHA=99270339b21767023a571d6b71e429c2d325cc51236c885351ebe19920a92e11; DUMP=$WS/dump/$DNAME
-DB=afldb_v2_m119_test; PORT=${M119_PORT:-55900}
+DB=afldb_v2_m119_test; PORT=${M119_PORT:-55905}
 M120=120_data_issue_adjudications.sql; B120=db11d48da3a8aecf12cda86f2fc5fe796e320131; B120_OLD1=2c7ab702a6c0502ff6ddb7c2697c4a1d9b3c982f; B120_OLD2=c8abe4d30aa4f84b4c940f9b36243f0243329d36
 H267=b2677109; H154=15435116; CAND5=24a21815706dbff29991bb2bdd32cab253f498db; SERVE=7d92042fd11010eaa20966e2f49ae7a93e286568
 CO=$WS/co; PGT=$WS/pgt; BK=$WS/bk; S=$WS/scripts
