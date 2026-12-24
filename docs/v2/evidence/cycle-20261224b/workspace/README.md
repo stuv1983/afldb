@@ -107,3 +107,16 @@ Removing any of the three needs an owner decision on its `.codex/` files.
 | `claude/issue-336-draft-categories` | Contained in the branch above | Keep: `-d` refuses |
 | `claude/on-414` | 1 unique commit; on `origin` | Keep: open Node requalification proposal |
 | `i316/*` (5) | 2 unique commits each: simulated rollovers, never applied | Keep; J2 is cited by an ISSUE-316 decision record |
+
+## 6. Validation
+
+Revision `ed9165f8`; later commits on the branch change only this file.
+
+| Run | Host | Result | Exit |
+|---|---|---|---|
+| `tests/workflow-preflight.test.ts` | Windows, Node 26.13.1 | 170 passed, 0 failed, 3 skipped | 0 |
+| `tests/workflow-preflight.test.ts` | streamanator, Node 22.23.2 | 173 passed, 0 failed, 0 skipped | 0 |
+| `npm run test:unit` | streamanator, Node 22.23.2 | 14,993 passed, 0 failed, 23 skipped | 0 |
+| `test:preflight`, `typecheck`, `lint:gate` | streamanator, Node 22.23.2 | clean | 0 each |
+
+The 23 skips: 22 are listed in `docs/testing.md` section 9; the other is the `fitzroy-acquisition` ladder witness, which was not staged.
