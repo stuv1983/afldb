@@ -3,7 +3,7 @@ args: tests/integration/settle-afl-api-state-b.test.ts
 2026-11-14T23:25:01Z
 create-db: afldb_v2_rem4fixup_m1snap_test created from afldb_v2_rem4fixup_snap_tmpl_test and marked
 tcounts afldb_v2_rem4fixup_m1snap_test: 83 tables -> /mnt/ssd/afldb-rem4-fixup-20261115/evidence/m1snap/counts.before.tsv
-AUTH_USERS_BEFORE count=4 md5=0f816df1586b93d407888f5a0dba8571
+AUTH_USERS_BEFORE count=4 md5=REDACTED (ISSUE-362)
 REAL_IDENTITY_BEFORE rows=1 md5=cf04e8f54805716e81742d4dbe3d5af4
 vitest start-order file(s): tests/integration/settle-afl-api-state-b.test.ts rc=1 (23:25:09)
  Test Files  1 failed (1)
@@ -17,7 +17,7 @@ COUNTDIFF=NONZERO
 < auth_users	4
 ---
 > auth_users	5
-AUTH_USERS_AFTER count=5 md5=dcb6271bdb973035f1cf3ad3ee31dd93
+AUTH_USERS_AFTER count=5 md5=REDACTED (ISSUE-362)
 REAL_IDENTITY_AFTER rows=1 md5=cf04e8f54805716e81742d4dbe3d5af4
 2026-11-14T23:25:11Z
 drop-db: afldb_v2_rem4fixup_m1snap_test dropped

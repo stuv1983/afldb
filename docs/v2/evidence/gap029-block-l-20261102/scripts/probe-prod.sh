@@ -67,7 +67,7 @@ q -c "SELECT 'nonidle_sessions', count(*)::text FROM pg_stat_activity WHERE datn
 q -c "SELECT 'pg_stat_activity_by_app', coalesce(application_name,''), count(*)::text FROM pg_stat_activity WHERE datname=current_database() GROUP BY 2 ORDER BY 2"
 
 step "A actors: Super Admins (ids only) and who holds can_manage_admins; owner e-mail match is a boolean"
-q -c "SELECT 'actor', id::text, role::text, (disabled_at IS NOT NULL)::text AS disabled, can_manage_admins::text, must_change_password::text, (lower(email)=lower('stuart.villanti@gmail.com'))::text AS owner_email_match FROM auth_users WHERE role::text='super_admin' ORDER BY id"
+q -c "SELECT 'actor', id::text, role::text, (disabled_at IS NOT NULL)::text AS disabled, can_manage_admins::text, must_change_password::text, (lower(email)=lower('REDACTED (ISSUE-362)'))::text AS owner_email_match FROM auth_users WHERE role::text='super_admin' ORDER BY id"
 q -c "SELECT 'actor_counts', role::text, (disabled_at IS NOT NULL)::text, count(*)::text FROM auth_users GROUP BY 2,3 ORDER BY 2,3"
 
 step "P privileges of the audited writer role (afldb_import) on the tables saveEdit touches"

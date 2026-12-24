@@ -5,7 +5,7 @@ total 10 passed 10 failed 0 skipped 0 files 1
 
 -- digest diff step 0 -> 1
 > after_siren_kicks|126|4e3f2325eb28450b5bc2d394b0a842f9
-> auth_users|5|f1034c59f8f508ee45e9dfbedbfdc932
+> auth_users|5|REDACTED (ISSUE-362)
 > import_batches|81|da9f0e535af4cb8df96f6fddba454de6
 (none)
 2026-11-14T21:05:40Z [b4-snap-siren] step 2 seq tests/integration/nl-answers-after-siren.test.ts
@@ -18,5 +18,5 @@ tests/integration/nl-answers-after-siren.test.ts	after_siren — the trusted pla
 (none)
 -- digest diff step 0 -> 2 (cumulative)
 > after_siren_kicks|126|4e3f2325eb28450b5bc2d394b0a842f9
-> auth_users|5|f1034c59f8f508ee45e9dfbedbfdc932
+> auth_users|5|REDACTED (ISSUE-362)
 > import_batches|81|da9f0e535af4cb8df96f6fddba454de6

@@ -78,12 +78,12 @@ DO
 
                                what                               | rows |               md5                
 ------------------------------------------------------------------+------+----------------------------------
- auth_users excluding the actor (credential presence, not values) |    5 | 783b9f79555d89d147983aaeb9db57d5
+ auth_users excluding the actor (credential presence, not values) |    5 | REDACTED (ISSUE-362)
 (1 row)
 
         what         | rows |               md5                
 ---------------------+------+----------------------------------
- auth_sessions (all) |  150 | c5449886b84e970c8c690c81082a6061
+ auth_sessions (all) |  150 | REDACTED (ISSUE-362)
 (1 row)
 
                    what                    | coaches | match_coaches 

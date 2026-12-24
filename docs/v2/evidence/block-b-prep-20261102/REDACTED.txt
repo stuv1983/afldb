@@ -1,0 +1,18 @@
+REDACTED (AFLDB-ISSUE-362, D-362-2, tier B1; cycle of 24 Dec 2026 b)
+
+On 24 Dec 2026 the values listed below were replaced by the text "REDACTED (ISSUE-362)", under the owner's instruction
+of 24 Dec 2026 (b), section 3, D-362-2. Nothing else in these files changed: no other byte, no line count, no line
+ending. The method, its proof and the exceptions are in docs/v2/evidence/cycle-20261224b/362/REDACTION.md.
+
+The auth_users row count (4) is kept in every file, and every other table's digest is unchanged. The diagnosis these
+files support (docs/v2/block-b-b0-preparation-2026-11-02.md) is done.
+
+What this does not do: the values stay in the git history (the pre-redaction bytes are at commit 5ef8bff7 and
+earlier), in the production candidate 3439bb3f and in existing clones.
+
+Changed files (path below this directory: lines):
+  06-per-table-hashes-live-melbourne-session.txt: 22
+  07-per-table-hashes-restored-utc-session.txt: 30
+  08-per-table-hashes-live-utc-session.txt: 22
+
+No tracked file records a hash of these files.

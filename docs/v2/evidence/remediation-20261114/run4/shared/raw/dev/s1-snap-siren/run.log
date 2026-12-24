@@ -5,7 +5,7 @@ total 11 passed 10 failed 1 skipped 0 files 1
 tests/integration/after-siren.test.ts	after-siren durable admin decisions (AFLDB-ISSUE-167 Stage 4) leaves every row it did not create exactly as it found it (ISSUE-363 T363-3)	AssertionError: expected { after_siren_kicks: { …(2) }, …(3) } to deeply equal 
 -- digest diff step 0 -> 1
 > after_siren_kicks|126|ed988c48a06f9ed7f99e5660781b3837
-> auth_users|5|d1bf377b3d3d455bd792424641a6d692
+> auth_users|5|REDACTED (ISSUE-362)
 > import_batches|82|9db31b6d7c81c91884e139febe4a3717
 (none)
 2026-11-14T21:12:18Z [s1-snap-siren] step 2 seq tests/integration/nl-answers-after-siren.test.ts
@@ -18,5 +18,5 @@ tests/integration/nl-answers-after-siren.test.ts	after_siren — the trusted pla
 (none)
 -- digest diff step 0 -> 2 (cumulative)
 > after_siren_kicks|126|ed988c48a06f9ed7f99e5660781b3837
-> auth_users|5|d1bf377b3d3d455bd792424641a6d692
+> auth_users|5|REDACTED (ISSUE-362)
 > import_batches|82|9db31b6d7c81c91884e139febe4a3717

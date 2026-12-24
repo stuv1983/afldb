@@ -1,0 +1,32 @@
+REDACTED (AFLDB-ISSUE-362, D-362-2, tier B3; cycle of 24 Dec 2026 b)
+
+On 24 Dec 2026 the values listed below were replaced by the text "REDACTED (ISSUE-362)", under the owner's instruction
+of 24 Dec 2026 (b), section 3, D-362-2. Nothing else in these files changed: no other byte, no line count, no line
+ending. The method, its proof and the exceptions are in docs/v2/evidence/cycle-20261224b/362/REDACTION.md.
+
+Only the DEV apply results (dev-deploy/) and the verify-hof-* outputs are redacted (tier B3). Row counts are kept. In
+DEV-APPLY.md the auth_users prefix is on line 89; the checker still reports line 88, where the prefix is of
+player_link_resolutions (not an authentication table), so that line is left as it was. The full-column DEV digests
+elsewhere in this directory are tier B5: not approved, not changed, and they include the "full" auth_users values that
+were in the redacted dev-deploy files.
+
+What this does not do: the values stay in the git history (the pre-redaction bytes are at commit 5ef8bff7 and
+earlier), in the production candidate 3439bb3f and in existing clones.
+
+Changed files (path below this directory: lines):
+  dev-deploy/DEV-APPLY.md: 89
+  dev-deploy/results/fp-final.txt: 1, 3, 5
+  dev-deploy/results/fp-post-apply.txt: 1, 3, 5
+  dev-deploy/results/fp-post-repeat.txt: 1, 3, 5
+  dev-deploy/results/fp-pre-apply.txt: 1, 4, 6
+  dev-deploy/results/fp-pre-deploy.txt: 1, 4, 6
+  dev-deploy/results/sql-verify-coach-post.txt: 61
+  dev-deploy/results/sql-verify-coach-pre.txt: 60
+  dev-deploy/results/sql-verify-hof-post.txt: 96, 101
+  dev-deploy/results/sql-verify-hof-pre.txt: 81, 86
+  validation/results/rehearsal-importer-copy/verify-hof-afterimport.txt: 96, 101
+  validation/results/rehearsal-importer-copy/verify-hof-pre.txt: 96, 101
+  validation/results/rehearsal-main/verify-hof-post.txt: 96, 101
+  validation/results/rehearsal-main/verify-hof-pre.txt: 81, 86
+
+No tracked file records a hash of these files.

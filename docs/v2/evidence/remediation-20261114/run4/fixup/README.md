@@ -52,7 +52,7 @@ Error: afldb_test has no auth_users row; this file will not create one.
 |---|---|---|---|---|---|---|
 | `g1rb` | rebuild | shared | 1 passed | 0 -> 0 | 0 rows -> 0 | `raw/g1rb/` |
 | `g2rb` | rebuild | per-file `AFLDB_TEST_PER_FILE_DB=all` | 1 passed | 0 -> 0 | 0 -> 0 | `raw/g2rb/` |
-| `g1snap` | snapshot | shared | 1 passed | 4 -> 4 (md5 `0f816df1...` unchanged) | 1 -> 1 (md5 `cf04e8f5...` unchanged) | `raw/g1snap/` |
+| `g1snap` | snapshot | shared | 1 passed | 4 -> 4 (md5 `REDACTED (ISSUE-362)` unchanged) | 1 -> 1 (md5 `cf04e8f5...` unchanged) | `raw/g1snap/` |
 | `g2snap` | snapshot | per-file `=all` | 1 passed | 4 -> 4 (unchanged) | 1 -> 1 (unchanged) | `raw/g2snap/` |
 
 Order with `settle-afl-api.test.ts`: explicit **separate vitest processes on one fresh copy** (`SEQ=1`, one invocation per file, under the heavy lock), the per-step end times printed in each `summary.txt` prove the order:
@@ -74,14 +74,14 @@ AssertionError: a leftover fixture row exists; remove it deliberately, this file
 -   "authUsers": 0,
 +   "authUsers": 1,
 ```
-rc 1, `beforeAll` refused, the test skipped. As for every other own-namespace leftover (run-3 Residual 3), `afterAll` then removes the file's own row: `AUTH_USERS_AFTER` 0 on the rebuild and **4 with the original md5 `0f816df1...` on the
+rc 1, `beforeAll` refused, the test skipped. As for every other own-namespace leftover (run-3 Residual 3), `afterAll` then removes the file's own row: `AUTH_USERS_AFTER` 0 on the rebuild and **4 with the original md5 `REDACTED (ISSUE-362)` on the
 snapshot** (the four pre-existing users untouched), count diff 0, real identity row unchanged.
 
 ### Mutation proofs: the new guarantees bite (one temporary edit of the checkout each, restored; scratch copies)
 | Mutation | Result |
 |---|---|
 | M1 `m1rb`, `m1snap`: the actor `DELETE` in `cleanup()` becomes a `SELECT` | the test passes but `afterAll` fails `AssertionError: no fixture row may remain: expected {...} to deeply equal {...}` (`authUsers: 1`); the copy ends with 1 user (rebuild) / 5 users (snapshot); count diff non-zero |
-| M2 `m2snap`: the run also updates a **pre-existing** user (`totp_last_step`) | `AssertionError: a pre-existing row changed: expected { matches: 17056, …(22) } to deeply equal { matches: 17056, …(22) }`; the 4-user md5 changed (`0f816df1...` -> `274ca444...`) |
+| M2 `m2snap`: the run also updates a **pre-existing** user (`totp_last_step`) | `AssertionError: a pre-existing row changed: expected { matches: 17056, …(22) } to deeply equal { matches: 17056, …(22) }`; the 4-user md5 changed (`REDACTED (ISSUE-362)` -> `REDACTED (ISSUE-362)`) |
 
 ## 2. `club-comparison.test.ts`: the 2026 coverage expectation (finding F-CC-1 of the `clubcmp` record)
 

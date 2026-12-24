@@ -22,8 +22,8 @@ AssertionError: a pre-existing row changed: expected { matches: 17056, …(22) }
 @@ -1,8 +1,8 @@
   {
     "authUsers": 4,
--   "authUsersContent": "0f816df1586b93d407888f5a0dba8571",
-+   "authUsersContent": "274ca4439c3831375a6fc367d3044837",
+-   "authUsersContent": "REDACTED (ISSUE-362)",
++   "authUsersContent": "REDACTED (ISSUE-362)",
     "canonicalApplications": 20668,
     "clubSeasons": 1640,
     "clubSeasonsContent": "6309c06268db07fcba0f5c1c8ac1b835",

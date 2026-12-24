@@ -1,0 +1,119 @@
+== stand-in and synthetic rows
+== no baseline, then baseline, then EQUAL
+ok   hof compare without a baseline [there is no baseline]
+ok   hof baseline [BASELINE TAKEN]
+ok   hof second baseline is refused [already exists]
+ok   hof nothing changed [VERDICT: PASS]
+ok   packet file 00-actor-PROD-apply.sql runs
+ok   coach compare without a baseline [there is no baseline]
+ok   coach baseline [BASELINE TAKEN]
+ok   coach second baseline is refused [already exists]
+ok   coach nothing changed [VERDICT: PASS]
+ok   hof: --expect applied when only the actor step has run [NOT AS REQUIRED]
+ok      all three repair checks say so
+ok   coach: --expect applied before the apply [NOT AS REQUIRED]
+ok   parity hof (before apply): old and r2 fingerprints, 6 labels
+ok   parity coach (before apply): old and r2 fingerprints, 11 labels
+ok   state files are 0600
+== one changed row outside the targets, for every compared table
+ok   hof: hall_of_fame value [VERDICT: FAIL]
+ok      the label 'hall_of_fame excluding the 10' says DIFFER
+ok   hof: data_overrides value [VERDICT: FAIL]
+ok      the label 'data_overrides excluding the 6' says DIFFER
+ok   hof: player_link_resolutions value [VERDICT: FAIL]
+ok      the label 'player_link_resolutions excluding' says DIFFER
+ok   hof: data_edits value [VERDICT: FAIL]
+ok      the label 'data_edits excluding hall_of_fame' says DIFFER
+ok   hof: auth_users email [VERDICT: FAIL]
+ok      the label 'auth_users excluding the actor' says DIFFER
+ok   hof: auth_users role [VERDICT: FAIL]
+ok      the label 'auth_users excluding the actor' says DIFFER
+ok   hof: auth_users disabled [VERDICT: FAIL]
+ok      the label 'auth_users excluding the actor' says DIFFER
+ok   hof: auth_users password presence [VERDICT: FAIL]
+ok      the label 'auth_users excluding the actor' says DIFFER
+ok   hof: auth_users TOTP presence [VERDICT: FAIL]
+ok      the label 'auth_users excluding the actor' says DIFFER
+ok   hof: auth_users can_manage_admins [VERDICT: FAIL]
+ok      the label 'auth_users excluding the actor' says DIFFER
+ok   hof: auth_users must_change_password [VERDICT: FAIL]
+ok      the label 'auth_users excluding the actor' says DIFFER
+ok   hof: auth_sessions new row [VERDICT: FAIL]
+ok      the label 'auth_sessions (all)' says DIFFER
+ok   coach: match_coaches (excluding the target rows) [VERDICT: FAIL]
+ok      the label 'match_coaches excluding the target rows' says DIFFER
+ok   coach: coaches (excluding the target rows) [VERDICT: FAIL]
+ok      the label 'coaches excluding the target rows' says DIFFER
+ok   coach: players (excluding the target rows) [VERDICT: FAIL]
+ok      the label 'players excluding the target rows' says DIFFER
+ok   coach: data_overrides (excluding the target rows) [VERDICT: FAIL]
+ok      the label 'data_overrides excluding the target rows' says DIFFER
+ok   coach: match_coaches (full) [VERDICT: FAIL]
+ok      the label 'match_coaches full' says DIFFER
+ok   coach: coaches (full) [VERDICT: FAIL]
+ok      the label 'coaches full' says DIFFER
+ok   coach: players (full) [VERDICT: FAIL]
+ok      the label 'players full' says DIFFER
+ok   coach: data_overrides (full) [VERDICT: FAIL]
+ok      the label 'data_overrides full' says DIFFER
+ok   coach: data_edits (excluding the 19 repair rows) [VERDICT: FAIL]
+ok      the label 'data_edits excluding the 19 repair rows' says DIFFER
+ok   coach: data_edits (full) [VERDICT: FAIL]
+ok      the label 'data_edits full' says DIFFER
+ok   coach: auth_users (full) [VERDICT: FAIL]
+ok      the label 'auth_users full' says DIFFER
+ok   hof: every change undone [VERDICT: PASS]
+ok   coach: every change undone [VERDICT: PASS]
+== the baseline cannot be used: no verdict
+ok   baseline mode 640 [mode 600]
+ok   state directory mode 750 [mode 700]
+ok   baseline has a second hard link [one link]
+ok   baseline is a symbolic link [there is no baseline]
+ok   state directory is a symbolic link [is a link]
+ok   state directory in a Git work tree [Git work tree]
+ok   baseline 721 minutes old [stale]
+ok   baseline from the future [no valid time]
+ok   baseline of another packet revision [another revision]
+ok   baseline of the other packet [another packet]
+ok   baseline line removed [damaged]
+ok   baseline line removed, checksum redone [expected set]
+ok   baseline empty [NOT COMPARED]
+ok   after restoring the baseline [VERDICT: PASS]
+== the run itself fails: no verdict
+ok   database that is not allowed [the verify SQL stopped]
+ok   database that is not allowed (coach) [the verify SQL stopped]
+ok   psql writes a digest to stderr [withheld]
+ok   psql succeeds but writes no fingerprints [did not produce]
+ok   compare without --expect [is required]
+ok   a packet file was altered [SHA256SUMS]
+ok   01-hof-verify-r2.sql run by hand without fp_out stops
+ok   02-coach-verify-r2.sql run by hand without fp_out stops
+ok   same name, another database [different object]
+== the real sequence: HOF apply, coach apply, rollbacks
+ok   packet file 01-hof-PROD-apply.sql runs
+ok   hof after its apply [VERDICT: PASS]
+ok   hof after its apply, judged as unchanged [VERDICT: FAIL]
+ok   hof applied, then one target row changed [NOT AS REQUIRED]
+ok   hof applied, then one override inactive [NOT AS REQUIRED]
+ok   hof applied, and one other row changed [NOT AS REQUIRED]
+ok   hof baseline taken too late [BASELINE TAKEN]
+ok   hof: a baseline from after the apply cannot show the apply [NOT AS REQUIRED]
+ok   hof after its apply, original baseline [VERDICT: PASS]
+ok   coach baseline after the HOF step [BASELINE TAKEN]
+ok   packet file 02-coach-PROD-apply.sql runs
+ok   coach after its apply [VERDICT: PASS]
+ok   coach after its apply, judged as unchanged [VERDICT: FAIL]
+ok   parity hof (after both applies): old and r2 fingerprints, 6 labels
+ok   parity coach (after both applies): old and r2 fingerprints, 11 labels
+ok   coach applied, and one other player changed [NOT AS REQUIRED]
+ok   packet file 02-coach-PROD-rollback.sql runs
+ok   coach after its rollback [VERDICT: PASS]
+ok   packet file 01-hof-PROD-rollback.sql runs
+ok   hof after its rollback [VERDICT: PASS]
+== nothing sensitive reached stdout or stderr
+ok   digest-shaped values (32 or more hex digits) in all driver output
+ok   8-character prefixes of 25 host-only fingerprints in all driver output
+ok   e-mail addresses in all driver output
+ok   only the two baselines are in the state directory
+TOTAL: 110 passed, 0 failed
+rc=0

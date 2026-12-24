@@ -17,7 +17,7 @@ untouched; overall production readiness NO-GO. This is not rollover/apply author
 - `OWNER-RULING.md`: explicitly labelled excerpt of the current owner's instruction.
   Its byte SHA-256, filename and identifying heading form the approval reference;
   no external approval number is invented.
-- Actual existing account: user 1, stuart.villanti@gmail.com, super_admin. The retained
+- Actual existing account: user 1, REDACTED (ISSUE-362), super_admin. The retained
   `../browser-inspection.json` shows this account and the attributed original edit;
   `../metadata-investigation.json` identifies original admin_user_id 1. The new
   operation is Codex executing the owner's delegated instruction on that account's

@@ -1,15 +1,15 @@
 {
  "version": 1,
- "approval": "c24 (24 Dec 2026) initial pin of the findings already on main 4930000b, under OWNER-INSTRUCTION 24 Dec section 4 (preventive controls authorised). Pinning is NOT acceptance: every pinned finding stays an open owner decision under AFLDB-ISSUE-362 (docs/v2/evidence/cycle-20261224/362/REMEDIATION-OPTIONS.md).",
+ "approval": "D-362-2 (owner instruction of 24 Dec 2026 (b), section 3: forward redaction of tiers B1, B2 and B3 approved): pins of the redacted lines removed, none added. The remaining pins date from the initial pin (c24, 24 Dec 2026, OWNER-INSTRUCTION 24 Dec section 4). Pinning is NOT acceptance: every pinned finding stays an open owner decision under AFLDB-ISSUE-362.",
  "note": "AFLDB-ISSUE-362. Existing findings only, by path + rule + masked-line fingerprint; no value is recorded. New entries need owner approval (docs/development/evidence-check.md).",
  "totals": {
-  "findings": 2546,
-  "files": 566,
+  "findings": 2301,
+  "files": 441,
   "byRule": {
-   "email": 292,
+   "email": 223,
    "credential-literal": 48,
    "dsn-credential": 865,
-   "auth-digest": 1308,
+   "auth-digest": 1132,
    "private-address": 29,
    "cookie-value": 4
   }
@@ -139,24 +139,6 @@
    "path": "docs/v2/evidence/backlog-20261121/r6-20261125/review-fixes-r7-20261128/verify-harness/r7v-container.sh",
    "rule": "dsn-credential",
    "fp": "49a7e0219817bcd1",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/block-b-prep-20261102/06-per-table-hashes-live-melbourne-session.txt",
-   "rule": "auth-digest",
-   "fp": "53826601fcee3b12",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/block-b-prep-20261102/07-per-table-hashes-restored-utc-session.txt",
-   "rule": "auth-digest",
-   "fp": "53826601fcee3b12",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/block-b-prep-20261102/08-per-table-hashes-live-utc-session.txt",
-   "rule": "auth-digest",
-   "fp": "53826601fcee3b12",
    "count": 1
   },
   {
@@ -520,24 +502,6 @@
    "count": 1
   },
   {
-   "path": "docs/v2/evidence/gap029-block-l-20261102/scripts/probe-prod.sh",
-   "rule": "email",
-   "fp": "d341e463eafed29f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/gap029-hardening-20261103/scripts/probe-actor-roles-prod.sh",
-   "rule": "email",
-   "fp": "0eacb74ca06dca74",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/gap029-hardening-20261103/scripts/probe-actor-roles-prod.sh",
-   "rule": "email",
-   "fp": "faf9b8744e8e93e0",
-   "count": 1
-  },
-  {
    "path": "docs/v2/evidence/issue-404-406-20261220/README.md",
    "rule": "email",
    "fp": "5f2e5c75e70c3333",
@@ -742,96 +706,6 @@
    "count": 1
   },
   {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-final.txt",
-   "rule": "auth-digest",
-   "fp": "19752eebc908cdda",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-final.txt",
-   "rule": "auth-digest",
-   "fp": "857fffd5689b84a8",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-final.txt",
-   "rule": "auth-digest",
-   "fp": "a0c13debb88d0555",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-post-apply.txt",
-   "rule": "auth-digest",
-   "fp": "19752eebc908cdda",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-post-apply.txt",
-   "rule": "auth-digest",
-   "fp": "857fffd5689b84a8",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-post-apply.txt",
-   "rule": "auth-digest",
-   "fp": "a0c13debb88d0555",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-post-repeat.txt",
-   "rule": "auth-digest",
-   "fp": "19752eebc908cdda",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-post-repeat.txt",
-   "rule": "auth-digest",
-   "fp": "857fffd5689b84a8",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-post-repeat.txt",
-   "rule": "auth-digest",
-   "fp": "a0c13debb88d0555",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-pre-apply.txt",
-   "rule": "auth-digest",
-   "fp": "066c380afc4a90a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-pre-apply.txt",
-   "rule": "auth-digest",
-   "fp": "19752eebc908cdda",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-pre-apply.txt",
-   "rule": "auth-digest",
-   "fp": "a0c13debb88d0555",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-pre-deploy.txt",
-   "rule": "auth-digest",
-   "fp": "066c380afc4a90a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-pre-deploy.txt",
-   "rule": "auth-digest",
-   "fp": "19752eebc908cdda",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/fp-pre-deploy.txt",
-   "rule": "auth-digest",
-   "fp": "a0c13debb88d0555",
-   "count": 1
-  },
-  {
    "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/ids.txt",
    "rule": "email",
    "fp": "4dec161b7dfb25f8",
@@ -863,50 +737,14 @@
   },
   {
    "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/sql-verify-coach-post.txt",
-   "rule": "auth-digest",
-   "fp": "fbd6138470ffad9e",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/sql-verify-coach-post.txt",
    "rule": "email",
    "fp": "7f0c094103e80e38",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/sql-verify-coach-pre.txt",
-   "rule": "auth-digest",
-   "fp": "c8bf8cc32319b009",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/sql-verify-hof-post.txt",
-   "rule": "auth-digest",
-   "fp": "d0b2ec526b9d57aa",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/sql-verify-hof-post.txt",
-   "rule": "auth-digest",
-   "fp": "fc2cd51cbc8809b2",
    "count": 1
   },
   {
    "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/sql-verify-hof-post.txt",
    "rule": "email",
    "fp": "784fbf43e5f4cefa",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/sql-verify-hof-pre.txt",
-   "rule": "auth-digest",
-   "fp": "d0b2ec526b9d57aa",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/dev-deploy/results/sql-verify-hof-pre.txt",
-   "rule": "auth-digest",
-   "fp": "fc2cd51cbc8809b2",
    "count": 1
   },
   {
@@ -1061,32 +899,8 @@
   },
   {
    "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-importer-copy/verify-hof-afterimport.txt",
-   "rule": "auth-digest",
-   "fp": "d0b2ec526b9d57aa",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-importer-copy/verify-hof-afterimport.txt",
-   "rule": "auth-digest",
-   "fp": "fc2cd51cbc8809b2",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-importer-copy/verify-hof-afterimport.txt",
    "rule": "email",
    "fp": "784fbf43e5f4cefa",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-importer-copy/verify-hof-pre.txt",
-   "rule": "auth-digest",
-   "fp": "d0b2ec526b9d57aa",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-importer-copy/verify-hof-pre.txt",
-   "rule": "auth-digest",
-   "fp": "fc2cd51cbc8809b2",
    "count": 1
   },
   {
@@ -1379,32 +1193,8 @@
   },
   {
    "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-main/verify-hof-post.txt",
-   "rule": "auth-digest",
-   "fp": "d0b2ec526b9d57aa",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-main/verify-hof-post.txt",
-   "rule": "auth-digest",
-   "fp": "fc2cd51cbc8809b2",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-main/verify-hof-post.txt",
    "rule": "email",
    "fp": "4353ed99c034c716",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-main/verify-hof-pre.txt",
-   "rule": "auth-digest",
-   "fp": "d0b2ec526b9d57aa",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue-404-406-20261220/validation/results/rehearsal-main/verify-hof-pre.txt",
-   "rule": "auth-digest",
-   "fp": "fc2cd51cbc8809b2",
    "count": 1
   },
   {
@@ -1850,72 +1640,6 @@
    "rule": "dsn-credential",
    "fp": "f5e2c818f0867740",
    "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/a-baseline/hist-template.txt",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/c-open/hist-after.txt",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/c-open/hist-before.txt",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/d-repeat/hist-after.txt",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/d-repeat/hist-before.txt",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/f-nightly/hist-after-nightly.txt",
-   "rule": "auth-digest",
-   "fp": "066c380afc4a90a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/f-nightly/hist-before-nightly.txt",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/g-reverse/hist-after-reverse.txt",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/run-facts.log",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/run-nightly.log",
-   "rule": "auth-digest",
-   "fp": "9125861cef85d6a9",
-   "count": 4
-  },
-  {
-   "path": "docs/v2/evidence/issue350-readiness-20261221/logs/iso/run-nightly.log",
-   "rule": "auth-digest",
-   "fp": "f66963de852fd27e",
-   "count": 4
   },
   {
    "path": "docs/v2/evidence/issue351-candm-repin-20261222/lifecycle/logs/q-unit-rerun.log",
@@ -3886,255 +3610,15 @@
    "count": 1
   },
   {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/README.md",
-   "rule": "auth-digest",
-   "fp": "c5951695508d4e20",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/README.md",
-   "rule": "auth-digest",
-   "fp": "fdb88028ca1c775c",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch1.out",
-   "rule": "auth-digest",
-   "fp": "40430ded82723765",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch1.out",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 5
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch1.out",
-   "rule": "auth-digest",
-   "fp": "820a9c380482d598",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch1.out",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 5
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch2.out",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 5
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch2.out",
-   "rule": "auth-digest",
-   "fp": "b90e74aeeba22e04",
-   "count": 2
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch2.out",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 5
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch3.out",
-   "rule": "auth-digest",
-   "fp": "1c50f973ab45ded5",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch3.out",
-   "rule": "auth-digest",
-   "fp": "5404dd6f63b397eb",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch3.out",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/batch3.out",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 2
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/c1snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/c1snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/c2snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/c2snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/g1snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/g1snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/g2snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/g2snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
    "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/leftrb/summary.txt",
    "rule": "auth-digest",
    "fp": "820a9c380482d598",
    "count": 1
   },
   {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/leftsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "40430ded82723765",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/leftsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/leftsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
    "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/m1rb/summary.txt",
    "rule": "auth-digest",
    "fp": "5404dd6f63b397eb",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/m1snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "1c50f973ab45ded5",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/m1snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/m2snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/m2snap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/mctlsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/mctlsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/mnewsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/mnewsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "b90e74aeeba22e04",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/mnewsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/moldsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/moldsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "b90e74aeeba22e04",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/moldsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/ordsafirstsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/ordsafirstsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/ordsbfirstsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "67f9b9c16092b79f",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/fixup/raw/ordsbfirstsnap/summary.txt",
-   "rule": "auth-digest",
-   "fp": "bd93a22c0cace4b0",
    "count": 1
   },
   {
@@ -4156,55 +3640,7 @@
    "count": 1
   },
   {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpa.greensnap",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
    "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpa.redrb",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpa.redsnap",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpa.snapdg",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpa.snapgreen",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpa.snapgreen2",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpa.snapgreen3",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpa.snapred",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpa.snapred2",
    "rule": "auth-digest",
    "fp": "f26f50b04688f0bd",
    "count": 1
@@ -4228,55 +3664,7 @@
    "count": 1
   },
   {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpb.greensnap",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
    "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpb.redrb",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpb.redsnap",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpb.snapdg",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpb.snapgreen",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpb.snapgreen2",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpb.snapgreen3",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpb.snapred",
-   "rule": "auth-digest",
-   "fp": "f26f50b04688f0bd",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/leaks/raw/.fpb.snapred2",
    "rule": "auth-digest",
    "fp": "f26f50b04688f0bd",
    "count": 1
@@ -4444,138 +3832,6 @@
    "count": 2
   },
   {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/b4-snap-fixtures/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/b4-snap-fixtures/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/b4-snap-nl-alone/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/b4-snap-nl-alone/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/b4-snap-siren/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/b4-snap-siren/digest.cumulative.diff",
-   "rule": "auth-digest",
-   "fp": "9125861cef85d6a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/b4-snap-siren/digest.cumulative.diff",
-   "rule": "auth-digest",
-   "fp": "f66963de852fd27e",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/b4-snap-siren/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "066c380afc4a90a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/b4-snap-siren/run.log",
-   "rule": "auth-digest",
-   "fp": "f66963de852fd27e",
-   "count": 2
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/ctl-b4-snap-data-editor/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/ctl-b4-snap-data-editor/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/ctl-b4-snap-gridley/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/ctl-b4-snap-gridley/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/fam-snap-reversed/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/fam-snap-reversed/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/fam-snap-shuffled/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/fam-snap-shuffled/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/mech-b4-siren/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/mech-b4-siren/digest.cumulative.diff",
-   "rule": "auth-digest",
-   "fp": "9125861cef85d6a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/mech-b4-siren/digest.cumulative.diff",
-   "rule": "auth-digest",
-   "fp": "f66963de852fd27e",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/mech-b4-siren/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "066c380afc4a90a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/mech-b4-siren/run.log",
-   "rule": "auth-digest",
-   "fp": "f66963de852fd27e",
-   "count": 2
-  },
-  {
    "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s1-rb-fixtures/digest.0.tsv",
    "rule": "auth-digest",
    "fp": "71fc8608d8af316e",
@@ -4618,48 +3874,6 @@
    "count": 2
   },
   {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s1-snap-fixtures/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s1-snap-fixtures/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s1-snap-siren/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s1-snap-siren/digest.cumulative.diff",
-   "rule": "auth-digest",
-   "fp": "9125861cef85d6a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s1-snap-siren/digest.cumulative.diff",
-   "rule": "auth-digest",
-   "fp": "f66963de852fd27e",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s1-snap-siren/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "066c380afc4a90a9",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s1-snap-siren/run.log",
-   "rule": "auth-digest",
-   "fp": "f66963de852fd27e",
-   "count": 2
-  },
-  {
    "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s2-rb-fixtures/digest.0.tsv",
    "rule": "auth-digest",
    "fp": "71fc8608d8af316e",
@@ -4681,42 +3895,6 @@
    "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s2-rb-siren/digest.last.tsv",
    "rule": "auth-digest",
    "fp": "71fc8608d8af316e",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s2-snap-fixtures/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s2-snap-fixtures/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s2-snap-mutation/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s2-snap-mutation/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s2-snap-siren/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s2-snap-siren/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
    "count": 1
   },
   {
@@ -4753,42 +3931,6 @@
    "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s3-rb-siren/digest.last.tsv",
    "rule": "auth-digest",
    "fp": "71fc8608d8af316e",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s3-snap-mutation-season/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s3-snap-mutation-season/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s3-snap-nl-alone/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s3-snap-nl-alone/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s3-snap-siren/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/dev/s3-snap-siren/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
    "count": 1
   },
   {
@@ -4876,30 +4018,6 @@
    "count": 1
   },
   {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/final/fam-snap-reversed/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/final/fam-snap-reversed/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/final/fam-snap-shuffled/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/final/fam-snap-shuffled/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
    "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/final/final-rb-shared/digest.0.tsv",
    "rule": "auth-digest",
    "fp": "71fc8608d8af316e",
@@ -4909,18 +4027,6 @@
    "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/final/final-rb-shared/digest.last.tsv",
    "rule": "auth-digest",
    "fp": "71fc8608d8af316e",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/final/final-snap-shared/digest.0.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
-   "count": 1
-  },
-  {
-   "path": "docs/v2/evidence/remediation-20261114/run4/shared/raw/final/final-snap-shared/digest.last.tsv",
-   "rule": "auth-digest",
-   "fp": "83515e19d2abeaa6",
    "count": 1
   },
   {
@@ -5233,12 +4339,6 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-promotion-check.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "d621ca1c68a8c57e",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-B/tests/db-promotion-check.test.ts.txt",
-   "rule": "email",
-   "fp": "484ab70a383295f9",
    "count": 1
   },
   {
@@ -5977,12 +5077,6 @@
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-promotion-check.test.ts.txt",
    "rule": "dsn-credential",
    "fp": "d621ca1c68a8c57e",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/restatements/state-C/tests/db-promotion-check.test.ts.txt",
-   "rule": "email",
-   "fp": "484ab70a383295f9",
    "count": 1
   },
   {
@@ -6738,12 +5832,6 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-promotion-check.test.ts.txt",
    "rule": "email",
-   "fp": "484ab70a383295f9",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-B/tests/db-promotion-check.test.ts.txt",
-   "rule": "email",
    "fp": "615481ac27447643",
    "count": 1
   },
@@ -7482,12 +6570,6 @@
   {
    "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-promotion-check.test.ts.txt",
    "rule": "email",
-   "fp": "484ab70a383295f9",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-dp-proposal-20261025/validation/restatement-repair/original/state-C/tests/db-promotion-check.test.ts.txt",
-   "rule": "email",
    "fp": "615481ac27447643",
    "count": 1
   },
@@ -8176,192 +7258,6 @@
    "count": 1
   },
   {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/browser-inspection.json",
-   "rule": "email",
-   "fp": "8a595e6ee047be37",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v2/ACTOR-EVIDENCE.json",
-   "rule": "email",
-   "fp": "a80850c2083cda5d",
-   "count": 2
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v2/README.md",
-   "rule": "email",
-   "fp": "4424324486a28b81",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v2/binding.json",
-   "rule": "email",
-   "fp": "9ff002cc01163071",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v2/checks.sql",
-   "rule": "email",
-   "fp": "9c5359982f17c550",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v2/validate.cjs",
-   "rule": "email",
-   "fp": "ad7becd0c2f3253d",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v3/ACTOR-EVIDENCE.json",
-   "rule": "email",
-   "fp": "a80850c2083cda5d",
-   "count": 2
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v3/README.md",
-   "rule": "email",
-   "fp": "4424324486a28b81",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v3/binding.json",
-   "rule": "email",
-   "fp": "9ff002cc01163071",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v3/checks.sql",
-   "rule": "email",
-   "fp": "9c5359982f17c550",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v3/validate.cjs",
-   "rule": "email",
-   "fp": "ad7becd0c2f3253d",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v4-validation-2dLUSk/PG-SERVER.log",
-   "rule": "email",
-   "fp": "9c5359982f17c550",
-   "count": 6
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v4/ACTOR-EVIDENCE.json",
-   "rule": "email",
-   "fp": "a80850c2083cda5d",
-   "count": 2
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v4/README.md",
-   "rule": "email",
-   "fp": "7d2ab36ee70a2e68",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v4/binding.json",
-   "rule": "email",
-   "fp": "9ff002cc01163071",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v4/checks.sql",
-   "rule": "email",
-   "fp": "9c5359982f17c550",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v4/validate.cjs",
-   "rule": "email",
-   "fp": "ad7becd0c2f3253d",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5-validation-7z6NcG/PG-SERVER.log",
-   "rule": "email",
-   "fp": "9c5359982f17c550",
-   "count": 24
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/ACTOR-EVIDENCE.json",
-   "rule": "email",
-   "fp": "a80850c2083cda5d",
-   "count": 2
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/binding.json",
-   "rule": "email",
-   "fp": "9ff002cc01163071",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/checks.sql",
-   "rule": "email",
-   "fp": "9c5359982f17c550",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/execution/stdout.log",
-   "rule": "auth-digest",
-   "fp": "36c50048b52f61ed",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/execution/stdout.log",
-   "rule": "auth-digest",
-   "fp": "3ba179bd84e3cae5",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/execution/stdout.log",
-   "rule": "email",
-   "fp": "4d43d84b71fdd276",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/execution/stdout.log",
-   "rule": "email",
-   "fp": "5285d5a6eee8a630",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/execution/submitted.sql",
-   "rule": "email",
-   "fp": "9c5359982f17c550",
-   "count": 2
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/execution/submitted.sql",
-   "rule": "email",
-   "fp": "fcad94f1925de8d7",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/prerequisite-20261024T212647Z/prerequisite.stdout.log",
-   "rule": "auth-digest",
-   "fp": "36c50048b52f61ed",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/prerequisite-20261024T212647Z/prerequisite.stdout.log",
-   "rule": "email",
-   "fp": "4d43d84b71fdd276",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/prerequisite-20261024T212647Z/submitted.sql",
-   "rule": "email",
-   "fp": "9c5359982f17c550",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/prerequisite-20261024T212647Z/submitted.sql",
-   "rule": "email",
-   "fp": "fcad94f1925de8d7",
-   "count": 1
-  },
-  {
    "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/validate-pg.cjs",
    "rule": "dsn-credential",
    "fp": "183b21a6d647484c",
@@ -8389,12 +7285,6 @@
    "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/validate-wrapper.cjs",
    "rule": "dsn-credential",
    "fp": "36160333d6fcb350",
-   "count": 1
-  },
-  {
-   "path": "issues/open/AFLDB-ISSUE-316-u3-correction-20261024/metadata-repair-v5/validate.cjs",
-   "rule": "email",
-   "fp": "ad7becd0c2f3253d",
    "count": 1
   },
   {

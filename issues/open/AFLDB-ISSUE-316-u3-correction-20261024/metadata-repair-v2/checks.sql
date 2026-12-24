@@ -6,7 +6,7 @@ BEGIN
  IF n IS NULL OR length(n) <> 967 OR octet_length(n) <> 967
  OR encode(sha256(convert_to(n,'UTF8')),'hex') <> '3d2d25ea4919dcdc1cfd8fcaa1b2ede6941e10ab0d07404fa0e2279fcc33621d'
  THEN RAISE EXCEPTION 'I316 note input refused'; END IF;
- IF b->'actor' <> '{"id":1,"email":"stuart.villanti@gmail.com","role":"super_admin"}'::jsonb
+ IF b->'actor' <> '{"id":1,"email":"REDACTED (ISSUE-362)","role":"super_admin"}'::jsonb
  OR (SELECT count(*) FROM public.auth_users WHERE id=1 AND email=b->'actor'->>'email'
      AND role='super_admin' AND disabled_at IS NULL) <> 1
  THEN RAISE EXCEPTION 'I316 actor refused'; END IF;

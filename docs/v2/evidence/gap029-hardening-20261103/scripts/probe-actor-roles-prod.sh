@@ -49,14 +49,14 @@ q -c "SELECT 'actor1', u.id::text, u.role::text AS role, (u.disabled_at IS NULL)
   (NOT ( position('@' in u.email) <= 1 OR position('@' in u.email) = length(u.email) OR rtrim(lower(split_part(u.email,'@',2)),'.') = ''
       OR rtrim(lower(split_part(u.email,'@',2)),'.') ~ '(^|\.)(test|example|invalid|localhost)\$'
       OR rtrim(lower(split_part(u.email,'@',2)),'.') ~ '(^|\.)(example\.com|example\.net|example\.org)\$' ))::text AS non_fixture_email,
-  (lower(u.email)=lower('stuart.villanti@gmail.com'))::text AS owner_email_match,
+  (lower(u.email)=lower('REDACTED (ISSUE-362)'))::text AS owner_email_match,
   u.can_manage_admins::text, u.must_change_password::text, u.created_at::text
   FROM auth_users u WHERE u.id = 1"
 q -c "SELECT 'actor1_viable_by_predicate', (u.role::text='super_admin' AND u.disabled_at IS NULL AND u.password_hash IS NOT NULL AND u.totp_secret IS NOT NULL
    AND NOT ( position('@' in u.email) <= 1 OR position('@' in u.email) = length(u.email) OR rtrim(lower(split_part(u.email,'@',2)),'.') = ''
       OR rtrim(lower(split_part(u.email,'@',2)),'.') ~ '(^|\.)(test|example|invalid|localhost)\$'
       OR rtrim(lower(split_part(u.email,'@',2)),'.') ~ '(^|\.)(example\.com|example\.net|example\.org)\$' ))::text FROM auth_users u WHERE u.id = 1"
-q -c "SELECT 'super_admins', id::text, (disabled_at IS NULL)::text AS enabled, (password_hash IS NOT NULL AND totp_secret IS NOT NULL)::text AS enrolled, (lower(email)=lower('stuart.villanti@gmail.com'))::text AS owner_email_match FROM auth_users WHERE role::text='super_admin' ORDER BY id"
+q -c "SELECT 'super_admins', id::text, (disabled_at IS NULL)::text AS enabled, (password_hash IS NOT NULL AND totp_secret IS NOT NULL)::text AS enrolled, (lower(email)=lower('REDACTED (ISSUE-362)'))::text AS owner_email_match FROM auth_users WHERE role::text='super_admin' ORDER BY id"
 q -c "SELECT 'actor_counts', role::text, (disabled_at IS NOT NULL)::text AS disabled, count(*)::text FROM auth_users GROUP BY 2,3 ORDER BY 2,3"
 q -c "SELECT 'actor_fn', p.proname, pg_get_userbyid(p.proowner), p.prosecdef::text, coalesce(array_to_string(p.proconfig, ' '),'<none>'), has_function_privilege('afldb_import', p.oid, 'EXECUTE')::text AS import_exec,
   has_function_privilege('afldb_backup', p.oid, 'EXECUTE')::text AS backup_exec, has_function_privilege('afldb_app', p.oid, 'EXECUTE')::text AS app_exec
