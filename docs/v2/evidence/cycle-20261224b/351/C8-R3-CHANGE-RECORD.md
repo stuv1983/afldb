@@ -1,7 +1,7 @@
 # ISSUE-351 C8 r3 and r4: production reboot pre-check (precondition B22), 24 Dec 2026, cycle c24b stream 351
 
 **PREPARED AND SIMULATED; UNDATED; NOT REVIEWED BY ASTRA; NOT RUN ON PRODUCTION; NOT APPROVED FOR RELEASE.** Authority: owner instruction of 24 Dec 2026, section 4 B22.
-CAND-M `3439bb3f` is unchanged.
+CAND-M `3439bb3f` is unchanged. **§6 records what came later the same day (OD-16 decided; the current tested commit); §1 to §5 stand as written before it.**
 
 ## 1. What changed
 
@@ -92,3 +92,33 @@ was updated for the fifteenth member and for its two outdated row 5a guard cases
 * The gaps in RUNBOOK §4b (neutral cron names, three restart forms, a running neutral unit) stay until the next script revision.
 * The check now stops on any warning, so a harmless one on production would also stop it. The early `start` run is the time to find that out.
 * Recovery through GRUB or the provider console has never been verified on production.
+
+## 6. After the merge of PR #138: OD-16 decided (24 Dec 2026, branch `claude/c24b-351b`)
+
+The owner chose **option A**, typed in the coordinator session on 24 December 2026 and relayed to this stream by the coordinator: "pause the droplet-agent-update timer for the release window". This replaces
+"OD-16, open" in §1 and the fifth risk in §5.
+
+**Scope:** this one timer, stopped inside an approved release window and started again. No sitting, date, other timer, disabling or masking is approved. Options B and C are kept in
+RUNBOOK §4b as history, not chosen. Nothing was run on production.
+
+| Changed (`scripts/`, `SREV4` `f60ee471` and the manifest `f47ad693` are unchanged) | |
+|---|---|
+| RUNBOOK rows 0p and Z, §4c | numbered owner steps: read the state, stop the timer, confirm it is stopped and no update is running, check again before row 7r, start it again on every way out, confirm it is active with a next run; what a reboot does; the closing checklist |
+| RUNBOOK rows 0r and 7r, §4a, §4b, §5 item 14 | the timer is expected to be paused in a sitting; the decision and the options as history |
+| RUNBOOK §4b, `afldb-isr-prune` (review INFO R3-I1) | corrected: as shipped it is a dry run and deletes nothing; it deletes only with the Phase B drop-in, not checked on production |
+| Simulation | [1b] label; new section [1c] runs the three printed §4c blocks: paused, update running, failed stop, forgotten or failed restart, missed check at restart, reboot, disabled, masked, not installed |
+
+**Tested commit T is now `b1a446f49e7ed1c543fe45c9ca74d1936d7ed94c`.**
+
+| Check at T | Where | Result | Exit |
+|---|---|---|---|
+| [reboot-check-test](../../release-18a018d6-successor-20261201/evidence/reboot-check/c8r4-t4-run.txt) | streamanator | **182 passed, 0 failed** | 0 |
+| [printed-check](../../release-18a018d6-successor-20261201/evidence/printed/c8r4-t4-run.txt) | workstation | **82 passed, 0 failed** | 0 |
+| [succ4-block-test](../../release-18a018d6-successor-20261201/evidence/succ4/c8r4-t4-run.txt) | workstation | **13 of 13** | 0 |
+| `od16-state` against the real `systemctl` on DEV, read-only, with only the unit name replaced (no transcript kept) | streamanator | a running timer: `RUNNING`; a stopped but enabled one: `PAUSED`; the agent's own, not installed there: `STOP` | n/a |
+
+`m119` was not repeated (`scripts/` unchanged).
+
+**Limits.** `r1-reboot-check.sh` does not report a stopped timer, so a forgotten restart is visible only through `od16-state` and the closing checklist, which people must run. Late in
+the window row 7r may not name a timer that is running again; that is why `od16-state` comes first there. The stop and start commands were simulated, not run on a real unit.
+Production's installed timer has not been read; step 1 reads it on the day.
