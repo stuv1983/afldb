@@ -12,6 +12,7 @@ import {
   rescheduleFixture as rescheduleFixtureQuery,
   updateFixtureNotes as updateFixtureNotesQuery,
   voidFixture as voidFixtureQuery,
+  voidReplacedFixture as voidReplacedFixtureQuery,
   type FixtureBatchRowInput,
   type FixtureRefusalReason,
   type FixtureRoundType,
@@ -44,7 +45,7 @@ function shouldAuditRefusal(reason: FixtureRefusalReason): boolean {
   return reason === 'duplicate_fixture' || reason === 'club_already_scheduled'
     || reason === 'already_played' || reason === 'played_locked'
     || reason === 'stale' || reason === 'stale_preview' || reason === 'forbidden'
-    || reason === 'provider_owned' || reason === 'provider_slot_exists';
+    || reason === 'provider_owned' || reason === 'provider_slot_exists' || reason === 'not_replaced';
 }
 
 async function auditRefusal(
@@ -485,6 +486,37 @@ export async function voidFixtureAction(
 
   try {
     await audit('fixtures.voided', { fixtureKey, reason }, { userId: admin.id, label: admin.email });
+  } catch (error) {
+    console.error('Failed to log administrative audit for fixture void', error);
+  }
+  return { ok: true, message: 'Voided.', revalidatePaths: [fixturesPath(result.season)] };
+}
+
+/** Void a provider fixture the provider has replaced (AFLDB-ISSUE-431). The transaction decides whether it is replaced. */
+export async function voidReplacedFixtureAction(
+  _previous: FixtureActionState,
+  formData: FormData,
+): Promise<FixtureActionState> {
+  const admin = await requireCapability('data.fixtures.edit');
+
+  const fixtureKey = requiredText(formData.get('fixtureKey'), 60);
+  const expectedUpdatedAt = requiredText(formData.get('expectedUpdatedAt'), 60);
+  const reason = requiredText(formData.get('reason'), 500);
+  if (!fixtureKey || !expectedUpdatedAt) return { error: 'Bad request.' };
+  if (!reason) return { error: 'Give a reason for voiding this fixture.' };
+  if (formData.get('confirmVoid') !== '1') return { error: 'Confirm voiding this fixture before submitting.' };
+
+  const result = await voidReplacedFixtureQuery({ fixtureKey, expectedUpdatedAt, adminUserId: admin.id, reason });
+
+  if (!result.ok) {
+    if (shouldAuditRefusal(result.reason)) {
+      await auditRefusal('void_replaced', { fixtureKey, reason: result.error }, admin.id, admin.email);
+    }
+    return { error: result.error };
+  }
+
+  try {
+    await audit('fixtures.voided', { fixtureKey, reason, replaced: true }, { userId: admin.id, label: admin.email });
   } catch (error) {
     console.error('Failed to log administrative audit for fixture void', error);
   }

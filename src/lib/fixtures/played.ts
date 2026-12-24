@@ -233,6 +233,17 @@ export type FixtureIdentityEvidence = {
 /** Results are settled nightly, so a fixture is overdue only after this many whole days without one. */
 export const RESULT_GRACE_DAYS = 2;
 
+/**
+ * True when `g` is another provider fixture marked rescheduled that has `f`'s home and away sides in another round: the
+ * shape a re-identified game leaves before it is played. Evidence only for an `f` that is overdue or postponed.
+ */
+export function isRescheduledReplacement(f: FixtureIdentityFact, g: FixtureIdentityFact): boolean {
+  return f.providerMatchId !== null && g.providerMatchId !== null && f.providerMatchId !== g.providerMatchId
+    && g.season === f.season && g.status === 'scheduled' && g.rescheduled && g.roundType === 'home_and_away'
+    && g.roundCode !== f.roundCode && f.homeClubId !== null && f.awayClubId !== null
+    && g.homeClubId === f.homeClubId && g.awayClubId === f.awayClubId;
+}
+
 function isOverdue(matchDate: string | null, todayUtc: string): boolean {
   if (matchDate === null) return false;
   const day = Date.parse(`${matchDate}T00:00:00Z`);
@@ -339,9 +350,7 @@ export function fixtureIdentityEvidence(
       evidence.relatedMatchId = m.id;
       if (sameDate) break;
     }
-    if (evidence.unresolved === null && stale && f.providerMatchId !== null
-        && rivals.some((g) => g.status === 'scheduled' && g.rescheduled && g.providerMatchId !== null
-          && g.roundType === 'home_and_away' && g.roundCode !== f.roundCode && sameSides(g))) {
+    if (evidence.unresolved === null && stale && rivals.some((g) => isRescheduledReplacement(f, g))) {
       evidence.unresolved = 'superseded_identity';
     }
   }

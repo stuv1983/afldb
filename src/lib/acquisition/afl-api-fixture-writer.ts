@@ -63,7 +63,9 @@ export type AflApiFixtureWriterRefusal = { providerId: string | null; code: AflA
 
 export type AflApiFixtureActionKind =
   | 'created' | 'rescheduled' | 'reinstated' | 'postponed' | 'cancelled' | 'abandoned'
-  | 'confirmed' | 'unchanged' | 'completed_retained';
+  | 'confirmed' | 'unchanged' | 'completed_retained'
+  /** AFLDB-ISSUE-431: an administrator voided this row as replaced; the feed still lists the old id. Kept void. */
+  | 'void_retained';
 
 export type AflApiFixtureAction = {
   providerId: string;
@@ -317,6 +319,20 @@ export async function settleAflApiFixtureStage(
         }
         if (clubs === null || venue === undefined) return;
         const own = owned.get(id) ?? null;
+        // AFLDB-ISSUE-431: only an administrator voids a provider row, because the provider replaced it. The provider
+        // repeating the entry as it was held is no news and stays void; any change means the old id is in use again, so the
+        // settle refuses for review. It never un-voids the row and never creates another for the id.
+        if (own !== null && own.status === 'void') {
+          const changes = differences(own, {
+            ...own, roundCode: p.round.roundCode, roundNumber: p.round.roundNumber, roundType: p.round.roundType,
+            matchDate: p.matchDate, matchTime: p.matchTime, venueId: venue === null ? null : venue.id,
+            homeClubId: clubs[0], awayClubId: clubs[1], confirmation: p.confirmation,
+          });
+          if (Object.keys(changes).length === 0) { actions.push({ providerId: id, kind: 'void_retained', changes }); return; }
+          refuse(id, 'void_row_reobserved',
+            `Provider match ${id} was voided as replaced but the provider now lists it with a different ${Object.keys(changes).join(', ')}. Review it: the settle never un-voids a fixture.`);
+          return;
+        }
         // Participants are immutable once confirmed. An UNCONFIRMED provider row may resolve its labels to clubs (or have
         // them re-labelled) when the provider confirms the fixture; a confirmed row never changes clubs and never regresses.
         if (own !== null && own.confirmation === 'confirmed' && p.confirmation === 'unconfirmed') {
@@ -330,10 +346,6 @@ export async function settleAflApiFixtureStage(
         if (own !== null && (sideChanged(own.homeClubId, clubs[0]) || sideChanged(own.awayClubId, clubs[1]))) {
           refuse(id, 'club_identity_changed',
             `Provider match ${id} now names clubs ${clubs[0] ?? 'label'} v ${clubs[1] ?? 'label'}; the fixture holds ${own.homeClubId ?? 'label'} v ${own.awayClubId ?? 'label'}. A held club is never rewritten.`);
-          return;
-        }
-        if (own !== null && own.status === 'void') {
-          refuse(id, 'void_row_reobserved', `Provider match ${id} is held as void; a provider row is never voided by the writer.`);
           return;
         }
         const after: FixtureState = {
@@ -364,7 +376,8 @@ export async function settleAflApiFixtureStage(
           return;
         }
         if (own.status === 'void') {
-          refuse(t.providerId, 'void_row_reobserved', `Provider match ${t.providerId} is held as void.`);
+          // AFLDB-ISSUE-431: postponed, cancelled or abandoned under the old id agrees with the void.
+          actions.push({ providerId: t.providerId, kind: 'void_retained', changes: {} });
           return;
         }
         const after: FixtureState = t.kind === 'postponed'
@@ -378,6 +391,9 @@ export async function settleAflApiFixtureStage(
       for (const id of stage.completed) {
         const own = owned.get(id);
         if (own === undefined) continue;
+        // AFLDB-ISSUE-431: a result under a voided id is reported, never bound to the void row; the admin diagnostics list
+        // the played match as having no fixture.
+        if (own.status === 'void') { actions.push({ providerId: id, kind: 'void_retained', changes: {} }); continue; }
         // A fixture still unconfirmed (possibly holding label participants) must not be left behind by a result: the game
         // was played with clubs this writer never resolved. Fail closed so it is reviewed, never silently retained.
         if (own.confirmation === 'unconfirmed') {

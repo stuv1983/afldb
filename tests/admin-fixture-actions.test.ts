@@ -32,12 +32,14 @@ vi.mock('@/app/admin/fixtures/actions', () => ({
   cancelFixtureAction: vi.fn(),
   reinstateFixtureAction: vi.fn(),
   voidFixtureAction: vi.fn(),
+  voidReplacedFixtureAction: vi.fn(),
 }));
 vi.mock('@/app/admin/fixtures/submit-helper', () => ({
   useFixtureActionSubmit: () => ({ state: {}, isPending: false, submit: vi.fn() }),
 }));
 
 import { LifecyclePanel } from '@/app/admin/fixtures/LifecyclePanel';
+import { ReplacedFixtureVoidPanel } from '@/app/admin/fixtures/ReplacedFixtureVoidPanel';
 import { participantText } from '@/app/admin/fixtures/labels';
 import {
   FINALS_ROUND_CODES,
@@ -57,12 +59,14 @@ import {
   fixtureSeasonBounds,
   isAdministrableFixtureSeason,
   isFixtureEditAllowed,
+  isVoidableReplacedFixture,
   normaliseSchedule,
   parseFixtureEntityKey,
   reinstateFixture,
   renderRound,
   resolvePlayed,
   voidFixture,
+  voidReplacedFixture,
   type FixtureFieldGroup,
   type FixtureRoundType,
 } from '@/db/queries/admin-fixtures';
@@ -704,6 +708,68 @@ describe('the lifecycle panel for a played fixture (AFLDB-ISSUE-289, D-289-1)', 
     expect(page).toMatch(/<LifecyclePanel [^>]*played=\{played\}/);
     // The schedule, venue, round and club panels stay hidden for any played fixture.
     expect(page).toMatch(/const schedulable = !played && fixture\.status !== 'void' && !providerManaged;/);
+  });
+});
+
+describe('voiding a replaced provider fixture (AFLDB-ISSUE-431)', () => {
+  const REPLACED = {
+    sourceKey: 'afl_api', status: 'scheduled', playedState: 'unresolved', playedReason: 'superseded_identity', replacedBy: 'CD_M2',
+  } as const;
+
+  it('admits exactly one shape: provider-owned, scheduled, superseded, with one named replacement', () => {
+    expect(isVoidableReplacedFixture(REPLACED)).toBe(true);
+    const refused: Partial<Record<keyof typeof REPLACED, unknown>>[] = [
+      { sourceKey: 'manual_admin_edit' }, { sourceKey: null }, { status: 'cancelled' }, { status: 'void' },
+      { playedState: 'played' }, { playedState: 'played_home_away_differs' }, { playedState: 'ambiguous' }, { playedState: 'unplayed' },
+      { playedReason: 'result_in_other_round' }, { playedReason: 'provider_id_club_conflict' }, { playedReason: null },
+      { replacedBy: null }, { replacedBy: undefined },
+    ];
+    for (const change of refused) {
+      expect(isVoidableReplacedFixture({ ...REPLACED, ...change } as never), JSON.stringify(change)).toBe(false);
+    }
+  });
+
+  it('requires a reason before any statement runs', async () => {
+    const seen = fakeImportConnection(defaultDb());
+    expect(await voidReplacedFixture({ fixtureKey: 'k', expectedUpdatedAt: 't', adminUserId: 1, reason: '  ' }))
+      .toMatchObject({ ok: false, reason: 'validation' });
+    expect(seen).toEqual([]);
+  });
+
+  it('takes the season lock before the row lock (the settle order), writes the audit and never an override', () => {
+    const body = moduleCode.slice(moduleCode.indexOf('export async function voidReplacedFixture'));
+    const fn = body.slice(0, body.indexOf('\n}\n'));
+    const order = ['lockSeason(', 'lockFixture(', 'FOR SHARE', 'readSeasonIdentity(', 'isVoidableReplacedFixture(', 'UPDATE fixtures', 'recordDataEdit('];
+    const at = order.map((s) => fn.indexOf(s));
+    expect(at.every((n) => n >= 0), JSON.stringify(at)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(fn).not.toMatch(/writeFixtureOverride|data_overrides/);
+  });
+
+  it('the action asks for the edit capability, a reason and the confirmation, and audits refusals', () => {
+    const source = readSource('src/app/admin/fixtures/actions.ts');
+    const fn = source.slice(source.indexOf('export async function voidReplacedFixtureAction'));
+    expect(fn).toContain("requireCapability('data.fixtures.edit')");
+    expect(fn).toContain("formData.get('confirmVoid') !== '1'");
+    expect(fn).toContain('Give a reason for voiding this fixture.');
+    expect(fn).toContain("auditRefusal('void_replaced'");
+    expect(source).toMatch(/reason === 'not_replaced'/);
+  });
+
+  it('the page offers it only to an editor and only for a fixture the server reads as replaced', () => {
+    const page = readSource('src/app/admin/fixtures/[season]/[fixtureKey]/page.tsx');
+    expect(page).toMatch(/canEdit && isVoidableReplacedFixture\(fixture\) && [^(]*\(\s*<ReplacedFixtureVoidPanel/);
+    const html = renderToStaticMarkup(createElement(ReplacedFixtureVoidPanel, {
+      fixtureKey: 'k', expectedUpdatedAt: 't', fixtureName: 'Richmond v Carlton, Round 9, 2027', providerMatchId: 'CD_M1', replacedBy: 'CD_M2',
+    }));
+    expect(html).toContain('Void this replaced fixture');
+    expect(html).toContain('CD_M2');
+    // The destructive step is never one click: the first control only opens the confirmation.
+    expect(html).not.toContain('You are voiding');
+    const panel = readSource('src/app/admin/fixtures/ReplacedFixtureVoidPanel.tsx');
+    expect(panel).toContain('You are voiding {fixtureName}');
+    expect(panel).toContain('This cannot be undone');
+    expect(panel).toContain('role="alert"');
   });
 });
 

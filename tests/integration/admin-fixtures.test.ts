@@ -75,6 +75,7 @@ import {
   rescheduleFixture,
   updateFixtureNotes,
   voidFixture,
+  voidReplacedFixture,
 } from '@/db/queries/admin-fixtures';
 import { resolveTestPython } from '../python-interpreter';
 
@@ -1185,6 +1186,116 @@ describe('provider match id binding (AFLDB-ISSUE-429)', () => {
       await clearFixtureState();
       await admin`DELETE FROM matches WHERE id = ${matchId}`;
     }
+  });
+
+  describe('voiding a replaced provider fixture (AFLDB-ISSUE-431)', () => {
+    const OLD = 'CD_M20710149952';
+    const NEW = 'CD_M20710149953';
+    const postponed = `postponed: AFL API status POSTPONED (provider match ${OLD})`;
+    const rescheduled = `rescheduled: AFL API label "Rescheduled Match" (provider match ${NEW})`;
+    const voidIt = async (key: string, over: Partial<Parameters<typeof voidReplacedFixture>[0]> = {}) => voidReplacedFixture({
+      fixtureKey: key, expectedUpdatedAt: await updatedAt(key), adminUserId: actorId, reason: 'Replaced by the provider', ...over });
+    const overrides = async () => (await admin<{ n: number }[]>`
+      SELECT count(*)::int AS n FROM data_overrides WHERE entity_type = 'fixtures'`)[0].n;
+
+    it('voids it with the reason and a before/after audit row, writes no override, and leaves everything else alone', async () => {
+      const old = await providerFixture(OLD, 9, null, postponed);
+      const now = await providerFixture(NEW, 12, `${seasonNow}-06-20`, rescheduled);
+      try {
+        const [before, other, durable, facts] = [await fixtureRow(old), await fixtureRow(now), await overrides(), await playedFacts()];
+        expect(await readFixture(old)).toMatchObject({ playedReason: 'superseded_identity', replacedBy: NEW });
+        const done = await voidIt(old);
+        expect(done, JSON.stringify(done)).toEqual({ ok: true, fixtureKey: old, season: seasonNow });
+        const after = (await fixtureRow(old))!;
+        expect(after).toEqual({ ...before, status: 'void', status_reason: 'Replaced by the provider', updated_at: after.updated_at });
+        expect(await fixtureRow(now)).toEqual(other);
+        expect(await auditRows(old)).toEqual([{
+          fieldGroup: 'fixture_void', oldValues: { status: 'scheduled', status_reason: postponed },
+          newValues: expect.objectContaining({
+            status: 'void', status_reason: 'Replaced by the provider', source_key: 'afl_api', source_record_id: OLD,
+            replaced_by_source_record_id: NEW, season: seasonNow, round_code: '9',
+          }),
+        }]);
+        expect(await overrides()).toBe(durable);
+        expect(await playedFacts()).toEqual(facts);
+        // Terminal, and every other edit of it is still the provider's (D-229-6).
+        expect(await voidIt(old)).toMatchObject({ ok: false, reason: 'invalid_transition' });
+        expect(await reinstateFixture({ fixtureKey: old, expectedUpdatedAt: await updatedAt(old), adminUserId: actorId }))
+          .toMatchObject({ ok: false, reason: 'provider_owned' });
+        expect((await readFixtureDiagnostics(seasonNow)).filter((d) => d.fixtureKeys?.includes(old))).toEqual([]);
+      } finally { await clearFixtureState(); }
+    });
+
+    it('voids one whose replacement has been played, naming that id', async () => {
+      const matchId = await insertPlayedMatch({ suffix: 'i431-played', homeClubId: clubA.id, awayClubId: clubB.id });
+      try {
+        await own(matchId, NEW);
+        const old = await providerFixture(OLD, 9, null, postponed);
+        expect(await voidIt(old)).toMatchObject({ ok: true });
+        expect((await auditRows(old))[0].newValues).toMatchObject({ replaced_by_source_record_id: NEW });
+      } finally {
+        await clearFixtureState();
+        await admin`DELETE FROM matches WHERE id = ${matchId}`;
+      }
+    });
+
+    it('refuses everything that is not replaced now, whatever the page said, and changes nothing', async () => {
+      const refused = async (key: string, reason: string) => {
+        const before = await fixtureRow(key);
+        const result = await voidIt(key);
+        expect(result, JSON.stringify(result)).toMatchObject({ ok: false, reason });
+        expect(await fixtureRow(key)).toEqual(before);
+        expect(await auditRows(key)).toEqual([]);
+      };
+      const old = await providerFixture(OLD, 9, null, postponed);
+      let matchId = 0;
+      try {
+        // Postponed with nothing replacing it; then replaced, and the replacement withdrawn after the page was rendered.
+        await refused(old, 'not_replaced');
+        const now = await providerFixture(NEW, 12, `${seasonNow}-06-20`, rescheduled);
+        expect((await readFixture(old))!.playedReason).toBe('superseded_identity');
+        await admin`UPDATE fixtures SET status = 'cancelled', status_reason = 'withdrawn' WHERE fixture_key = ${now}`;
+        await refused(old, 'not_replaced');
+        // Two candidate replacements: no single one is named.
+        await admin`UPDATE fixtures SET status = 'scheduled', status_reason = ${rescheduled} WHERE fixture_key = ${now}`;
+        await providerFixture('CD_M20710149954', 13, `${seasonNow}-06-27`, 'rescheduled: AFL API label');
+        await refused(old, 'not_replaced');
+        await admin`DELETE FROM fixtures WHERE source_record_id = 'CD_M20710149954'`;
+        // The replacement itself is live, not replaced.
+        await refused(now, 'not_replaced');
+        // Its own result arrives: linked, then linked with conflicting clubs.
+        matchId = await insertPlayedMatch({ suffix: 'i431-own', homeClubId: clubA.id, awayClubId: clubB.id });
+        await own(matchId, OLD);
+        expect((await readFixture(old))!.playedState).toBe('played');
+        await refused(old, 'not_replaced');
+        await admin`UPDATE matches SET home_club_id = ${clubC.id}, winner_club_id = ${clubC.id} WHERE id = ${matchId}`;
+        expect(await readFixture(old)).toMatchObject({ playedState: 'ambiguous', playedReason: 'provider_id_club_conflict' });
+        await refused(old, 'not_replaced');
+        await admin`DELETE FROM matches WHERE id = ${matchId}`;
+        // Cancelled by the provider, and a manual row, are not this rule's business either.
+        await admin`UPDATE fixtures SET status = 'cancelled', status_reason = 'x' WHERE fixture_key = ${old}`;
+        await refused(old, 'not_replaced');
+        const manual = await mustCreate({ season: seasonNow, roundNumber: 20, homeClubId: clubC.id, awayClubId: clubD.id, matchDate: null, matchTime: null });
+        const result = await voidIt(manual);
+        expect(result).toMatchObject({ ok: false, reason: 'not_replaced' });
+        expect(await voidIt(old, { fixtureKey: 'no-such-key' })).toMatchObject({ ok: false, reason: 'not_found' });
+      } finally {
+        await clearFixtureState();
+        if (matchId) await admin`DELETE FROM matches WHERE id = ${matchId}`;
+      }
+    });
+
+    it('refuses a stale page, and rolls the void back when the audit cannot be written', async () => {
+      const old = await providerFixture(OLD, 9, null, postponed);
+      await providerFixture(NEW, 12, `${seasonNow}-06-20`, rescheduled);
+      try {
+        const before = await fixtureRow(old);
+        expect(await voidIt(old, { expectedUpdatedAt: '2000-01-01 00:00:00+00' })).toMatchObject({ ok: false, reason: 'stale' });
+        expect(await voidIt(old, { note: AUDIT_FAIL_NOTE })).toMatchObject({ ok: false, reason: 'failed' });
+        expect(await fixtureRow(old)).toEqual(before);
+        expect(await auditRows(old)).toEqual([]);
+      } finally { await clearFixtureState(); }
+    });
   });
 });
 

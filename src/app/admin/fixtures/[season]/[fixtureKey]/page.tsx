@@ -9,11 +9,12 @@ import {
 } from '@/app/admin/fixtures/labels';
 import { LifecyclePanel } from '@/app/admin/fixtures/LifecyclePanel';
 import { NotesPanel } from '@/app/admin/fixtures/NotesPanel';
+import { ReplacedFixtureVoidPanel } from '@/app/admin/fixtures/ReplacedFixtureVoidPanel';
 import { ReschedulePanel } from '@/app/admin/fixtures/ReschedulePanel';
 import { RoundPanel } from '@/app/admin/fixtures/RoundPanel';
 import { VenuePanel } from '@/app/admin/fixtures/VenuePanel';
 import {
-  eligibleFixtureClubs, hasUnresolvedParticipant, isPlayedState, isProviderManaged, readFixture,
+  eligibleFixtureClubs, hasUnresolvedParticipant, isPlayedState, isProviderManaged, isVoidableReplacedFixture, readFixture,
   type SeasonFixtureRow,
 } from '@/db/queries/admin-fixtures';
 import { listVenues } from '@/db/queries/venues';
@@ -204,7 +205,24 @@ export default async function FixtureDetailPage(
           </p>
         </section>
       )}
-      {providerManaged && (
+      {providerManaged && fixture.status === 'void' && (
+        <section className="section">
+          <p className="muted" data-testid="provider-void-note">
+            An administrator voided this provider fixture. It is not shown on public pages. The fixture settle keeps it
+            void, and it cannot be reinstated here.
+          </p>
+        </section>
+      )}
+      {canEdit && isVoidableReplacedFixture(fixture) && fixture.providerMatchId && fixture.replacedBy && (
+        <ReplacedFixtureVoidPanel
+          fixtureKey={fixture.fixtureKey}
+          expectedUpdatedAt={fixture.updatedAt}
+          fixtureName={`${home.text} v ${away.text}, ${roundHeading(fixture)}, ${season}`}
+          providerMatchId={fixture.providerMatchId}
+          replacedBy={fixture.replacedBy}
+        />
+      )}
+      {providerManaged && fixture.status !== 'void' && (
         <section className="section">
           <p className="muted" data-testid="provider-managed-note">
             This fixture is managed by the fixture importer ({fixture.sourceKey ?? 'unknown source'}) and is read-only
@@ -256,7 +274,7 @@ export default async function FixtureDetailPage(
       )}
       {/* An editor is told this by LifecyclePanel's own terminal branch; this
           is the same fact for a read-only Admin, who never sees that panel. */}
-      {!canEdit && !played && fixture.status === 'void' && (
+      {!canEdit && !providerManaged && !played && fixture.status === 'void' && (
         <section className="section">
           <p className="muted">
             This fixture was voided as a data-entry error. It is kept so its audit trail and

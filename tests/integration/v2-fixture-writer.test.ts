@@ -32,6 +32,7 @@ import { postgresExecutor } from '@afldb/db';
 
 import { parseAflApiIdentities, type AflApiIdentities } from '@/lib/acquisition/afl-api-bundle';
 import { settleAflApiFixtureStage } from '@/lib/acquisition/afl-api-fixture-writer';
+import { FIXTURE_SEASON_LOCK_NAMESPACE } from '@/lib/fixtures/spec';
 
 process.env.AFLDB_IMPORT_DATABASE_URL = process.env.AFLDB_TEST_IMPORT_DATABASE_URL ?? process.env.AFLDB_TEST_DATABASE_URL;
 
@@ -583,5 +584,114 @@ describe('the admin contract refuses provider-owned rows (D-229-6)', () => {
     });
     expect(result).toMatchObject({ ok: false, reason: 'provider_owned' });
     expect(await byId(GF)).toEqual(before);
+  });
+});
+
+describe('a replaced fixture an administrator voided (AFLDB-ISSUE-431): the settle keeps it void', () => {
+  const round6 = feed2026.find((m) => m.round?.roundNumber === 6)!;
+  const NEW_ID = 'CD_MV2FX0061';
+  const others = () => records().filter((r) => r.providerId !== R1);
+  const postponed = () => ({ ...records().find((r) => r.providerId === R1)!, status: 'POSTPONED' });
+  const moved = () => preMatch(records().find((r) => r.providerId === R1)!, NEW_ID, (copy) => {
+    copy.round = clone(round6.round);
+    copy.metadata = { ...(copy.metadata ?? {}), prematch_label: 'Rescheduled Match' };
+  });
+  const ACK = ['POSTPONED', 'CANCELLED'];
+  let actorId = 0;
+  let madeActor = false;
+
+  beforeAll(async () => {
+    const [existing] = await owner<{ id: number }[]>`SELECT id::int AS id FROM auth_users ORDER BY id LIMIT 1`;
+    if (existing) { actorId = existing.id; return; }
+    const [made] = await owner<{ id: number }[]>`
+      INSERT INTO auth_users (email, role) VALUES ('v2-fx-it-431@example.test', 'super_admin') RETURNING id::int AS id`;
+    actorId = made.id;
+    madeActor = true;
+  });
+  const forgetAudit = () => owner`
+    DELETE FROM data_edits WHERE table_name = 'fixtures' AND new_values->>'source_record_id' LIKE ${`${PREFIX}%`}`;
+  beforeEach(forgetAudit);
+  afterAll(async () => {
+    await forgetAudit();
+    if (madeActor) await owner`DELETE FROM auth_users WHERE id = ${actorId}`;
+  });
+
+  async function replaced(): Promise<{ fixtureKey: string; updatedAt: string }> {
+    await settle(stageOf(records()));
+    const outcome = await settle(stageOf([...others(), postponed(), moved()], ACK));
+    expect(outcome.status, JSON.stringify(outcome.refusals)).toBe('applied');
+    const [row] = await owner<{ fixtureKey: string; updatedAt: string }[]>`
+      SELECT fixture_key AS "fixtureKey", updated_at::text AS "updatedAt" FROM fixtures WHERE source_record_id = ${R1}`;
+    return row;
+  }
+  async function voidOld(row: { fixtureKey: string; updatedAt: string }) {
+    const { voidReplacedFixture } = await import('@/db/queries/admin-fixtures');
+    return voidReplacedFixture({ fixtureKey: row.fixtureKey, expectedUpdatedAt: row.updatedAt, adminUserId: actorId, reason: 'Replaced by the provider' });
+  }
+  const kindOf = (outcome: Awaited<ReturnType<typeof settle>>, id: string) => outcome.actions.find((a) => a.providerId === id)?.kind;
+
+  it('stays void and is never duplicated: still postponed, cancelled, gone from the feed, or concluded', async () => {
+    const row = await replaced();
+    const done = await voidOld(row);
+    expect(done, JSON.stringify(done)).toMatchObject({ ok: true });
+    const held = await rows();
+    expect(held.find((r) => r.sourceRecordId === R1)).toMatchObject({ status: 'void', statusReason: 'Replaced by the provider' });
+    const feeds: [string, Json[], string | undefined][] = [
+      ['postponed', [...others(), postponed(), moved()], 'void_retained'],
+      ['cancelled', [...others(), { ...postponed(), status: 'CANCELLED' }, moved()], 'void_retained'],
+      ['gone', [...others(), moved()], undefined],
+      ['concluded', [...others(), { ...clone(round1), providerId: R1 }, moved()], 'void_retained'],
+    ];
+    for (const [name, feed, kind] of feeds) {
+      const outcome = await settle(stageOf(feed, ACK));
+      expect(outcome.status, `${name}: ${JSON.stringify(outcome.refusals)}`).toBe('no_changes');
+      expect(kindOf(outcome, R1), name).toBe(kind);
+      expect(await rows(), name).toEqual(held);
+    }
+  });
+
+  it('refuses for review when the provider brings the old id back, and changes nothing at all', async () => {
+    expect(await voidOld(await replaced())).toMatchObject({ ok: true });
+    const held = await rows();
+    const outcome = await settle(stageOf([...records(), moved()], ACK));
+    expect(outcome.status).toBe('refused');
+    expect(outcome.refusals.map((r) => [r.providerId, r.code])).toEqual([[R1, 'void_row_reobserved']]);
+    expect(await rows()).toEqual(held);
+  });
+
+  it('settle and void at the same time: one waits for the other, neither deadlocks, and the row ends void once', async () => {
+    for (let round = 0; round < 6; round += 1) {
+      await purgeFixtures();
+      await forgetAudit();
+      const row = await replaced();
+      const feed = stageOf([...others(), postponed(), moved()], ACK);
+      const [settled, voided] = round % 2 === 0
+        ? await Promise.all([settle(feed), voidOld(row)])
+        : (await Promise.all([voidOld(row), settle(feed)])).reverse() as [Awaited<ReturnType<typeof settle>>, Awaited<ReturnType<typeof voidOld>>];
+      expect(settled.status).toBe('no_changes');
+      expect(voided, JSON.stringify(voided)).toMatchObject({ ok: true });
+      expect((await rows()).filter((r) => r.sourceRecordId === R1).map((r) => r.status)).toEqual(['void']);
+    }
+  });
+
+  it('a settle holding the season lock that brings the old id back wins: the waiting void then refuses', async () => {
+    const row = await replaced();
+    const holder = postgres(process.env.AFLDB_TEST_DATABASE_URL!, { max: 1, onnotice: () => {} });
+    try {
+      let pending: ReturnType<typeof voidOld> | undefined;
+      await holder.begin(async (tx) => {
+        await tx`SELECT pg_advisory_xact_lock(${FIXTURE_SEASON_LOCK_NAMESPACE}, ${SEASON})`;
+        pending = voidOld(row);
+        await expect.poll(async () => (await owner<{ n: number }[]>`
+          SELECT count(*)::int AS n FROM pg_locks WHERE locktype = 'advisory' AND NOT granted
+             AND classid = ${FIXTURE_SEASON_LOCK_NAMESPACE} AND objid = ${SEASON}`)[0].n, { timeout: 5000 }).toBe(1);
+        // The void waits on the season BEFORE it holds the row, so the settle can still write it.
+        await tx`UPDATE fixtures SET match_date = '2026-09-30', status_reason = NULL, updated_at = now() WHERE source_record_id = ${R1}`;
+      });
+      expect(await pending).toMatchObject({ ok: false, reason: 'stale' });
+      expect(await byId(R1)).toMatchObject({ status: 'scheduled', matchDate: '2026-09-30' });
+    } finally {
+      await holder.end({ timeout: 5 });
+    }
   });
 });

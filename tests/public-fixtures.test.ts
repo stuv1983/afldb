@@ -1402,7 +1402,7 @@ describe('revalidation tied to fixture writes', () => {
 
   it('every committed schedule change returns its season fixture path; notes and previews return none', () => {
     const source = readFileSync('src/app/admin/fixtures/actions.ts', 'utf8');
-    expect(source.match(/revalidatePaths: \[fixturesPath\(result\.season\)\]/g)).toHaveLength(7);
+    expect(source.match(/revalidatePaths: \[fixturesPath\(result\.season\)\]/g)).toHaveLength(8);
     expect(source).toContain("revalidatePaths: [fixturesPath(season)] };");
     expect(source).toContain('revalidatePaths: result.dryRun ? [] : [fixturesPath(season)]');
     expect(source.match(/revalidatePaths: \[\]/g)).toHaveLength(1);

@@ -22,6 +22,7 @@ import {
   PLAYED_RESOLUTION_LATERAL,
   fixtureIdentityEvidence,
   isPlayedState,
+  isRescheduledReplacement,
   resolveBinding,
   resolvePlayed,
   type FixtureIdentityEvidence,
@@ -376,6 +377,8 @@ export type FixtureRefusalReason =
   | 'identity_collision'
   /** AFLDB-ISSUE-229 D-229-6: the row is owned by a provider importer, not by this contract. */
   | 'provider_owned'
+  /** AFLDB-ISSUE-431: a provider-owned fixture that is not, now, found to be replaced. */
+  | 'not_replaced'
   /**
    * AFLDB-ISSUE-229 L1: a provider-managed slot with a participant still to be confirmed already occupies this round, so a
    * manual fixture entered beside it would overlap it. The slot is read-only here (D-229-6); it resolves at the provider.
@@ -490,7 +493,9 @@ const FIXTURE_IDENTITY_SELECT = `
 /** One season's provider-match-id evidence (AFLDB-ISSUE-429): two season reads, matched in memory. */
 async function readSeasonIdentity(
   run: { unsafe: (query: string, args: number[]) => PromiseLike<unknown> }, season: number,
-): Promise<{ evidence: Map<string, FixtureIdentityEvidence>; matches: Map<number, MatchIdentityFact> }> {
+): Promise<{
+  evidence: Map<string, FixtureIdentityEvidence>; matches: Map<number, MatchIdentityFact>; fixtures: FixtureIdentityFact[];
+}> {
   const fixtures = await run.unsafe(
     `${FIXTURE_IDENTITY_SELECT} WHERE f.season = $1::smallint AND f.status <> 'void'`, [season],
   ) as FixtureIdentityFact[];
@@ -500,7 +505,33 @@ async function readSeasonIdentity(
   return {
     evidence: fixtureIdentityEvidence(fixtures, matches),
     matches: new Map(matches.map((m) => [m.id, m])),
+    fixtures,
   };
+}
+
+/** The other provider match id a `superseded_identity` fixture was replaced by; null when no single one is named. */
+function replacementProviderId(
+  fixtureKey: string, season: Awaited<ReturnType<typeof readSeasonIdentity>>,
+): string | null {
+  const evidence = season.evidence.get(fixtureKey);
+  if (evidence?.unresolved !== 'superseded_identity') return null;
+  if (evidence.relatedMatchId !== null) return season.matches.get(evidence.relatedMatchId)?.providerMatchId ?? null;
+  const own = season.fixtures.find((f) => f.fixtureKey === fixtureKey);
+  const replacements = own ? season.fixtures.filter((g) => isRescheduledReplacement(own, g)) : [];
+  return replacements.length === 1 ? replacements[0].providerMatchId : null;
+}
+
+/**
+ * AFLDB-ISSUE-431: the ONE provider-owned fixture an operator may void, and nothing else about it. The rule is over the
+ * resolved facts, so the page (which only decides whether to offer the control) and the transaction (which decides) share
+ * it. A linked result, conflicting ids, a merely overdue row, and a replacement that is not exactly one are all refused.
+ */
+export function isVoidableReplacedFixture(f: {
+  sourceKey: string | null; status: FixtureStatus; playedState: PlayedState; playedReason?: PlayedReason | null;
+  replacedBy?: string | null;
+}): boolean {
+  return f.sourceKey === PROVIDER_MATCH_SOURCE_KEY && f.status === 'scheduled' && f.playedState === 'unresolved'
+    && f.playedReason === 'superseded_identity' && (f.replacedBy ?? null) !== null;
 }
 
 /**
@@ -1468,7 +1499,8 @@ async function editFixture(input: FixtureEditBase & {
         // AFLDB-ISSUE-229 D-229-6: every one of the eight mutations reaches the row through
         // here, so this is the single guard point. A provider-owned row (afl_api) is read-only:
         // its owner is the fixture importer, and an admin edit would create the data_overrides /
-        // data_edits pointers D-229-7 relies on never existing for importer rows.
+        // data_edits pointers D-229-7 relies on never existing for importer rows. The one exception is
+        // voidReplacedFixture() (AFLDB-ISSUE-431), which does not come through here.
         const [owner] = await tx<{ sourceKey: string }[]>`
           SELECT s.key AS "sourceKey" FROM fixtures f JOIN sources s ON s.id = f.source_id
            WHERE f.id = ${row.id}
@@ -1847,6 +1879,93 @@ export async function updateFixtureNotes(input: UpdateFixtureNotesInput) {
   });
 }
 
+// --- voiding a replaced provider fixture (AFLDB-ISSUE-431) -----------------
+
+/**
+ * Void a provider-owned fixture the provider has REPLACED with another match id. Owner, 24 December 2026: allowed only for
+ * a fixture AFLDB reports as replaced, with a reason and an audit record. It is the one exception to D-229-6; every other
+ * mutation of a provider-owned row is still refused by `editFixture()`.
+ *
+ * Nothing the page says is trusted. Inside the transaction, in this order:
+ *  1. the season's fixture advisory lock, FIRST: the fixture settle takes it before it touches a row, so taking the row
+ *     first (as `editFixture()` may, because the settle never writes a manual row) could deadlock against it;
+ *  2. the fixture row, FOR UPDATE;
+ *  3. every result of the two clubs in the season, FOR SHARE, so the replacing result cannot change or go before commit;
+ *  4. the played resolution, read again after those locks, must still be `superseded_identity` with one replacement.
+ *
+ * The audit is the required `data_edits` row in the same transaction. NO `data_overrides` row is written: its replay would
+ * re-create the fixture as a manual one (D-229-7). The settle keeps the row void (`afl-api-fixture-writer.ts`).
+ */
+export async function voidReplacedFixture(input: FixtureEditBase & { reason: string }): Promise<FixtureEditResult> {
+  const reason = input.reason.trim();
+  if (!reason) return refuse('validation', 'Give a reason for voiding this fixture.');
+  return withImportConnection(async (importSql) => {
+    try {
+      return await importSql.begin(async (tx) => {
+        const [target] = await tx<{ season: number }[]>`
+          SELECT season::int AS season FROM fixtures WHERE fixture_key = ${input.fixtureKey}`;
+        if (!target) return refuse('not_found', 'That fixture no longer exists.');
+        await lockSeason(tx, target.season);
+        const row = await lockFixture(tx, input.fixtureKey);
+        if (!row || row.season !== target.season) return refuse('not_found', 'That fixture no longer exists.');
+        if (row.updatedAt !== input.expectedUpdatedAt) {
+          return refuse('stale', 'That fixture changed while this page was open. Reload it and try again.');
+        }
+        await tx`
+          SELECT id FROM matches
+           WHERE season = ${row.season}::smallint
+             AND ((home_club_id = ${row.homeClubId} AND away_club_id = ${row.awayClubId})
+               OR (home_club_id = ${row.awayClubId} AND away_club_id = ${row.homeClubId}))
+           ORDER BY id FOR SHARE`;
+
+        const [raw] = await tx.unsafe(
+          `SELECT ${FIXTURE_COLUMNS},
+                  pl."exactCount", pl."exactMatchId", pl."swappedCount", pl."swappedMatchId",
+                  rf."resultDate", rf."resultTime", rf."resultVenueId"
+           ${FIXTURE_JOINS}
+           ${PLAYED_RESOLUTION_LATERAL}
+           ${PLAYED_RESULT_FACTS}
+            WHERE f.id = $1`, [row.id],
+        ) as unknown as RawSeasonFixtureRow[];
+        const now = withPlayedResolution(raw, await readSeasonIdentity(tx, row.season));
+        if (!isVoidableReplacedFixture(now)) {
+          return refuse(now.status === 'void' ? 'invalid_transition' : 'not_replaced', now.status === 'void'
+            ? 'That fixture is already void.'
+            : 'AFLDB does not find this fixture replaced by one other provider match, so it cannot be voided. '
+              + 'Reload the page to see its current state.');
+        }
+
+        const updated = await tx<{ id: number }[]>`
+          UPDATE fixtures SET status = 'void', status_reason = ${reason}, updated_at = now()
+           WHERE id = ${row.id} AND status = 'scheduled'
+          RETURNING id::int AS id`;
+        if (updated.length !== 1) throw new Error('The fixture changed during the void.');
+
+        await recordDataEdit(tx, {
+          tableName: 'fixtures',
+          rowId: row.id,
+          fieldGroup: 'fixture_void',
+          oldValues: { status: row.status, status_reason: row.statusReason },
+          newValues: {
+            fixture_key: row.fixtureKey, season: row.season, round_code: row.roundCode,
+            home_club_slug: row.homeClubSlug, away_club_slug: row.awayClubSlug,
+            // The durable identity of a provider row: its fixture_key does not survive a rebuild (D-229-7).
+            source_key: now.sourceKey, source_record_id: now.providerMatchId,
+            status: 'void', status_reason: reason,
+            replaced_by_source_record_id: now.replacedBy,
+          },
+          adminUserId: input.adminUserId,
+          note: input.note ?? reason,
+          seal: { kind: 'reference' },
+        });
+        return { ok: true as const, fixtureKey: row.fixtureKey, season: row.season };
+      }) as FixtureEditResult;
+    } catch (error) {
+      return rolledBackRefusal(error) ?? refuse('failed', mutationFailure(error));
+    }
+  });
+}
+
 // --- lifecycle (§16, D-2) ------------------------------------------------
 
 export type FixtureLifecycleInput = FixtureEditBase & { reason: string };
@@ -1959,6 +2078,8 @@ export type SeasonFixtureRow = ListedFixtureRow & {
   relatedMatch?: MatchIdentityFact | null;
   /** Scheduled, unplayed and more than two days past its date. */
   overdue?: boolean;
+  /** The provider match id that replaced a superseded fixture (AFLDB-ISSUE-431); null when none or not exactly one. */
+  replacedBy?: string | null;
 };
 
 type RawSeasonFixtureRow = ListedFixtureRow & {
@@ -2041,6 +2162,7 @@ function withPlayedResolution(
     relatedMatch: resolution.reason !== null && identity !== null && identity.relatedMatchId !== null
       ? season.matches.get(identity.relatedMatchId) ?? null : null,
     overdue: identity?.overdue ?? false,
+    replacedBy: resolution.reason === 'superseded_identity' ? replacementProviderId(raw.fixtureKey, season) : null,
   };
 }
 
