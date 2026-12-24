@@ -35,7 +35,7 @@ export function FixtureSideName({ side, muted }: { side: FixtureSide; muted: str
 
 /**
  * The date, or "Date TBC". `withTag` (lists with no status column: the club panel) adds the fixture's schedule tag,
- * "Postponed" or "Rescheduled" (AFLDB-ISSUE-411 D-411-5) or "Check date" (AFLDB-ISSUE-438), so that indicator is shown wherever the fixture is listed.
+ * "Postponed" or "Rescheduled" (AFLDB-ISSUE-411 D-411-5) or, for a past date, "No result yet" or "Check date" (AFLDB-ISSUE-438), so that indicator is shown wherever the fixture is listed.
  */
 export function FixtureDate({
   view, muted, long = false, withTag = false,

@@ -124,7 +124,7 @@ export default async function ClubPage({
   const showsCurrentLeadership = isContinuing && club.isCurrent;
 
   // AFLDB-ISSUE-438: "upcoming" is judged against the AFL's Melbourne date. A game whose date has passed with no result
-  // is not dropped: the panel keeps it, marked "Check date".
+  // is not dropped: the panel keeps it, marked "No result yet", then "Check date".
   const today = aflToday();
 
   const [

@@ -126,8 +126,8 @@ export type FixtureView = {
   state: FixtureState;
   statusText: string;
   /**
-   * "Postponed" or "Rescheduled" for a fixture in that state, else null; the club panel puts "Check date" on a game whose
-   * stored date has passed (AFLDB-ISSUE-438). Lists with no status column (the club panel)
+   * "Postponed" or "Rescheduled" for a fixture in that state, else null; the club panel puts "No result yet" or "Check date" on
+   * a game whose stored date has passed (AFLDB-ISSUE-438). Lists with no status column (the club panel)
    * print it beside the date so the indicator is never lost.
    */
   scheduleTag: string | null;
@@ -512,16 +512,20 @@ export function selectClubUpcoming(
     isUpcomingState(fixtureState(row).state) && (row.matchDate === null ? row.season >= year : row.matchDate >= today)));
 }
 
-/** The words beside a stored date that has passed with no result (AFLDB-ISSUE-438, owner 25 Dec 2026). */
+/** The words beside a stored date that has passed with no result (AFLDB-ISSUE-438): first this, while one may be on its way... */
+export const NO_RESULT_YET = 'No result yet';
+/** ...then this, once the season page reads "No linked result" (owner, 25 Dec 2026). */
 export const CHECK_DATE = 'Check date';
 
 /**
  * A club's undecided games whose stored date has passed (AFLDB-ISSUE-438): either the result is not recorded yet or the
- * stored date is out of date, and nothing stored says which. They stay in the panel, marked {@link CHECK_DATE}, from the
- * day after the stored date until a result is linked, the date changes or the season's year ends, so an old season leaves
- * none. A game an operator sees as uncertain is one of them, with the same words: the reason is not public. Played,
- * result-recorded, cancelled and postponed fixtures are never here. "Rescheduled" gives way to the mark, because the date
- * it vouched for has passed.
+ * stored date is out of date, and nothing stored says which. They stay in the panel from the day after the stored date
+ * until a result is linked, the date changes or the season's year ends, so an old season leaves none. The mark is
+ * {@link NO_RESULT_YET}, and {@link CHECK_DATE} once the state is `unresolved`: the season page's own state, from the same
+ * `overdue` evidence on its UTC clock, so the two cannot place a game in different stages. Only leaving the upcoming list
+ * goes by `today`. A game an operator sees as uncertain is one of them, with the same words: the reason is not public. Played,
+ * result-recorded, cancelled and postponed fixtures are never here. "Rescheduled" gives way to the mark, because the
+ * date it vouched for has passed.
  */
 export function selectClubPastUndecided(
   rows: readonly PublicFixtureRow[], clubId: number, today: string,
@@ -530,7 +534,7 @@ export function selectClubPastUndecided(
     const { state } = fixtureState(row);
     return row.matchDate !== null && row.matchDate < today && row.season === Number(today.slice(0, 4))
       && !row.postponed && (state === 'unresolved' || isUpcomingState(state));
-  }).map((fixture) => ({ ...fixture, scheduleTag: CHECK_DATE }));
+  }).map((fixture) => ({ ...fixture, scheduleTag: fixture.state === 'unresolved' ? CHECK_DATE : NO_RESULT_YET }));
 }
 
 /** The most upcoming rows the club panel lists; the rest are one link away on the season fixture page. */
