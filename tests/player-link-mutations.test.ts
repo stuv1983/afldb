@@ -4352,6 +4352,12 @@ describe('player discrepancy acceptance (AFLDB-ISSUE-419)', () => {
     expect(validateAcceptanceReason('  line one\r\nline two  ')).toEqual({ ok: true, reason: 'line one\nline two' });
   });
 
+  it('lets the long import note wrap, so the page never scrolls sideways at a phone width', () => {
+    // The link-only importer writes one unbroken token run (mode=..., stage_a_snapshot=..., child sha256): 624 px wide at 390.
+    const page = readFileSync(join(process.cwd(), 'src', 'app', 'admin', 'player-links', 'discrepancies', 'page.tsx'), 'utf8');
+    expect(page).toContain(`<span className="mono" style={{ overflowWrap: 'anywhere' }}>{backlog.snapshot.notes}</span>`);
+  });
+
   it("reads an acceptance exactly as the backlog writer does, and the writer's own strings are still its own", () => {
     // Source contract: the writer (one statement, both importer paths) still treats these, and only these, as its own.
     const writer = readFileSync(join(process.cwd(), 'tools', 'rebuild', 'draftguru', 'backlog_issues.sql'), 'utf8');
